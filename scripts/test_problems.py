@@ -7,6 +7,7 @@ can be embedded in the page."""
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import problem_graph as pg
@@ -158,13 +159,22 @@ def test_the_sources_say_whether_they_were_read_and_hold_no_local_path() -> None
     for bad in ("/home/kir", "file://", "files/bfs", "this session", "scratch Lean"):
         assert bad not in text, bad
     data = payload()
+    # a link into the repository names a file that the repository tracks (a file that only this
+    # machine has, such as a package under .lake, would be missing in the checkout of the CI)
+    listing = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=False
+    ).stdout.splitlines()
+    tracked = set(listing)
     flags = [s["read"] for node in data["nodes"].values() for s in node["sources"]]
     assert any(flags) and not all(flags)  # some sources were read and some only named
     for node in data["nodes"].values():
         for source in node["sources"]:
             assert not (source["repo"] and source["url"])
             if source["repo"]:
+                assert not source["repo"].startswith("."), source["repo"]
                 assert (ROOT / source["repo"]).exists(), source["repo"]
+                if tracked:
+                    assert source["repo"] in tracked, source["repo"]
 
 
 def test_the_report_appendix_is_balanced_and_escapes_the_text() -> None:

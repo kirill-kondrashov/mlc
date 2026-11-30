@@ -37,7 +37,7 @@
     },
     {
      "ref": "Mathlib Topology/Connected/LocallyConnected.lean: locallyConnectedSpace_iff_hasBasis_isOpen_isConnected",
-     "url": "repo:.lake/packages/mathlib/Mathlib/Topology/Connected/LocallyConnected.lean",
+     "url": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Connected/LocallyConnected.lean",
      "verified": true,
      "what": "global form of the pointwise open-basis statement already in Mathlib"
     }

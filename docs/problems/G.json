@@ -544,7 +544,7 @@
    "sources": [
     {
      "ref": "Mathlib Analysis/Complex/Schwarz.lean (Complex.norm_le_norm_of_mapsTo_ball, dist_le_div_mul_dist_of_mapsTo_ball)",
-     "url": "repo:.lake/packages/mathlib/Mathlib/Analysis/Complex/Schwarz.lean",
+     "url": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Complex/Schwarz.lean",
      "verified": true,
      "what": "Schwarz lemma present in the local Mathlib (Feb 2026); no Schwarz-Pick, no Riemann mapping theorem, no hyperbolic metric (checked by grep)."
     }
@@ -940,7 +940,7 @@
     },
     {
      "ref": "Mathlib (local, Feb 2026)",
-     "url": "repo:.lake/packages/mathlib/Mathlib/Analysis/Complex",
+     "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/Complex",
      "verified": true,
      "what": "No Riemann mapping theorem and no Groetzsch ring in Mathlib (grep), hence lean-hard."
     }
