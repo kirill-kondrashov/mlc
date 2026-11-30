@@ -6,7 +6,7 @@ import Mlc.Research.VirtualNest
 /-!
 # The geometric form of the programme
 
-`Mlc/ProgrammeRoot.lean` decomposes Problems 4.3 and 4.4 into fifteen abstract lemmas about a
+`Mlc/ProgrammeRoot.lean` decomposes Problems 4.3 and 4.4 into fourteen abstract lemmas about a
 dictionary `Geometry`, whose towers carry abstract widths. This module states six geometric
 statements about the level sets of the towers, and derives seven of the abstract lemmas from them:
 G, D and T for the towers (Problem 4.3 and the transfer), and VG2, VD1, VD2 and VT for the virtual
@@ -45,9 +45,9 @@ towers (Problem 4.4).
   of the moduli of the levels of the dictionary (of the virtual levels) with the moduli of a nest
   in `M` (`Geometry.transfer_of_comparison`; `LevelGeometry.virtualTransfer`, through the moduli
   form `Geometry.VirtualNest` of `VirtualNest.lean`).
-* **Theorem `MLC.mlc_of_levelGeometry`**: MLC from the six published lemmas, the Teichmüller
-  contraction for the pseudo-Siegel and for the virtual levels (TC′, VT1), and the six geometric
-  statements above. None of them is proved here.
+* **Theorem `MLC.mlc_of_levelGeometry`**: MLC from the six published lemmas, the exponential bound
+  for the virtual levels of bounded type (VT1), and the six geometric statements above. None of
+  them is proved here.
 -/
 
 namespace MLC.Research
@@ -203,18 +203,18 @@ namespace MLC
 open Research
 
 /-- **MLC from the geometric form of the programme.** For a dictionary with the level sets of its
-towers, MLC follows from the six published lemmas, the Teichmüller contraction for the
-pseudo-Siegel and for the virtual levels, and six geometric statements about the level sets:
-collars at the large-period jumps (for the unbounded satellite tower and for the virtual
-near-neutral tower), stacked annuli (for the unbounded satellite tower and for the virtual towers of
-both subcases) and the phase–parameter comparison of moduli (for the towers and for the virtual
-towers). None of the hypotheses is proved. -/
+towers, MLC follows from the six published lemmas, the exponential bound for the virtual levels
+of bounded type, and six geometric statements about the level sets: collars at the large-period
+jumps (for the unbounded satellite tower and for the virtual near-neutral tower), stacked annuli
+(for the unbounded satellite tower and for the virtual towers of both subcases) and the
+phase–parameter comparison of moduli (for the towers and for the virtual towers). None of the
+hypotheses is proved. -/
 theorem mlc_of_levelGeometry (LG : LevelGeometry) (hcomp : LG.Comparison)
     (hy : LG.toGeometry.Yoccoz) (hT : LG.toGeometry.TeichmullerContraction)
     (hB : LG.toGeometry.BoundedTypeInputs) (hA : LG.toGeometry.AntiMoleculeInputs)
     (hN : LG.toGeometry.Neutral) (hQ : LG.toGeometry.QuadraticGrowth)
-    (hTC : LG.toGeometry.UnboundedTeichmuller) (hGc : LG.UnboundedCollars)
-    (hDs : LG.UnboundedStacked) (hVT1 : LG.toGeometry.VirtualTeichmuller)
+    (hGc : LG.UnboundedCollars) (hDs : LG.UnboundedStacked)
+    (hVT1 : LG.toGeometry.VirtualTeichmuller)
     (hVGc : LG.VirtualCollars) (hVDs : LG.VirtualStacked) (hVcomp : LG.VirtualComparison) :
     LocallyConnectedSpace mandelbrotSet :=
   mlc_of_programme (G := LG.toGeometry)
@@ -225,7 +225,6 @@ theorem mlc_of_levelGeometry (LG : LevelGeometry) (hcomp : LG.Comparison)
       antiMolecule := hA
       neutral := hN
       quadraticGrowth := hQ
-      unboundedTeichmuller := hTC
       unboundedJumpCap := LG.unboundedJumpCap hGc
       unboundedDichotomy := LG.unboundedDichotomy hDs
       virtualTeichmuller := hVT1

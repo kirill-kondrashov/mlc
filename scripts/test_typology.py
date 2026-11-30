@@ -216,21 +216,20 @@ def test_the_statuses_of_the_tree_are_counted() -> None:
     statuses = lemma_statuses(report.lean_research_text(ROOT))
     assert len(statuses) == len(LEMMAS)
     assert statuses["unboundedDichotomy"] == "reduced"
-    assert statuses["unboundedTeichmuller"] == "open"
     assert statuses["yoccoz"] == "published"
     # every reduction of the catalogue is found in the sources
     assert {key for key, value in statuses.items() if value == "reduced"} == {
         lemma.key for lemma in LEMMAS if lemma.reduction
     }
     # the virtual lemmas: the transfer and the dichotomies are reduced to geometric statements
-    # about the levels; the Teichmüller contractions are the lemmas that no reduction reads
+    # about the levels; the exponential bound of the virtual levels of bounded type is the lemma
+    # that no reduction reads (the contraction of the unbounded satellite tower is not a lemma:
+    # the record argument makes it redundant)
     for key in ("virtualTransfer", "virtualDichotomy", "virtualJumpCap", "virtualLinearDichotomy"):
         assert statuses[key] == "reduced", key
     assert statuses["virtualTeichmuller"] == "open"
-    assert {key for key, value in statuses.items() if value == "open"} <= {
-        "unboundedTeichmuller",
-        "virtualTeichmuller",
-    }
+    assert {key for key, value in statuses.items() if value == "open"} <= {"virtualTeichmuller"}
+    assert "unboundedTeichmuller" not in statuses
 
 
 def test_every_lemma_of_a_class_is_in_the_catalogue_and_every_module_has_an_object() -> None:

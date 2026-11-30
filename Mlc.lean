@@ -27,4 +27,7 @@ import Mlc.Research.TailInvariance
 import Mlc.Research.Consistency
 import Mlc.Research.CopyChains
 import Mlc.Research.TuningWords
+import Mlc.Research.RecordArgument
+import Mlc.Research.ContractionModel
+import Mlc.Research.HarmonicSums
 import Mlc.ProgrammeRoot

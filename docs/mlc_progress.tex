@@ -79,7 +79,7 @@ statements:
 
 Both are decomposed into statements in \texttt{Mlc/ProgrammeRoot.lean}: the
 structure \texttt{ProgrammeInput} has one field per open statement of the programme,
-fifteen in all (a transfer statement, six published cases, three statements of
+fourteen in all (a transfer statement, six published cases, two statements of
 Problem~4.3 and five of Problem~4.4), and \texttt{mlc\_of\_programme} proves in Lean
 that they give the root input. The virtual Julia sets of the survey are not among the fields: the
 root consumes only the parameter nest of the virtual transfer, and a chosen nest of virtual Julia
@@ -101,15 +101,32 @@ lands below a fixed ceiling) and a dichotomy with an error at most linear in the
 period give a priori bounds for every tower
 (\texttt{aPrioriBounds\_of\_jumpCap}). Given the dichotomy, the cap is also
 necessary for the a priori bounds (\texttt{aPrioriBounds\_iff\_jumpCap}), so it is
-the weakest hypothesis of its shape, and the Teichm\"uller contraction caps the
-jumps at the levels of small relative period, so that the open content is the
-tail at large relative period. Both ingredients are necessary
+the weakest hypothesis of its shape. A Teichm\"uller contraction is not needed for a tower of
+unbounded relative periods: a cap on the jumps at the levels of relative period above \(P_0\), the
+linear dichotomy and infinitely many such levels give a priori bounds by a record argument
+(\texttt{aPrioriBounds\_of\_unbounded\_cap} in \texttt{Mlc/Research/RecordArgument.lean}). At a level
+where the degeneration exceeds every earlier one and a threshold the amplification is impossible,
+since it would give an earlier level with twice the degeneration, so the level jumps; the cap
+forbids a jump at a large period, so the record has a small period and the next level is a record
+again; all later levels then have small periods, which contradicts the supply of large ones. The
+lemma TC$'$ of the earlier programme, the contraction for the pseudo-Siegel degeneration, is
+therefore redundant and left the programme in update~52, and the dictionary records that the
+relative periods of the class of unbounded satellite type are unbounded; the virtual lemma VT1 is
+stated for every virtual tower of bounded relative periods, so that the virtual near-neutral class
+is covered whether its periods are bounded or not. The sources prove the contraction
+in a weaker form than the one-step bound that the field had: the degeneration of the level \(m\) of a
+tower of bounded type is at most \(A\Delta^m\) (Dudko--Lyubich, Proposition~2.7), and the recursion
+runs on it (\texttt{aPrioriBounds\_of\_expGrowth}; \texttt{expGrowth\_of\_teichmuller} shows that the
+one-step bound implies it for bounded periods). In the model of the towers, Lemma~D is equivalent to
+a threshold independent of the period, the analogue of the threshold in
+Kahn's theorem on the loss of horizontal weight
+(\texttt{linearDichotomy\_iff\_uniformThreshold}). Both ingredients are necessary
 (\texttt{uniformities\_necessary}): for every monotone, positive and unbounded \(h\), a tower with
-unbounded relative periods satisfies the Teichm\"uller contraction and the dichotomy with the error
+unbounded relative periods satisfies the one-step Teichm\"uller contraction and the dichotomy with the error
 \(p\,h(p)\), has a uniform growth bound whenever \(h\) grows by a bounded factor (as for
 \(h(p)=p+1\), the quadratic error), and has unbounded
 degeneration, so a linear error is the threshold; and the tower of widths
-\((k+1)!\) satisfies the Teichm\"uller contraction and the dichotomy with a
+\((k+1)!\) satisfies the one-step Teichm\"uller contraction and the dichotomy with a
 linear error but has uncapped jumps and unbounded degeneration. The widths of the
 class of Problem~4.3 are the pseudo-Siegel degenerations: the quadratic-like
 degeneration is unbounded in some classes of unbounded satellite type
@@ -195,8 +212,7 @@ degenerations. For a dictionary with the level sets of its towers (\texttt{Level
 stacked annuli and the phase--parameter comparison, for the towers and for the virtual towers,
 replace seven of the abstract lemmas, and
 \texttt{MLC.mlc\_of\_levelGeometry} derives MLC from them together with the published lemmas and
-the Teichm\"uller contraction for the pseudo-Siegel and for the virtual levels (the lemmas TC$'$
-and VT1); the statements depend on the dictionary (for a dictionary
+the exponential bound for the virtual levels of bounded type (the lemma VT1); the statements depend on the dictionary (for a dictionary
 without towers the six are vacuous). The loops with
 which the moduli are measured are curves of
 Hausdorff dimension at most~1, while the boundary of the Mandelbrot set is a fractal of Hausdorff
@@ -725,5 +741,22 @@ the draft.
   linear error of the dichotomy of Problem~4.3. & template (not the dynamical dichotomy) & read \\
 \end{xltabular}
 \endgroup
+
+\section{The trees of Problems 4.3 and 4.4}\label{app:trees}
+
+Update~52 decomposes each problem into a tree of statements, with a breadth-first search at every
+node: the literature that adjoins the definitions, and analogies from group theory, combinatorics,
+algebraic topology and other areas, each with a verdict (it transfers as a theorem, it is a template
+only, it warns, it is irrelevant). The trees are in \texttt{docs/problems/*.json}, five clusters of 144
+nodes written by research agents; their claims are labelled as read or named, and a node counts as
+proved only when a Lean theorem listed on it exists. The tables show the statements down to the
+second level; the page of the proof spine (\texttt{\#p43}, \texttt{\#p44}) shows every node, with the
+statement, the Lean theorems, the sources, the analogies and the pitfalls. The texts of the nodes
+were written before the update and speak of Lemma TC$'$, which left the programme: for a tower of
+unbounded relative periods a cap on the jumps at the large periods and the linear dichotomy give a
+priori bounds by a record argument (\texttt{aPrioriBounds\_of\_unbounded\_cap}), and the
+published contraction is exponential in the level (\texttt{aPrioriBounds\_of\_expGrowth}).
+
+\input{docs/mlc_progress_problems.tex}
 
 \end{document}

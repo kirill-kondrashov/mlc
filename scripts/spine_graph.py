@@ -26,19 +26,23 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from progress_report import PROGRESS_CSS, PROGRESS_ROUTES, lean_research_text
+from problem_graph import PROBLEM_CSS, PROBLEM_SCRIPT, problem_data_json, problem_panel_html
 from programme import (
     ANNULUS_ROOTS,
     BOUNDARY_SPLIT_ROOTS,
     COLLAR_ROOTS,
+    CONTRACTION_MODEL_ROOTS,
     COPY_CHAIN_ROOTS,
     CRITERION_ROOTS,
     DIMENSION_ROOTS,
+    HARMONIC_ROOTS,
     LEVEL_GEOMETRY_ROOTS,
     LEVEL_JUMP_ROOTS,
     LEVEL_TRANSFER_ROOTS,
     MULTIPLICITY_ROOTS,
     NEST_ROOTS,
     PEANO_ROOTS,
+    RECORD_ARGUMENT_ROOTS,
     RECTANGLE_ROOTS,
     STACKING_ROOTS,
     CLASSES,
@@ -204,6 +208,9 @@ SIDE_ROOTS = (
     *BOUNDARY_SPLIT_ROOTS,
     *COPY_CHAIN_ROOTS,
     *TUNING_WORDS_ROOTS,
+    *RECORD_ARGUMENT_ROOTS,
+    *CONTRACTION_MODEL_ROOTS,
+    *HARMONIC_ROOTS,
     *PEANO_ROOTS,
     *CRITERION_ROOTS,
     *LEVEL_GEOMETRY_ROOTS,
@@ -860,7 +867,6 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     def add_lemma(parent: Node, key: str, below: bool = False) -> Node:
         return add_child(parent, lemma_nodes[key], below=below)
 
-    add_lemma(p43, "unboundedTeichmuller")
     add_lemma(p43, "unboundedJumpCap")
     ps_nodes: dict[str, Node] = {}
     for sid, title, sub, text in PSEUDO_SIEGEL:
@@ -919,7 +925,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "uniform growth bound (which caps the jumps) and the dichotomy (4.6) with "
         "the error p·h(p), h unbounded (a quadratic error, for instance), has "
         "unbounded degeneration: a linear error is the threshold (Lemma D). "
-        "(2) The tower of widths (k+1)! satisfies the Teichmüller contraction and "
+        "(2) The tower of widths (k+1)! satisfies the one-step Teichmüller contraction and "
         "the dichotomy with a linear error, has uncapped jumps and unbounded "
         "degeneration (Lemma G).",
         lemma_nodes["unboundedDichotomy"],
@@ -979,9 +985,10 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "jumps are capped by the ceiling 2π K₀ / μ₀: Lemma G, in the reading of PS4 that the "
         "invariant degeneration is bounded by the uniform quasiconformal geometry of the "
         "pseudo-Siegel disks. With the linear dichotomy this gives a priori bounds; with the "
-        "Teichmüller contraction for the levels of small relative period (Lemma TC′), collars "
+        "one-step Teichmüller contraction for the levels of small relative period, collars "
         "at the jumps at the levels of large relative period suffice "
-        "(LevelTower.aPrioriBounds_of_tails_collars), the three lemmas of Problem 4.3. "
+        "(LevelTower.aPrioriBounds_of_tails_collars), and for a tower of unbounded relative "
+        "periods no contraction is needed (WidthTower.aPrioriBounds_of_unbounded_cap). "
         "That the "
         "pseudo-Siegel disks give such collars at the jumps is the proposed content of PS4 and "
         "stays open; the same theorem applies to the virtual levels of Lemma VG2.",
@@ -1028,9 +1035,9 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "width under a conformal map. In the source (Dudko–Lyubich, arXiv:2309.02107, §2.5) "
         "the contraction is that of the renormalization operator on Teichmüller space, so the "
         "multiplicity bound is a heuristic of the same shape and differs from that mechanism. "
-        "The tower-level statement, W(f_{m+1}) ≤ Δ_P W(f_m), needs the families of the "
+        "The tower-level statement, W(f_m) = O(Δ^m), needs the families of the "
         "renormalization levels and stays open.",
-        lemma_nodes["unboundedTeichmuller"],
+        lemma_nodes["teichmuller"],
     )
     side_bud(
         MULTIPLICITY_ROOTS,
@@ -1045,15 +1052,16 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "multiplicity 2; the multiplicity is additive over a partition of the domain and "
         "multiplicative under composition, so f_c^p has multiplicity 2^p with the stretching "
         "|(f_c^p)′|. Hence, if f_c^p maps the curves of a family ΓX to curves of ΓY, then "
-        "W(ΓX) ≤ 2^p · W(ΓY): the width of a pulled-back family grows by at most 2^p, which "
-        "has the exponential shape of the Teichmüller contraction of §4.3 (growth at most "
-        "exponential in the relative period); the source obtains that contraction from the "
+        "W(ΓX) ≤ 2^p · W(ΓY): the width of a pulled-back family grows by at most 2^p at a "
+        "level of relative period p, which has the exponential shape of the Teichmüller "
+        "contraction of §4.3 (growth at most exponential in the index of the level when the "
+        "relative periods are bounded); the source obtains that contraction from the "
         "renormalization operator on Teichmüller space, so this bound is a heuristic of the "
         "same shape and differs from that mechanism. For a C¹ loop the image curve has the "
         "length measure of the pushed-forward loop (loopMeasure_comp). The families of the "
         "renormalization levels to which the estimate applies, and the quadratic-like "
         "restrictions, stay open.",
-        lemma_nodes["unboundedTeichmuller"],
+        lemma_nodes["teichmuller"],
     )
     side_bud(
         TAIL_ROOTS,
@@ -1070,7 +1078,70 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "combinatorial self-similarity of M under tuning; the constants depend on the "
         "prefix. The uniform metric comparison of a parameter with its tuned copies, the "
         "content of the open statements, stays open.",
-        lemma_nodes["unboundedTeichmuller"],
+        lemma_nodes["unboundedJumpCap"],
+    )
+    side_bud(
+        RECORD_ARGUMENT_ROOTS,
+        "prog:record_argument",
+        "A priori bounds without a contraction",
+        "records: a cap and the dichotomy suffice for unbounded periods",
+        "Checked in Lean (WidthTower.aPrioriBounds_of_unbounded_cap, "
+        "WidthTower.aPrioriBounds_of_expGrowth, WidthTower.expGrowth_of_teichmuller, "
+        "WidthTower.linearDichotomy_iff_uniformThreshold, "
+        "WidthTower.aPrioriBounds_of_superOptimistic, WidthTower.exists_jumpCap_iff, "
+        "bounded_of_exists_double_window). The arguments are records: let m be a level where "
+        "the degeneration exceeds every earlier one and a threshold; the amplification would "
+        "give an earlier level with twice the degeneration, so the level jumps. For bounded "
+        "relative periods a jump by C above the base makes the next level a record again, so "
+        "the degeneration grows like C^j, which beats the exponential bound A Δ^k of the "
+        "Teichmüller contraction in the form that the sources prove (Dudko–Lyubich, "
+        "arXiv:2309.02107, Proposition 2.7); the one-step bound W(f_{k+1}) ≤ Δ_P W(f_k) that "
+        "the programme asked for first is stronger and implies it. For unbounded relative "
+        "periods a cap on the jumps at the levels of large period forbids the jump at a "
+        "record of large period, so the record has small period and the next level is a "
+        "record again; then all later levels have small period, which contradicts the supply "
+        "of large periods. So the cap and the linear dichotomy give a priori bounds with no "
+        "contraction, and Lemma TC′ of the earlier programme is redundant. In the model of "
+        "the towers Lemma D is equivalent to a threshold independent of the period, the "
+        "analogue of the threshold in Kahn's theorem on the loss of "
+        "weight, and the same argument gives a priori bounds from a super-optimistic form of "
+        "the amplification, with a threshold independent of the period (the form that "
+        "Kahn–Kapiamba–Lyubich use, arXiv:2606.27272). That the pseudo-Siegel degeneration "
+        "satisfies the cap and the dichotomy is the content of Problem 4.3 and stays open.",
+        lemma_nodes["unboundedDichotomy"],
+    )
+    side_bud(
+        CONTRACTION_MODEL_ROOTS,
+        "prog:contraction_model",
+        "Linear escape of the renormalization orbit",
+        "a 1-Lipschitz step and quasi-invariant width ⇒ W = O(Δⁿ)",
+        "Checked in Lean (ContractionModel.schwarz_pick, ContractionModel.dist_iterate_le_sum, "
+        "ContractionModel.width_iterate_le). The published contraction rests on two facts about "
+        "the renormalization operator R: it does not expand the Teichmüller metric (a form of "
+        "the Schwarz lemma, so the orbit of R escapes from a model orbit at most linearly), "
+        "and the extremal width is quasi-invariant under the Teichmüller distance (Kerckhoff's "
+        "formula, W x ≤ e^(2 d(x,y)) W y). The arithmetic is proved: a self-map of the disc "
+        "does not increase the pseudo-hyperbolic distance (from Mathlib's Schwarz lemma); a "
+        "1-Lipschitz R and a model orbit moved by at most δ per level give "
+        "dist(R^n a₀, aₙ) ≤ nδ, hence W(R^n a₀) ≤ e^(2δ n) w₀, the exponential bound that "
+        "the recursion consumes. That the renormalization operator is 1-Lipschitz for a "
+        "Teichmüller-type metric on hybrid classes, that the widths are quasi-invariant for it "
+        "and that the model orbit of bounded type has bounded displacement is the dynamical "
+        "content of Lemma TC and stays open.",
+        lemma_nodes["teichmuller"],
+    )
+    side_bud(
+        HARMONIC_ROOTS,
+        "prog:harmonic",
+        "An inequality on harmonic sums",
+        "1/aᵢ + 1/bᵢ₊₁ ≤ 1/aᵢ₊₁ ⇒ (Σ aᵢ)² ≤ (4/3) b₀ Σ bᵢ",
+        "Checked in Lean (harmonic_sums_sq_le). The arithmetic of a quasi-additivity estimate: "
+        "a chain of widths in which each step is dominated by the harmonic sum of the "
+        "previous width and a fresh width, with a₀ = b₀, has (Σ aᵢ)² ≤ (4/3) b₀ Σ bᵢ. The "
+        "statement is of the kind that closes the proof of the Quasi-Additivity Law "
+        "(Kahn–Lyubich, Ann. of Math. 169 (2009)); the dynamical input, that the widths of "
+        "the levels satisfy the step inequality, is open.",
+        lemma_nodes["unboundedDichotomy"],
     )
     satellite = add_child(
         p44,
@@ -1153,7 +1224,8 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
             text=(
                 "The classes of boundary parameters and the estimates that the literature "
                 "treats by published theorems: the parameters that are not infinitely "
-                "renormalizable (Yoccoz, Hubbard), the Teichmüller contraction for bounded "
+                "renormalizable (Yoccoz, Hubbard), the exponential bound of the Teichmüller "
+                "contraction for bounded "
                 "type (§4.3), bounded type (Theorem 4.1), the anti-Molecule condition "
                 "(Kahn–Lyubich), neutral parameters (Theorem 4.2) and the satellite types of "
                 "quadratic growth (Cheraghi–Shishikura, Theorem D). Each is one hypothesis "
@@ -1193,9 +1265,11 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
                     "virtual-Molecule completion (Problem 4.4), hence MLC. The degeneration "
                     "recursion of §4.1–§4.3 is proved: a cap on the jumps of the degeneration "
                     "and a dichotomy with an error at most linear in the period give a priori "
-                    "bounds for every tower (WidthTower.aPrioriBounds_of_jumpCap), and bounded "
-                    "type needs the Teichmüller contraction and the dichotomy "
-                    "(WidthTower.aPrioriBounds_of_bounded). "
+                    "bounds for every tower (WidthTower.aPrioriBounds_of_jumpCap); bounded "
+                    "type needs the exponential bound of the Teichmüller contraction and the "
+                    "dichotomy (WidthTower.aPrioriBounds_of_expGrowth), and a tower of "
+                    "unbounded relative periods needs no contraction "
+                    "(WidthTower.aPrioriBounds_of_unbounded_cap). "
                     f"{len(CLASSES)} classes of parameters, "
                     f"{sum(shares.values()):.2f} of them certified, with {len(open_keys)} "
                     "open statements of the programme."
@@ -1236,7 +1310,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
             "(LevelTower.largePeriodJumpCap_of_collars, LevelTower.linearDichotomy_of_stacked, "
             "Geometry.transfer_of_comparison, LevelGeometry.virtualNest), and MLC follows from "
             "the six published lemmas, "
-            "the Teichmüller contraction for the pseudo-Siegel and for the virtual levels and "
+            "the exponential bound for the virtual levels of bounded type and "
             "these six geometric statements. That the level sets are the "
             "dynamical ones (the filled Julia sets and range domains of quadratic-like "
             "restrictions of f_c, or the regularized sets of the pseudo-Siegel levels whose "
@@ -1468,13 +1542,14 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "degeneration bound B gives w = 1/(B Kd). The whole chain in one statement: collars "
         "of bounded dilatation and definite modulus at the jumps of a level tower of c (the "
         "content proposed for PS4), the linear dichotomy (Lemma D) and the phase–parameter "
-        "comparison give the local connectivity of M at c; in the form that follows the three "
-        "lemmas of Problem 4.3, the Teichmüller contraction (TC′), collars at the jumps at "
-        "the levels of large relative period (G), the linear dichotomy (D) and the "
+        "comparison give the local connectivity of M at c; in the form with the one-step "
+        "Teichmüller contraction for the levels of small relative period, collars at the jumps "
+        "at the levels of large relative period (G), the linear dichotomy (D) and the "
         "comparison, and with Lemma D in the form of stacked annuli (see \"Lemma D from "
-        "stacked annuli\") every hypothesis but TC′ is a statement about sets of the plane "
-        "(collars, sub-annuli, a nest) and their moduli, while TC′ is an inequality between "
-        "the widths of consecutive levels. "
+        "stacked annuli\") every hypothesis but the contraction is a statement about sets of "
+        "the plane (collars, sub-annuli, a nest) and their moduli, while the contraction is "
+        "an inequality between the widths of consecutive levels, which the programme no "
+        "longer needs (WidthTower.aPrioriBounds_of_unbounded_cap). "
         "These hypotheses are "
         "explicit geometric statements and none is proved; the concentric nest, whose annuli "
         "are their own collars, shows that the hypotheses of the collar criterion are "
@@ -2233,8 +2308,10 @@ SCRIPT = r"""
   const resultsEl = document.getElementById("results");
   const graphPanelEl = document.getElementById("graphPanel");
   const progressPanelEl = document.getElementById("progressPanel");
+  const problemPanelEl = document.getElementById("problemPanel");
   const progressGraphicEl = document.getElementById("progressGraphic");
   const progressBtn = document.getElementById("progressBtn");
+  const problemBtns = { p43: document.getElementById("p43Btn"), p44: document.getElementById("p44Btn") };
   const themeBtn = document.getElementById("themeBtn");
   const THEME_KEY = "mlc_graph_theme";
   const els = {};
@@ -2531,29 +2608,50 @@ SCRIPT = r"""
       progressGraphicEl.textContent = String(err && err.message ? err.message : err);
     }
   }
-  function setProgress(visible) {
-    graphPanelEl.style.display = visible ? "none" : "grid";
-    progressPanelEl.style.display = visible ? "block" : "none";
-    document.body.classList.toggle("progress-mode", visible);
-    progressBtn.textContent = visible ? "View: Spine" : "View: Progress";
-    if (window.history && history.replaceState) {
-      history.replaceState(null, "", visible ? "#progress" : location.pathname + location.search);
+  // One of four views is shown: the spine, the two problems, or the progress report.
+  let currentView = "spine";
+  function setView(name, node) {
+    const problem = name === "p43" || name === "p44";
+    const progress = name === "progress";
+    currentView = name;
+    graphPanelEl.style.display = problem || progress ? "none" : "grid";
+    progressPanelEl.style.display = progress ? "block" : "none";
+    document.body.classList.toggle("progress-mode", problem || progress);
+    progressBtn.textContent = problem || progress ? "View: Spine" : "View: Progress";
+    Object.keys(problemBtns).forEach((key) => {
+      if (problemBtns[key]) problemBtns[key].setAttribute("aria-pressed", String(name === key));
+    });
+    if (window.mlcProblems && !problem) window.mlcProblems.hide();
+    if (problem && window.mlcProblems) {
+      window.mlcProblems.show(name, node);
+    } else if (window.history && history.replaceState) {
+      history.replaceState(null, "", progress ? "#progress" : location.pathname + location.search);
     }
-    if (visible) loadProgress(); else fit();
+    if (progress) loadProgress();
+    if (!problem && !progress) fit();
   }
-  progressBtn.addEventListener("click", () => setProgress(progressPanelEl.style.display !== "block"));
+  progressBtn.addEventListener("click", () => setView(currentView === "spine" ? "progress" : "spine"));
+  Object.keys(problemBtns).forEach((key) => {
+    if (problemBtns[key]) problemBtns[key].addEventListener("click", () => setView(currentView === key ? "spine" : key));
+  });
 
   fit();
   overview(true);
-  window.addEventListener("resize", () => { if (progressPanelEl.style.display !== "block") fit(); });
+  window.addEventListener("resize", () => { if (currentView === "spine") fit(); });
   function followHash() {
     const hash = location.hash;
-    const progressOn = progressPanelEl.style.display === "block";
+    const problem = /^#(p43|p44)(?:=(.*))?$/.exec(hash);
     if (hash === "#progress") {
-      if (!progressOn) setProgress(true);
+      if (currentView !== "progress") setView("progress");
       return;
     }
-    if (progressOn) setProgress(false);
+    if (problem) {
+      const node = problem[2] ? decodeURIComponent(problem[2]) : null;
+      if (currentView !== problem[1]) setView(problem[1], node);
+      else if (node && window.mlcProblems) window.mlcProblems.show(problem[1], node);
+      return;
+    }
+    if (currentView !== "spine") setView("spine");
     if (hash.startsWith("#n=")) select(decodeURIComponent(hash.slice(3)));
   }
   window.addEventListener("hashchange", followHash);
@@ -2562,7 +2660,12 @@ SCRIPT = r"""
 """
 
 
-def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, object]) -> str:
+def spine_page_html(
+    title: str,
+    model: dict[str, object],
+    metrics: dict[str, object],
+    problems: dict | None = None,
+) -> str:
     width, height = layout(model)
     svg = render_svg(model, width, height)
     data = model_json(model, width, height)
@@ -2583,6 +2686,20 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
         f'style="--c:var(--{cat});--cb:var(--{cat}-bg)"></span>{html.escape(label)}</button></li>'
         for cat, label, _ in LEGEND
     )
+    problem_buttons = (
+        '<button id="p43Btn" type="button" aria-pressed="false" '
+        'title="The decomposition of Problem 4.3 into statements">Problem 4.3</button>'
+        '<button id="p44Btn" type="button" aria-pressed="false" '
+        'title="The decomposition of Problem 4.4 into statements">Problem 4.4</button>'
+        if problems
+        else ""
+    )
+    problem_data = (
+        f'<script id="problem-data" type="application/json">{problem_data_json(problems)}</script>\n'
+        f"<script>{PROBLEM_SCRIPT}</script>\n"
+        if problems
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -2591,7 +2708,8 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
 <link rel="icon" href="data:,">
 <title>{html.escape(title)}</title>
 <style>{STYLE}
-{PROGRESS_CSS}</style>
+{PROGRESS_CSS}
+{PROBLEM_CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -2608,6 +2726,7 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
         <button id="zoomIn" type="button" title="Zoom in">+</button>
         <button id="fitBtn" type="button" title="Fit the figure to the width">Fit</button>
       </span>
+      {problem_buttons}
       <button id="progressBtn" type="button">View: Progress</button>
       <button id="themeBtn" type="button">Theme</button>
     </div>
@@ -2618,9 +2737,10 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
     <aside class="panel" id="panel"></aside>
   </main>
   <section class="progress-panel" id="progressPanel"><div id="progressGraphic">Loading progress…</div></section>
+  {problem_panel_html()}
 </div>
 <script id="spine-data" type="application/json">{data}</script>
-<script>{SCRIPT}</script>
+{problem_data}<script>{SCRIPT}</script>
 </body>
 </html>
 """

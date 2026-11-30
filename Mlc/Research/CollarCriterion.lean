@@ -38,8 +38,9 @@ the size of the neighbourhood: it gives no lower bound for its inner radius.
   statement. Collars of bounded dilatation and definite modulus at the jumps of a level tower of
   `c`, the linear dichotomy for that tower, and the phase–parameter comparison give the local
   connectivity of `M` at `c`; `Geometry.locallyConnectedAt_of_tails_collars_and_comparison` is the
-  form that follows the three lemmas of Problem 4.3: the Teichmüller contraction for the tower
-  (TC′), collars at the jumps at the levels of large relative period (G), the linear dichotomy
+  form with the one-step Teichmüller contraction for the tower (`WidthTower.Teichmuller`, which the
+  programme no longer needs: `WidthTower.aPrioriBounds_of_unbounded_cap`), collars at the jumps at
+  the levels of large relative period (G), the linear dichotomy
   (D), and the comparison; `Geometry.locallyConnectedAt_of_collars_stacked_and_comparison` replaces
   the linear dichotomy by stacked annuli (`Stacking.lean`). These hypotheses are explicit geometric
   statements: the
@@ -228,8 +229,9 @@ theorem locallyConnectedAt_of_collars_and_comparison (h : G.PhaseParameterCompar
   G.locallyConnectedAt_of_aPrioriBounds h hc L hL
     (L.aPrioriBounds_of_collars hC₀ hK₀ hμ₀ hcol hD)
 
-/-- **The three lemmas of Problem 4.3 and the comparison give local connectivity.** The
-Teichmüller contraction for the tower of `c` (Lemma TC′), collars of dilatation at most `K₀` and
+/-- **The contraction, the cap and the dichotomy of Problem 4.3, with the comparison, give local
+connectivity.** The one-step Teichmüller contraction for the tower of `c`, collars of dilatation
+at most `K₀` and
 modulus at least `μ₀ / 2π` at the jumps at the levels of large relative period (Lemma G, in the
 reading of PS4), the dichotomy with a linear error (Lemma D), and the phase–parameter comparison of
 moduli give the local connectivity of `M` at `c`. None of the hypotheses is proved here. -/
@@ -245,7 +247,7 @@ theorem locallyConnectedAt_of_tails_collars_and_comparison (h : G.PhaseParameter
     (L.aPrioriBounds_of_tails_collars hC₀ hK₀ hμ₀ hT hcol hD)
 
 /-- **Lemmas G and D as geometric statements, and the comparison, give local connectivity.** The
-Teichmüller contraction for the tower of `c` (Lemma TC′), collars of dilatation at most `K₀` and
+one-step Teichmüller contraction for the tower of `c`, collars of dilatation at most `K₀` and
 modulus at least `μ₀ / 2π` at the jumps at the levels of large relative period (Lemma G), stacked
 annuli at the pairs of levels for every threshold (Lemma D, `LevelTower.StackedAnnuli`), and the
 phase–parameter comparison of moduli give the local connectivity of `M` at `c`. Of the four

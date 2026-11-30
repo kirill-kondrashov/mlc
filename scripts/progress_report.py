@@ -110,6 +110,14 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+UNBOUNDED_CAP_THEOREM = re.compile(
+    r"^\s*theorem\s+aPrioriBounds_of_unbounded_cap\b", re.MULTILINE
+)
+EXP_GROWTH_THEOREM = re.compile(r"^\s*theorem\s+aPrioriBounds_of_expGrowth\b", re.MULTILINE)
+UNIFORM_THRESHOLD_THEOREM = re.compile(
+    r"^\s*theorem\s+linearDichotomy_iff_uniformThreshold\b", re.MULTILINE
+)
+CONTRACTION_MODEL_THEOREM = re.compile(r"^\s*theorem\s+width_iterate_le\b", re.MULTILINE)
 
 PROGRESS_MILESTONES = (
     ("Conditional root", ROOT_THEOREM, 1),
@@ -192,6 +200,17 @@ PROGRESS_MILESTONES = (
     ("The tuning monoid acts on binary words by substitution, and its only invertible elements "
      "are the identity and the exchange of the digits, which is complex conjugation",
      TUNING_WORDS_THEOREM, 1),
+    ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
+     "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
+     "argument", UNBOUNDED_CAP_THEOREM, 1),
+    ("The recursion runs on the published exponential form of the Teichmüller contraction: "
+     "exponential growth and the dichotomy give a priori bounds for bounded relative periods",
+     EXP_GROWTH_THEOREM, 1),
+    ("Lemma D is equivalent to an abstract period-independent threshold, the analogue of the "
+     "threshold in Kahn's theorem on the loss of weight", UNIFORM_THRESHOLD_THEOREM, 1),
+    ("Linear escape of a renormalization orbit: a one-Lipschitz step and a quasi-invariant "
+     "width give the exponential bound of the published contraction", CONTRACTION_MODEL_THEOREM,
+     1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 
@@ -271,7 +290,7 @@ PROGRESS_ROUTES = (
         "probability": 0.20,
         "color": "#a78bfa",
         "next": r"Prove the virtual phase–parameter comparison, the stacked annuli of the virtual "
-                r"levels and the virtual Teichmüller contraction.",
+                r"levels and the exponential bound of the virtual levels.",
     },
     {
         "id": "3",
@@ -1754,6 +1773,7 @@ TEX_SPECIAL = {
     "∅": r"$\emptyset$",
     "∞": r"$\infty$",
     "≈": r"$\approx$",
+    "∖": r"$\setminus$",
 }
 
 

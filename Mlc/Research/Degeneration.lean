@@ -14,12 +14,15 @@ priori bounds, `sup_k W_k < ∞`, from two inputs:
 * the amplification (4.3), `W(f_k) ⪰ p·W(f_{k+n}) − O_p(1)`, for primitive levels, and the
   dichotomy (4.6) for satellite levels: either this amplification holds, or the degeneration
   jumps, `W(f_{k+n+1}) ≥ C_δ W(f_{k+n})`, with `C_δ → ∞` as `δ → 0`;
-* the Teichmüller contraction, which bounds the jump of the degeneration between consecutive
-  levels by a factor `Δ` that depends exponentially on the relative period, so that the jump
-  is impossible for `C_δ > Δ`.
+* the Teichmüller contraction, which bounds the degeneration of the level `m` by `A Δ^m`
+  (Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7; the base `Δ` depends on the bound of the
+  relative periods), so that a jump by `C_δ > Δ` at every level is impossible.
 
 Both inputs are named hypotheses here (`Dichotomy`, `Teichmuller`); the theorems below prove
-that they imply the a priori bounds. For relative periods that are not bounded, the factor
+that they imply the a priori bounds. `Teichmuller` is the one-step form `W_{k+1} ≤ Δ_P W_k`,
+which is stronger than the form the sources prove; the exponential form is `ExpGrowth` of
+`Mlc/Research/RecordArgument.lean`, and the recursion runs on it
+(`aPrioriBounds_of_expGrowth`). For relative periods that are not bounded, the base
 `Δ` and the additive error `O_p(1)` are not uniform: this is exactly where the survey's
 proof stops. Alternative (ii) is excluded by the Teichmüller contraction only while its factor
 stays below `C_δ`. What the argument needs for unbounded periods is that a jump does not
@@ -109,8 +112,12 @@ period are covered by the Teichmüller contraction (`jumpCap_of_teichmuller`). -
 def LargePeriodJumpCap (P₀ : ℕ) (C₀ B₀ : ℝ) : Prop :=
   ∀ m, P₀ < T.rel m → T.Jumps C₀ m → T.width (m + 1) ≤ B₀
 
-/-- Teichmüller contraction: for relative periods bounded by `P` the degeneration grows by at
-most a factor `Δ_P` (the survey: `W(f_m) = O(Δ^{p_m})`). The factor depends on `P`. -/
+/-- Teichmüller contraction in the one-step form: for relative periods bounded by `P` the
+degeneration grows by at most a factor `Δ_P` from a level to the next. The factor depends on `P`.
+The sources prove the exponential bound (`ExpGrowth`, `Mlc/Research/RecordArgument.lean`). For a
+tower of bounded relative periods this form implies it (`expGrowth_of_teichmuller`), so it is the
+stronger one there; for unbounded periods the two are incomparable (the tower of widths `(k+1)!`
+satisfies this form and has no exponential bound). -/
 def Teichmuller : Prop :=
   ∀ P : ℕ, ∃ Δ : ℝ, ∀ k, T.rel k ≤ P → T.width (k + 1) ≤ Δ * T.width k
 

@@ -85,6 +85,9 @@ structure Geometry where
   /-- The virtual chain of the first subcase has bounded relative periods. -/
   virtualBounded_spec :
     ∀ c, cls c = .virtualBounded → ∃ T, vtower c = some T ∧ ∃ P : ℕ, ∀ k, T.rel k ≤ P
+  /-- The class of unbounded satellite type means unbounded relative periods. -/
+  unboundedSatellite_spec :
+    ∀ c, cls c = .unboundedSatellite → ∃ T, tower c = some T ∧ ∀ P : ℕ, ∃ k, P < T.rel k
 
 namespace Geometry
 

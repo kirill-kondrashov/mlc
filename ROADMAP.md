@@ -13,7 +13,7 @@ must retain the invariant that every declaration is connected to
 `MLC.mlc_conjecture`. The graph currently exposes two open mathematical
 inputs, the operational forms of Problem 4.3 and Problem 4.4 (the survey states that the problems,
 together with the arguments of its §4.1–§4.4, should imply MLC, and does not state them in this
-form; `Mlc/Dudko.lean`), and the fifteen lemmas into which
+form; `Mlc/Dudko.lean`), and the fourteen lemmas into which
 `Mlc/ProgrammeRoot.lean` decomposes them (see the programme tree below).
 
 Problem 4.3 requires pseudo-Siegel a priori bounds and a realization for all
@@ -101,7 +101,10 @@ it and the development takes it as a hypothesis; the dictionary is a parameter o
 so it is a hypothesis about the dictionary, and the bridge from the published theorem is not
 formalized) or open (a proposed reading). At
 present none is proved, seven are reduced (`T`, `G`, `D`, `VG2`, `VD1`, `VD2`, `VT`), six are
-literature-motivated and two are open (`TC′`, `VT1`, both Teichmüller contractions). The
+literature-motivated and one is open (`VT1`, the exponential bound for the virtual levels of bounded
+type). The lemma `TC′`, the contraction for the pseudo-Siegel degeneration, was the second open one
+until update 52, when it became redundant (see "The record argument and the trees of the problems"
+below). The
 fragments are placed
 in the three regimes
 that the survey describes after Question 3.1 (the Tan Lei regime, where every hyperbolic component
@@ -208,7 +211,7 @@ for the actual candidate system `A`.
 
 ## The programme tree: Problems 4.3 and 4.4 as lemmas
 
-`Mlc/ProgrammeRoot.lean` decomposes the two open inputs of `RootInput` into fifteen
+`Mlc/ProgrammeRoot.lean` decomposes the two open inputs of `RootInput` into fourteen
 lemmas, the fields of `MLC.Research.ProgrammeInput`, and `MLC.mlc_of_programme` proves in
 Lean that the lemmas give `RootInput` and hence MLC, for every geometric dictionary
 `G : Geometry` (the assignment of a class, a tower and a virtual tower to each parameter).
@@ -232,9 +235,9 @@ in weight in the profile, and the lemmas that each needs:
 | `boundedType` | bounded relative periods | Theorem 4.1 (Kahn; Dudko–Lyubich) | TC, B, T |
 | `antiMolecule` | primitive levels far from the Molecule | Kahn–Lyubich, §4.2 | A, T |
 | `quadraticGrowth` | satellite types of quadratic growth, `QG_N` | Cheraghi–Shishikura, Theorem D | QG |
-| `unboundedSatellite` | unbounded relative periods at satellite levels, outside `QG_N` | **Problem 4.3** | TC′, G, D, T |
+| `unboundedSatellite` | unbounded relative periods at satellite levels, outside `QG_N` | **Problem 4.3** | G, D, T |
 | `virtualBounded` | virtual satellite chain of bounded periods, `n ≫ 1` | **Problem 4.4** | VT1, VD1, VT |
-| `virtualNearNeutral` | virtual near-neutral step | **Problem 4.4** | VT1, VG2, VD2, VT |
+| `virtualNearNeutral` | virtual near-neutral step | **Problem 4.4** | VG2, VD2, VT |
 
 ### What is proved
 
@@ -274,9 +277,10 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   its jumps are uncapped (`factTower_not_jumpCap`), and a cap is needed even with a linear
   error. So the inputs of Theorem 4.1 with period-dependent constants leave a gap exactly at
   unbounded relative periods, and Lemmas G and D are the two halves of it, neither redundant.
-* `aPrioriBounds_of_bounded`: for relative periods bounded by `P`, the Teichmüller
+* `aPrioriBounds_of_bounded`: for relative periods bounded by `P`, the one-step Teichmüller
   contraction and the dichotomy with a period-dependent error suffice (the error takes
-  finitely many values): the argument behind Theorem 4.1.
+  finitely many values): the argument behind Theorem 4.1. The programme runs on the weaker,
+  published form (`aPrioriBounds_of_expGrowth`, below).
 * `aPrioriBounds_of_strongAmplification`: the primitive levels, (4.3) with (4.5).
 * `ReturnBudget.ofBound`: a bound `B` on the degeneration is a return budget with constant
   loss, so that the existing kernel (`ParameterRealization`) consumes it.
@@ -530,11 +534,13 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   (`WidthTower.linearDichotomy_iff_stacked`): the geometric form is exact where the geometry is
   trivial. A loss `A'` that does not grow with `p`, `c' / (W_k + A')`, would be strictly stronger and
   fails for a tower of constant degeneration without jumps. With the collars of Lemma G this gives
-  `Geometry.locallyConnectedAt_of_collars_stacked_and_comparison`: the Teichmüller contraction,
+  `Geometry.locallyConnectedAt_of_collars_stacked_and_comparison`: the one-step Teichmüller contraction,
   collars at the jumps at large relative period, stacked annuli and the comparison give the local
   connectivity of `M` at `c`. The last three are statements about sets of the plane (collars,
-  sub-annuli, a nest) and their moduli, while the Teichmüller contraction is an inequality between
-  the widths of consecutive levels; that the levels of the dynamical towers satisfy them is open.
+  sub-annuli, a nest) and their moduli, while the contraction is an inequality between
+  the widths of consecutive levels, which the programme no longer needs
+  (`WidthTower.aPrioriBounds_of_unbounded_cap`); that the levels of the dynamical towers satisfy
+  the others is open.
 * `Mlc/Research/LevelGeometry.lean`: the geometric form of the programme. `LevelGeometry` is a
   `Geometry` together with the level towers behind its towers (`levels c`, `vlevels c`: the sets
   that define the degeneration of the levels, with the widths of the dictionary: the filled Julia
@@ -555,7 +561,7 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   phase–parameter comparison of the moduli of the levels (`Comparison`, `VirtualComparison`); the
   abstract fields `UnboundedJumpCap`, `UnboundedDichotomy`, `VirtualJumpCap`, `VirtualDichotomy`,
   `VirtualLinearDichotomy`, `Transfer` and `VirtualTransfer` are derived from them. `MLC.mlc_of_levelGeometry`: MLC from the six published lemmas,
-  the Teichmüller contraction for the pseudo-Siegel and for the virtual levels (TC′, VT1), and these
+  the exponential bound for the virtual levels of bounded type (VT1), and these
   six geometric statements.
 * `Mlc/Research/Consistency.lean`: the programme is consistent with MLC. A locally connected set has
   around each of its points a nest of connected open pieces that shrinks to the point
@@ -674,11 +680,12 @@ The assembly (`ProgrammeInput.completion`, `.problem43`, `.problem44`, `RootInpu
 ### What is read into the survey
 
 The survey states the cases, Theorems 4.1 and 4.2, the two problems, and, for Problem 4.4,
-the strategy of partially invariant virtual Julia sets. It does not state the lemmas TC′, G,
-D, VT1, VD1, VG2, VD2, VT. They are the reading proposed here, from the place where the proof of
-Theorem 4.1 stops: its two uniformities fail for unbounded relative periods, the factor
-`Δ^p` of the Teichmüller contraction (§4.3: "Alternative (ii) is prevented by the Teichmüller
-contraction") and the additive error `O_{p_n}(1)` of (4.3) (§4.2: "the period `p_n` is
+the strategy of partially invariant virtual Julia sets. It does not state the lemmas
+G, D, VT1, VD1, VG2, VD2, VT (nor the lemma TC′ of the earlier programme). They are the reading
+proposed here, from the place where the proof of
+Theorem 4.1 stops: its two uniformities fail for unbounded relative periods, the base
+`Δ_p` of the Teichmüller contraction (§4.3: "Alternative (ii) is prevented by the Teichmüller
+contraction"; the exponent is the index of the level, `O(Δ_p^m)`) and the additive error `O_{p_n}(1)` of (4.3) (§4.2: "the period `p_n` is
 assumed to be big but still bounded"). The pseudo-Siegel disks of Theorem 4.2 are the
 survey's tool for the near-neutral case, and the right loop of Figure 14 is its strategy for
 the satellite case. Whether pseudo-Siegel disks give the jump cap and the linear
@@ -692,14 +699,16 @@ A literature pass (arXiv sources, read in the text) sharpened the reading:
   a priori bounds. A bound on `W(f_k)` for every unbounded satellite tower would be false.
   The survey asks for *pseudo-Siegel* a priori bounds, with the invariant degeneration of the
   parabolic fjords consumed by the disks (§4, before §4.1). So the tower of the class carries
-  the pseudo-Siegel degeneration, and Lemmas TC′, G and D are about it. In the neutral case
+  the pseudo-Siegel degeneration, and Lemmas G and D are about it (and TC′ was, until update 52). In the neutral case
   the bounds are uniform in the size of the continued-fraction entries (Dudko–Lyubich,
   arXiv:2210.09280, Theorems 1.1–1.3).
-* **The Teichmüller contraction is published for bounded periods.** Dudko–Lyubich,
-  arXiv:2309.02107, Proposition 2.7, gives `W(Y_n ∖ X_n) = O(Δ_P^n)` with `Δ_P` depending on
-  the bound `P` of the relative periods; no source gives a factor uniform over unbounded
-  periods. Lemma TC is therefore stated for bounded type, and Lemma TC′ is the version for
-  the pseudo-Siegel degeneration (no regularization is needed away from rotation number 0).
+* **The Teichmüller contraction is published for bounded periods, in an exponential form.**
+  Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7, gives `W(Y_n ∖ X_n) = O(Δ_P^n)` with `Δ_P`
+  depending on the bound `P` of the relative periods (the exponent is the index of the level, not
+  the period; two docstrings and an earlier version of this file misread it); no source gives a
+  factor uniform over unbounded periods. Lemma TC is therefore stated for bounded type, in the
+  exponential form, and Lemma TC′, the version for the pseudo-Siegel degeneration, is redundant
+  (see "The record argument and the trees of the problems").
 * **The error of the dichotomy is not given as a function of the period.** The thresholds
   (`M(p)` in Kahn's Theorem 3.1, `C_{δ,P}` in the Wave Lemma estimate, the threshold of the
   Covering Lemma, `C ≫_{p_n} 1` in §4.1 of arXiv:2309.02107) depend on `p` implicitly. A
@@ -719,6 +728,89 @@ A literature pass (arXiv sources, read in the text) sharpened the reading:
   source [19] of the survey) are cited as a manuscript and were not found on arXiv; Variation
   II (arXiv:2509.23031) extends the pseudo-Siegel bounds to `ψ^•`-quadratic-like Siegel
   maps.
+
+### The record argument and the trees of the problems
+
+Update 52 decomposed Problems 4.3 and 4.4 further, with a breadth-first search at every node: the
+literature that adjoins the definitions, and analogies from group theory, combinatorics, algebraic
+topology and other areas (Kleinian groups and Bers slices, the Masur–Minsky distance formula and
+hierarchical hyperbolicity, Perron–Frobenius and entropy, fixed-point and shape theory, potential
+theory, the Schwarz lemma). The trees are in `docs/problems/*.json`, five clusters of 144 nodes
+(G, D, T, TC and V), each with a statement, how its children combine (AND, OR), a status, the
+sources (read or only named), the analogies with a verdict (transfers as a theorem, template only,
+caution, irrelevant) and the pitfalls; `scripts/problems.py` wires them into the two problems and
+adds what the formalization knows, and the page of the proof spine shows them as the views
+`#p43` and `#p44`, with the process log of the ledger below each tree. The agents' claims are
+labelled as read or named, and a node counts as proved only when a Lean theorem listed on it exists
+(`scripts/test_problems.py`). The findings that changed the formalization:
+
+* **Lemma TC′ is redundant** (`WidthTower.aPrioriBounds_of_unbounded_cap`,
+  `Mlc/Research/RecordArgument.lean`). A cap on the jumps at the levels of relative period above
+  `P₀`, the linear dichotomy and infinitely many levels of relative period above `P₀` give a priori
+  bounds, with no contraction. At a record (a level where the degeneration exceeds every earlier one
+  and a threshold) the amplification is impossible, since it would give an earlier level with twice
+  the degeneration, so the level jumps; the cap forbids a jump at a large period, so the record has
+  relative period at most `P₀` and the next level is a record again; all later levels then have
+  period at most `P₀`, which contradicts the supply of large levels. `Geometry` records that the
+  relative periods of the class of unbounded satellite type are unbounded
+  (`unboundedSatellite_spec`), and `ProgrammeInput` loses the field `unboundedTeichmuller`: the
+  open content of Problem 4.3 is G and D. For the virtual near-neutral class the dictionary does
+  not say whether the virtual periods are bounded (the survey describes the subcase by `n = 0`,
+  one virtual step of large period): `VirtualTeichmuller` (VT1) is stated for every virtual tower of
+  bounded relative periods, of either subcase, and `virtual_hasBound` splits the cases, the record
+  argument covering the unbounded ones and VT1 the bounded ones. A review of the first version of
+  this update, which assumed unbounded virtual periods for the class, found that the assumption
+  excluded a possible case; the version here has none.
+* **The published contraction is exponential in the level** (Dudko–Lyubich, arXiv:2309.02107,
+  Proposition 2.7: `W(Y_n ∖ X_n) = O(Δ_p^n)`, the exponent being the index of the level), and
+  not one level to the next. For a tower of bounded relative periods the field that the programme
+  had, `W_{k+1} ≤ Δ_P W_k`, is stronger (`expGrowth_of_teichmuller`; a width that is `1` at even
+  levels and `Δ^k` at odd levels satisfies the exponential bound and no one-step bound), while for
+  unbounded periods the two are incomparable (the factorial tower satisfies the one-step form and
+  has no exponential bound); `TeichmullerContraction` and `VirtualTeichmuller` are now the
+  exponential form, and the recursion runs on it
+  (`aPrioriBounds_of_expGrowth`: a record that jumps by `C` above the base makes the next level a
+  record, so the degeneration grows like `C^j`, which beats `Δ^j`). Docstrings that read the
+  exponent as the period (`Degeneration.lean`,
+  `Published.lean`, `Problem43.lean`, `AreaMultiplicity.lean`) are corrected.
+* **Lemma D is an abstract uniform threshold.** The linear error is equivalent, in the model of
+  the towers, to a threshold independent of the period, the analogue of the threshold `M(p)` in
+  Kahn's theorem on the loss of weight
+  (`linearDichotomy_iff_uniformThreshold`; the model has widths only, and not Kahn's maps,
+  geodesics or the uniformity across maps), and a super-optimistic form, with a threshold
+  independent of the period, already gives the bounds (`aPrioriBounds_of_superOptimistic`, the
+  form that Kahn–Kapiamba–Lyubich use, arXiv:2606.27272). Stacked annuli are the amplification
+  alternative for splittable annuli (no new content, `linearDichotomy_iff_stacked`). The published
+  thresholds depend on `p` without a rate, and none of the sources proves the statement for the
+  satellite levels of unbounded period.
+* **Lemma G has no source that proves or refutes it.** For the quadratic-like widths G and D cannot
+  both hold at the parameters whose Julia set is not locally connected (Levin; Sørensen; the
+  refutation is conditional on D), so the widths must be the pseudo-Siegel ones, and PS1
+  and PS4 are the hard core. The collar form is a restatement of the width bound for simply
+  connected targets. The neutral case is published (Dudko–Lyubich, arXiv:2210.09280; with Lyubich,
+  arXiv:2609.37383 for the rigidity of the attractor; with Lim, arXiv:2609.15500 for the uniform
+  bounds of pseudo-bubbles).
+* **Lemma T is local connectivity.** For every dictionary, `Transfer` is equivalent to the
+  phase–parameter relation in moduli form, and the agents' reading is that it is open local
+  connectivity of `M` at the parameters with a bounded tower, so that T and VT are MLC at those
+  parameters and the content is rigidity. The route from a priori bounds to rigidity passes through
+  the strong local connectivity of the puzzles or a bounded Teichmüller diameter (Kahn–Kapiamba–Lyubich,
+  arXiv:2606.27272, §1.1 and Theorem B, which relies on a manuscript in preparation): a hidden
+  hypothesis of the survey's route.
+* **Problem 4.4.** The definitions of the virtual objects are in manuscripts in preparation (the
+  survey states a strategy), the case split is per parameter while the survey argues per level, and
+  the hull route holds only for a chosen nest. Kahn–Kapiamba–Lyubich cover the parabolically
+  bounded primitive families.
+
+New in the formalization, besides `RecordArgument.lean`: `ContractionModel.lean` (the Schwarz–Pick
+lemma, from Mathlib's Schwarz lemma, and the linear escape of a renormalization orbit with the
+exponential bound of the width: the arithmetic behind the published contraction, with no dynamics)
+and `HarmonicSums.lean` (an inequality of the kind that closes the quasi-additivity law). Newer
+sources named by the searches, whose abstracts were read: Drach, arXiv:2611.17326 (a hyperbolic
+area proof of the Covering Lemma, with a version for maps of infinite degree); Ye, arXiv:2609.23834
+(the hyperbolic area method for wandering domains); Wang, arXiv:2610.11793 (local connectivity of
+the filled Julia set bundle); Lomonaco–Petersen, arXiv:2504.16195 (quasiconformal compatibility of
+satellite copies). Problems 4.3 and 4.4 stay open.
 
 ### Attack plans
 
@@ -782,7 +874,8 @@ roadmap, not claims of the survey.
   contraction of §4.3; B, A and N are long research papers; QG is the 71-page theorem of
   Cheraghi–Shishikura. They are listed so that the size of the formalization gap is visible;
   they are not near-term targets.
-* **TC′ (pseudo-Siegel contraction).** *Heuristic:* at the levels of relative period at most
+* **TC′ (retired in update 52).** *Heuristic, before it left the programme:* at the levels of
+  relative period at most
   `P` the pseudo-Siegel degeneration is the quadratic-like one (no regularization away from
   rotation number 0, §4.4), so TC′ is TC applied level by level; the new content is the
   compatibility of the regularization of a level with the preceding level (PS1). The
@@ -793,8 +886,10 @@ roadmap, not claims of the survey.
   heuristic of the same exponential shape as the contraction: the source of the contraction
   (Dudko–Lyubich, §2.5) obtains it from the renormalization operator on Teichmüller space (see
   VT1, VD1 below), a mechanism that differs from the pullback of a family along `f_c^p`.
+  None of this is needed any more: for a tower of unbounded relative periods the cap G and the
+  linear dichotomy D give the a priori bounds by a record argument.
 * **G (jump cap).** In alternative (ii) of §4.3 the degeneration of the deeper level jumps by
-  `C_δ`. The Teichmüller contraction excludes the jump while its factor `Δ^p` stays below
+  `C_δ`. The Teichmüller contraction excludes the jump while its base `Δ_p` stays below
   `C_δ`, which fails for unbounded `p`. The recursion needs only that a jump lands below a
   ceiling (`aPrioriBounds_iff_jumpCap`). *Heuristic:* alternative (ii) comes from the
   combinatorially invariant rectangles (Figure 13), and in the neutral case the pseudo-Siegel
@@ -834,18 +929,19 @@ roadmap, not claims of the survey.
   degenerate nests such as the constant one; and test the route on the real parameters, where the
   MLC is known (§4.3 with §4.2, [14]).
 * **VT1, VD1.** *Heuristic:* the virtual levels of a bounded chain behave like the satellite
-  levels of Theorem 4.1, so that the Teichmüller contraction (VT1, shared with the near-neutral
-  subcase, the same statement as TC′ for another tower) is applied to a partially invariant
+  levels of Theorem 4.1, so that the exponential bound (VT1, now stated for every virtual tower of
+  bounded relative periods, the analogue of Lemma TC for another tower) is proved for a partially invariant
   system. VD1 has the geometric form of VD2: stacked annuli of the virtual levels
   (`LevelGeometry.virtualDichotomy`; the error `A′p` of the stacked annuli is a function of the
-  period, and `aPrioriBounds_of_bounded` needs it only over the finitely many periods
+  period, and `aPrioriBounds_of_expGrowth` needs it only over the finitely many periods
   `p(k, n₀) ≤ P^{n₀}` at its fixed distance `n₀`).
   First step (proposal): the first return map to the virtual hull and its degree. The source of
   the Teichmüller contraction has no chart between consecutive annuli: in Dudko–Lyubich
   (arXiv:2309.02107, §2.5, Proposition 2.7) it is the contraction of the renormalization operator
   on Teichmüller space; the renormalization orbits escape at most linearly in the Teichmüller
-  distance, so the widths grow at most exponentially (`W(Y_n ∖ X_n) = O(Δ^n)`), and VT1 and TC′
-  have no geometric reduction of the kind of G, D and T here.
+  distance, so the widths grow at most exponentially (`W(Y_n ∖ X_n) = O(Δ^n)`; the arithmetic of
+  this is checked in `Mlc/Research/ContractionModel.lean`), and VT1 has no geometric reduction of
+  the kind of G, D and T here.
 * **VG2, VD2.** The near-neutral step is a big relative period in the virtual chain; the
   cap at large relative period and the linear error are those of G and D for the virtual hull,
   after the pseudo-Siegel regularization (Figure 14, left loop). They wait for G and D.
@@ -910,7 +1006,7 @@ fails to land has an impression that is a non-trivial continuum, contained in a 
 fiber, and a non-trivial fiber consists of infinitely renormalizable parameters of the classes
 `unboundedSatellite`, `virtualBounded` and `virtualNearNeutral`. So the rays land at points where
 local connectivity is known, except possibly at the parameters of Problems 4.3 and 4.4. This is
-what the tree decomposes: Lemmas TC′, G, D (and VT1, VD1, VG2, VD2) bound the degeneration, Lemma
+what the tree decomposes: Lemmas G, D (and VT1, VD1, VG2, VD2) bound the degeneration, Lemma
 T turns the bound into shrinking nested parameter pieces, shrinking pieces make the fiber a
 point, and a trivial fiber is the landing of the ray. The ray form adds no hypothesis; it
 locates the lemmas in the plane of angles (the open angles are those of the infinitely
@@ -935,7 +1031,7 @@ hypothesis for a conditional route and cannot close the problems unconditionally
 What the structure gives that can be used now:
 
 * **Tail invariance** (`Mlc/Research/TailInvariance.lean`, checked in Lean). In the abstract model
-  of the towers, the Teichmüller contraction TC′, the cap G, the linear dichotomy D and the a
+  of the towers, the one-step Teichmüller contraction, the cap G, the linear dichotomy D and the a
   priori bounds hold for a tower exactly when they hold for the tower without its first `n`
   levels (`lemmas_shift_iff`, `aPrioriBounds_shift_iff`); the constants change by quantities that
   the prefix determines. So the open classes are saturated under tuning by a bounded prefix, and
@@ -1074,7 +1170,7 @@ first heuristic and the others checked.
    certified bound on the area of `R`; it contains no statement about local connectivity at a
    point of `R`.
 3. *No statement and no reduction of the programme uses the grid.* The declaration-level cones of
-   the fifteen statements of `ProgrammeInput` and of the seven reductions of `LevelGeometry.lean`
+   the fourteen statements of `ProgrammeInput` and of the seven reductions of `LevelGeometry.lean`
    contain no declaration of the grid (checked on the exported dependency graph; the Progress page
    computes which objects each cone reaches). The theorems `MLC.mlc_conjecture`,
    `MLC.mlc_of_programme` and `MLC.mlc_of_levelGeometry` do reach the grid, through the three
@@ -1109,7 +1205,7 @@ comparison.
 * The widths of the towers are abstract positive numbers. `ExtremalLength.lean` defines an
   extremal width for families of length measures, and the towers are not yet built from it.
 * The widths of the class of Problem 4.3 are pseudo-Siegel widths, a reading proposed here:
-  the survey does not define them, and the lemmas TC′, G and D are statements about
+  the survey does not define them, and the lemmas G and D are statements about
   them.
 * The classes are combinatorial, as the method requires: no class is defined by a
   local-connectivity conclusion.

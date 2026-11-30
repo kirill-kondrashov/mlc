@@ -1,4 +1,5 @@
 import Mlc.Research.CaseTree
+import Mlc.Research.RecordArgument
 import Mlc.Research.VirtualMolecule
 
 /-!
@@ -23,15 +24,20 @@ appropriate number of first returns (`VirtualJuliaNest` in `Mlc/Research/Virtual
 
 The decomposition proposed here asks what the logic of the programme needs of that strategy:
 
-* **Lemma VT1** (both subcases): the Teichmüller contraction for the virtual levels, which
-  caps the jumps of the degeneration at the virtual levels of small relative period;
+* **Lemma VT1** (first subcase): the exponential bound for the virtual levels of bounded
+  relative periods, `W_k ≤ A Δ^k`, the virtual analogue of the published form of the
+  Teichmüller contraction (`Geometry.TeichmullerContraction`; Dudko–Lyubich, arXiv:2309.02107,
+  Proposition 2.7). It is stated for every virtual tower of bounded relative periods, of either
+  subcase; a virtual tower of unbounded relative periods needs no contraction;
 * **Lemma VD1** (first subcase): the dichotomy (4.6) for the virtual levels of bounded
-  relative periods, so that `WidthTower.aPrioriBounds_of_bounded` gives a priori bounds for
+  relative periods, so that `WidthTower.aPrioriBounds_of_expGrowth` gives a priori bounds for
   the virtual degeneration;
 * **Lemmas VG2, VD2** (second subcase): the cap on the jumps of the degeneration at the
   virtual levels of large relative period and the dichotomy with an error at most linear in
   the period for the virtual near-neutral step, which need the pseudo-Siegel regularization
-  of Problem 4.3, so that `WidthTower.aPrioriBounds_of_tails` applies;
+  of Problem 4.3. If the virtual periods are unbounded, `WidthTower.aPrioriBounds_of_unbounded_cap`
+  gives the a priori bounds with no contraction; if they are bounded, the linear dichotomy is a
+  dichotomy and Lemma VT1 gives them (`WidthTower.aPrioriBounds_of_expGrowth`);
 * **Lemma VT** the virtual phase–parameter transfer: a degeneration bound on the virtual levels
   gives a connected nest in `M` around `c` with the separation estimate of the canonical budget,
   that is, a parameter realization of the budget (`Geometry.VirtualTransfer`). It is the virtual
@@ -74,9 +80,9 @@ the property, as `VirtualHullRoute` does, and Lemma VT says nothing about hulls.
 
 The survey states only the strategy. The lemmas are the proposed reading, as in
 `Mlc/Research/Problem43.lean`. In particular the survey describes the near-neutral subcase by
-`n = 0`; the class `virtualNearNeutral` here is the one whose virtual levels have a step of
-unbounded relative period, which is how the dichotomy of the classes of unbounded relative
-periods enters.
+`n = 0`, one virtual step of large relative period; the dictionary does not say whether the virtual
+periods of the class are bounded, so both cases are treated: unbounded virtual periods by the record
+argument, which needs no contraction, and bounded ones by Lemma VT1.
 -/
 
 namespace MLC.Research
@@ -92,11 +98,15 @@ variable (G : Geometry)
 /-- The parameters of the two virtual subcases. -/
 def IsVirtual (c : ℂ) : Prop := G.cls c = .virtualBounded ∨ G.cls c = .virtualNearNeutral
 
-/-- **Lemma VT1 (Problem 4.4, both subcases).** The Teichmüller contraction holds for the
-virtual levels. -/
+/-- **Lemma VT1 (Problem 4.4, virtual levels of bounded relative periods).** The degeneration of
+the virtual levels of a virtual tower of bounded relative periods, of either subcase, grows at most
+exponentially in the index of the level: the virtual analogue of
+`Geometry.TeichmullerContraction`, in the form that the sources prove for the levels of a tower of
+bounded type. A virtual tower of unbounded relative periods needs no contraction
+(`WidthTower.aPrioriBounds_of_unbounded_cap`). -/
 def VirtualTeichmuller : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet →
-    G.IsVirtual c → ∃ T, G.vtower c = some T ∧ T.Teichmuller
+    G.IsVirtual c → ∀ T, G.vtower c = some T → (∃ P : ℕ, ∀ k, T.rel k ≤ P) → T.ExpGrowth
 
 /-- **Lemma VD1 (Problem 4.4, virtual bounded type).** The dichotomy (4.6) holds for the
 virtual levels. -/
@@ -162,7 +172,11 @@ theorem eligible_of_virtualTransfer (h : G.VirtualTransfer) {c : ℂ}
   G.eligible_of_realization (h c hc hi hv B hB hbound)
     (ReturnBudget.ofBound_linearLossControl B hB)
 
-/-- The lemmas VT1, VD1, VG2 and VD2 give a priori bounds for the virtual degeneration. -/
+/-- The lemmas VT1, VD1, VG2 and VD2 give a priori bounds for the virtual degeneration. In the first
+subcase VT1 and VD1 give them (`WidthTower.aPrioriBounds_of_expGrowth`). In the second, if the
+virtual periods are bounded VT1 and the linear dichotomy VD2 give them in the same way, and if they
+are unbounded VG2 and VD2 give them with no contraction
+(`WidthTower.aPrioriBounds_of_unbounded_cap`). -/
 theorem virtual_hasBound (hT1 : G.VirtualTeichmuller) (hD1 : G.VirtualDichotomy)
     (hG2 : G.VirtualJumpCap) (hD2 : G.VirtualLinearDichotomy) {c : ℂ}
     (hc : c ∈ MLC.Quadratic.MandelbrotSet) (hi : c ∉ interior MLC.Quadratic.MandelbrotSet)
@@ -170,23 +184,25 @@ theorem virtual_hasBound (hT1 : G.VirtualTeichmuller) (hD1 : G.VirtualDichotomy)
     ∃ (B : ℝ), 0 < B ∧ ∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B := by
   rcases hv with h1 | h2
   · obtain ⟨T, hT, P, hP⟩ := G.virtualBounded_spec c h1
-    obtain ⟨T1, hT1', hTeich⟩ := hT1 c hc hi (Or.inl h1)
+    have hExp := hT1 c hc hi (Or.inl h1) T hT ⟨P, hP⟩
     obtain ⟨T2, hT2', hDich⟩ := hD1 c hc hi h1
-    have e1 : T1 = T := Option.some.inj (hT1'.symm.trans hT)
     have e2 : T2 = T := Option.some.inj (hT2'.symm.trans hT)
-    rw [e1] at hTeich
     rw [e2] at hDich
-    obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_bounded hP hTeich hDich
+    obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_expGrowth hP hDich hExp
     exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
-  · obtain ⟨T, hT, P₀, C₀, B₀, hC, hL⟩ := hG2 c hc hi h2
-    obtain ⟨T1, hT1', hTeich⟩ := hT1 c hc hi (Or.inr h2)
+  · obtain ⟨T, hT, P₀, C₀, B₀, -, hL⟩ := hG2 c hc hi h2
     obtain ⟨T2, hT2', hDich⟩ := hD2 c hc hi h2
-    have e1 : T1 = T := Option.some.inj (hT1'.symm.trans hT)
     have e2 : T2 = T := Option.some.inj (hT2'.symm.trans hT)
-    rw [e1] at hTeich
     rw [e2] at hDich
-    obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_tails hC hTeich hL hDich
-    exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
+    by_cases hb : ∃ P : ℕ, ∀ k, T.rel k ≤ P
+    · obtain ⟨P, hP⟩ := hb
+      obtain ⟨B, hBd⟩ :=
+        T.aPrioriBounds_of_expGrowth hP hDich.toDichotomy (hT1 c hc hi (Or.inr h2) T hT ⟨P, hP⟩)
+      exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
+    · push_neg at hb
+      obtain ⟨B, hBd⟩ :=
+        T.aPrioriBounds_of_unbounded_cap hL hDich (T.exists_large_rel_ge hb P₀)
+      exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
 
 /-- **Virtual a priori control (the survey's route).** The route and the lemmas VT1, VD1, VG2 and
 VD2 of Problem 4.4 give the a priori-control package of the virtual Molecule at every boundary

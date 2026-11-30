@@ -161,8 +161,8 @@ theorem largePeriodJumpCap_of_collars {P₀ : ℕ} {C₀ K₀ μ₀ : ℝ} (hK�
   calc 2 * π * Kd / Real.log (R / r) ≤ 2 * π * K₀ / Real.log (R / r) := by gcongr
     _ ≤ 2 * π * K₀ / μ₀ := by gcongr
 
-/-- **A priori bounds from the three lemmas of Problem 4.3, with Lemma G as collars.** The
-Teichmüller contraction (Lemma TC′), collars of bounded dilatation and definite modulus at the
+/-- **A priori bounds from the contraction, a cap as collars and the dichotomy.** The one-step
+Teichmüller contraction, collars of bounded dilatation and definite modulus at the
 jumps at the levels of large relative period (Lemma G, in the reading of PS4), and the dichotomy
 with an additive error at most linear in the period (Lemma D) give a priori bounds. -/
 theorem aPrioriBounds_of_tails_collars {P₀ : ℕ} {C₀ K₀ μ₀ : ℝ} (hC₀ : 0 < C₀) (hK₀ : 0 < K₀)

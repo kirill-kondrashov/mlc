@@ -23,7 +23,7 @@ proves the hypothesis for the quadratic polynomials.
 * **`extWidth_le_pow_two_mul_fc_iterate`**: if `f_c^p` carries the curves of `ΓX` to curves of
   `ΓY`, the extremal width of `ΓX` is at most `2ᵖ` times that of `ΓY`. This has the shape of the
   Teichmüller contraction of the survey (§4.3: for a bounded relative period `p` the degeneration
-  grows at most exponentially, `W = O(Δ^p)`): `p` iterations of a quadratic map have area
+  of the level `m` is `O(Δ_p^m)`): `p` iterations of a quadratic map have area
   multiplicity at most `2ᵖ`, so the width of a pulled-back family grows by at most `2ᵖ`. The
   contraction of the survey concerns the renormalization levels, whose widths are not yet
   extremal widths of such families.

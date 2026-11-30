@@ -32,7 +32,9 @@ import tempfile
 from collections import deque
 from graphlib import CycleError, TopologicalSorter
 
-from progress_report import progress_metrics_from_worktree, write_progress_assets
+import problems as problem_data
+from programme import lemma_statuses
+from progress_report import lean_research_text, progress_metrics_from_worktree, write_progress_assets
 from spine_graph import SIDE_ROOTS, build_model, spine_page_html
 from typology import object_usage
 
@@ -417,10 +419,19 @@ def _generate_site(repo_root: Path, output_root: Path) -> None:
     reachable = {node["id"] for node in payload["nodes"]}
     metrics = progress_metrics_from_worktree(repo_root)
     model = build_model(fq_index, edges, reachable, axiom_frontier, metrics, repo_root)
+    problems = problem_data.build(
+        repo_root, fq_index, lemma_statuses(lean_research_text(repo_root))
+    )
+    issues = problem_data.check(problems, sorted(fq_index))
+    if issues:
+        raise RuntimeError("The trees of the problems are inconsistent: " + "; ".join(issues))
     graph_dir = output_root / "mlc_conjecture"
     graph_dir.mkdir(parents=True, exist_ok=True)
+    (graph_dir / "progress_problems.tex").write_text(
+        problem_data.problems_tex(problems), encoding="utf-8"
+    )
     (graph_dir / "index.html").write_text(
-        spine_page_html("MLC proof spine", model, metrics),
+        spine_page_html("MLC proof spine", model, metrics, problems),
         encoding="utf-8",
     )
     (output_root / "index.html").write_text(

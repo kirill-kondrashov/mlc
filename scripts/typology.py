@@ -473,8 +473,14 @@ OBJECTS: tuple[Obj, ...] = (
         "An abstract model of the nest M ⊃ M₁ ⊃ M₂ ⊃ …: the sequence of relative periods, of kinds "
         "(primitive or satellite) and of degenerations W_k of the levels, which the dictionary "
         "may assign to a parameter; the copies themselves are not constructed. The recursion "
-        "with jumps and the a priori bounds.",
-        ("Research/Degeneration", "Research/TailInvariance"),
+        "with jumps and the a priori bounds, with and without a Teichmüller contraction.",
+        (
+            "Research/Degeneration",
+            "Research/TailInvariance",
+            "Research/RecordArgument",
+            "Research/ContractionModel",
+            "Research/HarmonicSums",
+        ),
     ),
     Obj(
         "extremal",
@@ -666,6 +672,10 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("MLC is equivalent to the existence of a dictionary", "assembly"),
     ("Finitely many large copies of M", "copies"),
     ("The tuning monoid acts on binary words", "copies"),
+    ("No Teichmüller contraction is needed", "tower"),
+    ("The recursion runs on the published exponential form", "tower"),
+    ("Lemma D is equivalent to an abstract period-independent threshold", "tower"),
+    ("Linear escape of a renormalization orbit", "tower"),
     ("Lemma VT from a chosen virtual Julia nest", "virtual"),
     ("A constant virtual Julia nest", "virtual"),
     ("The refutation for every virtual Julia nest", "virtual"),

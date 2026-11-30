@@ -160,6 +160,27 @@ TUNING_WORDS_ROOTS = (
     "MLC.Research.TuningWords.period_doubling_lex",
     "MLC.Research.TuningWords.period_doubling_prefix",
 )
+# The results of Mlc/Research/RecordArgument.lean, and the one-step form of the recursion in
+# Mlc/Research/Degeneration.lean, that no other result uses.
+RECORD_ARGUMENT_ROOTS = (
+    "MLC.Research.WidthTower.aPrioriBounds_of_bounded",
+    "MLC.Research.WidthTower.aPrioriBounds_of_unbounded_cap",
+    "MLC.Research.WidthTower.aPrioriBounds_of_expGrowth",
+    "MLC.Research.WidthTower.expGrowth_of_teichmuller",
+    "MLC.Research.WidthTower.linearDichotomy_iff_uniformThreshold",
+    "MLC.Research.WidthTower.UniformThreshold.superOptimistic",
+    "MLC.Research.WidthTower.aPrioriBounds_of_superOptimistic",
+    "MLC.Research.WidthTower.APrioriBounds.linearDichotomy",
+    "MLC.Research.WidthTower.exists_jumpCap_iff",
+    "MLC.Research.bounded_of_exists_double_window",
+)
+# The results of Mlc/Research/ContractionModel.lean that no other result uses.
+CONTRACTION_MODEL_ROOTS = (
+    "MLC.Research.ContractionModel.schwarz_pick",
+    "MLC.Research.ContractionModel.width_iterate_le",
+)
+# The result of Mlc/Research/HarmonicSums.lean.
+HARMONIC_ROOTS = ("MLC.Research.harmonic_sums_sq_le",)
 # The results of Mlc/Research/Dimension.lean that no other result uses.
 DIMENSION_ROOTS = (
     "MLC.Research.ShishikuraDimension.holder_exponent_le_half",
@@ -226,12 +247,13 @@ LEMMAS: tuple[Lemma, ...] = (
         "published",
         "§4.3, 'Alternative (ii) is prevented by the Teichmüller contraction'; "
         "Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7 (W(Y_n ∖ X_n) = O(Δ_P^n))",
-        "For the tower of a parameter of bounded type, the degeneration grows from a level to "
-        "the next by at most a factor Δ_P that depends on the bound P of the relative period "
-        "of the level. It excludes a jump by C_δ. The sources state an exponential bound "
-        "W(Y_n ∖ X_n) = O(Δ_P^n) for towers of relative periods bounded by P; the field "
-        "states it level by level, which is the form that the recursion uses, and the passage "
-        "from the published form is not formalized. Motivated by the literature; not "
+        "For the tower of a parameter of bounded type, the degeneration of the levels grows at "
+        "most exponentially in the index of the level, W_k ≤ A Δ^k, with a base Δ that depends "
+        "on the bound P of the relative periods. It excludes a jump by C_δ at every level. This "
+        "is the form that the sources prove (W(Y_n ∖ X_n) = O(Δ_P^n)); an earlier version of "
+        "the field asked for the stronger one-step bound W_{k+1} ≤ Δ_P W_k, which implies it "
+        "(WidthTower.expGrowth_of_teichmuller). The recursion runs on the exponential form "
+        "(WidthTower.aPrioriBounds_of_expGrowth). Motivated by the literature; not "
         "formalized.",
     ),
     Lemma(
@@ -243,9 +265,9 @@ LEMMAS: tuple[Lemma, ...] = (
         "Theorem 4.1 (Dudko–Lyubich, MLC at Feigenbaum points; Kahn for the primitive "
         "levels); (4.1), (4.6)",
         "At a parameter of bounded type the dichotomy (4.6) holds with an error that depends "
-        "on the period; with the Teichmüller contraction the a priori bounds follow "
-        "(WidthTower.aPrioriBounds_of_bounded). From the literature; a hypothesis about the "
-        "dictionary, not formalized.",
+        "on the period; with the exponential bound of the Teichmüller contraction the a priori "
+        "bounds follow (WidthTower.aPrioriBounds_of_expGrowth). From the literature; a "
+        "hypothesis about the dictionary, not formalized.",
     ),
     Lemma(
         "antiMolecule",
@@ -286,20 +308,6 @@ LEMMAS: tuple[Lemma, ...] = (
         "dictionary, not formalized.",
     ),
     Lemma(
-        "unboundedTeichmuller",
-        f"{GEOMETRY}.UnboundedTeichmuller",
-        "Lemma TC′ · pseudo-Siegel contraction",
-        "Problem 4.3",
-        "problem43",
-        "§4.3 with §4.4; proposed reading",
-        "At a parameter of unbounded satellite type outside the quadratic growth class, the "
-        "pseudo-Siegel degeneration of the levels grows from a level to the next by at most "
-        "a factor Δ_P that depends on the bound P of the relative period of the level: "
-        "Lemma TC for the pseudo-Siegel degeneration. At the levels whose rotation number "
-        "is away from 0 there is no regularization, so the published contraction applies "
-        "there.",
-    ),
-    Lemma(
         "unboundedJumpCap",
         f"{GEOMETRY}.UnboundedJumpCap",
         "Lemma G · jump cap",
@@ -313,7 +321,9 @@ LEMMAS: tuple[Lemma, ...] = (
         "absorbed by the pseudo-Siegel disks. The quadratic-like degeneration itself is "
         "unbounded in some of these classes (Sørensen; Cheraghi–Shishikura). With a linear "
         "dichotomy the cap is equivalent to the a priori bounds "
-        "(WidthTower.aPrioriBounds_iff_jumpCap), and it is weaker than a uniform growth "
+        "(WidthTower.aPrioriBounds_iff_jumpCap), and since the relative periods of the class "
+        "are unbounded it gives them with no Teichmüller contraction "
+        "(WidthTower.aPrioriBounds_of_unbounded_cap); it is weaker than a uniform growth "
         "bound.",
         reduction="MLC.Research.LevelGeometry.unboundedJumpCap",
     ),
@@ -336,10 +346,16 @@ LEMMAS: tuple[Lemma, ...] = (
         "virtualTeichmuller",
         f"{GEOMETRY}.VirtualTeichmuller",
         "Lemma VT1 · virtual Teichmüller",
-        "both virtual subcases",
+        "bounded virtual periods",
         "problem44",
         "§4.5 with §4.3; proposed reading",
-        "The Teichmüller contraction holds for the virtual levels.",
+        "The degeneration of the virtual levels of a virtual tower of bounded relative periods, "
+        "of either subcase, grows at most exponentially in the index of the level, "
+        "W_k ≤ A Δ^k: the virtual analogue of the published form of the Teichmüller "
+        "contraction (Lemma TC). With the dichotomy (VD1, and VD2 in the second subcase) it "
+        "gives the a priori bounds (WidthTower.aPrioriBounds_of_expGrowth). A virtual tower of "
+        "unbounded relative periods needs no contraction: the cap VG2 and the linear "
+        "dichotomy VD2 give them (WidthTower.aPrioriBounds_of_unbounded_cap).",
     ),
     Lemma(
         "virtualDichotomy",
@@ -402,7 +418,7 @@ CLASSES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("antiMolecule", "Anti-Molecule", ("antiMolecule", "transfer")),
     ("quadraticGrowth", "Quadratic growth (Cheraghi–Shishikura)", ("quadraticGrowth",)),
     ("unboundedSatellite", "Unbounded satellite (Problem 4.3)",
-     ("unboundedTeichmuller", "unboundedJumpCap", "unboundedDichotomy", "transfer")),
+     ("unboundedJumpCap", "unboundedDichotomy", "transfer")),
     ("virtualBounded", "Virtual bounded type (Problem 4.4)",
      ("virtualTeichmuller", "virtualDichotomy", "virtualTransfer")),
     ("virtualNearNeutral", "Virtual near-neutral (Problem 4.4)",

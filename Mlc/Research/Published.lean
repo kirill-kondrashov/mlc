@@ -1,4 +1,5 @@
 import Mlc.Research.CaseTree
+import Mlc.Research.RecordArgument
 
 /-!
 # The published cases of the reduction
@@ -10,16 +11,20 @@ and 4.4 because the literature proves them.
 
 * `Yoccoz`: the parameters that are not infinitely renormalizable
   (Yoccoz's theorem, reduction (2.1) of §2; Hubbard; Milnor).
-* `TeichmullerContraction`: for a tower of bounded type, the degeneration of the levels grows
-  from a level to the next by a factor that depends only on the relative period (§4.3,
-  "Alternative (ii) is prevented by the Teichmüller contraction"). The sources state it for
-  towers whose relative periods are bounded by `P`, with a factor `Δ_P` that depends on `P`:
-  Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7 (`W(Y_n ∖ X_n) = O(Δ_P^n)`). The version
-  for the pseudo-Siegel degeneration of unbounded satellite towers is a lemma of Problem 4.3
-  (`UnboundedTeichmuller`).
+* `TeichmullerContraction`: for a tower of bounded type, the degeneration of the levels grows at
+  most exponentially in the index of the level, `W_k ≤ A Δ^k` (§4.3, "Alternative (ii) is
+  prevented by the Teichmüller contraction"). This is the form that the sources prove,
+  Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7 (`W(Y_n ∖ X_n) = O(Δ_p̄^n)` for a tower of
+  relative periods bounded by `p̄`, the exponent being the index of the level), and not a bound
+  from a level to the next, `WidthTower.Teichmuller`, which implies it
+  (`WidthTower.expGrowth_of_teichmuller`). The recursion runs on the weaker form
+  (`WidthTower.aPrioriBounds_of_expGrowth`). For towers of unbounded relative periods no
+  contraction is needed (`WidthTower.aPrioriBounds_of_unbounded_cap`), so Problem 4.3 has no lemma
+  of this kind.
 * `BoundedTypeInputs`: Theorem 4.1 (Dudko–Lyubich, with Kahn's bounded primitive
   combinatorics): the dichotomy (4.6) holds. For bounded relative periods the a priori bounds
-  follow with the Teichmüller contraction (`WidthTower.aPrioriBounds_of_bounded`).
+  follow with the exponential bound of the Teichmüller contraction
+  (`WidthTower.aPrioriBounds_of_expGrowth`).
 * `AntiMoleculeInputs`: §4.1–§4.2 (Kahn–Lyubich: Covering Lemma and Quasi-Additivity Law), the
   amplification (4.3) and (4.5) for primitive levels far from the Molecule.
 * `Neutral`: Theorem 4.2 (Dudko–Lyubich: pseudo-Siegel a priori bounds for all neutral
@@ -51,13 +56,13 @@ def Yoccoz : Prop :=
         Nonempty (ParameterRealization MLC.Quadratic.MandelbrotSet c b)
 
 /-- **Lemma TC** (the Teichmüller contraction, §4.3). For the tower of a parameter of bounded
-type, the degeneration grows from a level to the next by at most a factor `Δ_P` that depends
-on the bound `P` of the relative period of the level (the survey: `W(f_m) = O(Δ^{p_m})`;
-Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7). -/
+type, the degeneration of the levels grows at most exponentially in the index of the level,
+`W_k ≤ A Δ^k`, with `Δ` depending on the bound `P` of the relative periods (the survey:
+`W(f_m) = O(Δ_p^m)`; Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7). -/
 def TeichmullerContraction : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet →
     G.cls c = .boundedType →
-      ∃ T, G.tower c = some T ∧ T.Teichmuller
+      ∃ T, G.tower c = some T ∧ T.ExpGrowth
 
 /-- **Lemma B** (Theorem 4.1 for the bounded type). The dichotomy (4.6) holds, with an error
 that depends on the period, for the tower of a parameter of bounded type. -/
@@ -102,7 +107,7 @@ theorem hasBound_of_bounded (hTC : G.TeichmullerContraction) (hB : G.BoundedType
   have e₂ : T₂ = T := Option.some.inj (hT₂.symm.trans hT)
   rw [e₁] at hTeich
   rw [e₂] at hDich
-  obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_bounded hP hTeich hDich
+  obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_expGrowth hP hDich hTeich
   exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
 
 theorem hasBound_of_antiMolecule (hA : G.AntiMoleculeInputs) {c : ℂ}

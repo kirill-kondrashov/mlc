@@ -14,12 +14,12 @@ they follow from finer lemmas, one structure field each:
 | --- | --- | --- |
 | `transfer` | phase–parameter transfer | Kahn–Lyubich, Lyubich |
 | `yoccoz` | parameters that are not infinitely renormalizable | Yoccoz, Hubbard |
-| `teichmuller` | Teichmüller contraction for bounded type, §4.3 | Dudko–Lyubich, arXiv:2309.02107 |
+| `teichmuller` | exponential bound of the Teichmüller contraction, bounded type, §4.3 | Dudko–Lyubich, arXiv:2309.02107 |
 | `boundedType` | dichotomy (4.6) of Theorem 4.1 | Dudko–Lyubich; Kahn |
 | `antiMolecule` | amplification (4.3), (4.5) | Kahn–Lyubich |
 | `neutral` | Theorem 4.2 | Dudko–Lyubich |
 | `quadraticGrowth` | Theorem D, the class `QG_N` | Cheraghi–Shishikura, arXiv:1509.07843 |
-| `unboundedTeichmuller`, `unboundedJumpCap`, `unboundedDichotomy` | Problem 4.3 | proposed reading of §4.4 |
+| `unboundedJumpCap`, `unboundedDichotomy` | Problem 4.3 | proposed reading of §4.4 |
 | `virtualTeichmuller`, `virtualDichotomy`, `virtualJumpCap`,
   `virtualLinearDichotomy`, `virtualTransfer` | Problem 4.4 | proposed reading of §4.5 |
 
@@ -47,7 +47,8 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   transfer : G.Transfer
   /-- published: the parameters that are not infinitely renormalizable -/
   yoccoz : G.Yoccoz
-  /-- published: the Teichmüller contraction of the levels of bounded type, §4.3 -/
+  /-- published: the exponential bound of the Teichmüller contraction for the levels of bounded
+  type, §4.3 -/
   teichmuller : G.TeichmullerContraction
   /-- published: Theorem 4.1, the dichotomy for bounded type -/
   boundedType : G.BoundedTypeInputs
@@ -57,14 +58,12 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   neutral : G.Neutral
   /-- published: Theorem D of Cheraghi–Shishikura, the satellite types of quadratic growth -/
   quadraticGrowth : G.QuadraticGrowth
-  /-- Problem 4.3: the Teichmüller contraction for the pseudo-Siegel degeneration -/
-  unboundedTeichmuller : G.UnboundedTeichmuller
   /-- Problem 4.3: the jumps of the degeneration at satellite levels of large relative period
   are capped -/
   unboundedJumpCap : G.UnboundedJumpCap
   /-- Problem 4.3: the dichotomy with an error at most linear in the period -/
   unboundedDichotomy : G.UnboundedDichotomy
-  /-- Problem 4.4: Teichmüller contraction for the virtual levels -/
+  /-- Problem 4.4: the exponential bound for the virtual levels of bounded relative periods -/
   virtualTeichmuller : G.VirtualTeichmuller
   /-- Problem 4.4, virtual bounded type: the dichotomy -/
   virtualDichotomy : G.VirtualDichotomy
@@ -101,8 +100,8 @@ theorem completion (h : ProgrammeInput G) : G.system.VirtualMoleculeCompletion :
         exact Or.inl (G.eligible_of_hasBound hB)
       · obtain ⟨b, hl, hr⟩ := h.quadraticGrowth c hc hi hcls
         exact Or.inl (G.eligible_of_realization hr hl)
-      · obtain ⟨B, hB⟩ := G.hasBound_of_unbounded h.unboundedTeichmuller h.unboundedJumpCap
-          h.unboundedDichotomy hc hi hcls
+      · obtain ⟨B, hB⟩ := G.hasBound_of_unbounded h.unboundedJumpCap h.unboundedDichotomy hc hi
+          hcls
         exact Or.inl (G.eligible_of_hasBound hB)
       · obtain ⟨B, hB, hbound⟩ := G.virtual_hasBound h.virtualTeichmuller h.virtualDichotomy
           h.virtualJumpCap h.virtualLinearDichotomy hc hi (Or.inl hcls)

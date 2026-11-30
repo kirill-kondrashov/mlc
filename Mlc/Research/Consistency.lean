@@ -20,7 +20,7 @@ dictionary that satisfies the programme (`mlc_iff_exists_programme`), and to the
 root input (`mlc_iff_nonempty_rootInput`).
 
 What this shows is consistency and its price. The programme asks for a dictionary that satisfies
-fifteen statements, and for the towerless dictionary it is equivalent to MLC: the content of the
+fourteen statements, and for the towerless dictionary it is equivalent to MLC: the content of the
 programme is in the faithfulness of the dictionary, whose towers and level sets must be the
 dynamical ones, and the existence of a dictionary carries none of it. Nothing here proves a
 statement of the programme without MLC.
@@ -146,6 +146,7 @@ def towerless : Geometry where
   vtower := fun _ => none
   bounded_spec := fun _ h => absurd h (by decide)
   virtualBounded_spec := fun _ h => absurd h (by decide)
+  unboundedSatellite_spec := fun _ h => absurd h (by decide)
 
 end Geometry
 
@@ -166,7 +167,6 @@ theorem programmeInput_towerless (h : LocallyConnectedSpace MLC.mandelbrotSet) :
       antiMolecule := fun c _ _ hc => absurd hc (hne c _ (by decide))
       neutral := hN
       quadraticGrowth := hQ
-      unboundedTeichmuller := fun c _ _ hc => absurd hc (hne c _ (by decide))
       unboundedJumpCap := fun c _ _ hc => absurd hc (hne c _ (by decide))
       unboundedDichotomy := fun c _ _ hc => absurd hc (hne c _ (by decide))
       virtualTeichmuller := fun c _ _ hv => by

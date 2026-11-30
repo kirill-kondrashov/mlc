@@ -18,11 +18,24 @@ the milestones of the spine form a consistent order in the graph, then writes
 generator) and the progress files. The page has hover tracing, a side panel, a
 search over the declarations, zoom, category filters, the counts of theorems and
 declarations by level of the spine (in Lean `lemma` and `theorem` declare the same
-thing, so both count as theorems), and the **Progress** tab (the controls of the
+thing, so both count as theorems), the **Problem 4.3** and **Problem 4.4** views (see
+`problems.py` below) and the **Progress** tab (the controls of the
 figure disappear there).
 
+`problems.py` and `problem_graph.py` draw the decomposition of Problems 4.3 and 4.4 into trees of
+statements, down to the leaves, from `docs/problems/*.json` (five clusters, 144 nodes, written by
+research agents with a breadth-first search over the literature and over other areas of
+mathematics: each node has a statement, how its children combine, a status, sources marked as read
+or named, analogies with a verdict, and pitfalls). The page shows each tree as a collapsible figure
+(`#p43`, `#p44`; `#p43=G.3.1` selects a node), with a filter for each status, one for the areas of
+the analogies, a frontier mode (only the subtrees with an open leaf), a search, a panel with the
+statement, the Lean theorems (links into the sources), the sources and the pitfalls, and below the
+tree the process log: the updates of the ledger that bear on the problem, whose nodes a click
+rings. A node counts as proved only when a Lean theorem listed in `problems.PROVED` exists
+(`test_problems.py`).
+
 `programme.py` is the catalogue of the programme for Problems 4.3 and 4.4: the
-eight classes of boundary parameters, the fifteen statements of the programme (the
+eight classes of boundary parameters, the fourteen statements of the programme (the
 fields of `MLC.Research.ProgrammeInput` in `Mlc/ProgrammeRoot.lean`, named
 "Lemma T", "Lemma G", and so on as nodes of the graph), their sources, and the
 status of each: open while it is a field (a hypothesis) of a proposed reading,
