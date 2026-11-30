@@ -87,13 +87,20 @@ VIRTUAL_SHRINKING_THEOREM = re.compile(
     r"^\s*theorem\s+virtualTransfer_hulls_shrink\b", re.MULTILINE
 )
 VIRTUAL_HULL_ROUTE_THEOREM = re.compile(
-    r"^\s*theorem\s+virtualTransfer_of_hulls\b", re.MULTILINE
+    r"^\s*theorem\s+virtualTransfer_of_hullRoute\b", re.MULTILINE
+)
+VIRTUAL_REFUTATION_THEOREM = re.compile(
+    r"^\s*theorem\s+not_forall_virtualJuliaNest_separation\b", re.MULTILINE
 )
 VIRTUAL_NEST_THEOREM = re.compile(
     r"^\s*theorem\s+virtualTransfer_iff_virtualNest\b", re.MULTILINE
 )
-LEVEL_VIRTUAL_TRANSFER_THEOREM = re.compile(r"^\s*theorem\s+virtualTransfer\b", re.MULTILINE)
-LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(r"^\s*theorem\s+virtualDichotomy\b", re.MULTILINE)
+LEVEL_VIRTUAL_TRANSFER_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer\s*\(h\s*:\s*LG\.VirtualComparison\)", re.MULTILINE
+)
+LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualDichotomy\s*\(h\s*:\s*LG\.VirtualStacked\)", re.MULTILINE
+)
 PROGRAMME_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_programme\b", re.MULTILINE)
 
 PROGRESS_MILESTONES = (
@@ -150,11 +157,15 @@ PROGRESS_MILESTONES = (
      "linear dichotomy holds exactly when the deeper annulus contains p concentric sub-annuli "
      "of definite modulus", STACKING_ROUND_THEOREM, 1),
     ("MLC from the geometric form of the programme: collars, stacked annuli and the "
-     "phase–parameter comparison for the level sets of the dictionary replace five of the "
-     "abstract lemmas", LEVEL_GEOMETRY_THEOREM, 1),
+     "phase–parameter comparison for the level sets of the dictionary replace the abstract "
+     "lemmas of the towers", LEVEL_GEOMETRY_THEOREM, 1),
     ("MLC from the lemmas of the programme", PROGRAMME_THEOREM, 1),
-    ("Lemma VT needs no virtual Julia set: Lemma VJ and the hull form of the transfer give it, "
-     "and the programme asks for the parameter nest alone", VIRTUAL_HULL_ROUTE_THEOREM, 1),
+    ("Lemma VT from a chosen virtual Julia nest: partially invariant hulls with a "
+     "phase–parameter chart give it, and the programme asks for the parameter nest alone",
+     VIRTUAL_HULL_ROUTE_THEOREM, 1),
+    ("A constant virtual Julia nest violates the separation estimate: the form of Lemma VT "
+     "for every virtual Julia nest is false at each parameter whose filled Julia set has empty "
+     "interior and contains a Cantor set", VIRTUAL_REFUTATION_THEOREM, 1),
     ("Lemma VT is equivalent to its moduli form: a bound on the virtual levels gives a "
      "connected nest with divergent moduli", VIRTUAL_NEST_THEOREM, 1),
     ("Lemma VT from the virtual phase–parameter comparison of the moduli of the virtual levels "
@@ -239,8 +250,8 @@ PROGRESS_ROUTES = (
         "range": (0.24, 0.46),
         "probability": 0.20,
         "color": "#a78bfa",
-        "next": r"Prove the virtual phase–parameter comparison, collars at the large-period jumps "
-                r"and the virtual Teichmüller contraction.",
+        "next": r"Prove the virtual phase–parameter comparison, the stacked annuli of the virtual "
+                r"levels and the virtual Teichmüller contraction.",
     },
     {
         "id": "3",

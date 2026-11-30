@@ -360,31 +360,44 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   (`areaMultiplicity_fc_iterate`). So, if `f_c^p` carries the curves of `ΓX` to curves of `ΓY`,
   then `W(ΓX) ≤ 2ᵖ W(ΓY)` (`extWidth_le_pow_two_mul_fc_iterate`, and for loops
   `extWidth_le_pow_two_mul_fc_iterate_of_loops` with `loopMeasure_comp`): the width of a
-  pulled-back family grows by at most `2ᵖ`, which has the shape of the Teichmüller contraction of
-  the survey (§4.3: growth at most exponential in the relative period). The
+  pulled-back family grows by at most `2ᵖ`, which has the exponential shape of the Teichmüller
+  contraction of the survey (§4.3: growth at most exponential in the relative period). In the
+  source of that contraction (Dudko–Lyubich, arXiv:2309.02107, §2.5, Proposition 2.7) it is the
+  contraction of the renormalization operator on Teichmüller space, so the multiplicity bound is a
+  heuristic of the same shape and differs from that mechanism. The
   families of the renormalization levels to which it applies, and the quadratic-like restrictions
   of `f_c^p` to domains, are open.
-* `Mlc/Research/VirtualShrinking.lean`: what the dynamical estimate of the hull form of Lemma VT
-  says. For a cost
+* `Mlc/Research/VirtualShrinking.lean`: what the dynamical estimate of the survey's route to
+  Lemma VT says, and why the route chooses its nest. For a cost
   with non-negative terms and divergent partial sums, such as the canonical cost of a degeneration
   bound, `VirtualJuliaNest.SeparationEstimate` is equivalent to the shrinking of the virtual hulls to
   their origins (`VirtualJuliaNest.separationEstimate_iff`), and `Geometry.virtualTransfer_hulls_shrink`
-  derives that shrinking from `VirtualHullTransfer`. So the dynamical content of the hull form is that
+  derives that shrinking from `VirtualHullRoute`. So the dynamical content of the route is that
   the diameters of the virtual hulls tend to zero, the analogue of the shrinking of the parameter
-  pieces for T; the nest and the phase–parameter chart are the rest.
+  pieces for T; the nest and the phase–parameter chart are the rest. The estimate cannot be asked
+  of every virtual Julia nest: `VirtualJuliaNest` ties its small Julia sets to nothing but `J_c`,
+  and the constant nest of one Cantor set `S ⊆ K_c` with one-point windows
+  (`VirtualJuliaNest.constant`) has two points in every hull, which violates the estimate
+  (`VirtualJuliaNest.not_separationEstimate_of_two_points`). So the statement for every nest is
+  false at each `c ∈ M` whose filled Julia set has empty interior and contains a Cantor set
+  (`not_forall_virtualJuliaNest_separation`; the first hypothesis holds when `f_c` has no
+  attracting or parabolic cycle and no Siegel disk, and the second because `J_c` is perfect; both
+  are classical and not formalized here). The programme once had this form as a field (see the
+  caveats).
 * `Mlc/Research/Problem44.lean` and `Mlc/Research/VirtualNest.lean`: the virtual transfer without
   virtual Julia sets. The root consumes only the parameter nest of the virtual transfer, so Lemma
   VT (`Geometry.VirtualTransfer`) is a statement of the same shape as Lemma T: a degeneration bound
   on the virtual levels gives a parameter realization of the canonical budget. The survey's route,
   the partially invariant virtual Julia sets, is one way to prove it, and is checked as a theorem:
-  Lemma VJ (`Geometry.VirtualJulia`) and the hull form of the transfer
-  (`Geometry.VirtualHullTransfer`: a nest, a phase–parameter chart into the hulls and the
-  separation estimate of the hulls) give Lemma VT (`Geometry.virtualTransfer_of_hulls`), and with
-  VT1, VD1, VG2, VD2 the a priori-control package of the virtual Molecule
-  (`Geometry.virtualControl`). Neither VJ nor the hull form is a lemma of the programme, so the
-  programme is `ProgrammeInput` with one field fewer and a weaker VT: the old pair implies the new
-  field. As for Lemma T, VT is equivalent to its moduli form (`Geometry.VirtualNest`: a connected
-  nest in `M` around `c` whose moduli add up to infinity, `Geometry.virtualTransfer_iff_virtualNest`).
+  `Geometry.VirtualHullRoute` says that at each boundary parameter of the virtual Molecule some
+  virtual Julia nest has its hulls inside `J_c` and partial invariance, and that a degeneration
+  bound then gives a nest, a phase–parameter chart into the hulls and the separation estimate of
+  the hulls; it gives Lemma VT (`Geometry.virtualTransfer_of_hullRoute`), and with VT1, VD1, VG2,
+  VD2 the a priori-control package of the virtual Molecule (`Geometry.virtualControl`). The nest is
+  chosen (`∃ V`): the statement for every nest is false (`VirtualShrinking.lean`). The route is no
+  lemma of the programme, which is `ProgrammeInput` with a weaker VT. As for Lemma T, VT is
+  equivalent to its moduli form (`Geometry.VirtualNest`: a connected nest in `M` around `c` whose
+  moduli add up to infinity, `Geometry.virtualTransfer_iff_virtualNest`).
 * `Mlc/Research/QuasiInvariance.lean`: the quasi-monotonicity of the extremal width under a change
   of chart.
   `QcEmbedding Ω φ K` is a `C¹` embedding of an open set with invertible derivative and dilatation
@@ -696,8 +709,9 @@ roadmap, not claims of the survey.
   (`Geometry.VirtualTransfer`), equivalent to a nest with divergent moduli
   (`Geometry.virtualTransfer_iff_virtualNest`) and, by the same step as for T, implied by the
   virtual phase–parameter comparison (`LevelGeometry.virtualTransfer`); the survey's route
-  through the virtual Julia hulls (VJ and the hull form with a chart) gives it too
-  (`Geometry.virtualTransfer_of_hulls`) and is not needed. Next: `PhaseParameter` itself (the
+  through the virtual Julia hulls (`Geometry.VirtualHullRoute`: a chosen nest of hulls with a
+  chart) gives it too (`Geometry.virtualTransfer_of_hullRoute`) and is not needed. Next:
+  `PhaseParameter` itself (the
   phase–parameter
   relation of Lyubich (§3.9) with the quasi-additivity law), which compares the moduli of the
   dynamical annuli of the tower with the parameter annuli; that correspondence is
@@ -716,7 +730,10 @@ roadmap, not claims of the survey.
   pullback estimate for extremal widths is proved (`extWidth_pullback_le`: `W(ΓX) ≤ d W(ΓY)`
   for a map of area multiplicity at most `d`), and its hypothesis is proved for the iterates of
   `f_c` (`extWidth_le_pow_two_mul_fc_iterate`: multiplicity `2ᵖ`); the next step (proposal) is its
-  application to the families of the renormalization levels, with `d = 2^p`.
+  application to the families of the renormalization levels, with `d = 2^p`. That bound is a
+  heuristic of the same exponential shape as the contraction: the source of the contraction
+  (Dudko–Lyubich, §2.5) obtains it from the renormalization operator on Teichmüller space (see
+  VT1, VD1 below), a mechanism that differs from the pullback of a family along `f_c^p`.
 * **G (jump cap).** In alternative (ii) of §4.3 the degeneration of the deeper level jumps by
   `C_δ`. The Teichmüller contraction excludes the jump while its factor `Δ^p` stays below
   `C_δ`, which fails for unbounded `p`. The recursion needs only that a jump lands below a
@@ -748,20 +765,28 @@ roadmap, not claims of the survey.
   the dynamical statement that is open.
 * **The virtual Julia sets (the survey's route to VT; no longer a lemma).** The minimal connected
   hull in `K_c` of the Cantor small Julia set and the critical return window exists in Lean
-  (`VirtualJuliaNest.carrier`); the statement of the route (`Geometry.VirtualJulia`) is that it
-  lies inside `J_c` and is partially invariant, and with the hull form of the transfer it gives
-  VT. First step (proposal): the real parameters, where the MLC is known (§4.3 with §4.2, [14]),
-  as a test of the statement.
+  (`VirtualJuliaNest.carrier`). The route (`Geometry.VirtualHullRoute`) says that some virtual
+  Julia nest has its hulls inside `J_c` and partial invariance and, for a degeneration bound, a
+  nest, a chart and the shrinking of the hulls; it gives VT. The nest has to be chosen: for every
+  nest the statement is false (`not_forall_virtualJuliaNest_separation`), because
+  `VirtualJuliaNest` ties its small Julia sets to nothing but `J_c`. First steps (proposal): tie the
+  structure to the dynamics (small Julia sets that are the filled Julia sets of quadratic-like
+  restrictions of an iterate of `f_c`, windows that are the first returns), which rules out
+  degenerate nests such as the constant one; and test the route on the real parameters, where the
+  MLC is known (§4.3 with §4.2, [14]).
 * **VT1, VD1.** *Heuristic:* the virtual levels of a bounded chain behave like the satellite
   levels of Theorem 4.1, so that the Teichmüller contraction (VT1, shared with the near-neutral
   subcase, the same statement as TC′ for another tower) is applied to a partially invariant
   system. VD1 has the geometric form of VD2: stacked annuli of the virtual levels
-  (`LevelGeometry.virtualDichotomy`; for bounded relative periods the linear error is a constant).
+  (`LevelGeometry.virtualDichotomy`; the error `A′p` of the stacked annuli is a function of the
+  period, and `aPrioriBounds_of_bounded` needs it only over the finitely many periods
+  `p(k, n₀) ≤ P^{n₀}` at its fixed distance `n₀`).
   First step (proposal): the first return map to the virtual hull and its degree. The source of
-  the Teichmüller contraction is not a chart between consecutive annuli: in Dudko–Lyubich
-  (arXiv:2309.02107, §2.5) it is the contraction of the renormalization operator on Teichmüller
-  space, which makes the renormalization orbits escape at most linearly (`W(Y_n ∖ X_n) = O(Δ^n)`),
-  so VT1 and TC′ have no geometric reduction of the kind of G, D and T here.
+  the Teichmüller contraction has no chart between consecutive annuli: in Dudko–Lyubich
+  (arXiv:2309.02107, §2.5, Proposition 2.7) it is the contraction of the renormalization operator
+  on Teichmüller space; the renormalization orbits escape at most linearly in the Teichmüller
+  distance, so the widths grow at most exponentially (`W(Y_n ∖ X_n) = O(Δ^n)`), and VT1 and TC′
+  have no geometric reduction of the kind of G, D and T here.
 * **VG2, VD2.** The near-neutral step is a big relative period in the virtual chain; the
   cap at large relative period and the linear error are those of G and D for the virtual hull,
   after the pseudo-Siegel regularization (Figure 14, left loop). They wait for G and D.
@@ -948,6 +973,21 @@ comparison.
   them.
 * The classes are combinatorial, as the method requires: no class is defined by a
   local-connectivity conclusion.
+* Before update 47 the programme had a refutable field. Its virtual transfer was stated for every
+  virtual Julia nest with its hulls inside `J_c` and partial invariance, and `VirtualJuliaNest`
+  ties its small Julia sets to nothing but `J_c`: the statement is false at each `c ∈ M` whose
+  filled Julia set has empty interior and contains a Cantor set
+  (`not_forall_virtualJuliaNest_separation`, checked in Lean; the two hypotheses are classical and
+  not formalized). So `mlc_of_programme` of that version said nothing for a faithful dictionary at
+  such a parameter, because its hypothesis could not hold there. Update 47 replaced the field by
+  Lemma VT, which asks for a parameter nest and says nothing about hulls, but kept the statement
+  for every nest as the hypothesis of the side route; update 48 states the route as an existence
+  statement (`Geometry.VirtualHullRoute`, a theorem of the development and no field of
+  `ProgrammeInput`). A search of the sources found
+  no other statement of the programme that quantifies over a structure with so loose a link to the
+  dynamics; the remaining quantifiers range over parameters, budgets and the towers and level sets
+  of the dictionary. That a hypothesis can be unsatisfiable through a structure that the dynamics
+  does not constrain is the lesson: each new statement is examined for a degenerate witness.
 
 ## Route planning priors
 

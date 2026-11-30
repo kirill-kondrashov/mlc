@@ -30,8 +30,11 @@ field is removed from the structure and the theorem constructs it.
 The survey's strategy for Problem 4.4, the partially invariant virtual Julia sets, is not a
 field: the root consumes only the parameter nest of the virtual transfer, `virtualTransfer` is
 the virtual analogue of `transfer`, and the hulls are one route to it
-(`Geometry.virtualTransfer_of_hulls`, in `Mlc/Research/Problem44.lean`: the virtual Julia sets
-and the hull form of the transfer give it).
+(`Geometry.virtualTransfer_of_hullRoute`, in `Mlc/Research/Problem44.lean`: the route that chooses
+a virtual Julia nest and transfers its separation estimate to the parameter pieces gives it). An
+earlier form of `virtualTransfer` that quantified over every virtual Julia nest was false
+(`not_forall_virtualJuliaNest_separation`, in `Mlc/Research/VirtualShrinking.lean`), so a field about
+hulls would have to be existential in the nest.
 -/
 
 namespace MLC

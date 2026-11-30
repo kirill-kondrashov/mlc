@@ -490,13 +490,14 @@ OBJECTS: tuple[Obj, ...] = (
         "nest",
         "Parameter nest",
         "Connected pieces of M around c with annuli between them: divergent moduli force the "
-        "pieces to shrink (Lemma T in moduli form).",
+        "pieces to shrink (Lemma T in moduli form, and Lemma VT for the virtual levels).",
         (
             "Research/NestModulus",
             "Research/DivergentNest",
             "Research/NestRate",
             "Research/ParameterGeometry",
             "Research/PhaseParameter",
+            "Research/VirtualNest",
         ),
     ),
     Obj(
@@ -543,8 +544,10 @@ OBJECTS: tuple[Obj, ...] = (
         "Virtual hulls",
         "Hulls of the Cantor small Julia sets that contain the critical orbit up to several "
         "returns: the survey's route to Problem 4.4. Their shrinking is the separation "
-        "estimate, and the hull route gives Lemma VT (virtualTransfer_of_hulls); the programme "
-        "asks for the parameter nest alone.",
+        "estimate. The route chooses the nest of hulls and gives Lemma VT "
+        "(virtualTransfer_of_hullRoute); the estimate is false for every nest of hulls "
+        "(not_forall_virtualJuliaNest_separation), and the programme asks for the parameter "
+        "nest alone.",
         (
             "Research/VirtualMolecule",
             "Research/VirtualShrinking",
@@ -647,7 +650,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("In the round model Lemma D is equivalent", "stacking"),
     ("MLC from the geometric form", "assembly"),
     ("MLC from the lemmas of the programme", "assembly"),
-    ("Lemma VT needs no virtual Julia set", "virtual"),
+    ("Lemma VT from a chosen virtual Julia nest", "virtual"),
+    ("A constant virtual Julia nest", "virtual"),
     ("Lemma VT is equivalent to its moduli form", "nest"),
     ("Lemma VT from the virtual phase–parameter comparison", "level"),
     ("Lemma VD1 from the stacked annuli", "stacking"),

@@ -22,8 +22,8 @@ with divergent moduli).
   phase–parameter relation: nothing about virtual Julia hulls enters the statement.
 
 The survey's strategy builds the nest through partially invariant virtual Julia sets
-(`Problem44.lean`, `Geometry.virtualTransfer_of_hulls`); the moduli form is the statement that the
-programme needs, whichever way the nest is built.
+(`Problem44.lean`, `Geometry.virtualTransfer_of_hullRoute`); the moduli form is the statement that
+the programme needs, whichever way the nest is built.
 -/
 
 namespace MLC.Research

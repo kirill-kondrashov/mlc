@@ -54,14 +54,17 @@ NEST_ROOTS = (
 MULTIPLICITY_ROOTS = (
     "MLC.Research.extWidth_le_pow_two_mul_fc_iterate_of_loops",
 )
-# The results of Mlc/Research/VirtualShrinking.lean that no other result uses.
+# The results of Mlc/Research/VirtualShrinking.lean that no other result uses: the shrinking of the
+# hulls of the survey's route, and the refutation of the same estimate for every virtual Julia nest.
 VIRTUAL_SHRINKING_ROOTS = (
     "MLC.Research.Geometry.virtualTransfer_hulls_shrink",
+    "MLC.Research.not_forall_virtualJuliaNest_separation",
 )
 # The results of the survey's hull route (Mlc/Research/Problem44.lean) that no other result uses:
-# Lemma VT from the virtual Julia sets, and the a priori-control package of the virtual Molecule.
+# Lemma VT from the existence of a virtual Julia nest, and the a priori-control package of the
+# virtual Molecule.
 VIRTUAL_HULL_ROUTE_ROOTS = (
-    "MLC.Research.Geometry.virtualTransfer_of_hulls",
+    "MLC.Research.Geometry.virtualTransfer_of_hullRoute",
     "MLC.Research.Geometry.virtualControl",
 )
 # The results of Mlc/Research/QuasiInvariance.lean that no other result uses.
@@ -338,8 +341,9 @@ LEMMAS: tuple[Lemma, ...] = (
         "Lemma T, and all that the root consumes of the virtual strategy. The survey's route "
         "builds the nest from partially invariant virtual Julia sets (a hull of the Cantor "
         "small Julia sets inside J_c with partial invariance, and a phase–parameter chart "
-        "into the hulls); it is checked as a theorem, and the programme asks only for the "
-        "nest.",
+        "into the hulls) that exist at each parameter; it is checked as a theorem, and the "
+        "programme asks only for the nest. The same statement for every virtual Julia nest "
+        "is false (checked in Lean), so the nest of that route is chosen.",
         reduction="MLC.Research.LevelGeometry.virtualTransfer",
     ),
 )

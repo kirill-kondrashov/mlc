@@ -222,6 +222,61 @@ def test_the_statuses_of_the_tree_are_counted() -> None:
     assert {key for key, value in statuses.items() if value == "reduced"} == {
         lemma.key for lemma in LEMMAS if lemma.reduction
     }
+    # the virtual lemmas: the transfer and the dichotomies are reduced to geometric statements
+    # about the levels; the Teichmüller contractions are the lemmas that no reduction reads
+    for key in ("virtualTransfer", "virtualDichotomy", "virtualJumpCap", "virtualLinearDichotomy"):
+        assert statuses[key] == "reduced", key
+    assert statuses["virtualTeichmuller"] == "open"
+    assert {key for key, value in statuses.items() if value == "open"} <= {
+        "unboundedTeichmuller",
+        "virtualTeichmuller",
+    }
+
+
+def test_every_lemma_of_a_class_is_in_the_catalogue_and_every_module_has_an_object() -> None:
+    for key, _, lemmas in CLASSES:
+        assert lemmas and all(lemma in LEMMA for lemma in lemmas), key
+    # a module of Mlc/Research that no object lists would drop out of the counts and the usage
+    listed = {module for obj in ty.OBJECTS for module in obj.modules}
+    for path in sorted((ROOT / "Mlc" / "Research").glob("*.lean")):
+        assert f"Research/{path.stem}" in listed, path.name
+
+
+def test_every_milestone_regex_matches_one_theorem() -> None:
+    # a milestone that reads a theorem by a pattern counts once: a looser pattern would credit a
+    # namesake, and a theorem that was renamed would drop the milestone from the debt
+    text = "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted((ROOT / "Mlc").rglob("*.lean"))
+    )
+    patterns = [
+        (label, symbol)
+        for label, symbol, _ in report.PROGRESS_MILESTONES
+        if isinstance(symbol, re.Pattern)
+    ]
+    assert len(patterns) > 20
+    for label, symbol in patterns:
+        assert len(symbol.findall(text)) == 1, label
+    # the regexes of the virtual milestones read the checked theorems and no namesake
+    for name in (
+        "virtualTransfer_of_hullRoute",
+        "not_forall_virtualJuliaNest_separation",
+        "virtualTransfer_iff_virtualNest",
+    ):
+        assert any(symbol.search(f"theorem {name} (G : Geometry)") for _, symbol in patterns), name
+    for namesake in (
+        "theorem virtualTransfer (G : Geometry) : G.VirtualTransfer",
+        "theorem virtualDichotomy (h : LG.VirtualComparison)",
+        "theorem virtualTransfer_of_hulls (hJ : G.VirtualJulia)",
+    ):
+        assert not any(symbol.search(namesake) for _, symbol in patterns), namesake
+    assert any(
+        symbol.search("theorem virtualTransfer (h : LG.VirtualComparison) :")
+        for _, symbol in patterns
+    )
+    assert any(
+        symbol.search("theorem virtualDichotomy (h : LG.VirtualStacked) :")
+        for _, symbol in patterns
+    )
 
 
 def test_the_comments_of_a_lean_source_are_stripped() -> None:

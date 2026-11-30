@@ -7,9 +7,10 @@ import Mlc.Research.VirtualNest
 # The geometric form of the programme
 
 `Mlc/ProgrammeRoot.lean` decomposes Problems 4.3 and 4.4 into fifteen abstract lemmas about a
-dictionary `Geometry`, whose towers carry abstract widths. This module states five of them, the
-phase–parameter transfer and its virtual analogue as geometric statements about the level sets of
-the towers, and derives the abstract fields from them.
+dictionary `Geometry`, whose towers carry abstract widths. This module states six geometric
+statements about the level sets of the towers, and derives seven of the abstract lemmas from them:
+G, D and T for the towers (Problem 4.3 and the transfer), and VG2, VD1, VD2 and VT for the virtual
+towers (Problem 4.4).
 
 * **Structure `LevelGeometry`**: a `Geometry` together with the level towers (`LevelTower`) behind
   its towers, `levels c` for the tower of `c` and `vlevels c` for its virtual tower, that is, with
@@ -204,9 +205,10 @@ open Research
 /-- **MLC from the geometric form of the programme.** For a dictionary with the level sets of its
 towers, MLC follows from the six published lemmas, the Teichmüller contraction for the
 pseudo-Siegel and for the virtual levels, and six geometric statements about the level sets:
-collars at the large-period jumps and stacked annuli, for the unbounded satellite tower and for the
-virtual towers, and the phase–parameter comparison of moduli, for the towers and for the virtual
-towers. None of the hypotheses is proved. -/
+collars at the large-period jumps (for the unbounded satellite tower and for the virtual
+near-neutral tower), stacked annuli (for the unbounded satellite tower and for the virtual towers of
+both subcases) and the phase–parameter comparison of moduli (for the towers and for the virtual
+towers). None of the hypotheses is proved. -/
 theorem mlc_of_levelGeometry (LG : LevelGeometry) (hcomp : LG.Comparison)
     (hy : LG.toGeometry.Yoccoz) (hT : LG.toGeometry.TeichmullerContraction)
     (hB : LG.toGeometry.BoundedTypeInputs) (hA : LG.toGeometry.AntiMoleculeInputs)

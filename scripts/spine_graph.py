@@ -1016,11 +1016,13 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Checked in Lean (extWidth_pullback_le, extLength_pullback_le). If a map φ carries "
         "the curves of a family ΓX to curves of ΓY and its area multiplicity is at most d "
         "(the area formula for a holomorphic map of degree d), then W(ΓX) ≤ d · W(ΓY). "
-        "This is the shape of the growth bound of the Teichmüller contraction: p iterations "
-        "of a quadratic-like map have multiplicity at most 2^p, so the width of a pulled-back "
-        "family grows by at most 2^p; for d = 1 it is the monotonicity of the width under a "
-        "conformal map. The "
-        "tower-level statement, W(f_{m+1}) ≤ Δ_P W(f_m), needs the families of the "
+        "This has the exponential shape of the growth bound of the Teichmüller contraction: p "
+        "iterations of a quadratic-like map have multiplicity at most 2^p, so the width of a "
+        "pulled-back family grows by at most 2^p; for d = 1 it is the monotonicity of the "
+        "width under a conformal map. In the source (Dudko–Lyubich, arXiv:2309.02107, §2.5) "
+        "the contraction is that of the renormalization operator on Teichmüller space, so the "
+        "multiplicity bound is a heuristic of the same shape and differs from that mechanism. "
+        "The tower-level statement, W(f_{m+1}) ≤ Δ_P W(f_m), needs the families of the "
         "renormalization levels and stays open.",
         lemma_nodes["unboundedTeichmuller"],
     )
@@ -1038,8 +1040,10 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "multiplicative under composition, so f_c^p has multiplicity 2^p with the stretching "
         "|(f_c^p)′|. Hence, if f_c^p maps the curves of a family ΓX to curves of ΓY, then "
         "W(ΓX) ≤ 2^p · W(ΓY): the width of a pulled-back family grows by at most 2^p, which "
-        "has the shape of the Teichmüller contraction of §4.3 (growth at most exponential in "
-        "the relative period). For a C¹ loop the image curve has the "
+        "has the exponential shape of the Teichmüller contraction of §4.3 (growth at most "
+        "exponential in the relative period); the source obtains that contraction from the "
+        "renormalization operator on Teichmüller space, so this bound is a heuristic of the "
+        "same shape and differs from that mechanism. For a C¹ loop the image curve has the "
         "length measure of the pushed-forward loop (loopMeasure_comp). The families of the "
         "renormalization levels to which the estimate applies, and the quadratic-like "
         "restrictions, stay open.",
@@ -1100,24 +1104,31 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         (*VIRTUAL_SHRINKING_ROOTS, *VIRTUAL_HULL_ROUTE_ROOTS),
         "prog:virtual_shrinking",
         "The survey's route: virtual Julia hulls",
-        "VJ + hull form ⇒ VT · separation ⇔ hulls shrink",
-        "Checked in Lean (Geometry.virtualTransfer_of_hulls, Geometry.virtualControl, "
-        "VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink). "
+        "a chosen nest of hulls ⇒ VT · false for every nest",
+        "Checked in Lean (Geometry.virtualTransfer_of_hullRoute, Geometry.virtualControl, "
+        "VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink, "
+        "not_forall_virtualJuliaNest_separation). "
         "The survey builds the nest of Lemma VT from partially invariant virtual Julia sets. "
-        "Lemma VJ (Geometry.VirtualJulia) asks for a virtual Julia nest with its hulls inside "
-        "J_c and partial invariance; the hull form of the transfer "
-        "(Geometry.VirtualHullTransfer) gives, from a degeneration bound on the virtual levels, "
-        "a connected nest, a phase–parameter chart into the hulls and the dynamical "
+        "The route (Geometry.VirtualHullRoute) says that at each boundary parameter of the "
+        "virtual Molecule some virtual Julia nest has its hulls inside J_c and partial "
+        "invariance, and that a degeneration bound on the virtual levels then gives a "
+        "connected nest, a phase–parameter chart into the hulls and the dynamical "
         "separation estimate of the hulls; the chart transports that estimate to the pieces "
-        "of the nest, so VJ and the hull form give Lemma VT, and with Lemmas VT1, VD1, VG2 and "
+        "of the nest, so the route gives Lemma VT, and with Lemmas VT1, VD1, VG2 and "
         "VD2 the a priori-control package of the virtual Molecule. The programme asks for "
-        "the weaker Lemma VT alone: neither VJ nor the hull form is one of its lemmas. For a "
+        "the weaker Lemma VT alone: the route is none of its lemmas. The virtual Julia nest "
+        "is chosen, since the separation estimate is false for every nest: the constant nest "
+        "of one Cantor set S ⊆ K_c with one-point windows has S in every hull, and two "
+        "points in every hull violate the estimate, so the statement for every nest fails "
+        "at each parameter whose filled Julia set has empty interior and contains a Cantor set "
+        "(not_forall_virtualJuliaNest_separation). An earlier form of Lemma VT in the "
+        "programme quantified over every nest and was refuted that way. For a "
         "cost with non-negative terms and divergent partial sums, such as the canonical cost "
         "of a degeneration bound, the dynamical separation estimate of the hulls is "
         "equivalent to their shrinking to their origins: for every ε the closure of the n-th "
         "hull lies in the ε-ball around its origin for n large, the analogue of the shrinking "
-        "of the parameter pieces for Lemma T. That the hulls exist, that they shrink and the "
-        "nest and the chart stay open.",
+        "of the parameter pieces for Lemma T. That suitable hulls exist, that they shrink and "
+        "the nest and the chart stay open.",
         lemma_nodes["virtualTransfer"],
     )
 
