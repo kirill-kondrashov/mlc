@@ -72,16 +72,20 @@ statements:
 \begin{enumerate}
   \item pseudo-Siegel a priori realization for all remaining unbounded
         satellite quadratic-like cases;
-  \item virtual-Molecule completion at every uncovered boundary parameter by
-        finite-return, connected virtual Julia hulls with a divergent a priori
-        separation budget.
+  \item virtual-Molecule completion at every uncovered boundary parameter, by a
+        parameter nest with a divergent a priori separation budget (the survey builds it from
+        finite-return, connected virtual Julia hulls).
 \end{enumerate}
 
 Both are decomposed into statements in \texttt{Mlc/ProgrammeRoot.lean}: the
 structure \texttt{ProgrammeInput} has one field per open statement of the programme,
-sixteen in all (a transfer statement, six published cases, three statements of
-Problem~4.3 and six of Problem~4.4), and \texttt{mlc\_of\_programme} proves in Lean
-that they give the root input. The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
+fifteen in all (a transfer statement, six published cases, three statements of
+Problem~4.3 and five of Problem~4.4), and \texttt{mlc\_of\_programme} proves in Lean
+that they give the root input. The virtual Julia sets of the survey are not among the fields: the
+root consumes only the parameter nest of the virtual transfer, and the sets and the hull form of
+the transfer give it by a theorem (\texttt{Geometry.virtualTransfer\_of\_hulls} in
+\texttt{Mlc/Research/Problem44.lean}), so the programme asks for a weaker statement than the
+survey's route. The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
 jumps of the degeneration of the renormalization levels (a jump by a fixed factor
 lands below a fixed ceiling) and a dichotomy with an error at most linear in the
 period give a priori bounds for every tower
@@ -175,10 +179,12 @@ quadratic-like restrictions for the quadratic-like classes and the regularized s
 pseudo-Siegel disks for the class of Problem~4.3, whose widths are the pseudo-Siegel
 degenerations. For a dictionary with the level sets of its towers (\texttt{LevelGeometry} in
 \texttt{Mlc/Research/LevelGeometry.lean}) these statements, collars at the large-period jumps,
-stacked annuli and the phase--parameter comparison, replace five of the abstract lemmas, and
+stacked annuli and the phase--parameter comparison, for the towers and for the virtual towers,
+replace seven of the abstract lemmas, and
 \texttt{MLC.mlc\_of\_levelGeometry} derives MLC from them together with the published lemmas and
-the lemmas TC$'$, VJ, VD1, VT1 and VT; the statements depend on the dictionary (for a dictionary
-without towers the five are vacuous). The loops with
+the Teichm\"uller contraction for the pseudo-Siegel and for the virtual levels (the lemmas TC$'$
+and VT1); the statements depend on the dictionary (for a dictionary
+without towers the six are vacuous). The loops with
 which the moduli are measured are curves of
 Hausdorff dimension at most~1, while the boundary of the Mandelbrot set is a fractal of Hausdorff
 dimension~2 (Shishikura); a \(C^1\) chart preserves the Hausdorff dimension, a quasi-conformal map
@@ -198,8 +204,11 @@ Hahn--Mazurkiewicz theorem and the connectedness of \(M\), that MLC holds exactl
 continuous image of the interval). What
 is open is the construction of the nest from an a priori bound, since the correspondence between
 the dynamical and the parameter annuli in the phase--parameter relation is quasi-conformal and no
-\(C^1\) chart is available. For the
-virtual hulls of Problem~4.4, the dynamical separation estimate of Lemma~VT is
+\(C^1\) chart is available. The same holds for the virtual transfer, Lemma~VT: a bound on the
+virtual levels gives a parameter nest, equivalently a nest with divergent moduli
+(\texttt{Geometry.virtualTransfer\_iff\_virtualNest} in \texttt{Mlc/Research/VirtualNest.lean}), and
+in the survey's route, through the virtual
+hulls of Problem~4.4, the dynamical separation estimate of the hull form of Lemma~VT is
 equivalent to the shrinking of the hulls to their origins, for the canonical cost of a degeneration
 bound (\texttt{VirtualJuliaNest.separationEstimate\_iff} in
 \texttt{Mlc/Research/VirtualShrinking.lean}). The three statements of Problem~4.3 and the a priori

@@ -542,7 +542,9 @@ OBJECTS: tuple[Obj, ...] = (
         "virtual",
         "Virtual hulls",
         "Hulls of the Cantor small Julia sets that contain the critical orbit up to several "
-        "returns (Problem 4.4); their shrinking is the separation estimate.",
+        "returns: the survey's route to Problem 4.4. Their shrinking is the separation "
+        "estimate, and the hull route gives Lemma VT (virtualTransfer_of_hulls); the programme "
+        "asks for the parameter nest alone.",
         (
             "Research/VirtualMolecule",
             "Research/VirtualShrinking",
@@ -645,6 +647,10 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("In the round model Lemma D is equivalent", "stacking"),
     ("MLC from the geometric form", "assembly"),
     ("MLC from the lemmas of the programme", "assembly"),
+    ("Lemma VT needs no virtual Julia set", "virtual"),
+    ("Lemma VT is equivalent to its moduli form", "nest"),
+    ("Lemma VT from the virtual phase–parameter comparison", "level"),
+    ("Lemma VD1 from the stacked annuli", "stacking"),
     ("Unconditional MLC", "assembly"),
 )
 

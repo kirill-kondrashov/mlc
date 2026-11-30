@@ -13,13 +13,15 @@ must retain the invariant that every declaration is connected to
 `MLC.mlc_conjecture`. The graph currently exposes two open mathematical
 inputs, the operational forms of Problem 4.3 and Problem 4.4 (the survey states that the problems,
 together with the arguments of its §4.1–§4.4, should imply MLC, and does not state them in this
-form; `Mlc/Dudko.lean`), and the sixteen lemmas into which
+form; `Mlc/Dudko.lean`), and the fifteen lemmas into which
 `Mlc/ProgrammeRoot.lean` decomposes them (see the programme tree below).
 
 Problem 4.3 requires pseudo-Siegel a priori bounds and a realization for all
 remaining unbounded satellite quadratic-like cases. Problem 4.4 requires
-virtual-Molecule completion through partially invariant virtual Julia sets and
-phase-parameter transfer. The graph, axiom audit, and absence of
+virtual-Molecule completion, which the survey approaches through partially invariant virtual
+Julia sets, and a phase-parameter transfer; the programme asks of the virtual Julia sets only
+the parameter nest that they are to give (Lemma VT), and checks them as one route to it. The
+graph, axiom audit, and absence of
 `sorry`/`admit` remain hard validation gates.
 
 ## Research method
@@ -49,7 +51,7 @@ Method notes from Alpöge's remark on his Lean proof of the Riemann hypothesis
   model situation is the neutral case (Theorem 4.2, the left loop of Figure 14) and the
   transported mechanism is PS1–PS4 for the right loop (the satellite case, Problem 4.3).
 - **The formal development is the artifact.** The statement of every component is a named
-  Lean declaration, and the open parts are an explicit list: the 16 fields of
+  Lean declaration, and the open parts are an explicit list: the 15 fields of
   `ProgrammeInput` and nothing else (`make check` audits the axioms of the root).
 - **A timeline of components.** The programme tree and the Progress table play the role of
   the timeline: each lemma has a source, a status and an attack plan.
@@ -98,8 +100,9 @@ the level sets, which is itself open), literature-motivated (a theorem of the li
 it and the development takes it as a hypothesis; the dictionary is a parameter of every statement,
 so it is a hypothesis about the dictionary, and the bridge from the published theorem is not
 formalized) or open (a proposed reading). At
-present none is proved, five are reduced (`T`, `G`, `D`, `VG2`, `VD2`), six are
-literature-motivated and five are open (`TC′`, `VJ`, `VT1`, `VD1`, `VT`). The fragments are placed
+present none is proved, seven are reduced (`T`, `G`, `D`, `VG2`, `VD1`, `VD2`, `VT`), six are
+literature-motivated and two are open (`TC′`, `VT1`, both Teichmüller contractions). The
+fragments are placed
 in the three regimes
 that the survey describes after Question 3.1 (the Tan Lei regime, where every hyperbolic component
 is small against the scale; the near-neutral regime, where a component of size `≫ δ` reaches the
@@ -205,7 +208,7 @@ for the actual candidate system `A`.
 
 ## The programme tree: Problems 4.3 and 4.4 as lemmas
 
-`Mlc/ProgrammeRoot.lean` decomposes the two open inputs of `RootInput` into sixteen
+`Mlc/ProgrammeRoot.lean` decomposes the two open inputs of `RootInput` into fifteen
 lemmas, the fields of `MLC.Research.ProgrammeInput`, and `MLC.mlc_of_programme` proves in
 Lean that the lemmas give `RootInput` and hence MLC, for every geometric dictionary
 `G : Geometry` (the assignment of a class, a tower and a virtual tower to each parameter).
@@ -226,8 +229,8 @@ in weight in the profile, and the lemmas that each needs:
 | `antiMolecule` | primitive levels far from the Molecule | Kahn–Lyubich, §4.2 | A, T |
 | `quadraticGrowth` | satellite types of quadratic growth, `QG_N` | Cheraghi–Shishikura, Theorem D | QG |
 | `unboundedSatellite` | unbounded relative periods at satellite levels, outside `QG_N` | **Problem 4.3** | TC′, G, D, T |
-| `virtualBounded` | virtual satellite chain of bounded periods, `n ≫ 1` | **Problem 4.4** | VJ, VT1, VD1, VT |
-| `virtualNearNeutral` | virtual near-neutral step | **Problem 4.4** | VJ, VT1, VG2, VD2, VT |
+| `virtualBounded` | virtual satellite chain of bounded periods, `n ≫ 1` | **Problem 4.4** | VT1, VD1, VT |
+| `virtualNearNeutral` | virtual near-neutral step | **Problem 4.4** | VT1, VG2, VD2, VT |
 
 ### What is proved
 
@@ -361,13 +364,27 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   the survey (§4.3: growth at most exponential in the relative period). The
   families of the renormalization levels to which it applies, and the quadratic-like restrictions
   of `f_c^p` to domains, are open.
-* `Mlc/Research/VirtualShrinking.lean`: what the dynamical estimate of Lemma VT says. For a cost
+* `Mlc/Research/VirtualShrinking.lean`: what the dynamical estimate of the hull form of Lemma VT
+  says. For a cost
   with non-negative terms and divergent partial sums, such as the canonical cost of a degeneration
   bound, `VirtualJuliaNest.SeparationEstimate` is equivalent to the shrinking of the virtual hulls to
   their origins (`VirtualJuliaNest.separationEstimate_iff`), and `Geometry.virtualTransfer_hulls_shrink`
-  derives that shrinking from `VirtualTransfer`. So the dynamical content of VT is that the diameters
-  of the virtual hulls tend to zero, the analogue of the shrinking of the parameter pieces for T; the
-  nest and the phase–parameter chart of VT are the rest.
+  derives that shrinking from `VirtualHullTransfer`. So the dynamical content of the hull form is that
+  the diameters of the virtual hulls tend to zero, the analogue of the shrinking of the parameter
+  pieces for T; the nest and the phase–parameter chart are the rest.
+* `Mlc/Research/Problem44.lean` and `Mlc/Research/VirtualNest.lean`: the virtual transfer without
+  virtual Julia sets. The root consumes only the parameter nest of the virtual transfer, so Lemma
+  VT (`Geometry.VirtualTransfer`) is a statement of the same shape as Lemma T: a degeneration bound
+  on the virtual levels gives a parameter realization of the canonical budget. The survey's route,
+  the partially invariant virtual Julia sets, is one way to prove it, and is checked as a theorem:
+  Lemma VJ (`Geometry.VirtualJulia`) and the hull form of the transfer
+  (`Geometry.VirtualHullTransfer`: a nest, a phase–parameter chart into the hulls and the
+  separation estimate of the hulls) give Lemma VT (`Geometry.virtualTransfer_of_hulls`), and with
+  VT1, VD1, VG2, VD2 the a priori-control package of the virtual Molecule
+  (`Geometry.virtualControl`). Neither VJ nor the hull form is a lemma of the programme, so the
+  programme is `ProgrammeInput` with one field fewer and a weaker VT: the old pair implies the new
+  field. As for Lemma T, VT is equivalent to its moduli form (`Geometry.VirtualNest`: a connected
+  nest in `M` around `c` whose moduli add up to infinity, `Geometry.virtualTransfer_iff_virtualNest`).
 * `Mlc/Research/QuasiInvariance.lean`: the quasi-monotonicity of the extremal width under a change
   of chart.
   `QcEmbedding Ω φ K` is a `C¹` embedding of an open set with invertible derivative and dilatation
@@ -500,17 +517,20 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   pseudo-Siegel degenerations); like `Geometry` it is
   a parameter of the statements, and that the sets are the dynamical ones is the faithfulness of the
   dictionary, which the structure does not contain. The statements are dictionary-dependent: for a
-  dictionary with no towers the five geometric statements are vacuous and `Yoccoz` carries the whole
+  dictionary with no towers the six geometric statements are vacuous and `Yoccoz` carries the whole
   content, and the comparison is more than a bound on widths (for round level sets of constant
   width it asserts a nest in `M` with moduli bounded below, which gives the local connectivity at
-  `c`). The link between the virtual level sets and the virtual Julia nest of VJ is not stated.
+  `c`). The virtual level sets are not linked to the virtual Julia hulls of the survey's route.
   For these sets, Lemma G is stated as collars at the large-period jumps
   (`UnboundedCollars`, `VirtualCollars`), Lemma D as stacked annuli (`UnboundedStacked`,
-  `VirtualStacked`), and Lemma T as the phase–parameter comparison (`Comparison`); the abstract
-  fields `UnboundedJumpCap`, `UnboundedDichotomy`, `VirtualJumpCap`, `VirtualLinearDichotomy` and
-  `Transfer` are derived from them. `MLC.mlc_of_levelGeometry`: MLC from the six published lemmas,
-  the Teichmüller contraction for the pseudo-Siegel and for the virtual levels (TC′, VT1), VJ, VD1,
-  VT, and these five geometric statements.
+  `VirtualStacked`, the latter for the virtual towers of both subcases: with the error `A' p` a
+  function of the period it gives the dichotomy VD1 of the bounded subcase as well as the linear
+  dichotomy VD2, `WidthTower.LinearDichotomy.toDichotomy`), and Lemmas T and VT as the
+  phase–parameter comparison of the moduli of the levels (`Comparison`, `VirtualComparison`); the
+  abstract fields `UnboundedJumpCap`, `UnboundedDichotomy`, `VirtualJumpCap`, `VirtualDichotomy`,
+  `VirtualLinearDichotomy`, `Transfer` and `VirtualTransfer` are derived from them. `MLC.mlc_of_levelGeometry`: MLC from the six published lemmas,
+  the Teichmüller contraction for the pseudo-Siegel and for the virtual levels (TC′, VT1), and these
+  six geometric statements.
 * `Mlc/Research/Dimension.lean`: the dimension of the fractal against the smooth curves of the
   moduli. The image of a `C¹` loop has Hausdorff dimension at most `1` (`IsLoop.dimH_range_le`), so
   countably many loops cover no set of larger dimension. A `C¹` embedding with invertible
@@ -583,7 +603,7 @@ The assembly (`ProgrammeInput.completion`, `.problem43`, `.problem44`, `RootInpu
 
 The survey states the cases, Theorems 4.1 and 4.2, the two problems, and, for Problem 4.4,
 the strategy of partially invariant virtual Julia sets. It does not state the lemmas TC′, G,
-D, VT1, VD1, VG2, VD2. They are the reading proposed here, from the place where the proof of
+D, VT1, VD1, VG2, VD2, VT. They are the reading proposed here, from the place where the proof of
 Theorem 4.1 stops: its two uniformities fail for unbounded relative periods, the factor
 `Δ^p` of the Teichmüller contraction (§4.3: "Alternative (ii) is prevented by the Teichmüller
 contraction") and the additive error `O_{p_n}(1)` of (4.3) (§4.2: "the period `p_n` is
@@ -670,14 +690,20 @@ roadmap, not claims of the survey.
   interval better than `1/2`-Hölder (given Shishikura's theorem). Seventh step (done,
   `CollarCriterion.lean`): the chain closes at a point, collars at the jumps, the linear dichotomy
   and the comparison give the local connectivity of `M` at `c` with a logarithmic depth bound
-  (`Geometry.locallyConnectedAt_of_collars_and_comparison`). Next: `PhaseParameter` itself (the
+  (`Geometry.locallyConnectedAt_of_collars_and_comparison`). Eighth step (done, `Problem44.lean`,
+  `VirtualNest.lean`, `LevelGeometry.lean`): the virtual transfer VT has the same shape as T, a
+  degeneration bound on the virtual levels gives a parameter realization of the canonical budget
+  (`Geometry.VirtualTransfer`), equivalent to a nest with divergent moduli
+  (`Geometry.virtualTransfer_iff_virtualNest`) and, by the same step as for T, implied by the
+  virtual phase–parameter comparison (`LevelGeometry.virtualTransfer`); the survey's route
+  through the virtual Julia hulls (VJ and the hull form with a chart) gives it too
+  (`Geometry.virtualTransfer_of_hulls`) and is not needed. Next: `PhaseParameter` itself (the
   phase–parameter
   relation of Lyubich (§3.9) with the quasi-additivity law), which compares the moduli of the
   dynamical annuli of the tower with the parameter annuli; that correspondence is
   quasi-conformal and comes with no `C¹` chart, so the construction of the nest from the bound
-  is what stays open. VT has the same shape with the dynamical hulls of
-  `VirtualJuliaNest.SeparationEstimate` instead of annuli around the point; its geometric half is
-  not yet written. Risk: the conformal geometry is not in Mathlib.
+  is what stays open, for the virtual levels as for the others. Risk: the conformal geometry is not
+  in Mathlib.
 * **Y, TC, B, A, N, QG (published).** Formalize the cited theorems in the form of a parameter
   realization or of the estimate. Y is Yoccoz's puzzle theorem; TC is the Teichmüller
   contraction of §4.3; B, A and N are long research papers; QG is the 71-page theorem of
@@ -720,15 +746,22 @@ roadmap, not claims of the survey.
   in the round model the two are equivalent; that the annuli of the dynamical levels contain such
   sub-annuli, pullbacks of the shallower annulus along the critical orbit with the additive loss, is
   the dynamical statement that is open.
-* **VJ.** The minimal connected hull in `K_c` of the Cantor small Julia set and the critical
-  return window exists in Lean (`VirtualJuliaNest.carrier`); the lemma is that it lies inside
-  `J_c` and is partially invariant. First step (proposal): the real parameters, where the
-  MLC is known (§4.3 with §4.2, [14]), as a test of the statement.
+* **The virtual Julia sets (the survey's route to VT; no longer a lemma).** The minimal connected
+  hull in `K_c` of the Cantor small Julia set and the critical return window exists in Lean
+  (`VirtualJuliaNest.carrier`); the statement of the route (`Geometry.VirtualJulia`) is that it
+  lies inside `J_c` and is partially invariant, and with the hull form of the transfer it gives
+  VT. First step (proposal): the real parameters, where the MLC is known (§4.3 with §4.2, [14]),
+  as a test of the statement.
 * **VT1, VD1.** *Heuristic:* the virtual levels of a bounded chain behave like the satellite
-  levels of Theorem 4.1, with the critical orbit contained in the hull only up to a finite
-  number of returns, so that the Teichmüller contraction (VT1, shared with the near-neutral
-  subcase) is applied to a partially invariant system. First step (proposal): the first
-  return map to the virtual hull and its degree.
+  levels of Theorem 4.1, so that the Teichmüller contraction (VT1, shared with the near-neutral
+  subcase, the same statement as TC′ for another tower) is applied to a partially invariant
+  system. VD1 has the geometric form of VD2: stacked annuli of the virtual levels
+  (`LevelGeometry.virtualDichotomy`; for bounded relative periods the linear error is a constant).
+  First step (proposal): the first return map to the virtual hull and its degree. The source of
+  the Teichmüller contraction is not a chart between consecutive annuli: in Dudko–Lyubich
+  (arXiv:2309.02107, §2.5) it is the contraction of the renormalization operator on Teichmüller
+  space, which makes the renormalization orbits escape at most linearly (`W(Y_n ∖ X_n) = O(Δ^n)`),
+  so VT1 and TC′ have no geometric reduction of the kind of G, D and T here.
 * **VG2, VD2.** The near-neutral step is a big relative period in the virtual chain; the
   cap at large relative period and the linear error are those of G and D for the virtual hull,
   after the pseudo-Siegel regularization (Figure 14, left loop). They wait for G and D.
@@ -879,7 +912,7 @@ first heuristic and the others checked.
    certified bound on the area of `R`; it contains no statement about local connectivity at a
    point of `R`.
 3. *No statement and no reduction of the programme uses the grid.* The declaration-level cones of
-   the sixteen statements of `ProgrammeInput` and of the five reductions of `LevelGeometry.lean`
+   the fifteen statements of `ProgrammeInput` and of the seven reductions of `LevelGeometry.lean`
    contain no declaration of the grid (checked on the exported dependency graph; the Progress page
    computes which objects each cone reaches). The theorems `MLC.mlc_conjecture`,
    `MLC.mlc_of_programme` and `MLC.mlc_of_levelGeometry` do reach the grid, through the three

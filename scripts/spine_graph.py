@@ -50,6 +50,7 @@ from programme import (
     QUASI_INVARIANCE_ROOTS,
     SHARPNESS_ROOT,
     TAIL_ROOTS,
+    VIRTUAL_HULL_ROUTE_ROOTS,
     VIRTUAL_SHRINKING_ROOTS,
     check_catalogue,
     class_shares,
@@ -190,6 +191,7 @@ SIDE_ROOTS = (
     *NEST_ROOTS,
     *MULTIPLICITY_ROOTS,
     *VIRTUAL_SHRINKING_ROOTS,
+    *VIRTUAL_HULL_ROUTE_ROOTS,
     *QUASI_INVARIANCE_ROOTS,
     *COLLAR_ROOTS,
     *LEVEL_JUMP_ROOTS,
@@ -1093,22 +1095,29 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     add_lemma(neutral, "virtualJumpCap", below=True)
     add_lemma(neutral, "virtualLinearDichotomy", below=True)
     add_lemma(p44, "virtualTeichmuller")
-    add_lemma(p44, "virtualJulia")
     add_lemma(p44, "virtualTransfer")
     side_bud(
-        VIRTUAL_SHRINKING_ROOTS,
+        (*VIRTUAL_SHRINKING_ROOTS, *VIRTUAL_HULL_ROUTE_ROOTS),
         "prog:virtual_shrinking",
-        "What VT says about the hulls",
-        "separation estimate ⇔ hulls shrink",
-        "Checked in Lean (VirtualJuliaNest.separationEstimate_iff, "
-        "Geometry.virtualTransfer_hulls_shrink). For a cost with non-negative terms and "
-        "divergent partial sums, such as the canonical cost of a degeneration bound, the "
-        "dynamical separation estimate of Lemma VT is equivalent to the shrinking of the "
-        "virtual hulls to their origins: for every ε the closure of the n-th hull lies in the "
-        "ε-ball around its origin for n large. So the dynamical content of Lemma VT is that "
-        "the diameters of the virtual hulls tend to zero, the analogue of the shrinking of "
-        "the parameter pieces for Lemma T. The nest in the parameter plane, the "
-        "phase–parameter chart and the proof that the hulls shrink stay open.",
+        "The survey's route: virtual Julia hulls",
+        "VJ + hull form ⇒ VT · separation ⇔ hulls shrink",
+        "Checked in Lean (Geometry.virtualTransfer_of_hulls, Geometry.virtualControl, "
+        "VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink). "
+        "The survey builds the nest of Lemma VT from partially invariant virtual Julia sets. "
+        "Lemma VJ (Geometry.VirtualJulia) asks for a virtual Julia nest with its hulls inside "
+        "J_c and partial invariance; the hull form of the transfer "
+        "(Geometry.VirtualHullTransfer) gives, from a degeneration bound on the virtual levels, "
+        "a connected nest, a phase–parameter chart into the hulls and the dynamical "
+        "separation estimate of the hulls; the chart transports that estimate to the pieces "
+        "of the nest, so VJ and the hull form give Lemma VT, and with Lemmas VT1, VD1, VG2 and "
+        "VD2 the a priori-control package of the virtual Molecule. The programme asks for "
+        "the weaker Lemma VT alone: neither VJ nor the hull form is one of its lemmas. For a "
+        "cost with non-negative terms and divergent partial sums, such as the canonical cost "
+        "of a degeneration bound, the dynamical separation estimate of the hulls is "
+        "equivalent to their shrinking to their origins: for every ε the closure of the n-th "
+        "hull lies in the ε-ball around its origin for n large, the analogue of the shrinking "
+        "of the parameter pieces for Lemma T. That the hulls exist, that they shrink and the "
+        "nest and the chart stay open.",
         lemma_nodes["virtualTransfer"],
     )
 
@@ -1189,25 +1198,29 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
             "Checked in Lean (MLC.mlc_of_levelGeometry, LevelGeometry, "
             "LevelGeometry.UnboundedCollars, LevelGeometry.UnboundedStacked, "
             "LevelGeometry.VirtualCollars, LevelGeometry.VirtualStacked, "
-            "LevelGeometry.Comparison). A LevelGeometry is a dictionary together with the "
+            "LevelGeometry.Comparison, LevelGeometry.VirtualComparison). A LevelGeometry is a "
+            "dictionary together with the "
             "level sets of its towers, the sets that define the degeneration of the levels. "
             "Lemma G is stated for them as collars of bounded dilatation and definite modulus "
             "at the jumps at the levels of large relative period, and Lemma D as stacked "
             "annuli, for the tower of unbounded satellite type (Problem 4.3) and for the "
-            "virtual near-neutral tower (Problem 4.4); Lemma T is the phase–parameter "
-            "comparison of the moduli of the levels with those of a nest in M. The abstract "
-            "fields UnboundedJumpCap, UnboundedDichotomy, VirtualJumpCap, "
-            "VirtualLinearDichotomy and Transfer are derived from them "
+            "virtual towers (Problem 4.4: Lemma G for the near-neutral subcase, Lemma D for "
+            "both subcases, the error of the stacked annuli being a function of the period); "
+            "Lemma T is the phase–parameter "
+            "comparison of the moduli of the levels with those of a nest in M, and Lemma VT "
+            "the same comparison for the virtual levels. The abstract "
+            "fields UnboundedJumpCap, UnboundedDichotomy, VirtualJumpCap, VirtualDichotomy, "
+            "VirtualLinearDichotomy, Transfer and VirtualTransfer are derived from them "
             "(LevelTower.largePeriodJumpCap_of_collars, LevelTower.linearDichotomy_of_stacked, "
-            "Geometry.transfer_of_comparison), and MLC follows from the six published lemmas, "
-            "the Teichmüller contraction for the pseudo-Siegel and for the virtual levels, the "
-            "virtual Julia sets, the dichotomy for the virtual bounded type, the virtual "
-            "transfer and these five geometric statements. That the level sets are the "
+            "Geometry.transfer_of_comparison, LevelGeometry.virtualNest), and MLC follows from "
+            "the six published lemmas, "
+            "the Teichmüller contraction for the pseudo-Siegel and for the virtual levels and "
+            "these six geometric statements. That the level sets are the "
             "dynamical ones (the filled Julia sets and range domains of quadratic-like "
             "restrictions of f_c, or the regularized sets of the pseudo-Siegel levels whose "
             "degeneration is the width of the class of Problem 4.3) is the "
             "faithfulness of the dictionary and is not part of the structure; the statements "
-            "depend on the dictionary (for a dictionary without towers the five are vacuous, "
+            "depend on the dictionary (for a dictionary without towers the six are vacuous, "
             "and the comparison is more than a bound on widths); none of the "
             "statements is proved.",
             assembly,
@@ -1256,7 +1269,8 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Grötzsch–Teichmüller · T ⇔ phase–parameter",
         "Checked in Lean (ConnectedNest.sum_extWidth_loops_le, DivergentModuli.shrinking, "
         "ConnectedNest.sum_extWidth_loops_le_coarse, ConnectedNest.exists_divergentSubnest, "
-        "Geometry.transfer_iff_phaseParameter, concentricNest_divergentModuli, "
+        "Geometry.transfer_iff_phaseParameter, Geometry.virtualTransfer_iff_virtualNest, "
+        "concentricNest_divergentModuli, "
         "extWidth_loopFamily_round). The loops of "
         "the annulus between two consecutive pieces of a nest are the C¹ closed curves in it "
         "that separate the next piece from the complement of the piece (every path from one "
@@ -1278,6 +1292,9 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "increase the moduli. Conversely, a shrinking nest has "
         "a subnest whose annuli contain round annuli of modulus log(3/2)/2π, so Lemma T is "
         "equivalent to the phase–parameter relation in moduli form (Geometry.PhaseParameter), "
+        "and likewise Lemma VT, the virtual transfer, to its moduli form "
+        "(Geometry.VirtualNest: a bound on the virtual levels gives a connected nest "
+        "with divergent moduli), "
         "and the concentric disks give an example of a nest with divergent moduli, so the "
         "notion is satisfiable (the relation over the parameters of M is the open statement). The "
         "construction of the nest from an a priori bound stays open.",

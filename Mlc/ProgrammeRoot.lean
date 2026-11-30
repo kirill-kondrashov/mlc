@@ -20,12 +20,18 @@ they follow from finer lemmas, one structure field each:
 | `neutral` | Theorem 4.2 | Dudko–Lyubich |
 | `quadraticGrowth` | Theorem D, the class `QG_N` | Cheraghi–Shishikura, arXiv:1509.07843 |
 | `unboundedTeichmuller`, `unboundedJumpCap`, `unboundedDichotomy` | Problem 4.3 | proposed reading of §4.4 |
-| `virtualJulia`, `virtualTeichmuller`, `virtualDichotomy`, `virtualJumpCap`,
+| `virtualTeichmuller`, `virtualDichotomy`, `virtualJumpCap`,
   `virtualLinearDichotomy`, `virtualTransfer` | Problem 4.4 | proposed reading of §4.5 |
 
 The theorem `mlc_of_programme` is proved in Lean from these fields for every geometric
 dictionary; the fields themselves are hypotheses, not proved. When a lemma is proved, its
 field is removed from the structure and the theorem constructs it.
+
+The survey's strategy for Problem 4.4, the partially invariant virtual Julia sets, is not a
+field: the root consumes only the parameter nest of the virtual transfer, `virtualTransfer` is
+the virtual analogue of `transfer`, and the hulls are one route to it
+(`Geometry.virtualTransfer_of_hulls`, in `Mlc/Research/Problem44.lean`: the virtual Julia sets
+and the hull form of the transfer give it).
 -/
 
 namespace MLC
@@ -55,8 +61,6 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   unboundedJumpCap : G.UnboundedJumpCap
   /-- Problem 4.3: the dichotomy with an error at most linear in the period -/
   unboundedDichotomy : G.UnboundedDichotomy
-  /-- Problem 4.4: partially invariant virtual Julia sets -/
-  virtualJulia : G.VirtualJulia
   /-- Problem 4.4: Teichmüller contraction for the virtual levels -/
   virtualTeichmuller : G.VirtualTeichmuller
   /-- Problem 4.4, virtual bounded type: the dichotomy -/
@@ -66,15 +70,17 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   virtualJumpCap : G.VirtualJumpCap
   /-- Problem 4.4, virtual near-neutral: the dichotomy with an error linear in the period -/
   virtualLinearDichotomy : G.VirtualLinearDichotomy
-  /-- Problem 4.4: the virtual phase–parameter transfer -/
+  /-- Problem 4.4: the virtual phase–parameter transfer, a parameter nest from a bound on the
+  virtual levels -/
   virtualTransfer : G.VirtualTransfer
 
 namespace Research.ProgrammeInput
 
 variable {G : Geometry}
 
-/-- Every boundary parameter is eligible for the system of the towers with a priori bounds,
-or has a virtual a priori control. -/
+/-- Every boundary parameter is eligible for the system of the towers with a priori bounds: the
+published classes by their lemmas, and the classes of Problems 4.3 and 4.4 by a degeneration
+bound and the transfer (Lemma T for the towers, Lemma VT for the virtual towers). -/
 theorem completion (h : ProgrammeInput G) : G.system.VirtualMoleculeCompletion :=
   { classes := by
       intro c hc
@@ -95,10 +101,12 @@ theorem completion (h : ProgrammeInput G) : G.system.VirtualMoleculeCompletion :
       · obtain ⟨B, hB⟩ := G.hasBound_of_unbounded h.unboundedTeichmuller h.unboundedJumpCap
           h.unboundedDichotomy hc hi hcls
         exact Or.inl (G.eligible_of_hasBound hB)
-      · exact Or.inr (G.virtualControl h.virtualJulia h.virtualTeichmuller h.virtualDichotomy
-          h.virtualJumpCap h.virtualLinearDichotomy h.virtualTransfer hc hi (Or.inl hcls))
-      · exact Or.inr (G.virtualControl h.virtualJulia h.virtualTeichmuller h.virtualDichotomy
-          h.virtualJumpCap h.virtualLinearDichotomy h.virtualTransfer hc hi (Or.inr hcls)) }
+      · obtain ⟨B, hB, hbound⟩ := G.virtual_hasBound h.virtualTeichmuller h.virtualDichotomy
+          h.virtualJumpCap h.virtualLinearDichotomy hc hi (Or.inl hcls)
+        exact Or.inl (G.eligible_of_virtualTransfer h.virtualTransfer hc hi (Or.inl hcls) hB hbound)
+      · obtain ⟨B, hB, hbound⟩ := G.virtual_hasBound h.virtualTeichmuller h.virtualDichotomy
+          h.virtualJumpCap h.virtualLinearDichotomy hc hi (Or.inr hcls)
+        exact Or.inl (G.eligible_of_virtualTransfer h.virtualTransfer hc hi (Or.inr hcls) hB hbound) }
 
 /-- The lemmas of the programme give the first open input of the root: a candidate system
 with its realization. -/

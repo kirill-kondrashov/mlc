@@ -41,10 +41,11 @@ ANNULUS_ROOTS = (
 RECTANGLE_ROOTS = (
     "MLC.Research.extWidth_horizFamily",
 )
-# The results of Mlc/Research/NestModulus.lean, PhaseParameter.lean and DivergentNest.lean
-# that no other result uses.
+# The results of Mlc/Research/NestModulus.lean, PhaseParameter.lean, DivergentNest.lean and
+# VirtualNest.lean that no other result uses.
 NEST_ROOTS = (
     "MLC.Research.Geometry.transfer_iff_phaseParameter",
+    "MLC.Research.Geometry.virtualTransfer_iff_virtualNest",
     "MLC.Research.nonempty_parameterRealization_concentric",
     "MLC.Research.ConnectedNest.sum_extWidth_loops_le_coarse",
     "MLC.Research.extWidth_loopFamily_round",
@@ -56,6 +57,12 @@ MULTIPLICITY_ROOTS = (
 # The results of Mlc/Research/VirtualShrinking.lean that no other result uses.
 VIRTUAL_SHRINKING_ROOTS = (
     "MLC.Research.Geometry.virtualTransfer_hulls_shrink",
+)
+# The results of the survey's hull route (Mlc/Research/Problem44.lean) that no other result uses:
+# Lemma VT from the virtual Julia sets, and the a priori-control package of the virtual Molecule.
+VIRTUAL_HULL_ROUTE_ROOTS = (
+    "MLC.Research.Geometry.virtualTransfer_of_hulls",
+    "MLC.Research.Geometry.virtualControl",
 )
 # The results of Mlc/Research/QuasiInvariance.lean that no other result uses.
 QUASI_INVARIANCE_ROOTS = (
@@ -278,17 +285,6 @@ LEMMAS: tuple[Lemma, ...] = (
         reduction="MLC.Research.LevelGeometry.unboundedDichotomy",
     ),
     Lemma(
-        "virtualJulia",
-        f"{GEOMETRY}.VirtualJulia",
-        "Lemma VJ · virtual Julia set",
-        "Problem 4.4",
-        "problem44",
-        "§4.5, partially invariant virtual Julia sets (Dudko–Kahn–Lyubich)",
-        "A parameter of the virtual Molecule has a connected hull of the Cantor small Julia "
-        "sets inside J_c that contains the critical orbit up to a finite number of first "
-        "returns and is partially invariant.",
-    ),
-    Lemma(
         "virtualTeichmuller",
         f"{GEOMETRY}.VirtualTeichmuller",
         "Lemma VT1 · virtual Teichmüller",
@@ -305,6 +301,7 @@ LEMMAS: tuple[Lemma, ...] = (
         "problem44",
         "§4.5 with §4.3; proposed reading",
         "The dichotomy (4.6) holds for the virtual levels of bounded relative periods.",
+        reduction="MLC.Research.LevelGeometry.virtualDichotomy",
     ),
     Lemma(
         "virtualJumpCap",
@@ -335,10 +332,15 @@ LEMMAS: tuple[Lemma, ...] = (
         "Lemma VT · virtual transfer",
         "Problem 4.4",
         "problem44",
-        "§4.5, phase–parameter transfer for virtual hulls",
-        "A bound on the degeneration of the virtual levels gives a connected parameter nest, "
-        "a phase–parameter chart into the virtual hulls, and the dynamical separation "
-        "estimate of the canonical budget.",
+        "§4.5, the parameter side of the strategy of partially invariant virtual Julia sets",
+        "A bound on the degeneration of the virtual levels gives a connected parameter nest "
+        "with the separation estimate of the canonical budget: the virtual analogue of "
+        "Lemma T, and all that the root consumes of the virtual strategy. The survey's route "
+        "builds the nest from partially invariant virtual Julia sets (a hull of the Cantor "
+        "small Julia sets inside J_c with partial invariance, and a phase–parameter chart "
+        "into the hulls); it is checked as a theorem, and the programme asks only for the "
+        "nest.",
+        reduction="MLC.Research.LevelGeometry.virtualTransfer",
     ),
 )
 
@@ -352,10 +354,9 @@ CLASSES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("unboundedSatellite", "Unbounded satellite (Problem 4.3)",
      ("unboundedTeichmuller", "unboundedJumpCap", "unboundedDichotomy", "transfer")),
     ("virtualBounded", "Virtual bounded type (Problem 4.4)",
-     ("virtualJulia", "virtualTeichmuller", "virtualDichotomy", "virtualTransfer")),
+     ("virtualTeichmuller", "virtualDichotomy", "virtualTransfer")),
     ("virtualNearNeutral", "Virtual near-neutral (Problem 4.4)",
-     ("virtualJulia", "virtualTeichmuller", "virtualJumpCap", "virtualLinearDichotomy",
-      "virtualTransfer")),
+     ("virtualTeichmuller", "virtualJumpCap", "virtualLinearDichotomy", "virtualTransfer")),
 )
 
 LEMMA = {lemma.key: lemma for lemma in LEMMAS}

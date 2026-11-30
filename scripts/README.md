@@ -22,7 +22,7 @@ thing, so both count as theorems), and the **Progress** tab (the controls of the
 figure disappear there).
 
 `programme.py` is the catalogue of the programme for Problems 4.3 and 4.4: the
-eight classes of boundary parameters, the sixteen statements of the programme (the
+eight classes of boundary parameters, the fifteen statements of the programme (the
 fields of `MLC.Research.ProgrammeInput` in `Mlc/ProgrammeRoot.lean`, named
 "Lemma T", "Lemma G", and so on as nodes of the graph), their sources, and the
 status of each: open while it is a field (a hypothesis) of a proposed reading,

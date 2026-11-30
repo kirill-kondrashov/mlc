@@ -21,5 +21,6 @@ import Mlc.Research.Dimension
 import Mlc.Research.BoundarySplit
 import Mlc.Research.PeanoObject
 import Mlc.Research.VirtualShrinking
+import Mlc.Research.VirtualNest
 import Mlc.Research.TailInvariance
 import Mlc.ProgrammeRoot

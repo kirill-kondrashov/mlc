@@ -127,6 +127,12 @@ def LinearDichotomy : Prop :=
   ∀ C : ℝ, 0 < C → ∃ c : ℝ, 0 < c ∧ ∃ A : ℝ, 0 ≤ A ∧
     ∀ k n, T.Amplifies c (fun p => A * p) k n ∨ T.Jumps C (k + n)
 
+/-- The linear dichotomy is a dichotomy: the error `p ↦ A p` is a function of the period. -/
+theorem LinearDichotomy.toDichotomy {T : WidthTower} (h : T.LinearDichotomy) : T.Dichotomy :=
+  fun C hC => by
+    obtain ⟨c, hc, A, -, hA⟩ := h C hC
+    exact ⟨c, hc, fun p => A * p, hA⟩
+
 /-- Amplification at a fixed distance between levels, with a constant `c` such that
 `c · 2^{n₀} ≥ 2` and an error that does not depend on the period: the estimate (4.3) of
 the primitive levels together with (4.5) of the anti-Molecule condition. -/

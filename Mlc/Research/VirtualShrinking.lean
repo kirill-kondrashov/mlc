@@ -3,14 +3,15 @@ import Mlc.Research.Problem44
 /-!
 # What the virtual separation estimate says
 
-`VirtualJuliaNest.SeparationEstimate cost` is the dynamical estimate that Lemma VT
-(`Geometry.VirtualTransfer`, Problem 4.4) must supply on the virtual hulls: for every `ε` there is a
+`VirtualJuliaNest.SeparationEstimate cost` is the dynamical estimate that the hull form of Lemma VT
+(`Geometry.VirtualHullTransfer`, the survey's route to Problem 4.4) supplies on the virtual hulls:
+for every `ε` there is a
 bound `C` such that a point of the closure of the `n`-th hull that is `ε`-far from its origin forces
 the partial cost sum `∑_{j<n} cost j` below `C`. For a cost with non-negative terms and divergent
 partial sums, such as the canonical cost of a degeneration bound, the estimate is equivalent to the
 shrinking of the hulls to their origins (`VirtualJuliaNest.separationEstimate_iff`): every
 neighbourhood of the origin of the `n`-th hull contains its closure for `n` large. So the dynamical
-content of Lemma VT is that the virtual hulls have diameters that tend to zero
+content of the hull form is that the virtual hulls have diameters that tend to zero
 (`Geometry.virtualTransfer_hulls_shrink`), the analogue of the shrinking of the parameter pieces
 for Lemma T (`ConnectedNest.separationEstimate_of_shrinking`).
 -/
@@ -60,10 +61,10 @@ namespace Geometry
 
 variable (G : Geometry)
 
-/-- **Lemma VT shrinks the virtual hulls.** If the virtual transfer holds, the closure of the
-`n`-th virtual hull of a parameter with a degeneration bound on the virtual levels lies in every
-neighbourhood of its origin, for `n` large. -/
-theorem virtualTransfer_hulls_shrink (hVT : G.VirtualTransfer) {c : ℂ}
+/-- **The hull form of Lemma VT shrinks the virtual hulls.** If the hull form of the virtual
+transfer holds, the closure of the `n`-th virtual hull of a parameter with a degeneration bound on
+the virtual levels lies in every neighbourhood of its origin, for `n` large. -/
+theorem virtualTransfer_hulls_shrink (hVT : G.VirtualHullTransfer) {c : ℂ}
     (hc : c ∈ MLC.Quadratic.MandelbrotSet) (hv : G.IsVirtual c) (V : VirtualJuliaNest c)
     (h1 : V.HullWithinJulia) (h2 : V.PartialInvariance) {B : ℝ} (hB : 0 < B)
     (hbound : ∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) {ε : ℝ} (hε : 0 < ε) :

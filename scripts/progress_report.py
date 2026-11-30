@@ -86,6 +86,14 @@ MULTIPLICITY_THEOREM = re.compile(
 VIRTUAL_SHRINKING_THEOREM = re.compile(
     r"^\s*theorem\s+virtualTransfer_hulls_shrink\b", re.MULTILINE
 )
+VIRTUAL_HULL_ROUTE_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer_of_hulls\b", re.MULTILINE
+)
+VIRTUAL_NEST_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer_iff_virtualNest\b", re.MULTILINE
+)
+LEVEL_VIRTUAL_TRANSFER_THEOREM = re.compile(r"^\s*theorem\s+virtualTransfer\b", re.MULTILINE)
+LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(r"^\s*theorem\s+virtualDichotomy\b", re.MULTILINE)
 PROGRAMME_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_programme\b", re.MULTILINE)
 
 PROGRESS_MILESTONES = (
@@ -145,6 +153,14 @@ PROGRESS_MILESTONES = (
      "phase–parameter comparison for the level sets of the dictionary replace five of the "
      "abstract lemmas", LEVEL_GEOMETRY_THEOREM, 1),
     ("MLC from the lemmas of the programme", PROGRAMME_THEOREM, 1),
+    ("Lemma VT needs no virtual Julia set: Lemma VJ and the hull form of the transfer give it, "
+     "and the programme asks for the parameter nest alone", VIRTUAL_HULL_ROUTE_THEOREM, 1),
+    ("Lemma VT is equivalent to its moduli form: a bound on the virtual levels gives a "
+     "connected nest with divergent moduli", VIRTUAL_NEST_THEOREM, 1),
+    ("Lemma VT from the virtual phase–parameter comparison of the moduli of the virtual levels "
+     "with those of a nest in M", LEVEL_VIRTUAL_TRANSFER_THEOREM, 1),
+    ("Lemma VD1 from the stacked annuli of the virtual levels: the linear error is a function "
+     "of the period", LEVEL_VIRTUAL_DICHOTOMY_THEOREM, 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 
@@ -223,7 +239,8 @@ PROGRESS_ROUTES = (
         "range": (0.24, 0.46),
         "probability": 0.20,
         "color": "#a78bfa",
-        "next": r"Prove collars, hulls in $J$, and a divergent transfer budget.",
+        "next": r"Prove the virtual phase–parameter comparison, collars at the large-period jumps "
+                r"and the virtual Teichmüller contraction.",
     },
     {
         "id": "3",

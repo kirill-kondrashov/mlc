@@ -21,9 +21,8 @@ The survey's strategy: *partially invariant virtual Julia sets of `M^(s)`*, the 
 of the Cantor small Julia sets inside `J_f`, which contain the critical orbit only up to an
 appropriate number of first returns (`VirtualJuliaNest` in `Mlc/Research/VirtualMolecule.lean`).
 
-The decomposition proposed here follows the three parts of `VirtualMoleculeAPrioriControl`:
+The decomposition proposed here asks what the logic of the programme needs of that strategy:
 
-* **Lemma VJ** the virtual Julia nest with its hull inside `J_c` and partial invariance;
 * **Lemma VT1** (both subcases): the Teichmüller contraction for the virtual levels, which
   caps the jumps of the degeneration at the virtual levels of small relative period;
 * **Lemma VD1** (first subcase): the dichotomy (4.6) for the virtual levels of bounded
@@ -34,8 +33,23 @@ The decomposition proposed here follows the three parts of `VirtualMoleculeAPrio
   the period for the virtual near-neutral step, which need the pseudo-Siegel regularization
   of Problem 4.3, so that `WidthTower.aPrioriBounds_of_tails` applies;
 * **Lemma VT** the virtual phase–parameter transfer: a degeneration bound on the virtual levels
-  gives a connected parameter nest, a phase–parameter chart into the virtual hulls and the
-  dynamical separation estimate of the canonical budget.
+  gives a connected nest in `M` around `c` with the separation estimate of the canonical budget,
+  that is, a parameter realization of the budget (`Geometry.VirtualTransfer`). It is the virtual
+  analogue of Lemma T (`Geometry.Transfer`), and it is all that the root consumes of the virtual
+  strategy: the nest, whose pieces then shrink to `c`.
+
+**The survey's route to Lemma VT is checked, and is not a lemma of the programme.** The virtual
+Julia sets give a nest by a chain of three statements: Lemma VJ (`Geometry.VirtualJulia`), the
+virtual Julia nest with its hulls inside `J_c` and partial invariance; the hull form of the
+transfer (`Geometry.VirtualHullTransfer`), which gives, from a degeneration bound, a connected
+nest, a phase–parameter chart into the hulls and the dynamical separation estimate of the hulls;
+and the transport of that estimate through the chart to the parameter pieces
+(`VirtualPhaseParameter.parameterSeparationEstimate`). `Geometry.virtualTransfer_of_hulls` proves
+that Lemma VJ and the hull form give Lemma VT, and `Geometry.virtualControl` that, with
+Lemmas VT1, VD1, VG2 and VD2, they give the a priori-control package of the virtual Molecule
+(`VirtualMoleculeAPrioriControl`). The programme asks for the weaker Lemma VT alone: the hull
+route is one way to prove it. Whether a statement about the hulls is easier than a statement about
+a nest of parameter pieces is not decided here.
 
 The survey states only the strategy. The lemmas are the proposed reading, as in
 `Mlc/Research/Problem43.lean`. In particular the survey describes the near-neutral subcase by
@@ -57,10 +71,10 @@ variable (G : Geometry)
 /-- The parameters of the two virtual subcases. -/
 def IsVirtual (c : ℂ) : Prop := G.cls c = .virtualBounded ∨ G.cls c = .virtualNearNeutral
 
-/-- **Lemma VJ (Problem 4.4).** A parameter of the virtual Molecule has a partially invariant
-virtual Julia set: the connected hull of the Cantor small Julia sets with a finite critical
-return window lies inside `J_c`, and the first-return window maps the invariant part into
-the hull. -/
+/-- **Lemma VJ (the survey's route to Lemma VT, not a lemma of the programme).** A parameter of
+the virtual Molecule has a partially invariant virtual Julia set: the connected hull of the
+Cantor small Julia sets with a finite critical return window lies inside `J_c`, and the
+first-return window maps the invariant part into the hull. -/
 def VirtualJulia : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet → G.IsVirtual c →
     ∃ V : VirtualJuliaNest c, V.HullWithinJulia ∧ V.PartialInvariance
@@ -91,15 +105,46 @@ def VirtualLinearDichotomy : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet →
     G.cls c = .virtualNearNeutral → ∃ T, G.vtower c = some T ∧ T.LinearDichotomy
 
-/-- **Lemma VT (Problem 4.4).** The virtual phase–parameter transfer: a degeneration bound
-on the virtual levels gives a connected parameter nest, a phase–parameter chart into the
-virtual hulls, and the dynamical separation estimate of the canonical budget. -/
-def VirtualTransfer : Prop :=
+/-- **The hull form of the virtual transfer (the survey's route, not a lemma of the
+programme).** For a virtual Julia nest `V` with its hulls inside `J_c` and partial invariance, a
+degeneration bound on the virtual levels gives a connected nest in `M` around `c`, a
+phase–parameter chart from its pieces into the hulls, and the dynamical separation estimate of
+the canonical budget on the hulls. -/
+def VirtualHullTransfer : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, G.IsVirtual c →
     ∀ V : VirtualJuliaNest c, V.HullWithinJulia → V.PartialInvariance →
       ∀ (B : ℝ) (hB : 0 < B), (∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) →
         ∃ (D : ConnectedNest MLC.Quadratic.MandelbrotSet c) (_ : VirtualPhaseParameter c V D),
           V.SeparationEstimate (ReturnBudget.ofBound B hB).cost
+
+/-- **Lemma VT (Problem 4.4).** The virtual phase–parameter transfer: a degeneration bound on
+the virtual levels gives a connected nest in `M` around `c` with the separation estimate of the
+canonical budget. It is the virtual analogue of Lemma T (`Geometry.Transfer`), and the parameter
+side of the virtual-Molecule strategy, which is all that the root consumes. -/
+def VirtualTransfer : Prop :=
+  ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet → G.IsVirtual c →
+    ∀ (B : ℝ) (hB : 0 < B), (∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) →
+      Nonempty (ParameterRealization MLC.Quadratic.MandelbrotSet c (ReturnBudget.ofBound B hB))
+
+/-- **The survey's route gives Lemma VT.** Lemma VJ gives a virtual Julia nest `V`, the hull
+form of the transfer gives a nest `D` and a chart `P` with the separation estimate of the hulls,
+and the chart transports the estimate to the pieces of `D`
+(`VirtualPhaseParameter.parameterSeparationEstimate`). -/
+theorem virtualTransfer_of_hulls (hJ : G.VirtualJulia) (hVT : G.VirtualHullTransfer) :
+    G.VirtualTransfer := by
+  intro c hc hi hv B hB hbound
+  obtain ⟨V, hV1, hV2⟩ := hJ c hc hi hv
+  obtain ⟨D, P, hsep⟩ := hVT c hc hv V hV1 hV2 B hB hbound
+  exact ⟨⟨D, P.parameterSeparationEstimate hsep⟩⟩
+
+/-- **A virtual degeneration bound and Lemma VT make a parameter eligible.** The canonical
+budget of the bound has linear loss, and Lemma VT realizes it. -/
+theorem eligible_of_virtualTransfer (h : G.VirtualTransfer) {c : ℂ}
+    (hc : c ∈ MLC.Quadratic.MandelbrotSet) (hi : c ∉ interior MLC.Quadratic.MandelbrotSet)
+    (hv : G.IsVirtual c) {B : ℝ} (hB : 0 < B)
+    (hbound : ∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) : G.system.Eligible c :=
+  G.eligible_of_realization (h c hc hi hv B hB hbound)
+    (ReturnBudget.ofBound_linearLossControl B hB)
 
 /-- The lemmas VT1, VD1, VG2 and VD2 give a priori bounds for the virtual degeneration. -/
 theorem virtual_hasBound (hT1 : G.VirtualTeichmuller) (hD1 : G.VirtualDichotomy)
@@ -127,11 +172,13 @@ theorem virtual_hasBound (hT1 : G.VirtualTeichmuller) (hD1 : G.VirtualDichotomy)
     obtain ⟨B, hBd⟩ := T.aPrioriBounds_of_tails hC hTeich hL hDich
     exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
 
-/-- **Virtual a priori control.** The lemmas of Problem 4.4 give the a priori-control package of
-the virtual Molecule at every parameter of the two virtual subcases. -/
+/-- **Virtual a priori control (the survey's route).** Lemma VJ, the hull form of the transfer and
+the lemmas VT1, VD1, VG2 and VD2 of Problem 4.4 give the a priori-control package of the virtual
+Molecule at every parameter of the two virtual subcases. The programme does not use this
+package: it needs Lemma VT (`virtualTransfer_of_hulls`, `eligible_of_virtualTransfer`). -/
 theorem virtualControl (hJ : G.VirtualJulia) (hT1 : G.VirtualTeichmuller)
     (hD1 : G.VirtualDichotomy) (hG2 : G.VirtualJumpCap) (hD2 : G.VirtualLinearDichotomy)
-    (hVT : G.VirtualTransfer) {c : ℂ} (hc : c ∈ MLC.Quadratic.MandelbrotSet)
+    (hVT : G.VirtualHullTransfer) {c : ℂ} (hc : c ∈ MLC.Quadratic.MandelbrotSet)
     (hi : c ∉ interior MLC.Quadratic.MandelbrotSet) (hv : G.IsVirtual c) :
     Nonempty (VirtualMoleculeAPrioriControl c) := by
   obtain ⟨V, hV1, hV2⟩ := hJ c hc hi hv
