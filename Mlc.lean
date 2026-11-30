@@ -25,4 +25,6 @@ import Mlc.Research.ChebyshevWitness
 import Mlc.Research.VirtualNest
 import Mlc.Research.TailInvariance
 import Mlc.Research.Consistency
+import Mlc.Research.CopyChains
+import Mlc.Research.TuningWords
 import Mlc.ProgrammeRoot

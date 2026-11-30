@@ -456,7 +456,8 @@ def test_the_cards_are_well_formed_and_complete() -> None:
     for lemma in LEMMAS:
         assert f'href="#n=lemma:{lemma.key}"' in page
     assert page.count('class="tl-c') >= len(rows) * len(ty.OBJECTS)
-    assert page.count("data:image/png;base64,") == len(ty.FRAGMENTS)
+    # the fragments are <img> elements; the figures below them embed their rasters as <image> in SVG
+    assert page.count('src="data:image/png;base64,') == len(ty.FRAGMENTS)
     # without dependency data no class is marked; with it a dot marks an object of a class
     assert 'o-cell on' not in page
     usage = {name: set() for name in LEMMA}

@@ -106,6 +106,10 @@ LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(
 )
 PROGRAMME_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_programme\b", re.MULTILINE)
 CONSISTENCY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_exists_programme\b", re.MULTILINE)
+COPY_CHAIN_THEOREM = re.compile(
+    r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
+)
+TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
 
 PROGRESS_MILESTONES = (
     ("Conditional root", ROOT_THEOREM, 1),
@@ -182,6 +186,12 @@ PROGRESS_MILESTONES = (
     ("MLC is equivalent to the existence of a dictionary that satisfies the programme: a "
      "locally connected set realizes every budget, so the realization statements hold for every "
      "dictionary and the dictionary without towers satisfies the rest", CONSISTENCY_THEOREM, 1),
+    ("Finitely many large copies of M force every nest of copies to shrink: the area argument "
+     "of the survey (bounded geometry of the hyperbolic components), and the shrinking of the "
+     "diameters of the copies with their period as a form of MLC", COPY_CHAIN_THEOREM, 1),
+    ("The tuning monoid acts on binary words by substitution, and its only invertible elements "
+     "are the identity and the exchange of the digits, which is complex conjugation",
+     TUNING_WORDS_THEOREM, 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 
@@ -583,14 +593,27 @@ MATH_OPERATORS = {
     "cdot": "⋅",
     "times": "×",
     "in": "∈",
+    "mapsto": "↦",
+    "pm": "±",
+    "supset": "⊃",
+    "dots": "…",
 }
 MATH_IDENTIFIERS = {
     "pi": "π",
     "mu": "μ",
+    "theta": "θ",
+    "rho": "ρ",
+    "tau": "τ",
+    "kappa": "κ",
+    "delta": "δ",
+    "alpha": "α",
+    "varphi": "φ",
+    "varepsilon": "ε",
     "partial": "∂",
     "varnothing": "∅",
     "infty": "∞",
 }
+MATH_FUNCTIONS = ("log", "min", "max", "arg")
 MATH_SPACES = {",": "0.1667em", " ": "0.2778em"}
 DIGITS = "0123456789"
 
@@ -654,6 +677,12 @@ def _ml_sequence(
         elif token == r"\sqrt":
             radicand, pos = _ml_argument(tokens, pos)
             items.append(f"<msqrt>{radicand}</msqrt>")
+        elif token in (r"\bar", r"\overline"):
+            base, pos = _ml_argument(tokens, pos)
+            items.append(f'<mover accent="true">{base}<mo>‾</mo></mover>')
+        elif len(token) > 1 and token[0] == "\\" and token[1:] in MATH_FUNCTIONS:
+            items.append(f'<mi mathvariant="normal">{token[1:]}</mi>')
+            items.append('<mspace width="0.1667em"></mspace>')
         elif len(token) > 1 and token[0] == "\\" and token[1].isalpha():
             name = token[1:]
             if name in MATH_OPERATORS:
@@ -685,7 +714,7 @@ def _ml_sequence(
             symbol = "−" if token == "-" else "+"
             form = "" if _binary_operator(tokens, pos - 1) else ' form="prefix"'
             items.append(f"<mo{form}>{symbol}</mo>")
-        elif token in ("=", "<", ">", ","):
+        elif token in ("=", "<", ">", ",", ":", ";"):
             items.append(f"<mo>{html.escape(token)}</mo>")
         elif token in ("(", ")", "[", "]"):
             items.append(f'<mo stretchy="false">{token}</mo>')
@@ -1057,16 +1086,23 @@ def map_layers(rows: list[dict[str, object]]) -> list[dict[str, object]]:
     return layers
 
 
-def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
+def map_painting(
+    repo_root: Path,
+    rows: list[dict[str, object]],
+    crop: tuple[int, int, int, int] | None = None,
+) -> list[str]:
     """SVG elements of the certified regions, in paint order.
 
     The coverage masks of consecutive regions are composited into one PNG: the 600 000
     rectangles of the grid layers would weigh 18 MB as vector paths. Disks and the dashed
-    envelope stay vector shapes, between the images, so that the stacking is kept.
+    envelope stay vector shapes, between the images, so that the stacking is kept. With `crop`,
+    a rectangle `(x0, y0, x1, y1)` of the grid of the map, only that part of the masks is
+    composited (for a figure of a detail); the elements keep the coordinates of the map.
     """
     import map_raster  # numpy is needed to draw the map only, not by the commit hook
 
     nx, ny = MAP_GRID
+    cx0, cy0, cx1, cy1 = crop if crop is not None else (0, 0, nx, ny)
     elements: list[str] = []
     canvas = None
 
@@ -1076,8 +1112,8 @@ def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
             return
         uri = map_raster.png_data_uri(map_raster.encode_png(canvas))
         elements.append(
-            f'<image x="0" y="0" width="{nx}" height="{ny}" preserveAspectRatio="none" '
-            f'xlink:href="{uri}"/>'
+            f'<image x="{cx0}" y="{cy0}" width="{cx1 - cx0}" height="{cy1 - cy0}" '
+            f'preserveAspectRatio="none" xlink:href="{uri}"/>'
         )
         canvas = None
 
@@ -1091,10 +1127,13 @@ def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
                 mask = map_raster.decode_png_gray(
                     (repo_root / LAYER_DIR / str(region["file"])).read_bytes()
                 )
+                mask = mask[
+                    cy0 * MAP_SCALE : cy1 * MAP_SCALE, cx0 * MAP_SCALE : cx1 * MAP_SCALE
+                ]
                 canvas = map_raster.composite_masks(
                     [(mask, map_raster.hex_rgb(fill), opacity)],
-                    nx * MAP_SCALE,
-                    ny * MAP_SCALE,
+                    (cx1 - cx0) * MAP_SCALE,
+                    (cy1 - cy0) * MAP_SCALE,
                     canvas,
                 )
             else:
@@ -1636,6 +1675,33 @@ a.lm:hover { filter: brightness(1.15); }
 .rung-body { display: grid; gap: 4px; }
 .rung small { display: block; color: var(--muted); font-size: 12px; }
 .rung-other { font-size: 13px; color: var(--muted); }
+.nk-wrap { margin: 14px 0 0; }
+.nk-wrap .nk-fig { display: block; width: 100%; height: auto; border-radius: 10px; }
+.nk-wrap:not(.nk-zoom) .nk-fig { max-width: 720px; margin: 0 auto; }
+.nk-table td.nk-part { min-width: 220px; }
+.nk-table td.nk-st { white-space: nowrap; }
+.nk-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
+  border: 1px solid var(--border); background: var(--p-soft); color: var(--text);
+}
+.nk-tag.lean { border-color: var(--p-good); background: var(--p-good-bg); }
+.nk-tag.mixed { border-color: var(--p-good); border-style: dashed; }
+.nk-tag.literature { border-color: var(--p-accent); }
+.nk-tag.derived { border-style: dashed; border-color: var(--p-accent); }
+.nk-tag.false { border-color: #b91c1c; background: rgba(185, 28, 28, 0.1); }
+.nk-lean { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.nk-lean code { margin-right: 4px; }
+.o-pic { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--p-accent); }
+.gal { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr)); margin-top: 16px; }
+.gal-card { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 8px; align-content: start; scroll-margin-top: 12px; }
+.gal-card:target { border-color: var(--p-accent); box-shadow: 0 0 0 2px var(--p-soft); }
+.gal-fig .nk-fig { display: block; width: 100%; height: auto; border-radius: 8px; }
+.gal-card figcaption { display: grid; gap: 4px; font-size: 13px; line-height: 1.45; }
+.gal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gal-ex { color: var(--p-accent); font-size: 12.5px; }
+.gal-note { color: var(--muted); font-size: 12.5px; }
+.gal-lean { font-size: 12px; color: var(--muted); }
+.gal-lean code { margin-right: 4px; }
 """
 
 STANDALONE_CSS = """
@@ -1782,6 +1848,9 @@ def write_progress_assets(
     (output_dir / "progress_types.tex").write_text(
         types_table_tex(lean_research_text(repo_root)), encoding="utf-8"
     )
+    from necklace import write_necklace_assets
+
+    write_necklace_assets(output_dir)
 
 
 def main() -> int:

@@ -639,6 +639,34 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   theorem, no epimorphism from the interval onto `boundaryCompHaus` is `α`-Hölder with `α > 1/2`
   (`ShishikuraDimension.holder_exponent_le_half_of_epi`): the parametrization of the boundary that
   MLC provides is wild.
+* `Mlc/Research/CopyChains.lean`: nests of little copies of `M` and the limits of their centers
+  (the necklace statement; see "The nests of copies" below). `Nest.isConnected_compl_iInter`: the
+  kernel of a nest of full continua is a full continuum; `Nest.exists_unique_limit` and
+  `Nest.tendsto_diam_zero_iff`: the centers of a nest converge exactly when the diameters tend to
+  `0`, and then to the only point of the kernel (invariant under homeomorphisms,
+  `Nest.tendsto_diam_zero_iff_of_homeomorph`). `copyChain_const_or_shrinks`,
+  `finite_large_iff_exists_period`, `finite_large_iff_chains_shrink`: finitely many copies of
+  diameter at least `ε` (`P₀`) makes every chain constant or shrinking, and is equivalent to the
+  diameter of the copy of a window tending to `0` with its period; the converse from the
+  shrinking of every chain needs a laminar family of fat sets with finite ancestors.
+  `finite_large_of_fat_cores`, `exists_unique_limit_of_fat_cores`: the area argument of the
+  survey's Conjecture 1.2 (disjoint cores of area at least `κ` times the square of the diameter of
+  the copy give `P₀`, hence the shrinking of every nest), with the conjecture as a hypothesis;
+  `tendsto_diam_zero_iff_volume_kernel_zero`: a fat nest with a kernel of zero area shrinks. The
+  monoid of tunings acts (`exists_unique_fixedPoint_of_shrinking`: a shrinking nest has a unique
+  fixed point of the tuning; `not_tendsto_orbit_skewSquare`: shrinking cannot be dropped, an
+  injective continuous map of the square with nested images has orbits that do not converge;
+  `units_eq_one_of_proper_copies`: a tuning with a proper copy as image is not invertible), and in
+  the traversal no copy is the first one met when the roots are dense
+  (`not_exists_first_of_dense`) while the enumeration by period is injective
+  (`encounterIndex_injective`).
+* `Mlc/Research/TuningWords.lean`: Douady's tuning of angles as a substitution of binary words.
+  The substitutions form a monoid whose only invertible elements are the identity and the exchange
+  of the digits (`TuningWords.eq_id_or_swap_of_inverse`, `TuningWords.card_units`: the group of
+  units has order `2`, complex conjugation of angles), a substitution of blocks of one length with
+  the first smaller than the second preserves the lexicographic order
+  (`TuningWords.lex_substList`), and the third iterate of the period doubling is the prefix
+  `01101001` of the Thue–Morse word (`TuningWords.period_doubling_prefix`).
 
 The assembly (`ProgrammeInput.completion`, `.problem43`, `.problem44`, `RootInput.ofProgramme`,
 `mlc_of_programme`) uses only the three kernel axioms.
@@ -924,6 +952,84 @@ What the structure gives that can be used now:
   independent of the dynamics, so it can be proved before the geometry and reduces the final
   statement of the tree to the triviality of fibers.
 
+### The nests of copies, the necklace statement and the area argument
+
+A draft statement was analysed and its meaningful parts formalized (`Mlc/Research/CopyChains.lean`,
+`Mlc/Research/TuningWords.lean`; the Progress page and Appendix A of the report give the verdict
+part by part): traverse `∂M` clockwise from a good point of a countable set, record the little
+copies of `M` met by the predicted centers `z_i^1`, and take the limits `Z_i` of the sequences
+`z_i^j`; the points `Z_i` form a figure `Z`, a closed polyhedron with symmetries described by a
+group `G`.
+
+* *There is no first copy.* The angles of the roots of the copies are dense in the circle (the
+  periodic angles are dense), so no copy is first after a starting angle
+  (`not_exists_first_of_dense`); there are finitely many components of each period, so the
+  enumeration by period and angle is injective (`encounterIndex_injective`). A continuous traversal
+  of the boundary is the Carathéodory loop, which exists exactly when `M` is locally connected.
+* *The convergence of the sequences is the shrinking of the nest.* The centers of a nest of copies
+  converge exactly when the diameters tend to `0` (`Nest.tendsto_diam_zero_iff`). For the iterates
+  of the tuning of one window the relative periods are bounded and Theorem 4.1 of the survey
+  applies, so `z_w^j → Z_w`, the fixed point of the tuning (`exists_unique_fixedPoint_of_shrinking`,
+  numerically `Z_3 = −0.02364 + 0.78366i`, the Feigenbaum point for `q = 2`); for an arbitrary nest
+  the statement is Yoccoz's reduction (2.1) of the survey, that is, MLC. Shrinking cannot be
+  dropped (`not_tendsto_orbit_skewSquare`).
+* *The area argument.* Conjecture 1.2 of the survey (the area of a hyperbolic component is
+  comparable to the square of the diameter of its copy) gives finitely many copies of diameter at
+  least `ε` (`finite_large_of_fat_cores`), hence the shrinking of every nest
+  (`exists_unique_limit_of_fat_cores`), as the survey's §1.2 says. Conversely MLC gives finitely
+  many large copies (the landing map of the rays is uniformly continuous and the tuned angles of a
+  window of period `p` lie within `2^{-p}` of the two root angles, which land together; derived,
+  not formalized), so `P₀` ("finitely many copies of diameter at least `ε`") is equivalent to MLC
+  and no shortcut. The analogue of `P₀` for the limbs in place of the copies is false.
+* *The figure `Z`.* `Z = {Z_w}` is countable and, by Kawahira–Kisaka (every boundary point has
+  small copies near it) and `Z_w ∈ M_w`, dense in `∂M` (deduced, not stated in a source), so it is
+  no polyhedron; the points of period at most `N` form a finite set and the polygon through
+  them in the order of the angles of their wakes is closed. The angle of `Z_q` is the fixed point
+  of the substitution `0 ↦ 0^{q−1}1`, `1 ↦ 0^{q−2}10`; for `q = 2` it is the Thue–Morse constant
+  `0.41245…` (the prefix is `period_doubling_prefix`).
+* *The group `G`.* Euclidean similarities that preserve `M` are the identity and conjugation (the
+  area centroid is fixed and `−2` is the farthest point; numerical); the monoid of tunings has no
+  unit but the identity (`units_eq_one_of_proper_copies`) and the units of the monoid of binary
+  substitutions are the identity and the exchange of the digits, that is conjugation
+  (`TuningWords.eq_id_or_swap_of_inverse`). The full group of homeomorphisms of `M` has the
+  cardinality of the continuum (Jung), so `G = ℤ/2` holds for the symmetries compatible with the
+  dynamics only; scalings exist asymptotically at each `Z_w` (Tan Lei, McMullen).
+* *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
+  is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
+  need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem
+  4.3), as a hypothesis. The grid enters this route only through an effective area bound: a fat
+  nest with a kernel of zero area shrinks (`tendsto_diam_zero_iff_volume_kernel_zero`), and a
+  bound on the area of the unresolved set would bound the size of a fat kernel (heuristic), but a
+  reduction of the certified bound by a factor of about `100` would be needed, which the data of
+  the next subsection put out of reach. Petersen (arXiv:2610.33328) shows that the nested little
+  filled Julia sets of the dynamical plane have zero area but may be non-singletons, so a null
+  area alone gives no shrinking.
+
+### Analogies from group theory, combinatorics and algebraic topology
+
+The breadth-first search for the necklace statement went through these areas; the table of
+Appendix B of the report lists the sources with a verdict (theorem, template, caution) and
+whether the statement was read.
+
+* *Group theory.* The tuning monoid and the substitution monoid have trivial unit groups (Lean).
+  The homeomorphism group of `M` is huge (Jung, arXiv:math/0312279) and `∂M` has no non-trivial
+  local conformal symmetry (Luo, arXiv:1808.10408). Kleinian groups are a template without a
+  transfer theorem: Cannon–Thurston maps and electrification (Mj), Bers slice closures of the
+  punctured torus (Minsky) and the failure of local connectivity of the larger deformation space
+  (Bromberg). Modular matings (Bullett–Lomonaco; Petersen–Roesch) give homeomorphic copies of `M`,
+  to which the shrinking of nests transfers (`Nest.tendsto_diam_zero_iff_of_homeomorph`) and the
+  moduli do not (no local quasiconformal extension).
+* *Combinatorics.* Douady's tuning of angles is a substitution (`TuningWords`), the angle of the
+  Feigenbaum point is the Thue–Morse constant, tuning has an associative operation and an untuned
+  factorization in the combinatorics of `α`-continued fractions (Carminati–Tiozzo,
+  arXiv:1111.2554), and the Ramsey and packing arguments give the finiteness statements of
+  `CopyChains.lean`.
+* *Algebraic topology.* The kernel of a nest of full continua is a full continuum (Lean) and, in
+  the plane, cell-like; the fibers of `M` are compact connected full sets and MLC is the
+  triviality of the fibers (Schleicher); Kahn–Lyubich (arXiv:2601.21905, Theorem 3.9) decompose
+  extremal width with an error linear in the Euler characteristic, the source of the linear error
+  of Lemma D.
+
 ### The grid and the self-similarity of `M`
 
 The kernel-checked grid and the structure above meet in one question: whether the many little
@@ -1062,6 +1168,24 @@ terms define the next literature pass:
 For each source, record the exact theorem, its hypotheses, the required
 interfaces, and the boundary at which the source stops. The virtual-Julia
 programme in §4.5 is a strategy; it does not supply the final global theorem.
+
+Sources read since the first pass (2025–2026), and where each stops:
+
+- Kahn–Kapiamba–Lyubich, [arXiv:2606.27272](https://arxiv.org/abs/2606.27272), *MLC for
+  parabolically bounded primitive renormalization*: Theorem A (beau bounds for parabolically
+  bounded prime primitive families), Theorem B (rigidity under beau bounds and a bounded
+  Teichmüller diameter of the puzzles), Theorem C (MLC for these families). It relies on the
+  Elephant puzzles of a manuscript in preparation, and covers primitive types that can approach the
+  cusp of `M`; the exact relation to the classes `virtualBounded` and `virtualNearNeutral` of the
+  programme is not determined.
+- Petersen, [arXiv:2610.33328](https://arxiv.org/abs/2610.33328): the nested little filled Julia
+  sets of the dynamical plane have zero area but may be non-singletons (see "The nests of
+  copies").
+- Kawahira–Kisaka, [arXiv:2510.01013](https://arxiv.org/abs/2510.01013): every boundary point of
+  `M` has small copies of `M` near it.
+- Jiang, [arXiv:math/9508212](https://arxiv.org/abs/math/9508212): a dense set of
+  infinitely renormalizable parameters in `∂M` at which `M` is locally connected.
+- The survey itself is a note for the proceedings of the ICM 2026.
 
 ## Quantitative progress metrics
 

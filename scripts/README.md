@@ -64,6 +64,27 @@ declarations of the objects (comments and attributes), that every milestone of t
 object, the census against the roots of the Gleason polynomials and the pixels of the
 thumbnails.
 
+`gallery.py` draws a picture of every object of the table of the objects, under the table: an
+example of it in the parameter plane (`c`), in the dynamical plane of one polynomial (`z`), or a
+diagram of its model (the Feigenbaum tower, the round nest around `Z_3`, the rings around the
+Misiurewicz point `i`, the levels of the Feigenbaum polynomial, the Siegel disk of the golden mean
+as the model of a collar, the pullback of a ring along `z² − 1`, the skeleton of the boundary, the
+crops of the map of the certified regions, ...). The renderings are numerical (`plane.py` holds
+the panels with their overlays in the coordinates of the plane, `typology.render_fragment` and
+`typology.julia_rgb` the rasters), the overlays are computed or drawn schematically as each
+caption says, and no Lean statement uses them. `scripts/test_gallery.py` checks that every object has a
+picture, that every Lean name that a caption cites exists, that the figures are well-formed SVG
+with unique ids, and the numbers behind them (the angles of the self-similar points as fixed points of
+substitutions, the domains of the levels inside their ranges, the `2^p` preimages of a ring, the
+tower of unbounded type, the dilatation of the chart).
+
+`necklace.py` is the numerics and the text of the necklace statement (towers of the `1/q` bulbs by
+Newton's method and multiplier path following, the centers and the boundaries of the hyperbolic
+components by Aberth's method, the two figures, the table of claims with their status); it writes
+the figures and two TeX files of Appendix A of the report, and `scripts/test_necklace.py` checks the
+numbers (the Feigenbaum constants, exact periods, the census of the components) and that every
+Lean name of a claim exists.
+
 `progress_report.py` renders the **Progress** tab and the LaTeX report from the
 progress ledger (below); it reads no Git history. The tab shows the certified resolved
 share `100% − μ*(R) / 4π` of the unresolved set `R` as a number, with the tiles that

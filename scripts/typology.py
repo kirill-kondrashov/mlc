@@ -573,6 +573,16 @@ OBJECTS: tuple[Obj, ...] = (
         "image of [0, 1] in the category of compact Hausdorff spaces.",
         ("Research/PeanoObject",),
     ),
+    Obj(
+        "copies",
+        "Chains of copies and tuning words",
+        "Nests of little copies of M and the limit points of their centers: the kernel of a nest of "
+        "full continua is a full continuum, the centers converge exactly when the diameters tend to "
+        "0, finitely many large copies (the area argument of the survey) make every nest shrink, "
+        "and the monoid of tunings, acting on binary words by substitution, has no unit but the "
+        "identity and the exchange of the digits (complex conjugation).",
+        ("Research/CopyChains", "Research/TuningWords"),
+    ),
 )
 OBJECT = {obj.key: obj for obj in OBJECTS}
 
@@ -654,6 +664,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("MLC from the geometric form", "assembly"),
     ("MLC from the lemmas of the programme", "assembly"),
     ("MLC is equivalent to the existence of a dictionary", "assembly"),
+    ("Finitely many large copies of M", "copies"),
+    ("The tuning monoid acts on binary words", "copies"),
     ("Lemma VT from a chosen virtual Julia nest", "virtual"),
     ("A constant virtual Julia nest", "virtual"),
     ("The refutation for every virtual Julia nest", "virtual"),
@@ -753,7 +765,11 @@ def census(max_period: int = 10) -> list[dict[str, int]]:
 # ---------------------------------------------------------------------------------------------
 
 
-def _png_rgb(pixels) -> bytes:  # pixels: uint8 array (h, w, 3)
+def _png_rgb(pixels, quantize: int = 0) -> bytes:  # pixels: uint8 array (h, w, 3)
+    """An 8-bit RGB PNG. With `quantize = q` each channel is rounded to a multiple of `q` (plus
+    `q // 2`): a rendering with smooth gradients halves in size for `q = 4` and looks the same."""
+    if quantize:
+        pixels = (pixels // quantize) * quantize + quantize // 2
     height, width, _ = pixels.shape
     raw = b"".join(b"\x00" + pixels[row].tobytes() for row in range(height))
 
@@ -769,15 +785,34 @@ def _png_rgb(pixels) -> bytes:  # pixels: uint8 array (h, w, 3)
     )
 
 
-def render_fragment(center: tuple[float, float], half: float, size: int = 128,
-                    max_iter: int = 1500) -> bytes:
-    """A PNG of the window of the parameter plane: the boundary glows (distance estimate),
-    the exterior is banded by the escape time, the interior is dark."""
+def _shade(count, dist, active, pixel):
+    """The colours of a rendering: the boundary glows (distance estimate in pixels), the exterior
+    is banded by the escape time and the interior (`active`: never escaped) is dark."""
     import numpy as np
 
-    xs = center[0] + half * np.linspace(-1.0, 1.0, size)
-    ys = center[1] + half * np.linspace(1.0, -1.0, size)
-    c = xs[None, :] + 1j * ys[:, None]
+    glow = np.exp(-(dist / pixel) / 1.6)
+    band = 0.5 + 0.5 * np.sin(0.35 * np.where(count > 0, count, 0.0))
+    base = np.array([13.0, 24.0, 44.0])
+    tint = np.array([22.0, 52.0, 96.0])
+    edge = np.array([125.0, 211.0, 252.0])
+    pixels = base + band[..., None] * tint * 0.35
+    pixels = pixels * (1.0 - glow[..., None]) + edge * glow[..., None]
+    pixels[active] = np.array([5.0, 9.0, 18.0])
+    return np.clip(pixels, 0, 255).astype(np.uint8)
+
+
+def render_fragment(center: tuple[float, float], half: float, size: int = 128,
+                    max_iter: int = 1500, rotation: float = 0.0, quantize: int = 0) -> bytes:
+    """A PNG of the window of the parameter plane: the boundary glows (distance estimate),
+    the exterior is banded by the escape time, the interior is dark. The window is the square of
+    half-side `half` around `center`, turned by the angle `rotation` (radians, counterclockwise);
+    `quantize` rounds the channels (see `_png_rgb`)."""
+    import numpy as np
+
+    u = np.linspace(-1.0, 1.0, size)
+    v = np.linspace(1.0, -1.0, size)
+    turn = half * np.exp(1j * rotation)
+    c = (center[0] + 1j * center[1]) + turn * (u[None, :] + 1j * v[:, None])
     z = np.zeros_like(c)
     dz = np.zeros_like(c)
     count = np.full(c.shape, -1.0)
@@ -804,18 +839,52 @@ def render_fragment(center: tuple[float, float], half: float, size: int = 128,
                     0.0,
                 )
                 active[r, k] = False
-    pixel = 2.0 * half / size
-    t = dist / pixel
-    glow = np.exp(-t / 1.6)
-    band = 0.5 + 0.5 * np.sin(0.35 * np.where(count > 0, count, 0.0))
-    inside = active
-    base = np.array([13.0, 24.0, 44.0])
-    tint = np.array([22.0, 52.0, 96.0])
-    edge = np.array([125.0, 211.0, 252.0])
-    pixels = base + band[..., None] * tint * 0.35
-    pixels = pixels * (1.0 - glow[..., None]) + edge * glow[..., None]
-    pixels[inside] = np.array([5.0, 9.0, 18.0])
-    return _png_rgb(np.clip(pixels, 0, 255).astype(np.uint8))
+    return _png_rgb(_shade(count, dist, active, 2.0 * half / size), quantize)
+
+
+def julia_rgb(c: complex, center: complex = 0j, half: float = 2.0, size: int = 128,
+              max_iter: int = 600, rotation: float = 0.0):
+    """The colours (an array `size x size x 3`) of the window of the dynamical plane of
+    `f_c(z) = z^2 + c`, in the style of `render_fragment`: the boundary of the filled Julia set
+    glows (distance estimate), the exterior is banded by the escape time, the filled Julia set is
+    dark. The window is the square of half-side `half` around `center`, turned by `rotation`."""
+    import numpy as np
+
+    u = np.linspace(-1.0, 1.0, size)
+    v = np.linspace(1.0, -1.0, size)
+    z = center + half * np.exp(1j * rotation) * (u[None, :] + 1j * v[:, None])
+    dz = np.ones_like(z)
+    count = np.full(z.shape, -1.0)
+    dist = np.zeros(z.shape)
+    active = np.ones(z.shape, dtype=bool)
+    with np.errstate(all="ignore"):
+        for n in range(max_iter):
+            rows, cols = np.nonzero(active)
+            if rows.size == 0:
+                break
+            zz, dd = z[rows, cols], dz[rows, cols]
+            dd = 2.0 * zz * dd
+            zz = zz * zz + c
+            z[rows, cols], dz[rows, cols] = zz, dd
+            gone = np.abs(zz) > 1e6
+            if gone.any():
+                r, k = rows[gone], cols[gone]
+                modulus = np.abs(zz[gone])
+                count[r, k] = n + 1 - np.log2(np.log(modulus))
+                slope = np.abs(dd[gone])
+                dist[r, k] = np.where(
+                    np.isfinite(slope) & (slope > 0),
+                    0.5 * modulus * np.log(modulus) / slope,
+                    0.0,
+                )
+                active[r, k] = False
+    return _shade(count, dist, active, 2.0 * half / size), active
+
+
+def render_julia(c: complex, center: complex = 0j, half: float = 2.0, size: int = 128,
+                 max_iter: int = 600, rotation: float = 0.0) -> bytes:
+    """A PNG of `julia_rgb`."""
+    return _png_rgb(julia_rgb(c, center, half, size, max_iter, rotation)[0])
 
 
 def fragment_uri(fragment: Fragment, size: int = 128) -> str:
@@ -1061,7 +1130,8 @@ def objects_html(
         stamp = first[obj.key]
         body.append(
             f'<tr><td class="o-name"><b>{esc(obj.title)}</b>'
-            f'<span class="sub">{html_rich(obj.picture)}</span></td>'
+            f'<span class="sub">{html_rich(obj.picture)}</span>'
+            f'<a class="o-pic" href="#gal-{esc(obj.key)}">picture ↓</a></td>'
             f'<td class="o-size">{esc(size)}</td>'
             f'<td class="o-first">{"" if stamp is None else f"update {stamp}"}</td>{cells}</tr>'
         )
@@ -1202,10 +1272,15 @@ def types_cards_html(repo_root: Path, rows: list[dict[str, object]], lean_text: 
         + "</section>"
         '<section class="p-card p-objects"><h2>New objects · what the formalization adds</h2>'
         '<p class="p-foot ty-lead">The types above are local; the objects below act across '
-        f"scales. {usage_note} Beneath the table, each row of the timeline is an object and "
-        "each column an update; a filled square counts the milestones that the object has "
-        "reached by then, and a dark outline marks an update that added one.</p>"
+        f"scales. {usage_note} Under the table, each object has a picture: an example of it in "
+        "the parameter plane (c) or in the dynamical plane of one polynomial (z), or a diagram "
+        "of its model; they are numerical renderings, with schematic overlays where the caption "
+        "says so, and no Lean statement uses them. Under the pictures, each row of the "
+        "timeline is an object and each column an update; a filled square counts the "
+        "milestones that the object has reached by then, and a dark outline marks an update "
+        "that added one.</p>"
         + objects_html(repo_root, rows, milestones, usage)
+        + _gallery(repo_root, rows)
         + '<div class="tl-wrap">'
         + timeline_html(rows, milestones)
         + "</div></section>"
@@ -1214,7 +1289,22 @@ def types_cards_html(repo_root: Path, rows: list[dict[str, object]], lean_text: 
         "most 1, and the boundary of M has dimension 2. The extra dimension lies in the wild "
         "part, which no countable family of smooth curves removes. The grid bounds the area of "
         "the boundary and does not change the set.</p>" + ladder_html() + "</section>"
+        + _necklace_card()
     )
+
+
+def _necklace_card() -> str:
+    """The card of the necklace statement (figure, claims and numbers); see `necklace.py`."""
+    from necklace import necklace_card_html
+
+    return necklace_card_html()
+
+
+def _gallery(repo_root: Path, rows: list[dict[str, object]]) -> str:
+    """The pictures of the objects, one for each (see `gallery.py`)."""
+    from gallery import Context, gallery_html
+
+    return gallery_html(Context(repo_root, rows))
 
 
 # ---------------------------------------------------------------------------------------------

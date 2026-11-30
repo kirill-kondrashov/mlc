@@ -30,6 +30,7 @@ from programme import (
     ANNULUS_ROOTS,
     BOUNDARY_SPLIT_ROOTS,
     COLLAR_ROOTS,
+    COPY_CHAIN_ROOTS,
     CRITERION_ROOTS,
     DIMENSION_ROOTS,
     LEVEL_GEOMETRY_ROOTS,
@@ -51,6 +52,7 @@ from programme import (
     QUASI_INVARIANCE_ROOTS,
     SHARPNESS_ROOT,
     TAIL_ROOTS,
+    TUNING_WORDS_ROOTS,
     VIRTUAL_HULL_ROUTE_ROOTS,
     VIRTUAL_SHRINKING_ROOTS,
     check_catalogue,
@@ -200,6 +202,8 @@ SIDE_ROOTS = (
     *STACKING_ROOTS,
     *DIMENSION_ROOTS,
     *BOUNDARY_SPLIT_ROOTS,
+    *COPY_CHAIN_ROOTS,
+    *TUNING_WORDS_ROOTS,
     *PEANO_ROOTS,
     *CRITERION_ROOTS,
     *LEVEL_GEOMETRY_ROOTS,
@@ -1589,6 +1593,63 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Shishikura's theorem, no epimorphism from the interval onto the boundary object is "
         "better than 1/2-Hölder: the parametrization of a fractal is wild.",
         dimension or rays,
+    )
+    copy_chains = side_bud(
+        COPY_CHAIN_ROOTS,
+        "prog:copy_chains",
+        "Nests of copies and the area argument",
+        "Yoccoz's reduction (2.1) and Conjecture 1.2",
+        "Checked in Lean (Nest.exists_unique_limit, Nest.isConnected_compl_iInter, "
+        "Nest.tendsto_diam_zero_iff_of_homeomorph, copyChain_const_or_shrinks, "
+        "finite_large_iff_exists_period, finite_large_iff_chains_shrink, "
+        "exists_unique_limit_of_fat_cores, tendsto_diam_zero_iff_volume_kernel_zero, "
+        "ConnectedNest.locallyConnectedAt_of_fat_null_kernel, "
+        "exists_unique_fixedPoint_of_shrinking, not_tendsto_orbit_skewSquare, "
+        "units_eq_one_of_proper_copies, smul_fixed_of_equivariant, not_exists_first_of_dense, "
+        "encounterIndex_injective). Yoccoz's reduction, equation (2.1) of the survey, says that "
+        "MLC is the statement that every strictly nested sequence of little copies of M has a "
+        "kernel that is a point. The kernel of a nest of compact connected sets is a compact "
+        "continuum, it is full when the sets are, the centers of the copies converge exactly "
+        "when the diameters tend to 0, and then to the point of the kernel. If only finitely "
+        "many copies have diameter at least ε, for every ε, every nest of copies shrinks, and "
+        "with finitely many windows of each period this says that the diameter of the copy of "
+        "a window tends to 0 with its period; this finiteness is open and implies MLC. The "
+        "area argument of §1.2 of the survey is formalized: if the hyperbolic components are "
+        "disjoint and the area of the component at the center of a copy is at least κ times "
+        "the square of the diameter of the copy (Conjecture 1.2, open), only finitely many "
+        "copies are large. The iterates of the tuning of one window have centers that converge "
+        "to the self-similar point exactly when the nest shrinks (published for every window, "
+        "by the bounded-type theorem), and shrinking cannot be dropped: an injective "
+        "continuous map of the square with nested images can have orbits that do not "
+        "converge. The tunings form a monoid with no unit but the identity, and the draft "
+        "statement of the first mini-copy met has no meaning, since the roots are dense in the "
+        "circle of angles. The Progress page has the figure of the towers of the 1/q bulbs.",
+        rays,
+    )
+    side_bud(
+        TUNING_WORDS_ROOTS,
+        "prog:tuning_words",
+        "Tuning as a substitution of words",
+        "the monoid of tunings and its units",
+        "Checked in Lean (TuningWords.subst_comp, TuningWords.eq_id_or_swap_of_inverse, "
+        "TuningWords.card_units, TuningWords.lex_substList, TuningWords.drop_substList, "
+        "TuningWords.take_substList, TuningWords.period_doubling_prefix). Douady's tuning of "
+        "external angles replaces the digit 0 of a binary expansion by the period block of the "
+        "smaller angle of a window and the digit 1 by the block of the larger angle, so a "
+        "tuning is a substitution, an endomorphism of the free monoid on two letters, and the "
+        "composition of tunings is the composition of substitutions (the dictionary with the "
+        "parameter plane is a theorem of the literature and is not formalized). The invertible "
+        "substitutions are exactly the identity and the exchange of the digits, which is "
+        "complex conjugation of angles, so the group of units has order 2. A substitution "
+        "with blocks of the same positive length, the first smaller than the second, preserves "
+        "the lexicographic order of words, so tuning preserves the order in which angles are "
+        "met, and the first block of the image of a word is the block of its first letter: "
+        "every tuned angle lies within 2^(-p) of one of the two root angles of the window, "
+        "which land together. The shift by one letter is conjugate to the shift by the block "
+        "length (renormalization). The substitution 0 ↦ 01, 1 ↦ 10 of the period doubling "
+        "window gives the prefix 0110 1001 of the Thue–Morse word, the binary expansion of "
+        "the external angle of the Feigenbaum point.",
+        copy_chains or rays,
     )
     # Ground: the kernel axioms below the first vertebra.
     ground = [
