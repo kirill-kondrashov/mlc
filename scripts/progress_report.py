@@ -92,6 +92,9 @@ VIRTUAL_HULL_ROUTE_THEOREM = re.compile(
 VIRTUAL_REFUTATION_THEOREM = re.compile(
     r"^\s*theorem\s+not_forall_virtualJuliaNest_separation\b", re.MULTILINE
 )
+VIRTUAL_WITNESS_THEOREM = re.compile(
+    r"^\s*theorem\s+not_forall_virtualJuliaNest_separation_neg_two\b", re.MULTILINE
+)
 VIRTUAL_NEST_THEOREM = re.compile(
     r"^\s*theorem\s+virtualTransfer_iff_virtualNest\b", re.MULTILINE
 )
@@ -164,9 +167,12 @@ PROGRESS_MILESTONES = (
     ("Lemma VT from a chosen virtual Julia nest: partially invariant hulls with a "
      "phase–parameter chart give it, and the programme asks for the parameter nest alone",
      VIRTUAL_HULL_ROUTE_THEOREM, 1),
-    ("A constant virtual Julia nest violates the separation estimate: the form of Lemma VT "
-     "for every virtual Julia nest is false at each parameter whose filled Julia set has empty "
-     "interior and contains a Cantor set", VIRTUAL_REFUTATION_THEOREM, 1),
+    ("A constant virtual Julia nest violates the separation estimate: the statement for every "
+     "virtual Julia nest is false at each parameter whose filled Julia set has empty interior "
+     "and contains a Cantor set", VIRTUAL_REFUTATION_THEOREM, 1),
+    ("The refutation for every virtual Julia nest holds at c = −2: the filled Julia set of the "
+     "Chebyshev map is the real interval [−2, 2], with no interior, and contains a Cantor set",
+     VIRTUAL_WITNESS_THEOREM, 1),
     ("Lemma VT is equivalent to its moduli form: a bound on the virtual levels gives a "
      "connected nest with divergent moduli", VIRTUAL_NEST_THEOREM, 1),
     ("Lemma VT from the virtual phase–parameter comparison of the moduli of the virtual levels "

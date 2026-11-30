@@ -279,6 +279,48 @@ def test_every_milestone_regex_matches_one_theorem() -> None:
     )
 
 
+def test_every_label_of_the_ledger_is_a_current_milestone() -> None:
+    # a milestone that was renamed in PROGRESS_MILESTONES but not in the ledger would show up in
+    # the timeline as an update that removes one milestone and another that adds one
+    import json
+
+    labels = {label for label, _, _ in report.PROGRESS_MILESTONES}
+    entries = json.loads((ROOT / "docs" / "progress" / "ledger.json").read_text(encoding="utf-8"))
+    assert entries
+    for entry in entries:
+        for label in entry["milestones"]:
+            assert label in labels, (entry["id"], label)
+
+
+def test_every_name_cited_as_checked_in_lean_exists() -> None:
+    import ast
+
+    # the graph texts that begin "Checked in Lean (name, name, ...)" cite declarations by name: a
+    # rename of a theorem that leaves a citation behind is caught here (the literals of the source
+    # are joined by the parser)
+    names = declared_names()
+    tree = ast.parse((ROOT / "scripts" / "spine_graph.py").read_text(encoding="utf-8"))
+    cites: list[str] = []
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and node.value.startswith("Checked in Lean (")
+        ):
+            inner = node.value[len("Checked in Lean ("):].split(")", 1)[0]
+            cites += [part.strip() for part in inner.split(",") if part.strip()]
+    assert len(cites) > 50
+
+    def exists(cite: str) -> bool:
+        return any(name == cite or name.endswith("." + cite) for name in names)
+
+    for cite in cites:
+        assert exists(cite), cite
+    # the check separates a name that exists from one that was renamed
+    assert exists("Geometry.virtualTransfer_of_hullRoute")
+    assert not exists("Geometry.virtualTransfer_of_hulls")
+
+
 def test_the_comments_of_a_lean_source_are_stripped() -> None:
     source = (
         "theorem a : True := trivial -- theorem line_comment\n"

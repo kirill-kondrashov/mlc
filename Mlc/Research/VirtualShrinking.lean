@@ -15,20 +15,24 @@ content of the route is that the virtual hulls have diameters that tend to zero
 for Lemma T (`ConnectedNest.separationEstimate_of_shrinking`).
 
 **The estimate fails for a degenerate nest, so it cannot be asked of every nest.** A virtual Julia
-nest records its small Julia sets, its critical windows and its hulls inside `J_c`, and nothing
-ties them to the dynamics: the nest with one constant Cantor set `S ⊆ K_c` and one-point windows
-(`VirtualJuliaNest.constant`) has `S` in every hull. A hull that contains two fixed points
+nest records its small Julia sets and its critical windows inside `J_c`, and nothing ties them to
+the dynamics; its hulls are minimal connected hulls in `K_c` of these sets, and lying inside `J_c`
+is the hypothesis `HullWithinJulia`. The nest with one constant Cantor set `S ⊆ K_c` and one-point
+windows (`VirtualJuliaNest.constant`) has `S` in every hull. A hull that contains two fixed points
 violates the separation estimate of every cost with divergent partial sums
 (`VirtualJuliaNest.not_separationEstimate_of_two_points`). Hence the statement that a degeneration
 bound gives the separation estimate for *every* virtual Julia nest with its hulls inside `J_c` and
 partial invariance is false at each `c ∈ M` with `interior K_c = ∅` such that `K_c` contains a
-Cantor set (`not_forall_virtualJuliaNest_separation`). This was the form of Lemma VT in an earlier
-version of the programme; Lemma VT now asks for a nest of parameter pieces and says nothing about
-hulls (`Problem44.lean`), and the survey's route chooses the virtual Julia nest
-(`Geometry.VirtualHullRoute`). The theorem has the hypotheses `interior K_c = ∅` and a Cantor set in
-`K_c` (compact, totally disconnected, without isolated points); the first holds when `f_c` has no
-attracting or parabolic cycle and no Siegel disk, and the second because `J_c` is perfect, both
-classical and not formalized here.
+Cantor set (`not_forall_virtualJuliaNest_separation`), and at `c = -2` with no further hypothesis
+(`not_forall_virtualJuliaNest_separation_neg_two` in `ChebyshevWitness.lean`, where `K = [-2, 2]`).
+This was the form of the virtual transfer in an earlier version of the programme; a field of that
+form is false for a dictionary that gives such a parameter a virtual class and a degeneration bound
+on its virtual levels. Lemma VT now asks for a nest of parameter pieces and says nothing about hulls
+(`Problem44.lean`), and the survey's route chooses the virtual Julia nest
+(`Geometry.VirtualHullRoute`). In general the theorem has the hypotheses `interior K_c = ∅` and a
+Cantor set in `K_c` (compact, totally disconnected, without isolated points); the first holds when
+`f_c` has no attracting or parabolic cycle and no Siegel disk, and the second because `J_c` is
+perfect, both classical and not formalized here.
 -/
 
 namespace MLC.Research
@@ -195,15 +199,16 @@ namespace Geometry
 variable (G : Geometry)
 
 /-- **The survey's route shrinks the virtual hulls.** If the route holds, then for a boundary
-parameter of the virtual Molecule with a degeneration bound on the virtual levels, some virtual
-Julia nest with its hulls inside `J_c` and partial invariance has the closure of its `n`-th hull in
-every neighbourhood of its origin, for `n` large. -/
+parameter of the virtual Molecule with a degeneration bound on the virtual levels, one virtual
+Julia nest with its hulls inside `J_c` and partial invariance has, for every `ε > 0`, the closure of
+its `n`-th hull inside the `ε`-ball around its origin for `n` large. -/
 theorem virtualTransfer_hulls_shrink (hR : G.VirtualHullRoute) {c : ℂ}
     (hc : c ∈ MLC.Quadratic.MandelbrotSet) (hi : c ∉ interior MLC.Quadratic.MandelbrotSet)
     (hv : G.IsVirtual c) {B : ℝ} (hB : 0 < B)
-    (hbound : ∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) {ε : ℝ} (hε : 0 < ε) :
+    (hbound : ∃ T, G.vtower c = some T ∧ ∀ k, T.width k ≤ B) :
     ∃ V : VirtualJuliaNest c, V.HullWithinJulia ∧ V.PartialInvariance ∧
-      ∃ N, ∀ n, N ≤ n → closure (V.carrier n) ⊆ ball (V.returns.origin c n) ε := by
+      ∀ ε : ℝ, 0 < ε →
+        ∃ N, ∀ n, N ≤ n → closure (V.carrier n) ⊆ ball (V.returns.origin c n) ε := by
   obtain ⟨V, h1, h2, hroute⟩ := hR c hc hi hv
   obtain ⟨D, P, hsep⟩ := hroute B hB hbound
   have hnn : ∀ n, 0 ≤ (ReturnBudget.ofBound B hB).cost n := fun n =>
@@ -211,7 +216,7 @@ theorem virtualTransfer_hulls_shrink (hR : G.VirtualHullRoute) {c : ℂ}
       ((ReturnBudget.ofBound B hB).distortion_pos n).le
   have hunb := (ReturnBudget.ofBound B hB).unbounded_of_linearLossControl
     (ReturnBudget.ofBound_linearLossControl B hB)
-  exact ⟨V, h1, h2, (V.separationEstimate_iff hnn hunb).1 hsep ε hε⟩
+  exact ⟨V, h1, h2, fun ε hε => (V.separationEstimate_iff hnn hunb).1 hsep ε hε⟩
 
 end Geometry
 

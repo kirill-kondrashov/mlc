@@ -38,7 +38,8 @@ The decomposition proposed here asks what the logic of the programme needs of th
   analogue of Lemma T (`Geometry.Transfer`), and it is all that the root consumes of the virtual
   strategy: the nest, whose pieces then shrink to `c`.
 
-**The survey's route to Lemma VT is checked, and is not a lemma of the programme.** The virtual
+**The survey's route to Lemma VT is checked, and stays outside the lemmas of the programme.** The
+virtual
 Julia sets give a nest by a chain: a virtual Julia nest `V` with its hulls inside `J_c` and
 partial invariance; a connected nest in `M` around `c` with a phase–parameter chart from its
 pieces into the hulls; and the dynamical separation estimate of the hulls, which the chart
@@ -55,17 +56,21 @@ hulls is easier than one about a nest of parameter pieces is not decided here.
 its small Julia sets to nothing but `J_c`, so no statement can hold for *every* nest. An earlier
 form of Lemma VT (a field of `ProgrammeInput`) said that for every virtual Julia nest `V` with its
 hulls inside `J_c` and partial invariance, a degeneration bound gives a nest, a chart and the
-separation estimate of the hulls. That statement is false at every `c ∈ M` such that
-`interior K_c = ∅` and `K_c` contains a Cantor set
-(`not_forall_virtualJuliaNest_separation` in `VirtualShrinking.lean`): the nest with one constant
-Cantor set and one-point critical windows has two points in every hull, and for a cost with
-divergent partial sums, such as the canonical cost of a degeneration bound, the separation estimate
-is the shrinking of the hulls to their origins (`VirtualJuliaNest.separationEstimate_iff`). (The
-first condition holds when `f_c` has no attracting or parabolic cycle and no Siegel disk, the
-second because `J_c` is perfect; both are classical and not formalized here.) So the earlier form
-was a hypothesis that no faithful dictionary satisfies at such a parameter, and the conditional
-theorem built on it was vacuous there. A statement about hulls has to say that some nest has the
-property, as `VirtualHullRoute` does, and Lemma VT says nothing about hulls.
+separation estimate of the hulls. That statement, for the canonical budget of any `B > 0`, is false
+at every `c ∈ M` such that `interior K_c = ∅` and `K_c` contains a Cantor set
+(`not_forall_virtualJuliaNest_separation` in `VirtualShrinking.lean`; at `c = -2` with no further
+hypothesis, `not_forall_virtualJuliaNest_separation_neg_two` in `ChebyshevWitness.lean`): the nest
+with one constant Cantor set and one-point critical windows has two points in every hull, and for a
+cost with divergent partial sums, such as the canonical cost of a degeneration bound, the
+separation estimate is the shrinking of the hulls to their origins
+(`VirtualJuliaNest.separationEstimate_iff`). (In general the first condition holds when `f_c` has no
+attracting or parabolic cycle and no Siegel disk, the second because `J_c` is perfect; both are
+classical and not formalized here.) So a field of the earlier form was false for every dictionary
+that gives such a parameter a virtual class and a degeneration bound on its virtual levels, and
+given the other lemmas of Problem 4.4 every virtual boundary parameter has such a bound
+(`Geometry.virtual_hasBound`): the conditional theorem built on it said nothing at the virtual
+boundary parameters with `interior K_c = ∅`. A statement about hulls has to say that some nest has
+the property, as `VirtualHullRoute` does, and Lemma VT says nothing about hulls.
 
 The survey states only the strategy. The lemmas are the proposed reading, as in
 `Mlc/Research/Problem43.lean`. In particular the survey describes the near-neutral subcase by
@@ -113,14 +118,16 @@ def VirtualLinearDichotomy : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet →
     G.cls c = .virtualNearNeutral → ∃ T, G.vtower c = some T ∧ T.LinearDichotomy
 
-/-- **The survey's route to Lemma VT: partially invariant virtual Julia sets (not a lemma of the
-programme).** At every boundary parameter of the virtual Molecule there is a virtual Julia nest
+/-- **The survey's route to Lemma VT: partially invariant virtual Julia sets (outside the lemmas of
+the programme).** At every boundary parameter of the virtual Molecule there is a virtual Julia nest
 `V`, with its hulls inside `J_c` and partial invariance (the connected hull of the Cantor small
 Julia sets with a finite critical return window lies inside `J_c`, and the first-return window maps
 the invariant part into the hull), such that every degeneration bound on the virtual levels gives a
 connected nest in `M` around `c`, a phase–parameter chart from its pieces into the hulls, and the
 dynamical separation estimate of the canonical budget on the hulls. The nest `V` is chosen, not
-quantified over: the statement for every `V` is false (`not_forall_virtualJuliaNest_separation`). -/
+quantified over: the statement for every `V` is false (`not_forall_virtualJuliaNest_separation`).
+With one-point windows the partial invariance asks only that the invariant part lie in the hull, so
+the content of the route is in the shrinking of the hulls and in the chart. -/
 def VirtualHullRoute : Prop :=
   ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet → G.IsVirtual c →
     ∃ V : VirtualJuliaNest c, V.HullWithinJulia ∧ V.PartialInvariance ∧

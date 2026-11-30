@@ -90,9 +90,12 @@ statement for every virtual Julia nest with its hulls inside \(J_c\) is false at
 whose filled Julia set has empty interior and contains a Cantor set
 (\texttt{not\_forall\_virtualJuliaNest\_separation} in
 \texttt{Mlc/Research/VirtualShrinking.lean}, with two classical hypotheses that are not
-formalized). The virtual transfer of the programme before update~47 had that form, so its
-conditional theorem said nothing for a faithful dictionary at such a parameter; update~47 replaced
-it by the parameter nest and update~48 states the route as an existence statement. The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
+formalized, and at \(c=-2\), where the filled Julia set is the interval \([-2,2]\), with no further
+hypothesis: \texttt{not\_forall\_virtualJuliaNest\_separation\_neg\_two} in
+\texttt{Mlc/Research/ChebyshevWitness.lean}). The virtual transfer of the programme before
+update~47 had that form, so for a dictionary that gives such a parameter a virtual class and a
+degeneration bound its conditional theorem said nothing there; update~47 replaced it by the
+parameter nest and update~48 states the route as an existence statement. The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
 jumps of the degeneration of the renormalization levels (a jump by a fixed factor
 lands below a fixed ceiling) and a dichotomy with an error at most linear in the
 period give a priori bounds for every tower

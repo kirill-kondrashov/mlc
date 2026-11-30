@@ -1106,10 +1106,11 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         (*VIRTUAL_SHRINKING_ROOTS, *VIRTUAL_HULL_ROUTE_ROOTS),
         "prog:virtual_shrinking",
         "The survey's route: virtual Julia hulls",
-        "a chosen nest of hulls ⇒ VT · false for every nest",
+        "a chosen nest of hulls ⇒ VT · not every nest has the estimate",
         "Checked in Lean (Geometry.virtualTransfer_of_hullRoute, Geometry.virtualControl, "
         "VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink, "
-        "not_forall_virtualJuliaNest_separation). "
+        "not_forall_virtualJuliaNest_separation, "
+        "not_forall_virtualJuliaNest_separation_neg_two, neg_two_K_eq). "
         "The survey builds the nest of Lemma VT from partially invariant virtual Julia sets. "
         "The route (Geometry.VirtualHullRoute) says that at each boundary parameter of the "
         "virtual Molecule some virtual Julia nest has its hulls inside J_c and partial "
@@ -1119,12 +1120,16 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "of the nest, so the route gives Lemma VT, and with Lemmas VT1, VD1, VG2 and "
         "VD2 the a priori-control package of the virtual Molecule. The programme asks for "
         "the weaker Lemma VT alone: the route is none of its lemmas. The virtual Julia nest "
-        "is chosen, since the separation estimate is false for every nest: the constant nest "
+        "is chosen, since the separation estimate fails for some nests: the constant nest "
         "of one Cantor set S ⊆ K_c with one-point windows has S in every hull, and two "
         "points in every hull violate the estimate, so the statement for every nest fails "
         "at each parameter whose filled Julia set has empty interior and contains a Cantor set "
-        "(not_forall_virtualJuliaNest_separation). An earlier form of Lemma VT in the "
-        "programme quantified over every nest and was refuted that way. For a "
+        "(not_forall_virtualJuliaNest_separation, from two classical facts that are not "
+        "formalized), and at c = −2 with no further hypothesis, where the filled Julia set is "
+        "the interval [−2, 2] (neg_two_K_eq, not_forall_virtualJuliaNest_separation_neg_two). "
+        "An earlier "
+        "form of Lemma VT in the programme quantified over every nest; for a dictionary that "
+        "gives such a parameter a virtual class and a degeneration bound it was false. For a "
         "cost with non-negative terms and divergent partial sums, such as the canonical cost "
         "of a degeneration bound, the dynamical separation estimate of the hulls is "
         "equivalent to their shrinking to their origins: for every ε the closure of the n-th "

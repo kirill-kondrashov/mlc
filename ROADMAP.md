@@ -386,7 +386,16 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   false at each `c ∈ M` whose filled Julia set has empty interior and contains a Cantor set
   (`not_forall_virtualJuliaNest_separation`; the first hypothesis holds when `f_c` has no
   attracting or parabolic cycle and no Siegel disk, and the second because `J_c` is perfect; both
-  are classical and not formalized here). The programme once had this form as a field (see the
+  are classical and not formalized here). At `c = -2`, where the filled Julia set is the interval
+  `[-2, 2]`, the hypotheses are checked and the refutation is unconditional
+  (`not_forall_virtualJuliaNest_separation_neg_two`, `Mlc/Research/ChebyshevWitness.lean`: the
+  orbit of `u + u⁻¹` under `f_{-2}` is `u^(2ⁿ) + u^(-2ⁿ)`, so the points of the filled Julia set
+  have `|u| = 1`, are real and lie in `[-2, 2]`, and a real point of `[-2, 2]` has a bounded orbit:
+  `neg_two_K_eq`, and the filled Julia set has no interior; the scaled Cantor set of Mathlib lies in
+  `[-2, 2]`). The
+  parameter `-2` is a Misiurewicz parameter, so a faithful dictionary classes it as `finite` and
+  not as virtual: the witness shows that the refutation applies to some parameter, and says
+  nothing about the virtual classes. The programme once had this form as a field (see the
   caveats).
 * `Mlc/Research/Problem44.lean` and `Mlc/Research/VirtualNest.lean`: the virtual transfer without
   virtual Julia sets. The root consumes only the parameter nest of the virtual transfer, so Lemma
@@ -1002,9 +1011,12 @@ comparison.
   virtual Julia nest with its hulls inside `J_c` and partial invariance, and `VirtualJuliaNest`
   ties its small Julia sets to nothing but `J_c`: the statement is false at each `c ∈ M` whose
   filled Julia set has empty interior and contains a Cantor set
-  (`not_forall_virtualJuliaNest_separation`, checked in Lean; the two hypotheses are classical and
-  not formalized). So `mlc_of_programme` of that version said nothing for a faithful dictionary at
-  such a parameter, because its hypothesis could not hold there. Update 47 replaced the field by
+  (`not_forall_virtualJuliaNest_separation`, checked in Lean from two classical hypotheses that are
+  not formalized; at `c = -2` with no further hypothesis,
+  `not_forall_virtualJuliaNest_separation_neg_two`). So `mlc_of_programme` of that version said
+  nothing for a dictionary that gives such a parameter a virtual class and a degeneration bound,
+  because its hypothesis could not hold there; given the other lemmas of Problem 4.4 every virtual
+  boundary parameter has a bound (`Geometry.virtual_hasBound`). Update 47 replaced the field by
   Lemma VT, which asks for a parameter nest and says nothing about hulls, but kept the statement
   for every nest as the hypothesis of the side route; update 48 states the route as an existence
   statement (`Geometry.VirtualHullRoute`, a theorem of the development and no field of

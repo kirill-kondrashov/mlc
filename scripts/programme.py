@@ -54,11 +54,13 @@ NEST_ROOTS = (
 MULTIPLICITY_ROOTS = (
     "MLC.Research.extWidth_le_pow_two_mul_fc_iterate_of_loops",
 )
-# The results of Mlc/Research/VirtualShrinking.lean that no other result uses: the shrinking of the
-# hulls of the survey's route, and the refutation of the same estimate for every virtual Julia nest.
+# The results of Mlc/Research/VirtualShrinking.lean and ChebyshevWitness.lean that no other result
+# uses: the shrinking of the hulls of the survey's route, and the refutation of the same estimate
+# for every virtual Julia nest, unconditional at c = -2.
 VIRTUAL_SHRINKING_ROOTS = (
     "MLC.Research.Geometry.virtualTransfer_hulls_shrink",
-    "MLC.Research.not_forall_virtualJuliaNest_separation",
+    "MLC.Research.not_forall_virtualJuliaNest_separation_neg_two",
+    "MLC.Research.neg_two_K_eq",
 )
 # The results of the survey's hull route (Mlc/Research/Problem44.lean) that no other result uses:
 # Lemma VT from the existence of a virtual Julia nest, and the a priori-control package of the
@@ -348,7 +350,8 @@ LEMMAS: tuple[Lemma, ...] = (
         "small Julia sets inside J_c with partial invariance, and a phase–parameter chart "
         "into the hulls) that exist at each parameter; it is checked as a theorem, and the "
         "programme asks only for the nest. The same statement for every virtual Julia nest "
-        "is false (checked in Lean), so the nest of that route is chosen.",
+        "is false where the filled Julia set has empty interior and contains a Cantor set, and "
+        "at c = −2 (checked in Lean), so the nest of that route is chosen.",
         reduction="MLC.Research.LevelGeometry.virtualTransfer",
     ),
 )
