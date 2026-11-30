@@ -228,6 +228,13 @@ untuning of a tuned parameter (\texttt{lemmas\_shift\_iff} in
 \texttt{Mlc/Research/TailInvariance.lean}): they hold for a tower exactly when they hold
 for the tower without its first \(n\) levels. This is the exact, combinatorial
 self-similarity of \(M\); the uniform metric comparison of the tuned copies stays open.
+The programme is consistent with MLC: a locally connected set realizes every budget at each of its
+points (\texttt{nonempty\_parameterRealization\_of\_locallyConnectedSpace} in
+\texttt{Mlc/Research/Consistency.lean}), so the statements that conclude with a parameter
+realization follow from MLC for every dictionary, and for the dictionary with the class finite and
+no tower MLC gives all the statements; MLC is therefore equivalent to the existence of a
+dictionary that satisfies the programme (\texttt{mlc\_iff\_exists\_programme}), and the content of
+the programme lies in the faithfulness of the dictionary to the dynamics.
 The statements of the programme
 are hypotheses; the roadmap lists their sources and an attack plan for each.
 

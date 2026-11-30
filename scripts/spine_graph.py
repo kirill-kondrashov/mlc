@@ -41,6 +41,7 @@ from programme import (
     RECTANGLE_ROOTS,
     STACKING_ROOTS,
     CLASSES,
+    CONSISTENCY_ROOTS,
     GROTZSCH_ROOT,
     LEMMAS,
     PARALLEL_ROOT,
@@ -202,6 +203,7 @@ SIDE_ROOTS = (
     *PEANO_ROOTS,
     *CRITERION_ROOTS,
     *LEVEL_GEOMETRY_ROOTS,
+    *CONSISTENCY_ROOTS,
 )
 
 # Titles of the support branches, by file; a pair (vertebra, file) overrides them.
@@ -1234,6 +1236,30 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
             "depend on the dictionary (for a dictionary without towers the six are vacuous, "
             "and the comparison is more than a bound on widths); none of the "
             "statements is proved.",
+            assembly,
+        )
+        side_bud(
+            CONSISTENCY_ROOTS,
+            "prog:consistency",
+            "Consistency with MLC",
+            "MLC ⟺ some dictionary satisfies the programme",
+            "Checked in Lean (MLC.Research.mlc_iff_exists_programme, mlc_iff_nonempty_rootInput, "
+            "programmeInput_towerless, Geometry.realizations_of_mlc, "
+            "nonempty_parameterRealization_of_locallyConnectedSpace, "
+            "exists_shrinkingNest_of_locallyConnectedSpace). A locally connected set has, around "
+            "each of its points, a nest of connected open pieces that shrinks to the point, and "
+            "the pieces of a shrinking nest satisfy the separation estimate of every budget, so "
+            "a locally connected set realizes every budget at each of its points. Hence the "
+            "statements of the programme that conclude with a parameter realization (Lemmas T, "
+            "Y, N, QG and VT) follow from MLC for every dictionary, and no dictionary refutes "
+            "them unless MLC fails. The dictionary with the class finite and no tower at every "
+            "parameter makes the other statements vacuous, so MLC gives ProgrammeInput for it, "
+            "and with mlc_of_programme MLC holds exactly when some dictionary satisfies the "
+            "programme, and exactly when a root input exists. This is the consistency of the "
+            "programme and its price: for the dictionary without towers the programme is "
+            "equivalent to MLC, so its content is in the faithfulness of the dictionary (the "
+            "towers and the level sets must be the dynamical ones), which the structure does "
+            "not contain. Nothing here proves a statement of the programme without MLC.",
             assembly,
         )
     phase = next(i for i, v in enumerate(SPINE) if v.key == "phase")

@@ -439,7 +439,8 @@ OBJECTS: tuple[Obj, ...] = (
         "Dictionary and assembly",
         "Each parameter gets a class and an optional tower of levels (Geometry: tower : ℂ → Option "
         "WidthTower; LevelGeometry adds their level sets); the cases assemble into MLC "
-        "(ProgrammeInput, mlc_of_programme).",
+        "(ProgrammeInput, mlc_of_programme), and MLC is equivalent to the existence of a "
+        "dictionary that satisfies the programme (mlc_iff_exists_programme).",
         (
             "Research/CaseTree",
             "Research/Published",
@@ -448,6 +449,7 @@ OBJECTS: tuple[Obj, ...] = (
             "Research/Programme",
             "Research/ReturnBudget",
             "Research/LevelGeometry",
+            "Research/Consistency",
             "ProgrammeRoot",
         ),
     ),
@@ -650,6 +652,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("In the round model Lemma D is equivalent", "stacking"),
     ("MLC from the geometric form", "assembly"),
     ("MLC from the lemmas of the programme", "assembly"),
+    ("MLC is equivalent to the existence of a dictionary", "assembly"),
     ("Lemma VT from a chosen virtual Julia nest", "virtual"),
     ("A constant virtual Julia nest", "virtual"),
     ("Lemma VT is equivalent to its moduli form", "nest"),

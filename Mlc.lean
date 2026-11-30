@@ -23,4 +23,5 @@ import Mlc.Research.PeanoObject
 import Mlc.Research.VirtualShrinking
 import Mlc.Research.VirtualNest
 import Mlc.Research.TailInvariance
+import Mlc.Research.Consistency
 import Mlc.ProgrammeRoot

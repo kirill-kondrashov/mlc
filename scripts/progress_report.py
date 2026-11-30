@@ -102,6 +102,7 @@ LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(
     r"^\s*theorem\s+virtualDichotomy\s*\(h\s*:\s*LG\.VirtualStacked\)", re.MULTILINE
 )
 PROGRAMME_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_programme\b", re.MULTILINE)
+CONSISTENCY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_exists_programme\b", re.MULTILINE)
 
 PROGRESS_MILESTONES = (
     ("Conditional root", ROOT_THEOREM, 1),
@@ -172,6 +173,9 @@ PROGRESS_MILESTONES = (
      "with those of a nest in M", LEVEL_VIRTUAL_TRANSFER_THEOREM, 1),
     ("Lemma VD1 from the stacked annuli of the virtual levels: the linear error is a function "
      "of the period", LEVEL_VIRTUAL_DICHOTOMY_THEOREM, 1),
+    ("MLC is equivalent to the existence of a dictionary that satisfies the programme: a "
+     "locally connected set realizes every budget, so the realization statements hold for every "
+     "dictionary and the dictionary without towers satisfies the rest", CONSISTENCY_THEOREM, 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 

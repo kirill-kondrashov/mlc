@@ -106,6 +106,11 @@ STACKING_ROOTS = (
 LEVEL_GEOMETRY_ROOTS = (
     "MLC.mlc_of_levelGeometry",
 )
+# The results of Mlc/Research/Consistency.lean that no other result uses.
+CONSISTENCY_ROOTS = (
+    "MLC.Research.mlc_iff_exists_programme",
+    "MLC.Research.mlc_iff_nonempty_rootInput",
+)
 # The results of Mlc/Research/BoundarySplit.lean that no other result uses.
 BOUNDARY_SPLIT_ROOTS = (
     "MLC.Research.ShishikuraDimension.dimH_wildPart_eq_two",

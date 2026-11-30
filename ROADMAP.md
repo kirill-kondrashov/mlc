@@ -213,7 +213,11 @@ lemmas, the fields of `MLC.Research.ProgrammeInput`, and `MLC.mlc_of_programme` 
 Lean that the lemmas give `RootInput` and hence MLC, for every geometric dictionary
 `G : Geometry` (the assignment of a class, a tower and a virtual tower to each parameter).
 The lemmas are hypotheses; what is proved is the logic that joins them. The graph shows
-each lemma as a node, and `scripts/programme.py` is the catalogue.
+each lemma as a node, and `scripts/programme.py` is the catalogue. Conversely, MLC gives the
+lemmas for the dictionary with the class `finite` and no tower, so MLC holds exactly when some
+dictionary satisfies the programme (`mlc_iff_exists_programme`, `Mlc/Research/Consistency.lean`):
+the programme is consistent, and the existence of a dictionary carries no content; the content is
+the faithfulness of the dictionary to the dynamics of `f_c`.
 
 ### The case tree
 
@@ -544,6 +548,24 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   `VirtualLinearDichotomy`, `Transfer` and `VirtualTransfer` are derived from them. `MLC.mlc_of_levelGeometry`: MLC from the six published lemmas,
   the Teichmüller contraction for the pseudo-Siegel and for the virtual levels (TC′, VT1), and these
   six geometric statements.
+* `Mlc/Research/Consistency.lean`: the programme is consistent with MLC. A locally connected set has
+  around each of its points a nest of connected open pieces that shrinks to the point
+  (`exists_shrinkingNest_of_locallyConnectedSpace`: a decreasing basis of connected open
+  neighbourhoods in `S`, thinned so that the `n`-th lies in the ball of radius `1/(n+1)`, and open
+  sets of the plane that cut them out), and the pieces of a shrinking nest satisfy the separation
+  estimate of every budget (`ConnectedNest.separationEstimate_of_shrinking`), so a locally
+  connected set realizes every budget at each of its points
+  (`nonempty_parameterRealization_of_locallyConnectedSpace`). The statements of the programme that
+  conclude with a parameter realization, T, Y, N, QG and VT, therefore follow from MLC for every
+  dictionary (`Geometry.realizations_of_mlc`): no dictionary refutes them unless MLC fails. The
+  dictionary with the class `finite` and no tower at every parameter (`Geometry.towerless`) makes the
+  other statements vacuous, so MLC gives `ProgrammeInput Geometry.towerless`
+  (`programmeInput_towerless`),
+  and with `mlc_of_programme` MLC is equivalent to the existence of a dictionary that satisfies the
+  programme (`mlc_iff_exists_programme`) and to the existence of a root input
+  (`mlc_iff_nonempty_rootInput`). This is a consistency check and no progress on the lemmas: for the
+  towerless dictionary the programme is MLC itself, so the content of the programme is in the
+  faithfulness of the dictionary.
 * `Mlc/Research/Dimension.lean`: the dimension of the fractal against the smooth curves of the
   moduli. The image of a `C¹` loop has Hausdorff dimension at most `1` (`IsLoop.dimH_range_le`), so
   countably many loops cover no set of larger dimension. A `C¹` embedding with invertible
@@ -965,7 +987,10 @@ comparison.
 
 * The dictionary `Geometry` is a parameter of the statements: `cls`, `tower` and `vtower`
   are not defined from the dynamics of `f_c`. The theorem `mlc_of_programme` holds for every
-  dictionary, so a faithful dictionary is what makes the lemmas statements about `M`.
+  dictionary, so a faithful dictionary is what makes the lemmas statements about `M`. For the
+  dictionary with the class `finite` and no tower the programme is equivalent to MLC
+  (`mlc_iff_exists_programme`), so the existence of a dictionary that satisfies it carries no
+  content.
 * The widths of the towers are abstract positive numbers. `ExtremalLength.lean` defines an
   extremal width for families of length measures, and the towers are not yet built from it.
 * The widths of the class of Problem 4.3 are pseudo-Siegel widths, a reading proposed here:
