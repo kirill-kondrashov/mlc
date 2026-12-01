@@ -36,11 +36,13 @@ import problems as problem_data
 from programme import lemma_statuses
 from progress_report import lean_research_text, progress_metrics_from_worktree, write_progress_assets
 from spine_graph import SIDE_ROOTS, build_model, spine_page_html
+from wave import all_side_roots
 from typology import object_usage
 
 
+ATTR_RE = re.compile(r"^\s*@\[([^\]]*)\]")
 DECL_RE = re.compile(
-    r"^\s*(?:(?:noncomputable|private|protected|unsafe|partial|mutual)\s+)*"
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:noncomputable|private|protected|unsafe|partial|mutual)\s+)*"
     r"(lemma|theorem|def|abbrev|axiom|structure|inductive|class|instance)\s+([^\s(:=\[{]+)"
 )
 NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.']+)\s*$")
@@ -86,6 +88,9 @@ class Decl:
     file: str
     line: int
     end_line: int
+    # a `@[simp]` lemma is used by `simp` without being named in the proof term, so no edge
+    # of the dependency graph reaches it
+    simp: bool = False
 
 
 def strip_comments(line: str, block_depth: int) -> tuple[str, int]:
@@ -124,7 +129,8 @@ def parse_decls_from_file(file_path: Path, repo_root: Path) -> tuple[list[Decl],
         stripped_lines.append(stripped)
 
     rel_file = str(file_path.relative_to(repo_root))
-    decl_meta: list[tuple[int, str, str, str]] = []  # line, kind, name, fq_name
+    decl_meta: list[tuple[int, str, str, str, bool]] = []  # line, kind, name, fq_name, simp
+    pending_simp = False  # an attribute line `@[simp]` before the declaration
     scope_stack: list[tuple[str, list[str] | None]] = []
     ns_parts: list[str] = []
 
@@ -149,15 +155,23 @@ def parse_decls_from_file(file_path: Path, repo_root: Path) -> tuple[list[Decl],
 
         m = DECL_RE.match(line)
         if not m:
+            attr = ATTR_RE.match(line)
+            if attr and not line.strip().endswith(("theorem", "lemma", "def")):
+                pending_simp = pending_simp or "simp" in re.split(r"[\s,]+", attr.group(1))
+            elif line.strip():
+                pending_simp = False
             continue
         kind, name = m.group(1), m.group(2)
+        attr = ATTR_RE.match(line)
+        simp = pending_simp or bool(attr and "simp" in re.split(r"[\s,]+", attr.group(1)))
+        pending_simp = False
         if name.startswith(("(", ":", "{", "[")):
             continue
         fq_name = ".".join(ns_parts + [name]) if ns_parts else name
-        decl_meta.append((line_no, kind, name, fq_name))
+        decl_meta.append((line_no, kind, name, fq_name, simp))
 
     decls: list[Decl] = []
-    for i, (line_no, kind, name, fq_name) in enumerate(decl_meta):
+    for i, (line_no, kind, name, fq_name, simp) in enumerate(decl_meta):
         end_line = decl_meta[i + 1][0] - 1 if i + 1 < len(decl_meta) else len(raw_lines)
         decls.append(
             Decl(
@@ -167,6 +181,7 @@ def parse_decls_from_file(file_path: Path, repo_root: Path) -> tuple[list[Decl],
                 file=rel_file,
                 line=line_no,
                 end_line=end_line,
+                simp=simp,
             )
         )
     return decls, stripped_lines
@@ -319,7 +334,8 @@ def build_payload(
     """The rooted graph: the declarations reachable from the root and from the side results,
     the dependency edges, and the kernel axioms."""
     reachable, _ = rooted_closure(root.fq_name, edges)
-    for side in SIDE_ROOTS:
+    side_roots = all_side_roots(SIDE_ROOTS, fq_index, edges)
+    for side in side_roots:
         if side not in fq_index:
             raise RuntimeError(f"Side result not found: {side}")
         reachable |= rooted_closure(side, edges)[0]
@@ -343,7 +359,7 @@ def build_payload(
     )
     return {
         "root": root.fq_name,
-        "side_roots": list(SIDE_ROOTS),
+        "side_roots": list(side_roots),
         "nodes": nodes,
         "edges": edge_payload,
     }
@@ -363,7 +379,10 @@ def validate_research_graph(
         reachable |= rooted_closure(side, adjacency)[0]
     if reachable != set(nodes):
         raise RuntimeError("The root graph contains disconnected declarations")
-    local_declarations = set(declarations) - set(EMBEDDED_AXIOMS)
+    local_declarations = {
+        name for name, decl in declarations.items()
+        if name not in EMBEDDED_AXIOMS and not decl.simp
+    }
     disconnected_declarations = sorted(local_declarations - reachable)
     if disconnected_declarations:
         raise RuntimeError(

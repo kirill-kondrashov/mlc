@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def decls() -> dict:
     from generate_dependency_graph_site import parse_decls_from_file
 
-    paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").glob("*.lean"))
+    paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").rglob("*.lean"))
     return {decl.fq_name: decl for path in paths for decl in parse_decls_from_file(path, ROOT)[0]}
 
 
@@ -35,8 +35,14 @@ def test_the_clusters_are_complete_and_the_trees_have_no_loose_node() -> None:
     assert pb.check(data, sorted(decls())) == []
     nodes = data["nodes"]
     raw = pb.load_clusters(ROOT)
+    # the five files of the search are unchanged; the extensions add nodes below their leaves
+    base = sum(
+        len(json.loads((pb.data_dir(ROOT) / f"{name}.json").read_text(encoding="utf-8"))["nodes"])
+        for name in pb.CLUSTERS
+    )
+    assert base == 144
     agent_ids = [node["id"] for cluster in raw.values() for node in cluster["nodes"]]
-    assert len(agent_ids) == len(set(agent_ids)) == 144
+    assert len(agent_ids) == len(set(agent_ids)) >= base
     assert set(agent_ids) | {entry[0] for entry in pb.SYNTHETIC} == set(nodes)
     roots = [problem["root"] for problem in data["problems"]]
     assert roots == ["P43", "P44"]
@@ -51,7 +57,8 @@ def test_the_clusters_are_complete_and_the_trees_have_no_loose_node() -> None:
     assert sorted(below) == sorted(nodes)
     # the contraction of the virtual levels hangs from VT1, the virtual transfer from VT
     assert nodes["TC.3"]["parent"] == "V.2" and nodes["VT"]["parent"] == "V.6"
-    assert data["children"]["P43"] == ["lem:G", "D.0", "lem:T", "lem:TC"]
+    foundations = [pb.EXT_CLUSTER] if pb.EXT_CLUSTER in nodes else []
+    assert data["children"]["P43"] == ["lem:G", "D.0", "lem:T", "lem:TC"] + foundations
 
 
 def test_every_lemma_of_the_programme_in_the_trees_is_in_the_catalogue() -> None:
@@ -69,23 +76,47 @@ def test_every_lemma_of_the_programme_in_the_trees_is_in_the_catalogue() -> None
 def test_the_lean_names_of_the_nodes_exist_and_a_proved_node_is_closed() -> None:
     names = declared_names()
     data = payload()
-    cited = [name for table in (pb.PROVED, pb.RELATED) for found in table.values() for name in found]
+    nodes = data["nodes"]
+    proved = {node_id: node["lean"] for node_id, node in nodes.items() if node["lean"]}
+    related = {node_id: node["related"] for node_id, node in nodes.items() if node["related"]}
+    # a node that Lean proves exactly while a statement below it is still to do is demoted: the
+    # theorems then prove an abstraction, and they are listed as related
+    demoted = {node_id for node_id, node in nodes.items() if node["demoted"]}
+    assert demoted and set(pb.PROVED) <= set(proved) | demoted
+    assert set(pb.RELATED) <= set(related) and demoted <= set(related)
+    for node_id in demoted:
+        assert nodes[node_id]["state"] in ("todo", "open", "unclear", "pub"), node_id
+    cited = [name for table in (proved, related) for found in table.values() for name in found]
+    cited += [n[key] for n in nodes.values() for key in ("edge", "lean_stmt") if n.get(key)]
     assert len(cited) > 60
     for name in cited:
         assert pb.resolve(name, names), name
     # a name of the table is a link into the sources
     for name in cited:
         assert name in data["lean"] and data["lean"][name]["file"].endswith(".lean")
-    nodes = data["nodes"]
-    for node_id in pb.PROVED:
+    for node_id in proved:
         node = nodes[node_id]
-        assert node["state"] in ("lean", "false"), node_id
+        assert node["state"] in ("lean", "false", "moot"), node_id  # a moot route may be proved too
+        if node["kind"] == "or":
+            continue  # an open route does not undo a closed one
         for kid in data["children"][node_id]:
-            # a node that Lean proves has no child that is still to do
+            # a node that Lean proves exactly has no live child that is still to do
+            if nodes[kid]["state"] in ("moot", "retired") or nodes[kid]["context"]:
+                continue
             assert nodes[kid]["state"] not in ("open", "todo", "unclear"), (node_id, kid)
+    # a node that an edge theorem proves from its children is closed when they are
+    derived = [node_id for node_id, node in nodes.items() if node["derived"]]
+    assert derived and not set(derived) & set(proved)
+    for node_id in derived:
+        node = nodes[node_id]
+        assert node["agent"] == "provable" and node["edge"] and not node["partial"], node_id
+        assert node["state"] in ("lean", "pub"), node_id
+        kids = [k for k in data["children"][node_id] if nodes[k]["state"] not in ("moot", "retired")]
+        shut = [nodes[k]["state"] in ("lean", "pub") for k in kids if not nodes[k]["context"]]
+        assert (any(shut) if node["kind"] == "or" else all(shut)), node_id
     # the state follows the agent's status unless the formalization says more
     for node_id, node in nodes.items():
-        if node_id in pb.PROVED or node["synthetic"] or node_id in pb.RETIRED:
+        if node_id in proved or node["synthetic"] or node_id in pb.RETIRED or node["derived"]:
             continue
         if node["state"] == "moot":
             continue
@@ -112,9 +143,11 @@ def test_the_shares_count_the_live_leaves() -> None:
     for problem in data["problems"]:
         root = nodes[problem["root"]]
         assert root["state"] == "open" and root["live"] > root["lean_n"] + root["pub_n"]
-    # the published contraction is context of Problem 4.3, not one of its conjuncts
-    assert [kid for kid in data["children"]["P43"] if nodes[kid]["context"]] == ["lem:TC"]
-    assert not any(node["context"] for node_id, node in nodes.items() if node_id != "lem:TC")
+    # the published contraction and the foundations are context of Problem 4.3, not its conjuncts
+    foundations = [pb.EXT_CLUSTER] if pb.EXT_CLUSTER in nodes else []
+    assert [kid for kid in data["children"]["P43"] if nodes[kid]["context"]] == ["lem:TC"] + foundations
+    assert not any(node["context"] for node_id, node in nodes.items()
+                   if node_id not in ("lem:TC", *foundations))
 
 
 def test_the_process_log_matches_the_ledger() -> None:
@@ -128,8 +161,10 @@ def test_the_process_log_matches_the_ledger() -> None:
             "setup", "decompose", "literature", "lean", "reduce", "refute", "correct", "audit",
             "context", "redundant",
         }
-    # the last step is the removal of the lemma, and it bears on the lemma that left
-    assert data["events"][-1]["kind"] == "redundant" and "TC.2" in data["events"][-1]["nodes"]
+    # the removal of the lemma bears on the lemma that left; the extension of the trees follows it
+    removal = [event for event in data["events"] if event["kind"] == "redundant"]
+    assert len(removal) == 1 and "TC.2" in removal[0]["nodes"]
+    assert data["events"][-1]["kind"] == "decompose" and data["events"][-1]["n"] > removal[0]["n"]
 
 
 def test_the_fields_of_the_analogies_are_grouped() -> None:
@@ -148,7 +183,7 @@ def test_the_fields_of_the_analogies_are_grouped() -> None:
     # the three areas that the search was asked for are all represented, with many analogies
     for key in ("groups", "comb", "topology"):
         assert groups.count(key) >= 20, key
-    assert groups.count("other") < 12
+    assert groups.count("other") < 0.12 * len(groups)
     verdicts = {b["verdict"] for node in data["nodes"].values() for b in node["bfs"]}
     assert verdicts == {"transfers-as-theorem", "template-only", "caution", "irrelevant"}
 
@@ -180,7 +215,8 @@ def test_the_sources_say_whether_they_were_read_and_hold_no_local_path() -> None
 def test_the_report_appendix_is_balanced_and_escapes_the_text() -> None:
     tex = pb.problems_tex(payload())
     assert tex.count(r"\begin{xltabular}") == tex.count(r"\end{xltabular}") == 2
-    assert tex.count(r"\subsection*") == 2
+    assert tex.count(r"\subsection*") == 3  # the two problems and the findings
+    assert r"\begin{itemize}" in tex and tex.count(r"\begin{itemize}") == tex.count(r"\end{itemize}")
     assert pb.tex_text("W_{k+1} <= B & C") == r"W\_\{k+1\} $\leq$ B \& C"
     assert pb.tex_text("Teichmüller Δ′ ⇒") == r"""Teichm\"uller $\Delta$$'$ $\Rightarrow$"""
     # the symbols that the font of the report may lack are set in math

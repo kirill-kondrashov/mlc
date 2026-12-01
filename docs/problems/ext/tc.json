@@ -1,0 +1,3671 @@
+{
+ "cluster": "tc",
+ "parents": {
+  "TC.1.1.1.2": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.ConjGroupoid.width_iterate_le_pow",
+   "partial": true
+  },
+  "TC.1.1.2": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_expGrowth_again",
+   "partial": false
+  },
+  "TC.1.2": {
+   "kind": "or",
+   "edge": "MLC.Research.WTC.oneStep_of_ceiling_of_lower_bound",
+   "partial": true
+  },
+  "TC.2.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_unbounded_cap_again",
+   "partial": false
+  },
+  "TC.2.2.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.growth_with_ceiling_of_dilatation",
+   "partial": true
+  },
+  "TC.2.2.2": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.tailExp_of_comparison",
+   "partial": true
+  },
+  "TC.2.2.3": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_expGrowth_halving",
+   "partial": true
+  },
+  "TC.2.3.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_capFamily_tailFamily",
+   "partial": true
+  },
+  "TC.4.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.ph_le_of_mapsTo",
+   "partial": false
+  },
+  "TC.4.2": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.cara_map_le_mul",
+   "partial": true
+  },
+  "TC.4.4": {
+   "kind": "and",
+   "edge": "MLC.Research.WTC.dist_iterate_le_escapeBound",
+   "partial": true
+  }
+ },
+ "nodes": [
+  {
+   "id": "TC.1.1.1.2.1",
+   "parent": "TC.1.1.1.2",
+   "title": "Restriction of a C¹ conjugacy to an open subset does not increase the dilatation",
+   "statement": "If φ is a C¹ embedding of the open set Ω with ‖Dφ‖² ≤ K·|det Dφ| on Ω (QcEmbedding Ω φ K, i.e. the ratio of the singular values of Dφ is at most K), then for every open Ω' ⊆ Ω also QcEmbedding Ω' φ K. This is the C¹ form of the observation of Dudko–Lyubich §2.5 that 'the restriction of a qc conjugacy to deeper renormalization levels can only decrease the dilatation': the dilatation is a pointwise supremum, so restricting the domain cannot raise it.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.qcEmbedding_mono"
+   ],
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3 §2.5",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Text read: 'the restriction of a qc conjugacy to deeper renormalization levels can only decrease the dilatation. Therefore ... at most linear rate.'"
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCDilatation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDilatation.lean",
+     "verified": true,
+     "what": "qcEmbedding_mono, compiled, no sorry."
+    }
+   ],
+   "pitfalls": "This is a statement about C¹ embeddings; a hybrid conjugacy is only quasiconformal (not C¹), and the restriction of a hybrid conjugacy to the renormalization domains is a hybrid conjugacy of the renormalizations (a dynamical statement, TC.1.1.1.2.6). Here the content is that the pointwise dilatation does not depend on the domain."
+  },
+  {
+   "id": "TC.1.1.1.2.2",
+   "parent": "TC.1.1.1.2",
+   "title": "Dilatations multiply under composition (C¹ embeddings)",
+   "statement": "If φ is a C¹ embedding of Ω with dilatation ≤ K, ψ one of Ω' with dilatation ≤ L, and φ(Ω) ⊆ Ω', then ψ∘φ is a C¹ embedding of Ω with dilatation ≤ K·L. Proof: D(ψ∘φ)(z) = Dψ(φ z)∘Dφ(z); ‖AB‖ ≤ ‖A‖‖B‖; det(AB) = det A · det B; hence ‖D(ψ∘φ)‖² ≤ ‖Dψ‖²‖Dφ‖² ≤ L|det Dψ|·K|det Dφ| = K L |det D(ψ∘φ)|.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.qcEmbedding_comp"
+   ],
+   "edge": "MLC.Research.WTC.qcEmbedding_comp",
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCDilatation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDilatation.lean",
+     "verified": true,
+     "what": "qcEmbedding_comp, qcEmbedding_id, clm_det_comp: compiled, axioms propext/Classical.choice/Quot.sound only."
+    }
+   ],
+   "pitfalls": "For 2×2 real matrices the dilatation ‖A‖²/|det A| is submultiplicative because both ‖·‖ and |det| are; in dimension ≥ 3 the analogous ratio is not the dilatation. The analytic dilatation (1+|μ|)/(1−|μ|) of a C¹ map with Beltrami coefficient μ equals ‖A‖²/|det A| for A = Dφ (TC.1.1.1.2.2.3).",
+   "partial": true
+  },
+  {
+   "id": "TC.1.1.1.2.2.1",
+   "parent": "TC.1.1.1.2.2",
+   "title": "Operator norm is submultiplicative and the chain rule holds (Mathlib)",
+   "statement": "For continuous real-linear A, B of the plane: ‖A∘B‖ ≤ ‖A‖‖B‖; for ψ, φ differentiable at φ z, z: fderiv (ψ∘φ) z = (fderiv ψ (φ z)).comp (fderiv φ z).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mathlib: ContinuousLinearMap.opNorm_comp_le, fderiv_comp",
+     "url": "",
+     "verified": true,
+     "what": "Used in qcEmbedding_comp (names checked by compilation)."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.1.2.2.2",
+   "parent": "TC.1.1.1.2.2",
+   "title": "Determinant of a composite of real-linear maps of the plane is the product",
+   "statement": "For A, B : ℂ →L[ℝ] ℂ, (A∘B).det = A.det · B.det, where det is LinearMap.det of the underlying real-linear map.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.clm_det_comp"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCDilatation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDilatation.lean",
+     "verified": true,
+     "what": "clm_det_comp from LinearMap.det_comp."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.1.2.2.3",
+   "parent": "TC.1.1.1.2.2",
+   "title": "The dilatation ‖A‖²/|det A| of a real-linear map of the plane equals (1+|μ|)/(1−|μ|)",
+   "statement": "For A z = a z + b z̄ with |b| < |a|: ‖A‖ = |a| + |b|, det A = |a|² − |b|², so ‖A‖²/|det A| = (|a|+|b|)/(|a|−|b|) = (1+|μ|)/(1−|μ|) with μ = b/a. Hence QcEmbedding Ω φ K says exactly that φ has maximal dilatation ≤ K in the analytic sense (‖μ_φ‖_∞ ≤ (K−1)/(K+1)) on Ω. This ties the repository's definition to the dilatation of the hybrid conjugacies of Prop 2.7.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Ahlfors, Lectures on quasiconformal mappings, Ch. I",
+     "url": "",
+     "verified": false,
+     "what": "Definition of the maximal dilatation K = (1+‖μ‖)/(1−‖μ‖); not fetched."
+    }
+   ],
+   "pitfalls": "Not formalized: needs the operator norm of ζ ↦ aζ + bζ̄ on ℂ (the sum |a|+|b|) and the determinant in terms of a, b."
+  },
+  {
+   "id": "TC.1.1.1.2.3",
+   "parent": "TC.1.1.1.2",
+   "title": "n conjugacies of dilatation ≤ K_k compose to one of dilatation ≤ ∏ K_k",
+   "statement": "For open sets Ω_k and C¹ embeddings φ_k : Ω_k → Ω_{k+1} of dilatation ≤ K_k (φ_k(Ω_k) ⊆ Ω_{k+1}), the composite Φ_n = φ_{n-1}∘…∘φ_0 is a C¹ embedding of Ω_0 of dilatation ≤ ∏_{k<n} K_k; in particular Δ^n when all K_k ≤ Δ (Prop 2.7: 'the composition of n such conjugacies has dilatation ≤ Δ^n').",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.qcEmbedding_compSeq"
+   ],
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "'Since the dilatation of h̄ is ≤ Δ^n, Property (I) follows.'"
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCDilatation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDilatation.lean",
+     "verified": true,
+     "what": "qcEmbedding_compSeq by induction from qcEmbedding_id and qcEmbedding_comp."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.1.2.4",
+   "parent": "TC.1.1.1.2",
+   "title": "The degeneration is quasi-invariant under the composite C¹ conjugacy",
+   "statement": "Let Φ = φ_{n-1}∘…∘φ_0 as in TC.1.1.1.2.3 with all K_k > 0 and φ_k measurable. If Φ carries A ⊆ Ω_0 into A', K' ⊆ Φ(K) and Φ(O) ⊆ O' (O open with compact closure in Ω_0, K ⊆ O or A ⊆ O), then the degeneration of (A', K', O') (the reciprocal of the extremal width of the C¹ loops in A' separating K' from the complement of O') is at most (∏ K_k) times that of (A, K, O). With the modulus convention of Collar.lean/LevelTower.lean this is W(Φ(Y∖X)) ≤ (∏ K_k) W(Y∖X).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.degeneration_le_prod"
+   ],
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/QuasiInvariance.lean extWidth_loopFamily_le_map",
+     "url": "",
+     "verified": true,
+     "what": "One-step quasi-monotonicity for a C¹ embedding of dilatation ≤ K (extWidth_loopFamily_le_map); used with qcEmbedding_compSeq and the ENNReal inversion inv_le_mul_inv_of_le_mul."
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCDilatation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDilatation.lean",
+     "verified": true,
+     "what": "degeneration_le_prod, compiled."
+    }
+   ],
+   "pitfalls": "The width here is the extremal width of the family of C¹ loops (loopFamily), which is at most the classical modulus (equality for round annuli); the equality in general belongs to the dictionary (LevelTower.lean) and is not proved."
+  },
+  {
+   "id": "TC.1.1.1.2.5",
+   "parent": "TC.1.1.1.2",
+   "title": "Quasi-invariance of extremal length under K-quasiconformal homeomorphisms (not necessarily C¹)",
+   "statement": "For a K-quasiconformal homeomorphism h : A → A' of annuli, K^{-1} mod A ≤ mod A' ≤ K mod A; equivalently W(h(A)) ≤ K·W(A) for the extremal width W of the family of curves joining the boundary components (Grötzsch, Ahlfors; Lehto–Virtanen). This is the version used for hybrid conjugacies, which are quasiconformal but not C¹; it is the easy half of Kerckhoff's formula d_T = ½ sup_α log(Ext_Y(α)/Ext_X(α)), the converse (supremum attained) being not needed.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Ahlfors, Lectures on quasiconformal mappings (2nd ed.), Ch. I.D",
+     "url": "",
+     "verified": false,
+     "what": "Quasi-invariance of the extremal distance under K-qc maps; not fetched."
+    },
+    {
+     "ref": "Rafi–Tao arXiv:1108.4150, Thm 2.2 (Kerckhoff's formula)",
+     "url": "https://arxiv.org/abs/1108.4150",
+     "verified": false,
+     "what": "Kerckhoff's formula as quoted; read by an earlier agent, not re-read here."
+    }
+   ],
+   "needs_def": "Mathlib has no quasiconformal maps, no analytic definition of the dilatation, no measurable Riemann mapping theorem; the C¹ case is TC.1.1.1.2.4.",
+   "pitfalls": "Only the inequality Ext_Y ≤ K Ext_X is used. Teichmüller distance bounds the ratio of extremal lengths of EVERY curve family by e^{2d}, which is what makes the width quasi-invariant, but d_T itself is a supremum over all families and is not controlled by the width of one annulus (see TC.2.2.1.1.3.5)."
+  },
+  {
+   "id": "TC.1.1.1.2.6",
+   "parent": "TC.1.1.1.2",
+   "title": "The skeleton of Prop 2.7: dilatations multiply along the orbit and the width is ≤ (∏K_k) w₀",
+   "statement": "In a conjugacy groupoid (Conj x y K: there is an admissible conjugacy x ⇝ y of dilatation ≤ K; reflexive, symmetric, multiplicative, monotone, K ≥ 1) let R restrict conjugacies (Conj x y K ⇒ Conj (R x) (R y) K) and W be quasi-invariant (Conj x y K ⇒ W x ≤ K W y). If the model orbit satisfies Conj (R a_k) a_{k+1} (K_k) and W(a_k) ≤ w₀, then R^n a_0 is conjugate to a_n with dilatation ≤ ∏_{k<n} K_k and W(R^n a_0) ≤ (∏_{k<n} K_k) w₀ ≤ w₀ Δ^n if K_k ≤ Δ; for the tower of widths this is ExpGrowth.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.ConjGroupoid.width_iterate_le_pow",
+    "MLC.Research.WTC.expGrowth_of_conj"
+   ],
+   "related": [
+    "MLC.Research.WTC.ConjGroupoid.conj_iterate",
+    "MLC.Research.WTC.ConjGroupoid.width_iterate_le_prod"
+   ],
+   "edge": "MLC.Research.WTC.ConjGroupoid.width_iterate_le_pow",
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3 Prop 2.7 and proof",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Proof read: composition of the hybrid conjugacies h_c, h_{c_1}, … with dilatation ≤ Δ each; restriction to ql restrictions; Property (I)."
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "ConjGroupoid, conj_iterate, width_iterate_le_prod, width_iterate_le_pow, expGrowth_of_conj."
+    }
+   ],
+   "pitfalls": "The groupoid has no metric: the weak contraction of R is the tautology 'restriction does not increase dilatation', not a Schwarz lemma. Which maps are the admissible conjugacies and that R restricts them are dynamical facts (published for hybrid conjugacies of ql maps; McMullen, Thm 5.11 for the germ of the renormalization), not formalized."
+  },
+  {
+   "id": "TC.1.1.1.2.6.1",
+   "parent": "TC.1.1.1.2.6",
+   "title": "Dilatations multiply along the orbit (conj_iterate)",
+   "statement": "Under 'R restricts conjugacies' and Conj (R a_k) a_{k+1} (K_k), induction gives Conj (R^[n] a_0) (a_n) (∏_{k<n} K_k): restrict the conjugacy R^[n] a_0 ⇝ a_n to R(R^[n] a_0) ⇝ R a_n and compose with the model step.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.ConjGroupoid.conj_iterate"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "conj_iterate."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.1.2.6.2",
+   "parent": "TC.1.1.1.2.6",
+   "title": "The metric model of ContractionModel.lean is an instance of the groupoid",
+   "statement": "A pseudo-metric space with Conj x y K :⇔ 1 ≤ K ∧ dist x y ≤ (log K)/2 is a conjugacy groupoid; a 1-Lipschitz R restricts its conjugacies; and W x ≤ exp(2 dist x y) W y (W ≥ 0) is quasi-invariance. Hence Mlc/Research/ContractionModel.width_iterate_le is the special case of width_iterate_le_prod.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.ConjGroupoid.ofPseudoMetric",
+    "MLC.Research.WTC.restricts_of_lipschitz",
+    "MLC.Research.WTC.quasiInvariant_of_exp"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "ofPseudoMetric, restricts_of_lipschitz, quasiInvariant_of_exp."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.1.2.6.3",
+   "parent": "TC.1.1.1.2.6",
+   "title": "Where the bound on the periods enters: finitely many types give a finite base",
+   "statement": "If the one-step displacement is a function κ(rel k, rel(k+1)) of the pair of consecutive relative periods, then for periods bounded by P only the pairs in [0,P]² occur and sup κ over them is finite (exists_base_of_bounded_periods): ExpGrowth with the base Δ_P (width_iterate_le_pow_of_bounded). If instead κ ≤ Δ for ALL periods the exponential bound holds for every tower, bounded type or not (width_iterate_le_pow_of_uniform).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.exists_base_of_bounded_periods",
+    "MLC.Research.WTC.width_iterate_le_pow_of_bounded",
+    "MLC.Research.WTC.width_iterate_le_pow_of_uniform"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Typed displacement lemmas."
+    }
+   ],
+   "pitfalls": "The finiteness is compactness of the cusp-truncated parameter sets (TC.1.1.1.1), expressed here as a hypothesis on κ."
+  },
+  {
+   "id": "TC.1.1.1.2.6.4",
+   "parent": "TC.1.1.1.2.6",
+   "title": "The displacement of a composite step is the product of the displacements of its factors",
+   "statement": "If R restricts conjugacies of G into H, S restricts those of H into J, H.Conj (R a) b K₁ and J.Conj (S b) c K₂, then J.Conj (S (R a)) c (K₁K₂); and S∘R restricts conjugacies of G into J. This is the bookkeeping for a level whose step is a composite (renormalization, regularization, antirenormalization), used in TC.2.2.3.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.ConjGroupoid.displacement_comp",
+    "MLC.Research.WTC.ConjGroupoid.restricts_comp"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "displacement_comp, restricts_comp."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.1",
+   "parent": "TC.1.1.2",
+   "title": "The dichotomy in the halving form used by the record argument",
+   "statement": "HalvingDichotomy T C: ∃ n₀ E, ∀ k, 2 W_{k+n₀} ≤ W_k + E ∨ C W_{k+n₀} ≤ W_{k+n₀+1}. The linear dichotomy gives it at every C > 0 (n₀ with c 2^{n₀} ≥ 2, E = 2A/c); a dichotomy with a period-dependent error E(p) gives it for rel ≤ P (E := ∑_{p ≤ P^{n₀}} |E(p)|); a priori bounds give it trivially. It is the minimal form of alternative (i)∨(ii) of §4.3 that the record construction uses.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.halving_of_linearDichotomy",
+    "MLC.Research.WTC.halving_of_dichotomy_of_bounded",
+    "MLC.Research.WTC.halving_of_aPrioriBounds"
+   ],
+   "lean_stmt": "MLC.Research.WTC.HalvingDichotomy",
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean; repo Mlc/Research/Degeneration.lean (two_mul_le_of_amplifies)",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "For unbounded periods only the linear form gives the halving form: with an error E(p) superlinear the halving at distance n₀ fails (Degeneration.lean exists_unbounded_of_superlinear)."
+  },
+  {
+   "id": "TC.1.1.2.2",
+   "parent": "TC.1.1.2",
+   "title": "The jump chain: unbounded widths and the halving dichotomy at C ≥ 2 give a chain of records that jump by C",
+   "statement": "If ¬APrioriBounds and HalvingDichotomy T C with C ≥ 2, then for every M₀ there is m such that every level m+j is a record (W_i < W_{m+j} for i < m+j), exceeds M₀ and jumps: C W_{m+j} ≤ W_{m+j+1}. Proof in three steps: the first level above max(M₀, E, ∑_{j<n₀}|W_j|) exists; at a record above E the halving alternative would give W_{m'} < E, so the level jumps; after a jump by C ≥ 2 at a record the next level is a record again.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.exists_jump_chain"
+   ],
+   "edge": "MLC.Research.WTC.exists_jump_chain",
+   "sources": [
+    {
+     "ref": "Kahn–Kapiamba–Lyubich arXiv:2606.27272 §1.2",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": false,
+     "what": "'a priori bounds follow immediately by considering the record renormalization levels' (read by an earlier agent, not re-read here)."
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "exists_jump_chain, compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.2.1",
+   "parent": "TC.1.1.2.2",
+   "title": "The first level above a threshold exists",
+   "statement": "If the widths are unbounded then for every M there is m with M < W_m and W_i ≤ M for all i < m (Nat.find).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.exists_first_above"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "exists_first_above."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.2.2",
+   "parent": "TC.1.1.2.2",
+   "title": "At a record above the error the halving alternative fails, so the level jumps",
+   "statement": "If hE: ∀k, 2W_{k+n₀} ≤ W_k + E ∨ C W_{k+n₀} ≤ W_{k+n₀+1}, n₀ ≤ m', E < W_{m'} and m' is a record, then C W_{m'} ≤ W_{m'+1}: the first alternative at k = m'−n₀ gives 2W_{m'} ≤ W_{m'−n₀} + E ≤ W_{m'} + E, i.e. W_{m'} ≤ E.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.jumps_of_record"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "jumps_of_record."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.2.3",
+   "parent": "TC.1.1.2.2",
+   "title": "After a jump by C ≥ 2 at a record the next level is a record",
+   "statement": "If m is a record and C W_m ≤ W_{m+1} with C ≥ 2, then W_m < W_{m+1} and m+1 is a record.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.isRecord_succ_of_jump"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "isRecord_succ_of_jump."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.3",
+   "parent": "TC.1.1.2",
+   "title": "Along a jump chain the degeneration grows like C^j",
+   "statement": "If C W_{m+j} ≤ W_{m+j+1} for all j then C^j W_m ≤ W_{m+j}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.pow_mul_le_of_jump_chain"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "pow_mul_le_of_jump_chain."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.4",
+   "parent": "TC.1.1.2",
+   "title": "A base below C loses to C^j for every constant",
+   "statement": "If 0 < Δ < C and w > 0 then for every A there is j with A Δ^j < C^j w (take (C/Δ)^j > A/w). With C = max(2, Δ+1) this contradicts W_{m+j} ≤ A Δ^{m+j} along the chain.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.exists_pow_lt_mul_pow"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "exists_pow_lt_mul_pow."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.5",
+   "parent": "TC.1.1.2",
+   "title": "Assembly: the statement of the parent from the chain",
+   "statement": "For rel k ≤ P, a Dichotomy and ExpGrowth: APrioriBounds. (HalvingDichotomy at C = max(2, Δ+1) from the bounded-period dichotomy; the chain; the contradiction with A Δ^{m+j}.)",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_expGrowth_again"
+   ],
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_expGrowth_again",
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "aPrioriBounds_of_expGrowth_again (same statement as WidthTower.aPrioriBounds_of_expGrowth, now a consequence of the chain)."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.1.2.6",
+   "parent": "TC.1.1.2",
+   "title": "Strengthening: no bound on the periods is needed if the exponential base is uniform and the dichotomy is linear",
+   "statement": "If W_k ≤ A Δ^k for all k with Δ independent of the relative periods and the halving dichotomy holds at every C > 0 (e.g. the linear dichotomy), then the widths are bounded, whatever the periods are. The cap on the jumps is then unnecessary: a uniform exponential bound for the pseudo-Siegel widths of an unbounded tower would replace Lemma G.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_expGrowth_halving"
+   ],
+   "related": [
+    "MLC.Research.WTC.aPrioriBounds_of_growth_halving"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Route E and Route U, compiled."
+    }
+   ],
+   "pitfalls": "This does NOT say that Problem 4.3 reduces to something known: a uniform base for unbounded periods is exactly the open statement (TC.2.2.3, TC.2.3.1). The factorial tower (Degeneration.lean factTower) has ExpGrowth false and unbounded widths, consistent with this theorem."
+  },
+  {
+   "id": "TC.1.2.1",
+   "parent": "TC.1.2",
+   "title": "Context: the one-step field implies the tail form, which implies nothing about one step",
+   "statement": "If W_{k+1} ≤ Δ W_k at all levels of relative period ≤ P₀ (and some such level exists) then along every tail of bounded type W_{m+j} ≤ W_m Δ^j (TailExpGrowth with the starting constant A = W_m); in particular the one-step field Teichmuller gives the tail form at every P₀. For a tower of bounded relative period the tail form at P₀ = P gives ExpGrowth (and conversely ExpGrowth gives the tail form at every P₀).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.tailExp_of_oneStep",
+    "MLC.Research.WTC.tailExp_of_teichmuller",
+    "MLC.Research.WTC.tailExp_of_expGrowth"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "tailExp_of_oneStep, tailExp_of_teichmuller, tailExp_of_expGrowth."
+    }
+   ],
+   "pitfalls": "Not a route to TC.1.2: it shows that TC.1.2 is the strongest of the forms, hence the least likely to be provable."
+  },
+  {
+   "id": "TC.1.2.2",
+   "parent": "TC.1.2",
+   "title": "Context: the published exponential (tail) bound does not imply the one-step field",
+   "statement": "The tower with relative period 2 at every level and widths W_k = 1 (k even), 2^k (k odd) satisfies W_k ≤ 1·2^k (ExpGrowth, hence the tail form at every P₀) and has no Δ with W_{k+1} ≤ Δ W_k at all levels of relative period ≤ 2.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.alternatingTower_not_oneStep",
+    "MLC.Research.WTC.tailExp_not_oneStep"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "alternatingTower, alternatingTower_expGrowth, alternatingTower_not_oneStep, tailExp_not_oneStep."
+    }
+   ],
+   "pitfalls": "A statement about sequences: the example need not be the width tower of a parameter. It shows only that Prop 2.7 (an exponential bound) cannot imply the one-step field without further input."
+  },
+  {
+   "id": "TC.1.2.3",
+   "parent": "TC.1.2",
+   "title": "Route via a linear dilatation bound to the model",
+   "statement": "In the conjugacy-groupoid model of the tower (x_k = R^k a_0, model a_k, step displacement ≤ Δ, W(a_k) ≤ w₀): if x_k is conjugate to a_k with dilatation ≤ max(B, c·W(x_k)) for all k (linear dilatation, KL), then W_{k+1} ≤ max(Δ w₀ B, Δ w₀ c W_k), which is the cap on the jumps (exists_jumpCap_iff); if moreover W_k ≥ w_lo > 0 then W_{k+1} ≤ (|Δ w₀ c| + |Δ w₀ B|/w_lo) W_k, the one-step field with the ceiling removed.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "lean": [
+    "MLC.Research.WTC.growth_with_ceiling_of_dilatation",
+    "MLC.Research.WTC.oneStep_of_ceiling_of_lower_bound"
+   ],
+   "edge": "MLC.Research.WTC.jumpCap_of_dilatation_bound",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "width_succ_le_of_dilatation, growth_with_ceiling_of_dilatation, jumpCap_of_dilatation_bound, aPrioriBounds_of_dilatation_bound, oneStep_of_ceiling_of_lower_bound (the last for WidthTower hypotheses)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "In the 1-dimensional Teichmüller space of an annulus d_T(x,y) = ½|log(mod x / mod y)|, so the dilatation to the model IS linear in the width; in the infinite-dimensional space of hybrid structures d_T is a supremum over all curve families (Kerckhoff) and a bound by the width of one annulus is exactly the missing statement.",
+     "verdict": "caution",
+     "source": "Rafi–Tao arXiv:1108.4150 Thm 2.2 (Kerckhoff's formula, verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "The groupoid has morphisms only inside a hybrid class: x_k and x_{k+1} lie in different classes (different combinatorics), so no conjugacy relates consecutive levels and the one-step comparison cannot come from the groupoid alone; it needs KL. Without KL the model gives only an exponential bound (TC.1.2.2). Hypotheses are stated for all k in Lean; they are applied at the levels of relative period ≤ P."
+  },
+  {
+   "id": "TC.1.2.3.1",
+   "parent": "TC.1.2.3",
+   "title": "From a dilatation bound for x_k to the width of x_{k+1}",
+   "statement": "If Conj x_k a_k K', R restricts conjugacies and Conj (R a_k) a_{k+1} Δ then Conj x_{k+1} a_{k+1} (K'Δ), so W(x_{k+1}) ≤ K'Δ w₀; with K' ≤ max(B, c W(x_k)) this gives W(x_{k+1}) ≤ max(Δ w₀ B, Δ w₀ c W(x_k)).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.width_succ_le_of_dilatation",
+    "MLC.Research.WTC.growth_with_ceiling_of_dilatation"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.1.2.3.2",
+   "parent": "TC.1.2.3",
+   "title": "The ceiling form is the cap on the jumps; with a lower bound on the widths it is the one-step field",
+   "statement": "For the width tower of the orbit, max(B', Δ' W_k) ≥ W_{k+1} for all k is equivalent to JumpCap C₀ B₀ for some C₀ > 0 (WidthTower.exists_jumpCap_iff); and from W_{k+1} ≤ max(B, Δ W_k) and W_k ≥ w_lo > 0 follows W_{k+1} ≤ (|Δ| + |B|/w_lo) W_k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.oneStep_of_ceiling_of_lower_bound"
+   ],
+   "related": [
+    "MLC.Research.WTC.jumpCap_of_dilatation_bound",
+    "MLC.Research.WTC.aPrioriBounds_of_dilatation_bound"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "Compiled; uses the repository's exists_jumpCap_iff and aPrioriBounds_of_jumpCap."
+    }
+   ],
+   "pitfalls": "The pure one-step form cannot hold without a lower bound: if W_k is tiny (huge modulus) while W_{k+1} is moderate, W_{k+1}/W_k is large. A tower has inf_k W_k > 0 only if the moduli of its levels are bounded above, which is not automatic (TC.1.2.3.4)."
+  },
+  {
+   "id": "TC.1.2.3.3",
+   "parent": "TC.1.2.3",
+   "title": "Linear dilatation bound for the quadratic-like hybrid classes of bounded type",
+   "statement": "There are B, c, w_* > 0 such that for every quadratic-like germ x in the hybrid class of the model a_k of a tower of bounded type p̄ with W(x) ≥ w_* there is a hybrid conjugacy x ⇝ a_k of dilatation ≤ c·W(x), and for W(x) < w_* one of dilatation ≤ B. This is a quantitative form of Avila–Lyubich Lemma 2.6 (the constant C(ε₀,ε) for two germs of modulus ≥ ε₀ is at most linear in 1/ε₀); it is analysed in TC.2.2.1.1.3.5, where the same statement is made for the pseudo-Siegel structures.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §2.9, Lemmas 2.5, 2.6",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: (C,ε)-closeness, hybrid conjugacy with dilatation ≤ C; 'By compactness' (Lemma 2.6) for germs of modulus ≥ ε₀ > ε; no dependence of C on ε₀ is stated."
+    }
+   ],
+   "pitfalls": "For W(x) → 0 (huge modulus) the dilatation to the model is at least w₀/W(x) by quasi-invariance, so a linear bound c W(x) is false there: the statement must be restricted to W(x) ≥ w_* (the ceiling form). No source states KL; it may be false because the distance is controlled by all curve families."
+  },
+  {
+   "id": "TC.1.2.3.4",
+   "parent": "TC.1.2.3",
+   "title": "Model displacement and bounded model widths (compactness); lower bound on the widths of a tower",
+   "statement": "(a) Conj (R a_k) a_{k+1} Δ with Δ = Δ_p̄ for all k: published (TC.1.1.1.1, the proof of Prop 2.7). (b) W(a_k) ≤ w₀ for the model polynomials with the chosen domains: continuity on the compact cusp-truncated parameter sets. (c) inf_k W_k > 0 for the width tower of a parameter: unclear, since mod⁺(f_k) = mod(V_k∖K_k) of a level can be large when K_k is small relative to V_k, and nothing in the sources bounds the moduli above.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Compactness gives Δ and the domains Y_c ⋑ Y_{1,c}; (a) and (b) follow; (c) is not discussed."
+    }
+   ],
+   "pitfalls": "Part (c) is needed only for the pure one-step form, not for the cap or the record argument."
+  },
+  {
+   "id": "TC.1.2.4",
+   "parent": "TC.1.2",
+   "title": "Route via the pullback law and non-pinching of the fundamental annulus",
+   "statement": "Pullback law (ExtremalLength.lean, AreaMultiplicity.lean): if φ = f^p carries the curves of a family Γ_X to curves of Γ_Y and has area multiplicity ≤ 2^p then W(Γ_X) ≤ 2^p W(Γ_Y). To bound W(f_{k+1}) by Δ W(f_k) one would need (i) a family Γ for the level k+1 that f_k^p carries into the connecting family of V_k ∖ K_k, with the right inner and outer sets, and (ii) the comparison of the width of the fundamental annulus V_k∖U_k with W(f_k) (non-pinching, TC.1.2.5 gives only the wrong direction).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/AreaMultiplicity.lean extWidth_le_pow_two_mul_fc_iterate, ExtremalLength.lean extWidth_pullback_le",
+     "url": "",
+     "verified": true,
+     "what": "The pullback law W(ΓX) ≤ 2^p W(ΓY) for f_c^p with the area formula."
+    }
+   ],
+   "pitfalls": "Which sets play the roles of the families depends on the choice of the renormalization domains V_{k+1} ⊂ V_k, which is the part of the argument not formalized; the pullback law applies to widths of the families on the SMALLER annulus and gives upper bounds for them by the width of the larger, the opposite of what is wanted for W(f_{k+1}) ≤ Δ W(f_k)."
+  },
+  {
+   "id": "TC.1.2.5",
+   "parent": "TC.1.2",
+   "title": "The fundamental annulus has at most half the modulus of V∖K, so its width is at least 2 W(f)",
+   "statement": "For a quadratic-like f : U → V with connected filled Julia set K ∋ 0: f : U∖K → V∖K is a degree-2 covering of annuli, so mod(U∖K) = ½ mod(V∖K); the annuli V∖Ū and U∖K are disjoint essential subannuli of V∖K, so by the Grötzsch inequality mod(V∖K) ≥ mod(V∖Ū) + ½ mod(V∖K), i.e. mod(V∖U) ≤ ½ mod⁺(f) and W^{fund}(f) ≥ 2 W(f). The inequality goes in the wrong direction for an upper bound on W(f_{k+1}) in terms of the fundamental annulus.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/Stacking.lean sum_extWidth_loopFamily_le",
+     "url": "",
+     "verified": true,
+     "what": "Superadditivity of the extremal width of the loops of stacked annuli (the Grötzsch inequality in the repository's language)."
+    }
+   ],
+   "pitfalls": "Not formalized: needs the covering statement for the degree-2 map f : U∖K → V∖K and the identification of the C¹-loop width with the modulus (only an inequality is proved in the repository)."
+  },
+  {
+   "id": "TC.2.1.1",
+   "parent": "TC.2.1",
+   "title": "Unbounded relative periods supply large levels at every depth",
+   "statement": "If for every P there is k with P < rel k, then for all P₀, N there is k ≥ N with P₀ < rel k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.exists_large_rel_ge_again"
+   ],
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/RecordArgument.lean exists_large_rel_ge",
+     "url": "",
+     "verified": true,
+     "what": "Wrapped in Mlc/Research/Wave/WTCRecord.lean."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.1.2",
+   "parent": "TC.2.1",
+   "title": "The chain of records has no level of large relative period",
+   "statement": "If the cap holds at the records of relative period above P₀ for jumps by C₀ (ceiling B₀), the halving dichotomy holds at some C ≥ max(C₀, 2) and the widths are unbounded, then there is m with rel k ≤ P₀ for all k ≥ m and a jump by C at every level k ≥ m: a record of large relative period cannot jump, since the cap would bound the deeper width by B₀, below the threshold B₀/C of the chain.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.exists_small_period_chain"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "exists_small_period_chain."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.1.3",
+   "parent": "TC.2.1",
+   "title": "Correction: the cap is needed only at record levels",
+   "statement": "LargePeriodRecordCap T P₀ C₀ B₀ (a jump by C₀ at a RECORD of relative period > P₀ lands below B₀) is implied by LargePeriodJumpCap and suffices: it, the linear dichotomy and a supply of large levels give a priori bounds. So Lemma G needs to be proved only at records, where the extra information W_i < W_m for i < m is available (it is what makes the amplification alternative impossible).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.largePeriodRecordCap_of_jumpCap",
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_unbounded"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "Corrects the pitfall of TC.2.1 ('G must hold at EVERY level of period > P₀'): the repository's proof uses the cap only at the levels of the chain, which are records."
+  },
+  {
+   "id": "TC.2.1.4",
+   "parent": "TC.2.1",
+   "title": "Assembly: the exact statement of the parent from the record form",
+   "statement": "aPrioriBounds_of_unbounded_cap: LargePeriodJumpCap P₀ C₀ B₀, LinearDichotomy and unbounded levels of period > P₀ give APrioriBounds (via TC.2.1.1–TC.2.1.3).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_unbounded_cap_again"
+   ],
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_unbounded_cap_again",
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.1.5",
+   "parent": "TC.2.1",
+   "title": "Generalization without the spec: cap at large-period records plus the exponential bound on bounded tails",
+   "statement": "For every tower (bounded, unbounded, or bounded after some level): the cap at the records of period > P₀ for jumps by C, the halving dichotomy at C, and a bound W_{m+j} ≤ A_m Δ^j on every tail of period ≤ P₀ starting at m (base Δ independent of m, constant A_m depending on m) with Δ < C give APrioriBounds. Only the single inequality Δ < C couples the constants.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_tailExp_at"
+   ],
+   "related": [
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_tailExp",
+    "MLC.Research.WTC.aPrioriBounds_of_tails_again"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Route M; aPrioriBounds_of_tails_again re-derives the repository's aPrioriBounds_of_tails from it."
+    },
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3 Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "'Stated for polynomials; the Straightening Theorem easily extends it to quadratic-like maps': the tail bound for ql maps with the constant depending on the starting map."
+    }
+   ],
+   "pitfalls": "Makes the one-step field of TC.2.2.1 unnecessary: the tail bound is the published statement (for ql widths); what it needs for the pseudo-Siegel tower is the compatibility TC.2.2.2 on the bounded-period levels. Not a solution of Problem 4.3: G and D are untouched."
+  },
+  {
+   "id": "TC.2.2.2.1",
+   "parent": "TC.2.2.2",
+   "title": "Definition of the pseudo-Siegel degeneration of a satellite quadratic-like level",
+   "statement": "W^ps(f) := W(Y ∖ Ẑ), the extremal width of the curves in the range domain Y connecting the pseudo-Siegel hull Ẑ = Ẑ^{[0]} (or Ẑ^{-1}) of f to ∂Y, is used by Dudko–Lyubich–Luo for Siegel ql maps (K_f := W(f) = W(Y∖Z̄_f), 'the degeneration of f around its Siegel disk'). For a satellite ql level the pseudo-Siegel hull is not defined: what replaces the Mother Hedgehog / Siegel disk, which nested hulls Ẑ^{[m]} exist, and what the relation of Ẑ^{[m]} to the little Julia sets is, are the content of the sub-steps PS1–PS3.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "The pseudo-Siegel hull of a satellite level (a nest of disks Ẑ^{[m]} around the cycle of little Julia sets / the postcritical hedgehog with the right almost-invariance) and its degeneration.",
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031, §1.2 (degeneration K_f = W(Y∖Z̄_f) of a Siegel ql map) and §1.1 (pseudo-Siegel bounds)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: W(f) := W(Y ∖ Z̄_f) 'the extremal width of the vertical family, equivalently the reciprocal of the modulus of the annulus Y∖Z̄_f'; the definitions generalize to pseudo-Siegel disks [DL3 §5]."
+    }
+   ],
+   "pitfalls": "Until this definition is fixed, every statement about W^ps at a satellite level (TC.2.2.2, TC.2.2.1, TC.2.2.3, G, D) is a statement about an abstract width sequence."
+  },
+  {
+   "id": "TC.2.2.2.2",
+   "parent": "TC.2.2.2",
+   "title": "A bounded comparison transfers the exponential and the tail bound from W^ql to W^ps",
+   "statement": "If W'_k ≤ λ W_k + c (λ, c ≥ 0) for all k, then W_k ≤ A Δ^k for all k implies W'_k ≤ (λA + c) max(Δ,1)^k, and a tail bound for W (same relative periods, same P₀) gives a tail bound for W'.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.expGrowth_of_comparison",
+    "MLC.Research.WTC.tailExp_of_comparison"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRoutes.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRoutes.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "For the transfer only the direction W^ps ≤ λ W^ql + c is needed (TC.2.2.2.3.1); the other direction gives the reverse transfer."
+  },
+  {
+   "id": "TC.2.2.2.3",
+   "parent": "TC.2.2.2",
+   "title": "Comparison of the pseudo-Siegel and quadratic-like degenerations at levels without regularization",
+   "statement": "At the levels k with rel k ≤ P₀ of a tower of an unbounded satellite parameter there are λ, c with W^ps_k ≤ λ W^ql_k + c (needed to transfer the published tail bound) and, for the reverse transfer, W^ql_k ≤ λ' W^ps_k + c'.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "neutral renormalization",
+     "analogy": "Uniform pseudo-Siegel bounds: the hulls Ẑ^m are obtained from the hedgehog by adding parabolic fjords, so W(Y∖Ẑ) is bounded by W(Y∖H) plus the contribution of the added fjords; at a level without regularization no fjord is added.",
+     "verdict": "template-only",
+     "source": "Dudko–Luo–Lyubich arXiv:2509.23031 §1.1 (read): 'a pseudo-Siegel disk can be constructed out of H by adding parabolic fjords bounded by H and hyperbolic geodesics'."
+    }
+   ],
+   "pitfalls": "The two widths are widths around different sets (the filled Julia set versus the pseudo-Siegel hull), and neither hull contains the other in general (a fjord lies in V∖K), so Grötzsch monotonicity does not order them."
+  },
+  {
+   "id": "TC.2.2.2.3.1",
+   "parent": "TC.2.2.2.3",
+   "title": "W^ps ≤ λ W^ql + c at levels without regularization",
+   "statement": "There are λ, c ≥ 0 with W^ps(f_k) ≤ λ W^ql(f_k) + c at every level k of relative period ≤ P₀ (this is the direction that transfers the published tail bound, TC.2.2.2.2). A proof has to say which inclusion between the pseudo-Siegel hull Ẑ_k and the filled Julia set K_k holds when there is no regularization (Ẑ^0 = Ẑ^{-1}) and to control the annulus between them by a thick-thin decomposition.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4 (Figure 14 discussion)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'If the rotation number of f_n is away from 0, then there is no regularization: Ẑ^0_{f_n} = Ẑ^{-1}_{f_n}.' Text read; no statement on the relation to K_{f_n}."
+    }
+   ],
+   "pitfalls": "Grötzsch monotonicity gives W(Y∖A) ≤ W(Y∖B) for B ⊆ A only; a bounded error needs the thick-thin decomposition of the annulus, which depends on the geometry near the hull."
+  },
+  {
+   "id": "TC.2.2.2.3.2",
+   "parent": "TC.2.2.2.3",
+   "title": "W^ql ≤ λ' W^ps + c' at levels without regularization",
+   "statement": "The reverse inequality: the degeneration of the filled Julia set is dominated by that around the pseudo-Siegel hull. For a level with a Siegel disk this is the statement that the part of K_f outside Z̄ does not contribute more than a bounded multiple.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Not needed for the transfer of the tail bound (TC.2.2.2.2); needed if the quadratic-like tower is to be controlled by the pseudo-Siegel tower."
+  },
+  {
+   "id": "TC.2.2.2.4",
+   "parent": "TC.2.2.2",
+   "title": "Bounded period implies rotation number away from 0, not conversely",
+   "statement": "If a level has relative period q ≤ P₀ and rotation number p/q with p ≥ 1, then p/q ≥ 1/P₀: it is unregularized as soon as the regularization threshold is at most 1/P₀. Equivalently, a rotation number below 1/P₀ forces q > P₀: the regularized levels are among the levels of large relative period. The converse fails: for every P₀ there is p/q in lowest terms with 1/3 ≤ p/q < 1/2 and q > P₀.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.inv_le_rotation_of_period_le",
+    "MLC.Research.WTC.period_gt_of_rotation_lt",
+    "MLC.Research.WTC.exists_rotation_lt_half_large_period"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRotation.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRotation.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "Formalizes the distinction raised in the pitfalls of TC.2.2.2 and TC.2.4. A level with q huge and p/q = 1/2 − O(1/q) is unregularized (no fjord) but has unbounded relative period: neither the published contraction nor the cap is available for it by this argument."
+  },
+  {
+   "id": "TC.2.2.2.5",
+   "parent": "TC.2.2.2",
+   "title": "Survey claim: no regularization when the rotation number is away from 0",
+   "statement": "For the sector renormalizations f_n of a neutral quadratic polynomial: if the rotation number of f_n is away from 0 then Ẑ^0_{f_n} = Ẑ^{-1}_{f_n}; if it is close to 0 then Ẑ^{-1} is Ẑ^0 with a parabolic fjord bounded by a dam inside an invariant rectangle.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4, Figure 14",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Text read: the left loop of Figure 14 and the two sentences above; no quantitative threshold is given ('close to 0' / 'away from 0')."
+    }
+   ],
+   "pitfalls": "The statement concerns sector renormalizations of neutral polynomials, not satellite ql levels (TC.2.2.2.1)."
+  },
+  {
+   "id": "TC.4.1.1",
+   "parent": "TC.4.1",
+   "title": "The pseudo-hyperbolic distance ph a b = ‖mob a b‖ is symmetric, vanishes on the diagonal and is < 1 on the disc",
+   "statement": "ph a b = |b − a| / |1 − conj(a) b|; ph a b = ph b a (|1 − ā b| = |1 − b̄ a| by conjugation), ph a a = 0, ph 0 u = |u| = ph u 0, and ph a b < 1 for |a|, |b| < 1 (|1 − āb|² − |b − a|² = (1−|a|²)(1−|b|²) > 0).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.ph_comm",
+    "MLC.Research.WTC.ph_self",
+    "MLC.Research.WTC.ph_zero_left",
+    "MLC.Research.WTC.ph_zero_right",
+    "MLC.Research.WTC.ph_lt_one"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCDisc.lean (uses Mlc/Research/ContractionModel.lean norm_mob_lt_one)",
+     "url": "repo:Mlc/Research/Wave/WTCDisc.lean",
+     "verified": true,
+     "what": "Compiled."
+    },
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "d = (e^h −1)/(e^h +1), h the hyperbolic distance normalized to be twice the Euclidean one at 0; the unique metric invariant under the automorphisms of 𝔻 with d(0,z) = |z|."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.1.2",
+   "parent": "TC.4.1",
+   "title": "ph is invariant under the disc automorphisms mob c",
+   "statement": "For |c|, |a|, |b| < 1: ph (mob c a) (mob c b) = ph a b. Proof: Schwarz–Pick for mob c gives ≤; Schwarz–Pick for its inverse mob (−c) (mob (−c) (mob c a) = a) gives ≥.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.ph_mob"
+   ],
+   "related": [
+    "MLC.Research.WTC.mapsTo_mob"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCDisc.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDisc.lean",
+     "verified": true,
+     "what": "ph_mob, compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.1.3",
+   "parent": "TC.4.1",
+   "title": "The triangle inequality for ph",
+   "statement": "For |a|, |b|, |c| < 1: ph a c ≤ ph a b + ph b c. Proof: move b to 0 by mob b (ph is invariant) and use ph a c ≤ |a| + |c|, which follows from |1−āc|² − |c−a|² = (1−|a|²)(1−|c|²) and |1−āc| ≤ 1 + |a||c|.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.ph_triangle"
+   ],
+   "related": [
+    "MLC.Research.WTC.ph_le_add_norm",
+    "MLC.Research.WTC.normSq_one_sub_conj_sub_normSq"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCDisc.lean",
+     "url": "repo:Mlc/Research/Wave/WTCDisc.lean",
+     "verified": true,
+     "what": "Compiled."
+    },
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "'this is a metric by convexity'."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.1.4",
+   "parent": "TC.4.1",
+   "title": "Schwarz–Pick as a statement about ph",
+   "statement": "If f is holomorphic on the unit disc and maps it into itself then ph (f w) (f z) ≤ ph w z for all z, w in the disc.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.ph_le_of_mapsTo"
+   ],
+   "edge": "MLC.Research.WTC.ph_le_of_mapsTo",
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/ContractionModel.lean schwarz_pick; Mathlib Complex.dist_le_dist_of_mapsTo_ball",
+     "url": "",
+     "verified": true,
+     "what": "The centre-based Schwarz lemma of Mathlib (Mathlib/Analysis/Complex/Schwarz.lean) is the only analytic input; Möbius conjugation reduces Schwarz–Pick to it."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.4.1",
+   "parent": "TC.4.4",
+   "title": "Escape from the model orbit for an L-Lipschitz step",
+   "statement": "If R is L-Lipschitz on a pseudo-metric space and dist (R (a k)) (a (k+1)) ≤ δ_k, then dist (R^[n] a_0) a_n ≤ e_n with e_0 = 0, e_{n+1} = L e_n + δ_n; for constant δ_k = d, e_n = d ∑_{i<n} L^i.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.dist_iterate_le_escapeBound",
+    "MLC.Research.WTC.escapeBound_const"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled; the case L = 1 is Mlc/Research/ContractionModel.lean dist_iterate_le_sum."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.4.2",
+   "parent": "TC.4.4",
+   "title": "Phase diagram of the contraction: bounded escape for L < 1, linear for L = 1, exponential for L > 1",
+   "statement": "For constant displacement d ≥ 0: e_n ≤ d/(1−L) if 0 ≤ L < 1 (strong contraction: bounded distance, hence bounded widths by quasi-invariance); e_n = n d if L = 1 (weak Schwarz lemma: linear escape, exponential width: the published form); e_n = d (L^n − 1)/(L − 1) if L > 1, attained by x ↦ L x + d on ℝ.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.escapeBound_le_of_lt_one",
+    "MLC.Research.WTC.lipschitz_orbit_eq"
+   ],
+   "related": [
+    "MLC.Research.WTC.lipschitzWith_affine"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    },
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Thm 5.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Exponential contraction d(R^n f, R^n f̃) ≤ Cλ^n, λ < 1, from beau bounds: the case L < 1 of the diagram."
+    }
+   ],
+   "pitfalls": "The case L < 1 is a CONSEQUENCE of a priori bounds in Avila–Lyubich (smallness diam < 1 is derived from the moduli ≥ ε), not a route to them."
+  },
+  {
+   "id": "TC.4.4.3",
+   "parent": "TC.4.4",
+   "title": "A step that expands gives a doubly exponential width",
+   "statement": "On ℝ with W x = exp(2x) (so W x ≤ exp(2 dist x y) W y) and the L-Lipschitz step x ↦ L x + d with model displacement d, W(R^n 0) = exp(2 d ∑_{i<n} L^i), which is exp(2 d (L^n − 1)/(L − 1)) for L ≠ 1: the published exponential bound needs L ≤ 1, i.e. non-expansion of the step (Schwarz lemma or the tautology of restriction).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.width_double_exp_attained"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "width_double_exp_attained."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.4.4",
+   "parent": "TC.4.4",
+   "title": "Typed displacement: the base is a function of the pair of consecutive periods",
+   "statement": "If Conj (R a_k) a_{k+1} (κ (rel k) (rel (k+1))) then W(R^[n] a_0) ≤ w₀ ∏_{k<n} κ(rel k, rel (k+1)); for rel ≤ P this is ≤ w₀ Δ_P^n with Δ_P = ∑∑|κ|; for κ ≤ Δ uniformly it is ≤ w₀ Δ^n for every tower.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.width_iterate_le_pow_of_bounded",
+    "MLC.Research.WTC.width_iterate_le_pow_of_uniform"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "The leaves of the groupoid (hybrid classes) differ from level to level; the typed hypothesis is where the dependence on the pair of consecutive relative periods (the cusp truncation of TC.1.1.1.1) is recorded."
+  },
+  {
+   "id": "TC.2.2.1.1",
+   "parent": "TC.2.2.1",
+   "title": "Reduction of the one-step form with a ceiling to a linear dilatation bound for the pseudo-Siegel model",
+   "statement": "For the pseudo-Siegel tower, at the levels k of relative period ≤ P₀: if (H1) the step R^ps restricts the pseudo-Siegel conjugacies and W^ps is quasi-invariant under them; (H2) the model orbit a_k has Conj (R^ps a_k) a_{k+1} ≤ Δ and W^ps(a_k) ≤ w₀; (H3) (KL) the orbit point x_k = R^k a_0 is conjugate to a_k with dilatation ≤ max(B, c W^ps(x_k)); then W^ps_{k+1} ≤ max(Δ w₀ B, Δ w₀ c W^ps_k). With a lower bound W^ps_k ≥ w_lo this is the one-step bound W_{k+1} ≤ Δ_{P₀} W_k with Δ_{P₀} = |Δ w₀ c| + |Δ w₀ B|/w_lo.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "lean": [
+    "MLC.Research.WTC.growth_with_ceiling_of_dilatation",
+    "MLC.Research.WTC.oneStep_of_ceiling_of_lower_bound"
+   ],
+   "edge": "MLC.Research.WTC.growth_with_ceiling_of_dilatation",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "The implication (H1)+(H2)+(H3) ⇒ ceiling form, in the abstract groupoid; compiled."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory of surfaces",
+     "analogy": "Minsky's product-region theorem: the Teichmüller distance between two marked surfaces is, up to bounded error, a max over the short-curve and subsurface contributions, not the log of the extremal length of one curve; the width of one annulus controls one summand.",
+     "verdict": "caution",
+     "source": "Minsky, Extremal length estimates and product regions in Teichmüller space, Duke Math. J. 83 (1996) (cited from memory; not fetched)"
+    },
+    {
+     "field": "Banach contraction / Hilbert metrics",
+     "analogy": "Birkhoff's contraction ratio tanh(Δ/4) depends on the diameter of the image; the ceiling form plays the role of 'contraction away from the image of small diameter'.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "Hypotheses are stated for all k in Lean and applied at the levels of relative period ≤ P₀. The conclusion is the cap on the jumps at the small periods (exists_jumpCap_iff), which is all that jumpCap_of_teichmuller used; the pure one-step form needs the extra lower bound."
+  },
+  {
+   "id": "TC.2.2.1.1.1",
+   "parent": "TC.2.2.1.1",
+   "title": "Formal step: a dilatation bound for x_k gives the width of x_{k+1}",
+   "statement": "Conj x_k a_k K', R restricts conjugacies, Conj (R a_k) a_{k+1} Δ and W(a_{k+1}) ≤ w₀ give W(x_{k+1}) ≤ K'Δ w₀; with K' ≤ max(B, c W(x_k)): W(x_{k+1}) ≤ max(Δ w₀ B, Δ w₀ c W(x_k)).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.width_succ_le_of_dilatation",
+    "MLC.Research.WTC.growth_with_ceiling_of_dilatation"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "partial": true
+  },
+  {
+   "id": "TC.2.2.1.1.2",
+   "parent": "TC.2.2.1.1",
+   "title": "Formal step: the ceiling form is the cap on the jumps and, with a lower bound, the one-step form",
+   "statement": "W_{k+1} ≤ max(B', Δ' W_k) for all k is JumpCap C₀ B₀ for some C₀ > 0 (so, with the linear dichotomy, a priori bounds); with W_k ≥ w_lo > 0 it gives W_{k+1} ≤ (|Δ'| + |B'|/w_lo) W_k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.jumpCap_of_dilatation_bound",
+    "MLC.Research.WTC.aPrioriBounds_of_dilatation_bound",
+    "MLC.Research.WTC.oneStep_of_ceiling_of_lower_bound"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCOneStep.lean",
+     "url": "repo:Mlc/Research/Wave/WTCOneStep.lean",
+     "verified": true,
+     "what": "Compiled; uses WidthTower.exists_jumpCap_iff and aPrioriBounds_of_jumpCap of the repository."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.1.1.3",
+   "parent": "TC.2.2.1.1",
+   "title": "The model hypotheses (H1)–(H3) for the pseudo-Siegel tower at the levels of period ≤ P₀",
+   "statement": "At the levels of relative period ≤ P₀ (no regularization): (a) a pseudo-Siegel conjugacy groupoid and a step R^ps that restricts it; (b) quasi-invariance of W^ps; (c) a bound Δ of the model displacement and a bound w₀ of the model widths; (d) the linear dilatation bound KL.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "(a),(b) are definitional for the pseudo-Siegel structure of a satellite level, which does not exist yet (TC.2.2.2.1); (c) is published for ql maps; (d) is the open quantitative core."
+  },
+  {
+   "id": "TC.2.2.1.1.3.1",
+   "parent": "TC.2.2.1.1.3",
+   "title": "The pseudo-Siegel conjugacy groupoid and the step R^ps",
+   "statement": "Define the admissible conjugacies Conj^ps (x, y, K) between pseudo-Siegel structures (a ql map together with its nest of pseudo-Siegel hulls) so that it is reflexive, symmetric, multiplicative, monotone, K ≥ 1, and so that the pseudo-Siegel renormalization step R^ps (renormalize, and shift the nest Ẑ^{[m]} ↦ Ẑ^{[m−1]}) restricts Conj^ps.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "Pseudo-Siegel structure of a satellite ql level and its renormalization (PS1–PS3); a hybrid conjugacy that carries the nest to a nest of hulls up to bounded hyperbolic Hausdorff distance (geodesic fjords are not mapped to geodesic fjords).",
+   "pitfalls": "At a level without regularization the hull is the canonical Ẑ^0 = Ẑ^{-1} and a conjugacy of the ql maps carries it to the hull of the image up to a controlled error; this is why the statement is restricted to the levels of period ≤ P₀."
+  },
+  {
+   "id": "TC.2.2.1.1.3.2",
+   "parent": "TC.2.2.1.1.3",
+   "title": "Quasi-invariance of W^ps under pseudo-Siegel conjugacies at unregularized levels",
+   "statement": "If h is a K-qc conjugacy x ⇝ y between pseudo-Siegel structures that carries Ẑ_x to Ẑ_y (up to a neighbourhood of bounded modulus), then W^ps(x) ≤ K W^ps(y) + c₀ (or without c₀ when the hull is carried exactly): the width of the curves joining Ẑ to ∂Y is K-quasi-invariant (TC.1.1.1.2.5) once the hulls correspond.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "'Note that the image of a geodesic pseudo-Siegel disk is not geodesic: images of fjords will be bounded by quasi-geodesics' (read)."
+    }
+   ],
+   "pitfalls": "With fjords the correspondence of hulls is only coarse (TC.2.2.3.2.2); at an unregularized level no fjord is added."
+  },
+  {
+   "id": "TC.2.2.1.1.3.3",
+   "parent": "TC.2.2.1.1.3",
+   "title": "Bounded model displacement and model widths at the periods ≤ P₀",
+   "statement": "There are Δ, w₀ such that for all k with rel k, rel (k+1) ≤ P₀: Conj^ps (R a_k) a_{k+1} Δ and W^ps(a_k) ≤ w₀, where a_k is the model (the polynomial with the combinatorics of the level, with standard domains). For ql widths this is the compactness over the finitely many cusp-truncated types in the proof of Prop 2.7.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Finitely many maximal M-copies of period ≤ p̄; cusp neighbourhoods removed; 'By compactness, there is a Δ>1' with the hybrid conjugacy of the ql restriction g_1 to a ql restriction of f_{R(c)} of dilatation ≤ Δ; Y_c ⋑ Y_{1,c}."
+    }
+   ],
+   "pitfalls": "For ql maps and for pairs of consecutive types; the pseudo-Siegel version needs TC.2.2.2 (equality of the two widths where there is no regularization) and the compactness for the pseudo-Siegel model."
+  },
+  {
+   "id": "TC.2.2.1.1.3.4",
+   "parent": "TC.2.2.1.1.3",
+   "title": "The widths of the model orbit are bounded",
+   "statement": "sup_k W^ps(a_k) ≤ w₀ for the models of types of period ≤ P₀: W is a continuous positive function of the parameter on the compact cusp-truncated sets, hence bounded.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "Needs the continuity of the modulus of the standard ql restriction in the parameter."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5",
+   "parent": "TC.2.2.1.1.3",
+   "title": "KL: linear dilatation to the model",
+   "statement": "There are B, c ≥ 0 such that for every level x of relative period ≤ P₀ in the hybrid class of the model a_k there is a pseudo-Siegel conjugacy x ⇝ a_k of dilatation ≤ max(B, c·W^ps(x)). Two ingredients: (i) KL for the fundamental width W^fund = 1/mod_AL, mod_AL(x) the supremum of mod(V∖U) over ql representatives (the modulus of Avila–Lyubich); (ii) the comparison W^fund ≤ c' W for W ≥ w_* (non-pinching, the converse of the inequality W^fund ≥ 2W).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmüller theory of annuli",
+     "analogy": "For the annulus the Teichmüller space is one-dimensional and d_T(x,y) = ½|log(mod x/mod y)|: the dilatation to the model is exactly linear in the width. KL asks that the infinite-dimensional space of hybrid structures be at most as bad as this one-dimensional factor above a threshold.",
+     "verdict": "template-only",
+     "source": "Kerckhoff's formula as quoted in Rafi–Tao arXiv:1108.4150 Thm 2.2 (verified by an earlier agent)"
+    },
+    {
+     "field": "hyperbolic geometry (thick-thin)",
+     "analogy": "In the thick part of a Teichmüller space the distance to a base point is bounded by a function of the injectivity radius (cocompactness); the ε-thick part has diameter ≍ log(1/ε) for moduli spaces, i.e. polynomial in the extremal length, which is the shape of KL.",
+     "verdict": "template-only",
+     "source": "Rafi–Tao arXiv:1108.4150 (abstract verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "No source states KL; by Minsky's product regions theorem the Teichmüller distance is not controlled by the width of one annulus in general, so KL may fail; it holds in the model only through compactness of the external maps (Avila–Lyubich §2.9), which gives a function C(ε₀) of unknown growth."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1",
+   "parent": "TC.2.2.1.1.3.5",
+   "title": "KL for the fundamental width: C(ε₀) ≲ 1/ε₀ in the compactness lemma",
+   "statement": "There are c₁, ε_* > 0 such that for every ε₀ ≤ ε_* and quadratic-like germs f, f̃ in the same hybrid class with mod_AL ≥ ε₀ there is a hybrid conjugacy of dilatation ≤ c₁/ε₀ (the constant C(ε₀, ε₀/2) of Avila–Lyubich Lemma 2.6 is at most linear in 1/ε₀); for ε₀ > ε_* a constant B.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §2.9",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: Lemma 2.5, Lemma 2.6 ('By compactness one has: for every ε₀ > ε > 0 there exists C > 1 such that if f, f̃ ∈ 𝒞(ε₀) then f and f̃ are (C,ε)-close'), Lemma 2.7."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.1",
+   "parent": "TC.2.2.1.1.3.5.1",
+   "title": "Reduction to the external maps and the extension of the closeness conjugacy",
+   "statement": "Two germs f, f̃ are (C,ε)-close if they have representatives with mod(V∖U) > ε, mod(Ṽ∖Ũ) > ε and a C-quasiconformal h : ℂ∖U → ℂ∖Ũ respecting the natural marking with h∘f = f̃∘h on ∂U; this depends only on the canonical external maps π(f), π(f̃). If f, f̃ are (C,ε)-close by h and hybrid equivalent, h extends uniquely to a hybrid conjugacy with dilatation ≤ C.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §2.9, Lemma 2.5",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Stated as read; the proof is by 'standard arguments' (pullback argument, cf. the proof of Lemma 2.3); not read."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2",
+   "parent": "TC.2.2.1.1.3.5.1",
+   "title": "Linear dependence of C(ε₀, ε₀/2) on 1/ε₀",
+   "statement": "For degree-2 external maps π(f), π(f̃) that are analytic in annuli of modulus ≥ c ε₀ and whose germs are hybrid equivalent, the boundary conjugacy extends to ℂ∖U → ℂ∖Ũ with dilatation ≤ c₁/ε₀ and respecting the marking.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The qualitative statement is compactness of the space of external maps with a given collar; the quantitative one needs an explicit modulus of continuity of the Teichmüller distance in the collar width."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.1",
+   "parent": "TC.2.2.1.1.3.5.1.2",
+   "title": "Qualitative compactness: Lemma 2.6 of Avila–Lyubich",
+   "statement": "For ε₀ > ε > 0 there is C = C(ε₀, ε) > 1 such that any two germs of 𝒞(ε₀) are (C,ε)-close.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828, Lemma 2.6",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Statement read; 'By compactness'."
+    }
+   ],
+   "pitfalls": "C(ε₀, ε) is not explicit; this is the same compactness that gives Δ_p̄ in Prop 2.7 (TC.1.1.1.1)."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2",
+   "parent": "TC.2.2.1.1.3.5.1.2",
+   "title": "Quantitative form of the compactness",
+   "statement": "The dilatation C of the closeness conjugacy of two external maps of collar modulus ≥ ε₀ is bounded by F(M)·(1 + 1/ε) where M is the quasisymmetry constant of the conjugacy of the external maps on S¹ and F the Beurling–Ahlfors/Douady–Earle extension constant, and M ≤ M(ε₀) with log M(ε₀) ≲ 1/ε₀.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1",
+   "parent": "TC.2.2.1.1.3.5.1.2.2",
+   "title": "The boundary conjugacy extends quasiconformally with dilatation controlled by its quasisymmetry constant",
+   "statement": "The topological conjugacy h_∂ of the circle maps π(f), π(f̃) (both expanding of degree 2) is M-quasisymmetric, and an M-quasisymmetric circle homeomorphism extends to a K(M)-quasiconformal homeomorphism of the exterior disc, with K(M) ≤ c M (Beurling–Ahlfors) or a conformally natural extension (Douady–Earle).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1.1",
+   "parent": "TC.2.2.1.1.3.5.1.2.2.1",
+   "title": "Quasisymmetric extension of circle homeomorphisms",
+   "statement": "There is a function K(M) (K(M) ≤ c M² for the Beurling–Ahlfors extension; the Douady–Earle extension is conformally natural) such that every M-quasisymmetric homeomorphism of S¹ extends to a K(M)-quasiconformal homeomorphism of the disc.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Beurling–Ahlfors, The boundary correspondence under quasiconformal mappings, Acta Math. 96 (1956); Douady–Earle, Conformally natural extension of homeomorphisms of the circle, Acta Math. 157 (1986)",
+     "url": "",
+     "verified": false,
+     "what": "Quoted from memory; not fetched."
+    }
+   ],
+   "needs_def": "Quasiconformal and quasisymmetric maps (absent from Mathlib)."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1.2",
+   "parent": "TC.2.2.1.1.3.5.1.2.2.1",
+   "title": "The conjugacy of the external maps is M(ε₀)-quasisymmetric",
+   "statement": "Two expanding degree-2 real-analytic circle maps that extend to degree-2 coverings of symmetric annuli of modulus ≥ ε₀ are conjugate by an M-quasisymmetric homeomorphism with log M ≤ c/ε₀: bounded distortion of all iterates (via Koebe on the collar) implies bounded geometry of the Markov partitions, hence quasisymmetry of the conjugacy.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1.2.1",
+   "parent": "TC.2.2.1.1.3.5.1.2.2.1.2",
+   "title": "Bounded distortion of the iterates of an external map in terms of the collar modulus",
+   "statement": "If g : A_U → A_V is a degree-2 analytic covering of symmetric annuli around S¹ with mod(A_U) ≥ μ₀ that restricts to an expanding circle map, then for every n and every arc J ⊂ S¹ of length ≤ 1/2 and every component J' of g^{-n}(J): sup_{x,y ∈ J'} |log (g^n)'(x)/(g^n)'(y)| ≤ D(μ₀) with D(μ₀) ≤ c/μ₀ (Koebe distortion on the discs of radius ≍ μ₀ around the points of S¹, chaining over ≲ 1/μ₀ discs).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Not in the sources read. Without a quantitative form, the compactness argument gives a function D(μ₀) of unknown growth."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1.2.1.1",
+   "parent": "TC.2.2.1.1.3.5.1.2.2.1.2.1",
+   "title": "The external map of a ql level is analytic in an annulus of modulus ≥ mod⁺(f) = 1/W(f)",
+   "statement": "Let f : U → V be quadratic-like with connected filled Julia set K, ψ : ℂ∖D̄ → ℂ∖K the Riemann map and g = ψ^{-1}∘f∘ψ. Then g maps ψ^{-1}(U∖K) onto ψ^{-1}(V∖K) as a degree-2 covering and extends by Schwarz reflection (z ↦ 1/z̄) to a degree-2 analytic covering g : A_U → A_V of symmetric annuli around S¹ with mod(A_U) ≥ 2·mod(U∖K) = mod(V∖K) = 1/W(f) (superadditivity of the modulus for the two disjoint halves), A_V ⊇ the symmetric double of ψ^{-1}(V∖K).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §1.2",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "'The map g = ψ^{-1}∘f∘ψ induces (by the Schwarz reflection) an expanding circle endomorphism of degree d called the external map of f.' The collar estimate is derived here, not stated there."
+    }
+   ],
+   "pitfalls": "Derived from the definition; relates the width W(f) = 1/mod(V∖K), the quantity of the survey, to the collar of the external map. Not formalized: needs Riemann maps and Schwarz reflection."
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.1.2.2",
+   "parent": "TC.2.2.1.1.3.5.1.2.2.1.2",
+   "title": "Bounded distortion implies a quasisymmetric conjugacy",
+   "statement": "If two expanding degree-2 circle maps have all iterates of distortion ≤ D on the components of preimages of arcs, their topological conjugacy is M-quasisymmetric with M ≤ M(D) (bounded geometry: the Markov partition intervals of the two maps have comparable neighbours with ratio controlled by D).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Sullivan, Bounds, quadratic differentials and renormalization conjectures; Świątek (bounded geometry of circle maps)",
+     "url": "",
+     "verified": false,
+     "what": "The principle 'bounded distortion ⇒ quasisymmetric conjugacy' is classical; the form with explicit M(D) is not recalled with a reference."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.1.2.2.2",
+   "parent": "TC.2.2.1.1.3.5.1.2.2",
+   "title": "Interpolation across the fundamental annulus",
+   "statement": "Given the K₁-quasiconformal extension of the boundary conjugacy to the exterior of the two domains, the hybrid conjugacy on ℂ∖U is obtained by matching it with the pullback along f over the fundamental annulus V∖U; its dilatation is at most K₁(1 + c/ε), ε = mod(V∖U) > ε₀/2 the modulus of the fundamental annulus, and the pullback argument preserves it.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §2.9",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Lemma 2.5: the extension is the pullback argument; no estimate in ε is stated."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.1.1.3.5.2",
+   "parent": "TC.2.2.1.1.3.5",
+   "title": "Non-pinching: the fundamental width is at most a multiple of the width above a threshold",
+   "statement": "There are c', w_* > 0 such that every ql level x with W(x) = 1/mod(V∖K) ≥ w_* has a representative with mod(V∖U) ≥ 1/(c' W(x)), i.e. W^fund(x) ≤ c' W(x). The inequality W^fund(x) ≥ 2 W(x) (TC.1.2.5) holds for every representative.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The width W of the survey is the modulus of V∖K_f; Avila–Lyubich's modulus is that of the fundamental annulus V∖U. A priori bounds are equivalent for the two (mod_AL ≤ mod⁺/2), but a LINEAR comparison of the degenerations is a separate statement: a degenerate level could have mod⁺ ≈ ε but all representatives with fundamental modulus ≪ ε."
+  },
+  {
+   "id": "TC.2.2.1.2",
+   "parent": "TC.2.2.1",
+   "title": "Context: the one-step form is not needed; the tail form (published for ql maps) suffices",
+   "statement": "Replacing the one-step field at the periods ≤ P₀ by the tail bound W_{m+j} ≤ A_m Δ^j on every tail of period ≤ P₀ (constant A_m depending on the starting level), the cap at the records of period > P₀ and the linear dichotomy still give a priori bounds (Route M). The tail bound for the ql degeneration is the published Prop 2.7 for quadratic-like maps; for the pseudo-Siegel degeneration it needs TC.2.2.2.3.1 on the levels of bounded period. This is not a premise of TC.2.2.1; it removes TC.2.2.1 from the critical path.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_tailExp"
+   ],
+   "related": [
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_tailExp_at"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Route M, compiled."
+    }
+   ],
+   "pitfalls": "Does not prove the parent. The one-step form is strictly stronger than the tail form (TC.1.2.2) and is not implied by Prop 2.7 or by the groupoid model; the tail form needs no KL."
+  },
+  {
+   "id": "TC.2.2.3.1",
+   "parent": "TC.2.2.3",
+   "title": "Formal frame: a regularized step is a composite of non-expanding steps, and a uniform displacement is all that is needed",
+   "statement": "Let the step between consecutive levels be a composite S_r∘…∘S_1 of steps that restrict conjugacies of the relevant groupoids (renormalization, regularization, antirenormalization). Then the composite restricts conjugacies and its model displacement is at most the product of the displacements of the factors; if every step of the tower, regularized or not, has model displacement ≤ Δ (independent of the relative periods), the width of the n-th level is ≤ w₀ Δ^n, and with the halving dichotomy at every C the widths are bounded, with no cap on the jumps. If one factor expands (Lipschitz constant L > 1) the same bookkeeping gives a doubly exponential bound.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_expGrowth_halving"
+   ],
+   "related": [
+    "MLC.Research.WTC.width_iterate_le_pow_of_uniform"
+   ],
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_expGrowth_halving",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean, WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Composite steps, uniform displacement, Route E; compiled."
+    }
+   ],
+   "pitfalls": "Abstract bookkeeping: the groupoids, the three steps and their displacements are hypotheses. The point of the frame is to show that contraction across a regularized level is exactly the statement 'the model displacement of a regularized step is bounded independently of the period' (TC.2.2.3.3) and nothing weaker or stronger."
+  },
+  {
+   "id": "TC.2.2.3.1.1",
+   "parent": "TC.2.2.3.1",
+   "title": "Composite steps restrict conjugacies and their displacements multiply",
+   "statement": "R : X → Y and S : Y → Z restrict conjugacies of G into H and of H into J. Then S∘R restricts G into J, and H.Conj (R a) b K₁, J.Conj (S b) c K₂ give J.Conj (S (R a)) c (K₁K₂).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.ConjGroupoid.displacement_comp",
+    "MLC.Research.WTC.ConjGroupoid.restricts_comp"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.1.2",
+   "parent": "TC.2.2.3.1",
+   "title": "A uniform displacement for all steps gives a uniform exponential base and then a priori bounds without the cap",
+   "statement": "If Conj (R a_k) a_{k+1} (κ(rel k, rel (k+1))) with κ ≤ Δ for all periods, then W(R^n a_0) ≤ w₀ Δ^n for every tower; with the halving dichotomy at every C > 0 the widths of a tower with exponential bound W_k ≤ A Δ^k are bounded.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.width_iterate_le_pow_of_uniform",
+    "MLC.Research.WTC.aPrioriBounds_of_expGrowth_halving"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean, WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "partial": true
+  },
+  {
+   "id": "TC.2.2.3.1.3",
+   "parent": "TC.2.2.3.1",
+   "title": "A regularization or antirenormalization piece that expands destroys the exponential bound",
+   "statement": "If a piece of the step is L-Lipschitz with L > 1 for the Teichmüller-type metric, the escape from the model orbit is d ∑_{i<n} L^i (attained by x ↦ L x + d on ℝ) and the width bound exp(2d ∑_{i<n} L^i) is attained: doubly exponential. Hence the regularization (adding the fjord) and the antirenormalization must be non-expanding (L ≤ 1) up to additive errors that do not accumulate.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.dist_iterate_le_escapeBound",
+    "MLC.Research.WTC.width_double_exp_attained"
+   ],
+   "related": [
+    "MLC.Research.WTC.lipschitz_orbit_eq"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "Applying a coarse (L,c)-Lipschitz regularization at every level makes the constant accumulate; the regularization must be applied once per level to a structure that is already transported, or must commute with the renormalization (TC.2.2.3.2.2.4)."
+  },
+  {
+   "id": "TC.2.2.3.1.4",
+   "parent": "TC.2.2.3.1",
+   "title": "Regularized levels have large relative period: the cap, not the contraction, handles them in Route M",
+   "statement": "A satellite level with rotation number p/q < 1/P₀ (p ≥ 1) has relative period q > P₀. In Route M (TC.2.1.5) the chain of records avoids every level of period > P₀, so no contraction across a regularized level is used there; contraction across regularized levels is needed only in Route E (uniform exponential bound, no cap).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.period_gt_of_rotation_lt",
+    "MLC.Research.WTC.exists_small_period_chain"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRotation.lean, WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRotation.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "Assumes the regularization threshold is a rotation number ε₀ and P₀ ≥ 1/ε₀; the survey gives no threshold ('close to 0'); in the neutral theory the thresholds are explicit combinatorial ones (Dudko–Luo–Lyubich Thm 7.5)."
+  },
+  {
+   "id": "TC.2.2.3.2",
+   "parent": "TC.2.2.3",
+   "title": "The pieces of a regularized step each restrict conjugacies of the pseudo-Siegel groupoid",
+   "statement": "The step from level k+1 to level k of the pseudo-Siegel tower at a level of rotation number near 0 consists of (a) the renormalization, (b) the regularization Ẑ^0 ↝ Ẑ^{-1} (adding the parabolic fjord bounded by the dam), (c) the antirenormalization of Ẑ^{-1}_{f_{k+1}} to Ẑ^0_{f_k} (Figure 14, left loop); each must restrict the conjugacies of the pseudo-Siegel groupoid (non-expansion) up to errors that do not accumulate.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4, Figure 14",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Text read: 'The pseudo-Siegel disk Ẑ^{-1} is obtained by adding a parabolic fjord to Ẑ^0. The fjord is bounded by a dam located inside an invariant rectangle ... Under the antirenormalization, Ẑ^{-1} become Ẑ^0_{f_{n-1}}, and the procedure can be repeated.'"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "near-parabolic renormalization",
+     "analogy": "Inou–Shishikura: the renormalization is a holomorphic map between Teichmüller-type spaces, hence a contraction for the Teichmüller metric (Schwarz lemma), for each fixed rotation number; Cheraghi–Shishikura control the dependence on the rotation number by a model-class analysis.",
+     "verdict": "template-only",
+     "source": "Cheraghi–Shishikura arXiv:1509.07843 §1.2 (verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "For satellite levels none of these structures is defined (TC.2.2.2.1); the Schwarz lemma gives non-expansion only for path-holomorphic maps (TC.4.2), and the geodesic regularization is not path holomorphic literally (TC.2.2.3.2.2.3)."
+  },
+  {
+   "id": "TC.2.2.3.2.1",
+   "parent": "TC.2.2.3.2",
+   "title": "The renormalization piece restricts conjugacies and is path holomorphic along hybrid leaves",
+   "statement": "The renormalization operator maps hybrid leaves into hybrid leaves and Beltrami paths to Beltrami paths; the restriction of a hybrid conjugacy to the renormalization domains is a hybrid conjugacy of the renormalizations with the same dilatation.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828, Lemma 2.8 and Lemma 4.1(2)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: 'The renormalization operator maps hybrid leaves into hybrid leaves, and takes Beltrami paths to Beltrami paths' (Lemma 2.8, with proof); 'The renormalization operator is leafwise path holomorphic' (Lemma 4.1)."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.2.2",
+   "parent": "TC.2.2.3.2",
+   "title": "The regularization piece (adding the parabolic fjord) is canonical and coarsely non-expanding",
+   "statement": "The geodesic pseudo-Siegel disk Ẑ^m is the Siegel disk (or hedgehog) with the fjords added; the fjord over an interval J of its boundary is bounded by a hyperbolic geodesic (the dam); a K-qc conjugacy carries it to a fjord bounded by a quasi-geodesic of the image, which stays within a bounded hyperbolic distance of the geodesic fjord of the image, and the extremal width of the complementary annulus changes by a controlled amount.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "'Image of a geodesic pseudo-Siegel disk is not geodesic' (Dudko–Luo–Lyubich §1.1): the regularization does not commute with conjugacies on the nose; the discrepancy is bounded in terms of K only, so it contributes to the model displacement an error depending on the dilatation of the conjugacy, not a constant."
+  },
+  {
+   "id": "TC.2.2.3.2.2.1",
+   "parent": "TC.2.2.3.2.2",
+   "title": "Canonical definition of the fjord and of the dam by a hyperbolic geodesic",
+   "statement": "For an interval J of the boundary of the Siegel disk Z̄ (or of the hedgehog), the fjord 𝔉(J) ⊂ V is the closed disk bounded by J and by the hyperbolic geodesic γ_J of V∖Z̄ with end points ∂J that is homotopic to J in V∖Z̄; for the level m, 𝔉_m(J) uses V∖𝒦_m. The geodesic γ_J is the dam. The geodesic pseudo-Siegel disk is Z̄ together with such fjords.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §3.3.1 and §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'the level m-fjord 𝔉_m(J) ⊂ V on J is the closed disk bounded by J and the hyperbolic geodesic γ^m_J of V∖𝒦_m with end points ∂J such that γ^m_J is homotopic to J in V∖𝒦_m'; 'A pseudo-Siegel disk can be constructed out of H by adding parabolic fjords bounded by H and hyperbolic geodesics'."
+    },
+    {
+     "ref": "Dudko–Lyubich arXiv:2210.09280 §2.1.7, §4",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": false,
+     "what": "Cited by the previous source for the original definition of fjords; not read."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.2.2.2",
+   "parent": "TC.2.2.3.2.2",
+   "title": "Coarse equivariance: quasi-geodesic stability of the dam under quasiconformal conjugacies",
+   "statement": "If h is a K-qc conjugacy between the structures x and y, then h(γ_J^x) lies in the C(K)-neighbourhood (hyperbolic metric of the range minus the filled set) of the geodesic γ^y_{h(J)}, and the fjords 𝔉^x(J), 𝔉^y(h J) are at Hausdorff distance ≤ C(K); the extremal width of the family joining the pseudo-Siegel hulls to the boundary changes by a factor ≤ F(C(K)) independent of the period.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "group theory (hyperbolic groups)",
+     "analogy": "Stability of quasi-geodesics (Morse lemma): a (λ,c)-quasi-geodesic in a δ-hyperbolic space is within Hausdorff distance R(δ,λ,c) of a geodesic with the same endpoints.",
+     "verdict": "transfers-as-theorem",
+     "source": "Bridson–Haefliger, Metric spaces of non-positive curvature, III.H Thm 1.7 (cited from memory; not fetched)"
+    }
+   ],
+   "pitfalls": "The three pieces below are classical in hyperbolic geometry, but the hyperbolic metric here is that of a planar domain with a fractal complement (V∖𝒦), whose thick-thin structure depends on the period."
+  },
+  {
+   "id": "TC.2.2.3.2.2.2.1",
+   "parent": "TC.2.2.3.2.2.2",
+   "title": "A K-quasiconformal map of hyperbolic surfaces is a (K, C(K))-quasi-isometry",
+   "statement": "A K-qc homeomorphism between hyperbolic Riemann surfaces (here planar domains) is a quasi-isometry of the hyperbolic metrics with constants depending only on K (Mori's theorem, via lifting to the universal covers).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mori, On an absolute constant in the theory of quasiconformal mappings, J. Math. Soc. Japan 8 (1956); Lehto–Virtanen",
+     "url": "",
+     "verified": false,
+     "what": "Quoted from memory; not fetched."
+    }
+   ],
+   "needs_def": "Quasiconformal maps, hyperbolic metric of a planar domain (the Poincaré metric on the unit disc is not in Mathlib as a Riemannian metric; the upper half plane distance is)."
+  },
+  {
+   "id": "TC.2.2.3.2.2.2.2",
+   "parent": "TC.2.2.3.2.2.2",
+   "title": "Morse lemma for the hyperbolic plane",
+   "statement": "A (λ, c)-quasi-geodesic in the hyperbolic plane is within Hausdorff distance R(λ, c) of the geodesic through its endpoints.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Bridson–Haefliger III.H Thm 1.7",
+     "url": "",
+     "verified": false,
+     "what": "Quoted from memory; not fetched."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.2.2.2.3",
+   "parent": "TC.2.2.3.2.2.2",
+   "title": "Bounded Hausdorff perturbation of the fjord changes the width by a bounded factor, uniformly in the period",
+   "statement": "If two fjords over the same interval are at Hausdorff distance ≤ R in the hyperbolic metric of V∖K, then the extremal widths W(Y∖Ẑ), W(Y∖Ẑ') of the families joining the hulls to ∂Y satisfy W(Y∖Ẑ) ≤ F(R) W(Y∖Ẑ') + c(R) with F, c independent of the period (a statement about the thin parts: the fjord is parabolic and has an unbounded collar when the period is large).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "hyperbolic geometry (collar lemma)",
+     "analogy": "The annulus around a short closed geodesic of length ℓ has modulus ≍ 1/ℓ (collar lemma, Buser): the width contributed by a thin part is governed by hyperbolic lengths, which Hausdorff-bounded perturbations change by bounded factors.",
+     "verdict": "template-only",
+     "source": "Buser, Geometry and spectra of compact Riemann surfaces, Thm 4.1.1 (cited from memory; not fetched)"
+    }
+   ],
+   "pitfalls": "The dam of a parabolic fjord has hyperbolic length that is not bounded, and the invariant rectangle in which it sits has width unbounded in the period; a bounded Hausdorff error can move the dam across a region of large width."
+  },
+  {
+   "id": "TC.2.2.3.2.2.3",
+   "parent": "TC.2.2.3.2.2",
+   "title": "The regularization is not path holomorphic: the Schwarz lemma does not apply to it",
+   "statement": "Under a holomorphic motion of the complement of the hull the hyperbolic geodesic γ_J does not move holomorphically (it moves to a quasi-geodesic), so the map x ↦ (x with its geodesic fjords) is not a path-holomorphic map of hybrid leaves; its non-expansion for the Carathéodory metric cannot be derived from the weak Schwarz lemma (TC.4.2) and is at best coarse.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Marked unclear because a replacement of the geodesic by a holomorphically equivariant dam (e.g. defined through the dynamics inside the invariant rectangle) could be path holomorphic; the survey places the dam 'inside an invariant rectangle', which is a dynamical, not a geodesic, description."
+  },
+  {
+   "id": "TC.2.2.3.2.2.4",
+   "parent": "TC.2.2.3.2.2",
+   "title": "Regularization commutes with renormalization up to a bounded error that does not accumulate",
+   "statement": "There are structures ι_k(x) (the regularization at level k) such that the pseudo-Siegel step R^ps satisfies R^ps ∘ ι_k = ι_{k+1} ∘ R up to a conjugacy of dilatation ≤ ε independent of the period and of k; then the n-fold composite telescopes (R^ps)^n ι_0 = ι_n R^n and the error of ι_n is incurred once, not n times.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'Under the antirenormalization, Ẑ^{-1} become Ẑ^0, and the procedure can be repeated' (Figure 14): the structures at consecutive levels are built from each other."
+    }
+   ],
+   "pitfalls": "In the neutral theory the hull of level n−1 is built from that of level n (Ẑ^{[n+m]}_{f_θ} becomes Ẑ^{[m]}_{f_n}), so the natural commutation is between the regularization at one level and the antirenormalization to the previous one."
+  },
+  {
+   "id": "TC.2.2.3.2.3",
+   "parent": "TC.2.2.3.2",
+   "title": "The antirenormalization relative to β for satellite levels is a well-defined non-expanding correspondence",
+   "statement": "For the satellite levels the antirenormalization is taken rel β (Figure 14, right loop): there is a correspondence Ẑ^{-1}_{f_{k+1}} ↝ Ẑ^0_{f_k} that carries a conjugacy of dilatation K at level k+1 to a conjugacy of dilatation ≤ K at level k (pullback along the dynamics), or contracts it.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'The right loop in Figure 14 illustrates a strategy, developed jointly with Lyubich, for extending the theory of pseudo-Siegel disks to the near-neutral setting. On this loop, the antirenormalization is taken rel β. For many combinatorics, this has been already justified and integrated with §4.1–§4.3. If the strategy is fully realized, then this would imply, in particular, the satellite case of the MLC.'"
+    }
+   ],
+   "pitfalls": "A pullback of a conjugacy along the dynamics preserves its dilatation (the pullback argument); what is not clear is that the pulled-back structure is again a pseudo-Siegel structure (nest, almost invariance)."
+  },
+  {
+   "id": "TC.2.2.3.3",
+   "parent": "TC.2.2.3",
+   "title": "Uniform displacement across the dam: the model displacement of a regularized step is bounded independently of the period",
+   "statement": "There is δ₀ such that for every pair of consecutive levels of every tower of an unbounded satellite parameter (regularized or not) the model step has pseudo-Siegel displacement ≤ δ₀: Conj^ps (R^ps a_k) a_{k+1} (e^{2δ₀}) with W^ps(a_k) ≤ w₀. This is the hypothesis UD of Route E.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmüller theory (Kleinian groups)",
+     "analogy": "McMullen: exponential convergence of renormalization in a fixed inner class for towers with bounded combinatorics B and definite moduli m, with constants depending only on (m, B) and not functionally on B: the uniformity in B is the point.",
+     "verdict": "template-only",
+     "source": "McMullen, Renormalization and 3-manifolds which fiber over the circle, Thm 9.21–9.22 (verified by an earlier agent)"
+    },
+    {
+     "field": "real dynamics",
+     "analogy": "For real quadratic maps the beau bounds hold for all combinatorics; the limits of renormalization have modulus ≥ m independent of the essential-period bound.",
+     "verdict": "template-only",
+     "source": "Hinkle arXiv:math/9707223 Thm 1.2; Avila–Lyubich arXiv:1005.4828 §1.3 (verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "UD is stronger than the cap G (G asks only that a jump lands below a ceiling) and gives Route E on its own; it is as hard as pseudo-Siegel a priori bounds for the model orbit, and the model orbit consists of polynomials, whose pseudo-Siegel geometry is the neutral/satellite theory itself."
+  },
+  {
+   "id": "TC.2.2.3.3.1",
+   "parent": "TC.2.2.3.3",
+   "title": "Uniform geometry of the regularized disks: Ẑ^{-1}, Ẑ^0 are uniformly quasi-discs in all periods",
+   "statement": "The pseudo-Siegel disks Ẑ^{-1}, Ẑ^0 of the levels are K_ps-quasidiscs with K_ps independent of the period, and the nested disks Ẑ^{[m]} become uniformly qc after the m-th renormalization; the tilings of ∂Ẑ^{[m]} have essentially bounded geometry independent of m.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.2.3.3.1.1",
+   "parent": "TC.2.2.3.3.1",
+   "title": "Neutral case: uniform pseudo-Siegel bounds (published)",
+   "statement": "Every quadratic polynomial f_θ with θ ∉ ℚ has uniform pseudo-Siegel bounds: a nested sequence of pseudo-Siegel disks Ẑ^{-1} ⊇ Ẑ^0 ⊇ Ẑ^1 ⊇ … ⊇ H ∋ 0, almost invariant up to q_{m+1} iterations, with Ẑ^{-1} uniformly qc and the tilings of ∂Ẑ^m of essentially bounded geometry independent of m and θ. The same holds for ψ•-quadratic-like Siegel maps (Dudko–Luo–Lyubich).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2210.09280 (abstract); Dudko–Luo–Lyubich arXiv:2509.23031 §1.1, Thm 1.3",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: abstract of 2210.09280 ('uniform pseudo-Siegel a priori bounds for Siegel disks of bounded type ... control of oscillations of their boundaries in all scales'); §1.1 of 2509.23031 (definition (1.1) and the uniform bounds); no theorem numbers for 2210.09280 were read."
+    }
+   ],
+   "pitfalls": "Neutral, not satellite; the bounds control the pseudo-Siegel disks of f_θ, not the degeneration of satellite ql levels."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2",
+   "parent": "TC.2.2.3.3.1",
+   "title": "Satellite analogue (PS1): nested pseudo-Siegel disks with bounded geometry at the satellite levels of large period",
+   "statement": "For the tower of an unbounded satellite parameter there are nested disks Ẑ^{[m]} (PS1) that are almost invariant up to q^{[m+1]} iterations (PS2: the non-invariance error is a geometric series, because the antirenormalization rel β contracts), with Ẑ^{-1}, Ẑ^0 uniformly qc and the tilings of their boundaries of essentially bounded geometry independent of m and of the period.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "near-parabolic renormalization",
+     "analogy": "Cheraghi's Theorem A–B: L-Lipschitz dependence in the rotation number with a universal L and uniform hyperbolicity: uniformity in the arithmetic data obtained by a model-map analysis.",
+     "verdict": "template-only",
+     "source": "Cheraghi–Shishikura arXiv:1509.07843 §1.2, Thm A, Thm B (verified by an earlier agent)"
+    }
+   ],
+   "pitfalls": "This is Problem 4.3 in the form PS1–PS3 of Problem43.lean. Nothing here is proved."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.1",
+   "parent": "TC.2.2.3.3.1.2",
+   "title": "Existence of the nest of pseudo-Siegel disks at a satellite level",
+   "statement": "For each satellite level f_k of large relative period there is a nest Ẑ^{[0]} ⊇ Ẑ^{[1]} ⊇ … of Jordan disks around the cycle of little Julia sets (or the postcritical hedgehog), f_k injective on Ẑ^{[m]}, intersecting in the hull.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "The hull replacing the Mother Hedgehog at a satellite level (TC.2.2.2.1).",
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4, (4.7)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "(4.7): Ẑ_{−1} ⊇ Ẑ_0 ⊇ Ẑ^{[1]} ⊇ … ⊃ Ẑ^{[m]} ⊇ … ⊇ H_{f_θ} ∋ 0 with H the Mother Hedgehog, for the neutral polynomial f_θ."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.2",
+   "parent": "TC.2.2.3.3.1.2",
+   "title": "Almost invariance of Ẑ^{[m]} up to q^{[m+1]} iterations with a geometric-series error",
+   "statement": "The non-invariance error of Ẑ^{[m]} (the defect of f^{q^{[m+1]}}(Ẑ^{[m]}) from Ẑ^{[m]}, measured as in the neutral theory [DL3]) is bounded by a geometric series in m with ratio L < 1 independent of the period: the antirenormalization is a contraction (PS2). By the escape bound d/(1−L) this gives a bounded total error.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "related": [
+    "MLC.Research.WTC.escapeBound_le_of_lt_one"
+   ],
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'Informally, since antirenormalization has contracting properties, we expect that the “non-invariance error” of Ẑ^{[m]} is uniformly bounded by a geometric series. The [16] justifies such a property by employing the near-degenerate analyses in the original plane of f_θ.'"
+    }
+   ],
+   "pitfalls": "The Lean lemma is the arithmetic of the geometric series only (the escape of an L-Lipschitz step with constant displacement is ≤ d/(1−L)); the contraction L < 1 is the open dynamical content."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3",
+   "parent": "TC.2.2.3.3.1.2",
+   "title": "Essentially bounded geometry of the tilings of ∂Ẑ^{[m]}, independent of m and of the period",
+   "statement": "The tiling 𝒯(Ẑ^{[m]}) of the boundary of the pseudo-Siegel disk by combinatorial intervals has essentially bounded geometry (moduli of the families crossing consecutive tiles bounded above and below) with constants independent of m and of the relative period.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (organization) and §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: the proof is organized around the Log-Rule (Thm 4.4), regularization (Thm 4.7), Amplification (Thm 5.1), Calibration (Lemma 6.1, Lemma 6.4), Equidistribution (Thm 7.1) and explicit combinatorial thresholds (Thm 7.5); only the outline was read, not the statements."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.1",
+   "parent": "TC.2.2.3.3.1.2.3",
+   "title": "Log-Rule for the fjords at a satellite level",
+   "statement": "The analogue of the Log-Rule (Dudko–Luo–Lyubich Thm 4.4): the degeneration contributed by a parabolic fjord over an interval is, up to bounded error, controlled logarithmically by the width of the invariant rectangle in which the dam sits, so that the invariant degeneration of a long rectangle is consumed by the fjord (statement of Thm 4.4 not read; the outline says that 'key results are centered around the Log-Rule' and that pathological behaviors 'usually lead to Exponential Boosts in degeneration').",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "potential theory (extremal length)",
+     "analogy": "Teichmüller's module theorem: the modulus of the complement of two slits [−1,0] and [P,∞) is (1/2π) log(16P)(1+o(1)): logarithmic dependence of a crossing width on a ratio, the shape of a Log-Rule.",
+     "verdict": "template-only",
+     "source": "Ahlfors, Conformal invariants, Ch. 4 (cited from memory; not fetched)"
+    }
+   ],
+   "pitfalls": "The precise form of the Log-Rule was not read; this node records that its satellite analogue is the quantitative heart of 'consuming the invariant degeneration' (PS4)."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.1.1",
+   "parent": "TC.2.2.3.3.1.2.3.1",
+   "title": "Shifts of wide rectangles and the balanced subrectangle",
+   "statement": "The analysis of parabolic fjords relies on shifts of wide rectangles and on a balanced subrectangle of a wide invariant rectangle (Dudko–Luo–Lyubich §4.2, items (v), (w)): a wide rectangle shifted by the dynamics contains a subrectangle of comparable width whose ends are at definite distance from the hull.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'The analysis is similar to the case of quadratic polynomials and relies on shifts of wide rectangles (see Items (v) and (w) in §4.2 'Balanced subrectangle')'; the items were not read."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.1.1.1",
+   "parent": "TC.2.2.3.3.1.2.3.1.1",
+   "title": "Balanced subrectangle of an invariant rectangle of unbounded width",
+   "statement": "For an invariant rectangle R of the fjord geometry with W(R) → ∞ in the period there is a subrectangle R' ⊂ R, 'balanced' in the sense of §4.2 (its width and the widths of the two end pieces are comparable up to bounded factors), on which the dynamics acts as a bounded-distortion shift.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The definition of 'balanced' is that of §4.2 of arXiv:2509.23031, not read; the node fixes the role of the item in the chain."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.1.1.1.1",
+   "parent": "TC.2.2.3.3.1.2.3.1.1.1",
+   "title": "The alternative to a balanced subrectangle is an Exponential Boost of the degeneration",
+   "statement": "If no balanced subrectangle exists at a level, the degeneration is boosted exponentially at the shallower levels (the 'Exponential Boosts' of §4.6.2; the direction and the factor are taken from the outline, the section was not read): the pathological alternative is itself an amplification at shallower levels, hence excluded at a record level (TC.1.1.2.2.2).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline), §4.6.2",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'Pathological behaviors usually lead to Exponential Boosts in degeneration, see §4.6.2'; the section was not read."
+    }
+   ],
+   "pitfalls": "This is how the neutral theory closes its induction: a pathology is an amplification, and amplifications are impossible at records. The same structure (alternative (i) amplifies, alternative (ii) jumps) is the dichotomy D of the record argument."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.1.2",
+   "parent": "TC.2.2.3.3.1.2.3.1",
+   "title": "Welding of Ẑ^{[m+1]} and the parabolic fjords into Ẑ^{[m]}",
+   "statement": "Regularization Ẑ^{[m+1]} ↝ Ẑ^{[m]}: the disk Ẑ^{[m]} is obtained from Ẑ^{[m+1]} by welding parabolic fjords, with explicit combinatorial thresholds; the argument is non-dynamical (it relies on Log-Rules).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline), Thm 4.7 and Thm 7.5",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: '[DL3, Corollary 7.3] on the conditional regularization Ẑ^{m+1} ↝ Ẑ^m is restated as Theorem 4.7. The argument is non-dynamical (relies on Log-Rules) and thus is applicable to the ψ•-setting'; Thm 7.5 'establishes explicit combinatorial thresholds for regularization'."
+    }
+   ],
+   "pitfalls": "Neutral (ψ•-ql Siegel) statements; the satellite analogue is the content of the right loop of Figure 14."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.2",
+   "parent": "TC.2.2.3.3.1.2.3",
+   "title": "Amplification theorem (Covering Lemma and Lair Lemma) at a satellite level",
+   "statement": "The analogue of the Amplification Theorem (Dudko–Luo–Lyubich Thm 5.1, from [DL3, Thm 8.1]): either the degeneration along a pseudo-Siegel disk amplifies at shallower levels, or there is vertical degeneration (a jump); this is alternative (i) ∨ (ii) of the record argument for the pseudo-Siegel tower.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'Amplification Theorem 5.1 extends [DL3, Theorem 8.1] to the ψ•-case. The statement and proof take into account a possible vertical degeneration; this leads to an additional Alternative (ii)'."
+    }
+   ],
+   "pitfalls": "Corresponds to the dichotomy D (LinearDichotomy) of the programme, not to the contraction."
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.3",
+   "parent": "TC.2.2.3.3.1.2.3",
+   "title": "Calibration Lemma and Combinatorial Localization at a satellite level",
+   "statement": "The analogue of the Calibration Lemma 6.1 and of 'Equidistribution or Combinatorial Localization' (Lemma 6.4): vertical degeneration is semi-equidistributed, and then equidistributed, along the tiles of ∂Ẑ^{[m]}.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read (outline only): Lemma 6.1 has an additional Alternative (I) asserting a semi-equidistribution of vertical degeneration; Lemma 6.4 refines it into equidistribution."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.3.1.2.3.4",
+   "parent": "TC.2.2.3.3.1.2.3",
+   "title": "Equidistribution Theorem with explicit combinatorial thresholds at a satellite level",
+   "statement": "The analogue of Theorem 7.1 (Equidistribution) and Theorem 7.5 (explicit combinatorial thresholds for Ẑ^{m+1} ↝ Ẑ^m): induction from deeper to shallower levels with a contradiction box A_m ≫ A_m excluding an unexpected big vertical degeneration.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read (outline only): 'The central induction is in the proof of Theorem 7.1 claiming the equidistribution property. The induction is from deeper to shallower levels ... the “contradiction box A_m ≫ A_m” describing a possibility that an unexpected big vertical degeneration is developed.'"
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.3.3.2",
+   "parent": "TC.2.2.3.3",
+   "title": "From uniform geometry to a uniform Teichmüller displacement of the model step",
+   "statement": "Given the uniform pseudo-Siegel geometry (TC.2.2.3.3.1) there is δ₀ such that the set of normalized pseudo-Siegel structures (a ql germ with a nest of K_ps-quasidisc hulls of essentially bounded tilings, modulus of the fundamental annulus ≥ ε₀) has diameter ≤ δ₀ in the pseudo-Siegel Teichmüller metric; the model step (renormalize the model, shift the nest) then has displacement ≤ δ₀.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §2.9, Lemma 2.6",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "The analogue for quadratic-like germs: two germs of modulus ≥ ε₀ are (C,ε)-close, by compactness."
+    }
+   ],
+   "pitfalls": "Compactness needs a compact space: the set of normalized pseudo-Siegel structures is compact only if the geometry bounds are uniform in the period, which is TC.2.2.3.3.1; so TC.2.2.3.3.2 is 'uniform geometry ⇒ uniform Teichmüller diameter', a Lemma 2.6 for pseudo-Siegel structures."
+  },
+  {
+   "id": "TC.2.2.3.4",
+   "parent": "TC.2.2.3",
+   "title": "The effect of the regularization on the width is not a bounded factor",
+   "statement": "At a regularized level the ratio W^ql / W^ps is not bounded in general: the pseudo-Siegel disks are constructed to consume most of the invariant degeneration of the fjords, while only the outer families based on grounded intervals convert between Z̄ and Ẑ^m with bounded error (Dudko–Luo–Lyubich §3.5.6). So the clause 'the regularization changes the width by a bounded factor' (TC.2.2(c)) is the wrong form of the requirement; the correct form is TC.2.2.3.3 (uniform displacement of the pseudo-Siegel step), with no comparison to W^ql.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4 (introduction of the section)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'In the (near-)neutral case, invariant degeneration can actually exist within parabolic fjords because of the non-JLC; pseudo-Siegel disks are constructed to consume most of the invariant degeneration.'"
+    },
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1 (outline of §3)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "'It is important that outer families based on grounded intervals can be easily converted between Z̄ and Ẑ^m, see §3.5.6.'"
+    }
+   ],
+   "pitfalls": "Marked unclear, not false: no source states the failure of a bounded-factor comparison; it contradicts the stated purpose of the regularization. If W^ps ≤ λ W^ql + c held at the regularized levels with W^ql unbounded, the pseudo-Siegel bound would be trivially weaker than the quadratic-like one."
+  },
+  {
+   "id": "TC.2.3.1.1",
+   "parent": "TC.2.3.1",
+   "title": "What the argument needs of the growth of Δ_p̄: only the coupling Δ(P₀(C)) < C",
+   "statement": "In the abstract recursion the base Δ_p̄ enters in one place: the jump factor C of the record chain must exceed the base of the exponential bound on the tails of period ≤ P₀ (Route M: Δ < C); no uniformity in p̄ is needed, only the growth of Δ relative to the period threshold P₀(C) of the cap for jumps by C; and a one-step bound that is unbounded in the period gives a super-exponential bound along towers with rel k → ∞, so only the cap can handle those.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_capFamily_tailFamily"
+   ],
+   "related": [
+    "MLC.Research.WTC.exists_threshold_of_sublinear"
+   ],
+   "edge": "MLC.Research.WTC.aPrioriBounds_of_capFamily_tailFamily",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRoutes.lean, WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRoutes.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "Abstract: the constants Δ(P), P₀(C), B₀(C) are hypotheses. Says nothing about their actual growth, which is TC.2.3.1.3."
+  },
+  {
+   "id": "TC.2.3.1.1.1",
+   "parent": "TC.2.3.1.1",
+   "title": "For each p̄ the base is finite (finitely many types), and may be taken nondecreasing in p̄",
+   "statement": "If the one-step displacement is a function κ(p, p') of consecutive relative periods, then for periods ≤ p̄ only finitely many pairs occur and Δ_p̄ := ∑∑|κ| is finite; every sequence Δ_p̄ has a nondecreasing majorant p̄ ↦ ∑_{q ≤ p̄} |Δ_q| (a tower of type p̄ is of type p̄+1).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.exists_base_of_bounded_periods",
+    "MLC.Research.WTC.exists_monotone_envelope"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCGroupoid.lean, WTCRoutes.lean",
+     "url": "repo:Mlc/Research/Wave/WTCGroupoid.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.1.2",
+   "parent": "TC.2.3.1.1",
+   "title": "Coupling criterion: one jump factor C ≥ 2 with Δ(P₀(C)) < C suffices; a sublinear composition provides it",
+   "statement": "If for every C ≥ 2 the cap at the records of period > P₀(C) holds for jumps by C with ceiling B₀(C), the halving dichotomy holds at every C, the tail bound at period P has base Δ(P) > 0 and some C ≥ 2 has Δ(P₀(C)) < C, then the widths are bounded. If Δ(P₀(C)) ≤ θ C + η with θ < 1 (for instance Δ(P) ≤ α P^s, P₀(C) ≤ β C^t with s t < 1) such a C exists.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_capFamily_tailFamily"
+   ],
+   "related": [
+    "MLC.Research.WTC.exists_threshold_of_sublinear",
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_tailExp_at"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRoutes.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRoutes.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "The power-law case reduces to the sublinear one (α β^s C^{st} ≤ θ C + η for large C when st < 1); only the sublinear form is in Lean."
+  },
+  {
+   "id": "TC.2.3.1.1.3",
+   "parent": "TC.2.3.1.1",
+   "title": "An unbounded one-step base gives a super-exponential bound along towers with unbounded periods",
+   "statement": "If Δ : ℕ → ℝ is positive, nondecreasing and unbounded and rel k → ∞, then for every b > 0 and A there is n with A b^n < ∏_{k<n} Δ(rel k): the bound w₀ ∏ Δ(rel k) obtained by composing the one-step displacements is not O(b^n) for any b. So if Δ_p̄ → ∞ the contraction argument cannot give an exponential bound along such a tower.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.not_isBigO_pow_of_unbounded"
+   ],
+   "related": [
+    "MLC.Research.WTC.exists_prod_gt_pow"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRoutes.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRoutes.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ],
+   "pitfalls": "A statement about the method's bound, not about the widths: the actual widths of such a tower need not be super-exponential (a priori bounds would make them bounded)."
+  },
+  {
+   "id": "TC.2.3.1.1.4",
+   "parent": "TC.2.3.1.1",
+   "title": "For towers with unbounded periods no base is needed at all (Route G)",
+   "statement": "A cap at the records of relative period > P₀, the linear dichotomy and unbounded relative periods give a priori bounds, whatever Δ_p̄ is.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.aPrioriBounds_of_recordCap_unbounded"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRecord.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRecord.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.2",
+   "parent": "TC.2.3.1",
+   "title": "The true exponential rate of a tower of bounded type is 0: Δ_p̄ measures the method, not the tower",
+   "statement": "By Theorem 4.1 (a priori bounds for all ql combinatorics of bounded type) the widths of a tower of bounded type are bounded, so W_k ≤ A·1^k: the best exponential base is 1 and no lower bound on Δ_p̄ can come from towers. The published Δ_p̄ is the dilatation constant of the compactness argument, not a growth rate of any width.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.expGrowth_of_aPrioriBounds"
+   ],
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 Theorem 4.1",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'A priori bounds and the MLC hold for all ql-combinatorics of bounded-type' (text read)."
+    }
+   ],
+   "pitfalls": "For the pseudo-Siegel tower of an unbounded type the question is open; the statement shows only that the contraction argument is a means (to exclude alternative (ii)), not a necessary feature of the towers."
+  },
+  {
+   "id": "TC.2.3.1.3",
+   "parent": "TC.2.3.1",
+   "title": "Dependence of the constant Δ_p̄ of the proof of Prop 2.7 on p̄",
+   "statement": "Δ_p̄ = sup over the finitely many cusp-truncated maximal copies M_i° of period ≤ p̄ and c ∈ M_i° of the dilatation of the hybrid conjugacy of the ql restriction g_1(c) to a ql restriction of f_{R(c)}. Its growth in p̄ is governed by (a) how close to the cusp the truncation must be taken (the removed neighbourhood must keep every tuned copy R^{-1}(M_j), j ∈ I(p̄)) and (b) how fast the dilatation blows up near the cusp.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Read: 'Let us remove from every satellite M_i a small open neighborhood of its cusp such that the remaining M_i° contains all the preimages of the M_j under R. ... By compactness, there is a Δ > 1'; no estimate."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory of moduli spaces",
+     "analogy": "The ε-thick part of the moduli space of a surface of genus g with p punctures has diameter ≍ log((g+p)/ε): the displacement of a cocompact action on the thick part is polynomial in the complexity in the log scale, the shape one would hope for Δ_p̄ = p̄^{O(1)}.",
+     "verdict": "template-only",
+     "source": "Rafi–Tao arXiv:1108.4150 (abstract verified by an earlier agent)"
+    },
+    {
+     "field": "group theory (pseudo-Anosov stretch factors)",
+     "analogy": "Minimal dilatations on n-punctured spheres are of order 1/n in the log scale; these are lower bounds on expansion per step and say nothing about the maximal displacement per step.",
+     "verdict": "caution",
+     "source": "Tsai arXiv:0810.0261, Penner, Hironaka–Kin (verified by an earlier agent)"
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.1",
+   "parent": "TC.2.3.1.3",
+   "title": "Reduction: Δ_p̄ is the dilatation of the straightening on cusp-truncated copies",
+   "statement": "Let M_i, i ∈ I(p̄), be the maximal copies of M of period ≤ p̄, R : ∪M_i → M the ql straightening, M_i° ⊂ M_i the truncation (primitive copies untouched; a neighbourhood of the cusp removed from satellite copies so that M_i° ⊇ R^{-1}(M_j) for all j). Then Δ_p̄ ≤ sup_{c ∈ ∪M_i°} Dil(h_c) < ∞ and the exponential bound is W(Y_n ∖ X_n) ≤ w₀ Δ_p̄^n.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.2",
+   "parent": "TC.2.3.1.3",
+   "title": "The truncation must come closer to the cusp as p̄ grows",
+   "statement": "The set of copies of period ≤ p̄ increases with p̄ and the tuned copy of a satellite copy M_i nearest to its cusp, R^{-1}(M_{1/q}) with q ≤ p̄ the largest, approaches the cusp as p̄ → ∞; a lower bound ρ_i(p̄) for the distance from the cusp of M_i to ∪_j R^{-1}(M_j) is needed to define the truncation.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 4
+  },
+  {
+   "id": "TC.2.3.1.3.2.1",
+   "parent": "TC.2.3.1.3.2",
+   "title": "The truncated sets shrink and Δ_p̄ may be taken nondecreasing",
+   "statement": "If p̄ ≤ p̄' then every tower of type p̄ is of type p̄', so Δ_{p̄'} serves p̄; the optimal constants have the monotone majorant of exists_monotone_envelope.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.exists_monotone_envelope"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCRoutes.lean",
+     "url": "repo:Mlc/Research/Wave/WTCRoutes.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.2.2",
+   "parent": "TC.2.3.1.3.2",
+   "title": "Lower bound for the distance from the cusp of M_i to the nearest tuned copy of period ≤ p̄",
+   "statement": "There are a, c > 0 with dist(cusp(M_i), ∪_{j ∈ I(p̄)} R^{-1}(M_j)) ≥ c p̄^{-a} in a fixed conformal coordinate of the parameter plane (depending on i): the distance of the root of the 1/p̄-bulb of M_i from the cusp, via the size of the p/q-limb of M and the transfer of that size through the tuning homeomorphism R^{-1}.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "pitfalls": "No source states a bound in this form. The tuning map M → M_i is a homeomorphism and not quasisymmetric in general, so sizes of limbs of M do not transfer to M_i by a Lipschitz comparison."
+  },
+  {
+   "id": "TC.2.3.1.3.2.2.1",
+   "parent": "TC.2.3.1.3.2.2",
+   "title": "Size of the p/q-limb of the Mandelbrot set",
+   "statement": "The p/q-limb of M has diameter ≍ 1/q², in particular the root of the 1/q-bulb is at distance ≍ q^{-2} from the cusp of the main cardioid.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Milnor, Periodic orbits, external rays and the Mandelbrot set; Guckenheimer–McGehee",
+     "url": "",
+     "verified": false,
+     "what": "Recalled as a folklore estimate of the size of limbs; no reference was fetched and the exact form (diameter of the limb vs the bulb, the exponent 2) was not checked."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.2.2.2",
+   "parent": "TC.2.3.1.3.2.2",
+   "title": "Transfer of sizes from M to a copy M_i through the tuning map",
+   "statement": "For a copy M_i of period p_i the distance in M_i from its cusp to R^{-1}(M_{1/q}) is bounded below by a function τ_i(q) with τ_i(q) ≥ c_i q^{-a}; the constants c_i, a may depend on i (finitely many for fixed p̄) but a must not depend on i for a polynomial rate.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "pitfalls": "Regularity of the tuning homeomorphism at the root is the content; Hölder control of tuning at the cusp is not known to the author of this note."
+  },
+  {
+   "id": "TC.2.3.1.3.3",
+   "parent": "TC.2.3.1.3",
+   "title": "Blow-up of the straightening dilatation near the cusp",
+   "statement": "The dilatation K(c) of the hybrid conjugacy h_c between the ql restriction g_1(c) and a ql restriction of f_{R(c)} tends to ∞ as c → cusp of a satellite copy M_i, and satisfies K(c) ≤ C dist(c, cusp)^{-b} for some b > 0.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.3.1.3.3.1",
+   "parent": "TC.2.3.1.3.3",
+   "title": "Qualitative: the compactness fails at the cusp of a satellite copy",
+   "statement": "The cusp truncation in the proof of Prop 2.7 is necessary: as c tends to the root of a satellite copy the ql restriction g_1(c) degenerates (the parabolic parameter has no ql restriction of the right type) and the dilatation of the straightening is unbounded.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7; Douady–Hubbard, On the dynamics of polynomial-like mappings",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": false,
+     "what": "The truncation is in the proof (read); that the dilatation is unbounded at the root is the reason for it and was not stated in the text read; Douady–Hubbard not fetched."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.3.2",
+   "parent": "TC.2.3.1.3.3",
+   "title": "Rate of the blow-up",
+   "statement": "There are C, b > 0 (depending on the copy M_i, with b independent of i) with K(c) ≤ C dist(c, cusp)^{-b} for c ∈ M_i near the cusp: the dilatation of the straightening is controlled by the modulus of the best ql restriction (a Douady–Hubbard estimate) and the modulus by the distance to the cusp (parabolic implosion).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.1",
+   "parent": "TC.2.3.1.3.3.2",
+   "title": "The dilatation of the straightening is at most a function of the modulus of the ql restriction",
+   "statement": "K(c) ≤ K_DH(μ(c)) with μ(c) the largest modulus of a ql restriction of f_c^q around its critical value (Douady–Hubbard straightening: a quasiregular extension that interpolates between the map on the domain and z² outside), and K_DH(μ) ≤ C₁/μ.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Douady–Hubbard, On the dynamics of polynomial-like mappings, Ann. Sci. ENS 18 (1985)",
+     "url": "",
+     "verified": false,
+     "what": "The existence of K_DH(μ) is the straightening theorem; the explicit linear bound is not recalled with a reference."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.1.1",
+   "parent": "TC.2.3.1.3.3.2.1",
+   "title": "K_DH(μ) ≤ C/μ for small modulus",
+   "statement": "The same quantitative question as TC.2.2.1.1.3.5.1: the dilatation of the hybrid conjugacy between two ql germs of modulus ≥ μ in one hybrid class is at most linear in 1/μ; here it is needed for the germ g_1(c) against the model.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Shared with the one-step form TC.2.2.1: one analysis (TC.2.2.1.1.3.5.1.2) serves both."
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.2",
+   "parent": "TC.2.3.1.3.3.2",
+   "title": "The modulus of the best ql restriction near the cusp",
+   "statement": "μ(c) ≥ μ_*(dist(c, cusp)) for c ∈ M_i near its cusp, with μ_* an explicit decreasing function (polynomial or logarithmic).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.2.1",
+   "parent": "TC.2.3.1.3.3.2.2",
+   "title": "Near-parabolic description of the ql restriction at a satellite cusp",
+   "statement": "For c in the satellite copy M_i of period q near its root c₀, the ql restriction is a near-parabolic map: f_{c₀}^q has a parabolic fixed point of multiplier 1 with q petals, and for c near c₀ the first return map near it is described by Fatou coordinates and a horn map (Lavaurs/Douady–Shishikura parabolic implosion); the modulus of the ql restriction is controlled by the size of the horn domain.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.2.1.1",
+   "parent": "TC.2.3.1.3.3.2.2.1",
+   "title": "Parabolic implosion: Fatou coordinates, horn maps and the Inou–Shishikura class",
+   "statement": "The first return map of f_c near the parabolic point is, in Fatou coordinates, a lift of a horn map defined on a domain of definite size; Inou–Shishikura construct for the one-petal case a class F_0 of maps for which the near-parabolic renormalization is defined for rotation numbers in a neighbourhood of 0 and is a contraction for the Teichmüller metric of the class.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Inou–Shishikura, The renormalization for parabolic fixed points and their perturbation (preprint 2006); Shishikura, Bifurcation of parabolic fixed points (2000); Cheraghi–Shishikura arXiv:1509.07843 §1.2",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": false,
+     "what": "Cited from the survey of Cheraghi–Shishikura (the verification by an earlier agent covers that paper's §1.2); Inou–Shishikura and Shishikura not fetched."
+    }
+   ],
+   "pitfalls": "The class F_0 is for ONE petal; a satellite copy of period q has q petals, so the dependence on q is the question."
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.2.1.1.1",
+   "parent": "TC.2.3.1.3.3.2.2.1.1",
+   "title": "Dependence of the near-parabolic ql modulus on the number q of petals and the distance to the root",
+   "statement": "For c ∈ M_i at distance d from the root, the largest modulus of a ql restriction satisfies μ(c) ≥ μ_*(d, q) with μ_* explicit, and the exponents do not depend on q; equivalently the near-parabolic renormalization of the q-petal first return map lies in a model class with a q-independent Teichmüller diameter.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "pitfalls": "No source. The Inou–Shishikura renormalization is for one petal; the q-petal case reduces to it only through an extra symmetry (the q-th power structure), whose effect on the modulus is unknown to the author.",
+   "bfs": [
+    {
+     "field": "Hilbert / Birkhoff metrics",
+     "analogy": "Birkhoff's contraction ratio tanh(Δ/4) depends on the projective diameter Δ of the image: the contraction rate of a positive operator is governed by a diameter, the same smallness criterion as the strong Schwarz lemma; here the diameter of the model class would have to be q-independent.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified by an earlier agent)"
+    }
+   ]
+  },
+  {
+   "id": "TC.2.3.1.3.3.2.2.1.1.1.1",
+   "parent": "TC.2.3.1.3.3.2.2.1.1.1",
+   "title": "The petal-count dependence is the whole difficulty: a q-independent model class for near-parabolic maps with q petals",
+   "statement": "There is a class 𝔉 of near-parabolic quadratic-like maps with q-fold symmetric petals, with a Teichmüller metric whose diameter on the cusp-truncated set is bounded independently of q, such that the first return maps at the cusp of the q-copy lie in 𝔉; this is the satellite analogue of the Inou–Shishikura class and of Cheraghi's model-map analysis (Cheraghi–Shishikura Thm A, B: L-Lipschitz dependence on the rotation number, uniform hyperbolicity).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Cheraghi–Shishikura arXiv:1509.07843 §1.2, Theorems A and B",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": false,
+     "what": "Checked by an earlier agent, not re-read here: for near-parabolic maps in the Inou–Shishikura class the dependence on α is L-Lipschitz with a universal L and the renormalization is uniformly hyperbolic; for satellite copies of period q the same is not known."
+    }
+   ],
+   "needs_def": "A model class of near-parabolic ql maps with q petals and its Teichmüller space."
+  },
+  {
+   "id": "TC.2.3.1.3.4",
+   "parent": "TC.2.3.1.3",
+   "title": "Combination: the growth of Δ_p̄ from the two exponents",
+   "statement": "If dist(cusp, ∪ R^{-1}(M_j)) ≥ c p̄^{-a} and K(c) ≤ C dist(c, cusp)^{-b} on the truncated set then Δ_p̄ ≤ C c^{-b} p̄^{ab}; with a cap of period threshold P₀(C) ≤ β C^t the coupling Δ(P₀(C)) < C holds for all large C when a b t < 1 (Δ(P₀(C)) ≲ C^{abt}).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "related": [
+    "MLC.Research.WTC.exists_threshold_of_sublinear"
+   ],
+   "pitfalls": "Conditional on TC.2.3.1.3.2 and TC.2.3.1.3.3, which are open; recorded to show which exponents matter. Route G (unbounded periods) needs none of them."
+  },
+  {
+   "id": "TC.4.2.1",
+   "parent": "TC.4.2",
+   "title": "The Carathéodory pseudo-metric of a path-holomorphic space is a pseudo-metric with values in [0,1]",
+   "statement": "For a path-holomorphic structure P on X (paths 𝔻 → X containing the constants and closed under holomorphic reparametrization) and IsHolDisc P φ (φ : X → 𝔻 with φ∘γ holomorphic for every path γ), d_X(x,y) = sup_φ ph(φ x, φ y) satisfies 0 ≤ d_X ≤ 1, d_X(x,x) = 0, d_X(x,y) = d_X(y,x) and d_X(x,z) ≤ d_X(x,y) + d_X(y,z).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.cara_triangle"
+   ],
+   "lean_stmt": "MLC.Research.WTC.cara",
+   "edge": "MLC.Research.WTC.cara_triangle",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3, (3.1)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: the definition d_X(x,y) = sup_{φ∈Hol(X,𝔻)} d(φ(x),φ(y)); 'Carathéodory pseudo-metric'."
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "PathHol, IsHolDisc, cara and its properties; compiled."
+    }
+   ],
+   "pitfalls": "The structure is the abstract one of Avila–Lyubich (paths in X as maps ℂ → X of which only the restriction to the disc matters). It is a pseudo-metric, a metric exactly when bounded path-holomorphic functions separate points (Carathéodory hyperbolicity, TC.4.2.4)."
+  },
+  {
+   "id": "TC.4.2.1.1",
+   "parent": "TC.4.2.1",
+   "title": "The family of path-holomorphic functions into the disc is nonempty and the supremum is bounded",
+   "statement": "The zero function is path holomorphic into 𝔻, every φ has |φ| < 1 so ph(φ x, φ y) < 1; hence d_X is a well-defined real number in [0,1], with ph(φ x, φ y) ≤ d_X(x,y) for each φ and d_X(x,y) ≤ r whenever every φ has ph(φ x, φ y) ≤ r.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.isHolDisc_zero",
+    "MLC.Research.WTC.nonempty_holDisc",
+    "MLC.Research.WTC.bddAbove_cara",
+    "MLC.Research.WTC.le_cara",
+    "MLC.Research.WTC.cara_le"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.1.2",
+   "parent": "TC.4.2.1",
+   "title": "d_X ≥ 0, d_X(x,x) = 0, symmetry and d_X ≤ 1",
+   "statement": "Immediate from the corresponding properties of ph (TC.4.1.1) termwise under the supremum.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.cara_nonneg",
+    "MLC.Research.WTC.cara_self",
+    "MLC.Research.WTC.cara_comm",
+    "MLC.Research.WTC.cara_le_one"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.1.3",
+   "parent": "TC.4.2.1",
+   "title": "Triangle inequality for d_X",
+   "statement": "d_X(x,z) ≤ d_X(x,y) + d_X(y,z): termwise from ph_triangle (TC.4.1.3), then the supremum.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_triangle"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.2",
+   "parent": "TC.4.2",
+   "title": "Schwarz lemma, weak form: path-holomorphic maps do not expand d",
+   "statement": "If Φ : X → Y carries holomorphic paths of X to holomorphic paths of Y (PathHolMap), then d_Y(Φ x, Φ y) ≤ d_X(x, y): for ψ path holomorphic into 𝔻 on Y, ψ∘Φ is path holomorphic into 𝔻 on X.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_map_le"
+   ],
+   "related": [
+    "MLC.Research.WTC.isHolDisc_comp"
+   ],
+   "lean_stmt": "MLC.Research.WTC.PathHolMap",
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3, (3.3)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: 'Schwarz Lemma (weak form). Any path holomorphic map Φ : X → Y is weakly contracting.'"
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "cara_map_le, compiled."
+    }
+   ],
+   "pitfalls": "Weak contraction is automatic; it gives the linear escape of the published bound, not a priori bounds."
+  },
+  {
+   "id": "TC.4.2.3",
+   "parent": "TC.4.2",
+   "title": "Schwarz lemma, strong form: a path-holomorphic map with small image is strongly contracting",
+   "statement": "If Φ : Y → X is path holomorphic and d_X(Φ y, Φ y') ≤ r < 1 for all y, y', then d_X(Φ y₀, Φ y₁) ≤ r·d_Y(y₀, y₁) for all y₀, y₁ (Avila–Lyubich: Lemma 3.2 with the weak form).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.cara_map_le_mul"
+   ],
+   "edge": "MLC.Research.WTC.cara_map_le_mul",
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3, Lemma 3.2 and 'Schwarz Lemma (strong form)'",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: d_X(x,y) ≤ diam_X(Y) d_Y(x,y) for x,y ∈ Y ⊂ X; strong form d_X(Φ(x),Φ(y)) ≤ diam_X(Φ(Y)) d_Y(x,y)."
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "cara_map_le_mul, compiled."
+    }
+   ],
+   "pitfalls": "The proof normalizes φ∘Φ at y₀ by the disc automorphism mob (φ(Φ y₀)) (this is where ph-invariance is used, TC.4.1.2) and divides by r' > r; the limit r' ↓ r is the real-analysis step. With the pseudo-hyperbolic distance (values in [0,1)) the factor is the diameter itself; with the hyperbolic distance it would be a different function of it."
+  },
+  {
+   "id": "TC.4.2.3.1",
+   "parent": "TC.4.2.3",
+   "title": "The limit step: X ≤ s c for all s ∈ (r,1) implies X ≤ r c",
+   "statement": "For r < 1, c ≥ 0 and X real, if X ≤ s c for every s with r < s < 1 then X ≤ r c.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.le_mul_of_forall_lt"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.3.2",
+   "parent": "TC.4.2.3",
+   "title": "Normalization and scaling: φ∘Φ normalized at y₀ and divided by s is path holomorphic into the disc on Y",
+   "statement": "For φ path holomorphic into 𝔻 on X, c = φ(Φ y₀) and s ∈ (r,1): ψ = mob c ∘ φ ∘ Φ / s takes values of modulus ≤ r/s < 1 (because ph(c, φ(Φ y)) ≤ d_X(Φ y₀, Φ y) ≤ r) and ψ∘γ is holomorphic for every path γ of Y (Φ∘γ is a path of X; mob c is holomorphic on the disc); ψ(y₀) = 0, so ph(ψ y₀, ψ y₁) = |ψ(y₁)| = ph(c, φ(Φ y₁))/s ≤ d_Y(y₀,y₁).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "lean": [
+    "MLC.Research.WTC.isHolDisc_normalize"
+   ],
+   "related": [
+    "MLC.Research.WTC.cara_map_le_mul",
+    "MLC.Research.WTC.ph_mob"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "isHolDisc_normalize (extracted from the proof of cara_map_le_mul), compiled."
+    }
+   ],
+   "pitfalls": "The hypothesis ph(c, φ(Φ y)) ≤ r for all y is where the smallness of the image enters."
+  },
+  {
+   "id": "TC.4.2.4",
+   "parent": "TC.4.2",
+   "title": "Non-degeneracy: the Carathéodory pseudo-metric separates points on the disc and on Banach balls, and on the hybrid leaves",
+   "statement": "d_𝔻 = ph on the unit disc (so no information is lost for the model space), d_{B₁}(x, 0) = ‖x‖ on the unit ball of a complex Banach space (Carathéodory hyperbolic), d is monotone under inclusion of domains, and every hybrid leaf ℋ_c is Carathéodory hyperbolic: bounded path-holomorphic functions separate points of ℋ_c.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "functional analysis (Hahn–Banach)",
+     "analogy": "A space is Carathéodory hyperbolic iff it injects holomorphically into a Banach ball: the embedding x ↦ (φ(x))_φ into ℓ^∞ of the bounded holomorphic functions is the Kuratowski-type embedding.",
+     "verdict": "transfers-as-theorem",
+     "source": "Avila–Lyubich arXiv:1005.4828 Lemma 3.1 (read)"
+    }
+   ],
+   "pitfalls": "The disc, the inclusion monotonicity and the ball (Hahn–Banach) are in Lean (TC.4.2.4.1–TC.4.2.4.3); hyperbolicity of the hybrid leaves is a published theorem about hybrid classes."
+  },
+  {
+   "id": "TC.4.2.4.1",
+   "parent": "TC.4.2.4",
+   "title": "On the unit disc d_𝔻 is the pseudo-hyperbolic distance",
+   "statement": "For x, y in the unit disc with the structure of holomorphic paths into the disc: d_𝔻(x,y) = ph(x,y) (Avila–Lyubich (3.2)): ≥ by φ = the identity function; ≤ by the Schwarz–Pick lemma for φ∘ι with ι the inclusion path.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_disc"
+   ],
+   "lean_stmt": "MLC.Research.WTC.domainStructure",
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "cara_disc, compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.2",
+   "parent": "TC.4.2.4",
+   "title": "The Carathéodory metric decreases when the domain grows",
+   "statement": "For S ⊆ S' in a complex normed space and x, y ∈ S: d_{S'}(x, y) ≤ d_S(x, y) (weak Schwarz for the inclusion).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WTC.cara_inclusion_le"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.3",
+   "parent": "TC.4.2.4",
+   "title": "Banach balls are Carathéodory hyperbolic: d_{B₁}(x, 0) = ‖x‖",
+   "statement": "For the open unit ball B₁ of a complex Banach space with its holomorphic paths: d_{B₁}(x, 0) = ‖x‖. ≥: Hahn–Banach gives a normalized functional g with g(x) = ‖x‖, which is path holomorphic into 𝔻 on B₁; ≤: the path λ ↦ λ x/‖x‖ and the Schwarz–Pick lemma (cara_map_le with the disc).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_ball_zero"
+   ],
+   "related": [
+    "MLC.Research.WTC.cara_ball_zero_ge",
+    "MLC.Research.WTC.cara_ball_zero_le"
+   ],
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Lemma 3.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: 'The unit ball ℬ(1) in a complex Banach space ℬ is Carathéodory hyperbolic and d_{ℬ₁}(x,0) = ‖x‖.'"
+    },
+    {
+     "ref": "Mlc/Research/Wave/WTCBanach.lean",
+     "url": "repo:Mlc/Research/Wave/WTCBanach.lean",
+     "verified": true,
+     "what": "cara_ball_zero for a ball of radius ρ in a complex normed space (Hahn–Banach exists_dual_vector''; Schwarz–Pick along the path λ ↦ ρ λ x/‖x‖), compiled."
+    }
+   ],
+   "pitfalls": "The Lean statement is d(x, 0) = ‖x‖/ρ, as in Lemma 3.1 of Avila–Lyubich. Separation of an arbitrary pair x ≠ y (so that d is a metric) follows from the same Hahn–Banach functional g with g(x−y) = ‖x−y‖, since y ↦ g(y)/ρ is a path-holomorphic function into the disc with different values at x and y; it is not stated separately."
+  },
+  {
+   "id": "TC.4.2.4.4",
+   "parent": "TC.4.2.4",
+   "title": "Hybrid leaves are Carathéodory hyperbolic",
+   "statement": "For every c ∈ M the hybrid leaf ℋ_c of polynomial-like germs is Carathéodory hyperbolic (Avila–Lyubich Theorem 4.2): ℋ_0 holomorphically injects into a Banach ball and all leaves are path-holomorphically equivalent.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.2, Theorem 4.2 and Lemma 4.1(1)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read, with proof."
+    }
+   ],
+   "needs_def": "Hybrid leaves of polynomial-like germs, holomorphic paths (holomorphic motions with ∂̄h_λ = 0 a.e. on K(f_0)), Banach ball of bounded holomorphic functions on a disc."
+  },
+  {
+   "id": "TC.4.2.4.4.1",
+   "parent": "TC.4.2.4.4",
+   "title": "Reduction to one leaf",
+   "statement": "For c, c' ∈ M the map i_{c'}∘i_c^{-1} : ℋ_c → ℋ_{c'} is path holomorphic (leaves are path-holomorphically equivalent), so it suffices to prove hyperbolicity of ℋ_0.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Lemma 4.1(1)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.2",
+   "parent": "TC.4.2.4.4",
+   "title": "A definite disc inside the filled Julia set of every germ of ℋ_0",
+   "statement": "For f ∈ ℋ_0 the Böttcher coordinate ψ_f : int K(f) → 𝔻 with ψ_f(f(z)) = ψ_f(z)^d and Dψ_f(0) = 1 exists (restriction of a hybrid conjugacy to p_0) and, by the Koebe 1/4 theorem, 𝔻_{1/4} ⊂ K(f).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.2, (4.1)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3",
+   "parent": "TC.4.2.4.4",
+   "title": "The restriction I_ρ : ℋ_0 → ℬ(𝔻_ρ) is an injective bounded path-holomorphic map into a Banach ball",
+   "statement": "For 0 < ρ < 1/4 and ℬ(𝔻_ρ) the Banach space of bounded holomorphic functions on 𝔻_ρ continuous up to the boundary, f ↦ f|𝔻_ρ is injective (analytic continuation), bounded (the d-th root branch of f|int K(f) tangent to the identity is univalent on 𝔻_{1/4}) and path holomorphic; by Lemma 3.1 this gives Carathéodory hyperbolicity.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Theorem 4.2, proof",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3",
+   "parent": "TC.4.2.4.4.3",
+   "title": "For a holomorphic path f_λ in ℋ_0, f_λ(z) is holomorphic in (λ, z) ∈ 𝔻 × 𝔻_{1/4}",
+   "statement": "Equation (4.2) of Avila–Lyubich: the family of germs along a holomorphic path depends holomorphically on the pair (λ, z), z in the definite disc.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 (4.2) and its proof",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: via the holomorphic motion h_λ and f_λ = h_λ∘f_0∘h_λ^{-1}."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3.1",
+   "parent": "TC.4.2.4.4.3.3",
+   "title": "(λ, z) ↦ (λ, h_λ(z)) is holomorphic on 𝔻 × int K(f_0), and f_λ = h_λ∘f_0∘h_λ^{-1} on 𝔻_{1/4}",
+   "statement": "For a holomorphic path there is a holomorphic motion h_λ : ℂ → ℂ based at 0 with h_λ(K(f_0)) = K(f_λ), ∂̄h_λ = 0 a.e. on K(f_0) and h_λ∘f_0 = f_λ∘h_λ on K(f_0); then (λ,z) ↦ (λ, h_λ(z)) is holomorphic on 𝔻 × int K(f_0) and f_λ(z) = h_λ(f_0(h_λ^{-1}(z))).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.1 (definition of holomorphic paths) and §4.2",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3.1.1",
+   "parent": "TC.4.2.4.4.3.3.1",
+   "title": "Separate holomorphy of h_λ(z) in λ and in z implies joint holomorphy",
+   "statement": "h_λ(z) is holomorphic in λ for fixed z (holomorphic motion) and in z ∈ int K(f_0) for fixed λ (h_λ is conformal there); by Hartogs' theorem it is jointly holomorphic on 𝔻 × int K(f_0), and so is its inverse (λ,w) ↦ (λ, h_λ^{-1}(w)) on the image.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.2",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: 'By separate holomorphicity, we see that (λ,z) ↦ (λ, h_λ(z)) is holomorphic'."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3.1.1.1",
+   "parent": "TC.4.2.4.4.3.3.1.1",
+   "title": "h_λ(z) is holomorphic in λ: the definition of a holomorphic motion",
+   "statement": "A holomorphic motion of a set E ⊂ ℂ over 𝔻 based at 0 is a family h_λ : E → ℂ with h_0 = id, λ ↦ h_λ(z) holomorphic for each z ∈ E and h_λ injective; the motion of K(f_0) arising from a holomorphic path is by definition one of these (and extends to ℂ by the extension λ-lemma).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: the definition of a holomorphic path uses 'a holomorphic motion h_λ : ℂ → ℂ based at the origin' and the 'Quasiconformality λ-Lemma' and 'Extension λ-Lemma'."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3.1.1.2",
+   "parent": "TC.4.2.4.4.3.3.1.1",
+   "title": "h_λ is conformal on int K(f_0) for each λ",
+   "statement": "Each h_λ is quasiconformal (Quasiconformality λ-Lemma: dilatation ≤ (1+|λ|)/(1−|λ|)) and ∂̄h_λ = 0 a.e. on K(f_0) by the definition of a holomorphic path; a quasiconformal map with vanishing ∂̄ a.e. on an open set is conformal there.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: 'which makes sense since the h_λ are qc by the Quasiconformality λ-Lemma'."
+    },
+    {
+     "ref": "Mañé–Sad–Sullivan, On the dynamics of rational maps (1983); Slodkowski, Holomorphic motions and polynomial hulls (1991)",
+     "url": "",
+     "verified": false,
+     "what": "The λ-lemma and its extension, quoted by name in Avila–Lyubich; not fetched."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.4.4.3.3.1.1.2.1",
+   "parent": "TC.4.2.4.4.3.3.1.1.2",
+   "title": "Weyl's lemma for quasiconformal maps: ∂̄h = 0 a.e. on an open set implies conformality there",
+   "statement": "A quasiconformal homeomorphism h belongs to W^{1,2}_loc, so ∂̄h = 0 a.e. on an open set U means that h is a weak solution of the Cauchy–Riemann equations on U, hence holomorphic and (being injective) conformal on U by Weyl's lemma.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Ahlfors, Lectures on quasiconformal mappings; Lehto–Virtanen",
+     "url": "",
+     "verified": false,
+     "what": "Standard; not fetched."
+    }
+   ],
+   "needs_def": "Quasiconformal maps and weak derivatives (Sobolev theory is available in part in Mathlib; the quasiconformal analytic definition is not)."
+  },
+  {
+   "id": "TC.4.2.5",
+   "parent": "TC.4.2",
+   "title": "Application: the renormalization operator is leafwise path holomorphic, hence weakly contracting for d_{ℋ_c}",
+   "statement": "R maps hybrid leaves into hybrid leaves and Beltrami paths to Beltrami paths; holomorphic paths and Beltrami paths coincide locally; so R : ℋ_c → ℋ_{c'} is path holomorphic and d_{ℋ_{c'}}(R f, R g) ≤ d_{ℋ_c}(f, g) by the weak Schwarz lemma.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "edge": "MLC.Research.WTC.cara_map_le",
+   "partial": true,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Lemmas 2.8, 4.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ],
+   "pitfalls": "The Lean theorem is the abstract weak Schwarz lemma; the path-holomorphy of R is the published input. This weak contraction is for the Carathéodory metric; the exponential bound of the sources (Prop 2.7) does not use it (it uses the tautological non-expansion of dilatation, TC.1.1.1.2.6)."
+  },
+  {
+   "id": "TC.4.2.5.1",
+   "parent": "TC.4.2.5",
+   "title": "R maps hybrid leaves to hybrid leaves and Beltrami paths to Beltrami paths",
+   "statement": "If (f_λ, h_λ) is a guided Beltrami path in a renormalizable hybrid leaf then (R f_λ, A_λ∘h_λ∘A_0^{-1}) is a guided Beltrami path, A_λ the normalization of the pre-renormalization; the invariant Beltrami coefficient μ_λ of h_λ restricts to the pre-renormalization domain.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Lemma 2.8",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read, with proof."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.5.2",
+   "parent": "TC.4.2.5",
+   "title": "Holomorphic paths coincide locally with Beltrami paths",
+   "statement": "A holomorphic path f_λ has, near each λ₀, a choice of fundamental annulus moving holomorphically, which extends by the extension λ-lemma to ℂ∖U_λ and then equivariantly to ℂ∖K(f_λ); matched with the original motion of K(f_λ) this gives a holomorphic motion of ℂ over a neighbourhood, providing a hybrid conjugacy: a Beltrami path.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §4.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.6",
+   "parent": "TC.4.2",
+   "title": "Strong contraction needs smallness, which comes from a priori bounds: Lemma 5.2 and Theorem 5.1 of Avila–Lyubich",
+   "statement": "For every ε > 0 there are δ ∈ (0, ε) and γ < 1 such that diam_{ℋ_c(δ)} ℋ_c(ε) < γ for all c ∈ M (ℋ_c(ε) = germs of modulus ≥ ε); with beau bounds the strong Schwarz lemma then gives d_{ℋ_{c_n}}(R^n f, R^n f̃) ≤ C λ^n with λ < 1.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "linear algebra (Perron–Frobenius, Hilbert metric)",
+     "analogy": "Birkhoff's contraction ratio tanh(Δ/4) depends on the projective diameter Δ of the image: strict contraction needs a finite-diameter image, the same smallness criterion as the strong Schwarz lemma.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified by an earlier agent)"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §5, Lemma 5.2, Theorem 5.1, Remark 3.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read: Remark 3.1: 'the Carathéodory metric is much better adapted to our purposes, since strong contraction can be derived from a very simple smallness criterion'."
+    }
+   ],
+   "pitfalls": "Direction: a priori bounds (beau bounds) imply strict contraction (Theorem 5.1), not conversely; so the strong Schwarz lemma cannot be a route to a priori bounds, only to rates once they are known."
+  },
+  {
+   "id": "TC.4.2.6.1",
+   "parent": "TC.4.2.6",
+   "title": "Smallness: diam_{ℋ_c(δ)} ℋ_c(ε) < γ < 1 (Lemma 5.2)",
+   "statement": "Two germs of ℋ_c(ε) have a hybrid conjugacy h with ‖μ_h‖_∞ ≤ r(ε) < 1 and fundamental annulus modulus > ε/2; the Beltrami path λ ↦ h_{λμ}∘f∘h_{λμ}^{-1} is defined on 𝔻_ρ with ρ = (1+r)/(2r) > 1, has dilatation ≤ K = (r+3)/(1−r), and lies in ℋ_c(δ), δ = ε/(2K); the weak Schwarz lemma gives d_{ℋ_c(δ)}(f, f̃) ≤ d_{𝔻_ρ}(0,1) = ρ^{-1}.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Lemma 5.2 and proof",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.6.1.1",
+   "parent": "TC.4.2.6.1",
+   "title": "Control of the dilatation: germs of modulus ≥ ε are joined by a hybrid conjugacy with ‖μ‖ ≤ r(ε) < 1",
+   "statement": "There is r(ε) < 1 such that for any germs f, f̃ ∈ ℋ_c(ε) there are representatives with mod(V∖U) > ε/2 and a hybrid conjugacy of Beltrami coefficient of sup norm ≤ r(ε) (Lemmas 2.5 and 2.6).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §5, proof of Lemma 5.2 (citing Lemmas 2.5, 2.6)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ],
+   "pitfalls": "The function r(ε) is not explicit; it is the compactness constant of TC.2.2.1.1.3.5.1."
+  },
+  {
+   "id": "TC.4.2.6.1.2",
+   "parent": "TC.4.2.6.1",
+   "title": "The Beltrami path extends to a disc of radius ρ > 1 and stays in a slightly larger leaf ℋ_c(δ)",
+   "statement": "With μ the Beltrami coefficient of the conjugacy, ‖λμ‖_∞ ≤ (1+r)/2 < 1 for |λ| < ρ = (1+r)/(2r); then Dil h_{λμ} ≤ (r+3)/(1−r) and the fundamental annulus of f_λ has modulus ≥ ε/(2K): the path is a holomorphic disc of radius ρ > 1 through f (λ=0) and f̃ (λ=1) inside ℋ_c(δ).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 proof of Lemma 5.2",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read."
+    }
+   ],
+   "pitfalls": "The slack ρ > 1 is the source of strictness: a hybrid conjugacy of dilatation bounded away from 1 sits in a holomorphic disc strictly bigger than the unit disc."
+  },
+  {
+   "id": "TC.4.2.6.1.3",
+   "parent": "TC.4.2.6.1",
+   "title": "Weak Schwarz for the disc of radius ρ: d_{ℋ_c(δ)}(f, f̃) ≤ d_{𝔻_ρ}(0,1) = 1/ρ",
+   "statement": "The holomorphic path 𝔻_ρ → ℋ_c(δ) is path holomorphic, so by the weak Schwarz lemma d_{ℋ_c(δ)}(f, f̃) ≤ d_{𝔻_ρ}(0, 1), and d_{𝔻_ρ}(0,1) = ph(0, 1/ρ) = 1/ρ by the scaling z ↦ z/ρ.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_disc_radius",
+    "MLC.Research.WTC.cara_map_le"
+   ],
+   "related": [
+    "MLC.Research.WTC.cara_ball_zero",
+    "MLC.Research.WTC.cara_disc"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean, WTCBanach.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "cara_map_le (weak Schwarz) and cara_disc_radius (d_{𝔻_ρ}(0,1) = 1/ρ for ρ > 1), compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.6.2",
+   "parent": "TC.4.2.6",
+   "title": "From smallness to a contraction rate: one application of the strong Schwarz lemma",
+   "statement": "If Φ : ℋ_c(δ₀) → ℋ_{c'}(δ₀) has image of d-diameter ≤ γ < 1 for the target metric then Φ is γ-Lipschitz; for γ < 1 independent of the step the escape from the model orbit is bounded by d/(1−γ) (the strong-contraction case of the phase diagram).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WTC.cara_map_le_mul"
+   ],
+   "related": [
+    "MLC.Research.WTC.escapeBound_le_of_lt_one"
+   ],
+   "sources": [
+    {
+     "ref": "Mlc/Research/Wave/WTCCaratheodory.lean, WTCGroupoid.lean",
+     "url": "repo:Mlc/Research/Wave/WTCCaratheodory.lean",
+     "verified": true,
+     "what": "Compiled."
+    }
+   ]
+  },
+  {
+   "id": "TC.4.2.6.3",
+   "parent": "TC.4.2.6",
+   "title": "Exponential contraction of the renormalization along hybrid classes (Theorem 5.1)",
+   "statement": "If ℱ ⊂ 𝒞 is a forward invariant family of infinitely renormalizable germs with beau bounds that is a union of entire hybrid leaves, there is λ < 1 with d_{ℋ_{c_n}}(R^n f, R^n f̃) ≤ C λ^n for f, f̃ in the same leaf, C depending on mod f, mod f̃ only. The proof combines Lemma 5.2 with the weak Schwarz lemma over the levels n_δ at which the moduli reach ε₀.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 Theorem 5.1 and proof",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "Read, with proof."
+    }
+   ],
+   "pitfalls": "The hypothesis is beau bounds, i.e. a priori bounds uniform over ℱ."
+  },
+  {
+   "id": "TC.4.2.7",
+   "parent": "TC.4.2",
+   "title": "Pseudo-Siegel leaves: what the Carathéodory mechanism would need for the unbounded satellite case",
+   "statement": "A path-holomorphic structure on the leaves of pseudo-Siegel structures at the satellite levels such that (a) the pseudo-Siegel step is path holomorphic (so weakly contracting), (b) the leaves are Carathéodory hyperbolic, and (c) the smallness estimate diam_{ℋ^ps(δ)} ℋ^ps(ε) < γ < 1 holds with γ independent of the relative periods.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "The Carathéodory metric is weaker than the Kobayashi (= Teichmüller, by Royden) metric: Markovic showed that they differ on Teichmüller spaces; contraction in the Carathéodory metric does not give contraction of the Teichmüller metric that controls extremal widths (Kerckhoff).",
+     "verdict": "caution",
+     "source": "Markovic (Carathéodory vs Teichmüller metric), as cited by an earlier agent; not fetched"
+    }
+   ],
+   "pitfalls": "Strict contraction would follow from a priori bounds (circular for Problem 4.3); only (a) and (b) are 'soft' and give the weak contraction."
+  },
+  {
+   "id": "TC.4.2.7.1",
+   "parent": "TC.4.2.7",
+   "title": "Path-holomorphic structure on the pseudo-Siegel leaves and path holomorphy of the step",
+   "statement": "Define holomorphic paths of pseudo-Siegel structures (holomorphic motions of the ql map together with its nest of hulls, compatible with the geodesic fjords) such that the renormalization, the regularization and the antirenormalization are path holomorphic.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "needs_def": "Pseudo-Siegel structure at a satellite level (TC.2.2.2.1); the regularization is not path holomorphic when the dam is a hyperbolic geodesic (TC.2.2.3.2.2.3).",
+   "pitfalls": "Without it only the coarse non-expansion of TC.2.2.3.2.2 is available."
+  },
+  {
+   "id": "TC.4.2.7.2",
+   "parent": "TC.4.2.7",
+   "title": "Carathéodory hyperbolicity of the pseudo-Siegel leaves via a definite domain of holomorphy",
+   "statement": "The analogue of Theorem 4.2: the pseudo-Siegel leaf injects holomorphically into a Banach ball by restriction of the maps to a disc D(0, r₀) inside the hull Ẑ, with r₀ independent of the period.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.4.2.7.2.1",
+   "parent": "TC.4.2.7.2",
+   "title": "A definite disc inside the pseudo-Siegel hull, uniformly in the period",
+   "statement": "There is r₀ > 0 such that every pseudo-Siegel structure of the class has f injective and holomorphic on D(0, r₀) ⊂ Ẑ (Koebe for the uniformly quasi-round hull, with the fixed point 0 at definite distance from the boundary).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Neutral case: Ẑ^{-1} uniformly qc; f|Ẑ^m injective."
+    }
+   ],
+   "pitfalls": "Neutral polynomials only; for the near-neutral satellite case it is part of PS1."
+  },
+  {
+   "id": "TC.4.2.7.2.2",
+   "parent": "TC.4.2.7.2",
+   "title": "Holomorphic dependence of the germs along pseudo-Siegel holomorphic paths",
+   "statement": "For a holomorphic path f_λ of pseudo-Siegel structures, f_λ(z) is holomorphic in (λ, z) ∈ 𝔻 × D(0, r₀): the analogue of (4.2), by the same argument (holomorphic motion of the hull, conformal on its interior, Hartogs).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Requires that the motion of the hull be holomorphic, i.e. that the hull be carried by a holomorphic motion, which is the question for geodesic fjords (TC.2.2.3.2.2.3)."
+  },
+  {
+   "id": "TC.4.2.7.3",
+   "parent": "TC.4.2.7",
+   "title": "Smallness of the pseudo-Siegel leaves with a period-independent γ",
+   "statement": "For every ε there are δ, γ < 1, independent of the relative periods, with diam_{ℋ^ps(δ)} ℋ^ps(ε) < γ: the analogue of Lemma 5.2, which would give strict contraction of the pseudo-Siegel renormalization (and so bounded displacement) once a priori bounds make the moduli ≥ ε.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.4.2.7.3.1",
+   "parent": "TC.4.2.7.3",
+   "title": "Control of the dilatation between pseudo-Siegel structures of definite modulus",
+   "statement": "The analogue of Lemmas 2.5, 2.6: any two pseudo-Siegel structures of the same class with pseudo-Siegel modulus ≥ ε₀ are joined by a conjugacy with ‖μ‖ ≤ r(ε₀) < 1, with r independent of the relative periods.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.4.2.7.3.1.1",
+   "parent": "TC.4.2.7.3.1",
+   "title": "Compactness of the normalized pseudo-Siegel structures of definite modulus, uniformly in the period",
+   "statement": "The set of normalized pseudo-Siegel structures (germs with hull Ẑ, nest, definite modulus) is precompact in the topology of uniform convergence on a neighbourhood of the hull, with moduli of continuity independent of the period.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "TC.4.2.7.3.1.1.1",
+   "parent": "TC.4.2.7.3.1.1",
+   "title": "Uniform pseudo-Siegel geometry for all periods: this is the a priori bound problem itself",
+   "statement": "Compactness uniform in the period requires bounds on the geometry (quasi-round hulls, bounded tilings) uniform in the period: equivalent in content to PS1/PS4 and to the pseudo-Siegel a priori bounds of Problem 4.3 (TC.2.2.3.3.1.2.3). The mechanism is circular as a route to a priori bounds: smallness is derived from definite moduli.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The same conclusion holds for the quadratic-like leaves: Avila–Lyubich Lemma 5.2 uses the definite modulus of the germs as hypothesis. The strong Schwarz lemma is a tool for rates, not for bounds."
+  },
+  {
+   "id": "TC.2.2.2.1.1",
+   "parent": "TC.2.2.2.1",
+   "title": "The hull H(f) of a satellite level: the filled postcritical set",
+   "statement": "For a quadratic-like level f : U → V with connected filled Julia set K(f) ∋ 0, let H(f) ⊆ K(f) be the filled postcritical set: the smallest full continuum containing the closure of the critical orbit {f^n(0)}_{n ≥ 0}. In the neutral case it is the Mother Hedgehog H_{f_θ}, and the pseudo-Siegel disks are Jordan disks Ẑ^{[m]} ⊇ H_{f_θ}. The proposal: the pseudo-Siegel disks of a satellite level are Jordan disks Ẑ^{[m]} ⊇ H(f) obtained from H(f) by adding fjords, with f injective on them.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "Filled postcritical set of a ql map and its basic properties (full continuum, forward invariance up to the first return); injectivity of f on the pseudo-Siegel disks at a satellite level.",
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4, (4.7); Dudko–Luo–Lyubich arXiv:2509.23031 §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'H is the Mother Hedgehog (the filled postcritical set) of f_θ'; Ẑ^{-1} ⊇ Ẑ^0 ⊇ … ⊇ H with f_θ|Ẑ^m injective and ∩ Ẑ^m = H."
+    }
+   ],
+   "pitfalls": "Proposed reading, not in the sources: for a satellite level the critical orbit lies in the cycle of little Julia sets, which touch at the α fixed point, and H(f) is then a union of continua meeting at α."
+  },
+  {
+   "id": "TC.2.2.2.1.2",
+   "parent": "TC.2.2.2.1",
+   "title": "The attaching data of the fjords at a satellite level",
+   "statement": "In the neutral case the fjords are attached over combinatorial intervals of ∂Z (or of H), determined by the closest returns q^{[m]} of the rotation (continued fraction of θ). For a satellite level one needs the analogous tiling of H(f) by combinatorial intervals, given by the Hubbard-tree combinatorics of the cycle of little Julia sets (relative period q, rotation number p/q), and the specification of the points of H(f) to be joined by the hyperbolic geodesics (dams).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "Tiling of the filled postcritical set of a satellite level by combinatorial intervals and the 'appropriately specified points'.",
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: 'adding parabolic fjords bounded by H and hyperbolic geodesics connecting appropriately specified points of H'; 𝔮_m the first closest returns, level m combinatorial intervals I = [x, f^{𝔮_{m+1}}(x)]."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.2.1.3",
+   "parent": "TC.2.2.2.1",
+   "title": "The nest Ẑ^{[m]} and the almost invariance up to q^{[m+1]} iterations at a satellite level",
+   "statement": "The pseudo-Siegel disks form a nest, with Ẑ^{[m]} almost invariant under f^{q^{[m+1]}} where q^{[m+1]} is the first closest return of the critical orbit to the hull at the depth m (the survey, (4.7)); the pseudo-Siegel degeneration is W^ps(f) := W(Y ∖ Ẑ^{[0]}) (or Ẑ^{-1}). Which of the disks of the nest enters the width of the level, and how the nest shifts under the renormalization (Ẑ^{[m]}_{f_n} ↔ Ẑ^{[n+m]}_{f}), is part of the definition.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "The nest and the shift of the nest under renormalization at a satellite level.",
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Read: 'every Ẑ^{[m]} is almost invariant up to q^{[m+1]}-iterations'; 'Under the n-th sector renormalization the pseudo-Siegel disk Ẑ^{[n+m]}_{f_θ} of f_θ becomes Ẑ^{[m]}_{f_n} of f_n'."
+    }
+   ]
+  },
+  {
+   "id": "TC.2.2.2.3.1.1",
+   "parent": "TC.2.2.2.3.1",
+   "title": "Inclusion principle: a larger inner set has a larger width",
+   "statement": "If A ⊆ B ⊂ Y are compact full sets then W(Y∖A) ≤ W(Y∖B), where W(Y∖E) is the extremal width of the family of curves joining E to ∂Y: every curve joining A to ∂Y contains a subcurve joining ∂B to ∂Y (the overflow principle), so the extremal length of Γ(A) is at least that of Γ(B). In particular W(Y∖H(f)) ≤ W(Y∖Ẑ) ≤ W(Y∖K(f)) if H(f) ⊆ Ẑ ⊆ K(f).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/ExtremalLength.lean (extLength_mono) and QuasiInvariance.lean",
+     "url": "",
+     "verified": true,
+     "what": "Monotonicity of the extremal length under inclusion/domination of curve families is proved there; the geometric overflow statement for the connecting families is not stated."
+    }
+   ],
+   "pitfalls": "The direction used: if the pseudo-Siegel hull is contained in the filled Julia set, then W^ps ≤ W^ql with λ = 1 and c = 0, the transfer direction needed in TC.2.2.2.2."
+  },
+  {
+   "id": "TC.2.2.2.3.1.2",
+   "parent": "TC.2.2.2.3.1",
+   "title": "At a level without regularization the pseudo-Siegel hull lies in the filled Julia set up to a bounded neighbourhood",
+   "statement": "At a level of relative period ≤ P₀ (rotation number ≥ 1/P₀, no regularization) the hull Ẑ^{-1} = Ẑ^0 is contained in the closure of a neighbourhood of K(f) of bounded hyperbolic size in the complement of K(f) in Y, so that W(Y∖Ẑ) ≤ F W(Y∖K(f)) + c with F, c depending on P₀ only. The fjords, which lie partly outside K(f), are added only at the levels near rotation number 0.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Luo–Lyubich arXiv:2509.23031 §1.1",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: the pseudo-Siegel disk is built from the hedgehog by adding parabolic fjords bounded by hyperbolic geodesics of the complement of the hull."
+    }
+   ],
+   "pitfalls": "Even without added fjords the disks Ẑ^{[m]} are Jordan disks around H, not subsets of K; their relation to K(f) is what the statement must fix. If it holds only for bounded Hausdorff neighbourhoods, the thin-part issue of TC.2.2.3.2.2.2.3 recurs, now with a constant depending on P₀ (acceptable for the tail form)."
+  }
+ ],
+ "notes": {
+  "TC.2.2.1.1.1": "Referee (abstraction): Cited theorems assume hstep, hw (and hKL) for every k; the node states them at level k. For a tower with unbounded periods elsewhere, uniform displacement and model widths are the open statements. Local form is provable (probe).",
+  "TC.2.2.3.1.2": "Referee (abstraction): Hypothesis W(a_k) ≤ w₀ along the whole unbounded tower is not stated; the author calls it as hard as a priori bounds for the model orbit (TC.2.2.3.3). The second sentence is TC.1.1.2.6 again (circular).",
+  "TC.1.2.3.1": "Referee (abstraction): Same gap: Lean needs hstep, hw, hKL for every k; the node states them at level k and a Conj conclusion that is not exported. Harmless for bounded type, where they are the published compactness.",
+  "TC.2.2.1.1.2": "Referee (abstraction): Cited jumpCap/aPrioriBounds_of_dilatation_bound need KL and model hypotheses (open here). The stated ceiling-form equivalence with the cap is the repository theorem WidthTower.exists_jumpCap_iff, uncited; the one-step clause is exact.",
+  "TC.1.2.1": "Referee (abstraction): The clause 'for bounded relative period the tail form at P₀=P gives ExpGrowth' has no cited theorem (trivial, take m=0). Teichmuller ⇒ tail needs the unstated hypothesis ∃k, rel k ≤ P₀ (vacuous otherwise).",
+  "TC.1.1.2.6": "Referee (abstraction): Given the halving dichotomy at every C, ExpGrowth of the same tower is equivalent to a priori bounds (expGrowth_of_aPrioriBounds, base 1; probe). The node reformulates the goal with no independent route; 'uniform in the periods' is inexpressible for one tower.",
+  "TC.2.3.1.1.2": "Referee (abstraction): The cited theorem has the coupling Δ(P₀(C)) < C, which is redundant: a cap for jumps by C₀ holds for all C ≥ C₀ with the same P₀, B₀ (probe). The sublinear and power-law clauses are not proved by it.",
+  "TC.2.2.3.1.3": "Referee (abstraction): Lean gives an upper bound for L-Lipschitz steps and an identity for one affine example. 'Hence the pieces must be non-expanding' and 'doubly exponential' (no asymptotics proved) are inferences about the method and have no Lean counterpart.",
+  "TC.2.2.3.1.4": "Referee (abstraction): Lean proves the arithmetic (p/q < 1/P₀ ⇒ q > P₀) and that the record chain avoids periods > P₀. 'Regularized' and 'contraction is needed only in Route E' concern proof routes and have no Lean content.",
+  "TC.4.2.6.1.3": "Referee (abstraction): ℋ_c(δ) and the path through f, f̃ are unmodelled. Lean has d_{𝔻_ρ}(0,1)=1/ρ (cara_disc_radius) and the abstract weak Schwarz lemma separately; no theorem combines them.",
+  "TC.4.2.6.2": "Referee (abstraction): Cited cara_map_le_mul is the strong Schwarz lemma for PathHol spaces. The second clause (escape ≤ d/(1−γ)) would need cara as a PseudoMetricSpace plus escapeBound_le_of_lt_one; that step is not formalized, and ℋ_c(δ₀) is unmodelled.",
+  "TC.4.4.2": "Referee (abstraction): Closed forms n·d (L=1) and d(Lⁿ−1)/(L−1) are absent from Lean, which states d∑Lⁱ only; the bounded-widths consequence for L<1 is not derived.",
+  "TC.4.4": "Referee (edge, partial-not-flagged): dist_iterate_le_escapeBound covers only the distance half (L=1 gives ∑δ after the unstated identity escapeBound 1 δ n = ∑δ). The parent's exponential width bound is absent.",
+  "TC.4.2": "Referee (edge, partial-not-flagged): Existing text is for an abstract family closed under pre/post-composition with disc self-maps; the strong form fails there (X=Y={p,q}, F={(a,b):ph≤ρ}, Φ=id gives ρ ≤ ρ²). Lean proves it only for PathHol, and cites the strong half alone. Referee (logic): Children .4.2.5–.4.2.7 go beyond the Schwarz lemma stated in the parent; .4.2.7 is open research (pseudo-Siegel leaves). As `and` children they make a statement proved by cara_map_le and cara_map_le_mul depend on an open node.",
+  "TC.1.1.1.2.6": "Referee (logic): Children .6.2 (metric instance), .6.3 (typed displacement), .6.4 (composite steps) are context: the edge theorem width_iterate_le_pow uses only the groupoid hypotheses and conj_iterate (.6.1). Padding under an `and` node.",
+  "TC.1.1.1.2.2": "Referee (logic): Child TC.1.1.1.2.2.3 (dilatation ‖A‖²/|det A| = (1+|μ|)/(1−|μ|), no Lean) is unused: qcEmbedding_comp is stated with ‖Dφ‖² ≤ K|det Dφ|, so the parent needs no child. The child only links QcEmbedding to the analytic dilatation.",
+  "TC.1.1.2": "Referee (logic): Child .2.5 restates the parent (same theorem as the edge); child .2.6 strengthens it (no period bound) and is not needed. Both are padding under an `and`, so the conjunction adds nothing beyond .2.1–.2.4.",
+  "TC.1.1.1.2": "Referee (logic): Children .2.1–.2.4 are C¹ analogues and .2.6 an abstract skeleton; the dynamical fact that R restricts hybrid conjugacies appears only as the hypothesis Restricts, with no child. The conjunction does not give the quasiconformal parent (edge flagged partial).",
+  "TC.1.2": "Referee (logic): Children .2.1, .2.2, .2.5 are context lemmas that do not imply the parent; only .2.3 (KL route) and .2.4 (pullback route) are alternative routes. Under `or`, the first three are padding.",
+  "TC.2.1": "Referee (logic): Child .2.1.4 restates the parent (same theorem as the edge); .2.1.5 is an extra generalization the parent does not need. The record cap of .2.1.3 is a weakening of G that stays equivalent to the goal under linear D (probe).",
+  "TC.2.2.1": "Referee (logic): Child .2.2.1.2 says in its own pitfalls that it does not prove the parent; it removes the parent from the critical path. It is context under an `and`, so closure of the parent still rests on .2.2.1.1 (KL).",
+  "TC.2.2.1.1": "Referee (logic): Children TC.2.2.1.1.1/.1.2 restate TC.1.2.3.1/.3.2 verbatim (abstract groupoid, no pseudo-Siegel content); likewise TC.2.2.3.1.1 vs TC.1.1.1.2.6.4 and the second half of TC.2.2.3.1.2 vs TC.1.1.2.6. Closed count is inflated by cross-subtree duplicates.",
+  "TC.2.2.3.1": "Referee (logic): Child .2.2.3.1.4 (rotation number and relative period; Route M avoids regularized levels) is outside the parent's statement (composite steps, uniform displacement, expansion): padding under an `and`.",
+  "TC.2.2.2.5": "Referee (logic): Status published rests on an informal survey sentence with no threshold ('away from 0', 'close to 0'), about sector renormalizations of neutral polynomials; the node itself says it is not about satellite ql levels. Better unclear.",
+  "TC.2.3.1.1": "Referee (logic): The coupling Δ(P₀(C)) < C is always satisfiable: P₀(C) may be taken constant (cap for C₀ gives cap for C ≥ C₀), so Route M needs no growth control of Δ_p̄. Probe capFamily_noCoupling drops the hypothesis.",
+  "TC.2.3.1.3": "Referee (logic): The subtree on the rate of Δ_p̄ (depth 8 below TC.2.3.1) feeds no Lean route: Route M needs no rate (coupling redundant). It matters only for uniform one-step bases, a hypothesis stronger than the goal.",
+  "TC.2.3.1.3.3.1": "Referee (logic): Status published, but its own source note says the unboundedness of the dilatation at the root is not stated in the text read. A source for the blow-up should be cited, or the status set to unclear.",
+  "TC.4.1": "Referee (logic): Children .4.1.1–.4.1.3 are no premises of Schwarz–Pick (ph_mob and ph_triangle are proved from it); child .4.1.4 restates the parent with ph. The `and` has no premise structure.",
+  "TC.4.2.4.4.3": "Referee (logic): Chain of single-child `and` nodes (.4.4.3, .3.3, .3.3.1, .3.3.1.1.2): each child is the parent's next proof step in Avila–Lyubich. Depth without branching; no independent obligation per level."
+ },
+ "review": {
+  "checked": 63,
+  "closed": 62,
+  "flagged": 12,
+  "abstraction": 12,
+  "vacuous": 0,
+  "mismatch": 0,
+  "unclear": 0,
+  "demoted": 2,
+  "edges": 2,
+  "logic": 16
+ },
+ "claims": [
+  "Report §2, WTCRecord docstring, TC.1.1.2.6: 'a uniform exponential base makes the cap unnecessary' is a reformulation: under the halving dichotomy ExpGrowth is equivalent to a priori bounds (probe), as is the record cap (TC.2.1.3) under linear D and unbounded periods.",
+  "WTCRoutes docstring ('only the growth of Δ_p̄ relative to the cap threshold matters') and report ('only Δ < C couples constants') overstate: C can be chosen after P₀, so no coupling exists (probe capFamily_noCoupling).",
+  "WTCGroupoid docstring says the strong Schwarz lemma gives a priori bounds; TC.4.2.6 and TC.4.4.2 say the opposite: smallness of the image (strong contraction) is derived from a priori bounds in Avila–Lyubich.",
+  "Existing text of TC.4.2: for an abstract family closed under pre- and post-composition by disc self-maps the strong form is false (two-point example: ρ ≤ ρ² fails); the Lean model PathHol (Avila–Lyubich) is the correct setting.",
+  "TC.2.3.1.2 (published): the Lean is the trivial step 'bounded ⇒ ExpGrowth with base 1'; 'the best exponential base is 1' is unproved (widths may decay if moduli are unbounded above, TC.1.2.3.4(c)).",
+  "Report §4(c) and TC.1.2.2: one-step strictly stronger than the exponential bound is shown only for an abstract width tower (alternatingTower); no hybrid class is shown to realize it.",
+  "Report §4(b) calls the bounded-factor regularization step (TC.2.2.2(c)) ill-posed, but TC.2.2.3.4 is `unclear` with no Lean; fjords consuming degeneration is a reading, so ill-posed overstates it.",
+  "Report §1 calls restriction of conjugacies a tautology; in ConjGroupoid `Restricts` is an assumed dynamical property of R, and only qcEmbedding_mono (dilatation of a restricted map) is a tautology.",
+  "lean_stmt of TC.4.2.1 (`cara`) and TC.4.2.4.1 (`domainStructure`) name data (a real-valued def, a structure) and are no Props stating the node."
+ ]
+}

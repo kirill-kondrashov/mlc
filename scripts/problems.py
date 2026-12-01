@@ -26,10 +26,14 @@ from pathlib import Path
 from programme import LEMMA, LEMMAS
 
 CLUSTERS = ("TC", "G", "D", "T", "V")
+# The cluster of the foundations (a canonical dictionary from the dynamics of f_c to the towers)
+# exists only as an extension: `docs/problems/ext/*.json`.
+EXT_CLUSTER = "FD"
 # The order in which the clusters enter the trees: the nodes that move to another problem come
 # after the nodes of the cluster that they join.
-BUILD_ORDER = ("G", "D", "V", "T", "TC")
+BUILD_ORDER = ("G", "D", "V", "T", "TC", EXT_CLUSTER)
 DATA = ("docs", "problems")
+EXT = ("docs", "problems", "ext")
 
 PROBLEMS = (
     (
@@ -100,7 +104,7 @@ SYNTHETIC = (
 # The parent of the root of each cluster in the trees, and the nodes that move to another
 # problem: the contraction of the virtual levels hangs from VT1, the virtual transfer from VT.
 CLUSTER_PARENT = {"G": "lem:G", "T": "lem:T", "TC": "lem:TC", "D": "P43", "V": "P44"}
-REPARENT = {"TC.3": "V.2", "VT": "V.6"}
+REPARENT = {"TC.3": "V.2", "VT": "V.6", EXT_CLUSTER: "P43"}
 
 # The lemma of the programme that a node states.
 LEMMA_OF = {
@@ -213,7 +217,7 @@ RELATED: dict[str, tuple[str, ...]] = {
 # The nodes that are context of a problem, which does not require them: the published contraction
 # of the bounded type, which Problem 4.3 does not need. They do not count in the tally of the
 # problem.
-CONTEXT = ("lem:TC",)
+CONTEXT = ("lem:TC", EXT_CLUSTER)
 # The nodes that are moot since Lemma TC′ left the programme: the routes to prove it.
 MOOT = ("TC.2.2", "TC.2.3")
 # The nodes that left the programme, with the reason.
@@ -272,6 +276,190 @@ EVENTS = (
      "nests of little copies and the area argument"),
     ("Remove Lemma TC′ from the programme", ("lem:TC", "TC.2", "V.2", "D.0", "lem:G"),
      "redundant", "TC′ is redundant; TC and VT1 are restated; D is an abstract uniform threshold"),
+    ("Extend the trees of Problems 4.3 and 4.4 to fifteen levels",
+     ("P43", "P44", "lem:G", "D.0", "lem:T", "lem:TC", "V.2", "V.3", "V.4", "V.5", "V.6",
+      EXT_CLUSTER),
+     "decompose", "fifteen levels, Lean for the sub-lemmas, a first referee pass"),
+)
+
+# What the decomposition found about the statements that were there before it: corrections and
+# refutations. `level` is the evidence: `lean` (a theorem of the wave states it, in the model of
+# the towers or of the nests), `referee` (a referee re-read the claim and the Lean) or `agent` (the
+# claim of the agent that read the sources, not re-read). Each has the nodes it bears on and the
+# Lean theorems.
+FINDINGS = (
+    {
+        "level": "lean",
+        "title": "The package yoccoz-theorem proves nothing about Julia sets",
+        "text": "Its modulus of a set is the integral of exp(−|z|²) over it, a weighted area of total "
+                "mass π, so the moduli of the disjoint annuli of any nest are summable, "
+                "NonRenormalizable c is false for every c and yoccoz_theorem is vacuous. The "
+                "repository does not use it: its criterion is the divergence of extremal widths of "
+                "loops.",
+        "nodes": ("T.2.2.4.4",),
+        "lean": ("WT1.not_nonRenormalizable", "WT1.summable_modulus_puzzleAnnulus"),
+    },
+    {
+        "level": "lean",
+        "title": "A uniform exponential bound and the cap at the records are reformulations of a priori bounds",
+        "text": "For one tower, a priori bounds give the exponential bound with base 1, and under the "
+                "halving dichotomy the exponential bound gives them back; under the linear dichotomy "
+                "and unbounded periods the cap at the record levels is equivalent to them too. "
+                "Neither is an independent route, and uniformity in the period cannot be "
+                "expressed for one tower: it is a statement about a family of towers, and open "
+                "(abstract towers).",
+        "nodes": ("TC.1.1.2.6", "TC.2.1.3"),
+        "lean": ("WTC.aPrioriBounds_of_expGrowth_halving", "WTC.expGrowth_of_aPrioriBounds",
+                 "WTC.aPrioriBounds_of_recordCap_unbounded"),
+    },
+    {
+        "level": "lean",
+        "title": "The linear dichotomy is the trichotomy at the records",
+        "text": "The restriction to the record levels and the third alternative cost nothing: the "
+                "two statements are equivalent for every tower, so the pitfall that the dichotomy "
+                "can fail at non-record levels is void.",
+        "nodes": ("D.3.4.2",),
+        "lean": ("WD2.linearDichotomy_iff_recordTrichotomy",),
+    },
+    {
+        "level": "lean",
+        "title": "The published threshold of the loss of weight is unbounded along the periods",
+        "text": "In the form of the published bookkeeping the threshold M(p) = 36 p q_{8p} tends to "
+                "infinity along the periods of a tower of unbounded relative periods, so it cannot "
+                "give Lemma D at the unbounded satellite levels as it stands; M(p) is of the order "
+                "p^{Θ(p)}. The identification of the Lean function with Kahn's threshold is a "
+                "reading.",
+        "nodes": ("D.2.3.A2.1", "D.2.3.B.3"),
+        "lean": ("WD1.published_threshold_not_bounded", "WD1.kahnM_ge"),
+    },
+    {
+        "level": "lean",
+        "title": "The constant of estimate (4.6) is (1 − δ)/δ relative to W(G)",
+        "text": "The text with C_δ = 1/δ is relative to W(G^q); relative to W(G) the exact "
+                "equivalence is (1 − δ) W ≤ W ⊕ y exactly when y ≥ C_δ W with C_δ = (1 − δ)/δ.",
+        "nodes": ("G.3.1.4.1.1.1",),
+        "lean": ("WG1.grotzsch46_iff",),
+    },
+    {
+        "level": "lean",
+        "title": "The two alternatives of the pull-offs and the Teichmüller contraction do not bound the tower",
+        "text": "A factorial tower satisfies both, so the cap of Lemma G stays the missing input of "
+                "the satellite route.",
+        "nodes": ("G.3.1.4.4.2.4",),
+        "lean": ("WG1.pullOffs_not_enough",),
+    },
+    {
+        "level": "lean",
+        "title": "Closure by approximants is circular; closure by a cluster point and rigidity is not",
+        "text": "Closure along convergent approximants is equivalent to the shrinking of the classes "
+                "that it is meant to give. With compactness the rigidity of the members with a "
+                "priori bounds is that shrinking, and the inputs are semicontinuity of the widths, "
+                "approximants with absolute bounds, and rigidity (Lemma T at the limit).",
+        "nodes": ("G.3.2.2.1", "G.3.2.2.2.4.1.2"),
+        "lean": ("WG2.tendsto_all_selections_iff", "WG2.rigidBounded_iff_shrinks"),
+    },
+    {
+        "level": "lean",
+        "title": "Along a finite chain the bound must be relative, and absolute growth is not enough",
+        "text": "An absolute exponential bound gives no bound that is uniform in the length of a "
+                "finite chain, while the relative form W_{s'} ≤ K (1 + W_s) Δ^{s' − s} with the cap "
+                "and the halving alternative does (chain_bound). The relative form follows from the "
+                "old form K W_s Δ^{s' − s}, so it corrects the shape of the bound, not its strength.",
+        "nodes": ("V.2.2.2", "V.2.3.1.2"),
+        "lean": ("WV1.not_chain_bound_of_absolute", "WV1.chain_bound"),
+    },
+    {
+        "level": "lean",
+        "title": "Lemma VT is open local connectivity at the virtual parameters with a bound",
+        "text": "Lemma VT is equivalent to the open local connectivity of M at the virtual "
+                "parameters with a bound on the virtual levels, for every dictionary: a Geometry has "
+                "no field that ties the virtual tower to the dynamics. VT1 is independent of VD and "
+                "VG for bounded periods: a tower of bounded periods can lack bounds.",
+        "nodes": ("VT.1.4", "VT.2.1.2.2"),
+        "lean": ("WVT.Geometry.virtualTransfer_nest_openLC", "WVT.exists_bounded_period_tower_without_bounds"),
+    },
+    {
+        "level": "lean",
+        "title": "Lemma T is open local connectivity at the bounded-tower parameters",
+        "text": "Transfer, its moduli form and the open local connectivity of M at the parameters "
+                "with a bound are equivalent for every dictionary, so Lemma T is MLC at those "
+                "parameters and its content is rigidity.",
+        "nodes": ("T.1.4",),
+        "lean": ("WT1.transfer_iff_phaseParameter_iff_openLC",),
+    },
+    {
+        "level": "referee",
+        "title": "UniformHyperbolicity contains its own conclusions",
+        "text": "The model of the alternative route holds, among its data, a shrinking connected nest "
+                "at each virtual boundary parameter and the width bounds, so the theorems that it "
+                "gives (Lemma VT, bounds) repackage its hypotheses; the scaling datum is equivalent "
+                "to local connectivity, and the hyperbolicity of the survey is not formalized.",
+        "nodes": ("V.8.2.1", "VT.5.1"),
+        "lean": (),
+    },
+    {
+        "level": "referee",
+        "title": "The dictionary of the programme is not tied to the dynamics",
+        "text": "As formalized, FaithfulDictionary constrains four of the eight classes and has no "
+                "completeness clause. The dictionary with the class of quadratic growth everywhere "
+                "and no towers is faithful, and it satisfies the programme exactly when MLC holds, "
+                "so the programme has no dynamical content until the dictionary is tied to f_c; the "
+                "library constructs chains of length 0 and 1 only.",
+        "nodes": ("FD.5.2", "FD.5.3"),
+        "lean": ("WDY.towerless_faithful_iff",),
+    },
+    {
+        "level": "referee",
+        "title": "Three inputs of the comparison and the virtual contraction model restate their conclusions",
+        "text": "TeichComparison is equivalent to the relative exponential form for every tower (with "
+                "κ = 1 + W), and the virtual contraction model is equivalent to VT1 for every "
+                "tower, so the edges that use them close nothing; κ has no definition yet.",
+        "nodes": ("V.2.3.3", "TC.3.2.2.6"),
+        "lean": (),
+    },
+    {
+        "level": "referee",
+        "title": "The super-optimistic form implies the linear dichotomy for every tower",
+        "text": "The first record above the threshold must jump, and then so must every later "
+                "level, so the remark that the super-optimistic form is not conversely weaker is "
+                "false in the tower model.",
+        "nodes": ("D.1.3",),
+        "lean": (),
+    },
+    {
+        "level": "referee",
+        "title": "The weakened comparisons of Lemma T assume what Lemma T gives",
+        "text": "They assume a connected nest in M with definite widths, which is the "
+                "phase–parameter relation itself (equivalent to Transfer), so they give no "
+                "reduction of Lemma T.",
+        "nodes": ("T.2.2.2.2",),
+        "lean": ("WT1.transfer_iff_phaseParameter_iff_openLC",),
+    },
+    {
+        "level": "referee",
+        "title": "The refutation of the unit-constant comparison holds in the abstract tower only",
+        "text": "The counter-model of D.1.5 violates the exponential bound of the Teichmüller "
+                "contraction at bounded relative period, so it says nothing about the dynamics.",
+        "nodes": ("D.1.5.4",),
+        "lean": ("WD2.exists_levelWeights_not_unitComparison",),
+    },
+    {
+        "level": "agent",
+        "title": "The virtual nest of the dictionary does not fix its hulls",
+        "text": "VirtualJuliaNest.carrier chooses one of several minimal hulls, and Geometry does "
+                "not tie tower c to vtower c, so the virtual statements are about a chosen nest and "
+                "an unrelated tower, and the hull route holds only for a chosen nest.",
+        "nodes": ("VT.3.1.1.3.1", "VT.1.4"),
+        "lean": (),
+    },
+    {
+        "level": "agent",
+        "title": "The Wave Lemma as stated mixes two widths and is not uniform in the period",
+        "text": "The statement mixes W(U∖T) and W(V∖T), leaves the order ⪰_M undefined, and its loss "
+                "2^{−M³}/3 comes from the vertical branch only and is not uniform in p.",
+        "nodes": ("D.3.3",),
+        "lean": (),
+    },
 )
 
 # The fields of the analogies, grouped. A field belongs to the first group with a keyword that
@@ -279,15 +467,26 @@ EVENTS = (
 FIELD_GROUPS = (
     ("groups", "group theory", ("group", "kleinian", "monodromy", "mapping class", "hierarchical")),
     ("comb", "combinatorics", ("combinatorics", "perron", "entropy", "ramsey", "pigeonhole",
-                               "substitution", "continued fractions", "order theory")),
+                               "substitution", "continued fractions", "order theory",
+                               "graph theory", "nonnegative matrices", "markov")),
     ("topology", "algebraic topology", ("algebraic topology", "cell-like", "cech", "shape",
-                                        "fixed-point", "euler", "point-set", "continuum")),
+                                        "fixed-point", "euler", "point-set", "continuum",
+                                        "topolog")),
     ("teich", "Teichmüller theory", ("teich", "riemann surfaces", "extremal length",
-                                    "holomorphic motions")),
+                                    "holomorphic motions", "thurston", "holomorphic correspondences")),
     ("potential", "potential theory and analysis", ("potential", "complex analysis", "electrical",
-                                                   "prime ends", "conformal geometry")),
-    ("dynamics", "other dynamics", ("dynamics", "parabolic", "renormalization", "rational maps",
-                                    "real quadratic", "parameter-plane", "cubic")),
+                                                   "prime ends", "conformal geometry",
+                                                   "several complex variables", "harmonic",
+                                                   "calculus of variations", "geometric function",
+                                                   "conformal invariants", "analysis")),
+    ("dynamics", "other dynamics", ("dynamics", "dynamical", "parabolic", "renormalization",
+                                    "rational maps", "real quadratic", "parameter-plane", "cubic",
+                                    "feigenbaum", "unicritical")),
+    ("number", "number theory, ergodic theory and probability",
+     ("number theory", "ergodic", "diophantine", "probability", "percolation", "random walk")),
+    ("geometry", "geometry and metric spaces", ("hyperbolic geometry", "hilbert", "birkhoff",
+                                                "banach", "contraction", "metric geometry",
+                                                "algebraic geometry")),
 )
 
 
@@ -303,11 +502,52 @@ def data_dir(root: Path) -> Path:
     return root.joinpath(*DATA)
 
 
+def cluster_of(node_id: str) -> str:
+    """The cluster whose tree holds a node: the virtual transfer `VT.*` lives in the cluster T."""
+    prefix = node_id.split(".")[0]
+    return "T" if prefix == "VT" else prefix
+
+
 def load_clusters(root: Path) -> dict[str, dict]:
-    return {
+    """The trees: the five clusters of `docs/problems`, then the extensions of
+    `docs/problems/ext` (new nodes below the leaves of the clusters, and the cluster FD)."""
+    clusters = {
         name: json.loads((data_dir(root) / f"{name}.json").read_text(encoding="utf-8"))
         for name in CLUSTERS
     }
+    clusters[EXT_CLUSTER] = {"cluster": EXT_CLUSTER, "nodes": []}
+    for path in sorted(root.joinpath(*EXT).glob("*.json")):
+        for node in json.loads(path.read_text(encoding="utf-8"))["nodes"]:
+            clusters[cluster_of(node["id"])]["nodes"].append({**node, "file": path.stem})
+    return clusters
+
+
+def load_parents(root: Path) -> dict[str, dict]:
+    """How the children of an existing node combine, as the extensions say (`parents`): the
+    `kind` (`and` or `or`), the Lean theorem `edge` that proves the node from its children, and
+    whether that theorem is `partial` (an abstraction or a special case)."""
+    parents: dict[str, dict] = {}
+    for path in sorted(root.joinpath(*EXT).glob("*.json")):
+        parents.update(json.loads(path.read_text(encoding="utf-8")).get("parents", {}))
+    return parents
+
+
+def load_review(root: Path) -> tuple[dict[str, str], dict[str, dict], dict[str, list[str]]]:
+    """What the referees said about the extensions: a note for each node whose claim they
+    questioned (`notes`), for each extension the number of the nodes that Lean closes in the
+    author's claim, how many of them the referee read, the verdicts and how many nodes were
+    demoted to partial (`review`), and the claims of the agents that they questioned."""
+    notes: dict[str, str] = {}
+    reviews: dict[str, dict] = {}
+    claims: dict[str, list[str]] = {}
+    for path in sorted(root.joinpath(*EXT).glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        notes.update(data.get("notes", {}))
+        if "review" in data:
+            reviews[path.stem] = data["review"]
+        if data.get("claims"):
+            claims[path.stem] = data["claims"]
+    return notes, reviews, claims
 
 
 def resolve(name: str, names) -> list[str]:
@@ -338,6 +578,36 @@ def clean_source(source: dict) -> dict:
     }
 
 
+def levels_profile(root: Path) -> dict[str, list[dict[str, int]]]:
+    """For each problem, the number of statements at each level of its tree (the problem is level
+    0) by the status that the search assigned (`lean` when an extension names an exact Lean
+    proof): a light version of `build` for the picture of the levels, with no Lean index."""
+    clusters = load_clusters(root)
+    parent: dict[str, str | None] = {entry[0]: entry[1] for entry in SYNTHETIC}
+    status: dict[str, str] = {entry[0]: "open" for entry in SYNTHETIC}
+    for name in BUILD_ORDER:
+        for raw in clusters[name]["nodes"]:
+            parent[raw["id"]] = REPARENT.get(raw["id"], CLUSTER_PARENT.get(raw["parent"], raw["parent"]))
+            status[raw["id"]] = raw["status"]
+            if raw.get("file") and raw.get("lean") and not raw.get("partial"):
+                status[raw["id"]] = "lean"
+    out: dict[str, list[dict[str, int]]] = {}
+    for key, root_id, _, _ in PROBLEMS:
+        rows: list[dict[str, int]] = []
+        for node_id in parent:
+            depth, current = 0, node_id
+            while current is not None and current != root_id:
+                current, depth = parent[current], depth + 1
+            if current != root_id:
+                continue
+            while len(rows) <= depth:
+                rows.append({})
+            state = status[node_id]
+            rows[depth][state] = rows[depth].get(state, 0) + 1
+        out[key] = rows
+    return out
+
+
 def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
     """The payload of the problem views: the nodes of the trees, the order of their children,
     the Lean declarations that they cite, the programme lemmas, and the process log."""
@@ -345,6 +615,8 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
     names = sorted(fq_index)
     nodes: dict[str, dict] = {}
     children: dict[str, list[str]] = {}
+    proved: dict[str, tuple[str, ...]] = dict(PROVED)  # the tables, with the extensions added
+    related: dict[str, tuple[str, ...]] = dict(RELATED)
 
     def add(node: dict, parent: str | None) -> None:
         node["parent"] = parent
@@ -358,7 +630,7 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
             {
                 "id": node_id, "title": title, "statement": statement, "kind": kind,
                 "agent": "open", "formal": "literature-only", "difficulty": 5, "sources": [],
-                "bfs": [], "pitfalls": "", "synthetic": True,
+                "bfs": [], "pitfalls": "", "referee": "", "synthetic": True,
             },
             parent,
         )
@@ -370,32 +642,68 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
                     "id": raw["id"], "title": raw["title"], "statement": raw["statement"],
                     "kind": raw["kind"], "agent": raw["status"], "formal": raw["formal"],
                     "difficulty": raw["difficulty"],
-                    "sources": [clean_source(s) for s in raw["sources"]],
+                    "sources": [clean_source(s) for s in raw.get("sources", [])],
                     "bfs": [
                         {
                             "field": b["field"], "group": field_group(b["field"]),
                             "analogy": b["analogy"], "verdict": b["verdict"],
                             "source": b.get("source", ""),
                         }
-                        for b in raw["bfs"]
+                        for b in raw.get("bfs", [])
                     ],
-                    "pitfalls": raw["pitfalls"], "synthetic": False,
+                    "pitfalls": raw.get("pitfalls", ""), "referee": "", "synthetic": False,
+                    "ext": raw.get("file"), "lean_stmt": raw.get("lean_stmt"),
+                    "needs_def": raw.get("needs_def"), "edge": raw.get("edge"),
+                    "partial": bool(raw.get("partial")),
                 },
                 parent,
             )
+            if raw.get("file"):  # an extension names the theorems that prove the node
+                if raw.get("partial"):
+                    related[raw["id"]] = tuple(raw.get("lean", ())) + tuple(raw.get("related", ()))
+                else:
+                    if raw.get("lean"):
+                        proved[raw["id"]] = tuple(raw["lean"])
+                    if raw.get("related"):
+                        related[raw["id"]] = tuple(raw["related"])
+    notes, reviews, claims = load_review(root)
+    for node_id, text in notes.items():
+        if node_id not in nodes:
+            raise RuntimeError(f"a referee note cites the unknown node {node_id}")
+        nodes[node_id]["referee"] = text
+    for node_id, info in load_parents(root).items():
+        nodes[node_id]["kind"] = info["kind"]
+        nodes[node_id]["edge"] = info.get("edge")
+        nodes[node_id]["partial"] = bool(info.get("partial"))
+    for node_id, node in nodes.items():
+        if children[node_id] and node["kind"] == "leaf":
+            node["kind"] = "and"  # an extension split the leaf; its children are all needed
 
     # the order of the lemmas below the root of Problem 4.3: the cap, the dichotomy, the
-    # transfer, and the contraction
-    children["P43"] = ["lem:G", "D.0", "lem:T", "lem:TC"]
+    # transfer, the contraction, and the foundations of the dictionary
+    children["P43"] = ["lem:G", "D.0", "lem:T", "lem:TC"] + (
+        [EXT_CLUSTER] if EXT_CLUSTER in nodes else []
+    )
 
     # the Lean declarations that the nodes cite
     cited: dict[str, list[str]] = {}
-    for table in (PROVED, RELATED):
+    for table in (proved, related):
         for found in table.values():
             for name in found:
                 full = resolve(name, names)
                 if full:
                     cited[name] = full
+    for node in nodes.values():
+        for name in (node.get("edge"), node.get("lean_stmt")):
+            if name:
+                full = resolve(name, names)
+                if full:
+                    cited[name] = full
+    for finding in FINDINGS:
+        for name in finding["lean"]:
+            full = resolve(name, names)
+            if full:
+                cited[name] = full
     lean = {}
     for name, full in cited.items():
         decl = fq_index[full[0]]
@@ -408,26 +716,70 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
         current = stack.pop()
         moot.add(current)
         stack.extend(children.get(current, ()))
-    for node_id, node in nodes.items():
+    def own_state(node_id: str, closed: bool) -> str:
+        node = nodes[node_id]
         if node_id in RETIRED:
-            state = "retired"
-        elif node_id in moot:
-            state = "moot"
-        elif node_id in PROVED and node["agent"] == "false":
-            state = "false"
-        elif node_id in PROVED:
-            state = "lean"
-        elif node["synthetic"]:
-            state = "pub" if node_id == "lem:TC" else "open"
-        else:
-            state = {
-                "open": "open", "provable": "todo", "published": "pub",
-                "unclear": "unclear", "false": "false",
-            }[node["agent"]]
+            return "retired"
+        if node_id in moot:
+            return "moot"
+        if closed and node["agent"] == "false":
+            return "false"
+        if closed:
+            return "lean"
+        if node["synthetic"]:
+            return "pub" if node_id == "lem:TC" else "open"
+        return {
+            "open": "open", "provable": "todo", "published": "pub",
+            "unclear": "unclear", "false": "false",
+        }[node["agent"]]
+
+    # Bottom up. (1) A node that Lean proves exactly has no live child that is still to do (an OR
+    # node has routes, and an open route does not undo a closed one): when one is, the theorems
+    # prove an abstraction of the node, and they are listed as related.
+    # (2) A provable node that a theorem proves from its children (the edge, not partial) is
+    # closed when its children are: all of them for AND, one for OR.
+    states: dict[str, str] = {}
+    demoted: set[str] = set()
+    derived: set[str] = set()
+
+    def settle(node_id: str) -> None:
+        for kid in children[node_id]:
+            settle(kid)
+        node = nodes[node_id]
+        live = [
+            kid for kid in children[node_id]
+            if kid not in CONTEXT and states[kid] not in ("moot", "retired")
+        ]
+        closed = node_id in proved
+        if closed and node["agent"] != "false" and node["kind"] != "or" and any(
+            states[kid] in ("open", "todo", "unclear") for kid in live
+        ):
+            demoted.add(node_id)
+            related[node_id] = tuple(dict.fromkeys([*proved.pop(node_id), *related.get(node_id, ())]))
+            closed = False
+        state = own_state(node_id, closed)
+        if state == "todo" and node.get("edge") and not node.get("partial") and live:
+            kid_states = [states[kid] for kid in live]
+            if node["kind"] == "or":
+                shut = [s for s in kid_states if s in ("lean", "pub")]
+            else:
+                shut = kid_states if all(s in ("lean", "pub") for s in kid_states) else []
+            if shut:
+                lean_only = any if node["kind"] == "or" else all
+                state = "lean" if lean_only(s == "lean" for s in shut) else "pub"
+                derived.add(node_id)
+        states[node_id] = state
+
+    for _, root_id, _, _ in PROBLEMS:
+        settle(root_id)
+    for node_id, node in nodes.items():
+        state = states[node_id]
         node["state"] = state
+        node["demoted"] = node_id in demoted
+        node["derived"] = node_id in derived
         node["context"] = node_id in CONTEXT
-        node["lean"] = list(PROVED.get(node_id, ()))
-        node["related"] = list(RELATED.get(node_id, ()))
+        node["lean"] = list(proved.get(node_id, ()))
+        node["related"] = list(related.get(node_id, ()))
         if node_id in RETIRED:
             node["retired"] = RETIRED[node_id]
         key = LEMMA_OF.get(node_id)
@@ -488,6 +840,12 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
         "nodes": nodes,
         "children": children,
         "lean": lean,
+        "reviews": reviews,
+        "claims": claims,
+        "findings": [
+            {**finding, "nodes": list(finding["nodes"]), "lean": list(finding["lean"])}
+            for finding in FINDINGS
+        ],
         "events": events,
         "groups": [{"key": key, "title": title} for key, title, _ in FIELD_GROUPS]
         + [{"key": "other", "title": "other"}],
@@ -518,17 +876,25 @@ def check(payload: dict, names) -> list[str]:
             issues.append(f"{node_id} is not reached from a problem")
         if node["parent"] is not None and node["parent"] not in nodes:
             issues.append(f"{node_id} has the unknown parent {node['parent']}")
+    for node_id, node in nodes.items():
+        for name in [*node["lean"], *node["related"], node.get("edge"), node.get("lean_stmt")]:
+            if name and not resolve(name, names):
+                issues.append(f"{node_id} cites the missing declaration {name}")
     for table in (PROVED, RELATED):
-        for node_id, found in table.items():
+        for node_id in table:
             if node_id not in nodes:
                 issues.append(f"{node_id} is not a node")
-            for name in found:
-                if not resolve(name, names):
-                    issues.append(f"{node_id} cites the missing declaration {name}")
     for event in payload["events"]:
         for node_id in event["nodes"]:
             if node_id not in nodes:
                 issues.append(f"the process log cites the unknown node {node_id}")
+    for finding in payload["findings"]:
+        for node_id in finding["nodes"]:
+            if node_id not in nodes:
+                issues.append(f"the finding {finding['title']!r} cites the unknown node {node_id}")
+        for name in finding["lean"]:
+            if not resolve(name, names):
+                issues.append(f"the finding {finding['title']!r} cites the missing declaration {name}")
     return issues
 
 
@@ -536,6 +902,13 @@ def check(payload: dict, names) -> list[str]:
 STATE_TEX = {
     "lean": "proved in Lean", "pub": "published", "todo": "provable", "unclear": "unclear",
     "open": "open", "false": "false", "moot": "moot", "retired": "retired",
+}
+FINDING_LEVEL = {"lean": "Lean", "referee": "referee", "agent": "agent"}
+FRONTIER_ROWS = ("lean", "pub", "todo", "unclear", "open")
+FORMAL_COLUMNS = ("lean-now", "lean-hard", "literature-only")
+LEVEL_HEADS = {
+    "lean": "Lean", "pub": "published", "todo": "provable", "unclear": "unclear", "open": "open",
+    "other": "other",
 }
 TEX_EXTRA = {
     "Δ": r"$\Delta$", "′": r"$'$", "∖": r"$\setminus$", "ψ": r"$\psi$", "•": r"$\bullet$",
@@ -604,6 +977,67 @@ def problems_tex(payload: dict) -> str:
             + "."
         )
         out.append("")
+        levels: list[dict[str, int]] = []
+        depth_of: dict[str, int] = {problem["root"]: 0}
+        queue = [problem["root"]]
+        while queue:
+            current = queue.pop(0)
+            while len(levels) <= depth_of[current]:
+                levels.append({})
+            state = nodes[current]["state"] if nodes[current]["state"] in FRONTIER_ROWS else "other"
+            levels[depth_of[current]][state] = levels[depth_of[current]].get(state, 0) + 1
+            for kid in children[current]:
+                depth_of[kid] = depth_of[current] + 1
+                queue.append(kid)
+        out.append(
+            rf"\paragraph{{The levels.}} The tree is {len(levels) - 1} levels deep (the problem is "
+            "level 0). The table counts the statements at each level by status (other: false, "
+            "moot or retired); the levels below the lemmas of the programme are the decomposition."
+        )
+        out.append("")
+        columns = [state for state in (*FRONTIER_ROWS, "other") if any(state in level for level in levels)]
+        out.append(r"\begingroup\footnotesize\begin{center}")
+        out.append(r"\begin{tabular}{@{}r" + "r" * (len(columns) + 1) + r"@{}}")
+        out.append(r"\toprule")
+        out.append(
+            "Level & " + " & ".join(LEVEL_HEADS[state] for state in columns) + r" & total \\"
+        )
+        out.append(r"\midrule")
+        for depth, level in enumerate(levels):
+            out.append(
+                f"{depth} & " + " & ".join(str(level.get(state, "")) for state in columns)
+                + f" & {sum(level.values())}" + r" \\"
+            )
+        out += [r"\bottomrule", r"\end{tabular}", r"\end{center}\endgroup", ""]
+        live: dict[tuple[str, str], int] = {}
+        stack = [problem["root"]]
+        while stack:
+            current = stack.pop()
+            if nodes[current]["context"]:
+                continue
+            if children[current]:
+                stack.extend(children[current])
+            elif nodes[current]["state"] in FRONTIER_ROWS:
+                key = (nodes[current]["state"], nodes[current]["formal"])
+                live[key] = live.get(key, 0) + 1
+        out.append(
+            r"\paragraph{The frontier.} The live leaves by status and by what formalizing them "
+            "takes. The leaves that are open or unclear, and the provable ones that need new "
+            "definitions, are the frontier of the decomposition: a proof of the problem "
+            "through this tree has to close them (all of an AND node, one of an OR node)."
+        )
+        out.append("")
+        out.append(r"\begingroup\footnotesize\begin{center}")
+        out.append(r"\begin{tabular}{@{}lrrrr@{}}")
+        out += [r"\toprule", r"Status & now & new definitions & literature only & total \\", r"\midrule"]
+        for state in FRONTIER_ROWS:
+            counts = [live.get((state, formal), 0) for formal in FORMAL_COLUMNS]
+            if any(counts):
+                out.append(
+                    f"{STATE_TEX[state]} & " + " & ".join(str(count) for count in counts)
+                    + f" & {sum(counts)}" + r" \\"
+                )
+        out += [r"\bottomrule", r"\end{tabular}", r"\end{center}\endgroup", ""]
         out.append(r"\begingroup\footnotesize")
         out.append(r"\begin{xltabular}{\linewidth}{@{}p{0.09\linewidth}p{0.13\linewidth}Xr@{}}")
         header = r"Node & Status & Statement & Lean \\"
@@ -640,4 +1074,27 @@ def problems_tex(payload: dict) -> str:
             + "."
         )
         out.append("")
+    out.append(r"\subsection*{What the decomposition and the referee pass found}")
+    out.append(
+        "Corrections of the earlier statements that the search and the Lean modules of the wave "
+        "produced, and what the referees found about the models of the wave. "
+        "The evidence is marked: Lean (a theorem states it, in the model of the towers or of the "
+        "nests), referee (a referee re-read the claim and the Lean) or agent (the claim of the "
+        "agent that read the sources, not re-read)."
+    )
+    out.append("")
+    out.append(r"\begin{itemize}")
+    for finding in payload["findings"]:
+        names = ", ".join(
+            r"\texttt{" + tex_text(name).replace(r"\_", r"\_\allowbreak{}") + "}"
+            for name in finding["lean"]
+        )
+        nodes_tex = ", ".join(r"\texttt{" + tex_text(node_id) + "}" for node_id in finding["nodes"])
+        out.append(
+            rf"\item \textbf{{{tex_text(finding['title'])}}} ({FINDING_LEVEL[finding['level']]}). "
+            + tex_text(finding["text"])
+            + f" Nodes: {nodes_tex}."
+            + (f" Lean: {names}." if names else "")
+        )
+    out += [r"\end{itemize}", ""]
     return "\n".join(out)

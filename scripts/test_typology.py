@@ -98,7 +98,7 @@ def declared_names() -> set[str]:
     as the generator of the graph reads them from the sources."""
     from generate_dependency_graph_site import parse_decls_from_file
 
-    paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").glob("*.lean"))
+    paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").rglob("*.lean"))
     return {decl.fq_name for path in paths for decl in parse_decls_from_file(path, ROOT)[0]}
 
 

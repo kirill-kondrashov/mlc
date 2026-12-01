@@ -26,13 +26,30 @@ figure disappear there).
 statements, down to the leaves, from `docs/problems/*.json` (five clusters, 144 nodes, written by
 research agents with a breadth-first search over the literature and over other areas of
 mathematics: each node has a statement, how its children combine, a status, sources marked as read
-or named, analogies with a verdict, and pitfalls). The page shows each tree as a collapsible figure
-(`#p43`, `#p44`; `#p43=G.3.1` selects a node), with a filter for each status, one for the areas of
+or named, analogies with a verdict, and pitfalls) and from the extensions of the decomposition
+wave in `docs/problems/ext/*.json` (eleven files, 2046 more nodes, fifteen levels below Problem
+4.3 and thirteen below Problem 4.4, with the cluster `FD` of the foundations of the dictionary as
+context of Problem 4.3). An extension names the Lean theorems that prove a node exactly (`lean`),
+that bear on it (`related`), that state it (`lean_stmt`) and that prove it from its children
+(`edge`, with `partial` when the theorem proves an abstraction); the file also has the findings of
+the referees (`notes`, `review`). The page shows each tree as a collapsible figure
+(`#p43`, `#p44`; `#p43=G.3.1` selects a node) and as an indented outline (`View: outline`, better
+for the deep levels), with the picture of the decomposition by level, a selector that opens the tree
+to a level, a filter for each status, one for the areas of
 the analogies, a frontier mode (only the subtrees with an open leaf), a search, a panel with the
-statement, the Lean theorems (links into the sources), the sources and the pitfalls, and below the
-tree the process log: the updates of the ledger that bear on the problem, whose nodes a click
-rings. A node counts as proved only when a Lean theorem listed in `problems.PROVED` exists
-(`test_problems.py`).
+statement, the Lean theorems (links into the sources), the sources, the pitfalls and the notes of
+the referee, and below the tree the process log: the updates of the ledger that bear on the
+problem, whose nodes a click rings. A node counts as proved only when a Lean theorem listed in
+`problems.PROVED` or in an extension exists (`test_problems.py`); the state of a node follows three
+rules: a node that Lean proves exactly while a statement below it is still to do is shown as
+open (the theorems prove an abstraction and are listed as related), a provable node that an edge
+theorem proves from closed children is closed, and the route to a retired lemma is moot.
+
+`wave.py` names the clusters of the decomposition wave and the Lean modules of
+`Mlc/Research/Wave/`: `spine_graph.py` draws one bud of the spine per cluster, and the generator
+adds the declarations of a cluster that no other declaration of the wave uses to the roots of the
+reachability check. The wave modules are generated from the files that the agents wrote; the
+milestones "Wave 1 · …" of `progress_report.py` read the headline theorems.
 
 `programme.py` is the catalogue of the programme for Problems 4.3 and 4.4: the
 eight classes of boundary parameters, the fourteen statements of the programme (the

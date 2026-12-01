@@ -1,0 +1,3356 @@
+{
+ "cluster": "d2",
+ "parents": {
+  "D.1.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.dichotomy_and_cap_of_bound",
+   "partial": false
+  },
+  "D.1.2": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.linearDichotomy_iff_threshold",
+   "partial": true
+  },
+  "D.1.3": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.aPrioriBounds_of_superOptimisticRecord",
+   "partial": true
+  },
+  "D.1.4": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "D.1.5": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.exists_levelWeights_not_unitComparison",
+   "partial": true
+  },
+  "D.3.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.extWidth_ge_cDelta_of_series",
+   "partial": true
+  },
+  "D.3.2": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "D.3.3": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "D.3.4": {
+   "kind": "and",
+   "edge": "MLC.Research.WD2.linearDichotomy_iff_recordTrichotomy",
+   "partial": false
+  },
+  "D.4": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  }
+ },
+ "nodes": [
+  {
+   "id": "D.1.1.1",
+   "parent": "D.1.1",
+   "title": "D from a bound: amplification with c = 1 and A = max(B, 0)",
+   "statement": "Let T be a WidthTower with W_k <= B for all k. Then for all k, n the amplification Amplifies 1 (fun p => max(B,0)*p) k n holds, that is p*W_{k+n} - max(B,0)*p <= 0 < W_k, so LinearDichotomy holds for every threshold C with c = 1 and A = max(B,0) and the jump alternative is never used.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.amplifies_of_bound (this wave); same statement without explicit constants as WidthTower.APrioriBounds.linearDichotomy in Mlc/Research/RecordArgument.lean",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Two-line check; the constants c = 1, A = max(B,0) are made explicit."
+    }
+   ],
+   "pitfalls": "A statement about numbers: it says that Lemma D cannot be false for a tower whose widths are bounded. It does not say that the widths of the dictionary are the pseudo-Siegel degenerations (D.4).",
+   "lean": [
+    "MLC.Research.WD2.amplifies_of_bound"
+   ]
+  },
+  {
+   "id": "D.1.1.2",
+   "parent": "D.1.1",
+   "title": "G from a bound: every jump lands below the ceiling B",
+   "statement": "Let T be a WidthTower with W_k <= B for all k. Then for every C0 the jump cap JumpCap C0 B holds: if C0*W_m <= W_{m+1} then W_{m+1} <= B. So Lemma G is also a consequence of the conclusion of Problem 4.3 for the tower.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.jumpCap_of_bound (this wave); aPrioriBounds_iff_jumpCap in Mlc/Research/Degeneration.lean",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "The cap is necessary for a priori bounds; here the ceiling is the bound itself."
+    }
+   ],
+   "pitfalls": "The ceiling is B, so the statement has no content beyond boundedness.",
+   "lean": [
+    "MLC.Research.WD2.jumpCap_of_bound"
+   ]
+  },
+  {
+   "id": "D.1.1.3",
+   "parent": "D.1.1",
+   "title": "D and G together are equivalent to a priori bounds (for a tower)",
+   "statement": "For a WidthTower T: T.APrioriBounds <-> T.LinearDichotomy and exists C0>0, B0 with T.JumpCap C0 B0. (=>) is D.1.1.1 and D.1.1.2; (<=) is the recursion aPrioriBounds_of_jumpCap. So the two lemmas of the programme are exactly the two halves of the conclusion of Problem 4.3, and neither can be strengthened to something that a priori bounds would not imply.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.aPrioriBounds_iff_dichotomy_and_cap; WidthTower.aPrioriBounds_of_jumpCap (Degeneration.lean)",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "The recursion of a cap and a linear dichotomy."
+    }
+   ],
+   "pitfalls": "This repackages the conclusion; Problem 4.3 asks for the two statements from the geometry of the levels. In the model it does not distinguish a tower with true pseudo-Siegel widths from any other tower.",
+   "lean": [
+    "MLC.Research.WD2.aPrioriBounds_iff_dichotomy_and_cap"
+   ]
+  },
+  {
+   "id": "D.1.2.1",
+   "parent": "D.1.2",
+   "title": "Linear error => period-independent threshold (Theta = 2A/c, factor c/2)",
+   "statement": "If for all k, n: Amplifies c (A*p) k n or Jumps C (k+n) (c>0), then for all k, n: W_{k+n} <= 2A/c, or (c/2)*p(k,n)*W_{k+n} <= W_k, or Jumps C (k+n). In the first case of the hypothesis, either W_{k+n} <= 2A/c or c*W_{k+n} - A >= c*W_{k+n}/2 and the amplification gives the second alternative.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.uniformThreshold_of_linear; linearDichotomy_iff_uniformThreshold in Mlc/Research/RecordArgument.lean",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "The repository proves the equivalence with existential constants; the explicit constants are new."
+    }
+   ],
+   "pitfalls": "No sign condition on A is needed.",
+   "lean": [
+    "MLC.Research.WD2.uniformThreshold_of_linear"
+   ]
+  },
+  {
+   "id": "D.1.2.2",
+   "parent": "D.1.2",
+   "title": "Period-independent threshold => linear error (A = c*Theta)",
+   "statement": "If c>0, Theta>=0 and for all k, n: W_{k+n} <= Theta, or c*p(k,n)*W_{k+n} <= W_k, or Jumps C (k+n), then for all k, n: Amplifies c (c*Theta*p) k n or Jumps C (k+n). If W_{k+n} <= Theta then c*p*W_{k+n} - c*Theta*p <= 0 < W_k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.linear_of_uniformThreshold",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Explicit constants of the second half of linearDichotomy_iff_uniformThreshold."
+    }
+   ],
+   "pitfalls": "The linear dependence A = c*Theta is exactly the dependence on p that the recursion tolerates (WidthTower.exists_unbounded_of_superlinear): any growth of the error faster than linear in p fails.",
+   "lean": [
+    "MLC.Research.WD2.linear_of_uniformThreshold"
+   ]
+  },
+  {
+   "id": "D.1.2.3",
+   "parent": "D.1.2",
+   "title": "Identification of Theta with the threshold M(p) of Kahn's theorem is a reading",
+   "statement": "Kahn's theorem (arXiv:math/0609045, Theorem 1.2 as quoted in KKL, Theorem 'bounded optimism'): there is a universal eps>0 such that for bounded families of primitive types, if the width of the next renormalization exceeds a threshold M(p) then W(f) >= eps*p*W(Rf) (the multiplicative constant is absolute, the threshold depends on p). KKL write the same as: W(f) >= ||X^ver|| and p*W(Rf) comparable to ||X^ver|| + ||X^hor|| + O(p), and ||X^ver|| >= 2 eps ||X^hor|| for W(Rf) >> 1. Lemma D asks that the threshold be independent of p; in the abstract tower Theta plays that role. The identification is not a theorem: the tower model has widths only, not Kahn's maps, geodesics or the uniformity over maps.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272 (v1), introduction, equations on W(f) >= ||X^ver||, p*W(Rf) ~ ||X^ver||+||X^hor||+O(p) and BNWE/BNMWE",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Read in the TeX source: the error is O(p), linear in the period, in the comparison of p*W(Rf) with the total weight; optimism (BNWE) is Kahn's theorem."
+    }
+   ],
+   "pitfalls": "The additive error O(p) of KKL (uniform thick-thin decomposition) is the published source of the linear error of Lemma D; the threshold M(p) of Kahn comes from the non-uniform thick-thin error O_p(1) of the older proof.",
+   "bfs": []
+  },
+  {
+   "id": "D.1.3.1",
+   "parent": "D.1.3",
+   "title": "Super-optimism at the record levels with a wave alternative, plus a jump cap, gives a priori bounds",
+   "statement": "Define SuperOptimisticRecord T: for all C, M > 0 there are Theta and p0 such that for all k, n with p(k,n) >= p0, W_{k+n} >= Theta and k+n a record (W_j <= W_{k+n} for j < k+n): M*W_{k+n} <= W_k, or Jumps C (k+n), or Wave C (k+n) (W_{k+n-1} >= C*W_{k+n}). If T has JumpCap C0 B0 (C0>0) and SuperOptimisticRecord, then T has a priori bounds. Proof: at a maximum m of W on [0,m1] take M = 2, n0 with 2^{n0} >= p0 and the pair (m - n0, n0); amplification contradicts maximality, the wave is excluded at a record (D.3.4.1), a jump lands below B0.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Lemma A and the section on super-optimism",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Every super-optimistic family of primitive types has beau bounds, by records and Kahn's optimism theorem."
+    },
+    {
+     "ref": "Lean: WD2Basic.aPrioriBounds_of_superOptimisticRecord; aPrioriBounds_of_superOptimistic in Mlc/Research/RecordArgument.lean (without the wave alternative and without the record restriction)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "The record form is the weaker hypothesis and has the same conclusion."
+    }
+   ],
+   "pitfalls": "The family-level notion of KKL has finitely many exceptional types and thresholds depending on the family; the tower form has Theta, p0 for the tower.",
+   "lean": [
+    "MLC.Research.WD2.aPrioriBounds_of_superOptimisticRecord"
+   ],
+   "lean_stmt": "MLC.Research.WD2.SuperOptimisticRecord"
+  },
+  {
+   "id": "D.1.3.2",
+   "parent": "D.1.3",
+   "title": "The linear dichotomy implies the record form of super-optimism (Theta = 2A/c + 1, p0 = ceil(2M/c))",
+   "statement": "If T.LinearDichotomy holds with constants (c, A) for the threshold C, then SuperOptimisticRecord holds with Theta = 2A/c + 1 and p0 = ceil(2M/c): at W_{k+n} >= Theta the first alternative of D.1.2.1 is excluded, the second gives (c/2)*p*W <= W_k with (c/2)*p >= M.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Basic.superOptimisticRecord_of_linearDichotomy",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Record-form analogue of UniformThreshold.superOptimistic."
+    }
+   ],
+   "pitfalls": "Super-optimism is the weaker hypothesis only through its thresholds; with a jump cap both give a priori bounds, and a priori bounds give the linear dichotomy (D.1.1), so on towers with a cap they are equivalent.",
+   "lean": [
+    "MLC.Research.WD2.superOptimisticRecord_of_linearDichotomy"
+   ]
+  },
+  {
+   "id": "D.1.3.3",
+   "parent": "D.1.3",
+   "title": "What the sources prove: amplification by the factor 2 with thresholds depending on p and delta",
+   "statement": "Dudko-Lyubich (arXiv:2309.02107, TeX label thm:prim pull-off, Cases (P) and (S)): for every bound p-bar on the renormalization periods, small delta > 0 and n >> (p-bar, delta) 1, if W_bullet(F_{n,i}) = K >> (p-bar, delta, n) 1, then either W_bullet(F) >= 2K or the n-th renormalization is satellite and F_{n-1} has a delta-almost periodic rectangle R with W(R) >= K/20. KKL (BNMWE): for all M there is a finite exceptional set of types outside which W(RF) >> (C, M) 1 implies W(F) >= M*W(RF). Both have the form of D.1.3.1 with a factor and a threshold that depend on the family; neither gives the factor c*p with an error linear in p for unbounded periods.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (v3), Section 'Pull-off for non-periodic rectangles' (TeX label thm:prim pull-off); theorem number not read in the compiled PDF",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Read in the TeX source: the statement quoted here, with the dichotomy (P) W_bullet(F) >= 2K versus (S) a delta-almost periodic rectangle of width >= K/20 between neighboring bushes."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, introduction (super-optimism)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "BNMWE: W(f) >= M*W(Rf) outside a finite family of types, for W(Rf) large."
+    }
+   ],
+   "pitfalls": "The theorems are stated for bounded types or for parabolically bounded primitive types; for unbounded satellite types nothing is published."
+  },
+  {
+   "id": "D.1.4.1",
+   "parent": "D.1.4",
+   "title": "Round model: stacked annuli are equivalent to the linear dichotomy (existing Lean theorem)",
+   "statement": "For the tower of round annuli T.toLevelTower of a WidthTower T: T.LinearDichotomy iff for every C>0 there are c'>0, A'>=0 with StackedAnnuli C c' A'. (<=) is Grotzsch for disjoint sub-annuli (sum_extWidth_loopFamily_le); (=>) splits the round annulus B(0,e^{2 pi/W_{k+n}}) minus the closed unit disk into p concentric annuli of modulus 1/(p*W_{k+n}).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WidthTower.linearDichotomy_iff_stacked and toLevelTower_stackedAnnuli_of_amplifies in Mlc/Research/Stacking.lean",
+     "url": "repo:Mlc/Research/Stacking.lean",
+     "verified": true,
+     "what": "Proved in the repository (not in this wave's library, so no lean name is listed here)."
+    }
+   ],
+   "pitfalls": "In the round model the geometry is trivial: the equivalence carries information about the dynamics only when the sets of the levels are the dynamical ones.",
+   "lean": [
+    "MLC.Research.WD2.stackedAnnuli_iff_linearDichotomy"
+   ]
+  },
+  {
+   "id": "D.1.4.2",
+   "parent": "D.1.4",
+   "title": "Concentric splitting of a C^1 image of a round annulus into p sub-annuli with the loss Kd",
+   "statement": "Let psi be a C^1 embedding of dilatation <= Kd (QcEmbedding Omega psi Kd) with closedBall w0 R inside Omega, E inside psi(closedBall w0 r), psi(closedBall w0 R) inside V, 0<r<R (that is IsCollar E V Kd r R). For p>=1 put r_i = r*(R/r)^{i/p}. The sets B_i = psi(closedBall w0 r_{i+1}) minus psi(closedBall w0 r_i), i<p, are measurable (differences of compact sets), pairwise disjoint (nested images), contained in V minus E, and extWidth(loopFamily B_i E V) >= log(R/r)/(2*pi*p*Kd): IsCollar.ofReal_le_extWidth for the sub-collar with E_i = psi(closedBall r_i), V_i = psi(closedBall r_{i+1}), then loopFamily_mono. Consequently, if every level of a LevelTower has a collar of dilatation <= K0 and log(R/r) >= mu0, then StackedAnnuli C c' A' holds for every C and c' > 0 with A' = c'*2*pi*K0/mu0 (no jump alternative).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: IsCollar.ofReal_le_extWidth (Mlc/Research/Collar.lean), loopFamily_mono, sum_extWidth_loopFamily_le (Stacking.lean)",
+     "url": "repo:Mlc/Research/Collar.lean",
+     "verified": true,
+     "what": "All ingredients exist; the splitting is the proof of IsCollar.ofReal_le_extWidth applied to sub-annuli."
+    }
+   ],
+   "pitfalls": "A collar at the level k+n bounds W_{k+n} by 2*pi*Kd/log(R/r) (LevelTower.width_le_of_collar), so with collars at all levels the stacked annuli restate a bound of the degeneration and the amplification is trivial there; they say nothing about a level without a collar. Formalized in this wave (WD2Splitting.lean): the splitting is exists_disjoint_subannuli, the level-tower consequence stackedAnnuli_of_collars.",
+   "lean": [
+    "MLC.Research.WD2.exists_disjoint_subannuli"
+   ],
+   "related": [
+    "MLC.Research.WD2.stackedAnnuli_of_collars"
+   ]
+  },
+  {
+   "id": "D.1.4.3",
+   "parent": "D.1.4",
+   "title": "General doubly connected regions: the splitting needs uniformization",
+   "statement": "For a doubly connected region A = V minus E (E compact connected, V open simply connected) there is a conformal map onto a round annulus {1<|z|<R} with R = exp(2 pi mod A), and the splitting of D.1.4.2 holds with Kd = 1 for the pulled-back concentric circles; loop families correspond under the conformal map.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Ahlfors, Conformal invariants, ch. 4 (ring domains); Lehto-Virtanen, Quasiconformal mappings in the plane, ch. I",
+     "url": "",
+     "verified": false,
+     "what": "Classical theorem: every doubly connected domain is conformally equivalent to a round annulus; not read here."
+    }
+   ],
+   "pitfalls": "Needs the Riemann mapping theorem for doubly connected domains (not in Mathlib) and the C^1 regularity of the loops on the boundary; the repository's modulus is defined through C^1 loops, so conformal invariance needs the quasi-invariance with Kd = 1 in both directions.",
+   "needs_def": "Uniformization of doubly connected domains (Riemann mapping theorem); conformal invariance of the C^1 loop width"
+  },
+  {
+   "id": "D.1.5.1",
+   "parent": "D.1.5",
+   "title": "Model: the weights of the levels and the two comparisons",
+   "statement": "LevelWeights T: for each pair (k,n) numbers ver(k,n), hor(k,n) >= 0 with (a) ver <= W_k (the vertical rectangles are disjoint families of curves from the boundary of V to the hulls: parallel law) and (b) p(k,n)*W_{k+n} <= ver + hor + A*p(k,n) for a constant A >= 0 (thick-thin decomposition with the linear error of KKL). DefiniteProportion eps: eps*(ver+hor) <= ver at all pairs. UnitComparison E: ver + hor - E(p) <= ver at all pairs, i.e. hor <= E(p).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Weights.LevelWeights, DefiniteProportion, UnitComparison (this wave)",
+     "url": "",
+     "verified": true,
+     "what": "The model; (a) and (b) are the two inequalities that the sources prove (survey eq. (4.2); KKL equations on W(f) >= ||X^ver|| and p*W(Rf) ~ ||X^ver||+||X^hor||+O(p))."
+    }
+   ],
+   "pitfalls": "The tower has no curves: (a) and (b) are hypotheses on numbers. The sources prove (b) with comparable (not equal) constants: see D.1.5.5.",
+   "lean_stmt": "MLC.Research.WD2.LevelWeights",
+   "lean": [
+    "MLC.Research.WD2.LevelWeights",
+    "MLC.Research.WD2.DefiniteProportion",
+    "MLC.Research.WD2.UnitComparison"
+   ]
+  },
+  {
+   "id": "D.1.5.2",
+   "parent": "D.1.5",
+   "title": "A definite proportion of vertical weight gives the amplification with the constant eps, and a priori bounds at all pairs",
+   "statement": "If DefiniteProportion eps (eps>0) then Amplifies eps (eps*A*p) k n holds at all pairs (k,n): W_k >= ver >= eps*(ver+hor) >= eps*(p*W_{k+n} - A*p). With the linear error and amplification at all pairs one gets APrioriBounds directly (no jump alternative is used): choose n0 with eps*2^{n0} >= 2 and apply 2*W_{k+n0} <= W_k + 2A/eps.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Weights.amplifies_of_definiteProportion, aPrioriBounds_of_definiteProportion",
+     "url": "",
+     "verified": true,
+     "what": "This is the abstract content of the primitive case (4.1)-(4.3) of the survey."
+    }
+   ],
+   "pitfalls": "In the primitive case the proportion eps is Kahn's absolute constant, valid for W(Rf) >> p 1; for satellite levels the proportion fails exactly where alternative (ii) operates (D.1.5.4).",
+   "lean": [
+    "MLC.Research.WD2.amplifies_of_definiteProportion",
+    "MLC.Research.WD2.aPrioriBounds_of_definiteProportion"
+   ]
+  },
+  {
+   "id": "D.1.5.3",
+   "parent": "D.1.5",
+   "title": "The unit-constant comparison excludes wide periodic rectangles",
+   "statement": "UnitComparison E gives Amplifies 1 (A*p + E(p)) at all pairs, and if at a pair the horizontal weight carries at least the part 1-delta of the total (hor >= (1-delta)*(ver+hor), the situation of an almost periodic rectangle G of Figure 13) then ver + hor <= E/(1-delta): above that total the unit-constant comparison fails.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Weights.amplifies_of_unitComparison, tot_le_of_unit_and_periodic",
+     "url": "",
+     "verified": true,
+     "what": "Arithmetic of the two statements."
+    },
+    {
+     "ref": "Dudko survey arXiv:2512.24171, section 4.3 and Figure 13",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Satellite levels have combinatorially invariant rectangles between small Julia sets; most of W_tot may lie in one of them."
+    }
+   ],
+   "pitfalls": "So the unit-constant comparison would make alternative (ii) of (4.6) impossible at large degeneration, that is it would remove the satellite alternative; no source claims it.",
+   "lean": [
+    "MLC.Research.WD2.amplifies_of_unitComparison",
+    "MLC.Research.WD2.tot_le_of_unit_and_periodic"
+   ]
+  },
+  {
+   "id": "D.1.5.4",
+   "parent": "D.1.5",
+   "title": "Independence: a tower with the dichotomy and the structure for which neither comparison holds",
+   "statement": "There are a WidthTower T (widths (k+1)!, relative periods 2) and weights L : LevelWeights T such that T.LinearDichotomy holds, (a) and (b) of D.1.5.1 hold with A = 0, no function E makes UnitComparison L E true, and DefiniteProportion L eps fails for every eps > 0 (ver = 0, hor = p*W_{k+n}). So neither comparison follows from the structural inequalities and Lemma D; the unit-constant comparison is a genuinely separate (and, by D.1.5.3, satellite-incompatible) hypothesis.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Weights.exists_levelWeights_not_unitComparison, facTwo_linearDichotomy",
+     "url": "",
+     "verified": true,
+     "what": "Counter-model in the abstract tower."
+    }
+   ],
+   "pitfalls": "The model has no a priori bounds and the dichotomy holds through the jump alternative; it shows independence of the hypotheses, not the falsity of the unit-constant comparison in the dynamics.",
+   "lean": [
+    "MLC.Research.WD2.exists_levelWeights_not_unitComparison"
+   ],
+   "related": [
+    "MLC.Research.WD2.facTwo_linearDichotomy"
+   ]
+  },
+  {
+   "id": "D.1.5.5",
+   "parent": "D.1.5",
+   "title": "The constants of the sources are comparabilities: even the total weight needs a convention",
+   "statement": "For a weighted arc diagram on V minus (hulls) the local weights of the p hulls add up to W_ver + 2*W_hor (a self-arc counts twice, arcs from the outer boundary to itself count zero), not to W_tot = W_ver + W_hor; the local widths of the hulls are only 2-comparable ((1/2) W_bullet(F_{n,0}) <= W_bullet(F_{n,i}) <= W_bullet(F_{n,0})); the thick-thin decomposition has the factor 2 (2*||w_can|| versus the total width). So the relation W_tot ~ p*W(f_1) holds only up to a factor in [1/2, 2], and a comparison with the constant 1 is not even well posed without fixing these conventions.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Weights.sum_loc_eq_two_mul_total, sum_inner_loc_eq (handshake identity)",
+     "url": "",
+     "verified": true,
+     "what": "sum over inner components of local weights = ver + 2*hor; sum over all components = 2*total."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, eq. (LocWidth is compar) and Thm 'Thin-Thick Decomposition' (TeX source)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "2-comparability of the local widths and the factor 2 in sum W(J_k) - C <= 2 W(A_V) <= sum W(J_k)."
+    }
+   ],
+   "pitfalls": "KKL write p*W(Rf) ~ ||X^ver|| + ||X^hor|| + O(p) with ~ meaning comparable; the survey's W_tot = W_ver + W_hor is such a comparison and holds as an identity only after the conventions are fixed.",
+   "related": [
+    "MLC.Research.WD2.sum_loc_eq_two_mul_total",
+    "MLC.Research.WD2.sum_inner_loc_eq"
+   ]
+  },
+  {
+   "id": "D.1.5.6",
+   "parent": "D.1.5",
+   "title": "Dynamical status: no source claims the unit-constant comparison; the primitive proof gives a proportion eps < 1",
+   "statement": "In the true dynamics the following is known: (primitive, bounded) W_ver >= C^{-1} W_hor with an absolute C for W(Rf) >> p 1 (Kahn); (satellite, bounded) either a (1-delta) part of W_tot lies in an almost periodic rectangle or W_loc^ver ~_delta W_loc (Dudko-Lyubich). The unit-constant comparison W_ver >= W_tot - E(p) is neither proved nor refuted; by D.1.5.3 it implies that no almost periodic rectangle carries more than E/(1-delta) of the total degeneration, so it is false at any satellite level with a wide invariant rectangle.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn arXiv:math/0609045, Theorem on vertical dominance (as in D.1.5 of the existing tree); Dudko-Lyubich arXiv:2309.02107, thm:prim pull-off",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Case (P) versus (S): the satellite alternative exists because a periodic rectangle can carry most of the degeneration."
+    }
+   ],
+   "pitfalls": "Verdict for the tree: D.1.5 is not provable from the structure (D.1.5.4), is not needed (the recursion needs some c > 0, D.1.2), and is in tension with the satellite picture (D.1.5.3); do not formalize it as a hypothesis."
+  },
+  {
+   "id": "D.3.1.1",
+   "parent": "D.3.1",
+   "title": "Grotzsch inequality for widths: W(Gamma) <= W(Gamma_1) (+) W(Gamma_2)",
+   "statement": "If every curve of Gamma contains a curve of Gamma_1 and a curve of Gamma_2, living in disjoint measurable regions Omega_1, Omega_2, and extWidth Gamma_1 = ofReal a, extWidth Gamma_2 = ofReal b with a, b > 0, then extWidth Gamma <= ofReal(hsum a b), where hsum a b = a*b/(a+b) is the harmonic sum (the (+) of Dudko-Lyubich, section 4.2).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Series.extWidth_le_ofReal_hsum, from extLength_series in Mlc/Research/ExtremalLength.lean",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "The series law in the form of the survey."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, TeX subsection 'Monotonicity and Grotzsch inequality' (eq. Grot)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "W(F) <= W(G_1) (+) W(G_2) when F overflows disjointly supported G_1, G_2."
+    }
+   ],
+   "pitfalls": "Disjoint measurable regions are part of the hypothesis; the measure-theoretic formalism does not see topology.",
+   "lean": [
+    "MLC.Research.WD2.extWidth_le_ofReal_hsum"
+   ]
+  },
+  {
+   "id": "D.3.1.2",
+   "parent": "D.3.1",
+   "title": "The arithmetic with the explicit constant C_delta = (1-delta)/delta, sharp",
+   "statement": "For K, W > 0 and delta > 0: (1-delta)*K <= hsum K W implies ((1-delta)/delta)*K <= W; and hsum K (((1-delta)/delta)*K) = (1-delta)*K, so the constant C_delta = (1-delta)/delta cannot be improved. For delta in (0,1), C_delta > 0 and C_delta is decreasing in delta.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, TeX eq. Grotzsch:ineq: (1-delta) W(R) <= W(G^q) <= W(R^(q)) (+) W(G_a) = W(R) (+) W(G_a)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The source writes C_{0,delta} -> infinity; the explicit value (1-delta)/delta follows."
+    }
+   ],
+   "pitfalls": "The survey's (4.6) writes C_delta without a value; the value (1-delta)/delta depends on the normalization W(R^(q)) = W(R); with the normalization of extremal length the repository's extWidth_ge_of_series has delta^{-1} W(Gamma).",
+   "lean": [
+    "MLC.Research.WD2.width_ge_of_hsum_ge",
+    "MLC.Research.WD2.hsum_cDelta",
+    "MLC.Research.WD2.cDelta_pos",
+    "MLC.Research.WD2.cDelta_anti"
+   ]
+  },
+  {
+   "id": "D.3.1.3",
+   "parent": "D.3.1",
+   "title": "The estimate (4.6) for extremal widths with the explicit constant",
+   "statement": "Let every curve of Gamma contain a curve of Gamma_1 and one of Gamma_2 in disjoint measurable regions, extWidth Gamma >= ofReal((1-delta)*K) and extWidth Gamma_2 <= ofReal K (the lift of the rectangle has the width of the rectangle), 0<delta<1, K>0. Then extWidth Gamma_1 >= ofReal(((1-delta)/delta)*K). This is W(G minus G') >= C_delta W(G).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Series.extWidth_ge_cDelta_of_series, via extWidth_ge_of_series (ExtremalLength.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Closes the Grotzsch step of the survey (4.6)."
+    }
+   ],
+   "pitfalls": "That the dynamical families (the (1-delta) part of G overflowing its lift G', the purple subcurves) satisfy the hypotheses is the dynamical content: D.3.3.",
+   "lean": [
+    "MLC.Research.WD2.extWidth_ge_cDelta_of_series"
+   ]
+  },
+  {
+   "id": "D.3.1.4",
+   "parent": "D.3.1",
+   "title": "C_delta tends to infinity, and delta can be chosen with C_delta above the Teichmuller base",
+   "statement": "Every C > 0 equals C_delta for delta = 1/(C+1) in (0,1); for every Delta > 0 there is delta in (0,1) with Delta < C_delta. So the selection 'delta small so that C_delta >> Delta' of section 4.3 is possible, with delta = 1/(Delta+2).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Harmonic.exists_delta_cDelta_eq, exists_delta_cDelta_gt",
+     "url": "",
+     "verified": true,
+     "what": "Explicit choice of delta."
+    }
+   ],
+   "pitfalls": "For unbounded periods the base Delta_p of the Teichmuller contraction and the threshold n >> (p, delta) depend on p; the choice of delta that beats Delta is not uniform in p (D.3.3.8).",
+   "lean": [
+    "MLC.Research.WD2.exists_delta_cDelta_eq",
+    "MLC.Research.WD2.exists_delta_cDelta_gt"
+   ]
+  },
+  {
+   "id": "D.3.4.1",
+   "parent": "D.3.4",
+   "title": "At a record level the third alternative is impossible for C > 1",
+   "statement": "Define IsRecord T m: W_j <= W_m for all j < m, and Wave T C m: m = j+1 and C*W_m <= W_j. If C > 1 and m is a record then not Wave T C m: C*W_m <= W_{m-1} <= W_m contradicts W_m > 0.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, section 1.3.2 ('the Wave Lemma implies W_bullet(f_{n-1}) >> W_bullet(f_n) and the Record Argument is applicable'); Lean: WD2Alternatives.not_wave_of_isRecord",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statement read; Lean proof in this wave."
+    }
+   ],
+   "pitfalls": "None: a two-line check.",
+   "lean": [
+    "MLC.Research.WD2.not_wave_of_isRecord"
+   ],
+   "lean_stmt": "MLC.Research.WD2.Wave"
+  },
+  {
+   "id": "D.3.4.2",
+   "parent": "D.3.4",
+   "title": "The record-level trichotomy is equivalent to the linear dichotomy: the Lean form loses nothing (correction of the pitfall of D.3.4)",
+   "statement": "For a WidthTower T: T.LinearDichotomy iff for every C>0 there are c>0, A>=0 with RecordTrichotomy T C c A, where RecordTrichotomy asks, at every pair (k,n) with k+n a record, for Amplifies c (A*p) k n, or Jumps C (k+n), or Wave T C (k+n). (=>) drop the third alternative. (<=) A bounded tower satisfies the dichotomy with c = 1 (D.1.1.1); in an unbounded tower the first record above max(2A/c, sum of the early widths) cannot amplify (it would give W_m <= 2A/c) nor wave (D.3.4.1), so it jumps by C' = max(C,2) >= 2, so the next level is a record again, and from that level on every level jumps; the finitely many earlier levels are absorbed by A. Hence the claim of D.3.4 that the dichotomy can fail at non-record levels 'for towers with transient spikes' is false: transient spikes live in finitely many levels or in a bounded tower.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: WD2Alternatives.linearDichotomy_iff_recordTrichotomy, linearDichotomy_of_recordTrichotomy, jumps_of_record",
+     "url": "",
+     "verified": true,
+     "what": "Compiled in this wave; axioms propext, Classical.choice, Quot.sound."
+    }
+   ],
+   "pitfalls": "The abstract equivalence says that the third alternative and the restriction to records are logically free in the tower model; it does not say that the dynamics proves the dichotomy at all pairs of levels: the geometric inputs are proved at records only (the Wave Lemma is used to exclude the shallow-level alternative).",
+   "lean": [
+    "MLC.Research.WD2.linearDichotomy_iff_recordTrichotomy"
+   ],
+   "lean_stmt": "MLC.Research.WD2.RecordTrichotomy",
+   "related": [
+    "MLC.Research.WD2.linearDichotomy_of_recordTrichotomy",
+    "MLC.Research.WD2.jumps_of_record",
+    "MLC.Research.WD2.recordTrichotomy_of_linearDichotomy"
+   ]
+  },
+  {
+   "id": "D.3.4.3",
+   "parent": "D.3.4",
+   "title": "With a jump cap, the record-level trichotomy gives a priori bounds",
+   "statement": "If T has JumpCap C0 B0 (C0>0) and for every C>0 constants c>0, A>=0 with RecordTrichotomy T C c A, then T has a priori bounds (D.3.4.2 and aPrioriBounds_of_jumpCap). This is the logical shape of the proof of the a priori psi-bullet-bounds of Dudko-Lyubich: at a record, alternative (I) is impossible, (III) is excluded, (II) jumps, the cap bounds the jump.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WD2Alternatives.aPrioriBounds_of_recordTrichotomy",
+     "url": "",
+     "verified": true,
+     "what": "Combination of D.3.4.2 with WidthTower.aPrioriBounds_of_jumpCap."
+    }
+   ],
+   "pitfalls": "The cap is Lemma G (cluster G).",
+   "lean": [
+    "MLC.Research.WD2.aPrioriBounds_of_recordTrichotomy"
+   ]
+  },
+  {
+   "id": "D.3.2.1",
+   "parent": "D.3.2",
+   "title": "Setting of the Wave Lemma: hypotheses, waves, and what the inequality says",
+   "statement": "The Wave Lemma (Dudko-Lyubich, arXiv:2309.02107, Lemma 5.1 as cited in KKL) is a statement about a psi-bullet-ql map F = (f, iota): U => V, a forward invariant collection of little filled Julia sets K_k of one level, a forward invariant compact connected filled set T containing them, and a wave S above a side of some K_k. It is the conjunction of: the hypotheses (D.3.2.1.1), the notion of wave (D.3.2.1.2) and a reading of the conclusion (D.3.2.1.3). Its proof splits into the periodic case, the preperiodic case and the dependence of the constant on M (D.3.2.2 - D.3.2.4).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (v3), TeX section 'Waves'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Definitions, Lemma (Wave Lemma) and its proof, read in the TeX source."
+    }
+   ],
+   "pitfalls": "The numbering Lemma 5.1 (Wave Lemma) and Lemma 5.2 (buffer removal) is taken from the citations in KKL (arXiv:2606.27272); the compiled PDF numbering was not read."
+  },
+  {
+   "id": "D.3.2.1.1",
+   "parent": "D.3.2.1",
+   "title": "Hypotheses: invariant collection, iota-proper hull T, M sides",
+   "statement": "F = (f, iota): U => V is a psi-bullet-ql map (f: U -> V a double branched covering, iota an immersion). (K_k) is a forward invariant collection of periodic and preperiodic little filled Julia sets of f of the same level; T contains all K_k, is a forward invariant compact connected filled subset of the Julia set of f, and is iota-proper (iota^{-1}(T) = T); every K_k has finitely many sides in T (a side of K_k rel T is a component of the set of prime ends of T accumulating at K_k, viewed in the circle of prime ends of T); M is the total number of sides of all K_k. Example: T = the bush b_F^{(m)}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX section 'Waves' (opening paragraphs) and the section on psi-bullet-ql maps",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The list of hypotheses."
+    }
+   ],
+   "pitfalls": "Prime ends, sides and iota-properness need Caratheodory theory and correspondences: not in Mathlib.",
+   "needs_def": "prime ends of a compact connected full set; psi-bullet-ql maps (correspondences with immersion iota); sides of a continuum in a hull"
+  },
+  {
+   "id": "D.3.2.1.2",
+   "parent": "D.3.2.1",
+   "title": "What a wave is: arches over a side, in the two published formulations",
+   "statement": "Dudko-Lyubich: a wave S above a side K_k^iota of K_k in T is a lamination of proper paths in U minus T such that every curve starts and ends in the set of prime ends of T outside K_k^iota and goes above K_k^iota (the bounded component O of U minus (gamma union T) has K_k^iota on its Caratheodory boundary). KKL: for a Riemann surface V with ideal marking I, a wave subordinate to a multi-interval B is a lamination of paths in (V, I) every leaf of which is subordinate to B (homotopic into every neighborhood of B); its ends are the smallest multi-intervals containing the endpoints, its crest is B minus the ends; it is a wave over X if X lies in the crest. The width of a wave is the extremal width of its family of leaves.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, appendix on ideal markings and waves (TeX 'Ideal markings')",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Wave, base, ends, crest, localized wave."
+    }
+   ],
+   "pitfalls": "KKL exclude from laminations in (V, I) the paths subordinate to a multi-interval of combinatorial length <= 2; the two formulations agree for waves over a side of length >= 3 in the marking, which is the situation of the lemma, but the identification is a reading.",
+   "needs_def": "ideal marking of a Riemann surface; laminations and their widths in a marked surface"
+  },
+  {
+   "id": "D.3.2.1.3",
+   "parent": "D.3.2.1",
+   "title": "Reading of the conclusion: the symbol and the domain",
+   "statement": "The lemma is printed as W(U minus T) >=_M W(S) with the symbol undefined, and its proof ends with W(V minus T) >= 2^{-n} W(U^n minus T) >= (2^{-n}/3) W(S) in the vertical case. Reading used here: there are c(M) > 0 and C(M) >= 0 such that every wave S above a side of one K_k with W(S) >= C(M) satisfies W(V minus T) >= c(M) W(S), with c(M) >= 2^{-M^3}/3 (periodic case). Both the symbol (a constant c(M) with a threshold, or an additive error) and the domain (U versus V) are readings of a source that does not fix them.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Lemma 'Wave Lemma' and the end of its proof (eq. lem:Wave:prf)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The statement has W(U minus T); the displayed estimate in the proof has W(V minus T)."
+    }
+   ],
+   "pitfalls": "The application in the pull-off for periodic rectangles concludes W_bullet(F) >= C_delta K with W_bullet(F) = W(V minus b_F), consistent with the reading by V. Whether the statement with U minus T is weaker, equivalent or trivially true is not decided in the source (D.3.2.2.5.2)."
+  },
+  {
+   "id": "D.3.2.2",
+   "parent": "D.3.2",
+   "title": "Periodic case: W(V minus T) >= (2^{-n}/3) W(S) with n <= M^3",
+   "statement": "Let K_k be periodic. There are n <= M^3 and a constant C_M such that for every wave S above a side of K_k with K = W(S) > 3 C_M: W(V minus T) >= (2^{-n}/3) K >= (2^{-M^3}/3) K. Proof: choose n (D.3.2.2.1); under iota^n split S into a part of width >= K/3 lifting to a vertical family of U^n minus T and a part of width >= 2K/3 lifting univalently (D.3.2.2.2); the first gives the estimate (D.3.2.2.3); the second gives a wave of width >= 4K/3 - O_M(1) above a side of K_k (D.3.2.2.4), and the argument is repeated until it stops (D.3.2.2.5).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, proof of the Wave Lemma (TeX)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The structure above, with n bounded 'for instance n <= M^3'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (primitive matrices)",
+     "analogy": "the choice of n is a covering time of a Markov structure on M sides: Wielandt's theorem bounds the exponent of a primitive M x M nonnegative matrix by (M-1)^2 + 1",
+     "verdict": "template-only",
+     "source": "Wielandt 1950; Horn-Johnson, Matrix Analysis, section 8.5"
+    },
+    {
+     "field": "Teichmuller theory",
+     "analogy": "the loss O(ln m) of the buffer lemma for degree-m coverings is the logarithmic cost of twisting in Rafi's distance formula, versus the exponential loss 2^{-n} of the pullback of vertical families",
+     "verdict": "template-only",
+     "source": "Rafi, arXiv:math/0509584, Theorem 1.1"
+    }
+   ],
+   "pitfalls": "The source runs the iteration 'leading eventually to the contradiction' without stating the a priori bound on the width of waves that stops it (D.3.2.2.5.2). The Lean edge (wave_lemma_of_process) is partial: it proves the logic of the iteration with the one-step dichotomy and the bound on the widths of waves as hypotheses, not the dynamical statements D.3.2.2.1 - D.3.2.2.4.",
+   "edge": "MLC.Research.WD2.wave_lemma_of_process",
+   "partial": true
+  },
+  {
+   "id": "D.3.2.2.1",
+   "parent": "D.3.2.2",
+   "title": "Choice of the iterate: f^n on the side covers the circle of prime ends of K_k at least twice, n <= M^3",
+   "statement": "There is n <= M^3 such that f^n restricted to the side K_k^iota covers the set of prime ends of T accumulating at K_k (all its sides together) at least twice. The source says 'since the number of sides is M and the period of small Julia sets is bounded by M, we can fix n bounded in terms of M (for instance n <= M^3)' and gives no proof.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, proof of the Wave Lemma, periodic case",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The claim, without proof."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (primitive matrices)",
+     "analogy": "covering twice by an iterate is the statement that an irreducible aperiodic integer matrix with an entry >= 2 has A^n >= 2 entrywise for n bounded by a polynomial in its size; Wielandt's exponent bound gives n <= (M-1)^2 + 1 for entrywise positivity",
+     "verdict": "template-only",
+     "source": "Wielandt 1950"
+    }
+   ],
+   "pitfalls": "If f acts on the sides by a permutation (a rotation by r/p, the situation of a satellite flower near alpha) no iterate covers anything twice: the expansion must come from the critical point, which lies in T for T = b_F."
+  },
+  {
+   "id": "D.3.2.2.1.1",
+   "parent": "D.3.2.2.1",
+   "title": "The period of a periodic K_k is at most M",
+   "statement": "The members of the cycle of K_k are distinct members of the collection, and each has at least one side in T (T connected, so every K_j meets the circle of prime ends of T); hence the period of K_k is at most the number of members, which is at most M.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Needs that each K_j has at least one side, i.e. K_j is not all of T.",
+   "needs_def": "sides of a little Julia set in a hull"
+  },
+  {
+   "id": "D.3.2.2.1.2",
+   "parent": "D.3.2.2.1",
+   "title": "Covering twice within M^3 steps: transition matrix of the sides",
+   "statement": "Let A be the M x M matrix whose entry (i, j) is the number of times f maps the side i over the side j (a map of the circle of prime ends of T, locally monotone). The claim of D.3.2.2.1 is that for the cycle of K_k some power A^n, n <= M^3, has the column sums over the sides of K_k at least 2 in the row of K_k^iota. Reduces to: (a) irreducibility on the cycle; (b) an entry >= 2 somewhere on the cycle; (c) a covering-time bound.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "This is a reading of the sentence of the source in matrix terms; no part of it is in the source.",
+   "bfs": [
+    {
+     "field": "graph theory",
+     "analogy": "the transition digraph of the sides: f^n covers a side twice iff there are two walks of length n; exponents of strongly connected digraphs on M vertices are polynomial in M (Wielandt for primitive ones)",
+     "verdict": "template-only",
+     "source": "Brualdi-Ryser, Combinatorial matrix theory, ch. 3 (exponents of primitive digraphs); Wielandt 1950"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.1.2.1",
+   "parent": "D.3.2.2.1.2",
+   "title": "Expansion: an entry >= 2 comes from the critical point of f in T",
+   "statement": "Some side is mapped over two sides (or over one side twice), because f has degree 2 and the critical point lies in T = b_F (the bush contains the Hubbard continuum); on the cycle of K_k this gives an entry >= 2 or an entry-1 path through a critical side.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "If the critical point is not in T the induced map on prime ends is a local homeomorphism and the matrix is a 0-1 matrix of a covering of degree 1."
+  },
+  {
+   "id": "D.3.2.2.1.2.2",
+   "parent": "D.3.2.2.1.2",
+   "title": "Covering time: an exponent bound for the transition matrix",
+   "statement": "If B is an irreducible aperiodic (primitive) nonnegative M x M integer matrix, then B^n > 0 entrywise for n >= n_0 = (M-1)^2 + 1 (Wielandt). If moreover some entry B_{ij} >= 2, then B^n >= 2 entrywise for n >= 2 n_0 + 1, since (B^{a+1+b})_{xy} >= (B^a)_{xi} B_{ij} (B^b)_{jy} >= 2 for a, b >= n_0. For M >= 2 this gives n <= 2(M-1)^2 + 3 <= M^3, the reading of the 'for instance n <= M^3' of the source.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Wielandt, Unzerlegbare, nicht negative Matrizen, Math. Z. 52 (1950); Horn-Johnson, Matrix Analysis, Thm 8.5.8",
+     "url": "",
+     "verified": false,
+     "what": "Exponent of a primitive matrix; not read here; Mathlib has no Wielandt bound."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Wielandt's exponent theorem (primitive digraphs) and Perron-Frobenius eigenvalue cloning used in KKL appendix",
+     "verdict": "template-only",
+     "source": "KKL arXiv:2606.27272, appendix on cloning of cross sections"
+    }
+   ],
+   "pitfalls": "Needs primitivity (period 1) of the cycle; a rotation permutes the sides cyclically and gives a periodic matrix, for which no power has all entries >= 2. The derivation of n <= M^3 from this is the reading of the source's 'for instance'.",
+   "needs_def": "Perron-Frobenius / Wielandt exponent theorem for primitive matrices (absent from Mathlib)"
+  },
+  {
+   "id": "D.3.2.2.2",
+   "parent": "D.3.2.2",
+   "title": "Under iota^n a wave splits into a vertical part of width >= K/3 or a univalent part of width >= 2K/3",
+   "statement": "Under the immersion iota^n: U^n => V, either a part of S of width >= K/3 lifts to a vertical family of U^n minus T, or a part of width >= 2K/3 lifts univalently to a lamination S' of U^n minus T. This is the arithmetic: if S splits into S_v and S_u with W(S_v) + W(S_u) >= K then K/3 <= W(S_v) or 2K/3 <= W(S_u).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "The additivity of widths of the two parts is the content of the splitting; the arithmetic is lean-closed."
+  },
+  {
+   "id": "D.3.2.2.2.1",
+   "parent": "D.3.2.2.2",
+   "title": "Splitting a wave: widths of the two sublaminations add up",
+   "statement": "S is split into the sublamination S_v of leaves that lift to vertical curves (those that reach the outer boundary of U^n) and S_u of the others, which lift univalently; for laminations the widths add: W(S_v) + W(S_u) >= W(S) (parallel law for sublaminations of one rectangle).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Needs the structure of S as a (union of) rectangles; the repository has the parallel law for disjoint regions (extWidth_parallel_finset) but not for sublaminations of a rectangle."
+  },
+  {
+   "id": "D.3.2.2.2.2",
+   "parent": "D.3.2.2.2",
+   "title": "Arithmetic of the split: K/3 or 2K/3",
+   "statement": "For reals K, v, u with K <= v + u: K/3 <= v or 2K/3 <= u.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.third_or_two_thirds"
+   ]
+  },
+  {
+   "id": "D.3.2.2.3",
+   "parent": "D.3.2.2",
+   "title": "Vertical case: W(V minus T) >= 2^{-n} W(U^n minus T) >= (2^{-n}/3) W(S)",
+   "statement": "If a part of S of width >= K/3 lifts to a vertical family of U^n minus T, then W(V minus T) >= (1/2^n) W(U^n minus T) >= (1/(3 * 2^n)) K: the pullback law for the degree 2^n map f^n, and the loss factor waveLoss n = 1/(2^n * 3), which for n <= M^3 is at least waveLoss(M^3).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, eq. lem:Wave:prf; Lean: WD2Series.extWidth_vertical_ge",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The displayed estimate W(V minus T) >= 2^{-n} W(U^n minus T) >= 2^{-n}(1/3) W(S)."
+    }
+   ],
+   "pitfalls": "This is the only source of the exponential loss in the Wave Lemma: the univalent case loses an additive O_M(1)."
+  },
+  {
+   "id": "D.3.2.2.3.1",
+   "parent": "D.3.2.2.3",
+   "title": "f^n is a branched covering of degree 2^n followed by an immersion; vertical families push forward with area multiplicity <= 2^n",
+   "statement": "(f^n, iota^n): U^n => V is the n-th iterate of the correspondence (the fiber product U^{k+1} = {(x,y): f(x) = iota(y)}); f^n: U^n -> V is a branched covering of degree 2^n, iota^n is an immersion. For the vertical curves of U^n minus T the push-forward by f^n satisfies the area-multiplicity hypothesis of the pullback law with d = 2^n.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "iterates of psi-bullet-ql correspondences (fiber products); area multiplicity of a branched covering of degree d for the length measures of curves (the repository proves it for the iterates of f_c: areaMultiplicity_fc_iterate)"
+  },
+  {
+   "id": "D.3.2.2.3.2",
+   "parent": "D.3.2.2.3",
+   "title": "Pullback law and the loss 2^{-n}/3 (Lean)",
+   "statement": "If the curves of a family GammaX of width >= K/3 are carried by phi to curves of GammaY with area multiplicity <= 2^n, then extWidth GammaY >= ofReal(waveLoss n * K), waveLoss n = 1/(2^n * 3). Together with waveLoss_cube: for n <= M^3 the loss is at least waveLoss(M^3) = 2^{-M^3}/3.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WD2.extWidth_vertical_ge",
+    "MLC.Research.WD2.waveLoss_cube"
+   ],
+   "pitfalls": "Abstract in the families: the hypotheses are those of extWidth_pullback_le (Mlc/Research/ExtremalLength.lean).",
+   "related": [
+    "MLC.Research.WD2.waveLoss_pos"
+   ]
+  },
+  {
+   "id": "D.3.2.2.4",
+   "parent": "D.3.2.2",
+   "title": "Univalent case: a wave of width >= 4K/3 - O_M(1) above a side of K_k",
+   "statement": "If a part of S of width >= 2K/3 lifts univalently to S' in U^n minus T and f^n on K_k^iota covers the sides of K_k at least twice, then there is a wave above a side of K_k of width >= 4K/3 - O_M(1). Steps: two sides X_a, X_b of K_k in f^{-n}(T) both mapped onto K_k^iota (D.3.2.2.4.1); the curves with gamma_a = gamma_b have total width O_M(1) (D.3.2.2.4.2); S' overflows S_a and S_b in series, so one has width >= 4K/3 - O_M(1) (D.3.2.2.4.3); push it forward (D.3.2.2.4.4).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The additive constants are O_M(1) in the source; their size in M is not given (it contains O(ln 2^n) = O(n) from the buffer lemma, so at least linear in n <= M^3).",
+   "bfs": [
+    {
+     "field": "electrical networks",
+     "analogy": "two families in series have extremal lengths that add (resistances in series), so widths combine by the harmonic sum, and one of two branches in series carries at least twice the harmonic sum",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, Annals 2009, appendix on extremal length; repository: extLength_series"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.1",
+   "parent": "D.3.2.2.4",
+   "title": "The two sides X_a, X_b over the same side",
+   "statement": "Let T~ = f^{-n}(T). The side K_k^iota splits into finitely many sides X_1, ..., X_t of K_k in T~, each mapped by f^n univalently onto a side of K_k in T. By D.3.2.2.1 two of them, X_a and X_b, are mapped onto K_k^iota. Every curve of S' has first shortest subcurves gamma_a, gamma_b (possibly equal) above X_a, X_b.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "sides of a hull in a preimage hull; first shortest subcurve above a side"
+  },
+  {
+   "id": "D.3.2.2.4.2",
+   "parent": "D.3.2.2.4",
+   "title": "Removing the curves with gamma_a = gamma_b: their width is O_M(1)",
+   "statement": "The sublamination of S' whose curves have gamma_a = gamma_b has width O_M(1). It consists of waves above one side that are mapped by the degree m <= 2^n covering f^n with a repeated side: by the buffer lemma its width is O(ln m) = O(n).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "combinatorial topology (arc systems)",
+     "analogy": "a maximal family of pairwise disjoint, pairwise non-homotopic essential arcs on a surface has at most 3|chi| + |I| members (Euler characteristic count, ideal triangulations), so only boundedly many arcs can carry width and the arcs with gamma_a = gamma_b contribute O_M(1)",
+     "verdict": "transfers-as-theorem",
+     "source": "Farb-Margalit, A primer on mapping class groups (Princeton 2012), ch. 1 (arcs and curves); KKL arXiv:2606.27272, canonical WAD maximality"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1",
+   "parent": "D.3.2.2.4.2",
+   "title": "The buffer lemma for waves (Lemma 5.2): injectivity after losing O(ln m)",
+   "statement": "Let f: A -> B be a degree m covering between closed annuli, J an interval of the boundary of A and S a wave in A above J. Then S contains a genuine subwave S^new with f injective on S^new and W(S^new) >= W(S) - O(ln m). KKL restate: for a wave A' ending at a multi-interval I' on which f has degree <= d there is a wave A inside f_*A' with W(A') <= W(A) + O(1 + log d).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Lemma 'removing buffers'; KKL arXiv:2606.27272, Lemma 'wave'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statements read; KKL attribute it to [DL, Lemma 5.2]."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (cyclic deck groups)",
+     "analogy": "a degree-m cyclic covering lifts the wave to a Z/m-orbit of laminations in the universal cover; counting classes by the number 2^t - 1 of fundamental intervals between the endpoints is a dyadic decomposition with O(log m) classes",
+     "verdict": "template-only",
+     "source": "Dudko-Lyubich arXiv:2309.02107, proof of the buffer lemma"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.1",
+   "parent": "D.3.2.2.4.2.1",
+   "title": "Statement of the buffer lemma and its use: additive loss, no multiplicative loss",
+   "statement": "The loss of the buffer lemma is additive and logarithmic in the degree: O(ln m) with m <= 2^n, i.e. O(n). So the univalent branch of the Wave Lemma loses only an additive amount that grows linearly in the iterate n <= M^3, and the multiplicative factor 2^{-n} appears only in the vertical branch (D.3.2.2.3).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2",
+   "parent": "D.3.2.2.4.2.1",
+   "title": "Proof: lifts to the universal covers and a decomposition of the wave into O(ln m) classes",
+   "statement": "Pass to universal covers X -> A, X -> B with deck groups mZ and Z; the lifts S_k, k in mZ, are disjoint and permuted by mZ. The claim: after removing O(ln m) outermost curves the first m lifts S^new_0, ..., S^new_{m-1} are pairwise disjoint; then all S^new_k are, so f is injective on S^new. Decompose S = S^0 + S^1 + ... + S^T into disjoint laminations with T = O(ln m) (D.3.2.2.4.2.1.2.1); W(S^t) = O(1) for t > 0 (D.3.2.2.4.2.1.2.2); for S^0 remove O(1) outermost curves (D.3.2.2.4.2.1.2.3).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "harmonic analysis (Whitney decomposition)",
+     "analogy": "decomposing the intervals J^t of the boundary by dyadic length gives O(log m) classes, each handled by one application of the Shift Argument: the standard multiscale decomposition that turns a sum over scales into a logarithmic error",
+     "verdict": "template-only",
+     "source": "Stein, Singular integrals and differentiability properties of functions (1970), ch. VI (Whitney decomposition)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.1",
+   "parent": "D.3.2.2.4.2.1.2",
+   "title": "The classes: a leaf of S^t has an end within 2^t - 1 fundamental intervals, t <= T = O(ln m)",
+   "statement": "H = Z/m acts on the boundary component A_1 containing J. S^0: curves start and end in one fundamental interval; S^t, t > 0: one endpoint in a union of 2^t - 1 fundamental intervals and the interval J^t between the endpoints is a union of exactly 2^t - 1 fundamental intervals. Since there are m fundamental intervals, 2^t - 1 <= m, so t <= log_2(m + 1) (arithmetic: log_le_of_pow_le).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Only the counting of the classes (2^t - 1 <= m gives t <= log_2(m+1)) is closed in Lean (related); the decomposition of the lamination into the classes is the geometric part.",
+   "related": [
+    "MLC.Research.WD2.log_le_of_pow_le"
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2",
+   "parent": "D.3.2.2.4.2.1.2",
+   "title": "W(S^t) = O(1) for t > 0: S^t crosses its shift under H after removing 1-buffers",
+   "statement": "For t > 0 the lamination S^t, after removing 1-buffers, crosses its image under a generator of the deck group H, so the width is bounded by the Shift Argument: W(S^t) <= 2 (+ the buffers).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "hyperbolic geometry",
+     "analogy": "the Shift Argument is the collar lemma for rectangles: a rectangle of width > 2 cannot cross its own translate, as the embedded collar of a short geodesic cannot meet the collar of a crossing geodesic",
+     "verdict": "template-only",
+     "source": "Buser, Geometry and spectra of compact Riemann surfaces, Thm 4.1.1 (collar lemma)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2.1",
+   "parent": "D.3.2.2.4.2.1.2.2",
+   "title": "Shift Argument: a rectangle linked to its conformal shift has width <= 2",
+   "statement": "Let R be a rectangle with horizontal boundary on the boundary of a disk Z and R_1 = f^t(R) its conformal pullback or push-forward, with the horizontal sides in an interval T of the boundary and f^t carrying base, roof and the intervals of R onto those of R_1. If R is linked to R_1 (the endpoints of the bases and roofs interleave in T) then W(R) <= 2.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Lemma 'shift argum' (Appendix, Shift Argument); also KKL Lemma 'shift': W(S^nbr) <= 2 for unbreakable waves over a shifting base",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Lemma and proof read in the TeX source (the bound there is W(R) <= 2)."
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2.1.1",
+   "parent": "D.3.2.2.4.2.1.2.2.1",
+   "title": "Proof of the Shift Argument: buffers, disjointness, a contradiction in the order of T",
+   "statement": "Assume W(R) > 2 and let R^new be R minus two 1-buffers on each side, R^new_1 = f^t(R^new). Since the base of R^new is disjoint from the horizontal boundary of R^new_1, the rectangles R^new and R^new_1 are disjoint; but f^t preserves the order of the endpoints in T, so the linked order forces the endpoints of the two rectangles to interleave, i.e. R^new and R^new_1 intersect: a contradiction.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "Uses Jordan-curve-type separation: two rectangles whose horizontal sides interleave on the boundary of a disk intersect. Needs the order on an interval of the boundary of Z and planar topology."
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.3",
+   "parent": "D.3.2.2.4.2.1.2",
+   "title": "The class S^0 becomes injective after removing O(1) curves",
+   "statement": "For S^0 the lifts S^0_k start and end at pairwise disjoint intervals; after removing an extra O(1) outermost curves the new lifts S^new_l are pairwise disjoint, so f is injective on the remaining wave.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.2.2.4.2.2",
+   "parent": "D.3.2.2.4.2",
+   "title": "Total width of the part with gamma_a = gamma_b",
+   "statement": "By the buffer lemma applied to f^n (degree m <= 2^n) the width of the curves of S' with gamma_a = gamma_b is O(ln 2^n) = O(n) = O_M(1); this is the constant C_M of D.3.2.2 up to a constant factor, with C_M >= c n.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "literature-only",
+   "difficulty": 2
+  },
+  {
+   "id": "D.3.2.2.4.3",
+   "parent": "D.3.2.2.4",
+   "title": "Series step: S' overflows S_a and S_b, so one of them has width >= 4K/3 - 2C",
+   "statement": "If W(S') >= 2K/3 - C and S' overflows S_a and S_b in series (curves of S' contain subcurves of both, in disjoint regions) then W(S') <= W(S_a) (+) W(S_b) and so max(W(S_a), W(S_b)) >= 2 W(S') >= 4K/3 - 2C. (The source writes 4K/3 - O_M(1).)",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.wave_step",
+    "MLC.Research.WD2.extWidth_le_ofReal_hsum"
+   ],
+   "related": [
+    "MLC.Research.WD2.two_mul_hsum_le_max"
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.4",
+   "parent": "D.3.2.2.4",
+   "title": "The pushed-forward subwave is a wave above K_k^iota of the same width",
+   "statement": "After removing O_M(1) buffers and applying the buffer lemma, S_a (or S_b) is mapped by f^n univalently onto a wave above K_k^iota; univalent push-forward preserves the width (conformal invariance), and a wave over a side is mapped to a wave over the image side by an unbreakable push-forward (KKL: if A is a wave over I and F_* acts combinatorially, B inside F_*A^nbr is a wave over F_*I).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, Proposition 'nonbreaking'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Statement read: a wave over I goes to a wave over F_*I when F_* acts combinatorially."
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.5",
+   "parent": "D.3.2.2",
+   "title": "Iteration and termination: the process stops with the vertical estimate",
+   "statement": "Let a wave of width K_0 > 3C be given. Either the vertical estimate holds for it, or there is a wave of width >= 4/3 of it minus C; waves in the fixed surface have bounded width; hence the process stops at a wave with the vertical estimate, whose width is >= K_0, so W(V minus T) >= (2^{-n}/3) K_0.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The source states the repetition 'leading eventually to the contradiction' without the a priori bound; D.3.2.2.5.2 supplies a candidate.",
+   "bfs": [
+    {
+     "field": "order theory (extremal principle)",
+     "analogy": "instead of iterating until a contradiction take a wave of nearly maximal width, which exists because the widths of waves are bounded; the dichotomy applied to it can only give the vertical estimate",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, introduction: by considering the widest wave we must have definite vertical width"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.1",
+   "parent": "D.3.2.2.5",
+   "title": "Geometric growth of the widths along the iteration",
+   "statement": "If K_{j+1} >= 4K_j/3 - C for all j then K_j - 3C >= (4/3)^j (K_0 - 3C); for K_0 > 3C the sequence exceeds every bound.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.wave_growth",
+    "MLC.Research.WD2.wave_unbounded"
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2",
+   "parent": "D.3.2.2.5",
+   "title": "Waves in a fixed surface have bounded width: the missing a priori bound",
+   "statement": "There is B = B(U minus T, M) with W(S) <= B for every wave S in U minus T above a side of some K_k. Candidate: B = W(U minus T, I)/2 + O(M) where I is the marking of the circle of prime ends of T by the M sides. Chain: any lamination of arcs in a marked surface has width <= ||w_can|| + 2 (3|chi| + |I|) (D.3.2.2.5.2.1, D.3.2.2.5.2.2); 2 ||w_can|| <= total width (D.3.2.2.5.2.3); the total width of the marked annulus is at most W(U minus T) + O(M) (D.3.2.2.5.2.4).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "Teichmuller theory / hyperbolic geometry",
+     "analogy": "the canonical lamination is maximal: every valid weighted arc diagram has weight <= canonical weight + 2 per arc, and the number of arcs of a diagram on a surface of Euler characteristic chi with |I| ideal intervals is <= 3|chi| + |I| (the count of arcs of an ideal triangulation)",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL arXiv:2606.27272, appendix 'Ideal markings' and 'The canonical lamination and arc diagram'"
+    }
+   ],
+   "pitfalls": "If this bound is right, the width of a wave in U minus T is at most W(U minus T)/2 + O(M), and the Wave Lemma with W(U minus T) would be a statement of Riemann surface geometry with no dynamics; the dynamics enters only through V minus T (the pullback by f^n). This is a reading that the source does not make and that should be checked before it is used."
+  },
+  {
+   "id": "D.3.2.2.5.2.1",
+   "parent": "D.3.2.2.5.2",
+   "title": "Canonical WAD is maximal and a diagram has at most 3|chi| + |I| arcs",
+   "statement": "For a Riemann surface V with ideal marking I: any valid weighted arc diagram W (induced by a lamination) satisfies W(alpha) <= w_can(alpha) + 2 for every arc alpha, and the number of arcs in the support of any WAD is at most 3|chi(V)| + |I|.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, appendix, subsections 'Weighted arc diagrams' and 'The canonical lamination and arc diagram'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Both statements read."
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2.2",
+   "parent": "D.3.2.2.5.2",
+   "title": "Width of a lamination in a marked surface: W(S) <= ||w_can|| + 2(3|chi| + |I|)",
+   "statement": "A lamination S with leaves in the arcs alpha_1, ..., alpha_r (r <= 3|chi| + |I|, the leaves being disjoint) has W(S) = sum_i W(S(alpha_i)) <= sum_i (w_can(alpha_i) + 2) <= ||w_can|| + 2(3|chi| + |I|). Arithmetic given D.3.2.2.5.2.1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Needs W(S) = sum of the widths of the sublaminations by arc class (additivity for disjoint rectangles)."
+  },
+  {
+   "id": "D.3.2.2.5.2.3",
+   "parent": "D.3.2.2.5.2",
+   "title": "Thick-thin upper bound: 2||w_can|| <= total width W(V, I)",
+   "statement": "For a marked surface (V, I): W(V, I) - O(|chi| + |I|) <= 2||w_can(V, I)|| <= W(V, I) with W(V, I) = sum over I of the local widths. Only the second inequality is needed here and it follows from the local inequality w_can(I) <= W(I).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, Theorem 'Thick-thin decomposition' (label main estimate), first proved in Kahn-Lyubich 'eyes'; Dudko-Lyubich arXiv:2309.02107 Thm 'Thin-Thick Decomposition' (constant depending on the topological type)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Statement read; the error is O(|chi| + |I|), linear."
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2.4",
+   "parent": "D.3.2.2.5.2",
+   "title": "The total width of the marked annulus (U minus T, sides) is at most W(U minus T) + O(M)",
+   "statement": "Let U minus T be the annulus with the inner boundary circle marked by the M intervals (the sides). Then sum over the intervals J of the local width W(J) <= W(U minus T) + O(M) (plus the outer component, which contributes W(U minus T) + O(1)).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "A reading: the local width of a simply connected interval is its width to the complement of its triple, in the universal cover (a strip), and is at most (length/height) + O(1).",
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "the width of the family joining an interval of the boundary to the rest is a conformal capacity, sub-additive over a partition of the plate, and the capacity of the whole circle is the width of the annulus",
+     "verdict": "template-only",
+     "source": "Ahlfors-Beurling, Acta Math. 83 (1950); Garnett-Marshall, Harmonic Measure, ch. IV"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2.4.1",
+   "parent": "D.3.2.2.5.2.4",
+   "title": "Local width of an interval of the inner circle in the strip model",
+   "statement": "In the universal cover of the annulus, the strip R x (0, H) with the lifted marking on R x {0}, an interval J~ of length l has local width W(J) = W(J~, boundary minus 3J~) <= l/H + O(1).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.2.2.5.2.4.1.1",
+   "parent": "D.3.2.2.5.2.4.1",
+   "title": "Strip model of the annulus and of a marked interval",
+   "statement": "The annulus U minus T is conformally {1 < |z| < R}; its universal cover under log is the strip (0, log R) x R with the deck translation 2 pi i; the lifts of the marking are intervals of the bottom line; the height is H = log R and the circumference 2 pi, so W(U minus T) = 2 pi / H.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Needs uniformization of the annulus U minus T (D.1.4.3)."
+  },
+  {
+   "id": "D.3.2.2.5.2.4.1.2",
+   "parent": "D.3.2.2.5.2.4.1",
+   "title": "Comparison with a rectangle: W(J) <= l/H + 1",
+   "statement": "The curves from J~ to the far boundary contain, each, a vertical segment in the rectangle J~ x (0, H) or leave it through a vertical side; by the series/overflow comparison the width is at most the width of the rectangle (l/H) plus the width of the two side pieces (at most 1 each after the triple 3J~ is removed).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.2.2.5.2.4.1.2.1",
+   "parent": "D.3.2.2.5.2.4.1.2",
+   "title": "Width of a Euclidean rectangle (repository Lean)",
+   "statement": "The extremal width of the horizontal segments of (x0, x1] x (y0, y1] is (y1 - y0)/(x1 - x0), and their extremal length is (x1 - x0)/(y1 - y0): extWidth_horizFamily, extLength_horizFamily in Mlc/Research/RectangleModulus.lean.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: extLength_horizFamily, extWidth_horizFamily (Mlc/Research/RectangleModulus.lean)",
+     "url": "repo:Mlc/Research/RectangleModulus.lean",
+     "verified": true,
+     "what": "Proved in the repository (not in this wave's library)."
+    }
+   ],
+   "lean": [
+    "MLC.Research.WD2.rectangle_width_length"
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2.4.1.2.2",
+   "parent": "D.3.2.2.5.2.4.1.2",
+   "title": "Overflow comparison of families (repository Lean)",
+   "statement": "If every curve of Gamma contains a curve of Gamma' then extLength Gamma' <= extLength Gamma (extLength_mono) and extWidth Gamma <= extWidth Gamma' for Gamma subset Gamma' (extWidth_mono).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: extLength_mono, extWidth_mono (Mlc/Research/ExtremalLength.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Proved in the repository."
+    }
+   ],
+   "lean": [
+    "MLC.Research.WD2.overflow_comparison"
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.2.4.2",
+   "parent": "D.3.2.2.5.2.4",
+   "title": "Summation over the M intervals of one period",
+   "statement": "The lengths of the M intervals add up to the circumference 2 pi, so sum_J (l_J / H + O(1)) = 2 pi / H + O(M) = W(U minus T) + O(M).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.sum_local_width_le"
+   ]
+  },
+  {
+   "id": "D.3.2.2.5.3",
+   "parent": "D.3.2.2.5",
+   "title": "Conclusion of the periodic case with the explicit constant",
+   "statement": "If every wave of width above 3C has the vertical estimate V >= waveLoss(n) * width or is followed by a wave of width >= 4/3 of it minus C, and waves have width <= B, then every wave of width above 3C has the vertical estimate. With n <= M^3 the constant is at least waveLoss(M^3) = 2^{-M^3}/3.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WD2.wave_lemma_of_process"
+   ],
+   "pitfalls": "Abstract: the families of waves, the dichotomy (step) and the bound (bdd) are hypotheses; D.3.2.2.2 - D.3.2.2.4 and D.3.2.2.5.2 are the dynamical content."
+  },
+  {
+   "id": "D.3.2.3",
+   "parent": "D.3.2",
+   "title": "Preperiodic case reduces to the periodic case",
+   "statement": "Let K_k be strictly preperiodic and n_1 the least integer with f^{n_1}(K_k) periodic. As in the periodic case either a part of width >= K/3 lifts vertically under iota^{n_1} (estimate with loss 2^{-n_1}/3) or a part of width >= 2K/3 lifts univalently; in the second case push the subwave S_a forward by f^{n_1}: the result is a wave above a side of a periodic little Julia set, of width >= 2K/3 - O_M(1), to which the periodic case applies. The constants compose: the final loss is the product of the two losses (waveLoss_mul: waveLoss a * waveLoss b = waveLoss(a+b)/3), at least waveLoss(n_1 + M^3)/3 up to the factor 2/3.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, proof of the Wave Lemma, preperiodic case (last paragraph)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Reduction stated in one paragraph."
+    }
+   ],
+   "pitfalls": "The source does not compute the constant of the preperiodic case; the product of losses is the natural reading, n_1 <= M is not stated."
+  },
+  {
+   "id": "D.3.2.3.1",
+   "parent": "D.3.2.3",
+   "title": "The preperiod n_1 of a preperiodic K_k is at most M",
+   "statement": "The least n_1 with f^{n_1}(K_k) periodic is at most the number of members of the forward invariant collection, which is at most M (the orbit of K_k consists of distinct members until it enters a cycle).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "n_1 <= M is not stated in the source; it follows from the finiteness of the collection.",
+   "needs_def": "forward invariant finite collections of little Julia sets"
+  },
+  {
+   "id": "D.3.2.3.2",
+   "parent": "D.3.2.3",
+   "title": "Vertical case under iota^{n_1}: the same estimate with the loss 2^{-n_1}/3",
+   "statement": "If a part of S of width >= K/3 lifts vertically under iota^{n_1} then W(V minus T) >= (2^{-n_1}/3) K by the pullback law for f^{n_1} of degree 2^{n_1}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "related": [
+    "MLC.Research.WD2.extWidth_vertical_ge"
+   ]
+  },
+  {
+   "id": "D.3.2.3.3",
+   "parent": "D.3.2.3",
+   "title": "Univalent case: push S_a forward by f^{n_1} and apply the periodic case; the losses compose",
+   "statement": "Otherwise S_a (a subwave of S' of width >= 2K/3 - O_M(1)) is pushed forward by f^{n_1} to a wave above a side of a periodic little Julia set; the periodic case with the loss 2^{-n_2}/3, n_2 <= M^3, gives W(V minus T) >= (2/3) (2^{-n_2}/3) K - O_M(1). Losses compose multiplicatively: waveLoss a * waveLoss b = waveLoss(a+b)/3.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "The constant of this branch is not computed in the source; the composition law is the arithmetic of the natural reading.",
+   "related": [
+    "MLC.Research.WD2.waveLoss_mul"
+   ]
+  },
+  {
+   "id": "D.3.2.4",
+   "parent": "D.3.2",
+   "title": "Uniformity in M: the loss 2^{-M^3}/3 is not uniform; what a p-uniform Wave Lemma needs",
+   "statement": "For the number of sides M of the order of the relative period p, the constant c(M) >= 2^{-M^3}/3 of the proof is not uniform in p (waveLoss(M^3) tends to 0 faster than any power of 1/M). A p-uniform Wave Lemma (a constant c_0 > 0 and a threshold C_0, independent of p, with W(V minus T) >= c_0 W(S) for W(S) >= C_0) would need the vertical case to lose O(1) instead of 2^{-n} for the iterates n that occur, which the published proofs obtain only for primitive parabolically bounded types.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, introduction (wave case) and section 'The wave case'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "For parabolically bounded primitive types, waves localized in one limb are treated with the near-translational dynamics so that unbounded iterates act like one iterate."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "number theory / ergodic theory",
+     "analogy": "the Denjoy-Koksma inequality: for a rotation with convergent denominator q_n, Birkhoff sums over q_n steps of a function of bounded variation deviate from q_n times the mean by at most the variation, a bound independent of q_n; the near-rotation dynamics of a satellite flower (r/p near alpha) suggests that iterates of length p act with an error independent of p",
+     "verdict": "template-only",
+     "source": "Denjoy-Koksma, Kuipers-Niederreiter, Uniform distribution of sequences, ch. 2, Thm 5.1"
+    }
+   ],
+   "pitfalls": "KKL's near-translation mechanism is proved for primitive parabolically bounded types. At a satellite flower f permutes the p petals by the rotation r/p and the return map f^p fixes each petal and is near-parabolic at alpha (a translation in Fatou coordinates up to a controlled error); whether the translation mechanism applies to unbounded iterates of f^p there is open."
+  },
+  {
+   "id": "D.3.2.4.1",
+   "parent": "D.3.2.4",
+   "title": "The constant of the proof tends to 0 with M",
+   "statement": "For every c > 0 there is M with waveLoss(M^3) = 1/(3 * 2^{M^3}) < c.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.exists_waveLoss_lt"
+   ],
+   "pitfalls": "This is a property of the constant of the proof and gives no counter-example to the lemma."
+  },
+  {
+   "id": "D.3.2.4.2",
+   "parent": "D.3.2.4",
+   "title": "Only the vertical branch loses a multiplicative factor",
+   "statement": "In the proof the factor 2^{-n} comes only from the pullback law for the degree 2^n map f^n applied to the vertical family of U^n minus T; the univalent branch and the buffer lemma lose additive amounts O(1 + ln d). A p-uniform lemma needs either that the vertical branch can be avoided or that its loss is O(1).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.2.4.3",
+   "parent": "D.3.2.4",
+   "title": "A p-uniform Wave Lemma at a satellite flower",
+   "statement": "Open. Let F be a psi-bullet-ql map whose first renormalization is satellite of relative period p, T = b_F and S a wave over a side of a little bush. There are c_0 > 0 and C_0, independent of p, with W(V minus T) >= c_0 W(S) whenever W(S) >= C_0.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "pitfalls": "Without it the jump alternative of D.3.3 has a constant that depends on p (D.3.3.4.2.3.2.3).",
+   "bfs": [
+    {
+     "field": "parabolic dynamics (Fatou coordinates)",
+     "analogy": "the return map f^p near alpha of a satellite parameter is a perturbed parabolic germ with p petals; in the Fatou coordinate of a petal it is z -> z + 1 up to a controlled error, so unbounded iterates act like one iterate on each petal: the mechanism of KKL for parabolically bounded types, available at the flower",
+     "verdict": "template-only",
+     "source": "Inou-Shishikura, The renormalization for parabolic fixed points and their perturbations (survey reference [24]); Shishikura, Annals 1998"
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.4.3.1",
+   "parent": "D.3.2.4.3",
+   "title": "Reduction to the vertical branch and to waves localized in one limb",
+   "statement": "It suffices that (a) a wave of the flower is, up to O(1) width, localized over the sides of one little bush (so that its iterates under f^p stay in one limb), and (b) for such waves the vertical family of the iterate can be pushed to V minus T with loss O(1).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, introduction: 'most of a wave is localized to a single limb' and 'near-translational part of the dynamics'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "The mechanism for parabolically bounded primitive types."
+    }
+   ],
+   "pitfalls": "Whether satellite flowers admit the near-translation of KKL for the iterates f^{pn} on the petals (Fatou coordinates of the near-parabolic return map) is not known.",
+   "bfs": [
+    {
+     "field": "parabolic dynamics (Fatou coordinates)",
+     "analogy": "unbounded iterates of f^p on a petal act as a translation in the Fatou coordinate, so a vertical family pushed forward by f^{pn} loses O(1), not 2^{-pn}",
+     "verdict": "template-only",
+     "source": "Inou-Shishikura (survey reference [24]); KKL arXiv:2606.27272, introduction (wave case)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.1",
+   "parent": "D.3.3",
+   "title": "Input: a delta-almost periodic rectangle of width >= K/20 between neighboring bushes",
+   "statement": "The conversion of D.3.3 starts from the second alternative of the pull-off for non-periodic rectangles: if W_bullet(F_{n,i}) = K >> 1 and W_bullet(F) < 2K, then the (n-1)-th psi-bullet renormalization F_{n-1} has a delta-almost periodic rectangle R with W(R) >= K/20 between two neighboring bushes of its satellite flower. The node collects the definition (D.3.3.1.1), the existence statement and its status for unbounded periods (D.3.3.1.2) and the reading in levels of the tower (D.3.3.1.3).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (v3), TeX: Definition 'delta-almost periodic' and Theorem 'prim pull-off'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Definition and statement read in the TeX source."
+    }
+   ],
+   "pitfalls": "The existence of R is the negation of the amplification alternative: for unbounded periods it is the content of D.2.3 (other cluster).",
+   "bfs": [
+    {
+     "field": "Thurston theory of branched coverings",
+     "analogy": "a delta-almost periodic rectangle is an almost invariant weighted arc system of the pullback map, the analogue of an eigenvector of the Thurston pullback matrix with eigenvalue close to 1; its absence is the analogue of the absence of a Thurston obstruction (Levy cycle)",
+     "verdict": "template-only",
+     "source": "Douady-Hubbard, A proof of Thurston's topological characterization of rational functions, Acta Math. 171 (1993)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.1.1",
+   "parent": "D.3.3.1",
+   "title": "Definition of a delta-almost periodic rectangle",
+   "statement": "A proper rectangle R in V minus b^{[1]} connecting b^{[1]}_a and b^{[1]}_{a+1} is delta-almost periodic if R represents a genuine periodic arc and has a vertical sublamination G of F(R) with W(G) >= (1-delta) W(R) such that for all s <= 10 p-bar: (I) under the immersion G lifts to G^s = (iota^{s p_1})^*(G) in U^{s p_1} minus b^{[1]}, still connecting b_a, b_{a+1}; (II) G^s overflows the periodic lift R^{(s)} of R: every curve is l_a # gamma' # l_{a+1} with gamma' in the full family of R^{(s)} and with the components of l_a minus b_a^{(s p_1)}, l_{a+1} minus b_{a+1}^{(s p_1)} trivial for proper homotopy.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "weighted arc diagrams, genuine periodic arcs, laminations and their lifts under iota"
+  },
+  {
+   "id": "D.3.3.1.2",
+   "parent": "D.3.3.1",
+   "title": "Existence of the rectangle: Theorem on non-periodic rectangles (bounded periods only)",
+   "statement": "Dudko-Lyubich: for every bound p-bar on the renormalization periods, every small delta > 0 and every n >> (p-bar, delta) 1: if W_bullet(F_{n,i}) = K >> (p-bar, delta, n) 1 then (P) W_bullet(F) >= 2K or (S) the n-th renormalization is satellite and F_{n-1} has a delta-almost periodic rectangle with W(R) >= K/20. For relative periods not bounded by a p-bar no such statement exists: for primitive combinatorics the vertical dominance needs the thresholds M(p); for satellite combinatorics the dichotomy (P)/(S) with delta independent of p is exactly D.2 together with D.2.3.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Theorem 'prim pull-off', proof in section 'Pull-off for non-periodic rectangles'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Published for bounded p-bar."
+    }
+   ],
+   "pitfalls": "Published for each fixed p-bar with thresholds that depend on (p-bar, delta); for unbounded satellite periods open.",
+   "bfs": [
+    {
+     "field": "combinatorics (entropy)",
+     "analogy": "positive core entropy of the Hubbard tree forces a definite loss of horizontal weight under pullback (primitive case: Kahn, cloning of cross sections in KKL); zero entropy, as for satellite combinatorics, leaves periodic horizontal rectangles, the case (S)",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn arXiv:math/0609045; KKL arXiv:2606.27272, introduction and appendix on cloning"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.1.3",
+   "parent": "D.3.3.1",
+   "title": "Reading in the levels of the tower: the jump is at the level n, the wave at the level n - 1",
+   "statement": "Write Y_j = W_bullet(R^{j bullet} F) for the levels of the tower of F and K = Y_n. The rectangle lives in the plane of F_{n-1} (level n-1) and the pull-off for periodic rectangles applied to F_{n-1} gives either W_bullet(F_{n+1}) >= C_delta (K/20) (jump Y_{n+1} >= C Y_n at the level n, alternative (ii)) or W_bullet(F_{n-1}) >= C_delta (K/20) (wave: Y_{n-1} >= C Y_n, alternative (iii)). The shallow level of the dichotomy of D.0 is the level k of the pair (k, n') with k + n' = n; alternatives (ii) and (iii) depend on k + n' only.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "pitfalls": "Index bookkeeping only; in the Lean tower Jumps C m is C * W_m <= W_{m+1} and Wave T C m is C * W_m <= W_{m-1} (WD2Alternatives)."
+  },
+  {
+   "id": "D.3.3.2",
+   "parent": "D.3.3",
+   "title": "Grotzsch step: the part of the rectangle outside the lift is C_{0,delta} times wider",
+   "statement": "In the non-spiraling and the spiraling case a (1-delta) part G^q of the rectangle first passes through a lamination G_a (between curves l_1, l_2, resp. spiraling around b_a) and then through the periodic lift R^{(q)}; since W(R^{(q)}) = W(R) = K, the Grotzsch inequality gives (1-delta) K <= W(G^q) <= K (+) W(G_a), so W(G_a) >= ((1-delta)/delta) K = C_{0,delta} K, with C_{0,delta} -> infinity as delta -> 0.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX eq. Grotzsch:ineq in the proof of the theorem on periodic rectangles",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The displayed chain (1-delta) W(R) <= W(G^q) <= W(R^{(q)}) (+) W(G_a) = W(R) (+) W(G_a)."
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.2.1",
+   "parent": "D.3.3.2",
+   "title": "The series structure: G^q overflows G_a and then R^{(q)}",
+   "statement": "Every curve of G^q contains a subcurve in G_a (the first shortest subarc between l_1 and l_2, or the spiraling part) followed by a subcurve in the full family of R^{(q)}, in disjoint regions; and W(R^{(q)}) = W(R) since R^{(q)} is a lift of R.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "restriction of a lamination between two curves; lifts of rectangles under f^{s p_1}"
+  },
+  {
+   "id": "D.3.3.2.2",
+   "parent": "D.3.3.2",
+   "title": "The arithmetic with the explicit constant (Lean)",
+   "statement": "If extWidth Gamma >= ofReal((1-delta) K), extWidth Gamma_2 <= ofReal K, and Gamma overflows Gamma_1 and Gamma_2 in disjoint measurable regions, then extWidth Gamma_1 >= ofReal(((1-delta)/delta) K); (1-delta) K <= K (+) W implies W >= ((1-delta)/delta) K and the constant is sharp.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.extWidth_ge_cDelta_of_series",
+    "MLC.Research.WD2.width_ge_of_hsum_ge",
+    "MLC.Research.WD2.hsum_cDelta"
+   ]
+  },
+  {
+   "id": "D.3.3.3",
+   "parent": "D.3.3",
+   "title": "Spiraling numbers: the case split",
+   "statement": "For the curves gamma of R put t_a(gamma) the spiraling number around b^{[1]}_a (the number of Dehn twists of gamma around b_a relative to the geodesic continuum Pi). (A) the numbers for two curves of R differ by at most 1; (B) for the lift gamma_s in R^{(s)}, t_a(gamma_s) <= t_a(gamma) / 2^s, since f^{s p_1} has degree 2^s on the bush. Consequently either t_a <= 4 for all curves (non-spiraling case, D.3.3.4) or t_a >= 4 for all curves (spiraling case, D.3.3.5), and a lift to R^{(s)} spirals strictly less than the curve when t_a >= 4, s >= 1.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.3.1",
+   "parent": "D.3.3.3",
+   "title": "Properties (A) and (B): the mapping class group of the twice-holed disk",
+   "statement": "The pure mapping class group of the sphere with the three punctures a, b, infinity is trivial; with a, b replaced by disks it is Z^2 generated by the Dehn twists around the two disks. A path from b_a to b_{a+1} in a neighborhood of b_a, Pi, b_{a+1} is described by two integers (spiraling numbers). (A) holds because two disjoint curves can be put in minimal position with Pi simultaneously; (B) because f^{s p_1}: b_a^{(s p_1)} -> b_a has degree 2^s.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX, subsection 'Spiraling numbers' (Remark on MCG, properties A, B)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statements and the justification quoted."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology / mapping class groups",
+     "analogy": "spiraling numbers are the Z^2 = pure MCG of the twice-holed disk; a Dehn twist of order t costs about log t in the Teichmuller metric (Rafi, Minsky product regions), which is why spiraling reaches the jump alternative only through the Wave Lemma",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584; Farb-Margalit, A primer on mapping class groups, section 3"
+    }
+   ],
+   "needs_def": "mapping class groups of surfaces with boundary; minimal position of arcs"
+  },
+  {
+   "id": "D.3.3.3.2",
+   "parent": "D.3.3.3",
+   "title": "The exhaustive dichotomy and the strict decrease under lifting (Lean)",
+   "statement": "For a family of natural numbers t_i with t_i <= t_j + 1 for all i, j: all t_i <= 4 or all t_i >= 4. If t' <= t / 2^s with s >= 1 and t >= 4 then t' < t.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.spiral_dichotomy",
+    "MLC.Research.WD2.spiral_halving"
+   ]
+  },
+  {
+   "id": "D.3.3.4",
+   "parent": "D.3.3",
+   "title": "Non-spiraling case: either a wave at the shallow level or a deeper family",
+   "statement": "If t_a(gamma) <= 4 for all gamma then, with q = 10 p-bar, curves of R^{(3)} do not spiral around b_a^{(3)}, so the curve l_2 separates the base of R^{(q)} from b_a (D.3.3.4.1); the part G_a of R between l_1 and l_2 has W(G_a) >= C_{0,delta} K (D.3.3.2); and either G_a is a wave above a side of a level-2 bush (alternative (iii), D.3.3.4.2.1) or a substantial part of G_a runs between two level-2 bushes and is pushed to a family in V minus b^{[2]} (D.3.3.4.2.2 - D.3.3.4.2.4).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "the dichotomy 'wave' versus 'family between two bushes' is the dichotomy between a short and a long curve in the pants decomposition of the sphere with the flower removed: a wide rectangle either wraps a boundary component (twist, cost log) or crosses between two boundaries (cost: degree)",
+     "verdict": "template-only",
+     "source": "Minsky, Extremal length estimates and product regions in Teichmuller space, Duke 1996"
+    }
+   ],
+   "pitfalls": "Published for bounded p-bar with all constants depending on p-bar."
+  },
+  {
+   "id": "D.3.3.4.1",
+   "parent": "D.3.3.4",
+   "title": "The curve l_2 separates the base of R^{(q)} from b_a",
+   "statement": "By (B) a curve of R^{(3)} has spiraling number <= t/8 < 1, so it does not spiral; hence the curve l_2 (built from the lifts b', b'', b''', b^{iv} of b_{a+1}) separates the base of R^{(q)} from b^{[1]}_a. Uses q = 10 p-bar and q p_1 > 10 p_2.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "separation of bushes by arcs in the complement of lifted bushes"
+  },
+  {
+   "id": "D.3.3.4.2",
+   "parent": "D.3.3.4",
+   "title": "Analysis of G_a: omission of a level-2 bush or passage through both",
+   "statement": "Either a substantial part of G_a omits b^{[2]}_{i_1} or b^{[2]}_{i_2} (then it contains a wide wave above a side of one of them: (iii) by the Wave Lemma, D.3.3.4.2.1) or a substantial part travels through both (a wide lamination L between them: D.3.3.4.2.2, then D.3.3.4.2.3 and D.3.3.4.2.4).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "hyperbolic geometry / mapping class groups",
+     "analogy": "a long rectangle in a surface with several boundary components either wraps one boundary (twist: a wave) or crosses between two boundaries (an essential arc between two bushes)",
+     "verdict": "template-only",
+     "source": "Farb-Margalit, A primer on mapping class groups, sections 1.2 and 3.1 (arcs and curves, Dehn twists)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.1",
+   "parent": "D.3.3.4.2",
+   "title": "Omission: a wide wave above a side of a level-2 bush, so W_bullet(F) >= C_delta K",
+   "statement": "If a substantial part of G_a omits b^{[2]}_{i_1} or b^{[2]}_{i_2}, then G_a contains a wave of width >= c C_{0,delta} K above one of the sides of these bushes; the Wave Lemma (D.3.2) gives W_bullet(F) >= C_delta K, the third alternative (iii).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "pitfalls": "The constant C_delta contains the constant c(M) of the Wave Lemma with M the number of sides of the bushes involved: for bounded p-bar a constant, for unbounded periods not uniform (D.3.2.4).",
+   "bfs": [
+    {
+     "field": "extremal combinatorics (pigeonhole)",
+     "analogy": "a family of weight at least K/20 on a canonical arc system with at most 3|chi| + |I| arcs has an arc of weight at least K/(20 (3|chi| + |I|)); the omission of a wave above a side of a level-2 bush is the case in which that arc is not an essential arc between two bushes",
+     "verdict": "template-only",
+     "source": "KKL arXiv:2606.27272, canonical WAD maximality and the arc count"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.2",
+   "parent": "D.3.3.4.2",
+   "title": "Passage through both bushes: a wide lamination L between b^{[2]}_{i_1} and b^{[2]}_{i_2}",
+   "statement": "A substantial part of G_a restricts to a lamination L of width >= c C_{0,delta} K whose curves run from b^{[2]}_{i_1} to b^{[2]}_{i_2} in V minus b^{[2]}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.4.2.3",
+   "parent": "D.3.3.4.2",
+   "title": "Push-forward of L: a family F in V minus b^{[2]} from b^{[2]}_0 with W(F) >= c(p-bar) C_{0,delta} K",
+   "statement": "Pushing L by f_* and iota^* (the number of iterations and the degree are bounded in terms of p-bar, by the transformation rules for holomorphic maps between surfaces with boundary) gives a family F of non-trivial proper curves in V minus b^{[2]} starting at b^{[2]}_0 with W(F) >=_{p-bar} C_{0,delta} K. The multiplicative loss c(p-bar) is the reciprocal of the degree of the pushed iterate.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "potential theory / conformal geometry",
+     "analogy": "the pullback law W(Gamma_X) <= d W(Gamma_Y) for a branched covering of degree d is sharp for z -> z^d between annuli, where the width of the cover is exactly d times that of the base; the loss 1/d of the push-forward of a family cannot be improved by the covering law alone",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Conformal invariants, section 4; repository: extWidth_pullback_le, extLength_circleFamily (round annulus)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.3.1",
+   "parent": "D.3.3.4.2.3",
+   "title": "Transformation rules for holomorphic maps between surfaces with boundary",
+   "statement": "Let i: S' -> S be holomorphic between compact Riemann surfaces with boundary. (i) If a boundary component J' is mapped with degree d to a boundary component J then W(J') <= d W(J); (ii) if an arc a' is mapped to an arc alpha then W(alpha') <= W(alpha). For a holomorphic map of rectangles Pi' -> Pi that extends to homeomorphisms of the horizontal sides: W(Pi') <= W(Pi).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Lemma 'generaltransform rules' and Lemma 'tranform rule for rectangles'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The statements."
+    }
+   ],
+   "pitfalls": "The repository has the area-multiplicity form (extWidth_pullback_le) for families of curves and C^1 maps."
+  },
+  {
+   "id": "D.3.3.4.2.3.2",
+   "parent": "D.3.3.4.2.3",
+   "title": "How large is the loss: the exponent of the degree, and its price in delta",
+   "statement": "The push-forward loses the factor 1/d, d = 2^e the degree of the iterate pushed. A loss with exponent e forces the almost-periodicity parameter to be delta <= 1/(1 + 3 * 2^e * C) for a final jump factor C (D.3.3.4.2.3.2.3), and then the amplification threshold p_0(delta) of case (P) must not exceed the period (circularity). The exponent e = e(p-bar) is not given in the source (D.3.3.4.2.3.2.1).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Riemann surfaces",
+     "analogy": "for the covering z -> z^d of annuli the width of the cover is exactly d times that of the base, so the loss 1/d of a push-forward cannot be improved by the covering law alone",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Conformal invariants, section 4; repository: extWidth_pullback_le, extLength_circleFamily"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.3.2.1",
+   "parent": "D.3.3.4.2.3.2",
+   "title": "The exponent is only said to be 'bounded in terms of p-bar'",
+   "statement": "The source: 'the number of iterations and the degree is bounded in terms of p-bar'. Candidates read from the proof: iterates of f^{p_1} up to s <= q = 10 p-bar (the range of the spiraling numbers), with degree 2^s on the bushes, so e is at least of the order of p-bar; the exact exponent is not stated and was not derived here.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "Any p-uniform statement must beat an exponent growing at least linearly in p-bar, i.e. avoid the pullback law."
+  },
+  {
+   "id": "D.3.3.4.2.3.2.2",
+   "parent": "D.3.3.4.2.3.2",
+   "title": "The loss of the push-forward is at least 1/d (the covering law)",
+   "statement": "If curves of Gamma_X are carried to curves of Gamma_Y by a map of area multiplicity <= d, then W(Gamma_Y) >= W(Gamma_X)/d (pullback law, repository: extWidth_pullback_le); for the wave case with width >= K/3 this is extWidth_vertical_ge: W >= waveLoss(n) K with waveLoss n = 1/(2^n * 3).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "related": [
+    "MLC.Research.WD2.extWidth_vertical_ge",
+    "MLC.Research.WD2.waveLoss_anti"
+   ],
+   "lean": [
+    "MLC.Research.WD2.pullback_law"
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3",
+   "parent": "D.3.3.4.2.3.2",
+   "title": "Consequence for delta: the jump factor C_delta times the loss must reach the target C",
+   "statement": "For C > 0: C <= C_delta * waveLoss(e) iff delta <= deltaOfLoss C e = 1/(1 + 3 * 2^e * C). If the amplification of case (P) needs p >= p_0(delta) then the pair (e, p) must satisfy p >= p_0(deltaOfLoss C e): the loss exponent and the period are tied.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.1",
+   "parent": "D.3.3.4.2.3.2.3",
+   "title": "Arithmetic: C <= C_delta * 2^{-e}/3 iff delta <= 1/(1 + 3 * 2^e * C), and delta -> 0 with e",
+   "statement": "For C > 0, delta > 0, e natural: C <= cDelta delta * waveLoss e iff delta <= deltaOfLoss C e, and for every eps > 0 there is e with deltaOfLoss C e < eps.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.le_cDelta_mul_waveLoss_iff",
+    "MLC.Research.WD2.exists_deltaOfLoss_lt"
+   ],
+   "related": [
+    "MLC.Research.WD2.deltaOfLoss_pos"
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2",
+   "parent": "D.3.3.4.2.3.2.3",
+   "title": "Circularity with the amplification threshold p_0(delta)",
+   "statement": "Case (P) of the theorem on non-periodic rectangles needs n >> (p-bar, delta) 1, i.e. a relative period p >= p_0(delta) with p_0(delta) -> infinity as delta -> 0. If the loss exponent e = e(p) grows with the period, the requirement p >= p_0(deltaOfLoss C e(p)) is a condition on the growth of e.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.1",
+   "parent": "D.3.3.4.2.3.2.3.2",
+   "title": "The dependence of p_0 on delta is not stated in the source",
+   "statement": "The theorem on non-periodic rectangles says 'n >> (p-bar, delta) 1' and 'K >> (p-bar, delta, n) 1' with no rate; the proof uses the covering lemma with q = (10 p-bar + 3) p_n and the Quasi-Additivity Law with p_n >> (delta_1, p-bar) 1.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX proof of Theorem 'prim pull-off' (Quasi-Additivity Law with p_n >> 1)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Qualitative thresholds only."
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.2",
+   "parent": "D.3.3.4.2.3.2.3.2",
+   "title": "Conditional arithmetic: a polynomial threshold forces a logarithmic loss exponent",
+   "statement": "Suppose p_0(delta) <= delta^{-kappa} for a fixed natural kappa (an assumption made here; no source states it). Then p >= p_0(deltaOfLoss C e) forces (1 + 3 * 2^e * C)^kappa <= p, hence 2^{e kappa} <= p and e * kappa <= log_2 p for C >= 1/3: the loss exponent can grow at most logarithmically in the period. The exponents e ~ M^3 (Wave Lemma with M ~ p) and e ~ p-bar (iterates of the push-forward) both violate this.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.2.1",
+   "parent": "D.3.3.4.2.3.2.3.2.2",
+   "title": "The arithmetic lemma (Lean)",
+   "statement": "For C >= 1/3 real, e, kappa natural, p real: (1 + 3 * 2^e * C)^kappa <= p implies 2^{e kappa} <= p; for naturals 2^{e kappa} <= p implies e kappa <= log_2 p.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.two_pow_le_of_circularity",
+    "MLC.Research.WD2.exponent_le_log_of_circularity"
+   ],
+   "pitfalls": "The hypothesis p_0(delta) <= delta^{-kappa} is an assumption introduced here to quantify the circularity; if p_0 grows faster (for instance exponentially in 1/delta) the constraint is stronger."
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.2.2",
+   "parent": "D.3.3.4.2.3.2.3.2.2",
+   "title": "Instances: exponents of the proofs against the logarithmic bound",
+   "statement": "The Wave Lemma loss has e <= M^3 with M of the order of p (sides of the p little bushes), and M^3 kappa <= log_2 p is false for p >= 2 and kappa >= 1; the push-forward of D.3.3.4.2.3.2.1 has e at least linear in p-bar. So, under the assumption of D.3.3.4.2.3.2.3.2.2, neither loss is compatible with a delta that gives a fixed jump factor: a p-uniform conversion has to avoid the pullback law, not only to estimate its constants.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "Conditional on the polynomial threshold and on the readings of the exponents; the unconditional statement is that the sources prove only the bounded case."
+  },
+  {
+   "id": "D.3.3.4.2.4",
+   "parent": "D.3.3.4.2",
+   "title": "Vertical or horizontal part of F: alternative (iii) or alternative (ii)",
+   "statement": "The family F of non-trivial proper curves in V minus b^{[2]} starting at b^{[2]}_0 splits into the vertical part (landing at the boundary of V) and the horizontal part (landing at b^{[2]}). If the vertical part is substantial, W_bullet(F) >= c W(F) (alternative (iii) at the shallow level); if the horizontal part is substantial, W_bullet(F_2) >= c W(F) (alternative (ii)).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "electrical networks",
+     "analogy": "the current from the bush b^{[2]}_0 splits between the outer boundary (vertical part) and the other bushes (horizontal part); the width of the whole family is at most the sum of the widths of the two parts (parallel law)",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, appendix"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.4.2.4.1",
+   "parent": "D.3.3.4.2.4",
+   "title": "Vertical part: W(F_v) <= W(V minus b_F) = W_bullet(F)",
+   "statement": "A curve of F_v from b^{[2]}_0 to the boundary of V contains, after its last exit from the hull b_F, a curve of the family connecting b_F to the boundary of V; so F_v overflows the family of W_bullet(F) and W(F_v) <= W_bullet(F).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "The repository has the overflow monotonicity (extLength_mono); the family of connecting arcs (not loops) and the last-exit argument are not formalized.",
+   "needs_def": "families of arcs connecting a hull to the boundary of a domain (the repository's moduli use separating loops)"
+  },
+  {
+   "id": "D.3.3.4.2.4.2",
+   "parent": "D.3.3.4.2.4",
+   "title": "Horizontal part: lemma reverse to the Sup-Chain Rule",
+   "statement": "If in the plane of F = R^{n_0 bullet} G there is a non-trivial horizontal lamination L in V minus b^{[n]} emerging from b^{[n]}_0 and landing at b^{[n]}, then W(R^{(n_0+n) bullet} G) >= W(L): L lifts univalently to a horizontal lamination in the plane of G and then to a vertical lamination in the plane of R^{(n_0+n) bullet} G.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Lemma 'reverse to sup chain rule'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statement and proof read."
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.5",
+   "parent": "D.3.3",
+   "title": "Spiraling case: a wave above a side of b_a, so W_bullet(F) >= C_delta K",
+   "statement": "If t_a(gamma) >= 4 for all curves, then by (B) the curves of G^1 spiral strictly less around b_a than the curves of R^{(1)}, so they first spiral around b_a before continuing in R^{(1)}; the Grotzsch inequality gives a wide lamination G_a with W(G_a) >= C_{2,delta} W(R) which is a wave above one of the sides of b_a; the Wave Lemma gives W_bullet(F) >= C_delta K (alternative (iii)).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Uses the Wave Lemma with M the number of sides of the bush b_a: p-dependent constant (D.3.2.4).",
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "twisting t times around a short curve costs log t in the Teichmuller metric (Rafi, Minsky product regions), so a rectangle that spirals t >= 4 times gains a wide wave only through a polynomial gain in extremal length, absorbed by the Wave Lemma",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584; Minsky, Duke Math. J. 83 (1996)"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.5.1",
+   "parent": "D.3.3.5",
+   "title": "The curves of G^1 first spiral around b_a",
+   "statement": "Since t_a(gamma_1) < t_a(gamma) for the lifts (D.3.3.3.2: lifting under degree 2^s strictly decreases a spiraling number >= 4), every curve of G^1 first winds around b_a and only then continues in the full family of R^{(1)}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.5.2",
+   "parent": "D.3.3.5",
+   "title": "Grotzsch gives the wave, the Wave Lemma gives the shallow-level estimate",
+   "statement": "(1-delta) K <= W(G^1) <= W(R^{(1)}) (+) W(G_a) gives W(G_a) >= C_{2,delta} K (D.3.3.2.2); G_a is a lamination of curves winding around b_a, hence a wave above a side of b_a; the Wave Lemma (D.3.2.2) gives W(V minus b_F) >= c(M) W(G_a).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "electrical networks (Rayleigh monotonicity)",
+     "analogy": "extremal width is the effective conductance of the network of curves (Duffin): it increases when curves are added and decreases when they are removed, which is the monotonicity extWidth_mono used to pass from the Grotzsch wave to the shallow-level estimate",
+     "verdict": "transfers-as-theorem",
+     "source": "Duffin, The extremal length of a network, J. Math. Anal. Appl. 5 (1962); Doyle-Snell, Random walks and electric networks (1984), ch. 1"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.6",
+   "parent": "D.3.3",
+   "title": "Assembly: the alternatives (ii) and (iii) with C_delta, and the exponent C_delta^n",
+   "statement": "Collecting D.3.3.4 and D.3.3.5, with K replaced by K/20: for every small delta, W_bullet(F_2) >= C_delta K or W_bullet(F) >= C_delta K with C_delta -> infinity as delta -> 0 for fixed p-bar; the second alternative is the shallow-level estimate. Applied repeatedly at the levels n, n+1, ..., 2n it gives either amplification by 2 at the distance n or W_bullet(R^{2n bullet} G) >= C_delta^n K, which contradicts the Teichmuller contraction W = O(Delta^{nm}) when C_delta >> Delta.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.6.1",
+   "parent": "D.3.3.6",
+   "title": "Absorption of the constants: C_delta -> infinity as delta -> 0 for fixed p-bar",
+   "statement": "The output constant is C_delta = C_{0,delta} * c(p-bar) / 20 with C_{0,delta} = (1-delta)/delta (D.3.1.2) and c(p-bar) the product of the p-bar-dependent losses (Wave Lemma, push-forward); for fixed p-bar it tends to infinity as delta -> 0, and delta can be chosen with C_delta above any Delta (exists_delta_cDelta_gt).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "related": [
+    "MLC.Research.WD2.exists_delta_cDelta_gt",
+    "MLC.Research.WD2.cDelta_anti"
+   ],
+   "lean": [
+    "MLC.Research.WD2.exists_delta_mul_cDelta_gt"
+   ]
+  },
+  {
+   "id": "D.3.3.6.2",
+   "parent": "D.3.3.6",
+   "title": "The jump chain: amplification at the distance n or growth C^n",
+   "statement": "If at each of the levels n + j, j < n, either 2 Y_{n+j} <= Y_0 or C Y_{n+j} <= Y_{n+j+1}, with C >= 1 and Y positive, then 2 Y_n <= Y_0 or C^n Y_n <= Y_{2n}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WD2.jump_chain"
+   ]
+  },
+  {
+   "id": "D.3.3.6.3",
+   "parent": "D.3.3.6",
+   "title": "Contradiction with the Teichmuller contraction W = O(Delta^{nm})",
+   "statement": "If W_bullet[(R^{n bullet})^m F] >= c_F C_delta^{n(m-1)} K and W(Y_{nm} minus X_{nm}) = O_F(Delta^{nm}) with Delta << C_delta, then the growth beats the bound: no such tower exists at a record, which gives the a priori beau psi-bullet bounds for bounded type. For unbounded periods the base Delta_p of the contraction and C_delta both depend on p and the comparison is not available (the reason for Lemma G).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Theorem 'A priori beau psi-bullet-bounds' and Proposition 'Teichm contr'; repository: WidthTower.aPrioriBounds_of_expGrowth (RecordArgument.lean)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The contradiction and its abstract form."
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.7",
+   "parent": "D.3.3",
+   "title": "From psi-bullet widths to the widths of the tower",
+   "statement": "The alternatives of D.3.3.6 are inequalities between the widths W_bullet(F_n) = W(V minus b), not between the quadratic-like widths W(f_n) = W(Y_n minus X_n) that the survey writes. The conversion (Theorem 'A priori beau ql-bounds', via Kahn's Lemma 2.4 and the compactness lemma for psi-bullet maps) is published for bounded type; for the pseudo-Siegel width of unbounded satellite levels it is D.4.5.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3
+  },
+  {
+   "id": "D.3.3.7.1",
+   "parent": "D.3.3.7",
+   "title": "Bounded type: bounds for W_bullet give bounds for the quadratic-like width",
+   "statement": "For a bound p-bar there is K_{p-bar} such that for an infinitely renormalizable ql map f of bounded type p-bar and n >> W(f) 1 the map f_n has a ql restriction with W(Y_n minus X_n) <= K_{p-bar}; the proof shows that there is a space between the little Julia set K_0^{[1]} and the other bushes (W(V minus other bushes, K_0^{[1]}) <= K_2) by repeating the argument of the periodic-rectangle theorem with K_0^{[1]} in place of b_{a+1}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Theorem 'A priori beau ql-bounds' (label thm:psi bounds)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statement and proof read."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "hyperbolic geometry",
+     "analogy": "a bound of the hyperbolic length of the peripheral geodesic gives an embedded collar of definite modulus (collar lemma), the model of Kahn's Lemma 2.4 and of the passage from psi-widths to ql restrictions",
+     "verdict": "template-only",
+     "source": "Buser, Thm 4.1.1; Kahn arXiv:math/0609045, Lemma 2.4"
+    }
+   ]
+  },
+  {
+   "id": "D.3.3.7.2",
+   "parent": "D.3.3.7",
+   "title": "Unbounded satellite periods: no conversion is published",
+   "statement": "No theorem converts a bound of the psi-bullet (or pseudo-Siegel) degeneration of unbounded satellite levels into a bound of any quadratic-like degeneration; in the non-JLC case no such bound can exist (D.4.2.3.4). So Problem 4.3 is a statement about the pseudo-Siegel width, and the conversion of D.3.3.7.1 is not part of it.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Kleinian groups / Bers slices",
+     "analogy": "at a geometrically infinite end the collar of the short curve degenerates and no thick part of bounded geometry exists; a comparison with an embedded annulus fails by definition, as the comparison with a ql width fails at non-JLC parameters",
+     "verdict": "caution",
+     "source": "Minsky, Annals 2010 (ending lamination theorem), analogy only"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1",
+   "parent": "D.4",
+   "title": "The data of a level: domain, hull, correspondence",
+   "statement": "A level of the tower whose width is a degeneration consists of a map F = (f, iota): U => V (a quadratic-like map, or a psi- or psi-bullet-quadratic-like correspondence, or the first-return map to a pseudo-Siegel disk), a hull Y_F in V (compact, connected, full), a domain V, and the cycle of the p little hulls of the next level. Three cases are defined in the literature (quadratic-like and psi-levels D.4.1.1, bushes D.4.1.2, pseudo-Siegel disks of neutral maps D.4.1.3); the case of Problem 4.3, satellite levels of unbounded relative period, is not (D.4.1.4).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "pitfalls": "The statement of D.4 in the existing tree says that the pseudo-Siegel degeneration is not defined in the literature for these levels; this node records what exactly is missing, with the choices.",
+   "bfs": [
+    {
+     "field": "holomorphic correspondences",
+     "analogy": "a level (domain, hull, correspondence (f^q, iota)) is a holomorphic correspondence with a filled set, as in the matings of quadratic maps with the modular group and in Lyubich-Minsky laminations, where the dynamics acts on a covering surface and not on a subset of the plane",
+     "verdict": "template-only",
+     "source": "Bullett-Penrose, Invent. Math. 115 (1994); Lyubich-Minsky, Laminations in holomorphic dynamics, J. Differential Geom. 47 (1997)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.1",
+   "parent": "D.4.1",
+   "title": "Quadratic-like and psi-quadratic-like levels: the domain is a covering annulus",
+   "statement": "For a ql map f: X -> Y with the level-n cycle of little filled Julia sets K^{[n]}_i, the psi-ql renormalization F_n = (f_n, iota_n): U_n => V_n extends f^{p_n}: X_n -> Y_n along all curves in Y minus the cycle, where V_n = A(Y minus K^{[n]}, boundary of K^{[n]}_0) union K^{[n]}_0 is the covering annulus of Y minus the cycle relative to the boundary of K^{[n]}_0, glued with K^{[n]}_0; its width is W(F_n) = W(V_n minus K_0^{[n]}) = W[A(Y minus K^{[n]}, boundary K_0^{[n]})]. Kahn (arXiv:math/0609045): there is no natural choice of Y_n that makes W(Y_n minus K) optimal, which is why V_n is used.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX subsection 'Motivation' of psi-ql renormalization and Definition of psi-bullet-ql maps",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The formula for V_n and the independence from the choice of Y_n."
+    }
+   ],
+   "pitfalls": "The domain V_n is a covering surface that need not embed in the plane (D.4.2.3.3)."
+  },
+  {
+   "id": "D.4.1.2",
+   "parent": "D.4.1",
+   "title": "psi-bullet-ql levels: the hull is the bush, the width is W_bullet(F) = W(V minus b_F)",
+   "statement": "For satellite renormalizations of bounded type the hull is the bush b_f (the Hubbard continuum enhanced with the cycle of level-one little Julia sets), the cycle is the cycle of level-n little bushes b^{[n]}_i, and the width is W_bullet(F) = W(V minus b_F). Remark: the theory works the same for any iota-proper connected forward invariant Upsilon with Hubbard continuum T <= Upsilon <= K (psi^Upsilon-ql maps).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX 'psi-bullet-ql renormalization' and Remark 'general constr'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Definitions read."
+    }
+   ],
+   "pitfalls": "All hulls of this class lie inside the filled Julia set: they are forward invariant and contained in K."
+  },
+  {
+   "id": "D.4.1.3",
+   "parent": "D.4.1",
+   "title": "Neutral levels: delta-pseudo-Siegel disks, almost invariant, uniformly quasiconformal",
+   "statement": "Dudko-Lyubich (arXiv:2210.09280): a delta-pseudo-Siegel disk of level m is defined inductively: Z^n-hat = closure of Z for n >> 0; either Z^m-hat = Z^{m+1}-hat or Z^m-hat = Z^{m+1}-hat union Z^m with Z^m a delta/2-near rotation domain (the core) compatible with Z^{m+1}-hat (the regularization at level m: filling fjords bounded by dams in invariant rectangles). A neutral f_theta has pseudo-Siegel bounds if there are disks Z^{-1} >= Z^0 >= ... >= H_theta (the Mother Hedgehog, containing 0 and the critical point), f injective on each, intersection H_theta, such that (A) Z^m is almost invariant under f^{q_{m+1}} and (B) the boundary has a nest of tilings with essentially bounded geometry independent of m (uniform if independent of theta). Theorem: uniform pseudo-Siegel bounds hold for all neutral quadratic polynomials; Z^{-1} is a uniform quasidisk.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280 (v2), Definition 'Pseudo-Siegel bounds', Definition 'dfn:PseudoSiegDisk', Theorems 'mainthm:v1'-'mainthm:v4'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read in the TeX source."
+    }
+   ],
+   "pitfalls": "Z^m-hat contains the Siegel disk and is not contained in the filled Julia set: the fjords are added. The hulls are almost invariant, not invariant."
+  },
+  {
+   "id": "D.4.1.4",
+   "parent": "D.4.1",
+   "title": "Satellite levels of unbounded relative period: the pseudo-Siegel flower",
+   "statement": "Dudko-Lyubich (arXiv:2210.09280, section on connections to MLC): 'we believe that the theory of almost-invariant pseudo-Siegel disks can be developed for infinitely renormalizable quadratic polynomials of satellite type by enveloping their postcritical sets into regularized pseudo-Siegel flowers'. A definition of the level data for this case has three parts: the hull (D.4.1.4.1), almost invariance inside a correspondence (D.4.1.4.2), and the topology of the cycle (D.4.1.4.3). None is in the literature.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, subsection 'Connections to the MLC conjecture', items (Z-hat), (IV), (V); Dudko survey arXiv:2512.24171, Figure 14 (right loop: antirenormalize rel beta) and Problem 4.3",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "The belief and the conjecture; Problem 4.3 asks for the bounds."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups / Teichmuller theory",
+     "analogy": "the hull plays the role of a convex core: a regularization that fills fjords to obtain bounded geometry is like replacing a surface by its convex core, whose boundary has bounded geometry while the surface itself degenerates (the boundary of a Bers slice); the relevant distance is measured in the core",
+     "verdict": "template-only",
+     "source": "Thurston, notes on hyperbolic 3-manifolds; McMullen, Renormalization and 3-manifolds which fiber over the circle, ch. 2"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.1",
+   "parent": "D.4.1.4",
+   "title": "The hull: an envelope of the postcritical set at the satellite level",
+   "statement": "For a satellite renormalization f_{k+1} of f_k with the flower of p little Julia sets at alpha, a hull Z-hat_k in V_k, compact connected full, containing the flower (hence the postcritical set up to the level) with Z-hat_k not contained in the filled Julia set in general (fjords of the non-JLC part are filled). Choices: (a) the same construction for every pair of levels or only at levels of relative period >= P_0; (b) fixed at a level or varying with the depth m of the nest Z^{[m]}; (c) the base point of the antirenormalization (alpha for the neutral regime, beta for the satellite regime, Figure 14).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "pitfalls": "The sector renormalization is defined around the fixed point alpha; the survey's right loop antirenormalizes relative to beta.",
+   "bfs": [
+    {
+     "field": "complex dynamics (hedgehogs)",
+     "analogy": "the Mother Hedgehog is the minimal invariant hull of the postcritical set; a pseudo-Siegel hull is a quasidisk neighbourhood of it with bounded geometry",
+     "verdict": "template-only",
+     "source": "Perez-Marco, Acta Math. 179 (1997); Cheraghi (survey reference [8])"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2",
+   "parent": "D.4.1.4",
+   "title": "Almost invariance inside a correspondence: what the width theory needs and what an almost invariant hull gives",
+   "statement": "The width theory of psi-bullet maps needs the hull to be iota-proper (iota^{-1}(Y) = Y' inside f^{-1}(Y)); a pseudo-Siegel hull is only almost invariant under f^{q}. The node compares the two (D.4.1.4.2.1, D.4.1.4.2.2) and records the candidate replacements (D.4.1.4.2.3).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "dynamical systems (Conley theory)",
+     "analogy": "an almost invariant region (f^q of the region lies in the region up to controlled escape) is an isolating block; the correspondence (f^q, iota) is the relation of a block going into itself up to fjords, and Conley's index does not depend on the block",
+     "verdict": "template-only",
+     "source": "Conley, Isolated invariant sets and the Morse index, CBMS 38 (1978)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.1",
+   "parent": "D.4.1.4.2",
+   "title": "Almost invariance in the neutral case: a near-rotation system of annuli",
+   "statement": "In the neutral case almost invariance of Z^m-hat under f^{q_{m+1}} means that f^i restricted to the boundary of the core Z^m, i <= q, is approximately the rotation of the boundary by i p/q, with an error controlled by a system of annuli around the channels and dams (a near-rotation system, with mod(D minus orbit) >= delta); there is no inclusion f^q(Z^m-hat) in Z^m-hat.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, section 'Near-Rotation Systems' and Figure 'near-rotation systems'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Near-rotation domains and the error system; also survey (3.8): the sectorial bounds mod(D minus orbit(S)) >= delta."
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.2",
+   "parent": "D.4.1.4.2",
+   "title": "What the width theory uses: iota-properness of the hull",
+   "statement": "In the psi-bullet theory the hull b_F is iota-proper (item (III) of the definition: iota^{-1}(b) = b' inside f^{-1}(b)), which gives: the restriction F: U^{k+1} => U^k (fiber product), the covering law f^* of weighted arc diagrams, the alignment of the horizontal arc diagrams with the Hubbard tree, and the monotone sup-chain rule R^{n_1} R^{n_2} F in R^{n_1+n_2} F.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Definition (I)-(IV) of psi-bullet-ql maps, Lemma 'iota proper:preim', Sup-Chain Rule",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Each item of the list is used in the quoted places."
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3",
+   "parent": "D.4.1.4.2",
+   "title": "The gap between almost invariance and iota-properness; candidate replacements",
+   "statement": "No source shows that an almost invariant pseudo-Siegel hull supports the correspondence calculus. Candidates: (A) an iota-proper hull Y between the Hubbard continuum and the filled Julia set (D.4.1.4.2.3.1); (B) a correspondence F^Z = (f^q, iota) with iota^{-1}(Z) = Z' inside f^{-q}(Z) built on the pseudo-Siegel hull (D.4.1.4.2.3.2).",
+   "kind": "or",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "parabolic-like maps",
+     "analogy": "replace properness by properness up to a controlled escape set: parabolic-like maps are proper maps of a domain with a controlled petal, the relaxation of polynomial-like maps used for the neutral and parabolic cases",
+     "verdict": "template-only",
+     "source": "Lomonaco, Parabolic-like maps, Ergodic Theory Dynam. Systems 35 (2015)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.1",
+   "parent": "D.4.1.4.2.3",
+   "title": "Candidate A: an iota-proper hull inside the filled Julia set",
+   "statement": "Use Upsilon with T <= Upsilon <= K (psi^Upsilon-ql map): the width calculus applies, but the width W(V minus Upsilon) is at least the quadratic-like width W(V minus K) (monotone in the hull) in the same domain; for a class where the quadratic-like degeneration is unbounded this candidate cannot give a bounded width (the domain trap, D.4.2.3.3), unless the domain V is enlarged by the psi-extension.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "The Lean statement is the domain trap for level towers with larger filled sets in the same domains; the psi-extension changes the domains.",
+   "related": [
+    "MLC.Research.WD2.aPrioriBounds_of_regularization"
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2",
+   "parent": "D.4.1.4.2.3",
+   "title": "Candidate B: the correspondence on the pseudo-Siegel hull",
+   "statement": "Define F^Z = (f^q, iota): U => V with iota^{-1}(Z) = Z' inside f^{-q}(Z); then f^q: U minus f^{-q}(Z) -> V minus Z is a covering of finite degree when the critical values up to time q lie in Z (D.4.1.4.2.3.2.1), the weighted arc diagrams satisfy f^* WAD(V minus Z) = WAD(U minus f^{-q}Z) (D.4.1.4.2.3.2.2), and the fjords (the part of Z not in the filled Julia set) do not obstruct the first-return structure (D.4.1.4.2.3.2.3).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "near-parabolic renormalization",
+     "analogy": "the first return map of a near-parabolic germ is defined on a fundamental domain with a covering structure and is not a quadratic-like restriction; the hull of the correspondence is the closure of the postcritical orbit inside that domain",
+     "verdict": "template-only",
+     "source": "Inou-Shishikura (survey reference [24]); Shishikura, Annals 1998"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1",
+   "parent": "D.4.1.4.2.3.2",
+   "title": "Covering: the critical orbit up to time q lies in the hull",
+   "statement": "f^q: U minus f^{-q}(Z) -> V minus Z is a covering (no critical points of f^q outside f^{-q}(Z)) iff the critical values of f, f^2, ..., f^q lie in Z; since f has the unique critical point c_0, iff the orbit f(c_0), ..., f^q(c_0) lies in Z.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "branched coverings between planar domains; critical values of iterates"
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1",
+   "parent": "D.4.1.4.2.3.2.1",
+   "title": "Neutral case: the Mother Hedgehog is inside every pseudo-Siegel disk and contains the critical point",
+   "statement": "For a neutral f_theta the Mother Hedgehog H_theta (the intersection of the nest Z^m-hat) contains 0 and the critical point c_0 and f: H -> H is a homeomorphism; in particular the postcritical set lies in every Z^m-hat. So the covering property holds for every m.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1.1",
+   "parent": "D.4.1.4.2.3.2.1.1",
+   "title": "Theorem: every neutral quadratic polynomial has a Mother Hedgehog containing c_0",
+   "statement": "Any neutral quadratic polynomial f_theta, theta irrational, has an f-invariant hull H_f (compact connected full) containing the fixed point 0 and the critical point c_0(f) = -exp(2 pi i theta)/2 such that f: H_f -> H_f is a homeomorphism (Theorem 'mainthm:v4'); H_f = intersection of the pseudo-Siegel disks Z^m-hat, m >= -1.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Theorem 'thm:hedgehog' = 'mainthm:v4' and Definition 'Pseudo-Siegel bounds'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Statement read; proved by Hausdorff limits of bounded-type Siegel disks from the uniform quasidisk theorem."
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1.2",
+   "parent": "D.4.1.4.2.3.2.1.1",
+   "title": "Consequence: the covering property of f^q on the complement of the nest",
+   "statement": "Since f^i(c_0) lies in H_f inside Z^m-hat for all i, no critical value of f^q lies outside Z^m-hat for any q, m; hence f^q: U minus f^{-q}(Z^m-hat) -> V minus Z^m-hat is a covering whenever the domains U, V are chosen so that f^q is defined.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Requires the domains of definition of f^q: for the sector renormalization the maps are not branched coverings (survey, section 3.4; DL: 'the involved maps are not branched coverings'), so the covering statement is for the polynomial, not for the sector return map."
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.2",
+   "parent": "D.4.1.4.2.3.2.1",
+   "title": "Satellite case: the flower hull must contain the orbit of the critical value up to the level",
+   "statement": "For a satellite level the hull Z-hat_k has to contain f_k^i(c_0), i <= q, for the relevant q (the postcritical set of the level); this is the enveloping of the postcritical set of the survey. Nothing is proved: the critical orbit of a satellite parameter on the boundary of the main cardioid may accumulate on the fjords.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "complex dynamics",
+     "analogy": "the postcritical set is the closure of the forward orbit of the critical value; for a parameter on the boundary of the main cardioid its closure may be a hedgehog or the whole Julia set, so the hull must contain it up to the level and cannot be chosen inside the filled Julia set",
+     "verdict": "caution",
+     "source": "Milnor, Dynamics in one complex variable, section on postcritical sets and Cremer points"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2.2",
+   "parent": "D.4.1.4.2.3.2",
+   "title": "The covering law for weighted arc diagrams",
+   "statement": "For a finite-degree covering f: U -> V between surfaces with boundary and chi(V) < 0: WAD(U) = f^* WAD(V), the sum over arcs of the canonical weight times the full preimage (Kahn, Lemma 3.3). Applied to f^q: U minus f^{-q}(Z) -> V minus Z.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX subsection 'WAD under covering' citing Kahn arXiv:math/0609045, Lemma 3.3",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The identity as quoted."
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2.3",
+   "parent": "D.4.1.4.2.3.2",
+   "title": "Fjords and dams: compatibility of the hull with the first return structure",
+   "statement": "The pseudo-Siegel hull is built from the Siegel disk (or the postcritical set) by adding truncated parabolic fjords bounded by dams (hyperbolic geodesics) inside invariant rectangles; compatibility conditions (channels, dams, collars and S-buffers) make Z^m a near-rotation domain relative to Z^{m+1}-hat. For the satellite flower the corresponding statements are PS1-PS3 of the programme (cluster G).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "pitfalls": "Treated in cluster G (G.3.1.1 - G.3.1.3); only the interface to the width calculus is recorded here.",
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "filling a fjord bounded by a dam (a hyperbolic geodesic of the complement) is the passage from a surface to its convex core: the boundary of the core has bounded geometry although the surface degenerates",
+     "verdict": "template-only",
+     "source": "Dudko-Lyubich arXiv:2210.09280 (dams are hyperbolic geodesics of the complement of Z-hat); McMullen, Renormalization and 3-manifolds which fiber over the circle"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.3",
+   "parent": "D.4.1.4",
+   "title": "The topology of the cycle: p disjoint hulls or one hull with p marked intervals",
+   "statement": "Two readings of the cycle of the p little objects of the level k + n inside the level k: (R1) p pairwise disjoint hulls, the surface V minus (hulls) a sphere with a disk removed and p holes (chi = -p); (R2) one hull with the p combinatorial intervals of the tiling of its boundary, the surface V minus hull an annulus with the inner boundary marked by p intervals (chi = 0, |I| = p). Both have |chi| + |I| = O(p), which is all the thick-thin decomposition needs.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3
+  },
+  {
+   "id": "D.4.1.4.3.1",
+   "parent": "D.4.1.4.3",
+   "title": "Reading R1: disjoint hulls (primitive and bush levels)",
+   "statement": "The little bushes b^{[n]}_i, i < p_n, of one level are pairwise disjoint hulls; the surface V minus the cycle has p_n + 1 boundary components and Euler characteristic 1 - (p_n + 1) = -p_n; the local widths of the hulls are W_bullet(F_{n,i}) (2-comparable).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2
+  },
+  {
+   "id": "D.4.1.4.3.2",
+   "parent": "D.4.1.4.3",
+   "title": "Reading R2: one pseudo-Siegel hull with a marking by the combinatorial intervals",
+   "statement": "For the pseudo-Siegel disk the boundary carries the nest of tilings and the level-m combinatorial intervals I (q_{m+1} of them modulo the rotation); the marked annulus (C-hat minus Z^m-hat, tiling) has the external widths W^+_3(I) as the local widths of the intervals; the number of intervals is p = q_{m+1}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "pitfalls": "The identification of W^+_3(I) with a local width in the sense of the marked-surface theory is a reading (D.4.3.6.1)."
+  },
+  {
+   "id": "D.4.1.4.3.3",
+   "parent": "D.4.1.4.3",
+   "title": "Both readings give the error O(p) in the thick-thin decomposition",
+   "statement": "In both readings |chi| + |I| <= p + 1, so the uniform thick-thin decomposition gives W_tot - O(p) <= 2 ||w_can|| <= W_tot (D.4.3.3); the number of arcs of a diagram is at most 3|chi| + |I| <= 3p + 1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "literature-only",
+   "difficulty": 1
+  },
+  {
+   "id": "D.4.2",
+   "parent": "D.4",
+   "title": "The degeneration of a level as the extremal width of a family of curves",
+   "statement": "W(F) = W(S, Y) = the extremal width of the family F(S, Y) of non-trivial proper curves in S minus Y connecting the boundary of Y to the boundary of S, where S = V_F is the domain of the level and Y the hull. For an annulus S minus Y of modulus m it equals 1/m = 1/mod (the survey (4.1)); for a covering annulus it equals the local weight of the boundary component (D.4.2.2); it is monotone in Y and in S, so the choice of Y and S is not neutral (D.4.2.3).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX section 'psi-bullet-ql renormalization and near-degenerate regime', eq. width:dfn; Dudko survey arXiv:2512.24171, eq. (4.1)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "W(S, K) = W(F(S, K)); W(f) = 1/mod_plus(f)."
+    }
+   ]
+  },
+  {
+   "id": "D.4.2.1",
+   "parent": "D.4.2",
+   "title": "Round model: the width of the joining family is 2 pi / log(R/r), dual to the circles",
+   "statement": "For the annulus {r < |z| < R}: the extremal length of the radial segments is log(R/r)/(2 pi) and that of the separating circles is 2 pi / log(R/r), so the extremal width of the joining family equals the extremal length of the separating circles (reciprocity). The repository's LevelTower defines the width through the separating loops (the conjugate family), equal to the joining width in the round model; their equality for general annuli is not proved.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: extLength_radialFamily, extLength_circleFamily, extLength_circleFamily_eq_extWidth_radialFamily (Mlc/Research/AnnulusModulus.lean)",
+     "url": "repo:Mlc/Research/AnnulusModulus.lean",
+     "verified": true,
+     "what": "Proved in the repository (not in this wave's library)."
+    }
+   ],
+   "needs_def": "duality between the joining and the separating families for arbitrary doubly connected domains",
+   "lean": [
+    "MLC.Research.WD2.round_annulus_lengths"
+   ]
+  },
+  {
+   "id": "D.4.2.2",
+   "parent": "D.4.2",
+   "title": "Covering annulus: the width of the level is the local weight of a boundary component",
+   "statement": "For a hyperbolic surface S of finite type with boundary components J_k, the covering annulus A(S, J_k) = D / <tau_k> (tau_k generating the stabilizer of a lift of J_k to the universal cover) has width W(J_k) = W[A(S, J_k)], the local weight of J_k; W_bullet(F_{n,i}) = W(A(V minus cycle, boundary of the i-th hull)). Its width is, up to the constant pi, the hyperbolic length of the peripheral geodesic.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.4.2.2.1",
+   "parent": "D.4.2.2",
+   "title": "Covering annulus and local weight (definition)",
+   "statement": "Total weight W(V) = sum_k W(J_k) of a compact Riemann surface V with chi(V) < 0 and boundary components J_k; local weight W(J_k) = W[A(V, J_k)].",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX subsection 'Covering annuli and local weights'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Definition."
+    }
+   ],
+   "needs_def": "universal cover and covering annuli of a Riemann surface with boundary; hyperbolic metric"
+  },
+  {
+   "id": "D.4.2.2.2",
+   "parent": "D.4.2.2",
+   "title": "The width of an annulus is the hyperbolic length of its core geodesic divided by pi",
+   "statement": "For the annulus A = {1 < |z| < R} the core geodesic has hyperbolic length 2 pi^2 / log R and the width is W(A) = 2 pi / log R, so the length is pi W(A); for the covering annulus of S rel J the core geodesic is isometric to the peripheral geodesic of S around J, so W(J) = length(gamma_J)/pi. The source writes: the hyperbolic length of the peripheral geodesic is proportional to W_bullet(F_{n,i}).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "needs_def": "hyperbolic metric of a planar annulus and its core geodesic (absent from Mathlib)"
+  },
+  {
+   "id": "D.4.2.3",
+   "parent": "D.4.2",
+   "title": "Monotonicity in the hull and in the domain, and the domain trap",
+   "statement": "The width is monotone: a larger hull gives a larger width in the same domain (levelWidth_le_of_filled), a larger domain a smaller one (levelWidth_le_of_target). So a regularization that enlarges the filled sets inside the same domains cannot bound an unbounded tower (aPrioriBounds_of_regularization), while enlarging the domains can (exists_bounded_over_unbounded). For classes whose quadratic-like degeneration is unbounded (non-JLC satellite parameters) the pseudo-Siegel width can be bounded only in larger domains: the psi-extension (covering annulus) is not an option but a necessity.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "pitfalls": "The repository's LevelTower has planar sets filled k, target k: for a covering annulus the sets are chart images of the conformal annulus, and nothing in LevelTower ties them to the dynamics."
+  },
+  {
+   "id": "D.4.2.3.1",
+   "parent": "D.4.2.3",
+   "title": "Monotonicity in the hull",
+   "statement": "If K <= K' then the extremal width of the loops of V minus K' separating K' from the complement of V is at most that of V minus K; so for levels with the same domain, W(V minus K') >= W(V minus K).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.extWidth_loopFamily_anti_inner",
+    "MLC.Research.WD2.levelWidth_le_of_filled"
+   ],
+   "related": [
+    "MLC.Research.WD2.width_le_of_modulus_le"
+   ]
+  },
+  {
+   "id": "D.4.2.3.2",
+   "parent": "D.4.2.3",
+   "title": "Monotonicity in the domain (the Sup-Chain Rule)",
+   "statement": "If V <= V' then the modulus of V minus K is at most that of V' minus K; for levels with the same hull a larger domain has a smaller width. This is the form of the Sup-Chain Rule R^{n_1} R^{n_2} F in R^{n_1+n_2} F: nested domains of correspondences give widths W[R^{n_1} R^{n_2} F] >= W[R^{n_1+n_2} F].",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.extWidth_loopFamily_mono_outer",
+    "MLC.Research.WD2.levelWidth_le_of_target"
+   ]
+  },
+  {
+   "id": "D.4.2.3.3",
+   "parent": "D.4.2.3",
+   "title": "The domain trap and its round-model example",
+   "statement": "If L, L' are level towers with L'.target k = L.target k and L.filled k <= L'.filled k for all k and L' has a priori bounds then so has L. In the round model there are L (widths k+1, unbounded) and L' (constant width 1) with the same filled sets and L.target k <= L'.target k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WD2.aPrioriBounds_of_regularization",
+    "MLC.Research.WD2.exists_bounded_over_unbounded"
+   ]
+  },
+  {
+   "id": "D.4.2.3.4",
+   "parent": "D.4.2.3",
+   "title": "Quadratic-like bounds fail for satellite levels at non-JLC parameters",
+   "statement": "Dudko-Lyubich (arXiv:2210.09280, section 'Connections to the MLC conjecture', item (III)): 'Quadratic-like bounds generally fail for the ql-Renormalization of satellite type [Milnor, section 2]: namely, if the Julia set is not locally connected at the critical point c_0 (the non-JLC phenomenon), then small Julia sets do not shrink around c_0 and the ql-bounds fail.' Hence the width of the tower in Problem 4.3 cannot be the quadratic-like degeneration, and by D.4.2.3.3 it cannot be the degeneration in the same domain of a regularized hull of the quadratic-like level.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280 (v2), TeX subsection 'ss:MLC', item MLC:Step3",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Statement read; it corroborates the claims attributed to Soerensen and Cheraghi-Shishikura in the repository's ROADMAP."
+    }
+   ]
+  },
+  {
+   "id": "D.4.3",
+   "parent": "D.4",
+   "title": "W_tot, W_ver, W_hor of a level: weights of the canonical arc diagram of a marked surface",
+   "statement": "For the level F with the surface S = V minus (cycle of hulls), marked by the p intervals of the next level, W_tot is the total width of the marked surface, W_ver the weight of the vertical arcs (from the outer boundary to a hull) and W_hor the weight of the horizontal arcs (between hulls or marked intervals) in the canonical weighted arc diagram; the facts needed by Lemma D are: the handshake identity for local weights (D.4.3.2), the thick-thin decomposition with error O(|chi| + |I|) (D.4.3.3), the parallel law W(f) >= W_ver (D.4.3.4), the 2-comparability of the local widths (D.4.3.5), and, for pseudo-Siegel levels, the equidistribution (D.4.3.6).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The survey's W_tot = W_ver + W_hor is only a comparability (D.1.5.5).",
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "the width of the family joining a hull to the boundary of the domain is the conformal capacity of the condenser (hull, boundary): monotone, subadditive under unions of plates, and conformally invariant; the weights are the fluxes of the equilibrium potential through the boundary components",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors-Beurling, Conformal invariants and function-theoretic null sets, Acta Math. 83 (1950)"
+    },
+    {
+     "field": "graph theory / electrical networks",
+     "analogy": "series and parallel laws are the laws of resistances and conductances; a weighted arc diagram is a network on the boundary components with conductances the canonical weights, and the handshake identity is the sum of node degrees",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, Annals 2009, appendix on extremal length"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.1",
+   "parent": "D.4.3",
+   "title": "The marked surface and its total width",
+   "statement": "A hyperbolic Riemann surface S without cusps with an ideal marking I (a countable family of pairwise disjoint open connected subsets of the ideal boundary with dense union); local width W(J) of an interval J: for simply connected J the width in the universal cover of J to the complement of the minimal multi-interval containing its closure, for non-simply connected J the width of the covering annulus; total width W(S, I) = sum_{J in I} W(J).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, appendix, subsections 'Ideal markings', 'Local widths'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Definitions read."
+    }
+   ],
+   "needs_def": "ideal markings, universal covers, local widths"
+  },
+  {
+   "id": "D.4.3.2",
+   "parent": "D.4.3",
+   "title": "Canonical arc diagram, vertical and horizontal weights, handshake identity",
+   "statement": "For a weighted arc diagram on the boundary components of S: the local weight of a component counts the adjacent arcs, a self-arc twice; the sum of the local weights of all components is twice the total weight, and the sum over the inner components (the hulls) is W_ver + 2 W_hor (arcs from the outer boundary to itself contribute nothing).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.sum_loc_eq_two_mul_total",
+    "MLC.Research.WD2.sum_inner_loc_eq"
+   ],
+   "lean_stmt": "MLC.Research.WD2.ArcDiagram"
+  },
+  {
+   "id": "D.4.3.3",
+   "parent": "D.4.3",
+   "title": "Thick-thin decomposition with a linear error",
+   "statement": "For a Riemann surface with ideal marking: W(S, I) - O(|chi(S)| + |I|) <= 2 ||w_can|| <= W(S, I), and W(J) - O(|chi| + |I|) <= w_can(J) <= W(J) for every interval. The implied constant is absolute (the older form has a constant that depends on the topological type).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, Theorem 'Thick-thin decomposition' (label main estimate); Dudko-Lyubich arXiv:2309.02107, Theorem 'Thin-Thick Decomposition' (constant C depends only on the topological type)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Statements read; the uniform version is first in Kahn-Lyubich."
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.4",
+   "parent": "D.4.3",
+   "title": "Parallel law: the degeneration of the level is at least the vertical weight",
+   "statement": "The vertical rectangles of the canonical lamination are pairwise disjoint families of curves from the outer boundary to the hulls, so W(F) >= sum of their widths = W_ver (parallel law and overflow monotonicity); in the repository: extWidth_parallel_finset, extWidth_mono.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: extWidth_parallel_finset, extWidth_mono (Mlc/Research/ExtremalLength.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Abstract laws; the vertical rectangles and the identification of their curves as arcs from the boundary of V to the hull are the geometric part (D.2.1 of the tree)."
+    }
+   ],
+   "lean": [
+    "MLC.Research.WD2.parallel_law_le"
+   ]
+  },
+  {
+   "id": "D.4.3.5",
+   "parent": "D.4.3",
+   "title": "The local widths of the little hulls are 2-comparable",
+   "statement": "(1/2) W_bullet(F_{n,0}) <= W_bullet(F_{n,i}) <= W_bullet(F_{n,0}) for all i: the peripheral geodesics have hyperbolic lengths comparable by the degree count of f restricted to them (degree 1 except at the critical hull, where it is 2), by Schwarz's lemma (McMullen).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX eq. LocWidth is compar; McMullen, Self-similarity of Siegel disks, Thm 9.3",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statement and the degree-counting proof read."
+    }
+   ],
+   "pitfalls": "Proved for disjoint hulls of one level (R1); for a single pseudo-Siegel hull with p marked intervals (R2) the comparison of the p local widths is part of the equidistribution statement."
+  },
+  {
+   "id": "D.4.3.6",
+   "parent": "D.4.3",
+   "title": "Pseudo-Siegel levels: external widths of combinatorial intervals, and equidistribution is Lemma D",
+   "statement": "In the pseudo-Siegel setting W_tot is the total of the external widths W^+_3(I) of the combinatorial intervals of the hull, and the theorem of Dudko-Lyubich on ql maps with a bounded-type Siegel disk, W^+_3(I) = O(K_g / q_{n+1} + 1) with K_g = W(Y minus closure of Z_g), is the amplification of Lemma D with c = 1/C_1 and error A_1 p: equidistributes_iff_amplifies. For the satellite flower the same statement is Lemma D (D.4.3.6.3).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "ergodic theory / number theory",
+     "analogy": "equidistribution of the degeneration among the q combinatorial intervals with an additive error O(1) per interval is the shape of the Denjoy-Koksma inequality for a rotation: sums over q_n steps of a BV function deviate from q_n times the mean by at most the variation, uniformly in q_n; the linear total error A_1 p of Lemma D is the sum of p such terms",
+     "verdict": "template-only",
+     "source": "Kuipers-Niederreiter, Uniform distribution of sequences, ch. 2, Thm 5.1 (Denjoy-Koksma)"
+    },
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Rafi-type formulas: the distance is a sum over subsurfaces of thresholded terms with additive errors proportional to the complexity; the threshold-free additive error O(p) = O(|chi| + |I|) is the complexity term",
+     "verdict": "template-only",
+     "source": "Masur-Minsky arXiv:math/9807150; Rafi arXiv:math/0509584"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.1",
+   "parent": "D.4.3.6",
+   "title": "The external width of a combinatorial interval as a local width",
+   "statement": "W^+_lambda(I) is the extremal width of the family of curves in the complement of the disk Z connecting I to the boundary of Z outside lambda I; for lambda = 3 this is the width of the family from I to the complement of its triple, i.e. the local width of I in the marked surface (C-hat minus Z, tiling) up to the difference between the multi-interval 3I and the minimal multi-interval containing the closure of I (one neighbor on each side).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "A reading of two definitions from two papers (arXiv:2210.09280 and arXiv:2606.27272); equality up to O(1) is expected, not verified."
+  },
+  {
+   "id": "D.4.3.6.2",
+   "parent": "D.4.3.6",
+   "title": "Neutral theorem: the degeneration around the Siegel disk is equidistributed",
+   "statement": "Let g: X -> Y be a ql map with a bounded-type Siegel disk Z_g at its alpha fixed point and K_g = W_bullet(g) = W(Y minus closure of Z_g). If I = [x, g^{q_{n+1}} x] is a level-n combinatorial interval then W^+_3(I) = O(K_g / q_{n+1} + 1), with an absolute constant; in particular W^+_3(I) = O(1) if K_g = O(1) (Theorem 'thm:unform bounds').",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280 (v2), Main Theorem 'thm:ql verions' (extension of the uniform bounds to ql maps, from the companion psi-bounds paper)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Statement read in the introduction; the proof is in the companion paper (DL psi bounds), not read."
+    }
+   ],
+   "pitfalls": "K_g uses the Siegel disk, not the pseudo-Siegel hull: the pseudo-Siegel hull enters through the proof (the geometry of the nest) and through the comparison (1 +- eps) of outer widths."
+  },
+  {
+   "id": "D.4.3.6.3",
+   "parent": "D.4.3.6",
+   "title": "Satellite analogue: equidistribution of the degeneration among the p petals of the flower",
+   "statement": "Open. There are absolute constants C_1, A_1 such that for every infinitely renormalizable satellite parameter of unbounded type and every pair of levels k, k+n with p = p(k, n): the pseudo-Siegel width of one petal of the level k+n is at most C_1 (W_k/p + A_1), or the degeneration jumps by a given factor C (this is Lemma D by linearDichotomy_iff_equidistributes). Hypotheses, conclusion and the program are in D.4.3.6.3.1 - D.4.3.6.3.4.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "lean_stmt": "MLC.Research.WD2.Equidistributes",
+   "related": [
+    "MLC.Research.WD2.equidistributes_iff_amplifies",
+    "MLC.Research.WD2.linearDichotomy_iff_equidistributes"
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "Masur-Minsky distance formula: a sum over subsurfaces of thresholded projections with an additive error proportional to the complexity; the linear error A_1 p of Lemma D is the complexity term and the threshold M(p) of Kahn is the projection threshold",
+     "verdict": "template-only",
+     "source": "Masur-Minsky arXiv:math/9807150; Behrstock-Hagen-Sisto arXiv:1509.00632"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.1",
+   "parent": "D.4.3.6.3",
+   "title": "Setting: the flower with p petals and the width W_k = W(V_k minus Z-hat_k)",
+   "statement": "A satellite level k with a pseudo-Siegel flower hull Z-hat_k in V_k (D.4.1.4), the p = p(k, n) petals of the level k + n (the intervals of R2 or the little hulls of R1), and W_k = W(V_k minus Z-hat_k) the width of the covering annulus.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "parabolic dynamics (flower theorem)",
+     "analogy": "a parabolic point with multiplier a primitive p-th root of unity has the Leau-Fatou flower of kp petals permuted by the map; the satellite flower is the perturbation of this flower, with p petals permuted by the rotation r/p",
+     "verdict": "template-only",
+     "source": "Milnor, Dynamics in one complex variable (3rd ed.), section 10 (Leau-Fatou flower theorem)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.2",
+   "parent": "D.4.3.6.3",
+   "title": "Conclusion: a petal carries at most W_k/p plus an absolute constant",
+   "statement": "W^+(petal of the level k+n) <= C_1 (W_k/p + A_1) or Jumps C (k+n), with C_1, A_1 independent of p, k, n. By equidistributes_iff_amplifies this is Amplifies (1/C_1) (A_1 p) k n.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The equivalence is arithmetic; the statement is Lemma D.",
+   "related": [
+    "MLC.Research.WD2.equidistributes_iff_amplifies"
+   ],
+   "bfs": [
+    {
+     "field": "potential theory (harmonic measure)",
+     "analogy": "harmonic measure of p equal arcs of a circle is 1/p each, but in a domain with a thin neck one sub-interval can carry all the harmonic measure seen from the centre: the equidistribution of widths among petals is exactly the statement that no neck of this kind appears",
+     "verdict": "caution",
+     "source": "Garnett-Marshall, Harmonic Measure (Cambridge 2005), ch. III"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.3",
+   "parent": "D.4.3.6.3",
+   "title": "Consequence: the p petals together carry at most C_1 W_k + C_1 A_1 p",
+   "statement": "Summing the petal bound over the p petals gives total petal width <= C_1 W_k + C_1 A_1 p: the error is linear in p, the sharp threshold of the recursion (exists_unbounded_of_superlinear).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "This is an upper bound of the sum; the amplification of D needs the lower bound W_tot >= p W_{k+n} - A p of the thick-thin decomposition together with the vertical dominance (D.2).",
+   "lean": [
+    "MLC.Research.WD2.sum_petals_le"
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.4",
+   "parent": "D.4.3.6.3",
+   "title": "Proof program: the neutral induction transported to the flower (cluster G)",
+   "statement": "The neutral theorem is proved by an induction from deep to shallow levels using three tools: amplification (if W^+(I) = K is large then some grounded interval J inside I has W^+ >= tK), calibration (trading diving widths into external widths) and the trichotomy of regularization / exponential boost, with a qualitative base case (an eventually golden-mean rotation number gives a qc Siegel disk). The satellite version needs a flower substitute of each tool and of the base case.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, TeX section 'Proof of the main result' (properties (a), (b), (c) of the induction), Calibration Lemma, Snake Lemma",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Outline of the induction read; the amplification and calibration lemmas themselves are listed in cluster G (G.3.1.4.3) and were not re-read here."
+    }
+   ],
+   "pitfalls": "Detailed in cluster G (G.3.1.4.3, G.3.1.4.4); only the interface is recorded.",
+   "bfs": [
+    {
+     "field": "Teichmuller theory (induction on complexity)",
+     "analogy": "the Masur-Minsky hierarchy proves uniform estimates by induction over subsurfaces from a qualitative base case; the proof program transports the neutral induction of [16] scale by scale in the same way",
+     "verdict": "template-only",
+     "source": "Masur-Minsky, Geometry of the complex of curves II: hierarchical structure, Geom. Funct. Anal. 10 (2000)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.4.1",
+   "parent": "D.4.3.6.3.4",
+   "title": "Amplification: bad now means worse later (inside the interval)",
+   "statement": "Neutral: if W^+_lambda(I) = K >= K_t for a combinatorial interval I then some grounded interval J, |J| <= |I|, has W^+ >= tK. Satellite flower: the same for the petals and the grounded sub-intervals of the flower, with absolute K_t, t.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "comparability of the harmonic measure of neighbouring scales (Harnack-type estimates): an interval that carries a large harmonic measure contains a sub-interval of a smaller scale that carries a larger one; the amplification (bad now means worse later) is a statement of this kind for external widths",
+     "verdict": "template-only",
+     "source": "Garnett-Marshall, Harmonic Measure, ch. III"
+    }
+   ]
+  },
+  {
+   "id": "D.4.3.6.3.4.2",
+   "parent": "D.4.3.6.3.4",
+   "title": "Qualitative base of the induction for the flower",
+   "statement": "The deep levels of the induction need a flower whose geometry is bounded for a qualitative reason (for neutral maps of bounded type, the Douady-Ghys qc Siegel disk); no such base is known for a satellite parameter of unbounded type, where the Julia set may fail to be locally connected.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Mumford compactness gives a qualitative base for an induction on scales (each rotation number has a quasidisk) whose constants must then be made uniform; for the satellite flower no such base exists when the Julia set is not locally connected",
+     "verdict": "caution",
+     "source": "Mumford 1971; Dudko-Lyubich arXiv:2210.09280, section on the proof of the main result"
+    }
+   ]
+  },
+  {
+   "id": "D.4.4",
+   "parent": "D.4",
+   "title": "Laws of the width: monotonicity, series, parallel, pullback, quasi-invariance",
+   "statement": "The width of a family of curves satisfies: monotonicity (a subfamily is narrower; a family that overflows another is narrower), the series law W(F) <= W(F_1) (+) W(F_2) for families in disjoint regions, the parallel law (widths of families in disjoint regions add up), the pullback law W(F_X) <= d W(F_Y) for a map of area multiplicity d, and quasi-invariance under C^1 embeddings of bounded dilatation. They are classical (Ahlfors) and formalized in the repository; they hold for any definition of W as the extremal width of a family, so they do not distinguish the pseudo-Siegel width from the others.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: extWidth_mono, extLength_series, extWidth_parallel, extWidth_parallel_finset, extWidth_pullback_le (Mlc/Research/ExtremalLength.lean), extWidth_loopFamily_le_map (QuasiInvariance.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Proved in the repository."
+    }
+   ]
+  },
+  {
+   "id": "D.4.4.1",
+   "parent": "D.4.4",
+   "title": "The series law in the harmonic-sum form of the sources (Lean)",
+   "statement": "If every curve of Gamma contains curves of Gamma_1, Gamma_2 in disjoint measurable regions with widths a, b > 0 then extWidth Gamma <= ofReal(a (+) b); the harmonic sum is monotone, commutative, below the minimum, and twice it is at most the maximum.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.extWidth_le_ofReal_hsum",
+    "MLC.Research.WD2.hsum_mono",
+    "MLC.Research.WD2.hsum_le_left",
+    "MLC.Research.WD2.two_mul_hsum_le_max",
+    "MLC.Research.WD2.hsum_comm",
+    "MLC.Research.WD2.hsum_le_right"
+   ]
+  },
+  {
+   "id": "D.4.5",
+   "parent": "D.4",
+   "title": "Comparison of the pseudo-Siegel width with the quadratic-like width",
+   "statement": "The relations between the widths of one level: the psi-width is at most the ql width of any restriction inside its domain (monotone in the domain); Kahn's Lemma 2.4 (a bound of the psi-width gives a ql restriction with a modulus bounded below) and its psi-bullet version; Theorem on ql bounds for bounded type; for pseudo-Siegel hulls the (1 +- eps) comparison of outer widths with the Siegel disk, and the failure of any comparison to a ql width at non-JLC satellite parameters.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-now",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "conformal invariants (comparison principle)",
+     "analogy": "extremal length is monotone in the domain: if the domain grows the width of the family of loops separating the filled set from the boundary does not decrease (Ahlfors comparison principle); the comparison of the psi-width with the ql width is this monotonicity applied to the psi-domain and the ql target",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Conformal invariants (1973), ch. 4; repository: extLength_mono, extWidth_mono"
+    }
+   ]
+  },
+  {
+   "id": "D.4.5.1",
+   "parent": "D.4.5",
+   "title": "The psi-width is at most the ql width: monotonicity in the domain",
+   "statement": "A ql restriction f_X: X -> Y with filled Julia set K sits inside the psi-domain V (iota is an embedding near K and Y is inside V), so mod(V minus K) >= mod(Y minus K) and W_psi(F) = W(V minus K) <= W(Y minus K).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Abstract monotonicity for level towers; the identification of the psi-domain and of the embedding is dynamical.",
+   "related": [
+    "MLC.Research.WD2.levelWidth_le_of_target"
+   ]
+  },
+  {
+   "id": "D.4.5.2",
+   "parent": "D.4.5",
+   "title": "Bounds of the psi-width give ql bounds: Lemma 2.4 of Kahn and its psi-bullet version",
+   "statement": "There is a positive function mu(K) such that if F is a psi-ql map with W(F) <= K then the ql map f_X: X -> Y can be selected with mod(Y minus X) >= mu(K); and mu_bullet(K) such that if W_bullet(F) <= K then b_F has a neighborhood Omega on which iota is injective with mod(Omega minus b_F) >= mu_bullet(K).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, TeX Lemma 'from psi-ql to ql' (Kahn, Lemma 2.4) and Lemma 'compac:psi bullet'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statements read."
+    }
+   ]
+  },
+  {
+   "id": "D.4.5.3",
+   "parent": "D.4.5",
+   "title": "Transfer of a priori bounds through a monotone comparison (Lean)",
+   "statement": "If T.width k <= phi(T'.width k) for a monotone phi at every level and T' has a priori bounds then so has T: phi(B) bounds T. With phi(K) = 1/mu(K) (Kahn's lemma) this is the transfer from psi-bounds to ql bounds.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WD2.aPrioriBounds_of_comparison"
+   ]
+  },
+  {
+   "id": "D.4.5.4",
+   "parent": "D.4.5",
+   "title": "Pseudo-Siegel hull versus Siegel disk: outer widths agree up to a factor 1 +- eps",
+   "statement": "Assumption of the construction of the pseudo-Siegel disks: the dams are deep enough in the fjords that if the endpoints of the intervals I, J of the boundary of Z lie in upper parts of peninsulas, then W^+_Z(I, J) = (1 +- eps) W^+_{Z^m-hat}(I^m, J^m), where I^m, J^m are the projections to Z^m-hat and eps is uniformly small independently of the number of regularizations. One direction is monotonicity (curves outside the larger set avoid the smaller), the other is the non-crossing principle for wide families.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, TeX section 'Pseudo-Siegel disks', Outline and Motivation, Assumption 'ass:wZ:bDelta'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "The comparison is stated in the motivation as the content of the assumption."
+    }
+   ]
+  },
+  {
+   "id": "D.4.5.5",
+   "parent": "D.4.5",
+   "title": "Satellite levels: no comparison to a ql width is available, and none can hold in general",
+   "statement": "For a pseudo-Siegel flower of a satellite level of unbounded type the comparisons D.4.5.2 and D.4.5.3 would give ql bounds from pseudo-Siegel bounds; since ql bounds fail at non-JLC parameters (D.4.2.3.4) no such comparison holds there, and the pseudo-Siegel width must be compared to the quantities of the near-degenerate regime (external widths of intervals) and, for local connectivity, to the dynamical plane of the sector renormalization (Variation I of the neutral paper, a manuscript).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3
+  },
+  {
+   "id": "D.4.6",
+   "parent": "D.4",
+   "title": "Interface with Lemmas D and G: the contract of the width tower",
+   "statement": "The tower W_k used by Lemmas D and G is, at levels of relative period at most P_0, the quadratic-like (psi-bullet) width, and at satellite levels of large relative period the pseudo-Siegel width of D.4.1 - D.4.3. The contract: (a) the width of one level is a width of the form of D.4.2; (b) the vertical/horizontal weights and the thick-thin decomposition with error O(p) hold (D.4.3); (c) the sup-chain monotonicity holds (D.4.2.3.2); (d) the two kinds of level can be glued in one tower.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "D.4.6.1",
+   "parent": "D.4.6",
+   "title": "What Lemma D uses of the width: the amplification inequality and the two structural inequalities",
+   "statement": "Lemma D at the pair (k, n) uses: W_k >= W_ver (parallel law); W_ver + W_hor >= p W_{k+n} - A p (thick-thin with a linear error); a vertical dominance W_ver >= eps (W_ver + W_hor) or a jump; and the Grotzsch inequality to turn the failure of vertical dominance into a jump. In the abstract tower: LevelWeights, amplifies_of_definiteProportion, the record trichotomy.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "related": [
+    "MLC.Research.WD2.amplifies_of_definiteProportion",
+    "MLC.Research.WD2.aPrioriBounds_of_recordTrichotomy"
+   ]
+  },
+  {
+   "id": "D.4.6.2",
+   "parent": "D.4.6",
+   "title": "Gluing the definitions across levels",
+   "statement": "At a level of relative period at most P_0 the width is the ql (psi-bullet) width and above P_0 the pseudo-Siegel width; for the recursion one needs the comparison W_{k+1} versus W_k across the change of definition (the sup-chain monotonicity and the comparison D.4.5), and the tower must have infinitely many levels of each kind or the class must be reduced to one.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "In the repository the dictionary has one tower per parameter with unboundedSatellite_spec (infinitely many large periods); the gluing is a faithfulness question of the dictionary."
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2.1.1.1",
+   "parent": "D.3.2.2.4.2.1.2.2.1.1",
+   "title": "Step 1 of the Shift Argument: after removing buffers the two rectangles are disjoint",
+   "statement": "Assume W(R) > 2 and let R^new be R minus two 1-buffers on each side, R^new_1 = f^t(R^new) inside R_1. If the base of R is strictly between the base and the roof of R_1 on T (one of the four linked cases), then the base of R^new, which lies in the base of R, is disjoint from the horizontal boundary of R^new_1, which lies in that of R_1, because the buffers separate them; so R^new and R^new_1 are disjoint.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Lemma 'shift argum', first half of the proof",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read in the TeX source."
+    }
+   ],
+   "pitfalls": "Uses that removing a 1-buffer from a rectangle of width w > 2 leaves a rectangle of width w - 2 (Euclidean rectangle arithmetic) and the planar position of horizontal boundaries on the boundary of Z."
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2.1.1.2",
+   "parent": "D.3.2.2.4.2.1.2.2.1.1",
+   "title": "Step 2 of the Shift Argument: the order of the endpoints in T forces the rectangles to meet",
+   "statement": "Since f^t carries base, roof and the intervals of R^new to those of R^new_1 and all of them lie in the interval T of the boundary of Z, f^t preserves the order and the linking condition gives the interleaving base(R_1) < base(R) < roof(R_1) < roof(R) in T for the shrunk rectangles; two rectangles in the complement of Z whose horizontal sides lie on the boundary of Z with interleaved endpoints intersect, contradicting step 1.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Lemma 'shift argum', second half of the proof",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read in the TeX source."
+    }
+   ]
+  },
+  {
+   "id": "D.3.2.2.4.2.1.2.2.1.1.2.1",
+   "parent": "D.3.2.2.4.2.1.2.2.1.1.2",
+   "title": "Interleaved chords of a disk intersect (Jordan curve theorem for arcs)",
+   "statement": "Let a < c < b < d be four points in cyclic order on the boundary of a closed disk D, and let gamma_1, gamma_2 be continuous arcs in D with endpoints {a, b} and {c, d}. Then gamma_1 and gamma_2 intersect. Applied to the rectangles of D.3.2.2.4.2.1.2.2.1.1.2 (their vertical curves join the base to the roof, so a vertical curve of R^new and one of R^new_1 are such arcs).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "two arcs in a disk with interleaved boundary endpoints must cross: the Jordan curve theorem, or the Brouwer fixed point theorem applied to a retraction (the Poincare-Miranda theorem in dimension 2)",
+     "verdict": "transfers-as-theorem",
+     "source": "Munkres, Topology, section 64 (Jordan separation theorem); Poincare-Miranda theorem"
+    }
+   ],
+   "pitfalls": "Neither the Jordan curve theorem nor the Poincare-Miranda theorem is in Mathlib.",
+   "needs_def": "Jordan curve theorem / planar separation by arcs (absent from Mathlib)"
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.2.2.1",
+   "parent": "D.3.3.4.2.3.2.3.2.2.2",
+   "title": "The Wave Lemma exponent against the logarithmic bound (Lean)",
+   "statement": "If M >= p >= 2 (the number of sides is at least the relative period) and kappa >= 1 then M^3 * kappa <= log_2 p is false. So with a polynomial threshold p_0(delta) <= delta^{-kappa} the loss exponent e <= M^3 of the Wave Lemma is incompatible with a delta that gives a fixed jump factor.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WD2.cube_mul_not_le_log"
+   ],
+   "pitfalls": "Conditional on the polynomial threshold of D.3.3.4.2.3.2.3.2.2 (an assumption introduced here) and on M >= p.",
+   "partial": true
+  },
+  {
+   "id": "D.3.3.4.2.3.2.3.2.2.2.2",
+   "parent": "D.3.3.4.2.3.2.3.2.2.2",
+   "title": "The push-forward exponent against the logarithmic bound",
+   "statement": "If the exponent of the pushed iterate is at least linear in p-bar (D.3.3.4.2.3.2.1: iterates up to s <= 10 p-bar with degree 2^s) then e * kappa <= log_2 p fails for p-bar >= 1 and p large: p-bar * kappa <= log_2 p is false once p >= 2 and p-bar >= p.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "pitfalls": "Rests on a reading of the exponent that the source does not state; the unconditional content is D.3.3.4.2.3.2.1."
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1.1.1",
+   "parent": "D.4.1.4.2.3.2.1.1.1",
+   "title": "Step 1: the pseudo-Siegel disk Z^{-1} is uniformly quasiconformal (eventually golden-mean theta)",
+   "statement": "There is an absolute constant K such that for every theta = [0; a_1, a_2, ...] with a_n = 1 for n >= n_theta the pseudo-Siegel disk Z-hat = Z^{-1} of the nest is a K-quasidisk (Theorem 'mainthm:v3'). The proof builds a nest of tilings T(Z-hat) = projection of the diffeo-tilings of the boundary of Z together with the tilings of the dams, with 2N-bounded combinatorics (the threshold N of Theorem 'mainthm:v2'), uniformly bounded outer geometry (from W^+_3(I) <= K) and inner geometry (from the shallow-scale theorem), and concludes by quasisymmetric welding.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Theorem 'mainthm:v3' and its outline in the section 'Mother Hedgehogs and uniform quasi-conformality'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Statement and outline read in the TeX source."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "quasiconformal geometry",
+     "analogy": "a Jordan curve is a quasicircle if and only if it satisfies the Ahlfors three-point (bounded turning) condition; bounded inner and outer geometry of the nest of tilings gives bounded turning with a uniform constant",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Quasiconformal reflections, Acta Math. 109 (1963)"
+    }
+   ]
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1.1.1.1",
+   "parent": "D.4.1.4.2.3.2.1.1.1.1",
+   "title": "Welding criterion: a nest of tilings with bounded inner and outer geometry makes a quasidisk",
+   "statement": "For every pair (C, M) there is K_{C,M} such that a closed quasidisk D with a nest of tilings of its boundary of (C, M)-bounded inner and outer geometry (every interval has W^-_3 and W^+_3 at most C, each interval splits into at most M intervals of the next level) is a K_{C,M}-quasidisk: the boundary values of the conformal maps of the interior and the exterior differ by a quasisymmetric map with dilatation bounded in terms of (C, M), and the welding of a quasisymmetric circle homeomorphism gives a quasicircle.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, Lemma 'qc tiling condit' (section on nests of tilings)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Statement and proof read."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "welding: a quasisymmetric homeomorphism of the circle determines a quasicircle up to Mobius transformations (Beurling-Ahlfors extension, Lehto-Virtanen); bounded geometry of tilings gives quasisymmetry with controlled constant",
+     "verdict": "transfers-as-theorem",
+     "source": "Lehto-Virtanen, Quasiconformal mappings in the plane, ch. II; Beurling-Ahlfors, Acta Math. 96 (1956)"
+    }
+   ],
+   "needs_def": "quasiconformal maps and quasicircles; harmonic measure; quasisymmetric welding (absent from Mathlib)"
+  },
+  {
+   "id": "D.4.1.4.2.3.2.1.1.1.2",
+   "parent": "D.4.1.4.2.3.2.1.1.1",
+   "title": "Step 2: Hausdorff limits from eventually golden-mean theta to every irrational theta",
+   "statement": "For irrational theta choose eventually golden-mean theta_n -> theta; the K-quasidisks Z-hat_{theta_n} and the Siegel disks Z_{theta_n} have subsequential limits in the qc topology and the Hausdorff topology; the limit H_theta of the hulls is f_theta-invariant, contains alpha and c_0 and lies in the limit quasidisk, on which f_theta is a homeomorphism onto its image, so f_theta restricted to H_theta is a homeomorphism.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich arXiv:2210.09280, proof of Theorem 'mainthm:v4' using Theorem 'mainthm:v3'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read in the TeX source."
+    }
+   ]
+  }
+ ],
+ "notes": {
+  "D.3.3.4.2.3.2.3.2.2.2.1": "Referee (abstraction): Lean proves only not(M^3*kappa <= log2 p) for M >= p. The incompatibility drawn (e <= M^3 against a fixed jump factor) is unproved: the hypothesis p0 <= delta^-kappa points the wrong way and M^3 only bounds e above.",
+  "D.3.2.2.5.2.4.2": "Referee (abstraction): Lean gives sum w_j <= L/H + M*c for abstract L, H, c. The identification 2*pi/H = W(U minus T) and the local bounds w_j <= l_j/H + c belong to the strip model (D.3.2.2.5.2.4.1) and are unproved.",
+  "D.4.3.4": "Referee (abstraction): Lean is the generic parallel law for families in disjoint measurable regions. That the vertical rectangles of the canonical lamination are such families, with widths summing to W_ver, is a geometric premise.",
+  "D.4.3.6.3.3": "Referee (abstraction): Closed only as the arithmetic consequence of the per-petal bound, which is the open node D.4.3.6.3.2 and is not restated here. A conditional lemma; no petal bound is proved.",
+  "D.1.5": "Referee (edge, wrong): exists_levelWeights_not_unitComparison is the independence counter-model, the content of child D.1.5.4, and no implication children => node. Flagged partial, but it closes nothing about D.1.5; the abstract model has no dynamics. Referee (logic): Status 'refuted as a consequence of Lemma D' rests on the abstract counter-model (rel = 2, widths (k+1)!), which violates the exponential bound W_k <= A*Delta^k of the Teichmuller contraction at bounded relative period.",
+  "D.3.3.4.2.3.2.3.2.2": "Referee (logic): Non sequitur: p >= p0(delta) with the upper bound p0(delta) <= delta^-kappa forces nothing (p0 = 1 satisfies it); the claim needs p0(delta) >= delta^-kappa. Status provable conflicts with its open child .2.2.2.",
+  "D.4.1.4.2.3": "Referee (logic): Child D.4.1.4.2.3.1 (hull Y, T <= Y <= K) claims W(V minus Y) >= W(V minus K): reversed, a smaller hull gives a smaller width. The domain trap needs a larger hull, so its dead-end verdict is unfounded.",
+  "D.4.2.3": "Referee (logic): Children give monotonicity and the trap. The last sentence (psi-extension is a necessity) also needs the pseudo-Siegel hull to contain the quadratic-like filled set in the same domain; D.4.1.4.1 describes an envelope of the postcritical set.",
+  "D.1.3": "Referee (logic): The clause 'not conversely' is false in the tower model: SuperOptimisticRecord implies LinearDichotomy without a cap (probe compiled): the first record above max(Theta, sum_{j<n0} W_j) must jump, then so must every later level. D* is not weaker here.",
+  "D.4.3.6.3": "Referee (logic): Child D.4.3.6.3.2 restates the parent; D.4.3.6.3.3 is a consequence of it and no premise. The children refine nothing; the 'and' adds only the setting and the open program D.4.3.6.3.4.",
+  "D.3.2.2.5": "Referee (logic): Closed leaf D.3.2.2.5.3 (wave_lemma_of_process) is conditional on the one-step dichotomy (D.3.2.2.2-4) and the width bound (D.3.2.2.5.2, unclear). It reproves the growth inline, so D.3.2.2.5.1 is redundant.",
+  "D.3.2.2.5.2.4.1.2": "Referee (logic): Children are toolkit facts (rectangle width, overflow monotonicity). The union bound for widths, the side-piece estimate and the explicit constant +1 (two side pieces of width 1 give +2) are not covered.",
+  "D.3.2.2.5.2.4": "Referee (logic): Title says the total width is at most W(U minus T)+O(M); the statement adds the outer component W(U minus T)+O(1), giving 2W+O(M). The candidate bound W/2+O(M) of D.3.2.2.5.2 holds only if the outer circle is unmarked.",
+  "D.3.3.2.2": "Referee (logic): Duplicates D.3.1.2 and D.3.1.3 (same three Lean theorems). Six closed leaves only restate repository theorems: D.1.4.1, D.3.2.2.5.2.4.1.2.1, D.3.2.2.5.2.4.1.2.2, D.3.3.4.2.3.2.2, D.4.2.1, D.4.3.4; none adds Lean content.",
+  "D.3.2.2": "Referee (logic): Status conflicts: published D.3.2.2 has open D.3.2.2.5 and unclear D.3.2.2.1; provable D.3.3.4.2.3.2.3 and D.4.1.4.2.3.2.1 have open or unclear children. The edge wave_lemma_of_process is honestly partial.",
+  "D.3.2.2.4.2.1.2.2": "Referee (logic): Six single-child 'and' nodes (this one, D.3.2.2.4.2.1.2.2.1, D.3.2.2.4.2.1.2.2.1.1.2, D.3.2.4.3, D.4.4, D.4.1.4.2.3.2.1.1.1.1) add depth without a second premise.",
+  "D.1.1": "Referee (logic): Child D.1.1.3 (equivalence with a priori bounds) goes beyond the parent, which needs only D.1.1.1 and D.1.1.2: mild padding."
+ },
+ "review": {
+  "checked": 46,
+  "closed": 46,
+  "flagged": 4,
+  "abstraction": 4,
+  "vacuous": 0,
+  "mismatch": 0,
+  "unclear": 0,
+  "demoted": 1,
+  "edges": 1,
+  "logic": 13
+ },
+ "claims": [
+  "WD2Loss docstring, D.3.3.4.2.3.2.3.2.2 and report section 4: 'p >= p0(delta) with p0(delta) <= delta^-kappa forces (1+3*2^e*C)^kappa <= p' is invalid (p0 = 1). The claimed incompatibility of the Wave Lemma loss with a fixed jump factor is unproved.",
+  "D.3.3.4.2.3.2.3.2 reads the source's depth threshold n >> (p-bar, delta) as a period threshold p >= p0(delta). The source's n counts levels; a single level may have any relative period, so the two thresholds differ.",
+  "D.4.2.3, D.4.2.3.4, report section 4: 'pseudo-Siegel widths need larger psi-domains' follows from the trap only if the hull contains the quadratic-like filled set; D.4.1.3 and D.4.1.4.1 hulls are postcritical envelopes with no such containment shown.",
+  "D.1.5 and D.1.5.2: 'independent of Lemma D' and 'the proportion fails where alternative (ii) operates' rest on one abstract tower, widths (k+1)! with rel = 2, which violates the Teichmuller exponential bound; no dynamics is modelled.",
+  "D.1.4.2: the LevelTower consequence in its statement is proved by stackedAnnuli_of_collars, listed under related, not lean. With collars at every level it only restates a bound of the degeneration (as its pitfall says).",
+  "D.4.2.3.2: 'this is the form of the Sup-Chain Rule' identifies domain monotonicity of annuli with a rule on correspondences; the nesting of the domains of renormalized correspondences is dynamical and unproved.",
+  "D.4.1.4.3 and D.4.1.4.3.1 (published): chi(V minus p disjoint hulls) equals 1 - p instead of -p; the outer circle is counted as a hole. The O(p) conclusion of D.4.1.4.3.3 is unaffected."
+ ]
+}

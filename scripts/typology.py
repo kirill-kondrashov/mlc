@@ -590,6 +590,18 @@ OBJECTS: tuple[Obj, ...] = (
         "unit but the identity and the exchange of the digits (complex conjugation).",
         ("Research/CopyChains", "Research/TuningWords"),
     ),
+    Obj(
+        "wave",
+        "Decomposition lemmas",
+        "The trees of Problems 4.3 and 4.4 split much further than the lemmas of the programme "
+        "(the files docs/problems/ext): the arithmetic, the order-theoretic and the model-geometric "
+        "pieces of the sub-lemmas, and the edges that combine children into their parent, are "
+        "checked in Lean, cluster by cluster (the satellite route of Lemma G, the amplification "
+        "and the Wave Lemma of Lemma D, the transfer, the Teichmüller contraction, the virtual "
+        "levels, the alternative routes, and the foundations of the dictionary). Their "
+        "dynamical hypotheses are the open leaves of the trees.",
+        ("Research/Wave", "Research/Wave/"),
+    ),
 )
 OBJECT = {obj.key: obj for obj in OBJECTS}
 
@@ -683,6 +695,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Lemma VT is equivalent to its moduli form", "nest"),
     ("Lemma VT from the virtual phase–parameter comparison", "level"),
     ("Lemma VD1 from the stacked annuli", "stacking"),
+    ("Wave 1 ·", "wave"),
     ("Unconditional MLC", "assembly"),
 )
 
@@ -716,12 +729,15 @@ def count_declarations(source: str) -> int:
 
 def declaration_counts(repo_root: Path) -> dict[str, int]:
     """The number of declarations in the files of every object (a directory entry, which ends
-    with a slash, is not counted: the tile modules are counted apart)."""
+    with a slash, counts the files below it, except the tile modules, which are counted apart)."""
     out = {}
     for obj in OBJECTS:
         total = 0
         for module in obj.modules:
             if module.endswith("/"):
+                if module != "GridTiles/":
+                    for path in sorted((repo_root / "Mlc" / module).rglob("*.lean")):
+                        total += count_declarations(path.read_text(encoding="utf-8"))
                 continue
             path = repo_root / "Mlc" / f"{module}.lean"
             if path.exists():

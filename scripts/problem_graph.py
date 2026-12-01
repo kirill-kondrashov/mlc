@@ -22,11 +22,13 @@ import json
 PROBLEM_CSS = r"""
 :root {
   --g-groups: #8b5cf6; --g-comb: #d97706; --g-topology: #059669; --g-teich: #2563eb;
-  --g-potential: #db2777; --g-dynamics: #0d9488; --g-other: #94a3b8;
+  --g-potential: #db2777; --g-dynamics: #0d9488; --g-number: #c2410c; --g-geometry: #0891b2;
+  --g-other: #94a3b8;
 }
 :root[data-theme="dark"] {
   --g-groups: #a78bfa; --g-comb: #fbbf24; --g-topology: #34d399; --g-teich: #60a5fa;
-  --g-potential: #f472b6; --g-dynamics: #2dd4bf; --g-other: #94a3b8;
+  --g-potential: #f472b6; --g-dynamics: #2dd4bf; --g-number: #fb923c; --g-geometry: #22d3ee;
+  --g-other: #94a3b8;
 }
 .problem-panel { display: none; padding: 16px 22px 40px; overflow: auto; min-height: 0; background: var(--bg); }
 .pv-head { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: flex-start; }
@@ -99,6 +101,7 @@ PROBLEM_CSS = r"""
 .pv-dot.yes { opacity: 1; box-shadow: 0 0 0 1.5px var(--cb), 0 0 0 2.5px var(--dc); }
 .g-groups { --dc: var(--g-groups); } .g-comb { --dc: var(--g-comb); } .g-topology { --dc: var(--g-topology); }
 .g-teich { --dc: var(--g-teich); } .g-potential { --dc: var(--g-potential); } .g-dynamics { --dc: var(--g-dynamics); }
+.g-number { --dc: var(--g-number); } .g-geometry { --dc: var(--g-geometry); }
 .g-other { --dc: var(--g-other); }
 .pv-node .lean { color: var(--checked); font-weight: 700; }
 .pv-node .tog {
@@ -127,7 +130,18 @@ PROBLEM_CSS = r"""
 .pv-call { margin: 8px 0; padding: 8px 10px; border-left: 4px solid var(--head); background: var(--head-bg); border-radius: 4px; }
 .pv-kids { display: flex; flex-wrap: wrap; gap: 5px; }
 .pv-kids button { font: inherit; font-size: 11.5px; border: 1px solid var(--border); background: var(--button-bg); color: var(--text); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.pv-review { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: var(--panel, var(--bg)); }
+.pv-review summary { cursor: pointer; font-weight: 600; }
+.pv-rev { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
+.pv-rev th, .pv-rev td { border: 1px solid var(--border); padding: 2px 8px; text-align: right; }
+.pv-rev th:first-child, .pv-rev td:first-child { text-align: left; }
+.pv-claims { font-size: 12px; margin: 4px 0 4px 18px; padding: 0; }
 .pv-log { margin-top: 14px; }
+.pv-findings { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.pv-finding { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--panel, var(--bg)); }
+.pv-finding .st { margin: 4px 0; }
+.pv-pill.lv-lean { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.lv-referee { --c: var(--published); --cb: var(--published-bg); }
+.pv-pill.lv-agent { --c: var(--informal); --cb: var(--informal-bg); }
 .pv-log h3 { margin: 0 0 6px; font-size: 14px; }
 .pv-events { display: flex; flex-wrap: wrap; gap: 6px; }
 .pv-ev {
@@ -144,6 +158,32 @@ PROBLEM_CSS = r"""
 .ev-literature { --ec: var(--published); } .ev-redundant { --ec: var(--head); }
 .pv-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
 .pv-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pv-node .dep { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pv-profile { flex: 0 1 430px; min-width: 300px; }
+.pv-profile h3 { margin: 0 0 4px; font-size: 13px; }
+.pv-profile svg { display: block; width: 100%; height: auto; }
+.pv-profile .row text { font-size: 10px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.pv-profile .seg { cursor: default; }
+.pv-profile .seg.lean { fill: var(--checked); } .pv-profile .seg.pub { fill: var(--published); }
+.pv-profile .seg.todo { fill: var(--spine); } .pv-profile .seg.unclear { fill: var(--informal); }
+.pv-profile .seg.open { fill: var(--open); opacity: 0.8; } .pv-profile .seg.other { fill: var(--axiom); opacity: 0.6; }
+.pv-view.outline { background: var(--panel); }
+.pv-canvas.outline { position: static; padding: 6px 4px 12px; width: auto !important; height: auto !important; }
+.ol-row { display: flex; align-items: baseline; gap: 7px; padding: 2px 8px 2px 0; border-left: 3px solid var(--c); cursor: pointer; font-size: 12.5px; line-height: 1.35; }
+.ol-row:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.ol-row.sel { background: color-mix(in srgb, var(--c) 18%, transparent); outline: 1px solid var(--c); }
+.ol-row.dim { opacity: 0.25; }
+.ol-row.ring { outline: 2px solid var(--spine); }
+.ol-row.st-lean { --c: var(--checked); } .ol-row.st-pub { --c: var(--published); } .ol-row.st-todo { --c: var(--spine); }
+.ol-row.st-unclear { --c: var(--informal); } .ol-row.st-open { --c: var(--open); } .ol-row.st-false, .ol-row.st-moot { --c: var(--axiom); }
+.ol-row.st-retired { --c: var(--head); }
+.ol-row .tog { flex: 0 0 auto; font: inherit; font-size: 10.5px; min-width: 24px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 0 5px; cursor: pointer; }
+.ol-row .tog.none { visibility: hidden; }
+.ol-row .nid { font-family: "IBM Plex Mono", "SFMono-Regular", monospace; font-size: 11px; font-weight: 600; color: var(--c); white-space: nowrap; }
+.ol-row .stl { flex: 0 0 auto; color: var(--c); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 9.5px; min-width: 52px; }
+.ol-row .ttl { flex: 1 1 auto; min-width: 0; }
+.ol-row .meta { flex: 0 0 auto; color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+.ol-row.st-false .ttl { text-decoration: line-through; }
 @media (max-width: 1100px) { .pv-main { grid-template-columns: minmax(0, 1fr); } .pv-detail { max-height: none; } }
 """
 
@@ -182,7 +222,7 @@ PROBLEM_SCRIPT = r"""
   const GROUP_TITLE = {};
   P.groups.forEach((g) => { GROUP_TITLE[g.key] = g.title; });
   const view = { key: null, root: null, collapsed: new Set(), sel: null, stateFilter: null, group: null, theorems: false,
-    frontier: false, query: "", event: null };
+    frontier: false, query: "", event: null, mode: "tree" };
   let openCache = {};
   const lastNodes = new Set(P.events.length ? P.events[P.events.length - 1].nodes : []);
 
@@ -306,13 +346,47 @@ PROBLEM_SCRIPT = r"""
     const fresh = lastNodes.has(id) ? `<span class="new" title="bears on the latest update of the ledger, #${P.events[P.events.length - 1].n}">#${P.events[P.events.length - 1].n}</span>` : "";
     const tag = n.context ? `<span class="kind" title="context: the problem does not require it">context</span>` : (n.lemma ? `<span class="kind" title="${esc(PROGRAMME_NAME[n.lemma.status] || "")}">${esc(n.lemma.status)}</span>` : (n.kind !== "leaf" ? `<span class="kind" title="${esc(KIND_NAME[n.kind])}">${n.kind.toUpperCase()}</span>` : ""));
     return `<div class="${classes.join(" ")}" data-id="${esc(id)}" style="left:${p.x}px;top:${p.y}px;width:${NODE_W}px" tabindex="0" role="button" aria-label="${esc(id + ": " + n.title)}">`
-      + `<div class="top"><span class="nid">${esc(id)}</span>${tag}${fresh}<span class="stl">${esc(label)}</span></div>`
+      + `<div class="top"><span class="nid">${esc(id)}</span><span class="dep" title="level below the problem">L${depthOf(id)}</span>${tag}${fresh}<span class="stl">${esc(label)}</span></div>`
       + `<div class="ttl" title="${esc(n.title)}">${esc(pretty(n.title))}</div>`
       + `<div class="bot">${share}<span class="dots">${dots}</span>${n.lean.length ? '<span class="lean" title="proved by a Lean theorem">Lean ✓</span>' : (n.related.length ? '<span title="Lean theorems bear on it">Lean ~</span>' : "")}</div>`
       + tog + `</div>`;
   }
 
+  function outlineRow(id, depth, ring) {
+    const n = N[id];
+    const kids = C[id] || [];
+    const dim = filtering() && !matchesBelow(id);
+    const closed = view.collapsed.has(id);
+    const tog = kids.length
+      ? `<button class="tog" type="button" data-tog="${esc(id)}" aria-expanded="${!closed}" title="${closed ? "Show" : "Hide"} the ${hiddenCount(id)} statements below">${closed ? "▸ " + hiddenCount(id) : "▾"}</button>`
+      : `<button class="tog none" type="button" tabindex="-1" aria-hidden="true">·</button>`;
+    const classes = ["ol-row", "st-" + n.state];
+    if (id === view.sel) classes.push("sel");
+    if (dim) classes.push("dim");
+    if (ring.has(id)) classes.push("ring");
+    const label = n.state === "false" && n.lean.length ? "false · Lean" : STATE_SHORT[n.state];
+    const mark = n.lean.length ? " · Lean ✓" : (n.related.length ? " · Lean ~" : "");
+    const kind = n.kind !== "leaf" ? ` ${n.kind.toUpperCase()}` : "";
+    return `<div class="${classes.join(" ")}" data-id="${esc(id)}" style="margin-left:${depth * 18}px" tabindex="0" role="button">${tog}`
+      + `<span class="nid">${esc(id)}</span><span class="stl">${esc(label)}</span>`
+      + `<span class="ttl" title="${esc(n.title)}">${esc(pretty(n.title))}</span>`
+      + `<span class="meta">d${n.difficulty}${esc(kind)}${esc(mark)}</span></div>`;
+  }
+  function renderOutline() {
+    const ring = eventNodes();
+    const rows = [];
+    (function visit(id, depth) {
+      rows.push(outlineRow(id, depth, ring));
+      visibleKids(id).forEach((kid) => visit(kid, depth + 1));
+    })(view.root, 0);
+    $("pvView").classList.add("outline");
+    $("pvCanvas").classList.add("outline");
+    $("pvCanvas").innerHTML = rows.join("");
+  }
   function render() {
+    if (view.mode === "outline") { renderOutline(); return; }
+    $("pvView").classList.remove("outline");
+    $("pvCanvas").classList.remove("outline");
     const { pos, width, height } = layout();
     const ring = eventNodes();
     const selPath = new Set(view.sel ? [view.sel, ...ancestors(view.sel)] : []);
@@ -336,6 +410,43 @@ PROBLEM_SCRIPT = r"""
     ids.forEach((id) => { byState[N[id].state] = (byState[N[id].state] || 0) + 1; });
     return { ids, byState };
   }
+  const PROFILE_KEYS = ["lean", "pub", "todo", "unclear", "open", "other"];
+  function profile() {
+    const rows = [];
+    subtree(view.root).forEach((id) => {
+      const d = depthOf(id);
+      const st = PROFILE_KEYS.includes(N[id].state) ? N[id].state : "other";
+      const row = rows[d] || (rows[d] = { lean: 0, pub: 0, todo: 0, unclear: 0, open: 0, other: 0 });
+      row[st] += 1;
+    });
+    return rows;
+  }
+  function levelOptions() {
+    let out = "";
+    for (let d = 1; d < profile().length; d++) out += `<option value="${d}">${d}</option>`;
+    return out;
+  }
+  function profileHtml() {
+    const rows = profile();
+    const total = (r) => PROFILE_KEYS.reduce((sum, k) => sum + r[k], 0);
+    const most = Math.max(...rows.map(total));
+    const W = 400, LEFT = 30, RIGHT = 38, H = 13, GAPY = 3;
+    const scale = (W - LEFT - RIGHT) / most;
+    let y = 0, body = "";
+    rows.forEach((r, d) => {
+      let x = LEFT;
+      PROFILE_KEYS.forEach((k) => {
+        if (!r[k]) return;
+        const w = r[k] * scale;
+        body += `<rect class="seg ${k}" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${H}"><title>level ${d}: ${r[k]} ${k === "other" ? "moot, false or retired" : STATE_NAME[k]}</title></rect>`;
+        x += w;
+      });
+      body += `<g class="row"><text x="${LEFT - 5}" y="${y + 10.5}" text-anchor="end">L${d}</text><text x="${x + 4}" y="${y + 10.5}">${total(r)}</text></g>`;
+      y += H + GAPY;
+    });
+    return `<div class="pv-profile"><h3>The decomposition by level</h3><svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Statements at each level of the tree, by status">${body}</svg>`
+      + `<div class="pv-note">Statements at each level below the problem (L0), colored by status: Lean, published, provable, unclear, open. The tree is ${rows.length - 1} levels deep.</div></div>`;
+  }
   function headHtml() {
     const root = N[view.root];
     const problem = P.problems.find((p) => p.key === view.key);
@@ -357,14 +468,29 @@ PROBLEM_SCRIPT = r"""
       + `<div class="pv-stats">${bar}<ul class="pv-chips" aria-label="Lemmas of the programme">${lemmaChips}</ul>`
       + `<ul class="pv-chips" aria-label="Status filter">${stateChips}</ul>`
       + `<div class="pv-note" style="margin-top:10px">Analogies found in other areas of mathematics (the dot on a node, ringed when the result transfers as a theorem):</div>`
-      + `<ul class="pv-chips" aria-label="Field filter">${groupChips}</ul></div>`;
+      + `<ul class="pv-chips" aria-label="Field filter">${groupChips}</ul></div>`
+      + profileHtml();
   }
   function toolsHtml() {
-    return `<button type="button" id="pvExpand">Expand all</button><button type="button" id="pvCollapse">Collapse to the lemmas</button>`
+    return `<button type="button" id="pvMode" aria-pressed="${view.mode === "outline"}" title="Switch between the tree and an indented outline (better for the deep levels)">${view.mode === "outline" ? "View: outline" : "View: tree"}</button>`
+      + `<button type="button" id="pvExpand">Expand all</button><button type="button" id="pvCollapse">Collapse to the lemmas</button>`
+      + `<label>open to level <select id="pvLevel" title="Expand every statement above this level of the decomposition"><option value="">…</option>${levelOptions()}</select></label>`
       + `<button type="button" id="pvFrontier" aria-pressed="${view.frontier}" title="Keep the nodes whose subtree has a leaf that is open, unclear or not yet formalized">Frontier only</button>`
       + `<label><input type="checkbox" id="pvTheorems" ${view.theorems ? "checked" : ""}> analogies that transfer as theorems only</label>`
       + `<span class="sep">|</span><input type="search" id="pvQuery" placeholder="search the statements" value="${esc(view.query)}" autocomplete="off">`
       + `<button type="button" id="pvClear">Clear the filters</button>`;
+  }
+  function reviewHtml() {
+    const rows = Object.entries(P.reviews || {});
+    if (!rows.length) return "";
+    const sum = (key) => rows.reduce((total, [, r]) => total + r[key], 0);
+    const table = rows.map(([name, r]) => `<tr><td>${esc(name)}</td><td>${r.closed}</td><td>${r.checked}</td><td>${r.checked - r.flagged}</td><td>${r.abstraction}</td><td>${r.vacuous + r.mismatch + r.unclear}</td><td>${r.demoted}</td><td>${r.edges}</td></tr>`).join("");
+    const claims = Object.entries(P.claims || {}).map(([name, list]) => list.map((c) => `<li><b>${esc(name)}</b> ${rich(c)}</li>`).join("")).join("");
+    return `<details class="pv-review"><summary>Referee pass over the closures of the wave: ${sum("checked")} of the ${sum("closed")} nodes that the agents closed in Lean were re-read; ${sum("flagged")} were flagged and ${sum("demoted")} demoted to partial</summary>`
+      + `<p class="pv-note">A node that Lean proves is the claim of the agent that wrote the Lean. A referee, another agent, read the node, the statement of the theorem and the definitions that it uses. “Faithful”: the theorem states the node in the model of the towers or of the nests (an abstraction of the dynamics). “Abstraction”: a skeleton or a special case; “other”: vacuous, about something else, or unclear. A demoted node keeps its theorems as “bear on it”. The nodes of the clusters that no referee read keep the claim of their author.</p>`
+      + `<table class="pv-rev"><thead><tr><th>cluster</th><th>closed</th><th>re-read</th><th>faithful</th><th>abstraction</th><th>other</th><th>demoted</th><th>edges flagged</th></tr></thead><tbody>${table}</tbody></table>`
+      + (claims ? `<h4>Claims of the agents that the referees questioned</h4><ul class="pv-claims">${claims}</ul>` : "")
+      + `</details>`;
   }
   function legendHtml() {
     return `<div class="pv-legend"><span><b>OR</b> routes: one of them suffices</span><span><b>AND</b> all children are needed</span>`
@@ -372,6 +498,7 @@ PROBLEM_SCRIPT = r"""
       + `<span>bar: share of the leaves proved in Lean (green) and published (teal)</span>`
       + `<span><span class="pv-dot yes g-groups"></span>analogy that transfers as a theorem</span><span><span class="pv-dot g-groups"></span>analogy as a template or a caution</span>`
       + `<span>“read”: an agent read the abstract or the statement; “named”: only cited</span></div>`
+      + reviewHtml()
       + `<p class="pv-note">Closing a leaf leaves its lemma open. The searches are the work of research agents, and their claims are labelled as read or named; a node counts as proved only when a Lean theorem listed on it exists. The texts of the nodes were written before update 52: where they speak of Lemma TC′ or of the one-step contraction, read the notes on TC.2, TC.3 and V.2.</p>`;
   }
 
@@ -389,23 +516,44 @@ PROBLEM_SCRIPT = r"""
       + `</div><p class="pv-note">A click on an update rings the nodes that it bears on. The number is the row of the Progress table.</p>`;
   }
 
+  const LEVEL_NAME = { lean: "checked in Lean", referee: "confirmed by a referee", agent: "claim of an agent" };
+  function findingsHtml() {
+    const items = (P.findings || []).filter((f) => f.nodes.some(inView));
+    if (!items.length) return "";
+    return `<h3>What the decomposition and the referee pass found</h3><div class="pv-findings">`
+      + items.map((f) => {
+        const chips = f.nodes.filter(inView).map((id) => `<button type="button" data-goto="${esc(id)}" title="${esc(N[id].title)}"><span class="nid">${esc(id)}</span></button>`).join("");
+        const lean = f.lean.length ? `<div class="pv-note">Lean: ${f.lean.map(leanLink).join(", ")}</div>` : "";
+        return `<div class="pv-finding"><div><span class="pv-pill lv-${f.level}" title="how the finding was checked">${esc(LEVEL_NAME[f.level])}</span> <b>${esc(f.title)}</b></div>`
+          + `<div class="st">${rich(f.text)}</div>${lean}<div class="pv-kids">${chips}</div></div>`;
+      }).join("")
+      + `</div><p class="pv-note">Corrections of the earlier statements, and what the referees found about the models of the wave. “Checked in Lean” means a theorem of the wave states it in the model of the towers or of the nests; “confirmed by a referee” means a referee re-read the claim and the Lean (a probe in Lean where the finding says so); “claim of an agent” was not re-read.</p>`;
+  }
+
   function detailHtml(id) {
     const n = N[id];
     let html = `<div><span class="pv-id nid">${esc(id)}</span> <span class="pv-pill st-${n.state}">${esc(STATE_NAME[n.state])}${n.state === "false" && n.lean.length ? " · refuted in Lean" : ""}</span> `
       + `<span class="pv-pill" title="${esc(KIND_NAME[n.kind])}">${esc(n.kind)}</span> `
       + `<span class="pv-pill" title="difficulty of the node, from 1 (routine) to 5 (open research)">difficulty ${n.difficulty}/5</span> `
-      + (n.synthetic ? "" : `<span class="pv-pill" title="whether a formalization is within reach">${esc(FORMAL_NAME[n.formal] || n.formal)}</span>`) + `</div>`
+      + (n.synthetic ? "" : `<span class="pv-pill" title="whether a formalization is within reach">${esc(FORMAL_NAME[n.formal] || n.formal)}</span>`)
+      + (n.ext ? ` <span class="pv-pill" title="the node was added by the decomposition wave; the file docs/problems/ext/${esc(n.ext)}.json">wave 1 · ${esc(n.ext)}</span>` : "") + `</div>`
       + `<h3>${esc(pretty(n.title))}</h3>`;
     if (n.retired) html += `<div class="pv-call"><b>Retired.</b> ${esc(n.retired)}</div>`;
     if (n.state === "moot") html += `<div class="pv-call"><b>Moot.</b> A route to Lemma TC′, which left the programme.</div>`;
+    if (n.demoted) html += `<div class="pv-call"><b>Lean proves an abstraction.</b> The theorems listed under “Lean theorems that bear on it” prove a skeleton or a special case of the node: a statement below it is still to do.</div>`;
+    if (n.derived) html += `<div class="pv-call"><b>Closed from its children.</b> ${n.state === "pub" ? "A theorem proves the node from its children, and a published result is among them" : "A theorem proves the node from its children, and Lean proves them"}.</div>`;
     if (n.lemma) {
       html += `<div class="pv-call" style="border-color:var(--lemma);background:var(--lemma-bg)"><b>${esc(n.lemma.title)}</b> in the programme: ${esc(PROGRAMME_NAME[n.lemma.status] || n.lemma.status)}.<br>Statement ${leanLink(n.lemma.lean)}`
         + (n.lemma.reduction ? `<br>Reduction ${leanLink(n.lemma.reduction)}` : "") + `</div>`;
     }
     html += `<div class="st">${rich(n.statement)}</div>`;
+    if (n.lean_stmt) html += `<h4>Stated in Lean as</h4><div>${leanLink(n.lean_stmt)}</div>`;
     if (n.lean.length) html += `<h4>Proved in Lean by</h4><div>${n.lean.map(leanLink).join(", ")}</div>`;
+    if (n.edge) html += `<h4>Closed from its children by</h4><div>${leanLink(n.edge)}${n.partial ? ' <span class="pv-pill st-unclear" title="the theorem proves an abstraction or a special case of the node">partial</span>' : ""}</div>`;
     if (n.related.length) html += `<h4>Lean theorems that bear on it</h4><div>${n.related.map(leanLink).join(", ")}</div>`;
+    if (n.needs_def) html += `<h4>Missing definition</h4><div class="st">${rich(n.needs_def)}</div>`;
     if (n.pitfalls) html += `<h4>Pitfalls</h4><div class="st">${rich(n.pitfalls)}</div>`;
+    if (n.referee) html += `<h4>Referee</h4><div class="st">${rich(n.referee)}</div>`;
     if (n.bfs.length) {
       html += `<h4>Analogies from other areas (${n.bfs.length})</h4>` + n.bfs.map((b) => `<div class="pv-bfs g-${esc(b.group)}"><div class="f"><span class="sw"></span>${esc(b.field)} <span class="pv-pill ${VERDICT_CLASS[b.verdict] || ""}">${esc(VERDICT_NAME[b.verdict] || b.verdict)}</span></div>`
         + `<div class="st">${rich(b.analogy)}</div>${b.source ? `<div class="pv-note">${rich(b.source)}</div>` : ""}</div>`).join("");
@@ -437,7 +585,7 @@ PROBLEM_SCRIPT = r"""
       $("pvLegend").innerHTML = legendHtml();
     }
     render();
-    $("pvLog").innerHTML = logHtml();
+    $("pvLog").innerHTML = logHtml() + findingsHtml();
     $("pvDetail").innerHTML = view.sel ? detailHtml(view.sel) : `<p class="pv-note">Click a node to read its statement, the Lean theorems, the sources, the analogies from other areas and the pitfalls. A node with an arrow has statements below it.</p>`;
   }
   function defaultCollapsed() {
@@ -452,6 +600,10 @@ PROBLEM_SCRIPT = r"""
     const node = $("pvCanvas").querySelector(`[data-id="${CSS.escape(id)}"]`);
     const box = $("pvView");
     if (!node) return;
+    if (view.mode === "outline") {
+      box.scrollTo({ left: 0, top: Math.max(0, node.offsetTop - box.clientHeight / 2 + 12) });
+      return;
+    }
     const x = node.offsetLeft - 24, y = node.offsetTop - box.clientHeight / 2 + NODE_H;
     box.scrollTo({ left: Math.max(0, x), top: Math.max(0, y) });
   }
@@ -517,8 +669,9 @@ PROBLEM_SCRIPT = r"""
     if (st) { view.stateFilter = view.stateFilter === st.dataset.state ? null : st.dataset.state; refresh(true); return; }
     const grp = target.closest("[data-group]");
     if (grp) { view.group = view.group === grp.dataset.group ? null : grp.dataset.group; refresh(true); return; }
-    const node = target.closest(".pv-node");
-    if (node) { select(node.dataset.id, false); return; }
+    const node = target.closest(".pv-node, .ol-row");
+    if (node && !target.closest(".tog")) { select(node.dataset.id, false); return; }
+    if (target.id === "pvMode") { view.mode = view.mode === "tree" ? "outline" : "tree"; refresh(true); scrollTo(view.sel && inView(view.sel) ? view.sel : view.root); return; }
     if (target.id === "pvExpand") { view.collapsed.clear(); refresh(false); scrollTo(view.sel || view.root); return; }
     if (target.id === "pvCollapse") { view.collapsed = defaultCollapsed(); view.frontier = false; refresh(true); scrollTo(view.sel || view.root); return; }
     if (target.id === "pvFrontier") { view.frontier = !view.frontier; refresh(true); scrollTo(view.sel && inView(view.sel) ? view.sel : view.root); return; }
@@ -529,6 +682,12 @@ PROBLEM_SCRIPT = r"""
   });
   panelEl.addEventListener("change", (ev) => {
     if (ev.target.id === "pvTheorems") { view.theorems = ev.target.checked; refresh(true); }
+    if (ev.target.id === "pvLevel" && ev.target.value) {
+      const level = Number(ev.target.value);
+      view.collapsed = new Set(subtree(view.root).filter((id) => (C[id] || []).length && depthOf(id) >= level));
+      refresh(true);
+      scrollTo(view.sel && inView(view.sel) ? view.sel : view.root);
+    }
   });
   panelEl.addEventListener("input", (ev) => {
     if (ev.target.id !== "pvQuery") return;
@@ -539,7 +698,7 @@ PROBLEM_SCRIPT = r"""
     refresh(false);
   });
   panelEl.addEventListener("keydown", (ev) => {
-    if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("pv-node")) {
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && (ev.target.classList.contains("pv-node") || ev.target.classList.contains("ol-row"))) {
       ev.preventDefault();
       select(ev.target.dataset.id, false);
     }

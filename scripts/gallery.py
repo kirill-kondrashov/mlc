@@ -819,6 +819,59 @@ def grid_picture(ctx: Context) -> str:
     return _GRID_CACHE[key]
 
 
+STATE_COLORS = (
+    ("lean", "proved in Lean", "#7ee787"),
+    ("published", "published", "#79c0ff"),
+    ("provable", "provable", "#d2a8ff"),
+    ("unclear", "unclear", "#ffd166"),
+    ("open", "open", "#ff7b72"),
+    ("false", "false", "#8b949e"),
+)
+
+
+@lru_cache(maxsize=None)
+def wave_picture(repo_root: Path) -> str:
+    """The levels of the trees of Problems 4.3 and 4.4: for each level below the problem, the
+    number of statements by the status that the search assigned (`problems.levels_profile`). A
+    model diagram, not a picture of the plane: the width of a bar is a count."""
+    from problems import levels_profile
+
+    profile = levels_profile(repo_root)
+    panels = (("p43", "Problem 4.3"), ("p44", "Problem 4.4"))
+    width, height = strip(3)
+    out = [svg_open(width, height, "The number of statements at each level of the trees of "
+                    "Problems 4.3 and 4.4, by status")]
+    half = (width - GAP) / 2
+    for k, (key, name) in enumerate(panels):
+        rows = profile[key]
+        x0 = k * (half + GAP)
+        out.append(f'<rect x="{x0:.1f}" y="0" width="{half:.1f}" height="{height}" '
+                   'fill="#0f1a2e"/>')
+        out.append(note(x0 + 8, 20, f"{name}: {len(rows) - 1} levels", 13))
+        biggest = max(sum(r.values()) for r in rows)
+        row_h = min(11.0, (height - 56) / len(rows))
+        scale = (half - 70) / biggest
+        for d, counts in enumerate(rows):
+            y = 30 + d * row_h
+            out.append(note(x0 + 8, y + row_h - 2, f"L{d}", 9))
+            x = x0 + 34
+            for state, label, color in STATE_COLORS:
+                n = counts.get(state, 0)
+                if not n:
+                    continue
+                w = n * scale
+                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{row_h - 2:.1f}" '
+                           f'fill="{color}"><title>L{d}: {n} {label}</title></rect>')
+                x += w
+            out.append(note(x + 4, y + row_h - 2, str(sum(counts.values())), 9))
+    for j, (state, label, color) in enumerate(STATE_COLORS):
+        x = 8 + 110 * j
+        out.append(f'<rect x="{x}" y="{height - 20}" width="9" height="9" fill="{color}"/>')
+        out.append(note(x + 13, height - 11, label, 10))
+    out.append("</svg>")
+    return "".join(out)
+
+
 # ---------------------------------------------------------------------------------------------
 # The registry: one picture for each object.
 # ---------------------------------------------------------------------------------------------
@@ -1025,6 +1078,17 @@ PICTURES: tuple[Picture, ...] = (
         lambda ctx: copies_picture(),
         ("Nest.exists_unique_limit", "exists_unique_limit_of_fat_cores",
          "TuningWords.eq_id_or_swap_of_inverse"),
+    ),
+    Picture(
+        "wave",
+        "model",
+        "the levels of the trees of Problems 4.3 and 4.4",
+        "Each bar counts the statements at one level below the problem, by the status that the "
+        "search assigned: proved in Lean (an exact Lean proof is named on the node), published, "
+        "provable, unclear, open or false. The levels below the lemmas of the programme are the "
+        "decomposition: a statement is split into the statements that together imply it, and "
+        "the Lean modules of the wave prove the splits and the leaves that they can.",
+        lambda ctx: wave_picture(ctx.repo_root),
     ),
 )
 PICTURE = {picture.key: picture for picture in PICTURES}

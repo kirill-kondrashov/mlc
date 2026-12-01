@@ -119,6 +119,15 @@ UNIFORM_THRESHOLD_THEOREM = re.compile(
     r"^\s*theorem\s+linearDichotomy_iff_uniformThreshold\b", re.MULTILINE
 )
 CONTRACTION_MODEL_THEOREM = re.compile(r"^\s*theorem\s+width_iterate_le\b", re.MULTILINE)
+WAVE_THEOREMS = {
+    name: re.compile(rf"^\s*theorem\s+{name}\b", re.MULTILINE)
+    for name in (
+        "grotzsch46_iff", "rigidBounded_iff_shrinks", "published_threshold_not_bounded",
+        "linearDichotomy_iff_recordTrichotomy", "transfer_iff_phaseParameter_iff_openLC",
+        "aPrioriBounds_of_expGrowth_halving", "hulls_shrink_iff_generating_shrink", "chain_bound",
+        "virtualTransfer_of_charts", "identification_of_parameter", "freeAPrioriBounds_iff",
+    )
+}
 
 PROGRESS_MILESTONES = (
     ("Conditional root", ROOT_THEOREM, 1),
@@ -212,6 +221,34 @@ PROGRESS_MILESTONES = (
     ("Linear escape of a renormalization orbit: a one-Lipschitz step and a quasi-invariant "
      "width give the exponential bound of the published contraction", CONTRACTION_MODEL_THEOREM,
      1),
+    ("Wave 1 · Lemma G: Grötzsch's estimate (4.6) is an equivalence, "
+     "(1 − δ) W ≤ W ⊕ y exactly when y ≥ C_δ W with C_δ = (1 − δ)/δ",
+     WAVE_THEOREMS["grotzsch46_iff"], 1),
+    ("Wave 1 · Lemma G: in a compact space the rigidity of the members with a priori bounds is "
+     "the shrinking of the prefix classes at them (the closure step of the satellite route)",
+     WAVE_THEOREMS["rigidBounded_iff_shrinks"], 1),
+    ("Wave 1 · Lemma D: the threshold of Kahn's loss of weight is unbounded along the periods "
+     "of a tower of unbounded relative periods, so the published form cannot be used as it is",
+     WAVE_THEOREMS["published_threshold_not_bounded"], 1),
+    ("Wave 1 · Lemma D: the linear dichotomy is equivalent to the trichotomy at the record "
+     "levels", WAVE_THEOREMS["linearDichotomy_iff_recordTrichotomy"], 1),
+    ("Wave 1 · Lemma T: Transfer, its moduli form and the open local connectivity of M at the "
+     "parameters with a bound are equivalent",
+     WAVE_THEOREMS["transfer_iff_phaseParameter_iff_openLC"], 1),
+    ("Wave 1 · Teichmüller contraction: a uniform exponential base and the halving dichotomy "
+     "give a priori bounds with no cap and no bound on the periods",
+     WAVE_THEOREMS["aPrioriBounds_of_expGrowth_halving"], 1),
+    ("Wave 1 · Virtual hulls: the shrinking of the hulls is the shrinking of their generating "
+     "sets", WAVE_THEOREMS["hulls_shrink_iff_generating_shrink"], 1),
+    ("Wave 1 · Problem 4.4: a bound on a finite chain of levels that does not depend on its "
+     "length", WAVE_THEOREMS["chain_bound"], 1),
+    ("Wave 1 · Lemma VT from charts: phase–parameter charts at the virtual levels give the "
+     "virtual transfer", WAVE_THEOREMS["virtualTransfer_of_charts"], 1),
+    ("Wave 1 · Alternative routes: a nest with expanding scaling data and a bounded chain "
+     "shrinks to its parameter, and M is locally connected there (an abstract skeleton)",
+     WAVE_THEOREMS["identification_of_parameter"], 1),
+    ("Wave 1 · Foundations: given Riemann–Hurwitz for degree two, free a priori bounds of "
+     "the dynamics are bounded towers", WAVE_THEOREMS["freeAPrioriBounds_iff"], 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 

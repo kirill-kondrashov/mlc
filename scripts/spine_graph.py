@@ -27,6 +27,7 @@ from pathlib import Path
 
 from progress_report import PROGRESS_CSS, PROGRESS_ROUTES, lean_research_text
 from fold import FOLD_JS
+from wave import CLUSTERS as WAVE_CLUSTERS, all_side_roots, bud_text as wave_bud_text, wave_roots
 from problem_graph import PROBLEM_CSS, PROBLEM_SCRIPT, problem_data_json, problem_panel_html
 from programme import (
     ANNULUS_ROOTS,
@@ -770,7 +771,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     )
     side_names: dict[str, set[str]] = {}
     claimed: set[str] = set()
-    for side in SIDE_ROOTS:
+    for side in all_side_roots(SIDE_ROOTS, fq_index, edges):
         if side not in fq_index:
             raise RuntimeError(f"Side result not found: {side}")
         names = closure(edges, side) - set(owner_index) - spine_names - claimed
@@ -1727,6 +1728,19 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "the external angle of the Feigenbaum point.",
         copy_chains or rays,
     )
+    # The decomposition wave: one bud for each cluster of agents, below the lemma it serves.
+    for prefix, roots in wave_roots(fq_index, edges).items():
+        title, short, parent_key, _ = WAVE_CLUSTERS[prefix]
+        names = set().union(*(side_names[root] for root in roots))
+        if names:
+            side_bud(
+                roots,
+                f"prog:wave_{prefix.lower()}",
+                title,
+                short,
+                wave_bud_text(prefix, fq_index, names),
+                p43 if parent_key == "p43" else lemma_nodes[parent_key],
+            )
     # Ground: the kernel axioms below the first vertebra.
     ground = [
         make(

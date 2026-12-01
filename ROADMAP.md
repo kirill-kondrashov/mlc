@@ -736,7 +736,7 @@ literature that adjoins the definitions, and analogies from group theory, combin
 topology and other areas (Kleinian groups and Bers slices, the Masur–Minsky distance formula and
 hierarchical hyperbolicity, Perron–Frobenius and entropy, fixed-point and shape theory, potential
 theory, the Schwarz lemma). The trees are in `docs/problems/*.json`, five clusters of 144 nodes
-(G, D, T, TC and V), each with a statement, how its children combine (AND, OR), a status, the
+(G, D, T, TC and V; update 53 below extends them), each with a statement, how its children combine (AND, OR), a status, the
 sources (read or only named), the analogies with a verdict (transfers as a theorem, template only,
 caution, irrelevant) and the pitfalls; `scripts/problems.py` wires them into the two problems and
 adds what the formalization knows, and the page of the proof spine shows them as the views
@@ -811,6 +811,86 @@ area proof of the Covering Lemma, with a version for maps of infinite degree); Y
 (the hyperbolic area method for wandering domains); Wang, arXiv:2610.11793 (local connectivity of
 the filled Julia set bundle); Lomonaco–Petersen, arXiv:2504.16195 (quasiconformal compatibility of
 satellite copies). Problems 4.3 and 4.4 stay open.
+
+### The decomposition wave: fifteen levels and the referee pass
+
+Update 53 split the open leaves of the trees much further, by the process that the project
+follows: split a statement into statements that together imply it, close those that Lean or the
+literature closes, and split the others again. Eleven research agents took one part each of the
+trees (the satellite route of Lemma G; its routes B, C and D; the amplification of D; the Wave Lemma
+and the pseudo-Siegel degeneration of D; the transfer T; the Teichmüller contraction; the virtual
+tower and its rigidity; the virtual widths along a chain; the virtual Covering and Wave Lemmas; the
+alternative routes of a breadth search; the foundations of the dictionary) and added 2046
+statements, in `docs/problems/ext/*.json`. The trees of Problems 4.3 and 4.4 are now 15 and 13
+levels deep (1416 and 777 statements below the roots; the earlier maximum depth was 5), and the
+agents wrote 122 Lean modules (`Mlc/Research/Wave/`, about 24 000 lines, the three ground axioms
+only, checked by `make check`; `scripts/wave.py` names the clusters, and the graph of the proof
+reaches them through side roots).
+
+**What Lean closes there** is the arithmetic, the order theory and the combinatorics of the
+sub-lemmas, the logic of the abstract towers, and the equivalences between the statements: for
+every dictionary Lemma T is the open local connectivity of `M` at the parameters with a bound
+(`transfer_iff_phaseParameter_iff_openLC`), and Lemma VT is the same at the virtual parameters
+(`virtualTransfer_nest_openLC`); the linear dichotomy is the trichotomy at the records
+(`linearDichotomy_iff_recordTrichotomy`); estimate (4.6) is an equivalence with the constant
+`(1 − δ)/δ` (`grotzsch46_iff`); in a compact space the rigidity of the members with a priori bounds
+is the shrinking of the prefix classes (`rigidBounded_iff_shrinks`). The geometry stays in the
+hypotheses: quasiconformal maps, the Riemann mapping theorem, the Jordan curve theorem, hyperbolic
+metrics of annuli, holomorphic motions and Fatou coordinates are absent from Mathlib, and each
+leaf that needs them is marked as needing new definitions.
+
+**The referee pass.** A claim that Lean closes a node is the claim of the agent that wrote the
+Lean, so a second set of agents re-read, in every cluster, each closed node, the statement of its
+theorem and the definitions that it uses, with Lean probes where a reading had to be tested. Of
+498 closed nodes, 68 were flagged (56 abstractions, 6 vacuous, 1 about something else, 5 unclear),
+33 were demoted to partial, 13 edges did not have the shape that the author claimed, and 103 claims
+were questioned (`review` and `claims` in the extension files, notes on the nodes in the page).
+Most closed nodes are real arithmetic or logic in the planar model of towers and nests, and about
+a third of the closures in some clusters restate their target (a model equivalent to its
+conclusion) or duplicate the theorem of another node. `scripts/problems.py` applies three rules to the
+state of a node: a node that Lean proves exactly while a statement below it is still to do is shown
+as open (its theorems prove an abstraction and are listed as bearing on it; an OR node keeps its
+closure), a provable node that a non-partial edge theorem proves from closed children is closed,
+and the routes to the retired lemma are moot.
+
+Findings (the page lists them with their evidence, `FINDINGS` in `scripts/problems.py`):
+
+* **The package `yoccoz-theorem` is vacuous.** Its `modulus` is the integral of `exp(−|z|²)`, of
+  total mass `π`, so the moduli of disjoint annuli are summable, `NonRenormalizable c` is false
+  for every `c`, and `yoccoz_theorem` and its Grötzsch criterion prove nothing about Julia sets
+  (`WT1.not_nonRenormalizable`; the repository does not use them).
+* **Two routes that looked independent are reformulations.** For one tower the exponential bound
+  and a priori bounds are equivalent under the halving dichotomy, and so is the cap at the records
+  under the linear dichotomy: uniformity in the period needs a family of towers, and is open.
+* **The model closures that restate their target** (referees, by Lean probes): the three inputs
+  of the virtual comparison are equivalent to the relative exponential form, the virtual
+  contraction model is equivalent to VT1, the weakened comparisons of Lemma T assume the
+  phase–parameter relation, `UniformHyperbolicity` and the attractor and scaling data contain
+  the conclusions that they give.
+* **The dictionary is not tied to the dynamics.** `FaithfulDictionary` constrains four of the
+  eight classes and has no completeness clause: the dictionary with the class of quadratic growth
+  everywhere and no towers is faithful, and satisfies the programme exactly when MLC holds. The
+  open content of Problems 4.3 and 4.4 includes the faithfulness of the dictionary to `f_c`, whose
+  chains the library constructs for lengths 0 and 1 only.
+* **Corrections:** the threshold of the loss of weight, in the form of the published bookkeeping,
+  is unbounded along the periods of a tower of unbounded relative periods
+  (`published_threshold_not_bounded`); the alternatives of the pull-offs with the contraction do
+  not bound a tower (`pullOffs_not_enough`); closure by convergent approximants is circular
+  (`tendsto_all_selections_iff`); the pitfall that the dichotomy fails off the records is void.
+
+**The frontier.** After the pass Problem 4.3 has 644 live leaves, of which 186 are proved in Lean,
+248 are published (literature, not formalized) and 210 are to do; Problem 4.4 has 502, of which
+133, 166 and 203. The leaves that are open, unclear or provable and not formalized number 449
+(the foundations included): 179 are open statements of the literature type, 81 are open and need
+new definitions, 80 provable ones need new definitions, 48 are unclear statements of the literature
+type, and the rest is small (29 provable and formalizable now, each with a Lean theorem that
+proves an abstraction of its text, and 32 others). They concern pseudo-Siegel degeneration at the satellite
+levels (uniform Wave Lemma and near-rotation constants independent of the period, absolute
+thresholds, welding and regularization), the rigidity inputs of Lemma T (puzzle diameters,
+holomorphic motions of tilings), the virtual objects of Problem 4.4 (virtual hulls, the virtual
+width and the virtual renormalization operator, whose definitions are in manuscripts in
+preparation), and the faithfulness of the dictionary. Closing every leaf of a lemma leaves the
+lemma open until its edge theorem is faithful, and Problems 4.3 and 4.4 stay open.
 
 ### Attack plans
 

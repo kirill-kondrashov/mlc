@@ -677,10 +677,17 @@ node: the literature that adjoins the definitions, and analogies from group theo
 algebraic topology and other areas, each with a verdict (it transfers as a theorem, it is a template
 only, it warns, it is irrelevant). The trees are in \texttt{docs/problems/*.json}, five clusters of 144
 nodes written by research agents; their claims are labelled as read or named, and a node counts as
-proved only when a Lean theorem listed on it exists. The tables show the statements down to the
-second level; the page of the proof spine (\texttt{\#p43}, \texttt{\#p44}) shows every node, with the
-statement, the Lean theorems, the sources, the analogies and the pitfalls. The texts of the nodes
-were written before the update and speak of Lemma TC$'$, which left the programme: for a tower of
+proved only when a Lean theorem listed on it exists. Update~53 splits the open leaves much further:
+eleven agents added 2046 statements (\texttt{docs/problems/ext}), fifteen levels below Problem~4.3
+and thirteen below Problem~4.4, and wrote Lean modules for the sub-lemmas
+(\texttt{Mlc/Research/Wave}); the cluster FD holds the foundations of the dictionary, as context of
+Problem~4.3. Other agents then re-read the Lean closures, and a node whose theorem proves only an
+abstraction lost its closure (its theorems are listed as bearing on it). The tables count the
+statements at each level and the leaves that are still to do. The tables of the statements show them
+down to the second level; the page of the proof spine (\texttt{\#p43}, \texttt{\#p44}) shows every
+node, with the statement, the Lean theorems, the sources, the analogies, the pitfalls and the notes of
+the referees. The texts of the nodes
+were written before update 52 and speak of Lemma TC$'$, which left the programme: for a tower of
 unbounded relative periods a cap on the jumps at the large periods and the linear dichotomy give a
 priori bounds by a record argument (\texttt{aPrioriBounds\_of\_unbounded\_cap}), and the
 published contraction is exponential in the level (\texttt{aPrioriBounds\_of\_expGrowth}).
