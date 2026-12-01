@@ -550,6 +550,23 @@ def load_review(root: Path) -> tuple[dict[str, str], dict[str, dict], dict[str, 
     return notes, reviews, claims
 
 
+REGISTER = ("docs", "problems", "register.json")
+REGISTER_KINDS = (
+    "analytic", "geometric", "combinatorial", "definition", "foundations", "literature-gap",
+    "formalization", "ill-posed",
+)
+
+
+def load_register(root: Path) -> dict:
+    """The register of the open statements: the frontier of the trees (the leaves that are open,
+    unclear or provable and not formalized) grouped into distinct statements, each with the
+    leaves it covers (`docs/problems/register.json`)."""
+    path = root.joinpath(*REGISTER)
+    if not path.exists():
+        return {"groups": [], "entries": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def resolve(name: str, names) -> list[str]:
     """The fully qualified names that end with `name`."""
     return [full for full in names if full == name or full.endswith("." + name)]
@@ -820,6 +837,15 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
     for node_id, node in nodes.items():
         node["lean_n"], node["pub_n"], node["live"] = tally(node_id)
 
+    # the frontier of the trees against the register: the leaves that no entry covers
+    register = load_register(root)
+    covered = {leaf for entry in register["entries"] for leaf in entry["leaves"]}
+    gap = sorted(
+        node_id for node_id, node in nodes.items()
+        if not children[node_id] and node["state"] in ("open", "todo", "unclear")
+        and node_id not in covered
+    )
+
     rows = ledger_rows(root)
     events = []
     for fragment, targets, kind, short in EVENTS:
@@ -842,6 +868,8 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
         "lean": lean,
         "reviews": reviews,
         "claims": claims,
+        "register": register,
+        "register_gap": gap,
         "findings": [
             {**finding, "nodes": list(finding["nodes"]), "lean": list(finding["lean"])}
             for finding in FINDINGS
@@ -888,6 +916,29 @@ def check(payload: dict, names) -> list[str]:
         for node_id in event["nodes"]:
             if node_id not in nodes:
                 issues.append(f"the process log cites the unknown node {node_id}")
+    register = payload["register"]
+    group_keys = {group["key"] for group in register["groups"]}
+    seen_keys: set[str] = set()
+    seen_leaves: set[str] = set()
+    for entry in register["entries"]:
+        label = f"the register entry {entry['key']}"
+        if entry["key"] in seen_keys:
+            issues.append(f"{label} is repeated")
+        seen_keys.add(entry["key"])
+        if entry["group"] not in group_keys:
+            issues.append(f"{label} is in the unknown group {entry['group']}")
+        if entry["kind"] not in REGISTER_KINDS:
+            issues.append(f"{label} has the unknown kind {entry['kind']}")
+        if entry["problem"] not in ("p43", "p44", "both") or not 1 <= entry["difficulty"] <= 5:
+            issues.append(f"{label} has a bad problem or difficulty")
+        if not entry["leaves"]:
+            issues.append(f"{label} covers no leaf")
+        for leaf in entry["leaves"]:
+            if leaf not in nodes:
+                issues.append(f"{label} covers the unknown node {leaf}")
+            if leaf in seen_leaves:
+                issues.append(f"{leaf} is covered by two entries of the register")
+            seen_leaves.add(leaf)
     for finding in payload["findings"]:
         for node_id in finding["nodes"]:
             if node_id not in nodes:
@@ -913,7 +964,8 @@ LEVEL_HEADS = {
 TEX_EXTRA = {
     "Δ": r"$\Delta$", "′": r"$'$", "∖": r"$\setminus$", "ψ": r"$\psi$", "•": r"$\bullet$",
     "¹": r"$^1$", "·": r"$\cdot$", "ü": r'\"u', "é": r"\'e", "⇒": r"$\Rightarrow$",
-    "⇔": r"$\Leftrightarrow$", "\u0304": "",
+    "⇔": r"$\Leftrightarrow$", "\u0304": "", "⪰": r"$\succeq$", "𝒲": r"$\mathcal{W}$",
+    "⊃": r"$\supset$", "⊕": r"$\oplus$",
 }
 
 
@@ -1097,4 +1149,41 @@ def problems_tex(payload: dict) -> str:
             + (f" Lean: {names}." if names else "")
         )
     out += [r"\end{itemize}", ""]
+    register = payload["register"]
+    if register["entries"]:
+        entries = register["entries"]
+        irreducible = [entry for entry in entries if entry["irreducible"]]
+        out.append(r"\subsection*{The register of the open statements}")
+        out.append(
+            f"The leaves of the trees that are open, unclear or provable and not formalized are "
+            f"grouped into {len(entries)} distinct statements, and {len(irreducible)} of them are "
+            "irreducible: no split with content is known. The page of the proof spine gives, for "
+            "each entry, the statement with its objects and quantifiers, the closest published "
+            "result, what would close it and the leaves that it covers "
+            "(\\texttt{docs/problems/register.json}). Nothing in the register is solved."
+        )
+        out.append("")
+        out.append(r"\begingroup\footnotesize\begin{center}")
+        out.append(r"\begin{tabular}{@{}lrr@{}}")
+        out += [r"\toprule", r"Group & statements & irreducible \\", r"\midrule"]
+        for group in register["groups"]:
+            mine = [entry for entry in entries if entry["group"] == group["key"]]
+            if mine:
+                out.append(
+                    f"{tex_text(group['title'])} & {len(mine)} & "
+                    f"{sum(entry['irreducible'] for entry in mine)}" + r" \\"
+                )
+        out += [r"\bottomrule", r"\end{tabular}", r"\end{center}\endgroup", ""]
+        out.append(r"\begingroup\footnotesize")
+        out.append(r"\begin{xltabular}{\linewidth}{@{}lXlr@{}}")
+        header = r"Key & Irreducible statement & Kind & Leaves \\"
+        out += [r"\toprule", header, r"\midrule", r"\endfirsthead", r"\toprule", header,
+                r"\midrule", r"\endhead", r"\bottomrule", r"\endfoot"]
+        order = {group["key"]: i for i, group in enumerate(register["groups"])}
+        for entry in sorted(irreducible, key=lambda e: (order.get(e["group"], 99), e["key"])):
+            out.append(
+                rf"\texttt{{{tex_text(entry['key'])}}} & {tex_text(entry['title'])} & "
+                f"{tex_text(entry['kind'])} & {len(entry['leaves'])}" + r" \\"
+            )
+        out += [r"\end{xltabular}", r"\endgroup", ""]
     return "\n".join(out)

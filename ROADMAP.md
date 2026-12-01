@@ -892,6 +892,44 @@ width and the virtual renormalization operator, whose definitions are in manuscr
 preparation), and the faithfulness of the dictionary. Closing every leaf of a lemma leaves the
 lemma open until its edge theorem is faithful, and Problems 4.3 and 4.4 stay open.
 
+### The register of the open statements
+
+The 449 leaves that stay open, unclear or provable and not formalized after the referee pass are
+many, and many of them are the same statement in different clusters, a routine piece, or a restatement
+of a sibling. A third set of agents read them in seven slices and grouped them into distinct
+statements, and a merging pass joined the duplicates across slices: `docs/problems/register.json`
+holds 237 statements in 14 groups, each leaf of the frontier in exactly one statement
+(`scripts/test_problems.py` checks the coverage). An entry has the statement with its objects and
+quantifiers, its kind, the lemmas that need it, the leaves that it covers, a difficulty, the closest
+published result and what is missing, what would close it, and whether it is irreducible (no split with
+content is known; otherwise the pieces are named, which is the next level of the decomposition). The
+page shows the entries under each tree (a leaf links its statement), and the report lists the
+irreducible ones.
+
+By kind: 84 analytic estimates, 40 statements of planar geometry, 34 literature gaps (a theorem is
+known in another setting: bounded or high type, primitive, neutral, and a generalization is open), 25
+definitions that the library lacks (virtual hull, pseudo-Siegel hull, virtual width), 17 foundations
+absent from Mathlib, 15 routine formalization tasks (from about a hundred lines to a few hundred),
+12 statements that are ill-posed as stated (the entry gives the corrected form) and 10
+combinatorial ones; 78 are irreducible. The core of Problem 4.3 is the first group: pseudo-Siegel a
+priori bounds for unbounded satellite towers, the nested pseudo-Siegel flowers of the satellite
+levels with constants independent of the relative period (the largest entry, 13 leaves), and the
+definition of the width of a pseudo-Siegel level; then the amplification theorem and the uniform Wave
+Lemma for flowers (Lemma D), the satellite Welding Lemma, the Log-Rule and the absorption bound that
+give the cap (Lemma G), and the relative inequality of Pommerenke–Levin–Yoccoz and the comparison
+constants at satellite levels (Lemma T). The core of Problem 4.4 is the definition of the virtual
+objects (the virtual width, the canonical virtual hull, the virtual levels as marked generalized
+quadratic-like maps) and the uniform constants of VG2 and VD2 over the virtual families. Twelve
+entries correct a statement of the trees (for example, the monotonicity of the widths of a finite
+hull over the Cantor hull is reversed, and the route through zero area of the Julia sets contradicts
+a node that records positive area at bounded satellite parameters); these corrections are the claims
+of the agents and of the referees, and the sources are cited in the entries.
+
+The register is the explicit list of what remains: none of its statements is solved, and every route
+of the trees to Problems 4.3 and 4.4 passes through some of them. The next levels of the
+decomposition are the 159 statements that are not irreducible (each names its pieces), and the 15
+formalization tasks are Lean work that needs no new mathematics.
+
 ### Attack plans
 
 Each lemma is attacked separately; its proof lowers the uncertainty of every class that

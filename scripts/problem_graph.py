@@ -137,8 +137,20 @@ PROBLEM_CSS = r"""
 .pv-rev th:first-child, .pv-rev td:first-child { text-align: left; }
 .pv-claims { font-size: 12px; margin: 4px 0 4px 18px; padding: 0; }
 .pv-log { margin-top: 14px; }
+.pv-jump { font: inherit; font-size: 12px; margin-left: 6px; border: 1px solid var(--border); background: var(--button-bg); color: var(--text); border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+.pv-group { margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; background: var(--panel, var(--bg)); }
+.pv-group > summary { cursor: pointer; font-weight: 600; padding: 3px 0; }
+.pv-reg { border-top: 1px solid var(--border); padding: 8px 0; }
+.pv-reg .st { margin: 4px 0; }
+.pv-reg.flash { outline: 2px solid var(--spine); outline-offset: 2px; border-radius: 6px; }
+.pv-pill.rk-analytic { --c: var(--spine); --cb: var(--spine-bg); } .pv-pill.rk-geometric { --c: var(--published); --cb: var(--published-bg); }
+.pv-pill.rk-combinatorial { --c: var(--informal); --cb: var(--informal-bg); } .pv-pill.rk-definition { --c: var(--open); --cb: var(--open-bg); }
+.pv-pill.rk-foundations { --c: var(--axiom); --cb: var(--axiom-bg); } .pv-pill.rk-literature-gap { --c: var(--head); --cb: var(--head-bg); }
+.pv-pill.rk-formalization { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.rk-ill-posed { --c: var(--axiom); --cb: var(--axiom-bg); }
+.pv-pill.rk-irr { --c: var(--open); --cb: var(--open-bg); }
 .pv-findings { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
 .pv-finding { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--panel, var(--bg)); }
+.pv-finding { font-size: 13px; }
 .pv-finding .st { margin: 4px 0; }
 .pv-pill.lv-lean { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.lv-referee { --c: var(--published); --cb: var(--published-bg); }
 .pv-pill.lv-agent { --c: var(--informal); --cb: var(--informal-bg); }
@@ -464,7 +476,7 @@ PROBLEM_SCRIPT = r"""
     ids.forEach((id) => N[id].bfs.forEach((b) => { groupCounts[b.group] = (groupCounts[b.group] || 0) + 1; }));
     const groupChips = P.groups.filter((g) => groupCounts[g.key]).map((g) => `<li><button type="button" data-group="${g.key}" aria-pressed="${view.group === g.key}" class="g-${g.key}" style="--c:var(--g-${g.key})"><span class="sw"></span>${esc(g.title)}<span class="cnt">${groupCounts[g.key]}</span></button></li>`).join("");
     return `<div><h2>${esc(problem.title)}</h2><p>${esc(problem.statement)}</p>`
-      + `<p class="pv-note" style="margin-top:8px">${ids.length - 1} statements below the problem; ${root.live} live leaves: ${root.lean_n} proved in Lean, ${root.pub_n} published (literature, not formalized), ${open} not yet. Problems 4.3 and 4.4 stay open.</p></div>`
+      + `<p class="pv-note" style="margin-top:8px">${ids.length - 1} statements below the problem; ${root.live} live leaves: ${root.lean_n} proved in Lean, ${root.pub_n} published (literature, not formalized), ${open} not yet. Problems 4.3 and 4.4 stay open.${REG.entries.some((e) => e.leaves.some(inView)) ? ' <button type="button" class="pv-jump" data-jump="pvRegister">The open leaves as distinct statements ↓</button>' : ""}</p></div>`
       + `<div class="pv-stats">${bar}<ul class="pv-chips" aria-label="Lemmas of the programme">${lemmaChips}</ul>`
       + `<ul class="pv-chips" aria-label="Status filter">${stateChips}</ul>`
       + `<div class="pv-note" style="margin-top:10px">Analogies found in other areas of mathematics (the dot on a node, ringed when the result transfers as a theorem):</div>`
@@ -530,6 +542,46 @@ PROBLEM_SCRIPT = r"""
       + `</div><p class="pv-note">Corrections of the earlier statements, and what the referees found about the models of the wave. “Checked in Lean” means a theorem of the wave states it in the model of the towers or of the nests; “confirmed by a referee” means a referee re-read the claim and the Lean (a probe in Lean where the finding says so); “claim of an agent” was not re-read.</p>`;
   }
 
+  const REG_KIND = {
+    analytic: "analytic estimate", geometric: "planar geometry", combinatorial: "combinatorial",
+    definition: "definition to build", foundations: "foundations (not in Mathlib)", "literature-gap": "literature gap",
+    formalization: "formalization task", "ill-posed": "ill-posed as stated",
+  };
+  const REG = P.register || { groups: [], entries: [] };
+  const REG_OF = {};
+  REG.entries.forEach((e) => e.leaves.forEach((leaf) => { REG_OF[leaf] = e; }));
+  function entryHtml(e) {
+    const chips = e.leaves.filter(inView).map((id) => `<button type="button" data-goto="${esc(id)}" title="${esc(N[id].title)}"><span class="nid">${esc(id)}</span> ${esc(STATE_SHORT[N[id].state])}</button>`).join("");
+    return `<div class="pv-reg" id="reg-${esc(e.key)}"><div><span class="pv-pill rk-${esc(e.kind)}">${esc(REG_KIND[e.kind] || e.kind)}</span> `
+      + (e.irreducible ? `<span class="pv-pill rk-irr" title="no split with content is known">irreducible</span> ` : "")
+      + `<b>${esc(e.key)} · ${esc(pretty(e.title))}</b> <span class="pv-note">difficulty ${e.difficulty}</span></div>`
+      + `<div class="st">${rich(e.statement)}</div>`
+      + (e.nearest ? `<div class="pv-note"><b>Closest result.</b> ${rich(e.nearest)}</div>` : "")
+      + (e.needs ? `<div class="pv-note"><b>What would close it.</b> ${rich(e.needs)}</div>` : "")
+      + (!e.irreducible && e.split ? `<div class="pv-note"><b>Still splits into.</b> ${rich(e.split)}</div>` : "")
+      + `<div class="pv-kids">${chips}</div></div>`;
+  }
+  function registerHtml() {
+    const entries = REG.entries.filter((e) => e.leaves.some(inView));
+    if (!entries.length) return "";
+    const irr = entries.filter((e) => e.irreducible).length;
+    const covered = entries.reduce((sum, e) => sum + e.leaves.filter(inView).length, 0);
+    const gap = (P.register_gap || []).filter(inView).length;
+    const groups = REG.groups.map((g) => ({ g, items: entries.filter((e) => e.group === g.key) })).filter((x) => x.items.length);
+    return `<h3 id="pvRegister">Register of the open statements</h3>`
+      + `<p class="pv-note">The ${covered + gap} leaves of this tree that are open, unclear or provable and not formalized are ${entries.length} distinct statements, and ${irr} of them are irreducible (no split with content is known). An entry gives what is assumed and concluded, the closest published result and what would close it, and links the leaves that it covers. Nothing in the register is solved.${gap ? ` ${gap} leaves are not in the register yet.` : ""}</p>`
+      + groups.map(({ g, items }) => `<details class="pv-group"><summary>${esc(g.title)} <span class="pv-pill">${items.length}</span></summary>`
+        + (g.summary ? `<p class="pv-note">${rich(g.summary)}</p>` : "") + items.map(entryHtml).join("") + `</details>`).join("");
+  }
+  function openRegister(key) {
+    const el = document.getElementById("reg-" + key);
+    if (!el) return;
+    for (let cur = el.parentElement; cur && cur !== panelEl; cur = cur.parentElement) if (cur.tagName === "DETAILS") cur.open = true;
+    el.scrollIntoView({ block: "center" });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1600);
+  }
+
   function detailHtml(id) {
     const n = N[id];
     let html = `<div><span class="pv-id nid">${esc(id)}</span> <span class="pv-pill st-${n.state}">${esc(STATE_NAME[n.state])}${n.state === "false" && n.lean.length ? " · refuted in Lean" : ""}</span> `
@@ -554,6 +606,7 @@ PROBLEM_SCRIPT = r"""
     if (n.needs_def) html += `<h4>Missing definition</h4><div class="st">${rich(n.needs_def)}</div>`;
     if (n.pitfalls) html += `<h4>Pitfalls</h4><div class="st">${rich(n.pitfalls)}</div>`;
     if (n.referee) html += `<h4>Referee</h4><div class="st">${rich(n.referee)}</div>`;
+    if (REG_OF[id]) html += `<h4>Open statement</h4><div class="pv-kids"><button type="button" data-reg="${esc(REG_OF[id].key)}" title="${esc(REG_OF[id].title)}"><span class="nid">${esc(REG_OF[id].key)}</span> ${esc(pretty(REG_OF[id].title).slice(0, 60))}</button></div>`;
     if (n.bfs.length) {
       html += `<h4>Analogies from other areas (${n.bfs.length})</h4>` + n.bfs.map((b) => `<div class="pv-bfs g-${esc(b.group)}"><div class="f"><span class="sw"></span>${esc(b.field)} <span class="pv-pill ${VERDICT_CLASS[b.verdict] || ""}">${esc(VERDICT_NAME[b.verdict] || b.verdict)}</span></div>`
         + `<div class="st">${rich(b.analogy)}</div>${b.source ? `<div class="pv-note">${rich(b.source)}</div>` : ""}</div>`).join("");
@@ -630,6 +683,7 @@ PROBLEM_SCRIPT = r"""
     }
     panelEl.style.display = "block";
     refresh(true);
+    if (fresh) $("pvReg").innerHTML = registerHtml();
     if (fresh) scrollTo(view.root);
     if (nodeId) select(nodeId); else if (window.history && history.replaceState) history.replaceState(null, "", "#" + key);
   }
@@ -637,7 +691,7 @@ PROBLEM_SCRIPT = r"""
 
   panelEl.innerHTML = `<div class="pv-head" id="pvHead"></div><div class="pv-tools" id="pvTools"></div>`
     + `<div class="pv-main"><div class="pv-view" id="pvView"><div class="pv-canvas" id="pvCanvas"></div></div><aside class="pv-detail" id="pvDetail"></aside></div>`
-    + `<div id="pvLegend"></div><section class="pv-log" id="pvLog"></section>`;
+    + `<div id="pvLegend"></div><section class="pv-log" id="pvLog"></section><section class="pv-log" id="pvReg"></section>`;
 
   panelEl.addEventListener("click", (ev) => {
     const target = ev.target;
@@ -651,6 +705,14 @@ PROBLEM_SCRIPT = r"""
     }
     const goto = target.closest("[data-goto]");
     if (goto) { select(goto.dataset.goto); return; }
+    const reg = target.closest("[data-reg]");
+    if (reg) { openRegister(reg.dataset.reg); return; }
+    const jump = target.closest("[data-jump]");
+    if (jump) {
+      const el = document.getElementById(jump.dataset.jump);
+      if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
     const evBtn = target.closest("[data-ev]");
     if (evBtn) {
       const i = Number(evBtn.dataset.ev);

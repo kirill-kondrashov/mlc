@@ -214,16 +214,48 @@ def test_the_sources_say_whether_they_were_read_and_hold_no_local_path() -> None
 
 def test_the_report_appendix_is_balanced_and_escapes_the_text() -> None:
     tex = pb.problems_tex(payload())
-    assert tex.count(r"\begin{xltabular}") == tex.count(r"\end{xltabular}") == 2
-    assert tex.count(r"\subsection*") == 3  # the two problems and the findings
+    assert tex.count(r"\begin{xltabular}") == tex.count(r"\end{xltabular}") == 3  # + the register
+    assert tex.count(r"\subsection*") == 4  # the two problems, the findings and the register
     assert r"\begin{itemize}" in tex and tex.count(r"\begin{itemize}") == tex.count(r"\end{itemize}")
     assert pb.tex_text("W_{k+1} <= B & C") == r"W\_\{k+1\} $\leq$ B \& C"
     assert pb.tex_text("Teichmüller Δ′ ⇒") == r"""Teichm\"uller $\Delta$$'$ $\Rightarrow$"""
     # the symbols that the font of the report may lack are set in math
-    for char in "Δ≤⇒′":
+    for char in "Δ≤⇒′⪰𝒲⊃⊕":
         assert char not in tex
     # both problems, and the lemma that left, are in the tables
     assert "Problem 4.3" in tex and "Problem 4.4" in tex and "retired" in tex
+
+
+def test_the_register_covers_the_frontier_of_the_trees() -> None:
+    data = payload()
+    register = data["register"]
+    entries = register["entries"]
+    assert len(entries) > 50 and len(register["groups"]) >= 5
+    nodes, children = data["nodes"], data["children"]
+    frontier = [
+        node_id for node_id, node in nodes.items()
+        if not children[node_id] and node["state"] in ("open", "todo", "unclear")
+    ]
+    # the register is a snapshot of the frontier: a leaf that a later split or closure moved is
+    # allowed, and a handful of new leaves is allowed before the register is refreshed
+    assert len(data["register_gap"]) <= 0.03 * len(frontier), data["register_gap"][:10]
+    covered = [leaf for entry in entries for leaf in entry["leaves"]]
+    assert len(covered) == len(set(covered)) and set(covered) <= set(nodes)
+    # an entry that is irreducible has no split, and every entry names what would close it
+    for entry in entries:
+        assert entry["needs"] and entry["statement"] and entry["nearest"], entry["key"]
+        assert not (entry["irreducible"] and entry.get("split")), entry["key"]
+        # the problem of an entry follows its leaves
+        starts = {leaf.split(".")[0] for leaf in entry["leaves"]}
+        p43 = {"G", "D", "T", "TC", "FD"}
+        p44 = {"V", "VT"}
+        assert entry["problem"] in ("p43", "p44", "both"), entry["key"]
+        if entry["problem"] == "p43":
+            assert starts <= p43 | {"TC"}, entry["key"]
+        if entry["problem"] == "p44":
+            assert starts <= p44 | {"TC"}, entry["key"]
+    # the entries that Lean could not shorten are the open core: none is claimed closed
+    assert sum(entry["irreducible"] for entry in entries) > 20
 
 
 def test_the_payload_can_be_embedded_in_the_page() -> None:

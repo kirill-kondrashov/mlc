@@ -45,6 +45,13 @@ rules: a node that Lean proves exactly while a statement below it is still to do
 open (the theorems prove an abstraction and are listed as related), a provable node that an edge
 theorem proves from closed children is closed, and the route to a retired lemma is moot.
 
+`docs/problems/register.json` is the register of the open statements: the leaves of the trees that
+are open, unclear or provable and not formalized, grouped into distinct statements (each leaf in one
+entry; `test_problems.py` checks the coverage). `problems.py` loads it into the payload, with the
+leaves that no entry covers (`register_gap`), `problem_graph.py` shows it under each tree (the groups
+fold, a leaf links its entry, a button in the head jumps to it), and the appendix of the report lists
+the groups and the irreducible statements.
+
 `wave.py` names the clusters of the decomposition wave and the Lean modules of
 `Mlc/Research/Wave/`: `spine_graph.py` draws one bud of the spine per cluster, and the generator
 adds the declarations of a cluster that no other declaration of the wave uses to the roots of the
