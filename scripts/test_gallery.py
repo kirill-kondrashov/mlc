@@ -170,23 +170,54 @@ def test_the_cantor_set_of_the_hull_picture_has_gaps() -> None:
     assert all(parts[i][1] < parts[i + 1][0] for i in range(len(parts) - 1))
 
 
-def test_the_cards_are_well_formed_and_linked() -> None:
+def test_the_cards_are_well_formed_and_grouped() -> None:
     ctx = context()
-    html = g.gallery_html(ctx)
+    facts = ty.object_facts(ROOT, ctx.rows, None)
+    html = g.gallery_html(ctx, facts)
     balance = Balance()
     balance.feed(html)
     assert not balance.problems and not balance.stack, (balance.problems, balance.stack)
     assert html.count("<figure") == len(ty.OBJECTS)
     for obj in ty.OBJECTS:
         assert f'id="gal-{obj.key}"' in html
-    # the table of the objects links to each picture
+    # the pictures sit in the cards, grouped by the plane in folds; the matrix of the objects has no
+    # links to pictures that it would not show
     table = ty.objects_html(ROOT, ctx.rows, [], None)
-    for obj in ty.OBJECTS:
-        assert f'href="#gal-{obj.key}"' in table
+    assert "href=" not in table and "picture ↓" not in table
+    for plane in g.PLANE_LABEL:
+        assert f'id="sub-gal-{plane}"' in html
+    # every card says how large its object is
+    assert html.count("gal-facts") == len(ty.OBJECTS)
     # the captions are typeset (the math became MathML) and the planes are named
     assert "<math" in html and "$" not in re.sub(r"<[^>]*>", "", html)
     for label in g.PLANE_LABEL.values():
         assert label in html
+
+
+def test_the_labels_inside_the_pictures_are_typeset() -> None:
+    from plane import math_tspans
+
+    # a script becomes a smaller shifted run, and the next run shifts back
+    out = math_tspans("$z_q^j$ of", 14)
+    assert out.count("<tspan") == 4 and 'dy="3.08"' in out and 'dy="-8.40"' in out
+    assert 'dy="5.32"' in out and 'font-style="italic"' in out
+    # nested scripts shrink further, and commands name symbols
+    assert "font-size=\"7.26\"" in math_tspans("$f^{2^k}$", 14)
+    assert "≤" in math_tspans(r"$q\le 14$", 14) and "ρ" in math_tspans(r"$\rho$", 14)
+    for bad in ("$unclosed", r"$\nosuchcommand$"):
+        try:
+            math_tspans(bad, 14)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+    # no label of any picture is left as plain text with a script or a command in it
+    ctx = context()
+    for picture in g.PICTURES:
+        root = ET.fromstring(picture.draw(ctx))
+        for text in root.iter():
+            if text.tag.endswith("text"):
+                content = "".join(text.itertext())
+                assert not re.search(r"[\\^$]|_[A-Za-z0-9{]", content), (picture.key, content)
 
 
 if __name__ == "__main__":

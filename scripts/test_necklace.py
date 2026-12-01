@@ -139,14 +139,15 @@ def test_every_claim_cites_existing_lean_names_and_has_a_known_status() -> None:
     def exists(cite: str) -> bool:
         return any(name == cite or name.endswith("." + cite) for name in names)
 
-    assert len(nk.CLAIMS) == 6
+    assert len(nk.CLAIMS) == 5
+    assert [claim.label for claim in nk.CLAIMS] == ["(N0)", "(N1)", "(N2)", "(N3)", "(N4)"]
     for claim in nk.CLAIMS:
         assert claim.status in nk.STATUS_LABEL
         for cite in claim.lean:
             assert exists(cite), cite
-    # the honest statuses: part of the draft is false as stated, and the claims that mix a Lean
-    # part with a literature or derived part say so
-    assert {claim.status for claim in nk.CLAIMS} >= {"false", "mixed", "literature", "derived"}
+    # the honest statuses: the claims that mix a Lean part with a literature or derived part say
+    # so, and the figure is derived from published results
+    assert {claim.status for claim in nk.CLAIMS} >= {"mixed", "derived"}
     assert not exists("exists_unique_limit_of_nothing")
 
 
@@ -155,13 +156,15 @@ def test_the_card_and_the_tex_of_the_appendix() -> None:
     balance = Balance()
     balance.feed(card)
     assert not balance.problems and not balance.stack, (balance.problems, balance.stack)
-    assert card.count("<tr>") == len(nk.CLAIMS) + len(nk.LEVELS) + 2
+    assert card.count('class="nk-claim"') == len(nk.CLAIMS)
+    assert card.count("<tr>") == len(nk.LEVELS) + 1
+    assert 'id="sec-necklace"' in card and "draft" not in card.lower()
     claims, towers = nk.necklace_tex()
     for claim in nk.CLAIMS:
         for name in claim.lean:
             assert name.replace("_", r"\_") in claims, name
     assert claims.count(r"\item") == len(nk.CLAIMS)
-    assert claims.startswith("% Generated") and claims.rstrip().endswith(r"\end{enumerate}")
+    assert claims.startswith("% Generated") and claims.rstrip().endswith(r"\end{itemize}")
     assert towers.count(r"\begin{tabularx}") == 1 and towers.rstrip().endswith(r"\end{tabularx}")
     assert towers.count(r"\\") == len(nk.LEVELS) + 1
     # the report takes the two files, the figures and the table through the generated names
@@ -171,12 +174,15 @@ def test_the_card_and_the_tex_of_the_appendix() -> None:
         assert needle in tex, needle
 
 
-def test_the_draft_is_not_called_true_where_it_is_false() -> None:
-    by_part = {claim.part: claim for claim in nk.CLAIMS}
-    assert by_part["The first mini-copy met"].status == "false"
-    # no sentence of a claim starts with the negation of an article
+def test_the_statement_is_worded_affirmatively_and_math_is_typeset() -> None:
+    # no sentence starts with the negation of an article, and no text is left as a draft
     for claim in nk.CLAIMS:
-        assert not re.search(r"(^|[.;:] )[Nn]ot an? ", claim.text), claim.part
+        for text in (claim.statement, claim.proof):
+            assert not re.search(r"(^|[.;:] )[Nn]ot an? ", text), claim.label
+            assert "false as stated" not in text.lower() and "draft" not in text.lower()
+    # the labels of the figures are typeset: scripts are tspans, not plain `z_q^j`
+    svg = nk.global_svg(200)
+    assert "z_q^j" not in svg and "<tspan" in svg
 
 
 if __name__ == "__main__":

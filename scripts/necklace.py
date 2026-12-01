@@ -1,7 +1,7 @@
 """The necklace statement: iterated tunings of the 1/q bulbs, their limit points, and the claims.
 
-A draft statement (traverse the boundary of M, record the little copies met, and take the limits of
-the sequences of their centers) is made precise here. The windows that the figure uses are the
+The statement (traverse the boundary of M, record the little copies met, and take the limits of
+the sequences of their centers) is made precise in `CLAIMS`. The windows that the figure uses are the
 1/q bulbs of the main cardioid. For each q the iterated tuning of the window has centers `z_q^j`
 (the center of the j-th iterate: `z_q^0 = 0`, `z_q^1` the center of the 1/q bulb, `z_q^2` the
 center of the 1/q satellite of that component, and so on, of period `q^j`) and these converge to
@@ -13,7 +13,7 @@ ray, and the center of the satellite is the root of `f_c^{q n}(0)` that is neare
 The limits are Aitken extrapolations of the last three centers. This is a numerical illustration:
 the Lean files `CopyChains.lean` and `TuningWords.lean` do not use it.
 
-`CLAIMS` is the table of the parts of the draft with their verdicts; the Progress page and the
+`CLAIMS` lists the parts of the statement with the proof of each in brief; the Progress page and the
 report both read it, and `scripts/test_necklace.py` checks that every Lean name that it cites exists.
 """
 
@@ -179,9 +179,9 @@ def component_centres(period: int) -> tuple[complex, ...]:
     return tuple(sorted(found, key=lambda value: (value.real, value.imag)))
 
 
-def satellite_centre(c_prev: complex, n: int, q: int) -> complex | None:
-    """The center of the 1/q satellite of the component of center `c_prev` and period `n`."""
-    b = bifurcation_point(c_prev, n, 1, q)
+def satellite_centre(c_prev: complex, n: int, q: int, p: int = 1) -> complex | None:
+    """The center of the `p/q` satellite of the component of center `c_prev` and period `n`."""
+    b = bifurcation_point(c_prev, n, p, q)
     radius = abs(b - c_prev)
     u = (b - c_prev) / radius
     best = None
@@ -302,17 +302,17 @@ def global_svg(size: int = 720, compact: bool = False) -> str:
         if q != 2:
             out.append(panel.star(t.limit.conjugate(), color, 5))
     out.append(panel.points([0j], "#e6edf3", 3.4))
-    out.append(panel.label(0j, "z⁰ = 0", dx=-26, dy=22, size=big))
+    out.append(panel.label(0j, "$z_q^0 = 0$", dx=-30, dy=22, size=big))
     out.append(panel.star(CUSP, "#ffffff", 5))
-    out.append(panel.label(CUSP, "cusp 1/4", dx=10, dy=24, size=big))
-    out.append(panel.label(towers[2].limit, "Z₂", dx=-8, dy=28, color=COLORS[2], size=small))
+    out.append(panel.label(CUSP, "cusp $1/4$", dx=10, dy=24, size=big))
+    out.append(panel.label(towers[2].limit, "$Z_2$", dx=-8, dy=28, color=COLORS[2], size=small))
     for q in (3, 4, 5):
-        out.append(panel.label(towers[q].limit, f"Z{_sub(q)}", dx=10, dy=-8, color=COLORS[q],
+        out.append(panel.label(towers[q].limit, f"$Z_{q}$", dx=10, dy=-8, color=COLORS[q],
                                size=small))
     if not compact:
-        out.append(_note(14, 26, "dots: centers z_q^j of the iterated tuning of the 1/q bulb", 14))
-        out.append(_note(14, 46, "diamonds: limits Z_q; dashed: polygon through them", 14))
-        out.append(_note(14, 66, "white dots: the centers of the 1/q bulbs, q ≤ 14", 14))
+        out.append(_note(14, 26, "dots: centers $z_q^j$ of the iterated tuning of the $1/q$ bulb", 14))
+        out.append(_note(14, 46, "diamonds: limits $Z_q$; dashed: polygon through them", 14))
+        out.append(_note(14, 66, r"white dots: the centers of the $1/q$ bulbs, $q \le 14$", 14))
     out.append("</svg>")
     return "".join(out)
 
@@ -336,21 +336,22 @@ def zoom_svg(size: int = 430, gap: int = 12, base: float = 0.13) -> str:
     ]
     out.append(left.line([t3.centres[1], t3.centres[2], z3], COLORS[3], 1.3, "", 0.95))
     out.append(left.points(t3.centres[1:3], COLORS[3], 4.4))
-    out.append(left.label(t3.centres[1], "z¹", dx=9, dy=-7, color=COLORS[3], size=17))
-    out.append(left.label(t3.centres[2], "z²", dx=-26, dy=-8, color=COLORS[3], size=17))
+    out.append(left.label(t3.centres[1], "$z^1$", dx=9, dy=-7, color=COLORS[3], size=17))
+    out.append(left.label(t3.centres[2], "$z^2$", dx=-26, dy=-8, color=COLORS[3], size=17))
     out.append(left.star(z3, COLORS[3], 8))
-    out.append(left.label(z3, "Z₃", dx=12, dy=24, color=COLORS[3], size=19))
+    out.append(left.label(z3, "$Z_3$", dx=12, dy=24, color=COLORS[3], size=19))
     out.append(right.line([t3.centres[2], t3.centres[3], z3], COLORS[3], 1.3, "", 0.95))
     out.append(right.points(t3.centres[2:4], COLORS[3], 4.4))
-    out.append(right.label(t3.centres[2], "z²", dx=9, dy=-7, color=COLORS[3], size=17))
-    out.append(right.label(t3.centres[3], "z³", dx=-26, dy=-8, color=COLORS[3], size=17))
+    out.append(right.label(t3.centres[2], "$z^2$", dx=9, dy=-7, color=COLORS[3], size=17))
+    out.append(right.label(t3.centres[3], "$z^3$", dx=-26, dy=-8, color=COLORS[3], size=17))
     out.append(right.star(z3, COLORS[3], 8))
-    out.append(_note(12, 24, f"M − Z₃, half-width {base:g}", 15))
-    out.append(_note(right.x0 + 12, 24, "(M − Z₃)/ρ: half-width "
+    out.append(_note(12, 24, f"$M - Z_3$, half-width {base:g}", 15))
+    out.append(_note(right.x0 + 12, 24, r"$(M - Z_3)/\rho$: half-width "
                      f"{base * abs(rho):.4f}, turned by {math.degrees(cmath.phase(rho)):+.1f}°", 15))
     out.append(
         _note(size + gap / 2, size - 14,
-              f"ρ = {rho.real:+.4f} {rho.imag:+.4f}i,  |ρ| = {abs(rho):.4f}", 15, anchor="middle")
+              rf"$\rho = {rho.real:+.4f}\,{rho.imag:+.4f}\,i$,  $|\rho| = {abs(rho):.4f}$", 15,
+              anchor="middle")
     )
     out.append("</svg>")
     return "".join(out)
@@ -376,16 +377,17 @@ def tower_table() -> list[dict[str, object]]:
 
 
 # ---------------------------------------------------------------------------------------------
-# The claims: the parts of the draft and what each of them is.
+# The statement: its parts, the proof of each in brief, and the Lean names that carry them.
 # ---------------------------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
 class Claim:
-    part: str  # the part of the draft, in its words
-    verdict: str  # one line
-    text: str  # the analysis
-    status: str  # lean | literature | derived | open | false
+    label: str  # `(N1)`
+    title: str  # a few words
+    statement: str  # the exact statement
+    proof: str  # the proof in brief
+    status: str  # lean | mixed | literature | derived | open
     lean: tuple[str, ...] = ()  # the Lean names that carry the formal part
 
 
@@ -395,50 +397,49 @@ STATUS_LABEL = {
     "literature": "from the literature",
     "derived": "derived here, not formalized",
     "open": "open",
-    "false": "false as stated",
 }
+
+LEAD = (
+    "Traverse $\\partial M$, record the little copies of $M$ in the order met, and take the limits "
+    "of the sequences of their centers."
+)
+
+SETTING = (
+    "A window is a hyperbolic component $W$ of $M$ other than the main cardioid, of period "
+    "$\\operatorname{per}W$, with root angles $\\theta_W^-<\\theta_W^+$ and center $c_W$. "
+    "It is the center of a little copy $M_W\\subset M$ of $M$ (tuning, Douady–Hubbard), and "
+    "$\\tau_W\\colon M\\to M_W$ with $\\tau_W(0)=c_W$ is its tuning. A chain is a sequence "
+    "of windows $W_1,W_2,\\dots$ with $M_{W_{j+1}}\\subsetneq M_{W_j}$."
+)
 
 CLAIMS: tuple[Claim, ...] = (
     Claim(
-        "Traverse the boundary clockwise from a good point of a countable set",
-        "meaningful as an order of angles; a continuous traversal is MLC",
-        "The circle of external angles is cyclically ordered, so the starting angle can be any "
-        "angle and the sense of the walk is a convention. The rays of the rational angles land "
-        "(periodic angles at the roots of hyperbolic components, preperiodic angles at "
-        "Misiurewicz parameters), and distinct angles can land at one point: the walk goes "
-        "through angles, and through points after the angles that land together are identified. "
-        "A continuous traversal of the boundary, the Carathéodory loop, exists exactly when $M$ "
-        "is locally connected.",
-        "literature",
-        ("mlc_iff_peano",),
+        "(N0)",
+        "Enumeration",
+        "The windows are enumerated by $\\mathbb N$ in the order of $(\\operatorname{per}W,\\theta_W^-)$, "
+        "and the cyclic order of the angles $\\theta_W^\\pm$ is the order of the traversal of "
+        "$\\partial M$. A continuous traversal of $\\partial M$ exists exactly when $M$ is locally "
+        "connected.",
+        "There are finitely many windows of each period (the roots of $f_c^{p}(0)$), so the key "
+        "(period, angle) is injective into $\\mathbb N$. The root angles are dense in the circle, "
+        "so no window is the first one met after a given angle, and the order of encounter is "
+        "the order by period. A continuous traversal is the Carathéodory loop of $\\partial M$.",
+        "mixed",
+        ("not_exists_first_of_dense", "encounterIndex_injective", "mlc_iff_peano"),
     ),
     Claim(
-        "The first mini-copy met",
-        "false as stated; an enumeration by period repairs it",
-        "The angles of the roots of the copies are dense in the circle (the periodic angles are "
-        "dense, and each lands at a root); for example the $1/q$ bulbs accumulate at the cusp "
-        "$1/4$ as $q\\to\\infty$. Hence no copy is the first one met after a starting angle. "
-        "There are finitely many hyperbolic components of each period, so listing the copies by "
-        "period, and by angle within a period, enumerates all of them by the natural numbers: "
-        "this is the repair.",
-        "false",
-        ("not_exists_first_of_dense", "encounterIndex_injective"),
-    ),
-    Claim(
-        "The sequences of centers $z_i^j$ converge to points $Z_i$",
-        "true for the iterates of one window; for every nest it is MLC",
-        "Let $z_w^j$ be the center of the $j$-th iterate of the tuning of a window $w$. The "
-        "relative periods of this nest all equal the period of $w$, so it has bounded type, and "
-        "Theorem 4.1 of the survey (Dudko–Lyubich, MLC at Feigenbaum points) gives a priori "
-        "bounds and MLC for such combinatorics; in the form (2.1) of Yoccoz's reduction this "
-        "says that the nest shrinks, so $z_w^j$ converges to the fixed point $Z_w$ of the "
-        "tuning, and $Z_{w^k}=Z_w$ (published; the reading of Theorem 4.1 as the shrinking of "
-        "the nest is ours). For the nest along an arbitrary sequence of windows the same "
-        "statement is (2.1), that is, MLC. Lean proves the topology: the centers of a nest "
-        "converge exactly when the diameters of its copies tend to 0, and then to the only "
-        "point of the kernel; the kernel of a nest of full continua is a full continuum; and "
-        "shrinking cannot be dropped, since an injective continuous map of the square with "
-        "nested images and a fixed point can have orbits that do not converge.",
+        "(N1)",
+        "Convergence",
+        "For every chain the centers $c_{W_j}$ converge. For one window $w$, "
+        "$\\tau_w^{\\,j}(0)\\to Z_w$, the unique fixed point of $\\tau_w$, and $Z_{w^k}=Z_w$.",
+        "A nest of compact sets has a one-point kernel exactly when its diameters tend to $0$, and "
+        "then every sequence $z_j\\in M_{W_j}$ converges to that point. For the iterates of one "
+        "window all relative periods equal $\\operatorname{per}w$, so the combinatorics has bounded "
+        "type, a priori bounds and MLC hold (Dudko–Lyubich, Theorem 4.1 of the survey), the nest "
+        "shrinks, and the tuning has the unique fixed point $Z_w$. For an arbitrary chain the "
+        "shrinking is Yoccoz's reduction (2.1): it is MLC. The shrinking cannot be dropped: an "
+        "injective continuous self-map of the square with nested images and a fixed point can "
+        "have orbits that do not converge.",
         "mixed",
         (
             "tendsto_diam_zero_iff",
@@ -449,37 +450,35 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
-        "The points $Z_i$ form a figure $Z$, a closed polyhedron",
-        "a countable dense set; its finite stages are polygons",
-        "The set $Z=\\{Z_w\\}$ is countable and infinite. Every point of $\\partial M$ is a limit "
-        "of small copies of $M$ (Kawahira–Kisaka, 2025), each copy contains its point $Z_w$, and "
-        "$Z_w\\in\\partial M$ since it is the limit of the roots of the copies of its nest, "
-        "which shrink; so $Z$ is dense in the boundary (a deduction from published results). "
-        "Its closure is the boundary, which has Hausdorff dimension 2, and $Z$ itself is no "
-        "polyhedron. The points with $w$ of period at most $N$ form a finite set, and the polygon "
-        "through them in the order of the angles of their wakes is closed. The figure shows the "
-        "polygon through the cusp and the points $Z_q$ of the $1/q$ bulbs for $q\\le 8$; the "
-        "angles $1/(2^q-1)$ of their wakes are monotone in $q$, which fixes the order of the "
-        "vertices.",
+        "(N2)",
+        "The figure",
+        "$Z=\\{Z_w\\}$ is a countable dense subset of $\\partial M$. For every $N$ the finite set "
+        "$Z_N=\\{Z_w:\\operatorname{per}w\\le N\\}$, joined in the order of the angles of the "
+        "wakes, is a closed polygon $P_N$; the polygons are the finite stages of the figure.",
+        "Every boundary point is a limit of little copies of $M$ (Kawahira–Kisaka, 2025), and "
+        "every copy contains its point $Z_w$, which lies on $\\partial M$ as the limit of the "
+        "roots of a shrinking nest; hence $Z$ is dense in $\\partial M$ (a deduction from "
+        "published results). $Z_N$ is finite because each period has finitely many windows. In "
+        "the picture the angles $1/(2^q-1)$ of the wakes of the $1/q$ bulbs are monotone in "
+        "$q$, which fixes the order of the vertices.",
         "derived",
         ("finite_large_iff_exists_period",),
     ),
     Claim(
-        "Symmetries described by a group $G$",
-        "the cyclic group of order 2 (conjugation); the tunings form a monoid whose only unit "
-        "is the identity",
-        "Complex conjugation carries the window $w$ to the conjugate window and $Z_w$ to its "
-        "conjugate. The only Euclidean similarities that preserve $M$, hence the closure of $Z$, "
-        "are the identity and conjugation (derived: such a similarity preserves the area, so it "
-        "is an isometry that fixes the centroid of $M$, and the point of $M$ farthest from the "
-        "centroid is the tip $-2$). A tuning has a proper copy as its image, so it is not "
-        "invertible: the monoid of tunings has no unit but the identity (checked in Lean). In "
-        "the model of Douady's tuning of angles, where a tuning is a substitution of binary "
-        "words, the invertible substitutions are exactly the identity and the exchange of the "
-        "digits, which is conjugation $\\theta\\mapsto 1-\\theta$ (checked in Lean). The full "
-        "group of homeomorphisms of $M$ is much larger (Jung: it has the cardinality of the "
-        "continuum) and does not preserve the centers; scalings exist only asymptotically at "
-        "each $Z_w$, as a discrete group of the tangent figure (McMullen, Tan Lei).",
+        "(N3)",
+        "Symmetry",
+        "The Euclidean similarities of $\\mathbb C$ that preserve $\\partial M$ form the group "
+        "$\\{\\mathrm{id},z\\mapsto\\bar z\\}\\cong C_2$. The tunings form a monoid whose only "
+        "unit is $1$; in Douady's model (a tuning is a substitution of binary words) the "
+        "invertible substitutions are the identity and the exchange of the digits, that is, "
+        "$\\theta\\mapsto 1-\\theta$.",
+        "A similarity that preserves $\\partial M$ preserves $M$ and its area, so it is an "
+        "isometry that fixes the centroid, and the point of $M$ farthest from the centroid is "
+        "the tip $-2$; only the identity and the conjugation remain (derived here). The image of "
+        "a tuning is a proper copy, so a tuning is not surjective and a unit is trivial; "
+        "conjugation carries $Z_w$ to $Z_{\\bar w}$. The full group of homeomorphisms of $M$ is "
+        "much larger and does not preserve the centers; scalings exist only asymptotically at "
+        "each $Z_w$ (McMullen, Tan Lei).",
         "mixed",
         (
             "units_eq_one_of_proper_copies",
@@ -489,18 +488,18 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
-        "What the statement is worth",
-        "Yoccoz's reduction with the area argument of the survey",
-        "Convergence of all the sequences is MLC (Yoccoz, (2.1)); conversely, MLC gives it "
-        "(derived: the landing map of the rays is uniformly continuous, and the tuned angles "
-        "lie within $2^{-p}$ of the two root angles, which land together, so the copy of a "
-        "window of period $p$ has diameter at most twice the modulus of continuity at "
-        "$2^{-p}$). Conjecture 1.2 of the survey, that the area of a hyperbolic component is "
-        "comparable to the square of the diameter of its copy, gives finitely many copies of "
-        "diameter at least $\\varepsilon$ for every $\\varepsilon$ (the components are disjoint "
-        "and the total area is finite), hence the shrinking of every nest: this is formalized, "
-        "with the conjecture as a hypothesis. So the draft is equivalent to MLC, and its "
-        "content is that the diameter of the copy of a window tends to 0 with the period.",
+        "(N4)",
+        "Equivalence with MLC",
+        "(N1) for all chains $\\iff$ MLC, and each is equivalent to: for every $\\varepsilon>0$ "
+        "only finitely many little copies of $M$ have diameter at least $\\varepsilon$.",
+        "(N1 for all chains $\\Rightarrow$ MLC) is Yoccoz's reduction, equation (2.1) of the survey. "
+        "(MLC $\\Rightarrow$ N1) Under MLC the landing map of the rays is uniformly continuous, "
+        "and the tuned angles of a window of period $p$ lie within $2^{-p}$ of the two root "
+        "angles, which land together, so $\\operatorname{diam}M_W\\to0$ with the period; finitely "
+        "many windows have a given period, so only finitely many copies are large, and then "
+        "every chain is constant or shrinks. Conjecture 1.2 of the survey (the area of a window "
+        "is comparable to the square of the diameter of its copy) gives the finiteness by "
+        "packing disjoint cores.",
         "mixed",
         (
             "finite_large_of_fat_cores",
@@ -529,19 +528,21 @@ def _number(value: float, digits: int = 6) -> str:
 
 
 def necklace_card_html() -> str:
-    """The card of the Progress page: the figure, the claims and the numbers."""
+    """The card of the Progress page: the statement, the proof in brief, the figures."""
+    from fold import fold_card
     from progress_report import esc, html_rich
 
-    rows = []
+    items = []
     for claim in CLAIMS:
         names = "".join(f"<code>{esc(name)}</code> " for name in claim.lean)
-        rows.append(
-            f'<tr><td class="nk-part"><b>{html_rich(claim.part)}</b>'
-            f'<span class="sub">{html_rich(claim.verdict)}</span></td>'
-            f'<td class="nk-st"><span class="nk-tag {claim.status}">'
-            f"{esc(STATUS_LABEL[claim.status])}</span></td>"
-            f'<td class="nk-text">{html_rich(claim.text)}'
-            f'{"<div class=nk-lean>" + names + "</div>" if names else ""}</td></tr>'
+        items.append(
+            '<li class="nk-claim">'
+            f'<div class="nk-head"><b>{esc(claim.label)} {esc(claim.title)}</b>'
+            f'<span class="nk-tag {claim.status}">{esc(STATUS_LABEL[claim.status])}</span></div>'
+            f'<p class="nk-stmt">{html_rich(claim.statement)}</p>'
+            f'<p class="nk-proof"><span class="nk-pf">Proof in brief.</span> '
+            f"{html_rich(claim.proof)}</p>"
+            f'{"<div class=nk-lean>Lean: " + names + "</div>" if names else ""}</li>'
         )
     numbers = "".join(
         f"<tr><td>{r['q']}</td><td>{r['levels']}</td>"
@@ -550,30 +551,36 @@ def necklace_card_html() -> str:
         f"<td>1/{2 ** r['q'] - 1}, 2/{2 ** r['q'] - 1}</td></tr>"
         for r in tower_table()
     )
-    return (
-        '<section class="p-card p-necklace"><h2>The necklace statement · a draft made precise</h2>'
-        '<p class="p-foot ty-lead">Draft: traverse the boundary of M, record the little copies '
-        "of M in the order met, take the limits of the sequences of their centers, and call the "
-        "limit points a figure with symmetries. The figure shows the iterated tunings of the 1/q "
-        "bulbs: the centers z<sub>q</sub><sup>j</sup> of period q<sup>j</sup> (dots) converge to "
-        "the self-similar point Z<sub>q</sub> (diamonds), the polygon runs through the limits in "
-        "the order of the angles of their wakes, and the bulbs accumulate at the cusp, so no "
-        "copy is the first one met. On the right the centers spiral into Z₃. The picture is a "
-        "numerical illustration that the Lean proofs do not use.</p>"
-        f'<div class="nk-wrap">{global_svg()}</div>'
-        f'<div class="nk-wrap nk-zoom">{zoom_svg()}</div>'
-        '<div class="table-wrap"><table class="ctable nk-table"><thead><tr><th>Part of the draft'
-        "</th><th>Status</th><th>Analysis</th></tr></thead><tbody>"
-        + "".join(rows)
-        + "</tbody></table></div>"
-        '<p class="p-foot">Numerical data of the towers (the limit is an Aitken extrapolation of '
-        "the last three centers; ρ is the last ratio of successive differences):</p>"
-        '<div class="table-wrap"><table class="ctable nk-table"><thead><tr><th>q</th>'
-        "<th>levels</th><th>Z<sub>q</sub></th><th>|ρ|</th><th>arg ρ</th><th>angles of the wake"
-        "</th></tr></thead><tbody>"
+    data = fold_card(
+        "sub-necklace-data",
+        "Numerical data of the towers",
+        '<p class="p-foot">The limit is an Aitken extrapolation of the last three centers; '
+        f"{html_rich('$\\rho$')} is the last ratio of successive differences.</p>"
+        '<div class="table-wrap"><table class="ctable nk-table"><thead><tr>'
+        f"<th>{html_rich('$q$')}</th><th>levels</th><th>{html_rich('$Z_q$')}</th>"
+        f"<th>{html_rich('$|\\rho|$')}</th><th>{html_rich('$\\arg\\rho$')}</th>"
+        "<th>angles of the wake</th></tr></thead><tbody>"
         + numbers
-        + "</tbody></table></div></section>"
+        + "</tbody></table></div>",
+        sub=True,
+        opened=False,
     )
+    caption = html_rich(
+        "The figures show the iterated tunings of the $1/q$ bulbs: the centers $z_q^j$ of period "
+        "$q^j$ (dots) converge to the self-similar point $Z_q$ (diamonds), the dashed polygon "
+        "runs through the limits in the order of the angles of their wakes, and the bulbs "
+        "accumulate at the cusp. On the right the centers spiral into $Z_3$. The pictures are "
+        "numerical illustrations that the Lean proofs do not use."
+    )
+    body = (
+        f'<p class="p-foot ty-lead">{html_rich(LEAD)}</p>'
+        f'<p class="nk-setting">{html_rich(SETTING)}</p>'
+        f'<ol class="nk-claims">{"".join(items)}</ol>'
+        f'<p class="p-foot">{caption}</p>'
+        f'<div class="nk-wrap">{global_svg()}</div>'
+        f'<div class="nk-wrap nk-zoom">{zoom_svg()}</div>' + data
+    )
+    return fold_card("sec-necklace", "The necklace statement", body, "p-necklace")
 
 
 def _tex_item(claim: Claim) -> str:
@@ -583,18 +590,18 @@ def _tex_item(claim: Claim) -> str:
     lean = (
         r"\par\smallskip\noindent{\footnotesize Lean: " + names + ".}" if claim.lean else ""
     )
-    verdict = claim.verdict[0].upper() + claim.verdict[1:]
-    if not verdict.endswith("."):
-        verdict += "."
     return (
-        rf"\item \textbf{{{tex_rich(claim.part)}}}\hfill\textit{{[{STATUS_LABEL[claim.status]}]}}"
+        rf"\item \textbf{{{tex_escape(claim.label)} {tex_rich(claim.title)}}}"
+        rf"\hfill\textit{{[{STATUS_LABEL[claim.status]}]}}"
         "\n"
-        rf"\\ \emph{{{tex_rich(verdict)}}} {tex_rich(claim.text)}{lean}"
+        rf"\\ {tex_rich(claim.statement)}"
+        "\n"
+        rf"\par\smallskip\noindent\textit{{Proof in brief.}} {tex_rich(claim.proof)}{lean}"
     )
 
 
 def necklace_tex() -> tuple[str, str]:
-    """The TeX of the appendix: the parts of the draft as a list, and the table of the towers.
+    """The TeX of the appendix: the parts of the statement as a list, and the table of the towers.
     The table is a whole `tabularx` environment, so that `\\input` can place it anywhere."""
     items = "\n".join(_tex_item(claim) for claim in CLAIMS)
     rows = []
@@ -625,12 +632,15 @@ def necklace_tex() -> tuple[str, str]:
             r"\end{tabularx}",
         ]
     )
+    from progress_report import tex_rich
+
     return (
         "% Generated by scripts/necklace.py; do not edit.\n"
-        r"\begin{enumerate}[label=\textbf{D\arabic*.},leftmargin=*,itemsep=6pt]" + "\n"
+        + tex_rich(SETTING) + "\n\n"
+        r"\begin{itemize}[label={},leftmargin=*,itemsep=8pt]" + "\n"
         + items
         + "\n"
-        r"\end{enumerate}" + "\n"
+        r"\end{itemize}" + "\n"
     ), "% Generated by scripts/necklace.py; do not edit.\n" + table + "\n"
 
 

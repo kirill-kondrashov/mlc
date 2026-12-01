@@ -337,29 +337,29 @@ FRAGMENTS: tuple[Fragment, ...] = (
     Fragment(
         "rabbit",
         "Rabbit",
-        "period 3, rotation number 1/3; c ≈ −0.1226 + 0.7449i",
+        "period $3$, rotation number $1/3$; $c\\approx-0.1226+0.7449i$",
         (-0.12, 0.76),
         0.17,
         "ql",
         "satellite",
-        "A satellite component with its little copy of M; the Julia set at the centre of the "
+        "A satellite component with its little copy of $M$; the Julia set at the centre of the "
         "component is the Douady rabbit.",
     ),
     Fragment(
         "airplane",
         "Airplane",
-        "period 3, primitive; c ≈ −1.7549",
+        "period $3$, primitive; $c\\approx-1.7549$",
         (-1.7549, 0.0),
         0.05,
         "ql",
         "primitive",
-        "A primitive component with its little copy of M; the Julia set at the centre is the "
+        "A primitive component with its little copy of $M$; the Julia set at the centre is the "
         "airplane.",
     ),
     Fragment(
         "seahorse",
         "Seahorse Valley",
-        "near c = −3/4, the root of the period-2 disc",
+        "near $c=-3/4$, the root of the period-2 disc",
         (-0.7453, 0.1127),
         0.012,
         "near",
@@ -369,7 +369,7 @@ FRAGMENTS: tuple[Fragment, ...] = (
     Fragment(
         "elephant",
         "Elephant Valley",
-        "near c = 1/4, the root of the cardioid",
+        "near $c=1/4$, the root of the cardioid",
         (0.2775, 0.0105),
         0.02,
         "near",
@@ -380,7 +380,7 @@ FRAGMENTS: tuple[Fragment, ...] = (
     Fragment(
         "siegel",
         "Siegel parameter",
-        "c = μ/2 − μ²/4, μ = e^{2πiθ}, θ = (√5 − 1)/2",
+        "$c=\\mu/2-\\mu^2/4$, $\\mu=e^{2\\pi i\\theta}$, $\\theta=(\\sqrt5-1)/2$",
         (-0.39054, -0.58679),
         0.02,
         "near",
@@ -392,7 +392,7 @@ FRAGMENTS: tuple[Fragment, ...] = (
     Fragment(
         "feigenbaum",
         "Feigenbaum point",
-        "c ≈ −1.40116, the limit of period doubling",
+        "$c\\approx-1.40116$, the limit of period doubling",
         (-1.4011551890920506, 0.0),
         0.012,
         "ql",
@@ -404,15 +404,15 @@ FRAGMENTS: tuple[Fragment, ...] = (
     Fragment(
         "dendrite",
         "Tip c = i (Misiurewicz)",
-        "c = i: the critical orbit 0 → i → −1+i → −i → −1+i → … is strictly preperiodic "
-        "(preperiod 2, period 2)",
+        "$c=i$: the critical orbit $0\\to i\\to-1+i\\to-i\\to-1+i\\to\\cdots$ is strictly "
+        "preperiodic (preperiod $2$, period $2$)",
         (0.0, 1.0),
         0.035,
         "tan",
         "misiurewicz",
-        "An end point of a filament of M: a window centred on c = i shows M crossing the ring "
+        "An end point of a filament of $M$: a window centred on $c=i$ shows $M$ crossing the ring "
         "around the centre once, at every scale that was tried. No hyperbolic component reaches "
-        "the scale, and M and the Julia set J_c look alike near it (Tan Lei regime); Lemma Y "
+        "the scale, and $M$ and the Julia set $J_c$ look alike near it (Tan Lei regime); Lemma Y "
         "covers it.",
         True,
     ),
@@ -456,8 +456,8 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "grid",
         "Certified grid",
-        "A kernel-checked cover of the neighbourhood of ∂M by cells: the exterior and part of the "
-        "interior outside it are resolved, and the area of the rest is bounded.",
+        "A kernel-checked cover of the neighbourhood of $\\partial M$ by cells: the exterior and part "
+        "of the interior outside it are resolved, and the area of the rest is bounded.",
         (
             "GridDefs",
             "GridTMCertificate",
@@ -470,10 +470,11 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "tower",
         "Tower of copies (a model)",
-        "An abstract model of the nest M ⊃ M₁ ⊃ M₂ ⊃ …: the sequence of relative periods, of kinds "
-        "(primitive or satellite) and of degenerations W_k of the levels, which the dictionary "
-        "may assign to a parameter; the copies themselves are not constructed. The recursion "
-        "with jumps and the a priori bounds, with and without a Teichmüller contraction.",
+        "An abstract model of the nest $M\\supset M_1\\supset M_2\\supset\\cdots$: the sequence of "
+        "relative periods, of kinds (primitive or satellite) and of degenerations $W_k$ of the "
+        "levels, which the dictionary may assign to a parameter; the copies themselves are not "
+        "constructed. The recursion with jumps and the a priori bounds, with and without a "
+        "Teichmüller contraction.",
         (
             "Research/Degeneration",
             "Research/TailInvariance",
@@ -497,7 +498,7 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "nest",
         "Parameter nest",
-        "Connected pieces of M around c with annuli between them: divergent moduli force the "
+        "Connected pieces of $M$ around $c$ with annuli between them: divergent moduli force the "
         "pieces to shrink (Lemma T in moduli form, and Lemma VT for the virtual levels).",
         (
             "Research/NestModulus",
@@ -511,13 +512,13 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "pullback",
         "Pullback along the iterates",
-        "How the iterates of f_c pull an annulus back, with area multiplicity 2^p.",
+        "How the iterates of $f_c$ pull an annulus back, with area multiplicity $2^p$.",
         ("Research/AreaMultiplicity",),
     ),
     Obj(
         "chart",
         "Charts of bounded dilatation",
-        "C¹ charts between neighbourhoods change the moduli by a bounded factor.",
+        "$C^1$ charts between neighbourhoods change the moduli by a bounded factor.",
         ("Research/QuasiInvariance",),
     ),
     Obj(
@@ -537,14 +538,14 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "stacking",
         "Stacked annuli",
-        "p disjoint sub-annuli inside the annulus of a deeper level: Lemma D as a geometric "
+        "$p$ disjoint sub-annuli inside the annulus of a deeper level: Lemma D as a geometric "
         "statement, exact in the round model.",
         ("Research/Stacking",),
     ),
     Obj(
         "criterion",
         "Yoccoz criterion in modulus form",
-        "Divergent moduli give local connectivity at c, with a logarithmic bound on the depth.",
+        "Divergent moduli give local connectivity at $c$, with a logarithmic bound on the depth.",
         ("Research/CollarCriterion",),
     ),
     Obj(
@@ -555,7 +556,7 @@ OBJECTS: tuple[Obj, ...] = (
         "estimate. The route chooses the nest of hulls and gives Lemma VT "
         "(virtualTransfer_of_hullRoute); the estimate fails for the constant nest of hulls, "
         "so the nest cannot be quantified over (not_forall_virtualJuliaNest_separation, "
-        "unconditional at c = −2), and the programme asks for the parameter nest alone.",
+        "unconditional at $c=-2$), and the programme asks for the parameter nest alone.",
         (
             "Research/VirtualMolecule",
             "Research/VirtualShrinking",
@@ -567,7 +568,7 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "dimension",
         "Dimension of the boundary",
-        "The boundary has dimension 2 and a loop has dimension at most 1: the smooth skeleton "
+        "The boundary has dimension $2$ and a loop has dimension at most $1$: the smooth skeleton "
         "and the wild part (relative to it), and the finite partition into classes that shares "
         "the dimension.",
         ("Research/Dimension", "Research/BoundarySplit"),
@@ -575,18 +576,18 @@ OBJECTS: tuple[Obj, ...] = (
     Obj(
         "peano",
         "Peano parametrization",
-        "M as a quotient of the interval: MLC holds exactly when M is a regular epimorphic "
-        "image of [0, 1] in the category of compact Hausdorff spaces.",
+        "$M$ as a quotient of the interval: MLC holds exactly when $M$ is a regular epimorphic "
+        "image of $[0,1]$ in the category of compact Hausdorff spaces.",
         ("Research/PeanoObject",),
     ),
     Obj(
         "copies",
         "Chains of copies and tuning words",
-        "Nests of little copies of M and the limit points of their centers: the kernel of a nest of "
-        "full continua is a full continuum, the centers converge exactly when the diameters tend to "
-        "0, finitely many large copies (the area argument of the survey) make every nest shrink, "
-        "and the monoid of tunings, acting on binary words by substitution, has no unit but the "
-        "identity and the exchange of the digits (complex conjugation).",
+        "Nests of little copies of $M$ and the limit points of their centers: the kernel of a nest "
+        "of full continua is a full continuum, the centers converge exactly when the diameters "
+        "tend to $0$, finitely many large copies (the area argument of the survey) make every "
+        "nest shrink, and the monoid of tunings, acting on binary words by substitution, has no "
+        "unit but the identity and the exchange of the digits (complex conjugation).",
         ("Research/CopyChains", "Research/TuningWords"),
     ),
 )
@@ -1104,17 +1105,42 @@ def milestone_totals(milestones) -> dict[str, int]:
     return totals
 
 
+def object_facts(
+    repo_root: Path, rows: list[dict[str, object]], usage: dict[str, set[str]] | None = None
+) -> dict[str, dict[str, object]]:
+    """What the tables and the cards say of every object: its size, the update of its first
+    milestone, and the titles of the classes whose statements depend on it (`None` without the
+    dependency data)."""
+    counts = declaration_counts(repo_root)
+    tiles = len(list((repo_root / "Mlc" / "GridTiles").glob("*.lean")))
+    first = mastered_at(rows)
+    used = {key: class_objects(key, usage or {}) for key, _, _ in CLASSES}
+    facts: dict[str, dict[str, object]] = {}
+    for obj in OBJECTS:
+        size = (
+            f"{tiles:,} tile modules".replace(",", " ")
+            if obj.key == "grid"
+            else f"{counts[obj.key]} declarations"
+        )
+        classes = (
+            None
+            if usage is None
+            else [title for key, title, _ in CLASSES if obj.key in used[key]]
+        )
+        facts[obj.key] = {"size": size, "first": first[obj.key], "classes": classes}
+    return facts
+
+
 def objects_html(
     repo_root: Path,
     rows: list[dict[str, object]],
     milestones,
     usage: dict[str, set[str]] | None = None,
 ) -> str:
+    """The matrix of the objects and the classes whose statements depend on them."""
     from progress_report import esc, html_rich
 
-    counts = declaration_counts(repo_root)
-    tiles = len(list((repo_root / "Mlc" / "GridTiles").glob("*.lean")))
-    first = mastered_at(rows)
+    facts = object_facts(repo_root, rows, usage)
     class_keys = [key for key, _, _ in CLASSES]
     used = {key: class_objects(key, usage or {}) for key in class_keys}
     head = "".join(
@@ -1123,10 +1149,6 @@ def objects_html(
     )
     body = []
     for obj in OBJECTS:
-        if obj.key == "grid":
-            size = f"{tiles:,} tile modules".replace(",", " ")
-        else:
-            size = f"{counts[obj.key]} declarations"
         if usage is not None and not any(obj.key in used[key] for key in class_keys):
             cells = (
                 f'<td class="o-all" colspan="{len(class_keys)}">'
@@ -1137,12 +1159,11 @@ def objects_html(
                 f'<td class="o-cell{" on" if obj.key in used[key] else ""}"></td>'
                 for key in class_keys
             )
-        stamp = first[obj.key]
+        stamp = facts[obj.key]["first"]
         body.append(
             f'<tr><td class="o-name"><b>{esc(obj.title)}</b>'
-            f'<span class="sub">{html_rich(obj.picture)}</span>'
-            f'<a class="o-pic" href="#gal-{esc(obj.key)}">picture ↓</a></td>'
-            f'<td class="o-size">{esc(size)}</td>'
+            f'<span class="sub">{html_rich(obj.picture)}</span></td>'
+            f'<td class="o-size">{esc(str(facts[obj.key]["size"]))}</td>'
             f'<td class="o-first">{"" if stamp is None else f"update {stamp}"}</td>{cells}</tr>'
         )
     return (
@@ -1228,6 +1249,7 @@ def types_cards_html(repo_root: Path, rows: list[dict[str, object]], lean_text: 
                      milestones, resolved: str,
                      usage: dict[str, set[str]] | None = None) -> str:
     """The cards of the page, to follow the table of the updates."""
+    from fold import fold_card
     from progress_report import html_rich
 
     statuses = lemma_statuses(lean_text)
@@ -1253,9 +1275,9 @@ def types_cards_html(repo_root: Path, rows: list[dict[str, object]], lean_text: 
             "statements (it uses their conclusions, as the Yoccoz criterion does) or is a "
             "result on its own."
         )
-    return (
-        '<section class="p-card p-types"><h2>Types of parameters · how M and its boundary are '
-        "assembled</h2>"
+    types = fold_card(
+        "sec-types",
+        html_rich("Types of parameters · how $M$ and its boundary are assembled"),
         f'<p class="p-foot ty-lead">{summary} The colour of a leaf is the weakest status in '
         "the chain of statements that its class needs; a class is closed when all of them are "
         "proved. A chip links to the statement in the proof spine.</p>"
@@ -1268,39 +1290,74 @@ def types_cards_html(repo_root: Path, rows: list[dict[str, object]], lean_text: 
         "For every dictionary some class has dimension 2: a statement about the finite "
         "partition, true even for a dictionary that labels the whole boundary neutral. For the "
         "intended dictionary the class neutral lies in the skeleton, of dimension at most 1, so "
-        "other classes carry the dimension, and the formalization does not say which.</p>"
-        "</section>"
-        '<section class="p-card p-frag"><h2>Characteristic fragments of M · the existing '
-        "typing</h2>"
+        "other classes carry the dimension, and the formalization does not say which.</p>",
+        "p-types",
+    )
+    fragments = fold_card(
+        "sec-fragments",
+        html_rich("Characteristic fragments of $M$ · the existing typing"),
         '<p class="p-foot ty-lead">The names are informal and local. Each fragment is placed in '
         "the hierarchy and in one of the three regimes of the survey (§3, after Question 3.1) "
         "at the scale of its window, and the statements below it are those that its type "
         "needs. The matching is a reading of the survey. Numerical renderings: an "
         "illustration that the Lean proof does not use.</p>"
         + regimes_html()
-        + fragments_html(statuses)
-        + "</section>"
-        '<section class="p-card p-objects"><h2>New objects · what the formalization adds</h2>'
-        '<p class="p-foot ty-lead">The types above are local; the objects below act across '
-        f"scales. {usage_note} Under the table, each object has a picture: an example of it in "
-        "the parameter plane (c) or in the dynamical plane of one polynomial (z), or a diagram "
-        "of its model; they are numerical renderings, with schematic overlays where the caption "
-        "says so, and no Lean statement uses them. Under the pictures, each row of the "
-        "timeline is an object and each column an update; a filled square counts the "
-        "milestones that the object has reached by then, and a dark outline marks an update "
-        "that added one.</p>"
-        + objects_html(repo_root, rows, milestones, usage)
-        + _gallery(repo_root, rows)
-        + '<div class="tl-wrap">'
-        + timeline_html(rows, milestones)
-        + "</div></section>"
-        '<section class="p-card p-ladder"><h2>Dimension ladder</h2>'
+        + fragments_html(statuses),
+        "p-frag",
+    )
+    subsets = fold_card(
+        "sec-subsets",
+        html_rich("Subsets of $M$ · what the formalization adds to the fragments"),
+        _subsets_body(repo_root, rows),
+        "p-subsets",
+    )
+    objects = fold_card(
+        "sec-objects",
+        "New objects · what the formalization adds",
+        '<p class="p-foot ty-lead">'
+        + html_rich(
+            "The types above are local; the objects below act across scales. Each card shows an "
+            "example of the object in the parameter plane ($c$), in the dynamical plane of one "
+            "polynomial ($z$), or a diagram of its model; they are numerical renderings, with "
+            "schematic overlays where the caption says so, and no Lean statement uses them."
+        )
+        + f" {usage_note}</p>"
+        + _gallery(repo_root, rows, usage)
+        + fold_card(
+            "sub-objects-matrix",
+            "Which classes depend on which object",
+            objects_html(repo_root, rows, milestones, usage),
+            sub=True,
+        )
+        + fold_card(
+            "sub-objects-timeline",
+            "Timeline of the objects",
+            '<p class="p-foot ty-lead">Each row is an object and each column an update; a '
+            "filled square counts the milestones that the object has reached by then, and a "
+            "dark outline marks an update that added one.</p>"
+            '<div class="tl-wrap">' + timeline_html(rows, milestones) + "</div>",
+            sub=True,
+        ),
+        "p-objects",
+    )
+    ladder = fold_card(
+        "sec-ladder",
+        "Dimension ladder",
         '<p class="p-foot ty-lead">The loops with which the moduli are measured have dimension at '
         "most 1, and the boundary of M has dimension 2. The extra dimension lies in the wild "
         "part, which no countable family of smooth curves removes. The grid bounds the area of "
-        "the boundary and does not change the set.</p>" + ladder_html() + "</section>"
-        + _necklace_card()
+        "the boundary and does not change the set.</p>" + ladder_html(),
+        "p-ladder",
     )
+    return types + fragments + subsets + objects + ladder + _necklace_card()
+
+
+def _subsets_body(repo_root: Path, rows: list[dict[str, object]]) -> str:
+    """The body of the card of the subsets of M that the formalization introduces; see
+    `subsets.py`."""
+    from subsets import subsets_html
+
+    return subsets_html(repo_root, rows)
 
 
 def _necklace_card() -> str:
@@ -1310,11 +1367,12 @@ def _necklace_card() -> str:
     return necklace_card_html()
 
 
-def _gallery(repo_root: Path, rows: list[dict[str, object]]) -> str:
-    """The pictures of the objects, one for each (see `gallery.py`)."""
+def _gallery(repo_root: Path, rows: list[dict[str, object]],
+             usage: dict[str, set[str]] | None = None) -> str:
+    """The cards of the objects, one picture for each (see `gallery.py`)."""
     from gallery import Context, gallery_html
 
-    return gallery_html(Context(repo_root, rows))
+    return gallery_html(Context(repo_root, rows), object_facts(repo_root, rows, usage))
 
 
 # ---------------------------------------------------------------------------------------------

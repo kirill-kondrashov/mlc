@@ -66,9 +66,9 @@ def tower_picture() -> str:
                                         anchor="middle"))
         body.append(panel.star(complex(FEIGENBAUM, 0), "#ffffff", 5))
         out.append(panel.clipped("".join(body)))
-        scale = "×1" if k == 0 else (f"×δ" if k == 1 else "×δ²")
+        scale = "$\\times 1$" if k == 0 else ("$\\times\\delta$" if k == 1 else "$\\times\\delta^2$")
         out.append(note(x_of(k) + 8, 20, f"{scale}  ·  half-width {half:.4f}", 13))
-    out.append(note(8, height - 8, "dots: centers of the components of period 2, 4, 8, … (the "
+    out.append(note(8, height - 8, "dots: centers of the components of period $2,4,8,\\ldots$ (the "
                     "number is the period)", 12))
     out.append("</svg>")
     return "".join(out)
@@ -95,10 +95,10 @@ def nest_picture() -> str:
         body = [panel.ring(z3, r_in, r_out, COLORS[k], 0.22, COLORS[k], 1.4),
                 panel.star(z3, "#ffffff", 5)]
         out.append(panel.clipped("".join(body)))
-        out.append(note(x_of(k) + 8, 20, f"annulus A{sub(k)}", 14, COLORS[k]))
+        out.append(note(x_of(k) + 8, 20, f"annulus $A_{{{k}}}$", 14, COLORS[k]))
     mod = math.log(1 / abs(rho)) / (2 * math.pi)
-    out.append(note(8, height - 8, f"each annulus has the modulus log(1/|ρ|)/2π = {mod:.3f}; the "
-                    "sum over the nest diverges", 12))
+    out.append(note(8, height - 8, rf"each annulus has the modulus $\log(1/|\rho|)/2\pi = {mod:.3f}$; "
+                    "the sum over the nest diverges", 12))
     out.append("</svg>")
     return "".join(out)
 
@@ -123,10 +123,10 @@ def criterion_picture() -> str:
         r_out, r_in = 0.92 * half, 0.92 * half * abs(rho)
         out.append(panel.clipped(panel.ring(c0, r_in, r_out, COLORS[k], 0.20, COLORS[k], 1.4)
                                  + panel.star(c0, "#ffffff", 5)))
-        out.append(note(x_of(k) + 8, 20, f"ring R{sub(k)}", 14, COLORS[k]))
+        out.append(note(x_of(k) + 8, 20, f"ring $R_{{{k}}}$", 14, COLORS[k]))
     mod = math.log(abs(multiplier)) / (2 * math.pi)
-    out.append(note(8, height - 8, f"each ring has the modulus log|4(1+i)|/2π = {mod:.3f}; the sum "
-                    "diverges", 12))
+    out.append(note(8, height - 8, rf"each ring has the modulus $\log|4(1+i)|/2\pi = {mod:.3f}$; the "
+                    "sum diverges", 12))
     out.append("</svg>")
     return "".join(out)
 
@@ -213,10 +213,10 @@ def level_picture() -> str:
         out.append(panel.image())
         out.append(panel.clipped(panel.circle(0j, rho, COLORS[k], 1.6, "5 4")
                                  + panel.points([0j], "#ffffff", 3)))
-        out.append(note(x_of(k) + 8, 20, f"level {k}: V{sub(k)} = disk of radius {rho:.3f}", 13,
+        out.append(note(x_of(k) + 8, 20, rf"level {k}: $V_{{{k}}}$ = disk of radius {rho:.3f}", 13,
                         COLORS[k]))
-    out.append(note(8, height - 8, "solid: the domain U_k of f^(2^k) : U_k → V_k; dashed: its "
-                    "range V_k; K_k = the part of the Julia set inside U_k", 11))
+    out.append(note(8, height - 8, r"solid: the domain $U_k$ of $f^{2^k}\colon U_k\to V_k$; dashed: its "
+                    r"range $V_k$; $K_k$ = the part of the Julia set inside $U_k$", 11))
     out.append("</svg>")
     return "".join(out)
 
@@ -282,10 +282,10 @@ def collar_picture() -> str:
                              + right.points([0j], "#ff7b72", 3.5)
                              + right.label(0j, "critical point", dx=-6, dy=18, size=12,
                                            color="#ff7b72", anchor="middle")))
-    out.append(note(8, 20, "Julia set of z² + c, c = μ/2 − μ²/4", 13))
+    out.append(note(8, 20, r"Julia set of $z^2 + c$, $c = \mu/2 - \mu^2/4$", 13))
     out.append(note(x_of(1) + 8, 20, "the Siegel disk, zoomed", 13))
-    out.append(note(8, height - 8, "amber: an annulus between two invariant curves (a collar); "
-                    "θ = golden mean", 12))
+    out.append(note(8, height - 8, r"amber: an annulus between two invariant curves (a collar); "
+                    r"$\theta$ = golden mean", 12))
     out.append("</svg>")
     return "".join(out)
 
@@ -334,9 +334,9 @@ def pullback_picture() -> str:
                 body.append(panel.region([outer, inner], COLORS[p], 0.55, COLORS[p], 0.8))
                 body.append(panel.points([ctr], COLORS[p], 1.8))
         out.append(panel.clipped("".join(body)))
-        out.append(note(x_of(k) + 8, 20, f"p = {k + 1}: {2 ** (k + 1)} preimages", 14))
-    out.append(note(8, height - 8, "amber: the ring; then the preimages under f, f², f³ "
-                    "(c = −1, the basilica)", 12))
+        out.append(note(x_of(k) + 8, 20, rf"$p = {k + 1}$: ${2 ** (k + 1)}$ preimages", 14))
+    out.append(note(8, height - 8, r"amber: the ring; then the preimages under $f$, $f^2$, $f^3$ "
+                    r"($c = -1$, the basilica)", 12))
     out.append("</svg>")
     return "".join(out)
 
@@ -377,9 +377,9 @@ def stacking_picture() -> str:
             r_in = 1.5 * spread + 0.07
             body.append(panel.ring(mean, r_in, r_in * 1.6, COLORS[j], 0.28, COLORS[j], 1.4))
         out.append(panel.clipped("".join(body)))
-        out.append(note(x_of(k) + 8, 20, f"p = {p}: the center of period {period}", 14))
-    out.append(note(8, height - 8, "rings: schematic annuli, disjoint; the small Julia sets "
-                    "hold z_j, z_(j+p), …", 11))
+        out.append(note(x_of(k) + 8, 20, f"$p = {p}$: the center of period ${period}$", 14))
+    out.append(note(8, height - 8, r"rings: schematic annuli, disjoint; the small Julia sets "
+                    r"hold $z_j, z_{j+p}, \ldots$", 11))
     out.append("</svg>")
     return "".join(out)
 
@@ -419,14 +419,14 @@ def extremal_picture() -> str:
                            f'y2="{cy + ring[0] * math.sin(a):.1f}" stroke="{COLORS[0]}" '
                            f'stroke-width="1.3"/>')
             out.append(note(x_of(0) + 8, 20, "radial segments", 14, COLORS[0]))
-            out.append(note(x_of(0) + 8, height - 8, "length log(R/r)/2π", 13, COLORS[0]))
+            out.append(note(x_of(0) + 8, height - 8, r"length $\log(R/r)/2\pi$", 13, COLORS[0]))
         else:
             for j in range(1, 7):
                 radius = ring[1] + (ring[0] - ring[1]) * j / 7
                 out.append(f'<circle cx="{cx}" cy="{cy}" r="{radius:.1f}" fill="none" '
                            f'stroke="{COLORS[1]}" stroke-width="1.3"/>')
             out.append(note(x_of(1) + 8, 20, "circles around", 14, COLORS[1]))
-            out.append(note(x_of(1) + 8, height - 8, "length 2π/log(R/r)", 13, COLORS[1]))
+            out.append(note(x_of(1) + 8, height - 8, r"length $2\pi/\log(R/r)$", 13, COLORS[1]))
     out.append(_panel_bg(2))
     x0, x1, y0, y1 = x_of(2) + 24, x_of(2) + PANEL - 24, 62.0, 156.0
     out.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" '
@@ -436,7 +436,7 @@ def extremal_picture() -> str:
         out.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="{COLORS[2]}" '
                    f'stroke-width="1.3"/>')
     out.append(note(x_of(2) + 8, 20, "horizontal segments", 14, COLORS[2]))
-    out.append(note(x_of(2) + 8, height - 8, "length (x₁−x₀)/(y₁−y₀)", 13, COLORS[2]))
+    out.append(note(x_of(2) + 8, height - 8, r"length $(x_1-x_0)/(y_1-y_0)$", 13, COLORS[2]))
     out.append("</svg>")
     return "".join(out)
 
@@ -483,9 +483,9 @@ def chart_picture() -> str:
             out.append(f'<polygon points="{" ".join(ring)}" fill="{COLORS[1 if k else 0]}" '
                        f'fill-opacity="0.45" stroke="{COLORS[1 if k else 0]}" stroke-width="1"/>')
     out.append(note(x_of(0) + 8, 20, "the annulus (round)", 14))
-    out.append(note(x_of(1) + 8, 20, "its image under φ", 14))
-    out.append(note(8, height - 8, "dilatation ≤ 1.4/0.6 ≈ 2.33: moduli change by at most that "
-                    "factor", 12))
+    out.append(note(x_of(1) + 8, 20, r"its image under $\varphi$", 14))
+    out.append(note(8, height - 8, r"dilatation $\le 1.4/0.6 \approx 2.33$: moduli change by at most "
+                    "that factor", 12))
     out.append("</svg>")
     return "".join(out)
 
@@ -510,7 +510,7 @@ def virtual_picture() -> str:
     panel = z_panel(-2.0 + 0j, 0j, 2.4, PANEL, 800, x0=0)
     out.append(panel.image())
     out.append(panel.clipped(panel.points([complex(-2, 0), complex(2, 0)], "#ffffff", 3)))
-    out.append(note(8, 20, "z-plane, c = −2: K = J = [−2, 2]", 13))
+    out.append(note(8, 20, r"$z$-plane, $c = -2$: $K = J = [-2, 2]$", 13))
     out.append(_panel_bg(1))
     left, right = x_of(1) + 14.0, x_of(1) + PANEL - 14.0
     y = 108.0
@@ -527,11 +527,11 @@ def virtual_picture() -> str:
     for a, b in _cantor(4, lo, hi):
         out.append(f'<rect x="{px(a):.2f}" y="{y - 9}" width="{max(px(b) - px(a), 1.2):.2f}" '
                    f'height="18" fill="{COLORS[1]}"/>')
-    out.append(note(x_of(1) + 8, 20, "a Cantor set A and its hull", 13))
-    out.append(note(x_of(1) + 8, y + 40, "hull = [min A, max A] ⊋ A", 13, COLORS[0]))
-    out.append(note(x_of(1) + 8, y + 58, "it contains the gaps of A", 13, COLORS[0]))
-    out.append(note(8, height - 8, "the constant nest of hulls violates the separation estimate "
-                    "(Lean, c = −2)", 11))
+    out.append(note(x_of(1) + 8, 20, r"a Cantor set $A$ and its hull", 13))
+    out.append(note(x_of(1) + 8, y + 40, r"hull $= [\min A, \max A] \supsetneq A$", 13, COLORS[0]))
+    out.append(note(x_of(1) + 8, y + 58, r"it contains the gaps of $A$", 13, COLORS[0]))
+    out.append(note(8, height - 8, r"the constant nest of hulls violates the separation estimate "
+                    r"(Lean, $c = -2$)", 11))
     out.append("</svg>")
     return "".join(out)
 
@@ -578,11 +578,11 @@ def assembly_picture() -> str:
     tower_u = unbounded_tower()
     z_u = tower_u[-1]
     examples = (
-        ("i", complex(0, 1), "finite", "i"),
-        ("S", siegel, "neutral", "S"),
-        ("F", complex(FEIGENBAUM, 0), "bounded", "F"),
-        ("Z₃", tower(3).limit, "bounded", "Z₃"),
-        ("U", z_u, "unbounded", "U"),
+        ("$i$", complex(0, 1), "finite", "i"),
+        ("$S$", siegel, "neutral", "S"),
+        ("$F$", complex(FEIGENBAUM, 0), "bounded", "F"),
+        ("$Z_3$", tower(3).limit, "bounded", "Z₃"),
+        ("$U$", z_u, "unbounded", "U"),
     )
     width, height = strip(3)
     out = [svg_open(width, height, "The parameter plane with one example of four classes of the "
@@ -594,9 +594,10 @@ def assembly_picture() -> str:
         body.append(p0.star(c, CLASS_COLORS[cls], 6))
         body.append(p0.label(c, name, dx=8, dy=-6, size=13, color=CLASS_COLORS[cls]))
     out.append(p0.clipped("".join(body)))
-    out.append(note(8, 20, "M with examples", 13))
-    legend = (("finite", "i: Misiurewicz"), ("neutral", "S: Siegel, golden mean"),
-              ("bounded", "F, Z₃: bounded type"), ("unbounded", "U: relative periods 2, 3, 4, …"))
+    out.append(note(8, 20, "$M$ with examples", 13))
+    legend = (("finite", "$i$: Misiurewicz"), ("neutral", "$S$: Siegel, golden mean"),
+              ("bounded", "$F$, $Z_3$: bounded type"),
+              ("unbounded", r"$U$: relative periods $2, 3, 4, \ldots$"))
     for j, (cls, text) in enumerate(legend):
         y = PANEL - 80 + 15 * j
         out.append(f'<circle cx="14" cy="{y - 4}" r="4.5" fill="{CLASS_COLORS[cls]}"/>')
@@ -614,8 +615,8 @@ def assembly_picture() -> str:
                                         color=CLASS_COLORS["unbounded"], anchor="middle"))
         body.append(panel.star(z_u, "#ffffff", 5))
         out.append(panel.clipped("".join(body)))
-        out.append(note(x_of(k) + 8, 20, f"U: half-width {half:g}", 13))
-    out.append(note(8, height - 8, "dots: centers of the tower with the 1/2, 1/3, 1/4, … "
+        out.append(note(x_of(k) + 8, 20, f"$U$: half-width {half:g}", 13))
+    out.append(note(8, height - 8, r"dots: centers of the tower with the $1/2, 1/3, 1/4, \ldots$ "
                     "satellites (the number is the period)", 12))
     out.append("</svg>")
     return "".join(out)
@@ -655,9 +656,9 @@ def dimension_picture() -> str:
         out.append(f'<rect x="{x}" y="{size - 22}" width="10" height="3" '
                    f'fill="{PERIOD_COLORS[period - 1]}"/>')
         out.append(note(x + 13, size - 16, str(period), 11))
-    out.append(note(8, 20, "whole M", 13))
+    out.append(note(8, 20, "whole $M$", 13))
     out.append(note(size + GAP + 8, 20, "a window above the rabbit", 13))
-    out.append(note(size + GAP + 8, size - 8, "curves: skeleton, period ≤ 8; glow: wild part", 11))
+    out.append(note(size + GAP + 8, size - 8, r"curves: skeleton, period $\le 8$; glow: wild part", 11))
     out.append("</svg>")
     return "".join(out)
 
@@ -719,15 +720,18 @@ def peano_picture() -> str:
                                                        for s in range(n + 1)))
         out.append(f'<polyline points="{pts}" fill="none" stroke="{_hue(i / (len(stops) - 1))}" '
                    f'stroke-width="6" stroke-linecap="round"/>')
-    names = ["cusp"] + [f"Z{sub(q)}" for q in reversed(qs)] + [f"Z̄{sub(q)}" for q in qs] + [""]
+    names = (["cusp"] + [f"$Z_{{{q}}}$" for q in reversed(qs)]
+             + [rf"$\overline{{Z}}_{{{q}}}$" for q in qs] + [""])
     for i, turns in enumerate(stops[:-1]):
         x, y = on_circle(turns)
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="#ffffff"/>')
-        if names[i] in ("cusp", "Z₂", "Z₃", "Z₄", "Z̄₂", "Z̄₃", "Z̄₄"):
+        if names[i] in ("cusp", "$Z_{2}$", "$Z_{3}$", "$Z_{4}$", r"$\overline{Z}_{2}$",
+                        r"$\overline{Z}_{3}$", r"$\overline{Z}_{4}$"):
             lx, ly = on_circle(turns, radius + 17)
             out.append(note(lx, ly + 4, names[i], 12, anchor="middle"))
     out.append(note(8, 20, "angles of the rays, in turns", 13))
-    out.append(note(8, size - 8, "Z₂: both angles 0.4124… and 0.5875… land at one point", 11))
+    out.append(note(8, size - 8, r"$Z_2$: both angles $0.4124\ldots$ and $0.5875\ldots$ land at one "
+                    "point", 11))
     panel = c_panel(complex(-0.7, 0), 1.45, size, 400, x0=size + GAP)
     out.append(panel.image())
     body = []
@@ -773,6 +777,26 @@ class Context:
 _GRID_CACHE: dict[tuple[str, int], str] = {}
 
 
+def grid_crop(ctx: Context, box: tuple[float, float, float, float], x0: float = 0.0,
+              size: int = PANEL) -> str:
+    """The crop `box = (x0, x1, y0, y1)` (real and imaginary ranges) of the map of the certified
+    regions as a nested SVG of the side `size` at `x0`; the colours are the masks of the ledger."""
+    import progress_report as pr
+
+    left, right, low, high = box
+    gx0, gy0 = pr.grid_point(left, high)
+    gx1, gy1 = pr.grid_point(right, low)
+    crop = (int(gx0), int(gy0), math.ceil(gx1), math.ceil(gy1))
+    elements = pr.map_painting(ctx.repo_root, ctx.rows, crop)
+    w, h = crop[2] - crop[0], crop[3] - crop[1]
+    return (
+        f'<svg x="{x0}" y="0" width="{size}" height="{size}" '
+        f'viewBox="{crop[0]} {crop[1]} {w} {h}" preserveAspectRatio="xMidYMid slice">'
+        f'<rect x="{crop[0]}" y="{crop[1]}" width="{w}" height="{h}" fill="#07111f"/>'
+        f'{"".join(elements)}</svg>'
+    )
+
+
 def grid_picture(ctx: Context) -> str:
     """Two crops of the map of the certified regions (the map of the page): the cusp of the cardioid
     and the seahorse valley. Every colour is the update that certified a region; the brown band is
@@ -780,25 +804,13 @@ def grid_picture(ctx: Context) -> str:
     key = (str(ctx.repo_root), len(ctx.rows))
     if key in _GRID_CACHE:
         return _GRID_CACHE[key]
-    import progress_report as pr
-
     windows = ((0.12, 0.40, -0.14, 0.14, "the cusp of the cardioid"),
                (-0.85, -0.55, 0.0, 0.3, "the seahorse valley"))
     width, height = strip(2)
     out = [svg_open(width, height, "Two crops of the map of the certified regions: the cusp of "
                     "the cardioid and the seahorse valley", xlink=True)]
     for k, (x0, x1, y0, y1, name) in enumerate(windows):
-        gx0, gy0 = pr.grid_point(x0, y1)
-        gx1, gy1 = pr.grid_point(x1, y0)
-        crop = (int(gx0), int(gy0), math.ceil(gx1), math.ceil(gy1))
-        elements = pr.map_painting(ctx.repo_root, ctx.rows, crop)
-        w, h = crop[2] - crop[0], crop[3] - crop[1]
-        out.append(
-            f'<svg x="{x_of(k)}" y="0" width="{PANEL}" height="{PANEL}" '
-            f'viewBox="{crop[0]} {crop[1]} {w} {h}" preserveAspectRatio="xMidYMid slice">'
-            f'<rect x="{crop[0]}" y="{crop[1]}" width="{w}" height="{h}" fill="#07111f"/>'
-            f'{"".join(elements)}</svg>'
-        )
+        out.append(grid_crop(ctx, (x0, x1, y0, y1), x_of(k)))
         out.append(note(x_of(k) + 8, 20, name, 13))
     out.append(note(8, height - 8, "colors: the update that certified the cells; brown: "
                     "unresolved cells", 12))
@@ -833,15 +845,15 @@ PICTURES: tuple[Picture, ...] = (
         "assembly",
         "c",
         "five parameters and the class of each",
-        "The dictionary gives each parameter a class and a tower. i is a Misiurewicz parameter "
-        "(finitely renormalizable, Lemma Y), S is the Siegel parameter of the golden mean "
-        "(neutral, Lemma N), F and Z₃ are infinitely renormalizable of bounded type (satellite "
-        "levels of relative period 2 and 3, Theorem 4.1). U is the limit of the tower whose "
-        "level $k$ is the $1/(k+1)$ satellite of level $k-1$: the relative periods 2, 3, 4, 5, … "
-        "are unbounded, and U lies in neither the class of bounded type nor the class of "
-        "quadratic growth, so it is a case of Problem 4.3 as the programme reads it (the two "
-        "windows on the right show its first copies, of periods 6, 24, 120, …). The classes "
-        "anti-Molecule, quadratic growth and the virtual ones have no example here.",
+        "The dictionary gives each parameter a class and a tower. $i$ is a Misiurewicz parameter "
+        "(finitely renormalizable, Lemma Y), $S$ is the Siegel parameter of the golden mean "
+        "(neutral, Lemma N), $F$ and $Z_3$ are infinitely renormalizable of bounded type (satellite "
+        "levels of relative period 2 and 3, Theorem 4.1). $U$ is the limit of the tower whose "
+        "level $k$ is the $1/(k+1)$ satellite of level $k-1$: the relative periods "
+        "$2,3,4,5,\\ldots$ are unbounded, and $U$ lies in neither the class of bounded type nor the "
+        "class of quadratic growth, so it is a case of Problem 4.3 as the programme reads it (the "
+        "two windows on the right show its first copies, of periods $6,24,120,\\ldots$). The "
+        "classes anti-Molecule, quadratic growth and the virtual ones have no example here.",
         lambda ctx: assembly_picture(),
         ("mlc_of_programme", "mlc_iff_exists_programme"),
     ),
@@ -860,11 +872,11 @@ PICTURES: tuple[Picture, ...] = (
         "c",
         "the nest of copies at the Feigenbaum point",
         "Three windows around the Feigenbaum point, each smaller than the previous one by the "
-        "factor δ = 4.669…; the centers of the components of period 2, 4, 8, … (dots) converge "
-        "to it with the ratio $1/\\delta$ and the picture repeats. In the model the tower "
-        "$M \\supset M_1 \\supset M_2 \\supset \\dots$ is the sequence of relative periods (here "
-        "2, 2, 2, …) and of degenerations of the levels; the copies themselves are not "
-        "constructed in Lean.",
+        "factor $\\delta=4.669\\ldots$; the centers of the components of period $2,4,8,\\ldots$ "
+        "(dots) converge to it with the ratio $1/\\delta$ and the picture repeats. In the model "
+        "the tower $M \\supset M_1 \\supset M_2 \\supset \\dots$ is the sequence of relative "
+        "periods (here $2,2,2,\\ldots$) and of degenerations of the levels; the copies themselves "
+        "are not constructed in Lean.",
         lambda ctx: tower_picture(),
         ("WidthTower.aPrioriBounds_of_bounded", "WidthTower.aPrioriBounds_of_jumpCap"),
     ),
@@ -883,19 +895,19 @@ PICTURES: tuple[Picture, ...] = (
     Picture(
         "nest",
         "c",
-        "a round nest around the point Z₃",
-        "A round model of a parameter nest: the annuli $A_0, A_1, A_2$ around Z₃, the "
-        "self-similar point of the tuning of the 1/3 bulb, in windows that are scaled by ρ and "
-        "turned. They have equal moduli $\\log(1/|\\rho|)/2\\pi$, so the moduli add up to "
-        "infinity and the pieces shrink to Z₃. The nest of the programme has connected pieces of "
-        "$M$; here the annuli are round.",
+        "a round nest around the point $Z_3$",
+        "A round model of a parameter nest: the annuli $A_0, A_1, A_2$ around $Z_3$, the "
+        "self-similar point of the tuning of the $1/3$ bulb, in windows that are scaled by $\\rho$ "
+        "and turned. They have equal moduli $\\log(1/|\\rho|)/2\\pi$, so the moduli add up to "
+        "infinity and the pieces shrink to $Z_3$. The nest of the programme has connected pieces "
+        "of $M$; here the annuli are round.",
         lambda ctx: nest_picture(),
         ("ConnectedNest.sum_extWidth_loops_le", "Geometry.transfer_iff_phaseParameter"),
     ),
     Picture(
         "pullback",
         "z",
-        "a ring and its preimages under f, f², f³",
+        "a ring and its preimages under $f$, $f^2$, $f^3$",
         "The ring (amber) and its preimages under $f_c$, $f_c^2$, $f_c^3$ for the basilica "
         "$c=-1$: 2, 4 and 8 rings. Every point of the ring has exactly $2^p$ preimages under "
         "$f_c^p$, so the pullback has area multiplicity $2^p$ and the width of a family of curves "
@@ -906,7 +918,7 @@ PICTURES: tuple[Picture, ...] = (
     Picture(
         "chart",
         "model",
-        "a polar grid and its image under a C¹ chart",
+        "a polar grid and its image under a $C^1$ chart",
         "The chart $\\varphi(w)=w+0.2\\bar w^2$ of an annulus and the images of small circles: "
         "ellipses with the axes $1\\pm0.4|w|$, so the dilatation is at most $1.4/0.6\\approx2.33$. "
         "A chart of dilatation at most $K$ multiplies the width of a family of curves by at "
@@ -934,7 +946,7 @@ PICTURES: tuple[Picture, ...] = (
         "three levels of the Feigenbaum polynomial",
         "The restriction $f^{2^k}:U_k\\to V_k$ is quadratic-like: $U_k$ (solid) is the component "
         "of the preimage of the disk $V_k$ (dashed) that contains 0, and lies inside $V_k$; the "
-        "windows are scaled by α = 2.5029… and the pictures repeat. A level of the tower in "
+        "windows are scaled by $\\alpha=2.5029\\ldots$ and the pictures repeat. A level of the tower in "
         "Lean is a pair, the filled set and its range domain, and the annulus between them "
         "carries the degeneration $W_k$.",
         lambda ctx: level_picture(),
@@ -956,7 +968,7 @@ PICTURES: tuple[Picture, ...] = (
     Picture(
         "criterion",
         "c",
-        "rings of equal modulus at the Misiurewicz point i",
+        "rings of equal modulus at the Misiurewicz point $i$",
         "The critical orbit of $c=i$ is $0,i,-1+i,-i,-1+i,\\dots$ and lands on a cycle of "
         "multiplier $4(1+i)$; $M$ is asymptotically self-similar there (Tan Lei), so the three "
         "windows, each scaled by $1/|4(1+i)|$ and turned, look the same and the rings have the "
@@ -969,7 +981,7 @@ PICTURES: tuple[Picture, ...] = (
     Picture(
         "virtual",
         "z",
-        "the hull of a Cantor set in the Julia set of z² − 2",
+        "the hull of a Cantor set in the Julia set of $z^2-2$",
         "At $c=-2$ the filled Julia set is the segment $[-2,2]$. A Cantor set $A$ in it has the "
         "minimal connected hull $[\\min A,\\max A]$ in the segment, which contains the gaps of $A$. "
         "The survey's route to Problem 4.4 stores such hulls of the Cantor small Julia sets; "
@@ -996,7 +1008,7 @@ PICTURES: tuple[Picture, ...] = (
         "the circle of angles and a polygon through the boundary",
         "A finite stage of the traversal of the boundary. Left: the circle of external angles; the "
         "vertex $Z_q$ (the self-similar point of the $1/q$ bulb) has the angle given by the fixed "
-        "point of a substitution of binary words, for $q=2$ the Thue–Morse constant 0.4124…, "
+        "point of a substitution of binary words, for $q=2$ the Thue–Morse constant $0.4124\\ldots$, "
         "and the arc between the two angles of the real point $Z_2$ collapses to it. Right: the "
         "polygon through the cusp and the points $Z_q$ in the same colours. A continuous "
         "traversal of the whole boundary exists exactly when $M$ is locally connected.",
@@ -1006,7 +1018,7 @@ PICTURES: tuple[Picture, ...] = (
     Picture(
         "copies",
         "c",
-        "the towers of the 1/q bulbs and their limits",
+        "the towers of the $1/q$ bulbs and their limits",
         "The figure of the necklace statement, below: the iterated tunings of the $1/q$ bulbs "
         "for $q\\le8$ (dots: centers; diamonds: the limits $Z_q$) and the closed polygon through "
         "the limits and the cusp.",
@@ -1018,22 +1030,51 @@ PICTURES: tuple[Picture, ...] = (
 PICTURE = {picture.key: picture for picture in PICTURES}
 
 
-def gallery_html(ctx: Context) -> str:
-    """The figures of the objects, one card each, with the anchors `gal-<key>`."""
+def gallery_html(ctx: Context, facts: dict[str, dict[str, object]] | None = None) -> str:
+    """The figures of the objects, one card each, grouped by the plane they are drawn in; the
+    card of an object has the anchor `gal-<key>`. `facts` (see `typology.object_facts`) adds the
+    size of the object, the update of its first milestone and the classes that depend on it."""
+    from fold import fold_card
     from progress_report import esc, html_rich
     from typology import OBJECT
 
-    cards = []
-    for picture in PICTURES:
+    def card(picture: Picture) -> str:
         obj = OBJECT[picture.key]
         lean = "".join(f"<code>{esc(name)}</code> " for name in picture.lean)
-        cards.append(
+        line = ""
+        if facts is not None:
+            fact = facts[picture.key]
+            parts = [esc(str(fact["size"]))]
+            if fact["first"] is not None:
+                parts.append(f"first milestone: update {fact['first']}")
+            classes = fact["classes"]
+            if classes is not None:
+                parts.append(
+                    "used by " + ", ".join(esc(c.split(" (")[0]) for c in classes)
+                    if classes
+                    else "no statement of the programme depends on it"
+                )
+            line = f'<span class="gal-facts">{" · ".join(parts)}</span>'
+        return (
             f'<figure class="gal-card" id="gal-{picture.key}">'
             f'<div class="gal-fig">{picture.draw(ctx)}</div>'
             f'<figcaption><span class="gal-head"><b>{esc(obj.title)}</b> '
             f'<span class="chip gal-plane">{esc(PLANE_LABEL[picture.plane])}</span></span>'
             f'<span class="gal-ex">{html_rich(picture.title)}</span>'
-            f'<span class="gal-note">{html_rich(picture.caption)}</span>'
+            f'<span class="gal-note">{html_rich(picture.caption)}</span>{line}'
             f'{"<span class=gal-lean>" + lean + "</span>" if lean else ""}</figcaption></figure>'
         )
-    return '<div class="gal">' + "".join(cards) + "</div>"
+
+    groups = []
+    for plane, label in PLANE_LABEL.items():
+        cards = [card(p) for p in PICTURES if p.plane == plane]
+        if cards:
+            groups.append(
+                fold_card(
+                    f"sub-gal-{plane}",
+                    f"{esc(label)} · {len(cards)} objects",
+                    '<div class="gal">' + "".join(cards) + "</div>",
+                    sub=True,
+                )
+            )
+    return "".join(groups)

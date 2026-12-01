@@ -1050,14 +1050,13 @@ What the structure gives that can be used now:
 
 ### The nests of copies, the necklace statement and the area argument
 
-A draft statement was analysed and its meaningful parts formalized (`Mlc/Research/CopyChains.lean`,
-`Mlc/Research/TuningWords.lean`; the Progress page and Appendix A of the report give the verdict
-part by part): traverse `∂M` clockwise from a good point of a countable set, record the little
-copies of `M` met by the predicted centers `z_i^1`, and take the limits `Z_i` of the sequences
-`z_i^j`; the points `Z_i` form a figure `Z`, a closed polyhedron with symmetries described by a
-group `G`.
+The necklace statement (`Mlc/Research/CopyChains.lean`, `Mlc/Research/TuningWords.lean`; the
+Progress page and Appendix A of the report give the exact statement, the proof in brief and the
+Lean names): traverse `∂M`, record the little copies of `M` in the order met, and take the limits
+`Z_w` of the sequences of their centers `z_w^j`; the points `Z_w` form a figure `Z`, whose finite
+stages are polygons, with the symmetry group `G = ℤ/2`.
 
-* *There is no first copy.* The angles of the roots of the copies are dense in the circle (the
+* *The order of the copies.* The angles of the roots of the copies are dense in the circle (the
   periodic angles are dense), so no copy is first after a starting angle
   (`not_exists_first_of_dense`); there are finitely many components of each period, so the
   enumeration by period and angle is injective (`encounterIndex_injective`). A continuous traversal

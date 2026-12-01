@@ -375,13 +375,16 @@ statement, so a literature-motivated statement is a hypothesis about the diction
 from the published theorem to it is not formalized. The page also shows the characteristic
 fragments of
 \(M\) (the valleys, the rabbit, the airplane, \dots) placed in this hierarchy and in the three
-regimes of the survey, the objects that the formalization adds (a model of the tower of copies,
-level sets, nests, collars, stacked annuli, \dots) with the update at which each was first
+regimes of the survey, the subsets of \(M\) that the formalization introduces in addition to the
+fragments (the interior and the cores of the windows, the boundary and its layers in the grid, the
+skeleton and the wild part, the eligible set and the residual, the little copies, the chains, the
+Molecule; Table~\ref{tab:subsets}), the objects that the formalization adds (a model of the tower
+of copies, level sets, nests, collars, stacked annuli, \dots) with the update at which each was first
 mastered and the classes whose statements depend on it (computed from the dependency graph of the
-declarations), and the dimension ladder. A picture accompanies each object: an example of it in the
-parameter plane, in the dynamical plane of one polynomial, or as a diagram of its model (a
-numerical rendering that the Lean proof does not use). The page ends with the figure of the necklace
-statement of Appendix~\ref{app:necklace}.
+declarations), and the dimension ladder. A picture accompanies each subset and each object: an
+example of it in the parameter plane, in the dynamical plane of one polynomial, or as a diagram of
+its model (a numerical rendering that the Lean proof does not use). The page ends with the
+statement of the necklace of Appendix~\ref{app:necklace}.
 
 \begin{table}[ht]
   \centering\footnotesize
@@ -393,6 +396,11 @@ statement of Appendix~\ref{app:necklace}.
   the chain by status.}
   \label{tab:types}
 \end{table}
+
+\begingroup
+\footnotesize
+\input{docs/mlc_progress_subsets.tex}
+\endgroup
 
 \section{Coverage-Uncertainty Profile}
 
@@ -533,65 +541,19 @@ The terminal commit must discharge both open root obligations and instantiate
 
 \section{The necklace statement}\label{app:necklace}
 
-\subsection*{The draft}
+Traverse \(\partial M\), record the little copies of \(M\) in the order met, and take the limits of
+the sequences of their centers. The statement below is equivalent to MLC; it does not change the
+status of Problems~4.3 and~4.4. Each part is followed by the proof in brief and by the Lean names
+(\texttt{Mlc/Research/CopyChains.lean}, \texttt{Mlc/Research/TuningWords.lean}, ground axioms only)
+that carry its formal part.
 
-The draft reads: traverse \(\partial M\) clockwise from a ``good'' point of a countable set;
-record the first little copy of \(M\) that is met, by the coordinates of its predicted center
-\(z_1^1\); for the points \(z_i^j\) (\(i\) the index of the meeting, \(j\) the index in the
-sequence) each sequence converges to a point \(Z_i\); the points \(Z_i\) form a figure \(Z\), a
-closed polyhedron with symmetries described by a group \(G\).
+\subsection*{Statement}
 
-\subsection*{Verdict}
+\input{docs/mlc_progress_necklace_claims.tex}
 
-The draft is coherent after four repairs, and its content is the statement of Yoccoz's reduction.
-The first copy met does not exist, because the roots of the little copies are dense in the
-circle of angles; the copies are enumerated by period instead. The convergence of the sequences
-is true along the iterates of one window, where the relative periods are bounded and Theorem~4.1
-of the survey applies, and for every nest of copies it is the statement (2.1) of the survey, that
-is, MLC. The set \(Z=\{Z_w\}\) is countable and dense in \(\partial M\), so it is no polyhedron;
-its finite stages are polygons. The symmetries that the draft can mean are conjugation (the
-group of order~2), as similarities of the plane and as the units of the monoid of tunings, and the
-scalings that exist at each \(Z_w\) only asymptotically. The statement does not change the status
-of Problems~4.3 and~4.4: it is equivalent to MLC, and the finiteness argument below takes the
-survey's Conjecture~1.2 as a hypothesis.
-
-\subsection*{What is checked in Lean}
-
-\texttt{Mlc/Research/CopyChains.lean} and \texttt{Mlc/Research/TuningWords.lean}
-(ground axioms only) prove the following.
-
-\begin{itemize}
-  \item The kernel of a nest of compact connected sets is a compact continuum, and it is full when
-        the sets are (\texttt{Nest.isConnected\_compl\_iInter}); the centers of a nest converge
-        exactly when the diameters tend to \(0\), and then to the only point of the kernel
-        (\texttt{Nest.exists\_unique\_limit}, \texttt{Nest.tendsto\_diam\_zero\_iff}); this is
-        invariant under homeomorphisms
-        (\texttt{Nest.tendsto\_diam\_zero\_iff\_of\_homeomorph}).
-  \item A chain of copies is constant or shrinks if only finitely many copies are large
-        (\texttt{copyChain\_const\_or\_shrinks}); finitely many large copies is equivalent to the
-        diameter of the copy of a window tending to \(0\) with its period
-        (\texttt{finite\_large\_iff\_exists\_period}), and, for a laminar family of fat sets with
-        finite ancestors, to the shrinking of every chain
-        (\texttt{finite\_large\_iff\_chains\_shrink}).
-  \item The area argument of the survey's Conjecture~1.2: if the cores are disjoint and the area of
-        each is at least \(\kappa\) times the square of the diameter of its copy, only finitely many
-        copies are large (\texttt{finite\_large\_of\_fat\_cores}), hence every nest shrinks
-        (\texttt{exists\_unique\_limit\_of\_fat\_cores}); and a fat nest with a kernel of zero area
-        shrinks (\texttt{tendsto\_diam\_zero\_iff\_volume\_kernel\_zero}).
-  \item The monoid of tunings acts on the set; a shrinking nest has a unique fixed point of the
-        tuning (\texttt{exists\_unique\_fixedPoint\_of\_shrinking}); shrinking cannot be dropped
-        (\texttt{not\_tendsto\_orbit\_skewSquare}); a tuning with a proper copy as image is not
-        invertible (\texttt{units\_eq\_one\_of\_proper\_copies}).
-  \item In the traversal, no copy is the first one met when the positions are dense
-        (\texttt{not\_exists\_first\_of\_dense}) and the enumeration by period is injective
-        (\texttt{encounterIndex\_injective}).
-  \item In the model of Douady's tuning of angles, a tuning is a substitution of binary words, the
-        substitutions form a monoid whose only invertible elements are the identity and the
-        exchange of the digits (\texttt{TuningWords.eq\_id\_or\_swap\_of\_inverse},
-        \texttt{TuningWords.card\_units}), a tuning preserves the lexicographic order
-        (\texttt{TuningWords.lex\_substList}), and the prefix \(01101001\) of the Thue--Morse word
-        is the third iterate of the period doubling (\texttt{TuningWords.period\_doubling\_prefix}).
-\end{itemize}
+\medskip
+\noindent The analogue of the finiteness in the last part for the limbs of \(M\) in place of the
+copies is false: the limbs of repeated \(1/2\) combinatorics stay large.
 
 \subsection*{Figures and numbers}
 
@@ -632,40 +594,6 @@ The pictures are numerical illustrations: no Lean statement uses them.
   \label{tab:necklace-towers}
 \end{table}
 
-\subsection*{The parts of the draft}
-
-Each part of the draft with its verdict and its status: from the literature, derived here and not
-formalized, checked in Lean, partly checked in Lean (a Lean part together with a part of another
-status), and false as stated.
-
-\input{docs/mlc_progress_necklace_claims.tex}
-
-\subsection*{Equivalences}
-
-Write \(P_0\) for the statement that for every \(\varepsilon>0\) only finitely many little copies of
-\(M\) have diameter at least \(\varepsilon\). Then
-\[
-  \text{MLC}
-  \;\Longrightarrow\;
-  P_0
-  \;\Longrightarrow\;
-  \text{every nest of copies shrinks}
-  \;\Longrightarrow\;
-  \text{MLC}.
-\]
-The last implication is Yoccoz's reduction, equation (2.1) of the survey (published). The middle one
-is checked in Lean: finitely many large copies make every chain of copies constant or shrinking
-(\texttt{copyChain\_const\_or\_shrinks}), and, for the nests of copies, that is the shrinking of the
-diameters with the period (\texttt{finite\_large\_iff\_exists\_period}); the converse direction,
-from the shrinking of every chain to \(P_0\), holds for laminar families of fat sets with finite
-ancestors (\texttt{finite\_large\_iff\_chains\_shrink}). The first implication is derived here and
-not formalized: under MLC the landing map of the rays is uniformly continuous, and the tuned angles
-of a window of period \(p\) lie within \(2^{-p}\) of the two root angles, which land together, so
-the copy of the window has diameter at most twice the modulus of continuity at \(2^{-p}\); there
-are finitely many windows of each period. The survey's Conjecture~1.2 gives \(P_0\)
-(\texttt{finite\_large\_of\_fat\_cores}). The analogue of \(P_0\) for the limbs of \(M\) in
-place of the copies is false: the limbs of repeated \(1/2\) combinatorics stay large.
-
 \section{Analogies from other areas}\label{app:analogies}
 
 The search for the necklace statement went through group theory, combinatorics and algebraic
@@ -673,7 +601,7 @@ topology, in the sources below. The column ``checked'' says whether the statemen
 source (read) or is named from the literature without a new reading (named). A verdict is one of:
 theorem (the statement applies as it stands), template (a method that suggests a proof, with no
 transfer theorem), caution (a statement that warns against a reading), and the equivalence with
-the draft.
+the statement.
 
 \begingroup
 \footnotesize

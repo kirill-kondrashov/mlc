@@ -37,6 +37,7 @@ import subprocess
 import sys
 
 from programme import CLASSES, LEMMAS, classes_share, open_lemmas
+from fold import FOLD_BAR, FOLD_CSS, FOLD_JS, fold_card
 
 # The root theorem is declared as `theorem mlc_conjecture` inside `namespace MLC`,
 # so its qualified name never occurs in the concatenated sources.
@@ -616,6 +617,40 @@ MATH_OPERATORS = {
     "pm": "±",
     "supset": "⊃",
     "dots": "…",
+    "ldots": "…",
+    "cdots": "⋯",
+    "Rightarrow": "⇒",
+    "Leftarrow": "⇐",
+    "iff": "⇔",
+    "subset": "⊂",
+    "subsetneq": "⊊",
+    "supseteq": "⊇",
+    "supsetneq": "⊋",
+    "neq": "≠",
+    "ne": "≠",
+    "sim": "∼",
+    "asymp": "≍",
+    "cong": "≅",
+    "equiv": "≡",
+    "ll": "≪",
+    "gg": "≫",
+    "lesssim": "≲",
+    "gtrsim": "≳",
+    "cap": "∩",
+    "cup": "∪",
+    "bigcup": "⋃",
+    "bigcap": "⋂",
+    "circ": "∘",
+    "colon": ":",
+    "forall": "∀",
+    "exists": "∃",
+    "perp": "⊥",
+    "oplus": "⊕",
+    "otimes": "⊗",
+    "wedge": "∧",
+    "vee": "∨",
+    "langle": "⟨",
+    "rangle": "⟩",
 }
 MATH_IDENTIFIERS = {
     "pi": "π",
@@ -630,8 +665,35 @@ MATH_IDENTIFIERS = {
     "varepsilon": "ε",
     "partial": "∂",
     "varnothing": "∅",
+    "emptyset": "∅",
     "infty": "∞",
+    "beta": "β",
+    "gamma": "γ",
+    "epsilon": "ε",
+    "zeta": "ζ",
+    "eta": "η",
+    "lambda": "λ",
+    "nu": "ν",
+    "xi": "ξ",
+    "sigma": "σ",
+    "phi": "φ",
+    "chi": "χ",
+    "psi": "ψ",
+    "omega": "ω",
+    "Gamma": "Γ",
+    "Delta": "Δ",
+    "Theta": "Θ",
+    "Lambda": "Λ",
+    "Xi": "Ξ",
+    "Pi": "Π",
+    "Sigma": "Σ",
+    "Phi": "Φ",
+    "Psi": "Ψ",
+    "Omega": "Ω",
+    "nabla": "∇",
+    "ell": "ℓ",
 }
+BLACKBOARD = {"R": "ℝ", "C": "ℂ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "D": "𝔻", "H": "ℍ"}
 MATH_FUNCTIONS = ("log", "min", "max", "arg")
 MATH_SPACES = {",": "0.1667em", " ": "0.2778em"}
 DIGITS = "0123456789"
@@ -699,6 +761,10 @@ def _ml_sequence(
         elif token in (r"\bar", r"\overline"):
             base, pos = _ml_argument(tokens, pos)
             items.append(f'<mover accent="true">{base}<mo>‾</mo></mover>')
+        elif token == r"\mathbb":
+            blackboard, pos = _ml_argument(tokens, pos)
+            letter = re.sub(r"<[^>]+>", "", blackboard)
+            items.append(f"<mi>{BLACKBOARD.get(letter, letter)}</mi>")
         elif len(token) > 1 and token[0] == "\\" and token[1:] in MATH_FUNCTIONS:
             items.append(f'<mi mathvariant="normal">{token[1:]}</mi>')
             items.append('<mspace width="0.1667em"></mspace>')
@@ -1395,6 +1461,22 @@ def progress_fragment_html(
         "colour and number in the list and in the table below. The layers are stacked "
         "from the newest, largest region at the bottom to the oldest on top."
     )
+    updates = fold_card(
+        "sec-updates",
+        "Updates after the literature baseline",
+        f'<div class="table-wrap">\n{commit_table_html(rows)}\n</div>',
+    )
+    routes = fold_card(
+        "sec-routes",
+        'Next routes <span class="chip">planning priors</span>',
+        f"""{routes_html()}
+<p class="p-foot">The planned residual reduction is a relative planning prior for the set
+that the published theorems leave open; it orders the routes and is unrelated to the
+area of the grid.</p>
+<p class="p-foot">The commit hook requires a Lean commit to improve the resolved share, the
+share of classes with a Lean certificate, or the formalization-debt proxy
+({float(rows[-1]['debt_percent']):.3f}% now), and to worsen none of them.</p>""",
+    )
     return f"""<div class="progress-section">
 <div class="p-info">
 {stats_html(rows)}
@@ -1415,23 +1497,10 @@ def progress_fragment_html(
 </div>
 <figcaption>{caption}</figcaption>
 </figure>
-<section class="p-card">
-<h2>Updates after the literature baseline</h2>
-<div class="table-wrap">
-{commit_table_html(rows)}
-</div>
-</section>
+{FOLD_BAR}
+{updates}
 {types}
-<section class="p-card">
-<h2>Next routes <span class="chip">planning priors</span></h2>
-{routes_html()}
-<p class="p-foot">The planned residual reduction is a relative planning prior for the set
-that the published theorems leave open; it orders the routes and is unrelated to the
-area of the grid.</p>
-<p class="p-foot">The commit hook requires a Lean commit to improve the resolved share, the
-share of classes with a Lean certificate, or the formalization-debt proxy
-({float(rows[-1]['debt_percent']):.3f}% now), and to worsen none of them.</p>
-</section>
+{routes}
 </div>"""
 
 
@@ -1699,6 +1768,13 @@ a.lm:hover { filter: brightness(1.15); }
 .nk-wrap:not(.nk-zoom) .nk-fig { max-width: 720px; margin: 0 auto; }
 .nk-table td.nk-part { min-width: 220px; }
 .nk-table td.nk-st { white-space: nowrap; }
+.nk-setting { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--p-accent); background: var(--p-soft); border-radius: 0 8px 8px 0; }
+.nk-claims { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 12px; }
+.nk-claim { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.nk-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+.nk-stmt { margin: 8px 0 6px; font-size: 14.5px; }
+.nk-proof { margin: 0; font-size: 13px; color: var(--muted); }
+.nk-pf { font-style: italic; color: var(--text); }
 .nk-tag {
   display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
   border: 1px solid var(--border); background: var(--p-soft); color: var(--text);
@@ -1707,7 +1783,6 @@ a.lm:hover { filter: brightness(1.15); }
 .nk-tag.mixed { border-color: var(--p-good); border-style: dashed; }
 .nk-tag.literature { border-color: var(--p-accent); }
 .nk-tag.derived { border-style: dashed; border-color: var(--p-accent); }
-.nk-tag.false { border-color: #b91c1c; background: rgba(185, 28, 28, 0.1); }
 .nk-lean { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .nk-lean code { margin-right: 4px; }
 .o-pic { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--p-accent); }
@@ -1721,7 +1796,28 @@ a.lm:hover { filter: brightness(1.15); }
 .gal-note { color: var(--muted); font-size: 12.5px; }
 .gal-lean { font-size: 12px; color: var(--muted); }
 .gal-lean code { margin-right: 4px; }
-"""
+.gal-facts { font-size: 12px; color: var(--muted); }
+.ss-tree { margin: 0 0 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
+.ss-tree ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 18px; border-left: 1px solid var(--border); }
+.ss-tree > ul { padding-left: 0; border-left: 0; margin: 0; }
+.ss-tree li { margin: 3px 0; }
+.ss-tree a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.ss-tree a:hover { color: var(--p-accent); border-color: var(--p-accent); }
+.ss-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.ss-card { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 12px; align-items: start; grid-template-columns: 220px minmax(0, 1fr); scroll-margin-top: 12px; }
+.ss-card:target { border-color: var(--p-accent); box-shadow: 0 0 0 2px var(--p-soft); }
+@media (max-width: 560px) { .ss-card { grid-template-columns: 1fr; } }
+.ss-card .gal-fig { display: grid; gap: 6px; }
+.ss-card .gal-fig .nk-fig { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ss-card figcaption { display: grid; gap: 6px; font-size: 13px; line-height: 1.45; }
+.ss-cap { font-size: 11.5px; color: var(--muted); }
+.ss-in { font-size: 12px; }
+.ss-st { white-space: nowrap; }
+.ss-st.exact { border-color: var(--p-good); color: var(--p-good); }
+.ss-st.family { border-style: dashed; }
+.ss-st.dictionary { border-color: var(--p-accent); color: var(--p-accent); }
+.ss-st.stage { border-style: dotted; }
+""" + FOLD_CSS
 
 STANDALONE_CSS = """
 :root { --bg: #f5f7fb; --panel: #ffffff; --text: #0f172a; --muted: #475569;
@@ -1737,12 +1833,18 @@ def standalone_html(fragment: str) -> str:
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<link rel="icon" href="data:,">'
         "<title>MLC proof progress</title>"
         "<script>document.documentElement.dataset.theme = "
         "matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';"
         "</script>"
         f"<style>{STANDALONE_CSS}{PROGRESS_CSS}</style></head>"
-        f"<body>{fragment}</body></html>\n"
+        f"<body>{fragment}<script>{FOLD_JS}"
+        "mlcFolds.restore(document);"
+        "(function(){var h=decodeURIComponent(location.hash.slice(1));"
+        "var t=h&&document.getElementById(h);"
+        "if(t){mlcFolds.openFor(t);t.scrollIntoView();}})();"
+        "</script></body></html>\n"
     )
 
 
@@ -1869,8 +1971,10 @@ def write_progress_assets(
         types_table_tex(lean_research_text(repo_root)), encoding="utf-8"
     )
     from necklace import write_necklace_assets
+    from subsets import subsets_tex
 
     write_necklace_assets(output_dir)
+    (output_dir / "progress_subsets.tex").write_text(subsets_tex(), encoding="utf-8")
 
 
 def main() -> int:

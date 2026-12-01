@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from progress_report import PROGRESS_CSS, PROGRESS_ROUTES, lean_research_text
+from fold import FOLD_JS
 from problem_graph import PROBLEM_CSS, PROBLEM_SCRIPT, problem_data_json, problem_panel_html
 from programme import (
     ANNULUS_ROOTS,
@@ -1696,8 +1697,8 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "to the self-similar point exactly when the nest shrinks (published for every window, "
         "by the bounded-type theorem), and shrinking cannot be dropped: an injective "
         "continuous map of the square with nested images can have orbits that do not "
-        "converge. The tunings form a monoid with no unit but the identity, and the draft "
-        "statement of the first mini-copy met has no meaning, since the roots are dense in the "
+        "converge. The tunings form a monoid with no unit but the identity, and the first "
+        "mini-copy met after a starting angle is undefined, since the roots are dense in the "
         "circle of angles. The Progress page has the figure of the towers of the 1/q bulbs.",
         rays,
     )
@@ -2603,10 +2604,23 @@ SCRIPT = r"""
       const response = await fetch("progress_fragment.html", { cache: "no-store" });
       if (!response.ok) throw new Error("Failed to load progress_fragment.html");
       progressGraphicEl.innerHTML = await response.text();
+      if (window.mlcFolds) window.mlcFolds.restore(progressGraphicEl);
+      scrollToAnchor();
     } catch (err) {
       progressLoaded = false;
       progressGraphicEl.textContent = String(err && err.message ? err.message : err);
     }
+  }
+  // An anchor of the report (`#progress/<id>`, or `#gal-…`, `#sec-…`, `#fr-…`) opens the cards
+  // that contain it and scrolls to it, once the fragment is loaded.
+  let pendingAnchor = null;
+  function scrollToAnchor() {
+    if (!pendingAnchor || !progressLoaded) return;
+    const target = progressGraphicEl.querySelector("[id=" + JSON.stringify(pendingAnchor) + "]");
+    if (!target) return;
+    pendingAnchor = null;
+    if (window.mlcFolds) window.mlcFolds.openFor(target);
+    target.scrollIntoView({ block: "start" });
   }
   // One of four views is shown: the spine, the two problems, or the progress report.
   let currentView = "spine";
@@ -2625,7 +2639,8 @@ SCRIPT = r"""
     if (problem && window.mlcProblems) {
       window.mlcProblems.show(name, node);
     } else if (window.history && history.replaceState) {
-      history.replaceState(null, "", progress ? "#progress" : location.pathname + location.search);
+      const keep = /^#(?:progress\/|(?:gal|sec|fr|obj|sub)-)/.test(location.hash);
+      history.replaceState(null, "", progress ? (keep ? location.hash : "#progress") : location.pathname + location.search);
     }
     if (progress) loadProgress();
     if (!problem && !progress) fit();
@@ -2641,6 +2656,13 @@ SCRIPT = r"""
   function followHash() {
     const hash = location.hash;
     const problem = /^#(p43|p44)(?:=(.*))?$/.exec(hash);
+    const anchor = /^#progress\/(.+)$/.exec(hash) || /^#((?:gal|sec|fr|obj|sub)-[\w.-]+)$/.exec(hash);
+    if (anchor) {
+      pendingAnchor = decodeURIComponent(anchor[1]);
+      if (currentView !== "progress") setView("progress");
+      scrollToAnchor();
+      return;
+    }
     if (hash === "#progress") {
       if (currentView !== "progress") setView("progress");
       return;
@@ -2740,7 +2762,8 @@ def spine_page_html(
   {problem_panel_html()}
 </div>
 <script id="spine-data" type="application/json">{data}</script>
-{problem_data}<script>{SCRIPT}</script>
+{problem_data}<script>{FOLD_JS}</script>
+<script>{SCRIPT}</script>
 </body>
 </html>
 """

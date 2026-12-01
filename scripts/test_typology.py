@@ -457,6 +457,12 @@ def test_the_cards_are_well_formed_and_complete() -> None:
     assert page.count('class="tl-c') >= len(rows) * len(ty.OBJECTS)
     # the fragments are <img> elements; the figures below them embed their rasters as <image> in SVG
     assert page.count('src="data:image/png;base64,') == len(ty.FRAGMENTS)
+    # every card is a fold with a stable id, so that its state can be stored and linked to
+    for fold in ("sec-types", "sec-fragments", "sec-subsets", "sec-objects", "sec-ladder",
+                 "sec-necklace"):
+        assert re.search(rf'<details class="p-card p-fold[^"]*" id="{fold}" open>', page), fold
+    assert page.count("<details") == page.count("</details>")
+    assert page.count('class="p-card p-fold') == 6  # the six cards after the table of the updates
     # without dependency data no class is marked; with it a dot marks an object of a class
     assert 'o-cell on' not in page
     usage = {name: set() for name in LEMMA}

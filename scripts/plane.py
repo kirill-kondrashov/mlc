@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import cmath
+import html
 import itertools
 import math
 
@@ -130,11 +131,151 @@ class Panel:
 
 def note(x: float, y: float, text: str, size: float = 14, color: str = "#e6edf3",
          anchor: str = "start") -> str:
-    """A text with a dark halo, in the figure's pixels."""
+    """A text with a dark halo, in the figure's pixels; `$...$` marks mathematics (`math_tspans`)."""
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-size="{size}" '
-        f'text-anchor="{anchor}" font-family="{FONT}" {HALO}>{text}</text>'
+        f'text-anchor="{anchor}" font-family="{FONT}" {HALO}>{math_tspans(text, size)}</text>'
     )
+
+
+_GREEK = {
+    "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε",
+    "zeta": "ζ", "eta": "η", "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν",
+    "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
+    "chi": "χ", "psi": "ψ", "omega": "ω", "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ",
+    "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
+}
+_SYMBOLS = {
+    "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "to": "→", "infty": "∞", "partial": "∂",
+    "cdot": "·", "times": "×", "pm": "±", "in": "∈", "subset": "⊂", "subseteq": "⊆",
+    "setminus": "∖", "cap": "∩", "cup": "∪", "approx": "≈", "neq": "≠", "ne": "≠",
+    "ldots": "…", "dots": "…", "sim": "∼", "asymp": "≍", "Rightarrow": "⇒", "Leftarrow": "⇐",
+    "iff": "⇔", "mapsto": "↦", "sum": "∑", "prod": "∏", "circ": "∘", "bullet": "•",
+    "emptyset": "∅", "varnothing": "∅", "forall": "∀", "exists": "∃", "ll": "≪", "gg": "≫",
+    "lesssim": "≲", "gtrsim": "≳", "cong": "≅", "equiv": "≡", "perp": "⊥", "nabla": "∇",
+    "int": "∫", "oplus": "⊕", "otimes": "⊗", "wedge": "∧", "vee": "∨", "neg": "¬",
+    "langle": "⟨", "rangle": "⟩", "ast": "∗", "dagger": "†", "prime": "′", "colon": ":",
+    "bigcup": "⋃", "bigcap": "⋂", "ominus": "⊖", "supset": "⊃", "supseteq": "⊇",
+    "supsetneq": "⊋", "subsetneq": "⊊", "ni": "∋",
+}
+_BLACKBOARD = {"R": "ℝ", "C": "ℂ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "D": "𝔻", "H": "ℍ"}
+_THIN = "\u2009"
+_SPACED = {
+    "le", "leq", "ge", "geq", "to", "in", "subset", "subseteq", "setminus", "cap", "cup",
+    "approx", "neq", "ne", "sim", "asymp", "Rightarrow", "Leftarrow", "iff", "mapsto", "ll",
+    "gg", "lesssim", "gtrsim", "cong", "equiv", "supset", "supseteq", "supsetneq", "subsetneq", "ni",
+}
+_UPRIGHT_WORDS = {
+    "log", "exp", "arg", "diam", "dim", "mod", "min", "max", "sup", "inf", "Re", "Im", "lim",
+    "area", "per", "id", "mult", "card",
+}
+_SUB_SHIFT, _SUP_SHIFT, _SCRIPT_SCALE = 0.22, -0.38, 0.72
+# A run is `(text, shift, scale, italic)`: the baseline shift in units of the font size (down is
+# positive), the font size relative to the text, and whether the letters are italic.
+Run = tuple[str, float, float, bool]
+
+
+def _argument(s: str, j: int) -> tuple[str, int]:
+    """The argument of a command or a script that starts at `j`: a braced group or one token."""
+    if j >= len(s):
+        raise ValueError(f"missing argument in {s!r}")
+    if s[j] == "{":
+        depth = 0
+        for k in range(j, len(s)):
+            depth += (s[k] == "{") - (s[k] == "}")
+            if depth == 0:
+                return s[j + 1:k], k + 1
+        raise ValueError(f"unbalanced braces in {s!r}")
+    if s[j] == "\\":
+        name = "".join(itertools.takewhile(str.isalpha, s[j + 1:]))
+        return s[j:j + 1 + len(name)], j + 1 + len(name)
+    return s[j], j + 1
+
+
+def _math_runs(s: str, shift: float = 0.0, scale: float = 1.0) -> list[Run]:
+    """The runs of a formula: letters are italic, commands name Greek letters, symbols and upright
+    function names, `_` and `^` open a subscript and a superscript (nested scripts shrink further)."""
+    out: list[Run] = []
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch in "_^":
+            arg, i = _argument(s, i + 1)
+            delta = (_SUB_SHIFT if ch == "_" else _SUP_SHIFT) * scale
+            out.extend(_math_runs(arg, shift + delta, scale * _SCRIPT_SCALE))
+        elif ch == "\\":
+            name = "".join(itertools.takewhile(str.isalpha, s[i + 1:]))
+            i += 1 + len(name)
+            while name and i < len(s) and s[i] == " ":
+                i += 1
+            if name in ("overline", "bar"):
+                arg, i = _argument(s, i)
+                out.append(("".join(c + "\u0304" for c in arg), shift, scale, True))
+            elif name in ("mathbb", "mathrm", "mathbf", "text", "operatorname"):
+                arg, i = _argument(s, i)
+                text = "".join(_BLACKBOARD.get(c, c) for c in arg) if name == "mathbb" else arg
+                out.append((text, shift, scale, False))
+            elif name in _GREEK:
+                out.append((_GREEK[name], shift, scale, True))
+            elif name in _SYMBOLS:
+                symbol = _SYMBOLS[name]
+                out.append((_THIN + symbol + _THIN if name in _SPACED else symbol, shift, scale, False))
+            elif name in _UPRIGHT_WORDS:
+                out.append((name, shift, scale, False))
+            elif name == "":  # an escaped character such as `\%` or `\,`
+                out.append((" " if s[i:i + 1] == "," else s[i:i + 1], shift, scale, False))
+                i += 1
+            else:
+                raise ValueError(f"unknown command \\{name} in {s!r}")
+        elif ch in "{} ":
+            i += 1
+        elif ch in "=<>":
+            out.append((_THIN + ch + _THIN, shift, scale, False))
+            i += 1
+        elif ch == "-":
+            out.append(("−", shift, scale, False))
+            i += 1
+        elif ch.isalpha():
+            out.append((ch, shift, scale, True))
+            i += 1
+        else:
+            out.append((ch, shift, scale, False))
+            i += 1
+    return out
+
+
+def math_tspans(text: str, size: float) -> str:
+    """The content of an SVG `<text>` of the font size `size` from a string in which `$...$` marks
+    mathematics. A subscript or a superscript is a smaller `<tspan>` shifted by `dy`, and the next
+    run shifts back: `dy` is standard SVG 1.1, which browsers and Inkscape both honour."""
+    parts = text.split("$")
+    if len(parts) % 2 == 0:
+        raise ValueError(f"unbalanced $ in {text!r}")
+    runs: list[Run] = []
+    for k, part in enumerate(parts):
+        if k % 2 == 1:
+            runs.extend(_math_runs(part))
+        elif part:
+            runs.append((part, 0.0, 1.0, False))
+    merged: list[Run] = []
+    for t, shift, scale, italic in runs:
+        if merged and merged[-1][1:] == (shift, scale, italic):
+            merged[-1] = (merged[-1][0] + t, shift, scale, italic)
+        else:
+            merged.append((t, shift, scale, italic))
+    out, current = [], 0.0
+    for t, shift, scale, italic in merged:
+        attrs = []
+        if abs(shift - current) > 1e-9:
+            attrs.append(f'dy="{(shift - current) * size:.2f}"')
+            current = shift
+        if scale != 1.0:
+            attrs.append(f'font-size="{size * scale:.2f}"')
+        if italic:
+            attrs.append('font-style="italic"')
+        body = html.escape(t, quote=False)
+        out.append(f'<tspan {" ".join(attrs)}>{body}</tspan>' if attrs else body)
+    return "".join(out)
 
 
 def svg_open(width: float, height: float, label: str, css: str = "nk-fig",

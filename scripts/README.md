@@ -77,24 +77,50 @@ declarations of the objects (comments and attributes), that every milestone of t
 object, the census against the roots of the Gleason polynomials and the pixels of the
 thumbnails.
 
-`gallery.py` draws a picture of every object of the table of the objects, under the table: an
-example of it in the parameter plane (`c`), in the dynamical plane of one polynomial (`z`), or a
-diagram of its model (the Feigenbaum tower, the round nest around `Z_3`, the rings around the
-Misiurewicz point `i`, the levels of the Feigenbaum polynomial, the Siegel disk of the golden mean
-as the model of a collar, the pullback of a ring along `z² − 1`, the skeleton of the boundary, the
-crops of the map of the certified regions, ...). The renderings are numerical (`plane.py` holds
-the panels with their overlays in the coordinates of the plane, `typology.render_fragment` and
-`typology.julia_rgb` the rasters), the overlays are computed or drawn schematically as each
-caption says, and no Lean statement uses them. `scripts/test_gallery.py` checks that every object has a
+`gallery.py` draws a picture of every object of the table of the objects, in the card of the
+object: an example of it in the parameter plane (`c`), in the dynamical plane of one polynomial
+(`z`), or a diagram of its model (the Feigenbaum tower, the round nest around `Z_3`, the rings
+around the Misiurewicz point `i`, the levels of the Feigenbaum polynomial, the Siegel disk of the
+golden mean as the model of a collar, the pullback of a ring along `z² − 1`, the skeleton of the
+boundary, the crops of the map of the certified regions, ...). The cards are grouped by the plane
+in folds and say how large the object is, when it was first mastered and which classes depend on
+it; the matrix of the objects and the classes and the timeline are folds of their own. The
+renderings are numerical (`plane.py` holds the panels with their overlays in the coordinates of the
+plane, `typology.render_fragment` and `typology.julia_rgb` the rasters), the overlays are computed
+or drawn schematically as each caption says, and no Lean statement uses them. The labels inside
+the pictures are typeset: `plane.note` reads `$...$` (letters in italics, `_` and `^` as smaller
+shifted runs, Greek letters and symbols by name), and a label that names an unknown command fails
+the build. `scripts/test_gallery.py` checks that every object has a
 picture, that every Lean name that a caption cites exists, that the figures are well-formed SVG
-with unique ids, and the numbers behind them (the angles of the self-similar points as fixed points of
+with unique ids, that no label is left as plain text with a script in it, and the numbers behind
+the pictures (the angles of the self-similar points as fixed points of
 substitutions, the domains of the levels inside their ranges, the `2^p` preimages of a ring, the
 tower of unbounded type, the dilatation of the chart).
 
+`subsets.py` is the catalogue of the subsets of `M` that the formalization introduces in addition
+to the characteristic fragments: `M` and its envelope, the interior and the cores of the windows,
+the boundary (`Unresolved`), the grid layers, the skeleton, the roots, the wild part, the boundary
+parameters with no indifferent cycle, the classes of the dictionary, the eligible set and the
+residual, the little copies, the chains and their kernels, the necklace points, the Molecule and
+the pieces of a nest. Every set has a parent (the hierarchy is a tree with `M` at the root), a
+status (defined in Lean, a family given as an argument, assigned by the dictionary, a finite
+stage), the Lean names that define it or state a property of it, and a picture in the parameter
+plane. It writes the card of the page and the table `progress_subsets.tex` of the report;
+`scripts/test_subsets.py` checks the tree, that every Lean name exists, and that the pictures are
+well-formed and typeset.
+
+`fold.py` makes every card of the page after the map a collapsible `<details>` with a stable id
+(`sec-updates`, `sec-types`, `sec-fragments`, `sec-subsets`, `sec-objects`, `sec-ladder`,
+`sec-necklace`, `sec-routes`; the groups inside them are folds too). The first part (the tiles,
+the profile and the map) stays open. The state of the folds is kept in the browser
+(`localStorage`), the buttons "Expand all" and "Collapse all" act on every fold, and a link
+`#progress/<id>` (or `#gal-…`, `#sub-ss-…`) opens the folds that contain its target and scrolls to it.
+
 `necklace.py` is the numerics and the text of the necklace statement (towers of the `1/q` bulbs by
 Newton's method and multiplier path following, the centers and the boundaries of the hyperbolic
-components by Aberth's method, the two figures, the table of claims with their status); it writes
-the figures and two TeX files of Appendix A of the report, and `scripts/test_necklace.py` checks the
+components by Aberth's method, the two figures, the exact statement in five parts with the proof of
+each in brief and the Lean names that carry it); it writes the figures and two TeX files of
+Appendix A of the report, and `scripts/test_necklace.py` checks the
 numbers (the Feigenbaum constants, exact periods, the census of the components) and that every
 Lean name of a claim exists.
 
