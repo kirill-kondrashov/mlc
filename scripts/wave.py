@@ -58,6 +58,8 @@ FOUNDATIONS: dict[str, tuple[str, str, str, str]] = {
              "p43", "R211–R222"),
     "FNew": ("Foundations · new results on open entries", "Wielandt, combinatorics of hulls and trees",
              "p43", "the open entries"),
+    "FGlue": ("Foundations · combinations of the areas", "collars from moduli, Hubbard matrices",
+              "p43", "R59, R36, R206, R209"),
 }
 FOUNDATIONS_DIR = "Mlc/Foundations/"
 

@@ -282,6 +282,8 @@ EVENTS = (
      "decompose", "fifteen levels, Lean for the sub-lemmas, a first referee pass"),
     ("Build the foundations that Mathlib lacks", ("P43", "P44", "lem:G", "D.0", "lem:T", "V.6"),
      "lean", "the foundations: Riemann mapping, Jordan separation, Koebe, quasiconformal maps"),
+    ("Combine the foundations", ("lem:G", "D.0", "P43"), "lean",
+     "R59 closed by the Riemann map and Koebe; R36 refuted by Hubbard matrices"),
 )
 
 # What the decomposition found about the statements that were there before it: corrections and
@@ -388,6 +390,27 @@ FINDINGS = (
                 "parameters and its content is rigidity.",
         "nodes": ("T.1.4",),
         "lean": ("WT1.transfer_iff_phaseParameter_iff_openLC",),
+    },
+    {
+        "level": "lean",
+        "title": "The entropy bound for Hubbard matrices is false",
+        "text": "Entry R36 asked for D·log λ ≤ r·log p for the primitive Hubbard matrices of period p. "
+                "The real centres with kneading L R^{p−2} C, found by the numerical search, give "
+                "primitive matrices whose digraph has diameter p − 2 and whose Perron root lies in "
+                "(3/2, 2), so D·log λ / log p is unbounded. One step is cited from the literature: "
+                "the Hubbard tree of a real centre is the interval [c, c² + c].",
+        "nodes": ("D.2.3.A2.3.2.2.2.2.2",),
+        "lean": ("Glue.not_R36", "Glue.markovMatrix_eq_chainMatrix"),
+    },
+    {
+        "level": "lean",
+        "title": "A collar from a modulus bound in every simply connected domain",
+        "text": "Entry R59: for a simply connected proper domain V and E ⊂ V with mod(V∖E) ≥ m₀ "
+                "(the loop width of the repository), a Riemann map sends E into the disc of radius "
+                "1 − e^{−2π/m₀}, so E has collars of dilatation 1; it combines the Riemann mapping "
+                "theorem with the modulus estimates and Koebe.",
+        "nodes": ("G.3.1.5.2.3",),
+        "lean": ("Glue.collar_of_modulus_ge", "Glue.R59"),
     },
     {
         "level": "referee",
@@ -1101,7 +1124,7 @@ TEX_EXTRA = {
     "ℍ": r"$\mathbb{H}$", "∮": r"$\oint$", "⊊": r"$\subsetneq$", "↦": r"$\mapsto$",
     "√": r"$\surd$", "‖": r"$\|$", "∪": r"$\cup$", "∫": r"$\int$", "≠": r"$\neq$",
     "≡": r"$\equiv$", "⁴": r"$^4$", "⁻": r"$^-$", "ⁿ": r"$^n$", "₀": r"$_0$", "₁": r"$_1$",
-    "₂": r"$_2$", "ₙ": r"$_n$",
+    "₂": r"$_2$", "ₙ": r"$_n$", "⊂": r"$\subset$", "⊆": r"$\subseteq$",
 }
 
 

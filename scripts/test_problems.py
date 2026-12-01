@@ -226,7 +226,7 @@ def test_the_report_appendix_is_balanced_and_escapes_the_text() -> None:
     assert pb.tex_text("W_{k+1} <= B & C") == r"W\_\{k+1\} $\leq$ B \& C"
     assert pb.tex_text("Teichmüller Δ′ ⇒") == r"""Teichm\"uller $\Delta$$'$ $\Rightarrow$"""
     # the symbols that the font of the report may lack are set in math
-    for char in "Δ≤⇒′⪰𝒲⊃⊕":
+    for char in "Δ≤⇒′⪰𝒲⊃⊕⊂ℂ𝔻":
         assert char not in tex
     # both problems, and the lemma that left, are in the tables
     assert "Problem 4.3" in tex and "Problem 4.4" in tex and "retired" in tex

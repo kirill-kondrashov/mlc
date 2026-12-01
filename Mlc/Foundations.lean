@@ -11,6 +11,11 @@ import Mlc.Foundations.FFormNest
 import Mlc.Foundations.FFormRotation
 import Mlc.Foundations.FFormThreshold
 import Mlc.Foundations.FFormWidth
+import Mlc.Foundations.FGlueCollar
+import Mlc.Foundations.FGlueHubbard
+import Mlc.Foundations.FGlueHyp
+import Mlc.Foundations.FGlueRealCentre
+import Mlc.Foundations.FGlueRing
 import Mlc.Foundations.FHypDisc
 import Mlc.Foundations.FHypSchwarzPick
 import Mlc.Foundations.FHypAut

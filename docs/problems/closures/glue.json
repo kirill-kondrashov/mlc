@@ -1,0 +1,149 @@
+{
+ "agent": "glue",
+ "closures": [
+  {
+   "entry": "R59",
+   "leaves": [
+    "G.3.1.5.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.collar_of_modulus_ge",
+    "MLC.Foundations.Glue.R59",
+    "MLC.Foundations.Glue.exists_conformalDiscChart",
+    "MLC.Foundations.Glue.modulus_ge_of_collar"
+   ],
+   "verdict": "closed",
+   "note": "Combines riem.riemann_mapping, new.ConformalDiscChart.subset_image_closedBall, koebe.isCollar_of_conformal. For simply connected open V≠ℂ, E⊆V, z0∈E, loop width W(V∖E)≥m0>0: Riemann map φ, φ(z0)=0, φ(E)⊆B̄(0,ρ), ρ=1−e^{−2π/m0}<1, IsCollar E V 1 ρ R for all ρ<R<1. Differs: ρ is explicit and weaker than μ_G⁻¹(m0); compactness and fullness of E are unused."
+  },
+  {
+   "entry": "R209",
+   "leaves": [
+    "VT.2.2.2.2.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.hypDistOn_le_of_gap",
+    "MLC.Foundations.Glue.exists_discChart"
+   ],
+   "verdict": "partial",
+   "note": "Combines riem.riemann_mapping with hyp.dist_le_of_gap. For every simply connected open Ω≠ℂ and bounded preconnected E⊆Ω with infDist(x,ℂ∖Ω)≥κ·diam E: hyperbolic diameter ≤ 2(4/κ+1)² log 3. There is no chart hypothesis left. Missing: multiply connected hyperbolic Ω, which needs the uniformization theorem or covering metrics."
+  },
+  {
+   "entry": "R206",
+   "leaves": [
+    "V.3.3.5.2.2.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.hypDistOn_le_of_grotzsch",
+    "MLC.Foundations.Glue.GrotzschBound",
+    "MLC.Foundations.Glue.hypDistOn_le_of_modulus"
+   ],
+   "verdict": "partial",
+   "note": "Riemann map (riem), modulus transport extWidth_le_disc (new), hyp.dist_le_of_grotzsch: R206 as stated (12e^{−2πμ}, simply connected Ω, open connected Ω′) from the precise inequality GrotzschBound (W(𝔻∖K)≤log(4/|a|)/2π for continua K∋0,a), unproved. Unconditionally: d_Ω(c,c′)≤log(2e^{2π/μ}−1). qc and ill pieces give no upper bound for continua; symmetrization (R208 ii) is still missing."
+  },
+  {
+   "entry": "R36",
+   "leaves": [
+    "D.2.3.A2.3.2.2.2.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.not_R36",
+    "MLC.Foundations.Glue.realCentre_markov",
+    "MLC.Foundations.Glue.markovMatrix_eq_chainMatrix",
+    "MLC.Foundations.Glue.exists_realCentre",
+    "MLC.Foundations.Glue.chainMatrix_isPrimitive",
+    "MLC.Foundations.Glue.digraphDiam_chain",
+    "MLC.Foundations.Glue.isPerronRoot_chain_bounds"
+   ],
+   "verdict": "refuted",
+   "note": "For every p≥3 there is a real centre c∈(−2,−1], kneading L R^{p−2} C. Its Markov matrix on [c,c²+c] is the (p−1)-chain matrix: primitive, digraph diameter p−2, Perron root in (3/2,2) (unique, equal to the spectral radius). So D·logλ/log p→∞: not_R36 holds for all C,r>0. Cited, unformalized: the Hubbard tree of a real centre is [c,c²+c]."
+  },
+  {
+   "entry": "R203",
+   "leaves": [
+    "T.2.2.4.5",
+    "T.2.2.2.1.3.2",
+    "T.2.2.2.1.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.extWidth_eq_of_conformalDiscChart",
+    "MLC.Foundations.Glue.exists_ring_uniformization"
+   ],
+   "verdict": "partial",
+   "note": "(a) for rings V∖ψ(B̄(0,ρ)), ψ a Riemann map of a simply connected V (new transport, koebe collar, riem existence): loop width = log(1/ρ)/2π, the classical modulus. Missing: (a) for general ring domains (uniformization of doubly connected domains) and (b) quasi-invariance for the repository width (curveMeasure = loopMeasure, qc)."
+  },
+  {
+   "entry": "R201",
+   "leaves": [
+    "D.1.4.3",
+    "D.4.2.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Glue.exists_ring_uniformization"
+   ],
+   "verdict": "partial",
+   "note": "(a) only for E = ψ(B̄(0,ρ)) with ψ a Riemann map of V: z↦φ(z)/ρ maps V∖E conformally onto {1<|w|<R}, R = exp(2π·W(V∖E)). Missing: uniformization of general ring domains V∖E. (b) is hyp's (core geodesic of A_R); W(J) for surfaces is still missing."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Glue.collar_of_modulus_ge",
+   "statement": "Simply connected V≠ℂ, W(V∖E)≥m0>0: a Riemann map sends E into B̄(0,1−e^{−2π/m0}), and E has collars of dilatation 1."
+  },
+  {
+   "name": "MLC.Foundations.Glue.exists_conformalDiscChart",
+   "statement": "Riemann mapping theorem packaged as a measurable ConformalDiscChart with holomorphic inverse and φ(z0)=0, φ'(z0)>0."
+  },
+  {
+   "name": "MLC.Foundations.Glue.exists_discChart",
+   "statement": "Every simply connected open Ω≠ℂ has a hyperbolic disc chart (hyp's DiscChart) with φ(c)=0."
+  },
+  {
+   "name": "MLC.Foundations.Glue.hypDistOn_le_of_gap",
+   "statement": "Gap κ·diam E ≤ dist(E,∂Ω) in a simply connected Ω gives hyperbolic diameter ≤ 2(4/κ+1)² log 3."
+  },
+  {
+   "name": "MLC.Foundations.Glue.hypDistOn_le_of_modulus",
+   "statement": "W(Ω∖Ω′)≥μ>0 gives d_Ω(c,c′)≤log(2e^{2π/μ}−1) for c,c′∈Ω′, Ω simply connected."
+  },
+  {
+   "name": "MLC.Foundations.Glue.hypDistOn_le_of_grotzsch",
+   "statement": "Assuming GrotzschBound: W(Ω∖Ω′)≥μ≥log8/2π gives d_Ω(c,c′)≤12e^{−2πμ}."
+  },
+  {
+   "name": "MLC.Foundations.Glue.extWidth_eq_of_conformalDiscChart",
+   "statement": "Loop width of V∖ψ(B̄(0,ρ)) equals log(1/ρ)/2π for a Riemann map ψ of V."
+  },
+  {
+   "name": "MLC.Foundations.Glue.exists_ring_uniformization",
+   "statement": "φ/ρ maps V∖ψ(B̄(0,ρ)) onto the round annulus {1<|w|<exp(2πW)}."
+  },
+  {
+   "name": "MLC.Foundations.Glue.norm_le_of_isPerronRoot",
+   "statement": "An eigenvalue of a nonnegative matrix with positive eigenvector bounds every complex eigenvalue: it is the spectral radius."
+  },
+  {
+   "name": "MLC.Foundations.Glue.le_of_isPerronRoot",
+   "statement": "Collatz–Wielandt: A≥0, Av≥cv with v>0 implies c ≤ Perron root."
+  },
+  {
+   "name": "MLC.Foundations.Glue.chainMatrix_isPrimitive",
+   "statement": "The chain matrix (first row ones, subdiagonal ones) of size n has A^n>0."
+  },
+  {
+   "name": "MLC.Foundations.Glue.digraphDiam_chain",
+   "statement": "The transition digraph of the chain matrix of size n has diameter n−1."
+  },
+  {
+   "name": "MLC.Foundations.Glue.exists_realCentre",
+   "statement": "For p≥3 there is a real c∈(−2,−1] with f_c^p(0)=0 and f_c^k(0)>0 for 2≤k<p (kneading L R^{p−2} C)."
+  },
+  {
+   "name": "MLC.Foundations.Glue.markovMatrix_eq_chainMatrix",
+   "statement": "The Markov transition matrix of that centre on [c,c²+c] is the chain matrix of size p−1."
+  },
+  {
+   "name": "MLC.Foundations.Glue.not_R36",
+   "statement": "For all C,r>0 the bound D·logλ ≤ r·log p fails on these primitive matrices with λ>1+r log p/(Cp)."
+  }
+ ]
+}

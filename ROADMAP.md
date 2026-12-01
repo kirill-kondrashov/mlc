@@ -973,9 +973,16 @@ each from the standard textbook definitions, with non-vacuity lemmas for every n
 The closures are in `docs/problems/closures/*.json` (an entry, its leaves, the Lean names, a verdict
 `closed`, `partial` or `refuted`, a note), and `scripts/problems.py` applies them to the trees: a
 closed entry proves its leaves, a partial one adds its theorems as bearing on them, and a refuted
-one makes them false. Eight entries are decided (five closed, three refuted) and 38 are proved in
-part; the notes say what is missing, most often a piece of another area (the Grötzsch inequality for
-a continuum, the uniformization of ring domains, the analytic definition of quasiconformal maps).
+one makes them false. Update 55 combines the areas (`FGlue*`): the Riemann mapping theorem with the
+modulus estimates and Koebe closes R59 (a full continuum of modulus at least m₀ in a simply connected
+domain lies, under a Riemann map, in the disc of radius 1 − e^{−2π/m₀}, so it has round collars),
+the hyperbolic estimates hold in every simply connected domain without a chart, and the integer
+matrices of the real centres with kneading L R^{p−2} C refute R36 (primitive, diameter p − 2,
+Perron root in (3/2, 2); the Hubbard tree of a real centre being [c, c² + c] is cited). Ten
+entries are decided (six closed, four refuted) and 37 are proved in part; the notes say what is
+missing, most often a piece of another area: the Grötzsch inequality for a continuum through two
+points (circular symmetrization), the uniformization of general ring domains, the analytic
+definition of quasiconformal maps, the other half of the Jordan curve theorem.
 Numerical experiments on the doubtful entries are in `docs/experiments/satellite` (validated on
 known scalings of the limbs and of the copies): they give a family of integer Hubbard matrices with
 diameter p − 2 and spectral radius tending to 2 against entry R36, evidence for the location of the
