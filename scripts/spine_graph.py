@@ -27,7 +27,7 @@ from pathlib import Path
 
 from progress_report import PROGRESS_CSS, PROGRESS_ROUTES, lean_research_text
 from fold import FOLD_JS
-from wave import CLUSTERS as WAVE_CLUSTERS, all_side_roots, bud_text as wave_bud_text, wave_roots
+from wave import all_side_roots, bud_text as wave_bud_text, cluster as wave_cluster, wave_roots
 from problem_graph import PROBLEM_CSS, PROBLEM_SCRIPT, problem_data_json, problem_panel_html
 from programme import (
     ANNULUS_ROOTS,
@@ -1730,7 +1730,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     )
     # The decomposition wave: one bud for each cluster of agents, below the lemma it serves.
     for prefix, roots in wave_roots(fq_index, edges).items():
-        title, short, parent_key, _ = WAVE_CLUSTERS[prefix]
+        title, short, parent_key, _ = wave_cluster(prefix)
         names = set().union(*(side_names[root] for root in roots))
         if names:
             side_bud(

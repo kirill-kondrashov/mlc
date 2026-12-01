@@ -39,13 +39,41 @@ CLUSTERS: dict[str, tuple[str, str, str, str]] = {
 }
 WAVE_DIR = "Mlc/Research/Wave/"
 
+# The library of the foundations that Mathlib lacks (`Mlc/Foundations`), one cluster per area; the
+# same tuple shape, with the register entries that the area serves in place of the node.
+FOUNDATIONS: dict[str, tuple[str, str, str, str]] = {
+    "FHyp": ("Foundations · hyperbolic geometry", "the Poincaré metric, Schwarz–Pick, annuli",
+             "p43", "R201, R206, R209"),
+    "FRiem": ("Foundations · the Riemann mapping theorem", "Montel, Hurwitz, square roots, Koebe's proof",
+              "p43", "R201"),
+    "FQc": ("Foundations · quasiconformal maps", "the modulus of curve families, Grötzsch's problem",
+            "p43", "R203, R207, R208"),
+    "FWind": ("Foundations · winding numbers", "the argument principle, Rouché, Brouwer, crossing arcs",
+              "p43", "R202"),
+    "FKoebe": ("Foundations · univalent functions", "the area theorem, Bieberbach, Koebe",
+               "p43", "R59"),
+    "FForm": ("Foundations · formalization tasks of the register", "the routine entries of the register",
+              "p43", "R223–R237"),
+    "FIll": ("Foundations · the ill-posed statements", "counterexamples and corrected forms",
+             "p43", "R211–R222"),
+    "FNew": ("Foundations · new results on open entries", "Wielandt, combinatorics of hulls and trees",
+             "p43", "the open entries"),
+}
+FOUNDATIONS_DIR = "Mlc/Foundations/"
+
 
 def prefix_of(path: str) -> str | None:
-    """The cluster of a module of the wave, from its path (`Mlc/Research/Wave/WG1Core.lean`)."""
-    if not path.startswith(WAVE_DIR):
-        return None
-    stem = path[len(WAVE_DIR):].split("/")[-1]
-    return next((prefix for prefix in CLUSTERS if stem.startswith(prefix)), None)
+    """The cluster of a module of the wave or of the foundations, from its path
+    (`Mlc/Research/Wave/WG1Core.lean`, `Mlc/Foundations/FHypDisc.lean`)."""
+    for directory, clusters in ((WAVE_DIR, CLUSTERS), (FOUNDATIONS_DIR, FOUNDATIONS)):
+        if path.startswith(directory):
+            stem = path[len(directory):].split("/")[-1]
+            return next((prefix for prefix in clusters if stem.startswith(prefix)), None)
+    return None
+
+
+def cluster(prefix: str) -> tuple[str, str, str, str]:
+    return CLUSTERS.get(prefix) or FOUNDATIONS[prefix]
 
 
 def wave_roots(fq_index, edges) -> dict[str, tuple[str, ...]]:
@@ -69,9 +97,16 @@ def all_side_roots(side_roots, fq_index, edges) -> tuple[str, ...]:
 
 def bud_text(prefix: str, fq_index, names: set[str]) -> str:
     """The text of the bud of a cluster: what it holds, by module and by kind."""
-    title, short, _, node = CLUSTERS[prefix]
+    title, short, _, node = cluster(prefix)
     modules = sorted({fq_index[name].file.rsplit("/", 1)[-1][: -len(".lean")] for name in names})
     theorems = sum(fq_index[name].kind in ("theorem", "lemma") for name in names)
+    if prefix in FOUNDATIONS:
+        return (
+            f"Checked in Lean, with the ground axioms only: {len(names):,} declarations "
+            f"({theorems:,} theorems) in {len(modules)} modules ({', '.join(modules)}): {short}. "
+            "Classical theory that Mathlib lacks, built in the repository so that the leaves of "
+            f"the trees can use it (register entries {node}); it leaves Problems 4.3 and 4.4 open."
+        )
     return (
         f"Checked in Lean, with the ground axioms only: {len(names):,} declarations "
         f"({theorems:,} theorems) in {len(modules)} modules ({', '.join(modules)}). They are the "

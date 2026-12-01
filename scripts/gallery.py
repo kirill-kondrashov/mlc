@@ -830,6 +830,104 @@ STATE_COLORS = (
 
 
 @lru_cache(maxsize=None)
+def foundations_picture() -> str:
+    """Three statements of the library of the foundations, drawn exactly: geodesics and a
+    hyperbolic circle of the Poincaré disc (circles orthogonal to the unit circle; the hyperbolic
+    centre of a circle is off its Euclidean centre), the round annulus with its core geodesic of
+    hyperbolic length 2π²/log R, and two paths of the disc between interleaved boundary points,
+    which meet (the corollary of the Brouwer fixed point theorem)."""
+    width, height = strip(3)
+    rad = 88.0
+    out = [svg_open(width, height, "Geodesics of the Poincaré disc, the core geodesic of a round "
+                    "annulus, and two crossing paths between interleaved boundary points")]
+
+    def pt(k: int, z: complex) -> str:
+        return f"{x_of(k) + PANEL / 2 + rad * z.real:.1f},{PANEL / 2 + 6 - rad * z.imag:.1f}"
+
+    def poly(k: int, zs: list[complex], color: str, w: float = 1.6, close: bool = False,
+             dash: str = "") -> str:
+        tag = "polygon" if close else "polyline"
+        extra = f' stroke-dasharray="{dash}"' if dash else ""
+        return (f'<{tag} points="{" ".join(pt(k, z) for z in zs)}" fill="none" stroke="{color}" '
+                f'stroke-width="{w}"{extra}/>')
+
+    def dot(k: int, z: complex, color: str, r: float = 3.2) -> str:
+        x, y = pt(k, z).split(",")
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>'
+
+    def geodesic(a: float, b: float, n: int = 80) -> list[complex]:
+        p, q = cmath.exp(1j * a), cmath.exp(1j * b)
+        half = abs((b - a + math.pi) % (2 * math.pi) - math.pi) / 2
+        if abs(half - math.pi / 2) < 1e-9:
+            return [p + (q - p) * t / n for t in range(n + 1)]
+        centre = (p + q) / abs(p + q) / math.cos(half)  # on the bisector of the short arc
+        r = math.tan(half)
+        t0, t1 = cmath.phase(p - centre), cmath.phase(q - centre)
+        d = (t1 - t0 + math.pi) % (2 * math.pi) - math.pi
+        return [centre + r * cmath.exp(1j * (t0 + d * t / n)) for t in range(n + 1)]
+
+    unit = _circle(0j, 1.0, 160)
+    # the Poincaré disc
+    out.append(poly(0, unit, "#8b949e", 1.4, close=True))
+    for a, b, color in ((0.3, 2.4, "#79c0ff"), (2.4, 4.3, "#79c0ff"), (4.3, 0.3, "#79c0ff"),
+                        (1.2, 3.6, "#7ee787"), (-1.1, 1.9, "#d2a8ff")):
+        out.append(poly(0, geodesic(a, b), color))
+    a0, tt = 0.45 + 0.25j, math.tanh(0.9 / 2)
+    centre = a0 * (1 - tt ** 2) / (1 - tt ** 2 * abs(a0) ** 2)
+    radius = tt * (1 - abs(a0) ** 2) / (1 - tt ** 2 * abs(a0) ** 2)
+    out.append(poly(0, _circle(centre, radius, 90), "#ffd166", 1.4, close=True, dash="4 3"))
+    out.append(dot(0, a0, "#ffd166"))
+    out.append(note(8, 20, "the Poincaré disc", 13))
+    out.append(note(8, height - 8, r"geodesics; a circle of radius $0.9$ about $a$", 11))
+    # the round annulus
+    big = 1.0
+    small = big / math.e ** 1.4
+    core = math.sqrt(small * big)
+    out.append(poly(1, _circle(0j, big, 160), "#8b949e", 1.4, close=True))
+    out.append(poly(1, _circle(0j, small, 120), "#8b949e", 1.4, close=True))
+    out.append(poly(1, _circle(0j, core, 140), "#ffd166", 2.0, close=True))
+    for k in range(6):
+        ray = cmath.exp(1j * (math.pi * k / 3 + 0.3))
+        out.append(poly(1, [small * ray + (big - small) * ray * t / 20 for t in range(21)],
+                        "#79c0ff", 1.0, dash="3 3"))
+    out.append(note(x_of(1) + 8, 20, r"$1 < |z| < R$", 13))
+    out.append(note(x_of(1) + 8, height - 8,
+                    r"core $|z| = R^{1/2}$: length $2\pi^2/\log R$", 11))
+    # interleaved paths
+    out.append(poly(2, unit, "#8b949e", 1.4, close=True))
+    pa, pb, pc, pd = (cmath.exp(1j * math.radians(t)) for t in (210, 30, 320, 140))
+
+    def wiggle(p: complex, q: complex, amp: float, waves: float, n: int = 120) -> list[complex]:
+        normal = (q - p) * 1j / abs(q - p)
+        return [p + (q - p) * (t / n) + normal * amp * math.sin(math.pi * t / n)
+                * math.sin(waves * math.pi * t / n) for t in range(n + 1)]
+
+    path1, path2 = wiggle(pa, pb, 0.32, 3.0), wiggle(pc, pd, 0.28, 2.0)
+    out.append(poly(2, path1, "#79c0ff", 1.8))
+    out.append(poly(2, path2, "#7ee787", 1.8))
+    meets = []
+    for i in range(len(path1) - 1):
+        for j in range(len(path2) - 1):
+            p, r = path1[i], path1[i + 1] - path1[i]
+            q, s = path2[j], path2[j + 1] - path2[j]
+            den = r.real * s.imag - r.imag * s.real
+            if abs(den) < 1e-14:
+                continue
+            u = ((q - p).real * s.imag - (q - p).imag * s.real) / den
+            v = ((q - p).real * r.imag - (q - p).imag * r.real) / den
+            if 0 <= u <= 1 and 0 <= v <= 1:
+                meets.append(p + u * r)
+    out += [dot(2, z, "#ff7b72", 3.6) for z in meets]
+    for z, name in ((pa, "a"), (pc, "c"), (pb, "b"), (pd, "d")):
+        out.append(dot(2, z, "#e6edf3", 3.0))
+        x, y = pt(2, z * 0.86).split(",")
+        out.append(note(float(x) - 4, float(y) + 4, f"${name}$", 12))
+    out.append(note(x_of(2) + 8, 20, "interleaved paths meet", 13))
+    out.append(note(x_of(2) + 8, height - 8, r"red: the points where they cross", 11))
+    out.append("</svg>")
+    return "".join(out)
+
+
 def wave_picture(repo_root: Path) -> str:
     """The levels of the trees of Problems 4.3 and 4.4: for each level below the problem, the
     number of statements by the status that the search assigned (`problems.levels_profile`). A
@@ -1089,6 +1187,21 @@ PICTURES: tuple[Picture, ...] = (
         "decomposition: a statement is split into the statements that together imply it, and "
         "the Lean modules of the wave prove the splits and the leaves that they can.",
         lambda ctx: wave_picture(ctx.repo_root),
+    ),
+    Picture(
+        "foundations",
+        "z",
+        "geodesics of the disc, the core of an annulus, crossing paths",
+        "Three theorems of the library, drawn exactly. Left: geodesics of the Poincaré disc are "
+        "arcs of circles orthogonal to the unit circle (an ideal triangle and two more), and a "
+        "hyperbolic circle of radius $0.9$, whose hyperbolic centre $a$ lies off its Euclidean "
+        "centre. Middle: the round annulus $1 < |z| < R$, whose core circle $|z| = R^{1/2}$ is the "
+        "closed geodesic of hyperbolic length $2\\pi^2/\\log R$. Right: paths of the disc between "
+        "interleaved boundary points $a, c, b, d$ meet (a corollary of Brouwer's fixed point "
+        "theorem).",
+        lambda ctx: foundations_picture(),
+        ("Hyp.hypDist_triangle", "Hyp.isDiscAut_iff", "Hyp.core_geodesic",
+         "Wind.interleaved_paths_meet_closedBall", "Wind.brouwer_closedBall"),
     ),
 )
 PICTURE = {picture.key: picture for picture in PICTURES}

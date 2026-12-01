@@ -52,8 +52,16 @@ leaves that no entry covers (`register_gap`), `problem_graph.py` shows it under 
 fold, a leaf links its entry, a button in the head jumps to it), and the appendix of the report lists
 the groups and the irreducible statements.
 
+`docs/problems/closures/*.json` are the closures of entries of the register by the library of the
+foundations (`Mlc/Foundations`): `problems.py` applies them to the leaves (closed: proved;
+partial: bearing on them; refuted: false), gives each entry of the register a status, lists the
+headline theorems of the library in the report, and `check` rejects a closure that names an
+unknown entry or node or a missing declaration. `docs/experiments/<name>/results.json` are
+numerical experiments on entries (verdict `evidence for`, `evidence against` or `inconclusive`,
+with the report and the figures), shown in the register.
+
 `wave.py` names the clusters of the decomposition wave and the Lean modules of
-`Mlc/Research/Wave/`: `spine_graph.py` draws one bud of the spine per cluster, and the generator
+`Mlc/Research/Wave/`, and the areas of the library of the foundations in `Mlc/Foundations/`: `spine_graph.py` draws one bud of the spine per cluster, and the generator
 adds the declarations of a cluster that no other declaration of the wave uses to the roots of the
 reachability check. The wave modules are generated from the files that the agents wrote; the
 milestones "Wave 1 · …" of `progress_report.py` read the headline theorems.

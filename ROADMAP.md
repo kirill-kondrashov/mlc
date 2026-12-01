@@ -930,6 +930,59 @@ of the trees to Problems 4.3 and 4.4 passes through some of them. The next level
 decomposition are the 159 statements that are not irreducible (each names its pieces), and the 15
 formalization tasks are Lean work that needs no new mathematics.
 
+### The foundations that Mathlib lacks
+
+Many leaves of the register were blocked by classical theory that Mathlib does not have, so update
+54 builds it in the repository, as a library written as if for Mathlib (`Mlc/Foundations/`, 104
+modules, about 19 500 lines, the three ground axioms only, checked by `make check`): eight areas,
+each from the standard textbook definitions, with non-vacuity lemmas for every new notion.
+
+* **Hyperbolic geometry** (`FHyp*`): the pseudo-hyperbolic and hyperbolic distances of the disc with
+  their triangle inequalities and a metric space (the Cayley map is an isometry with Mathlib's
+  upper half plane), the automorphisms of the disc, Schwarz–Pick in its three forms with the cases of
+  equality, the hyperbolic metric of a domain with a Riemann map (independent of the map, monotone
+  under inclusion), the metric of a strip and of a round annulus, whose core circle is the closed
+  geodesic of length 2π²/log R.
+* **The Riemann mapping theorem** (`FRiem*`): Montel's theorem, both forms of Hurwitz's theorem,
+  holomorphic logarithms and square roots on simply connected domains (by Mathlib's lifting through
+  coverings), the equivalence of simple connectivity with the square-root property, holomorphic
+  inverses of injective maps, and the Riemann mapping theorem with its normalized uniqueness, by
+  Koebe's proof.
+* **Quasiconformal maps** (`FQc*`): the modulus of families of simple curves, measured by the
+  Hausdorff length of their traces (equal to Väisälä's infimum over admissible metrics), the moduli
+  of the rectangle and of the round annulus, the geometric definition of K-quasiconformal maps
+  (closed under inverses, composition and restriction; C¹ maps of bounded dilatation and conformal
+  maps are examples), Grötzsch's extremal problem for rectangles, the distortion of the moduli of
+  annuli, and the Teichmüller distance of marked rectangles. The equivalence with the analytic
+  definition is not built.
+* **Winding numbers and planar topology** (`FWind*`): the winding number of a loop by lifting through
+  `exp` (homotopy invariance, additivity, the dog-on-a-leash lemma, agreement with the integral), the
+  argument principle and Rouché's theorem for analytic functions on discs, Brouwer's fixed point
+  theorem in the plane, the crossing of paths between interleaved boundary points, Eilenberg's
+  criterion, Janiszewski's theorem, the non-separation of the plane by arcs, and the separation half
+  of the Jordan curve theorem for every Jordan curve (the winding number is nonzero exactly on the
+  bounded components). The other half (exactly two components) is not built.
+* **Univalent functions** (`FKoebe*`): the class S, Grönwall's area theorem, Bieberbach's theorem
+  |a₂| ≤ 2 with its case of equality, the Koebe one-quarter theorem, the distortion and growth
+  theorems, and the collar of a set inside the image of a smaller disc.
+* **The register** (`FForm*`, `FIll*`, `FNew*`): the routine formalization tasks, the ill-posed
+  statements (three refuted by explicit counterexamples, among them the thickening estimate, through
+  the first off-centre annulus modulus of the repository), and new results on open entries, among
+  them Wielandt's theorem for primitive matrices with its sharpness (the bound of the Wave Lemma).
+
+The closures are in `docs/problems/closures/*.json` (an entry, its leaves, the Lean names, a verdict
+`closed`, `partial` or `refuted`, a note), and `scripts/problems.py` applies them to the trees: a
+closed entry proves its leaves, a partial one adds its theorems as bearing on them, and a refuted
+one makes them false. Eight entries are decided (five closed, three refuted) and 38 are proved in
+part; the notes say what is missing, most often a piece of another area (the Grötzsch inequality for
+a continuum, the uniformization of ring domains, the analytic definition of quasiconformal maps).
+Numerical experiments on the doubtful entries are in `docs/experiments/satellite` (validated on
+known scalings of the limbs and of the copies): they give a family of integer Hubbard matrices with
+diameter p − 2 and spectral radius tending to 2 against entry R36, evidence for the location of the
+complex rotations without the loss k_i (R82) and for a level-independent gap at the limb root (R154);
+the register shows them as evidence, which proves nothing. Problems 4.3 and 4.4 stay open: the
+library removes obstacles of foundations, and the irreducible statements of the register remain.
+
 ### Attack plans
 
 Each lemma is attacked separately; its proof lowers the uncertainty of every class that

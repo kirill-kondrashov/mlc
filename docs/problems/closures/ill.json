@@ -1,0 +1,242 @@
+{
+ "agent": "ill",
+ "closures": [
+  {
+   "entry": "R211",
+   "leaves": [
+    "G.3.1.4.4.1.4.2.2.3.1.3.2.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.exists_cf_length_gt",
+    "MLC.Foundations.Ill.euclidSteps_fib"
+   ],
+   "verdict": "partial",
+   "note": "Proves that rationals p/q in (0,1) in lowest terms have unbounded continued-fraction length (F_{n+2}/F_{n+3} has n+2 partial quotients). Missing: that every p/q occurs at satellite levels (Douady-Hubbard limbs plus tuning, cited) and the O(1/q^2) limb bound for all p/q (open)."
+  },
+  {
+   "entry": "R212",
+   "leaves": [
+    "G.3.1.4.4.6.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.exists_dilutes_not_linearDichotomy",
+    "MLC.Foundations.Ill.width_le_of_dilutes_all",
+    "MLC.Foundations.Ill.amplifies_of_dilutes_all",
+    "MLC.Foundations.Ill.linearDichotomy_of_dilutes_all"
+   ],
+   "verdict": "refuted",
+   "note": "Counterexample: rel=2, W_k=k+1 satisfies Dilutes a b 2 for all a,b and fails LinearDichotomy. The iterated bound and Amplifies(a^-n) are proved. Correction to the entry: dilution at all levels with a<2 bounds W_k by W_0+b/(1-a/2), giving LinearDichotomy with c=1, so 'needs a<=1' is wrong."
+  },
+  {
+   "entry": "R213",
+   "leaves": [
+    "G.3.2.2.2.3.2.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.not_thickeningClaim",
+    "MLC.Foundations.Ill.discModulus_add_le",
+    "MLC.Foundations.Ill.discModulus_apolloDisc",
+    "MLC.Foundations.Ill.extWidth_loopFamily_add_le"
+   ],
+   "verdict": "refuted",
+   "note": "Lean counterexample in the unit disc: A=B(2/5,2/5), eps=1/10, N=B(2/5,1/2)={g<=log(5/4)}, mod(D\\N)+log(5/4)/2pi < mod(D\\A), moduli computed exactly through Mobius invariance. The Groetzsch direction is proved for discs. Missing: the corrected uniform-continuity form, which needs the Riemann map."
+  },
+  {
+   "entry": "R214",
+   "leaves": [
+    "G.3.4.4.3.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.support_forces_zero_iff",
+    "MLC.Foundations.Ill.exists_lineField_of_pos",
+    "MLC.Foundations.Ill.ae_eq_zero_of_support_null"
+   ],
+   "verdict": "partial",
+   "note": "Proves that the support condition kills a function a.e. exactly when the set has zero area (a nonvanishing line field exists on every positive-area set), so on a positive-area J the invariance has to be used. Missing: no invariant line fields for the classes C (dynamical, open); the positive-area examples are cited."
+  },
+  {
+   "entry": "R215",
+   "leaves": [
+    "FD.3.4.4",
+    "FD.5.5.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.exists_attaining_of_isOptimalFromLevel",
+    "MLC.Foundations.Ill.not_isOptimalFromLevel_of_improvable",
+    "MLC.Foundations.Ill.isOptimalFromLevel_zero_false"
+   ],
+   "verdict": "partial",
+   "note": "Proves that an optimal-from-level tower attains the supremum at every level k>=k0, that one improvable level makes the class empty, and that the class is empty for k0=0. Missing: improvability (thickening with strict Groetzsch gain) at levels k>=1, a dynamical statement."
+  },
+  {
+   "entry": "R216",
+   "leaves": [
+    "D.3.3.7.2",
+    "D.4.5.5"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.not_exists_monotone_comparison"
+   ],
+   "verdict": "partial",
+   "note": "Proves that bounded pseudo-Siegel widths and unbounded ql widths rule out every comparison W_ql<=F(W_ps) with F nondecreasing. Missing: the dynamical inputs (ql bounds fail at non-JLC satellite parameters, arXiv:2210.09280; pseudo-Siegel bounds there, i.e. Problem 4.3), both cited."
+  },
+  {
+   "entry": "R217",
+   "leaves": [
+    "D.3.2.1.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.threshold_iff_additive",
+    "MLC.Foundations.Ill.hullWidth_anti_domain",
+    "MLC.Foundations.Ill.wave_U_of_wave_V",
+    "MLC.Foundations.Ill.two_pow_neg_div_three_le"
+   ],
+   "verdict": "partial",
+   "note": "Proves that the threshold-multiplicative and additive readings of >=_M are equivalent up to constants, that W(V\\T)<=W(U\\T) for T within U within V, so the V-version (the one the proof gives) implies the printed U-version, and the constant 2^{-M^3}/3. Missing: whether the U-version is trivially true."
+  },
+  {
+   "entry": "R218",
+   "leaves": [
+    "D.2.3.A2.3.4",
+    "D.1.5.6"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.recursion_theta_one_no_loss",
+    "MLC.Foundations.Ill.recursion_theta_lt_one",
+    "MLC.Foundations.Ill.permutation_preserves_total",
+    "MLC.Foundations.Ill.unit_fails_proportion_holds"
+   ],
+   "verdict": "partial",
+   "note": "Proves that theta=1 lets the constant sequence through while theta<1 forces v_n<=theta^n v_0+b/(1-theta), that petal permutations preserve the total weight (lambda_F=1, bush model), and that half-horizontal weights satisfy the c=1/2 form but break the unit comparison. Missing: the flower model and a wide invariant rectangle in the dynamics."
+  },
+  {
+   "entry": "R219",
+   "leaves": [
+    "V.8.2.1",
+    "T.3.1.4.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.nonempty_scalingDatum_iff",
+    "MLC.Foundations.Ill.scalingDatum_of_kernel",
+    "MLC.Foundations.Ill.nonempty_scalingDatum_iff_mandelbrot"
+   ],
+   "verdict": "partial",
+   "note": "Proves the diagnosis exactly: Nonempty (ScalingDatum S c) iff some ConnectedNest S c has kernel {c} (thin the nest and take R_k z=2z). So for arbitrary R_k the datum restates local connectivity. Missing: the correct form with the actual parameter renormalization (Conjectures 3.5, 3.6)."
+  },
+  {
+   "entry": "R220",
+   "leaves": [
+    "V.3.1.4.3.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.not_hullMonotonicityClaim",
+    "MLC.Foundations.Ill.hullWidth_mono",
+    "MLC.Foundations.Ill.hullWidth_lt_disc",
+    "MLC.Foundations.Ill.ofReal_le_extLength_joinFamily_disc"
+   ],
+   "verdict": "refuted",
+   "note": "Defines W(U\\T) as the extremal width of the C^1 curves joining T to the boundary of U, proves W(U\\T)<=W(U\\T') for T within T' (the correct direction), and refutes the claimed reverse inequality: W(D\\B(0,1/4)) < W(D\\B(0,1/2)). Missing: the comparability W(U\\T_inf)<=C W(U\\T') for Cantor hulls (open)."
+  },
+  {
+   "entry": "R221",
+   "leaves": [
+    "V.3.3.6.1",
+    "V.3.3.6.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.card_le_pow_of_branching",
+    "MLC.Foundations.Ill.geom_sum_lt_pow",
+    "MLC.Foundations.Ill.tautological_reading",
+    "MLC.Foundations.Ill.next_level_reading_fails"
+   ],
+   "verdict": "partial",
+   "note": "Proves the counting (at most pbar^k pieces at depth k, fewer than pbar^N below depth N), that the 'that level = s' reading is the tautology W_s<=K W_s+C, and that W_s<=K W_{s+1}+C fails for some positive widths for every K,C. Missing: the dynamical comparison and its check near parabolic boundaries."
+  },
+  {
+   "entry": "R222",
+   "leaves": [
+    "TC.3.2.2.6"
+   ],
+   "lean": [
+    "MLC.Foundations.Ill.nonempty_virtualContractionModel_iff",
+    "MLC.Foundations.Ill.affineModel"
+   ],
+   "verdict": "closed",
+   "note": "Proves the entry's claim exactly: for every WidthTower, Nonempty (VirtualContractionModel T) iff T.ExpGrowth, using the affine model X_k=R, R_k x=x+delta, W_k(x)=W_k e^{2(x-k delta)}. The hypothesis of the edge therefore restates VT1. The faithful dynamical edge is not built here."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Ill.extWidth_loopFamily_add_le",
+   "statement": "Groetzsch inequality for separating C^1 loops: loop families in disjoint regions, nested appropriately, have widths adding up to at most the width of the big annulus."
+  },
+  {
+   "name": "MLC.Foundations.Ill.discModulus_apolloDisc",
+   "statement": "The modulus of the unit disc minus the off-centre disc E(s,r) (the preimage of B(0,r) under the disc automorphism (z-s)/(1-sz)) is exactly log(1/r)/2pi."
+  },
+  {
+   "name": "MLC.Foundations.Ill.apollonius_identity",
+   "statement": "|z-s|^2 - r^2|1-sz|^2 = (1-r^2 s^2)(|z-c|^2-rho^2), with c, rho the centre and radius of E(s,r)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.qcEmbedding_mobius",
+   "statement": "The disc automorphism (z-s)/(1-sz) is a conformal (dilatation 1) embedding of a neighbourhood of the closed unit disc."
+  },
+  {
+   "name": "MLC.Foundations.Ill.harmonicAt_diskGreen",
+   "statement": "log|(z-a)/rho|, the Green function of the complement of a closed disc, is harmonic off a; its sublevel sets are concentric discs (setOf_diskGreen_le)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.discModulus_add_le",
+   "statement": "For a disc A and its Green function g: mod(D\\{g<=t}) + t/2pi <= mod(D\\A)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.not_thickeningClaim",
+   "statement": "The thickening estimate mod(D\\N_eps(A)) >= mod(D\\A) - t/2pi, with N_eps(A) inside {g<=t}, is false (A=B(2/5,2/5), eps=1/10)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.hullWidth_mono",
+   "statement": "For T within a closed T' within U, the width of curves joining T to the boundary of U is at most that for T'."
+  },
+  {
+   "name": "MLC.Foundations.Ill.log_norm_le_integral",
+   "statement": "For a C^1 path avoiding 0: log|g(b)| - log|g(a)| <= integral from a to b of |g'|/|g|."
+  },
+  {
+   "name": "MLC.Foundations.Ill.not_hullMonotonicityClaim",
+   "statement": "The claimed monotonicity W(U\\T) >= W(U\\T') for T within T' is false (concentric discs in the unit disc)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.hullWidth_anti_domain",
+   "statement": "For T within an open U within V: W(V\\T) <= W(U\\T)."
+  },
+  {
+   "name": "MLC.Foundations.Ill.exists_dilutes_not_linearDichotomy",
+   "statement": "Some width tower satisfies every one-step dilution Dilutes a b 2 and violates the linear dichotomy."
+  },
+  {
+   "name": "MLC.Foundations.Ill.linearDichotomy_of_dilutes_all",
+   "statement": "Dilution at every level with a<2 gives a priori bounds and the linear dichotomy with c=1."
+  },
+  {
+   "name": "MLC.Foundations.Ill.nonempty_virtualContractionModel_iff",
+   "statement": "A width tower has a virtual contraction model if and only if its widths grow at most exponentially."
+  },
+  {
+   "name": "MLC.Foundations.Ill.nonempty_scalingDatum_iff",
+   "statement": "A scaling datum at c exists if and only if some connected nest around c has kernel {c}."
+  },
+  {
+   "name": "MLC.Foundations.Ill.threshold_iff_additive",
+   "statement": "For nonnegative widths, the reading 'x >= c y once y >= C' and the reading 'x >= c y - E' are equivalent up to constants."
+  },
+  {
+   "name": "MLC.Foundations.Ill.support_forces_zero_iff",
+   "statement": "For measurable J: every function vanishing off J vanishes a.e. if and only if J has area zero."
+  },
+  {
+   "name": "MLC.Foundations.Ill.exists_cf_length_gt",
+   "statement": "For every L there is p/q in (0,1) in lowest terms whose continued fraction has more than L partial quotients."
+  }
+ ]
+}

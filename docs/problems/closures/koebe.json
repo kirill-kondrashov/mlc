@@ -1,0 +1,123 @@
+{
+ "agent": "koebe",
+ "closures": [
+  {
+   "entry": "R59",
+   "leaves": [
+    "G.3.1.5.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Koebe.isCollar_of_conformal",
+    "MLC.Foundations.Koebe.modulus_ge_of_conformal",
+    "MLC.Foundations.Koebe.exists_round_collar_of_conformal",
+    "MLC.Foundations.Koebe.isCollar_round_of_conformal",
+    "MLC.Foundations.Koebe.qcEmbedding_of_injOn"
+   ],
+   "verdict": "partial",
+   "note": "For every conformal bijection ψ: 𝔻 → V with E ⊆ ψ(B̄(0,ρ)): IsCollar E V 1 ρ R for all ρ<R<1 (chart ψ, no derivative hypothesis), so loop width ≥ log(R/ρ)/2π; if ρ/(1-ρ)²<1/4, a round collar with Koebe constants. Missing: the Riemann mapping theorem and the bound ρ ≤ μ_G⁻¹(m0) (Grötzsch extremality)."
+  },
+  {
+   "entry": "R58",
+   "leaves": [
+    "TC.4.2.7.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Koebe.conformal_radius_bounds",
+    "MLC.Foundations.Koebe.disc_shape",
+    "MLC.Foundations.Koebe.disc_distortion_ratio"
+   ],
+   "verdict": "partial",
+   "note": "Koebe ingredient of (a): for a conformal ψ: 𝔻 → Ẑ with ψ(0)=0, B(0,|ψ'(0)|/4) ⊆ Ẑ and every disc B(0,d) ⊆ Ẑ has d ≤ |ψ'(0)|, so a definite distance to ∂Ẑ is equivalent to a definite conformal radius; distortion on subdiscs. Missing: the period-uniform bound itself, injectivity of f, and all of (b)."
+  },
+  {
+   "entry": "R235",
+   "leaves": [
+    "V.3.3.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Koebe.extWidth_loopFamily_univalent_eq",
+    "MLC.Foundations.Koebe.extWidth_loopFamily_univalent_round"
+   ],
+   "verdict": "partial",
+   "note": "Item (iii) for loop families: a univalent holomorphic map preserves the extremal width of the repository's C¹ loop families exactly (the nonvanishing-derivative hypothesis of WT1 is now a theorem). Missing: arc families and lifts R^(q), items (i), (ii), (iv) and the diagram pigeonhole."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Koebe.deriv_ne_zero_of_injOn",
+   "statement": "A holomorphic map injective on an open set has nonvanishing derivative there."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.isSchlicht_koebe",
+   "statement": "The Koebe function z/(1-z)² belongs to the class S (and coeff_two_koebe: its a₂ is 2)."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.area_theorem_tsum",
+   "statement": "Grönwall's area theorem: if ζ + φ(1/ζ) = ζ + Σ bₙ ζ^{-n} is univalent on |ζ| > 1, then Σ n|bₙ|² converges and is at most 1."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.sum_sq_norm_circleCoeff_le",
+   "statement": "Bessel's inequality for Fourier coefficients of a continuous function on a circle, from Mathlib's Parseval theorem."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.bieberbach",
+   "statement": "Bieberbach's theorem: |a₂| ≤ 2 for every f in S (sharp: bieberbach_sharp)."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.bieberbach_eq",
+   "statement": "If f ∈ S and |a₂| = 2 then f(z) = z/(1 - αz)² on the disc with α = a₂/2, |α| = 1."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.koebe_quarter",
+   "statement": "Koebe one-quarter theorem: f(𝔻) contains the disc |w| < 1/4 for f ∈ S; sharp since the Koebe function omits -1/4 (koebe_omits)."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_distortion_le'",
+   "statement": "|ζf''(ζ)/f'(ζ) - 2|ζ|²/(1-|ζ|²)| ≤ 4|ζ|/(1-|ζ|²) for f ∈ S, via Bieberbach for the Koebe transform."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_deriv_le",
+   "statement": "Koebe distortion theorem, upper bound: |f'(z)| ≤ (1+r)/(1-r)³ for f ∈ S, r = |z|."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_deriv_ge",
+   "statement": "Koebe distortion theorem, lower bound: |f'(z)| ≥ (1-r)/(1+r)³ for f ∈ S, r = |z|."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_le",
+   "statement": "Koebe growth theorem, upper bound: |f(z)| ≤ r/(1-r)² for f ∈ S."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_ge",
+   "statement": "Koebe growth theorem, lower bound: |f(z)| ≥ r/(1+r)² for f ∈ S."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.norm_mul_deriv_div_bounds",
+   "statement": "(1-r)/(1+r) ≤ |zf'(z)/f(z)| ≤ (1+r)/(1-r) for f ∈ S and 0 < |z| = r < 1."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.hasDerivAt_invFunOn",
+   "statement": "The inverse of a univalent holomorphic map is holomorphic on its open image, with derivative 1/ψ'."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.conformal_radius_bounds",
+   "statement": "For a conformal map ψ of the disc, B(ψ(0), |ψ'(0)|/4) ⊆ ψ(𝔻), and every disc about ψ(0) inside ψ(𝔻) has radius at most |ψ'(0)|."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.disc_distortion_ratio",
+   "statement": "For ψ univalent on B(c,R) and z, w in B̄(c,tR): |ψ'(z)| ≤ ((1+t)/(1-t))⁴ |ψ'(w)|."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.disc_shape",
+   "statement": "For ψ univalent on B(c,R): B(ψ(c), |ψ'(c)|Rt/(1+t)²) ⊆ ψ(B(c,tR)) and ψ(B̄(c,tR)) ⊆ B̄(ψ(c), |ψ'(c)|Rt/(1-t)²)."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.isCollar_of_conformal",
+   "statement": "If ψ: 𝔻 → V is conformal and E ⊆ ψ(B̄(0,ρ)), then E has a collar of dilatation 1 and modulus log(R/ρ)/2π in V for all ρ < R < 1."
+  },
+  {
+   "name": "MLC.Foundations.Koebe.extWidth_loopFamily_univalent_eq",
+   "statement": "A univalent holomorphic map preserves the extremal width of the repository's C¹ loop families."
+  }
+ ]
+}

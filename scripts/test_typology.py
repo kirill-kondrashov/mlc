@@ -99,6 +99,7 @@ def declared_names() -> set[str]:
     from generate_dependency_graph_site import parse_decls_from_file
 
     paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").rglob("*.lean"))
+    paths += sorted((ROOT / "Mlc" / "Foundations").rglob("*.lean"))
     return {decl.fq_name for path in paths for decl in parse_decls_from_file(path, ROOT)[0]}
 
 
@@ -239,6 +240,21 @@ def test_every_lemma_of_a_class_is_in_the_catalogue_and_every_module_has_an_obje
     listed = {module for obj in ty.OBJECTS for module in obj.modules}
     for path in sorted((ROOT / "Mlc" / "Research").glob("*.lean")):
         assert f"Research/{path.stem}" in listed, path.name
+
+
+def test_every_declaration_of_the_libraries_stays_in_the_mlc_namespace() -> None:
+    # the axiom audit (`check_axioms.lean`) reads the theorems below `MLC.Research` and
+    # `MLC.Foundations`: a declaration that escapes to the root namespace would escape the audit
+    escape = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)?(?:\w+\s+)*(?:theorem|lemma|def|abbrev|instance|structure)\s+_root_\.",
+        re.MULTILINE,
+    )
+    paths = sorted((ROOT / "Mlc" / "Research").rglob("*.lean")) + sorted(
+        (ROOT / "Mlc" / "Foundations").rglob("*.lean")
+    )
+    assert len(paths) > 200
+    for path in paths:
+        assert not escape.search(path.read_text(encoding="utf-8")), path.name
 
 
 def test_every_milestone_regex_matches_one_theorem() -> None:

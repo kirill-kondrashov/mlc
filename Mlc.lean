@@ -31,4 +31,5 @@ import Mlc.Research.RecordArgument
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave
+import Mlc.Foundations
 import Mlc.ProgrammeRoot

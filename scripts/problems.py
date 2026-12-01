@@ -280,6 +280,8 @@ EVENTS = (
      ("P43", "P44", "lem:G", "D.0", "lem:T", "lem:TC", "V.2", "V.3", "V.4", "V.5", "V.6",
       EXT_CLUSTER),
      "decompose", "fifteen levels, Lean for the sub-lemmas, a first referee pass"),
+    ("Build the foundations that Mathlib lacks", ("P43", "P44", "lem:G", "D.0", "lem:T", "V.6"),
+     "lean", "the foundations: Riemann mapping, Jordan separation, Koebe, quasiconformal maps"),
 )
 
 # What the decomposition found about the statements that were there before it: corrections and
@@ -557,6 +559,62 @@ REGISTER_KINDS = (
 )
 
 
+CLOSURES = ("docs", "problems", "closures")
+CLOSURE_VERDICTS = ("closed", "partial", "refuted")
+
+
+def load_closures(root: Path) -> list[dict]:
+    """The theorems that the library of the foundations and the later waves give for the entries
+    of the register (`docs/problems/closures/*.json`): for each, the entry, the leaves of the trees,
+    the Lean names, the verdict (`closed`: the theorems prove the entry; `partial`: they prove a
+    part, named in the note; `refuted`: they prove a counterexample) and a note."""
+    out: list[dict] = []
+    for path in sorted(root.joinpath(*CLOSURES).glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for item in data.get("closures", []):
+            out.append({**item, "agent": path.stem})
+    return out
+
+
+EXPERIMENTS = ("docs", "experiments")
+EVIDENCE = ("evidence for", "evidence against", "inconclusive")
+
+
+def load_experiments(root: Path) -> list[dict]:
+    """The numerical experiments on entries of the register (`docs/experiments/<name>/results.json`):
+    for each, the entry (or a group of entries named in words), the verdict (`evidence for`,
+    `evidence against`, `inconclusive`: numerics suggest and prove nothing), a summary and the
+    figures, as paths into the repository."""
+    out: list[dict] = []
+    for path in sorted(root.joinpath(*EXPERIMENTS).glob("*/results.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")):
+            out.append({
+                **item, "experiment": path.parent.name,
+                "report": str(path.parent.relative_to(root) / "report.md"),
+                "figures": [str(path.parent.relative_to(root) / name) for name in item.get("figures", [])],
+            })
+    return out
+
+
+LIBRARY_AREAS = {
+    "hyp": "hyperbolic geometry", "riem": "the Riemann mapping theorem", "qc": "quasiconformal maps",
+    "wind": "winding numbers and planar topology", "koebe": "univalent functions",
+    "form": "formalization tasks", "ill": "ill-posed statements", "new": "new results",
+    "glue": "combinations",
+}
+
+
+def load_library(root: Path) -> list[dict]:
+    """The headline theorems of the library of the foundations, as the closure files list them
+    (`theorems`: a Lean name and its statement in words), with the area of the file."""
+    out: list[dict] = []
+    for path in sorted(root.joinpath(*CLOSURES).glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for item in data.get("theorems", []):
+            out.append({"area": LIBRARY_AREAS.get(path.stem, path.stem), "agent": path.stem, **item})
+    return out
+
+
 def load_register(root: Path) -> dict:
     """The register of the open statements: the frontier of the trees (the leaves that are open,
     unclear or provable and not formalized) grouped into distinct statements, each with the
@@ -647,7 +705,7 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
             {
                 "id": node_id, "title": title, "statement": statement, "kind": kind,
                 "agent": "open", "formal": "literature-only", "difficulty": 5, "sources": [],
-                "bfs": [], "pitfalls": "", "referee": "", "synthetic": True,
+                "bfs": [], "pitfalls": "", "referee": "", "closure": None, "synthetic": True,
             },
             parent,
         )
@@ -668,7 +726,8 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
                         }
                         for b in raw.get("bfs", [])
                     ],
-                    "pitfalls": raw.get("pitfalls", ""), "referee": "", "synthetic": False,
+                    "pitfalls": raw.get("pitfalls", ""), "referee": "", "closure": None,
+                    "synthetic": False,
                     "ext": raw.get("file"), "lean_stmt": raw.get("lean_stmt"),
                     "needs_def": raw.get("needs_def"), "edge": raw.get("edge"),
                     "partial": bool(raw.get("partial")),
@@ -696,6 +755,32 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
         if children[node_id] and node["kind"] == "leaf":
             node["kind"] = "and"  # an extension split the leaf; its children are all needed
 
+    # the closures of the entries of the register: the theorems prove the leaves (closed), bear on
+    # them (partial, and the corrected forms of the ill-posed entries), or refute them
+    register = load_register(root)
+    entry_of = {entry["key"]: entry for entry in register["entries"]}
+    closures = load_closures(root)
+    closed_by: dict[str, list[dict]] = {}
+    for item in closures:
+        entry = entry_of.get(item["entry"])
+        if entry is None:
+            continue  # reported by `check`
+        closed_by.setdefault(item["entry"], []).append(item)
+        leaves = [leaf for leaf in (item.get("leaves") or entry["leaves"]) if leaf in nodes]
+        theorems = tuple(item.get("lean", ()))
+        for leaf in leaves:
+            if item["verdict"] == "closed" and entry["kind"] != "ill-posed":
+                proved[leaf] = tuple(dict.fromkeys([*proved.get(leaf, ()), *theorems]))
+            elif item["verdict"] == "refuted":
+                proved[leaf] = tuple(dict.fromkeys([*proved.get(leaf, ()), *theorems]))
+                nodes[leaf]["agent"] = "false"
+            else:
+                related[leaf] = tuple(dict.fromkeys([*related.get(leaf, ()), *theorems]))
+            nodes[leaf]["closure"] = {
+                "entry": item["entry"], "verdict": item["verdict"], "note": item.get("note", ""),
+                "agent": item["agent"],
+            }
+
     # the order of the lemmas below the root of Problem 4.3: the cap, the dichotomy, the
     # transfer, the contraction, and the foundations of the dictionary
     children["P43"] = ["lem:G", "D.0", "lem:T", "lem:TC"] + (
@@ -718,6 +803,11 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
                     cited[name] = full
     for finding in FINDINGS:
         for name in finding["lean"]:
+            full = resolve(name, names)
+            if full:
+                cited[name] = full
+    for item in closures:
+        for name in item.get("lean", ()):
             full = resolve(name, names)
             if full:
                 cited[name] = full
@@ -837,8 +927,24 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
     for node_id, node in nodes.items():
         node["lean_n"], node["pub_n"], node["live"] = tally(node_id)
 
+    # the status of an entry of the register: the strongest verdict of its closures
+    rank = {"open": 0, "partial": 1, "closed": 2, "refuted": 2}
+    for entry in register["entries"]:
+        found = closed_by.get(entry["key"], [])
+        status = "open"
+        for item in found:
+            if rank[item["verdict"]] > rank[status]:
+                status = item["verdict"]
+        entry["status"] = status
+        entry["closures"] = [
+            {"verdict": item["verdict"], "lean": list(item.get("lean", ())),
+             "note": item.get("note", ""), "agent": item["agent"]}
+            for item in found
+        ]
+    experiments = load_experiments(root)
+    for entry in register["entries"]:
+        entry["evidence"] = [item for item in experiments if item["entry"] == entry["key"]]
     # the frontier of the trees against the register: the leaves that no entry covers
-    register = load_register(root)
     covered = {leaf for entry in register["entries"] for leaf in entry["leaves"]}
     gap = sorted(
         node_id for node_id, node in nodes.items()
@@ -870,6 +976,9 @@ def build(root: Path, fq_index, statuses: dict[str, str]) -> dict:
         "claims": claims,
         "register": register,
         "register_gap": gap,
+        "closures": closures,
+        "experiments": experiments,
+        "library": load_library(root),
         "findings": [
             {**finding, "nodes": list(finding["nodes"]), "lean": list(finding["lean"])}
             for finding in FINDINGS
@@ -917,6 +1026,29 @@ def check(payload: dict, names) -> list[str]:
             if node_id not in nodes:
                 issues.append(f"the process log cites the unknown node {node_id}")
     register = payload["register"]
+    keys = {entry["key"] for entry in register["entries"]}
+    for item in payload.get("closures", []):
+        label = f"the closure of {item['entry']} by {item['agent']}"
+        if item["entry"] not in keys:
+            issues.append(f"{label} names an unknown entry")
+        if item["verdict"] not in CLOSURE_VERDICTS:
+            issues.append(f"{label} has the unknown verdict {item['verdict']}")
+        if item["verdict"] in ("closed", "refuted") and not item.get("lean"):
+            issues.append(f"{label} names no Lean theorem")
+        for leaf in item.get("leaves", ()):
+            if leaf not in nodes:
+                issues.append(f"{label} names the unknown node {leaf}")
+        for name in item.get("lean", ()):
+            if not resolve(name, names):
+                issues.append(f"{label} cites the missing declaration {name}")
+    for item in payload.get("library", []):
+        if not resolve(item["name"], names):
+            issues.append(f"the library lists the missing declaration {item['name']}")
+    for item in payload.get("experiments", []):
+        if item["verdict"] not in EVIDENCE:
+            issues.append(f"the experiment on {item['entry']} has the unknown verdict {item['verdict']}")
+        if item["entry"].startswith("R") and item["entry"][1:].isdigit() and item["entry"] not in keys:
+            issues.append(f"the experiment names the unknown entry {item['entry']}")
     group_keys = {group["key"] for group in register["groups"]}
     seen_keys: set[str] = set()
     seen_leaves: set[str] = set()
@@ -965,7 +1097,11 @@ TEX_EXTRA = {
     "Δ": r"$\Delta$", "′": r"$'$", "∖": r"$\setminus$", "ψ": r"$\psi$", "•": r"$\bullet$",
     "¹": r"$^1$", "·": r"$\cdot$", "ü": r'\"u', "é": r"\'e", "⇒": r"$\Rightarrow$",
     "⇔": r"$\Leftrightarrow$", "\u0304": "", "⪰": r"$\succeq$", "𝒲": r"$\mathcal{W}$",
-    "⊃": r"$\supset$", "⊕": r"$\oplus$",
+    "⊃": r"$\supset$", "⊕": r"$\oplus$", "ℂ": r"$\mathbb{C}$", "𝔻": r"$\mathbb{D}$",
+    "ℍ": r"$\mathbb{H}$", "∮": r"$\oint$", "⊊": r"$\subsetneq$", "↦": r"$\mapsto$",
+    "√": r"$\surd$", "‖": r"$\|$", "∪": r"$\cup$", "∫": r"$\int$", "≠": r"$\neq$",
+    "≡": r"$\equiv$", "⁴": r"$^4$", "⁻": r"$^-$", "ⁿ": r"$^n$", "₀": r"$_0$", "₁": r"$_1$",
+    "₂": r"$_2$", "ₙ": r"$_n$",
 }
 
 
@@ -1160,7 +1296,14 @@ def problems_tex(payload: dict) -> str:
             "irreducible: no split with content is known. The page of the proof spine gives, for "
             "each entry, the statement with its objects and quantifiers, the closest published "
             "result, what would close it and the leaves that it covers "
-            "(\\texttt{docs/problems/register.json}). Nothing in the register is solved."
+            "(\\texttt{docs/problems/register.json})."
+            + (
+                f" The library of the foundations closes or refutes "
+                f"{sum(e['status'] in ('closed', 'refuted') for e in entries)} entries and proves a "
+                f"part of {sum(e['status'] == 'partial' for e in entries)}; Problems 4.3 and 4.4 stay open."
+                if any(e.get("status", "open") != "open" for e in entries)
+                else " Nothing in the register is solved."
+            )
         )
         out.append("")
         out.append(r"\begingroup\footnotesize\begin{center}")
@@ -1186,4 +1329,58 @@ def problems_tex(payload: dict) -> str:
                 f"{tex_text(entry['kind'])} & {len(entry['leaves'])}" + r" \\"
             )
         out += [r"\end{xltabular}", r"\endgroup", ""]
+        library = payload.get("library", [])
+        if library:
+            out.append(r"\subsection*{The library of the foundations}")
+            out.append(
+                "Classical theory that Mathlib lacks, built in \\texttt{Mlc/Foundations} for the leaves "
+                f"of the trees: {len(library)} headline theorems in "
+                f"{len({item['area'] for item in library})} areas, all checked by the kernel with the "
+                "three ground axioms. They close no lemma of the programme by themselves; the entries "
+                "of the register that they close are listed below."
+            )
+            out.append("")
+            out.append(r"\begingroup\footnotesize")
+            out.append(r"\begin{xltabular}{\linewidth}{@{}p{0.3\linewidth}X@{}}")
+            header = r"Theorem & Statement \\"
+            out += [r"\toprule", header, r"\midrule", r"\endfirsthead", r"\toprule", header,
+                    r"\midrule", r"\endhead", r"\bottomrule", r"\endfoot"]
+            area = None
+            for item in library:
+                if item["area"] != area:
+                    area = item["area"]
+                    out.append(r"\multicolumn{2}{@{}l}{\textit{" + tex_text(area) + r"}} \\")
+                short = item["name"].split(".")[-1]
+                out.append(
+                    r"\texttt{" + tex_text(short).replace(r"\_", r"\_\allowbreak{}") + "} & "
+                    + tex_text(item["statement"]) + r" \\"
+                )
+            out += [r"\end{xltabular}", r"\endgroup", ""]
+        done = [entry for entry in entries if entry.get("status", "open") != "open"]
+        if done:
+            out.append(r"\subsection*{The entries that the library of the foundations closes}")
+            out.append(
+                "The theorems of \\texttt{Mlc/Foundations} that prove an entry of the register (closed), "
+                "a part of it (partial), or a counterexample to the statement of the tree (refuted). "
+                "A closed entry closes its leaves in the trees, unless a statement below a leaf is "
+                "still to do."
+            )
+            out.append("")
+            out.append(r"\begingroup\footnotesize")
+            out.append(r"\begin{xltabular}{\linewidth}{@{}lXl@{}}")
+            header = r"Key & Entry and theorems & Verdict \\"
+            out += [r"\toprule", header, r"\midrule", r"\endfirsthead", r"\toprule", header,
+                    r"\midrule", r"\endhead", r"\bottomrule", r"\endfoot"]
+            for entry in done:
+                names = sorted({name for item in entry["closures"] for name in item["lean"]})
+                shown = ", ".join(
+                    r"\texttt{" + tex_text(name.split(".")[-1]).replace(r"\_", r"\_\allowbreak{}") + "}"
+                    for name in names[:4]
+                ) + (", \\ldots" if len(names) > 4 else "")
+                out.append(
+                    rf"\texttt{{{tex_text(entry['key'])}}} & {tex_text(entry['title'])}"
+                    + (f" ({shown})" if shown else "")
+                    + f" & {tex_text(entry['status'])}" + r" \\"
+                )
+            out += [r"\end{xltabular}", r"\endgroup", ""]
     return "\n".join(out)

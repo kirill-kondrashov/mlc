@@ -119,6 +119,17 @@ UNIFORM_THRESHOLD_THEOREM = re.compile(
     r"^\s*theorem\s+linearDichotomy_iff_uniformThreshold\b", re.MULTILINE
 )
 CONTRACTION_MODEL_THEOREM = re.compile(r"^\s*theorem\s+width_iterate_le\b", re.MULTILINE)
+FOUNDATION_THEOREMS = {
+    name: re.compile(rf"^\s*theorem\s+{name}\b", re.MULTILINE)
+    for name in (
+        "hypDist_triangle", "isDiscAut_iff", "one_sub_sq_mul_norm_deriv_le", "core_geodesic",
+        "montel", "hurwitz_zero_free", "riemann_mapping", "isSimplyConnected_iff_hasSqrtProperty",
+        "modulus_rectFamily", "grotzsch_extremal", "qc_annulus", "brouwer_closedBall",
+        "argument_principle_disc", "rouche_disc", "janiszewski", "isConnected_compl_arc",
+        "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
+        "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
+    )
+}
 WAVE_THEOREMS = {
     name: re.compile(rf"^\s*theorem\s+{name}\b", re.MULTILINE)
     for name in (
@@ -249,6 +260,30 @@ PROGRESS_MILESTONES = (
      WAVE_THEOREMS["identification_of_parameter"], 1),
     ("Wave 1 · Foundations: given Riemann–Hurwitz for degree two, free a priori bounds of "
      "the dynamics are bounded towers", WAVE_THEOREMS["freeAPrioriBounds_iff"], 1),
+    ("Foundations · the hyperbolic distance of the disc, 2 artanh of the pseudo-hyperbolic distance, satisfies the triangle inequality", FOUNDATION_THEOREMS["hypDist_triangle"], 1),
+    ("Foundations · the holomorphic automorphisms of the disc are the rotations of the Möbius maps (z − a)/(1 − āz)", FOUNDATION_THEOREMS["isDiscAut_iff"], 1),
+    ("Foundations · Schwarz–Pick: a holomorphic self-map of the disc contracts the hyperbolic metric, (1 − |z|²)|f′(z)| ≤ 1 − |f(z)|²", FOUNDATION_THEOREMS["one_sub_sq_mul_norm_deriv_le"], 1),
+    ("Foundations · the core circle of the round annulus 1 < |z| < R is a closed geodesic of hyperbolic length 2π²/log R", FOUNDATION_THEOREMS["core_geodesic"], 1),
+    ("Foundations · Montel: a locally bounded sequence of holomorphic functions has a locally uniformly convergent subsequence", FOUNDATION_THEOREMS["montel"], 1),
+    ("Foundations · Hurwitz: a locally uniform limit of zero-free holomorphic functions on a domain is zero-free or zero", FOUNDATION_THEOREMS["hurwitz_zero_free"], 1),
+    ("Foundations · the Riemann mapping theorem: a simply connected proper subdomain of the plane is conformally equivalent to the disc", FOUNDATION_THEOREMS["riemann_mapping"], 1),
+    ("Foundations · a domain of the plane is simply connected exactly when every zero-free holomorphic function on it has a holomorphic square root", FOUNDATION_THEOREMS["isSimplyConnected_iff_hasSqrtProperty"], 1),
+    ("Foundations · the modulus of the curves of a rectangle that join its vertical sides is the ratio of its sides", FOUNDATION_THEOREMS["modulus_rectFamily"], 1),
+    ("Foundations · Grötzsch's extremal problem: a K-quasiconformal map between rectangles that respects the sides has K at least the ratio of their moduli", FOUNDATION_THEOREMS["grotzsch_extremal"], 1),
+    ("Foundations · a K-quasiconformal map between round annuli distorts the modulus by at most K", FOUNDATION_THEOREMS["qc_annulus"], 1),
+    ("Foundations · Brouwer: every continuous self-map of a closed disc of the plane has a fixed point", FOUNDATION_THEOREMS["brouwer_closedBall"], 1),
+    ("Foundations · the argument principle: the winding number of f on a circle counts the zeros of f inside", FOUNDATION_THEOREMS["argument_principle_disc"], 1),
+    ("Foundations · Rouché's theorem for analytic functions on a closed disc", FOUNDATION_THEOREMS["rouche_disc"], 1),
+    ("Foundations · Janiszewski's theorem: two compact sets with connected intersection that separate neither of two points do not separate them together", FOUNDATION_THEOREMS["janiszewski"], 1),
+    ("Foundations · an arc does not separate the plane", FOUNDATION_THEOREMS["isConnected_compl_arc"], 1),
+    ("Foundations · the Jordan curve theorem, the separation half: the complement of every Jordan curve is disconnected", FOUNDATION_THEOREMS["jordan_curve_not_isPreconnected"], 1),
+    ("Foundations · two paths of a disc between interleaved boundary points meet", FOUNDATION_THEOREMS["interleaved_paths_meet_closedBall"], 1),
+    ("Foundations · Grönwall's area theorem for univalent functions on the outside of the disc", FOUNDATION_THEOREMS["area_theorem_tsum"], 1),
+    ("Foundations · Bieberbach's theorem |a₂| ≤ 2 for the class S", FOUNDATION_THEOREMS["bieberbach"], 1),
+    ("Foundations · the Koebe one-quarter theorem", FOUNDATION_THEOREMS["koebe_quarter"], 1),
+    ("Foundations · Koebe distortion on a disc: the derivative of a univalent map varies by a bounded factor on a smaller disc", FOUNDATION_THEOREMS["disc_distortion_ratio"], 1),
+    ("Foundations · Wielandt's theorem: a primitive nonnegative M×M matrix has a positive power of every order at least (M − 1)² + 1, and the bound is sharp", FOUNDATION_THEOREMS["wielandt"], 1),
+    ("Foundations · the thickening estimate of the trees is false: a counterexample with explicit discs, and the reverse Grötzsch inequality", FOUNDATION_THEOREMS["not_thickeningClaim"], 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 

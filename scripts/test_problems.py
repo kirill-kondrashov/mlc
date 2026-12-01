@@ -23,6 +23,7 @@ def decls() -> dict:
     from generate_dependency_graph_site import parse_decls_from_file
 
     paths = sorted((ROOT / "Mlc").glob("*.lean")) + sorted((ROOT / "Mlc" / "Research").rglob("*.lean"))
+    paths += sorted((ROOT / "Mlc" / "Foundations").rglob("*.lean"))
     return {decl.fq_name: decl for path in paths for decl in parse_decls_from_file(path, ROOT)[0]}
 
 
@@ -164,7 +165,8 @@ def test_the_process_log_matches_the_ledger() -> None:
     # the removal of the lemma bears on the lemma that left; the extension of the trees follows it
     removal = [event for event in data["events"] if event["kind"] == "redundant"]
     assert len(removal) == 1 and "TC.2" in removal[0]["nodes"]
-    assert data["events"][-1]["kind"] == "decompose" and data["events"][-1]["n"] > removal[0]["n"]
+    decompose = [event for event in data["events"] if event["kind"] == "decompose"]
+    assert decompose[-1]["n"] > removal[0]["n"]
 
 
 def test_the_fields_of_the_analogies_are_grouped() -> None:
@@ -214,8 +216,12 @@ def test_the_sources_say_whether_they_were_read_and_hold_no_local_path() -> None
 
 def test_the_report_appendix_is_balanced_and_escapes_the_text() -> None:
     tex = pb.problems_tex(payload())
-    assert tex.count(r"\begin{xltabular}") == tex.count(r"\end{xltabular}") == 3  # + the register
-    assert tex.count(r"\subsection*") == 4  # the two problems, the findings and the register
+    # the two problems, the findings, the register, and the closures once there are any
+    data = payload()
+    closures = any(e["status"] != "open" for e in data["register"]["entries"])
+    library = bool(data["library"])
+    assert tex.count(r"\begin{xltabular}") == tex.count(r"\end{xltabular}") == 3 + closures + library
+    assert tex.count(r"\subsection*") == 4 + closures + library
     assert r"\begin{itemize}" in tex and tex.count(r"\begin{itemize}") == tex.count(r"\end{itemize}")
     assert pb.tex_text("W_{k+1} <= B & C") == r"W\_\{k+1\} $\leq$ B \& C"
     assert pb.tex_text("Teichmüller Δ′ ⇒") == r"""Teichm\"uller $\Delta$$'$ $\Rightarrow$"""

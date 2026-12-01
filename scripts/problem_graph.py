@@ -148,6 +148,10 @@ PROBLEM_CSS = r"""
 .pv-pill.rk-foundations { --c: var(--axiom); --cb: var(--axiom-bg); } .pv-pill.rk-literature-gap { --c: var(--head); --cb: var(--head-bg); }
 .pv-pill.rk-formalization { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.rk-ill-posed { --c: var(--axiom); --cb: var(--axiom-bg); }
 .pv-pill.rk-irr { --c: var(--open); --cb: var(--open-bg); }
+.pv-pill.cl-closed { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.cl-partial { --c: var(--spine); --cb: var(--spine-bg); }
+.pv-pill.cl-refuted { --c: var(--axiom); --cb: var(--axiom-bg); }
+.pv-pill.ev-evidence-for { --c: var(--checked); --cb: var(--checked-bg); } .pv-pill.ev-evidence-against { --c: var(--axiom); --cb: var(--axiom-bg); }
+.pv-pill.ev-inconclusive { --c: var(--informal); --cb: var(--informal-bg); }
 .pv-findings { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
 .pv-finding { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--panel, var(--bg)); }
 .pv-finding { font-size: 13px; }
@@ -553,23 +557,28 @@ PROBLEM_SCRIPT = r"""
   function entryHtml(e) {
     const chips = e.leaves.filter(inView).map((id) => `<button type="button" data-goto="${esc(id)}" title="${esc(N[id].title)}"><span class="nid">${esc(id)}</span> ${esc(STATE_SHORT[N[id].state])}</button>`).join("");
     return `<div class="pv-reg" id="reg-${esc(e.key)}"><div><span class="pv-pill rk-${esc(e.kind)}">${esc(REG_KIND[e.kind] || e.kind)}</span> `
+      + (e.status && e.status !== "open" ? `<span class="pv-pill cl-${esc(e.status)}" title="a theorem of the library ${e.status === "partial" ? "proves a part of" : e.status === "refuted" ? "refutes" : "proves"} the entry">${esc({ closed: "closed in Lean", partial: "partly in Lean", refuted: "refuted in Lean" }[e.status] || e.status)}</span> ` : "")
       + (e.irreducible ? `<span class="pv-pill rk-irr" title="no split with content is known">irreducible</span> ` : "")
       + `<b>${esc(e.key)} · ${esc(pretty(e.title))}</b> <span class="pv-note">difficulty ${e.difficulty}</span></div>`
       + `<div class="st">${rich(e.statement)}</div>`
       + (e.nearest ? `<div class="pv-note"><b>Closest result.</b> ${rich(e.nearest)}</div>` : "")
       + (e.needs ? `<div class="pv-note"><b>What would close it.</b> ${rich(e.needs)}</div>` : "")
       + (!e.irreducible && e.split ? `<div class="pv-note"><b>Still splits into.</b> ${rich(e.split)}</div>` : "")
+      + (e.evidence || []).map((x) => `<div class="pv-note"><span class="pv-pill ev-${esc(x.verdict.replace(/ /g, "-"))}" title="a numerical experiment: it suggests and proves nothing">numerics: ${esc(x.verdict)}</span> ${rich(x.summary)} <a href="${esc(sourceUrl(x.report))}" target="_blank" rel="noopener">report</a>${x.figures.map((f) => ` · <a href="${esc(sourceUrl(f))}" target="_blank" rel="noopener">figure</a>`).join("")}</div>`).join("")
+      + (e.closures || []).map((c) => `<div class="pv-note"><b>${esc({ closed: "Closed", partial: "In part", refuted: "Refuted" }[c.verdict] || c.verdict)} in Lean</b> (${esc(c.agent)}): ${c.lean.map(leanLink).join(", ")}${c.note ? " · " + rich(c.note) : ""}</div>`).join("")
       + `<div class="pv-kids">${chips}</div></div>`;
   }
   function registerHtml() {
     const entries = REG.entries.filter((e) => e.leaves.some(inView));
     if (!entries.length) return "";
     const irr = entries.filter((e) => e.irreducible).length;
+    const shut = entries.filter((e) => e.status === "closed" || e.status === "refuted").length;
+    const part = entries.filter((e) => e.status === "partial").length;
     const covered = entries.reduce((sum, e) => sum + e.leaves.filter(inView).length, 0);
     const gap = (P.register_gap || []).filter(inView).length;
     const groups = REG.groups.map((g) => ({ g, items: entries.filter((e) => e.group === g.key) })).filter((x) => x.items.length);
     return `<h3 id="pvRegister">Register of the open statements</h3>`
-      + `<p class="pv-note">The ${covered + gap} leaves of this tree that are open, unclear or provable and not formalized are ${entries.length} distinct statements, and ${irr} of them are irreducible (no split with content is known). An entry gives what is assumed and concluded, the closest published result and what would close it, and links the leaves that it covers. Nothing in the register is solved.${gap ? ` ${gap} leaves are not in the register yet.` : ""}</p>`
+      + `<p class="pv-note">The ${covered + gap} leaves of this tree that are open, unclear or provable and not formalized are ${entries.length} distinct statements, and ${irr} of them are irreducible (no split with content is known).${shut || part ? ` The library of the foundations closes or refutes ${shut} and proves a part of ${part}.` : ""} An entry gives what is assumed and concluded, the closest published result and what would close it, and links the leaves that it covers. Problems 4.3 and 4.4 stay open.${gap ? ` ${gap} leaves are not in the register yet.` : ""}</p>`
       + groups.map(({ g, items }) => `<details class="pv-group"><summary>${esc(g.title)} <span class="pv-pill">${items.length}</span></summary>`
         + (g.summary ? `<p class="pv-note">${rich(g.summary)}</p>` : "") + items.map(entryHtml).join("") + `</details>`).join("");
   }
@@ -606,6 +615,7 @@ PROBLEM_SCRIPT = r"""
     if (n.needs_def) html += `<h4>Missing definition</h4><div class="st">${rich(n.needs_def)}</div>`;
     if (n.pitfalls) html += `<h4>Pitfalls</h4><div class="st">${rich(n.pitfalls)}</div>`;
     if (n.referee) html += `<h4>Referee</h4><div class="st">${rich(n.referee)}</div>`;
+    if (n.closure) html += `<div class="pv-call"><b>${esc({ closed: "Closed", partial: "In part", refuted: "Refuted" }[n.closure.verdict] || n.closure.verdict)} by the library of the foundations</b> (register entry ${esc(n.closure.entry)}, ${esc(n.closure.agent)}). ${rich(n.closure.note)}</div>`;
     if (REG_OF[id]) html += `<h4>Open statement</h4><div class="pv-kids"><button type="button" data-reg="${esc(REG_OF[id].key)}" title="${esc(REG_OF[id].title)}"><span class="nid">${esc(REG_OF[id].key)}</span> ${esc(pretty(REG_OF[id].title).slice(0, 60))}</button></div>`;
     if (n.bfs.length) {
       html += `<h4>Analogies from other areas (${n.bfs.length})</h4>` + n.bfs.map((b) => `<div class="pv-bfs g-${esc(b.group)}"><div class="f"><span class="sw"></span>${esc(b.field)} <span class="pv-pill ${VERDICT_CLASS[b.verdict] || ""}">${esc(VERDICT_NAME[b.verdict] || b.verdict)}</span></div>`

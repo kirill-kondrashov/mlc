@@ -1,0 +1,150 @@
+{
+ "agent": "hyp",
+ "closures": [
+  {
+   "entry": "R201",
+   "leaves": [
+    "D.1.4.3",
+    "D.4.2.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Hyp.stripChart_density_eq_annulusDensity",
+    "MLC.Foundations.Hyp.isCoveringMap_exp_strip",
+    "MLC.Foundations.Hyp.core_geodesic",
+    "MLC.Foundations.Hyp.deck_translation_length_ge",
+    "MLC.Foundations.Hyp.circleHypLength_eq_iff",
+    "MLC.Foundations.Hyp.circleHypLength_sqrt_eq_pi_div_extWidth",
+    "MLC.Foundations.Hyp.qcEmbedding_one_of_biholomorphic"
+   ],
+   "verdict": "partial",
+   "note": "(b) for A_R is proved: hyperbolic density of A_R from the universal covering exp: strip -> A_R; core geodesic of length 2π²/log R = π/extWidth = π·W(A); minimal deck displacement. Conformal maps have K_d = 1 both ways. Missing: (a) uniformization of ring domains, and W(J) = length(γ_J)/π for surfaces."
+  },
+  {
+   "entry": "R204",
+   "leaves": [
+    "V.3.1.1.1.1",
+    "V.3.1.1.1.3",
+    "V.3.1.1.5.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Hyp.hypLength_neg_y_dy",
+    "MLC.Foundations.Hyp.hypDivergence_neg_y_dy",
+    "MLC.Foundations.Hyp.DiscChart.density_mono",
+    "MLC.Foundations.Hyp.DiscChart.density_map_le"
+   ],
+   "verdict": "partial",
+   "note": "(a) proved: -y∂_y has hyperbolic length 1 and Riemannian divergence 1 for dx dy/y². (c) proved for domains with a disc chart (ρ_{Ω'} ≤ ρ_Ω for Ω ⊆ Ω', Schwarz–Pick for holomorphic maps). Missing: (b) smoothing and divergence theorem; (c) for punctured (multiply connected) domains, which needs uniformization."
+  },
+  {
+   "entry": "R206",
+   "leaves": [
+    "V.3.3.5.2.2.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Hyp.dist_le_of_round_modulus",
+    "MLC.Foundations.Hyp.dist_le_of_round",
+    "MLC.Foundations.Hyp.dist_le_of_grotzsch",
+    "MLC.Foundations.Hyp.roundModulus_eq_extWidth"
+   ],
+   "verdict": "partial",
+   "note": "Round case in full: if a Riemann chart φ maps Ω' onto B(0,s) (Ω∖Ω' ↦ round annulus of modulus μ = log(1/s)/2π, equal to the repository's extWidth), d_Ω(c,c') ≤ 12e^{-2πμ}. General case with the true d_Ω, assuming Grötzsch μ ≤ log(4/|φc'|)/2π and conformal invariance of μ (both unproved); Riemann map is quantified."
+  },
+  {
+   "entry": "R209",
+   "leaves": [
+    "VT.2.2.2.2.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Hyp.dist_le_of_gap",
+    "MLC.Foundations.Hyp.ball_subset_of_infDist"
+   ],
+   "verdict": "partial",
+   "note": "Proved with C(κ) = 2(4/κ+1)² log 3 for every domain Ω given a disc chart (Riemann map) and every bounded preconnected E with B(x, κ diam E) ⊆ Ω for x ∈ E: chaining, shortest chains, packing. Missing: multiply connected hyperbolic Ω, and the Riemann mapping theorem supplying the chart."
+  },
+  {
+   "entry": "R167",
+   "leaves": [
+    "V.6.4.3.1.1.1.1",
+    "V.6.4.3.1.1.1.2",
+    "V.6.4.3.1.1.3",
+    "V.6.4.3.1.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Hyp.DiscChart.dist_map_le",
+    "MLC.Foundations.Hyp.DiscChart.dist_eq_dist"
+   ],
+   "verdict": "partial",
+   "note": "Infrastructure only: the hyperbolic distance d_{Ω_n} of a simply connected parameter piece (given a Riemann chart) is defined, chart-independent, and contracted by holomorphic maps. Missing: (i)-(iv) of the entry: periodic-point continuation, virtual puzzle, λ-lemma and Slodkowski extension, identification with the canonical map."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Hyp.pseudoDist_le_strong",
+   "statement": "Strong triangle inequality δ(z,w) ≤ (δ(z,u)+δ(u,w))/(1+δ(z,u)δ(u,w)) for the pseudo-hyperbolic distance of the unit disc."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.hypDist_triangle",
+   "statement": "Triangle inequality for the hyperbolic distance d = 2 artanh δ of the disc (via the addition formula of artanh)."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.PoincareDisc.dist_eq",
+   "statement": "The Poincaré disc type carries a MetricSpace with dist = 2 artanh δ and the usual topology of the disc."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.hypDist_cayley",
+   "statement": "The Cayley map is an isometry from Mathlib's hyperbolic upper half plane onto the disc with hypDist."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.isDiscAut_iff",
+   "statement": "A map is a biholomorphic automorphism of the disc iff it equals c·(z−a)/(1−conj(a)z) with |c|=1, |a|<1."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.pseudoDist_le_of_mapsTo",
+   "statement": "Schwarz–Pick: holomorphic f: 𝔻 → 𝔻 does not increase the pseudo-hyperbolic (and hyperbolic) distance."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.one_sub_sq_mul_norm_deriv_le",
+   "statement": "Schwarz–Pick, infinitesimal form: (1−|z|²)|f'(z)| ≤ 1−|f(z)|²."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.eq_mobius_of_pseudoDist_eq",
+   "statement": "Equality in Schwarz–Pick at one pair of distinct points forces f to be a disc automorphism (also infinitesimal version eq_mobius_of_deriv_eq)."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.DiscChart.dist_eq_dist",
+   "statement": "The hyperbolic distance of a domain computed through a Riemann chart does not depend on the chart (same for the density)."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.DiscChart.dist_map_le",
+   "statement": "Holomorphic maps between domains with Riemann charts contract hyperbolic distance; hence monotonicity under inclusion (dist_mono, density_mono)."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.DiscChart.upperHalfPlane_density",
+   "statement": "The hyperbolic density of the upper half plane is 1/Im z, and its distance is Mathlib's metric on ℍ."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.stripChart_density",
+   "statement": "The hyperbolic density of the strip {0<Re ζ<L} is (π/L)/sin(π Re ζ/L); the core line is a geodesic."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.stripChart_density_eq_annulusDensity",
+   "statement": "The hyperbolic density of {1<|z|<R}, projected from its universal cover, is π/(|z| log R sin(π log|z|/log R))."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.core_geodesic",
+   "statement": "The core circle |z|=√R lifts to a geodesic line translated by the deck generator by 2π²/log R; deck_translation_length_ge gives minimality."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.circleHypLength_eq_iff",
+   "statement": "Among circles |z|=r in the annulus, hyperbolic length 2π²/(log R sin(π log r/log R)) is minimal (= 2π²/log R) exactly at r = √R."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.dist_le_of_gap",
+   "statement": "If B(x, κ diam E) ⊆ Ω for all x in a bounded connected E, the hyperbolic diameter of E in Ω is ≤ 2(4/κ+1)² log 3."
+  },
+  {
+   "name": "MLC.Foundations.Hyp.dist_le_of_round_modulus",
+   "statement": "Round Grötzsch case: Ω' = φ⁻¹(B(0,s)), μ = log(1/s)/2π ≥ log 8/2π implies d_Ω(c,c') ≤ 12 e^{−2πμ}."
+  }
+ ]
+}

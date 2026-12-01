@@ -602,6 +602,19 @@ OBJECTS: tuple[Obj, ...] = (
         "dynamical hypotheses are the open leaves of the trees.",
         ("Research/Wave", "Research/Wave/"),
     ),
+    Obj(
+        "foundations",
+        "Foundations that Mathlib lacks",
+        "Classical complex analysis and planar topology built in the repository for the leaves of "
+        "the trees: the Poincaré metric of the disc and of domains with a Riemann map, Schwarz–Pick, "
+        "the hyperbolic metric of a round annulus and its core geodesic; Montel's and Hurwitz's "
+        "theorems and the Riemann mapping theorem for simply connected domains; winding numbers, the "
+        "argument principle, Rouché, Brouwer's fixed point theorem in the plane, Janiszewski's lemma "
+        "and the crossing of interleaved paths; quasiconformal maps through the modulus of curve "
+        "families; the area theorem and Koebe's theorems for univalent functions; and the closures "
+        "of entries of the register (docs/problems/closures).",
+        ("Foundations", "Foundations/"),
+    ),
 )
 OBJECT = {obj.key: obj for obj in OBJECTS}
 
@@ -696,6 +709,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Lemma VT from the virtual phase–parameter comparison", "level"),
     ("Lemma VD1 from the stacked annuli", "stacking"),
     ("Wave 1 ·", "wave"),
+    ("Foundations ·", "foundations"),
     ("Unconditional MLC", "assembly"),
 )
 

@@ -28,7 +28,8 @@ def main : IO UInt32 := do
     for declaration in coreDeclarations do
       checked := checked.push (declaration, ← Lean.collectAxioms declaration)
     let research : List Name := env.constants.toList.filterMap fun (declaration, info) =>
-      if (`MLC.Research).isPrefixOf declaration && (info matches .thmInfo _) then
+      if ((`MLC.Research).isPrefixOf declaration || (`MLC.Foundations).isPrefixOf declaration) &&
+          (info matches .thmInfo _) then
         some declaration
       else
         none
