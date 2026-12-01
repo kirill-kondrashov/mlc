@@ -210,7 +210,7 @@ RELATED: dict[str, tuple[str, ...]] = {
     "V.6.3": ("LevelGeometry.virtualTransfer",),
 }
 
-# The nodes that are context of a problem and not a requirement of it: the published contraction
+# The nodes that are context of a problem, which does not require them: the published contraction
 # of the bounded type, which Problem 4.3 does not need. They do not count in the tally of the
 # problem.
 CONTEXT = ("lem:TC",)
@@ -586,7 +586,7 @@ def problems_tex(payload: dict) -> str:
             tex_text(problem["statement"]) + f" The tree has {len(below) - 1} statements below the "
             f"problem and {root['live']} live leaves: {root['lean_n']} are proved in Lean, "
             f"{root['pub_n']} are published (literature, not formalized) and {open_leaves} are "
-            "not yet. A closed leaf is not a closed lemma, and the problem stays open."
+            "not yet. Closing a leaf leaves its lemma open, and the problem stays open."
         )
         out.append("")
         out.append(

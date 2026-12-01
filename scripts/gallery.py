@@ -2,7 +2,7 @@
 
 Every object of `typology.OBJECTS` has a picture here (a test checks it). The pictures are of three
 kinds: the parameter plane (`c`), the dynamical plane of one polynomial `z -> z^2 + c` (`z`), and
-diagrams of a model situation (`model`). Each picture is an example of the object, not a statement
+diagrams of a model situation (`model`). Each picture is an example of the object and makes no claim
 about it: the rasters are numerical renderings and the overlays are computed numerically or drawn
 schematically, as the caption of each says. No Lean statement uses them.
 """

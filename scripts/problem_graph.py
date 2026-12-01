@@ -304,7 +304,7 @@ PROBLEM_SCRIPT = r"""
     if (ring.has(id)) classes.push("ring");
     const label = n.state === "false" && n.lean.length ? "false · Lean" : STATE_SHORT[n.state];
     const fresh = lastNodes.has(id) ? `<span class="new" title="bears on the latest update of the ledger, #${P.events[P.events.length - 1].n}">#${P.events[P.events.length - 1].n}</span>` : "";
-    const tag = n.context ? `<span class="kind" title="context: not a requirement of the problem">context</span>` : (n.lemma ? `<span class="kind" title="${esc(PROGRAMME_NAME[n.lemma.status] || "")}">${esc(n.lemma.status)}</span>` : (n.kind !== "leaf" ? `<span class="kind" title="${esc(KIND_NAME[n.kind])}">${n.kind.toUpperCase()}</span>` : ""));
+    const tag = n.context ? `<span class="kind" title="context: the problem does not require it">context</span>` : (n.lemma ? `<span class="kind" title="${esc(PROGRAMME_NAME[n.lemma.status] || "")}">${esc(n.lemma.status)}</span>` : (n.kind !== "leaf" ? `<span class="kind" title="${esc(KIND_NAME[n.kind])}">${n.kind.toUpperCase()}</span>` : ""));
     return `<div class="${classes.join(" ")}" data-id="${esc(id)}" style="left:${p.x}px;top:${p.y}px;width:${NODE_W}px" tabindex="0" role="button" aria-label="${esc(id + ": " + n.title)}">`
       + `<div class="top"><span class="nid">${esc(id)}</span>${tag}${fresh}<span class="stl">${esc(label)}</span></div>`
       + `<div class="ttl" title="${esc(n.title)}">${esc(pretty(n.title))}</div>`
@@ -368,11 +368,11 @@ PROBLEM_SCRIPT = r"""
   }
   function legendHtml() {
     return `<div class="pv-legend"><span><b>OR</b> routes: one of them suffices</span><span><b>AND</b> all children are needed</span>`
-      + `<span>dashed card: context, not a requirement of the problem</span><span><b>#n</b>: the latest update of the ledger bears on it</span>`
+      + `<span>dashed card: context that the problem does not require</span><span><b>#n</b>: the latest update of the ledger bears on it</span>`
       + `<span>bar: share of the leaves proved in Lean (green) and published (teal)</span>`
       + `<span><span class="pv-dot yes g-groups"></span>analogy that transfers as a theorem</span><span><span class="pv-dot g-groups"></span>analogy as a template or a caution</span>`
       + `<span>“read”: an agent read the abstract or the statement; “named”: only cited</span></div>`
-      + `<p class="pv-note">A closed leaf is not a closed lemma. The searches are the work of research agents, and their claims are labelled as read or named; a node counts as proved only when a Lean theorem listed on it exists. The texts of the nodes were written before update 52: where they speak of Lemma TC′ or of the one-step contraction, read the notes on TC.2, TC.3 and V.2.</p>`;
+      + `<p class="pv-note">Closing a leaf leaves its lemma open. The searches are the work of research agents, and their claims are labelled as read or named; a node counts as proved only when a Lean theorem listed on it exists. The texts of the nodes were written before update 52: where they speak of Lemma TC′ or of the one-step contraction, read the notes on TC.2, TC.3 and V.2.</p>`;
   }
 
   function relatedEvents(id) {
