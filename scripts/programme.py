@@ -5,7 +5,9 @@
 module is the catalogue of the lemmas for the dependency graph and the progress report:
 the parameter classes, the lemmas that each class needs, their sources and their status.
 A lemma is proved when the theorem named in `proof` exists in the Lean sources; until then
-it is open, a field of the structure.
+it is open, a field of the structure. A lemma is reduced when the theorem named in `reduction`
+derives it from a geometric statement about the level sets of the dictionary, which is
+itself open; the lemma stays a field.
 
 The classes and the weights are research-management priors, frozen between progress
 baselines. The weights are equal: no class is claimed to be larger than another. A class
@@ -29,6 +31,169 @@ TAIL_ROOTS = (
     "MLC.Research.WidthTower.aPrioriBounds_of_shift_tails",
     "MLC.Research.WidthTower.shift_shift",
 )
+# The results of Mlc/Research/AnnulusModulus.lean that no other result uses.
+ANNULUS_ROOTS = (
+    "MLC.Research.extLength_radialFamily_mul_circleFamily",
+    "MLC.Research.extLength_circleFamily_eq_extWidth_radialFamily",
+    "MLC.Research.extLength_radialFamily_add_le",
+)
+# The results of Mlc/Research/RectangleModulus.lean that no other result uses.
+RECTANGLE_ROOTS = (
+    "MLC.Research.extWidth_horizFamily",
+)
+# The results of Mlc/Research/NestModulus.lean, PhaseParameter.lean, DivergentNest.lean and
+# VirtualNest.lean that no other result uses.
+NEST_ROOTS = (
+    "MLC.Research.Geometry.transfer_iff_phaseParameter",
+    "MLC.Research.Geometry.virtualTransfer_iff_virtualNest",
+    "MLC.Research.nonempty_parameterRealization_concentric",
+    "MLC.Research.ConnectedNest.sum_extWidth_loops_le_coarse",
+    "MLC.Research.extWidth_loopFamily_round",
+)
+# The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
+MULTIPLICITY_ROOTS = (
+    "MLC.Research.extWidth_le_pow_two_mul_fc_iterate_of_loops",
+)
+# The results of Mlc/Research/VirtualShrinking.lean and ChebyshevWitness.lean that no other result
+# uses: the shrinking of the hulls of the survey's route, and the refutation of the same estimate
+# for every virtual Julia nest, unconditional at c = -2.
+VIRTUAL_SHRINKING_ROOTS = (
+    "MLC.Research.Geometry.virtualTransfer_hulls_shrink",
+    "MLC.Research.not_forall_virtualJuliaNest_separation_neg_two",
+    "MLC.Research.neg_two_K_eq",
+)
+# The results of the survey's hull route (Mlc/Research/Problem44.lean) that no other result uses:
+# Lemma VT from the existence of a virtual Julia nest, and the a priori-control package of the
+# virtual Molecule.
+VIRTUAL_HULL_ROUTE_ROOTS = (
+    "MLC.Research.Geometry.virtualTransfer_of_hullRoute",
+    "MLC.Research.Geometry.virtualControl",
+)
+# The results of Mlc/Research/QuasiInvariance.lean that no other result uses.
+QUASI_INVARIANCE_ROOTS = (
+    "MLC.Research.ConnectedNest.DivergentModuli.map",
+    "MLC.Research.QcEmbedding.of_holomorphic",
+)
+# The results of Mlc/Research/Collar.lean that no other result uses.
+COLLAR_ROOTS = (
+    "MLC.Research.ConnectedNest.divergentModuli_of_collars",
+    "MLC.Research.ConnectedNest.closure_piece_subset_closedBall_of_collars",
+)
+# The results of Mlc/Research/LevelTower.lean that no other result uses.
+LEVEL_JUMP_ROOTS = (
+    "MLC.Research.LevelTower.aPrioriBounds_of_collars",
+    "MLC.Research.LevelTower.aPrioriBounds_of_tails_collars",
+    "MLC.Research.LevelTower.width_eq_of_round",
+    "MLC.Research.WidthTower.exists_levelTower",
+)
+LEVEL_TRANSFER_ROOTS = (
+    "MLC.Research.Geometry.transfer_of_comparison",
+)
+# The results of Mlc/Research/CollarCriterion.lean that no other result uses.
+CRITERION_ROOTS = (
+    "MLC.Research.ConnectedNest.locallyConnectedAt_of_collars",
+    "MLC.Research.ConnectedNest.exists_relativePiece_of_collars",
+    "MLC.Research.Geometry.exists_relativePiece_of_comparison",
+    "MLC.Research.Geometry.locallyConnectedAt_of_collars_and_comparison",
+    "MLC.Research.Geometry.locallyConnectedAt_of_tails_collars_and_comparison",
+    "MLC.Research.Geometry.locallyConnectedAt_of_collars_stacked_and_comparison",
+    "MLC.Research.concentricNest_collars",
+)
+# The results of Mlc/Research/Stacking.lean that no other result uses.
+STACKING_ROOTS = (
+    "MLC.Research.LevelTower.linearDichotomy_of_stacked",
+    "MLC.Research.WidthTower.linearDichotomy_iff_stacked",
+)
+# The results of Mlc/Research/LevelGeometry.lean that no other result uses.
+LEVEL_GEOMETRY_ROOTS = (
+    "MLC.mlc_of_levelGeometry",
+)
+# The results of Mlc/Research/Consistency.lean that no other result uses.
+CONSISTENCY_ROOTS = (
+    "MLC.Research.mlc_iff_exists_programme",
+    "MLC.Research.mlc_iff_nonempty_rootInput",
+)
+# The results of Mlc/Research/BoundarySplit.lean that no other result uses.
+BOUNDARY_SPLIT_ROOTS = (
+    "MLC.Research.ShishikuraDimension.dimH_wildPart_eq_two",
+    "MLC.Research.ShishikuraDimension.dimH_noIndifferentCycle_eq_two",
+    "MLC.Research.ShishikuraDimension.wildPart_nonempty",
+    "MLC.Research.ShishikuraDimension.not_countable_wildPart",
+    "MLC.Research.ShishikuraDimension.exists_class_dimH_eq_two",
+    "MLC.Research.wildPart_subset_unresolved",
+)
+COPY_CHAIN_ROOTS = (
+    "MLC.Research.Nest.exists_unique_limit",
+    "MLC.Research.Nest.isCompact_iInter",
+    "MLC.Research.Nest.isConnected_iInter",
+    "MLC.Research.Nest.isConnected_compl_iInter",
+    "MLC.Research.Nest.tendsto_diam_zero_iff_of_homeomorph",
+    "MLC.Research.copyChain_const_or_shrinks",
+    "MLC.Research.uniform_shrink_of_finite_large",
+    "MLC.Research.finite_large_iff_exists_period",
+    "MLC.Research.finite_large_iff_chains_shrink",
+    "MLC.Research.exists_unique_limit_of_fat_cores",
+    "MLC.Research.tendsto_diam_zero_iff_volume_kernel_zero",
+    "MLC.Research.ConnectedNest.locallyConnectedAt_of_fat_null_kernel",
+    "MLC.Research.centre",
+    "MLC.Research.centre_mem_copyOf",
+    "MLC.Research.copyOf_one",
+    "MLC.Research.tendsto_centre_of_shrinking",
+    "MLC.Research.exists_unique_fixedPoint_of_shrinking",
+    "MLC.Research.continuous_skewSquare",
+    "MLC.Research.injective_skewSquare",
+    "MLC.Research.not_tendsto_orbit_skewSquare",
+    "MLC.Research.units_eq_one_of_proper_copies",
+    "MLC.Research.smul_fixed_of_equivariant",
+    "MLC.Research.not_exists_first_of_dense",
+    "MLC.Research.encounterIndex_injective",
+)
+TUNING_WORDS_ROOTS = (
+    "MLC.Research.TuningWords.subst_comp",
+    "MLC.Research.TuningWords.eq_id_or_swap_of_inverse",
+    "MLC.Research.TuningWords.card_units",
+    "MLC.Research.TuningWords.toList_subst",
+    "MLC.Research.TuningWords.length_substList",
+    "MLC.Research.TuningWords.lex_substList",
+    "MLC.Research.TuningWords.drop_substList",
+    "MLC.Research.TuningWords.take_substList",
+    "MLC.Research.TuningWords.period_doubling_lex",
+    "MLC.Research.TuningWords.period_doubling_prefix",
+)
+# The results of Mlc/Research/RecordArgument.lean, and the one-step form of the recursion in
+# Mlc/Research/Degeneration.lean, that no other result uses.
+RECORD_ARGUMENT_ROOTS = (
+    "MLC.Research.WidthTower.aPrioriBounds_of_bounded",
+    "MLC.Research.WidthTower.aPrioriBounds_of_unbounded_cap",
+    "MLC.Research.WidthTower.aPrioriBounds_of_expGrowth",
+    "MLC.Research.WidthTower.expGrowth_of_teichmuller",
+    "MLC.Research.WidthTower.linearDichotomy_iff_uniformThreshold",
+    "MLC.Research.WidthTower.UniformThreshold.superOptimistic",
+    "MLC.Research.WidthTower.aPrioriBounds_of_superOptimistic",
+    "MLC.Research.WidthTower.APrioriBounds.linearDichotomy",
+    "MLC.Research.WidthTower.exists_jumpCap_iff",
+    "MLC.Research.bounded_of_exists_double_window",
+)
+# The results of Mlc/Research/ContractionModel.lean that no other result uses.
+CONTRACTION_MODEL_ROOTS = (
+    "MLC.Research.ContractionModel.schwarz_pick",
+    "MLC.Research.ContractionModel.width_iterate_le",
+)
+# The result of Mlc/Research/HarmonicSums.lean.
+HARMONIC_ROOTS = ("MLC.Research.harmonic_sums_sq_le",)
+# The results of Mlc/Research/Dimension.lean that no other result uses.
+DIMENSION_ROOTS = (
+    "MLC.Research.ShishikuraDimension.holder_exponent_le_half",
+    "MLC.Research.ShishikuraDimension.not_subset_iUnion_range",
+    "MLC.Research.ShishikuraDimension.two_le_dimH_of_image",
+    "MLC.Research.ConnectedNest.dimH_kernel_eq_zero_of_divergent",
+    "MLC.Research.ConnectedNest.sum_extWidth_loops_bounded_of_dimH_kernel_pos",
+)
+# The results of Mlc/Research/PeanoObject.lean that no other result uses.
+PEANO_ROOTS = (
+    "MLC.Research.mlc_iff_regularEpi",
+    "MLC.Research.ShishikuraDimension.holder_exponent_le_half_of_epi",
+)
 STRUCTURE = "structure Research.ProgrammeInput"
 GEOMETRY = "MLC.Research.Geometry"
 
@@ -43,6 +208,10 @@ class Lemma:
     source: str
     text: str
     proof: str = ""  # the theorem that proves the lemma, once there is one
+    # The theorem that derives the lemma from a geometric statement about the level sets of
+    # the dictionary (`LevelGeometry`): the lemma stays a field of `ProgrammeInput`, and the
+    # geometric statement is open.
+    reduction: str = ""
 
 
 LEMMAS: tuple[Lemma, ...] = (
@@ -57,6 +226,7 @@ LEMMAS: tuple[Lemma, ...] = (
         "parameter nest with the separation estimate of the canonical return budget, so "
         "that the pieces shrink to c. This is the step from a priori bounds to local "
         "connectivity; the classes with a tower share it.",
+        reduction="MLC.Research.LevelGeometry.transfer",
     ),
     Lemma(
         "yoccoz",
@@ -66,7 +236,8 @@ LEMMAS: tuple[Lemma, ...] = (
         "published",
         "Yoccoz; Hubbard; Milnor (reduction (2.1) of §2)",
         "At the parameters that are not infinitely quadratic-like renormalizable, M is "
-        "locally connected. Published; not formalized.",
+        "locally connected. From the literature; a hypothesis about the dictionary, not "
+        "formalized.",
     ),
     Lemma(
         "teichmuller",
@@ -76,10 +247,14 @@ LEMMAS: tuple[Lemma, ...] = (
         "published",
         "§4.3, 'Alternative (ii) is prevented by the Teichmüller contraction'; "
         "Dudko–Lyubich, arXiv:2309.02107, Proposition 2.7 (W(Y_n ∖ X_n) = O(Δ_P^n))",
-        "For the tower of a parameter of bounded type, the degeneration grows from a level to "
-        "the next by at most a factor Δ_P that depends on the bound P of the relative period "
-        "of the level. It excludes a jump by C_δ. The sources state it for towers of "
-        "relative periods bounded by P. Published; not formalized.",
+        "For the tower of a parameter of bounded type, the degeneration of the levels grows at "
+        "most exponentially in the index of the level, W_k ≤ A Δ^k, with a base Δ that depends "
+        "on the bound P of the relative periods. It excludes a jump by C_δ at every level. This "
+        "is the form that the sources prove (W(Y_n ∖ X_n) = O(Δ_P^n)); an earlier version of "
+        "the field asked for the stronger one-step bound W_{k+1} ≤ Δ_P W_k, which implies it "
+        "(WidthTower.expGrowth_of_teichmuller). The recursion runs on the exponential form "
+        "(WidthTower.aPrioriBounds_of_expGrowth). Motivated by the literature; not "
+        "formalized.",
     ),
     Lemma(
         "boundedType",
@@ -90,8 +265,9 @@ LEMMAS: tuple[Lemma, ...] = (
         "Theorem 4.1 (Dudko–Lyubich, MLC at Feigenbaum points; Kahn for the primitive "
         "levels); (4.1), (4.6)",
         "At a parameter of bounded type the dichotomy (4.6) holds with an error that depends "
-        "on the period; with the Teichmüller contraction the a priori bounds follow "
-        "(WidthTower.aPrioriBounds_of_bounded). Published; not formalized.",
+        "on the period; with the exponential bound of the Teichmüller contraction the a priori "
+        "bounds follow (WidthTower.aPrioriBounds_of_expGrowth). From the literature; a "
+        "hypothesis about the dictionary, not formalized.",
     ),
     Lemma(
         "antiMolecule",
@@ -101,7 +277,8 @@ LEMMAS: tuple[Lemma, ...] = (
         "published",
         "Kahn–Lyubich: Covering Lemma and Quasi-Additivity Law (§4.1–§4.2)",
         "The amplification W(f) ⪰ p W(f_n) − O(1) holds for the tower of a parameter whose "
-        "primitive levels are far from the Molecule. Published; not formalized.",
+        "primitive levels are far from the Molecule. From the literature; a hypothesis about "
+        "the dictionary, not formalized.",
     ),
     Lemma(
         "neutral",
@@ -111,8 +288,8 @@ LEMMAS: tuple[Lemma, ...] = (
         "published",
         "Theorem 4.2 (Dudko–Lyubich, uniform a priori bounds for neutral renormalization) "
         "and the sectorial bounds of §3.4",
-        "At the neutral parameters M is locally connected. Published as pseudo-Siegel a "
-        "priori bounds; not formalized.",
+        "At the neutral parameters M is locally connected. From the literature as "
+        "pseudo-Siegel a priori bounds; a hypothesis about the dictionary, not formalized.",
     ),
     Lemma(
         "quadraticGrowth",
@@ -127,21 +304,8 @@ LEMMAS: tuple[Lemma, ...] = (
         "(b₁,₁ ≥ N, b_{i,j+1} ≥ b_{i,j}², b_{i+1,1} ≥ q_i²; for example p_i = ±1, q_1 ≥ N, "
         "q_{i+1} ≥ q_i²) the pieces M(⟨p_i/q_i⟩_{i ≤ n}) have diameter at most Cλⁿ and M is "
         "locally connected. The proof uses near-parabolic renormalization; these parameters "
-        "lack quadratic-like a priori bounds. Published; not formalized.",
-    ),
-    Lemma(
-        "unboundedTeichmuller",
-        f"{GEOMETRY}.UnboundedTeichmuller",
-        "Lemma TC′ · pseudo-Siegel contraction",
-        "Problem 4.3",
-        "problem43",
-        "§4.3 with §4.4; proposed reading",
-        "At a parameter of unbounded satellite type outside the quadratic growth class, the "
-        "pseudo-Siegel degeneration of the levels grows from a level to the next by at most "
-        "a factor Δ_P that depends on the bound P of the relative period of the level: "
-        "Lemma TC for the pseudo-Siegel degeneration. At the levels whose rotation number "
-        "is away from 0 there is no regularization, so the published contraction applies "
-        "there.",
+        "lack quadratic-like a priori bounds. From the literature; a hypothesis about the "
+        "dictionary, not formalized.",
     ),
     Lemma(
         "unboundedJumpCap",
@@ -157,8 +321,11 @@ LEMMAS: tuple[Lemma, ...] = (
         "absorbed by the pseudo-Siegel disks. The quadratic-like degeneration itself is "
         "unbounded in some of these classes (Sørensen; Cheraghi–Shishikura). With a linear "
         "dichotomy the cap is equivalent to the a priori bounds "
-        "(WidthTower.aPrioriBounds_iff_jumpCap), and it is weaker than a uniform growth "
+        "(WidthTower.aPrioriBounds_iff_jumpCap), and since the relative periods of the class "
+        "are unbounded it gives them with no Teichmüller contraction "
+        "(WidthTower.aPrioriBounds_of_unbounded_cap); it is weaker than a uniform growth "
         "bound.",
+        reduction="MLC.Research.LevelGeometry.unboundedJumpCap",
     ),
     Lemma(
         "unboundedDichotomy",
@@ -173,26 +340,22 @@ LEMMAS: tuple[Lemma, ...] = (
         "the amplification holds, or the degeneration jumps by C_δ. The published constants "
         "depend on the period implicitly, without a rate; a decomposition with a linear "
         "topological error is known, but it is not the dynamical dichotomy.",
-    ),
-    Lemma(
-        "virtualJulia",
-        f"{GEOMETRY}.VirtualJulia",
-        "Lemma VJ · virtual Julia set",
-        "Problem 4.4",
-        "problem44",
-        "§4.5, partially invariant virtual Julia sets (Dudko–Kahn–Lyubich)",
-        "A parameter of the virtual Molecule has a connected hull of the Cantor small Julia "
-        "sets inside J_c that contains the critical orbit up to a finite number of first "
-        "returns and is partially invariant.",
+        reduction="MLC.Research.LevelGeometry.unboundedDichotomy",
     ),
     Lemma(
         "virtualTeichmuller",
         f"{GEOMETRY}.VirtualTeichmuller",
         "Lemma VT1 · virtual Teichmüller",
-        "both virtual subcases",
+        "bounded virtual periods",
         "problem44",
         "§4.5 with §4.3; proposed reading",
-        "The Teichmüller contraction holds for the virtual levels.",
+        "The degeneration of the virtual levels of a virtual tower of bounded relative periods, "
+        "of either subcase, grows at most exponentially in the index of the level, "
+        "W_k ≤ A Δ^k: the virtual analogue of the published form of the Teichmüller "
+        "contraction (Lemma TC). With the dichotomy (VD1, and VD2 in the second subcase) it "
+        "gives the a priori bounds (WidthTower.aPrioriBounds_of_expGrowth). A virtual tower of "
+        "unbounded relative periods needs no contraction: the cap VG2 and the linear "
+        "dichotomy VD2 give them (WidthTower.aPrioriBounds_of_unbounded_cap).",
     ),
     Lemma(
         "virtualDichotomy",
@@ -202,6 +365,7 @@ LEMMAS: tuple[Lemma, ...] = (
         "problem44",
         "§4.5 with §4.3; proposed reading",
         "The dichotomy (4.6) holds for the virtual levels of bounded relative periods.",
+        reduction="MLC.Research.LevelGeometry.virtualDichotomy",
     ),
     Lemma(
         "virtualJumpCap",
@@ -213,6 +377,7 @@ LEMMAS: tuple[Lemma, ...] = (
         "At the virtual levels of the near-neutral subcase, a jump of the degeneration by a "
         "fixed factor at a level of large relative period lands below a fixed ceiling: the "
         "virtual version of Lemma G.",
+        reduction="MLC.Research.LevelGeometry.virtualJumpCap",
     ),
     Lemma(
         "virtualLinearDichotomy",
@@ -223,6 +388,7 @@ LEMMAS: tuple[Lemma, ...] = (
         "§4.5 with §4.4; proposed reading",
         "The dichotomy (4.6) holds for the virtual levels of the near-neutral subcase with "
         "an additive error at most linear in the period.",
+        reduction="MLC.Research.LevelGeometry.virtualLinearDichotomy",
     ),
     Lemma(
         "virtualTransfer",
@@ -230,10 +396,17 @@ LEMMAS: tuple[Lemma, ...] = (
         "Lemma VT · virtual transfer",
         "Problem 4.4",
         "problem44",
-        "§4.5, phase–parameter transfer for virtual hulls",
-        "A bound on the degeneration of the virtual levels gives a connected parameter nest, "
-        "a phase–parameter chart into the virtual hulls, and the dynamical separation "
-        "estimate of the canonical budget.",
+        "§4.5, the parameter side of the strategy of partially invariant virtual Julia sets",
+        "A bound on the degeneration of the virtual levels gives a connected parameter nest "
+        "with the separation estimate of the canonical budget: the virtual analogue of "
+        "Lemma T, and all that the root consumes of the virtual strategy. The survey's route "
+        "builds the nest from partially invariant virtual Julia sets (a hull of the Cantor "
+        "small Julia sets inside J_c with partial invariance, and a phase–parameter chart "
+        "into the hulls) that exist at each parameter; it is checked as a theorem, and the "
+        "programme asks only for the nest. The same statement for every virtual Julia nest "
+        "is false where the filled Julia set has empty interior and contains a Cantor set, and "
+        "at c = −2 (checked in Lean), so the nest of that route is chosen.",
+        reduction="MLC.Research.LevelGeometry.virtualTransfer",
     ),
 )
 
@@ -245,12 +418,11 @@ CLASSES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("antiMolecule", "Anti-Molecule", ("antiMolecule", "transfer")),
     ("quadraticGrowth", "Quadratic growth (Cheraghi–Shishikura)", ("quadraticGrowth",)),
     ("unboundedSatellite", "Unbounded satellite (Problem 4.3)",
-     ("unboundedTeichmuller", "unboundedJumpCap", "unboundedDichotomy", "transfer")),
+     ("unboundedJumpCap", "unboundedDichotomy", "transfer")),
     ("virtualBounded", "Virtual bounded type (Problem 4.4)",
-     ("virtualJulia", "virtualTeichmuller", "virtualDichotomy", "virtualTransfer")),
+     ("virtualTeichmuller", "virtualDichotomy", "virtualTransfer")),
     ("virtualNearNeutral", "Virtual near-neutral (Problem 4.4)",
-     ("virtualJulia", "virtualTeichmuller", "virtualJumpCap", "virtualLinearDichotomy",
-      "virtualTransfer")),
+     ("virtualTeichmuller", "virtualJumpCap", "virtualLinearDichotomy", "virtualTransfer")),
 )
 
 LEMMA = {lemma.key: lemma for lemma in LEMMAS}
@@ -289,8 +461,16 @@ PSEUDO_SIEGEL = (
         "amplifies at deeper levels (Figure 13 and (4.6)), is absorbed by the pseudo-Siegel "
         "disks: in a jump the deeper degeneration is bounded by their uniform "
         "quasiconformal geometry. This gives Lemma G, and with the Wave Lemma Lemma D. "
-        "The estimate W(G \\ G′) ≥ δ⁻¹ W(G) itself, from the series law, is proved in Lean "
-        "(extWidth_ge_of_series). The rest is proposed; not formalized.",
+        "The arithmetic of the estimate W(G \\ G′) ≥ δ⁻¹ W(G) is proved in Lean as an "
+        "implication (extWidth_ge_of_series): if the curves of a family cross two disjoint "
+        "regions in succession and the second piece carries the fraction 1 − δ of the "
+        "extremal length, the first piece has width at least δ⁻¹ times that of the whole; "
+        "that the families of Figure 13 satisfy these hypotheses is the dynamical content "
+        "and is not formalized. The passage from the quasiconformal geometry to "
+        "the cap is proved too: collars of bounded dilatation and definite modulus at the "
+        "levels that "
+        "follow a jump cap the jumps (LevelTower.jumpCap_of_collars). That the pseudo-Siegel "
+        "disks give such collars is the proposed content; not formalized.",
     ),
 )
 
@@ -316,6 +496,109 @@ def proved_lemmas(lean_text: str) -> set[str]:
         if lemma.proof
         and re.search(rf"^\s*theorem\s+{re.escape(lemma.proof)}\b", lean_text, re.MULTILINE)
     }
+
+
+_OPEN_COMMENT = re.compile(r"/-|--")
+_INSIDE_COMMENT = re.compile(r"/-|-/|\n")
+
+
+def strip_lean_comments(text: str) -> str:
+    """The source without its comments: the line comments and the block comments (which nest,
+    docstrings included). The line breaks stay, so the lines of the code are those of the
+    source."""
+    pieces: list[str] = []
+    depth = 0
+    keep_from = 0  # the start of the code that is not copied yet
+    position = 0
+    while True:
+        found = (_INSIDE_COMMENT if depth else _OPEN_COMMENT).search(text, position)
+        if found is None:
+            break
+        token, position = found.group(), found.end()
+        if depth == 0:
+            pieces.append(text[keep_from : found.start()])
+            if token == "/-":
+                depth = 1
+            else:
+                end = text.find("\n", position)
+                position = len(text) if end < 0 else end
+                keep_from = position
+        elif token == "/-":
+            depth += 1
+        elif token == "-/":
+            depth -= 1
+            keep_from = position if depth == 0 else keep_from
+        else:
+            pieces.append("\n")
+    if depth == 0:
+        pieces.append(text[keep_from:])
+    return "".join(pieces)
+
+
+def _split_signature(signature: str) -> tuple[str, str] | None:
+    """The binders and the type that follow the name of a theorem, split at the first colon
+    outside brackets."""
+    depth = 0
+    for index, char in enumerate(signature):
+        if char in "([{⟨⦃":
+            depth += 1
+        elif char in ")]}⟩⦄":
+            depth -= 1
+        elif char == ":" and depth == 0:
+            return signature[:index].strip(), signature[index + 1 :].strip()
+    return None
+
+
+def reduces(lemma: Lemma, lean_text: str) -> bool:
+    """A Lean theorem `reduction` that derives the lemma from a hypothesis: its binders are not
+    empty and its conclusion, the type after the first colon outside brackets of the signature
+    (up to the first `:=`), is the definition of the lemma at the dictionary of a level
+    geometry, `LG.toGeometry.Target`, and nothing else. A theorem of the same name that states
+    something else, one that merely mentions the lemma among its hypotheses, one without a
+    hypothesis (that would prove the lemma) and a line of a comment do not count."""
+    if not lemma.reduction:
+        return False
+    name = lemma.reduction.rsplit(".", 1)[-1]
+    target = lemma.lean.rsplit(".", 1)[-1]
+    pattern = rf"^\s*theorem\s+{re.escape(name)}(?![\w'.])(.*?):="
+    code = strip_lean_comments(lean_text)
+    for found in re.finditer(pattern, code, re.MULTILINE | re.DOTALL):
+        split = _split_signature(found.group(1))
+        if split is None:
+            continue
+        binders, conclusion = split
+        if binders and re.fullmatch(rf"[\w']+\.toGeometry\.{re.escape(target)}", conclusion):
+            return True
+    return False
+
+
+def reduced_lemmas(lean_text: str) -> set[str]:
+    """The lemmas that a Lean theorem derives from a geometric statement about the level
+    sets (`Mlc/Research/LevelGeometry.lean`). They stay fields of `ProgrammeInput`; the
+    geometric statement is open."""
+    return {lemma.key for lemma in LEMMAS if reduces(lemma, lean_text)}
+
+
+# The status of a lemma: proved (a Lean theorem proves it), reduced (a Lean theorem derives
+# it from a geometric statement that is itself open), published (a theorem of the
+# literature, taken here as a hypothesis) and open (a proposed reading).
+STATUSES = ("proved", "reduced", "published", "open")
+
+
+def lemma_statuses(lean_text: str) -> dict[str, str]:
+    proved = proved_lemmas(lean_text)
+    reduced = reduced_lemmas(lean_text)
+    out = {}
+    for lemma in LEMMAS:
+        if lemma.key in proved:
+            out[lemma.key] = "proved"
+        elif lemma.kind == "published":
+            out[lemma.key] = "published"
+        elif lemma.key in reduced:
+            out[lemma.key] = "reduced"
+        else:
+            out[lemma.key] = "open"
+    return out
 
 
 def class_shares(proved: set[str]) -> dict[str, float]:

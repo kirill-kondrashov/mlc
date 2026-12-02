@@ -1,0 +1,4239 @@
+{
+ "cluster": "v2",
+ "nodes": [
+  {
+   "id": "V.3.1.1",
+   "parent": "V.3.1",
+   "title": "Covering Lemma for maps with at most D singular values (Drach, Theorem 1)",
+   "statement": "Let Λ ⋐ Λ′ ⋐ U and B ⋐ B′ ⋐ V be nests of open Jordan disks in ℂ̂, f : U → V a non-constant holomorphic map with at most D ≥ 1 singular values, f : Λ′ → B′ and f : Λ → B proper, d := deg(Λ′ → B′) ≤ D. For every η ∈ (0,1] and ε = η/(32π D³): if mod(U∖Λ) < ε, then either (1) mod(U∖Λ) > mod(B′∖B)/η, or (2) mod(B′∖B) ≥ η·mod(U∖Λ) and mod(U∖Λ) > η/(32 d²)·mod(V∖B). The number of sheets of f over V minus the singular values may be infinite.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Theorem 1 and Remark 1 (value of ε), statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "The theorem is for one holomorphic map between disks with PROPER restrictions to given nests; which map and which nests arise from a virtual return map is V.3.1.2. Mathlib has no hyperbolic area of domains, no Dirichlet principle for annuli and no co-area formula for level sets of potentials; so far Lean has the real-analysis and numerical parts (V.3.1.1.3.5, .4.3, .6.5)."
+  },
+  {
+   "id": "V.3.1.1.1",
+   "parent": "V.3.1.1",
+   "title": "Hyperbolic isoperimetric inequality Area_H(D) <= length_H(boundary D)",
+   "statement": "For a domain D ⋐ H (upper half-plane, density 1/y) with rectifiable boundary, Area_H(D) ≤ ℓ_H(∂D) (Drach (2.7)); the sharper form ℓ_H² ≥ 4π Area_H + Area_H² holds with equality for discs (Remark 6).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.7) and Remark 6, proof read: divergence theorem for −y∂_y",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "The Lean statements are for the model of a disc of hyperbolic radius r (formulas A = 2π(cosh r − 1), ℓ = 2π sinh r): they show equality in Remark 6 but are not the geometric inequality.",
+   "related": [
+    "MLC.Research.WV2.hypDisc_isoperimetric",
+    "MLC.Research.WV2.hypDisc_area_le_length"
+   ]
+  },
+  {
+   "id": "V.3.1.1.1.1",
+   "parent": "V.3.1.1.1",
+   "title": "The field −y∂_y has hyperbolic length 1 and divergence 1",
+   "statement": "On H with metric |dz|/y and area dx dy/y²: ‖−y∂_y‖_H = 1 and div_H(−y∂_y) = y² ∂_y(−y⁻¹) = 1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Lemma 3 (the computation is stated there)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "One-line computation once the divergence for a conformal metric is defined."
+  },
+  {
+   "id": "V.3.1.1.1.2",
+   "parent": "V.3.1.1.1",
+   "title": "Divergence theorem for domains with smooth boundary",
+   "statement": "∫_D div X dA = ∫_{∂D} ⟨X, ν⟩ ds for a C¹ vector field X on a relatively compact domain D with C¹ boundary in a Riemannian surface (H with the hyperbolic metric).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "Mathlib has the divergence theorem for boxes (integral_divergence_of_hasFDerivAt_off_countable), not for domains with smooth boundary; needs_def.",
+   "needs_def": "divergence theorem on a C¹ domain (or approximation of D by finite unions of boxes)"
+  },
+  {
+   "id": "V.3.1.1.1.3",
+   "parent": "V.3.1.1.1",
+   "title": "Approximation of rectifiable boundaries by smooth ones",
+   "statement": "A domain D ⋐ H with rectifiable boundary is a limit of domains D_k with smooth boundary with Area(D_k) → Area(D) and ℓ(∂D_k) → ℓ(∂D) (Drach, proof of Lemma 3).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Lemma 3",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.2",
+   "parent": "V.3.1.1",
+   "title": "Steiner formula in the hyperbolic plane",
+   "statement": "For a compact hyperbolically convex Γ ⊂ H with rectifiable boundary and Γ_s = {z : dist_H(z,Γ) ≤ s}: ℓ_H(∂Γ_s) = ℓ_H(∂Γ) cosh s + (2π + Area_H(Γ)) sinh s (Drach (2.9), citing Santalo, ch. 18).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.9), statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    },
+    {
+     "ref": "Santalo, Integral geometry and geometric probability, ch. 18 (cited by Drach)",
+     "what": "Steiner formula in the hyperbolic plane",
+     "verified": false
+    }
+   ],
+   "pitfalls": "For discs the formula is the addition theorem of sinh (Lean, model case with the formulas for A, ℓ as definitions). For a general convex set it needs the integral geometry of convex bodies in H.",
+   "related": [
+    "MLC.Research.WV2.steiner_disc"
+   ]
+  },
+  {
+   "id": "V.3.1.1.3",
+   "parent": "V.3.1.1",
+   "title": "Lemma 3: 1/mod(X∖Y) <= length_X(γ) + 2π/3",
+   "statement": "Y ⋐ X open Jordan disks, γ ⊂ X∖Y a smooth simple closed curve enclosing Y. Then 1/mod(X∖Y) ≤ ℓ_X(γ) + 2π/3.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 3, statement and proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.3.1",
+   "parent": "V.3.1.1.3",
+   "title": "Reduction to the hyperbolic plane",
+   "statement": "Modulus and hyperbolic length are conformal invariants, so X = H may be assumed (uniformization of the disk X).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Needs the Riemann mapping theorem (not in Mathlib) and the conformal invariance of the extremal width, available only for C¹ qc embeddings (QuasiInvariance.lean).",
+   "needs_def": "Riemann mapping theorem for Jordan disks"
+  },
+  {
+   "id": "V.3.1.1.3.2",
+   "parent": "V.3.1.1.3",
+   "title": "Convex hull Γ of γ",
+   "statement": "Γ = hyperbolic convex hull of γ is compact, Y ⊂ Γ, ∂Γ rectifiable with ℓ(∂Γ) ≤ ℓ(γ), and Area(Γ) ≤ ℓ(∂Γ) ≤ ℓ(γ) by (2.7).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.8)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.3.3",
+   "parent": "V.3.1.1.3",
+   "title": "Test function and the variational principle",
+   "statement": "v(z) = e^{−dist_H(z,Γ)}, cut off to v_ε = max(v − ε, 0)/(1 − ε), is locally Lipschitz, compactly supported, = 1 on Γ ⊃ Y; the Dirichlet principle gives 1/mod(H∖Y) ≤ ∫|∇v_ε|²; letting ε → 0: 1/mod(H∖Y) ≤ ∫_H ‖∇v‖²_H dA_H (2.10).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.4), (2.10)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "needs_def": "Dirichlet principle: extremal width of loops = inverse of the minimal Dirichlet energy of a test function (not in the repository; ExtremalLength.lean has only the ρ-metric definition)"
+  },
+  {
+   "id": "V.3.1.1.3.4",
+   "parent": "V.3.1.1.3",
+   "title": "Gradient of the distance to a convex set and the co-area formula",
+   "statement": "‖∇ dist_H(·,Γ)‖_H = 1 outside Γ; by the co-area formula ∫_H ‖∇v‖² dA = ∫_0^1 t·ℓ_H(∂Γ_{−log t}) dt.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.11)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "needs_def": "co-area formula for Lipschitz functions on a Riemannian surface"
+  },
+  {
+   "id": "V.3.1.1.3.5",
+   "parent": "V.3.1.1.3",
+   "title": "The integral and the final arithmetic",
+   "statement": "With the Steiner formula, t·cosh(−log t) = (1+t²)/2 and t·sinh(−log t) = (1−t²)/2, so ∫_0^1 ((1+t²)/2·ℓ + (1−t²)/2·B) dt = (2/3)ℓ + B/3 with B = 2π + Area(Γ); and for Area(Γ) ≤ ℓ(∂Γ) ≤ ℓ(γ) one gets (2/3)ℓ(∂Γ) + (2π + Area)/3 ≤ ℓ(γ) + 2π/3.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Both identities are proved in Lean for real numbers ℓ, B, A.",
+   "lean": [
+    "MLC.Research.WV2.steiner_integral",
+    "MLC.Research.WV2.modulus_le_length_add"
+   ]
+  },
+  {
+   "id": "V.3.1.1.4",
+   "parent": "V.3.1.1",
+   "title": "Lemma 4: Area_X({h > t}) <= 1/(t·mod(X∖Y))",
+   "statement": "Y ⋐ X open Jordan disks, h the equilibrium potential of (X,Y), t ∈ (0,1): Area_X({h > t}) ≤ 1/(t·mod(X∖Y)).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 4, statement and proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.4.1",
+   "parent": "V.3.1.1.4",
+   "title": "Co-area for the area function",
+   "statement": "For a(t) := Area_X({h > t}): a′(t) = −∫_{h=t} ϱ_X²/|∇h| |dz| and 1/mod(X∖Y) = ∫_{h=t} |∇h| |dz| for all regular t (constant flux).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Lemma 4, (2.2)-(2.4)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.4.2",
+   "parent": "V.3.1.1.4",
+   "title": "Cauchy–Schwarz and the isoperimetric inequality give a² ≤ −a′/mod",
+   "statement": "ℓ_X({h=t})² ≤ (∫ ϱ²/|∇h|)(∫|∇h|) = −a′(t)/mod(X∖Y) and ∂{h>t} = {h=t}, so a(t)² ≤ ℓ_X({h=t})² ≤ −a′(t)/mod(X∖Y) by (2.7).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Lemma 4",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.4.3",
+   "parent": "V.3.1.1.4",
+   "title": "The differential inequality integrates to 1/a(t) ≥ t·mod",
+   "statement": "A positive function a on (0,t], continuous, differentiable on (0,t) with a′ ≤ −μ a² (μ > 0) satisfies 1/a(t) ≥ μ t.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "last step of the proof of Lemma 4",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "(1/a)′ ≥ μ, integrate from s to t and let s → 0; proved in Lean for real functions.",
+   "lean": [
+    "MLC.Research.WV2.inv_ge_of_deriv_le"
+   ]
+  },
+  {
+   "id": "V.3.1.1.5",
+   "parent": "V.3.1.1",
+   "title": "Lemma 5: Area_U(E) <= d·Area_V(f(E)) + 2π d D",
+   "statement": "In the notation of Theorem 1, for every measurable E ⊆ Λ′: Area_U(E) ≤ d·Area_V(f(E)) + 2π d D.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 5, statement and proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.5.1",
+   "parent": "V.3.1.1.5",
+   "title": "Lemma 2 (area gain of removing finitely many points)",
+   "statement": "X ⊂ ℂ a disk, Q ⊂ X finite, E ⊆ X∖Q measurable: 0 ≤ (Area_{X∖Q} − Area_X)(E) ≤ 2π·#Q.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 2 as quoted, statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    },
+    {
+     "ref": "Drach-Pardo-Simon-Ucakar, Bounded-orbit wandering domains do not exist, arXiv:2609.30103",
+     "what": "Lemma 2 (proof not read)",
+     "verified": false,
+     "url": "https://arxiv.org/abs/2609.30103"
+    }
+   ],
+   "pitfalls": "Gauss–Bonnet type statement; the same input as ν_n in Petersen (V.6.2.2.3.2)."
+  },
+  {
+   "id": "V.3.1.1.5.2",
+   "parent": "V.3.1.1.5",
+   "title": "Density comparison for a covering over V∖Q",
+   "statement": "ϱ_U ≤ ϱ_{U∖f⁻¹(Q)} = |f′|·ϱ_{V∖Q}∘f, and 0 ≤ ϱ_U² − |f′|²ϱ_V²∘f ≤ |f′|²(ϱ_{V∖Q}² − ϱ_V²)∘f (3.1).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Lemma 5, (3.1)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.5.2.1",
+   "parent": "V.3.1.1.5.2",
+   "title": "Schwarz–Pick on the unit disc",
+   "statement": "For f holomorphic on the unit disc with values in it: ϱ(f z)·|f′ z| ≤ ϱ(z) with ϱ(z) = 2/(1−|z|²); consequently the hyperbolic area of f(E), f injective on E, is at most that of E.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Disc case only; for arbitrary disks U, V one conjugates by Riemann maps.",
+   "lean": [
+    "MLC.Research.WV2.schwarz_pick_deriv",
+    "MLC.Research.WV2.hypDensity_mul_deriv_le",
+    "MLC.Research.WV2.hypArea_image_le"
+   ]
+  },
+  {
+   "id": "V.3.1.1.5.2.2",
+   "parent": "V.3.1.1.5.2",
+   "title": "Domain monotonicity of the hyperbolic density",
+   "statement": "Ω ⊂ Ω′ hyperbolic ⇒ ϱ_{Ω′} ≤ ϱ_Ω on Ω (Schwarz–Pick for the inclusion).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Lean: the disc B(0,r) ⊂ 𝔻 only. For the punctured disks U∖f⁻¹(Q) the metric exists by uniformization (not in Mathlib).",
+   "related": [
+    "MLC.Research.WV2.hypDensity_ball_mono"
+   ]
+  },
+  {
+   "id": "V.3.1.1.5.2.3",
+   "parent": "V.3.1.1.5.2",
+   "title": "Coverings are local isometries of the hyperbolic metric",
+   "statement": "f : U∖f⁻¹(Q) → V∖Q is a covering, hence |f′|·ϱ_{V∖Q}∘f = ϱ_{U∖f⁻¹(Q)}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "hyperbolic metric of a hyperbolic domain, covering property (uniformization)"
+  },
+  {
+   "id": "V.3.1.1.5.3",
+   "parent": "V.3.1.1.5",
+   "title": "Integration with multiplicity at most d",
+   "statement": "Integrate (3.1) over E ⊂ Λ′, on which f has multiplicity ≤ d, and use Lemma 2 for f(E) ⊂ V∖Q: Area_U(E) ≤ d Area_V(f(E)) + d(Area_{V∖Q} − Area_V)(f(E)) ≤ d Area_V(f(E)) + 2π d D.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "end of proof of Lemma 5",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.6",
+   "parent": "V.3.1.1",
+   "title": "Proof of Theorem 1 from Lemmas 3, 4, 5",
+   "statement": "With b, v the equilibrium potentials of (B′,B), (V,B), u = b∘f on Λ′ and 0 elsewhere, Ω = {1/2 < u < 1}: (3.5) Area_U(Ω) ≤ 2d/mod(V∖B) + 2π d D; (3.6) ∫_Ω|∇u|² = d/(2 mod(B′∖B)); (3.8) (1/2)(1/mod(U∖Λ) − 2π/3) ≤ (Area_U(Ω)·∫_Ω|∇u|²)^{1/2}; these imply (1) or (2) for mod(U∖Λ) < η/(32πD³).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "proof of Theorem 1, (3.3)-(3.10), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.6.1",
+   "parent": "V.3.1.1.6",
+   "title": "Potentials, maximum principle, finite energy of u",
+   "statement": "v ≥ b on B′ (maximum principle), u := b∘f on Λ′, 0 on U∖Λ′ has finite Dirichlet energy; Ω ⊂ Λ′∖Λ and f(Ω) ⊂ {b > 1/2} ⊂ B′.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(3.3), (3.4)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.6.2",
+   "parent": "V.3.1.1.6",
+   "title": "The area estimate (3.5)",
+   "statement": "Area_U(Ω) ≤ d Area_V({b>1/2}) + 2π d D ≤ d Area_V({v>1/2}) + 2π d D ≤ 2d/mod(V∖B) + 2π d D (Lemma 5, (3.3), Lemma 4 with t = 1/2).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(3.5)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.6.3",
+   "parent": "V.3.1.1.6",
+   "title": "The energy identity (3.6)",
+   "statement": "∫_Ω |∇u|² = d ∫_{1/2<b<1} |∇b|² = d/(2 mod(B′∖B)) (constant flux).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(3.6)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.1.6.4",
+   "parent": "V.3.1.1.6",
+   "title": "Level sets of u and the Cauchy–Schwarz step (3.7)-(3.8)",
+   "statement": "For regular t ∈ (1/2,1) the level set {u = t} contains a smooth Jordan curve γ bounding a disk that contains Λ, so ℓ_U({u=t}) ≥ 1/mod(U∖Λ) − 2π/3 (Lemma 3); co-area and Cauchy–Schwarz give (1/2)(1/mod(U∖Λ) − 2π/3) ≤ (Area_U(Ω)·∫_Ω|∇u|²)^{1/2}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(3.7), (3.8)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "Only finitely many exceptional levels since f|Λ′ has finite degree."
+  },
+  {
+   "id": "V.3.1.1.6.5",
+   "parent": "V.3.1.1.6",
+   "title": "Arithmetic from (3.5), (3.6), (3.8) and the collar assumption to the conclusion",
+   "statement": "For 0 < m = mod(U∖Λ), μ_B = mod(B′∖B), μ_V = mod(V∖B), 1 ≤ d ≤ D, 0 < η ≤ 1, A ≤ 2d/μ_V + 2π d D, E = d/(2 μ_B), (1/2)(1/m − 2π/3) ≤ (A E)^{1/2}, η m ≤ μ_B and m < η/(32π D³): then η/(32 d²)·μ_V < m.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "The purely numerical part of Drach's proof, proved in Lean with the explicit threshold ε = η/(32π D³).",
+   "lean": [
+    "MLC.Research.WV2.covering_lemma_arith",
+    "MLC.Research.WV2.covering_arith",
+    "MLC.Research.WV2.epsCover_le"
+   ]
+  },
+  {
+   "id": "V.3.1.2",
+   "parent": "V.3.1",
+   "title": "Return maps up to the escape time satisfy the hypotheses of Theorem 1 with explicit D and d",
+   "statement": "For a virtual level s and the first N = k first returns of the critical orbit to the virtual hull there are nests Λ ⋐ Λ′ ⋐ U, B ⋐ B′ ⋐ V of Jordan disks with a holomorphic map f^q : U → V and proper restrictions f^q : Λ′ → B′, f^q : Λ → B such that the number D of singular values and the degree d ≤ D are bounded explicitly in terms of the number c of critical returns used, and the number of returns needed by the degeneration estimates does not exceed the escape index.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "complex dynamics / box mappings",
+     "analogy": "Clark-Drach-Kozlovski-van Strien use covering lemmas for box mappings with infinitely many branches; the Covering Lemma of Drach is stated in that form (Remark 2).",
+     "verdict": "template-only",
+     "source": "Drach arXiv:2611.17326, Remark 2"
+    }
+   ],
+   "pitfalls": "This is the interface between Drach's theorem and the virtual hulls of Dudko §4.5; no source states it. The reading is by v2: the survey says the virtual Julia sets contain the critical orbit only up to an appropriate number of first returns."
+  },
+  {
+   "id": "V.3.1.2.1",
+   "parent": "V.3.1.2",
+   "title": "Configuration: nests and proper restrictions at the virtual level",
+   "statement": "Definition of a virtual return configuration (U, V, Λ′, Λ, B′, B, f^q): U, V Jordan disks around the virtual hull, Λ ⋐ Λ′ ⋐ U the nest around the hull piece, B ⋐ B′ ⋐ V its image under q returns, f^q|Λ′ : Λ′ → B′ and f^q|Λ : Λ → B proper.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "A component of f^{-q}(B′) ∩ U maps properly onto B′ automatically; the point is to choose it so that Λ contains the hull piece and U∖Λ detects its degeneration.",
+   "needs_def": "virtual hull, first-return maps of quadratic polynomials, ψ•-ql maps (none in the repository); VirtualJuliaNest has no holomorphic structure"
+  },
+  {
+   "id": "V.3.1.2.2",
+   "parent": "V.3.1.2",
+   "title": "Singular values and local degree of the composition",
+   "statement": "For f = z² + c, V a disk and U a component of f^{-q}(V): the singular values of f^q : U → V lie in {f^i(0) : 1 ≤ i ≤ q} ∩ V, and the local degree of a component Λ′ of f^{-q}(B′) ⊂ U is 2^c, c = #{0 ≤ j < q : 0 ∈ f^j(Λ′)} (the critical returns).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Chain rule (f^q)′ = ∏ 2f^j and Riemann–Hurwitz for disks with at most one critical point. Theorem 1 needs d ≤ D, so take D ≥ 2^c."
+  },
+  {
+   "id": "V.3.1.2.2.1",
+   "parent": "V.3.1.2.2",
+   "title": "Critical values of the composition",
+   "statement": "f^q|U : U → V is proper (component of a preimage of a disk), hence has no asymptotic values, and z is a critical point iff f^j(z) = 0 for some 0 ≤ j < q; the critical values are f^{q−j}(0) = f^i(0), 1 ≤ i ≤ q.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Polynomial composition; needs the notion of component of a preimage."
+  },
+  {
+   "id": "V.3.1.2.2.2",
+   "parent": "V.3.1.2.2",
+   "title": "Local degree 2^c on Λ′",
+   "statement": "deg(f^q : Λ′ → B′) = ∏_{j<q} deg(f : f^j(Λ′) → f^{j+1}(Λ′)), each factor 2 if 0 ∈ f^j(Λ′) and 1 otherwise, since f has one simple critical point.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.3.1.2.2.3",
+   "parent": "V.3.1.2.2",
+   "title": "Degradation of the Covering Lemma with the number of critical returns",
+   "statement": "With d = 2^c the loss factor η/(32 d²) is η/(32·4^c) and tends to 0 as c → ∞; with k returns, each of at most D singular values, the threshold is the one of k·D singular values, i.e. ε/k³.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Pure arithmetic of the constants (checked in Lean). It shows that the estimates are uniform only if the number of critical returns used is bounded.",
+   "lean": [
+    "MLC.Research.WV2.lossPartial_two",
+    "MLC.Research.WV2.lossPartial_tendsto",
+    "MLC.Research.WV2.epsPartial_eq"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.3.1.2.3",
+   "parent": "V.3.1.2",
+   "title": "Budget: the returns used by the degeneration estimates are available before the escape",
+   "statement": "Let N_req = N_cov + N_wave be the number of first returns used by one covering step and one wave step at the virtual level s (relative period p_s ≤ p̄), and k_s(c) the escape index of the critical orbit. Then k_s(c) ≥ N_req, or the short-escape alternative (V.3.3.6) holds.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Reading by v2 of \"contain the critical orbit only up to an appropriate number of first returns\". If the budget is violated the Wave Lemma and the Covering step may fail (the programme packages this into the abstract Dichotomy)."
+  },
+  {
+   "id": "V.3.1.2.3.1",
+   "parent": "V.3.1.2.3",
+   "title": "Returns used by one covering step in the genuine case",
+   "statement": "In the genuine renormalization setting the pullback iterations used are: stabilization time t ≤ 3p_n, domination, and the covering step q = (10p̄ + 3)p_n (Dudko–Lyubich Theorem 4.1); the almost periodic rectangle needs s ≤ 10p̄ lifts (Definition 3.12).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Theorem 4.1, Definition 3.12, statements read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.2.3.1.1",
+   "parent": "V.3.1.2.3.1",
+   "title": "Monotonicity of horizontal arc diagrams under pullback",
+   "statement": "The pullback operator Φ on horizontal arc diagrams (finite sets of arcs of degeneration) is decreasing: Φ(A) ⊆ A ((3.27)).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(3.27), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.2.3.1.2",
+   "parent": "V.3.1.2.3.1",
+   "title": "Stabilization of a decreasing operator on a finite set",
+   "statement": "Φ(A) ⊆ A for all finite A and A₀ finite ⇒ there is K ≤ #A₀ with Φ^{K+m}(A₀) = Φ^K(A₀) for all m. With #A₀ ≤ 3p_n the stabilization time is at most 3p_n.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.exists_stable_iterate"
+   ],
+   "related": [
+    "MLC.Research.WV2.exists_fixed_iterate"
+   ]
+  },
+  {
+   "id": "V.3.1.2.3.1.3",
+   "parent": "V.3.1.2.3.1",
+   "title": "Domination and almost periodic lifts",
+   "statement": "After stabilization the diagram is dominated ((3.29)) and the rectangle is δ-almost periodic with lifts R^{(s)}, s ≤ 10p̄ (Definition 3.12); total q = (10p̄ + 3)p_n returns.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(3.29), Definition 3.12, Theorem 4.1, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.2.3.2",
+   "parent": "V.3.1.2.3",
+   "title": "Returns used by one wave step",
+   "statement": "The Wave Lemma uses one iterate (f^n, ι^n) with n ≤ M³ (M = number of sides) per wave, plus a preperiod ≤ M for preperiodic sets (Dudko–Lyubich §5): N_wave ≤ M³ + M.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5, proof of Lemma 5.1, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.2.3.3",
+   "parent": "V.3.1.2.3",
+   "title": "Estimates at the virtual level when the escape index is at least N_req",
+   "statement": "For c ∈ M∖int M virtual at level s with relative periods ≤ p̄ and k_s(c) ≥ N_req(p̄): the covering and wave steps hold with constants depending only on p̄. The case k_s(c) < N_req is V.3.3.6. Instance of V.3.3.5 with N = N_req.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "See V.3.3.5 for the decomposition (direct route and shadowing route); the two budgets (covering, wave) are instances of the same statement."
+  },
+  {
+   "id": "V.3.1.2.4",
+   "parent": "V.3.1.2",
+   "title": "Choice of nests with proper restrictions at the budget depth",
+   "statement": "For N ≤ min(N_req, k_s(c)) the nests of the configuration can be chosen so that f^q : Λ′ → B′ is proper of degree d = 2^c ≤ D and the annuli U∖Λ, B′∖B, V∖B are the degenerating annuli of the virtual level (so that mod(V∖B) is the virtual width).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "virtual width as the modulus of V∖B"
+  },
+  {
+   "id": "V.3.1.3",
+   "parent": "V.3.1",
+   "title": "Quasi-Additivity and Quasi-Invariance Laws with infinitely many islands",
+   "statement": "The QA and QI Laws of Kahn–Lyubich bound Y by the geometric mean of X and Z for finitely many archipelagos; at virtual levels the hull is the hull of a Cantor family of small Julia sets, so the QI Law is needed for infinitely many islands with constants independent of their number.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The constant K of the published QA Law depends on the topological complexity of the family (number of islands); for a Cantor family it is infinite. Drach (Remark 5) only \"believes\" that the hyperbolic-area method reproves QA/QI."
+  },
+  {
+   "id": "V.3.1.3.1",
+   "parent": "V.3.1.3",
+   "title": "Quasi-Additivity Law (Kahn–Lyubich)",
+   "statement": "For disjoint archipelagos A_1..A_N in a surface S with X = W(S,∪A_j), Y = Σ W(S,A_j), Z = Σ W(S∖∪_{k≠j}A_k, A_j) (inverse extremal distances to ∂S): there is K depending only on the topological complexity of the family with Y ≥ K ⇒ Y² ≤ 2XZ.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, Ann. of Math. 169 (2009), arXiv:math/0505191",
+     "what": "Quasi-Additivity Law, statement read (intro); constant 2 may be replaced by any C > 4/3",
+     "verified": true,
+     "url": "https://arxiv.org/abs/math/0505191"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.3.2",
+   "parent": "V.3.1.3",
+   "title": "Quasi-additivity with separation",
+   "statement": "Y² ≤ 2XZ, Z ≤ ξ Y, X ≥ 0, Y > 0 ⇒ Y ≤ 2ξ X: bounded separation turns quasi-additivity into additivity.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.qa_with_separation"
+   ]
+  },
+  {
+   "id": "V.3.1.3.3",
+   "parent": "V.3.1.3",
+   "title": "Quasi-Invariance Law for branched coverings of degree D",
+   "statement": "U, V finite type surfaces, f : U → V a branched covering of degree D restricting to branched coverings Λ′_j → B′_j of degree d_j: there is K = K(Top_V{B_j}, D) with Y_U{Λ_j} > K ⇒ Y_U{Λ_j}² ≤ 2d² X_V{B_j} Z_V{B_j, B′_j, CV}.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, Ann. of Math. 169 (2009), arXiv:math/0505191",
+     "what": "General Quasi-Invariance Law, statement read (§3)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/math/0505191"
+    }
+   ],
+   "pitfalls": "D finite: the proof uses a Galois cover of degree ≤ (D−1)! (Prop. 3.1)."
+  },
+  {
+   "id": "V.3.1.3.4",
+   "parent": "V.3.1.3",
+   "title": "Quasi-Invariance for infinitely many islands and infinite degree",
+   "statement": "For f : U → V with at most D singular values (possibly infinitely many sheets) and families of islands Λ_j ⊂ Λ′_j (j ∈ ℕ), Λ′_j → B′_j proper of degree ≤ d: there is K = K(D, d, complexity of the singular values) independent of the number of islands with Y_U{Λ_j} > K ⇒ Y_U² ≤ C d² X_V Z_V.",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "The QA Law is a statement about the Dirichlet energy of the sum of the equilibrium potentials versus the sum of the energies; Cauchy–Schwarz against the area of the overlap of supports is how Drach's proof works.",
+     "verdict": "template-only",
+     "source": "Drach arXiv:2611.17326, proof of Theorem 1"
+    },
+    {
+     "field": "electrical networks",
+     "analogy": "X, Y, Z are effective conductances of parallel/series combinations of the archipelagos; the QA law is a quantitative Rayleigh-monotonicity statement with a loss controlled by the topology.",
+     "verdict": "template-only",
+     "source": "Doyle-Snell, Random walks and electric networks"
+    }
+   ],
+   "pitfalls": "No published statement. Two routes: a hyperbolic-area proof (Drach, Remark 5) or a reduction to finitely many clusters of islands."
+  },
+  {
+   "id": "V.3.1.3.4.1",
+   "parent": "V.3.1.3.4",
+   "title": "Hyperbolic-area proof of the Quasi-Invariance Law",
+   "statement": "Reprove the QI Law for maps with ≤ D singular values using Lemma 5 (area transfer), the energy identity for u = Σ_j b_j∘f and Lemma 3 on each island; no Galois cover and no dependence on the number of islands except through D.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Remark 5 (belief, no proof)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "The overlap of the supports of the potentials of different islands is the new issue; for one island it is Theorem 1."
+  },
+  {
+   "id": "V.3.1.3.4.2",
+   "parent": "V.3.1.3.4",
+   "title": "Reduction of a Cantor family to finitely many clusters",
+   "statement": "If the little Julia sets of the virtual hull are uniformly separated (annuli of modulus ≥ m₀ separate each from the others), then at each scale they group into clusters whose number and topological complexity are bounded in terms of m₀ and p̄, and the QI Law for clusters implies that for islands.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Uniform separation is itself a statement of the kind to be proved."
+  },
+  {
+   "id": "V.3.1.4",
+   "parent": "V.3.1",
+   "title": "Wave Lemma for partially invariant hulls",
+   "statement": "Let T be a compact connected filled hull containing a forward invariant finite collection (𝔎_k) of periodic and preperiodic little Julia sets with finitely many sides, M the total number of sides; then for every wave 𝒮 above a side of 𝔎_k, 𝒲(U∖T) ⪰_M 𝒲(𝒮). The version needed: T invariant only up to N first returns, with constants controlled in terms of p̄.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Pigeonhole and finite-set stabilization appear twice: the iteration n ≤ M³ that covers the side twice, and the widest-wave extremal principle (a bounded set of widths is attained up to a constant).",
+     "verdict": "transfers-as-theorem",
+     "source": "widest_wave in WV2Cover"
+    },
+    {
+     "field": "electrical networks",
+     "analogy": "The step \"S′ overflows S_a and then S_b ⇒ max ≥ 4/3 K\" is the series law 1/W = 1/W_a + 1/W_b of conductances.",
+     "verdict": "transfers-as-theorem",
+     "source": "WV2Series.max_ge_of_hsum"
+    }
+   ],
+   "pitfalls": "The published Lemma 5.1 assumes T forward invariant (ι-proper) with finitely many sides."
+  },
+  {
+   "id": "V.3.1.4.1",
+   "parent": "V.3.1.4",
+   "title": "Wave Lemma for forward invariant T (Dudko–Lyubich Lemma 5.1)",
+   "statement": "T ⊃ ∪𝔎_k forward invariant, ι-proper, every 𝔎_k with finitely many sides in T, M the number of sides; 𝒮 a wave above a side 𝔎_k^ι: 𝒲(U∖T) ⪰_M 𝒲(𝒮).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1",
+   "parent": "V.3.1.4.1",
+   "title": "Lemma 5.2: waves in a degree-m covering of annuli",
+   "statement": "f : A → B a degree m covering of closed annuli, J ⊂ ∂A an interval, 𝒮 a wave in A above J: 𝒮 contains a genuine subwave 𝒮_new with f|𝒮_new injective and 𝒲(𝒮_new) ≥ 𝒲(𝒮) − O(ln m); if f|J is not injective then 𝒲(𝒮) = O(ln m).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1.1",
+   "parent": "V.3.1.4.1.1",
+   "title": "Lifts to the universal cover and the deck groups mℤ ⊂ ℤ",
+   "statement": "Let X → A, X → B be universal covers with deck groups mℤ, ℤ; the lifts 𝒮_k, k ∈ mℤ, of 𝒮 are disjoint and permuted by mℤ; f|𝒮 is injective iff the ℤ-orbit (𝒮_k)_{k∈ℤ} of one lift is pairwise disjoint.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1.2",
+   "parent": "V.3.1.4.1.1",
+   "title": "Decomposition by fundamental intervals of the deck action on ∂A",
+   "statement": "𝒮 = 𝒮_0 ⊔ 𝒮_1 ⊔ … ⊔ 𝒮_T with T = O(ln m): curves of 𝒮_0 start and end in a fundamental interval of H ≅ ℤ/m acting on the boundary component A_1; curves of 𝒮_t, t > 0, have endpoints separated by exactly 2^{t−1} fundamental intervals.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1.3",
+   "parent": "V.3.1.4.1.1",
+   "title": "Width O(1) of the families 𝒮_t, t > 0, by the Shift Argument",
+   "statement": "After removing one buffer, 𝒮_t crosses its own shift under H; a family that crosses its shift has 𝒲 = O(1) (Dudko–Lyubich, Shift Argument, [DL2, §A.3]).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5 proof of Lemma 5.2, statement of the step read; [DL2, §A.3] not read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1.3.1",
+   "parent": "V.3.1.4.1.1.3",
+   "title": "A family crossing its shift has bounded width",
+   "statement": "If every curve of a family F meets its image gF, g a deck transformation of infinite order acting on the strip with F, gF, g²F, … in series, then 1/𝒲(F)-type series estimate: 𝒲(F) ≤ C absolute.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, [DL2] Shift Argument, §A.3 (cited in arXiv:2309.02107)",
+     "what": "family crossing its shift",
+     "verified": false
+    }
+   ],
+   "pitfalls": "Reading of the Shift Argument; the statement in [DL2, §A.3] was not read, so the exact form (and constant) is unverified."
+  },
+  {
+   "id": "V.3.1.4.1.1.3.2",
+   "parent": "V.3.1.4.1.1.3",
+   "title": "Series arithmetic used by the crossing argument",
+   "statement": "x⁻¹ + y⁻¹ = (x⊕y)⁻¹ and x⊕y ≤ max(x,y)/2 for the harmonic sum of positive widths.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.inv_hsum",
+    "MLC.Research.WV2.hsum_le_half_max"
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.1.4",
+   "parent": "V.3.1.4.1.1",
+   "title": "Removing O(1) further outermost curves",
+   "statement": "Replacing 𝒮 by 𝒮_0 the lifts start and end at pairwise disjoint intervals; removing O(1) more outermost curves makes all lifts 𝒮_l^{new} pairwise disjoint, i.e. f|𝒮_new injective.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2",
+   "parent": "V.3.1.4.1",
+   "title": "Periodic case: the iteration, the 1/3–2/3 dichotomy and the doubling of waves",
+   "statement": "𝔎_k periodic. Fix n ≤ M³ with f^n|𝔎_k^ι covering ∂^c_T 𝔎_k at least twice, and (f^n, ι^n) : U_n ⇉ V. Either a 1/3 part of 𝒮 lifts to a vertical family of U_n∖T and 𝒲(V∖T) ≥ 𝒲(U_n∖T)/(2n) ≥ 𝒲(𝒮)/(6n) (5.1), or a 2/3 part lifts univalently; in the latter case there is a wave above 𝔎_k^ι of width ≥ 4/3·𝒲(𝒮) − O_M(1).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.1",
+   "parent": "V.3.1.4.1.2",
+   "title": "Choice of n ≤ M³ covering the side twice",
+   "statement": "Since the number of sides is M and the periods of the little Julia sets are at most M, some n ≤ M³ has f^n|𝔎_k^ι covering ∂^c_T 𝔎_k at least twice.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "The text says \"for instance, n ≤ M³\"; the bound is stated, not proved in detail."
+  },
+  {
+   "id": "V.3.1.4.1.2.2",
+   "parent": "V.3.1.4.1.2",
+   "title": "Vertical case: estimate (5.1)",
+   "statement": "𝒲(V∖T) ≥ (1/2n)·𝒲(U_n∖T) ≥ (1/(2n·3))·𝒲(𝒮) when a 1/3 part of 𝒮 lifts to a vertical family of U_n∖T.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.3",
+   "parent": "V.3.1.4.1.2",
+   "title": "Univalent case: two sides and the first shortest subcurves",
+   "statement": "T̃ = f^{−n}(T); 𝔎_k^ι splits into sides X_1..X_t in T̃, each mapping univalently to a side of 𝔎_k in T; two of them, X_a and X_b, map onto 𝔎_k^ι. Each γ ∈ 𝒮′ has first shortest subcurves γ_a, γ_b above X_a, X_b (possibly equal); the family of γ with γ_a = γ_b has width O_M(1) by Lemma 5.2.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.4",
+   "parent": "V.3.1.4.1.2",
+   "title": "Series law: one of the two waves has width ≥ 4/3·K − O_M(1)",
+   "statement": "With K = 𝒲(𝒮) and 𝒲(𝒮′) ≥ (2/3)K − O_M(1), the series law 𝒲(𝒮′) ≤ 𝒲(𝒮_a) ⊕ 𝒲(𝒮_b) gives max(𝒲(𝒮_a), 𝒲(𝒮_b)) ≥ 4/3·K − O_M(1).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.4.1",
+   "parent": "V.3.1.4.1.2.4",
+   "title": "Grötzsch inequality for a family overflowing S_a and then S_b",
+   "statement": "If every curve of 𝒮′ contains disjoint subcurves from 𝒮_a and 𝒮_b in disjoint regions then 𝒲(𝒮′) ≤ 𝒲(𝒮_a) ⊕ 𝒲(𝒮_b).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_series, extWidth_ge_of_series: the series law for families of measures",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.4.2",
+   "parent": "V.3.1.4.1.2.4",
+   "title": "Arithmetic of the harmonic sum",
+   "statement": "a ≤ x ⊕ y, x, y > 0 ⇒ 2a ≤ max(x,y).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.max_ge_of_hsum"
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.2.5",
+   "parent": "V.3.1.4.1.2",
+   "title": "Widest-wave contradiction",
+   "statement": "If for every wave 𝒮 of a bounded set either V ≥ 𝒲(𝒮)/c₁ or there is a wave of width ≥ 4/3·𝒲(𝒮) − c₂, then every wave has width ≤ max(3c₂, c₁V).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Closed in Lean for the abstract set of widths; that the family of waves has bounded widths is the part (𝒲(U∖T) < ∞).",
+   "lean": [
+    "MLC.Research.WV2.widest_wave"
+   ]
+  },
+  {
+   "id": "V.3.1.4.1.3",
+   "parent": "V.3.1.4.1",
+   "title": "Preperiodic case",
+   "statement": "𝔎_k strictly preperiodic: with f^n the smallest iterate with f^n(𝔎_k) periodic, either a 1/3 part of 𝒮 lifts vertically under ι^n ((5.1) concludes), or the 2/3 part lifts univalently and push-forward of 𝒮_a under f^n is a wave above a side of a periodic Julia set, which reduces to the periodic case.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.2",
+   "parent": "V.3.1.4",
+   "title": "Which parts of the proof change when T is partially invariant",
+   "statement": "For T invariant up to the first N returns (N = escape index) the proof of Lemma 5.1 goes through if (i) only iterates up to N are used, (ii) the iteration (f^n, ι^n) exists on the hull, (iii) Lemma 5.2 holds for the infinite degree map U_n∖T̃ → V∖T, (iv) the constants are controlled with N ≥ n(M_N) self-consistently.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.3.1.4.2.1",
+   "parent": "V.3.1.4.2",
+   "title": "Only the iterates n ≤ M³ + preperiod are used, once per wave",
+   "statement": "In the proof of Lemma 5.1 the map (f^n, ι^n) is applied once to the current wave; the repetition for the bigger wave starts again from the same coordinates, never from f^{2n}. Hence invariance of T for N ≥ n + preperiod returns suffices, and the widest-wave argument needs no further iterates.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§5: Lemma 5.1 (Wave Lemma), Lemma 5.2, proof read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Reading of the proof by v2 (not stated in the paper); checks only the number of iterates, not the existence of ι^n.",
+   "related": [
+    "MLC.Research.WV2.widest_wave"
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.2",
+   "parent": "V.3.1.4.2",
+   "title": "Existence of (f^n, ι^n) : U_n ⇉ V on a partially invariant hull",
+   "statement": "For n ≤ N the iteration (f^n, ι^n) of (3.19) exists as a ψ•-ql map on the partially invariant hull T with T̃ = f^{−n}(T) ∩ U_n and ι^n proper.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(3.19), ι-properness in §5, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "needs_def": "ψ•-ql maps and their iterations (none in the repository)"
+  },
+  {
+   "id": "V.3.1.4.2.3",
+   "parent": "V.3.1.4.2",
+   "title": "Lemma 5.2 for a map with finitely many singular values and infinitely many sheets",
+   "statement": "f : A → B holomorphic between annuli, covering over B∖Σ with #Σ ≤ D, local degree ≤ d on the part of A visited by the wave 𝒮 above J: 𝒮 contains a subwave 𝒮_new with f|𝒮_new injective and 𝒲(𝒮_new) ≥ 𝒲(𝒮) − C(ln d + D), C absolute; in particular the error does not depend on the number of sheets.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "Covers of punctured annuli are classified by subgroups of π₁; the deck-group argument of Lemma 5.2 uses a covering of annuli with group ℤ/m. With punctures the cover is not regular and the fundamental group is free of rank D + 1.",
+     "verdict": "caution",
+     "source": "Hatcher, Algebraic topology, ch. 1.3"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "The universal cover of A∖f⁻¹(Σ) has a free deck group; \"fundamental intervals\" must be replaced by orbits under a free group action on the boundary circle.",
+     "verdict": "template-only",
+     "source": ""
+    }
+   ],
+   "pitfalls": "The proof of Lemma 5.2 needs a regular cover with cyclic deck group mℤ ⊂ ℤ."
+  },
+  {
+   "id": "V.3.1.4.2.3.1",
+   "parent": "V.3.1.4.2.3",
+   "title": "Covering structure over the complement of the singular values",
+   "statement": "A′ := A∖f⁻¹(Σ) → B∖Σ is a covering (infinitely many sheets allowed); a wave in A not meeting f⁻¹(Σ) lies in A′ and the deck-group argument applies there with the fundamental group of the punctured annulus.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.3.1.4.2.3.2",
+   "parent": "V.3.1.4.2.3",
+   "title": "Waves can be made to avoid the preimages of the singular values",
+   "statement": "Removing from 𝒮 the curves that meet f⁻¹(Σ) ∩ (part of A visited) costs width at most C·D for a universal C: 𝒲(𝒮 avoiding f⁻¹(Σ)) ≥ 𝒲(𝒮) − C D.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1",
+   "parent": "V.3.1.4.2.3.2",
+   "title": "Cost of one puncture",
+   "statement": "The family of arcs of 𝒮 meeting a disc B(a,r) and leaving B(a,R) with r ≤ e^{−2π}R has width at most 1.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.1",
+   "parent": "V.3.1.4.2.3.2.1",
+   "title": "Sub-curve monotonicity of the width",
+   "statement": "If every curve of F contains a curve of F′ then 𝒲(F) ≤ 𝒲(F′).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extWidth_mono (Γ ⊆ Γ′ ⇒ extWidth Γ ≤ extWidth Γ′)",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.2",
+   "parent": "V.3.1.4.2.3.2.1",
+   "title": "Width of the joining family in a round annulus",
+   "statement": "For 0 < r < R the family of arcs in the round annulus A(r,R) joining its boundary circles has 𝒲 ≤ 2π/log(R/r); in particular ≤ 1 if R/r ≥ e^{2π}.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Ahlfors, Conformal invariants, ch. 1 (extremal length of the family joining the boundaries of a ring)",
+     "what": "ring formula",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.2.1",
+   "parent": "V.3.1.4.2.3.2.1.2",
+   "title": "Test metric ρ = 1/|z|: length of joining arcs",
+   "statement": "Every arc joining |z| = r to |z| = R in A(r,R) has ∫_γ |dz|/|z| ≥ ∫ |d log|z|| ≥ log(R/r).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Elementary; curves are measures in the repository, the length bound is the case ρ = 1/|z| of rhoLength."
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.2.2",
+   "parent": "V.3.1.4.2.3.2.1.2",
+   "title": "Test metric ρ = 1/|z|: area of the annulus",
+   "statement": "∫_{r<|z|<R} |z|⁻² dA = 2π log(R/r), so the extremal length of the joining family is ≥ log²(R/r)/(2π log(R/r)) = log(R/r)/(2π) and 𝒲 ≤ 2π/log(R/r).",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Polar coordinates (Mathlib: integral_comp_polarCoord_symm) give the area."
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.2.2.1",
+   "parent": "V.3.1.4.2.3.2.1.2.2",
+   "title": "Polar coordinates",
+   "statement": "∫_{r<|z|<R} g(|z|) dA(z) = 2π ∫_r^R g(t)·t dt for measurable g ≥ 0 on (r,R).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mathlib, MeasureTheory.integral_comp_polarCoord_symm",
+     "what": "change of variables in polar coordinates",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.3.2.1.2.2.2",
+   "parent": "V.3.1.4.2.3.2.1.2.2",
+   "title": "The radial integral",
+   "statement": "For 0 < r ≤ R: ∫_r^R t·(t²)⁻¹ dt = log(R/r); with g(t) = t⁻² the area is 2π log(R/r).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.radial_integral_inv"
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.3.2.2",
+   "parent": "V.3.1.4.2.3.2",
+   "title": "Summation over the preimages of the singular values met by the wave",
+   "statement": "A wave may cross regions of large local degree, so f⁻¹(Σ) ∩ supp(𝒮) can have more than dD points (infinitely many in the worst case); the discs B(a_i, r_i) around them can be chosen with Σ_i 2π/log(R_i/r_i) ≤ C(d, D).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Countable subadditivity of the width over discs of different sizes, plus control of how many preimages the wave can meet."
+  },
+  {
+   "id": "V.3.1.4.2.3.2.2.1",
+   "parent": "V.3.1.4.2.3.2.2",
+   "title": "Subadditivity of the width",
+   "statement": "W(F₁ ∪ F₂) ≤ W(F₁) + W(F₂) and W(∪F_i) ≤ ΣW(F_i) for countable unions.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Lean has the arithmetic consequence (one of two parts has half the width), not the measure-theoretic statement.",
+   "related": [
+    "MLC.Research.WV2.exists_wide_part",
+    "MLC.Research.WV2.exists_wide_part_finset"
+   ]
+  },
+  {
+   "id": "V.3.1.4.2.3.2.2.2",
+   "parent": "V.3.1.4.2.3.2.2",
+   "title": "Number of singular-value preimages met by the wave",
+   "statement": "Either the wave lies in a region of local degree ≤ d, where each of the D singular values has at most d preimages, or it can be replaced by a subwave in such a region at cost O(ln d).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Reading by v2. The wave crosses the whole annulus U_n∖T̃, where the local degree of the return map is not bounded."
+  },
+  {
+   "id": "V.3.1.4.2.3.2.2.2.1",
+   "parent": "V.3.1.4.2.3.2.2.2",
+   "title": "At most d preimages of each singular value where the local degree is ≤ d",
+   "statement": "If f has multiplicity ≤ d on a region R, then #(f⁻¹(Σ) ∩ R) ≤ d·#Σ ≤ d D.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1
+  },
+  {
+   "id": "V.3.1.4.2.3.2.2.2.2",
+   "parent": "V.3.1.4.2.3.2.2.2",
+   "title": "Restriction of a wave to a region of bounded local degree",
+   "statement": "Every wave 𝒮 above J contains a subwave 𝒮′ supported in {z : the number of sheets of f over f(z) in the region ≤ 2^c} with 𝒲(𝒮′) ≥ 𝒲(𝒮) − C c, c the number of critical returns used.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The region of local degree > 2^c is the preimage of a neighbourhood of the critical orbit after more than c returns; its collar structure is not described in any source."
+  },
+  {
+   "id": "V.3.1.4.2.4",
+   "parent": "V.3.1.4.2",
+   "title": "Self-consistency of the budget: N ≥ n(M_N) + preperiod",
+   "statement": "Let T_N be the hull of the first N returns, M_N its number of sides, n(T_N) the least n with f^n|𝔎^ι covering ∂^c_{T_N} 𝔎 twice. Then n(T_N) + preperiod ≤ N, uniformly in the virtual level for relative periods ≤ p̄.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "If M_N grows exponentially in N and n(T_N) ≳ M_N the inequality fails; it holds if M_N is polynomial in N or if n(T) = O(log M)."
+  },
+  {
+   "id": "V.3.1.4.2.4.1",
+   "parent": "V.3.1.4.2.4",
+   "title": "Growth of the number of sides M_N of the depth-N hull",
+   "statement": "M_N ≤ C(p̄)·N^α (polynomial) for the hull of the first N returns of a virtual satellite level with relative periods ≤ p̄.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "No source; depends on how the hull of the Cantor small Julia sets is cut at depth N (little Julia sets at depth N: up to p̄^N)."
+  },
+  {
+   "id": "V.3.1.4.2.4.2",
+   "parent": "V.3.1.4.2.4",
+   "title": "Covering time n(T) = O(p·log M) by angle doubling",
+   "statement": "f^p|𝔎 acts on the prime ends of 𝔎 as angle doubling θ ↦ 2θ (Böttcher coordinate of the straightening), so a side of angular length ≥ 1/M covers the circle twice after n ≤ p(log₂ M + 2) iterations.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "Sides are arcs of ∂^c_T 𝔎, a circle different from the prime ends of 𝔎; the identification of the two circles near the accesses is not justified. Compare the crude n ≤ M³ of the paper."
+  },
+  {
+   "id": "V.3.1.4.3",
+   "parent": "V.3.1.4",
+   "title": "Uniform Wave Lemma for Cantor hulls (infinitely many sides)",
+   "statement": "For T the hull of a Cantor family of little Julia sets with infinitely many sides, a wave above a side 𝔎^ι of one of them satisfies 𝒲(U∖T) ≥ c·𝒲(𝒮) − C with c, C depending only on p̄ (not on the number of sides).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "Capacity/transfinite diameter of a Cantor set with uniformly perfect structure is controlled by finitely many scales: a wave of width ≥ w sees only the scales above e^{−2π w}.",
+     "verdict": "template-only",
+     "source": "Pommerenke, Uniformly perfect sets and the Poincare metric"
+    },
+    {
+     "field": "percolation",
+     "analogy": "RSW-type crossing bounds are uniform in the number of obstacles because only obstacles at the scale of the crossing matter.",
+     "verdict": "template-only",
+     "source": "Kesten; Smirnov"
+    }
+   ],
+   "pitfalls": "The constants of Lemma 5.1 are polynomial in M (c₁ = 6n, n ≤ M³, c₂ = O(n)); for Cantor hulls M = ∞. A Cantor set of tiny little Julia sets has infinitely many sides and disjoint collars, each able to carry a wave of definite width, so uniformity is a real gap."
+  },
+  {
+   "id": "V.3.1.4.3.1",
+   "parent": "V.3.1.4.3",
+   "title": "Finite depth hull T_N ⊃ T_∞ suffices",
+   "statement": "For the hull T_N of depth N (finitely many sides M_N) containing the Cantor hull T_∞, 𝒲(U∖T_∞) ≥ 𝒲(U∖T_N); so a Wave Lemma for T_N, with a wave of 𝒮 that avoids T_N∖T_∞, gives it for T_∞.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The wave above a side of 𝔎 in T_∞ may pass through the gaps T_N∖T_∞; avoiding them costs width (see the cost of punctures above)."
+  },
+  {
+   "id": "V.3.1.4.3.2",
+   "parent": "V.3.1.4.3",
+   "title": "Wave Lemma with constants depending on a separation modulus",
+   "statement": "If annuli of modulus ≥ m₀ separate each little Julia set of the Cantor family from the others, the Wave Lemma holds with c, C depending only on m₀ and p̄.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.3.1.4.3.3",
+   "parent": "V.3.1.4.3",
+   "title": "Avoid Cantor hulls: use finitely many little Julia sets by construction",
+   "statement": "Define the virtual width through the hull of finitely many little Julia sets (those visited by the first N returns, N ≤ N(p̄)), so that M ≤ M₀(p̄) by construction.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "This changes the definition of the virtual width W_k; the repository has no such definition (VirtualJuliaNest.carrier is Classical.choose of a minimal hull, see V.9)."
+  },
+  {
+   "id": "V.3.3.1",
+   "parent": "V.3.3",
+   "title": "A δ-almost periodic rectangle between virtual bushes exists, or the degeneration doubles (Theorem 4.1)",
+   "statement": "Let F be the (virtual) psi-bullet-ql map of level n+1 with relative period p_n <= pbar and 𝒲•(F_{n,i}) = K ≫ 1. Then either 𝒲•(F) ≥ 2K (Case (P)) or the n-th renormalization is satellite and F_{n−1} has a δ-almost periodic rectangle R with 𝒲(R) ≥ K/20 between two neighboring bushes of its satellite flower (Case (S)). The proof uses stabilization ≤ 3p_n, the threshold C, q = (10 pbar + 3) p_n and q′ = 10 pbar p_n returns.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Theorem 4.1 and §4.1-§4.3, statements and proof read (genuine renormalization only)",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "All of §4 is for a genuinely n+1 times renormalizable F, whose bushes 𝕭[n] are forward invariant. At virtual levels the bushes are invariant only up to the escape time."
+  },
+  {
+   "id": "V.3.3.1.1",
+   "parent": "V.3.3.1",
+   "title": "Case (P): if the vertical degeneration at distance q is at least δ₁K then 𝒲•(F) ≥ 2K",
+   "statement": "If 𝒲(𝒜^{ver}_{κ,q}) ≥ δ₁K for some κ, the Covering Lemma (collar assumption (4.6)) gives 𝒲(V,𝔅_{κ+i}) ⪰_{δ₁,pbar} K for i = 0..p_n − 1; the sum is ⪰ p_nδ₁K, the Quasi-Additivity Law with separation gives 𝒲(V∖𝕭) ⪰ p_nδ₁K ≥ 2K for p_n ≫ 1/δ₁, hence 𝒲•(F) ≥ 2K.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.2, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "At virtual levels this is the application of the Covering Lemma and of Quasi-Additivity to a partial return (V.3.1.2, V.3.1.3).",
+   "related": [
+    "MLC.Research.WV2.qa_with_separation"
+   ]
+  },
+  {
+   "id": "V.3.3.1.1.1",
+   "parent": "V.3.3.1.1",
+   "title": "Covering Lemma at each bush with the collar assumption",
+   "statement": "𝒲(V,𝔅_{κ+i}) ⪰_{δ₁,pbar} 𝒲(U_{q+i},𝔅_κ) ≥ 𝒲(𝒜^ver_{κ,q+i}) − O_{p_n}(1) ⪰ δ₁K for all 0 ≤ i < p_n, by [KL1, Covering Lemma] and (4.6).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.2, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Virtual: the Covering Lemma for partial returns, V.3.1.2."
+  },
+  {
+   "id": "V.3.3.1.1.2",
+   "parent": "V.3.3.1.1",
+   "title": "Quasi-Additivity with separation",
+   "statement": "𝒲(V∖𝕭) ⪰ Σ_j 𝒲(V,𝔅_j) (Z ≤ ξY and Y² ≤ 2XZ give Y ≤ 2ξX).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.qa_with_separation"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.3.3.1.2",
+   "parent": "V.3.3.1",
+   "title": "Case (S): if the vertical degeneration at distance q is at most δ₁K then an almost periodic rectangle exists",
+   "statement": "If 𝒲(𝒜^ver_{i,q}) ≤ δ₁K for all i, the n-th renormalization is satellite and F_{n−1} has a δ-almost periodic rectangle R with 𝒲(R) ≥ K/20 between two neighboring bushes of its satellite flower.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.1",
+   "parent": "V.3.3.1.2",
+   "title": "Stabilization of the arc diagrams to an invariant diagram aligned with the Hubbard continuum",
+   "statement": "Since the U_k∖𝕭[n] decrease, the arc diagrams AD(𝒜^hor_k) decrease and stabilize for some t ≤ 3p_n (the number of horizontal arcs on V∖𝕭[n] is ≤ 3p_n); since f^{-1}(U_k∖𝕭) ⊂ U_{k+1}∖𝕭 the stable diagram H is invariant, hence aligned with the Hubbard continuum (Lemma 2.2).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(4.2)-(4.4), proof of Theorem 4.1, read; Lemma 2.2 statement not read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "related": [
+    "MLC.Research.WV2.exists_stable_iterate"
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.1.1",
+   "parent": "V.3.3.1.2.1",
+   "title": "Invariance of the stable diagram needs C·t + 1 pullbacks",
+   "statement": "H = AD(𝒜^hor_{t−C_t}) coincides with the AD one step later, and 𝒜^hor_{t+1−C_{t+1}} is dominated by f_*(𝒜^hor_{t−C_t}) by (3.29) with M = C_t; for virtual hulls this needs invariance of the bushes for C_t + t + 1 pullbacks.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(3.29), (4.4), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "The threshold C ≫ p_n is chosen so that (3.29) applies; its value is not computed in the paper."
+  },
+  {
+   "id": "V.3.3.1.2.1.2",
+   "parent": "V.3.3.1.2.1",
+   "title": "Alignment of an invariant diagram with the partial Hubbard continuum",
+   "statement": "An arc diagram invariant for t pullbacks of the virtual return map is aligned with the partial Hubbard continuum Π_k = hull of the critical orbit up to k first returns (k ≥ t).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Lemma 2.2 of Dudko–Lyubich is for the superattracting model, where the continuum is forward invariant; in the virtual case it is only invariant up to the last return.",
+   "needs_def": "partial Hubbard continuum of a virtual hull; the Hubbard tree of the superattracting model is not in the repository"
+  },
+  {
+   "id": "V.3.3.1.2.2",
+   "parent": "V.3.3.1.2",
+   "title": "The maximal arc has width at least K/14",
+   "statement": "A stabilized diagram ℋ with at most 3p arcs and 𝒲(ℋ) ≥ pK(1/4 − δ₁) has an arc e of maximal width with 𝒲(e) ≥ K/14 when δ₁ ≤ 1/28.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3: \"since the number of arcs in H is bounded by 3p_n and 𝒲(ℋ) ≥ p_nK/4 − δ₁p_nK by (3.24), we obtain 𝒲(e) ≥ K/14\"",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "lean": [
+    "MLC.Research.WV2.max_arc_width"
+   ],
+   "related": [
+    "MLC.Research.WV2.exists_wide_part_finset"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.3.3.1.2.3",
+   "parent": "V.3.3.1.2",
+   "title": "The maximal arc lies in a periodic satellite flower",
+   "statement": "If e is not in a satellite flower 𝔅_c[n−1], then e overflows arcs e₁, e₂ ∈ (f^{2p_n})_*(H) with common image e_new ∈ H and max(𝒲(e₁), 𝒲(e₂)) ≥ 2𝒲(e) − 2.1δ₁K; applying f^{2p_1} gives 𝒲(e_new) > 𝒲(e), contradicting maximality.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3, read; Lemma 2.4 (overflow) and Lemma 3.11 (horizontal restriction) quoted",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.3.1",
+   "parent": "V.3.3.1.2.3",
+   "title": "Overflow of e by two arcs (Lemma 2.4)",
+   "statement": "e not in a satellite flower ⇒ e overflows two arcs e₁, e₂ of (f^{2p_n})_*(H) with f^{2p_n}(e₁) = f^{2p_n}(e₂) = e_new ∈ H.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Lemma 2.4, used in §4.3; statement read in §2.4",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.3.2",
+   "parent": "V.3.3.1.2.3",
+   "title": "The series-law estimate for the two lifts",
+   "statement": "max(𝒲(e₁), 𝒲(e₂)) ≥ 2𝒲(e) − 2.1δ₁K: the family ℱ(e − δ₁K) restricts under (ι^{2p_n})_* to a horizontal family dominated by (f^{2p_n})_*(H) after removing O_{p_n}(1) curves (Lemma 3.11), and the Series Law applies.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.3.2.1",
+   "parent": "V.3.3.1.2.3.2",
+   "title": "Horizontal restriction (Lemma 3.11) when (P_loc) fails",
+   "statement": "If 𝒲(𝒜^ver_{i,q}) ≤ δ₁K for all i, most curves of ℱ(𝒜_i) are horizontal and stay horizontal under ι^s, s ≤ q.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3 first paragraph, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.3.2.2",
+   "parent": "V.3.3.1.2.3.2",
+   "title": "Series law for the two lifts",
+   "statement": "The harmonic-sum estimate 𝒲(family) ≤ 𝒲(e₁) ⊕ 𝒲(e₂)-type bound with the horizontal family of width ≥ 𝒲(e) − δ₁K for each lift: max(𝒲(e₁), 𝒲(e₂)) ≥ 2𝒲(e) − 2.1δ₁K.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "related": [
+    "MLC.Research.WV2.max_ge_of_hsum"
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.3.3",
+   "parent": "V.3.3.1.2.3",
+   "title": "Contradiction with the maximality of 𝒲(e)",
+   "statement": "If K/14 ≤ 𝒲(e) and 2𝒲(e) − 2.1δ₁K ≤ 𝒲(e_lift) with δ₁ ≤ 1/30 then 𝒲(e) < 𝒲(e_lift).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.lift_wider_than_max"
+   ]
+  },
+  {
+   "id": "V.3.3.1.2.4",
+   "parent": "V.3.3.1.2",
+   "title": "Comparable widths in the flower and the almost periodic rectangle",
+   "statement": "In the satellite flower 𝔅_c[n−1] with q′ = 10 pbar p_n: (ι^{q′})_*[ℋ_c − δ₁K] is, after removing O_{p_n}(1) curves, dominated by ℋ_c(q′); (f^{q′})_* : ℋ_c(q′) → ℋ_c is a bijection; most curves have expansivity number ≤ 2, so most curves lie in rectangles of genuine periodic arcs (Lemma 2.3) and all ℋ_c have widths within δ₂K; hence a δ/2-almost periodic rectangle R, 𝒲(R) ≥ K/15, between neighboring level n bushes of 𝔅_0[n−1].",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§4.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Uses (f^{q′})_* as a bijection: q′ = 10 pbar p_n pullbacks must exist."
+  },
+  {
+   "id": "V.3.3.2",
+   "parent": "V.3.3",
+   "title": "Overflow of a rectangle over its lift gives a wide complement (estimate (6.3))",
+   "statement": "If R, 𝒢_q ⊂ R with 𝒲(𝒢_q) ≥ (1−δ)𝒲(R) overflows 𝒢_a and then the lift R^{(q)}, 𝒲(R^{(q)}) = 𝒲(R) = K, then 𝒲(𝒢_a) ≥ C_δ K with C_δ = (1−δ)/δ → ∞ as δ → 0.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(6.3), proof of Theorem 6.1, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "The Grötzsch inequality is applied to a decomposition of the curves of 𝒢_s into a part before ℓ₁, between ℓ₁ and ℓ₂ and in R^{(q)}; the lift R^{(q)} exists only for q ≤ the escape index (V.3.3.5)."
+  },
+  {
+   "id": "V.3.3.2.1",
+   "parent": "V.3.3.2",
+   "title": "Series law for 𝒢_s overflowing 𝒢_a and then R^{(q)}",
+   "statement": "(1−δ)𝒲(R) ≤ 𝒲(𝒢_q) ≤ 𝒲(R^{(q)}) ⊕ 𝒲(𝒢_a), x ⊕ y := (x⁻¹ + y⁻¹)⁻¹ (Grötzsch inequality).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_series, extWidth_ge_of_series: the series law for families of measures",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    },
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "(6.3), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.2.2",
+   "parent": "V.3.3.2",
+   "title": "The lift has the same width as R",
+   "statement": "𝒲(R^{(q)}) = 𝒲(R) since R^{(q)} is mapped univalently onto R by f^{q p_1}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "pitfalls": "Conformal invariance of the width under a univalent map (K = 1 case of extWidth_loopFamily_le_map)."
+  },
+  {
+   "id": "V.3.3.2.3",
+   "parent": "V.3.3.2",
+   "title": "Arithmetic of the overflow",
+   "statement": "For 0 < δ < 1, K, Y > 0: (1−δ)K ≤ K ⊕ Y ⟺ ((1−δ)/δ) K ≤ Y, and (1−δ)/δ → ∞ as δ → 0+.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Also proved: in a series of pieces crossed by a family of width ≥ (1−δ)K with one full-width lift, every other piece has width ≥ C_δ K (series_piece_wide), and two full lifts cannot occur for δ < 1/2 (no_two_full_lifts).",
+   "lean": [
+    "MLC.Research.WV2.overflow_iff_wide",
+    "MLC.Research.WV2.wide_complement_of_overflow",
+    "MLC.Research.WV2.cdelta_tendsto"
+   ],
+   "related": [
+    "MLC.Research.WV2.series_piece_wide",
+    "MLC.Research.WV2.no_two_full_lifts"
+   ]
+  },
+  {
+   "id": "V.3.3.3",
+   "parent": "V.3.3",
+   "title": "Spiraling dichotomy with partial returns",
+   "statement": "For a curve γ in the rectangle R between 𝔅_a[1] and 𝔅_{a+1}[1] with spiraling number t_a(γ) around 𝔅_a[1]: (A) numbers of disjoint curves differ by ≤ 1; (B_k) the lift γ_s ∈ R^{(s)} has t_a(γ_s) ≤ t_a(γ)/2^{min(s,k)}, k the number of returns available. Hence for k ≥ 3 and t_a ≤ 4 the lift R^{(3)} does not spiral, and for t_a ≥ 4 the lift spirals strictly less.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§6.1.1 (A), (B), Remark 6.2, §6.1.2, §6.1.3, read; (B_k) is the v2 reading for partial returns",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "In the paper (B) uses that f^{s p_1} : 𝔅_a[1],(s p_1) → 𝔅_a[1] has degree 2^s. With only k returns the degree is 2^{min(s,k)} and the halving stops after k steps."
+  },
+  {
+   "id": "V.3.3.3.1",
+   "parent": "V.3.3.3",
+   "title": "Spiraling numbers via the pure mapping class group of the twice-holed disc",
+   "statement": "MCG(S²∖(D_a ∪ D_b ∪ {∞})) ≅ ℤ² (Dehn twists around D_a, D_b), so a path from 𝔅_a[1] to 𝔅_{a+1}[1] in a thin neighbourhood of 𝔅_a[1] ∪ Π ∪ 𝔅_{a+1}[1] first spirals t̃_a ∈ ℤ times around 𝔅_a[1] and then t̃_{a+1} times around 𝔅_{a+1}[1]; (A): disjoint curves can be put simultaneously in minimal position with Π, so their numbers differ by ≤ 1.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Remark 6.2, (A), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    },
+    {
+     "ref": "Farb-Margalit, A primer on mapping class groups (cited as [FM] for MCG of the twice-holed disc)",
+     "what": "MCG ≅ ℤ²",
+     "verified": false
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "The braid-group/MCG description of curves by twist numbers; the dichotomy t ≤ 4 vs t ≥ 4 is a statement in the abelian group ℤ².",
+     "verdict": "transfers-as-theorem",
+     "source": "Farb-Margalit, ch. 3-4"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.3.2",
+   "parent": "V.3.3.3",
+   "title": "Halving of the spiraling number under lifts, with partial returns",
+   "statement": "t_a(γ_s) ≤ t_a(γ)/2^{min(s,k)} for the lift γ_s ∈ R^{(s)} of γ ∈ R.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.3.3.3.2.1",
+   "parent": "V.3.3.3.2",
+   "title": "The degree of the pullback of the bush is 2^{min(s,k)}",
+   "statement": "deg(f^{s p_1} : 𝔅_a[1],(s p_1) → 𝔅_a[1]) = 2^{min(s,k)}: the degree doubles at each of the first k returns (each passes through the critical point) and the pullback is univalent after the critical orbit leaves.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "needs_def": "virtual bush and its pullbacks along first returns"
+  },
+  {
+   "id": "V.3.3.3.2.1.1",
+   "parent": "V.3.3.3.2.1",
+   "title": "The degree doubles at each of the first k returns",
+   "statement": "Each of the first k returns of the critical orbit to the hull passes through 0, so deg(f^{p_1} on the corresponding pullback) = 2.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.3.3.3.2.1.2",
+   "parent": "V.3.3.3.2.1",
+   "title": "Univalent pullbacks after the escape",
+   "statement": "After the k-th return the pullback of 𝔅_a[1] along the orbit contains no critical point, so f^{(s−k) p_1} is injective on it.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.3.3.3.2.2",
+   "parent": "V.3.3.3.2",
+   "title": "Arithmetic of the halving",
+   "statement": "t ≤ 4 and s ≥ 3 and t′ ≤ t/2^s imply t′ < 1 (no spiraling); t ≥ 1 and t′ ≤ t/2 imply t′ < t.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.spiral_vanishes",
+    "MLC.Research.WV2.spiral_strict"
+   ]
+  },
+  {
+   "id": "V.3.3.3.3",
+   "parent": "V.3.3.3",
+   "title": "Non-spiraling case t_a ≤ 4",
+   "statement": "R^{(3)} does not spiral around 𝔅_a[1],(3), hence ℓ₂ separates the base of R^{(q)} from 𝔅_a[1], q = 10 pbar; 𝒢_a is the restriction of 𝒢_s between ℓ₁ and ℓ₂ and (6.3) applies.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§6.1.2, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Needs k ≥ 3 for (B_k) with s = 3 and the lifts up to q = 10 pbar for (6.3)."
+  },
+  {
+   "id": "V.3.3.3.4",
+   "parent": "V.3.3.3",
+   "title": "Spiraling case t_a ≥ 4",
+   "statement": "Curves of 𝒢_1 spiral strictly less than those of R^{(1)} around 𝔅_a[1],(1), so they spiral around 𝔅_a before continuing in ℱ_full(R^{(1)}); the Grötzsch inequality as in (6.3) gives a wide 𝒢_a creating a wave above a side of 𝔅_a.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§6.1.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Needs only k ≥ 1."
+  },
+  {
+   "id": "V.3.3.4",
+   "parent": "V.3.3",
+   "title": "A wide complement gives next-level degeneration or a wide wave",
+   "statement": "A wide lamination 𝒢_a (𝒲 ≥ C_{0,δ}K) either has a substantial part through both bushes 𝔅_{i_1}[2], 𝔅_{i_2}[2], which pushes forward to a family ℱ in V∖𝕭[2] with 𝒲(ℱ) ⪰_pbar C_{0,δ}K and gives 𝒲•(F₂) ≥ C_δK or 𝒲•(F) ≥ C_δK, or it omits one of them and produces a wide wave above a side, so that the Wave Lemma gives 𝒲•(F) ≥ C_δK.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§6.1.2, proof of Theorem 6.1, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "At virtual levels the push-forward uses a bounded number of iterations (Lemma 3.2) and the Wave Lemma uses n ≤ M³ + preperiod: both within the budget N_req."
+  },
+  {
+   "id": "V.3.3.4.1",
+   "parent": "V.3.3.4",
+   "title": "Substantial part through both bushes: push-forward",
+   "statement": "Pushing the wide lamination ℒ between 𝔅_{i_1}[2] and 𝔅_{i_2}[2] by f_*, ι_* (Lemma 3.2: iterations and degree bounded in terms of pbar) gives ℱ ⊂ V∖𝕭[2] starting at 𝔅_0[2]; vertical ⇒ second estimate of (6.1), (6.2); horizontal ⇒ first estimate (Lemma 3.10 for (6.2)).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "§6.1.2, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.4.2",
+   "parent": "V.3.3.4",
+   "title": "Omission of a bush: a wide wave and the Wave Lemma",
+   "statement": "If a substantial part of 𝒢_a omits 𝔅_{i_1}[2] or 𝔅_{i_2}[2] there is a wide wave above one of the sides, and Lemma 5.1 gives 𝒲•(F) ≥ C_δK; the dichotomy \"through both or omits one\" is subadditivity: if 𝒲 ≤ 𝒲₁ + 𝒲₂ then 𝒲/2 ≤ 𝒲₁ or 𝒲/2 ≤ 𝒲₂.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The Wave Lemma at virtual levels is V.3.1.4.",
+   "related": [
+    "MLC.Research.WV2.exists_wide_part"
+   ]
+  },
+  {
+   "id": "V.3.3.5",
+   "parent": "V.3.3",
+   "title": "Budget and consistency of the virtual objects up to the escape time",
+   "statement": "Let k = k_s(c) be the escape index at the virtual level s and N_req = N_req(pbar, p_n) the number of returns used by V.3.3.1-V.3.3.4. If k ≥ N_req, the estimates of V.3.3.1-V.3.3.4 hold for c with constants depending only on pbar (up to a loss K(N_req) in the shadowing route).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Shadowing: two maps in the same parameter piece up to depth N are qc conjugate on the first N levels with dilatation e^{d_hyp} (lambda-lemma, Bers-Royden): estimates for a genuine map transport to a virtual one with a controlled loss.",
+     "verdict": "transfers-as-theorem",
+     "source": "Slodkowski 1991; Bers-Royden 1986"
+    },
+    {
+     "field": "dynamical systems",
+     "analogy": "Shadowing lemma for hyperbolic sets: a pseudo-orbit is followed by a true orbit; here the pseudo-orbit is the critical orbit up to its escape.",
+     "verdict": "template-only",
+     "source": "Bowen 1975"
+    }
+   ],
+   "pitfalls": "The dichotomy k ≥ N_req or k < N_req is trivially true; the content is (a) that the virtual objects satisfy the properties used when k ≥ N_req, and (b) the case k < N_req (V.3.3.6). The two routes below are v2 readings; the survey says only that the virtual Julia sets contain the critical orbit up to an appropriate number of first returns."
+  },
+  {
+   "id": "V.3.3.5.1",
+   "parent": "V.3.3.5",
+   "title": "Direct route: the steps run verbatim for the first N_req returns",
+   "statement": "The bushes 𝕭, rectangles R, lifts R^{(s)} (s ≤ 10 pbar), immersions ι^s and the iterations of the Wave Lemma exist as virtual objects for s ≤ N_req and have the properties used in V.3.3.1-V.3.3.4.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.3.3.5.1.1",
+   "parent": "V.3.3.5.1",
+   "title": "Returns used in total",
+   "statement": "N_req ≤ C₁(pbar)·p_n with C₁ = max over: stabilization ≤ 3p_n + C, q = (10 pbar + 3)p_n, q′ = 10 pbar p_n, 2p_n, lifts R^{(s)}, s ≤ 10 pbar (≤ 10 pbar p_1 returns), the bounded iterations of Lemma 3.2, and n ≤ M³ + M for the Wave Lemma.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Theorem 4.1 proof, Theorem 6.1 proof, §5, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Each count is stated in the papers separately; the sum is the v2 bookkeeping."
+  },
+  {
+   "id": "V.3.3.5.1.2",
+   "parent": "V.3.3.5.1",
+   "title": "Only forward invariance of the bushes is used (Remark 6.3)",
+   "statement": "Remark 6.3: the argument of §6 uses about 𝔅_{a+1}[1] only that it is forward invariant and disjoint from 𝔅_a[1]. For lifts R^{(s)}, s ≤ k, invariance up to s steps suffices.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Remark 6.3, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    }
+   ],
+   "pitfalls": "Reading of the argument by v2."
+  },
+  {
+   "id": "V.3.3.5.1.3",
+   "parent": "V.3.3.5.1",
+   "title": "Virtual lifts of rectangles are univalent for s ≤ k",
+   "statement": "The pullback R^{(s)} of R along the first s returns, s ≤ k, is mapped univalently onto R and connects the pullbacks of the bushes; it is disjoint from the critical orbit beyond the k-th return.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "needs_def": "virtual bush, pullbacks along partial returns"
+  },
+  {
+   "id": "V.3.3.5.2",
+   "parent": "V.3.3.5",
+   "title": "Shadowing route: transport from a genuinely renormalizable parameter in the same piece",
+   "statement": "Let Ω_N(c) be the parameter piece of depth N = N_req containing c. There is c′ ∈ M(s) ∩ Ω_N(c) (genuinely renormalizable of type M(s)) and a K-qc map conjugating the first N levels of f_c and f_{c′} with K = e^{2 d_Ω(c,c′)}; the degeneration of c up to level N is at most K times that of c′, and for c′ the genuine theory applies.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Royden: the Kobayashi metric of a Teichmuller space is the Teichmuller metric; for the disc of motion the dilatation of the lambda-lemma is e^{d}.",
+     "verdict": "transfers-as-theorem",
+     "source": "Royden 1971; Gardiner-Lakic"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.1",
+   "parent": "V.3.3.5.2",
+   "title": "The shadow exists",
+   "statement": "For every c with k_s(c) ≥ N the piece Ω_N^{(s)}(c) contains a parameter of the satellite copy M(s) (indeed the whole copy).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Needs the parameter puzzle of the virtual levels; piece boundaries are parameter rays landing at roots of satellite subcopies."
+  },
+  {
+   "id": "V.3.3.5.2.2",
+   "parent": "V.3.3.5.2",
+   "title": "Transport of widths from c′ to c",
+   "statement": "𝒲_s^{(N)}(c) ≤ K·𝒲(c′) + O(1), K = e^{2 d_Ω(c,c′)}.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.3.3.5.2.2.1",
+   "parent": "V.3.3.5.2.2",
+   "title": "Holomorphic motion of the first N levels over the piece",
+   "statement": "The first N levels of the puzzle of f_{c′′} move holomorphically with c′′ ∈ Ω_N(c) (structural stability of the first N levels).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Douady-Hubbard 1985; Lyubich, Acta Math. 178 (1997), parameter puzzle",
+     "what": "stability of puzzle pieces in parameter pieces",
+     "verified": false
+    }
+   ],
+   "pitfalls": "For virtual levels the first N levels include the critical-orbit points up to k returns."
+  },
+  {
+   "id": "V.3.3.5.2.2.2",
+   "parent": "V.3.3.5.2.2",
+   "title": "Lambda-lemma: qc extension with dilatation at most e^{d}",
+   "statement": "A holomorphic motion over a disc extends to a qc motion with dilatation (R + r)/(R − r) at distance r from the centre of the disc B(0,R), i.e. e^{d} with d the hyperbolic distance.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mane-Sad-Sullivan 1983; Slodkowski 1991, Holomorphic motions and polynomial hulls, Proc. AMS 111",
+     "what": "lambda-lemma, extension theorem",
+     "verified": false
+    }
+   ],
+   "related": [
+    "MLC.Research.WV2.lambda_dilatation_round",
+    "MLC.Research.WV2.hypDist_disc"
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.2.3",
+   "parent": "V.3.3.5.2.2",
+   "title": "Widths change at most by the dilatation",
+   "statement": "If φ is a K-qc conjugacy of the first N levels then 𝒲(φ(F)) ≤ K·𝒲(F).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/QuasiInvariance.lean",
+     "what": "extWidth_loopFamily_le_map: C¹ qc embeddings change extremal widths by at most K",
+     "verified": true,
+     "url": "repo:Mlc/Research/QuasiInvariance.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.2.4",
+   "parent": "V.3.3.5.2.2",
+   "title": "Bounded hyperbolic distance from the modulus of the nest",
+   "statement": "d_Ω(c,c′) ≤ 12 exp(−2π μ) whenever μ = mod(Ω∖Ω′) ≥ log 8/(2π), c,c′ ∈ Ω′ ⊂ Ω Jordan disks; μ ≥ m/(B d) for m nested parameter annuli (V.6.3).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "This is the same estimate as V.6.4.3.2: the hyperbolic diameter of a deep parameter piece is controlled by the modulus around it."
+  },
+  {
+   "id": "V.3.3.5.2.2.4.1",
+   "parent": "V.3.3.5.2.2.4",
+   "title": "Riemann map and conformal invariance",
+   "statement": "The Riemann map φ : Ω → 𝔻 with φ(c) = 0 preserves the hyperbolic distance and the modulus mod(Ω∖Ω′) = mod(𝔻∖φ(Ω′)).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "needs_def": "Riemann mapping theorem"
+  },
+  {
+   "id": "V.3.3.5.2.2.4.2",
+   "parent": "V.3.3.5.2.2.4",
+   "title": "Grötzsch estimate and the exponential bound",
+   "statement": "For E = φ(Ω′) ∋ 0 with a point z, |z| = r: μ ≤ log(4/r)/(2π) (Grötzsch), hence d_𝔻(0,z) = log((1+r)/(1−r)) ≤ 12 e^{−2π μ} if μ ≥ log 8/(2π).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lehto-Virtanen, Quasiconformal mappings in the plane, ch. II §1 (Groetzsch ring)",
+     "what": "modulus of the Groetzsch ring ≤ log(4/r) (constant not verified)",
+     "verified": false
+    }
+   ],
+   "pitfalls": "The Lean theorem is the arithmetic from the Grötzsch bound to the hyperbolic distance; the Grötzsch bound itself is the premise.",
+   "lean": [
+    "MLC.Research.WV2.hypDist_le_of_modulus"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3",
+   "parent": "V.3.3.5.2.2.4",
+   "title": "Nest modulus: m annuli of modulus ≥ 1/(B d) each",
+   "statement": "mod(Ω_N∖Ω_{N+m}) ≥ m/(B d_max), B the bound of the virtual tower, d_max the maximal degree of the phase–parameter maps.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.1",
+   "parent": "V.3.3.5.2.2.4.3",
+   "title": "Parameter annulus modulus ≥ virtual annulus modulus / degree",
+   "statement": "mod(P_k∖P_{k+1}) ≥ mod(V_k∖V_{k+1})/d_k, with d_k the degree of the phase–parameter map (the proper-map route of V.6.3.2).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Instance of V.6.3.2; see there for the decomposition."
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.2",
+   "parent": "V.3.3.5.2.2.4.3",
+   "title": "The virtual annulus has modulus at least 1/B",
+   "statement": "If the virtual tower has W_k ≤ B for all k, then the modulus of the k-th level annulus is ≥ 1/B (the width is the reciprocal modulus: LevelTower.modulus_eq), as used in LevelGeometry.virtualNest.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean",
+     "what": "modulus_eq: modulus k = (width k)⁻¹",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelTower.lean"
+    },
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean",
+     "what": "virtualNest: ofReal B⁻¹ ≤ L.modulus k from width k ≤ B",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelGeometry.lean"
+    }
+   ],
+   "pitfalls": "Also inside the proof of LevelGeometry.virtualNest.",
+   "lean": [
+    "MLC.Research.WV2.modulus_ge_of_width_le"
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.3",
+   "parent": "V.3.3.5.2.2.4.3",
+   "title": "Superadditivity of the modulus of nested annuli",
+   "statement": "Disjoint essential annuli A_1..A_m ⊂ A nested in order: mod(A) ≥ Σ mod(A_j) (Grötzsch).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/NestModulus.lean",
+     "what": "moduli of annuli of a nest add up",
+     "verified": true,
+     "url": "repo:Mlc/Research/NestModulus.lean"
+    },
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_series",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.3.1",
+   "parent": "V.3.3.5.2.2.4.3.3",
+   "title": "Crossing curves of A cross every A_j in series",
+   "statement": "Every curve joining the boundary components of A contains a curve joining the boundary components of each A_j, the pieces lying in the pairwise disjoint A_j.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.3.2",
+   "parent": "V.3.3.5.2.2.4.3.3",
+   "title": "The crossing extremal length of a series adds",
+   "statement": "λ_cross(A) ≥ Σ_j λ_cross(A_j) for crossing families in series, and mod(A) = λ_cross(A).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.3.2.1",
+   "parent": "V.3.3.5.2.2.4.3.3.2",
+   "title": "Series law for the extremal length of families in series",
+   "statement": "Γ crossing regions Ω₁, Ω₂ in series, Γ_j ⊂ curves supported in Ω_j: λ(Γ) ≥ λ(Γ₁) + λ(Γ₂) (repository: extLength_series; arithmetic: inv_hsum).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_series",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ],
+   "related": [
+    "MLC.Research.WV2.inv_hsum"
+   ]
+  },
+  {
+   "id": "V.3.3.5.2.2.4.3.3.2.2",
+   "parent": "V.3.3.5.2.2.4.3.3.2",
+   "title": "Duality: the modulus is the extremal length of the crossing family",
+   "statement": "For an annulus A, the extremal width of the family of loops separating the boundary components equals the extremal length of the family of arcs joining them (Beurling–Ahlfors duality).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Ahlfors, Conformal invariants, ch. 4 (reciprocal families)",
+     "what": "duality of conjugate extremal distances",
+     "verified": false
+    }
+   ],
+   "needs_def": "crossing arcs as measures and the duality (LevelTower defines the modulus through loops only; RoundAnnulus.lean has the round case)"
+  },
+  {
+   "id": "V.3.3.5.2.3",
+   "parent": "V.3.3.5.2",
+   "title": "The shadow is genuinely renormalizable",
+   "statement": "For c′ ∈ M(s) the genuine estimates (DL23a Thm 6.1, Thm 7.1, KKL Thm A) hold with constants depending only on pbar.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107",
+     "what": "Theorems 6.1 and 7.1, statements read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2309.02107"
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272",
+     "what": "Theorem A (beau bounds), statement read in §1",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2606.27272"
+    }
+   ]
+  },
+  {
+   "id": "V.3.3.6",
+   "parent": "V.3.3",
+   "title": "Short-escape alternative: the critical orbit leaves the virtual hull before N_req returns",
+   "statement": "If k_s(c) < N_req(pbar, p_n), the degeneration at the virtual level s is controlled by the primitive-type argument for the decoration that the critical orbit enters, or passes to the next level M(s+1) of the canonical sequence, with constants depending only on pbar.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, MLC conjecture and renormalization theory (survey), arXiv:2512.24171",
+     "what": "§4.5: canonical sequence M(0) ⊋ ... ⊋ M(n+1), M_1 in decorations, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2512.24171"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "complex dynamics",
+     "analogy": "Kahn-Lyubich local connectivity for primitive/non-renormalizable unicritical maps: the same estimates with bounded return times without the renormalization hypothesis.",
+     "verdict": "template-only",
+     "source": "Kahn-Lyubich, arXiv:math/0609046"
+    }
+   ],
+   "pitfalls": "No source treats this case; it is where the survey's \"appropriate number of first returns\" is used. Primitive cases are controlled by the Covering Lemma and QA Law with short return times (Kahn–Lyubich)."
+  },
+  {
+   "id": "V.3.3.6.1",
+   "parent": "V.3.3.6",
+   "title": "Finitely many combinatorial types",
+   "statement": "The parameters with k_s(c) < N_req lie in at most pbar^{N_req} parameter pieces of depth < N_req (branching ≤ pbar per level), each of finite combinatorial type.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Counting; needs the piece structure of V.3.3.5.2.1."
+  },
+  {
+   "id": "V.3.3.6.2",
+   "parent": "V.3.3.6",
+   "title": "Degeneration after the escape",
+   "statement": "After the critical orbit leaves the hull at return j < N_req, the first ql renormalization is primitive (M_1) or the next satellite level M(s+1); the width at level s is bounded by a constant K(pbar, N_req) times the width at that level, plus a constant.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "May be false: near a parabolic or near-neutral boundary the width of the next level is not controlled by a constant depending only on pbar."
+  },
+  {
+   "id": "V.6.1.1",
+   "parent": "V.6.1",
+   "title": "Shrinking form of the virtual transfer",
+   "statement": "For a geometry G: VirtualTransfer ⟺ for every c ∈ M∖int M virtual with a virtual tower bounded by some B > 0, there is a connected nest of open neighbourhoods of c in M (open pieces, compact closures, nested, connected) whose closures shrink to {c}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "The budget of the separation estimate plays no role (see V.9.3).",
+   "lean": [
+    "MLC.Research.WV2.virtualTransfer_iff_shrinking"
+   ]
+  },
+  {
+   "id": "V.6.1.2",
+   "parent": "V.6.1",
+   "title": "Shrinking nest ⟺ nest with divergent moduli",
+   "statement": "For S ⊂ ℂ and c: there is a connected nest around c in S with kernel {c} (shrinking) iff there is a connected nest around c in S whose annuli have moduli with infinite sum. The Grötzsch–Teichmüller estimate gives \"divergent ⇒ shrinking\"; a shrinking nest has a subnest with divergent moduli.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/DivergentNest.lean",
+     "what": "divergent moduli ⇒ shrinking (Grötzsch-Teichmüller)",
+     "verified": true,
+     "url": "repo:Mlc/Research/DivergentNest.lean"
+    },
+    {
+     "ref": "Mlc/Research/NestModulus.lean",
+     "what": "moduli of nested annuli",
+     "verified": true,
+     "url": "repo:Mlc/Research/NestModulus.lean"
+    }
+   ],
+   "lean": [
+    "MLC.Research.WV2.hasShrinkingNest_iff_divergent"
+   ]
+  },
+  {
+   "id": "V.6.1.3",
+   "parent": "V.6.1",
+   "title": "Separation-estimate form for linear loss budgets",
+   "statement": "For a return budget b with linear loss control: a ParameterRealization of S at c with budget b (a connected nest with the separation estimate) exists iff c has a shrinking nest in S.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "So the budget is irrelevant for the existence question; the separation estimate carries no information beyond shrinking.",
+   "lean": [
+    "MLC.Research.WV2.nonempty_parameterRealization_iff"
+   ]
+  },
+  {
+   "id": "V.6.2.2.1",
+   "parent": "V.6.2.2",
+   "title": "Abstract measure core of the zero-area argument",
+   "statement": "Let ρ, σ, ν be measures on α, f : α → α, K measurable with K′ := ∪_{j ≥ 1} f^j(K) measurable and disjoint from K; ρ(E) ≤ σ(f(E)) for measurable E ⊆ K ∪ K′; σ ≤ ρ + ν; ρ(K′) < ∞. Then ρ(K) ≤ ν(K′), hence ρ(K) ≤ M if ν(α) ≤ M.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "Lemma 1 (the metric inequalities), statement read; the abstract form is v2",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    }
+   ],
+   "pitfalls": "Needs only K ∩ K′ = ∅ and the finiteness ρ(K′) < ∞ (without it the conclusion fails: not_wandering_core_without_finiteness); the bound is sharp (wandering_core_sharp: a Dirac model with ρ(K) = ν(K′)). f(K ∪ K′) = K′ is image_union_tail.",
+   "lean": [
+    "MLC.Research.WV2.wandering_core_le",
+    "MLC.Research.WV2.wandering_core"
+   ],
+   "related": [
+    "MLC.Research.WV2.wandering_null_of_subinvariant",
+    "MLC.Research.WV2.wandering_core_sharp",
+    "MLC.Research.WV2.not_wandering_core_without_finiteness"
+   ]
+  },
+  {
+   "id": "V.6.2.2.2",
+   "parent": "V.6.2.2",
+   "title": "Petersen's Theorem 1 in abstract form: divergent densities force zero area",
+   "statement": "K wandering measurable (K ∩ K′ = ∅, K′ measurable); r_n : α → [0,∞] densities with measures σ_n, ν_n(α) ≤ M < ∞ such that ∫_E r_n² ≤ σ_n(f(E)) for E ⊆ K ∪ K′, σ_n ≤ ∫ r_n² + ν_n, ∫_{K′} r_n² < ∞, and r_n → ∞ uniformly on K. Then m(K) = 0.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "Theorem 1 and Lemma 1, read; the abstract form is v2",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    }
+   ],
+   "pitfalls": "The hyperbolic input (the measures σ_n, ν_n and the covering inequality) is a hypothesis here.",
+   "lean": [
+    "MLC.Research.WV2.measure_eq_zero_of_wandering_densities"
+   ],
+   "related": [
+    "MLC.Research.WV2.measure_eq_zero_of_large_density"
+   ]
+  },
+  {
+   "id": "V.6.2.2.3",
+   "parent": "V.6.2.2",
+   "title": "Hyperbolic input: the metrics of ℂ∖X_n satisfy the hypotheses",
+   "statement": "For finite sets Z_n, Y_n of periodic points with Q_c : ℂ∖Z_n → ℂ∖Y_n a covering, the hyperbolic densities ρ_n of ℂ∖Z_n and σ_n of ℂ∖Y_n satisfy ρ_n ≤ f^*σ_n on K ∪ K′, and σ_n − ρ_n has total mass ≤ M independent of n (area gain of removing finitely many points).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "Lemma 1, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    },
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 2 (area gain ≤ 2π·#Q), statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ],
+   "pitfalls": "Mathlib has no hyperbolic metric of a punctured plane (uniformization); the disc is the only domain with an elementary density."
+  },
+  {
+   "id": "V.6.2.2.3.1",
+   "parent": "V.6.2.2.3",
+   "title": "Schwarz–Pick and the covering isometry",
+   "statement": "A holomorphic map between hyperbolic domains does not increase the hyperbolic metric; a covering is a local isometry; so ρ_n ≤ f^*σ_n (ρ_n(z) ≤ |f′(z)|σ_n(f(z))) on ℂ∖Z_n ⊂ f⁻¹(ℂ∖Y_n).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Lean: the unit disc and the concentric discs only.",
+   "related": [
+    "MLC.Research.WV2.schwarz_pick_deriv",
+    "MLC.Research.WV2.hypDensity_mul_deriv_le",
+    "MLC.Research.WV2.hypArea_image_le",
+    "MLC.Research.WV2.hypDensity_ball_mono"
+   ]
+  },
+  {
+   "id": "V.6.2.2.3.2",
+   "parent": "V.6.2.2.3",
+   "title": "Area gain of removing finitely many points",
+   "statement": "For a disk X and finite Q ⊂ X: 0 ≤ (Area_{X∖Q} − Area_X)(E) ≤ 2π·#Q for every measurable E ⊆ X∖Q; with E = ℂ∖Z_n the defect ν_n = σ_n − ρ_n has mass ≤ 2π·#(Y_n∖Z_n).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Lemma 2 as quoted from [DPSU26], statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.6.2.2.3.3",
+   "parent": "V.6.2.2.3",
+   "title": "Finiteness of ρ_n(K′)",
+   "statement": "K′ lies at positive hyperbolic distance from the punctures Z_n, so the density ρ_n is bounded on K′ and ρ_n(K′) < ∞.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "K′ must avoid a neighbourhood of Z_n (periodic points of high period)."
+  },
+  {
+   "id": "V.6.2.2.4",
+   "parent": "V.6.2.2",
+   "title": "Dynamical input: K_∞ is wandering and the densities diverge on it",
+   "statement": "For the nested filled-in little Julia sets K_n (period p_n → ∞) with K_∞ = ∩K_n: the images f^j(K_∞), j ≥ 0, are pairwise disjoint (up to a null set) and f is injective on K_∞ ∪ K′; and the hyperbolic densities ρ_n of ℂ∖X_n (X_n the repelling periodic points of period ≤ n) tend to ∞ uniformly on K_∞.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "Theorem 1 and its proof, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    }
+   ],
+   "pitfalls": "The disjointness of the images is as in the statement of V.6.2.2; the uniform divergence is the density of repelling points in J near K_∞."
+  },
+  {
+   "id": "V.6.2.2.5",
+   "parent": "V.6.2.2",
+   "title": "Virtual hulls: partially invariant nests and the tail term",
+   "statement": "For hulls T_n that are invariant only up to N_n first returns: ρ(K) ≤ ν(tail_N) + σ(f^{N+1}K); zero area of ∩T_n needs σ_n(f^{N_n+1}(K_∞)) = o(ρ_n(K_∞)) for a choice N_n → ∞.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "bfs": [
+    {
+     "field": "ergodic theory",
+     "analogy": "Hopf decomposition: a conservative non-singular map has no wandering sets of positive measure, and a wandering set has f^j(K) disjoint; a partially invariant window is a finite-horizon version of wandering.",
+     "verdict": "template-only",
+     "source": "Krengel, Ergodic theorems; Aaronson, An introduction to infinite ergodic theory"
+    },
+    {
+     "field": "probability",
+     "analogy": "Borel–Cantelli: summable areas of the images f^j(K) force the images to have vanishing area; here the images are disjoint subsets of a bounded region.",
+     "verdict": "template-only",
+     "source": ""
+    }
+   ],
+   "pitfalls": "Virtual hulls are only partially invariant, need not be wandering or fat. The tail term is the obstruction (V.6.2.2.5.2 shows it cannot be dropped)."
+  },
+  {
+   "id": "V.6.2.2.5.1",
+   "parent": "V.6.2.2.5",
+   "title": "Window inequality",
+   "statement": "For K and tail_N(K) = ∪_{1≤j≤N} f^j(K) measurable and disjoint, σ ≤ ρ + ν: ρ(K) ≤ ν(tail_N K) + σ(f^{N+1}K).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.wandering_window"
+   ],
+   "related": [
+    "MLC.Research.WV2.image_union_tailN_subset"
+   ]
+  },
+  {
+   "id": "V.6.2.2.5.2",
+   "parent": "V.6.2.2.5",
+   "title": "The tail term is necessary and sharp",
+   "statement": "For every N there is a model (cyclic rotation of ZMod(N+2)) with all hypotheses of the window inequality, ρ(K) = ν(tail_N K) + σ(f^{N+1}K) and ρ(K) > ν(tail_N K).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "So a window of finitely many images does not give the bound ρ(K) ≤ ν(tail_N K).",
+   "lean": [
+    "MLC.Research.WV2.wandering_window_sharp"
+   ]
+  },
+  {
+   "id": "V.6.2.2.5.3",
+   "parent": "V.6.2.2.5",
+   "title": "Control of the tail term for the virtual nest",
+   "statement": "There are N_n → ∞ with σ_n(f^{N_n+1}(K_∞)) → 0, with σ_n the hyperbolic area measure of ℂ∖Y_n.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The images f^j(K_∞) are disjoint of total Euclidean area ≤ area of a disc, but σ_n ≥ Euclidean area near K_∞ and the number of punctures grows with n."
+  },
+  {
+   "id": "V.6.2.2.6",
+   "parent": "V.6.2.2",
+   "title": "Zero area is not a point",
+   "statement": "Area(K_∞) = 0 does not give K_∞ = {c}: K_∞ can be non-locally connected with diameter close to 1 (Sørensen, quoted by Petersen); for fat hulls (kernel with the same area as its closure) a zero-area kernel gives diameters → 0 (CopyChains: tendsto_diam_zero_iff_volume_kernel_zero).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "remark on Sørensen's examples, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    },
+    {
+     "ref": "Mlc/Research/CopyChains.lean",
+     "what": "tendsto_diam_zero_iff_volume_kernel_zero",
+     "verified": true,
+     "url": "repo:Mlc/Research/CopyChains.lean"
+    }
+   ],
+   "pitfalls": "So V.6.2.2 can only give shrinking for hulls known to be fat."
+  },
+  {
+   "id": "V.6.3.1",
+   "parent": "V.6.3",
+   "title": "Chart route: K-qc charts of the virtual annuli into the parameter annuli",
+   "statement": "Chart data for all virtual c with bounded towers gives VirtualComparison with Kd = K.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.3.1.1",
+   "parent": "V.6.3.1",
+   "title": "From chart data to the comparison and to the transfer",
+   "statement": "If for every virtual c with a bounded tower there are a level tower L, a connected nest D in M around c, K > 0 and chart data (K-quasiconformal embeddings of the virtual annuli into the parameter annuli), then VirtualComparison holds, hence VirtualTransfer.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "Closed in Lean: the hypothesis is exactly the existence of PhaseChartData.",
+   "lean": [
+    "MLC.Research.WV2.comparison_of_charts",
+    "MLC.Research.WV2.virtualComparison_of_charts",
+    "MLC.Research.WV2.virtualTransfer_of_charts"
+   ]
+  },
+  {
+   "id": "V.6.3.1.2",
+   "parent": "V.6.3.1",
+   "title": "Chart data exists for the virtual levels",
+   "statement": "For every virtual c ∈ M∖int M with a virtual tower bounded by B there are a connected nest D around c in M, K > 0 and K-quasiconformal embeddings of the annuli of the virtual levels (domains target∖filled) into the annuli of the nest (the PhaseChartData of the Lean theorems).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Phase-parameter transfer as a holomorphic motion: the Mane-Sad-Sullivan lambda-lemma gives qc charts with dilatation e^{hyperbolic distance}; Royden: this is the Kobayashi/Teichmuller metric of the parameter disc.",
+     "verdict": "transfers-as-theorem",
+     "source": "Slodkowski 1991"
+    },
+    {
+     "field": "number theory",
+     "analogy": "Diophantine conditions (Brjuno numbers) control the near-neutral case n = 0 where the virtual period is unbounded: the sum of log q_{n+1}/q_n controls the moduli of the collars.",
+     "verdict": "template-only",
+     "source": "Yoccoz; Buff-Cheritat"
+    }
+   ],
+   "pitfalls": "PhaseChartData requires a qc EMBEDDING from the virtual annulus into the parameter annulus; a phase–parameter map of degree d > 1 has no such inverse. The proper-map route (V.6.3.2) needs no chart."
+  },
+  {
+   "id": "V.6.3.1.2.1",
+   "parent": "V.6.3.1.2",
+   "title": "Parameter nest from the virtual decorations",
+   "statement": "A connected nest D = (P_k) of open parameter pieces in M around c with compact closures such that the annulus of level k is P_k∖closure(P_{k+1}).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ParameterGeometry.lean",
+     "what": "ConnectedNest; PhaseParameter.lean",
+     "verified": true,
+     "url": "repo:Mlc/Research/ParameterGeometry.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.2",
+   "parent": "V.6.3.1.2",
+   "title": "Holomorphic motion and the λ-lemma with a collar-dependent dilatation",
+   "statement": "The implication \"a_k > 0 and a_{k+1} ≥ (1/B)/collarDilatation(a_k) for all k ⇒ Σ a_k = ∞\" (the bootstrap of the λ-lemma charts, K_k determined by the previous collar modulus a_k) holds for no B > 2π.",
+   "kind": "and",
+   "status": "false",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "pitfalls": "The bootstrap does not close: for B > 2π there are positive summable sequences satisfying a_{k+1} ≥ (1/B)/K(a_k). A chart dilatation bound independent of the previous collar is needed (conformal transfer above, or a different argument).",
+   "lean": [
+    "MLC.Research.WV2.bootstrap_counterexample_lambda"
+   ],
+   "related": [
+    "MLC.Research.WV2.bootstrap_counterexample",
+    "MLC.Research.WV2.lambda_dilatation_round",
+    "MLC.Research.WV2.collarDilatation_pos",
+    "MLC.Research.WV2.hypDist_disc"
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.2.1",
+   "parent": "V.6.3.1.2.2",
+   "title": "The λ-lemma dilatation in terms of the collar modulus",
+   "statement": "For a disc of motion B(0,R) and a parameter at distance r < R from its centre the dilatation (R + r)/(R − r) equals collarDilatation(log(R/r)/(2π)) = the function of the collar modulus a = log(R/r)/(2π).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.lambda_dilatation_round"
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.3",
+   "parent": "V.6.3.1.2",
+   "title": "Conformal univalent transfer: chart = inverse of Φ_k, K = 1",
+   "statement": "Φ_k is holomorphic, injective on the parameter annulus; its inverse is a conformal chart of the virtual annulus into the parameter annulus, with the target and filled sets of the virtual level mapped into the nest.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.3.1.2.3.1",
+   "parent": "V.6.3.1.2.3",
+   "title": "The phase–parameter map is holomorphic",
+   "statement": "Φ_k(c′) = f_{c′}^{l_k}(c′) (the critical value after the entry time l_k into the virtual level) is holomorphic on the parameter piece P_k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1
+  },
+  {
+   "id": "V.6.3.1.2.3.2",
+   "parent": "V.6.3.1.2.3",
+   "title": "Injectivity of Φ_k on the annulus",
+   "statement": "Φ_k is injective on P_k∖P_{k+1}.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.3.1.2.3.2.1",
+   "parent": "V.6.3.1.2.3.2",
+   "title": "Degree one by the argument principle",
+   "statement": "Φ_k : P_k∖P_{k+1} → V_k∖V_{k+1} is proper of degree 1, so injective.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.6.3.1.2.3.2.1.1",
+   "parent": "V.6.3.1.2.3.2.1",
+   "title": "Boundary correspondence of rays",
+   "statement": "Φ_k(∂P_k) ⊂ ∂V_k and Φ_k(∂P_{k+1}) ⊂ ∂V_{k+1}: parameter rays correspond to dynamical rays (Douady–Hubbard: Φ_M(c) = φ_c(c)).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Douady-Hubbard, Etude dynamique des polynomes complexes I-II (1984-85)",
+     "what": "the Mandelbrot set exterior map and parameter rays",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.3.2.1.2",
+   "parent": "V.6.3.1.2.3.2.1",
+   "title": "Winding number one",
+   "statement": "The winding number of Φ_k|∂P_k around any point of V_k∖Φ_k(∂P_k) is 1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "pitfalls": "Follows from the boundary correspondence if the rays are matched with multiplicity one."
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2",
+   "parent": "V.6.3.1.2.3.2",
+   "title": "Transversality: Φ_k has no critical points on the annulus",
+   "statement": "Φ_k′(c′) ≠ 0 for all c′ ∈ P_k∖P_{k+1}.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Thurston-Shishikura / Epstein transversality: the family of quadratic maps is transverse to the qc deformation space at every parameter; a critical point of Φ_k would give an invariant line field.",
+     "verdict": "caution",
+     "source": "Epstein, Transversality in holomorphic dynamics; Lyubich 1997"
+    },
+    {
+     "field": "algebraic geometry",
+     "analogy": "Φ_k is a polynomial in c′ (composition of polynomials); Bezout counts its zeros, but critical points of Φ_k have no a priori reason to avoid the annulus.",
+     "verdict": "irrelevant",
+     "source": ""
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.1",
+   "parent": "V.6.3.1.2.3.2.2",
+   "title": "Genuine satellite levels",
+   "statement": "For genuinely renormalizable satellite levels Φ_k is univalent on the parameter annulus (Lyubich 1997; Avila–Lyubich).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Lyubich, Dynamics of quadratic polynomials I-II, Acta Math. 178 (1997)",
+     "what": "parameter puzzle and the transversality of the phase-parameter map",
+     "verified": false
+    },
+    {
+     "ref": "Avila-Lyubich, Lebesgue measure of Feigenbaum Julia sets, Ann. of Math. 195 (2022)",
+     "what": "phase-parameter relation for Feigenbaum levels",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.2",
+   "parent": "V.6.3.1.2.3.2.2",
+   "title": "Virtual levels",
+   "statement": "Φ_k′ ≠ 0 on P_k∖P_{k+1} when the level is virtual (partial returns).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "At a virtual level Φ_k involves the critical orbit only up to its escape; the standard argument uses a quasiconformal deformation supported on the grand orbit of the virtual hull."
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.2.1",
+   "parent": "V.6.3.1.2.3.2.2.2",
+   "title": "Transversality may fail only at isolated points: restrict to a sub-annulus",
+   "statement": "Φ_k has at most D critical points in the annulus (it is a polynomial in c′ of bounded degree on the piece); on the complement of small discs around them Φ_k is locally univalent and a sub-annulus of modulus ≥ mod − C·D avoids them.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Reading by v2: gives only local univalence, not injectivity; combine with the degree bound of the proper-map route (V.6.3.2)."
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.2.2",
+   "parent": "V.6.3.1.2.3.2.2.2",
+   "title": "A critical point of Φ_k gives a non-trivial Beltrami deformation supported on the virtual hull",
+   "statement": "If Φ_k′(c₁) = 0 there is a Beltrami coefficient μ ≠ 0 on the grand orbit of the virtual hull of f_{c₁}, invariant for the first k returns, whose deformation does not move Φ_k(c₁) to first order.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Reading by v2 of the standard Thurston–Shishikura argument.",
+   "needs_def": "qc deformations of polynomials and their infinitesimal form (none in the repository)"
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.2.2.1",
+   "parent": "V.6.3.1.2.3.2.2.2.2",
+   "title": "The virtual hull carries no invariant line field up to k returns",
+   "statement": "No non-zero Beltrami coefficient supported on the virtual hull is invariant under the first k returns.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "Not implied by McMullen's theorem (that is for the full dynamics); uses that the hull has zero area (V.6.2.2.5) and is only partially invariant."
+  },
+  {
+   "id": "V.6.3.1.2.3.2.2.2.2.2",
+   "parent": "V.6.3.1.2.3.2.2.2.2",
+   "title": "Non-trivial deformation moves the critical value transversally",
+   "statement": "A non-zero invariant Beltrami coefficient on the grand orbit gives a holomorphic family of qc deformations through f_{c₁} with Φ_k stationary to first order, so Φ_k′(c₁) = 0 contradicts holomorphic transversality.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.3.2",
+   "parent": "V.6.3",
+   "title": "Proper-map route: no chart, comparison with the degree",
+   "statement": "Φ_k proper of degree d_k ≤ D and the crude degree bound give mod(virtual level k) ≤ D·mod(parameter annulus k), i.e. VirtualComparison with Kd = D, without any chart.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.3.2.1",
+   "parent": "V.6.3.2",
+   "title": "The phase–parameter map is a proper holomorphic map of degree d_k ≤ D between the annuli",
+   "statement": "Φ_k : P_k∖closure(P_{k+1}) → V_k∖closure(V_{k+1}) is holomorphic and proper of degree d_k ≤ 2^{c_k} ≤ D, c_k the number of critical returns between the levels k and k+1.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.6.3.2.1.1",
+   "parent": "V.6.3.2.1",
+   "title": "The phase–parameter map is holomorphic",
+   "statement": "Φ_k(c′) = f_{c′}^{l_k}(c′) (the critical value after the entry time l_k into the virtual level) is holomorphic on the parameter piece P_k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1
+  },
+  {
+   "id": "V.6.3.2.1.2",
+   "parent": "V.6.3.2.1",
+   "title": "Properness from the boundary correspondence",
+   "statement": "Boundary correspondence of rays as above implies that Φ_k maps the boundary components to the boundary components, hence is proper.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Douady-Hubbard 1984-85",
+     "what": "parameter rays land where the dynamical rays do",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.2.1.3",
+   "parent": "V.6.3.2.1",
+   "title": "Degree bound 2^{c_k}",
+   "statement": "The degree of Φ_k on the annulus is the number of solutions of f_{c′}^{l_k}(c′) = w, at most the number of times the critical value passes near the hull: ≤ 2^{c_k}.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Reading by v2; the degree is the winding number of Φ_k(∂P_k) around w and its bound by 2^{c_k} is not in any source."
+  },
+  {
+   "id": "V.6.3.2.2",
+   "parent": "V.6.3.2",
+   "title": "Crude degree bound for proper maps of annuli in repository terms",
+   "statement": "Φ proper holomorphic of degree d from the annulus A onto the annulus A′: W_loops(A′) ≤ d·W_loops(A) in the notation of LevelTower.modulus.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "Remark 7: mod(U∖Λ) ≥ mod(V∖B)/D (crude bound, [KL09, Lemma 4.5]), statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    },
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_pullback_le: λ(ΓY) ≤ d·λ(ΓX) for multiplicity ≤ d",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ],
+   "pitfalls": "The repository modulus is the width of LOOPS, at most the classical modulus; extLength_pullback_le applies to the crossing arcs (λ_cross = classical modulus), so the loop form needs the duality W_loops = λ_cross on the parameter annulus."
+  },
+  {
+   "id": "V.6.3.2.2.1",
+   "parent": "V.6.3.2.2",
+   "title": "Pullback of crossing arcs under a map of multiplicity ≤ d",
+   "statement": "λ_cross(A′) ≤ d·λ_cross(A) for a proper holomorphic map of degree d (area formula: multiplicity ≤ d).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extLength_pullback_le",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.2.2.2",
+   "parent": "V.6.3.2.2",
+   "title": "Duality on the parameter annulus",
+   "statement": "W_loops(A) = λ_cross(A) for every annulus A.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean",
+     "what": "the loop width is at most the classical modulus; equality for round annuli",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelTower.lean"
+    }
+   ],
+   "needs_def": "Beurling–Ahlfors duality (RoundAnnulus.lean: round case)"
+  },
+  {
+   "id": "V.6.3.2.2.3",
+   "parent": "V.6.3.2.2",
+   "title": "Loop width of the virtual annulus is at most its classical modulus",
+   "statement": "For every annulus A′: W_loops(A′) ≤ λ_cross(A′) (separating loops cross every arc joining the boundary components).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean",
+     "what": "extWidth_loopFamily_ge_radii / \"at most the classical modulus\"",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelTower.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.6.3.2.3",
+   "parent": "V.6.3.2",
+   "title": "Assembly: VirtualComparison with Kd = D from the inequalities",
+   "statement": "From mod(virtual level k) ≤ d_k·mod(parameter annulus k), d_k ≤ D, the statement VirtualComparison (∃ L, ∃ nest D, Kd with L.modulus k ≤ Kd·extWidth(D.loops k)) holds with Kd = D, and then the nest moduli are ≥ 1/(B D), add up to ∞ and the pieces shrink (LevelGeometry.virtualTransfer).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean",
+     "what": "virtualNest, virtualTransfer from VirtualComparison",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelGeometry.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.1",
+   "parent": "V.6.4",
+   "title": "Rigidity from uniform quasiconformal conjugacies (Lyubich, Acta Math. 178, §10-11; KKL Theorem B)",
+   "statement": "If f, g are combinatorially equivalent, the canonical level-n conjugacies h_n between the level-n puzzles have dilatation ≤ K independent of n, then f and g are conjugate by an affine map (rigidity).",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272",
+     "what": "Theorem B and §7, statements read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2606.27272"
+    },
+    {
+     "ref": "Lyubich, Dynamics of quadratic polynomials I-II, Acta Math. 178 (1997)",
+     "what": "§10-11 (Main Lemma, construction of the conjugacy)",
+     "verified": false
+    }
+   ],
+   "pitfalls": "Needs quasiconformal theory (not in Mathlib): the pull-back, compactness and the Beltrami argument are published but not formalized."
+  },
+  {
+   "id": "V.6.4.1.1",
+   "parent": "V.6.4.1",
+   "title": "From the Teichmüller diameter to the dilatation",
+   "statement": "d_T = (1/2) log K: a puzzle Teichmüller diameter ≤ D gives conjugacies of dilatation ≤ e^{2D}, and the Teichmüller distance is additive for compositions.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Definition-level: teichDist K := (1/2) log K.",
+   "lean": [
+    "MLC.Research.WV2.dilatation_le_exp_of_diam_le",
+    "MLC.Research.WV2.dilatation_eq_exp",
+    "MLC.Research.WV2.teichDist_mul"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.6.4.1.2",
+   "parent": "V.6.4.1",
+   "title": "Pull-back does not increase the dilatation",
+   "statement": "The conjugacy h_{n+1} obtained by lifting h_n through the holomorphic maps f, g has K(h_{n+1}) ≤ K(h_n), so K(h_n) ≤ K(h_0) for all n.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "The arithmetic of the induction; the lifting itself is a statement about the dynamics.",
+   "lean": [
+    "MLC.Research.WV2.dilatation_le_first"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.6.4.1.3",
+   "parent": "V.6.4.1",
+   "title": "Compactness",
+   "statement": "Normalized K-quasiconformal maps form a compact family; a subsequence of the h_n converges to a K-quasiconformal h_∞ conjugating f to g on the intersection of the puzzle pieces.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lehto-Virtanen, Quasiconformal mappings in the plane, ch. II",
+     "what": "compactness of normalized K-qc maps",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.1.4",
+   "parent": "V.6.4.1",
+   "title": "The Beltrami coefficient is supported on a null set",
+   "statement": "μ_{h_∞} is supported on K_∞ = ∩ puzzle pieces of the critical point; Area(K_∞) = 0 (Petersen/Lyubich), so μ = 0 a.e.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328",
+     "what": "Theorem 1, statement read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2610.33328"
+    }
+   ],
+   "pitfalls": "See V.6.2.2 for the abstract core; for puzzle pieces (not little Julia sets) the zero-area statement is Lyubich's."
+  },
+  {
+   "id": "V.6.4.1.5",
+   "parent": "V.6.4.1",
+   "title": "Weyl lemma and Douady–Hubbard uniqueness",
+   "statement": "h_∞ is 1-qc, hence conformal, and conjugates f to g; two polynomial-like maps with a conformal hybrid conjugacy are affinely conjugate.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Douady-Hubbard, On the dynamics of polynomial-like mappings, Ann. ENS 18 (1985)",
+     "what": "straightening and uniqueness",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.2",
+   "parent": "V.6.4",
+   "title": "Beau bounds are uniform in the family; per-tower a priori bounds are not",
+   "statement": "The hypothesis of Theorem B is a bound K depending only on the family of towers (beau bounds, valid from a level depending on the tower); the programme provides APrioriBounds per tower.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "Lemma T/VT of the programme uses the per-tower bound alone."
+  },
+  {
+   "id": "V.6.4.2.1",
+   "parent": "V.6.4.2",
+   "title": "Beau bounds give a priori bounds for each tower",
+   "statement": "BeauBounds 𝒯 K, T ∈ 𝒯 ⇒ T.APrioriBounds.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.aPrioriBounds_of_beau"
+   ],
+   "related": [
+    "MLC.Research.WV2.beauBounds_of_uniform",
+    "MLC.Research.WV2.BeauBounds.mono",
+    "MLC.Research.WV2.BeauBounds.union"
+   ]
+  },
+  {
+   "id": "V.6.4.2.2",
+   "parent": "V.6.4.2",
+   "title": "Per-tower a priori bounds do not give beau bounds",
+   "statement": "There is a family 𝒯 of towers, each with APrioriBounds, such that no K is a beau bound of 𝒯 (towers of constant width m + 1).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.not_beau_of_perTower"
+   ],
+   "related": [
+    "MLC.Research.WV2.constWidthTower"
+   ]
+  },
+  {
+   "id": "V.6.4.2.3",
+   "parent": "V.6.4.2",
+   "title": "Uniform constants of the record argument give beau bounds",
+   "statement": "If every tower of 𝒯 has the jump cap (C₀,B₀) and the linear dichotomy with the same (c, A, n₀), 2 ≤ c 2^{n₀}, then BeauBounds 𝒯 (max(2A/c, 2B₀/C₀) + 1).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "pitfalls": "The abstract recursion is closed in Lean; the open part is that the constants of VG2 and VD2 are uniform over the virtual families."
+  },
+  {
+   "id": "V.6.4.2.3.1",
+   "parent": "V.6.4.2.3",
+   "title": "The abstract uniform recursion",
+   "statement": "A sequence with 2w(k+n₀) ≤ w(k) + E is eventually ≤ E + 1; hence uniform constants of the jump cap and of the linear dichotomy give beau bounds.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WV2.eventually_le_of_half",
+    "MLC.Research.WV2.beauBounds_of_uniform_constants"
+   ]
+  },
+  {
+   "id": "V.6.4.2.3.2",
+   "parent": "V.6.4.2.3",
+   "title": "Uniform jump cap over the virtual families",
+   "statement": "There are C₀, B₀ with LargePeriodJumpCap/JumpCap (C₀,B₀) for every tower of the virtual families (VG2 with constants independent of c).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The programme's VirtualJumpCap has constants P₀, C₀, B₀ existentially quantified per parameter."
+  },
+  {
+   "id": "V.6.4.2.3.3",
+   "parent": "V.6.4.2.3",
+   "title": "Uniform linear dichotomy over the virtual families",
+   "statement": "For C = C₀ there are c, A, n₀ with the dichotomy at distance n₀ for every tower of the virtual families (VD2 with constants independent of c).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "The per-parameter statement VirtualLinearDichotomy hides the dependence of A on the combinatorics."
+  },
+  {
+   "id": "V.6.4.3",
+   "parent": "V.6.4",
+   "title": "Bounded puzzle Teichmüller diameter for the virtual families",
+   "statement": "sup_M diam(M) < ∞ over the copies M of the virtual families (types in infinitely many limbs), where diam(M) is the maximal Teichmüller distance between the level-n puzzle boundaries of two polynomials in M.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272",
+     "what": "§7, definition of diam(M) and Theorems B, C, read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2606.27272"
+    },
+    {
+     "ref": "Dudko-Kapiamba-Lyubich-Petersen, Elephant puzzles (in preparation)",
+     "what": "parabolic tails",
+     "verified": false
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Bers/Royden: d_T between points of a Teichmuller space is bounded by the Kobayashi distance of any holomorphic disc through them; the parameter piece is such a disc.",
+     "verdict": "transfers-as-theorem",
+     "source": "Royden 1971; Gardiner-Lakic"
+    },
+    {
+     "field": "potential theory",
+     "analogy": "Hyperbolic diameter of a compact set in a disc is controlled by the modulus of the surrounding ring (Teichmuller modulus theorem); the Groetzsch ring is the extremal case.",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Lectures on quasiconformal mappings"
+    },
+    {
+     "field": "group theory",
+     "analogy": "Mostow-type rigidity: uniformly quasi-isometric deformations plus compactness and ergodicity of the action force conformality.",
+     "verdict": "template-only",
+     "source": ""
+    }
+   ],
+   "pitfalls": "This is v2's reduction of the bounded diameter to nest moduli; KKL state it as an additional hypothesis and prove it only for parabolic tails (modulo DKLP). The reduction is plausible but unchecked against KKL §7."
+  },
+  {
+   "id": "V.6.4.3.1",
+   "parent": "V.6.4.3",
+   "title": "Teichmüller distance of the level-n puzzle boundaries ≤ hyperbolic distance in the piece",
+   "statement": "d_T(I^n(f), I^n(g)) ≤ d_{Ω_n}(f,g) for all f, g ∈ Ω_n, with Ω_n the parameter piece of depth n containing both.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.6.4.3.1.1",
+   "parent": "V.6.4.3.1",
+   "title": "Holomorphic motion of the level-n puzzle boundary over the parameter piece",
+   "statement": "For the parameter piece Ω_n (the connected component of parameters whose first n puzzle levels have the combinatorics of c) the level-n puzzle boundary I^n(f_{c′}) moves holomorphically with c′ ∈ Ω_n.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Douady-Hubbard 1985; Lyubich, Acta Math. 178 (1997), parameter puzzle: structural stability of the first n levels",
+     "what": "stability of puzzle pieces over parameter pieces",
+     "verified": false
+    }
+   ],
+   "pitfalls": "For virtual levels the puzzle boundary involves critical-orbit points up to k returns."
+  },
+  {
+   "id": "V.6.4.3.1.1.1",
+   "parent": "V.6.4.3.1.1",
+   "title": "Persistence of periodic points",
+   "statement": "A repelling periodic point z_0 of f_{c₀} of period p with |multiplier| > 1 continues to a holomorphic family z(c′) of repelling periodic points on the piece, as long as no parabolic parameter of period dividing p lies in it.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.6.4.3.1.1.1.1",
+   "parent": "V.6.4.3.1.1.1",
+   "title": "No parabolic parameter in the piece",
+   "statement": "The parameter piece Ω_n contains no c′ with a periodic cycle of period ≤ n and multiplier 1 (the piece is bounded by parameter rays landing at such parameters).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.6.4.3.1.1.1.2",
+   "parent": "V.6.4.3.1.1.1",
+   "title": "Holomorphic implicit function theorem for f_{c}^p(z) = z",
+   "statement": "F(c,z) = f_c^p(z) − z is polynomial in (c,z), ∂_zF(c₀,z_0) = λ − 1 ≠ 0 for the multiplier λ with |λ| > 1; so z(c) is holomorphic near c₀.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mathlib, HasStrictFDerivAt.implicitFunction (any complete normed field)",
+     "what": "implicit function theorem over ℂ",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.1.1.2",
+   "parent": "V.6.4.3.1.1",
+   "title": "Preperiodic points and equipotentials",
+   "statement": "Preperiodic points are branches of f_c^{−m} of periodic points; equipotential and ray arcs are given by the Böttcher coordinate φ_c(z), holomorphic in (c,z) off the critical orbit.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.6.4.3.1.1.3",
+   "parent": "V.6.4.3.1.1",
+   "title": "Critical-orbit points of the virtual levels",
+   "statement": "The points c_j(c′) = f_{c′}^j(0), j ≤ k, are polynomial in c′ and stay off the puzzle boundary of level n for c′ ∈ Ω_n, so the virtual puzzle boundary moves holomorphically.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "By definition of Ω_n if the piece is defined by the first k returns; the definition of the virtual puzzle is not in the repository.",
+   "needs_def": "puzzle of a virtual level (VirtualJuliaNest has no puzzle)"
+  },
+  {
+   "id": "V.6.4.3.1.2",
+   "parent": "V.6.4.3.1",
+   "title": "The λ-lemma and Slodkowski's theorem: d_T ≤ hyperbolic distance",
+   "statement": "A holomorphic motion of a set over a disc extends to a qc motion; for parameters at hyperbolic distance d the dilatation is ≤ e^{d} (disc B(0,R): (R + r)/(R − r)); so d_T(I^n(f), I^n(g)) ≤ d_{Ω_n}(f,g).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mane-Sad-Sullivan, On the dynamics of rational maps, Ann. ENS 16 (1983); Slodkowski, Holomorphic motions and polynomial hulls, Proc. AMS 111 (1991)",
+     "what": "lambda-lemma and extension",
+     "verified": false
+    }
+   ],
+   "related": [
+    "MLC.Research.WV2.lambda_dilatation_round",
+    "MLC.Research.WV2.hypDist_disc"
+   ]
+  },
+  {
+   "id": "V.6.4.3.1.3",
+   "parent": "V.6.4.3.1",
+   "title": "The extension lies in the canonical isotopy class",
+   "statement": "The qc extension of the holomorphic motion is isotopic, rel the puzzle boundary, to the canonical conjugacy used by the pull-back argument (the d_T of KKL is measured in this class).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272",
+     "what": "§7, definition of diam(M), read; the isotopy class point is v2",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2606.27272"
+    }
+   ],
+   "pitfalls": "The exact definition of the puzzle Teichmüller distance of KKL §7 should be checked."
+  },
+  {
+   "id": "V.6.4.3.2",
+   "parent": "V.6.4.3",
+   "title": "Hyperbolic diameter of a deep parameter piece from the modulus around it",
+   "statement": "For a Jordan disc Ω ⊃ Ω′ ∋ f,g with μ = mod(Ω∖Ω′) ≥ log 8/(2π): d_Ω(f,g) ≤ 24 e^{−2π μ}.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "pitfalls": "Classical (Grötzsch/Teichmüller) but the chain below is v2's assembly; the constants 12, 24 come from the Lean arithmetic and the unverified Grötzsch constant 4."
+  },
+  {
+   "id": "V.6.4.3.2.1",
+   "parent": "V.6.4.3.2",
+   "title": "Riemann map and conformal invariance",
+   "statement": "φ : Ω → 𝔻 conformal with φ(f) = 0 preserves hyperbolic distance and modulus; every point of φ(Ω′) is within the Grötzsch bound; d_Ω(f,g) ≤ 2·d_𝔻(0, z) for z of maximal modulus in φ(Ω′).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "needs_def": "Riemann mapping theorem"
+  },
+  {
+   "id": "V.6.4.3.2.2",
+   "parent": "V.6.4.3.2",
+   "title": "Grötzsch ring estimate",
+   "statement": "mod(Ω∖Ω′) = mod(𝔻∖φ(Ω′)) ≤ log(4/r)/(2π) with r = max |φ| on Ω′.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.6.4.3.2.2.1",
+   "parent": "V.6.4.3.2.2",
+   "title": "Grötzsch extremal problem: the slit is extremal",
+   "statement": "E ⊂ 𝔻 a continuum with 0 ∈ E and E ∩ {|z| = r} ≠ ∅ ⇒ mod(𝔻∖E) ≤ mod(𝔻∖[0,r]).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Lehto-Virtanen, Quasiconformal mappings in the plane, ch. II §1; Ahlfors, Lectures on quasiconformal mappings, ch. III",
+     "what": "Groetzsch ring theorem",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.2.2.1.1",
+   "parent": "V.6.4.3.2.2.1",
+   "title": "The symmetrization contains the segment",
+   "statement": "E connected with 0 ∈ E meeting |z| = r meets every circle |z| = ρ, 0 < ρ ≤ r, so its circular symmetrization E* ⊃ [0,r].",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2",
+   "parent": "V.6.4.3.2.2.1",
+   "title": "Symmetrization does not decrease the modulus of the ring",
+   "statement": "For a continuum E ⊂ 𝔻, 0 ∈ E, with circular symmetrization E*: mod(𝔻∖E) ≤ mod(𝔻∖E*).",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.1",
+   "parent": "V.6.4.3.2.2.1.2",
+   "title": "Capacity characterization of the modulus",
+   "statement": "mod(𝔻∖E) = 2π/inf{∫_𝔻|∇u|² : u locally Lipschitz, u = 1 on E, u = 0 near ∂𝔻} (Dirichlet principle; Drach (2.4)).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Drach, Hyperbolic area proof of the Kahn-Lyubich Covering Lemma, arXiv:2611.17326",
+     "what": "(2.4), read",
+     "verified": true,
+     "url": "https://arxiv.org/abs/2611.17326"
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.2",
+   "parent": "V.6.4.3.2.2.1.2",
+   "title": "Pólya–Szegő inequality for circular symmetrization",
+   "statement": "The symmetrization u* of u (level sets replaced by their circular symmetrizations) has u* = 1 on E* and ∫|∇u*|² ≤ ∫|∇u|².",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dubinin, Condenser capacities and symmetrization in geometric function theory (Birkhauser 1994)",
+     "what": "Polya-Szego inequality for circular symmetrization",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.2.1",
+   "parent": "V.6.4.3.2.2.1.2.2",
+   "title": "Level sets of u* are the symmetrizations of those of u",
+   "statement": "u* = 1 on E* and {u* > t} = ({u > t})* by definition; u* is locally Lipschitz.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.2.2",
+   "parent": "V.6.4.3.2.2.1.2.2",
+   "title": "The Dirichlet integral does not increase",
+   "statement": "∫|∇u*|² ≤ ∫|∇u|²: the radial term by the equimeasurability of circular level sets, the angular term by the one-dimensional symmetrization inequality on each circle.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.2.2.1",
+   "parent": "V.6.4.3.2.2.1.2.2.2",
+   "title": "Radial term",
+   "statement": "On each circle |z| = ρ the distribution function of u and u* coincide, so the radial derivative terms are compared by rearrangement.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.6.4.3.2.2.1.2.2.2.2",
+   "parent": "V.6.4.3.2.2.1.2.2.2",
+   "title": "Angular term",
+   "statement": "For a function on the circle the Dirichlet integral does not increase under symmetric decreasing rearrangement (Pólya–Szegő on the circle).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3
+  },
+  {
+   "id": "V.6.4.3.2.2.1.3",
+   "parent": "V.6.4.3.2.2.1",
+   "title": "Monotonicity of the modulus in the condenser",
+   "statement": "E* ⊃ [0,r] ⇒ mod(𝔻∖E*) ≤ mod(𝔻∖[0,r]).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean",
+     "what": "extWidth_mono",
+     "verified": true,
+     "url": "repo:Mlc/Research/ExtremalLength.lean"
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.2.2.2",
+   "parent": "V.6.4.3.2.2",
+   "title": "Modulus of the Grötzsch ring",
+   "statement": "mod(𝔻∖[0,r]) ≤ log(4/r)/(2π) for 0 < r < 1.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Lehto-Virtanen, ch. II §1 (log(4/r) bound for the Groetzsch modulus; constant not verified)",
+     "what": "upper bound for the Groetzsch ring",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "V.6.4.3.2.3",
+   "parent": "V.6.4.3.2",
+   "title": "Arithmetic: from the modulus to the hyperbolic distance",
+   "statement": "d_𝔻(0,z) = log((1+r)/(1−r)) (hyperbolic distance of the unit disc, curvature −1) equals ∫_0^r 2/(1 − t²) dt, is ≤ 3r for r ≤ 1/2, and, with μ ≥ log 8/(2π) and the Grötzsch bound μ ≤ log(4/r)/(2π), is ≤ 12 e^{−2π μ}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.hypDist_le_of_modulus"
+   ],
+   "related": [
+    "MLC.Research.WV2.hypDist_unit_le",
+    "MLC.Research.WV2.hypDist_disc"
+   ]
+  },
+  {
+   "id": "V.6.4.3.3",
+   "parent": "V.6.4.3",
+   "title": "Uniform lower bound for the parameter moduli around the copies",
+   "statement": "There is μ₀ > 0 such that for every copy M in the family and every n the annulus Ω_n ∖ closure(Ω_{n+1}) around the copy has modulus ≥ μ₀ (and then sup_M diam(M) ≤ 24 e^{−2π μ₀} for μ₀ ≥ log 8/(2π), or after passing to m levels).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.4.3.3.1",
+   "parent": "V.6.4.3.3",
+   "title": "Virtual moduli bounded below",
+   "statement": "The virtual levels have modulus ≥ 1/B (width ≤ B).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean",
+     "what": "modulus_eq",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelTower.lean"
+    },
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean",
+     "what": "virtualNest",
+     "verified": true,
+     "url": "repo:Mlc/Research/LevelGeometry.lean"
+    }
+   ],
+   "lean": [
+    "MLC.Research.WV2.modulus_ge_of_width_le"
+   ]
+  },
+  {
+   "id": "V.6.4.3.3.2",
+   "parent": "V.6.4.3.3",
+   "title": "Comparison with the parameter moduli",
+   "statement": "mod(Ω_n∖Ω_{n+1}) ≥ 1/(B·Kd) (V.6.3).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "pitfalls": "V.6.3 gives this for the nest around ONE parameter c; the sup over all copies needs B, Kd uniform in c."
+  },
+  {
+   "id": "V.6.4.3.3.3",
+   "parent": "V.6.4.3.3",
+   "title": "Uniformity over the family",
+   "statement": "The constants B, Kd are uniform over the copies of the virtual families (beau bounds, V.6.4.2.3).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5
+  },
+  {
+   "id": "V.6.4.3.4",
+   "parent": "V.6.4.3",
+   "title": "No accumulation over the levels",
+   "statement": "The Teichmüller distance is additive for compositions: d(K₁K₂) = d(K₁) + d(K₂) for K₁, K₂ > 0. A step-by-step estimate d_{n+1} ≤ d_n + δ_n therefore accumulates, so the bound on d_T(I^n(f), I^n(g)) has to come directly from the motion over the whole piece Ω_n.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "The additivity is the Lean part; that the direct bound through Ω_n is available is V.6.4.3.1.",
+   "lean": [
+    "MLC.Research.WV2.teichDist_mul"
+   ],
+   "partial": true
+  },
+  {
+   "id": "V.9.1",
+   "parent": "V.9",
+   "title": "Consistency model: the five virtual lemmas hold in an explicit dictionary with a non-empty virtual class",
+   "statement": "For sets Cb, Cn ⊂ ℂ such that M has a shrinking connected nest at every boundary point of Cb ∪ Cn, the dictionary modelGeometry Cb Cn (class virtualBounded on Cb, virtualNearNeutral on Cn∖Cb, finite elsewhere; constant-width virtual towers) makes every point of Cb ∪ Cn virtual and satisfies VT1, VD1, VG2, VD2 and VT.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean",
+     "what": "VirtualTeichmuller, VirtualDichotomy, VirtualJumpCap, VirtualLinearDichotomy, VirtualTransfer",
+     "verified": true,
+     "url": "repo:Mlc/Research/Problem44.lean"
+    },
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean",
+     "what": "VirtualJuliaNest, carrier, PartialInvariance",
+     "verified": true,
+     "url": "repo:Mlc/Research/VirtualMolecule.lean"
+    },
+    {
+     "ref": "Mlc/Research/VirtualShrinking.lean",
+     "what": "VirtualPhaseParameter, VirtualHullRoute",
+     "verified": true,
+     "url": "repo:Mlc/Research/VirtualShrinking.lean"
+    }
+   ],
+   "pitfalls": "Shows that the statements are well posed and not contradictory (non-vacuity); it does not show that the true dynamical dictionary satisfies them. The hypothesis on Cb ∪ Cn is local connectivity in nest form (V.9.2).",
+   "lean": [
+    "MLC.Research.WV2.exists_virtual_model"
+   ]
+  },
+  {
+   "id": "V.9.1.1",
+   "parent": "V.9.1",
+   "title": "Constant-width towers satisfy VT1, VD1, VD2 and the jump cap",
+   "statement": "A tower with all widths equal to 1 has ExpGrowth (A = Δ = 1), the linear dichotomy (hence the dichotomy) with trivial amplification, and the large-period jump cap with ceiling 1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.expGrowth_of_width_one",
+    "MLC.Research.WV2.linearDichotomy_of_width_one",
+    "MLC.Research.WV2.dichotomy_of_width_one",
+    "MLC.Research.WV2.largePeriodJumpCap_of_width_one"
+   ],
+   "related": [
+    "MLC.Research.WV2.constTower",
+    "MLC.Research.WV2.growTower"
+   ]
+  },
+  {
+   "id": "V.9.1.2",
+   "parent": "V.9.1",
+   "title": "The model dictionary has the intended classes and towers",
+   "statement": "modelCls Cb Cn c = virtualBounded for c ∈ Cb, = virtualNearNeutral for c ∈ Cn∖Cb and = finite otherwise; the virtual towers are constTower (relative period 2) and growTower (relative periods k + 2, unbounded), all of width 1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.modelCls_of_mem_b",
+    "MLC.Research.WV2.modelCls_of_mem_n",
+    "MLC.Research.WV2.modelCls_of_not_mem",
+    "MLC.Research.WV2.modelGeometry_width"
+   ],
+   "related": [
+    "MLC.Research.WV2.modelCls",
+    "MLC.Research.WV2.modelVtower",
+    "MLC.Research.WV2.modelGeometry",
+    "MLC.Research.WV2.modelVtower_of_mem_b",
+    "MLC.Research.WV2.modelVtower_of_mem_n"
+   ]
+  },
+  {
+   "id": "V.9.2",
+   "parent": "V.9",
+   "title": "Non-vacuity at a parameter is equivalent to a shrinking nest there",
+   "statement": "For a boundary parameter c₀ of M: some dictionary satisfies VT1, VD1, VG2, VD2, VT and makes c₀ virtual iff M has a shrinking connected nest at c₀. In any such dictionary the virtual tower of c₀ is bounded and VT gives the nest.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "So the virtual fragment can be shown non-vacuous at a parameter only by proving the nest, i.e. local connectivity of M there.",
+   "lean": [
+    "MLC.Research.WV2.virtualFragment_nonvacuous_iff",
+    "MLC.Research.WV2.hasShrinkingNest_of_virtual_fragment"
+   ]
+  },
+  {
+   "id": "V.9.3",
+   "parent": "V.9",
+   "title": "Lemma VT is the shrinking form; the return budget is irrelevant",
+   "statement": "VT holds iff M has a shrinking connected nest at every boundary virtual parameter with a bounded virtual tower; and for any budget with linear loss control a ParameterRealization exists iff such a nest does.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "The separation estimate with budget b adds nothing to shrinking; the budget cannot be used to encode quantitative content.",
+   "lean": [
+    "MLC.Research.WV2.virtualTransfer_iff_shrinking",
+    "MLC.Research.WV2.nonempty_parameterRealization_iff"
+   ],
+   "related": [
+    "MLC.Research.WV2.shrinks_iff_kernel",
+    "MLC.Research.WV2.shrinks_of_exists"
+   ]
+  },
+  {
+   "id": "V.9.4",
+   "parent": "V.9",
+   "title": "Lemma VT does not localize the difficulty",
+   "statement": "MLC holds iff there is a dictionary that makes every boundary parameter virtual and satisfies VT1, VD1, VG2, VD2, VT; the tower lemmas hold for constant towers, so all the content is in VT and in the faithfulness of the dictionary.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "Mis-targeting: the five lemmas, stated for an abstract dictionary, are not a decomposition of MLC; the dynamics enters only through the premise \"the virtual tower is bounded\". The decomposition is meaningful only for the faithful dictionary (LevelGeometry).",
+   "lean": [
+    "MLC.Research.WV2.mlc_iff_virtualModel"
+   ]
+  },
+  {
+   "id": "V.9.4.1",
+   "parent": "V.9.4",
+   "title": "Local connectivity is the existence of shrinking nests at every point",
+   "statement": "A subset S of the plane is locally connected iff it has a shrinking connected nest at each of its points.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "lean": [
+    "MLC.Research.WV2.locallyConnectedSpace_iff_hasShrinkingNest"
+   ]
+  },
+  {
+   "id": "V.9.4.2",
+   "parent": "V.9.4",
+   "title": "VT with a bounded virtual tower gives local connectivity at the parameter",
+   "statement": "VT, c ∈ M∖int M virtual with a virtual tower bounded by B ⇒ M is locally connected at c.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "lean": [
+    "MLC.Research.WV2.locallyConnectedAt_of_virtualTransfer"
+   ],
+   "related": [
+    "MLC.Research.WV2.HasShrinkingNest.locallyConnectedAt"
+   ]
+  },
+  {
+   "id": "V.9.5",
+   "parent": "V.9",
+   "title": "VG2 is equivalent to the conclusion (a priori bounds)",
+   "statement": "For a tower with unbounded relative periods and the linear dichotomy, a cap on the jumps at the levels of large relative period (LargePeriodJumpCap P₀ C₀ B₀, C₀ > 0) exists iff the tower has a priori bounds.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "Where KKL Theorem A applies VG2 adds nothing; as a proof step it assumes what the record argument is meant to deliver. VD2 alone (linear error) has support only in KKL App. B.",
+   "lean": [
+    "MLC.Research.WV2.jumpCap_iff_aPrioriBounds"
+   ]
+  },
+  {
+   "id": "V.9.6",
+   "parent": "V.9",
+   "title": "The hull of a virtual Julia nest is a choice among non-unique minimal hulls",
+   "statement": "VirtualJuliaNest.carrier n is Classical.choose of an inclusion-minimal compact connected hull of the generating set in K_c; minimal hulls are not unique (the two closed half circles are two minimal hulls of {1, −1} in the unit circle). A statement ∃V, V.HullWithinJulia is as a Lean statement a statement about every minimal hull.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "The model (a circle) is not a Julia set; it shows the non-uniqueness of minimal hulls in general, not that it occurs for a Julia set. A faithful definition carries the hull as data.",
+   "lean": [
+    "MLC.Research.WV2.exists_two_minimal_hulls"
+   ],
+   "related": [
+    "MLC.Research.WV2.carrier_isMinimal",
+    "MLC.Research.WV2.hullWithinJulia_of_all_minimal",
+    "MLC.Research.WV2.carrier_eq_of_unique",
+    "MLC.Research.WV2.upperArc_minimal",
+    "MLC.Research.WV2.lowerArc_minimal",
+    "MLC.Research.WV2.IsMinimalHull"
+   ]
+  },
+  {
+   "id": "V.9.7",
+   "parent": "V.9",
+   "title": "PartialInvariance can be bypassed by one-point windows",
+   "statement": "For a first-return schedule with stop = start the iterate in PartialInvariance is the identity and the condition says that the invariant part lies in the hull; with invariantPart = the critical-orbit window the condition reduces to the window lying in the hull.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "So ∃V … V.PartialInvariance carries no information about first returns; for windows with stop > start it is stronger than the survey's partial invariance.",
+   "lean": [
+    "MLC.Research.WV2.partialInvariance_window"
+   ],
+   "related": [
+    "MLC.Research.WV2.partialInvariance_of_single"
+   ]
+  },
+  {
+   "id": "V.9.8",
+   "parent": "V.9",
+   "title": "VirtualPhaseParameter is free: radial charts onto segments",
+   "statement": "If the hull of level n contains a straight segment of length L_n from its origin and the closure of the n-th piece of D lies in the disk of radius L_n around c, then VirtualPhaseParameter c V D is non-empty (radial map onto the segment, K = 1).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "pitfalls": "The chart is not required to be injective, conformal, holomorphic in the parameter or of bounded dilatation; the hull route is VT plus shrinking of the hulls to their origins.",
+   "lean": [
+    "MLC.Research.WV2.virtualPhaseParameter_of_segments"
+   ]
+  },
+  {
+   "id": "V.9.9",
+   "parent": "V.9",
+   "title": "Per-tower a priori bounds are weaker than beau bounds",
+   "statement": "There is a family of towers all with APrioriBounds and no common beau bound K; the programme's Lemma T/VT uses the per-tower bound alone, and VG2, VD2 have existential constants per parameter.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "pitfalls": "Uniform constants of VG2 and VD2 give beau bounds (beauBounds_of_uniform_constants); the programme does not track them (V.6.4.2).",
+   "lean": [
+    "MLC.Research.WV2.not_beau_of_perTower"
+   ],
+   "related": [
+    "MLC.Research.WV2.beauBounds_of_uniform_constants",
+    "MLC.Research.WV2.eventually_le_of_half",
+    "MLC.Research.WV2.aPrioriBounds_of_beau"
+   ]
+  },
+  {
+   "id": "V.9.10",
+   "parent": "V.9",
+   "title": "Item (1) of the original V.9 is outdated: VT1 is already the exponential form",
+   "statement": "VirtualTeichmuller is stated as T.ExpGrowth (∃ A Δ, 0 < Δ ∧ ∀ k, W_k ≤ A Δ^k) for virtual towers of bounded relative period, not as the per-level bound W(k+1) ≤ Δ W(k); so the repair \"replace Teichmüller by an exponential-growth hypothesis\" has been made.",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean",
+     "what": "VirtualTeichmuller, VirtualDichotomy, VirtualJumpCap, VirtualLinearDichotomy, VirtualTransfer",
+     "verified": true,
+     "url": "repo:Mlc/Research/Problem44.lean"
+    },
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean",
+     "what": "VirtualJuliaNest, carrier, PartialInvariance",
+     "verified": true,
+     "url": "repo:Mlc/Research/VirtualMolecule.lean"
+    },
+    {
+     "ref": "Mlc/Research/VirtualShrinking.lean",
+     "what": "VirtualPhaseParameter, VirtualHullRoute",
+     "verified": true,
+     "url": "repo:Mlc/Research/VirtualShrinking.lean"
+    }
+   ],
+   "pitfalls": "The existing text of V.9 (1) should be updated; ExpGrowth is weaker than the per-level form.",
+   "related": [
+    "MLC.Research.WV2.expGrowth_of_width_one"
+   ]
+  },
+  {
+   "id": "V.9.11",
+   "parent": "V.9",
+   "title": "VirtualJuliaNest has no nestedness fields",
+   "statement": "VirtualJuliaNest c requires smallJulia n compact, totally disconnected, perfect and in J_c, but not smallJulia (n+1) ⊆ hull of smallJulia n, nor nested carriers; a \"nest\" in the Lean sense is an arbitrary sequence of such Cantor sets with windows.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean",
+     "what": "structure VirtualJuliaNest (fields)",
+     "verified": true,
+     "url": "repo:Mlc/Research/VirtualMolecule.lean"
+    }
+   ],
+   "pitfalls": "Read off the structure fields; an explicit example would need Cantor sets in a Julia set. A faithful nest has carrier (n+1) ⊆ carrier n and partial invariance with windows stop > start."
+  }
+ ],
+ "parents": {
+  "V.3.1": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "V.3.3": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "V.6.1": {
+   "kind": "and",
+   "edge": "MLC.Research.WV2.virtualTransfer_iff_virtualNest_edge",
+   "partial": false
+  },
+  "V.6.2.2": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "V.6.3": {
+   "kind": "or",
+   "edge": "MLC.Research.WV2.virtualComparison_of_charts",
+   "partial": false
+  },
+  "V.6.4": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  },
+  "V.9": {
+   "kind": "and",
+   "edge": null,
+   "partial": false
+  }
+ },
+ "notes": {
+  "V.3.1.2.2.3": "Referee (abstraction): `epsPartial` is defined as `epsCover η (k·D)`, so ε/k³ holds by definition. Theorem 1 and `covering_lemma_arith` need d ≤ D; for 2^c > kD the threshold η/(32π d² D′) is exponentially small, not k⁻³.",
+  "V.3.3.1.1.2": "Referee (abstraction): The node asserts the width inequality 𝒲(V∖𝕭) ⪰ Σ_j 𝒲(V,𝔅_j). The Lean proves only the real implication Y² ≤ 2XZ ∧ Z ≤ ξY ⇒ Y ≤ 2ξX, with Quasi-Additivity unmodelled; that is the full statement of V.3.1.3.2 only.",
+  "V.3.3.1.2.2": "Referee (abstraction): `max_arc_width` takes the widest-arc inequality `W/(3p) ≤ w` as a hypothesis on a real w. Diagram, arcs, the bound of 3p arcs and subadditivity are not modelled; `exists_wide_part_finset` (in related) is the missing step.",
+  "V.3.3.5.2.2.4.2": "Referee (abstraction): The node asserts the Grötzsch bound μ ≤ log(4/r)/(2π) for a continuum E ∋ 0, z. The Lean takes it as a hypothesis and proves only the arithmetic to 12·e^{-2πμ}; the pitfalls field admits this.",
+  "V.6.4.1.1": "Referee (abstraction): Lean sets `teichDist K := log K / 2` on reals and proves log K ≤ 2D ⇒ K ≤ e^{2D}. Puzzle boundaries, the diameter (sup over pairs, inf over qc maps) and conjugacies are absent; definition-level.",
+  "V.6.4.1.2": "Referee (abstraction): The node's content K(h_{n+1}) ≤ K(h_n) (pull-back does not increase dilatation) is the hypothesis `∀ n, K (n+1) ≤ K n`; the Lean proves only that a decreasing real sequence stays below K 0.",
+  "V.6.4.3.4": "Referee (abstraction): Lean proves log(K₁K₂)/2 = log K₁/2 + log K₂/2 for reals. The dilatation of a composition of qc maps is only submultiplicative, and 'the bound has to come directly from the motion over Ω_n' is a strategy remark.",
+  "V.9.1": "Referee (unclear): The theorem equals the node text, but `hnest` (shrinking nests at all boundary points of Cb ∪ Cn) is VT's content. No non-empty class is exhibited (Cb = Cn = ∅ is vacuous), so the consistency claim stands unproved. Referee (logic): The children give the towers and VT1, VD1, VD2, the jump cap; VT needs `virtualTransfer_iff_shrinking` (V.6.1.1, V.9.3), which is absent among the children, so they alone do not imply the node.",
+  "V.9": "Referee (logic): The report calls V.9 closed, but there is no edge. Items (3) and (5) of V.9 have no child, item (1) is refuted by the child V.9.10 (status false), and the children are findings, so the `and` does not hold.",
+  "V.9.10": "Referee (logic): Status false on a true statement (`VirtualTeichmuller` is `ExpGrowth`). The outdated claim is item (1) of V.9, not this node; the status should express an audit finding.",
+  "V.6.3.1": "Referee (logic): The statement is the implication 'chart data ⇒ comparison' (equal to V.6.3.1.1). As an `or` child of V.6.3 it suffices only with V.6.3.1.2 (existence of charts), which is what the edge theorem assumes.",
+  "V.3.3.5": "Referee (logic): The parent states two different conclusions (constants depending only on pbar; a loss K(N_req) in the shadowing route), so the `or` children are alternatives for different statements; N_req = N_req(pbar, p_n) also depends on p_n.",
+  "V.3.1.4.1.1.3": "Referee (logic): Status published with an unclear child (V.3.1.4.1.1.3.1). The same holds for V.3.3.1.2.1 (open children), V.3.3.4 (open V.3.3.4.2) and V.6.4.3.1.1 (open V.6.4.3.1.1.3).",
+  "V.3.1.4.1.2.2": "Referee (logic): Published nodes V.3.1.4.1.2 and V.3.1.4.1.2.2 quote estimate (5.1) of arXiv:2309.02107 as 1/(2n). The paper has 1/2^n (degree of f^n), so c₁ = 3·2^n and the 'polynomial in M' claim of V.3.1.4.3 fails.",
+  "V.6.4.2": "Referee (logic): Children V.6.4.2.1 (beau ⇒ a priori) and V.6.4.2.2 (a priori does not give beau) are true comparisons that give no step towards beau bounds; only V.6.4.2.3 does. V.6.4.3.4, V.6.2.2.5.2 and V.6.2.2.6 are remarks, not steps.",
+  "V.6.1": "Referee (logic): The repository already proved `virtualTransfer_iff_virtualNest` (the existing text says so); the children refactor it and V.6.1.3 is an ingredient of V.6.1.1, so the closure is not new. V.9.3 repeats V.6.1.1 and V.6.1.3.",
+  "V.6.4.3.2.3": "Referee (logic): Seven Lean theorems back two nodes each: qa_with_separation, hypDist_le_of_modulus, modulus_ge_of_width_le, virtualTransfer_iff_shrinking, nonempty_parameterRealization_iff, teichDist_mul, not_beau_of_perTower. V.3.3.5.2.2.4.* and V.6.4.3.* repeat arguments.",
+  "V.6.3.1.2.2": "Referee (logic): Status false refutes the author's own recursion (valid for B > 2π), so it marks a dead sub-route and no claim of the text. The `and` node has a single child, an algebraic identity.",
+  "V.6.2.2.5.1": "Referee (logic): The statement omits ρ ≤ f^*σ on K ∪ tail_N and ρ(tail_N K) < ∞ and is false without them; `wandering_window` carries both hypotheses."
+ },
+ "review": {
+  "checked": 49,
+  "closed": 49,
+  "flagged": 8,
+  "abstraction": 7,
+  "vacuous": 0,
+  "mismatch": 0,
+  "unclear": 1,
+  "demoted": 7,
+  "edges": 0,
+  "logic": 12
+ },
+ "claims": [
+  "WV2Cover docstring and V.3.1.2.2.3: 'the threshold degrades like k⁻³' ignores the hypothesis d ≤ D of Theorem 1; with every return critical, threshold and loss both decay exponentially in k.",
+  "V.3.1.4.3 pitfalls: 'constants of Lemma 5.1 are polynomial in M (c₁ = 6n)'. The paper's factor is 1/2^n, so c₁ = 3·2^n with n ≤ M³.",
+  "V.9.1 title 'with a non-empty virtual class': `exists_virtual_model` is conditional on shrinking nests at the points of Cb ∪ Cn, which is VT itself; no such instance is exhibited in the Lean.",
+  "Report §4, V.9.6: 'carrier is Classical.choose of a non-unique minimal hull' is shown only for the unit circle, which is no Julia set; `hullWithinJulia_of_all_minimal` gives one direction only.",
+  "Report §4, V.9.8: 'VirtualPhaseParameter is free' needs a straight segment in the hull from its origin, at least as long as the radius of the piece; general hulls need not contain one.",
+  "Report §4: 'the lambda-lemma bootstrap does not give divergent moduli for B > 2π' means the author's lower-bound recursion has a summable solution; the true moduli are not shown summable, and π would already do.",
+  "V.6.3.1.1 and V.6.3.1.2 gloss `PhaseChartData` as 'K-quasiconformal embeddings of the annuli'; the structure needs C¹ embeddings on a neighbourhood of V_k whose filled-set image covers the next piece. General qc charts (λ-lemma) are not C¹.",
+  "WV2Series docstring calls 'each other piece has width ≥ C_δ K' stronger than (6.3); the harmonic sum of the other pieces being ≥ C_δ K is the stronger form, since a harmonic sum is at most the minimum.",
+  "WV2Wander credits arXiv:2610.33328 Lemma 1 to 'Buff and Petersen'; the paper is by Petersen alone, applying Ye's method in Buff's interpretation.",
+  "V.6.4.3.2.3 and V.9.1.2 list in `lean` only part of what the node says; `hypDist_unit_le`, `hypDist_disc` and `modelVtower_of_mem_b/n` (in `related`) carry the other clauses.",
+  "Report §2 counts 13 modules; `lib` has 12. Report §1 treats V.6.1 as newly closed, yet VT ⟺ VirtualNest was already proved in the repository.",
+  "V.6.4.1.1 and V.6.4.3.4 'Teichmüller distance is additive for compositions': the dilatation of a composition is only submultiplicative; additivity holds for the function K ↦ log K/2 on numbers.",
+  "Report §4, V.9.9 pitfalls and WV2Uniform: 'uniform constants of VG2 and VD2 give beau bounds'. `beauBounds_of_uniform_constants` assumes the cap at all levels (`JumpCap`); VG2 caps only levels of relative period above P₀ (`LargePeriodJumpCap`).",
+  "V.3.3.5.2.2 uses K = e^{2 d_Ω} while V.3.3.5.2.2.2 and V.6.4.3.1.2 use e^{d} with the same d; both bounds are valid, but the normalisations differ."
+ ]
+}

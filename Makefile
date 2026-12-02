@@ -17,6 +17,11 @@ check-progress:
 test-scripts:
 	python3 scripts/test_map_raster.py
 	python3 scripts/test_progress_ledger.py
+	python3 scripts/test_typology.py
+	python3 scripts/test_necklace.py
+	python3 scripts/test_gallery.py
+	python3 scripts/test_subsets.py
+	python3 scripts/test_problems.py
 
 install-hooks:
 	git config core.hooksPath .githooks
@@ -31,7 +36,15 @@ report-pdf: graphs
 	mkdir -p docs
 	cp site/mlc_conjecture/progress_commits.tex docs/mlc_progress_commits.tex
 	cp site/mlc_conjecture/progress_routes.tex docs/mlc_progress_routes.tex
+	cp site/mlc_conjecture/progress_types.tex docs/mlc_progress_types.tex
+	cp site/mlc_conjecture/progress_necklace_claims.tex docs/mlc_progress_necklace_claims.tex
+	cp site/mlc_conjecture/progress_necklace_towers.tex docs/mlc_progress_necklace_towers.tex
+	cp site/mlc_conjecture/progress_problems.tex docs/mlc_progress_problems.tex
+	cp site/mlc_conjecture/progress_subsets.tex docs/mlc_progress_subsets.tex
 	inkscape site/mlc_conjecture/progress_map.svg --export-filename=docs/mlc_progress_map.pdf
+	inkscape site/mlc_conjecture/progress_necklace_global.svg --export-filename=docs/mlc_necklace_global.pdf
+	inkscape site/mlc_conjecture/progress_necklace_zoom.svg --export-filename=docs/mlc_necklace_zoom.pdf
+	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 
@@ -48,5 +61,6 @@ clean:
 	rm -f .cache_marker
 	rm -rf .ci
 	rm -f docs/mlc_progress.aux docs/mlc_progress.log docs/mlc_progress.out docs/mlc_progress.toc
-	rm -f docs/mlc_progress_map.pdf
-	rm -f docs/mlc_progress_commits.tex docs/mlc_progress_routes.tex
+	rm -f docs/mlc_progress_map.pdf docs/mlc_necklace_global.pdf docs/mlc_necklace_zoom.pdf
+	rm -f docs/mlc_progress_commits.tex docs/mlc_progress_routes.tex docs/mlc_progress_types.tex docs/mlc_progress_problems.tex docs/mlc_progress_subsets.tex
+	rm -f docs/mlc_progress_necklace_claims.tex docs/mlc_progress_necklace_towers.tex

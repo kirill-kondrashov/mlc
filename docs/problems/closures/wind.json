@@ -1,0 +1,142 @@
+{
+ "agent": "wind",
+ "closures": [
+  {
+   "entry": "R202",
+   "leaves": [
+    "D.3.2.2.4.2.1.2.2.1.1.2.1",
+    "D.2.3.C.3.3.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Wind.interleaved_paths_meet",
+    "MLC.Foundations.Wind.interleaved_paths_meet_closedBall"
+   ],
+   "verdict": "partial",
+   "note": "(a) closed, in a stronger form: for a, c, b, d in this cyclic order on the boundary circle of a closed round disc, any two paths in the disc from a to b and from c to d meet (injectivity not needed). (b), the 3n-6 bound for non-homotopic arcs (cell completion, Euler formula), is not done."
+  },
+  {
+   "entry": "R232",
+   "leaves": [
+    "T.2.2.1.1.2.1",
+    "T.2.2.1.4.2.2",
+    "T.2.2.1.4.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Wind.windingNumber_eq_of_homotopy",
+    "MLC.Foundations.Wind.logChange_eq_of_homotopy_rel"
+   ],
+   "verdict": "partial",
+   "note": "(b) closed: the winding number of loops in C minus a point, defined by lifting through exp, is invariant under free homotopies of loops (and the change of logarithm of paths under homotopies rel endpoints). (a) implicit function and (c) the chart dictionary are not done."
+  },
+  {
+   "entry": "R203",
+   "leaves": [
+    "T.2.2.4.5",
+    "T.2.2.2.1.3.2",
+    "T.2.2.2.1.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Wind.exists_mem_ray_of_windingNumber_ne_zero"
+   ],
+   "verdict": "partial",
+   "note": "Split (ii) closed for continuous loops: a loop with nonzero winding number around z (an essential loop of a round annulus centred at z) meets every ray from z. (i) uniformization of doubly connected domains and (iii) quasi-invariance are not done."
+  },
+  {
+   "entry": "R162",
+   "leaves": [
+    "V.6.3.2.1.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Wind.windingNumber_poly_comp",
+    "MLC.Foundations.Wind.windingNumber_polyLoop",
+    "MLC.Foundations.Wind.argument_principle_disc"
+   ],
+   "verdict": "partial",
+   "note": "Split (i) for polynomial maps: the winding of p∘γ around w equals the number of solutions of p(z)=w weighted by the winding of γ around them (any loop γ); on round circles it is the number of solutions in the disc (also for holomorphic maps). (ii), (iii) open."
+  },
+  {
+   "entry": "R210",
+   "leaves": [
+    "VT.3.1.2.4.1",
+    "VT.3.1.2.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Wind.not_range_subset_of_interior_eq_empty",
+    "MLC.Foundations.Wind.jordan_curve_not_isPreconnected",
+    "MLC.Foundations.Wind.janiszewski"
+   ],
+   "verdict": "partial",
+   "note": "First claim of (a) closed: a set K with connected nonempty complement and empty interior contains no Jordan curve (via the separation half of the Jordan curve theorem, proved here). Janiszewski's theorem is also proved. Dendrites, hereditary unicoherence, unique minimal hulls, and (b) are not done."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Wind.logChange_eq_windingNumber",
+   "statement": "For a loop avoiding z, the change of a continuous logarithm of γ − z (lift through exp) is 2πi times the integer windingNumber γ z."
+  },
+  {
+   "name": "MLC.Foundations.Wind.windingNumber_eq_of_homotopy",
+   "statement": "Winding numbers are invariant under free homotopies of loops in C minus the point."
+  },
+  {
+   "name": "MLC.Foundations.Wind.windingNumber_eq_of_leash",
+   "statement": "Dog on a leash: if |γ₁ − γ₂| < |γ₂ − z| pointwise, γ₁ and γ₂ have the same winding number around z."
+  },
+  {
+   "name": "MLC.Foundations.Wind.windingNumber_eq_of_isPreconnected",
+   "statement": "The winding number is constant on every preconnected set disjoint from the loop."
+  },
+  {
+   "name": "MLC.Foundations.Wind.brouwer_closedBall",
+   "statement": "Brouwer: every continuous self-map of a closed round disc of C has a fixed point."
+  },
+  {
+   "name": "MLC.Foundations.Wind.interleaved_paths_meet_closedBall",
+   "statement": "Paths in a closed disc joining interleaved boundary points a,b and c,d (cyclic order a,c,b,d) intersect."
+  },
+  {
+   "name": "MLC.Foundations.Wind.windingNumber_polyLoop",
+   "statement": "Argument principle for polynomials: winding of p on a circle = number of roots inside, with multiplicity."
+  },
+  {
+   "name": "MLC.Foundations.Wind.exists_root_of_winding",
+   "statement": "Fundamental theorem of algebra, proved independently by winding numbers."
+  },
+  {
+   "name": "MLC.Foundations.Wind.argument_principle_disc",
+   "statement": "Argument principle: f analytic near a closed disc, zero-free on its circle: winding of f on the circle = sum of orders of zeros in the disc."
+  },
+  {
+   "name": "MLC.Foundations.Wind.rouche_disc",
+   "statement": "Rouché's theorem for analytic functions on a closed disc."
+  },
+  {
+   "name": "MLC.Foundations.Wind.mem_connectedComponentIn_iff_exists_log",
+   "statement": "Eilenberg's criterion: x,y lie in one component of C∖K (K compact) iff (z−x)/(z−y) has a continuous logarithm on K."
+  },
+  {
+   "name": "MLC.Foundations.Wind.janiszewski",
+   "statement": "Janiszewski: compact A, B with preconnected intersection, neither separating x from y; then A ∪ B does not separate them."
+  },
+  {
+   "name": "MLC.Foundations.Wind.isConnected_compl_arc",
+   "statement": "The complement of an arc (injective path) in the plane is connected."
+  },
+  {
+   "name": "MLC.Foundations.Wind.jordan_curve_not_isPreconnected",
+   "statement": "Jordan curve theorem, separation half: the complement of every Jordan curve in C is not connected (Maehara's argument, with the interleaved-chords lemma)."
+  },
+  {
+   "name": "MLC.Foundations.Wind.windingNumber_ne_zero_iff",
+   "statement": "For a Jordan curve, a point off the curve has nonzero winding number iff its complementary component is bounded."
+  },
+  {
+   "name": "MLC.Foundations.Wind.hurwitz_injOn",
+   "statement": "Hurwitz: a locally uniform limit of injective holomorphic maps on a connected open set is injective or constant (also: of zero-free maps is zero-free or ≡ 0)."
+  },
+  {
+   "name": "MLC.Foundations.Wind.circleIntegral_logDeriv_eq",
+   "statement": "Argument principle, integral form: ∮ f'/f over a circle = 2πi · number of zeros inside (f analytic near the closed disc, zero-free on the circle)."
+  }
+ ]
+}

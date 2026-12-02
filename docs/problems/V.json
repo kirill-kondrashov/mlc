@@ -1,0 +1,998 @@
+{
+ "cluster": "V",
+ "nodes": [
+  {
+   "id": "V.1",
+   "parent": "V",
+   "title": "Virtual scales are well posed: definitions and case split",
+   "statement": "Problem 4.4 presupposes (a) the canonical chain of satellite copies of a maximal primitive copy M_1, (b) virtual Julia sets and a virtual width on the scales between M and M(n+1), (c) an exhaustive case split of the virtual regimes. The survey states (a) and two subcases, but defines (b) only by a strategy sentence.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko, arXiv:2512.24171, Sec. 4.5 (Interpolation Problem 4.4)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Canonical sequence M=M(0)>M(1)>...>M(n+1), M_1 in the 1/2-decoration of M(n+1) and in a small decoration of M(m), m<=n; two subcases (virtual bounded-type satellite ql: n>>1 with bounded relative periods; virtual near-Neutral: n=0); strategy by partially invariant virtual Julia sets."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Sec. 1.3 and bibliography",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Precise definitions of the chain (l, h, d) and the four-case taxonomy; cites [DKL] Virtual renormalization and [DKLP] Elephant puzzles as 'in preparation'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory (Masur-Minsky, hierarchical hyperbolicity)",
+     "analogy": "A hierarchy assigns to each domain (subsurface) a projection and combines the thresholded contributions of all domains; the virtual scales M(1)>...>M(n+1) play the role of nested domains, with the Molecule as the top-level domain.",
+     "verdict": "template-only",
+     "source": "Masur-Minsky II math/9807150 (abstract verified); Behrstock-Hagen-Sisto II arXiv:1509.00632 (abstract verified)"
+    }
+   ],
+   "pitfalls": "Everything beyond one paragraph of the survey is a reading. No public definition of a virtual width exists; the Lean 'vtower' is an abstract WidthTower, so the faithfulness of the dictionary to the dynamics is not formalized."
+  },
+  {
+   "id": "V.1.1",
+   "parent": "V.1",
+   "title": "Canonical satellite chain and the invariants l, h, d",
+   "statement": "For a prime (maximal) primitive type M let M_0=Mandelbrot set and M_n inside M_{n-1} be the satellite subcopy (image of M_{p_n/q_n} under straightening of M_{n-1}) whose limb contains M. M is not inside M_n for n>=1; it lies in a non-principal decoration of M_n for n<l and in the principal (1/2-) decoration, beyond the principal tip, of M_N for all N>=l=l(M); then p_n/q_n=1/2 for n>l. h(M) and d(M) are the largest partial quotient and the largest continued-fraction length of p_n/q_n, n<=l. The survey's n equals l(M)-1.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, Sec. 1.3",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Definition of (M_n), M^hat_n, principal decorations M^hat^{1/2}_N, l(M), h(M), d(M); anti-molecule/near-parabolic/near-neutral/virtually-satellite = bounded l,h,d / h=inf / d=inf / l=inf."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.5",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Same chain in the survey's notation, with 'M_1 subset M minus M(1)' (M_1 is maximal, so it lies outside every M(m), m>=1)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics: continued fractions and the Farey graph",
+     "analogy": "h is the longest run and d the number of runs of the Farey path to p/q; the chain is a path in the tree of tunings.",
+     "verdict": "transfers-as-theorem",
+     "source": "bookkeeping only; definitions in KKL Sec. 1.3 (verified); classical Farey/continued-fraction facts (not re-fetched)"
+    },
+    {
+     "field": "combinatorics: substitution and word combinatorics",
+     "analogy": "Tuning by the 1/2-satellite is the Thue-Morse type substitution 0->01, 1->10 on angle words, so the tail p_n/q_n=1/2 is a period-doubling tail; tuning preserves lexicographic order.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/TuningWords.lean (period_doubling_prefix, lex_substList, card_units; in the repo, built)"
+    }
+   ],
+   "pitfalls": "Index shift in the survey: it says the puzzle levels fail between M and M(n), which is empty for n=0 (the virtual satellite step is M(n+1)); presumably M(n+1) is meant. The claim 'M_1 is close to the Molecule iff the period of M(n+1) is big' is not proved in the survey. Decorations are components of the complement of the attaching point; 'principal' means beyond the principal tip."
+  },
+  {
+   "id": "V.1.2",
+   "parent": "V.1",
+   "title": "Case split of the virtual regimes is exhaustive (level by level)",
+   "statement": "In KKL's taxonomy a family C of prime primitive types has l,h,d bounded (anti-Molecule), or h=inf (near-parabolic, l,d bounded), or d=inf (near-neutral, l bounded), or l=inf (virtually satellite). The survey keeps two subcases: n>>1 with bounded relative periods, and n=0. Mixed regimes (l=inf with h or d unbounded) and different regimes at different levels of one tower are not listed: either they reduce to the two subcases or they need a third argument.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, Sec. 1.3 (four cases, 'four fingers and the thumb')",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Taxonomy of families of types by (l,h,d); parabolically bounded paper treats a subcase of h=inf, d=l=1."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Theorem 4.1 and Sec. 4.5",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "States that the arguments of Sec. 4.2 integrated with Theorem 4.1 give MLC along the real line and along any vein, citing [14] Dudko-Kahn-Lyubich 'Local connectivity of the Mandelbrot set along the real line' (manuscript, 2022)."
+    },
+    {
+     "ref": "Dudko-Kahn-Lyubich, Local connectivity of the Mandelbrot set along the real line (manuscript 2022)",
+     "url": "",
+     "verified": false,
+     "what": "Not on arXiv as far as I could find (searches Nov 2026); cited only through the survey. Even the mixture bounded satellite + anti-Molecule primitive needed a separate integration."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics: Ramsey / pigeonhole",
+     "analogy": "A tower has infinitely many levels, so some regime occurs infinitely often, but a priori bounds need all levels; pigeonhole does not close mixed towers, the record (BNWE) argument is what handles them.",
+     "verdict": "caution",
+     "source": "KKL Lemma 3.2 (super-optimism => beau bounds), verified"
+    },
+    {
+     "field": "programme (tail invariance)",
+     "analogy": "Tail invariance of the lemmas strips a bounded prefix of levels, not a bounded-period block inside a tower.",
+     "verdict": "caution",
+     "source": "Mlc/Research/TailInvariance.lean (lemmas_shift_iff), repo"
+    }
+   ],
+   "pitfalls": "The programme assigns ONE class per parameter (BoundaryClass) while the survey argues per level (first ql renormalization f_1 of f, then of f_1, ...). In Problem44.lean the class virtualNearNeutral is 'a virtual step of unbounded relative period', wider than n=0; virtualBounded_spec asks bounded relative periods of the virtual tower only. For a tower that alternates regimes the lemma of one class must cover the levels of another."
+  },
+  {
+   "id": "V.1.3",
+   "parent": "V.1",
+   "title": "Partially invariant virtual Julia sets and the virtual width",
+   "statement": "Reading of the survey (reconstruction, unverified; [DKL] unpublished): near a copy M(s) but outside it, the P_s-th return map restricts to a quadratic-like map with escaping critical value, whose filled Julia set is a Cantor set of small Julia sets. The virtual Julia set is a connected hull in K_c of this Cantor set together with k first returns of the critical orbit; the return map sends only part of the hull into itself. The virtual width would be the reciprocal modulus of a canonical annulus around the hull.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.5 last paragraph",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'connected hulls of the corresponding Cantor small Julia sets within J_f ... contain the critical orbit only up to an appropriate number of first returns'; a posteriori bounds follow from uniform hyperbolicity (Question 3.1), the strategy is to get them a priori."
+    },
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean, VirtualShrinking.lean (repo)",
+     "url": "repo:Mlc/Research/VirtualMolecule.lean",
+     "verified": true,
+     "what": "VirtualJuliaNest, carrier (minimal continuum hull in K_c), PartialInvariance, SeparationEstimate."
+    },
+    {
+     "ref": "KKL arXiv:2606.27272, Sec. 2 (pseudo-quadratic-like maps, canonical renormalization)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Widths of psi-ql maps with canonical (near-maximal) domains; the framework a virtual width would extend."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology: cell-like maps and shape",
+     "analogy": "A point of a virtual copy as a nested limit: the kernel of a nest of full continua is connected, full and cell-like (Cech-acyclic in the plane).",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/CopyChains.lean (Nest.isConnected_compl_iInter), repo; caution: a minimal hull inside K_c need not be full"
+    },
+    {
+     "field": "algebraic topology: fixed-point theory",
+     "analogy": "Cartwright-Littlewood: a non-separating plane continuum mapped to itself by an orientation-preserving homeomorphism contains a fixed point; the beta-fixed point anchors antirenormalization (Fig. 14). With only partial invariance no such theorem applies.",
+     "verdict": "caution",
+     "source": "classical, not re-fetched (unverified)"
+    }
+   ],
+   "pitfalls": "VirtualJuliaNest ties its small Julia sets to nothing but J_c, so the separation estimate is false for the constant nest (see V.6.2.1): the nest must be tied to a quadratic-like family. The size of the parameter neighbourhood of M(s) on which the virtual renormalization exists, and the number k of first returns, are not specified; if k stays bounded the invariance is used only k times."
+  },
+  {
+   "id": "V.2",
+   "parent": "V",
+   "title": "Lemma VT1: Teichmuller contraction for the virtual levels",
+   "statement": "(Programme, restated in update 52) For every virtual tower of bounded relative periods, of either virtual class, there are A and Delta > 0 with W_k <= A Delta^k (Lean: Geometry.VirtualTeichmuller, WidthTower.ExpGrowth), the virtual analogue of the published form (V.2.1). Before update 52 the field was the one-step bound W(k+1) <= Delta_P W(k) at the levels of relative period <= P, for both virtual classes; for bounded periods that form is stronger than the published one. A virtual tower of unbounded relative periods needs no contraction (TC.3.1).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "scripts/programme.py (virtualTeichmuller), Mlc/Research/Problem44.lean (VirtualTeichmuller)",
+     "url": "repo:Mlc/Research/Problem44.lean",
+     "verified": true,
+     "what": "Statement in the programme; both virtual classes use it, for their virtual towers of bounded relative periods."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'given a bound pbar on the relative period p_{m+1}/p_m ... W(f_m)=O(Delta_pbar^m)' (HTML typesetting)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups / Thurston's deformation theory",
+     "analogy": "The near-degenerate regime was modelled on Thurston's hyperbolization (a priori bounds = non-escape from Teichmuller space) and on Douady-Hubbard's proof of Thurston's characterization; the Teichmuller contraction is the dynamical shadow of non-expansion of the pullback map on Teichmuller space.",
+     "verdict": "template-only",
+     "source": "Dudko arXiv:2512.24171 Sec. 2 (refs [50], [12]), verified; talk abstract 'Near-degenerate regime in neutral renormalization' (TIB AV-Portal, snippet only, unverified)"
+    }
+   ],
+   "pitfalls": "For bounded periods the one-step form that the field had before update 52 is stronger than the published exponential form (V.2.1). The field is now stated for the virtual towers of bounded relative periods of either subcase; the near-neutral subcase with unbounded virtual periods is covered by the record argument instead, and the dictionary does not say which case occurs (the survey describes the subcase by n = 0)."
+  },
+  {
+   "id": "V.2.1",
+   "parent": "V.2",
+   "title": "Published form: W(f_m)=O(Delta_pbar^m), exponential in the level index",
+   "statement": "For an infinitely renormalizable f_c of bounded type pbar the ql prerenormalizations g_n: X_n -> Y_n satisfy W(Y_n minus X_n)=O(Delta^n), because the n hybrid conjugacies to the models f_{R^n(c)} have total dilatation <= Delta^n (compactness over the finitely many copies of period <= pbar with neighbourhoods of the cusps removed).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107v3, Proposition 2.7 (Sec. 2.5)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "(I) W(Y_n minus X_n)=O(Delta^n); (II) Y_n minus K_{g_n} disjoint from the satellite flower; proof by Teichmuller contraction (Sullivan's observation)."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.3 (HTML: W(f_m)=O(Delta^m_pbar))",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Same statement; used to prevent alternative (ii) of (4.6) on some levels."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "Restricting a qc conjugacy to deeper renormalization levels cannot increase its dilatation, so renormalization orbits escape at most linearly in Teichmuller distance (Sullivan; McMullen).",
+     "verdict": "transfers-as-theorem",
+     "source": "DL arXiv:2309.02107 Sec. 2.5 (verified)"
+    }
+   ],
+   "pitfalls": "The programme's docstrings (Published.lean, Problem43.lean, Degeneration.lean) quote 'W(f_m)=O(Delta^{p_m})', a plain-text reading with the exponent as the period; the typeset exponent is the level index m. The per-level inequality implies the exponential bound (K=W(0)) but not conversely, and Prop 2.7 yields only an upper bound for chosen domains, no level-to-level comparison."
+  },
+  {
+   "id": "V.2.2",
+   "parent": "V.2",
+   "title": "Exponential growth and dichotomy give a priori bounds (records)",
+   "statement": "Let W: N -> R>0, W(m) <= K Delta^m (Delta>=1), relative periods <= P, and the dichotomy (for every C there are c, E: Amplifies c E k n or Jumps C (k+n)). Take C=Delta+1 and n0 with c 2^n0 >= 2; at a record level m with W(m) > max_{p<=P^n0}|E p| amplification would give W(m-n0) > W(m), so W(m+1) >= C W(m); iterating, W(m+j) >= C^j W(m), contradicting W(m+j) <= K Delta^(m+j). Hence sup W < infinity. Windowed variant (KKL Lemma 3.2): if 0<=C0 and for n>=N, W(n)>C0 implies some m in [n-N,n) with W(m)>=2W(n), then W is bounded.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, Lemma 3.2 and its proof (Sec. 3)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Super-optimistic families have beau bounds: the window argument 'W(F_n)>C => W(F_m)>=2W(F_n) for some n-N<=m<n' (abstract part is pure sequences)."
+    },
+    {
+     "ref": "Mlc/Research/Degeneration.lean: aPrioriBounds_of_bounded, bounded_of_two_mul_le",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "Existing recursion uses the per-level GrowthBound; the new lemma replaces it by the published exponential form."
+    },
+    {
+     "ref": "Mlc/Research/RecordArgument.lean (aPrioriBounds_of_expGrowth, bounded_of_exists_double_window)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Both lemmas compile with the repo toolchain (Lean v4.28.0, repo oleans, no repo file touched); axioms: propext, Classical.choice, Quot.sound; no sorry."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (record argument, discrete Gronwall)",
+     "analogy": "Kahn's 'if it is Bad Now, it was Worse Earlier' (BNWE): a priori bounds follow by considering the record levels; here the infinite chain of jumps at records contradicts exponential growth.",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL Sec. 1.2 and Lemma 3.2 (verified); Kahn math/0609045 (abstract verified)"
+    }
+   ],
+   "pitfalls": "Needs relative periods bounded by one P on the whole tower (E is evaluated on finitely many periods). For unbounded periods the exponential form is unavailable and one needs the jump cap plus the linear dichotomy (aPrioriBounds_of_tails); a relative form W(k+j)<=K W(k) Delta^j on stretches of small periods is then required. CHECKED IN LEAN (Mlc/Research/RecordArgument.lean): WidthTower.aPrioriBounds_of_expGrowth (bounded relative periods, the dichotomy and an exponential bound give a priori bounds) and bounded_of_exists_double_window (the windowed record lemma). Both depend only on propext, Classical.choice, Quot.sound."
+  },
+  {
+   "id": "V.2.3",
+   "parent": "V.2",
+   "title": "Exponential growth of the virtual widths along the virtual chain",
+   "statement": "For virtual levels of relative period <= pbar the virtual width satisfies W(s) <= K Delta_pbar^s, and in a relative form W(k+j) <= K W(k) Delta^j on stretches of small relative period, with Delta depending only on pbar.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Kahn-Lyubich, Virtual renormalization: interpolating between primitive and satellite regimes (in preparation)",
+     "url": "",
+     "verified": false,
+     "what": "Cited by KKL (2606.27272) as in preparation; no public text found."
+    },
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, Prop. 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Model argument for actual levels."
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "The proof of Prop 2.7 uses the straightening M_i -> M and compactness over finitely many copies; at virtual levels c lies outside M(s), the straightening exists only for the ql family over a parameter neighbourhood (Cantor Julia sets), and the neighbourhood size, the escape time and the number n of virtual levels all enter the base Delta. Near-neutral virtual steps have unbounded periods, so Delta_P cannot be uniform."
+  },
+  {
+   "id": "V.3",
+   "parent": "V",
+   "title": "Lemma VD1: dichotomy (4.6) for virtual levels, bounded periods",
+   "statement": "(Programme) For the virtual tower of a virtually bounded-type parameter (n>>1, bounded relative periods of M(s+1) rel M(s)): for every threshold C there are c>0 and an error function E (possibly depending on the period) such that for all k, n either W(k) >= c p W(k+n) - E(p), p the period of level k+n relative to level k, or W(k+n+1) >= C W(k+n). With VT1 this gives a priori bounds for the virtual degeneration (aPrioriBounds_of_bounded).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.3 (4.6)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Dichotomy (i) W(f) >=_delta p_n W(f_n) - O_{p_n}(1), (ii) W(f_{n+1}) >= C_delta W(f_n), for actual satellite levels."
+    },
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean (VirtualStacked, virtualDichotomy)",
+     "url": "repo:Mlc/Research/LevelGeometry.lean",
+     "verified": true,
+     "what": "VD1 follows from stacked annuli of the virtual levels (error A'p is a function of the period)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory / extremal length",
+     "analogy": "Series law (Grotzsch) gives the arithmetic of (4.6): if the lift G' carries the fraction 1-delta of the width of G, the pieces G minus G' have width >= delta^{-1} W(G); checked in Lean.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/ExtremalLength.lean (extWidth_ge_of_series), repo"
+    }
+   ],
+   "pitfalls": "The survey proves (4.6) only for actual satellite levels; VD1 for virtual levels is the programme's reading. Statement quantifies all pairs (k,n); the survey uses it for the triple f, f_n, f_{n+1} with n large."
+  },
+  {
+   "id": "V.3.1",
+   "parent": "V.3",
+   "title": "Covering/Wave Lemmas for partial or infinite-degree returns",
+   "statement": "The Covering Lemma, the Quasi-Additivity Law and the Wave Lemma bound the pullback of degeneration along first-return maps. At virtual levels the return map is defined only up to the escape time and has infinitely many sheets over the virtual hull, so versions for holomorphic maps with finitely many singular values are needed.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Drach, arXiv:2611.17326 (12 Nov 2026), Theorem 1 (Covering Lemma), Lemmas 3, 4, Remark 5",
+     "url": "https://arxiv.org/abs/2611.17326",
+     "verified": true,
+     "what": "Hyperbolic-area/Dirichlet-energy proof of the Kahn-Lyubich Covering Lemma, valid for holomorphic maps U->V between disks with at most D singular values (infinite degree allowed), epsilon=eta/(32 pi D^3); quasi-additivity expected next (Remark 5)."
+    },
+    {
+     "ref": "KKL arXiv:2606.27272, Theorem D.1 (Wanderers Theorem) and Sec. 1.2 (Wave Lemma of [DL23a])",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Variants of the Covering Lemma adapted to near-translation dynamics and to waves."
+    },
+    {
+     "ref": "Kahn-Lyubich, The quasi-additivity law in conformal geometry, Ann. of Math. 169 (2009)",
+     "url": "",
+     "verified": false,
+     "what": "Cited in the survey and KKL bibliographies; not re-read."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory (hyperbolic area method)",
+     "analogy": "Ye's hyperbolic-area proof of the no-wandering-domains theorem (Sept 2026) inspired Drach's elementary proof of the Covering Lemma: Area_H(D) <= length(dD) (divergence theorem with the field -y d/dy), Steiner formula, Dirichlet principle.",
+     "verdict": "transfers-as-theorem",
+     "source": "Drach 2611.17326 Lemma 3, eq (2.7) (verified); Ye arXiv:2609.23834 (abstract verified)"
+    },
+    {
+     "field": "geometric group theory (hyperbolic plane, isoperimetry)",
+     "analogy": "The linear isoperimetric inequality of H^2 is the engine of the new proof; Mathlib has the hyperbolic metric of the upper half-plane (Analysis/Complex/UpperHalfPlane/Metric) but no Dirichlet principle for moduli.",
+     "verdict": "template-only",
+     "source": "Drach 2611.17326; Mathlib (repo .lake)"
+    }
+   ],
+   "pitfalls": "Partial invariance: the lemma is proved for maps between nested Jordan disks with proper restrictions, not yet for return maps with the nesting hypotheses of virtual hulls. The Quasi-Additivity Law is not yet reproved by hyperbolic area."
+  },
+  {
+   "id": "V.3.2",
+   "parent": "V.3",
+   "title": "Thin-thick decomposition with linear topological error",
+   "statement": "For a compact Riemann surface S with boundary, W(S) - O(|chi|) <= 2 sum_alpha W(alpha) <= W(S) (sum over the canonical arc diagram, W(alpha) thresholded at 2); for marked surfaces the error is O(|chi|+|I|). For the disk minus p small Julia sets this is the source of the additive error O(p) in (4.2).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, A priori bounds IV: Elephant Eyes, arXiv:2601.21905, Theorems 3.7, 3.9, 3.10 and Prop. 3.6",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "Theorem 3.9: W(S)-O(|chi|) <= 2 sum W(alpha) <= W(S); proof by Margulis constant and Gauss-Bonnet area of the thick part."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory: thick-thin and the Masur-Minsky distance formula",
+     "analogy": "Margulis lemma plus Gauss-Bonnet is literally the proof; the thresholded sum of arc weights with an error depending only on complexity has the shape of the distance formula d(mu,nu) ~ sum_Y [d_Y]_K (and its hierarchically hyperbolic generalization).",
+     "verdict": "transfers-as-theorem",
+     "source": "KL arXiv:2601.21905 Thm 3.9 (verified); template side: Masur-Minsky II math/9807150 and Behrstock-Hagen-Sisto II arXiv:1509.00632 (abstracts verified)"
+    },
+    {
+     "field": "algebraic topology (Euler characteristic additivity) / combinatorics (packing)",
+     "analogy": "Area of an ideal hyperbolic polygon is pi(p-2); disjoint half-disks of fixed radius inside it are at most O(p/epsilon): a packing bound.",
+     "verdict": "transfers-as-theorem",
+     "source": "KL arXiv:2601.21905 Prop. 3.6 (verified); Mlc/Research/CopyChains.lean finite_of_disjoint_volume_ge (packing, repo)"
+    }
+   ],
+   "pitfalls": "Error linear in |chi|=p is exactly the threshold the recursion tolerates (WidthTower.uniformities_necessary); a superlinear error would not suffice. Constants are universal but the surface must be a compact bordered Riemann surface."
+  },
+  {
+   "id": "V.3.3",
+   "parent": "V.3",
+   "title": "Rectangle overflow up to the escape time",
+   "statement": "If most of the total degeneration lies in a rectangle G between virtual small Julia sets, then G overflows a lift G' up to a fraction delta of its width although the return map is defined only until the critical orbit escapes; hence W(G minus G') >= C_delta W(G), and the Wave Lemma converts this into the degeneration of the next virtual level.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.3, Fig. 13, and Sec. 4 intro (entropy remark)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Invariant rectangles for zero-entropy (satellite) levels; 'on these scales the postcritical set can look dense in the Julia sets, entropy on the postcritical set can blow up as c approaches the Molecule'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics: core entropy",
+     "analogy": "Core entropy is continuous in c (Dudko-Schleicher) and in the external angle (Tiozzo), not Holder at zero-entropy angles; so the survey's 'entropy blow-up' concerns the postcritical set, not the core entropy of the Hubbard tree, and the relevant object is a partial (virtual) tree.",
+     "verdict": "caution",
+     "source": "Dudko-Schleicher arXiv:1412.8760 (abstract verified); Tiozzo arXiv:1409.3511 (abstract verified; Holder remark from the paper's introduction via search snippet)"
+    },
+    {
+     "field": "combinatorics: Perron-Frobenius valuations",
+     "analogy": "KKL Thm 2.4: a lambda_F-expanding valuation on weighted arc diagrams exists for primitive psi-ql maps, with lambda_F^p>=2 per renormalization; a virtual partial tree has only a finite critical segment.",
+     "verdict": "template-only",
+     "source": "KKL arXiv:2606.27272 Sec. 2.7, Thm 2.4 (verified)"
+    }
+   ],
+   "pitfalls": "If the number k of returns of the critical orbit to the virtual hull is bounded, invariance of G holds only k times and (4.6) may fail; the programme packages this into the abstract Dichotomy with no virtual content."
+  },
+  {
+   "id": "V.4",
+   "parent": "V",
+   "title": "Lemma VG2: jump cap at large relative period (virtual near-neutral)",
+   "statement": "(Programme) At virtual levels of relative period above P0, a jump W(m+1) >= C0 W(m) lands below a fixed ceiling B0. With VT1 (small periods) and VD2 it gives a priori bounds (aPrioriBounds_of_tails), and given the linear dichotomy it is equivalent to a priori bounds (aPrioriBounds_iff_jumpCap).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean (VirtualJumpCap), Degeneration.lean (LargePeriodJumpCap, aPrioriBounds_iff_jumpCap)",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "Statement and its role."
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "The survey does not state VG2; it is the programme's reading. A priori bounds imply the cap (aPrioriBounds_iff_jumpCap), so for parabolically bounded primitive types VG2 follows from KKL Theorem A and has content only for types outside the covered families; for d=infinity (long continued fractions) it needs pseudo-Siegel-type objects."
+  },
+  {
+   "id": "V.4.1",
+   "parent": "V.4",
+   "title": "Collars of bounded dilatation at the jumps give the cap",
+   "statement": "If the annulus of every level that follows a jump by C0 at relative period > P0 has a collar of dilatation <= K0 and modulus >= mu0/2pi, then the jumps are capped by 2 pi K0/mu0. (Checked in Lean as LevelTower.largePeriodJumpCap_of_collars and LevelGeometry.virtualJumpCap.)",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean, Collar.lean, LevelGeometry.lean (VirtualCollars)",
+     "url": "repo:Mlc/Research/LevelGeometry.lean",
+     "verified": true,
+     "what": "Built theorems."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "extremal length / Teichmuller theory",
+     "analogy": "Grotzsch monotonicity of the modulus under quasiconformal embeddings of bounded dilatation.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/QuasiInvariance.lean, Collar.lean (repo)"
+    }
+   ],
+   "pitfalls": "Only moves the problem to geometry: that the virtual levels have such collars is open."
+  },
+  {
+   "id": "V.4.2",
+   "parent": "V.4",
+   "title": "Pseudo-Siegel regularization for the virtual near-neutral step",
+   "statement": "Nested pseudo-Siegel disks Z^[m], almost invariant up to q^[m+1] iterations and uniformly quasiconformal for m=-1,0, are built for the virtual near-neutral step (satellite loop of Fig. 14); they consume the invariant degeneration and cap the jumps.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, Uniform a priori bounds for neutral renormalization, arXiv:2210.09280",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Uniform pseudo-Siegel bounds for Siegel disks of bounded type, Mother Hedgehog, uniform a priori bounds of sector renormalization."
+    },
+    {
+     "ref": "Dudko-Lim, Uniform bounds for bubbles of neutral quadratic polynomials, arXiv:2609.15500 (14 Sep 2026)",
+     "url": "https://arxiv.org/abs/2609.15500",
+     "verified": true,
+     "what": "Near-degenerate regime for alpha'-dynamics; uniform bounds for pseudo-bubbles independent of the rotation number; input to uniform butterfly bounds in [DLL]."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.4 and Fig. 14",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Left loop (neutral) and right loop (satellite, antirenormalization rel beta) strategies."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "complex analysis (Schwarz lemma)",
+     "analogy": "Almost invariance of nested disks with a geometric error is a statement about holomorphic self-maps of a disk, where Mathlib's Schwarz lemma applies.",
+     "verdict": "template-only",
+     "source": "ROADMAP.md (G, first step) and Mathlib Analysis/Complex/Schwarz.lean (repo)"
+    }
+   ],
+   "pitfalls": "Depends on Problem 4.3 (the programme says VG2, VD2 'wait for G and D'). Even for neutral parameters the published bounds of Dudko-Lim are for bounded type; KKL's near-parabolic primitive theory uses a different mechanism (tame/wave, entropy), so pseudo-Siegel disks may not be the tool for primitive types."
+  },
+  {
+   "id": "V.4.3",
+   "parent": "V.4",
+   "title": "Super-optimism: no jumps for parabolically bounded primitive types",
+   "statement": "For a parabolically bounded family C of prime primitive types (a finite union of types and parabolic tails {Phi_n o ... o Phi_q(M) : n>=q} of Branner-Douady type embeddings) and every M>0 there is a finite C' inside C such that a renormalizable psi-ql map with combinatorics in C minus C' and W(RF) >>_{C,M} 1 satisfies W(F) >= M W(RF); hence the family has beau bounds.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (25 Jun 2026), Theorems A and D, Lemma 3.2",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Theorem A: every parabolically bounded family of prime primitive types has beau bounds; Theorem D: such families are super-optimistic; Lemma 3.2: super-optimistic implies beau bounds."
+    },
+    {
+     "ref": "Kahn-Lyubich, Elephant Eyes, arXiv:2601.21905 (29 Jan 2026)",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "A priori bounds for elephant-eye combinatorics: types in arbitrary 1/q-limbs with renormalization period p=q+O(1) (one small Julia set per limb); written 2010-2020."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics: Perron-Frobenius and graph methods",
+     "analogy": "Cloning a cross section n times: the leading eigenvalue lambda_n is the unique solution of h(lambda)=lambda^n, lambda_n -> 1, lambda_n^n -> h(1)>1, lambda_n-1 ~ log h(1)/n. I checked the renewal equation and the limits numerically on a random cross-section graph (n up to 400: lambda_n^n=4.94 vs h(1)=5).",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL arXiv:2606.27272 App. C, Theorem C.1 (verified); numeric check mine (inline python, not committed)"
+    },
+    {
+     "field": "combinatorics: entropy",
+     "analogy": "Every prime primitive type has per-period core eigenvalue lambda_F^p >= 2 (each Hubbard-tree edge maps over at least two edges); this is the source of horizontal weight loss and of amplification.",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL proof of Theorem D (statement seen in the ar5iv text via search snippet; section not re-read)"
+    }
+   ],
+   "pitfalls": "Covers only prime primitive types with d=l=1 inside parabolic tails; satellite steps are not treated, and combining with psi^bullet-ql maps (finitely many primitive or satellite types plus finitely many tails) is called possible but 'beyond the scope' (KKL Sec. 1.1); not d unbounded, not l unbounded. Theorem C (MLC) needs [DKLP] Elephant puzzles (in preparation)."
+  },
+  {
+   "id": "V.5",
+   "parent": "V",
+   "title": "Lemma VD2: virtual linear dichotomy (error linear in the period)",
+   "statement": "(Programme) At virtual levels of the near-neutral subcase: for every C there are c>0, A>=0 such that for all k, n either W(k) >= c p W(k+n) - A p or W(k+n+1) >= C W(k+n), p the relative period. The linear threshold is sharp for the recursion (WidthTower.uniformities_necessary).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Degeneration.lean (LinearDichotomy, uniformities_necessary), Problem44.lean",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "Statement and sharpness."
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "The survey gives O_p(1) with implicit dependence on p only; the linear error is the programme's reading, supported by the thin-thick error O(|chi|) (V.3.2) and by KKL App. B (V.5.2)."
+  },
+  {
+   "id": "V.5.1",
+   "parent": "V.5",
+   "title": "Stacked annuli imply the linear dichotomy",
+   "statement": "If for every threshold C there are c'>0, A'>=0 such that for all k, n either the width jumps at k+n or the annulus of level k+n contains p disjoint sub-annuli, each of modulus >= c'/(W_k + A' p), then the linear dichotomy holds; since A'p is a function of p it also gives VD1. (Checked in Lean: LevelTower.linearDichotomy_of_stacked; in the round model the converse holds.)",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Stacking.lean, LevelGeometry.lean (VirtualStacked, virtualLinearDichotomy)",
+     "url": "repo:Mlc/Research/Stacking.lean",
+     "verified": true,
+     "what": "Built theorems."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "extremal length",
+     "analogy": "Grotzsch: moduli of disjoint sub-annuli add up to at most the modulus of the annulus containing them.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/Stacking.lean (sum_extWidth_loopFamily_le), repo"
+    }
+   ],
+   "pitfalls": "The geometric content (the sub-annuli as pullbacks of the shallower annulus along the virtual orbit with additive loss) is open."
+  },
+  {
+   "id": "V.5.2",
+   "parent": "V.5",
+   "title": "Tame/wave dichotomy with error O(np) via translation markings",
+   "statement": "For an (n,p)-translation marking the total weight of long arcs satisfies ||W_can^lo|| = O(W(F,I)+np), an additive error linear in the period; together with the Value calculus (lambda-expanding valuations) and waves localized in one limb this proves super-optimism for parabolically bounded primitive types.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, Appendix B Theorem B.1; Sec. 2.7 Theorem 2.4; Secs. 4-6",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Theorem B.1 (translation markings), Theorem 2.4 (expanding valuation), Prop. 6.21-6.23 (unbreakable waves have bounded width)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics: tree and lamination combinatorics",
+     "analogy": "Waves are laminations in the complement of the Hubbard tree; most of a wave is localized to a single limb, where the dynamics is near-translation.",
+     "verdict": "template-only",
+     "source": "KKL arXiv:2606.27272 Sec. 1.2 (verified)"
+    }
+   ],
+   "pitfalls": "Supports the shape of VD2 (linear error) only inside the parabolic-tail framework; no published analogue for the general near-neutral virtual case (d=inf)."
+  },
+  {
+   "id": "V.6",
+   "parent": "V",
+   "title": "Lemma VT: virtual transfer (virtual bound gives a parameter nest)",
+   "statement": "(Programme) If the virtual tower of a virtual boundary parameter c has widths <= B, there is a connected nest of parameter pieces around c in M with the separation estimate of the canonical budget; equivalently a connected nest with divergent moduli. As stated, VT at c implies local connectivity of M at c (Yoccoz criterion, CollarCriterion.lean) and follows from MLC (Consistency.lean), so VT is as strong as MLC at the virtual parameters that have a bounded virtual tower; the content is the faithfulness of the dictionary and the bridge V.6.4.",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean (VirtualTransfer), VirtualNest.lean, Consistency.lean",
+     "url": "repo:Mlc/Research/VirtualNest.lean",
+     "verified": true,
+     "what": "VT <-> VirtualNest; MLC implies VT for every dictionary (realizations_of_mlc)."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 4.5 (strategy)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Only the strategy of partially invariant virtual Julia sets is stated."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology / tree combinatorics",
+     "analogy": "Fibers of M: MLC iff all fibers are points (Schleicher); the pinched-disk model identifies M with the quotient of the circle by the landing relation of rays.",
+     "verdict": "transfers-as-theorem",
+     "source": "equivalent form of the goal, not a route; ROADMAP.md 'Rays, the lamination and tuning' (repo); Schleicher's paper not re-fetched (unverified)"
+    },
+    {
+     "field": "Kleinian groups (Cannon-Thurston maps)",
+     "analogy": "Existence of a Cannon-Thurston map from the circle at infinity implies local connectivity of the limit set (Mj, for finitely generated groups without parabolics); MLC is the existence of the Caratheodory loop of the complement of M.",
+     "verdict": "template-only",
+     "source": "Mj arXiv:1002.0996 (abstract verified)"
+    }
+   ],
+   "pitfalls": "VT restates the conclusion for the parameters where the dictionary gives a bounded virtual tower; no lemma of the programme says anything about the dynamics except through the dictionary."
+  },
+  {
+   "id": "V.6.1",
+   "parent": "V.6",
+   "title": "Moduli form: a connected nest with divergent moduli",
+   "statement": "VT is equivalent to VirtualNest: a bound on the virtual levels gives a connected nest of parameter pieces around c whose annuli have moduli with infinite sum. The Grotzsch-Teichmuller estimate shows that such a nest shrinks, and a shrinking nest has a subnest with divergent moduli. (Checked in Lean: virtualTransfer_iff_virtualNest.)",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualNest.lean, NestModulus.lean, DivergentNest.lean",
+     "url": "repo:Mlc/Research/VirtualNest.lean",
+     "verified": true,
+     "what": "Built theorems."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory / extremal length",
+     "analogy": "Grotzsch-Teichmuller modulus estimate: a nest with divergent moduli shrinks to a point (Yoccoz criterion).",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/NestModulus.lean, CollarCriterion.lean (repo)"
+    }
+   ],
+   "pitfalls": "A lossless reformulation; no virtual Julia hulls enter, so it does not decompose the problem."
+  },
+  {
+   "id": "V.6.2",
+   "parent": "V.6",
+   "title": "Survey's hull route: dynamical virtual Julia nest and chart",
+   "statement": "At each virtual boundary parameter choose a virtual Julia nest V (hulls inside J_c, partial invariance) such that every virtual width bound gives a parameter nest D, a chart from its pieces into the hulls with dist(z,c) <= K dist(chart z, origin), and the separation estimate on the hulls, equivalently shrinking of the hulls to their origins (separationEstimate_iff).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean (VirtualHullRoute, virtualTransfer_of_hullRoute), VirtualShrinking.lean",
+     "url": "repo:Mlc/Research/VirtualShrinking.lean",
+     "verified": true,
+     "what": "Route, its consequence VT, and the equivalence of the separation estimate with shrinking."
+    },
+    {
+     "ref": "Lyubich, Dynamics of quadratic polynomials I-II, Acta Math. 178 (1997)",
+     "url": "",
+     "verified": false,
+     "what": "Phase-parameter (puzzle-parapuzzle) relation behind the chart; cited in the survey and KKL, not re-read."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory / holomorphic motions",
+     "analogy": "The phase-parameter chart is a holomorphic motion of the critical value; the lambda-lemma gives quasi-symmetric charts in non-degenerate regimes.",
+     "verdict": "template-only",
+     "source": "Mane-Sad-Sullivan (unverified, classical)"
+    },
+    {
+     "field": "parameter-plane dynamics (Douady's idea; Kawahira-Kisaka)",
+     "analogy": "Near every boundary point c0 of M there are quasiconformal copies of M encaged in nested quasiconformal copies of the totally disconnected Julia set of a nearby parameter: the parameter-plane counterpart of the Cantor small Julia sets of the virtual levels.",
+     "verdict": "template-only",
+     "source": "Kawahira-Kisaka arXiv:2510.01013 (abstract verified)"
+    }
+   ],
+   "pitfalls": "The nest must be chosen; the dynamical content is the shrinking of the virtual hulls. The refutation V.6.2.1 shows that a structure tied only to J_c cannot carry the route."
+  },
+  {
+   "id": "V.6.2.1",
+   "parent": "V.6.2",
+   "title": "Every virtual Julia nest has the separation estimate (false)",
+   "statement": "For every c in M with empty interior of K_c and a Cantor set in K_c, and every B>0, the statement 'every virtual Julia nest with hulls inside J_c and partial invariance admits a parameter nest, a chart and the separation estimate of the canonical budget of B' is false: the constant nest of one Cantor set with one-point windows has two points in every hull. At c=-2 this is checked in Lean without classical input.",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualShrinking.lean (not_forall_virtualJuliaNest_separation), ChebyshevWitness.lean (not_forall_virtualJuliaNest_separation_neg_two)",
+     "url": "repo:Mlc/Research/VirtualShrinking.lean",
+     "verified": true,
+     "what": "Built refutation."
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "c=-2 is Misiurewicz (a faithful dictionary classes it as finite), so the witness refutes the form of the statement, not Problem 4.4. Repair: tie VirtualJuliaNest to a quadratic-like family (small Julia sets = filled Julia sets of restrictions of f_c^{P_s}, windows = first returns before escape), which excludes constant nests."
+  },
+  {
+   "id": "V.6.2.2",
+   "parent": "V.6.2",
+   "title": "Kernel of a nest of hulls has zero area (hyperbolic-area core)",
+   "statement": "Abstract core: if rho <= sigma and rho <= f^*sigma are measures with (sigma-rho)(X) <= M, K is a measurable set with f^j(K) pairwise disjoint (f injective on K union K') and rho(K') < infinity, K'= union_{j>=1} f^j(K), then rho(K) <= M. Petersen applies it with hyperbolic metrics of C minus finitely many periodic points to show Area(K_infinity)=0 for the intersection of the renormalization Julia sets; for fat hulls a zero-area kernel gives shrinking (tendsto_diam_zero_iff_volume_kernel_zero).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Petersen, The intersection of nested filled-in little Julia sets have zero area, arXiv:2610.33328 (23 Oct 2026), Theorem 1 and Lemma 1",
+     "url": "https://arxiv.org/abs/2610.33328",
+     "verified": true,
+     "what": "Area(K_infinity)=0 for every infinitely renormalizable quadratic polynomial; method of Ye (via Buff): Gauss-Bonnet area 2 pi(|X|-1), wandering compact sets, hyperbolic area comparison."
+    },
+    {
+     "ref": "Ye, Hyperbolic area of Fatou components and new proofs of no-wandering-domain theorems, arXiv:2609.23834",
+     "url": "https://arxiv.org/abs/2609.23834",
+     "verified": true,
+     "what": "Elementary hyperbolic-area proof of Sullivan's theorem."
+    },
+    {
+     "ref": "Mlc/Research/CopyChains.lean (tendsto_diam_zero_iff_volume_kernel_zero)",
+     "url": "repo:Mlc/Research/CopyChains.lean",
+     "verified": true,
+     "what": "Area criterion for shrinking of fat nests."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "The Ye-Buff hyperbolic-area method gives area zero for wandering compact sets inside Julia sets without quasiconformal techniques.",
+     "verdict": "transfers-as-theorem",
+     "source": "Petersen 2610.33328 (verified)"
+    }
+   ],
+   "pitfalls": "Zero area does not give a point: K_infinity can be non-locally connected with diameter close to 1 (Sorensen, cited by Petersen). Virtual hulls are only partially invariant, need not be wandering or fat, and Mathlib has no hyperbolic metric of C minus finite sets, so only the abstract measure inequality is lean-now."
+  },
+  {
+   "id": "V.6.3",
+   "parent": "V.6",
+   "title": "Comparison route: virtual moduli vs parameter-nest moduli",
+   "statement": "VirtualComparison: a bound B on the virtual tower gives a connected nest in M around c and Kd>0 with mod(virtual level k) <= Kd mod(annulus k of the nest); then the nest moduli are >= 1/(B Kd), add up to infinity and the pieces shrink (LevelGeometry.virtualTransfer).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean (VirtualComparison, virtualNest)",
+     "url": "repo:Mlc/Research/LevelGeometry.lean",
+     "verified": true,
+     "what": "Statement and reduction of VT to it."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups / deformation spaces",
+     "analogy": "Local connectivity of a deformation space is expected in dimension one but fails in dimension two: the space of Kleinian punctured torus groups is not locally connected.",
+     "verdict": "caution",
+     "source": "Bromberg arXiv:0901.4306 (abstract and introduction verified)"
+    }
+   ],
+   "pitfalls": "The correspondence is quasiconformal, not C^1; nothing in the survey states it for virtual levels."
+  },
+  {
+   "id": "V.6.4",
+   "parent": "V.6",
+   "title": "Beau bounds + bounded puzzle Teichmuller diameter => rigidity",
+   "statement": "Lyubich's rigidity theorem: beau bounds plus the secondary limbs condition give MLC. KKL observe that the proof needs only bounded puzzle Teichmuller diameter, sup_M diam(M) < infinity, where diam(M) is the maximal Teichmuller distance between the level-n puzzle boundaries I^n(f), I^n(g) of two polynomials in M. A family with types in infinitely many limbs, as both virtual subcases, violates SLC, so this extra bound is part of VT.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272, Sec. 7, Theorems B and C",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Theorem B: every set of prime primitive types with beau bounds and bounded puzzle Teichmuller diameter is rigid; parabolic tails have bounded puzzle Teichmuller diameter by [DKLP]."
+    },
+    {
+     "ref": "Dudko-Kapiamba-Lyubich-Petersen, Elephant puzzles (in preparation)",
+     "url": "",
+     "verified": false,
+     "what": "Cited by KKL; no public text found."
+    },
+    {
+     "ref": "Lyubich, Acta Math. 178 (1997), Sec. 10-11 (Main Lemma)",
+     "url": "",
+     "verified": false,
+     "what": "Source of the argument; described by KKL."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "A bound on the Teichmuller distance between two finite planar configurations (the puzzle graphs I^n(f), I^n(g)) is a bounded-geometry condition on a finite-dimensional space.",
+     "verdict": "template-only",
+     "source": "KKL Sec. 7 (verified)"
+    }
+   ],
+   "pitfalls": "The programme's Lemma T/VT is 'a priori bounds gives a nest' for every class with a tower; the literature proves that implication only under SLC or bounded puzzle Teichmuller diameter (published only for parabolic tails, modulo [DKLP]). Formalizing it needs quasiconformal theory (not in Mathlib)."
+  },
+  {
+   "id": "V.7",
+   "parent": "V",
+   "title": "What the 2025-2026 literature covers",
+   "statement": "Covered: parabolically bounded prime primitive types (finite unions plus parabolic tails; l=d=1, h unbounded) have beau bounds (KKL Theorem A, June 2026) and are rigid (Theorem C, using [DKLP]); elephant eyes p=q+O(1) (KL26, Jan 2026); bounded primitive (Kahn 2006), anti-Molecule (KL 2008-09), bounded satellite (DL 2023). Not covered: virtually satellite (l unbounded), near-neutral (d unbounded), non-tail near-parabolic, mixtures, and any statement about virtual Julia sets; [DKL] Virtual renormalization and [DKLP] Elephant puzzles have no public text.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "KKL arXiv:2606.27272 (73 pages, 25 Jun 2026)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Theorems A (beau bounds), B (rigidity from beau bounds and bounded puzzle Teichmuller diameter), C (rigidity of parabolically bounded families); Sec. 1.3 'Future perspective' announces [DKL]."
+    },
+    {
+     "ref": "Kahn arXiv:math/0609045; Dudko-Lyubich arXiv:2309.02107, arXiv:1808.10425",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "Bounded primitive combinatorics; bounded type (Feigenbaum) a priori bounds and MLC; MLC at some satellite parameters of bounded type."
+    },
+    {
+     "ref": "Semantic Scholar citation lists (queried 30 Nov 2026)",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2606.27272/citations",
+     "verified": true,
+     "what": "KKL is cited (in that index) only by Dudko-Lim arXiv:2609.15500; the survey only by Drach arXiv:2611.17326 and Favre-Gong arXiv:2605.10131; the index may be incomplete."
+    },
+    {
+     "ref": "Drach talk abstract, From Polynomial to Transcendental Dynamics via the Near-Degenerate Regime (23 Oct 2025)",
+     "url": "https://bicmr.pku.edu.cn/content/show/82-3747.html",
+     "verified": true,
+     "what": "Drach-Dudko 'in progress': Yoccoz maps with bounded criticality, no neutral or infinitely renormalizable dynamics; does not concern virtual Julia sets."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "rational maps (near-degenerate regime)",
+     "analogy": "Dudko-Luo prove uniform a priori bounds for hyperbolic components of disjoint type and quadratic-like restrictions around every non-repelling periodic point.",
+     "verdict": "template-only",
+     "source": "arXiv:2509.25658 (abstract verified)"
+    },
+    {
+     "field": "conformal geometry of the boundary",
+     "analogy": "The boundary of M has no non-trivial local conformal symmetry (Luo, 'On the inhomogeneity of the Mandelbrot set'); no local metric similarity can be extracted from symmetry.",
+     "verdict": "irrelevant",
+     "source": "Luo arXiv:1808.10408 (abstract verified)"
+    }
+   ],
+   "pitfalls": "KKL Theorem C depends on [DKLP]. The DKL real-line manuscript (2022) and Drach-Dudko transcendental regime are not public texts. Dudko-Lyubich also treat satellite types with psi^bullet-ql maps; combining them with KKL is left open by KKL."
+  },
+  {
+   "id": "V.8",
+   "parent": "V",
+   "title": "Alternative and conditional routes to Problem 4.4",
+   "statement": "(a) Near-parabolic renormalization (Inou-Shishikura; Cheraghi-Shishikura rigidity under quadratic growth of satellite combinatorics, which includes maps without a priori bounds) might handle the h=infinity subcase without quadratic-like bounds. (b) A posteriori route: uniform hyperbolicity of the Molecule renormalization (Conjecture 3.6, Question 3.1) gives bounds for virtual Julia sets, but Conjecture 3.6 itself needs Problem 4.3, so the route is conditional and not independent.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Cheraghi-Shishikura, Satellite renormalization of quadratic polynomials, arXiv:1509.07843",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Uniform hyperbolicity of near-parabolic renormalization; rigidity under a quadratic growth condition; includes maps lacking a priori bounds."
+    },
+    {
+     "ref": "Dudko-Lyubich-Selinger, Pacman renormalization, arXiv:1703.01206; Dudko-Lyubich arXiv:1808.10425",
+     "url": "https://arxiv.org/abs/1703.01206",
+     "verified": true,
+     "what": "Hyperbolicity of pacman renormalization with one-dimensional unstable manifold; MLC at some bounded satellite parameters."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171, Sec. 3.8 (Conjecture 3.6), Sec. 4.5",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'The completion of Problem 4.3 is required for Conjecture 3.6'; 'a posteriori, bounds for virtual Julia sets can be deduced by assuming a uniform hyperbolicity'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (iterated monodromy groups)",
+     "analogy": "IMGs encode postcritically finite maps only; virtual Julia sets involve non-pcf dynamics.",
+     "verdict": "irrelevant",
+     "source": "project note (unverified)"
+    },
+    {
+     "field": "dynamics in higher-dimensional families (cubic connectedness locus)",
+     "analogy": "Parabolic implosion (Lavaurs) makes the cubic connectedness locus non-locally connected, so any near-parabolic argument must use the one-dimensionality of the quadratic family.",
+     "verdict": "caution",
+     "source": "Lavaurs 1989 / Milnor (not re-fetched, unverified); compare Bromberg 0901.4306 (verified)"
+    }
+   ],
+   "pitfalls": "CS15 and DL treat satellite chains; for a primitive M_1 in a 1/q-decoration no published near-parabolic theory exists. The hyperbolicity route is circular with Problem 4.3."
+  },
+  {
+   "id": "V.9",
+   "parent": "V",
+   "title": "Coherence audit of the programme's virtual statements",
+   "statement": "(1) VT1 and TC are used in the per-level form W(k+1)<=Delta W(k), stronger than the published O(Delta^m); fix by V.2.2. (2) VT at c is as strong as local connectivity at c given a bounded virtual tower: it restates the goal, and the literature's bridge (V.6.4) is missing from the tree. (3) virtualNearNeutral is 'a virtual step of unbounded period', not n=0, and classes are per parameter while the survey is per level (mixed towers). (4) VG2 follows from a priori bounds (aPrioriBounds_iff_jumpCap), so it adds nothing where KKL Theorem A applies, and VD2's linear error has support only in KKL App. B. (5) The survey's range 'between M and M(n)' is empty for n=0 (index shift).",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "scripts/programme.py, Mlc/Research/Problem44.lean, Degeneration.lean, CaseTree.lean",
+     "url": "repo:scripts/programme.py",
+     "verified": true,
+     "what": "The statements audited."
+    },
+    {
+     "ref": "Dudko arXiv:2512.24171; KKL arXiv:2606.27272; DL arXiv:2309.02107",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "The sources against which they were compared."
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "Most likely mis-stated: VT1 in per-level form (stronger than the published exponential form). Most likely mis-targeted: VG2, which is a consequence of the conclusion (a priori bounds) and so only restates what is missing. Structurally weakest: one class per parameter and VT as a restatement of MLC. Lean-friendly repairs: replace Teichmuller by an exponential-growth hypothesis (V.2.2, checked in Lean); add a level-wise class interface; split VT into a comparison lemma and a puzzle-Teichmuller-diameter lemma (V.6.4)."
+  }
+ ],
+ "meta": {
+  "title": "Problem 4.4 (virtual near-Molecule renormalization) and Lemmas VT1, VD1, VG2, VD2, VT",
+  "date": "2026-11-30",
+  "honesty": "Nothing here claims Problem 4.4 is solved. The survey (arXiv:2512.24171, Sec. 4.5) states only the problem and a strategy; every lemma VT1, VD1, VG2, VD2, VT is the programme's own reading. The definitions of the virtual objects are in [DKL] 'Virtual renormalization: interpolating between primitive and satellite regimes', in preparation (no public text found, Nov 2026)."
+ }
+}

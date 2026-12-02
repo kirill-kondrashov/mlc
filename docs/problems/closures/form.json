@@ -1,0 +1,298 @@
+{
+ "agent": "form",
+ "closures": [
+  {
+   "entry": "R223",
+   "leaves": [
+    "G.3.1.4.4.1.5",
+    "G.3.1.4.4.3.3.5",
+    "G.3.1.4.4.5.3.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.pullOffs_of_small_delta",
+    "MLC.Foundations.Form.card_ge_of_meets_blocks",
+    "MLC.Foundations.Form.snakeLair_parallel"
+   ],
+   "verdict": "partial",
+   "note": "Pull-off for all small δ gives PullOffs; a set meeting every k-block of [0,N) has ≥⌊N/k⌋ elements; ≥λ/(22k) disjoint rectangles of width CK give width ≥tK by the parallel law. Missing: the geometric alternatives, diving bound and I4 as dynamical propositions."
+  },
+  {
+   "entry": "R224",
+   "leaves": [
+    "FD.1.4.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.ProperHolomorphic.not_eventuallyEq_const",
+    "MLC.Foundations.Form.ProperHolomorphic.finite_fibre",
+    "MLC.Foundations.Form.ProperHolomorphic.critical_isolated",
+    "MLC.Foundations.Form.ProperHolomorphic.finite_critical_of_compact",
+    "MLC.Foundations.Form.properHolomorphic_sq"
+   ],
+   "verdict": "closed",
+   "note": "Proper holomorphic f: U→V, U bounded: f constant near no point, every fibre finite, zeros of f' isolated at every point of U, finitely many in each U∩f⁻¹(K), K⊆V compact. Non-vacuity: z² on the disc of radius 2."
+  },
+  {
+   "entry": "R225",
+   "leaves": [
+    "FD.2.1.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.PolynomialLike.properHolomorphic",
+    "MLC.Foundations.Form.PolynomialLike.finite_fibre",
+    "MLC.Foundations.Form.PolynomialLike.critical_isolated"
+   ],
+   "verdict": "partial",
+   "note": "The repository's PolynomialLike (simply connected U⋐V, proper, degree by fiberMult) is a ProperHolomorphic map, so finite fibres and isolated critical points. Missing: Cheraghi–Shishikura's orbit condition vs Kahn's connected Julia set (Douady–Hubbard, FD.1.5)."
+  },
+  {
+   "entry": "R226",
+   "leaves": [
+    "FD.2.4.6.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.rotation_of_preserves_of_isCycle",
+    "MLC.Foundations.Form.eq_add_of_preserves",
+    "MLC.Foundations.Form.isCycle_addRight_of_isCoprime"
+   ],
+   "verdict": "closed",
+   "note": "For distinct points of any circular order labelled counterclockwise by ZMod q (q≥2), a cyclic-order-preserving permutation is i↦i+σ0; if it is one q-cycle, σi=i+p with p coprime to q and −q<2p≤q. Conversely coprime rotations are q-cycles."
+  },
+  {
+   "entry": "R227",
+   "leaves": [
+    "FD.2.5.3.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.rel_eq_of_hyps",
+    "MLC.Foundations.Form.boundedTypeDyn_iff",
+    "MLC.Foundations.Form.not_boundedTypeDyn_and_unboundedSatelliteDyn"
+   ],
+   "verdict": "partial",
+   "note": "Under explicit hypotheses for FD.2.5.3.1 (renormalizations transfer between restrictions with equal filled sets) and FD.2.5.3.2 (unique filled set), any two infinite chains have equal relative periods and filled sets; BoundedTypeDyn is chain independent; the two classes exclude each other. Missing: those published facts and equality of kinds."
+  },
+  {
+   "entry": "R228",
+   "leaves": [
+    "D.3.2.3.1",
+    "D.3.2.3.2",
+    "D.3.2.2.4.2.2",
+    "D.4.5.1",
+    "D.3.3.4.2.4.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.exists_preperiod_le"
+   ],
+   "verdict": "partial",
+   "note": "(a) a self-map of a collection of M members makes each member periodic after n<M steps (pigeonhole). (b),(d),(e) are existing pullback/monotonicity abstractions; missing: arcs from a hull to ∂V, prime-end sides, the buffer lemma (c)."
+  },
+  {
+   "entry": "R229",
+   "leaves": [
+    "D.2.3.B.3",
+    "D.2.3.B.4",
+    "D.1.2.3",
+    "D.2.3.A3.3.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.threshold_bounded_iff_linear",
+    "MLC.Foundations.Form.exists_unbounded_of_threshold_tendsto"
+   ],
+   "verdict": "partial",
+   "note": "Converses: 2E(p)/(cp) bounded iff E=O(p); if Θ(p(k,n₀))→∞ there is a tower with the same periods satisfying the alternative at every level, no jumps above factor 2 (every jump cap), and no a priori bounds. Missing: Θ = Kahn's M(p) (a reading outside the model)."
+  },
+  {
+   "entry": "R230",
+   "leaves": [
+    "D.2.3.A2.3.1.1.2",
+    "D.2.3.A2.3.1.1.3",
+    "D.2.3.C.3.4",
+    "D.2.3.C.3.2.1.3.2.2",
+    "D.2.3.C.3.2.2.1.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.proportional_split",
+    "MLC.Foundations.Form.sum_norm_le"
+   ],
+   "verdict": "partial",
+   "note": "(a) proportional splitting T_i=X_i+B_i with ΣX_i≤X, ΣB_i≤B for nonnegative weights, and Σ‖B_i‖₁≤‖B‖₁. Missing: arc diagrams with domination ⊸, pull-backs along ι_n and f^n, the Hubbard matrix T_F; (b),(c),(d) stay as the existing arithmetic."
+  },
+  {
+   "entry": "R231",
+   "leaves": [
+    "TC.1.1.1.2.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.realLinear_opNorm",
+    "MLC.Foundations.Form.realLinear_det",
+    "MLC.Foundations.Form.dilatation_eq",
+    "MLC.Foundations.Form.sq_opNorm_le_iff_beltrami",
+    "MLC.Foundations.Form.qcEmbedding_iff_beltrami",
+    "MLC.Foundations.Form.qcEmbedding_conj"
+   ],
+   "verdict": "closed",
+   "note": "‖az+bz̄‖_op=|a|+|b|, det=|a|²−|b|², ratio (1+|μ|)/(1−|μ|); for orientation-preserving φ, QcEmbedding Ω φ K iff C¹, injective, |μ_φ|≤(K−1)/(K+1). Correction: QcEmbedding also admits anticonformal maps (conj, K=1), so orientation is needed."
+  },
+  {
+   "entry": "R232",
+   "leaves": [
+    "T.2.2.1.1.2.1",
+    "T.2.2.1.4.2.2",
+    "T.2.2.1.4.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.chart_injective_iff",
+    "MLC.Foundations.Form.chart_fderiv_eq",
+    "MLC.Foundations.Form.chart_det_ne_zero_iff"
+   ],
+   "verdict": "partial",
+   "note": "(c) closed: ξ injective iff the graph of v meets each leaf at most once; differentiating F(t,ξ t)=v t gives D_zF∘Dξ=Dv−D_tF, so det Dξ≠0 iff det(Dv−D_tF)≠0 (with D_zF invertible). Missing: (a) holomorphic implicit function, (b) winding numbers."
+  },
+  {
+   "entry": "R233",
+   "leaves": [
+    "T.3.1.1.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.gap_outside_published_classes",
+    "MLC.Foundations.Form.MCF.not_inQG_of_den",
+    "MLC.Foundations.Form.MCF.den_sq_le_of_inQG",
+    "MLC.Foundations.Form.levinRelative_not",
+    "MLC.Foundations.Form.levinExp_not",
+    "MLC.Foundations.Form.levinNonLC_not"
+   ],
+   "verdict": "closed",
+   "note": "Exact QG_N (all modified continued fractions: q_{i+1}≥b_{i+1,1}≥q_i²) excludes denominators i+2; Levin's limsup conditions in EReal fail: relative growth, limsup k_m⁻¹log|p_m|>0 (abstract form, all numerators), and limsup|t_{m+1}|^{1/q_m}<1 (limsup =1)."
+  },
+  {
+   "entry": "R234",
+   "leaves": [
+    "V.3.1.2.2.1",
+    "V.3.1.2.2.2",
+    "V.3.3.3.2.1.1",
+    "V.3.3.3.2.1.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.criticalValues_iterate_fc",
+    "MLC.Foundations.Form.deriv_iterate_fc_eq_zero_iff",
+    "MLC.Foundations.Form.criticalValue_of_mem",
+    "MLC.Foundations.Form.deriv_iterate_ne_zero_of_avoids",
+    "MLC.Foundations.Form.hasStrictDerivAt_iterate_fc"
+   ],
+   "verdict": "partial",
+   "note": "(f^q)'=∏2f^j; z critical iff f^j z=0 for some j<q; critical values of f^q are f^i(0), 1≤i≤q; on Λ they come from j with 0∈f^j(Λ); no critical point after the last return. Missing: deg(f^q:Λ'→B')=2^κ and global univalence (no degree theory for proper maps)."
+  },
+  {
+   "entry": "R235",
+   "leaves": [
+    "V.3.1.4.2.3.2.1.1",
+    "V.3.1.4.2.3.2.2.1",
+    "V.3.3.1.2.2",
+    "V.3.3.2.2",
+    "V.3.3.5.2.2.4.3.3.1",
+    "V.3.3.5.2.2.4.3.3.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.extWidth_eq_iInf",
+    "MLC.Foundations.Form.extWidth_mono_of_dominates",
+    "MLC.Foundations.Form.extWidth_iUnion_le",
+    "MLC.Foundations.Form.exists_wide_arc",
+    "MLC.Foundations.Form.extLength_series_finset"
+   ],
+   "verdict": "partial",
+   "note": "Width = modulus (inf area with lengths ≥1); sub-curve monotonicity; countable subadditivity; ≤3p arcs with width ≥pK(1/4−δ₁), δ₁≤1/28, have one of width ≥K/14; finite series law. Missing: (iii) univalent invariance and the topological crossing-curve claim."
+  },
+  {
+   "entry": "R236",
+   "leaves": [
+    "V.6.3.1.2.3.1",
+    "V.6.3.2.1.1",
+    "V.6.3.2.2.1",
+    "V.6.3.2.2.3",
+    "V.6.3.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.differentiable_phaseParameter",
+    "MLC.Foundations.Form.virtualComparison_of_degree_bound"
+   ],
+   "verdict": "partial",
+   "note": "Φ_l(c)=f_c^l(c) is entire; moduli bounds mod(level k)≤d_k·W(loops k) with d_k≤D give VirtualComparison with K_d=D and the virtual transfer. Missing: proper maps of annuli with multiplicity and the duality W_loops≤λ_cross."
+  },
+  {
+   "entry": "R237",
+   "leaves": [
+    "V.9.11"
+   ],
+   "lean": [
+    "MLC.Foundations.Form.FaithfulVirtualJuliaNest",
+    "MLC.Foundations.Form.FaithfulVirtualJuliaNest.smallJulia_subset_hull",
+    "MLC.Foundations.Form.FaithfulVirtualJuliaNest.mapsTo_smallJulia",
+    "MLC.Foundations.Form.VirtualJuliaNest.oneWindow_not_faithful",
+    "MLC.Foundations.Form.VirtualJuliaNest.constant"
+   ],
+   "verdict": "partial",
+   "note": "New structure extending VirtualJuliaNest: quadratic-like tie (proper f^{P n}:U n→V n, small Julia = filled set of the restriction), nested hulls as data, stop>start at returns, partial invariance. It embeds into the old one; one-point-window nests from any old nest extend to no faithful nest. Missing: existence (R92, R160)."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Form.realLinear_opNorm",
+   "statement": "The operator norm of z ↦ az + b z̄ is |a| + |b|."
+  },
+  {
+   "name": "MLC.Foundations.Form.qcEmbedding_iff_beltrami",
+   "statement": "For orientation-preserving C¹ embeddings, QcEmbedding Ω φ K holds iff the Beltrami coefficient satisfies |μ_φ| ≤ (K−1)/(K+1) on Ω."
+  },
+  {
+   "name": "MLC.Foundations.Form.rotation_of_preserves_of_isCycle",
+   "statement": "A cyclic-order-preserving q-cycle on q labelled circle points is the rotation i ↦ i + p with gcd(p,q)=1, p in (−q/2, q/2]."
+  },
+  {
+   "name": "MLC.Foundations.Form.ProperHolomorphic.finite_fibre",
+   "statement": "Fibres of a proper holomorphic map on a bounded plane domain are finite."
+  },
+  {
+   "name": "MLC.Foundations.Form.ProperHolomorphic.critical_isolated",
+   "statement": "Critical points of a proper holomorphic map on a bounded domain are isolated."
+  },
+  {
+   "name": "MLC.Foundations.Form.gap_outside_published_classes",
+   "statement": "Relative periods i+2 are outside every Cheraghi–Shishikura class QG_N and violate Levin's three limsup conditions in their published forms."
+  },
+  {
+   "name": "MLC.Foundations.Form.extWidth_eq_iInf",
+   "statement": "Extremal width equals the modulus: infimum of the area over Borel metrics giving every curve length at least 1."
+  },
+  {
+   "name": "MLC.Foundations.Form.extWidth_iUnion_le",
+   "statement": "Countable subadditivity of extremal width."
+  },
+  {
+   "name": "MLC.Foundations.Form.extLength_series_finset",
+   "statement": "Series law: curves crossing finitely many disjoint regions have extremal length at least the sum."
+  },
+  {
+   "name": "MLC.Foundations.Form.exists_wide_arc",
+   "statement": "A diagram of at most 3p arcs with total width ≥ pK(1/4−δ₁), δ₁ ≤ 1/28, has an arc of width ≥ K/14."
+  },
+  {
+   "name": "MLC.Foundations.Form.criticalValues_iterate_fc",
+   "statement": "The critical values of f_c^q are exactly f_c^i(0), 1 ≤ i ≤ q; critical points are those passing through 0 before time q."
+  },
+  {
+   "name": "MLC.Foundations.Form.exists_unbounded_of_threshold_tendsto",
+   "statement": "A threshold tending to infinity along the periods admits a width tower satisfying the fixed-depth alternative with every jump cap and no a priori bounds."
+  },
+  {
+   "name": "MLC.Foundations.Form.VirtualJuliaNest.oneWindow_not_faithful",
+   "statement": "Every old VirtualJuliaNest yields one with one-point windows that extends to no faithful nest."
+  },
+  {
+   "name": "MLC.Foundations.Form.not_boundedTypeDyn_and_unboundedSatelliteDyn",
+   "statement": "Given nestedness and uniqueness of renormalizations, bounded type and unbounded satellite type exclude each other across chains."
+  },
+  {
+   "name": "MLC.Foundations.Form.virtualComparison_of_degree_bound",
+   "statement": "Moduli bounds by degrees d_k ≤ D give the comparison of Lemma VT with K_d = D and the virtual transfer."
+  }
+ ]
+}

@@ -21,12 +21,14 @@ The source paragraph in `arXiv:2512.24171/main.tex`, §4.5, says:
 > priori.
 
 This module records the operational consequences of that paragraph. A virtual
-Julia set is kept as explicit data: a compact connected hull inside the Julia
-set, a finite first-return window, and partial invariance. A phase-parameter
+Julia set is kept as explicit data: small Julia sets and a finite first-return
+window inside the Julia set, whose connected hull in the filled Julia set is
+chosen minimal, and partial invariance. A phase-parameter
 realization then transports a return budget to the connected parameter nest
 already used by the checked MLC kernel. Uniform hyperbolicity is not assumed
-as a root input; `dynamicSeparationEstimate` is the a priori object that the
-programme must construct.
+as a root input; `dynamicSeparationEstimate` is the a priori object of the
+survey's route, and the root consumes only the parameter realization that the
+package contains (`Geometry.virtualTransfer_of_hullRoute`).
 -/
 
 namespace MLC.Research
@@ -55,8 +57,9 @@ def FirstReturnSchedule.origin
 
 /-- Partially invariant virtual Julia data for the quadratic polynomial
     `f_c`. The carrier is not assumed: it is chosen as an inclusion-minimal
-    continuum hull inside `J_c` of the Cantor small Julia set together with
-    the finite critical-return window. -/
+    continuum hull in `K_c` of the Cantor small Julia set together with
+    the finite critical-return window; that it lies inside `J_c` is the
+    hypothesis `HullWithinJulia`. -/
 structure VirtualJuliaNest (c : ℂ) where
   smallJulia : ℕ → Set ℂ
   returns : FirstReturnSchedule

@@ -27,10 +27,19 @@ def main : IO UInt32 := do
     let mut checked := #[]
     for declaration in coreDeclarations do
       checked := checked.push (declaration, ← Lean.collectAxioms declaration)
-    for (declaration, info) in env.constants.toList do
-      if (`MLC.Research).isPrefixOf declaration then
-        if info matches .thmInfo _ then
-          checked := checked.push (declaration, ← Lean.collectAxioms declaration)
+    let research : List Name := env.constants.toList.filterMap fun (declaration, info) =>
+      if ((`MLC.Research).isPrefixOf declaration || (`MLC.Foundations).isPrefixOf declaration) &&
+          (info matches .thmInfo _) then
+        some declaration
+      else
+        none
+    -- One traversal with a shared set of visited constants gives the union of the axioms of every
+    -- research theorem, at the cost of the union of their dependency cones. The theorem that uses
+    -- an unexpected axiom is looked up (one traversal per theorem) only when the union has one.
+    let (_, shared) := ((research.forM Lean.CollectAxioms.collect).run env).run {}
+    if shared.axioms.any (fun ax => !(expectedAxioms.contains ax)) then
+      for declaration in research do
+        checked := checked.push (declaration, ← Lean.collectAxioms declaration)
     pure (rootAxioms, categoricalAxioms, checked)
 
   try

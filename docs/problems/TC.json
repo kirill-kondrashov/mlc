@@ -1,0 +1,920 @@
+{
+ "cluster": "TC",
+ "nodes": [
+  {
+   "id": "TC.1",
+   "parent": "TC",
+   "title": "Lemma TC (bounded type): the form the recursion consumes",
+   "statement": "For a tower of bounded relative period the degeneration cannot grow faster than exponentially, which excludes alternative (ii) of §4.3 (a jump by C_δ at every level) once C_δ exceeds the base. Before update 52 the Lean field was the one-step form W_{k+1} ≤ Δ_P·W_k for rel k ≤ P; the sources prove the global form W(f_m) = O(Δ_p^m), and the field `TeichmullerContraction` is now that form (ExpGrowth), on which the recursion runs (aPrioriBounds_of_expGrowth, TC.1.1).",
+   "kind": "or",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich, MLC at Feigenbaum points, arXiv:2309.02107v3 (29 Dec 2025): §2.5, Prop. 2.7, Remark 2.8, Thm 4.1, Thm 6.1, Thm 7.1, Thm 7.2",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Prop 2.7: for every combinatorial bound p̄ there is Δ = Δ_p̄ > 1 with W(Y_n∖X_n) = O(Δ^n) for g_n = R^n f_c of bounded type p̄, and (II) Y_n∖K_{g_n} is disjoint from the level-n bushes. §2.5: 'the restriction of a qc conjugacy to deeper renormalization levels can only decrease the dilatation. Therefore the renormalization orbits can escape to infinity with at most linear rate' (traced to Sullivan [S1])."
+    },
+    {
+     "ref": "Dudko, On the MLC Conjecture and the Renormalization Theory in Complex Dynamics, arXiv:2512.24171, §4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'Alternative (ii) is prevented by the Teichmüller contraction. Given a bound p on the relative period p_{m+1}/p_m ..., W(f_m) = O(Δ_p^m)'. The PDF glyphs put p below and m above the baseline: base Δ_p, exponent m."
+    },
+    {
+     "ref": "McMullen, Renormalization and 3-manifolds which fiber over the circle, Ann. Math. Studies 142, Thm 9.21, 9.22",
+     "url": "https://people.math.harvard.edu/~ctm/papers/home/text/papers/renorm/renorm.pdf",
+     "verified": true,
+     "what": "Exponential convergence of renormalization in a fixed inner class for towers with bounded combinatorics B and definite moduli m; the constants depend only on (m, B), with no functional dependence on B."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "McMullen's dictionary: the action of a mapping class psi on AH(S) corresponds to the renormalization operator R_p; fixed points correspond; convergence rates are controlled by bounds (injectivity radius / moduli and combinatorics B).",
+     "verdict": "template-only",
+     "source": "McMullen book, Table 1.1 and Table 1.2 (verified)"
+    },
+    {
+     "field": "Teichmüller theory",
+     "analogy": "Sullivan's Teichmüller approach to renormalization bounds; Avila–Lyubich note it 'does not seem to lead to the exponential contraction', but the linear-escape argument only needs non-expansion plus bounded displacement.",
+     "verdict": "template-only",
+     "source": "Avila–Lyubich arXiv:1005.4828 §1.4 (verified); Sullivan, Bounds, quadratic differentials and renormalization conjectures (1992) (unverified, not fetched)"
+    }
+   ],
+   "pitfalls": "(1) Two Lean docstrings (Degeneration.lean:113, Published.lean:55), Problem43.lean:12, AreaMultiplicity.lean:26 and ROADMAP.md:652,769 quote O(Δ^{p_m}) or Δ^p; the survey's formula is O(Δ_p^m). (2) The one-step field is strictly stronger than the exponential bound: W_k = 1 for even k and Δ^k for odd k satisfies W_k ≤ Δ^k but no one-step bound. (3) Δ_p̄, C_{δ,p̄} (Thm 6.1) and the threshold n(p̄,δ) (Thm 4.1) are all non-explicit in p̄."
+  },
+  {
+   "id": "TC.1.1",
+   "parent": "TC.1",
+   "title": "Route A: published exponential bound plus the record argument",
+   "statement": "Prop 2.7 (global bound W_k ≤ A·Δ^k for towers of bounded type) together with the dichotomy (4.6) gives a priori bounds by the record argument of DL Thm 7.1; no one-step bound is needed. This replaces `Teichmuller` in aPrioriBounds_of_bounded by the weaker hypothesis ∃ A Δ, ∀ k, W k ≤ A·Δ^k.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Thm 7.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "If there were no a priori bounds, repeating the alternative (I) vs (II) gives W•[(R_n)^m F] ≳_F C_δ^{n(m−1)} K, which contradicts W(Y_{nm}∖X_{nm}) = O_F(Δ_p^{nm}) once Δ_p ≪ C_δ."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Records / first-passage: take the first index above a threshold; the dichotomy forces a jump; the jump makes the next index a record again (the device behind 'if it's Bad Now, it was Worse Earlier').",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn–Kapiamba–Lyubich arXiv:2606.27272 §1.2 (verified): 'a priori bounds follow immediately by considering the record renormalization levels'"
+    }
+   ],
+   "pitfalls": "The dichotomy is needed at every pair of levels with constants (c, E) that depend on C > Δ; for unbounded periods Δ_P is not uniform, which is where the cap G enters (TC.2)."
+  },
+  {
+   "id": "TC.1.1.1",
+   "parent": "TC.1.1",
+   "title": "Prop 2.7: W(Y_n∖X_n) = O(Δ_p̄^n) for bounded type p̄",
+   "statement": "For every combinatorial bound p̄ there is Δ = Δ_p̄ > 1 such that for every infinitely renormalizable quadratic f_c of bounded type p̄ the prerenormalization g_n = R^n f_c = f_c^{p_n}: X_n → Y_n has W(Y_n∖X_n) = O(Δ^n), and Y_n∖K_{g_n} is disjoint from the level-n bushes. Stated for polynomials; the Straightening Theorem extends it to quadratic-like maps, with a constant O_F that depends on the starting map F.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, Proposition 2.7 and its proof",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Proof: let M_i (i ∈ I) be the finitely many maximal copies of period ≤ p̄ and R: ∪M_i → M the ql straightening; cut a neighbourhood of the cusp off every satellite M_i so that M_i° still contains all R^{-1}(M_j); by compactness there is Δ with: every f_c, c ∈ M_i°, has a ql restriction g_1 = f_c^{p_1} satisfying (II) that is hybrid conjugate, with dilatation ≤ Δ, to a ql restriction of f_{R(c)}. The composition of n such conjugacies has dilatation ≤ Δ^n, which gives (I)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "Avila–Lyubich: R is path-holomorphic between hybrid leaves, hence weakly contracting for the Carathéodory metric (Schwarz lemma); beau bounds make a high iterate strongly contracting, d(R^n f, R^n f') ≤ Cλ^n with λ < 1 depending on the a priori bound only.",
+     "verdict": "template-only",
+     "source": "Avila–Lyubich arXiv:1005.4828 §3–§5, Lemma 4.1, Thm 5.1 (verified). Direction: a priori bounds imply strict contraction, not conversely."
+    }
+   ],
+   "pitfalls": "The proof compares f_{k+1} with the polynomial f_{c_{k+1}}, never with f_k, so it does not give a one-step bound between consecutive levels."
+  },
+  {
+   "id": "TC.1.1.1.1",
+   "parent": "TC.1.1.1",
+   "title": "Compactness of cusp-truncated types gives a one-step dilatation Δ",
+   "statement": "The set of maximal M-copies of period ≤ p̄ is finite. After removing from each satellite copy a neighbourhood of its cusp (large enough to keep every tuned copy R^{-1}(M_j), j ∈ I) the parameter set is compact, so the hybrid straightening of the ql restriction f_c^{p_1} has dilatation ≤ Δ uniformly on it (Douady–Hubbard straightening).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7 ('By compactness, there is a Δ > 1')",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "A purely qualitative compactness argument; no estimate of Δ in p̄ and no statement about the cusp neighbourhood."
+    },
+    {
+     "ref": "Douady–Hubbard, On the dynamics of polynomial-like mappings, Ann. Sci. ENS 18 (1985)",
+     "url": "",
+     "verified": false,
+     "what": "Straightening theorem; cited by DL, not fetched."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (moduli space)",
+     "analogy": "Cocompactness on a thick part gives a uniform displacement; the diameter of the ε-thick part of the moduli space of a genus-g surface with p punctures grows like log((g+p)/ε) in the Teichmüller and in Thurston's Lipschitz metric.",
+     "verdict": "template-only",
+     "source": "Rafi–Tao arXiv:1108.4150 (verified abstract)"
+    },
+    {
+     "field": "Teichmüller theory of dynamics",
+     "analogy": "Teich(f) of a holomorphic dynamical system is a complex manifold with the Teichmüller metric, on which the modular group acts isometrically; §10 treats quadratic polynomials.",
+     "verdict": "template-only",
+     "source": "McMullen–Sullivan, QC homeomorphisms and dynamics III, §2, §10 (qciii.pdf, verified partly)"
+    }
+   ],
+   "pitfalls": "Reading of the proof (not stated in the paper): the cusp truncation is dictated by all periods ≤ p̄ of the allowed NEXT types, so the dilatation of the step k → k+1 depends on the pair (rel k, rel(k+1)), not on rel k alone. A step whose successor level has a huge period sits near the cusp of M_{p_k}, where the parabolic degeneration destroys the compactness. This is exactly where pseudo-Siegel regularization is supposed to act."
+  },
+  {
+   "id": "TC.1.1.1.2",
+   "parent": "TC.1.1.1",
+   "title": "Dilatations multiply; extremal width is K-quasi-invariant",
+   "statement": "A K-quasiconformal conjugacy restricts to deeper renormalization levels with dilatation ≤ K, compositions multiply dilatations, and for a K-qc map h of annuli W(h(Y∖X)) ≤ K·W(Y∖X) (quasi-invariance of extremal length; Kerckhoff: d_T(X,Y) = ½ sup_α log Ext_Y(α)/Ext_X(α)). With n steps of dilatation ≤ Δ this gives W(Y_n∖X_n) ≤ w_0·Δ^n.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Rafi–Tao arXiv:1108.4150, Theorem 2.2 (Kerckhoff's formula)",
+     "url": "https://arxiv.org/abs/1108.4150",
+     "verified": true,
+     "what": "d_T(X,Y) = ½ sup_α log(Ext_Y(α)/Ext_X(α)): the Teichmüller distance bounds the ratio of extremal lengths of every curve family by e^{2d}."
+    },
+    {
+     "ref": "repo: Mlc/Research/QuasiInvariance.lean, ExtremalLength.lean (local)",
+     "url": "",
+     "verified": true,
+     "what": "Quasi-monotonicity of extremal width under C¹ embeddings of dilatation ≤ K (K = 1 for holomorphic embeddings); no general quasiconformal maps."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (Teichmüller metrics)",
+     "analogy": "Thurston's asymmetric Lipschitz metric: the extremal Lipschitz constant equals the maximal ratio of lengths of measured laminations; Kerckhoff's formula is the extremal-length twin.",
+     "verdict": "template-only",
+     "source": "Thurston, Minimal stretch maps between hyperbolic surfaces, arXiv:math/9801039 (verified abstract)"
+    }
+   ],
+   "pitfalls": "Mathlib has no quasiconformal maps or measurable Riemann mapping theorem; the abstract inequality can be assumed as a hypothesis (TC.4.4)."
+  },
+  {
+   "id": "TC.1.1.2",
+   "parent": "TC.1.1",
+   "title": "Recursion from the exponential form (record argument), Lean-checked",
+   "statement": "theorem aPrioriBounds_of_expGrowth {P : ℕ} (hP : ∀ k, T.rel k ≤ P) (hD : T.Dichotomy) {A Δ : ℝ} (hΔ : 0 < Δ) (hexp : ∀ k, T.width k ≤ A * Δ ^ k) : T.APrioriBounds. Proof: take the first level m above a threshold; amplification is impossible there, so the level jumps by C = max 2 (Δ+1); the next level is a record again; W_{m+j} ≥ C^j W_m beats A Δ^{m+j}.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/RecordArgument.lean (compiled against the repo's WidthTower; axioms: propext, Classical.choice, Quot.sound)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Machine-checked with the Lean 4.28 toolchain and the repo's built oleans, no sorry."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "Lefschetz-type counting of fixed points controls growth rates of surface maps; it counts periodic points, not widths.",
+     "verdict": "irrelevant",
+     "source": "Fried, Growth rate of surface homeomorphisms and flow equivalence, ETDS 5 (1985) (unverified, not fetched)"
+    }
+   ],
+   "pitfalls": "Needs bounded periods only through the period-dependent error of `Dichotomy`; with `LinearDichotomy` it also works for unbounded periods provided the exponential bound is available, which it is not."
+  },
+  {
+   "id": "TC.1.2",
+   "parent": "TC.1",
+   "title": "Route B: one-step field W_{k+1} ≤ Δ_P·W_k for rel k ≤ P",
+   "statement": "The field `Teichmuller`: for every P there is Δ with W_{k+1} ≤ Δ·W_k at every level of relative period ≤ P. Not stated in the sources; it is strictly stronger than the exponential bound and is not implied by Prop 2.7.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-now",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, Prop 2.7 and Thm 7.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Only the exponential bound O_F(Δ^n) is stated; the one-step comparison W(f_{k+1}) vs W(f_k) does not occur."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory",
+     "analogy": "Word metric: the displacement of a product is at most the sum of the displacements of its letters, but a one-step comparison needs a common base point, and here the base point is the polynomial model f_{c_k}, not f_k.",
+     "verdict": "caution",
+     "source": "proof of DL Prop 2.7 (verified)"
+    }
+   ],
+   "pitfalls": "Not needed once TC.1.1.2 is used. The pullback heuristic W ≤ 2^p·W' (ExtremalLength.lean) bounds the next width by the FUNDAMENTAL-annulus width of the previous level, not by W = 1/mod⁺."
+  },
+  {
+   "id": "TC.2",
+   "parent": "TC",
+   "title": "Lemma TC' (Problem 4.3): pseudo-Siegel Teichmüller contraction",
+   "statement": "Before update 52: at a parameter of unbounded satellite type outside QG_N the pseudo-Siegel degeneration of the levels grows by at most Δ_P from a level to the next when rel k ≤ P (Lean `UnboundedTeichmuller`). It was used only through jumpCap_of_teichmuller, to cap jumps at levels of relative period ≤ P₀ (aPrioriBounds_of_tails). Alternative routes: eliminate it (TC.2.1, done), reduce it to bounded windows plus compatibility (TC.2.2), or prove a uniform or polynomial Δ_P (TC.2.3).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.3–§4.4, Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "The survey never states TC'; it says pseudo-Siegel disks are built to consume the invariant degeneration and that the right loop of Fig. 14 (antirenormalization rel β) is the strategy for the satellite case."
+    },
+    {
+     "ref": "arXiv:2210.09280, 2609.15500, 2609.37383, 2610.37468, 2509.23031 (neutral renormalization papers, 2022–2026)",
+     "url": "https://arxiv.org/abs/2609.15500",
+     "verified": true,
+     "what": "Full-text search: none of these mentions a Teichmüller contraction; they use the near-degenerate regime, hyperbolic contraction and Schwarz's lemma for univalent maps. No 2025–2026 result found that states or proves TC'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "McMullen's dictionary pairs the Bers slice with M and totally degenerate groups with infinitely renormalizable maps; uniformity in the complexity of the surface is not part of the dictionary.",
+     "verdict": "caution",
+     "source": "McMullen book, Table 1.1 (verified)"
+    }
+   ],
+   "pitfalls": "No paper states TC'. It is a proposed reading, and its one-step form may be too strong (TC.1.2)."
+  },
+  {
+   "id": "TC.2.1",
+   "parent": "TC.2",
+   "title": "Route 0: TC' is redundant for towers of unbounded relative period",
+   "statement": "theorem aPrioriBounds_of_unbounded_cap {P₀ : ℕ} {C₀ B₀ : ℝ} (hL : T.LargePeriodJumpCap P₀ C₀ B₀) (hD : T.LinearDichotomy) (hU : ∀ N : ℕ, ∃ k, N ≤ k ∧ P₀ < T.rel k) : T.APrioriBounds. At a record level with large width the amplification is impossible, so the level jumps; the cap forbids a jump at a large period, so the level has period ≤ P₀ and the next level is a record again; hence all later levels have period ≤ P₀, contradicting hU. So G and D give the a priori bounds without any contraction, once `Geometry` records that the tower of the class unboundedSatellite has unbounded relative periods (a spec field like bounded_spec).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/RecordArgument.lean (compiled against the repo's WidthTower; axioms: propext, Classical.choice, Quot.sound)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Machine-checked; uses LargePeriodJumpCap, LinearDichotomy, two_mul_le_of_amplifies and exists_two_le_mul_two_pow from Degeneration.lean."
+    },
+    {
+     "ref": "Mlc/Research/CaseTree.lean (Geometry now has unboundedSatellite_spec next to bounded_spec and virtualBounded_spec)",
+     "url": "repo:Mlc/Research/CaseTree.lean",
+     "verified": true,
+     "what": "Before update 52 hasBound_of_unbounded needed TC' because the dictionary did not record that the tower of the class of unbounded satellite type has unbounded periods; the specification records it, and Lemma TC' left ProgrammeInput."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (Ramsey / pigeonhole)",
+     "analogy": "Infinitely many large levels force the record chain to meet one of them; the dichotomy of a tower into 'bounded tail' and 'infinitely many large levels' is the infinite pigeonhole principle.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/RecordArgument.lean; the bounded-tail case is the published class boundedType (TC.1)"
+    },
+    {
+     "field": "Kleinian groups / hierarchical hyperbolicity",
+     "analogy": "No counterpart found: the argument is a one-dimensional recursion on real numbers.",
+     "verdict": "irrelevant",
+     "source": "searched, none"
+    }
+   ],
+   "pitfalls": "G must hold at EVERY level of period > P₀ (not only at records), and the genuinely open content of Problem 4.3 is G and D, which this does not touch. Nothing here solves Problem 4.3; it only removes TC' from the list of open lemmas of the model. For the virtual class the spec must say that the virtual periods are unbounded along the tower (see TC.3.1)."
+  },
+  {
+   "id": "TC.2.2",
+   "parent": "TC.2",
+   "title": "Route 1: one-step TC on bounded windows plus compatibility",
+   "statement": "Keep the form of aPrioriBounds_of_tails: (a) the one-step contraction at levels of period ≤ P₀ for the pseudo-Siegel width, (b) the pseudo-Siegel width equals the quadratic-like width, up to a bounded factor, at levels that need no regularization, (c) the regularization at levels of rotation number near 0 changes the width by a bounded factor.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4 (Figure 14)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'If the rotation number of f_n is away from 0, there is no regularization: Ẑ^0 = Ẑ^{-1}'; near 0 the disk Ẑ^{-1} is obtained from Ẑ^0 by adding a parabolic fjord bounded by a dam."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "near-parabolic renormalization",
+     "analogy": "Inou–Shishikura identify the class F_0 of nonlinearities with a Teichmüller metric to get contraction of h ↦ ĥ(α⋉h) for each fixed rotation α; the hard part is the dependence on α, handled by Cheraghi (Theorem A: L-Lipschitz in α with a universal L; Theorem B: uniform hyperbolicity).",
+     "verdict": "template-only",
+     "source": "Cheraghi–Shishikura arXiv:1509.07843 §1.2, Thm A, Thm B (verified); Inou–Shishikura 2006 (unverified, cited there)"
+    }
+   ],
+   "pitfalls": "The decomposition 'contraction at fixed arithmetic data + uniform dependence on the arithmetic data' is the right shape, but in the near-parabolic class the dependence on α is controlled by a model-map analysis that has no ql analogue yet."
+  },
+  {
+   "id": "TC.2.2.1",
+   "parent": "TC.2.2",
+   "title": "One-step contraction at bounded-period levels of an unbounded tower",
+   "statement": "W_{k+1} ≤ Δ_{P₀}·W_k whenever rel k ≤ P₀, for the pseudo-Siegel widths of a tower that has unbounded periods elsewhere. The published bound is global and for towers all of whose periods are ≤ p̄; applied to the tail from the level m it gives O_{f_m}(Δ^j) with a constant that depends on f_m.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, Prop 2.7 / TC.1.1.1.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Gives bounded windows only through a compactness argument over finitely many cusp-truncated types."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory of correspondences",
+     "analogy": "Bartholdi–Dudko–Pilgrim: a lifting correspondence is non-expanding for the hyperbolic metric by Schwarz–Pick, strictly contracting iff the map is not a covering; a non-uniform contraction competes with an additive correction and eventually wins (finite attractor).",
+     "verdict": "template-only",
+     "source": "Bartholdi–Dudko–Pilgrim arXiv:2407.15548v2, §1, Theorem A (verified)"
+    }
+   ],
+   "pitfalls": "Levels with small rel k whose successor has huge period sit near the cusp of the type M_{p_k}; there the dilatation of the step is not controlled by compactness (TC.1.1.1.1). TC.2.1 shows the statement is not needed."
+  },
+  {
+   "id": "TC.2.2.2",
+   "parent": "TC.2.2",
+   "title": "Compatibility: pseudo-Siegel width = ql width where no regularization",
+   "statement": "At a level whose rotation number is away from 0 there is no regularization (Ẑ^0 = Ẑ^{-1}), so the pseudo-Siegel degeneration of the level should agree with the quadratic-like one up to a bounded factor; this must be proved for the satellite ql levels of the tower.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "The statement is made for the sector renormalizations of a neutral f_θ, not for satellite ql levels; the pseudo-Siegel degeneration W^ps of a satellite level is not defined in the survey."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "neutral renormalization",
+     "analogy": "Uniform pseudo-Siegel bounds: a universal K such that every bounded-type θ has a K-quasidisk Ẑ_θ containing the Siegel disk, built by filling in parabolic fjords, although the dilatation of ∂Z_θ itself worsens with the bound on the continued fraction.",
+     "verdict": "template-only",
+     "source": "Dudko–Lim arXiv:2609.15500, Thm 1.1 quoting Dudko–Lyubich arXiv:2210.09280 (verified)"
+    }
+   ],
+   "pitfalls": "'Rotation number p/q away from 0' (p/q ∈ [ε, 1−ε]) is a different condition from 'relative period q ≤ P': q can be huge with p/q near 1/2, and then neither published contraction nor published regularization statement applies."
+  },
+  {
+   "id": "TC.2.2.3",
+   "parent": "TC.2.2",
+   "title": "Contraction across a regularized level (fjord and dam)",
+   "statement": "At a level whose rotation number is near 0 the pseudo-Siegel disk Ẑ^{-1} is obtained from Ẑ^0 by a parabolic fjord bounded by a dam inside an invariant rectangle (Fig. 14, PS1–PS3). TC' needs the Teichmüller distance between the regularized and unregularized structures, and the effect on the width, to be bounded uniformly in the period.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lim arXiv:2609.15500, Thm A (pseudo-bubble bounds)",
+     "url": "https://arxiv.org/abs/2609.15500",
+     "verified": true,
+     "what": "A constant K > 1 such that for every bounded-type θ every pseudo-bubble is a K-quasidisk with diameter and angular control, independent of the rotation number; the near-degenerate regime on the α'-dynamics f^{q_n−q_{n−1}} gives W(F_{q_{n−4}}) ≥ (4/3)W(F_{q_n}) − O(1)."
+    },
+    {
+     "ref": "Dudko–Luo–Zhang arXiv:2610.37468; Dudko–Lim–Lyubich arXiv:2609.37383",
+     "url": "https://arxiv.org/abs/2609.37383",
+     "verified": true,
+     "what": "Multicritical pseudo-Siegel bounds (Zakeri type); combinatorial rigidity of the attractor of neutral renormalization. Neutral, not satellite; no Teichmüller contraction statement."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "real dynamics / circle maps",
+     "analogy": "Real a priori bounds for critical circle maps (Herman, Świątek) hold uniformly in the rotation number; the external map of a neutral polynomial inherits them.",
+     "verdict": "template-only",
+     "source": "Dudko–Lim arXiv:2609.15500 §1.2, Thm 3.2 (verified)"
+    },
+    {
+     "field": "real quadratic maps",
+     "analogy": "Essentially bounded combinatorics: large relative periods caused by parabolic perturbations do not degrade the geometry; the limits of renormalization have modulus ≥ m with m independent of the essential-period bound p.",
+     "verdict": "template-only",
+     "source": "Hinkle, Parabolic limits of renormalization, arXiv:math/9707223, Thm 1.2 (verified abstract and statement)"
+    }
+   ],
+   "pitfalls": "The neutral theory handles irrational θ of bounded type; the satellite antirenormalization rel β (right loop of Fig. 14) is not yet a theorem."
+  },
+  {
+   "id": "TC.2.3",
+   "parent": "TC.2",
+   "title": "Route 2: the contraction factor as a function of P",
+   "statement": "Make TC' true by controlling Δ_P as P → ∞: either Δ_P bounded (then the cap G is unnecessary: aPrioriBounds_of_uniform) or at least an explicit rate; the Lean tower factTower (rel k+2, W = (k+1)!) has Δ_P = P and unbounded widths, so even a linear rate leaves the cap necessary.",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "repo: Mlc/Research/Degeneration.lean (uniformities_necessary, factTower_not_jumpCap)",
+     "url": "",
+     "verified": true,
+     "what": "Machine-checked: a tower with the contraction (Δ_P = P) and a linear dichotomy but no cap has unbounded widths."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (mapping classes)",
+     "analogy": "Complexity dependence of Teichmüller displacement: the thick part of moduli space has diameter ≍ log((g+p)/ε), suggesting polynomial Δ_P = P^{O(1)} if the per-step displacement is controlled by that diameter.",
+     "verdict": "template-only",
+     "source": "Rafi–Tao arXiv:1108.4150 (verified abstract)"
+    },
+    {
+     "field": "group theory (pseudo-Anosov stretch factors)",
+     "analogy": "Minimal dilatations on spheres with n marked points are of order 1/n in the log scale (Penner's bound log2/(4n−12) ≤ l_{0,n} < 2log(2+√3)/(n−3), Hironaka–Kin), for fixed genus g ≥ 2 of order (log n)/n (Tsai), for fixed n of order 1/g (Yazdi). These are lower bounds on expansion per step; they say nothing about the maximal displacement per step.",
+     "verdict": "caution",
+     "source": "Tsai arXiv:0810.0261 (verified, Penner and Hironaka–Kin quoted there); Yazdi arXiv:1801.01754 (verified abstract)"
+    },
+    {
+     "field": "combinatorics (entropy)",
+     "analogy": "In the zero-core-entropy locus (the main molecule) the growth of the Markov matrix of the Hubbard tree is polynomial, ||A^n|| ≍ n^α, with α + 1 = number of simplicial tunings; core entropy is zero exactly on the main molecule.",
+     "verdict": "template-only",
+     "source": "Luo–Park arXiv:2205.13704, Thm 1.1 and 1.3 (verified)"
+    },
+    {
+     "field": "linear algebra (Perron–Frobenius)",
+     "analogy": "Birkhoff: a positive linear map contracts Hilbert's projective metric with ratio tanh(Δ/4), Δ the projective diameter of the image; strict contraction needs a finite-diameter image, the same smallness criterion as the strong Schwarz lemma of Avila–Lyubich.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified)"
+    }
+   ],
+   "pitfalls": "A polynomial Δ_P is not enough without the cap G (factTower). Thurston's classification of entropies (weak Perron numbers) shows that growth rates can be any algebraic integer of Perron type, so there is no a priori reason for a clean rate."
+  },
+  {
+   "id": "TC.2.3.1",
+   "parent": "TC.2.3",
+   "title": "Growth of the published Δ_p̄ as p̄ → ∞",
+   "statement": "No source bounds Δ_p̄ (or C_{δ,p̄}, or the thresholds) as p̄ → ∞. Facts: Δ_p̄ is finite for each p̄ by compactness; it may be taken nondecreasing in p̄; no lower or upper rate is in the literature. For the pseudo-Siegel degeneration the analogous uniformity is the open TC'.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, Prop 2.7, Thm 6.1 (C_δ = C_{δ,p̄})",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Theorem 6.1: 'Fix a combinatorial bound p̄. Then for every sufficiently small δ there is C_δ = C_{δ,p̄} > 1 with C_δ → ∞ as δ → 0'; both Δ_p̄ and C_{δ,p̄} are non-explicit."
+    },
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828, Lemma 5.2, Thm 5.1",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "For every ε there are δ and γ < 1 with diam_{H_c(δ)} H_c(ε) < γ for all c ∈ M: uniform a priori bounds give a contraction rate that is uniform over all combinatorics (this covers all real combinatorics via beau bounds)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "real dynamics",
+     "analogy": "For real maps the beau bounds hold for all combinatorics, so the contraction is uniform in the period; the complex satellite case is the missing one.",
+     "verdict": "template-only",
+     "source": "Avila–Lyubich arXiv:1005.4828 §1.3–1.4 (verified)"
+    }
+   ],
+   "pitfalls": "The failure of quadratic-like a priori bounds on QG_N (Cheraghi–Shishikura) shows that no uniform geometric control of the ql levels can hold in general (TC.2.3.2)."
+  },
+  {
+   "id": "TC.2.3.2",
+   "parent": "TC.2.3",
+   "title": "Uniform one-step Δ for the ql degeneration together with D is refuted",
+   "statement": "A uniform bound W_{k+1} ≤ Δ·W_k (Δ independent of P) plus the linear dichotomy gives a priori bounds (aPrioriBounds_of_uniform). But the quadratic-like degeneration has no a priori bounds on the class QG_N (and for Sørensen-type towers). So for the ql widths at least one of {uniform Δ, linear dichotomy} fails there; this is why the programme switches to pseudo-Siegel widths.",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Cheraghi–Shishikura arXiv:1509.07843, abstract and §1.4",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Abstract: 'The class of maps addressed includes infinitely-renormalizable maps with degenerating geometries at small scales (lack of a priori bounds)'. §1.4 (2015 statement, before Dudko–Lyubich's bounded satellite type): 'when all PL-renormalizations are of satellite type, there is not a single combinatorial class for which a priori bounds are known; for some combinatorial types this property may not hold [Sør00]'; the post-critical sets of the maps of Theorem D do not enjoy a priori bounds."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "None: a conditional refutation is a statement about real sequences.",
+     "verdict": "irrelevant",
+     "source": "searched, none"
+    }
+   ],
+   "pitfalls": "Conditional refutation: it does not say which of the two hypotheses fails. Sørensen's examples were not fetched (cited through Cheraghi–Shishikura, unverified)."
+  },
+  {
+   "id": "TC.2.4",
+   "parent": "TC.2",
+   "title": "ROADMAP reading 'TC' = TC level by level away from rotation number 0'",
+   "statement": "The reading conflates three things: (1) 'rotation number p/q away from 0' versus 'relative period q ≤ P'; (2) the published bound is a global exponential bound for towers of bounded period, not a one-step bound at isolated levels of a mixed tower; (3) the compactness constant of a step depends on the next level's position relative to the cusp, which is exactly where regularization enters. A coherent form: published TC for bounded-type tails (TC.1.1) plus redundancy for unbounded towers (TC.2.1); the new content is then G and D (PS1–PS4).",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "repo ROADMAP.md lines 757–767; Problem43.lean docstring",
+     "url": "",
+     "verified": true,
+     "what": "'at the levels of relative period at most P the pseudo-Siegel degeneration is the quadratic-like one (no regularization away from rotation number 0, §4.4), so TC' is TC applied level by level'."
+    },
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, proof of Prop 2.7",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Finite set of types of period ≤ p̄, cusp-truncated compact parameter sets, composition of n conjugacies."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "near-parabolic renormalization",
+     "analogy": "Cheraghi–Shishikura: the contraction in the nonlinearity at fixed α is soft; the dependence on α is the whole difficulty. Same split as here.",
+     "verdict": "template-only",
+     "source": "arXiv:1509.07843 §1.2 (verified)"
+    }
+   ],
+   "pitfalls": "Marked false only as a statement of equivalence ('TC' is TC level by level'); the intended direction (TC' is plausible for the bounded windows) is not refuted."
+  },
+  {
+   "id": "TC.3",
+   "parent": "TC",
+   "title": "Lemma VT1 (Problem 4.4): contraction for the virtual levels",
+   "statement": "Before update 52: the Teichmüller contraction for the virtual levels of both virtual subcases (Lean `VirtualTeichmuller`), used in virtual_hasBound like TC and TC': aPrioriBounds_of_bounded for the virtual bounded subcase, aPrioriBounds_of_tails for the virtual near-neutral subcase. Now: the exponential form for every virtual tower of bounded relative periods of either subcase (TC.3.2), while a virtual tower of unbounded relative periods needs no contraction (TC.3.1).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.5, Problem 4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Only the strategy of partially invariant virtual Julia sets is described; VT1 is the reading proposed in the repo."
+    },
+    {
+     "ref": "Kahn–Kapiamba–Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (25 Jun 2026)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Theorem A: beau bounds for parabolically bounded families of prime primitive types; Theorem B: beau bounds + bounded puzzle Teichmüller diameter ⇒ rigid; Theorem C: such families are rigid (uses [DKLP], in preparation). Partial progress on the primitive near-cusp regime; no statement for virtual levels."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology / Teichmüller space",
+     "analogy": "Forgetting marked points (the virtual levels carry only part of the critical orbit): the puncture-forgetting map is holomorphic, so non-expanding for d_T, with the sharp loss formula t − ½ log(EL(F;X_0)/EL(Φ(F);π(X_0))) ≤ d_T(π(X_0), π(X_t)) ≤ t.",
+     "verdict": "template-only",
+     "source": "Kahn–Park arXiv:2607.27552v2, Thm 1(4) = Thm 6.9 (verified)"
+    },
+    {
+     "field": "group theory",
+     "analogy": "Holomorphic isometric submersions between finite-type Teichmüller spaces are exactly the forgetful maps (Royden, Earle–Kra for biholomorphisms).",
+     "verdict": "template-only",
+     "source": "Gekhtman–Greenfield arXiv:1901.02586 (verified abstract)"
+    }
+   ],
+   "pitfalls": "No paper states VT1; the 2025–2026 neutral papers never mention Teichmüller contraction."
+  },
+  {
+   "id": "TC.3.1",
+   "parent": "TC.3",
+   "title": "Virtual near-neutral: VT1 redundant for unbounded virtual periods",
+   "statement": "The same Lean theorem as TC.2.1 applied to the virtual tower: LargePeriodJumpCap (VG2), LinearDichotomy (VD2) and unbounded virtual periods give the a priori bounds without VT1.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/RecordArgument.lean, aPrioriBounds_of_unbounded_cap",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Machine-checked."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (zero entropy)",
+     "analogy": "The near-neutral virtual step is a satellite of huge period near the main molecule; the main molecule is exactly the zero-core-entropy locus.",
+     "verdict": "template-only",
+     "source": "Luo–Park arXiv:2205.13704 Thm 1.1 (verified)"
+    }
+   ],
+   "pitfalls": "The survey describes the near-neutral subcase by n = 0, a single virtual step per level of the main tower; the theorem needs infinitely many virtual levels of relative period above every P₀. Update 52 builds the other case into the programme: virtual_hasBound splits the cases, so a near-neutral virtual tower of bounded periods uses VT1 (stated for every virtual tower of bounded periods) and one of unbounded periods uses the record argument."
+  },
+  {
+   "id": "TC.3.2",
+   "parent": "TC.3",
+   "title": "Virtual bounded subcase: exponential contraction of the virtual tower",
+   "statement": "For virtual chains of bounded relative periods (n ≫ 1) the widths of the virtual levels satisfy W_k ≤ A·Δ^k, the virtual analogue of Prop 2.7; with the dichotomy VD1 this gives the a priori bounds by aPrioriBounds_of_expGrowth.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko arXiv:2512.24171 §4.5",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Virtual bounded-type satellite ql: n ≫ 1 with bounded relative periods of M(s+1) rel M(s)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory",
+     "analogy": "McMullen's tower rigidity: towers with bounded combinatorics and definite moduli admit no quasiconformal deformations; for virtual levels no tower exists yet.",
+     "verdict": "template-only",
+     "source": "McMullen book Ch. 1, Ch. 6 (verified intro)"
+    }
+   ],
+   "pitfalls": "Virtual levels are hulls of Cantor small Julia sets and are not ql restrictions of f_c."
+  },
+  {
+   "id": "TC.3.2.1",
+   "parent": "TC.3.2",
+   "title": "Remark 2.8: ql prerenormalizations lift univalently to ψ•-levels",
+   "statement": "Property (II) of Prop 2.7 implies that g_n: X_n → Y_n is unbranched, P(f_c) ∩ Y_n ⊂ K(g_n), and by induction Y_n is disjoint from Υ = ∪_{m≤n}(B^{[m]}∖B_0^{[m]}); hence the ql prerenormalizations g_n lift univalently to the dynamical plane of any ψ•-renormalization R^{n_1}• ∘ … ∘ R^{n_s}•(f_c). This transports the exponential bound from ql levels to ψ•-ql levels (used in Thm 7.1).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3, Remark 2.8",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "As quoted."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "Pullback of a contraction through univalent lifts: univalent maps are local isometries of hyperbolic metrics, so lifting loses nothing.",
+     "verdict": "template-only",
+     "source": "McMullen–Sullivan III line 1338 'f_x is a holomorphic local isometry for the hyperbolic metric' (verified)"
+    }
+   ],
+   "pitfalls": "The virtual levels of Problem 4.4 are not ψ•-renormalizations of f_c, so Remark 2.8 does not apply to them."
+  },
+  {
+   "id": "TC.3.2.2",
+   "parent": "TC.3.2",
+   "title": "Hybrid-class structure for virtual levels: holomorphy and compactness",
+   "statement": "Define a virtual renormalization operator on a leaf of virtual hybrid classes, show that it is path-holomorphic, that the types of bounded period form a finite family with compact cusp-truncated parameter sets, and that a straightening between virtual levels has dilatation ≤ Δ.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828, §4 (Lemma 4.1, Thm 4.2)",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "For polynomial-like germs: all hybrid leaves are path-holomorphically equivalent, R is leafwise path-holomorphic, and every leaf is Carathéodory hyperbolic. This is the template of what has to be shown for virtual levels."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "Carathéodory and Teichmüller metrics differ on Teichmüller spaces of dimension ≥ 2 (Markovic for closed surfaces of genus ≥ 2; Lin–Markovic 2026 for all but seven spaces), so Carathéodory contraction (Avila–Lyubich) does not give dilatation bounds.",
+     "verdict": "caution",
+     "source": "Markovic, Carathéodory's metrics on Teichmüller spaces and L-shaped pillowcases (CaltechAUTHORS qe81p-tge40, verified abstract); Lin–Markovic arXiv:2603.21037 (verified abstract)"
+    }
+   ],
+   "pitfalls": "The partially invariant virtual Julia sets carry the critical orbit only up to a number of returns, so the operator is not a self-map of a hybrid class in the classical sense."
+  },
+  {
+   "id": "TC.3.2.3",
+   "parent": "TC.3.2",
+   "title": "Recursion for the virtual tower from an exponential bound",
+   "statement": "virtual_hasBound (bounded subcase) can use aPrioriBounds_of_expGrowth (TC.1.1.2) instead of aPrioriBounds_of_bounded, so VT1 for virtual bounded type is only needed in the exponential form W_k ≤ A·Δ^k.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/RecordArgument.lean, aPrioriBounds_of_expGrowth",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Machine-checked."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Same record argument as TC.1.1.2.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/RecordArgument.lean"
+    }
+   ],
+   "pitfalls": "Requires the dichotomy VD1 with a period-dependent error."
+  },
+  {
+   "id": "TC.3.3",
+   "parent": "TC.3",
+   "title": "Bounded puzzle Teichmüller diameter for primitive parabolic tails",
+   "statement": "For a family C of prime primitive types, diam(M) is the maximal Teichmüller distance between the canonically marked level-n puzzle graphs I^n(f), I^n(g) over f, g in the type M; C has bounded puzzle Teichmüller diameter if sup diam(M) < ∞. Beau bounds plus bounded puzzle Teichmüller diameter give rigidity (KKL Thm B), and parabolic tails are said to have bounded puzzle Teichmüller diameter by [DKLP] (in preparation). This is the closest published statement to a Teichmüller bound uniform over unbounded periods, for primitive types near the cusp.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn–Kapiamba–Lyubich arXiv:2606.27272, §1.1, §7, Thm B",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Definitions and Theorem B as stated; the proof of Theorem B is an observation about Lyubich's 1997 argument ([Lyu97, §10–11])."
+    },
+    {
+     "ref": "[DKLP] Elephant puzzles (in preparation)",
+     "url": "",
+     "verified": false,
+     "what": "Cited for 'parabolic tails have bounded puzzle Teichmüller diameter'; not available."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Bounded geometry of limit sets via a uniform bound on a Teichmüller diameter of the conformal boundary (inflexibility: a change of the conformal structure on ∂M has an exponentially small effect deep in the convex core).",
+     "verdict": "template-only",
+     "source": "McMullen book Ch. 1–2 (verified intro)"
+    }
+   ],
+   "pitfalls": "Relation to the virtual levels of Problem 4.4 is undetermined; for satellite types M_{p/q} the cusp is part of M and the puzzle structure degenerates there (reading, not a source statement)."
+  },
+  {
+   "id": "TC.4",
+   "parent": "TC",
+   "title": "Abstract model: holomorphic iteration contracts Teichmüller metrics",
+   "statement": "The skeleton behind §2.5: (1) Schwarz–Pick on the disc; (2) weak and strong Schwarz lemma for the Carathéodory pseudo-metric of a path-holomorphic space; (3) linear escape of an orbit that a 1-Lipschitz map moves by bounded amounts from a model orbit; (4) an exponential bound for a quasi-invariant width. (1), (3), (4) are checked in Lean; (2) is definitional apart from (1); Royden's theorem and Kerckhoff's formula remain literature-only.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828, §3 (weak and strong Schwarz lemma, Lemmas 3.1–3.2) and §5",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "d_X(x,y) = sup_{φ∈Hol(X,D)} d(φx, φy); any path-holomorphic Φ: X → Y is weakly contracting; if Φ(Y) has diameter < 1 in d_X then d_X(Φx, Φy) ≤ diam·d_Y(x,y)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmüller theory",
+     "analogy": "Thurston's pullback map σ_f on the Teichmüller space of a post-critically finite rational map is an analytic self-map, hence non-expanding; extension to the augmented Teichmüller space gives new proofs of Thurston's theorem.",
+     "verdict": "template-only",
+     "source": "Selinger arXiv:1010.1690; Buff–Epstein–Koch–Pilgrim arXiv:1105.1763 (verified abstracts)"
+    }
+   ],
+   "pitfalls": "Weak contraction is automatic; strict contraction needs smallness of the image (a priori bounds). In the unbounded regime contraction is a consequence of, not a route to, a priori bounds (Avila–Lyubich Thm 5.1)."
+  },
+  {
+   "id": "TC.4.1",
+   "parent": "TC.4",
+   "title": "Schwarz–Pick for the unit disc, from Mathlib's Schwarz lemma",
+   "statement": "theorem schwarz_pick {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1)) (hf : MapsTo f (ball 0 1) (ball 0 1)) {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) : ‖mob (f w) (f z)‖ ≤ ‖mob w z‖, where mob a u = (u − a)/(1 − conj a · u). Proof: conjugate f by the disc automorphisms mob (f w) and mob (−w) and apply Complex.norm_le_norm_of_mapsTo_ball.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ContractionModel.lean (axioms: propext, Classical.choice, Quot.sound)",
+     "url": "repo:Mlc/Research/ContractionModel.lean",
+     "verified": true,
+     "what": "Machine-checked, no sorry; Mathlib has the centre-based Schwarz lemma (Mathlib/Analysis/Complex/Schwarz.lean) and the hyperbolic metric of the upper half plane (UpperHalfPlane/Metric.lean) but no Schwarz–Pick for holomorphic self-maps (grep of the Mathlib copy in the repo)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "linear algebra / combinatorics",
+     "analogy": "Birkhoff–Hopf: a positive operator contracts the Hilbert metric by tanh(Δ/4); the Schwarz–Pick lemma is the same non-expansion principle for the Poincaré metric.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified)"
+    }
+   ],
+   "pitfalls": "The unit disc is a Teichmüller space of dimension 1 only; the passage to higher dimension needs Royden's theorem."
+  },
+  {
+   "id": "TC.4.2",
+   "parent": "TC.4",
+   "title": "Weak and strong Schwarz lemma for the Carathéodory pseudo-metric",
+   "statement": "For a set X with a family of maps X → 𝔻 closed under precomposition by Φ and postcomposition by disc self-maps, put d_X(x,y) = sup_φ ‖mob (φ y) (φ x)‖. Then d_Y(Φx, Φy) ≤ d_X(x, y) (definitional, given TC.4.1), and if the image of Φ has d_X-diameter r < 1 then d_X(Φx, Φy) ≤ r·d_Y(x, y) (normalize φ(x) = 0 by a disc automorphism and use Möbius invariance).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Avila–Lyubich arXiv:1005.4828 §3, Lemma 3.2 and the strong Schwarz lemma",
+     "url": "https://arxiv.org/abs/1005.4828",
+     "verified": true,
+     "what": "d_X(x,y) ≤ diam_X(Y)·d_Y(x,y) for Y ⊂ X; strong Schwarz lemma Φ: Y → X with small image is strongly contracting."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "linear algebra / combinatorics",
+     "analogy": "Birkhoff's contraction ratio depends on the projective diameter of the image exactly as the strong Schwarz lemma depends on the diameter of the image.",
+     "verdict": "template-only",
+     "source": "Lemmens–Nussbaum arXiv:1304.7921 §2.1 (verified)"
+    }
+   ],
+   "pitfalls": "Not yet formalized. The Carathéodory metric may be degenerate unless bounded functions separate points (Carathéodory hyperbolicity), and differs from the Teichmüller metric (Markovic; Lin–Markovic)."
+  },
+  {
+   "id": "TC.4.3",
+   "parent": "TC.4",
+   "title": "Royden and Kerckhoff: d_T = Kobayashi, d_T via extremal length",
+   "statement": "The Teichmüller metric of a finite-type Teichmüller space coincides with its Kobayashi metric (Royden), so every holomorphic self-map is non-expanding for d_T; and d_T(X,Y) = ½ sup_α log Ext_Y(α)/Ext_X(α) (Kerckhoff). Together they translate holomorphy of the renormalization operator into bounds for extremal widths.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Rafi–Tao arXiv:1108.4150, Theorem 2.2 (Kerckhoff)",
+     "url": "https://arxiv.org/abs/1108.4150",
+     "verified": true,
+     "what": "Kerckhoff's formula as quoted."
+    },
+    {
+     "ref": "Gekhtman–Greenfield arXiv:1901.02586; Markovic CaltechAUTHORS qe81p-tge40",
+     "url": "https://arxiv.org/abs/1901.02586",
+     "verified": true,
+     "what": "Royden: the Teichmüller metric coincides with the intrinsically defined Kobayashi metric, so biholomorphisms of T_g are Teichmüller isometries (restated in both)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory",
+     "analogy": "Mapping classes act by Teichmüller isometries and the length spectrum of the moduli space is the set of log-dilatations of pseudo-Anosovs (Ivanov); the renormalization operator is the non-isometric, contracting counterpart.",
+     "verdict": "template-only",
+     "source": "Tsai arXiv:0810.0261 §1 (verified)"
+    }
+   ],
+   "pitfalls": "Mathlib has no Teichmüller theory; keep this as a hypothesis (the inequality W ≤ e^{2d}·W' of TC.4.4)."
+  },
+  {
+   "id": "TC.4.4",
+   "parent": "TC.4",
+   "title": "Linear escape and exponential width bound (abstract, Lean-checked)",
+   "statement": "dist_iterate_le_sum: for a 1-Lipschitz R on a pseudo-metric space and a model orbit a with dist (R (a k)) (a (k+1)) ≤ δ k, dist (R^[n] (a 0)) (a n) ≤ ∑_{k<n} δ k. width_iterate_le: if moreover W x ≤ exp(2·dist x y)·W y, W ≥ 0 and W (a k) ≤ w₀, then W (R^[n] (a 0)) ≤ (exp(2δ))^n·w₀. This is the skeleton of Prop 2.7 with the hybrid conjugacies replaced by distances.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ContractionModel.lean (axioms: propext, Classical.choice, Quot.sound)",
+     "url": "repo:Mlc/Research/ContractionModel.lean",
+     "verified": true,
+     "what": "Machine-checked, no sorry."
+    },
+    {
+     "ref": "Dudko–Lyubich arXiv:2309.02107v3 §2.5",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "'The renormalization orbits can escape to infinity with at most linear rate.'"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (substitutions / transfer operators)",
+     "analogy": "Submultiplicativity of norms of products of transfer matrices; growth rate = joint spectral radius, finite for a finite alphabet and possibly infinite for an infinite one.",
+     "verdict": "template-only",
+     "source": "folklore (unverified, no source fetched)"
+    },
+    {
+     "field": "group theory",
+     "analogy": "Word metric: an element of word length n moves a point by at most n times the maximal displacement of a generator.",
+     "verdict": "template-only",
+     "source": "folklore (unverified)"
+    }
+   ],
+   "pitfalls": "The hypothesis dist (R (a k)) (a (k+1)) ≤ δ is where the compactness over finitely many types (bounded period) enters, and where the dependence on P hides."
+  }
+ ]
+}

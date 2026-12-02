@@ -14,18 +14,27 @@ they follow from finer lemmas, one structure field each:
 | --- | --- | --- |
 | `transfer` | phase–parameter transfer | Kahn–Lyubich, Lyubich |
 | `yoccoz` | parameters that are not infinitely renormalizable | Yoccoz, Hubbard |
-| `teichmuller` | Teichmüller contraction for bounded type, §4.3 | Dudko–Lyubich, arXiv:2309.02107 |
+| `teichmuller` | exponential bound of the Teichmüller contraction, bounded type, §4.3 | Dudko–Lyubich, arXiv:2309.02107 |
 | `boundedType` | dichotomy (4.6) of Theorem 4.1 | Dudko–Lyubich; Kahn |
 | `antiMolecule` | amplification (4.3), (4.5) | Kahn–Lyubich |
 | `neutral` | Theorem 4.2 | Dudko–Lyubich |
 | `quadraticGrowth` | Theorem D, the class `QG_N` | Cheraghi–Shishikura, arXiv:1509.07843 |
-| `unboundedTeichmuller`, `unboundedJumpCap`, `unboundedDichotomy` | Problem 4.3 | proposed reading of §4.4 |
-| `virtualJulia`, `virtualTeichmuller`, `virtualDichotomy`, `virtualJumpCap`,
+| `unboundedJumpCap`, `unboundedDichotomy` | Problem 4.3 | proposed reading of §4.4 |
+| `virtualTeichmuller`, `virtualDichotomy`, `virtualJumpCap`,
   `virtualLinearDichotomy`, `virtualTransfer` | Problem 4.4 | proposed reading of §4.5 |
 
 The theorem `mlc_of_programme` is proved in Lean from these fields for every geometric
 dictionary; the fields themselves are hypotheses, not proved. When a lemma is proved, its
 field is removed from the structure and the theorem constructs it.
+
+The survey's strategy for Problem 4.4, the partially invariant virtual Julia sets, is not a
+field: the root consumes only the parameter nest of the virtual transfer, `virtualTransfer` is
+the virtual analogue of `transfer`, and the hulls are one route to it
+(`Geometry.virtualTransfer_of_hullRoute`, in `Mlc/Research/Problem44.lean`: the route that chooses
+a virtual Julia nest and transfers its separation estimate to the parameter pieces gives it). An
+earlier form of `virtualTransfer` that quantified over every virtual Julia nest was false
+(`not_forall_virtualJuliaNest_separation`, in `Mlc/Research/VirtualShrinking.lean`), so a field about
+hulls would have to be existential in the nest.
 -/
 
 namespace MLC
@@ -38,7 +47,8 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   transfer : G.Transfer
   /-- published: the parameters that are not infinitely renormalizable -/
   yoccoz : G.Yoccoz
-  /-- published: the Teichmüller contraction of the levels of bounded type, §4.3 -/
+  /-- published: the exponential bound of the Teichmüller contraction for the levels of bounded
+  type, §4.3 -/
   teichmuller : G.TeichmullerContraction
   /-- published: Theorem 4.1, the dichotomy for bounded type -/
   boundedType : G.BoundedTypeInputs
@@ -48,16 +58,12 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   neutral : G.Neutral
   /-- published: Theorem D of Cheraghi–Shishikura, the satellite types of quadratic growth -/
   quadraticGrowth : G.QuadraticGrowth
-  /-- Problem 4.3: the Teichmüller contraction for the pseudo-Siegel degeneration -/
-  unboundedTeichmuller : G.UnboundedTeichmuller
   /-- Problem 4.3: the jumps of the degeneration at satellite levels of large relative period
   are capped -/
   unboundedJumpCap : G.UnboundedJumpCap
   /-- Problem 4.3: the dichotomy with an error at most linear in the period -/
   unboundedDichotomy : G.UnboundedDichotomy
-  /-- Problem 4.4: partially invariant virtual Julia sets -/
-  virtualJulia : G.VirtualJulia
-  /-- Problem 4.4: Teichmüller contraction for the virtual levels -/
+  /-- Problem 4.4: the exponential bound for the virtual levels of bounded relative periods -/
   virtualTeichmuller : G.VirtualTeichmuller
   /-- Problem 4.4, virtual bounded type: the dichotomy -/
   virtualDichotomy : G.VirtualDichotomy
@@ -66,15 +72,17 @@ structure Research.ProgrammeInput (G : Geometry) : Prop where
   virtualJumpCap : G.VirtualJumpCap
   /-- Problem 4.4, virtual near-neutral: the dichotomy with an error linear in the period -/
   virtualLinearDichotomy : G.VirtualLinearDichotomy
-  /-- Problem 4.4: the virtual phase–parameter transfer -/
+  /-- Problem 4.4: the virtual phase–parameter transfer, a parameter nest from a bound on the
+  virtual levels -/
   virtualTransfer : G.VirtualTransfer
 
 namespace Research.ProgrammeInput
 
 variable {G : Geometry}
 
-/-- Every boundary parameter is eligible for the system of the towers with a priori bounds,
-or has a virtual a priori control. -/
+/-- Every boundary parameter is eligible for the system of the towers with a priori bounds: the
+published classes by their lemmas, and the classes of Problems 4.3 and 4.4 by a degeneration
+bound and the transfer (Lemma T for the towers, Lemma VT for the virtual towers). -/
 theorem completion (h : ProgrammeInput G) : G.system.VirtualMoleculeCompletion :=
   { classes := by
       intro c hc
@@ -92,13 +100,15 @@ theorem completion (h : ProgrammeInput G) : G.system.VirtualMoleculeCompletion :
         exact Or.inl (G.eligible_of_hasBound hB)
       · obtain ⟨b, hl, hr⟩ := h.quadraticGrowth c hc hi hcls
         exact Or.inl (G.eligible_of_realization hr hl)
-      · obtain ⟨B, hB⟩ := G.hasBound_of_unbounded h.unboundedTeichmuller h.unboundedJumpCap
-          h.unboundedDichotomy hc hi hcls
+      · obtain ⟨B, hB⟩ := G.hasBound_of_unbounded h.unboundedJumpCap h.unboundedDichotomy hc hi
+          hcls
         exact Or.inl (G.eligible_of_hasBound hB)
-      · exact Or.inr (G.virtualControl h.virtualJulia h.virtualTeichmuller h.virtualDichotomy
-          h.virtualJumpCap h.virtualLinearDichotomy h.virtualTransfer hc hi (Or.inl hcls))
-      · exact Or.inr (G.virtualControl h.virtualJulia h.virtualTeichmuller h.virtualDichotomy
-          h.virtualJumpCap h.virtualLinearDichotomy h.virtualTransfer hc hi (Or.inr hcls)) }
+      · obtain ⟨B, hB, hbound⟩ := G.virtual_hasBound h.virtualTeichmuller h.virtualDichotomy
+          h.virtualJumpCap h.virtualLinearDichotomy hc hi (Or.inl hcls)
+        exact Or.inl (G.eligible_of_virtualTransfer h.virtualTransfer hc hi (Or.inl hcls) hB hbound)
+      · obtain ⟨B, hB, hbound⟩ := G.virtual_hasBound h.virtualTeichmuller h.virtualDichotomy
+          h.virtualJumpCap h.virtualLinearDichotomy hc hi (Or.inr hcls)
+        exact Or.inl (G.eligible_of_virtualTransfer h.virtualTransfer hc hi (Or.inr hcls) hB hbound) }
 
 /-- The lemmas of the programme give the first open input of the root: a candidate system
 with its realization. -/

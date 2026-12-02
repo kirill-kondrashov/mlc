@@ -1,0 +1,1160 @@
+{
+ "cluster": "G",
+ "nodes": [
+  {
+   "id": "G.1",
+   "parent": "G",
+   "title": "Logical shape of G in the recursion (what can be weakened)",
+   "statement": "G (UnboundedJumpCap): there are C0>0, P0 and B0 with W_{m+1} <= B0 whenever W_{m+1} >= C0*W_m and rel m > P0. Inside the recursion G is one factor of a factorization of the a priori bounds of the pseudo-Siegel tower: for unbounded relative periods the bounds are equivalent to G together with D (no contraction is needed, WidthTower.aPrioriBounds_of_unbounded_cap; a priori bounds imply G and D). Before update 52 the factorization had a third factor TC', which the bounds do not imply (a bounded width may tend to zero with unbounded one-step ratios), so it was never an equivalent factor. This layer fixes which variants of G are equivalent, necessary or too weak; it contains no dynamics.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Degeneration.lean: JumpCap, LargePeriodJumpCap, aPrioriBounds_of_jumpCap, aPrioriBounds_iff_jumpCap, aPrioriBounds_of_tails, uniformities_necessary",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "Cap + linear dichotomy give bounds; given the linear dichotomy, bounds <=> cap; neither ingredient can be dropped."
+    },
+    {
+     "ref": "Mlc/Research/TailInvariance.lean: lemmas_shift_iff",
+     "url": "repo:Mlc/Research/TailInvariance.lean",
+     "verified": true,
+     "what": "TC', G, D and the bounds hold for a tower iff they hold for the tower without its first n levels (statements are about the tail)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (record levels)",
+     "analogy": "A priori bounds from 'bad now => worse earlier' by taking record levels (Kahn's BNWE; 'super-optimism' for unbounded families in KKL 2026). It is the same extremal device as the Lean lemma bounded_of_two_mul_le; G replaces BNWE for the jump alternative.",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2606.27272 Sec. 1.2, Thm 3.1, Lemma 3.2 (read)"
+    }
+   ],
+   "pitfalls": "G and D are both implied by a priori bounds, and with unbounded relative periods they imply them, so G+D is equivalent to the target there: the factorization is only as useful as independent proofs of G and D. G is pointwise in c (constants may depend on the parameter), weaker than the absolute constants proved in the neutral case. For a dictionary whose widths are not the dynamical ones G is vacuous (Geometry is a parameter)."
+  },
+  {
+   "id": "G.1.1",
+   "parent": "G.1",
+   "title": "G = Teichmueller contraction with uniform factor above a ceiling",
+   "statement": "For positive widths, JumpCap C0 B0 holds iff for every m either W_{m+1} < C0*W_m or W_{m+1} <= B0. Hence (exists C0>0, B0: JumpCap C0 B0) iff (exists Delta>0, B: for all m, W_{m+1} <= max(B, Delta*W_m)) (Delta=C0 one way, C0=2*Delta the other). So G asks that the factor Delta_P of the Teichmueller contraction, which depends on the period bound P in the published form, becomes independent of the relative period once the level is above a ceiling.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Degeneration.lean (defs Jumps, JumpCap, Teichmuller)",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "One-step definitions of the jump, the cap and the Teichmueller contraction used here."
+    },
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107, Prop. 2.7 and Thm 7.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Prop 2.7: for a combinatorial bound p there is Delta_p>1 with W(Y_n minus X_n)=O(Delta^n); the proof is a compactness argument over the finitely many copies of period <= p (a neighbourhood of each cusp removed) giving hybrid conjugacies of dilatation <= Delta between consecutive levels. Thm 7.1 iterates the jump alternative (II) and contradicts Prop 2.7 because Delta_p << C_delta."
+    },
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Sec. 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Alternative (ii) W(f_{n+1}) >= C_delta W(f_n) is prevented by the Teichmueller contraction because C_delta >> Delta^p; fails for unbounded relative period p."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "(K,C)-quasi-Lipschitz (coarse Lipschitz) inequality d(fx,fy) <= K d(x,y) + C: the ceiling plays the additive constant, the factor Delta plays K.",
+     "verdict": "template-only",
+     "source": "arXiv:1412.2171 (Behrstock-Hagen-Sisto, uses (K,C)-quasi-Lipschitz maps; snippet read)"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "Kerckhoff's formula d_T(X,Y) = (1/2) log sup_gamma Ext_Y(gamma)/Ext_X(gamma): widths change by at most e^{2 d_T}, the origin of the exponential Delta^n. G says the pseudo-Siegel widths stop growing exponentially above a ceiling.",
+     "verdict": "template-only",
+     "source": "Kerckhoff, Topology 19 (1980) 23-41 (unverified)"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Running-maximum (record) argument turns a one-step inequality with a ceiling into a bound.",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2309.02107 Sec. 1.3.1 (Record Argument, read)"
+    }
+   ],
+   "pitfalls": "The equivalence is up to the factor 2 in C0 (strict versus non-strict inequality at equality) and B0 may depend on C0. The published form of TC is W(Y_n minus X_n)=O(Delta^n) for suitably chosen restrictions; the one-step form is read from the consecutive hybrid conjugacies in its proof and is the project's reading."
+  },
+  {
+   "id": "G.1.2",
+   "parent": "G.1",
+   "title": "G and D: each necessary for bounds, jointly equivalent to them",
+   "statement": "A priori bounds imply the linear dichotomy (take c=1, A=sup W: c*p*W_{k+n} - A*p <= 0 < W_k) and the cap (C0=1, B0=sup W). Conversely cap + linear dichotomy give bounds (aPrioriBounds_of_jumpCap), and the tower with widths (k+1)! has TC and the linear dichotomy but no cap and no bounds. So APrioriBounds <-> (LinearDichotomy and exists C0 B0 JumpCap): proving G alone or D alone cannot finish Problem 4.3, and any proof of the bounds yields both.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Degeneration.lean: aPrioriBounds_iff_jumpCap, factTower_*, uniformities_necessary",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "Everything except the implication bounds => LinearDichotomy, which is WidthTower.APrioriBounds.linearDichotomy in Mlc/Research/RecordArgument.lean."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory / Kleinian groups",
+     "analogy": "Minsky: bounded geometry <=> an upper bound on coefficients computed from the end invariants (continued-fraction coefficients for the once-punctured torus): the same 'necessary and sufficient combinatorial bound' shape as bounded type <=> a priori bounds.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0105078 (abstract read)"
+    },
+    {
+     "field": "algebraic topology",
+     "analogy": "None: the statement is an order-theoretic equivalence of real sequences.",
+     "verdict": "irrelevant",
+     "source": "-"
+    }
+   ],
+   "pitfalls": "G+D being equivalent to the bounds means a decomposition that is lossless but not simpler; the hard content sits entirely in the dynamical proofs of G and D."
+  },
+  {
+   "id": "G.1.3",
+   "parent": "G.1",
+   "title": "A ceiling depending on the relative period does not suffice",
+   "statement": "Replace B0 by a function B(p) of the relative period of the level. The tower with rel k = k+2 and widths (k+1)! satisfies W_{m+1} <= B(rel m) for B(p)=p!, the Teichmueller contraction and the linear dichotomy, yet is unbounded. So G must be uniform in the relative period (the ceiling cannot grow with p), which is exactly its 'uniform in q' content.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Degeneration.lean: factTower, factTower_teichmuller, factTower_linearDichotomy, factTower_not_bounded",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "The counterexample tower; W_{m+1}=(m+2)!=(rel m)! gives the p-dependent cap for free."
+    },
+    {
+     "ref": "Balacheff-Parlier, Bers' constants for punctured spheres and hyperelliptic surfaces, arXiv:0911.5149",
+     "url": "https://arxiv.org/abs/0911.5149",
+     "verified": true,
+     "what": "Abstract: a hyperbolic sphere with n cusps has a pants decomposition with all geodesics of length bounded by roughly sqrt(n); Bers constants depend on the topology only."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmueller theory / Riemann surfaces",
+     "analogy": "Bers constants: a universal bound depending on the topological complexity (here the relative period) exists, but only complexity-free per-hole bounds help; this is the gap between O_p(1) errors and uniform bounds.",
+     "verdict": "template-only",
+     "source": "arXiv:0911.5149"
+    },
+    {
+     "field": "number theory",
+     "analogy": "Brjuno sum Phi(alpha) = sum alpha_0...alpha_{n-1} log(1/alpha_n): a large partial quotient contributes log a_n damped by 1/q_n, never a quantity growing with a_n.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0401044 (abstract read via search snippet)"
+    }
+   ],
+   "pitfalls": "Do not read G as 'bounded after a jump for each fixed p'; that is TC. The point is uniformity in p."
+  },
+  {
+   "id": "G.2",
+   "parent": "G",
+   "title": "G is false for the quadratic-like widths at non-JLC satellite c",
+   "statement": "Let W_k = 1/mod^+(f_k) be the quadratic-like degeneration. G_ql together with D_ql (and the published TC at bounded periods) would give ql a priori bounds, hence shrinking of the nested filled Julia sets K(f_k) to the critical point and local connectivity of J_c at c_0. By Levin (limsup |t_{m+1}|^{1/q_m} < 1, q_m -> infinity, all renormalizations satellite) J_c is not locally connected, and Soerensen's construction gives further examples. So G_ql and D_ql cannot both hold there, and the failure is the jump alternative (invariant degeneration in parabolic fjords): Lemma G must be, and in the project is, a statement about pseudo-Siegel widths.",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "literature-only",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Levin, Rigidity and non local connectivity of Julia sets of some quadratic polynomials, arXiv:0710.4406 (CMP 2011)",
+     "url": "https://arxiv.org/abs/0710.4406",
+     "verified": true,
+     "what": "Abstract: limsup k_m^{-1} log|p_m|>0 => M locally connected at c; limsup |t_{m+1}|^{1/q_m}<1 and q_m->infinity => J(f_c) not locally connected, and M locally connected at c if all renormalizations are satellite."
+    },
+    {
+     "ref": "Soerensen, Infinitely renormalizable quadratic polynomials, with non-locally connected Julia set, J. Geom. Anal. 10 (2000) 169-206",
+     "url": "https://link.springer.com/article/10.1007/BF02921810",
+     "verified": true,
+     "what": "Abstract read: two strategies producing connected non-locally connected Julia sets of infinitely renormalizable quadratics."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 1.5 item (III)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Ql bounds generally fail for satellite type: if J is not locally connected at c_0 the small Julia sets do not shrink around c_0."
+    },
+    {
+     "ref": "Cheraghi-Shishikura, Satellite renormalization of quadratic polynomials, arXiv:1509.07843, Thm D and remark after it",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "For QG_N the post-critical sets do not enjoy a priori bounds (bounded geometry) although M is locally connected there."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Minsky: bounded geometry <=> bounded coefficients; for unbounded coefficients Margulis tubes appear and the general ending lamination theorem needed a model that keeps them (BCM). Unbounded relative periods <=> non-JLC fjords <=> the need for a regularized model.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0105078; arXiv:math/0412006"
+    },
+    {
+     "field": "Kleinian groups / parabolic implosion",
+     "analogy": "Bromberg: the deformation space of Kleinian punctured-torus groups is not locally connected, in analogy with MLC and Minsky's classification.",
+     "verdict": "caution",
+     "source": "arXiv:0901.4306"
+    },
+    {
+     "field": "algebraic topology",
+     "analogy": "Non-JLC = non-degenerate kernel of the nested continua K(f_k); the kernel of nested full continua is a full, cell-like continuum (formalized).",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/CopyChains.lean: Nest.isConnected_compl_iInter"
+    },
+    {
+     "field": "complex dynamics (adjacent)",
+     "analogy": "Cheritat: relatively compact Siegel disks with non-locally connected boundary exist for non-polynomial maps, so non-local connectivity of invariant continua is a robust phenomenon.",
+     "verdict": "caution",
+     "source": "arXiv:0906.1048"
+    }
+   ],
+   "pitfalls": "The implication 'ql a priori bounds => J_c locally connected at c_0' is cited from DL3 (III), not re-derived. The refutation is conditional on D_ql (D_ql itself might be the first to fail); for the pseudo-Siegel tower nothing is refuted. Levin's class has very fast growth of the relative periods, where MLC is known (Levin, and CS for QG_N), and Soerensen's examples are of the same Douady-Hubbard type: they show that the ql widths are the wrong quantity there, not that MLC fails."
+  },
+  {
+   "id": "G.3",
+   "parent": "G",
+   "title": "Routes to the cap: flowers, uniformity upgrade, NP, bypass",
+   "statement": "Four routes: (A) pseudo-Siegel flowers, PS1-PS4, then collars (the survey's route, Fig. 14 right loop); (B) uniformity upgrade: qualitative finiteness plus an absolute 'bad now => twice worse later' amplification, the mechanism that actually closes the neutral proof; (C) near-parabolic renormalization for high-type satellite combinatorics; (D) bypass: sectorial a priori bounds plus a pullback argument giving qc conjugacies. No source up to November 2026 proves or refutes any form of G.",
+   "kind": "or",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Sec. 4.4 and Fig. 14; Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Right loop: antirenormalization relative to beta extends pseudo-Siegel disks to the satellite regime; 'if the strategy is fully realized this would imply the satellite case of MLC'."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 1.5 items (IV), (V)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Conjectures: IS-like sectorial bounds for all infinitely renormalizable satellite parameters; pseudo-Siegel bounds for satellite renormalization interpolated with primitive ql bounds."
+    },
+    {
+     "ref": "Dudko-Lyubich, Variation I: Sector Renormalization (manuscript)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": false,
+     "what": "Cited in the survey as [19]; not found on arXiv (searched Nov 2026), so the sector bounds are unverified."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Ending lamination conjecture in two stages: bounded geometry first (Minsky 2001, Corollary 1: ELT for bounded geometry) then the general case with Margulis tubes by a new uniformly bilipschitz model (Brock-Canary-Minsky). Same two-stage shape as bounded type (DL4) then unbounded satellite (Problem 4.3).",
+     "verdict": "template-only",
+     "source": "arXiv:math/0105078; arXiv:math/0412006"
+    },
+    {
+     "field": "group theory",
+     "analogy": "Iterated monodromy groups: defined for postcritically finite maps; the pseudo-Siegel regime is neither pcf nor expanding.",
+     "verdict": "irrelevant",
+     "source": "-"
+    }
+   ],
+   "pitfalls": "Routes are not exclusive: A and B share the satellite amplification (G.3.1.4.4); C covers only perturbative combinatorics; D changes the root of the programme."
+  },
+  {
+   "id": "G.3.1",
+   "parent": "G.3",
+   "title": "Route A: pseudo-Siegel flowers PS1-PS4, then collars",
+   "statement": "PS1 nested pseudo-Siegel flowers with uniformly quasiconformal Z^{-1}, Z^0 at satellite levels of large relative period; PS2 non-accumulating non-invariance error; PS3 regularization by parabolic fjords and dams; PS4 absorption of the invariant degeneration of alternative (ii). Then collars at the jumps give G (LevelTower.largePeriodJumpCap_of_collars).",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "scripts/programme.py PSEUDO_SIEGEL; Mlc/Research/Problem43.lean; Mlc/Research/LevelGeometry.lean (UnboundedCollars)",
+     "url": "repo:scripts/programme.py",
+     "verified": true,
+     "what": "The project's statement of PS1-PS4 and the Lean derivation of G from collars."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "Euler-characteristic additivity: gluing a fjord (a disk along an arc) leaves chi unchanged, so iterated regularization does not raise the topological complexity that enters the thin-thick error O(|chi|).",
+     "verdict": "transfers-as-theorem",
+     "source": "elementary additivity of chi (unverified, textbook); error term from arXiv:2601.21905 Thm 3.9 (read)"
+    }
+   ],
+   "pitfalls": "PS1-PS4 are the project's reading of Fig. 14 and Sec. 4.4; the survey states no lemma. PS2 as 'because antirenormalization is contracting' is the survey's informal expectation (see G.3.1.2)."
+  },
+  {
+   "id": "G.3.1.1",
+   "parent": "G.3.1",
+   "title": "PS1: nested pseudo-Siegel flowers at large-period satellite levels",
+   "statement": "Nested disks Zhat^{-1} >= Zhat^0 >= ... >= H (hull of the postcritical set), each almost invariant under f^{q^{[m+1]}}, with Zhat^{-1}, Zhat^0 uniformly quasiconformal and boundary tilings of bounded geometry independent of m, at the satellite levels of large relative period: the satellite analogue of (4.7) and of Def. 1.4 of DL3.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Sec. 4.4, (4.7)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Neutral statement of nested pseudo-Siegel disks; Zhat^{-1}, Zhat^0 uniformly qc over all theta."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "BCM model manifold: thin parts (Margulis tubes) are replaced by explicit standard model pieces so that the whole manifold has uniform (bilipschitz) geometry; 'regularization' of the thin parabolic part is the same move.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0412006 (abstract read)"
+    }
+   ],
+   "pitfalls": "See the children: the neutral case is published; near-rotation geometry is uniform in q; the construction of the flower from a satellite ql map is the hard open core."
+  },
+  {
+   "id": "G.3.1.1.1",
+   "parent": "G.3.1.1",
+   "title": "Neutral case: uniform pseudo-Siegel bounds (published)",
+   "statement": "For every irrational theta, f_theta has uniform pseudo-Siegel bounds: nested disks Zhat^{-1} >= Zhat^0 >= ... >= H_theta (Mother Hedgehog), f injective on each, Zhat^m almost invariant under f^{q_{m+1}}, tilings with bounded geometry independent of m and theta, Zhat^{-1} a uniform quasidisk; for bounded type W_3^+(I) <= K with K absolute (DL3 Thm 1.1-1.3, Def. 1.4, Thm 10.1-10.2). Quantitatively (DLL Thm 1.1-1.2): W_3^+(I) = O(l_m K_f + 1), comparable to l_m K_f once l_m K_f >= K, and Zhat^{-1} is a mu(K_f)-quasidisk.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, Uniform a priori bounds for neutral renormalization, arXiv:2210.09280 v2",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read: Thm 1.1 (absolute K), Thm 1.2 (Mother Hedgehog), Thm 1.3 (K-quasidisk Zhat containing the Siegel disk Z), Def. 1.4 (uniform pseudo-Siegel bounds), Thm 1.5 (sector bounds, cited to Variation I), Thm 1.6, Sec. 10 (Thm 10.1-10.2)."
+    },
+    {
+     "ref": "Dudko-Luo-Lyubich, Variation II, arXiv:2509.23031",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: Thm 1.1 W_3^+(I)=O(l_m K_f+1); Thm 1.2 equidistribution with explicit transitional level m_f; Thm 1.3 psi-bullet-ql case; Zhat^{-1} is mu(K_f)-qc."
+    },
+    {
+     "ref": "Dudko-Luo, Sierpinski carpet hyperbolic components of disjoint type are bounded, arXiv:2509.25658",
+     "url": "https://arxiv.org/abs/2509.25658",
+     "verified": true,
+     "what": "Application of pseudo-Siegel bounds [DL22, DLL25] to rational maps (snippet read)."
+    },
+    {
+     "ref": "Lim, A priori bounds and degeneration of Herman rings, arXiv:2302.07794",
+     "url": "https://arxiv.org/abs/2302.07794",
+     "verified": true,
+     "what": "Adaptation of the near-degenerate regime to Herman rings of bounded type (abstract read)."
+    },
+    {
+     "ref": "Cheraghi, Topology of irrationally indifferent attractors, arXiv:1706.02678; Shishikura-Yang, arXiv:1608.04106",
+     "url": "https://arxiv.org/abs/1706.02678",
+     "verified": true,
+     "what": "High type: trichotomy Jordan curve / hairy Jordan curve / Cantor bouquet for the postcritical set; Jordan boundary of high-type Siegel disks (abstracts read)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "number theory",
+     "analogy": "Yoccoz and Buff-Cheritat: log r(alpha) + Phi(alpha) is bounded above and below by universal constants (Phi the Brjuno function): a uniform additive error independent of the continued-fraction entries, the same kind of statement as 'uniform in q'.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0401044; Cheraghi-Cheritat arXiv:1210.5384 (high type)"
+    },
+    {
+     "field": "algebraic topology",
+     "analogy": "H = intersection of nested closed Jordan disks Zhat^m is a full, cell-like continuum.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/CopyChains.lean: Nest.isConnected_compl_iInter"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Rotation by theta: combinatorial intervals of level n tile the circle (three-gap / Rokhlin tower structure), l_{n+2} < l_n/2.",
+     "verdict": "transfers-as-theorem",
+     "source": "DL3 Sec. 2.1.1, 2.1.4 (read); three-gap theorem (Sos 1958) unverified"
+    }
+   ],
+   "pitfalls": "Uniformity comes from a closure argument: approximate theta by eventually golden-mean theta_n, prove W_3^+ <= K by induction from deep to shallow levels, use the qualitative Douady-Ghys qc bound (Sec. 10.0.1). Zhat^{-1} is uniformly qc only in terms of the ambient degeneration K_f (DLL Thm 1.2-1.3). The sector bounds are cited to the unpublished Variation I."
+  },
+  {
+   "id": "G.3.1.1.2",
+   "parent": "G.3.1.1",
+   "title": "Near-rotation systems p/q: rotational geometry uniform in q",
+   "statement": "A mu-near-rotation system of rotation number p/q in Q (U, f^t: U -> U_t conformal for t <= q, boundary arcs L_0,...,L_{q-1}, annuli A_k of modulus >= mu around L_k and the f^t(L_{k-pt}), A_k disjoint from A_i for |i-k|_q > 1) satisfies the Log-Rule W^-(I,J) ~ log(min(|I|,|J|)/dist(I,J)) + 1 on scales >= T_mu/q, with T_mu depending only on mu (DL3 Thm 3.8, beau coarse-bounds). So the rotational geometry of Part 1 is uniform in q for arbitrary q; what a satellite proof lacks is a source of a universal mu.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 3 (Near-Rotation Systems), Thm 3.8",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Definition of mu-near-rotation systems with rational rotation number and the universal Log-Rule on scales >> 1/q (read)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "group theory (orbifolds)",
+     "analogy": "The Z/q rotation quotient D/(Z/q) is an orbifold with chi_orb = 1/q; a thin-thick error O(|chi_orb|) in the quotient is O(1) per petal after lifting, matching the O(1)-per-interval error and the 1/q dilution.",
+     "verdict": "template-only",
+     "source": "orbifold Euler characteristic (Thurston/Scott), unverified"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Three-gap / continued-fraction structure of a rotation by p/q: the q arcs L_k are the elements of a single Rokhlin tower.",
+     "verdict": "transfers-as-theorem",
+     "source": "DL3 Sec. 2.1.4, 3.0.1 (read); Sos 1958 unverified"
+    }
+   ],
+   "pitfalls": "mu is an input: DL3 gets it from a genuine Siegel disk by adding fjords with a universal delta (delta-near-rotation domains); for a satellite map no such disk exists a priori."
+  },
+  {
+   "id": "G.3.1.1.3",
+   "parent": "G.3.1.1",
+   "title": "A satellite flower as a near-rotation system; widths defined",
+   "statement": "At a satellite level of large relative period q (q small filled Julia sets permuted with rotation number p/q around alpha, next level f^q: U_1 -> V_1 of degree 2) there is a closed Jordan disk U containing the hull H of the postcritical set, with c_0 on its boundary, such that (U, f^t) is a mu-near-rotation system with mu universal (independent of q, p and of the ql geometry of f_1), with nested regularizations Zhat^{[m]} almost invariant under f^{q^{[m+1]}}; the pseudo-Siegel degeneration W_{m+1} is the width of the curves from the regularized set to the boundary of V. DL3 only states the belief that such 'pseudo-Siegel flowers' exist.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 1.5",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "'We believe that the theory of almost-invariant pseudo-Siegel disks can be developed for infinitely renormalizable quadratic polynomials of satellite type by enveloping their postcritical sets into regularized pseudo-Siegel flowers.'"
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, Sec. 1.3.2, Lemma 2.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Satellite flowers B^{[n]} (bushes around alpha) and the periodic-rectangle alternative (I)/(II) for bounded type; the combinatorial flower exists, its pseudo-Siegel regularization is the open part."
+    },
+    {
+     "ref": "Kapiamba, Non-degenerate near-parabolic renormalization, arXiv:2210.06647 v4 (Feb 2026)",
+     "url": "https://arxiv.org/abs/2210.06647",
+     "verified": true,
+     "what": "Parabolic p/q-flowers (Leau-Fatou, Thm 1.2), parabolic and near-parabolic renormalization and invariant classes at any root of unity, relation between the renormalizations when the multiplier is close to several roots of unity (Thm 4.3)."
+    },
+    {
+     "ref": "Cheraghi-Shishikura, arXiv:1509.07843, Sec. 1.3-1.4",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Satellite PL renormalization of type p/q encoded by modified continued fractions <m_i : b_{i,j} : eps_{i,j}>; relation to NP renormalization (Thm C)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "fixed-point theory",
+     "analogy": "Holomorphic fixed-point index formula: for z^2+c, lambda_alpha + lambda_beta = 2 (sum of 1/(1-lambda) over all fixed points including infinity equals 1), so 'antirenormalize rel alpha' (neutral, Fig. 14 left) and 'rel beta' (satellite, right) are two readings of one fixed-point datum.",
+     "verdict": "transfers-as-theorem",
+     "source": "Milnor, Dynamics in One Complex Variable, index formula (unverified); relation to the survey's loops is my reading"
+    },
+    {
+     "field": "group theory",
+     "analogy": "PSL(2,Z): near-parabolic renormalization acts on the complex rotation by alpha -> -1/alpha mod Z (top) and -1/beta mod Z (bottom), the Gauss map; the identities between renormalizations at nearby roots of unity are cocycle relations.",
+     "verdict": "template-only",
+     "source": "arXiv:1509.07843 Sec. 1.2 (read); arXiv:2210.06647 Sec. 4 (read)"
+    },
+    {
+     "field": "parabolic implosion",
+     "analogy": "Near multiplier e^{2 pi i p/q} the limit objects are Lavaurs-Epstein towers; DL3 (II) shows pseudo-Siegel disks survive the compactification of rotation numbers (a_i = infinity) in the neutral case.",
+     "verdict": "caution",
+     "source": "DL3 Thm 1.5 (II)"
+    }
+   ],
+   "pitfalls": "Differences from the neutral case: no Siegel disk, hence no conformal conjugacy to a rotation and no qualitative K_theta bound; the critical point sits in a petal and f^q has degree 2 on the next level; the interior of the flower carries arbitrary deeper dynamics (primitive, satellite, virtual); implosion near e^{2 pi i p/q}. Regimes (my reading, not a published taxonomy): near-parabolic (large partial quotients of p/q, fjords), near-Siegel (bounded partial quotients but q large, regularization trivial), mixed. The tower may have to be indexed by sector levels (the b_{i,j}) rather than ql levels, which changes what 'relative period' means in G and TC'."
+  },
+  {
+   "id": "G.3.1.2",
+   "parent": "G.3.1",
+   "title": "PS2: non-invariance error summable over regularizations",
+   "statement": "The non-invariance error of Zhat^{[m]} (the failure of f^{q^{[m+1]}} to preserve it), accumulated through Zhat^{[m+2]} -> Zhat^{[m+1]} -> Zhat^{[m]}, is bounded by a geometric series uniformly in m, so that errors do not accumulate.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Sec. 4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "'Informally, since antirenormalization has contracting properties, we expect that the non-invariance error is uniformly bounded by a geometric series. [16] justifies such a property by employing the near-degenerate analyses in the original plane of f_theta.'"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "Iteration of maps that contract by a factor r<1 gives geometrically summable errors (Banach/Neumann series); the non-interaction of the constants of different levels is the 'locality' of subsurface projections (Behrstock-type inequality) in hierarchically hyperbolic spaces.",
+     "verdict": "template-only",
+     "source": "arXiv:math/9807150; arXiv:1412.2171 (abstracts read)"
+    }
+   ],
+   "pitfalls": "The contraction explanation is informal in the survey; the rigorous neutral proof is a different mechanism (G.3.1.2.1)."
+  },
+  {
+   "id": "G.3.1.2.1",
+   "parent": "G.3.1.2",
+   "title": "Neutral case: errors do not accumulate (delta-independence)",
+   "statement": "In the neutral case the constants epsilon and the comparison constants of the Welding Lemma 7.1, hence of Corollary 7.3, are independent of the regularization parameter delta; regularizations on different levels do not interact and the error does not increase along ... -> Zhat^{m+1} -> Zhat^m -> .... This is proved from beau coarse-bounds (Thm 3.8 for near-rotation domains, Thm 5.12 for Zhat^m), i.e. from near-degenerate analysis in the original plane, not from a contraction of antirenormalization.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Remark 7.2, Cor. 7.3, Thm 3.8, Thm 5.12, Sec. 10.0.1",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read: Remark 7.2 ('epsilon and the comparison are independent of delta ... the error does not increase during the regularization'); Cor. 7.3 trichotomy; Sec. 10.0.1: 'regularizations on different levels do not interact much'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmueller theory",
+     "analogy": "Thurston and Douady-Hubbard: the pullback map on Teichmueller space is a contraction of the Teichmueller metric (Royden-Kobayashi: holomorphic maps do not increase it); the informal 'antirenormalization is contracting'.",
+     "verdict": "template-only",
+     "source": "Douady-Hubbard, Acta Math. 171 (1993) (survey ref [12]; theorem unverified)"
+    },
+    {
+     "field": "group theory (mapping class groups)",
+     "analogy": "Masur-Minsky subsurface projections have a strong contraction property and Behrstock-type locality: constants for different subsurfaces do not interact, the analogue of 'regularizations on different levels do not interact'.",
+     "verdict": "template-only",
+     "source": "arXiv:math/9807150 (abstract read)"
+    }
+   ],
+   "pitfalls": "'Antirenormalization is contracting' is circular as an explanation: the contraction rate is a definite modulus of the domain inclusion, i.e. an a priori bound. DL3 avoids it by working in the original plane."
+  },
+  {
+   "id": "G.3.1.2.2",
+   "parent": "G.3.1.2",
+   "title": "Schwarz-Pick toy model: geometric series of errors",
+   "statement": "Let phi_j (j >= m) be holomorphic self-maps of the unit disk with phi_j(0)=0 and phi_j(D) inside D(0,r), r<1 (inverse branches of antirenormalization with a definite modulus). Then |phi_m o ... o phi_{n-1}(z)| <= r^{n-m} |z| (Schwarz lemma applied to phi_j/r), so errors eps_j <= eps injected at scale j reach scale m with weight r^{j-m} and add up to at most eps/(1-r).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mathlib Analysis/Complex/Schwarz.lean (Complex.norm_le_norm_of_mapsTo_ball, dist_le_div_mul_dist_of_mapsTo_ball)",
+     "url": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Complex/Schwarz.lean",
+     "verified": true,
+     "what": "Schwarz lemma present in the local Mathlib (Feb 2026); no Schwarz-Pick, no Riemann mapping theorem, no hyperbolic metric (checked by grep)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "complex analysis",
+     "analogy": "Schwarz lemma for maps into a smaller disk.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mathlib Mathlib/Analysis/Complex/Schwarz.lean"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Errors transported by an operator of spectral radius r<1 sum like a Neumann/geometric series (Perron-Frobenius flavour).",
+     "verdict": "template-only",
+     "source": "standard (unverified)"
+    }
+   ],
+   "pitfalls": "Toy only: it assumes r<1, i.e. the definite modulus that is the conclusion of PS1, so it explains the shape of PS2 but not its truth. A fixed-point-free version needs the hyperbolic metric (absent from Mathlib)."
+  },
+  {
+   "id": "G.3.1.3",
+   "parent": "G.3.1",
+   "title": "PS3: fjord and dam regularization of Z^0 to Z^{-1}",
+   "statement": "Zhat^{[m]} is obtained from Zhat^{[m+1]} (and Zhat^{-1} from Zhat^0) by adding truncated parabolic fjords bounded by dams (hyperbolic geodesics) inside invariant rectangles, with controlled geometry of the filled-in fjords, at every satellite level of large relative period.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Fig. 14 left loop",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Zhat^{-1} is obtained by adding a parabolic fjord, bounded by a dam inside an invariant rectangle, to Zhat^0; antirenormalization turns Zhat^{-1} into Zhat^0 of the previous level."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Parabolic fjords with translational geometry correspond to cusps and Margulis tubes; truncating a fjord by a dam corresponds to truncating a cusp by a horocycle, and the regularized disk to the thick part.",
+     "verdict": "template-only",
+     "source": "DL3 Sec. 4.0.1 (read); arXiv:2601.21905 Thm 3.9 (Margulis constant, read)"
+    }
+   ],
+   "pitfalls": "Best-covered of PS1-PS4 by literature but only in the neutral and the perturbative regimes."
+  },
+  {
+   "id": "G.3.1.3.1",
+   "parent": "G.3.1.3",
+   "title": "Neutral case: fjords obey a Log-Rule, welding lemma (published)",
+   "statement": "Wide parabolic rectangles R in a fjord F_m(T) obey a Log-Rule W(R) ~ log(|horizontal side| / dist(side, v)) (DL3 Thm 4.1: f^{q_{m+1}} on a fjord is a 'quasi-rotation' of the unit disk); the Welding Lemma 7.1 and Cor. 7.3 give either the regularization Zhat^{m+1} -> Zhat^m or an exponential boost log W^+ >= c*W(R). Extended to psi-bullet-ql maps in DLL Sec. 4 (Thm 4.4, 4.7).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 4 (Thm 4.1), Sec. 7 (Lemma 7.1, Cor. 7.3)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read: statement of the Log-Rule for F_m(T) and of Cor. 7.3 (cases (1) regularization, (2) and (3) exponential boosts)."
+    },
+    {
+     "ref": "Dudko-Luo-Lyubich, arXiv:2509.23031, Sec. 1.4, Sec. 4",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Parabolic fjords and welding in the psi-bullet setting; 'the argument is non-dynamical (relies on Log-Rules)'."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Cusp/horoball geometry: the translational geometry of a fjord (Log-Rule widths) is that of a horoball neighbourhood; truncation by a dam is truncation of a cusp by a horocycle.",
+     "verdict": "template-only",
+     "source": "DL3 Sec. 4.0.1 (read); Margulis thick-thin as used in arXiv:2601.21905 Thm 3.9 (read)"
+    },
+    {
+     "field": "algebraic topology",
+     "analogy": "Adding a fjord is gluing a disk along an arc: chi(X u D) = chi(X) + chi(D) - chi(arc) = chi(X).",
+     "verdict": "transfers-as-theorem",
+     "source": "elementary Euler-characteristic additivity (unverified, textbook)"
+    }
+   ],
+   "pitfalls": "Proved for neutral maps (Siegel disk of bounded type, closure to all theta); 'non-dynamical' only in the sense that it uses the near-rotation structure."
+  },
+  {
+   "id": "G.3.1.3.2",
+   "parent": "G.3.1.3",
+   "title": "Near-parabolic satellite flowers, high type (perturbative)",
+   "statement": "For rotation data of high type (all b_{i,j} >= N) the near-parabolic renormalizations R_NP-t, R_NP-b act on the Inou-Shishikura class with uniform hyperbolicity (CS Thm A, B) and the fjord/petal geometry is the Fatou-coordinate geometry; for general non-degenerate roots of unity invariant classes exist (Kapiamba). Cheraghi-Shishikura Thm D: for QG_N, diam M(<p_i/q_i>_{i<=n}) <= C lambda^n and M is locally connected, although the postcritical sets lack ql a priori bounds.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Cheraghi-Shishikura, Satellite renormalization of quadratic polynomials, arXiv:1509.07843, Thm A-D",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Read: Thm A (Lipschitz dependence), Thm B (uniform hyperbolicity), Thm C (existence of infinitely PL- and NP-renormalizable c for b_{i,j} >= N), Thm D (QG_N: diam M(<p_i/q_i>_{i<=n}) <= C lambda^n; M locally connected)."
+    },
+    {
+     "ref": "Inou-Shishikura, The renormalization for parabolic fixed points and their perturbations (preprint)",
+     "url": "https://www.math.kyoto-u.ac.jp/~mitsu/pararenorm/ParabolicRenormalization.pdf",
+     "verified": true,
+     "what": "Class F_0, parabolic renormalization has a unique fixed point; for alpha of type >= N the critical orbit can be iterated infinitely often (snippet read)."
+    },
+    {
+     "ref": "Kapiamba, arXiv:2210.06647 v4; Cheritat, arXiv:1404.4735",
+     "url": "https://arxiv.org/abs/2210.06647",
+     "verified": true,
+     "what": "Near-parabolic renormalization at any root of unity; unicritical case (abstracts and introduction read)."
+    },
+    {
+     "ref": "Levin, arXiv:0710.4406",
+     "url": "https://arxiv.org/abs/0710.4406",
+     "verified": true,
+     "what": "MLC at c under growth of numerators (limsup k_m^{-1} log|p_m| > 0), non-JLC under limsup |t_{m+1}|^{1/q_m} < 1."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "number theory",
+     "analogy": "High type (all partial quotients >= N) is the perturbative regime; the near-degenerate analogue is the 'high-type condition' N of DL3 Thm 10.2.",
+     "verdict": "template-only",
+     "source": "DL3 Sec. 10.0.1 (read)"
+    },
+    {
+     "field": "group theory",
+     "analogy": "Gauss map / PSL(2,Z) action on complex rotations (see G.3.1.1.3).",
+     "verdict": "template-only",
+     "source": "arXiv:1509.07843 Sec. 1.2"
+    }
+   ],
+   "pitfalls": "Perturbative: requires infinite NP-renormalizability, known for every parameter of a class only under QG_N, and says nothing about pseudo-Siegel widths. The published classes QG_N and Levin's are already inside the programme's published lemma QG, so Problem 4.3 is the rest."
+  },
+  {
+   "id": "G.3.1.3.3",
+   "parent": "G.3.1.3",
+   "title": "Fjords for non-high-type or mixed satellite flowers (open)",
+   "statement": "Controlled fjords with dams for satellite flowers whose relative periods mix small and huge partial quotients, uniformly through parabolic implosion (Lavaurs-Epstein limits), without a perturbative smallness assumption: the content of the right loop of Fig. 14 in the non-perturbative regime.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Fig. 14 right loop; Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Strategy only: 'for many combinatorics this has been already justified and integrated with 4.1-4.3'."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Sec. 1",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "'Unification of all these renormalization theories (ql, near-parabolic, pacman) is one of the challenges on the road to the MLC'; their results concern primitive types near the cusp, not satellite pseudo-Siegel bounds."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Bromberg: near a cusp the deformation space of punctured-torus groups is locally homeomorphic to a space with Dehn-twist translational symmetry and is not locally connected: uniform statements across a parabolic limit can fail topologically even when each regime is controlled.",
+     "verdict": "caution",
+     "source": "arXiv:0901.4306 (read via snippet)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "Mixed regimes need the full hierarchy (Masur-Minsky) rather than a bounded-coefficient argument.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0412006; arXiv:math/9807150"
+    }
+   ],
+   "pitfalls": "No source treats this regime; the high-type and near-Siegel regimes are the two easy ends."
+  },
+  {
+   "id": "G.3.1.4",
+   "parent": "G.3.1",
+   "title": "PS4: absorption of the invariant degeneration gives the cap",
+   "statement": "The degeneration along combinatorially invariant rectangles G, which alternative (ii) of (4.6) amplifies at deeper levels (W(G minus G') >= C_delta W(G)), is absorbed by the pseudo-Siegel flower, so that after a jump at a level of large relative period the next degeneration lies below a ceiling B0; with the Wave Lemma the same estimate should give D.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Sec. 4.3-4.4, Fig. 13",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Alternative (ii) and the statement that pseudo-Siegel disks are constructed to consume most of the invariant degeneration."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (entropy / Perron-Frobenius)",
+     "analogy": "Positive core entropy forbids dynamically invariant horizontal weight (KKL Value Calculus: Val(g*X) <= Val(X)/2); zero entropy (Molecule: neutral and satellite) leaves invariant weight on cycles, which for a strongly connected transition graph means a single directed cycle, i.e. the Z/q rotation of the petals.",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2606.27272 Sec. 1.2 (positive-entropy half, read); Thurston arXiv:1402.2008 (entropy = log of a Perron number); single-cycle characterization unverified"
+    },
+    {
+     "field": "algebraic topology (Euler characteristic)",
+     "analogy": "Thin-thick decomposition for bordered Riemann surfaces: W(S) - O(|chi|) <= 2 sum W(alpha) <= W(S), proved with the Margulis constant and Gauss-Bonnet; with p holes the error is O(p), and everything beyond is carried by wide arcs (rectangles).",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2601.21905 Thm 3.9 (read)"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Ramsey-type partitions: the dichotomy (i)/(ii) is a quantitative alternative of widths, not a colouring.",
+     "verdict": "irrelevant",
+     "source": "-"
+    }
+   ],
+   "pitfalls": "PS4 is where the zero-entropy obstruction lives: no contradiction from entropy is available, which is why pseudo-Siegel regularization is needed at all."
+  },
+  {
+   "id": "G.3.1.4.1",
+   "parent": "G.3.1.4",
+   "title": "Arithmetic of (4.6): W(G minus G') >= W(G)/delta (in Lean)",
+   "statement": "If the curves of a family Gamma cross two disjoint regions in succession and the second piece Gamma_2 carries the fraction 1-delta of the extremal length, then the first piece has width at least delta^{-1} times the width of Gamma; so C_delta = 1/delta -> infinity as delta -> 0. That the families of Fig. 13 satisfy the hypotheses is the dynamical content.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean: extWidth_ge_of_series (line 385), extLength_series",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Proved: series law and the delta^{-1} estimate for abstract families of length measures."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "Grotzsch inequality / harmonic sum x (+) y = (1/x + 1/y)^{-1}; the contradiction '1 <= 1 (+) 1 = 0.5' in the proof of the Calibration Lemma is this series law.",
+     "verdict": "transfers-as-theorem",
+     "source": "DL3 Sec. 1.7, 9.0.1 (read); Mlc/Research/ExtremalLength.lean"
+    }
+   ],
+   "pitfalls": "Hypotheses need extLength Gamma finite and disjoint measurable regions; the measurable-set formalism does not see topology."
+  },
+  {
+   "id": "G.3.1.4.2",
+   "parent": "G.3.1.4",
+   "title": "Equidistribution (dilution by 1/q) with absolute additive error",
+   "statement": "Neutral theorem: for a ql map f with a bounded-type Siegel disk and degeneration K_f, every level-m combinatorial interval I has W_3^+(I) = O(l_m K_f + 1), comparable to l_m K_f once l_m K_f >= K (DLL Thm 1.1-1.2; l_m ~ 1/q_{m+1}): the degeneration is equidistributed among the q petals with an absolute additive O(1) per petal, i.e. a linear-in-q total error. Abstract Lean-friendly model: if q pairwise disjoint regions carry subfamilies of equal width w then q*w <= W(total) (extWidth_parallel_finset), and Amplifies c (A p) at (m,1) gives W_{m+1} <= W_m/(c*rel m) + A/c; heuristically the ceiling of G is the dilution of the jump by q.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Luo-Lyubich, arXiv:2509.23031, Thm 1.1-1.2",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Read: equidistribution of the degeneration among combinatorial intervals, cases (A) deep, (B) transitional, (C) shallow."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Thm 1.6",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "QL Siegel bounds: W_3^+(I) = O(K_g/q_{n+1} + 1)."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, (1.1)-(1.2)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "W(f) >= ||X^ver|| and p*W(Rf) ~ ||X^ver|| + ||X^hor|| + O(p): the linear topological error in the dynamical setting."
+    },
+    {
+     "ref": "Mlc/Research/ExtremalLength.lean: extWidth_parallel_finset",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Parallel law for finitely many families in disjoint regions."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (pigeonhole)",
+     "analogy": "Sum over q disjoint regions of the widths is at most the total, so some region has at most W/q; symmetry equalizes.",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/ExtremalLength.lean: extWidth_parallel_finset"
+    },
+    {
+     "field": "Teichmueller theory / Riemann surfaces",
+     "analogy": "Thin-thick decomposition with linear topological error O(|chi|) (Margulis constant + Gauss-Bonnet).",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2601.21905 Thm 3.9"
+    },
+    {
+     "field": "group theory (hierarchical hyperbolicity)",
+     "analogy": "Distance formula: d ~ sum over subsurfaces of projection distances above a threshold, with thresholded quasi-additivity, like the Quasi-Additivity Law over disjoint annuli.",
+     "verdict": "template-only",
+     "source": "arXiv:math/9807150 (abstract read); Kahn-Lyubich, Ann. of Math. 169 (2009) 561-593 (abstract read)"
+    },
+    {
+     "field": "group theory (orbifolds)",
+     "analogy": "chi_orb(D/(Z/q)) = 1/q reproduces the 1/q dilution.",
+     "verdict": "template-only",
+     "source": "unverified"
+    }
+   ],
+   "pitfalls": "Stated for Siegel disks (exact conformal rotation). For a satellite flower each petal has its own interior geometry and the identification of petals is conformal only up to the annuli A_k. The qualitative inference 'dilution => ceiling' is a heuristic, not a theorem."
+  },
+  {
+   "id": "G.3.1.4.3",
+   "parent": "G.3.1.4",
+   "title": "Neutral amplification, calibration and exponential boosts",
+   "statement": "Amplification Thm 8.1: if W^+_{lambda_t}(I) = K >= K_t for a combinatorial interval I then some grounded interval J, |J| <= |I|, has W^+ >= tK ('if life is bad now it will be worse tomorrow'); Calibration Lemma 9.1; and the trichotomy of Cor. 7.3 (regularization, or exponential boosts log W^+ >= c W(R)) are combined in the induction (a), (b), (c) of Sec. 10 from deep to shallow levels, giving W_3^+ <= K absolute (Thm 10.1) and a universal 'high-type' threshold N for regularization (Thm 10.2).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Thm 8.1, Lemma 9.1, Cor. 7.3, Sec. 10",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read: statements, the outline of Sec. 10 and Fig. 27 (each violation at level m forces a bigger violation on deeper scales)."
+    },
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, arXiv:2309.02107, Thm 7.1",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The bounded satellite analogue: dichotomy (I) W >= 2K at the shallower level or (II) W >= C_delta K at the deeper level, iterated against Prop. 2.7."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Kahn's BNWE ('bad now => worse earlier') versus DL3 ('bad now => worse tomorrow'): both give bounds by an extremal argument, records in one case and induction from the deep end plus qualitative finiteness in the other.",
+     "verdict": "transfers-as-theorem",
+     "source": "DL3 Remark 1.8; arXiv:2606.27272 Sec. 1.2"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "Short curves along a Teichmueller geodesic form an interval of times (a 'bathtub'), characterized combinatorially by subsurface projections; 'bad now => worse earlier or later' is the same convexity.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0404227 (abstract read); bathtub statement unverified"
+    }
+   ],
+   "pitfalls": "Neutral only; the induction ends because eventually golden-mean theta has bounded geometry (base case) and Z is a qualitative qc disk."
+  },
+  {
+   "id": "G.3.1.4.4",
+   "parent": "G.3.1.4",
+   "title": "Satellite amplification/calibration with absolute constants",
+   "statement": "Open: the same trichotomy (regularize / exponential boost) and deep-to-shallow induction for a satellite flower, with the q petals as combinatorial intervals and i -> i+p as the rotation, with absolute constants. Its output would be G (a jump lands below a ceiling) and, with the Wave Lemma and the O(p) thin-thick error, D.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, survey arXiv:2512.24171, Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Statement of the open problem."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (entropy)",
+     "analogy": "In zero entropy no Value-Calculus contradiction is available; the invariant weight lives on the rotation cycle, which pseudo-Siegel regularization must absorb.",
+     "verdict": "caution",
+     "source": "arXiv:2606.27272 Sec. 1.2 (positive-entropy argument read)"
+    }
+   ],
+   "pitfalls": "Requires PS1-PS3 first; the base of the induction needs a satellite substitute for the qualitative Douady-Ghys bound (see G.3.2.2)."
+  },
+  {
+   "id": "G.3.1.5",
+   "parent": "G.3.1",
+   "title": "Collar form of G: a restatement for simply connected targets",
+   "statement": "UnboundedCollars (collars of dilatation <= K0 and modulus >= mu0/2pi at the levels following a jump of large period) imply G with B0 = 2 pi K0/mu0 (proved in Lean). Conversely, for simply connected V and a full compact continuum E, a classical bound mod(V minus E) >= m0 gives a conformal collar (Kd = 1): E has hyperbolic diameter <= d(m0) in V (Riemann map plus Grotzsch ring), so E lies in the image of a disk of radius r(m0)<1 under the inverse Riemann map. So for ql-type levels the collar form is G in other words and adds no content; the dilatation bound matters only for non-simply-connected targets (psi-bullet-ql, Sierpinski-type).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelTower.lean: largePeriodJumpCap_of_collars, width_le_of_collar; Mlc/Research/Collar.lean: IsCollar",
+     "url": "repo:Mlc/Research/LevelTower.lean",
+     "verified": true,
+     "what": "Collars => cap proved; Collar.lean states that the converse is not proved."
+    },
+    {
+     "ref": "Grotzsch ring modulus mu(r) of B^2 minus [0,r] (Proc. Edinburgh Math. Soc. paper on its series expansion); extremality: Ahlfors, Lectures on quasiconformal mappings, Ch. III; Lehto-Virtanen",
+     "url": "https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/article/abs/series-expansion-higherorder-monotonicity-properties-and-inequalities-for-the-modulus-of-the-grotzsch-ring/345613FB1896B070AE5F6FD439F7A254",
+     "verified": false,
+     "what": "Abstract read: mu(r) = ln(4/r) - sum theta_n r^{2n}/(2n), decreasing to 0 as r -> 1. The extremal property of the Grotzsch ring (maximal modulus among rings separating a continuum containing 0 and a point at distance r from the unit circle) used in the converse is from the textbooks and is unverified."
+    },
+    {
+     "ref": "Mathlib (local, Feb 2026)",
+     "url": "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/Complex",
+     "verified": true,
+     "what": "No Riemann mapping theorem and no Groetzsch ring in Mathlib (grep), hence lean-hard."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups / hyperbolic surfaces",
+     "analogy": "Collar lemma: a simple closed geodesic of length l has an embedded collar of universal width r(l/2) independent of the surface; here the analogue is a hyperbolic-diameter bound of E in V (bounded length of the core geodesic of the annulus, W = l/pi).",
+     "verdict": "template-only",
+     "source": "Basmajian arXiv:math/9207211 (abstract read); Buser, Geometry and Spectra of Compact Riemann Surfaces, Ch. 4 (chapter found, formula not read)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "Margulis lemma / thick-thin decomposition: the proof of the thin-thick decomposition for bordered Riemann surfaces uses the Margulis constant of the hyperbolic surface P and Gauss-Bonnet.",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2601.21905 Thm 3.9 and its proof (read)"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "Bers constants: universal length bounds for a pants decomposition depending only on the topology.",
+     "verdict": "template-only",
+     "source": "arXiv:0911.5149"
+    },
+    {
+     "field": "potential theory",
+     "analogy": "Groetzsch ring / Teichmueller modulus theorem: a continuum joining two points at hyperbolic distance d has modulus at most the modulus of the Groetzsch ring, decreasing to 0 as d grows.",
+     "verdict": "transfers-as-theorem",
+     "source": "Ahlfors, Lehto-Virtanen (unverified)"
+    }
+   ],
+   "pitfalls": "The converse is my classical derivation, not in the repo; it presumes E full and connected and V simply connected. C1 versus quasi-conformal charts is not an issue (the Riemann map is conformal). The only real content left is the width bound, so collars neither add nor remove difficulty."
+  },
+  {
+   "id": "G.3.2",
+   "parent": "G.3",
+   "title": "Route B: qualitative finiteness + absolute doubling (uniformity)",
+   "statement": "Prove the absolute-constant statement first for towers that are qualitatively finite (bounded type: a priori bounds by DL4 with constants depending on the bound P), using an absolute 'bad now => at least twice worse later' amplification, then pass to all towers by closure. This is how DL3 obtains constants independent of M_theta (Sec. 1.6, Remark 1.8, Cor. 2.13, Sec. 10.0.1), in the direction opposite to Kahn's BNWE.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 1.6, Remark 1.8, Cor. 2.13, Sec. 10.0.1",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Read: 'Such an infinite sequence does not exist because Z is a (non-uniform) qc disk'; uniform K obtained by approximating theta by eventually golden-mean theta_n -> theta."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Qualitative a priori bounds for all bounded types (abstract and Thm 7.1 read)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Compactness by contradiction ('blow-up') for bounded-geometry manifolds: uniform statements are proved on a dense class and extended by precompactness in a space of pointed manifolds.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0105078 (abstract read)"
+    }
+   ],
+   "pitfalls": "Needs both the absolute amplification (G.3.1.4.4) and a non-circular closure step (G.3.2.2)."
+  },
+  {
+   "id": "G.3.2.1",
+   "parent": "G.3.2",
+   "title": "Deep-doubling lemma: bounded and doubling imply below the threshold",
+   "statement": "Let W_n > 0 with sup_n W_n < infinity, K > 0, and suppose that for all m, W_m >= K implies W_n >= 2 W_m for some n > m. Then W_m < K for all m (iterate: W_{n_j} >= 2^j W_m exceeds the supremum). Uniform version: if every tower of a family satisfies the hypothesis with the same K, then every tower has all widths below K, a constant independent of the tower and of its qualitative bound.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Cor. 2.13 (last line), Sec. 10",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Abstract mechanism closing the neutral proof."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, Sec. 1.3.1 (Record Argument)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The mirror device in the shallower direction."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "No infinite ascent in a bounded sequence (pigeonhole/well-ordering); same device as the Record Argument.",
+     "verdict": "transfers-as-theorem",
+     "source": "arXiv:2309.02107 Sec. 1.3.1"
+    }
+   ],
+   "pitfalls": "Needs qualitative finiteness, unavailable for unbounded towers a priori. In the Lean model aPrioriBounds_of_jumpCap the contradiction runs the other way (shallow base level); this lemma would give the project a second, neutral-style interface to the same conclusion."
+  },
+  {
+   "id": "G.3.2.2",
+   "parent": "G.3.2",
+   "title": "Closure step from bounded to unbounded towers is circular",
+   "statement": "Passing from bounded-type satellite towers to arbitrary ones needs approximants whose first n levels have the geometry of c. For Siegel disks theta_n -> theta in R/Z gives Z_{theta_n} -> Z_theta as qc disks (dilatation depending on M_theta). For satellite parameters the approximants lie in M_n = M(<p_i/q_i>_{i<=n}), which shrinks to c only if diam M_n -> 0 (known under QG_N by CS Thm D, open in general): the approximation presupposes the shrinking that is the goal. A non-circular substitute would be precompactness of renormalization orbits in a space of maps (DL3 Thm 1.5 (IV)) rather than of parameters.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 10.0.1, Thm 1.5 (IV)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "The approximation theta_n -> theta and the precompactness of closest-return maps up to linear conjugacy."
+    },
+    {
+     "ref": "Cheraghi-Shishikura, arXiv:1509.07843, Thm D",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Shrinking of M(<p_i/q_i>_{i<=n}) only under QG_N."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Algebraic limits of Kleinian groups can be strictly smaller than geometric limits (parabolics appear), so compactness lives in a space of pointed manifolds, not in the parameter space.",
+     "verdict": "caution",
+     "source": "Jorgensen-Marden (unverified); arXiv:math/0105078 for bounded geometry"
+    }
+   ],
+   "pitfalls": "Whether a non-circular closure exists is unclear: the missing ingredient is what one is allowed to approximate by."
+  },
+  {
+   "id": "G.3.3",
+   "parent": "G.3",
+   "title": "Route C: near-parabolic renormalization, high-type satellites",
+   "statement": "For satellite combinatorics with all b_{i,j} >= N every infinitely NP-renormalizable map has sectorial bounds and uniformly hyperbolic NP-renormalization (CS Thm A-C); CS Thm D gives diam M(<p_i/q_i>_{i<=n}) <= C lambda^n and MLC for QG_N, Levin gives MLC for limsup k_m^{-1} log|p_m| > 0. Open: infinite NP-renormalizability of every parameter of a high-type class beyond QG_N and Levin's classes, and everything non-perturbative.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Cheraghi-Shishikura, arXiv:1509.07843",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "Thm A-D (read)."
+    },
+    {
+     "ref": "Levin, arXiv:0710.4406",
+     "url": "https://arxiv.org/abs/0710.4406",
+     "verified": true,
+     "what": "Abstract read."
+    },
+    {
+     "ref": "Kapiamba, arXiv:2210.06647 v4 (Feb 2026)",
+     "url": "https://arxiv.org/abs/2210.06647",
+     "verified": true,
+     "what": "Invariant classes at general roots of unity: groundwork for NP renormalization of satellite combinatorics with q >= 2."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:1808.10425 (GAFA)",
+     "url": "https://arxiv.org/abs/1808.10425",
+     "verified": true,
+     "what": "Intro: CS construct parameters of unbounded satellite type with MLC; DL give bounded satellite type by pacman renormalization."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "number theory",
+     "analogy": "Brjuno-type sums and Gauss-map expansion rates give the rates in CS (holomorphic index formula and the Gauss map).",
+     "verdict": "template-only",
+     "source": "arXiv:1509.07843 Sec. 1.2"
+    },
+    {
+     "field": "group theory",
+     "analogy": "PSL(2,Z) action on the complex rotation.",
+     "verdict": "template-only",
+     "source": "arXiv:1509.07843; arXiv:2210.06647"
+    }
+   ],
+   "pitfalls": "These routes give MLC for specific classes without pseudo-Siegel widths, so they do not feed Lemma G; the obstruction beyond QG_N is knowing where the complex rotations of the cycles lie."
+  },
+  {
+   "id": "G.3.4",
+   "parent": "G.3",
+   "title": "Route D: sectorial bounds + pullback rigidity bypass G and T",
+   "statement": "If sectorial bounds hold for all maps of a satellite combinatorial class C, a variant of the pullback argument of DLS (Cor. 4.7) would give quasiconformal conjugacies between all maps in C, hence C = {c} by qc rigidity of the boundary of M and MLC at c, with no jump cap and no parameter-nest Lemma T. DL3 states this as a conjecture; the programme (T as the last step) would need a different interface.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Sec. 1.5 (IV)",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "'if sectorial bounds are satisfied for all maps in a combinatorial class C, then a variant of the Pullback Argument similar to [DLS, Corollary 4.7] will produce qc conjugacies between all maps in C'."
+    },
+    {
+     "ref": "Dudko-Lyubich-Selinger, arXiv:1703.01206",
+     "url": "https://arxiv.org/abs/1703.01206",
+     "verified": true,
+     "what": "Pacman renormalization (abstract read); Cor. 4.7 not read, unverified."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Ending lamination theorem for bounded geometry (Minsky 2001, Cor. 1): bounded geometry plus equal end invariants gives conjugate groups, the Sullivan-style 'a priori bounds + pullback => rigidity'.",
+     "verdict": "template-only",
+     "source": "arXiv:math/0105078 (snippet read)"
+    }
+   ],
+   "pitfalls": "Sectorial bounds for satellites need PS1 anyway; in the Lean programme the final statement would be a rigidity statement, not Geometry.Transfer."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "agent": "new",
+ "closures": [
+  {
+   "entry": "R30",
+   "leaves": [
+    "D.3.2.2.1.1",
+    "D.3.2.2.1.2.2",
+    "D.3.2.2.1.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.New.wielandt",
+    "MLC.Foundations.New.isPrimitive_pow_pos_of_le",
+    "MLC.Foundations.New.wielandt_sharp",
+    "MLC.Foundations.New.exists_pow_two_le_of_isPrimitive",
+    "MLC.Foundations.New.wave_covering_time",
+    "MLC.Foundations.New.not_isPrimitive_of_functional"
+   ],
+   "verdict": "partial",
+   "note": "Leaf D.3.2.2.1.2.2 closed: Wielandt's theorem (sharp) and the entry>=2 variant, n<=M^3. New route without primitivity: row sums>=1 plus a reachable side covering twice give n<=M+p-1<=2M-1. Leaf .1.1 is Mathlib minimalPeriod_le_card. Open: the Markov side matrix of the psi-ql map and reachability of the critical side (D.3.2.2.1.2.1)."
+  },
+  {
+   "entry": "R131",
+   "leaves": [
+    "VT.2.1.3.2.1.2.1.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.New.card_add_two_le_of_isTree",
+    "MLC.Foundations.New.exists_model"
+   ],
+   "verdict": "partial",
+   "note": "Part (b) closed abstractly: a tree whose unmarked vertices are branch points has <=2r-2 vertices, so trees with r marks, a vertex map and rotations fall into finitely many models TreeModel r. Missing (a): existence of the minimal regulated tree in the virtual hull."
+  },
+  {
+   "entry": "R115",
+   "leaves": [
+    "V.4.2.3.4.2.1.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.New.critValues_iterate_subset",
+    "MLC.Foundations.New.ncard_critValues_iterate_le",
+    "MLC.Foundations.New.card_critValues_le"
+   ],
+   "verdict": "partial",
+   "note": "Counting closed: CV(g^k) is in the union of g^j(CV g), j<k, so a first return with one critical value has k-fold return with <=k critical values; for z^2+c critical values are orbit points f^m(0). Missing: properness of the sheets (then no asymptotic values; proof in proofs.md) and the abstract disk."
+  },
+  {
+   "entry": "R153",
+   "leaves": [
+    "V.2.3.3.5.2.4.1.3.1",
+    "V.2.3.3.5.2.4.1.3.2"
+   ],
+   "lean": [
+    "MLC.Foundations.New.green_comparable_two_pow_exit",
+    "MLC.Foundations.New.green_ratio_of_exit",
+    "MLC.Foundations.New.exit_time_eq"
+   ],
+   "verdict": "partial",
+   "note": "(i) for one parameter: on a compact exit set off K_c, a 2^-k <= G_c <= b 2^-k with k the exit time; (ii) conjugacies preserve exit times. Missing: constants uniform in mu_0 (compactness of ql maps) and (iii) |k_ret - k_s| <= C."
+  },
+  {
+   "entry": "R59",
+   "leaves": [
+    "G.3.1.5.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.New.ConformalDiscChart.subset_image_closedBall",
+    "MLC.Foundations.New.ConformalDiscChart.extWidth_le_disc",
+    "MLC.Foundations.New.extWidth_loopFamily_le_of_mem",
+    "MLC.Foundations.New.norm_le_of_extWidth_ge"
+   ],
+   "verdict": "partial",
+   "note": "Complete for every conformal bijection phi: V -> disc with phi(z0)=0: mod(V\\E)>=m0 gives E in psi(closedBall 0 (1-exp(-2pi/m0))), via an elementary Groetzsch-type bound mod(D\\K)<=2pi/log(1/(1-|a|)) and conformal transport. Only missing input: existence of the Riemann map."
+  },
+  {
+   "entry": "R90",
+   "leaves": [
+    "G.3.4.3.3"
+   ],
+   "lean": [
+    "MLC.Foundations.New.pullback_eqOn",
+    "MLC.Foundations.New.limit_eqOn",
+    "MLC.Foundations.New.limit_differentiableOn"
+   ],
+   "verdict": "partial",
+   "note": "Abstract core of the DLS pullback: if h0 conjugates on a forward invariant central object Z, all pullbacks and every subsequential limit equal h0 on Z, so conformality on int Z persists. Missing (irreducible): an initial h0 conformal on the satellite flower, and conformality a.e. on K."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.New.wielandt",
+   "statement": "A primitive relation on M points joins every pair by walks of every length n >= (M-1)^2+1 (Wielandt 1950)."
+  },
+  {
+   "name": "MLC.Foundations.New.isPrimitive_pow_pos_of_le",
+   "statement": "A primitive nonnegative M x M matrix over an ordered ring has A^n > 0 entrywise for all n >= (M-1)^2+1."
+  },
+  {
+   "name": "MLC.Foundations.New.wielandt_sharp",
+   "statement": "The Wielandt digraph (cycle plus chord) is primitive and has no walk of length (M-1)^2 from 0 to 0: the bound is sharp."
+  },
+  {
+   "name": "MLC.Foundations.New.wielandtMatrix_pow_apply_zero",
+   "statement": "The Wielandt integer matrix is primitive with (W^((M-1)^2))_{00} = 0."
+  },
+  {
+   "name": "MLC.Foundations.New.two_le_pow_of_isPrimitive",
+   "statement": "An integer primitive matrix with an entry >= 2 has A^n >= 2 entrywise for n >= 2((M-1)^2+1)+1, which is <= M^3."
+  },
+  {
+   "name": "MLC.Foundations.New.wave_covering_time",
+   "statement": "Side matrix with row sums >= 1 and a reachable side covering twice: some multiple N of the period, M <= N <= M+p-1, covers the own sides twice."
+  },
+  {
+   "name": "MLC.Foundations.New.exists_reach_lt_card",
+   "statement": "In a finite digraph every walk can be shortened to one of length < number of vertices with the same ends."
+  },
+  {
+   "name": "MLC.Foundations.New.card_add_two_le_of_isTree",
+   "statement": "A finite tree with >= 2 vertices whose unmarked vertices have degree >= 3 has card V + 2 <= 2 * #marks."
+  },
+  {
+   "name": "MLC.Foundations.New.exists_model",
+   "statement": "Every marked tree with branch-point vertices, a vertex self-map and local rotations is isomorphic to one of the finitely many models on Fin n, n <= 2r-2."
+  },
+  {
+   "name": "MLC.Foundations.New.critValues_iterate_subset",
+   "statement": "For g holomorphic on an open set, the critical values of g^k lie in the union of g^j(critical values of g), j < k."
+  },
+  {
+   "name": "MLC.Foundations.New.card_critValues_le",
+   "statement": "Critical values of (z^2+c)^n in a set U are among the visits f^m(0) in U, 1 <= m <= n; their number is at most the number of visits."
+  },
+  {
+   "name": "MLC.Foundations.New.green_comparable_two_pow_exit",
+   "statement": "On a compact set A off K_c there are 0<a<=b with a 2^-k <= G_c(z) <= b 2^-k whenever f_c^k(z) lies in A."
+  },
+  {
+   "name": "MLC.Foundations.New.extWidth_loopFamily_le_of_mem",
+   "statement": "If K in the disc contains 0 and a, the separating loops of D minus K have extremal width <= 2 pi / log(1/(1-|a|)) (Groetzsch-type)."
+  },
+  {
+   "name": "MLC.Foundations.New.norm_le_of_extWidth_ge",
+   "statement": "If 0 in K in the disc and mod(D minus K) >= m0 > 0 then K lies in the closed disc of radius 1 - exp(-2 pi / m0)."
+  },
+  {
+   "name": "MLC.Foundations.New.ConformalDiscChart.extWidth_le_disc",
+   "statement": "A conformal bijection V -> disc does not decrease the modulus of V minus E (separating C^1 loops), despite the boundary of V."
+  },
+  {
+   "name": "MLC.Foundations.New.ConformalDiscChart.subset_image_closedBall",
+   "statement": "Riemann map phi with phi(z0)=0, z0 in E, mod(V minus E) >= m0: E lies in psi(closed disc of radius 1 - exp(-2 pi/m0))."
+  },
+  {
+   "name": "MLC.Foundations.New.pullback_eqOn",
+   "statement": "The pullback sequence h_{n+1} = g^-1 o h_n o f keeps h_n = h_0 on a forward invariant set where h_0 conjugates f to g."
+  }
+ ]
+}

@@ -25,21 +25,47 @@ import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from progress_report import PROGRESS_CSS, PROGRESS_ROUTES
+from progress_report import PROGRESS_CSS, PROGRESS_ROUTES, lean_research_text
+from fold import FOLD_JS
+from wave import all_side_roots, bud_text as wave_bud_text, cluster as wave_cluster, wave_roots
+from problem_graph import PROBLEM_CSS, PROBLEM_SCRIPT, problem_data_json, problem_panel_html
 from programme import (
+    ANNULUS_ROOTS,
+    BOUNDARY_SPLIT_ROOTS,
+    COLLAR_ROOTS,
+    CONTRACTION_MODEL_ROOTS,
+    COPY_CHAIN_ROOTS,
+    CRITERION_ROOTS,
+    DIMENSION_ROOTS,
+    HARMONIC_ROOTS,
+    LEVEL_GEOMETRY_ROOTS,
+    LEVEL_JUMP_ROOTS,
+    LEVEL_TRANSFER_ROOTS,
+    MULTIPLICITY_ROOTS,
+    NEST_ROOTS,
+    PEANO_ROOTS,
+    RECORD_ARGUMENT_ROOTS,
+    RECTANGLE_ROOTS,
+    STACKING_ROOTS,
     CLASSES,
+    CONSISTENCY_ROOTS,
     GROTZSCH_ROOT,
     LEMMAS,
     PARALLEL_ROOT,
     PROGRAMME_ROOT,
     PSEUDO_SIEGEL,
     PULLBACK_ROOT,
+    QUASI_INVARIANCE_ROOTS,
     SHARPNESS_ROOT,
     TAIL_ROOTS,
+    TUNING_WORDS_ROOTS,
+    VIRTUAL_HULL_ROUTE_ROOTS,
+    VIRTUAL_SHRINKING_ROOTS,
     check_catalogue,
     class_shares,
     open_lemmas,
     proved_lemmas,
+    reduces,
 )
 
 # Geometry of the figure, in user units of the SVG.
@@ -169,6 +195,28 @@ SIDE_ROOTS = (
     PARALLEL_ROOT,
     PULLBACK_ROOT,
     *TAIL_ROOTS,
+    *ANNULUS_ROOTS,
+    *RECTANGLE_ROOTS,
+    *NEST_ROOTS,
+    *MULTIPLICITY_ROOTS,
+    *VIRTUAL_SHRINKING_ROOTS,
+    *VIRTUAL_HULL_ROUTE_ROOTS,
+    *QUASI_INVARIANCE_ROOTS,
+    *COLLAR_ROOTS,
+    *LEVEL_JUMP_ROOTS,
+    *LEVEL_TRANSFER_ROOTS,
+    *STACKING_ROOTS,
+    *DIMENSION_ROOTS,
+    *BOUNDARY_SPLIT_ROOTS,
+    *COPY_CHAIN_ROOTS,
+    *TUNING_WORDS_ROOTS,
+    *RECORD_ARGUMENT_ROOTS,
+    *CONTRACTION_MODEL_ROOTS,
+    *HARMONIC_ROOTS,
+    *PEANO_ROOTS,
+    *CRITERION_ROOTS,
+    *LEVEL_GEOMETRY_ROOTS,
+    *CONSISTENCY_ROOTS,
 )
 
 # Titles of the support branches, by file; a pair (vertebra, file) overrides them.
@@ -723,7 +771,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     )
     side_names: dict[str, set[str]] = {}
     claimed: set[str] = set()
-    for side in SIDE_ROOTS:
+    for side in all_side_roots(SIDE_ROOTS, fq_index, edges):
         if side not in fq_index:
             raise RuntimeError(f"Side result not found: {side}")
         names = closure(edges, side) - set(owner_index) - spine_names - claimed
@@ -766,12 +814,36 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     if issues:
         raise RuntimeError("Programme catalogue out of date: " + "; ".join(issues))
     open_keys = set(open_lemmas(root_text))
+    research_text = lean_research_text(repo_root)
     lemma_nodes: dict[str, Node] = {}
     for lemma in LEMMAS:
         if lemma.lean not in fq_index:
             raise RuntimeError(f"Lemma not found in the sources: {lemma.lean}")
         file, line, doc = from_decl(lemma.lean)
         is_open = lemma.key in open_keys
+        reduced = (
+            lemma.kind != "published"
+            and bool(lemma.reduction)
+            and lemma.reduction in fq_index
+            and lemma.lean in edges.get(lemma.reduction, set())
+            and reduces(lemma, research_text)
+        )
+        if not is_open:
+            status_text = "Proved."
+        elif reduced:
+            status_text = (
+                f"Reduced: the theorem {lemma.reduction.rsplit('.', 1)[-1]} derives it in Lean "
+                "from a geometric statement about the level sets of the dictionary, which is "
+                "itself open. A field of ProgrammeInput."
+            )
+        elif lemma.kind == "published":
+            status_text = (
+                "Literature: a hypothesis about the dictionary that the literature motivates "
+                "(a field of ProgrammeInput); the bridge from the published statement to this "
+                "formal one is not formalized."
+            )
+        else:
+            status_text = "Open: a field of ProgrammeInput."
         node = make(
             Node(
                 id=f"lemma:{lemma.key}",
@@ -783,8 +855,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
                 ),
                 title=lemma.title,
                 sub=lemma.sub,
-                text=f"{lemma.text} Source: {lemma.source}. "
-                + ("Open: a field of ProgrammeInput." if is_open else "Proved."),
+                text=f"{lemma.text} Source: {lemma.source}. " + status_text,
                 lean=lemma.lean,
                 file=file,
                 line=line,
@@ -798,7 +869,6 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     def add_lemma(parent: Node, key: str, below: bool = False) -> Node:
         return add_child(parent, lemma_nodes[key], below=below)
 
-    add_lemma(p43, "unboundedTeichmuller")
     add_lemma(p43, "unboundedJumpCap")
     ps_nodes: dict[str, Node] = {}
     for sid, title, sub, text in PSEUDO_SIEGEL:
@@ -816,12 +886,12 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         sub: str,
         text: str,
         parent: Node,
-    ) -> None:
+    ) -> Node | None:
         """A checked branch: the declarations that only these side results need."""
         roots = (root,) if isinstance(root, str) else root
         names = set().union(*(side_names[r] for r in roots))
         if not names:
-            return
+            return None
         decl = fq_index[roots[0]]
         bud = make(
             Node(
@@ -842,6 +912,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         bud.members.sort(key=lambda row: (str(row["f"]), int(row["l"])))
         add_child(parent, bud, below=True)
         extras.append(bud)
+        return bud
 
     side_bud(
         SHARPNESS_ROOT,
@@ -856,7 +927,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "uniform growth bound (which caps the jumps) and the dichotomy (4.6) with "
         "the error p·h(p), h unbounded (a quadratic error, for instance), has "
         "unbounded degeneration: a linear error is the threshold (Lemma D). "
-        "(2) The tower of widths (k+1)! satisfies the Teichmüller contraction and "
+        "(2) The tower of widths (k+1)! satisfies the one-step Teichmüller contraction and "
         "the dichotomy with a linear error, has uncapped jumps and unbounded "
         "degeneration (Lemma G).",
         lemma_nodes["unboundedDichotomy"],
@@ -891,6 +962,68 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         ps_nodes["ps4"],
     )
     side_bud(
+        LEVEL_JUMP_ROOTS,
+        "prog:level_jump",
+        "Lemma G from collars",
+        "bounded dilatation ⇒ cap on the jumps",
+        "Checked in Lean (LevelTower, LevelTower.width_le_of_collar, "
+        "LevelTower.jumpCap_of_collars, LevelTower.aPrioriBounds_of_collars, "
+        "LevelTower.width_eq_of_round, WidthTower.exists_levelTower). A LevelTower "
+        "records that the degeneration of the level k is W(f_k) = 1 / mod(V_k ∖ K_k), the "
+        "reciprocal modulus of the annulus between the filled Julia set and the range domain "
+        "of the level (the survey (3.2), (4.1)), the modulus being the extremal width of the "
+        "C¹ loops that separate K_k from the complement of V_k: at most the classical "
+        "modulus, and equal to it for round annuli (for a round level K = B̄(c, r), "
+        "V = B(c, R) the degeneration is exactly 2π / log(R/r)). The sets are data of the "
+        "dictionary: every width tower is realized by round levels "
+        "(WidthTower.exists_levelTower), so a LevelTower has no dynamical content by itself, "
+        "and the hypotheses below are meaningful for the sets that the dictionary provides "
+        "(the filled Julia sets and range domains of quadratic-like restrictions, or the "
+        "regularized sets of the pseudo-Siegel levels). If this annulus has a collar of "
+        "dilatation "
+        "Kd and modulus log(R/r) / 2π (see \"Collars bound the modulus\"), the degeneration is "
+        "at most 2π Kd / log(R/r). So if at every level that follows a jump by the factor C₀ "
+        "the annulus has a collar of dilatation at most K₀ and modulus at least μ₀ / 2π, the "
+        "jumps are capped by the ceiling 2π K₀ / μ₀: Lemma G, in the reading of PS4 that the "
+        "invariant degeneration is bounded by the uniform quasiconformal geometry of the "
+        "pseudo-Siegel disks. With the linear dichotomy this gives a priori bounds; with the "
+        "one-step Teichmüller contraction for the levels of small relative period, collars "
+        "at the jumps at the levels of large relative period suffice "
+        "(LevelTower.aPrioriBounds_of_tails_collars), and for a tower of unbounded relative "
+        "periods no contraction is needed (WidthTower.aPrioriBounds_of_unbounded_cap). "
+        "That the "
+        "pseudo-Siegel disks give such collars at the jumps is the proposed content of PS4 and "
+        "stays open; the same theorem applies to the virtual levels of Lemma VG2.",
+        ps_nodes["ps4"],
+    )
+    side_bud(
+        STACKING_ROOTS,
+        "prog:stacking",
+        "Lemma D from stacked annuli",
+        "p disjoint sub-annuli ⇒ linear dichotomy",
+        "Checked in Lean (LevelTower.StackedAnnuli, LevelTower.linearDichotomy_of_stacked, "
+        "sum_extWidth_loopFamily_le, WidthTower.linearDichotomy_iff_stacked). The linear "
+        "dichotomy asks, for every threshold C, for "
+        "constants c and A such that for every pair of levels k, k+n of relative period p "
+        "either c p W_{k+n} − A p ≤ W_k or the degeneration jumps at the level k+n. A proposed "
+        "sufficient geometric form, an analogue of the quasi-additivity mechanism of the "
+        "survey (§4.2, (4.5)), which the survey does not state in this form: for every pair "
+        "of levels and every threshold C, with uniform constants c′ > 0 and A′ ≥ 0, either "
+        "the degeneration jumps by the factor C at the level k+n, or the annulus of the "
+        "level k+n contains p pairwise disjoint sub-annuli, each of modulus at least "
+        "c′/(W_k + A′ p). The moduli of disjoint sub-annuli "
+        "add up (Grötzsch's inequality, the parallel law), so the modulus of the deeper "
+        "annulus is at least p c′/(W_k + A′ p), that is c′ p W_{k+n} ≤ W_k + A′ p, the "
+        "amplification, and the linear dichotomy follows. In the round model the converse "
+        "holds, the sub-annuli being concentric, so Lemma D is equivalent there to the "
+        "stacked annuli; with a loss A′ that does not grow with p the form would be "
+        "strictly stronger and fails for a tower of constant degeneration without jumps. "
+        "That the annuli of the dynamical levels contain such sub-annuli, pullbacks of the "
+        "shallower annulus along the critical orbit, is the proposed content of "
+        "Lemma D and stays open.",
+        ps_nodes["ps4"],
+    )
+    side_bud(
         PULLBACK_ROOT,
         "prog:pullback",
         "Pullback law (contraction)",
@@ -898,12 +1031,39 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Checked in Lean (extWidth_pullback_le, extLength_pullback_le). If a map φ carries "
         "the curves of a family ΓX to curves of ΓY and its area multiplicity is at most d "
         "(the area formula for a holomorphic map of degree d), then W(ΓX) ≤ d · W(ΓY). "
-        "This is the mechanism of the Teichmüller contraction: p iterations of a "
-        "quadratic-like map have multiplicity at most 2^p, so the width of a pulled-back "
-        "family grows by at most 2^p; for d = 1 it is conformal invariance. The "
-        "tower-level statement, W(f_{m+1}) ≤ Δ_P W(f_m), needs the families of the "
+        "This has the exponential shape of the growth bound of the Teichmüller contraction: p "
+        "iterations of a quadratic-like map have multiplicity at most 2^p, so the width of a "
+        "pulled-back family grows by at most 2^p; for d = 1 it is the monotonicity of the "
+        "width under a conformal map. In the source (Dudko–Lyubich, arXiv:2309.02107, §2.5) "
+        "the contraction is that of the renormalization operator on Teichmüller space, so the "
+        "multiplicity bound is a heuristic of the same shape and differs from that mechanism. "
+        "The tower-level statement, W(f_m) = O(Δ^m), needs the families of the "
         "renormalization levels and stays open.",
-        lemma_nodes["unboundedTeichmuller"],
+        lemma_nodes["teichmuller"],
+    )
+    side_bud(
+        MULTIPLICITY_ROOTS,
+        "prog:multiplicity",
+        "Area multiplicity of f_c^p",
+        "W(ΓX) ≤ 2^p · W(ΓY) for the iterates of z² + c",
+        "Checked in Lean (extWidth_le_pow_two_mul_fc_iterate, areaMultiplicity_fc_iterate, "
+        "areaMultiplicity_fc, loopMeasure_comp). The hypothesis of the pullback law, the area "
+        "formula with multiplicity at most d, is proved for the quadratic polynomials: z ↦ z² + c "
+        "is injective on each of the two half planes that z ↦ −z swaps, so by the area formula "
+        "of Mathlib (with the determinant |w|² of the multiplication by w) it has area "
+        "multiplicity 2; the multiplicity is additive over a partition of the domain and "
+        "multiplicative under composition, so f_c^p has multiplicity 2^p with the stretching "
+        "|(f_c^p)′|. Hence, if f_c^p maps the curves of a family ΓX to curves of ΓY, then "
+        "W(ΓX) ≤ 2^p · W(ΓY): the width of a pulled-back family grows by at most 2^p at a "
+        "level of relative period p, which has the exponential shape of the Teichmüller "
+        "contraction of §4.3 (growth at most exponential in the index of the level when the "
+        "relative periods are bounded); the source obtains that contraction from the "
+        "renormalization operator on Teichmüller space, so this bound is a heuristic of the "
+        "same shape and differs from that mechanism. For a C¹ loop the image curve has the "
+        "length measure of the pushed-forward loop (loopMeasure_comp). The families of the "
+        "renormalization levels to which the estimate applies, and the quadratic-like "
+        "restrictions, stay open.",
+        lemma_nodes["teichmuller"],
     )
     side_bud(
         TAIL_ROOTS,
@@ -920,7 +1080,70 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "combinatorial self-similarity of M under tuning; the constants depend on the "
         "prefix. The uniform metric comparison of a parameter with its tuned copies, the "
         "content of the open statements, stays open.",
-        lemma_nodes["unboundedTeichmuller"],
+        lemma_nodes["unboundedJumpCap"],
+    )
+    side_bud(
+        RECORD_ARGUMENT_ROOTS,
+        "prog:record_argument",
+        "A priori bounds without a contraction",
+        "records: a cap and the dichotomy suffice for unbounded periods",
+        "Checked in Lean (WidthTower.aPrioriBounds_of_unbounded_cap, "
+        "WidthTower.aPrioriBounds_of_expGrowth, WidthTower.expGrowth_of_teichmuller, "
+        "WidthTower.linearDichotomy_iff_uniformThreshold, "
+        "WidthTower.aPrioriBounds_of_superOptimistic, WidthTower.exists_jumpCap_iff, "
+        "bounded_of_exists_double_window). The arguments are records: let m be a level where "
+        "the degeneration exceeds every earlier one and a threshold; the amplification would "
+        "give an earlier level with twice the degeneration, so the level jumps. For bounded "
+        "relative periods a jump by C above the base makes the next level a record again, so "
+        "the degeneration grows like C^j, which beats the exponential bound A Δ^k of the "
+        "Teichmüller contraction in the form that the sources prove (Dudko–Lyubich, "
+        "arXiv:2309.02107, Proposition 2.7); the one-step bound W(f_{k+1}) ≤ Δ_P W(f_k) that "
+        "the programme asked for first is stronger and implies it. For unbounded relative "
+        "periods a cap on the jumps at the levels of large period forbids the jump at a "
+        "record of large period, so the record has small period and the next level is a "
+        "record again; then all later levels have small period, which contradicts the supply "
+        "of large periods. So the cap and the linear dichotomy give a priori bounds with no "
+        "contraction, and Lemma TC′ of the earlier programme is redundant. In the model of "
+        "the towers Lemma D is equivalent to a threshold independent of the period, the "
+        "analogue of the threshold in Kahn's theorem on the loss of "
+        "weight, and the same argument gives a priori bounds from a super-optimistic form of "
+        "the amplification, with a threshold independent of the period (the form that "
+        "Kahn–Kapiamba–Lyubich use, arXiv:2606.27272). That the pseudo-Siegel degeneration "
+        "satisfies the cap and the dichotomy is the content of Problem 4.3 and stays open.",
+        lemma_nodes["unboundedDichotomy"],
+    )
+    side_bud(
+        CONTRACTION_MODEL_ROOTS,
+        "prog:contraction_model",
+        "Linear escape of the renormalization orbit",
+        "a 1-Lipschitz step and quasi-invariant width ⇒ W = O(Δⁿ)",
+        "Checked in Lean (ContractionModel.schwarz_pick, ContractionModel.dist_iterate_le_sum, "
+        "ContractionModel.width_iterate_le). The published contraction rests on two facts about "
+        "the renormalization operator R: it does not expand the Teichmüller metric (a form of "
+        "the Schwarz lemma, so the orbit of R escapes from a model orbit at most linearly), "
+        "and the extremal width is quasi-invariant under the Teichmüller distance (Kerckhoff's "
+        "formula, W x ≤ e^(2 d(x,y)) W y). The arithmetic is proved: a self-map of the disc "
+        "does not increase the pseudo-hyperbolic distance (from Mathlib's Schwarz lemma); a "
+        "1-Lipschitz R and a model orbit moved by at most δ per level give "
+        "dist(R^n a₀, aₙ) ≤ nδ, hence W(R^n a₀) ≤ e^(2δ n) w₀, the exponential bound that "
+        "the recursion consumes. That the renormalization operator is 1-Lipschitz for a "
+        "Teichmüller-type metric on hybrid classes, that the widths are quasi-invariant for it "
+        "and that the model orbit of bounded type has bounded displacement is the dynamical "
+        "content of Lemma TC and stays open.",
+        lemma_nodes["teichmuller"],
+    )
+    side_bud(
+        HARMONIC_ROOTS,
+        "prog:harmonic",
+        "An inequality on harmonic sums",
+        "1/aᵢ + 1/bᵢ₊₁ ≤ 1/aᵢ₊₁ ⇒ (Σ aᵢ)² ≤ (4/3) b₀ Σ bᵢ",
+        "Checked in Lean (harmonic_sums_sq_le). The arithmetic of a quasi-additivity estimate: "
+        "a chain of widths in which each step is dominated by the harmonic sum of the "
+        "previous width and a fresh width, with a₀ = b₀, has (Σ aᵢ)² ≤ (4/3) b₀ Σ bᵢ. The "
+        "statement is of the kind that closes the proof of the Quasi-Additivity Law "
+        "(Kahn–Lyubich, Ann. of Math. 169 (2009)); the dynamical input, that the widths of "
+        "the levels satisfy the step inequality, is open.",
+        lemma_nodes["unboundedDichotomy"],
     )
     satellite = add_child(
         p44,
@@ -955,8 +1178,43 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     add_lemma(neutral, "virtualJumpCap", below=True)
     add_lemma(neutral, "virtualLinearDichotomy", below=True)
     add_lemma(p44, "virtualTeichmuller")
-    add_lemma(p44, "virtualJulia")
     add_lemma(p44, "virtualTransfer")
+    side_bud(
+        (*VIRTUAL_SHRINKING_ROOTS, *VIRTUAL_HULL_ROUTE_ROOTS),
+        "prog:virtual_shrinking",
+        "The survey's route: virtual Julia hulls",
+        "a chosen nest of hulls ⇒ VT · not every nest has the estimate",
+        "Checked in Lean (Geometry.virtualTransfer_of_hullRoute, Geometry.virtualControl, "
+        "VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink, "
+        "not_forall_virtualJuliaNest_separation, "
+        "not_forall_virtualJuliaNest_separation_neg_two, neg_two_K_eq). "
+        "The survey builds the nest of Lemma VT from partially invariant virtual Julia sets. "
+        "The route (Geometry.VirtualHullRoute) says that at each boundary parameter of the "
+        "virtual Molecule some virtual Julia nest has its hulls inside J_c and partial "
+        "invariance, and that a degeneration bound on the virtual levels then gives a "
+        "connected nest, a phase–parameter chart into the hulls and the dynamical "
+        "separation estimate of the hulls; the chart transports that estimate to the pieces "
+        "of the nest, so the route gives Lemma VT, and with Lemmas VT1, VD1, VG2 and "
+        "VD2 the a priori-control package of the virtual Molecule. The programme asks for "
+        "the weaker Lemma VT alone: the route is none of its lemmas. The virtual Julia nest "
+        "is chosen, since the separation estimate fails for some nests: the constant nest "
+        "of one Cantor set S ⊆ K_c with one-point windows has S in every hull, and two "
+        "points in every hull violate the estimate, so the statement for every nest fails "
+        "at each parameter whose filled Julia set has empty interior and contains a Cantor set "
+        "(not_forall_virtualJuliaNest_separation, from two classical facts that are not "
+        "formalized), and at c = −2 with no further hypothesis, where the filled Julia set is "
+        "the interval [−2, 2] (neg_two_K_eq, not_forall_virtualJuliaNest_separation_neg_two). "
+        "An earlier "
+        "form of Lemma VT in the programme quantified over every nest; for a dictionary that "
+        "gives such a parameter a virtual class and a degeneration bound it was false. For a "
+        "cost with non-negative terms and divergent partial sums, such as the canonical cost "
+        "of a degeneration bound, the dynamical separation estimate of the hulls is "
+        "equivalent to their shrinking to their origins: for every ε the closure of the n-th "
+        "hull lies in the ε-ball around its origin for n large, the analogue of the shrinking "
+        "of the parameter pieces for Lemma T. That suitable hulls exist, that they shrink and "
+        "the nest and the chart stay open.",
+        lemma_nodes["virtualTransfer"],
+    )
 
     published = make(
         Node(
@@ -968,12 +1226,14 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
             text=(
                 "The classes of boundary parameters and the estimates that the literature "
                 "treats by published theorems: the parameters that are not infinitely "
-                "renormalizable (Yoccoz, Hubbard), the Teichmüller contraction for bounded "
+                "renormalizable (Yoccoz, Hubbard), the exponential bound of the Teichmüller "
+                "contraction for bounded "
                 "type (§4.3), bounded type (Theorem 4.1), the anti-Molecule condition "
                 "(Kahn–Lyubich), neutral parameters (Theorem 4.2) and the satellite types of "
-                "quadratic growth (Cheraghi–Shishikura, Theorem D). Each is one statement "
-                "about the geometric dictionary, a field of ProgrammeInput; none is "
-                "formalized."
+                "quadratic growth (Cheraghi–Shishikura, Theorem D). Each is one hypothesis "
+                "about the geometric dictionary that the literature motivates, a field of "
+                "ProgrammeInput; neither the published theorem nor the bridge from it to the "
+                "field is formalized."
             ),
             parent=vertebrae[dudko].id,
         )
@@ -1007,9 +1267,11 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
                     "virtual-Molecule completion (Problem 4.4), hence MLC. The degeneration "
                     "recursion of §4.1–§4.3 is proved: a cap on the jumps of the degeneration "
                     "and a dichotomy with an error at most linear in the period give a priori "
-                    "bounds for every tower (WidthTower.aPrioriBounds_of_jumpCap), and bounded "
-                    "type needs the Teichmüller contraction and the dichotomy "
-                    "(WidthTower.aPrioriBounds_of_bounded). "
+                    "bounds for every tower (WidthTower.aPrioriBounds_of_jumpCap); bounded "
+                    "type needs the exponential bound of the Teichmüller contraction and the "
+                    "dichotomy (WidthTower.aPrioriBounds_of_expGrowth), and a tower of "
+                    "unbounded relative periods needs no contraction "
+                    "(WidthTower.aPrioriBounds_of_unbounded_cap). "
                     f"{len(CLASSES)} classes of parameters, "
                     f"{sum(shares.values()):.2f} of them certified, with {len(open_keys)} "
                     "open statements of the programme."
@@ -1026,6 +1288,65 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         assembly.members.sort(key=lambda row: (str(row["f"]), int(row["l"])))
         attach(dudko, assembly, 1)
         extras.append(assembly)
+        side_bud(
+            LEVEL_GEOMETRY_ROOTS,
+            "prog:level_geometry",
+            "Geometric form of the programme",
+            "collars, stacked annuli, comparison ⇒ MLC",
+            "Checked in Lean (MLC.mlc_of_levelGeometry, LevelGeometry, "
+            "LevelGeometry.UnboundedCollars, LevelGeometry.UnboundedStacked, "
+            "LevelGeometry.VirtualCollars, LevelGeometry.VirtualStacked, "
+            "LevelGeometry.Comparison, LevelGeometry.VirtualComparison). A LevelGeometry is a "
+            "dictionary together with the "
+            "level sets of its towers, the sets that define the degeneration of the levels. "
+            "Lemma G is stated for them as collars of bounded dilatation and definite modulus "
+            "at the jumps at the levels of large relative period, and Lemma D as stacked "
+            "annuli, for the tower of unbounded satellite type (Problem 4.3) and for the "
+            "virtual towers (Problem 4.4: Lemma G for the near-neutral subcase, Lemma D for "
+            "both subcases, the error of the stacked annuli being a function of the period); "
+            "Lemma T is the phase–parameter "
+            "comparison of the moduli of the levels with those of a nest in M, and Lemma VT "
+            "the same comparison for the virtual levels. The abstract "
+            "fields UnboundedJumpCap, UnboundedDichotomy, VirtualJumpCap, VirtualDichotomy, "
+            "VirtualLinearDichotomy, Transfer and VirtualTransfer are derived from them "
+            "(LevelTower.largePeriodJumpCap_of_collars, LevelTower.linearDichotomy_of_stacked, "
+            "Geometry.transfer_of_comparison, LevelGeometry.virtualNest), and MLC follows from "
+            "the six published lemmas, "
+            "the exponential bound for the virtual levels of bounded type and "
+            "these six geometric statements. That the level sets are the "
+            "dynamical ones (the filled Julia sets and range domains of quadratic-like "
+            "restrictions of f_c, or the regularized sets of the pseudo-Siegel levels whose "
+            "degeneration is the width of the class of Problem 4.3) is the "
+            "faithfulness of the dictionary and is not part of the structure; the statements "
+            "depend on the dictionary (for a dictionary without towers the six are vacuous, "
+            "and the comparison is more than a bound on widths); none of the "
+            "statements is proved.",
+            assembly,
+        )
+        side_bud(
+            CONSISTENCY_ROOTS,
+            "prog:consistency",
+            "Consistency with MLC",
+            "MLC ⟺ some dictionary satisfies the programme",
+            "Checked in Lean (MLC.Research.mlc_iff_exists_programme, mlc_iff_nonempty_rootInput, "
+            "programmeInput_towerless, Geometry.realizations_of_mlc, "
+            "nonempty_parameterRealization_of_locallyConnectedSpace, "
+            "exists_shrinkingNest_of_locallyConnectedSpace). A locally connected set has, around "
+            "each of its points, a nest of connected open pieces that shrinks to the point, and "
+            "the pieces of a shrinking nest satisfy the separation estimate of every budget, so "
+            "a locally connected set realizes every budget at each of its points. Hence the "
+            "statements of the programme that conclude with a parameter realization (Lemmas T, "
+            "Y, N, QG and VT) follow from MLC for every dictionary, and no dictionary refutes "
+            "them unless MLC fails. The dictionary with the class finite and no tower at every "
+            "parameter makes the other statements vacuous, so MLC gives ProgrammeInput for it, "
+            "and with mlc_of_programme MLC holds exactly when some dictionary satisfies the "
+            "programme, and exactly when a root input exists. This is the consistency of the "
+            "programme and its price: for the dictionary without towers the programme is "
+            "equivalent to MLC, so its content is in the faithfulness of the dictionary (the "
+            "towers and the level sets must be the dynamical ones), which the structure does "
+            "not contain. Nothing here proves a statement of the programme without MLC.",
+            assembly,
+        )
     phase = next(i for i, v in enumerate(SPINE) if v.key == "phase")
     unified = make(
         Node(
@@ -1043,7 +1364,201 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
     )
     attach(phase, unified, 1)
     add_lemma(unified, "transfer", below=True)
-    add_child(
+    side_bud(
+        (*ANNULUS_ROOTS, *RECTANGLE_ROOTS),
+        "prog:modulus",
+        "Moduli of the model domains",
+        "round annulus and rectangle",
+        "Checked in Lean (extLength_radialFamily, extLength_circleFamily, "
+        "extLength_radialFamily_mul_circleFamily, extLength_radialFamily_add_le, "
+        "extLength_horizFamily, extWidth_horizFamily). In the plane with Lebesgue measure, the "
+        "extremal length of the radial segments of the annulus {r < |z| < R}, the curves that "
+        "join its boundary circles, is log(R/r)/2π, and that of the circles that separate "
+        "them is 2π/log(R/r); the extremal length of the horizontal segments of a rectangle, "
+        "which join its vertical sides, is width/height. So the extremal-length theory of "
+        "ExtremalLength.lean agrees with the classical modulus on both model domains "
+        "(Cauchy–Schwarz and Fubini for the upper bounds, a characteristic metric for the "
+        "lower bounds), and its series law gives the Grötzsch inequality for concentric "
+        "annuli. This is the first step of the transfer lemma and the model of the rectangles "
+        "of the survey (Figure 13). The modulus of domains that are not round, the conformal "
+        "invariance and the Teichmüller bound that turn moduli into shrinking stay open.",
+        lemma_nodes["transfer"],
+    )
+    side_bud(
+        NEST_ROOTS,
+        "prog:nest",
+        "Moduli ⇒ shrinking",
+        "Grötzsch–Teichmüller · T ⇔ phase–parameter",
+        "Checked in Lean (ConnectedNest.sum_extWidth_loops_le, DivergentModuli.shrinking, "
+        "ConnectedNest.sum_extWidth_loops_le_coarse, ConnectedNest.exists_divergentSubnest, "
+        "Geometry.transfer_iff_phaseParameter, Geometry.virtualTransfer_iff_virtualNest, "
+        "concentricNest_divergentModuli, "
+        "extWidth_loopFamily_round). The loops of "
+        "the annulus between two consecutive pieces of a nest are the C¹ closed curves in it "
+        "that separate the next piece from the complement of the piece (every path from one "
+        "to the other meets the loop); their extremal width is the modulus of the annulus, "
+        "which for the round annulus r < |z − c| ≤ R is exactly the classical log(R/r)/2π "
+        "(the circles bound it below, and the metric 1/|z − c| of area 2π log(R/r) bounds it "
+        "above). If "
+        "the piece n of the nest keeps a point at distance δ from c, the moduli of the first n "
+        "annuli add up to at most 2π log(4(R + δ)/δ) / (log 2)², where R bounds the first "
+        "piece. Each loop has length at least log 2 for the metric 1/|z − c| on the ring "
+        "δ/2 ≤ |z − c| ≤ R + δ (a loop that stays outside the disk of radius δ/2 meets every "
+        "ray from c, so the argument of z − c sweeps (−π, π); a loop that enters the disk "
+        "crosses the ring δ/2 ≤ |z − c| ≤ δ; both by the area inequality for real "
+        "functions), the ring has area at most 2π log(4(R + δ)/δ), and the annuli are "
+        "disjoint (the parallel law). So a nest whose moduli add up to infinity shrinks to c "
+        "and gives the separation estimate of every budget. Grötzsch's inequality for a "
+        "coarsening: the modulus of Pₙ ∖ cl P_m is at least the sum of the moduli of the "
+        "annuli Pⱼ ∖ cl P_{j+1} with n ≤ j < m, so grouping the levels of a nest can only "
+        "increase the moduli. Conversely, a shrinking nest has "
+        "a subnest whose annuli contain round annuli of modulus log(3/2)/2π, so Lemma T is "
+        "equivalent to the phase–parameter relation in moduli form (Geometry.PhaseParameter), "
+        "and likewise Lemma VT, the virtual transfer, to its moduli form "
+        "(Geometry.VirtualNest: a bound on the virtual levels gives a connected nest "
+        "with divergent moduli), "
+        "and the concentric disks give an example of a nest with divergent moduli, so the "
+        "notion is satisfiable (the relation over the parameters of M is the open statement). The "
+        "construction of the nest from an a priori bound stays open.",
+        lemma_nodes["transfer"],
+    )
+    phase_parameter = add_child(
+        lemma_nodes["transfer"],
+        Node(
+            id="paper:phase_parameter",
+            kind="tip",
+            cat="informal",
+            title="Phase–parameter moduli",
+            sub="open · equivalent to Lemma T",
+            text=(
+                "Lyubich's phase–parameter relation, in the form that Lemma T needs "
+                "(Geometry.PhaseParameter): an a priori bound on the degeneration of the tower "
+                "of c gives a connected nest of parameter pieces around c in M whose annuli "
+                "have moduli with an infinite sum. The quasi-additivity law of Kahn–Lyubich "
+                "carries the moduli of the dynamical annuli of the tower to the parameter "
+                "plane. This statement is equivalent to Lemma T (checked in Lean, below): the "
+                "geometric half, from the moduli to the shrinking of the pieces, and the "
+                "converse, a subnest with moduli bounded below, are theorems. What is open is "
+                "the construction of the nest from the bound. The root theorem keeps the "
+                "hypothesis Transfer."
+            ),
+        ),
+        below=True,
+    )
+    quasi_invariance = side_bud(
+        QUASI_INVARIANCE_ROOTS,
+        "prog:quasi_invariance",
+        "Moduli under a change of chart",
+        "C¹ charts of dilatation ≤ K",
+        "Checked in Lean (QcEmbedding, extWidth_le_of_qcEmbedding, Separates.image, "
+        "extWidth_loopFamily_le_map, ConnectedNest.extWidth_loops_le_map, "
+        "ConnectedNest.DivergentModuli.map, QcEmbedding.of_holomorphic). A C¹ embedding φ of "
+        "an open set with dilatation at most K (‖Dφ‖² ≤ K |det Dφ|; K = 1 for an injective "
+        "holomorphic map with non-vanishing derivative) multiplies the extremal width by at "
+        "most K: if φ carries every curve of ΓX to a curve that dominates a curve of ΓY, then "
+        "W(ΓX) ≤ K W(ΓY) (the area formula of Mathlib and the pullback law). A map that is "
+        "continuous and injective on the compact closure of O, with φ(O) open, carries a loop "
+        "that separates K from the complement of O to a loop that separates φ(K) from the "
+        "complement of φ(O) (the first exit time of a path from φ(O)). So the modulus of an "
+        "annular region, the extremal width of the C¹ loops in it that separate K from the "
+        "complement of O, is at most K times the modulus of every annular region that "
+        "contains the image of the first. For the annuli of a nest this gives that the "
+        "modulus of each annulus of the image nest is at least 1/K times that of the original, "
+        "and that a nest with divergent moduli has an image with divergent moduli. This is the "
+        "form that the transport of the moduli takes in the phase–parameter relation, as "
+        "proposed here: the correspondence between the dynamical and the parameter annuli is "
+        "quasi-conformal and is not given as a C¹ chart, and neither the chart nor the phase "
+        "nest is constructed. What is open is the construction of the nest from the a priori "
+        "bound.",
+        phase_parameter,
+    )
+    collar = side_bud(
+        COLLAR_ROOTS,
+        "prog:collar",
+        "Collars bound the modulus",
+        "quasi-round annulus ⇒ definite modulus",
+        "Checked in Lean (IsCollar, IsCollar.ofReal_le_extWidth, "
+        "ConnectedNest.divergentModuli_of_collars, "
+        "ConnectedNest.closure_piece_subset_closedBall_of_collars). The modulus of the "
+        "annulus V ∖ E is the "
+        "extremal width of the C¹ loops in it that separate E from the complement of V; for a "
+        "level f : U → V with filled Julia set E = K_f it is the C¹ version of mod⁺(f), the "
+        "reciprocal of the degeneration W(f) of the survey (4.1): at most the classical "
+        "modulus, and equal to it for round annuli; the identification in general belongs to "
+        "the dictionary. A collar of V ∖ E is a C¹ embedding ψ of "
+        "dilatation at most Kd of a neighbourhood of the closed disk of radius R, such that E "
+        "lies in the image of the disk of radius r and the image of the disk of radius R lies "
+        "in V. The loops of the round annulus r < |w| ≤ R go to loops of V ∖ E, so the "
+        "modulus of V ∖ E is at least log(R/r) / (2π Kd): Grötzsch's monotonicity of the "
+        "modulus together with the quasi-invariance. A nest whose annuli all have collars of "
+        "dilatation at most K₀ and modulus at least μ₀/2π has moduli bounded below by "
+        "μ₀/(2π K₀), so they add up to infinity and the pieces shrink to the point, at a "
+        "geometric rate: if the first piece lies in the disk of radius R around c and the "
+        "first n annuli have total modulus at least s, with κ s ≥ log 8 for κ = (log 2)²/2π, "
+        "the piece n lies in the disk of radius 8R e^(−κ s) (a Teichmüller-type estimate "
+        "with non-optimal constants, "
+        "closure_piece_subset_closedBall_of_sum), so uniform collars give the decay "
+        "exp(−κ μ₀ n / (2π K₀)): this is the form that bounded geometry takes here. The "
+        "collars of the levels of a tower and "
+        "the charts between dynamical and parameter annuli are not constructed.",
+        quasi_invariance or phase_parameter,
+    )
+    level_transfer = side_bud(
+        LEVEL_TRANSFER_ROOTS,
+        "prog:level_transfer",
+        "Lemma T from the comparison",
+        "level moduli ≤ Kd · nest moduli ⇒ T",
+        "Checked in Lean (Geometry.PhaseParameterComparison, Geometry.transfer_of_comparison). "
+        "The levels of the tower of c, with a degeneration bound B, have moduli at least 1/B. "
+        "If a connected nest in M around c has annuli whose moduli are at least 1/Kd times the "
+        "moduli of the corresponding levels (the comparison; a quasi-conformal chart from the "
+        "dynamical annulus to the parameter annulus gives it, and for a C¹ chart this is "
+        "extWidth_loopFamily_le_map), the moduli of the nest are bounded below by 1/(B Kd), so "
+        "they add up to infinity, the pieces shrink to c, and Lemma T holds. This is the form "
+        "in which the phase–parameter relation of Lyubich is used at the renormalization "
+        "levels, as proposed here. The realization of the tower by the annuli of its levels, "
+        "the nest and the chart are not constructed; the root theorem keeps the hypothesis "
+        "Transfer.",
+        collar or quasi_invariance or phase_parameter,
+    )
+    side_bud(
+        CRITERION_ROOTS,
+        "prog:criterion",
+        "Collars ⇒ local connectivity at c",
+        "the Yoccoz criterion, with a logarithmic depth bound",
+        "Checked in Lean (ConnectedNest.locallyConnectedAt_of_divergent, "
+        "ConnectedNest.locallyConnectedAt_of_collars, "
+        "ConnectedNest.exists_relativePiece_of_collars, "
+        "Geometry.exists_relativePiece_of_comparison, "
+        "Geometry.locallyConnectedAt_of_collars_and_comparison, "
+        "Geometry.locallyConnectedAt_of_tails_collars_and_comparison, concentricNest_collars). "
+        "A set "
+        "is locally connected at the center of a connected nest whose moduli add up to "
+        "infinity (the Yoccoz criterion). If the moduli have a uniform lower bound w and the "
+        "first piece lies in the disk of radius R around c, then for every ε > 0 some piece "
+        "of depth at most max(log 8, log(8R/ε)) / (κ w) + 1, κ = (log 2)²/2π, is a connected "
+        "neighbourhood of c inside the disk of radius ε: the depth grows like log(1/ε), a "
+        "logarithmic bound on the depth, not on the size of the neighbourhood. Uniform "
+        "collars of dilatation at most K₀ "
+        "and modulus at least μ₀/2π give w = μ₀/(2π K₀); the phase–parameter comparison with a "
+        "degeneration bound B gives w = 1/(B Kd). The whole chain in one statement: collars "
+        "of bounded dilatation and definite modulus at the jumps of a level tower of c (the "
+        "content proposed for PS4), the linear dichotomy (Lemma D) and the phase–parameter "
+        "comparison give the local connectivity of M at c; in the form with the one-step "
+        "Teichmüller contraction for the levels of small relative period, collars at the jumps "
+        "at the levels of large relative period (G), the linear dichotomy (D) and the "
+        "comparison, and with Lemma D in the form of stacked annuli (see \"Lemma D from "
+        "stacked annuli\") every hypothesis but the contraction is a statement about sets of "
+        "the plane (collars, sub-annuli, a nest) and their moduli, while the contraction is "
+        "an inequality between the widths of consecutive levels, which the programme no "
+        "longer needs (WidthTower.aPrioriBounds_of_unbounded_cap). "
+        "These hypotheses are "
+        "explicit geometric statements and none is proved; the concentric nest, whose annuli "
+        "are their own collars, shows that the hypotheses of the collar criterion are "
+        "satisfiable.",
+        level_transfer or collar or quasi_invariance or phase_parameter,
+    )
+    rays = add_child(
         unified,
         Node(
             id="paper:rays",
@@ -1061,12 +1576,171 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
                 "those classes, so the rays land at points where local connectivity is "
                 "known, except possibly at the infinitely renormalizable parameters of "
                 "Problems 4.3 and 4.4. The formalization uses connected parameter nests "
-                "that shrink to the point and needs no ray. Not formalized; see ROADMAP.md, "
-                "“Rays, the lamination and tuning”."
+                "that shrink to the point and needs no ray. The rays and the lamination are "
+                "not formalized; see ROADMAP.md, “Rays, the lamination and tuning”. Checked "
+                "below: the form of local connectivity as a parametrization by the interval, "
+                "in the category of compact Hausdorff spaces, and the dimension of the "
+                "fractal boundary against the smooth curves of the moduli."
             ),
         ),
         below=True,
     )
+    dimension = side_bud(
+        DIMENSION_ROOTS,
+        "prog:dimension",
+        "Fractal against smooth curves",
+        "dim_H of loops, charts and kernels",
+        "Checked in Lean (IsLoop.dimH_range_le, QcEmbedding.dimH_image, "
+        "dimH_le_inv_of_holderOnWith, ShishikuraDimension.holder_exponent_le_half, "
+        "ConnectedNest.sum_extWidth_loops_bounded_of_dimH_kernel_pos). The loops with which the "
+        "moduli are measured are C¹ curves, of Hausdorff dimension at most 1, while the sets "
+        "that they go around are fractals: the boundary of the Mandelbrot set has topological "
+        "dimension 1 and Hausdorff dimension 2 (Shishikura 1998, a published hypothesis here). "
+        "Countably many loops cover no set of dimension above 1. A C¹ embedding with "
+        "invertible derivative is locally bi-Lipschitz, so it preserves the Hausdorff "
+        "dimension of every subset, whatever its dilatation, so no C¹ chart carries a smooth "
+        "curve onto a fractal. A K-quasi-conformal map distorts the dimension within the bound "
+        "of Astala (1994, not formalized), dimension d goes to at most 2Kd/(2+(K−1)d), which "
+        "is below 2 for d < 2: a quasi-conformal map of finite dilatation never carries a set "
+        "of dimension below 2 onto a set of dimension 2. The charts of the quasi-invariance "
+        "and of the collars compare the moduli of annuli, which are open sets, and say "
+        "nothing about the dimension of the sets that the annuli go around. An α-Hölder "
+        "parametrization of a set of dimension d by "
+        "an interval has α d ≤ 1: given Shishikura, a parametrization of the boundary of M, "
+        "such as the landing map of the external rays that exists when M is locally "
+        "connected, has exponent at most 1/2, and the boundary is not the C¹ image of any set "
+        "of smaller dimension. For the kernel of a nest: divergent moduli leave a "
+        "point, of dimension 0; a kernel of positive dimension forces a finite total modulus "
+        "(it contains a point other than c, and the Grötzsch–Teichmüller estimate bounds the "
+        "moduli).",
+        rays,
+    )
+    side_bud(
+        BOUNDARY_SPLIT_ROOTS,
+        "prog:boundary_split",
+        "Skeleton and wild part",
+        "where the dimension of ∂M lies",
+        "Checked in Lean (wildPart, dimH_wildPart_eq, ShishikuraDimension.dimH_wildPart_eq_two, "
+        "ShishikuraDimension.dimH_noIndifferentCycle_eq_two, "
+        "ShishikuraDimension.not_countable_wildPart, wildPart_subset_unresolved, "
+        "ShishikuraDimension.exists_class_dimH_eq_two). The boundary of a hyperbolic component "
+        "is a Jordan curve, real-analytic away from its root, and a parameter with an indifferent "
+        "cycle lies on the boundary of a hyperbolic component, so the parameters with an "
+        "indifferent cycle (the parabolic, Siegel and Cremer parameters) lie on countably many "
+        "analytic images of the circle: the skeleton of the boundary, a fact of the literature "
+        "that is not formalized and enters as an explicit hypothesis on a family of C¹ loops. "
+        "The part of the boundary that the loops miss, the wild part, keeps the whole "
+        "Hausdorff dimension 2 for every countable family (given Shishikura's theorem, taken "
+        "as a hypothesis here), so it is nonempty and uncountable; when the family covers the "
+        "indifferent boundary parameters, the boundary parameters with no indifferent cycle "
+        "have dimension 2. The wild part depends on the family (a larger family has a smaller "
+        "wild part) and differs from the set of Problems 4.3 and 4.4: it contains parameters "
+        "for which MLC is known, such as the Misiurewicz parameter c = i (an end point of a "
+        "filament of M). The boundary is the unresolved set of the grid "
+        "certificate (frontier_mandelbrot_eq_unresolved): the same set for every depth of the "
+        "grid, which lowers only the certified bound on its area. For every dictionary some "
+        "class of boundary parameters has dimension 2, since the dimension of a finite union "
+        "is the largest of the dimensions of its parts; this is a statement about the finite "
+        "partition and holds even for a dictionary that labels the whole boundary neutral. "
+        "For the intended dictionary the class neutral lies in the skeleton, of dimension at "
+        "most 1, so other classes carry the dimension, and which ones is not determined here.",
+        dimension or rays,
+    )
+    side_bud(
+        PEANO_ROOTS,
+        "prog:peano",
+        "Peano parametrization of M",
+        "epimorphisms of CompHaus from the interval",
+        "Checked in Lean (IsPeanoObject, IsPeanoObject.locallyConnectedSpace, "
+        "IsPeanoObject.exists_regularEpi, mlc_iff_regularEpi, "
+        "ShishikuraDimension.holder_exponent_le_half_of_epi). An object of the category of "
+        "compact Hausdorff spaces is a Peano object if it is an epimorphic image of the "
+        "interval. Such an object is locally connected: an epimorphism is a surjection, "
+        "hence a quotient map, and a quotient of the locally connected interval is locally "
+        "connected. In this category the epimorphisms are the effective ones, so the "
+        "parametrization is a regular epimorphism, the coequalizer of its kernel pair: the "
+        "object is the quotient of the interval by a closed equivalence relation (for M, some "
+        "closed equivalence relation on the interval, the kernel pair of the chosen "
+        "parametrization; the landing relation of the external rays lives on the circle of "
+        "angles and belongs to the pinched-disk model of Thurston and Douady–Hubbard, a "
+        "different statement that is not formalized). The Hahn–Mazurkiewicz theorem "
+        "(published, not formalized) is the converse for continua, so, given the "
+        "connectedness of M (Douady–Hubbard), MLC holds exactly when the Mandelbrot object is "
+        "a regular quotient of the interval (mlc_iff_regularEpi). Given "
+        "Shishikura's theorem, no epimorphism from the interval onto the boundary object is "
+        "better than 1/2-Hölder: the parametrization of a fractal is wild.",
+        dimension or rays,
+    )
+    copy_chains = side_bud(
+        COPY_CHAIN_ROOTS,
+        "prog:copy_chains",
+        "Nests of copies and the area argument",
+        "Yoccoz's reduction (2.1) and Conjecture 1.2",
+        "Checked in Lean (Nest.exists_unique_limit, Nest.isConnected_compl_iInter, "
+        "Nest.tendsto_diam_zero_iff_of_homeomorph, copyChain_const_or_shrinks, "
+        "finite_large_iff_exists_period, finite_large_iff_chains_shrink, "
+        "exists_unique_limit_of_fat_cores, tendsto_diam_zero_iff_volume_kernel_zero, "
+        "ConnectedNest.locallyConnectedAt_of_fat_null_kernel, "
+        "exists_unique_fixedPoint_of_shrinking, not_tendsto_orbit_skewSquare, "
+        "units_eq_one_of_proper_copies, smul_fixed_of_equivariant, not_exists_first_of_dense, "
+        "encounterIndex_injective). Yoccoz's reduction, equation (2.1) of the survey, says that "
+        "MLC is the statement that every strictly nested sequence of little copies of M has a "
+        "kernel that is a point. The kernel of a nest of compact connected sets is a compact "
+        "continuum, it is full when the sets are, the centers of the copies converge exactly "
+        "when the diameters tend to 0, and then to the point of the kernel. If only finitely "
+        "many copies have diameter at least ε, for every ε, every nest of copies shrinks, and "
+        "with finitely many windows of each period this says that the diameter of the copy of "
+        "a window tends to 0 with its period; this finiteness is open and implies MLC. The "
+        "area argument of §1.2 of the survey is formalized: if the hyperbolic components are "
+        "disjoint and the area of the component at the center of a copy is at least κ times "
+        "the square of the diameter of the copy (Conjecture 1.2, open), only finitely many "
+        "copies are large. The iterates of the tuning of one window have centers that converge "
+        "to the self-similar point exactly when the nest shrinks (published for every window, "
+        "by the bounded-type theorem), and shrinking cannot be dropped: an injective "
+        "continuous map of the square with nested images can have orbits that do not "
+        "converge. The tunings form a monoid with no unit but the identity, and the first "
+        "mini-copy met after a starting angle is undefined, since the roots are dense in the "
+        "circle of angles. The Progress page has the figure of the towers of the 1/q bulbs.",
+        rays,
+    )
+    side_bud(
+        TUNING_WORDS_ROOTS,
+        "prog:tuning_words",
+        "Tuning as a substitution of words",
+        "the monoid of tunings and its units",
+        "Checked in Lean (TuningWords.subst_comp, TuningWords.eq_id_or_swap_of_inverse, "
+        "TuningWords.card_units, TuningWords.lex_substList, TuningWords.drop_substList, "
+        "TuningWords.take_substList, TuningWords.period_doubling_prefix). Douady's tuning of "
+        "external angles replaces the digit 0 of a binary expansion by the period block of the "
+        "smaller angle of a window and the digit 1 by the block of the larger angle, so a "
+        "tuning is a substitution, an endomorphism of the free monoid on two letters, and the "
+        "composition of tunings is the composition of substitutions (the dictionary with the "
+        "parameter plane is a theorem of the literature and is not formalized). The invertible "
+        "substitutions are exactly the identity and the exchange of the digits, which is "
+        "complex conjugation of angles, so the group of units has order 2. A substitution "
+        "with blocks of the same positive length, the first smaller than the second, preserves "
+        "the lexicographic order of words, so tuning preserves the order in which angles are "
+        "met, and the first block of the image of a word is the block of its first letter: "
+        "every tuned angle lies within 2^(-p) of one of the two root angles of the window, "
+        "which land together. The shift by one letter is conjugate to the shift by the block "
+        "length (renormalization). The substitution 0 ↦ 01, 1 ↦ 10 of the period doubling "
+        "window gives the prefix 0110 1001 of the Thue–Morse word, the binary expansion of "
+        "the external angle of the Feigenbaum point.",
+        copy_chains or rays,
+    )
+    # The decomposition wave: one bud for each cluster of agents, below the lemma it serves.
+    for prefix, roots in wave_roots(fq_index, edges).items():
+        title, short, parent_key, _ = wave_cluster(prefix)
+        names = set().union(*(side_names[root] for root in roots))
+        if names:
+            side_bud(
+                roots,
+                f"prog:wave_{prefix.lower()}",
+                title,
+                short,
+                wave_bud_text(prefix, fq_index, names),
+                p43 if parent_key == "p43" else lemma_nodes[parent_key],
+            )
     # Ground: the kernel axioms below the first vertebra.
     ground = [
         make(
@@ -1429,7 +2103,7 @@ def render_svg(model: dict[str, object], width: float, height: float) -> str:
 LEGEND = (
     ("open", "Open problem", "open"),
     ("lemma", "Open statement of the programme", "lemma"),
-    ("published", "Published, not formalized", "published"),
+    ("published", "Literature-motivated hypothesis", "published"),
     ("informal", "Not formalized", "informal"),
     ("checked", "Checked in Lean", "checked"),
     ("num", "Certified computation", "num"),
@@ -1649,8 +2323,10 @@ SCRIPT = r"""
   const resultsEl = document.getElementById("results");
   const graphPanelEl = document.getElementById("graphPanel");
   const progressPanelEl = document.getElementById("progressPanel");
+  const problemPanelEl = document.getElementById("problemPanel");
   const progressGraphicEl = document.getElementById("progressGraphic");
   const progressBtn = document.getElementById("progressBtn");
+  const problemBtns = { p43: document.getElementById("p43Btn"), p44: document.getElementById("p44Btn") };
   const themeBtn = document.getElementById("themeBtn");
   const THEME_KEY = "mlc_graph_theme";
   const els = {};
@@ -1942,34 +2618,76 @@ SCRIPT = r"""
       const response = await fetch("progress_fragment.html", { cache: "no-store" });
       if (!response.ok) throw new Error("Failed to load progress_fragment.html");
       progressGraphicEl.innerHTML = await response.text();
+      if (window.mlcFolds) window.mlcFolds.restore(progressGraphicEl);
+      scrollToAnchor();
     } catch (err) {
       progressLoaded = false;
       progressGraphicEl.textContent = String(err && err.message ? err.message : err);
     }
   }
-  function setProgress(visible) {
-    graphPanelEl.style.display = visible ? "none" : "grid";
-    progressPanelEl.style.display = visible ? "block" : "none";
-    document.body.classList.toggle("progress-mode", visible);
-    progressBtn.textContent = visible ? "View: Spine" : "View: Progress";
-    if (window.history && history.replaceState) {
-      history.replaceState(null, "", visible ? "#progress" : location.pathname + location.search);
-    }
-    if (visible) loadProgress(); else fit();
+  // An anchor of the report (`#progress/<id>`, or `#gal-…`, `#sec-…`, `#fr-…`) opens the cards
+  // that contain it and scrolls to it, once the fragment is loaded.
+  let pendingAnchor = null;
+  function scrollToAnchor() {
+    if (!pendingAnchor || !progressLoaded) return;
+    const target = progressGraphicEl.querySelector("[id=" + JSON.stringify(pendingAnchor) + "]");
+    if (!target) return;
+    pendingAnchor = null;
+    if (window.mlcFolds) window.mlcFolds.openFor(target);
+    target.scrollIntoView({ block: "start" });
   }
-  progressBtn.addEventListener("click", () => setProgress(progressPanelEl.style.display !== "block"));
+  // One of four views is shown: the spine, the two problems, or the progress report.
+  let currentView = "spine";
+  function setView(name, node) {
+    const problem = name === "p43" || name === "p44";
+    const progress = name === "progress";
+    currentView = name;
+    graphPanelEl.style.display = problem || progress ? "none" : "grid";
+    progressPanelEl.style.display = progress ? "block" : "none";
+    document.body.classList.toggle("progress-mode", problem || progress);
+    progressBtn.textContent = problem || progress ? "View: Spine" : "View: Progress";
+    Object.keys(problemBtns).forEach((key) => {
+      if (problemBtns[key]) problemBtns[key].setAttribute("aria-pressed", String(name === key));
+    });
+    if (window.mlcProblems && !problem) window.mlcProblems.hide();
+    if (problem && window.mlcProblems) {
+      window.mlcProblems.show(name, node);
+    } else if (window.history && history.replaceState) {
+      const keep = /^#(?:progress\/|(?:gal|sec|fr|obj|sub)-)/.test(location.hash);
+      history.replaceState(null, "", progress ? (keep ? location.hash : "#progress") : location.pathname + location.search);
+    }
+    if (progress) loadProgress();
+    if (!problem && !progress) fit();
+  }
+  progressBtn.addEventListener("click", () => setView(currentView === "spine" ? "progress" : "spine"));
+  Object.keys(problemBtns).forEach((key) => {
+    if (problemBtns[key]) problemBtns[key].addEventListener("click", () => setView(currentView === key ? "spine" : key));
+  });
 
   fit();
   overview(true);
-  window.addEventListener("resize", () => { if (progressPanelEl.style.display !== "block") fit(); });
+  window.addEventListener("resize", () => { if (currentView === "spine") fit(); });
   function followHash() {
     const hash = location.hash;
-    const progressOn = progressPanelEl.style.display === "block";
-    if (hash === "#progress") {
-      if (!progressOn) setProgress(true);
+    const problem = /^#(p43|p44)(?:=(.*))?$/.exec(hash);
+    const anchor = /^#progress\/(.+)$/.exec(hash) || /^#((?:gal|sec|fr|obj|sub)-[\w.-]+)$/.exec(hash);
+    if (anchor) {
+      pendingAnchor = decodeURIComponent(anchor[1]);
+      if (currentView !== "progress") setView("progress");
+      scrollToAnchor();
       return;
     }
-    if (progressOn) setProgress(false);
+    if (hash === "#progress") {
+      if (currentView !== "progress") setView("progress");
+      return;
+    }
+    if (problem) {
+      const node = problem[2] ? decodeURIComponent(problem[2]) : null;
+      if (currentView !== problem[1]) setView(problem[1], node);
+      else if (node && window.mlcProblems) window.mlcProblems.show(problem[1], node);
+      return;
+    }
+    if (currentView !== "spine") setView("spine");
     if (hash.startsWith("#n=")) select(decodeURIComponent(hash.slice(3)));
   }
   window.addEventListener("hashchange", followHash);
@@ -1978,7 +2696,12 @@ SCRIPT = r"""
 """
 
 
-def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, object]) -> str:
+def spine_page_html(
+    title: str,
+    model: dict[str, object],
+    metrics: dict[str, object],
+    problems: dict | None = None,
+) -> str:
     width, height = layout(model)
     svg = render_svg(model, width, height)
     data = model_json(model, width, height)
@@ -1999,6 +2722,20 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
         f'style="--c:var(--{cat});--cb:var(--{cat}-bg)"></span>{html.escape(label)}</button></li>'
         for cat, label, _ in LEGEND
     )
+    problem_buttons = (
+        '<button id="p43Btn" type="button" aria-pressed="false" '
+        'title="The decomposition of Problem 4.3 into statements">Problem 4.3</button>'
+        '<button id="p44Btn" type="button" aria-pressed="false" '
+        'title="The decomposition of Problem 4.4 into statements">Problem 4.4</button>'
+        if problems
+        else ""
+    )
+    problem_data = (
+        f'<script id="problem-data" type="application/json">{problem_data_json(problems)}</script>\n'
+        f"<script>{PROBLEM_SCRIPT}</script>\n"
+        if problems
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -2007,7 +2744,8 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
 <link rel="icon" href="data:,">
 <title>{html.escape(title)}</title>
 <style>{STYLE}
-{PROGRESS_CSS}</style>
+{PROGRESS_CSS}
+{PROBLEM_CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -2024,6 +2762,7 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
         <button id="zoomIn" type="button" title="Zoom in">+</button>
         <button id="fitBtn" type="button" title="Fit the figure to the width">Fit</button>
       </span>
+      {problem_buttons}
       <button id="progressBtn" type="button">View: Progress</button>
       <button id="themeBtn" type="button">Theme</button>
     </div>
@@ -2034,8 +2773,10 @@ def spine_page_html(title: str, model: dict[str, object], metrics: dict[str, obj
     <aside class="panel" id="panel"></aside>
   </main>
   <section class="progress-panel" id="progressPanel"><div id="progressGraphic">Loading progress…</div></section>
+  {problem_panel_html()}
 </div>
 <script id="spine-data" type="application/json">{data}</script>
+{problem_data}<script>{FOLD_JS}</script>
 <script>{SCRIPT}</script>
 </body>
 </html>

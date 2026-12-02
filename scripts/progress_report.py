@@ -37,6 +37,7 @@ import subprocess
 import sys
 
 from programme import CLASSES, LEMMAS, classes_share, open_lemmas
+from fold import FOLD_BAR, FOLD_CSS, FOLD_JS, fold_card
 
 # The root theorem is declared as `theorem mlc_conjecture` inside `namespace MLC`,
 # so its qualified name never occurs in the concatenated sources.
@@ -49,7 +50,96 @@ SHARPNESS_THEOREM = re.compile(r"^\s*theorem\s+uniformities_necessary\b", re.MUL
 JUMPCAP_THEOREM = re.compile(r"^\s*theorem\s+aPrioriBounds_iff_jumpCap\b", re.MULTILINE)
 GROTZSCH_THEOREM = re.compile(r"^\s*theorem\s+extWidth_ge_of_series\b", re.MULTILINE)
 TAIL_THEOREM = re.compile(r"^\s*theorem\s+lemmas_shift_iff\b", re.MULTILINE)
+ANNULUS_THEOREM = re.compile(r"^\s*theorem\s+extLength_radialFamily\b", re.MULTILINE)
+RECTANGLE_THEOREM = re.compile(r"^\s*theorem\s+extLength_horizFamily\b", re.MULTILINE)
+NEST_THEOREM = re.compile(r"^\s*theorem\s+sum_extWidth_loops_le\b", re.MULTILINE)
+EQUIVALENCE_THEOREM = re.compile(r"^\s*theorem\s+transfer_iff_phaseParameter\b", re.MULTILINE)
+COARSE_THEOREM = re.compile(r"^\s*theorem\s+sum_extWidth_loops_le_coarse\b", re.MULTILINE)
+QUASI_INVARIANCE_THEOREM = re.compile(
+    r"^\s*theorem\s+extWidth_le_of_qcEmbedding\b", re.MULTILINE
+)
+COLLAR_THEOREM = re.compile(r"^\s*theorem\s+IsCollar\.ofReal_le_extWidth\b", re.MULTILINE)
+LEVEL_JUMP_THEOREM = re.compile(r"^\s*theorem\s+jumpCap_of_collars\b", re.MULTILINE)
+LEVEL_TRANSFER_THEOREM = re.compile(r"^\s*theorem\s+transfer_of_comparison\b", re.MULTILINE)
+DIMENSION_THEOREM = re.compile(r"^\s*theorem\s+holder_exponent_le_half\b", re.MULTILINE)
+PEANO_THEOREM = re.compile(
+    r"^\s*theorem\s+IsPeanoObject\.locallyConnectedSpace\b", re.MULTILINE
+)
+FIBER_THEOREM = re.compile(
+    r"^\s*theorem\s+sum_extWidth_loops_bounded_of_dimH_kernel_pos\b", re.MULTILINE
+)
+BOUNDARY_SPLIT_THEOREM = re.compile(
+    r"^\s*theorem\s+dimH_noIndifferentCycle_eq_two\b", re.MULTILINE
+)
+ROUND_THEOREM = re.compile(r"^\s*theorem\s+extWidth_loopFamily_round\b", re.MULTILINE)
+RATE_THEOREM = re.compile(
+    r"^\s*theorem\s+closure_piece_subset_closedBall_of_sum\b", re.MULTILINE
+)
+CRITERION_THEOREM = re.compile(
+    r"^\s*theorem\s+locallyConnectedAt_of_collars_and_comparison\b", re.MULTILINE
+)
+STACKING_THEOREM = re.compile(r"^\s*theorem\s+linearDichotomy_of_stacked\b", re.MULTILINE)
+STACKING_ROUND_THEOREM = re.compile(r"^\s*theorem\s+linearDichotomy_iff_stacked\b", re.MULTILINE)
+LEVEL_GEOMETRY_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_levelGeometry\b", re.MULTILINE)
+MULTIPLICITY_THEOREM = re.compile(
+    r"^\s*theorem\s+extWidth_le_pow_two_mul_fc_iterate\b", re.MULTILINE
+)
+VIRTUAL_SHRINKING_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer_hulls_shrink\b", re.MULTILINE
+)
+VIRTUAL_HULL_ROUTE_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer_of_hullRoute\b", re.MULTILINE
+)
+VIRTUAL_REFUTATION_THEOREM = re.compile(
+    r"^\s*theorem\s+not_forall_virtualJuliaNest_separation\b", re.MULTILINE
+)
+VIRTUAL_WITNESS_THEOREM = re.compile(
+    r"^\s*theorem\s+not_forall_virtualJuliaNest_separation_neg_two\b", re.MULTILINE
+)
+VIRTUAL_NEST_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer_iff_virtualNest\b", re.MULTILINE
+)
+LEVEL_VIRTUAL_TRANSFER_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualTransfer\s*\(h\s*:\s*LG\.VirtualComparison\)", re.MULTILINE
+)
+LEVEL_VIRTUAL_DICHOTOMY_THEOREM = re.compile(
+    r"^\s*theorem\s+virtualDichotomy\s*\(h\s*:\s*LG\.VirtualStacked\)", re.MULTILINE
+)
 PROGRAMME_THEOREM = re.compile(r"^\s*theorem\s+mlc_of_programme\b", re.MULTILINE)
+CONSISTENCY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_exists_programme\b", re.MULTILINE)
+COPY_CHAIN_THEOREM = re.compile(
+    r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
+)
+TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+UNBOUNDED_CAP_THEOREM = re.compile(
+    r"^\s*theorem\s+aPrioriBounds_of_unbounded_cap\b", re.MULTILINE
+)
+EXP_GROWTH_THEOREM = re.compile(r"^\s*theorem\s+aPrioriBounds_of_expGrowth\b", re.MULTILINE)
+UNIFORM_THRESHOLD_THEOREM = re.compile(
+    r"^\s*theorem\s+linearDichotomy_iff_uniformThreshold\b", re.MULTILINE
+)
+CONTRACTION_MODEL_THEOREM = re.compile(r"^\s*theorem\s+width_iterate_le\b", re.MULTILINE)
+FOUNDATION_THEOREMS = {
+    name: re.compile(rf"^\s*theorem\s+{name}\b", re.MULTILINE)
+    for name in (
+        "hypDist_triangle", "isDiscAut_iff", "one_sub_sq_mul_norm_deriv_le", "core_geodesic",
+        "montel", "hurwitz_zero_free", "riemann_mapping", "isSimplyConnected_iff_hasSqrtProperty",
+        "modulus_rectFamily", "grotzsch_extremal", "qc_annulus", "brouwer_closedBall",
+        "argument_principle_disc", "rouche_disc", "janiszewski", "isConnected_compl_arc",
+        "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
+        "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
+        "collar_of_modulus_ge", "not_R36",
+    )
+}
+WAVE_THEOREMS = {
+    name: re.compile(rf"^\s*theorem\s+{name}\b", re.MULTILINE)
+    for name in (
+        "grotzsch46_iff", "rigidBounded_iff_shrinks", "published_threshold_not_bounded",
+        "linearDichotomy_iff_recordTrichotomy", "transfer_iff_phaseParameter_iff_openLC",
+        "aPrioriBounds_of_expGrowth_halving", "hulls_shrink_iff_generating_shrink", "chain_bound",
+        "virtualTransfer_of_charts", "identification_of_parameter", "freeAPrioriBounds_iff",
+    )
+}
 
 PROGRESS_MILESTONES = (
     ("Conditional root", ROOT_THEOREM, 1),
@@ -67,7 +157,140 @@ PROGRESS_MILESTONES = (
     ("A priori bounds are equivalent to a jump cap", JUMPCAP_THEOREM, 1),
     ("Extremal length: series and parallel laws", GROTZSCH_THEOREM, 1),
     ("Tail invariance of the Problem 4.3 statements", TAIL_THEOREM, 1),
+    ("Modulus of a round annulus as an extremal length", ANNULUS_THEOREM, 1),
+    ("Modulus of a rectangle as an extremal length", RECTANGLE_THEOREM, 1),
+    ("Moduli of nested annuli force shrinking (Lemma T from the phase–parameter relation)",
+     NEST_THEOREM, 1),
+    ("Lemma T is equivalent to its moduli form", EQUIVALENCE_THEOREM, 1),
+    ("Grötzsch's inequality for a coarsening of a nest of moduli", COARSE_THEOREM, 1),
+    ("Pullback law for the iterates of f_c with area multiplicity 2^p", MULTIPLICITY_THEOREM, 1),
+    ("The virtual separation estimate is the shrinking of the virtual hulls",
+     VIRTUAL_SHRINKING_THEOREM, 1),
+    ("Quasi-invariance of extremal width and of nest moduli under C¹ embeddings of bounded "
+     "dilatation", QUASI_INVARIANCE_THEOREM, 1),
+    ("Collar estimate: an annulus with a quasi-round collar has a definite modulus",
+     COLLAR_THEOREM, 1),
+    ("Lemma G from collars: bounded dilatation and definite modulus at the jumps cap them",
+     LEVEL_JUMP_THEOREM, 1),
+    ("Lemma T from the phase–parameter comparison of the moduli of the levels",
+     LEVEL_TRANSFER_THEOREM, 1),
+    ("C¹ charts preserve the Hausdorff dimension; the boundary of M has no Hölder "
+     "parametrization better than 1/2 (Shishikura)", DIMENSION_THEOREM, 1),
+    ("A fiber of positive Hausdorff dimension has a finite total modulus", FIBER_THEOREM, 1),
+    ("The boundary parameters with no indifferent cycle have Hausdorff dimension 2: the extra "
+     "dimension of the boundary over the smooth curves lies off the skeleton",
+     BOUNDARY_SPLIT_THEOREM, 1),
+    ("Peano objects of CompHaus are locally connected: MLC as a parametrization by the "
+     "interval", PEANO_THEOREM, 1),
+    ("The modulus of the round annulus is exactly log(R/r)/2π as the extremal width of its "
+     "separating loops", ROUND_THEOREM, 1),
+    ("A Teichmüller-type estimate: the size of a nest piece is controlled by the total modulus, "
+     "so uniform collars give exponential shrinking", RATE_THEOREM, 1),
+    ("The Yoccoz criterion in modulus form: collars at the jumps, the linear dichotomy and the "
+     "phase–parameter comparison give local connectivity of M at a parameter, with a "
+     "logarithmic depth bound", CRITERION_THEOREM, 1),
+    ("Lemma D from stacked annuli: p disjoint sub-annuli of definite modulus give the linear "
+     "dichotomy (Grötzsch's inequality for sub-annuli)", STACKING_THEOREM, 1),
+    ("In the round model Lemma D is equivalent to the stacked annuli: for round levels the "
+     "linear dichotomy holds exactly when the deeper annulus contains p concentric sub-annuli "
+     "of definite modulus", STACKING_ROUND_THEOREM, 1),
+    ("MLC from the geometric form of the programme: collars, stacked annuli and the "
+     "phase–parameter comparison for the level sets of the dictionary replace the abstract "
+     "lemmas of the towers", LEVEL_GEOMETRY_THEOREM, 1),
     ("MLC from the lemmas of the programme", PROGRAMME_THEOREM, 1),
+    ("Lemma VT from a chosen virtual Julia nest: partially invariant hulls with a "
+     "phase–parameter chart give it, and the programme asks for the parameter nest alone",
+     VIRTUAL_HULL_ROUTE_THEOREM, 1),
+    ("A constant virtual Julia nest violates the separation estimate: the statement for every "
+     "virtual Julia nest is false at each parameter whose filled Julia set has empty interior "
+     "and contains a Cantor set", VIRTUAL_REFUTATION_THEOREM, 1),
+    ("The refutation for every virtual Julia nest holds at c = −2: the filled Julia set of the "
+     "Chebyshev map is the real interval [−2, 2], with no interior, and contains a Cantor set",
+     VIRTUAL_WITNESS_THEOREM, 1),
+    ("Lemma VT is equivalent to its moduli form: a bound on the virtual levels gives a "
+     "connected nest with divergent moduli", VIRTUAL_NEST_THEOREM, 1),
+    ("Lemma VT from the virtual phase–parameter comparison of the moduli of the virtual levels "
+     "with those of a nest in M", LEVEL_VIRTUAL_TRANSFER_THEOREM, 1),
+    ("Lemma VD1 from the stacked annuli of the virtual levels: the linear error is a function "
+     "of the period", LEVEL_VIRTUAL_DICHOTOMY_THEOREM, 1),
+    ("MLC is equivalent to the existence of a dictionary that satisfies the programme: a "
+     "locally connected set realizes every budget, so the realization statements hold for every "
+     "dictionary and the dictionary without towers satisfies the rest", CONSISTENCY_THEOREM, 1),
+    ("Finitely many large copies of M force every nest of copies to shrink: the area argument "
+     "of the survey (bounded geometry of the hyperbolic components), and the shrinking of the "
+     "diameters of the copies with their period as a form of MLC", COPY_CHAIN_THEOREM, 1),
+    ("The tuning monoid acts on binary words by substitution, and its only invertible elements "
+     "are the identity and the exchange of the digits, which is complex conjugation",
+     TUNING_WORDS_THEOREM, 1),
+    ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
+     "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
+     "argument", UNBOUNDED_CAP_THEOREM, 1),
+    ("The recursion runs on the published exponential form of the Teichmüller contraction: "
+     "exponential growth and the dichotomy give a priori bounds for bounded relative periods",
+     EXP_GROWTH_THEOREM, 1),
+    ("Lemma D is equivalent to an abstract period-independent threshold, the analogue of the "
+     "threshold in Kahn's theorem on the loss of weight", UNIFORM_THRESHOLD_THEOREM, 1),
+    ("Linear escape of a renormalization orbit: a one-Lipschitz step and a quasi-invariant "
+     "width give the exponential bound of the published contraction", CONTRACTION_MODEL_THEOREM,
+     1),
+    ("Wave 1 · Lemma G: Grötzsch's estimate (4.6) is an equivalence, "
+     "(1 − δ) W ≤ W ⊕ y exactly when y ≥ C_δ W with C_δ = (1 − δ)/δ",
+     WAVE_THEOREMS["grotzsch46_iff"], 1),
+    ("Wave 1 · Lemma G: in a compact space the rigidity of the members with a priori bounds is "
+     "the shrinking of the prefix classes at them (the closure step of the satellite route)",
+     WAVE_THEOREMS["rigidBounded_iff_shrinks"], 1),
+    ("Wave 1 · Lemma D: the threshold of Kahn's loss of weight is unbounded along the periods "
+     "of a tower of unbounded relative periods, so the published form cannot be used as it is",
+     WAVE_THEOREMS["published_threshold_not_bounded"], 1),
+    ("Wave 1 · Lemma D: the linear dichotomy is equivalent to the trichotomy at the record "
+     "levels", WAVE_THEOREMS["linearDichotomy_iff_recordTrichotomy"], 1),
+    ("Wave 1 · Lemma T: Transfer, its moduli form and the open local connectivity of M at the "
+     "parameters with a bound are equivalent",
+     WAVE_THEOREMS["transfer_iff_phaseParameter_iff_openLC"], 1),
+    ("Wave 1 · Teichmüller contraction: a uniform exponential base and the halving dichotomy "
+     "give a priori bounds with no cap and no bound on the periods",
+     WAVE_THEOREMS["aPrioriBounds_of_expGrowth_halving"], 1),
+    ("Wave 1 · Virtual hulls: the shrinking of the hulls is the shrinking of their generating "
+     "sets", WAVE_THEOREMS["hulls_shrink_iff_generating_shrink"], 1),
+    ("Wave 1 · Problem 4.4: a bound on a finite chain of levels that does not depend on its "
+     "length", WAVE_THEOREMS["chain_bound"], 1),
+    ("Wave 1 · Lemma VT from charts: phase–parameter charts at the virtual levels give the "
+     "virtual transfer", WAVE_THEOREMS["virtualTransfer_of_charts"], 1),
+    ("Wave 1 · Alternative routes: a nest with expanding scaling data and a bounded chain "
+     "shrinks to its parameter, and M is locally connected there (an abstract skeleton)",
+     WAVE_THEOREMS["identification_of_parameter"], 1),
+    ("Wave 1 · Foundations: given Riemann–Hurwitz for degree two, free a priori bounds of "
+     "the dynamics are bounded towers", WAVE_THEOREMS["freeAPrioriBounds_iff"], 1),
+    ("Foundations · the hyperbolic distance of the disc, 2 artanh of the pseudo-hyperbolic distance, satisfies the triangle inequality", FOUNDATION_THEOREMS["hypDist_triangle"], 1),
+    ("Foundations · the holomorphic automorphisms of the disc are the rotations of the Möbius maps (z − a)/(1 − āz)", FOUNDATION_THEOREMS["isDiscAut_iff"], 1),
+    ("Foundations · Schwarz–Pick: a holomorphic self-map of the disc contracts the hyperbolic metric, (1 − |z|²)|f′(z)| ≤ 1 − |f(z)|²", FOUNDATION_THEOREMS["one_sub_sq_mul_norm_deriv_le"], 1),
+    ("Foundations · the core circle of the round annulus 1 < |z| < R is a closed geodesic of hyperbolic length 2π²/log R", FOUNDATION_THEOREMS["core_geodesic"], 1),
+    ("Foundations · Montel: a locally bounded sequence of holomorphic functions has a locally uniformly convergent subsequence", FOUNDATION_THEOREMS["montel"], 1),
+    ("Foundations · Hurwitz: a locally uniform limit of zero-free holomorphic functions on a domain is zero-free or zero", FOUNDATION_THEOREMS["hurwitz_zero_free"], 1),
+    ("Foundations · the Riemann mapping theorem: a simply connected proper subdomain of the plane is conformally equivalent to the disc", FOUNDATION_THEOREMS["riemann_mapping"], 1),
+    ("Foundations · a domain of the plane is simply connected exactly when every zero-free holomorphic function on it has a holomorphic square root", FOUNDATION_THEOREMS["isSimplyConnected_iff_hasSqrtProperty"], 1),
+    ("Foundations · the modulus of the curves of a rectangle that join its vertical sides is the ratio of its sides", FOUNDATION_THEOREMS["modulus_rectFamily"], 1),
+    ("Foundations · Grötzsch's extremal problem: a K-quasiconformal map between rectangles that respects the sides has K at least the ratio of their moduli", FOUNDATION_THEOREMS["grotzsch_extremal"], 1),
+    ("Foundations · a K-quasiconformal map between round annuli distorts the modulus by at most K", FOUNDATION_THEOREMS["qc_annulus"], 1),
+    ("Foundations · Brouwer: every continuous self-map of a closed disc of the plane has a fixed point", FOUNDATION_THEOREMS["brouwer_closedBall"], 1),
+    ("Foundations · the argument principle: the winding number of f on a circle counts the zeros of f inside", FOUNDATION_THEOREMS["argument_principle_disc"], 1),
+    ("Foundations · Rouché's theorem for analytic functions on a closed disc", FOUNDATION_THEOREMS["rouche_disc"], 1),
+    ("Foundations · Janiszewski's theorem: two compact sets with connected intersection that separate neither of two points do not separate them together", FOUNDATION_THEOREMS["janiszewski"], 1),
+    ("Foundations · an arc does not separate the plane", FOUNDATION_THEOREMS["isConnected_compl_arc"], 1),
+    ("Foundations · the Jordan curve theorem, the separation half: the complement of every Jordan curve is disconnected", FOUNDATION_THEOREMS["jordan_curve_not_isPreconnected"], 1),
+    ("Foundations · two paths of a disc between interleaved boundary points meet", FOUNDATION_THEOREMS["interleaved_paths_meet_closedBall"], 1),
+    ("Foundations · Grönwall's area theorem for univalent functions on the outside of the disc", FOUNDATION_THEOREMS["area_theorem_tsum"], 1),
+    ("Foundations · Bieberbach's theorem |a₂| ≤ 2 for the class S", FOUNDATION_THEOREMS["bieberbach"], 1),
+    ("Foundations · the Koebe one-quarter theorem", FOUNDATION_THEOREMS["koebe_quarter"], 1),
+    ("Foundations · Koebe distortion on a disc: the derivative of a univalent map varies by a bounded factor on a smaller disc", FOUNDATION_THEOREMS["disc_distortion_ratio"], 1),
+    ("Foundations · Wielandt's theorem: a primitive nonnegative M×M matrix has a positive power of every order at least (M − 1)² + 1, and the bound is sharp", FOUNDATION_THEOREMS["wielandt"], 1),
+    ("Foundations · the thickening estimate of the trees is false: a counterexample with explicit discs, and the reverse Grötzsch inequality", FOUNDATION_THEOREMS["not_thickeningClaim"], 1),
+    ("Foundations · a full continuum of modulus at least m₀ in a simply connected domain has a "
+     "round collar: a Riemann map sends it into the disc of radius 1 − e^{−2π/m₀} (entry R59, from "
+     "the Riemann mapping theorem and Koebe)", FOUNDATION_THEOREMS["collar_of_modulus_ge"], 1),
+    ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
+     "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
+     FOUNDATION_THEOREMS["not_R36"], 1),
     ("Unconditional MLC", "mlc_conjecture_unconditional", 8),
 )
 
@@ -146,7 +369,8 @@ PROGRESS_ROUTES = (
         "range": (0.24, 0.46),
         "probability": 0.20,
         "color": "#a78bfa",
-        "next": r"Prove collars, hulls in $J$, and a divergent transfer budget.",
+        "next": r"Prove the virtual phase–parameter comparison, the stacked annuli of the virtual "
+                r"levels and the exponential bound of the virtual levels.",
     },
     {
         "id": "3",
@@ -468,14 +692,88 @@ MATH_OPERATORS = {
     "cdot": "⋅",
     "times": "×",
     "in": "∈",
+    "mapsto": "↦",
+    "pm": "±",
+    "supset": "⊃",
+    "dots": "…",
+    "ldots": "…",
+    "cdots": "⋯",
+    "Rightarrow": "⇒",
+    "Leftarrow": "⇐",
+    "iff": "⇔",
+    "subset": "⊂",
+    "subsetneq": "⊊",
+    "supseteq": "⊇",
+    "supsetneq": "⊋",
+    "neq": "≠",
+    "ne": "≠",
+    "sim": "∼",
+    "asymp": "≍",
+    "cong": "≅",
+    "equiv": "≡",
+    "ll": "≪",
+    "gg": "≫",
+    "lesssim": "≲",
+    "gtrsim": "≳",
+    "cap": "∩",
+    "cup": "∪",
+    "bigcup": "⋃",
+    "bigcap": "⋂",
+    "circ": "∘",
+    "colon": ":",
+    "forall": "∀",
+    "exists": "∃",
+    "perp": "⊥",
+    "oplus": "⊕",
+    "otimes": "⊗",
+    "wedge": "∧",
+    "vee": "∨",
+    "langle": "⟨",
+    "rangle": "⟩",
 }
 MATH_IDENTIFIERS = {
     "pi": "π",
     "mu": "μ",
+    "theta": "θ",
+    "rho": "ρ",
+    "tau": "τ",
+    "kappa": "κ",
+    "delta": "δ",
+    "alpha": "α",
+    "varphi": "φ",
+    "varepsilon": "ε",
     "partial": "∂",
     "varnothing": "∅",
+    "emptyset": "∅",
     "infty": "∞",
+    "beta": "β",
+    "gamma": "γ",
+    "epsilon": "ε",
+    "zeta": "ζ",
+    "eta": "η",
+    "lambda": "λ",
+    "nu": "ν",
+    "xi": "ξ",
+    "sigma": "σ",
+    "phi": "φ",
+    "chi": "χ",
+    "psi": "ψ",
+    "omega": "ω",
+    "Gamma": "Γ",
+    "Delta": "Δ",
+    "Theta": "Θ",
+    "Lambda": "Λ",
+    "Xi": "Ξ",
+    "Pi": "Π",
+    "Sigma": "Σ",
+    "Phi": "Φ",
+    "Psi": "Ψ",
+    "Omega": "Ω",
+    "nabla": "∇",
+    "ell": "ℓ",
 }
+BLACKBOARD = {"R": "ℝ", "C": "ℂ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "D": "𝔻", "H": "ℍ"}
+MATH_FUNCTIONS = ("log", "min", "max", "arg")
 MATH_SPACES = {",": "0.1667em", " ": "0.2778em"}
 DIGITS = "0123456789"
 
@@ -539,6 +837,16 @@ def _ml_sequence(
         elif token == r"\sqrt":
             radicand, pos = _ml_argument(tokens, pos)
             items.append(f"<msqrt>{radicand}</msqrt>")
+        elif token in (r"\bar", r"\overline"):
+            base, pos = _ml_argument(tokens, pos)
+            items.append(f'<mover accent="true">{base}<mo>‾</mo></mover>')
+        elif token == r"\mathbb":
+            blackboard, pos = _ml_argument(tokens, pos)
+            letter = re.sub(r"<[^>]+>", "", blackboard)
+            items.append(f"<mi>{BLACKBOARD.get(letter, letter)}</mi>")
+        elif len(token) > 1 and token[0] == "\\" and token[1:] in MATH_FUNCTIONS:
+            items.append(f'<mi mathvariant="normal">{token[1:]}</mi>')
+            items.append('<mspace width="0.1667em"></mspace>')
         elif len(token) > 1 and token[0] == "\\" and token[1].isalpha():
             name = token[1:]
             if name in MATH_OPERATORS:
@@ -570,7 +878,7 @@ def _ml_sequence(
             symbol = "−" if token == "-" else "+"
             form = "" if _binary_operator(tokens, pos - 1) else ' form="prefix"'
             items.append(f"<mo{form}>{symbol}</mo>")
-        elif token in ("=", "<", ">", ","):
+        elif token in ("=", "<", ">", ",", ":", ";"):
             items.append(f"<mo>{html.escape(token)}</mo>")
         elif token in ("(", ")", "[", "]"):
             items.append(f'<mo stretchy="false">{token}</mo>')
@@ -942,16 +1250,23 @@ def map_layers(rows: list[dict[str, object]]) -> list[dict[str, object]]:
     return layers
 
 
-def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
+def map_painting(
+    repo_root: Path,
+    rows: list[dict[str, object]],
+    crop: tuple[int, int, int, int] | None = None,
+) -> list[str]:
     """SVG elements of the certified regions, in paint order.
 
     The coverage masks of consecutive regions are composited into one PNG: the 600 000
     rectangles of the grid layers would weigh 18 MB as vector paths. Disks and the dashed
-    envelope stay vector shapes, between the images, so that the stacking is kept.
+    envelope stay vector shapes, between the images, so that the stacking is kept. With `crop`,
+    a rectangle `(x0, y0, x1, y1)` of the grid of the map, only that part of the masks is
+    composited (for a figure of a detail); the elements keep the coordinates of the map.
     """
     import map_raster  # numpy is needed to draw the map only, not by the commit hook
 
     nx, ny = MAP_GRID
+    cx0, cy0, cx1, cy1 = crop if crop is not None else (0, 0, nx, ny)
     elements: list[str] = []
     canvas = None
 
@@ -961,8 +1276,8 @@ def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
             return
         uri = map_raster.png_data_uri(map_raster.encode_png(canvas))
         elements.append(
-            f'<image x="0" y="0" width="{nx}" height="{ny}" preserveAspectRatio="none" '
-            f'xlink:href="{uri}"/>'
+            f'<image x="{cx0}" y="{cy0}" width="{cx1 - cx0}" height="{cy1 - cy0}" '
+            f'preserveAspectRatio="none" xlink:href="{uri}"/>'
         )
         canvas = None
 
@@ -976,10 +1291,13 @@ def map_painting(repo_root: Path, rows: list[dict[str, object]]) -> list[str]:
                 mask = map_raster.decode_png_gray(
                     (repo_root / LAYER_DIR / str(region["file"])).read_bytes()
                 )
+                mask = mask[
+                    cy0 * MAP_SCALE : cy1 * MAP_SCALE, cx0 * MAP_SCALE : cx1 * MAP_SCALE
+                ]
                 canvas = map_raster.composite_masks(
                     [(mask, map_raster.hex_rgb(fill), opacity)],
-                    nx * MAP_SCALE,
-                    ny * MAP_SCALE,
+                    (cx1 - cx0) * MAP_SCALE,
+                    (cy1 - cy0) * MAP_SCALE,
                     canvas,
                 )
             else:
@@ -1183,17 +1501,60 @@ def callout_html() -> str:
     return f'<aside class="callout"><b>How to read the number.</b> {html_rich(text)}</aside>'
 
 
+def lean_research_text(repo_root: Path) -> str:
+    """The sources of the programme: the statuses of its statements are read from them."""
+    files = sorted((repo_root / "Mlc" / "Research").glob("*.lean"))
+    files.append(repo_root / "Mlc" / "ProgrammeRoot.lean")
+    return "\n".join(path.read_text(encoding="utf-8") for path in files if path.exists())
+
+
+def types_html(
+    repo_root: Path, rows: list[dict[str, object]], usage: dict[str, set[str]] | None = None
+) -> str:
+    from typology import types_cards_html
+
+    resolved = resolved_percent(float(rows[-1]["area_upper_percent"]))
+    return types_cards_html(
+        repo_root,
+        rows,
+        lean_research_text(repo_root),
+        PROGRESS_MILESTONES,
+        format_percent(resolved),
+        usage,
+    )
+
+
 def progress_fragment_html(
-    repo_root: Path, rows: list[dict[str, object]], svg: str | None = None
+    repo_root: Path,
+    rows: list[dict[str, object]],
+    svg: str | None = None,
+    usage: dict[str, set[str]] | None = None,
 ) -> str:
     if svg is None:
         svg = parameter_map_svg(repo_root, rows)
+    types = types_html(repo_root, rows, usage)
     caption = html_rich(
         "Parameter plane $c=x+iy$. White outline: numerical rendering of the "
         "border of $M$ (an illustration that the Lean proof does not use). A "
         "colour marks the parameters certified by the update with the same "
         "colour and number in the list and in the table below. The layers are stacked "
         "from the newest, largest region at the bottom to the oldest on top."
+    )
+    updates = fold_card(
+        "sec-updates",
+        "Updates after the literature baseline",
+        f'<div class="table-wrap">\n{commit_table_html(rows)}\n</div>',
+    )
+    routes = fold_card(
+        "sec-routes",
+        'Next routes <span class="chip">planning priors</span>',
+        f"""{routes_html()}
+<p class="p-foot">The planned residual reduction is a relative planning prior for the set
+that the published theorems leave open; it orders the routes and is unrelated to the
+area of the grid.</p>
+<p class="p-foot">The commit hook requires a Lean commit to improve the resolved share, the
+share of classes with a Lean certificate, or the formalization-debt proxy
+({float(rows[-1]['debt_percent']):.3f}% now), and to worsen none of them.</p>""",
     )
     return f"""<div class="progress-section">
 <div class="p-info">
@@ -1215,22 +1576,10 @@ def progress_fragment_html(
 </div>
 <figcaption>{caption}</figcaption>
 </figure>
-<section class="p-card">
-<h2>Updates after the literature baseline</h2>
-<div class="table-wrap">
-{commit_table_html(rows)}
-</div>
-</section>
-<section class="p-card">
-<h2>Next routes <span class="chip">planning priors</span></h2>
-{routes_html()}
-<p class="p-foot">The planned residual reduction is a relative planning prior for the set
-that the published theorems leave open; it orders the routes and is unrelated to the
-area of the grid.</p>
-<p class="p-foot">The commit hook requires a Lean commit to improve the resolved share, the
-share of classes with a Lean certificate, or the formalization-debt proxy
-({float(rows[-1]['debt_percent']):.3f}% now), and to worsen none of them.</p>
-</section>
+{FOLD_BAR}
+{updates}
+{types}
+{routes}
 </div>"""
 
 
@@ -1368,7 +1717,186 @@ math.tex {
   text-transform: uppercase; margin-bottom: 2px;
 }
 .p-foot { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
-"""
+.progress-section {
+  --st-proved: #15803d; --st-reduced: #0e7490; --st-published: #64748b; --st-open: #d97706;
+}
+:root[data-theme="dark"] .progress-section {
+  --st-proved: #4ade80; --st-reduced: #22d3ee; --st-published: #94a3b8; --st-open: #fbbf24;
+}
+.ty-lead { margin: 0 0 12px; }
+.ty-overall { margin: 0 0 16px; }
+.ty-overall .ty-legend { margin: 10px 0 0; }
+.ty-bar.big { width: 100%; height: 24px; border-radius: 8px; }
+.ty-bar.big .seg {
+  display: flex; align-items: center; justify-content: center; min-width: 22px;
+  font-size: 12px; font-weight: 600; color: #07111f;
+}
+.ty-bar.big .seg.open, .ty-bar.big .seg.reduced, .ty-bar.big .seg.published, .ty-bar.big .seg.proved { color: #07111f; }
+.ty-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.ty-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.ty-regimes { margin: 0 0 16px; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+.lm {
+  display: inline-block; min-width: 1.7em; padding: 0 6px; border-radius: 6px; text-align: center;
+  font-family: "IBM Plex Mono", "SFMono-Regular", monospace; font-size: 11.5px; line-height: 1.7;
+  border: 1px solid var(--st-open); color: var(--text); text-decoration: none;
+}
+a.lm:hover { filter: brightness(1.15); }
+.lm.proved { border-color: var(--st-proved); background: var(--st-proved); color: #07111f; }
+.lm.reduced { border-color: var(--st-reduced); background: rgba(14, 116, 144, 0.18); }
+.lm.published { border-color: var(--st-published); background: rgba(100, 116, 139, 0.2); }
+.lm.open { border-color: var(--st-open); border-style: dashed; background: transparent; }
+.ty-tree { margin-top: 4px; }
+.ty-ul { list-style: none; margin: 0; padding: 0 0 0 28px; }
+.ty-tree > .ty-ul { padding-left: 0; }
+.ty-ul .ty-ul { margin-top: 10px; }
+.ty-li { position: relative; margin: 0 0 10px; }
+.ty-ul .ty-ul > .ty-li::before {
+  content: ""; position: absolute; left: -17px; top: 0; bottom: -10px;
+  border-left: 1px solid var(--border);
+}
+.ty-ul .ty-ul > .ty-li:last-child::before { bottom: auto; height: 22px; }
+.ty-ul .ty-ul > .ty-li::after {
+  content: ""; position: absolute; left: -17px; top: 22px; width: 15px;
+  border-top: 1px solid var(--border);
+}
+.ty-node {
+  border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: 10px;
+  padding: 7px 12px; background: var(--p-soft);
+}
+.ty-node.s-open { border-left-color: var(--st-open); }
+.ty-node.s-reduced { border-left-color: var(--st-reduced); }
+.ty-node.s-published { border-left-color: var(--st-published); }
+.ty-node.s-proved { border-left-color: var(--st-proved); }
+.ty-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ty-head a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.ty-head a:hover { color: var(--p-accent); border-bottom-color: var(--p-accent); }
+.ty-brief { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.ty-more { margin-top: 6px; }
+.ty-more summary { cursor: pointer; font-size: 12px; color: var(--p-accent); }
+.ty-text { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.ty-lean { margin: 6px 0 0; }
+.ty-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-left: auto; }
+.ty-bar {
+  display: flex; width: 84px; height: 8px; overflow: hidden; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--p-soft);
+}
+.ty-bar .seg.proved { background: var(--st-proved); }
+.ty-bar .seg.reduced { background: var(--st-reduced); }
+.ty-bar .seg.published { background: var(--st-published); }
+.ty-bar .seg.open { background: var(--st-open); }
+.ty-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ty-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.ty-meta:empty { display: none; }
+.ty-lean code { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+.chip.dim { color: var(--p-accent); border-color: var(--p-accent); }
+.fr-chip { background: var(--p-soft); }
+.ty-census { border-collapse: collapse; margin: 8px 0 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ty-census th, .ty-census td { padding: 2px 10px 2px 0; text-align: right; }
+.ty-census th { color: var(--muted); font-weight: 500; }
+.ty-census tbody th { text-align: left; padding-right: 16px; }
+.fr-grid { display: grid; gap: 18px 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.fr { margin: 0; display: grid; gap: 8px; align-content: start; }
+.fr-img {
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 10px;
+  border: 1px solid var(--border); background: #0b1626;
+}
+.fr-img img { display: block; width: 100%; height: 100%; }
+.fr-img .mk {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border: 2px solid #f8fafc; border-radius: 50%; box-shadow: 0 0 0 1px #07111f;
+}
+.fr figcaption { display: grid; gap: 4px; font-size: 13px; }
+.fr figcaption .chip { justify-self: start; }
+.fr small { display: block; color: var(--muted); font-size: 12px; }
+.fr-type { font-size: 12px; color: var(--p-accent); }
+.fr-chain { display: flex; flex-wrap: wrap; gap: 4px; }
+.fr-note { color: var(--muted); font-size: 12.5px; }
+.otable td.o-name { min-width: 260px; }
+.otable td.o-size, .otable td.o-first {
+  white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.otable th.o-cls { height: 170px; vertical-align: bottom; padding: 4px 2px; text-align: center; }
+.otable th.o-cls span {
+  display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg);
+  white-space: nowrap; font-size: 11.5px; letter-spacing: 0.02em; text-transform: none;
+}
+.otable td.o-cell { width: 28px; padding: 0; text-align: center; }
+.otable td.o-cell.on::after {
+  content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--p-accent);
+}
+.otable td.o-all { text-align: center; color: var(--muted); font-size: 12px; }
+.tl-wrap { overflow-x: auto; margin-top: 18px; }
+.tl { display: block; width: 100%; min-width: 780px; height: auto; }
+.tl-c { fill: var(--p-soft); stroke: var(--border); stroke-width: 0.6; }
+.tl-c.on { fill: var(--p-accent); stroke: none; }
+.tl-c.step { stroke: var(--text); stroke-width: 1; }
+.tl text { fill: var(--muted); font-size: 10px; }
+.ladder { display: grid; gap: 10px; border-left: 3px solid var(--p-accent); padding-left: 16px; }
+.ladder-axis { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.rung {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start;
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--p-soft);
+}
+.rung-dim b { font-size: 26px; font-variant-numeric: tabular-nums; color: var(--p-accent); }
+.rung-body { display: grid; gap: 4px; }
+.rung small { display: block; color: var(--muted); font-size: 12px; }
+.rung-other { font-size: 13px; color: var(--muted); }
+.nk-wrap { margin: 14px 0 0; }
+.nk-wrap .nk-fig { display: block; width: 100%; height: auto; border-radius: 10px; }
+.nk-wrap:not(.nk-zoom) .nk-fig { max-width: 720px; margin: 0 auto; }
+.nk-table td.nk-part { min-width: 220px; }
+.nk-table td.nk-st { white-space: nowrap; }
+.nk-setting { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--p-accent); background: var(--p-soft); border-radius: 0 8px 8px 0; }
+.nk-claims { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 12px; }
+.nk-claim { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.nk-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+.nk-stmt { margin: 8px 0 6px; font-size: 14.5px; }
+.nk-proof { margin: 0; font-size: 13px; color: var(--muted); }
+.nk-pf { font-style: italic; color: var(--text); }
+.nk-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
+  border: 1px solid var(--border); background: var(--p-soft); color: var(--text);
+}
+.nk-tag.lean { border-color: var(--p-good); background: var(--p-good-bg); }
+.nk-tag.mixed { border-color: var(--p-good); border-style: dashed; }
+.nk-tag.literature { border-color: var(--p-accent); }
+.nk-tag.derived { border-style: dashed; border-color: var(--p-accent); }
+.nk-lean { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.nk-lean code { margin-right: 4px; }
+.o-pic { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--p-accent); }
+.gal { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr)); margin-top: 16px; }
+.gal-card { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 8px; align-content: start; scroll-margin-top: 12px; }
+.gal-card:target { border-color: var(--p-accent); box-shadow: 0 0 0 2px var(--p-soft); }
+.gal-fig .nk-fig { display: block; width: 100%; height: auto; border-radius: 8px; }
+.gal-card figcaption { display: grid; gap: 4px; font-size: 13px; line-height: 1.45; }
+.gal-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gal-ex { color: var(--p-accent); font-size: 12.5px; }
+.gal-note { color: var(--muted); font-size: 12.5px; }
+.gal-lean { font-size: 12px; color: var(--muted); }
+.gal-lean code { margin-right: 4px; }
+.gal-facts { font-size: 12px; color: var(--muted); }
+.ss-tree { margin: 0 0 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
+.ss-tree ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 18px; border-left: 1px solid var(--border); }
+.ss-tree > ul { padding-left: 0; border-left: 0; margin: 0; }
+.ss-tree li { margin: 3px 0; }
+.ss-tree a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.ss-tree a:hover { color: var(--p-accent); border-color: var(--p-accent); }
+.ss-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.ss-card { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 12px; align-items: start; grid-template-columns: 220px minmax(0, 1fr); scroll-margin-top: 12px; }
+.ss-card:target { border-color: var(--p-accent); box-shadow: 0 0 0 2px var(--p-soft); }
+@media (max-width: 560px) { .ss-card { grid-template-columns: 1fr; } }
+.ss-card .gal-fig { display: grid; gap: 6px; }
+.ss-card .gal-fig .nk-fig { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ss-card figcaption { display: grid; gap: 6px; font-size: 13px; line-height: 1.45; }
+.ss-cap { font-size: 11.5px; color: var(--muted); }
+.ss-in { font-size: 12px; }
+.ss-st { white-space: nowrap; }
+.ss-st.exact { border-color: var(--p-good); color: var(--p-good); }
+.ss-st.family { border-style: dashed; }
+.ss-st.dictionary { border-color: var(--p-accent); color: var(--p-accent); }
+.ss-st.stage { border-style: dotted; }
+""" + FOLD_CSS
 
 STANDALONE_CSS = """
 :root { --bg: #f5f7fb; --panel: #ffffff; --text: #0f172a; --muted: #475569;
@@ -1384,12 +1912,18 @@ def standalone_html(fragment: str) -> str:
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<link rel="icon" href="data:,">'
         "<title>MLC proof progress</title>"
         "<script>document.documentElement.dataset.theme = "
         "matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';"
         "</script>"
         f"<style>{STANDALONE_CSS}{PROGRESS_CSS}</style></head>"
-        f"<body>{fragment}</body></html>\n"
+        f"<body>{fragment}<script>{FOLD_JS}"
+        "mlcFolds.restore(document);"
+        "(function(){var h=decodeURIComponent(location.hash.slice(1));"
+        "var t=h&&document.getElementById(h);"
+        "if(t){mlcFolds.openFor(t);t.scrollIntoView();}})();"
+        "</script></body></html>\n"
     )
 
 
@@ -1420,6 +1954,7 @@ TEX_SPECIAL = {
     "∅": r"$\emptyset$",
     "∞": r"$\infty$",
     "≈": r"$\approx$",
+    "∖": r"$\setminus$",
 }
 
 
@@ -1489,7 +2024,9 @@ def routes_tex() -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_progress_assets(repo_root: Path, output_dir: Path) -> None:
+def write_progress_assets(
+    repo_root: Path, output_dir: Path, usage: dict[str, set[str]] | None = None
+) -> None:
     from progress_ledger import check_problems, ledger_rows  # the ledger imports this module
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1497,7 +2034,7 @@ def write_progress_assets(repo_root: Path, output_dir: Path) -> None:
     for problem in check_problems(repo_root):
         print(f"warning: {problem}", file=sys.stderr)
     svg = parameter_map_svg(repo_root, rows)
-    fragment = progress_fragment_html(repo_root, rows, svg)
+    fragment = progress_fragment_html(repo_root, rows, svg, usage)
     (output_dir / "progress_fragment.html").write_text(fragment, encoding="utf-8")
     (output_dir / "progress.html").write_text(
         standalone_html(fragment), encoding="utf-8"
@@ -1507,6 +2044,16 @@ def write_progress_assets(repo_root: Path, output_dir: Path) -> None:
         commits_tex(rows), encoding="utf-8"
     )
     (output_dir / "progress_routes.tex").write_text(routes_tex(), encoding="utf-8")
+    from typology import types_table_tex
+
+    (output_dir / "progress_types.tex").write_text(
+        types_table_tex(lean_research_text(repo_root)), encoding="utf-8"
+    )
+    from necklace import write_necklace_assets
+    from subsets import subsets_tex
+
+    write_necklace_assets(output_dir)
+    (output_dir / "progress_subsets.tex").write_text(subsets_tex(), encoding="utf-8")
 
 
 def main() -> int:

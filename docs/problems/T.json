@@ -1,0 +1,1213 @@
+{
+ "cluster": "T",
+ "nodes": [
+  {
+   "id": "T.1",
+   "parent": "T",
+   "title": "T is open local connectivity of M at the bounded-tower parameters",
+   "statement": "For every dictionary G, G.Transfer <-> G.PhaseParameter (Lean, proved) <-> for every c in M with a degeneration bound, M is openly locally connected at c, i.e. c has a basis of relatively open connected neighbourhoods in M. (=>) is ConnectedNest.relativePiece_* (open version of locallyConnectedAt_of_singleton); (<=) builds nested open pieces with connected trace from an open connected basis (about 40 lines). Hence Lemma T has no content apart from MLC at the parameters that carry a bounded tower; moduli only quantify the shrinking. Abstract Lean statement: for S : Set C and c in S, (exists D : ConnectedNest S c, D.kernel = {c}) <-> (nhds c in S).HasBasis (fun s => IsOpen s and c in s and IsConnected s) id.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/PhaseParameter.lean: transfer_iff_phaseParameter; ParameterGeometry.lean: ConnectedNest, relativePiece_cofinal; DivergentNest.lean: exists_divergentSubnest",
+     "url": "repo:Mlc/Research/PhaseParameter.lean",
+     "verified": true,
+     "what": "Transfer <-> divergent-moduli nest; a shrinking nest has a subnest with divergent moduli, so moduli add nothing to shrinking"
+    },
+    {
+     "ref": "Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets, Prop. 3.5 and Cor. 3.6",
+     "url": "https://arxiv.org/abs/math/9902155",
+     "verified": true,
+     "what": "trivial fibre of c => M openly locally connected at c; LC of M <=> all fibres trivial; (abstract) then all rays land and all impressions are points"
+    },
+    {
+     "ref": "Kapiamba, An optimal Yoccoz inequality..., Thm 1.1 (Yoccoz [Hub93])",
+     "url": "https://arxiv.org/abs/2103.03211",
+     "verified": true,
+     "what": "M is LC at alpha if alpha is not in an infinite nested sequence of small copies, or if the copies have Diam -> 0"
+    },
+    {
+     "ref": "Wikipedia, Locally connected space (connected im kleinen)",
+     "url": "https://en.wikipedia.org/wiki/Locally_connected_space",
+     "verified": true,
+     "what": "CIK at a point is weaker than local connectedness at the point (broom example); CIK at every point implies LC"
+    },
+    {
+     "ref": "Mathlib Topology/Connected/LocallyConnected.lean: locallyConnectedSpace_iff_hasBasis_isOpen_isConnected",
+     "url": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Connected/LocallyConnected.lean",
+     "verified": true,
+     "what": "global form of the pointwise open-basis statement already in Mathlib"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "point-set topology",
+     "analogy": "connected im kleinen at c vs open local connectivity at c: equal when imposed at every point (Whyburn), different at one point; Lean's LocallyConnectedAtSet is the weak one, ConnectedNest gives the strong one",
+     "verdict": "transfers-as-theorem",
+     "source": "Wikipedia, Locally connected space"
+    },
+    {
+     "field": "potential theory / prime ends",
+     "analogy": "Caratheodory: the Riemann map of the complement of M extends continuously to the circle iff all impressions of parameter rays are points; trivial fibres give exactly this, so T = triviality of the fibre of c",
+     "verdict": "transfers-as-theorem",
+     "source": "Schleicher math/9902155 (abstract and Cor. 3.6)"
+    },
+    {
+     "field": "algebraic topology (Cech, shape, nerves)",
+     "analogy": "every piece P_n cap M is a connected, cell-like (M is full) continuum, so every nerve or Cech invariant of the nest is trivial whether or not the nest shrinks: no cohomological obstruction can decide T, only diameter/modulus information",
+     "verdict": "caution",
+     "source": "Timorin, Moore's theorem, arXiv:1001.5140 (planar non-separating continua); the remark itself is mine"
+    },
+    {
+     "field": "continuum theory",
+     "analogy": "Hahn-Mazurkiewicz-Sierpinski property S (a continuum is Peano iff for each eps it is a finite union of connected sets of diameter < eps): pointwise T gives property S by compactness, so T for all c is MLC",
+     "verdict": "template-only",
+     "source": "classical (not fetched)"
+    }
+   ],
+   "pitfalls": "LocallyConnectedAtSet in the repo is connected-im-kleinen, strictly weaker at one point than the open version that ConnectedNest delivers. A piece must be open in C with connected trace; the little copies M_n themselves are not obviously neighbourhoods of c in M (unverified), parapuzzle pieces or wakes with decorations are. The pointwise lemma cannot be proved from a bound at c alone by the literature route: rigidity needs every parameter with the same combinatorics to carry a bound too (class-wide or beau bounds), which the class lemmas of the programme do supply."
+  },
+  {
+   "id": "T.2",
+   "parent": "T",
+   "title": "Published routes from a priori bounds to the shrinking nest",
+   "statement": "For ql levels with bounded degeneration the literature has three mechanisms that give trivial combinatorial class and hence MLC at c: (R) qc rigidity by the Thurston pull-back (Lyubich 1997; Kahn-Kapiamba-Lyubich 2026, Thm B), (P) transfer of puzzle moduli to parapuzzle annuli (Branner-Hubbard, Yoccoz, Lyubich 1997 App. B and Lyubich 2000), (H) hyperbolicity of renormalization (Lyubich 1999, 2002; Dudko-Lyubich; Cheraghi-Shishikura), plus (Y) the Yoccoz limb inequality in the parameter plane. Lemma T asks that one of them works for every class with a tower. It is a theorem for the classes of Theorem 4.1 and the anti-Molecule class (Kahn; Kahn-Lyubich I-III; Dudko-Lyubich) and for Lyubich's class SL, and open for the classes of Problems 4.3 and 4.4.",
+   "kind": "or",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Lyubich, Dynamics of quadratic polynomials I-II, Acta Math 178 (1997): Intro, Rigidity Theorem, Cor. 1.1, App. B",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "Rigidity Theorem: a combinatorial class contains at most one quadratic with the secondary limbs condition and a priori bounds; App. B: moduli growth transferred to the parameter plane gives disjoint definite collars around little copies, so copies shrink (alternative proof of Cor. 1.1)"
+    },
+    {
+     "ref": "Dudko-Lim-Lyubich, Rigidity of the attractor of neutral renormalization, Sect. 1.6.3",
+     "url": "https://arxiv.org/abs/2609.37383",
+     "verified": true,
+     "what": "history: Yoccoz puzzles transfer to parameter plane; [Lyu97,Lyu00] linear growth of moduli in the principal nest of puzzle and parapuzzle pieces gives dynamical and parameter beau bounds for high type with SLC, with Combinatorial Rigidity; Phase-Parameter relation almost linear on deep scales"
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, MLC for parabolically bounded primitive renormalization, Sect. 1.1 and 7",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "rigid = MLC at every infinitely renormalizable c with combinatorics in the family; Lyubich: beau bounds + SLC => rigid; Thm B: beau bounds + bounded puzzle Teichmuller diameter => rigid for prime primitive types"
+    },
+    {
+     "ref": "Dudko, On the MLC conjecture and the renormalization theory, Sect. 2, 3.9, 4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "(2.1) MLC <=> nested small copies have singleton intersection; the almost-linear puzzle-parapuzzle relation is stated for sufficiently expanding g (renorm-expanding); Thm 4.1: a priori bounds and MLC for bounded type"
+    },
+    {
+     "ref": "Dudko-Lyubich, MLC at Feigenbaum points, Thms A-D",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "a priori beau bounds for all bounded-type maps; with the Rigidity Theorem of Lyubich 1997 gives MLC at all bounded-type parameters"
+    },
+    {
+     "ref": "Kahn, A priori bounds I (math/0609045); Kahn-Lyubich II, III (math/0609046, 0712.2444)",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "a priori bounds and MLC at the corresponding parameters for bounded primitive type, decoration condition, molecule condition"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups / Bers slices",
+     "analogy": "Minsky: punctured-torus groups are determined by end invariants; every Bers slice is a closed disk with Jordan boundary (the 1-dimensional MLC analogue is a theorem), but the invariants map is discontinuous and Bromberg and Magid show the full deformation spaces AH(S) are not locally connected (Dehn-twist translations accumulate at cusps)",
+     "verdict": "caution",
+     "source": "Minsky math/9807001 Thm A, B (verified); Bromberg arXiv:0901.4306; Magid arXiv:1003.4541"
+    },
+    {
+     "field": "Kleinian groups / bounded geometry",
+     "analogy": "Minsky 1994: a positive lower bound on injectivity radii gives the ending lamination theorem, the Cannon-Thurston semiconjugacy and rigidity; this is route R with 'a priori bounds' = bounded geometry; unbounded geometry needed the Masur-Minsky hierarchy (Brock-Canary-Minsky), the model for what Problems 4.3, 4.4 ask",
+     "verdict": "template-only",
+     "source": "Minsky JAMS 7 (1994) (unverified: publisher page blocked, abstract seen in a search snippet); Brock-Canary-Minsky arXiv:math/0412006 (verified)"
+    },
+    {
+     "field": "combinatorics (tree and lamination)",
+     "analogy": "the parameter nest is a nest of wakes of Thurston's quadratic minor lamination; MLC <=> the lamination model (pinched disk) is exact, the combinatorial class being the fibre",
+     "verdict": "template-only",
+     "source": "Schleicher math/9902155 (verified)"
+    }
+   ],
+   "pitfalls": "The programme and the Lean docstrings attribute the transfer to the Kahn-Lyubich quasi-additivity law; that law is a conformal-geometry statement on a Riemann surface in the dynamical plane (arXiv:math/0505191) and enters the a priori bounds, not the parameter transfer. The survey's almost-linear phase-parameter relation is for renorm-expanding maps (big moduli); ql towers with a priori bounds are renorm-balanced, where the parameter control is rigidity or hyperbolicity. The published instances of T are MLC theorems at those parameters, not a separate lemma."
+  },
+  {
+   "id": "T.2.1",
+   "parent": "T.2",
+   "title": "Route R: beau bounds + (SLC or bounded diameter) => rigid => MLC",
+   "statement": "Lyubich's three steps: combinatorial equivalence gives topological equivalence (LC of J), topological gives qc equivalence (bounded Teichmuller distance between generalized renormalizations and the Thurston pull-back), qc gives hybrid equivalence (McMullen, no line fields), hence c = c'; then Com(c) = {c} gives LC of M at c. All four steps are needed.",
+   "kind": "and",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Lyubich 1997, Sect. 10.1 Reductions; Thm VII; Main Lemma Sect. 11",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "Rigidity Theorem (equivalent statement): two ql maps with a priori bounds (class SL) that are combinatorially equivalent are hybrid equivalent; split into three steps; Thurston pull-back Lemma 10.1"
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich Thm B and its proof",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Lyubich's entire construction applies with SLC replaced by bounded puzzle Teichmuller diameter; the Main Lemma is the only place SLC enters"
+    },
+    {
+     "ref": "Kahn-Lyubich 2026, Elephant Eyes, Sect. 8 Local connectivity",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "MLC outline: Step 0 conjugacy K0-qc off the Julia sets; Step 1 uniform dilatation control via holomorphic motions of ray configurations over neighbourhoods of little Mandelbrot copies (needs copies on Ecalle-Voronin cylinders, forthcoming); Step 2 puzzle pull-back"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "fixed-point theory",
+     "analogy": "Thurston pull-back sigma on Teichmuller space: a priori bounds = precompact orbit, Teichmuller contraction = strict contraction, so sigma has a unique fixed point (Edelstein-type); abstract Lean form: a strictly contracting self-map of a compact metric space has a fixed point and iterates converge",
+     "verdict": "template-only",
+     "source": "Lyubich 1997 Lemma 10.1 (verified); Douady-Hubbard, Acta 171 (unverified)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "Mostow-Sullivan-Thurston: topological conjugacy => qc by pull-back => conformal by ergodicity; Lyubich names Mostow rigidity as the origin of the approach",
+     "verdict": "template-only",
+     "source": "Lyubich 1997 App. B (verified)"
+    },
+    {
+     "field": "iterated monodromy groups",
+     "analogy": "for post-critically finite maps Thurston equivalence is decided by wreath recursions (IMG); the analogue for infinitely renormalizable c would encode Com(c) as a self-similar group, but no such theorem exists",
+     "verdict": "template-only",
+     "source": "Bartholdi-Nekrashevych arXiv:math/0510082 (verified)"
+    }
+   ],
+   "pitfalls": "Step 1 needs a locally connected Julia set; for the non-JLC classes (Milnor Thm 6, Sorensen, Levin) there is no topological model and the route must be rebuilt. Lyubich's theorem is about two maps that both have bounds: for a pointwise T the whole combinatorial class must be controlled (beau or class-wide bounds)."
+  },
+  {
+   "id": "T.2.1.1",
+   "parent": "T.2.1",
+   "title": "A priori bounds => J locally connected => topological conjugacy",
+   "statement": "An infinitely renormalizable ql map with beau bounds whose fundamental annuli avoid the non-central little Julia sets has a locally connected Julia set (Hu-Jiang, Jiang, McMullen; Lyubich Thm VI); combinatorially equivalent maps with locally connected Julia sets are topologically conjugate (Douady's combinatorial model).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Lyubich 1997 Sect. 10.1 Step 1, Thm VI",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "passage from combinatorial to topological equivalence follows from LC of Julia sets (Thm VI) and Douady's model"
+    },
+    {
+     "ref": "Kahn-Lyubich, Local connectivity of Julia sets for unicritical polynomials",
+     "url": "https://arxiv.org/abs/math/0505194",
+     "verified": true,
+     "what": "J locally connected for at most finitely renormalizable unicritical f with repelling cycles, from a priori bounds in a modified principal nest"
+    },
+    {
+     "ref": "Kahn-Lyubich 2026 Elephant Eyes, Sect. 8",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "'unbranched' a priori bounds (annuli avoid non-central little Julia sets) plus Hu-Jiang give LC of the Julia sets"
+    },
+    {
+     "ref": "Milnor, Local connectivity of Julia sets: expository lectures, Thm 6",
+     "url": "https://arxiv.org/abs/math/9207220",
+     "verified": true,
+     "what": "Douady-Hubbard: for p_k growing fast the nest H(1/p_1)*...*H(1/p_k)*M meets in one point omega and J(f_omega) is not locally connected"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Cannon-Thurston maps: a surjection from the circle onto the limit set exists for all surface groups, so connected limit sets of finitely generated Kleinian groups are locally connected; the polynomial analogue (J_c locally connected) is not automatic (non-JLC examples), so the analogy over-predicts",
+     "verdict": "caution",
+     "source": "Mj arXiv:math/0607509 (verified); Milnor math/9207220 Thm 6 (verified)"
+    },
+    {
+     "field": "algebraic topology (cell-like maps, Moore decompositions)",
+     "analogy": "a locally connected full J is the quotient of the circle by a closed lamination, a Moore-type decomposition into non-separating continua",
+     "verdict": "template-only",
+     "source": "Timorin arXiv:1001.5140 (verified)"
+    }
+   ],
+   "pitfalls": "Unavailable for the non-JLC regime that Problem 4.3 targets (parabolic fjords); there the rigidity statement must be about neighbourhoods of the Mother Hedgehog or valuable flower (Dudko-Lim-Lyubich 2026), not about topological conjugacy of Julia sets."
+  },
+  {
+   "id": "T.2.1.2",
+   "parent": "T.2.1",
+   "title": "Bounded puzzle Teichmuller diameter => topological implies qc",
+   "statement": "For a family C of prime primitive types with beau bounds, if sup over M in C of the puzzle Teichmuller diameter (Teichmuller distance between the canonical markings I^n(f), I^n(g) over f, g in M) is finite, then topologically equivalent maps of C are qc equivalent, hence C is rigid (Kahn-Kapiamba-Lyubich Thm B, 'proved in Lyubich 1997 though not stated in this generality'). Lyubich's Main Lemma shows that the secondary limbs condition implies the bound.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich 2026, Thm B, Thm C, Sect. 1.1, Sect. 7",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "any family with infinitely many distinct limbs violates SLC; parabolic tails have bounded puzzle Teichmuller diameter by [DKLP] (in preparation) so parabolically bounded primitive families are rigid (Thm C)"
+    },
+    {
+     "ref": "Lyubich 1997 Main Lemma Sect. 11.1, 11.7",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "uniform bound on the Teichmuller distance between generalized renormalizations of combinatorially equivalent maps, depending only on the selected limbs and a priori bounds, from the linear growth of principal moduli (Thm III) and the initial modulus (Thm I)"
+    },
+    {
+     "ref": "Dudko-Kapiamba-Lyubich-Petersen, Elephant puzzles",
+     "url": "",
+     "verified": false,
+     "what": "cited as in preparation by KKL26 and KL26; not found on arXiv"
+    },
+    {
+     "ref": "Lomonaco-Petersen, qc (in)compatibility of satellite copies I and II",
+     "url": "https://arxiv.org/abs/2504.16195",
+     "verified": true,
+     "what": "satellite copies M_{p/q}, M_{p'/q'} are qc equivalent iff q = q'; copies are qc to M only outside neighbourhoods of the root (Lyubich); I: arXiv:1505.05422, Invent. Math. 210 (2017)"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory / Teichmuller geometry",
+     "analogy": "Rafi's distance formula: d_Teich ~ sum over subsurfaces of [d_Y]_k plus sum over curves of log[d_alpha]_k; a twist of size q around a short curve costs about log q. Heuristic (mine): the puzzle Teichmuller distance between types of relative period q should also be about log q, so the comparison constant e^{2d} would be polynomial in q",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584 (verified abstract); Masur-Minsky arXiv:math/9807150 and Behrstock-Hagen-Sisto arXiv:1412.2171, 1509.00632 (verified abstracts)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "Minsky: two punctured-torus groups are qc conjugate iff topologically conjugate: the same logical step as 'topological => qc' under bounded geometry",
+     "verdict": "template-only",
+     "source": "Minsky math/9807001 abstract (verified)"
+    }
+   ],
+   "pitfalls": "The notion is stated for prime primitive types only; for satellite and virtual types no definition is in the literature (the puzzle structure of a satellite copy is that of a pacman). SLC is not implied by a priori bounds, so for the classes with relative periods unbounded in infinitely many limbs the hypothesis is an additional open input, not a consequence of Problems 4.3 or 4.4 as stated in the survey. Theorem C of the 2026 paper depends on the unpublished [DKLP]."
+  },
+  {
+   "id": "T.2.1.3",
+   "parent": "T.2.1",
+   "title": "qc => hybrid => c = c' (no invariant line fields)",
+   "statement": "An infinitely renormalizable ql map with a priori bounds carries no invariant line field on its Julia set (McMullen), so a qc conjugacy between two such maps is hybrid; hybrid equivalent quadratic polynomials with connected Julia sets are conformally conjugate, so the parameters coincide.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Lyubich 1997 Sect. 10.1 (McMullen's Rigidity Theorem)",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "an infinitely renormalizable ql map with a priori bounds has no invariant line fields; hence qc conjugacy is hybrid"
+    },
+    {
+     "ref": "Levin, Rigidity and non-local connectivity of Julia sets of some quadratic polynomials",
+     "url": "https://arxiv.org/abs/0710.4406",
+     "verified": true,
+     "what": "MLC is equivalent to the rigidity conjecture: combinatorially equivalent quadratics with connected Julia set and repelling cycles are conformally conjugate"
+    },
+    {
+     "ref": "McMullen, Complex dynamics and renormalization (Annals of Math Studies 135)",
+     "url": "",
+     "verified": false,
+     "what": "the line-field theorem itself was not fetched; exact hypotheses not checked"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Sullivan: the limit set of a finitely generated Kleinian group carries no invariant line field; conformal conjugacy then follows from qc conjugacy",
+     "verdict": "template-only",
+     "source": "Minsky JAMS 1994 abstract (rigidity: conjugate by a homeomorphism conformal on the domain of discontinuity => Mobius); unverified"
+    }
+   ],
+   "pitfalls": "McMullen's hypotheses (bounded combinatorics? robust towers?) are not checked here; for unbounded combinatorics the no-line-field input is a further statement (Lyubich cites it for a priori bounds in general)."
+  },
+  {
+   "id": "T.2.1.4",
+   "parent": "T.2.1",
+   "title": "Com(c) = {c} => M openly locally connected at c (fibres)",
+   "statement": "If c is the only parameter with its combinatorics (intersection of the nested copies, the separation fibre of c), then M is openly locally connected at c. Abstract Lean form: K compact, W a downward-directed family of open sets with c in W, IsConnected (W cap K), and for every c' in K with c' != c some W in the family with c' not in closure W; then every neighbourhood of c contains some W cap K (finite subcover of K minus U). The structural input for M (finite intersections of wakes at c are connected) is Schleicher's Branch Theorem.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Schleicher math/9902155, Def. 3.2, Lemma 3.4, Prop. 3.5, Cor. 3.6",
+     "url": "https://arxiv.org/abs/math/9902155",
+     "verified": true,
+     "what": "fibre = points not separable from c by rational ray pairs and closures of hyperbolic components; trivial fibre => open local connectivity; LC <=> all fibres trivial; quotient by fibres is LC"
+    },
+    {
+     "ref": "Avila-Kahn-Lyubich-Shen, Combinatorial rigidity for unicritical polynomials",
+     "url": "https://arxiv.org/abs/math/0507240",
+     "verified": true,
+     "what": "combinatorial rigidity (at most finitely renormalizable, repelling cycles) implies local connectivity of the Multibrot set there"
+    },
+    {
+     "ref": "Lyubich 1997 Sect. 2",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "MLC for infinitely renormalizable parameters is equivalent to Com(tau) being a single point for every string tau of maximal copies"
+    },
+    {
+     "ref": "Wang, LC of the filled Julia set bundle over M, Sect. 1",
+     "url": "https://arxiv.org/abs/2610.11793",
+     "verified": true,
+     "what": "if the parapuzzle impression is {c0} then M is LC at c0 by [Sch04, Prop. 3.5], parapuzzle boundaries being rational ray pairs and equipotentials"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology (cell-like maps, Moore)",
+     "analogy": "M modulo its fibres is a compact connected locally connected metric space unconditionally; MLC says the fibres are points",
+     "verdict": "transfers-as-theorem",
+     "source": "Schleicher math/9902155 abstract/Cor. 3.6 (verified); Timorin arXiv:1001.5140 (verified)"
+    },
+    {
+     "field": "combinatorics (tree/lamination)",
+     "analogy": "fibres are the leaves-closure classes of Thurston's quadratic minor lamination; branching only at Misiurewicz points or inside hyperbolic components (Branch Theorem) is what makes the wakes a directed system",
+     "verdict": "transfers-as-theorem",
+     "source": "Schleicher math/9902155 Thm 2.2 (verified)"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "boundaries of hyperbolic groups: a nested family of connected 'shadows' shrinking to a point gives a connected neighbourhood basis (one-ended hyperbolic groups have locally connected boundary)",
+     "verdict": "template-only",
+     "source": "Bestvina-Mess 1991 (not fetched, unverified)"
+    }
+   ],
+   "pitfalls": "Triviality of fibres is strictly stronger than local connectivity at a point (Schleicher); the fibre of a boundary point is defined by separation by finitely many rational ray pairs, so it contains the impression of the parapuzzle nest but may be smaller. Parabolic roots are the places where connectedness of traces needs the structure of M."
+  },
+  {
+   "id": "T.2.2",
+   "parent": "T.2",
+   "title": "Route P: transfer of dynamical moduli to parameter annuli",
+   "statement": "The route of Branner-Hubbard and Yoccoz (non-renormalizable c) and, for infinitely renormalizable c of class SL with sufficiently big type, of Lyubich (Acta 1997 App. B; Astérisque 261): the linear growth of the principal moduli (Thm III) is transferred to the parameter plane, giving disjoint definite collars around little Mandelbrot copies, which therefore shrink. Needed: a dynamical-to-parameter qc correspondence, a modulus inequality, nested connected parameter pieces, and the shrinking criterion.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Lyubich 1997 App. B (comparing dynamical and parameter planes)",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "'in [L8] we transfer the geometric result of Theorem III to the parameter plane. This yields disjoint definite collars around little Mandelbrot copies containing a point c satisfying the assumptions of Corollary 1.1. Hence these copies shrink to c.'"
+    },
+    {
+     "ref": "Lyubich, Dynamics of quadratic polynomials III: parapuzzle and SBR measures, Asterisque 261 (2000)",
+     "url": "",
+     "verified": false,
+     "what": "not fetched; described by Lyubich 1997 App. B and by Dudko-Lim-Lyubich 2026 Sect. 1.6.3"
+    },
+    {
+     "ref": "Dudko survey Sect. 3.9 and Fig. 8",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "almost-linear puzzle-parapuzzle relation for sufficiently expanding g (big moduli), the essential ingredient of regular-vs-stochastic; Tan Lei-type similarity expected only when parameter hyperbolic components are negligible"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory / holomorphic motions",
+     "analogy": "Slodkowski: a holomorphic motion over a disk extends to the sphere (Wang's text verified); the classical dilatation bound (K at most (1+|lambda|)/(1-|lambda|), i.e. e^{2 d_hyp}) is quoted from memory, not re-checked; the consequence 'puzzle Teichmuller distance is at most the hyperbolic diameter of the parameter piece' is my inference",
+     "verdict": "transfers-as-theorem",
+     "source": "Wang arXiv:2610.11793 Sect. 1 and 3 (verified text: [Slo91], [Roe00 Lemma 2.5, Thm 3.1], lambda-lemma [MSS83]); Roesch chapter, Slodkowski and Bers-Royden papers not fetched"
+    },
+    {
+     "field": "Kleinian groups / Bers slices",
+     "analogy": "the Bers embedding identifies a slice with Teichmuller space whose Kobayashi metric is the Teichmuller metric: the transfer of geometry between limit set and deformation space is the lambda-lemma",
+     "verdict": "template-only",
+     "source": "not fetched (classical); unverified"
+    }
+   ],
+   "pitfalls": "Quantifiers in the literature: class SL, 'sufficiently big type', a priori bounds. Near the root of a copy the motion degenerates (parabolic), hence 'truncated secondary limbs'. In the renorm-balanced regime parameter control is by hyperbolicity (route H), not by an almost-linear phase-parameter relation."
+  },
+  {
+   "id": "T.2.2.1",
+   "parent": "T.2.2",
+   "title": "Dynamical-to-parameter qc correspondence (holomorphic motion)",
+   "statement": "Over a parapuzzle piece Delta the boundary of a puzzle piece of f_c' moves holomorphically with c'; Slodkowski's theorem extends the motion to the sphere (dilatation bounded by the hyperbolic distance in the base, a classical bound not re-checked here); the position of the critical value relative to the moving puzzle gives a chart between Delta and the dynamical piece (classically a conformal isomorphism for non-renormalizable puzzles, not re-verified here). Needed uniformly over the levels of the tower.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Wang 2026, Sect. 1 (mixed puzzle pieces), Thm 1.3, 1.4",
+     "url": "https://arxiv.org/abs/2610.11793",
+     "verified": true,
+     "what": "motion of dynamical puzzle boundaries over a parapuzzle piece [Roe00 Lemma 2.5], sphere extension by Slodkowski; for non-degenerate pairs mixed shrinking <=> simultaneous parameter and dynamical shrinking, and K_M is LC there; LC of M at c and of K_c at z does not give LC of the bundle at (c,z) (parabolic counterexample, Thm 1.4)"
+    },
+    {
+     "ref": "Kawahira-Kisaka, Julia sets appear quasiconformally in the Mandelbrot set (ECGD 2026) and part II",
+     "url": "https://arxiv.org/abs/1804.00176",
+     "verified": true,
+     "what": "near parabolic or Misiurewicz parameters of any small copy, M contains qc images (dilatation arbitrarily close to 1) of a Cantor Julia set; II (arXiv:2510.01013) is a parabolic proof"
+    },
+    {
+     "ref": "Roesch, Holomorphic motions and puzzles, LMS Lecture Notes 274 (2000)",
+     "url": "",
+     "verified": false,
+     "what": "book chapter not fetched; used through Wang 2026"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "for annuli any two are K-qc equivalent with K = ratio of moduli, so an annulus-by-annulus chart has no content; the content of the correspondence is that one motion carries the whole nest compatibly with the dynamics",
+     "verdict": "caution",
+     "source": "elementary (mine)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "Bromberg: in dimension 2 the deformation space near a cusp is locally a union of translates, so the dynamics-to-parameter chart fails to give local connectivity; LC of fibre and base do not give LC of the total space (Wang 2026 is the polynomial instance)",
+     "verdict": "caution",
+     "source": "Bromberg arXiv:0901.4306 (verified); Wang arXiv:2610.11793 (verified)"
+    }
+   ],
+   "pitfalls": "The chart runs parameter to dynamical plane, while LevelGeometry.Comparison needs dynamical to parameter (QuasiInvariance gives par >= dyn / K for an embedding of the dynamical annulus); for homeomorphisms both hold. Lean's QcEmbedding is C^1; real charts are qc homeomorphisms. A non-degeneracy hypothesis (orbit of 0 and z avoids alpha) is needed. Tan Lei-type similarity of M and J_c near c is expected by the survey only when parameter hyperbolic components are negligible (Fig. 8) and is not available at infinitely renormalizable c, where M scales by 4.669 at period doubling (Dudko-Lyubich Fig. 1) while the dynamical scaling at the critical value is a different constant (not re-checked)."
+  },
+  {
+   "id": "T.2.2.2",
+   "parent": "T.2.2",
+   "title": "Moduli comparison: parameter >= dynamical / Kd (Comparison)",
+   "statement": "LevelGeometry.Comparison: for c with a degeneration bound B there are a level tower L and a connected nest D around c and one Kd > 0 with L.modulus k <= Kd * extWidth(D.loops k) for every k; since W_k <= B only gives modulus >= 1/B, all that is used is parameter annuli of modulus >= 1/(B Kd). Weaker sufficient forms: along a subsequence n_k and with non-uniform constants Kd_k such that the sum of 1/Kd_k diverges (grouping by Grotzsch's coarse inequality).",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Mlc/Research/LevelGeometry.lean: Comparison, transfer; LevelTower.lean: PhaseParameterComparison, uniformNest_of_comparison, transfer_of_comparison",
+     "url": "repo:Mlc/Research/LevelGeometry.lean",
+     "verified": true,
+     "what": "Comparison => Transfer; the proof uses only modulus >= 1/B at every level"
+    },
+    {
+     "ref": "Lyubich, Almost every real quadratic map is either regular or stochastic, Thm 1.5, 1.6",
+     "url": "https://arxiv.org/abs/math/9707224",
+     "verified": true,
+     "what": "real c with p(R^{n_k} f) >= pbar along a subsequence: M is LC at c and the little copies M_{n_k} have bounded shape: the canonical homeomorphisms onto M extend uniformly K-qc to (eps diam M_{n_k})-neighbourhoods, i.e. definite collars along a subsequence"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "quasi-isometries of hyperbolic spaces induce quasi-symmetric maps of boundaries, so shrinking of nested shadows and divergence of annulus moduli are invariant under K-comparison; this is what DivergentModuli.map proves for C^1 charts",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/QuasiInvariance.lean (verified); Bridson-Haefliger III.H.3.9 (not fetched)"
+    },
+    {
+     "field": "combinatorics (Ramsey/pigeonhole)",
+     "analogy": "only infinitely many nested definite annuli are needed (subnest), which is the pigeonhole step behind 'bounded shape along a subsequence'",
+     "verdict": "transfers-as-theorem",
+     "source": "Lyubich arXiv:math/9707224 Thm 1.6 (verified); Lean sum_extWidth_loops_le_coarse (verified)"
+    },
+    {
+     "field": "geometric group theory (combinatorial modulus)",
+     "analogy": "Cannon's combinatorial Riemann mapping theorem and Bonk-Kleiner: combinatorial moduli of nested finite covers control conformality and quasisymmetry; a finite-graph modulus would be a Lean-friendly replacement of the analytic one",
+     "verdict": "template-only",
+     "source": "Bonk-Kleiner arXiv:math/0107171 Thm 10.4 (verified); Cannon, Acta 173 (1994) (publisher page blocked, snippet only, unverified)"
+    }
+   ],
+   "pitfalls": "Comparison is stronger than T needs (dynamical moduli may be large while parameter moduli stay bounded; every level; one Kd) and is not the form in the literature (bounded shape along a subsequence, real maps). It is silent on which parameter annulus belongs to which level when several levels share a parameter annulus (near-neutral and central cascades)."
+  },
+  {
+   "id": "T.2.2.2.1",
+   "parent": "T.2.2.2",
+   "title": "C^1-loop width equals the modulus; beyond C^1 charts",
+   "statement": "For a doubly connected domain A conformal to {r<|w|<R} the C^1 loops in A separating the boundary components have extremal width log(R/r)/2pi (analytic images of circles realize the extremal metric), so the Lean width equals the classical modulus there; for an arbitrary open set P_j minus cl P_{j+1} the family can be empty (width 0). The quasi-invariance needed for real phase-parameter charts (qc, not C^1) requires the classical extremal-length invariance under qc maps.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Mlc/Research/AnnulusModulus.lean, RoundAnnulus.lean, QuasiInvariance.lean (QcEmbedding, extWidth_loopFamily_le_map, DivergentModuli.map)",
+     "url": "repo:Mlc/Research/QuasiInvariance.lean",
+     "verified": true,
+     "what": "round annulus modulus log(R/r)/2pi exactly; quasi-monotonicity under C^1 embeddings of bounded dilatation"
+    },
+    {
+     "ref": "Kahn-Lyubich, Quasi-additivity law (Appendix: extremal length background)",
+     "url": "https://arxiv.org/abs/math/0505191",
+     "verified": true,
+     "what": "extremal width W of path families, X, Y, Z moduli, used in the dynamical plane"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory / extremal length",
+     "analogy": "Fuglede: extremal length is unchanged on passing to smooth subfamilies for doubly connected domains by the extremal metric |phi'|/|phi|; Teichmuller module theorem and Ahlfors qc quasi-invariance",
+     "verdict": "transfers-as-theorem",
+     "source": "classical (not fetched, unverified)"
+    }
+   ],
+   "pitfalls": "Mathlib has the Schwarz lemma, open mapping theorem and Borel-Caratheodory, but no Riemann mapping theorem, uniformization of annuli, quasiconformal maps or holomorphic motions (checked by grep of the local Mathlib), so everything beyond the round and C^1 case is out of reach for now."
+  },
+  {
+   "id": "T.2.2.2.2",
+   "parent": "T.2.2.2",
+   "title": "Uniform Kd and level alignment: weakened forms",
+   "statement": "Weaker statements that still give Transfer and are provable now: (a) ComparisonSub: exists strictly increasing n_k with L.modulus (n_k) <= Kd * extWidth(loops of the coarse annulus P_{n_k} minus cl P_{n_{k+1}}); (b) non-uniform Kd_k with the sum of 1/Kd_k infinite; (c) truncate the dynamical modulus at a constant M. Each follows from DivergentModuli.shrinking and sum_extWidth_loops_le_coarse by the proof of transfer_of_comparison.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/NestModulus.lean: sum_extWidth_loops_le_coarse, DivergentModuli.shrinking, divergentModuli_of_uniform",
+     "url": "repo:Mlc/Research/NestModulus.lean",
+     "verified": true,
+     "what": "coarsening only increases moduli; divergence gives shrinking"
+    },
+    {
+     "ref": "Lomonaco-Petersen I and II",
+     "url": "https://arxiv.org/abs/1505.05422",
+     "verified": true,
+     "what": "DH homeomorphism between satellite copies with q != q' is not the restriction of a qc map near the roots; classification: same denominator iff qc equivalent (arXiv:2504.16195)"
+    },
+    {
+     "ref": "Kapiamba, optimal Yoccoz inequality, Thm 1.3, 1.4",
+     "url": "https://arxiv.org/abs/2103.03211",
+     "verified": true,
+     "what": "Diam L_{p/q} ~ 1/q^2 on Q_N; nested near-parabolic satellite copies have size ~ prod 1/q_n^2 (constants depend on the length N_1)"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory / Teichmuller geometry",
+     "analogy": "if the comparison dilatation grows like a power of the relative period q (twist cost log q, Rafi) then the sum of 1/Kd_n converges for fast-growing q_n, so the moduli route fails there and the parameter-side Yoccoz inequality (route Y) must take over; heuristic, not a theorem",
+     "verdict": "caution",
+     "source": "Rafi arXiv:math/0509584 (verified abstract); inference is mine"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "large twist around a short curve (Dehn twist translation) is the analogue of large relative period; it is where Bromberg and Magid find non-local-connectivity",
+     "verdict": "caution",
+     "source": "Bromberg arXiv:0901.4306; Magid arXiv:1003.4541 (verified)"
+    }
+   ],
+   "pitfalls": "The uniform constant is unsupported for the classes of Problem 4.3 (infinitely many limbs, SLC fails; copies for different q are not qc compatible near the root). It is not refuted either: parameter annuli around copies in tiny limbs have huge modulus (about log q)."
+  },
+  {
+   "id": "T.2.2.3",
+   "parent": "T.2.2",
+   "title": "Nesting and connectivity of the parameter pieces",
+   "statement": "The pieces P_n are open, nested, with compact closure, c in P_n, P_n cap M connected, and the annuli P_n minus cl P_{n+1} are doubly connected (otherwise the loop family is empty); near the root of a copy the pieces are truncated. For M the structure comes from wakes: finite intersections of wakes containing c contain a connected wake-like piece (Branch Theorem), parapuzzle boundaries being rational ray pairs and equipotentials.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Schleicher math/9902155, Thm 2.2 (Branch Theorem), Lemma 3.4, Prop. 3.5",
+     "url": "https://arxiv.org/abs/math/9902155",
+     "verified": true,
+     "what": "branching of rational rays only at Misiurewicz points or inside hyperbolic components; fibre properties; trivial fibre => open local connectivity"
+    },
+    {
+     "ref": "Lyubich 1997 Sect. 2 (truncated secondary limbs)",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "SLC is formulated with truncated limbs; the copies are tuned images of M"
+    },
+    {
+     "ref": "Jiang, LC of M at certain infinitely renormalizable points",
+     "url": "https://arxiv.org/abs/math/9508212",
+     "verified": true,
+     "what": "explicit bases of connected neighbourhoods at a dense set of infinitely renormalizable boundary points"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (trees and laminations)",
+     "analogy": "directed system of wakes of the quadratic minor lamination; Lean-friendly abstract form is the directed-family lemma of T.2.1.4",
+     "verdict": "transfers-as-theorem",
+     "source": "Schleicher math/9902155 (verified)"
+    },
+    {
+     "field": "algebraic topology (nerves)",
+     "analogy": "nerve of a nested cover by wake-like pieces is a tree-like complex; Cech data of the nest are trivial, so only diameters matter",
+     "verdict": "irrelevant",
+     "source": "elementary (mine)"
+    }
+   ],
+   "pitfalls": "Whether the pieces can be taken to contain a whole copy M_n including its root is not needed and can fail to have definite modulus; for virtual and pseudo-Siegel levels the wake structure of the copies M^(s) must be rechecked."
+  },
+  {
+   "id": "T.2.2.4",
+   "parent": "T.2.2",
+   "title": "Yoccoz-type shrinking: divergent moduli => shrinking => LC",
+   "statement": "If the moduli of the annuli of a nest of open pieces add up to infinity then the closures shrink to c: if closure(P_n) reaches distance delta, the sum of the first n moduli is at most 2 pi log(4(R+delta)/delta)/(log 2)^2. Conversely a shrinking nest has a subnest with divergent moduli, so for a shrinking nest nothing is lost.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Mlc/Research/NestModulus.lean: ConnectedNest.sum_extWidth_loops_le, DivergentModuli.shrinking, nonempty_parameterRealization; DivergentNest.lean",
+     "url": "repo:Mlc/Research/NestModulus.lean",
+     "verified": true,
+     "what": "proved in Lean from the area inequality in dimension one; the width counts C^1 loops, conservative"
+    },
+    {
+     "ref": "Lyubich 1997 Intro (Branner-Hubbard-Yoccoz divergence property)",
+     "url": "https://www.math.stonybrook.edu/~mlyubich/papers/acta.pdf",
+     "verified": true,
+     "what": "divergence of moduli of a nest of annuli implies the puzzle pieces shrink to points"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory / prime ends",
+     "analogy": "Caratheodory-Teichmuller criterion: a nest of crosscuts with divergent moduli has a point impression; Wiener-type divergent series",
+     "verdict": "transfers-as-theorem",
+     "source": "Lean DivergentModuli.shrinking (verified); classical references not fetched"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "Cannon's shrinking property of nested tilings; Bonk-Meyer: an expanding Thurston map is conjugate to a rational map iff the visual sphere is quasisymmetric to the Riemann sphere",
+     "verdict": "template-only",
+     "source": "Bonk-Meyer arXiv:1009.3647 abstract (verified); Cannon Acta 173 (unverified)"
+    }
+   ],
+   "pitfalls": "Needs P_0 bounded; the annuli must be disjoint (they are, by nesting). Divergence gives no rate; the uniform case gives depth O(log 1/eps) (CollarCriterion.lean)."
+  },
+  {
+   "id": "T.2.3",
+   "parent": "T.2",
+   "title": "Route H: hyperbolic renormalization => parameter scaling and rigidity",
+   "statement": "If renormalization is hyperbolic with a one-dimensional unstable manifold parametrized by the parameter plane, the straightening maps expand the nested copies to unit size, so the copies shrink geometrically with bounded shape. This is how MLC and parameter universality are obtained for bounded type (Lyubich 1999 with Dudko-Lyubich), for bounded satellite near Siegel parameters (pacman), for real maps with big essential period (Lyubich 2002) and for quadratic-growth satellite types without a priori bounds (Cheraghi-Shishikura).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Lyubich, Feigenbaum-Coullet-Tresser universality and Milnor's hairiness conjecture",
+     "url": "https://arxiv.org/abs/math/9903201",
+     "verified": true,
+     "what": "hyperbolicity of renormalization of bounded type; self-similarity and hairiness of M near Feigenbaum values; hybrid classes form a codimension-one foliation"
+    },
+    {
+     "ref": "Dudko-Lyubich-Selinger (pacman) and Dudko-Lyubich GAFA 33 (2023)",
+     "url": "https://arxiv.org/abs/1808.10425",
+     "verified": true,
+     "what": "unstable manifold of pacman renormalization; rigidity part: the non-escaping set of the expanding straightening R_n is a single parameter; MLC at certain bounded satellite parameters"
+    },
+    {
+     "ref": "Cheraghi-Shishikura, Satellite renormalization of quadratic polynomials, Thm D",
+     "url": "https://arxiv.org/abs/1509.07843",
+     "verified": true,
+     "what": "for QG_N: combinatorially rigid and M is LC at c, without a priori bounds"
+    },
+    {
+     "ref": "Dudko survey Question 3.1, Conj. 3.6; Dudko-Lim-Lyubich Sect. 11 (strategy for uniform hyperbolicity of the neutral horseshoe)",
+     "url": "https://arxiv.org/abs/2609.37383",
+     "verified": true,
+     "what": "uniform hyperbolicity for all scales of the boundary is open; for the neutral horseshoe a strategy is proposed, not carried out"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "McMullen's renormalization / 3-manifolds fibering over the circle and the Sullivan dictionary: hyperbolic renormalization fixed points correspond to fibred hyperbolic 3-manifolds; parameter space = deformation space",
+     "verdict": "template-only",
+     "source": "McMullen, Renormalization and three manifolds which fiber over the circle (cited by the survey as [41]; not fetched, unverified)"
+    },
+    {
+     "field": "fixed-point theory",
+     "analogy": "hyperbolic fixed point with 1-dimensional unstable manifold: expansion of the parameter chart is the unstable eigenvalue (4.669 at period doubling)",
+     "verdict": "transfers-as-theorem",
+     "source": "Dudko-Lyubich arXiv:2309.02107 Thm C, D (verified)"
+    }
+   ],
+   "pitfalls": "Hyperbolicity is open in general; the survey says bounds for virtual Julia sets follow a posteriori from it (VT.5). The classes it covers are classes where MLC is already known."
+  },
+  {
+   "id": "T.2.4",
+   "parent": "T.2",
+   "title": "Route Y: parameter-side Yoccoz limb inequality shrinks the copies",
+   "statement": "For infinitely satellite renormalizable c with rotation numbers p_m/q_m the nested copies lie in limbs of diameter at most log 2/(pi q) (Pommerenke-Levin-Yoccoz), O(1/q^2) for bounded continued fractions (Kapiamba); by Yoccoz's criterion shrinking of the copies gives MLC. Levin proves MLC at c when limsup k_m^{-1} log|p_m| > 0 although J_c need not be locally connected and there are no complex bounds.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kapiamba, An optimal Yoccoz inequality for near-parabolic quadratic polynomials, Thm 1.1-1.4",
+     "url": "https://arxiv.org/abs/2103.03211",
+     "verified": true,
+     "what": "Yoccoz: copies with Diam -> 0 give LC of M; PLY: Diam L_{p/q} <= log 2/(pi q); O(1/q^2) for Q_N and for nested near-parabolic satellite copies, constants depending on N_1"
+    },
+    {
+     "ref": "Levin, Rigidity and non-local connectivity of Julia sets of some quadratic polynomials",
+     "url": "https://arxiv.org/abs/0710.4406",
+     "verified": true,
+     "what": "M locally connected at c if limsup k_m^{-1} log|p_m| > 0 (no complex bounds in general); J_c not locally connected if limsup |t_{m+1}|^{1/q_m} < 1 and q_m -> infinity at the limit of the bifurcation cascade"
+    },
+    {
+     "ref": "Milnor lectures Thm 6; Cheraghi-Shishikura Thm D",
+     "url": "https://arxiv.org/abs/math/9207220",
+     "verified": true,
+     "what": "fast-growing satellite periods: copies shrink by the Yoccoz inequality while J(f_omega) is not locally connected"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (continued fractions)",
+     "analogy": "bounded partial quotients (bounded type) correspond to bounded geometry; large entries are near-parabolic degeneration, where the parameter copies shrink fastest",
+     "verdict": "template-only",
+     "source": "Kapiamba arXiv:2103.03211 (verified); Minsky bounded-geometry analogue (unverified)"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "growth of the relative periods plays the role of exponential growth in a hierarchy of subsurfaces: super-exponential parameter shrinking replaces conformal moduli",
+     "verdict": "irrelevant",
+     "source": "heuristic (mine)"
+    }
+   ],
+   "pitfalls": "Constants in Theorem 1.4 depend on the number N_1 of nested copies, so infinite nests are not covered; the optimal bound is for near-parabolic combinatorics only; the argument bypasses dynamical a priori bounds, so it is not an instance of Lemma T."
+  },
+  {
+   "id": "T.3",
+   "parent": "T",
+   "title": "New for pseudo-Siegel levels (class of Problem 4.3)",
+   "statement": "For unbounded satellite towers the widths are pseudo-Siegel degenerations, J_c can be non-locally connected, and the secondary limbs condition fails. T there needs (a) pseudo-Siegel a priori bounds (Problem 4.3 itself) and (b) a rigidity theorem for sector, pacman or psi-bullet-ql towers replacing Lyubich's Steps 1-3, plus the passage between the ql and psi-bullet-ql settings.",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey Sect. 4.4, Problem 4.3, Fig. 14",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "pseudo-Siegel a priori bounds in the remaining unbounded satellite ql cases; right loop of Fig. 14 is a strategy; 'Problems 4.3, 4.4 and the arguments of 4.1-4.4 should imply the full MLC' (the transfer step is not spelled out)"
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich Sect. 1.1, 1.3",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "authors of [DL24] believe the neutral theory can be promoted to all unbounded satellite renormalization; combining with psi-bullet-ql maps needs transferring between ql and psi-bullet-ql maps, 'beyond the scope'"
+    },
+    {
+     "ref": "Dudko-Luo-Lyubich, Uniform a priori bounds for neutral renormalization II: psi-bullet-ql Siegel maps",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "pseudo-Siegel bounds for psi-bullet-ql Siegel maps; degeneration equidistributed among combinatorial intervals"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups",
+     "analogy": "Ending Lamination Theorem for unbounded geometry needed a new hierarchy model (Brock-Canary-Minsky); the pseudo-Siegel/psi-bullet-ql framework is the polynomial counterpart",
+     "verdict": "template-only",
+     "source": "Brock-Canary-Minsky arXiv:math/0412006 (verified)"
+    }
+   ],
+   "pitfalls": "A quadratic-like bound W(f_k) <= B is false for some of these towers (Sorensen; Milnor Thm 6; quadratic growth class), so the hypothesis of T there is the pseudo-Siegel bound; the conclusion (MLC at c) can hold with J_c non-locally connected (Levin, Cheraghi-Shishikura Thm D)."
+  },
+  {
+   "id": "T.3.1",
+   "parent": "T.3",
+   "title": "Pseudo-Siegel a priori bounds for unbounded satellite towers",
+   "statement": "The hypothesis of Lemma T for the class of Problem 4.3: the pseudo-Siegel degeneration of the levels is bounded (lemmas TC', G, D of the programme). Out of scope for this cluster except as the input of T.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, Uniform a priori bounds for neutral renormalization",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "uniform pseudo-Siegel bounds for Siegel disks of bounded type, Mother Hedgehog, sector renormalization bounds"
+    },
+    {
+     "ref": "Dudko-Lim 2026, Uniform bounds for bubbles of neutral quadratic polynomials; Dudko-Luo-Zhang 2026 multicritical pseudo-Siegel bounds",
+     "url": "https://arxiv.org/abs/2609.15500",
+     "verified": true,
+     "what": "uniform pseudo-bubble bounds; Brjuno optimality (arXiv:2610.37468): neutral case only, no change of status of Problem 4.3"
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "Status unchanged by the 2025-2026 neutral papers: they treat neutral polynomials, not infinitely renormalizable satellite parameters of unbounded type."
+  },
+  {
+   "id": "T.3.2",
+   "parent": "T.3",
+   "title": "Rigidity of sector, pacman and psi-bullet-ql towers",
+   "statement": "Two towers with the same combinatorics and pseudo-Siegel bounds are conjugate on neighbourhoods of their hedgehogs or valuable flowers, and this identifies the parameters. Known: neutral cascades (Dudko-Lim-Lyubich 2026: any two bi-infinite towers with the same combinatorics are conformally conjugate on neighbourhoods of their Mother Hedgehogs), periodic-type pacmen (Dudko-Lyubich 2023), quadratic-growth satellite types by hyperbolicity (Cheraghi-Shishikura); open for general unbounded satellite types.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lim-Lyubich, Rigidity of the attractor of neutral renormalization",
+     "url": "https://arxiv.org/abs/2609.37383",
+     "verified": true,
+     "what": "combinatorial rigidity for the full attractor of neutral renormalization incl. parabolic enrichments; uniform butterfly bounds; hyperbolicity of the full horseshoe is only proposed (Sect. 11)"
+    },
+    {
+     "ref": "Dudko-Lyubich GAFA 33 (2023)",
+     "url": "https://arxiv.org/abs/1808.10425",
+     "verified": true,
+     "what": "valuable flower labels the hybrid class; MLC at bounded satellite parameters via the unstable manifold"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "iterated monodromy groups",
+     "analogy": "wreath recursions give Thurston-equivalence classification for post-critically finite maps; towers of tunings correspond to composition of recursions",
+     "verdict": "template-only",
+     "source": "Bartholdi-Nekrashevych arXiv:math/0510082 (verified)"
+    }
+   ],
+   "pitfalls": "No topological model of J_c is available; the transfer from the ql tower to the pacman tower is not carried out in the literature."
+  },
+  {
+   "id": "VT",
+   "parent": "T",
+   "title": "Lemma VT: virtual transfer (Problem 4.4)",
+   "statement": "A degeneration bound on the virtual levels of a boundary parameter c in the virtual Molecule gives a connected parameter nest with the separation estimate of the canonical budget. Equivalent to a nest with divergent moduli (virtualTransfer_iff_virtualNest) and to open local connectivity of M at such c. The survey states only a strategy for a priori control of partially invariant virtual Julia sets; the parameter nest, and the rigidity step that produces it, are the programme's addition.",
+   "kind": "or",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/Problem44.lean, VirtualNest.lean, VirtualShrinking.lean, ChebyshevWitness.lean, LevelGeometry.lean",
+     "url": "repo:Mlc/Research/Problem44.lean",
+     "verified": true,
+     "what": "VirtualTransfer, VirtualHullRoute, virtualTransfer_of_hullRoute, not_forall_virtualJuliaNest_separation(_neg_two), VirtualComparison"
+    },
+    {
+     "ref": "Dudko survey Sect. 4.5, Problem 4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "partially invariant virtual Julia sets of M^(s): connected hulls of Cantor small Julia sets within J_f containing the critical orbit up to first returns; a posteriori bounds from uniform hyperbolicity; the strategy is to develop control a priori"
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich Sect. 1.3 (four renormalization theories)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "virtual (near-molecule primitive) renormalization with l(C) = infinity is the fourth theory, 'to appear in [DKL]'; the survey sketches it briefly"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory / hierarchical hyperbolicity",
+     "analogy": "virtual levels interpolate between puzzle (positive entropy) and satellite (twist) regimes like subsurface hierarchies between thick and annular parts; the canonical weighted arc diagrams of Kahn-Lyubich are Masur-Minsky-type markings",
+     "verdict": "template-only",
+     "source": "Masur-Minsky arXiv:math/9807150; Behrstock-Hagen-Sisto arXiv:1509.00632 (verified abstracts); KKL arXiv:2606.27272 App. A (verified)"
+    }
+   ],
+   "pitfalls": "[DKL] 'Virtual renormalization: interpolating between primitive and satellite regimes' is cited as in preparation; no arXiv version found (searches in November 2026). Dudko-Kahn-Lyubich 'MLC along the real line' is a 2022 manuscript, not on arXiv, unverified."
+  },
+  {
+   "id": "VT.1",
+   "parent": "VT",
+   "title": "VT is open local connectivity at virtual parameters with a bound",
+   "statement": "As for T.1: G.VirtualTransfer <-> G.VirtualNest (Lean, proved) <-> for every boundary c in M with IsVirtual c and a bounded virtual tower, M is openly locally connected at c. So VT, like T, carries the whole MLC content at the virtual parameters; the open Problem 4.4 as stated in the survey (a priori control) is only the hypothesis side.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualNest.lean: virtualTransfer_iff_virtualNest",
+     "url": "repo:Mlc/Research/VirtualNest.lean",
+     "verified": true,
+     "what": "VirtualTransfer <-> nest with divergent moduli"
+    },
+    {
+     "ref": "Schleicher math/9902155 Prop. 3.5",
+     "url": "https://arxiv.org/abs/math/9902155",
+     "verified": true,
+     "what": "trivial fibre => open local connectivity"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "point-set topology",
+     "analogy": "same as T.1",
+     "verdict": "transfers-as-theorem",
+     "source": "see T.1"
+    }
+   ],
+   "pitfalls": "The dictionary's virtual towers are data; the equivalence holds for every dictionary, so the content is the faithfulness of the dictionary, as the repo notes."
+  },
+  {
+   "id": "VT.2",
+   "parent": "VT",
+   "title": "Virtual rigidity chain: virtual bounds then rigidity",
+   "statement": "By analogy with Theorem 4.1 and route R: (1) a priori bounds for the virtual levels, (2) a rigidity theorem for combinatorially equivalent virtual towers (a Lyubich-type endgame with a definition of puzzle Teichmuller diameter for virtual types), (3) fibre triviality. Both (1) and (2) are open; the endgame is announced as to appear in [DKL].",
+   "kind": "and",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich Sect. 1.3: 'It (puzzle renormalization) will also appear as an endgame in the other three cases'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "the Lyubich rigidity machinery is expected to be the endgame in all four regimes"
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "No statement in the literature isolates what 'bounded puzzle Teichmuller diameter' means for virtual types."
+  },
+  {
+   "id": "VT.2.1",
+   "parent": "VT.2",
+   "title": "A priori bounds for the virtual levels (VT1, VD1, VG2, VD2)",
+   "statement": "The virtual degeneration is bounded: Teichmuller contraction, dichotomy and jump caps of the programme at the virtual levels. This is Problem 4.4 proper and belongs to other clusters.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey Problem 4.4",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Interpolation Problem 4.4: virtual Molecule version of the Near-Degenerate Regime"
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "See the clusters for TC', G, D, VT1."
+  },
+  {
+   "id": "VT.2.2",
+   "parent": "VT.2",
+   "title": "Rigidity and parameter nest for virtual towers",
+   "statement": "From virtual a priori bounds to Com(c) = {c}: needs a puzzle or pacman structure for virtual levels, uniform dilatation of the motion of ray configurations over neighbourhoods of the copies (copies on Ecalle-Voronin cylinders near the cusp), and the pull-back. Partial: Kahn-Lyubich 2026 treat one small Julia set per limb; Kahn-Kapiamba-Lyubich 2026 treat parabolically bounded primitive types.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, A priori bounds IV: Elephant Eyes, Sect. 8",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "MLC step outlined; needs little Mandelbrot copies on Ecalle-Voronin cylinders [C, DLP], developed with Kapiamba and still to appear"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory / Kleinian",
+     "analogy": "uniform dilatation over neighbourhoods of copies is a bounded hyperbolic diameter of the copy in the domain of the holomorphic motion; a copy touching the boundary of its wake at the root has infinite hyperbolic diameter, hence truncations or cylinder coordinates",
+     "verdict": "template-only",
+     "source": "Wang arXiv:2610.11793; Kahn-Lyubich arXiv:2601.21905 Sect. 8 (verified); inference is mine"
+    }
+   ],
+   "pitfalls": "The unverified [DKLP]/[DKL] manuscripts carry the essential step."
+  },
+  {
+   "id": "VT.3",
+   "parent": "VT",
+   "title": "Hull route: chosen virtual Julia nest, chart, separation estimate",
+   "statement": "VirtualHullRoute: at every virtual boundary parameter some virtual Julia nest V with hulls in J_c and partial invariance admits, for every degeneration bound, a connected nest D, a chart from the pieces into the hulls and the separation estimate of the canonical budget on the hulls; it gives VT (virtualTransfer_of_hullRoute). Needed: shrinking of the hulls and a chart.",
+   "kind": "and",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean (VirtualJuliaNest, VirtualPhaseParameter) and VirtualShrinking.lean (separationEstimate_iff)",
+     "url": "repo:Mlc/Research/VirtualShrinking.lean",
+     "verified": true,
+     "what": "for a cost with divergent partial sums the separation estimate of the hulls is exactly their shrinking to the origins"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Kleinian groups (Cannon-Thurston)",
+     "analogy": "a surjection from the circle onto the limit set exists whenever geometry is controlled; the hull nest plays the role of the limit-set side of the correspondence and the chart the role of the map to the deformation space",
+     "verdict": "template-only",
+     "source": "Mj arXiv:math/0607509 (verified)"
+    }
+   ],
+   "pitfalls": "The survey's strategy is a priori control of virtual Julia sets (dynamical). It does not say how a parameter nest is built from them; the passage is an addition of the programme and is where the rigidity step hides."
+  },
+  {
+   "id": "VT.3.1",
+   "parent": "VT.3",
+   "title": "Chosen virtual Julia nest: hulls shrink; non-JLC and fake nests",
+   "statement": "The existential nest V is tied to the dynamics only by smallJulia n inside J_c (a Cantor set), the window of the critical orbit and hulls minimal connected in K_c. Consequences: (i) at parameters with non-locally connected Julia set (the parabolic fjords for which the survey introduces pseudo-Siegel disks) the minimal connected hull in K_c of a small Cantor set near f^n(0) need not shrink, so the claim can fail even when MLC holds; (ii) where J_c is locally connected, 'fake' nests with hulls shrinking by choice satisfy the dynamical clause, so the clause is not faithful to virtual renormalization; (iii) the existential V does not depend on B.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualShrinking.lean: VirtualJuliaNest.separationEstimate_iff, Geometry.virtualTransfer_hulls_shrink",
+     "url": "repo:Mlc/Research/VirtualShrinking.lean",
+     "verified": true,
+     "what": "hull route => hulls shrink to the origins"
+    },
+    {
+     "ref": "Dudko survey Sect. 4.4: 'invariant degeneration can exist within parabolic fjords because of the non-JLC; pseudo-Siegel disks are constructed to consume most of it'",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "fjord-filled objects are the faithful ones near neutral parameters"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "continuum theory",
+     "analogy": "in a non-locally connected continuum two close points can have a minimal connected hull of large diameter (Warsaw circle, comb): hulls in K_c are not metrically controlled without LC",
+     "verdict": "caution",
+     "source": "elementary (no source fetched)"
+    },
+    {
+     "field": "Kleinian groups",
+     "analogy": "limit sets of connected Kleinian groups are always LC (Mj), so the hull-shrinking heuristic is safe there but not for polynomials",
+     "verdict": "caution",
+     "source": "Mj arXiv:math/0607509 (verified)"
+    }
+   ],
+   "pitfalls": "Better faithful formulation: take smallJulia n to be the Julia set of an actual quadratic-like restriction with Cantor Julia set, the hull a pseudo-hull (parabolic fjords filled) or a puzzle piece, and the nest a pair nest (Wang's mixed puzzle pieces: shrinking of both planar nests gives LC of the total space at non-degenerate pairs)."
+  },
+  {
+   "id": "VT.3.2",
+   "parent": "VT.3",
+   "title": "The chart is trivializable (VirtualPhaseParameter)",
+   "statement": "VirtualPhaseParameter asks a continuous chart_n with chart_n(piece n) in carrier n, chart_n(c) = origin n and dist(z,c) <= Cd * dist(chart_n z, origin n) on closure(piece n). If each carrier contains a chord-arc arc gamma_n from the origin of length at least the radius rho_n of closure(piece n) (chord-arc constant lambda), chart_n z := gamma_n(min(|z-c|, length)) satisfies it with Cd = lambda. So the chart encodes only 'pieces are not larger than hulls', no phase-parameter geometry; the real content of the route is the shrinking of the hulls.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualMolecule.lean: VirtualPhaseParameter, parameterSeparationEstimate",
+     "url": "repo:Mlc/Research/VirtualMolecule.lean",
+     "verified": true,
+     "what": "definition and the transport of the separation estimate"
+    },
+    {
+     "ref": "Kawahira-Kisaka, Julia sets appear quasiconformally in the Mandelbrot set",
+     "url": "https://arxiv.org/abs/1804.00176",
+     "verified": true,
+     "what": "genuine charts: near parabolic and Misiurewicz parameters M contains qc copies of a Cantor Julia set; the replacement for the weak chart is a qc embedding (QcEmbedding in QuasiInvariance.lean)"
+    },
+    {
+     "ref": "Wang 2026 mixed puzzle pieces",
+     "url": "https://arxiv.org/abs/2610.11793",
+     "verified": true,
+     "what": "pair nests (parapuzzle x puzzle) via holomorphic motion; mixed shrinking <=> both shrink"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Teichmuller theory",
+     "analogy": "a phase-parameter chart should be a qc homeomorphism with dilatation at most e^{2 d_hyp}, giving moduli comparison in both directions",
+     "verdict": "transfers-as-theorem",
+     "source": "Wang arXiv:2610.11793 (verified text)"
+    }
+   ],
+   "pitfalls": "Replace by a statement about moduli (VirtualComparison) or about pair nests; keep VirtualNest (VT.1) as the target."
+  },
+  {
+   "id": "VT.4",
+   "parent": "VT",
+   "title": "Variant: every virtual Julia nest (refuted)",
+   "statement": "The earlier form 'for every virtual Julia nest V with hulls in J_c and partial invariance a degeneration bound gives a nest, a chart and the separation estimate' is false: at every c in M with int K_c = empty and a Cantor set in K_c, the constant nest S has two points in every hull, so no cost with divergent partial sums gives the estimate; at c = -2 (K = [-2,2]) this is checked in Lean without classical input.",
+   "kind": "leaf",
+   "status": "false",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Mlc/Research/VirtualShrinking.lean: not_forall_virtualJuliaNest_separation; ChebyshevWitness.lean: not_forall_virtualJuliaNest_separation_neg_two",
+     "url": "repo:Mlc/Research/ChebyshevWitness.lean",
+     "verified": true,
+     "what": "constant nest refutation; K(-2) = [-2,2] proved via the Joukowski orbit formula"
+    }
+   ],
+   "bfs": [],
+   "pitfalls": "-2 is Misiurewicz, so a faithful dictionary classes it as finite, not virtual: the refutation shows the form of the statement is wrong (it quantifies over junk nests), not that a faithful dictionary has a counterexample."
+  },
+  {
+   "id": "VT.5",
+   "parent": "VT",
+   "title": "A posteriori route: uniform hyperbolicity (Problem 3.1)",
+   "statement": "Survey: bounds for virtual Julia sets follow a posteriori from uniform hyperbolicity of the renormalization associated with M; the aim is to prove them a priori. Under uniform hyperbolicity, route H (T.2.3) yields rigidity and parameter scaling for the virtual classes.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey Question 3.1, Conj. 3.6, Sect. 4.5",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "uniform hyperbolicity relative to the boundary of M with one-dimensional unstable directions; completion of Problem 4.3 required for Conj. 3.6"
+    },
+    {
+     "ref": "Dudko-Lim-Lyubich Sect. 11",
+     "url": "https://arxiv.org/abs/2609.37383",
+     "verified": true,
+     "what": "strategy for uniform hyperbolicity of the neutral horseshoe, not completed"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "fixed-point theory",
+     "analogy": "hyperbolic fixed point and stable lamination: rigidity (stable leaves = hybrid classes) and universality together",
+     "verdict": "transfers-as-theorem",
+     "source": "Lyubich arXiv:math/9903201 (verified abstract)"
+    }
+   ],
+   "pitfalls": "Circular for the programme's purposes unless hyperbolicity is proved first."
+  },
+  {
+   "id": "VT.6",
+   "parent": "VT",
+   "title": "Subfamily where the virtual-type statements are theorems (2026)",
+   "statement": "Kahn-Kapiamba-Lyubich: parabolically bounded families of prime primitive types (finite unions of types and parabolic tails, h = infinity, l and d finite) have beau bounds (Thm A) and are rigid (Thm C, from Thm B and bounded puzzle Teichmuller diameter of parabolic tails). Kahn-Lyubich: a priori bounds for 'elephant eye' combinatorics converging to the cusp. These cover, by my reading, a subfamily of the virtual near-neutral class, not virtual bounded type (l = infinity) nor d = infinity.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, MLC for parabolically bounded primitive renormalization, Thm A-D",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "73 pages, 25 June 2026; Theorem C relies on bounded puzzle Teichmuller diameter of parabolic tails from [DKLP], in preparation"
+    },
+    {
+     "ref": "Kahn-Lyubich, A priori bounds IV: Elephant Eyes",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "a priori bounds for elephant-eye combinatorics, copies allowed to converge to the cusp; uniform thin-thick decomposition for bordered Riemann surfaces; MLC in Sect. 8 depends on forthcoming input"
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (entropy, Perron-Frobenius)",
+     "analogy": "positive core entropy of the first-return map on the Hubbard tree forces definite horizontal loss (value calculus, eigenvalue of cloned directed graphs); this is the a priori-bounds engine, not the transfer",
+     "verdict": "irrelevant",
+     "source": "Kahn-Kapiamba-Lyubich Sect. 1.2, App. C (verified)"
+    }
+   ],
+   "pitfalls": "Status of the corresponding VT statement for these parameters depends on the unpublished 'Elephant puzzles'; no source found that proves Problem 4.3 or 4.4 in general."
+  }
+ ]
+}

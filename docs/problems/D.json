@@ -1,0 +1,1010 @@
+{
+ "cluster": "D",
+ "nodes": [
+  {
+   "id": "D.0",
+   "parent": "D",
+   "title": "Lemma D: linear dichotomy for the pseudo-Siegel degeneration",
+   "statement": "At a parameter of unbounded satellite type, for every threshold C>0 there are c>0 and A>=0 such that for all levels k,n with relative period p=p(k,n): c*p*W_{k+n} - A*p <= W_k (amplification) or C*W_{k+n} <= W_{k+n+1} (jump); W_k is the pseudo-Siegel degeneration of level k. Lean: Geometry.UnboundedDichotomy, derived from LevelGeometry.UnboundedStacked by LevelTower.linearDichotomy_of_stacked.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko, MLC survey, arXiv:2512.24171, sections 4.1-4.4 (eqs 4.2, 4.3, 4.6), Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Read in the local text copy: W(f) >= W_ver >~ p W(f_1) - O_p(1); dichotomy (i) amplification / (ii) jump W(f_{n+1}) >= C_delta W(f_n) at satellite levels. The survey does not state D as a lemma; D is the project's reading."
+    },
+    {
+     "ref": "Lean: Mlc/Research/Degeneration.lean, Problem43.lean, LevelGeometry.lean",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "WidthTower.LinearDichotomy; aPrioriBounds_of_jumpCap; exists_unbounded_of_superlinear (error p*h(p), h unbounded, gives unbounded towers); factTower_not_jumpCap (uncapped jumps give unbounded towers even with a linear error)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory / Teichmueller theory",
+     "analogy": "Masur-Minsky distance formula: distance ~ sum over subsurfaces of thresholded projections [d_Y]_K, with multiplicative and additive errors and a threshold that depend on the topological type of S without an explicit rate; same shape as the threshold M(p) of Kahn",
+     "verdict": "template-only",
+     "source": "Masur-Minsky II, arXiv:math/9807150, theorem 'Move distance and projections' (Theorem 6.12 in the published numbering, number unverified); Behrstock-Hagen-Sisto arXiv:1509.00632, Distance formula"
+    },
+    {
+     "field": "combinatorics (Perron-Frobenius)",
+     "analogy": "Hubbard-tree entropy argument (Kahn) and the cloning theorem for the Perron-Frobenius eigenvalue (KKL) give a period-uniform loss of horizontal weight for primitive parabolic tails; zero entropy of satellite levels is the obstruction",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn arXiv:math/0609045, Theorem 'loss-F'; Kahn-Kapiamba-Lyubich arXiv:2606.27272, Theorem C.1"
+    },
+    {
+     "field": "Kleinian groups / Bers slices",
+     "analogy": "twisting around a short curve enters Teichmueller distance only through log terms (Rafi's log[d_alpha]_k); by analogy, large continued-fraction entries of the satellite combinatorics (long Farey edges in Minsky's punctured-torus picture) might cost only logarithmically in the degeneration: a heuristic, not a theorem",
+     "verdict": "template-only",
+     "source": "Rafi, arXiv:math/0509584, Theorem 1.1"
+    },
+    {
+     "field": "iterated monodromy groups",
+     "analogy": "the IMG of z^2+c is a post-critically finite algebraic invariant and carries no modulus or width information",
+     "verdict": "irrelevant",
+     "source": "-"
+    }
+   ],
+   "pitfalls": "(1) W_k is the pseudo-Siegel degeneration, which is not defined in the literature for satellite levels of large relative period (D.4). (2) D alone gives no a priori bounds: a cap on jumps (Lemma G) is also needed, and the error must be O(p) (exists_unbounded_of_superlinear). (3) D is implied by a priori bounds (c=1, A=sup W), so D cannot be refuted unless Problem 4.3 itself fails for the dictionary. (4) The literature proves D-type statements only with p-dependent thresholds (bounded type) or for primitive parabolic tails and the neutral model (D.2.3.B, D.2.3.C); nothing for unbounded satellite."
+  },
+  {
+   "id": "D.1",
+   "parent": "D.0",
+   "title": "Coherence of the Lean/programme formulation of D",
+   "statement": "The Lean form (all pairs k,n; two alternatives; factor c*p; error A*p; stacked annuli as the geometric form) is a sufficient but not minimal form of what the published method (Kahn, Dudko-Lyubich, Kahn-Kapiamba-Lyubich) proves. The children record the exact equivalences and weakenings that are provable now.",
+   "kind": "and",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: Mlc/Research/Stacking.lean, LevelTower.lean, Degeneration.lean",
+     "url": "repo:Mlc/Research/Stacking.lean",
+     "verified": true,
+     "what": "StackedAnnuli, linearDichotomy_of_stacked, WidthTower.linearDichotomy_iff_stacked (round model)."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Lemma 'asymptotic optimism' and Theorem D",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Super-optimism (amplification by every factor M with a threshold independent of the period, finitely many exceptional types) implies beau bounds, by the record argument."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics / order theory",
+     "analogy": "record (left-to-right maximum) argument: only levels where W exceeds all earlier ones need the dichotomy",
+     "verdict": "transfers-as-theorem",
+     "source": "Dudko-Lyubich arXiv:2309.02107, section 1.3.2 (Record Argument); KKL Lemma 'asymptotic optimism'"
+    }
+   ],
+   "pitfalls": "Weakening the hypothesis changes the Lean theorems aPrioriBounds_of_jumpCap and the fields of ProgrammeInput; the strong form should be kept as a corollary (LinearDichotomy implies SuperOptimistic)."
+  },
+  {
+   "id": "D.1.1",
+   "parent": "D.1",
+   "title": "D is implied by a priori bounds (D is not too strong)",
+   "statement": "If sup_k W_k <= B then LinearDichotomy holds with c=1, A=B (p*W_{k+n} - B*p <= 0 <= W_k), and JumpCap holds for every C0>0 with ceiling B. Hence D, G are consequences of the conclusion of Problem 4.3 for the tower of a parameter, and cannot be false unless that conclusion fails.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: WidthTower.aPrioriBounds_iff_jumpCap and LinearDichotomy in Degeneration.lean",
+     "url": "repo:Mlc/Research/Degeneration.lean",
+     "verified": true,
+     "what": "The cap is already shown to be necessary for a priori bounds; the linear dichotomy with c=1, A=sup W is a two-line check."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "logic",
+     "analogy": "a hypothesis implied by the goal (a necessary condition) cannot make the programme inconsistent",
+     "verdict": "irrelevant",
+     "source": "Mlc/Research/Consistency.lean"
+    }
+   ],
+   "pitfalls": "This says nothing about the truth of the dictionary: if the widths of the tower are not the true pseudo-Siegel degenerations, D is a statement about numbers only."
+  },
+  {
+   "id": "D.1.2",
+   "parent": "D.1",
+   "title": "Linear error <=> period-independent threshold (Kahn's M(p) bounded)",
+   "statement": "LinearDichotomy is equivalent to: for every C>0 there are c>0 and Theta>=0 such that for all k,n: W_{k+n} <= Theta, or c*p(k,n)*W_{k+n} <= W_k, or C*W_{k+n} <= W_{k+n+1}. So D asks exactly that the threshold M(p) in Kahn's theorem (|gamma_p| > M(p) implies |gamma| >= eps*p*|gamma_p|, eps absolute) can be taken independent of p. Proof: (=>) c'=c/2, Theta=2A/c; (<=) A=c*Theta.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Kahn, arXiv:math/0609045 (v3), Theorem 1.2 (label thm:length-comparison) and Theorem 'def vertical teaser' (M=M(p), absolute constant C)",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "There exists eps>0 such that for all p there exists M: |gamma_p|>M implies |gamma| >= eps p |gamma_p|; the multiplicative constant is already absolute, only the threshold depends on p."
+    },
+    {
+     "ref": "Lean proof of linearDichotomy_iff_uniformThreshold and the definition UniformThreshold (Mlc/Research/RecordArgument.lean)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Compiles against the project's oleans (lean v4.28.0); axioms: propext, Classical.choice, Quot.sound."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "threshold s_0 in the HHS distance formula: terms below the threshold are discarded, constants (K,C) depend on the threshold",
+     "verdict": "template-only",
+     "source": "Behrstock-Hagen-Sisto arXiv:1509.00632, Distance formula (label thm:distance_formula)"
+    }
+   ],
+   "pitfalls": "The equivalence does not make D easier; it identifies which uniformity is asked: the threshold, not the multiplicative constant. In the Lean counterexample towers the error p*h(p) corresponds to the threshold M(p)=h(p). The equivalence is proved in the abstract model of the towers (Lean: widths only); the identification of Theta with Kahn's M(p) is a reading, since the model has neither Kahn's maps and geodesics nor the uniformity across maps."
+  },
+  {
+   "id": "D.1.3",
+   "parent": "D.1",
+   "title": "Weaker form D*: p-independent threshold, records, wave alternative",
+   "statement": "SuperOptimistic: for all C,M>0 there are Theta,p0 with: p(k,n)>=p0 and W_{k+n}>=Theta imply M*W_{k+n} <= W_k or C*W_{k+n} <= W_{k+n+1} (at record levels also or W_{k+n-1} >= C*W_{k+n}). Then JumpCap(C0,B0) + SuperOptimistic gives APrioriBounds: take M=2, n0 with 2^{n0}>=p0, and apply the dichotomy at (m-n0,n0) where m maximizes W on [0,m1]. LinearDichotomy implies SuperOptimistic (Theta=2A/c+1, p0=2M/c), not conversely.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, section 'Super-optimism', Lemma 'asymptotic optimism'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Definition of super-optimistic families and the proof that they have beau bounds via records and Kahn's optimism theorem."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, Theorem 4.1 (case P: W(F) >= 2K) and section 1.3.2",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The proved amplification is by the factor 2 (not c*p), with threshold K >>_{p,delta,n} 1, and the Record Argument."
+    },
+    {
+     "ref": "Lean proofs of SuperOptimistic, UniformThreshold.superOptimistic, aPrioriBounds_of_superOptimistic (Mlc/Research/RecordArgument.lean)",
+     "url": "repo:Mlc/Research/RecordArgument.lean",
+     "verified": true,
+     "what": "Compile against the project's oleans; axioms: propext, Classical.choice, Quot.sound. The a priori bound is max(sum of early widths, Theta, B0/C0)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "pigeonhole / well-ordering: a maximal level of a finite prefix of the sequence exists",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL Lemma 'asymptotic optimism'"
+    }
+   ],
+   "pitfalls": "The published theorems (Dudko-Lyubich Theorem 4.1, KKL Theorem D) have exactly the form of D*, so D* is the natural target; the Lean LinearDichotomy demands more (factor proportional to p, all levels, no wave alternative)."
+  },
+  {
+   "id": "D.1.4",
+   "parent": "D.1",
+   "title": "Stacked annuli = amplification for splittable annuli (no new content)",
+   "statement": "If V minus E of level k+n is the image of a round annulus {r<|z-w0|<R} under a C^1 embedding psi of dilatation <= Kd (E=psi(closed ball r), V=psi(ball R)), then for every p it contains p disjoint concentric sub-annuli psi(r_i<|z-w0|<r_{i+1}) of modulus >= mu/(p*Kd), mu = log(R/r)/(2*pi) >= mod(V minus E)/Kd. Hence StackedAnnuli(C,c',A') is equivalent, up to the factor Kd^2, to the numerical statement c'*p*W_{k+n} <= W_k + A'*p or a jump; for a general doubly connected region the same holds with Kd=1 by uniformization. It cannot fail because the sub-annuli 'cannot be disjoint', only if D fails.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Lean: Stacking.lean (sum_extWidth_loopFamily_le, linearDichotomy_of_stacked), Collar.lean (IsCollar.ofReal_le_extWidth)",
+     "url": "repo:Mlc/Research/Stacking.lean",
+     "verified": true,
+     "what": "The proved direction is Grotzsch for disjoint sub-annuli; the splitting of a collar annulus is the same proof as IsCollar.ofReal_le_extWidth applied to psi(r_i<|z-w0|<r_{i+1})."
+    },
+    {
+     "ref": "Kahn-Lyubich, Quasi-Additivity Law, arXiv:math/0505191, introduction",
+     "url": "https://arxiv.org/abs/math/0505191",
+     "verified": true,
+     "what": "The quasi-additivity mechanism: widths of p islands in the SHALLOW surface add up (parallel law for connecting families), Y^2 <= 2XZ; it is not a concentric subdivision of the deep annulus."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Riemann surfaces / extremal length",
+     "analogy": "an annulus of modulus mu splits into p concentric annuli of modulus mu/p (extremal metric of the annulus); series law for connecting families = parallel law for loops",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:math/0505191, Appendix on extremal length (electric circuit laws)"
+    },
+    {
+     "field": "dynamics",
+     "analogy": "the docstring 'stacked annuli = analogue of quasi-additivity' conflates concentric splitting (series law, one island) with the quasi-additivity law (parallel law over p islands)",
+     "verdict": "caution",
+     "source": "Mlc/Research/Stacking.lean, docstring"
+    }
+   ],
+   "pitfalls": "StackedAnnuli is a repackaging of the inequality, not a route to it. For general doubly connected measurable regions the splitting needs uniformization (lean-hard); for annuli that are exactly psi-images of round annuli it is lean-now (the existing IsCollar is a sub-annulus and gives only the lower bound on the modulus). The real construction of the amplification sums p vertical rectangles of the shallow surface V_k minus the small sets (D.2.1)."
+  },
+  {
+   "id": "D.1.5",
+   "parent": "D.1",
+   "title": "Unit-constant comparison W_ver >= W_tot - E is unsupported",
+   "statement": "A version of the vertical-horizontal comparison with constant 1, W_ver >= W_ver + W_hor - E(p), is stated in no source: Kahn proves W_ver >= C^{-1} W_hor with an absolute C, KKL use eps<1/2, and for satellite levels the scenario of a (1-delta) part of the total degeneration inside a periodic horizontal rectangle is exactly what alternative (ii) absorbs.",
+   "kind": "leaf",
+   "status": "unclear",
+   "formal": "literature-only",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn, arXiv:math/0609045 (v3), Theorem 'def vertical teaser'",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "||W_ver|| >= C^{-1}||W_hor|| with an absolute C, for ||W_ver+W_hor|| > M(p)."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 1.3.2 (Case I vs Case II)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Satellite levels: either most of the total degeneration lies in periodic rectangles overflowing their lifts, or W_loc^ver ~_delta W_loc."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "dynamics",
+     "analogy": "the survey's wording 'W_ver >~ W_tot - O_p(1)' uses >~ (a definite proportion), not subtraction with unit constant",
+     "verdict": "caution",
+     "source": "Dudko survey arXiv:2512.24171, eq (4.2)"
+    }
+   ],
+   "pitfalls": "No counterexample is known; do not formalize the unit-constant version. The correct form is W_ver >= c*(W_ver+W_hor) - E(p) with c in (0,1) universal."
+  },
+  {
+   "id": "D.2",
+   "parent": "D.0",
+   "title": "Amplification alternative: W_k >= c*p*W_{k+n} - A*p",
+   "statement": "For the cycle of p small sets of the level k+n inside the level k, the degeneration of f_k is at least a definite proportion of the total local degeneration p*W_{k+n}, up to an additive error linear in p.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey arXiv:2512.24171, section 4.1, eqs (4.2)-(4.3)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "W_tot ~ p W(f_1) - O_p(1) from a variant of the thin-thick decomposition; W_ver >~ W_tot - O_p(1) (Kahn); W(f) >= W_ver."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, outline of the proof, eqs (intro width f), (intro width Rf)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "W(f) >= ||X^ver|| and p W(Rf) ~ ||X^ver|| + ||X^hor|| + O(p): the thin-thick error is linear in p."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "potential theory",
+     "analogy": "extremal length: widths add over disjoint regions (parallel law), harmonic sums in series (series law)",
+     "verdict": "transfers-as-theorem",
+     "source": "Mlc/Research/ExtremalLength.lean; Kahn-Lyubich arXiv:math/0505191 Appendix"
+    }
+   ],
+   "pitfalls": "The O_p(1) of the survey is O(p) at best from the topological part, but the published dynamical proofs have p-dependent thresholds that are not linear (D.2.3.A2, D.2.3.A3)."
+  },
+  {
+   "id": "D.2.1",
+   "parent": "D.2",
+   "title": "Main term: parallel law for disjoint vertical rectangles",
+   "statement": "If G_1,...,G_m are families of curves supported in pairwise disjoint measurable regions and each curve of G_i connects the outer boundary of V_k to the filled set K_k, then W(f_k) >= sum_i W(G_i) (parallel law plus monotonicity).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: extWidth_parallel_finset, extWidth_mono (ExtremalLength.lean); sum_extWidth_loopFamily_le (Stacking.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Signatures read; the finite parallel law is proved by induction."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, eq (1.1)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "W(f) >= sum over vertical rectangles W(G_i)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "electrical networks",
+     "analogy": "parallel and series laws are Kirchhoff's laws for conductance of a network of rectangles",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:math/0505191, Appendix 'Electric circuits laws'"
+    },
+    {
+     "field": "hierarchically hyperbolic spaces",
+     "analogy": "orthogonal domains give product regions in which distances add (l^1 sum), the analogue of disjoint regions in the parallel law",
+     "verdict": "template-only",
+     "source": "Behrstock-Hagen-Sisto arXiv:1509.00632"
+    }
+   ],
+   "pitfalls": "Gives only W(f_k) >= W_ver_tot; the comparison of W_ver_tot with p*W_{k+n} is D.2.2-D.2.3. For a satellite flower the small sets touch at alpha, so V minus the flower is an annulus (chi=0) and the surface must be V minus the bushes (Dudko-Lyubich) or minus pseudo-Siegel hulls."
+  },
+  {
+   "id": "D.2.2",
+   "parent": "D.2",
+   "title": "Total local weight: W_tot >= p*W_{k+n} - O(p)",
+   "statement": "The sum of the local weights of the p small sets in V_k minus the small sets is at least p*W_{k+n} - E1(p), where the local weights are 2-comparable and each equals the width W_{k+n} of the canonically renormalized level up to the thin-thick error.",
+   "kind": "and",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 3.5 (WADs of psi-bullet maps): W_bullet(F_{n,i}) = W(A_i) + O_{p_n}(1) and (1/2)W_bullet(F_{n,0}) <= W_bullet(F_{n,i}) <= W_bullet(F_{n,0})",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Read in the TeX source; the O_{p_n}(1) comes from the Thin-Thick Decomposition theorem with a constant depending only on the topological type."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "Euler characteristic additivity: chi(V minus p islands) = 1-p, so |chi| = p-1 and every error proportional to |chi| is linear in p",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:2601.21905, Theorem 3.9 and its proof"
+    }
+   ],
+   "pitfalls": "For primitive renormalization the p small sets are disjoint (|chi|=p-1); for satellite flowers one works with bushes or bouquets (Dudko-Lyubich). For pseudo-Siegel levels the relevant surface is different and this node must be re-proved."
+  },
+  {
+   "id": "D.2.2.1",
+   "parent": "D.2.2",
+   "title": "The p local weights are 2-comparable (Schwarz lemma)",
+   "statement": "For the cycle K_0,...,K_{p-1} of small sets: (1/2) W_loc(K_0) <= W_loc(K_i) <= W_loc(K_0) for all i (equivalently the hyperbolic lengths of the peripheral geodesics around K_i in V minus the cycle are 2-comparable); in Kahn-Lyubich: W_1 <= ... <= W_{p-1} <= W_0 <= 2 W_1.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, eq (3.24) (counting the degree of f on peripheral geodesics plus the Schwarz lemma)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "|gamma_i^1| = |gamma_i| for i != 1 and (1/2)|gamma_1^1| = |gamma_1|, and |gamma_i^1| >= |gamma_{i-1}|."
+    },
+    {
+     "ref": "Kahn-Lyubich, arXiv:2601.21905, Lemma 5.1",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "W_1 <= ... <= W_{p-1} <= W_0 <= 2 W_1."
+    },
+    {
+     "ref": "McMullen, Complex dynamics and renormalization, Theorem 9.3 (cited by the above)",
+     "url": "",
+     "verified": false,
+     "what": "Original source of the comparability of lengths of geodesics around small Julia sets of one period."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "complex analysis / potential theory",
+     "analogy": "Schwarz-Pick contraction of the hyperbolic metric under holomorphic maps and degree counting along the orbit (degree 2 only at the critical piece)",
+     "verdict": "transfers-as-theorem",
+     "source": "Dudko-Lyubich arXiv:2309.02107, eq (3.24)"
+    },
+    {
+     "field": "algebraic topology",
+     "analogy": "Riemann-Hurwitz / multiplicativity of degree along a branched cover",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:2601.21905, Lemma 3.12"
+    }
+   ],
+   "pitfalls": "Mathlib has the Schwarz lemma on the disc but not hyperbolic length on surfaces or covering-space comparisons of annuli; an extremal-width version would use extWidth_pullback_le with d=2 at the critical piece."
+  },
+  {
+   "id": "D.2.2.2",
+   "parent": "D.2.2",
+   "title": "Thin-thick decomposition with total error O(|chi|+|I|)",
+   "statement": "For a compact Riemann surface V with ideal marking I: W(V,I) - O(|chi(V)|+|I|) <= 2*||w_can(V,I)|| <= W(V,I), where w_can is the canonical weighted arc diagram; for V minus p islands the error is O(p). Proof: Gauss-Bonnet gives area O(|chi|) for the region bounded by the geodesic boundary, the Margulis constant makes the thin pieces disjoint, and an eps-net packing bounds the thick part of the boundary geodesics by O(area/eps).",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 3,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, arXiv:2601.21905, Theorems 3.7, 3.9, 3.10, Corollary 3.11 (Elephant Eyes, Jan 2026)",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "Theorem 3.9: W(S) - O(|chi|) <= 2 sum_alpha W(alpha) <= W(S); Theorem 3.10 for marked surfaces with O(|chi|+|I|); Corollary 3.11 for proper p-gons with O(p)."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Appendix, Theorem 'Thick-thin decomposition' (main estimate)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Restated with a full proof; also records W(I) - O(|chi|+|I|) <= w_can(I) <= W(I) per interval."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, Theorem 'Thin-Thick Decomposition' (constant C depends only on the topological type)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The earlier form, quoted from Lyubich's book section 7.6, with no rate in the topological type."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology / hyperbolic geometry",
+     "analogy": "Gauss-Bonnet: area of a hyperbolic surface = 2*pi*|chi|; the thick part of the boundary geodesics has length <= area/eps",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:2601.21905, proof of Theorem 3.9; KKL Appendix"
+    },
+    {
+     "field": "Riemann surfaces",
+     "analogy": "Maskit: for a boundary loop (bounding an annulus) extremal length m and hyperbolic length l satisfy (pi/2) m <= l <= pi m; for general simple loops only l/pi <= m <= (l/2) e^{l/2}",
+     "verdict": "transfers-as-theorem",
+     "source": "Maskit, Ann. Acad. Sci. Fenn. 10 (1985) 381-386, Proposition 1, Corollaries 1 and 3"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "Rafi-Tao: the diameter of the eps-thick part of moduli space grows like log((g+p)/eps), Bers constants for n-punctured spheres like sqrt(n): sublinear growth of geometric quantities of single objects, whereas total additive errors in degeneration grow linearly in |chi|",
+     "verdict": "caution",
+     "source": "Rafi-Tao arXiv:1108.4150; Balacheff-Parlier arXiv:0911.5149"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "Masur-Minsky and HHS distance formulas: additive errors sum over projections with thresholds",
+     "verdict": "template-only",
+     "source": "arXiv:math/9807150; arXiv:1509.00632"
+    }
+   ],
+   "pitfalls": "The per-component version has error O(|chi|) for EACH boundary component (the outer boundary may carry the whole thick part); summing p per-component bounds gives O(p^2), the 4p^2 of Kahn's bound for Z. Only the global statement gives O(p)."
+  },
+  {
+   "id": "D.2.2.3",
+   "parent": "D.2.2",
+   "title": "Planarity: at most 3p arcs, so per-arc O(1) errors sum to O(p)",
+   "statement": "A system of pairwise disjoint, pairwise non-homotopic proper arcs on a surface S has at most -3*chi(S) elements (a disk with p holes: at most 3p). Lean-friendly polygon analogue: a set S of pairwise non-crossing diagonals of a convex n-gon (pairs (i,j), i+1<j<n, (i,j) != (0,n-1), no pair with i<k<j<l) has card S <= n-3.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, QA Law, arXiv:math/0505191, section 2 (proof by F-E+V=chi, 3F=2E: -E/3 = chi)",
+     "url": "https://arxiv.org/abs/math/0505191",
+     "verified": true,
+     "what": "At most -3 chi(S) arcs; used with Lemma 'number of par classes'."
+    },
+    {
+     "ref": "Kahn-Lyubich, arXiv:2601.21905, Corollary 3.4 (at most p-2 quadrilaterals) and Lemma 6.2 ('A contains at most 3p-1 arcs')",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "Linear bounds on the number of canonical arcs, used for pigeonhole and for summing per-arc errors."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "Euler's formula for planar graphs (E <= 3V-6) / triangulations of a polygon have n-3 diagonals",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:math/0505191"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "Masur-Minsky: a family of pairwise nested-or-disjoint domains has at most 2*xi(S)-6 elements",
+     "verdict": "template-only",
+     "source": "Masur-Minsky II arXiv:math/9807150, proof of the move-distance theorem"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "Ramsey-type arguments",
+     "verdict": "irrelevant",
+     "source": "none is used in the sources read"
+    }
+   ],
+   "pitfalls": "Counting routes (sequences of islands visited) rather than disjoint arcs gives s(Top,N) = N!*(108*Top^3)^(N+1) (Lemma 'route count' of Kahn-Lyubich), the source of the superexponential threshold of the QA Law (D.2.3.A3), not planarity itself."
+  },
+  {
+   "id": "D.2.3",
+   "parent": "D.2",
+   "title": "Vertical vs horizontal: W_ver >= c*W_tot - E2(p), c universal",
+   "statement": "There are a universal c in (0,1) and a threshold independent of p such that W_ver >= c*(W_ver+W_hor) whenever the total degeneration is large (or an alternative of D.3 holds). Three alternative routes: Hubbard-tree pull-off with the Covering Lemma (Kahn, Dudko-Lyubich; bounded periods), pseudo-Siegel equidistribution (neutral model; satellite open), tame/wave analysis with bounded-topology subsurfaces (Kahn-Kapiamba-Lyubich; primitive parabolic tails).",
+   "kind": "or",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn, arXiv:math/0609045 (v3), Theorem 'def vertical teaser'",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "Primitive, bounded p: exists M(p) with ||W_ver|| >= C^{-1}||W_hor|| for ||W_ver+W_hor|| > M(p), absolute C."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "HHS: uniform constants for a fixed hierarchical structure, but the dependence on the complexity of the structure is not explicit; uniformity in complexity (17-hyperbolicity of all curve graphs, Webb's bounded geodesic image constant M(delta)) required new proofs rather than constant tracking",
+     "verdict": "caution",
+     "source": "Hensel-Przytycki-Webb arXiv:1301.5577; Webb arXiv:1301.6187"
+    }
+   ],
+   "pitfalls": "Whether the three routes extend to satellite levels is the content of Problem 4.3; KKL state only a belief that the sector renormalization of Dudko-Lyubich can be promoted to all unbounded satellite types."
+  },
+  {
+   "id": "D.2.3.A",
+   "parent": "D.2.3",
+   "title": "Route A: pull-off by Hubbard-tree entropy plus the Covering Lemma",
+   "statement": "Pull back the horizontal arc diagram by f; the Grotzsch inequality and the absence of periodic horizontal arcs (Pilgrim) with positive core entropy force a definite loss of horizontal weight, which becomes vertical weight; the Covering Lemma pushes it forward to level k. Needed for D: every p-dependent threshold in this chain bounded independently of p.",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn arXiv:math/0609045 (v3), sections 'Loss of horizontal weight', 'Horizontal and vertical weight'; Dudko-Lyubich arXiv:2309.02107, Theorem 4.1 (pull-off for non-periodic rectangles: either W(F) >= 2K or the n-th renormalization is satellite with a delta-almost periodic rectangle)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Bounded type: n >> _{p,delta} 1 and K >> _{p,delta,n} 1."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology (fixed-point theory)",
+     "analogy": "periodic arcs are periodic points of the pullback map on the finite set of arcs; Pilgrim's lemma (Thurston theory) excludes them",
+     "verdict": "template-only",
+     "source": "Kahn, Lemma 'no invariant horizontal arcs' (see Pilgrim thesis, Theorem 5.8, not read)"
+    }
+   ],
+   "pitfalls": "Route A needs positive entropy (primitive) or the dichotomy (S)/(I) with C_delta,p (satellite); for flowers with q->infinity the spiraling numbers around the flower are not bounded."
+  },
+  {
+   "id": "D.2.3.A1",
+   "parent": "D.2.3.A",
+   "title": "Combinatorial loss of horizontal weight is uniform in p",
+   "statement": "Let F be critically periodic of period p with disjoint Jordan basins and X^n horizontal weighted arc diagrams on C minus the basins with X^{n+1} <= X^n and F^*X^n dominating X^{n+1}. Then ||X^{8p}||_1 <= (1/2)||X^0||_1. Proof: at most 3p arcs, so the support stabilizes for some n <= 3p (pigeonhole); stable diagrams are aligned with the Hubbard tree; path lengths grow like 2^{lp}; a series of n pieces of width <= w has width <= w/n.",
+   "kind": "leaf",
+   "status": "published",
+   "formal": "lean-hard",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kahn, arXiv:math/0609045 (v3), Theorem 'loss-F' (label loss-F), proof in section 'Loss of horizontal weight'",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "Purely combinatorial theorem; constants 8p and 1/2 are absolute."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Appendix, Theorem C.1 (cloning a cross section of a directed graph)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "The Perron-Frobenius eigenvalue lambda_n of the n-fold clone solves h(lambda)=lambda^n, lambda_n -> 1 and lambda_n^n -> h(1) > 1: entropy per step tends to 0 like 1/p but the expansion over a period stays uniform."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics (Perron-Frobenius)",
+     "analogy": "Collatz-Wielandt: a nonnegative vector with w <= A w forces spectral radius >= 1; Hubbard matrix of the Markov tiling of the tree",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:2601.21905, Lemma 5.2 (W_n <= sum_{A_nm=1} W_m); Kahn Lemma 'entropy-center'"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "pigeonhole on at most 3p arcs",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn, Proposition 'invariance'"
+    },
+    {
+     "field": "dynamics",
+     "analogy": "satellite renormalization: zero core entropy, periodic horizontal rectangles exist",
+     "verdict": "caution",
+     "source": "Dudko survey arXiv:2512.24171, text before section 4.1; Dudko-Lyubich arXiv:2309.02107, section 1.3.2"
+    }
+   ],
+   "pitfalls": "Needs primitive combinatorics (positive entropy). For satellite levels only the dichotomy of D.3 survives."
+  },
+  {
+   "id": "D.2.3.A2",
+   "parent": "D.2.3.A",
+   "title": "Bookkeeping over 8p pull-backs: published threshold is p^{O(p)}",
+   "statement": "Kahn subtracts a constant q_n from the horizontal weights at stage n with q_0=0, q_{n+1}=3p(q_n+2) (so q_n >= (3p)^n for n>=1), obtaining the threshold M(p) = 36*p*q_{8p} >= 36*p*(3p)^{8p} in the loss of horizontal weight; further steps add C(p) (total increase), +4p in X, +4p^2 in Z and the Quasi-Invariance threshold with degree D=2^{8p}. A global bookkeeping (error O(p+|chi|) per comparison, Kahn-Lyubich Lemma 3.14) should make the whole error linear in p.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Kahn, arXiv:math/0609045 (v3), Proposition 'restrictions', Theorem 'loss of hor weight' (proof: 36 p q_{8p}), Lemma 'increase of the total', Theorem 'covering' with eqs (X-bounds), (Z-bounds)",
+     "url": "https://arxiv.org/abs/math/0609045",
+     "verified": true,
+     "what": "Explicit recursion q_{n+1}=3p(q_n+2); X <= w_ver + 4p; Z <= w^{2hor+ver} + 4p^2; D = 2^{8p}, d = 2^8."
+    },
+    {
+     "ref": "Kahn-Lyubich, arXiv:2601.21905, Lemma 3.14 (W(S^br_D) <= W(S_D') - W(S_D) + O(p+|chi|)), Corollary 5.9, Corollary 5.12, Theorem 5.13",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "Elephant eyes (p=q+O(1) unbounded): for every lambda>1 either lambda-amplification or W(S)=O_lambda(p+W_loc^T); caution: the pull-off lemmas carry unresolved author notes ('need this?', 'OK?') and constants 'depending on p'."
+    },
+    {
+     "ref": "Lean proofs of pow_le_kahnQ and kahn_threshold_ge (scratch, not in the repository)",
+     "url": "",
+     "verified": true,
+     "what": "kahnQ p n = Kahn's q_n; (3p)^n <= q_n for n>=1, hence 36 p (3p)^{8p} <= 36 p q_{8p}; compiles, standard axioms."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "Euler characteristic and Riemann-Hurwitz: |chi| of a d-sheeted unbranched cover is d*|chi|; errors tracked on the covering surfaces multiply, errors tracked on the fixed surface U minus K stay O(|chi|)=O(p)",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:2601.21905, Lemma 3.12-3.14"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "a recurrence q' = 3p*q + 6p is geometric (exponent 8p gives p^{8p}); the same step with additive bookkeeping q' = q + O(p) gives O(p^2) over 8p steps",
+     "verdict": "template-only",
+     "source": "arithmetic of the recursion above"
+    }
+   ],
+   "pitfalls": "The recursion bound q_n >= (3p)^n is a lean-now arithmetic fact documenting that the published M(p) is not linear; whether KL IV's bookkeeping removes all p^{O(p)} terms for the full dichotomy is not written in print."
+  },
+  {
+   "id": "D.2.3.A3",
+   "parent": "D.2.3.A",
+   "title": "QA Law / Covering Lemma thresholds are superexponential in p",
+   "statement": "Kahn-Lyubich Quasi-Additivity Law: there is K=K(Top) with Y >= K implying Y^2 <= 2*X*Z (and Y <= 2*xi*X under xi-separation). The proof takes K = M*s/delta with s <= N!*(108*Top^3)^{N+1} routes, Top = -chi(S) + sum #Comp dA_j >= N (N islands). The Covering Lemma has eps=eps(eta,D) with D the degree. A threshold linear in the number of islands would be a new theorem.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, The Quasi-Additivity Law in conformal geometry, Annals 169 (2009), arXiv:math/0505191, Lemma 'route count', outline of the proof (Y > 16 s/delta), Covering Lemma",
+     "url": "https://arxiv.org/abs/math/0505191",
+     "verified": true,
+     "what": "Read in the TeX source: s(Top,N)=N!(108 Top^3)^{N+1}; threshold M s/delta; Covering Lemma: Collar Assumption mod(B' minus B) > eta mod(U minus Lambda) gives mod(V minus B) < 2 eta^{-1} d^2 mod(U minus Lambda) for mod(U minus Lambda) < eps(eta,D)."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Appendix, 'Wanderers Theorem' (variant of the Covering Lemma and Quasi-Additivity Law)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Exists and is proved there in simplified form with bounded topology; statement not read in detail."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "uniform hyperbolicity of curve graphs and period-free bounded geodesic image constants were obtained by new arguments (unicorn paths, slim triangles), not by tracking constants of the original proofs",
+     "verdict": "caution",
+     "source": "Hensel-Przytycki-Webb arXiv:1301.5577; Webb arXiv:1301.6187"
+    },
+    {
+     "field": "combinatorics",
+     "analogy": "counting disjoint arcs (<= 3|chi|) instead of routes (N! (108 Top^3)^N) is the natural route to a polynomial threshold",
+     "verdict": "template-only",
+     "source": "Kahn-Lyubich arXiv:math/0505191 Lemma 'number of par classes'"
+    }
+   ],
+   "pitfalls": "The threshold enters through Y >= K with Y ~ p*W_loc, i.e. W_{k+n} >= K(p)/p; with K superexponential, the amplification needs W_{k+n} >= p^{O(p)}."
+  },
+  {
+   "id": "D.2.3.A4",
+   "parent": "D.2.3.A",
+   "title": "QA arithmetic: (sum a_i)^2 <= (4/3) b_1 sum b_i",
+   "statement": "If a_i,b_i>0, a_1=b_1 and a_{i+1} <= a_i (+) b_{i+1} (harmonic sum x(+)y = 1/(1/x+1/y)), then (sum_i a_i)^2 <= (4/3)*b_1*sum_i b_i; the constant 4/3 is sharp. Lean-friendly: for n:N, a b : N -> R positive on [0,n], a 0 = b 0, 1/a(i+1) >= 1/a i + 1/b(i+1): (sum_{i<=n} a i)^2 <= 4/3 * b 0 * sum_{i<=n} b i.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 2,
+   "sources": [
+    {
+     "ref": "Kahn-Lyubich, arXiv:math/0505191, Lemma 'harmonic sums' (proof of N. Selinger by Cauchy-Schwarz)",
+     "url": "https://arxiv.org/abs/math/0505191",
+     "verified": true,
+     "what": "Statement and proof read in the TeX source."
+    },
+    {
+     "ref": "Lean proof of harmonic_sums_sq_le (Mlc/Research/HarmonicSums.lean)",
+     "url": "repo:Mlc/Research/HarmonicSums.lean",
+     "verified": true,
+     "what": "Compiles with import Mathlib only (Finset.sq_sum_div_le_sum_sq_div for the Cauchy-Schwarz step); axioms: propext, Classical.choice, Quot.sound."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "electrical networks",
+     "analogy": "harmonic sum = resistances in series",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:math/0505191, Appendix"
+    }
+   ],
+   "pitfalls": "The number N of islands does not appear in the inequality; the dependence of the QA Law on N comes only from counting (D.2.3.A3). A finite series law (sum of extremal lengths of n families in disjoint regions) plus AM-HM would give Kahn's 'harmonic sum <= w/n'."
+  },
+  {
+   "id": "D.2.3.B",
+   "parent": "D.2.3",
+   "title": "Route B: pseudo-Siegel equidistribution (neutral published)",
+   "statement": "Satellite analogue of the neutral Equidistribution Theorem: with K=degeneration of the level around the (pseudo-)Siegel hull, every level-m combinatorial interval I has W^+_3(I) = O(K/q_{m+1} + 1) with an absolute constant, vertical degeneration is ~ |J|K at shallow scales and O(1) per interval at deep scales: amplification with error O(1) per interval, O(q) in total.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Luo-Lyubich, Uniform a priori bounds for neutral renormalization, Variation II, arXiv:2509.23031, Equidistribution Theorem (section 1)",
+     "url": "https://arxiv.org/abs/2509.23031",
+     "verified": true,
+     "what": "Eventually-golden-mean Siegel disks: cases (A) deep: W^{+,ver}=O(1); (B) transitional: O(l_m K); (C) shallow: W^{+,ver} ~ |J|K; in all cases W^+_3(I)=O(K/q_{m+1}+1); absolute K-bar."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Main Theorem (uniform bounds): W^+_3(I) <= K-bar for all bounded-type Siegel polynomials, K-bar absolute",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Uniform in the size of the continued-fraction entries; proof by Covering Lemma + Snake-Lair Lemma with absolute thresholds (the topology is that of ONE pseudo-Siegel disk)."
+    },
+    {
+     "ref": "Dudko survey arXiv:2512.24171, section 4.4, Theorem 4.2 and Figure 14 (right loop)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "The proposed strategy for the satellite case (antirenormalization relative to beta); open."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "algebraic topology",
+     "analogy": "replacing p holes by one pseudo-Siegel hull makes |chi| bounded, removing the topological error source (cf. the bounded-topology subsurface of KKL)",
+     "verdict": "template-only",
+     "source": "Kahn-Kapiamba-Lyubich arXiv:2606.27272, outline of the proof"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "twisting contributes log terms to Teichmueller distance (Rafi), matching the O(ln m) loss in the Wave Lemma",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584, Theorem 1.1"
+    }
+   ],
+   "pitfalls": "The published equidistribution is for neutral maps (eventually golden mean in the psi-bullet version); the satellite case needs pseudo-Siegel disks that do not exist yet (D.4). Cited by the survey as a strategy, not a theorem."
+  },
+  {
+   "id": "D.2.3.C",
+   "parent": "D.2.3",
+   "title": "Route C: tame/wave, bounded-topology subsurfaces (primitive tails)",
+   "statement": "For parabolically b-bounded primitive renormalizations, for every M there is a finite exceptional set such that q, W(RF) >=_{b,M} 1 imply W(F) >= M*W(RF): amplification with a threshold independent of the period (super-optimism). The proof splits into a tame case (values on the Hubbard tree, unbounded topology replaced by a bounded-topology subsurface) and a wave case (Wave Lemma with unbounded iterates handled by near-translation). Open for satellite or pseudo-Siegel levels.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272, Theorem D, Theorem 3.6 (life improvement), Proposition 'trichotomy' (amplification | tame | wide controllable waves)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "Statements read in the TeX source; Theorem 3.6 numbering from the HTML version. The authors list the satellite case as expected to follow from the sector renormalization of Dudko-Lyubich."
+    },
+    {
+     "ref": "Kahn-Lyubich, Elephant Eyes, arXiv:2601.21905, Corollary 5.9, Theorem 5.13",
+     "url": "https://arxiv.org/abs/2601.21905",
+     "verified": true,
+     "what": "One little Julia set per limb, p=q+O(1) unbounded: either lambda-amplification or W(S)=O_lambda(p+W_loc^T)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "cloning of a cross section of a directed graph lengthens the translation chain while keeping lambda^n bounded",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL Theorem C.1"
+    },
+    {
+     "field": "geometric group theory",
+     "analogy": "restriction to a bounded-topology piece of a hierarchy: only the large projections matter",
+     "verdict": "template-only",
+     "source": "Masur-Minsky II arXiv:math/9807150; BHS arXiv:1509.00632"
+    }
+   ],
+   "pitfalls": "The unbounded topology is confined to a translation region, which is specific to primitive near-cusp types; the satellite flower with q petals has a rotation, not a translation, near alpha and periodic rectangles. DKLP (elephant puzzles) and DKL (virtual renormalization) are cited as in preparation (unverified)."
+  },
+  {
+   "id": "D.3",
+   "parent": "D.0",
+   "title": "Jump alternative: W_{k+n+1} >= C*W_{k+n} when amplification fails",
+   "statement": "If the amplification fails at (k,n) because most of the degeneration lies in combinatorially invariant (periodic) horizontal rectangles G between small sets, then a (1-delta) part of G overflows its lift G', the Grotzsch inequality gives W(G minus G') >= C_delta*W(G), and the Wave Lemma / preperiodic bouquets convert this into either a jump W(f_{k+n+1}) >= C_delta*W(f_{k+n}) or a wide wave at the shallow level (D.3.4).",
+   "kind": "and",
+   "status": "open",
+   "formal": "lean-hard",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey arXiv:2512.24171, section 4.3, eq (4.6)",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "W(G minus G') >= C_delta W(G), C_delta -> infinity as delta -> 0; Wave Lemma turns it into W(f_2)."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 6 (Theorem 'sat pull off')",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "For every bound p-bar on the periods and small delta there is C_{delta,p-bar} -> infinity with: either W_bullet(F_2) >= C_delta K or W_bullet(F) >= C_delta K; also with F=R^{n}G: either W_bullet(R^{n+2}G) >= C_delta K or W_bullet(F) >= C_delta K, independent of n."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "geometric group theory",
+     "analogy": "Dehn twisting around a curve of large winding costs log(twist) in Teichmueller distance: spiraling numbers around the flower enter only logarithmically",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584, Theorem 1.1; Minsky product regions (quoted as Theorem 2.4 there)"
+    }
+   ],
+   "pitfalls": "C_delta must not depend on p; in the bounded case it depends on p-bar through the spiraling parameters (q=10 p-bar). Lemma G (jump cap) is a separate lemma of cluster G."
+  },
+  {
+   "id": "D.3.1",
+   "parent": "D.3",
+   "title": "Grotzsch arithmetic: W(G minus G') >= delta^{-1} W(G)",
+   "statement": "If curves of a family Gamma overflow two families in series (Gamma_1 in region Omega_1, Gamma_2 in a disjoint region Omega_2) and the second carries the fraction 1-delta of the extremal length of Gamma (hlift: (1-delta) L(Gamma) <= L(Gamma_2)), then W(Gamma_1) >= delta^{-1} W(Gamma); C_delta = delta^{-1} -> infinity.",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Lean: extWidth_ge_of_series (Mlc/Research/ExtremalLength.lean)",
+     "url": "repo:Mlc/Research/ExtremalLength.lean",
+     "verified": true,
+     "what": "Already proved in Lean from extLength_series."
+    },
+    {
+     "ref": "Dudko-Lyubich arXiv:2309.02107, Figure 5 caption",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "The same Grotzsch inequality in the dynamical picture."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "electrical networks",
+     "analogy": "series law: resistances add",
+     "verdict": "transfers-as-theorem",
+     "source": "Kahn-Lyubich arXiv:math/0505191 Appendix"
+    }
+   ],
+   "pitfalls": "The hypotheses (overflow of the periodic lift, fraction 1-delta) are the dynamical content; delta must be fixed independently of p."
+  },
+  {
+   "id": "D.3.2",
+   "parent": "D.3",
+   "title": "Wave Lemma: W(U minus T) >=_M W(S), loss 2^{-n}/3 with n <= M^3",
+   "statement": "For a wave S above a side of a little Julia set in a forward-invariant hull T, W(U minus T) >= c(M) W(S), where M is the total number of sides. In the proof the iterate f^n with n <= M^3 has degree 2^n, giving the loss 2^{-n}/3, and a buffer-removal lemma loses O(ln m) for degree-m coverings. For M ~ p this constant is not p-uniform.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 4,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 5 (Wave Lemma and its proof)",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Read in the TeX source: W(V minus T) >= 2^{-n}(1/3) W(S) in the 'vertical' case; otherwise a wave of width >= (4/3)K - O_M(1) is produced and the argument is repeated."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, outline (wave case)",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "For waves localized in one limb the near-translation allows unbounded iterates to be treated like one iterate (primitive parabolic tails)."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "Lean skeleton",
+     "analogy": "pullback law W(Gamma_X) <= d*W(Gamma_Y) with area multiplicity d=2^n of f_c^n",
+     "verdict": "transfers-as-theorem",
+     "source": "Lean: extWidth_pullback_le, extWidth_le_pow_two_mul_fc_iterate (AreaMultiplicity.lean)"
+    },
+    {
+     "field": "Teichmueller theory",
+     "analogy": "log-size loss for twisting/winding versus exponential loss from the degree of iterates",
+     "verdict": "template-only",
+     "source": "Rafi arXiv:math/0509584"
+    }
+   ],
+   "pitfalls": "A p-uniform Wave Lemma needs a univalent (degree-bounded) push-forward by large iterates; for satellite flowers the dynamics near alpha is a rotation by p/q, not a translation."
+  },
+  {
+   "id": "D.3.3",
+   "parent": "D.3",
+   "title": "Conversion to the deeper level: W(f_{k+n+1}) >= C*W(f_{k+n})",
+   "statement": "A delta-almost periodic rectangle R between neighbouring bushes of width K >> 1 yields, for the next renormalizations, W_bullet(F_2) >= C_delta*K or W_bullet(F) >= C_delta*K; read in levels: either the deeper level jumps, W(f_{k+n+1}) >= C_delta*W(f_{k+n}), or the shallow level is C_delta times more degenerate.",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 1.3.2 and Theorem 'sat pull off'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Published for bounded relative periods (C_delta=C_{delta,p-bar}); the second case of the satellite pull-off is the wave."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "dynamics",
+     "analogy": "Teichmueller contraction W_bullet(f_n)=O(Delta^n) excludes the jump when C_delta > Delta",
+     "verdict": "caution",
+     "source": "Dudko-Lyubich arXiv:2309.02107, Proposition 2.7; fails for unbounded p, which is why Lemma G is needed"
+    }
+   ],
+   "pitfalls": "C_delta depends on p-bar through spiraling numbers around the satellite flower; for q->infinity the spiraling can reach q."
+  },
+  {
+   "id": "D.3.4",
+   "parent": "D.3",
+   "title": "Third alternative: wave at the shallow level (harmless at records)",
+   "statement": "The proved satellite dichotomy has three alternatives: amplification, jump of the deeper level, or W(f_{k+n-1}) >= C*W(f_{k+n}) (a wave). At a record level m (W_m >= W_j for all j<m) the third alternative is impossible for C>1, so it is absorbed by the Record Argument; the Lean LinearDichotomy omits it and asks the two-alternative dichotomy at all pairs (k,n).",
+   "kind": "leaf",
+   "status": "provable",
+   "formal": "lean-now",
+   "difficulty": 1,
+   "sources": [
+    {
+     "ref": "Dudko-Lyubich, arXiv:2309.02107, section 1.3.2: 'In the latter case, the Wave Lemma implies W_bullet(f_{n-1}) >> W_bullet(f_n) and the Record Argument is applicable'",
+     "url": "https://arxiv.org/abs/2309.02107",
+     "verified": true,
+     "what": "Statement read in the HTML and TeX."
+    },
+    {
+     "ref": "Kahn-Kapiamba-Lyubich, arXiv:2606.27272, Proposition 'trichotomy'",
+     "url": "https://arxiv.org/abs/2606.27272",
+     "verified": true,
+     "what": "M-amplification, M-tame, or M-wide controllable waves."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "combinatorics",
+     "analogy": "left-to-right maxima: a contradiction with maximality eliminates alternatives that increase W backwards",
+     "verdict": "transfers-as-theorem",
+     "source": "KKL Lemma 'asymptotic optimism'"
+    }
+   ],
+   "pitfalls": "At non-record levels the Lean LinearDichotomy can fail for towers with transient spikes although the record-level trichotomy holds; the survey's two-alternative statement (4.6) is a simplification."
+  },
+  {
+   "id": "D.4",
+   "parent": "D.0",
+   "title": "Object: the pseudo-Siegel degeneration of satellite levels",
+   "statement": "W_k in Lemma D is the degeneration of level k after regularization by pseudo-Siegel disks (PS1-PS3) at satellite levels of large relative period. Such disks and their degeneration are not defined in the literature (this is Problem 4.3 itself); for quadratic-like widths the statement would concern towers that lack a priori bounds (classes like QG_N).",
+   "kind": "leaf",
+   "status": "open",
+   "formal": "literature-only",
+   "difficulty": 5,
+   "sources": [
+    {
+     "ref": "Dudko survey arXiv:2512.24171, section 4.4, Theorem 4.2, Figure 14 and Problem 4.3",
+     "url": "https://arxiv.org/abs/2512.24171",
+     "verified": true,
+     "what": "Pseudo-Siegel disks for neutral maps; the right loop of Figure 14 as the strategy for the near-neutral satellite case."
+    },
+    {
+     "ref": "Dudko-Lyubich, arXiv:2210.09280, Definition 'pseudo-Siegel bounds'",
+     "url": "https://arxiv.org/abs/2210.09280",
+     "verified": true,
+     "what": "Nested pseudo-Siegel disks, almost invariant under f^{q_{m+1}}, with bounded geometry of the tilings of their boundaries."
+    },
+    {
+     "ref": "ROADMAP.md literature pass (Soerensen; Cheraghi-Shishikura arXiv:1509.07843, class QG_N lacks quadratic-like a priori bounds)",
+     "url": "repo:ROADMAP.md",
+     "verified": false,
+     "what": "Quoted from the repository; not re-verified here."
+    }
+   ],
+   "bfs": [
+    {
+     "field": "dynamics",
+     "analogy": "neutral case (Theorem 4.2) as the model situation",
+     "verdict": "template-only",
+     "source": "Dudko-Lyubich arXiv:2210.09280; Dudko-Luo-Lyubich arXiv:2509.23031"
+    }
+   ],
+   "pitfalls": "Any proof of D needs this definition first; KKL write that the authors of the neutral paper believe their sector renormalization can be promoted to all forms of unbounded satellite renormalization (a belief, not a theorem)."
+  }
+ ]
+}

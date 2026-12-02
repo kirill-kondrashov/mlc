@@ -1,0 +1,141 @@
+{
+ "agent": "riem",
+ "closures": [
+  {
+   "entry": "R224",
+   "leaves": [
+    "FD.1.4.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Riem.not_eventually_const_of_proper",
+    "MLC.Foundations.Riem.finite_fiber_of_proper",
+    "MLC.Foundations.Riem.eventually_deriv_ne_zero_of_proper",
+    "MLC.Foundations.Riem.PolynomialLike.finite_fiber",
+    "MLC.Foundations.Riem.PolynomialLike.finite_fiberMult_support",
+    "MLC.Foundations.Riem.PolynomialLike.eventually_deriv_ne_zero"
+   ],
+   "verdict": "closed",
+   "note": "For U, V open, f holomorphic on U, f(U) ⊆ V, U ∩ f⁻¹(K) compact for compact K ⊆ V: f is constant near no point, every fibre is finite, critical points are isolated. Boundedness is not needed. Applied to WDY.PolynomialLike: the finsum in fiberMult runs over a finite set."
+  },
+  {
+   "entry": "R59",
+   "leaves": [
+    "G.3.1.5.2.3"
+   ],
+   "lean": [
+    "MLC.Foundations.Riem.riemann_mapping",
+    "MLC.Foundations.Riem.existsUnique_isRiemannMap",
+    "MLC.Foundations.Riem.exists_holomorphic_inverse"
+   ],
+   "verdict": "partial",
+   "note": "Provides the conformal bijection φ: V → 𝔻 (any normalization φ(a)=0, φ'(a)>0, holomorphic inverse, uniqueness) for simply connected open V ⊊ ℂ. Missing: the Grötzsch modulus μ_G, extremality of the slit disc, conformal invariance of the repository's loop width, hence the bound φ(E) ⊆ {|z| ≤ ρ(m0)}."
+  },
+  {
+   "entry": "R206",
+   "leaves": [
+    "V.3.3.5.2.2.4.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Riem.riemann_mapping",
+    "MLC.Foundations.Riem.domainPseudoHyp_eq",
+    "MLC.Foundations.Riem.pseudoHyp_indep"
+   ],
+   "verdict": "partial",
+   "note": "Provides the Riemann map φ: Ω → 𝔻 with φ(c)=0 for Jordan (simply connected) Ω, and the conformally invariant pseudo-hyperbolic distance |φ(c′)| = domainPseudoHyp Ω c c′, independent of φ. Missing: Grötzsch's inequality μ ≤ log(4/r)/2π (still a hypothesis of WV2.hypDist_le_of_modulus)."
+  },
+  {
+   "entry": "R209",
+   "leaves": [
+    "VT.2.2.2.2.2.1"
+   ],
+   "lean": [
+    "MLC.Foundations.Riem.domainPseudoHyp_eq",
+    "MLC.Foundations.Riem.domainPseudoHyp_anti",
+    "MLC.Foundations.Riem.domainPseudoHyp_conformal",
+    "MLC.Foundations.Riem.norm_mobius_le_of_mapsTo_ball",
+    "MLC.Foundations.Riem.exists_isConformalOntoDisc"
+   ],
+   "verdict": "partial",
+   "note": "For simply connected Ω ⊊ ℂ: pseudo-hyperbolic distance defined via any Riemann map (well defined: automorphisms of 𝔻 classified), monotone under inclusion (Schwarz–Pick), conformally invariant, explicit on the disc. Missing: hyperbolic distance 2·artanh with triangle inequality, the disc comparison B(z, dist(z,∂Ω)) and the chaining; non-simply-connected Ω."
+  },
+  {
+   "entry": "R201",
+   "leaves": [
+    "D.1.4.3",
+    "D.4.2.2.2"
+   ],
+   "lean": [
+    "MLC.Foundations.Riem.riemann_mapping",
+    "MLC.Foundations.Riem.exists_conformal_of_isSimplyConnected"
+   ],
+   "verdict": "partial",
+   "note": "Only the simply connected step: V is conformally equivalent to 𝔻 (and to any simply connected proper domain). Missing: uniformization of the ring V∖E onto a round annulus, conformal invariance of the C¹ loop width, the hyperbolic core geodesic of the annulus."
+  }
+ ],
+ "theorems": [
+  {
+   "name": "MLC.Foundations.Riem.montel",
+   "statement": "Montel: a locally uniformly bounded sequence of holomorphic functions on an open U ⊆ ℂ has a subsequence converging locally uniformly on U to a holomorphic function."
+  },
+  {
+   "name": "MLC.Foundations.Riem.hurwitz_zero_free",
+   "statement": "Hurwitz: a locally uniform limit of zero-free holomorphic functions on a connected open set is zero-free or identically zero."
+  },
+  {
+   "name": "MLC.Foundations.Riem.hurwitz_injOn",
+   "statement": "Hurwitz: a locally uniform limit of injective holomorphic functions on a connected open set is injective or constant."
+  },
+  {
+   "name": "MLC.Foundations.Riem.exists_log_of_isSimplyConnected",
+   "statement": "A zero-free holomorphic function on a simply connected open set has a holomorphic logarithm (lift through the exp covering, continuous logs are holomorphic)."
+  },
+  {
+   "name": "MLC.Foundations.Riem.exists_sqrt_of_isSimplyConnected",
+   "statement": "A zero-free holomorphic function on a simply connected open set has a holomorphic square root; convex open sets and discs have the square root property."
+  },
+  {
+   "name": "MLC.Foundations.Riem.deriv_ne_zero_of_injOn",
+   "statement": "An injective holomorphic function on an open set has nonvanishing derivative (via removable singularities, no argument principle)."
+  },
+  {
+   "name": "MLC.Foundations.Riem.exists_holomorphic_inverse",
+   "statement": "An injective holomorphic map on an open set has open image and a holomorphic inverse."
+  },
+  {
+   "name": "MLC.Foundations.Riem.riemann_mapping_of_hasSqrtProperty",
+   "statement": "Riemann mapping theorem for connected open U ⊊ ℂ with the square root property: holomorphic bijection onto the disc, F a = 0, F'(a) > 0, holomorphic inverse."
+  },
+  {
+   "name": "MLC.Foundations.Riem.riemann_mapping",
+   "statement": "Riemann mapping theorem for simply connected open U ⊊ ℂ (Mathlib's IsSimplyConnected), with holomorphic inverse and normalization at a."
+  },
+  {
+   "name": "MLC.Foundations.Riem.existsUnique_isRiemannMap",
+   "statement": "The normalized Riemann map (F a = 0, F'(a) > 0) exists and is unique on U."
+  },
+  {
+   "name": "MLC.Foundations.Riem.eq_mul_mobius_of_bijOn_ball",
+   "statement": "Every holomorphic bijection of the unit disc is a rotation composed with a Möbius map (w − c)/(1 − c̄w)."
+  },
+  {
+   "name": "MLC.Foundations.Riem.norm_mobius_le_of_mapsTo_ball",
+   "statement": "Schwarz–Pick: holomorphic self-maps of the disc do not increase the pseudo-hyperbolic distance."
+  },
+  {
+   "name": "MLC.Foundations.Riem.pseudoHyp_indep",
+   "statement": "Two conformal bijections of U onto the disc induce the same pseudo-hyperbolic distance on U."
+  },
+  {
+   "name": "MLC.Foundations.Riem.isSimplyConnected_iff_hasSqrtProperty",
+   "statement": "A connected open subset of ℂ is simply connected iff every zero-free holomorphic function on it has a holomorphic square root."
+  },
+  {
+   "name": "MLC.Foundations.Riem.not_isSimplyConnected_compl_zero",
+   "statement": "Open sets containing the unit circle and omitting 0 lack square roots; the punctured plane is not simply connected."
+  },
+  {
+   "name": "MLC.Foundations.Riem.finite_fiber_of_proper",
+   "statement": "Fibres of a proper holomorphic map between open subsets of ℂ are finite; its critical points are isolated."
+  }
+ ]
+}

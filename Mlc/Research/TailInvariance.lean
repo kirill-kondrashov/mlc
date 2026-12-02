@@ -3,11 +3,11 @@ import Mlc.Research.Degeneration
 /-!
 # Tail invariance of the degeneration tower
 
-The open lemmas of Problem 4.3 (`Mlc/Research/Problem43.lean`) are statements about the
-renormalization tower `f = f₀, f₁, …` of a parameter: the Teichmüller contraction TC′
-(`Teichmuller`), the cap G on the jumps at the levels of large relative period
-(`LargePeriodJumpCap`) and the linear dichotomy D (`LinearDichotomy`). This module proves that
-each of them, and the a priori bounds that they give, depends on a tail of the tower only.
+The lemmas of Problem 4.3 (`Mlc/Research/Problem43.lean`) are statements about the
+renormalization tower `f = f₀, f₁, …` of a parameter: the cap G on the jumps at the levels of
+large relative period (`LargePeriodJumpCap`) and the linear dichotomy D (`LinearDichotomy`), and
+the one-step contraction (`Teichmuller`) that the programme no longer needs. This module proves
+that each of them, and the a priori bounds that they give, depends on a tail of the tower only.
 
 **Tuning and untuning.** Tuning with an `n`-step prefix maps the Mandelbrot set onto a little
 copy of itself. In the model of `Mlc/Research/Degeneration.lean`, with abstract real widths,
@@ -345,7 +345,8 @@ theorem aPrioriBounds_of_shift_tails {n P₀ : ℕ} {C₀ B₀ : ℝ} (hC : 0 < 
     (hD : (T.shift n).LinearDichotomy) : T.APrioriBounds :=
   (T.aPrioriBounds_shift_iff n).mp ((T.shift n).aPrioriBounds_of_tails hC hT hL hD)
 
-/-- **The three lemmas of Problem 4.3 are tail-invariant.** The Teichmüller contraction, the cap
+/-- **The one-step contraction, the cap and the dichotomy are tail-invariant.** The one-step
+Teichmüller contraction, the cap
 on the jumps at the levels of large relative period and the dichotomy with a linear error hold
 for a tower if and only if they hold for the tower with its first `n` levels removed. -/
 theorem lemmas_shift_iff (n : ℕ) :
