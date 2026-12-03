@@ -216,10 +216,12 @@
     "MLC.Foundations.Form.ProperHolomorphic.sum_divisor_eq_of_mem",
     "MLC.Foundations.Form.ProperHolomorphic.fibre_bound_of_regular_value",
     "MLC.Foundations.Form.ProperHolomorphic.areaMultiplicity_of_regular_value",
+    "MLC.Foundations.Qc.curveMeasure_eq_loopMeasure_of_injOn",
+    "MLC.Foundations.Qc.lintegral_trace_eq_of_injOn",
     "MLC.Foundations.Form.virtualComparison_of_degree_bound"
    ],
    "verdict": "partial",
-   "note": "Φ_l(c)=f_c^l(c) is entire; moduli bounds mod(level k)≤d_k·W(loops k) with d_k≤D give VirtualComparison with K_d=D and the virtual transfer. For the area hypothesis of V.6.3.2.2.1, at most d distinct preimages in the open source give the weighted area bound with factor d. For proper holomorphic maps with bounded source and preconnected target, the size of one regular fibre supplies d, using constancy of the total zero order. The annulus application still needs the proper maps at the virtual levels, a uniform degree bound, transport of crossing arcs and the loop/crossing comparisons on both annuli."
+   "note": "Φ_l(c)=f_c^l(c) is entire; moduli bounds mod(level k)≤d_k·W(loops k) with d_k≤D give VirtualComparison with K_d=D and the virtual transfer. For the area hypothesis of V.6.3.2.2.1, at most d distinct preimages in the open source give the weighted area bound with factor d. For proper holomorphic maps with bounded source and preconnected target, the size of one regular fibre supplies d, using constancy of the total zero order. For a simple C¹ loop the Hausdorff trace measure equals the parametrized loop measure, so both models give the same length for each measurable weight. The annulus application still needs the proper maps at the virtual levels, a uniform degree bound, transport of crossing arcs and the loop/crossing comparisons on both annuli."
   },
   {
    "entry": "R237",
