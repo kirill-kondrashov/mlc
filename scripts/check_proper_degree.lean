@@ -65,6 +65,48 @@ example : analyticOrderAt (𝕜 := ℂ) (fun z : ℂ => z ^ 2) 0 = 2 := by
   change analyticOrderAt ((id : ℂ → ℂ) ^ 2) 0 = 2
   simp [analyticOrderAt_pow analyticAt_id]
 
+private lemma disk_nonempty : disk.Nonempty := ⟨0, mem_ball_self (by norm_num)⟩
+
+example : ∃ w ∈ disk, (disk ∩ id ⁻¹' {w}).ncard = 1 ∧ ∀ z ∈ disk, id z = w → deriv id z ≠ 0 := by
+  obtain ⟨w, hw, _, hreg⟩ := proper_id.exists_regular_value isBounded_ball disk_nonempty
+    (convex_ball _ _).isPreconnected
+  refine ⟨w, hw, ?_, hreg⟩
+  rw [preimage_id, inter_eq_right.mpr (singleton_subset_iff.mpr hw), ncard_singleton]
+
+-- The regular-value witness for the square map has a preimage and avoids the branch value.
+example : ∃ w ∈ ball (0 : ℂ) 4, w ≠ 0 ∧ (∃ z ∈ disk, z ^ 2 = w) ∧
+    ∀ z ∈ disk, z ^ 2 = w → deriv (fun t : ℂ => t ^ 2) z ≠ 0 := by
+  obtain ⟨w, hw, ⟨z, hz, he⟩, hreg⟩ := properHolomorphic_sq.exists_regular_value
+    isBounded_ball disk_nonempty (convex_ball _ _).isPreconnected
+  refine ⟨w, hw, ?_, ⟨z, hz, he⟩, hreg⟩
+  rintro rfl
+  exact hreg 0 (mem_ball_self (by norm_num)) (by norm_num) (by simp)
+
+-- Each map supplies its own area factor without choosing a target value in advance.
+example : ∃ d : ℕ, 0 < d ∧ (∀ w : ℂ, {z ∈ disk | id z = w}.encard ≤ (d : ℕ∞)) ∧
+    AreaMultiplicity (volume.restrict disk) volume id (fun _ => 1) d := by
+  simpa using proper_id.exists_pos_fibre_bound isBounded_ball disk_nonempty
+    (convex_ball _ _).isPreconnected
+
+example : ∃ d : ℕ, 2 ≤ d ∧ (∀ w : ℂ, {z ∈ disk | z ^ 2 = w}.encard ≤ (d : ℕ∞)) ∧
+    AreaMultiplicity (volume.restrict disk) volume (fun z : ℂ => z ^ 2)
+      (fun z => ENNReal.ofReal ‖deriv (fun t : ℂ => t ^ 2) z‖) d := by
+  obtain ⟨d, _, hbound, harea⟩ := properHolomorphic_sq.exists_pos_fibre_bound isBounded_ball
+    disk_nonempty (convex_ball _ _).isPreconnected
+  refine ⟨d, ?_, hbound, harea⟩
+  have h := hbound 1
+  have hfin : {z ∈ disk | z ^ 2 = 1}.Finite := properHolomorphic_sq.finite_fibre isBounded_ball 1
+  rw [← hfin.cast_ncard_eq, square_base] at h
+  exact_mod_cast h
+
+-- An empty source satisfies properness, and every fibre is empty.
+example : ProperHolomorphic id (∅ : Set ℂ) disk ∧
+    ¬ ∃ w ∈ disk, ((∅ : Set ℂ) ∩ id ⁻¹' {w}).Nonempty := by
+  refine ⟨⟨isOpen_empty, isOpen_ball, fun _ hz => hz.elim, differentiable_id.differentiableOn,
+    fun K _ _ => by simp⟩, by simp⟩
+
 #print axioms MLC.Foundations.Form.ProperHolomorphic.sum_divisor_eq_of_mem
 #print axioms MLC.Foundations.Form.ProperHolomorphic.fibre_bound_of_regular_value
 #print axioms MLC.Foundations.Form.ProperHolomorphic.areaMultiplicity_of_regular_value
+#print axioms MLC.Foundations.Form.ProperHolomorphic.exists_regular_value
+#print axioms MLC.Foundations.Form.ProperHolomorphic.exists_pos_fibre_bound

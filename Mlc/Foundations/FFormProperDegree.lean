@@ -7,6 +7,8 @@ import Mlc.Foundations.FWindHurwitz
 
 Rouché's theorem preserves the total zero order in small disjoint disks around a fibre.
 Properness ensures these disks contain the entire fibre over every nearby value.
+A nonempty bounded source and a preconnected target then supply a nonempty regular
+fibre whose cardinality bounds all fibres and gives the area multiplicity factor.
 -/
 
 namespace MLC.Foundations.Form.ProperHolomorphic
@@ -196,6 +198,26 @@ theorem fibre_bound_of_regular_value (h : ProperHolomorphic f U V)
     rw [hempty, encard_empty]
     exact zero_le _
 
+/-- A proper holomorphic map with nonempty bounded source and preconnected target has
+a regular value in the target with a nonempty fibre. -/
+theorem exists_regular_value (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+    (hne : U.Nonempty) (hV : IsPreconnected V) :
+    ∃ w ∈ V, (U ∩ f ⁻¹' {w}).Nonempty ∧ ∀ z ∈ U, f z = w → deriv f z ≠ 0 := by
+  obtain ⟨z₀, hz₀⟩ := hne
+  obtain ⟨r, hr, hK⟩ := nhds_basis_closedBall.mem_iff.mp (h.isOpen_cod.mem_nhds (h.mapsTo hz₀))
+  have hcrit := h.finite_critical_of_compact hU hK (isCompact_closedBall _ _)
+  obtain ⟨w, hw, hwcrit⟩ := (infinite_of_mem_nhds (f z₀) (ball_mem_nhds _ hr)).exists_notMem_finite
+    (hcrit.image f)
+  have hwK := ball_subset_closedBall hw
+  have hreg : ∀ z ∈ U, f z = w → deriv f z ≠ 0 := by
+    intro z hz he hd
+    exact hwcrit ⟨z, ⟨⟨hz, by simpa only [mem_preimage, he] using hwK⟩, hd⟩, he⟩
+  refine ⟨w, hK hwK, ?_, hreg⟩
+  have hpos : 0 < {z ∈ U | f z = f z₀}.encard := encard_pos.mpr ⟨z₀, hz₀, rfl⟩
+  have hbound := h.fibre_bound_of_regular_value hU hV (hK hwK) hreg (f z₀)
+  apply (ncard_pos (h.finite_fibre hU w)).mp
+  exact_mod_cast hpos.trans_le hbound
+
 /-- The sharp area factor supplied by a single regular fibre. -/
 theorem areaMultiplicity_of_regular_value (h : ProperHolomorphic f U V)
     (hU : Bornology.IsBounded U) (hV : IsPreconnected V) {w₀ : ℂ} (hw₀ : w₀ ∈ V)
@@ -203,5 +225,15 @@ theorem areaMultiplicity_of_regular_value (h : ProperHolomorphic f U V)
     AreaMultiplicity (volume.restrict U) volume f (fun z => ENNReal.ofReal ‖deriv f z‖)
       {z : ℂ | z ∈ U ∧ f z = w₀}.ncard :=
   areaMultiplicity_of_fibre_bound h.isOpen_dom h.holo (h.fibre_bound_of_regular_value hU hV hw₀ hreg)
+
+/-- The cardinality of a nonempty regular fibre supplies a positive finite bound for
+all distinct fibres and the same factor in the area inequality. -/
+theorem exists_pos_fibre_bound (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+    (hne : U.Nonempty) (hV : IsPreconnected V) :
+    ∃ d : ℕ, 0 < d ∧ (∀ w : ℂ, {z ∈ U | f z = w}.encard ≤ (d : ℕ∞)) ∧
+      AreaMultiplicity (volume.restrict U) volume f (fun z => ENNReal.ofReal ‖deriv f z‖) d := by
+  obtain ⟨w, hw, hF, hreg⟩ := h.exists_regular_value hU hne hV
+  exact ⟨(U ∩ f ⁻¹' {w}).ncard, hF.ncard_pos (h.finite_fibre hU w),
+    h.fibre_bound_of_regular_value hU hV hw hreg, h.areaMultiplicity_of_regular_value hU hV hw hreg⟩
 
 end MLC.Foundations.Form.ProperHolomorphic
