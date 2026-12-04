@@ -75,6 +75,7 @@ import Mlc.Foundations.FQcCurve
 import Mlc.Foundations.FQcAdmissible
 import Mlc.Foundations.FQcRect
 import Mlc.Foundations.FQcDef
+import Mlc.Foundations.FQcCrossing
 import Mlc.Foundations.FQcGrotzsch
 import Mlc.Foundations.FQcAnnulus
 import Mlc.Foundations.FQcBeltrami
