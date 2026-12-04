@@ -14,8 +14,8 @@ quasiconformal mappings*, ch. I).
   on `[0, 1)`: arcs, and Jordan curves (`γ 0 = γ 1`). Its **trace** is `γ '' [0, 1]`.
 * Its **length measure** (`curveMeasure γ`) is the one-dimensional Hausdorff measure restricted to
   the trace, so that the `ρ`-length of `γ` is `∫_{|γ|} ρ dH¹`. For a rectifiable simple curve this
-  is Väisälä's `∫_γ ρ ds` (multiplicity one: Federer 2.10.13; not proved here); the curve is
-  **rectifiable** when its trace has finite length (`IsRectifiable`).
+  is Väisälä's `∫_γ ρ ds` (multiplicity one, Federer 2.10.13). A curve is **rectifiable** when
+  its trace has finite length (`IsRectifiable`).
 * The **modulus** of a family `Γ` (`modulus Γ`) is the extremal width, for Lebesgue measure, of the
   length measures of its rectifiable members: `M(Γ) = (sup_ρ L(ρ)² / A(ρ))⁻¹`, the reciprocal of
   the extremal length of Ahlfors (*Conformal invariants*, ch. 4); non-rectifiable curves impose
@@ -31,6 +31,8 @@ Agreement with the repository:
   curve is at most the push-forward of `|γ'| dt` (the measure `loopMeasure` of a `C¹` loop of
   `Mlc/Research/NestModulus.lean`), so `extWidth_le_modulus` compares the repository's
   loop widths with the modulus;
+* `curveMeasure_eq_loopMeasure_of_injOn`: for a simple `C¹` loop these measures agree, giving
+  the parametrized integral for every measurable weight on the trace;
 * **`modulus_rectangle`**: the family of the simple curves in the closed rectangle
   `[x₀, x₁] × [y₀, y₁]` that join its vertical sides has modulus `(y₁ - y₀) / (x₁ - x₀)`.
 -/
@@ -195,6 +197,29 @@ theorem curveMeasure_le_loopMeasure {γ : ℝ → ℂ} (hγ : IsLoop γ) :
   simp only [hausdorffMeasure_real, ← norm_deriv_eq_norm_fderiv] at h
   rw [curveMeasure, htr]
   exact h
+
+/-- For a simple `C¹` loop the Hausdorff measure on the trace equals the pushforward
+of speed times Lebesgue measure on one period. -/
+theorem curveMeasure_eq_loopMeasure_of_injOn {γ : ℝ → ℂ} (hγ : IsLoop γ)
+    (hinj : InjOn γ (Ico 0 1)) : curveMeasure γ = loopMeasure γ := by
+  refine le_antisymm (curveMeasure_le_loopMeasure hγ) (Measure.le_iff.2 fun S hS => ?_)
+  have hm := hγ.continuous.measurable
+  rw [loopMeasure, ← restrict_Ico_eq_restrict_Ioc, Measure.map_apply hm hS,
+    withDensity_apply _ (hm hS), Measure.restrict_restrict (hm hS),
+    curveMeasure, Measure.restrict_apply hS]
+  refine (lintegral_norm_deriv_le_hausdorffMeasure_image hγ.1 ((hm hS).inter measurableSet_Ico)
+    (hinj.mono inter_subset_right)).trans (measure_mono ?_)
+  rintro _ ⟨t, ⟨ht, ht'⟩, rfl⟩
+  exact ⟨ht, ⟨t, Ico_subset_Icc_self ht', rfl⟩⟩
+
+/-- The Hausdorff integral of a measurable weight on a simple loop is its parametrized
+weighted length, as used in the extremal width of loop families. -/
+theorem lintegral_trace_eq_of_injOn {γ : ℝ → ℂ} (hγ : IsLoop γ) (hinj : InjOn γ (Ico 0 1))
+    {ρ : ℂ → ℝ≥0∞} (hρ : Measurable ρ) :
+    ∫⁻ z in trace γ, ρ z ∂μH[1] =
+      ∫⁻ t in Ioc (0 : ℝ) 1, ρ (γ t) * ENNReal.ofReal ‖deriv γ t‖ := by
+  rw [← rhoLength_curveMeasure, curveMeasure_eq_loopMeasure_of_injOn hγ hinj,
+    rhoLength_loopMeasure hγ hρ]
 
 /-- **The repository's loop widths are at most the modulus**: if every loop measure of a family
 `Λ` of the repository dominates the length measure of a rectifiable curve of `Γ` (for example
