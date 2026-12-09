@@ -812,6 +812,34 @@ area proof of the Covering Lemma, with a version for maps of infinite degree); Y
 the filled Julia set bundle); Lomonaco–Petersen, arXiv:2504.16195 (quasiconformal compatibility of
 satellite copies). Problems 4.3 and 4.4 stay open.
 
+### The gap theorem: bounded, or the degeneration runs away
+
+`Mlc/Research/RunawayGap.lean` reads the record argument by itself. Under a dichotomy the first
+level above a threshold jumps, and so does every level after it.
+
+* **What Lemma D is, in the model of widths** (`linearDichotomy_iff_bounded_or_runaway`): a tower
+  has the linear dichotomy exactly when it has a priori bounds or `W_{k+1}/W_k → ∞`. So D excludes a
+  moderately unbounded degeneration and says nothing about a runaway; for bounded relative periods
+  the dichotomy with any error `E(p)` is the same statement (`dichotomy_iff_linear_of_bounded`).
+* **Given D, the cap G is the absence of runaway** (`unboundedJumpCap_of_noRunaway`,
+  `unboundedNoRunaway_of_jumpCap`): infinitely many levels grow by less than a fixed factor.
+* **Problem 4.4:** given VD1 and VD2, the two lemmas VT1 and VG2 together are equivalent to the
+  absence of runaway of the virtual towers (`virtual_lemmas_iff_noRunaway`).
+* **Average type** (the passage from uniform to non-uniform hyperbolicity): given D, an
+  exponential bound at infinitely many levels is enough (`aPrioriBounds_of_frequently_le_pow`);
+  if the degeneration grows from a level to the next by at most `D k`, bounded geometric means of
+  the `D k` along a subsequence are enough (`aPrioriBounds_of_average_growth`), and so are
+  independent identically distributed levels with `E log D < ∞`
+  (`ae_aPrioriBounds_of_integrable_log`). If the degeneration of a level is polynomial in its
+  period, relative periods with bounded geometric means are enough
+  (`aPrioriBounds_of_period_bound`), which allows unbounded type.
+
+*What is not claimed.* The growth bounds in terms of the combinatorics are hypotheses that no
+source states: the published exponential bound is for periods bounded by `p̄`, with an unspecified
+dependence of the base on `p̄`. **Next question (analysis):** how does that base depend on `p̄`? A
+base polynomial in the relative periods of a window of the word would, with D, give a priori bounds
+for all satellite words whose relative periods have bounded geometric means.
+
 ### The decomposition wave: fifteen levels and the referee pass
 
 Update 53 split the open leaves of the trees much further, by the process that the project

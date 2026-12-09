@@ -30,6 +30,7 @@ import Mlc.Research.TuningWords
 import Mlc.Research.FastSatellite
 import Mlc.Research.ShrinkingTail
 import Mlc.Research.RecordArgument
+import Mlc.Research.RunawayGap
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

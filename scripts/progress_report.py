@@ -111,6 +111,9 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+RUNAWAY_GAP_THEOREM = re.compile(
+    r"^\s*theorem\s+linearDichotomy_iff_bounded_or_runaway\b", re.MULTILINE
+)
 SHRINKING_TAIL_THEOREM = re.compile(
     r"^\s*theorem\s+shrinking_measure_zero_or_one\b", re.MULTILINE
 )
@@ -233,6 +236,10 @@ PROGRESS_MILESTONES = (
     ("Shrinking of satellite chains is a tail property: all words over a family shrink or the "
      "words that do not are dense, and for independent random windows the probability of "
      "shrinking is 0 or 1 (Kolmogorov's law)", SHRINKING_TAIL_THEOREM, 1),
+    ("The gap theorem: a tower has the linear dichotomy exactly when it has a priori bounds or "
+     "its degeneration runs away; given the dichotomy the cap and the contraction of the "
+     "programme say that it does not run away, and bounds on average type are enough",
+     RUNAWAY_GAP_THEOREM, 1),
     ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
      "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
      "argument", UNBOUNDED_CAP_THEOREM, 1),
