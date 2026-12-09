@@ -139,8 +139,8 @@ def test_every_claim_cites_existing_lean_names_and_has_a_known_status() -> None:
     def exists(cite: str) -> bool:
         return any(name == cite or name.endswith("." + cite) for name in names)
 
-    assert len(nk.CLAIMS) == 5
-    assert [claim.label for claim in nk.CLAIMS] == ["(N0)", "(N1)", "(N2)", "(N3)", "(N4)"]
+    assert len(nk.CLAIMS) == 6
+    assert [claim.label for claim in nk.CLAIMS] == ["(N0)", "(N1)", "(N2)", "(N3)", "(N4)", "(N5)"]
     for claim in nk.CLAIMS:
         assert claim.status in nk.STATUS_LABEL
         for cite in claim.lean:

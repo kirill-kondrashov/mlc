@@ -1267,6 +1267,25 @@ stages are polygons, with the symmetry group `G = ℤ/2`.
   (`TuningWords.eq_id_or_swap_of_inverse`). The full group of homeomorphisms of `M` has the
   cardinality of the continuum (Jung), so `G = ℤ/2` holds for the symmetries compatible with the
   dynamics only; scalings exist asymptotically at each `Z_w` (Tan Lei, McMullen).
+* *Fast satellite words* (`Mlc/Research/FastSatellite.lean`). Two published facts, the
+  continuity of the tuning (Douady–Hubbard) and the Yoccoz bound `diam L_{p/q} = O(1/q)` on the
+  limbs (so the `p/q`-satellite copies are small for large `q`), give a soft passage through the
+  class of Problem 4.3 with no a priori bound. Tuning by a fixed prefix `u` is uniformly
+  continuous on `M`, so there is a threshold `thr u n > 0` below which an appended copy makes the
+  copy of `u·v` smaller than `1/(n+1)` (`exists_diam_copyOf_mul_lt`). A word that infinitely often
+  appends a copy below the threshold of its prefix shrinks (`tendsto_diam_of_frequently_fast`) and
+  its centres converge to a necklace point (`exists_limit_of_frequently_fast`); in the Baire space
+  `ℕ → S` of satellite words the shrinking words are residual (`shrinking_mem_residual`, no Baire
+  theorem used), and so are the words whose centres converge (`convergent_centre_mem_residual`).
+  So, for the shrinking of copies, Problem 4.3 is needed only on the *slow* words, in which every
+  denominator stays below the threshold of its prefix from some level on. The threshold is the
+  modulus of continuity of the tuning by the prefix and is not effective: an effective modulus is
+  an a priori bound. A quantitative criterion of this kind is published (Sørensen, in Milnor's
+  expository lectures on local connectivity of Julia sets: for satellite words with fast decaying
+  multipliers `J_c` is not locally connected while `M` is locally connected at `c`; named, not
+  re-read), and Jiang (arXiv:math/9508212) gives a dense set of infinitely renormalizable
+  parameters with MLC. The dynamical inputs are hypotheses of the abstract monoid action; the
+  tunings of `M` are not constructed.
 * *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
   is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
   need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem
