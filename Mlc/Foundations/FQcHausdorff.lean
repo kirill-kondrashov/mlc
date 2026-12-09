@@ -1,6 +1,9 @@
 import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.WithDensity
 
@@ -22,8 +25,9 @@ norm `‖Df(x)‖`, and
 
 The proof covers `U` by countably many balls on which `‖Df‖` oscillates by less than `ε`, applies
 the mean value theorem on each ball (`f` is `(‖Df(x)‖ + ε)`-Lipschitz there) and the Lipschitz bound
-for Hausdorff measures of Mathlib, and lets `ε → 0`. Injectivity of `f` is not needed. The reverse
-inequality (equality for injective immersions) is not proved here.
+for Hausdorff measures of Mathlib, and lets `ε → 0`. This upper bound allows multiple traversals.
+For real-parametrized curves, `lintegral_norm_deriv_le_hausdorffMeasure_image` proves the reverse
+bound on Borel sets of injectivity by projecting locally onto the tangent direction.
 -/
 
 namespace MLC.Foundations.Qc
@@ -169,6 +173,92 @@ theorem restrict_image_le_map_withDensity {U : Set E} (hU : IsOpen U) {f : E →
   exact hausdorffMeasure_image_le_lintegral hU hf ((hfm hS).inter hA)
     (inter_subset_right.trans hAU)
     (ne_top_of_le_ne_top hfin (measure_mono inter_subset_right))
+
+/-- Near a regular parameter, a norm-one real functional captures any prescribed fraction
+of the speed. Its composition with the curve is monotone on a sufficiently small ball. -/
+private lemma exists_open_projected_length_bound {γ : ℝ → F} (hγ : ContDiff ℝ 1 γ)
+    {q : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (x : ℝ) :
+    ∃ B : Set ℝ, IsOpen B ∧ (deriv γ x ≠ 0 → x ∈ B) ∧
+      ∀ D ⊆ B, MeasurableSet D →
+        (∫⁻ t in D, ENNReal.ofReal (q * ‖deriv γ t‖)) ≤ μH[1] (γ '' D) := by
+  by_cases hx : deriv γ x = 0
+  · exact ⟨∅, isOpen_empty, fun h => (h hx).elim, fun D hD _ => by simp [subset_empty_iff.mp hD]⟩
+  obtain ⟨p, hp, hpx⟩ := exists_dual_vector ℝ (deriv γ x) (norm_ne_zero_iff.mpr hx)
+  have hc := hγ.continuous_deriv le_rfl
+  have hopen : IsOpen {t | q * ‖deriv γ t‖ < p (deriv γ t)} :=
+    isOpen_lt (continuous_const.mul hc.norm) (p.continuous.comp hc)
+  have hx' : q * ‖deriv γ x‖ < p (deriv γ x) := by
+    rw [hpx]
+    exact mul_lt_of_lt_one_left (norm_pos_iff.mpr hx) hq'
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hopen x hx'
+  have hd (t : ℝ) : HasDerivAt (p ∘ γ) (p (deriv γ t)) t :=
+    p.hasFDerivAt.comp_hasDerivAt t ((hγ.differentiable one_ne_zero) t).hasDerivAt
+  have hm : MonotoneOn (p ∘ γ) (ball x r) :=
+    monotoneOn_of_hasDerivWithinAt_nonneg (convex_ball x r)
+      (p.continuous.comp hγ.continuous).continuousOn (fun t _ => (hd t).hasDerivWithinAt)
+      (fun t ht => (mul_nonneg hq (norm_nonneg _)).trans (hball (interior_subset ht)).le)
+  refine ⟨ball x r, isOpen_ball, fun _ => mem_ball_self hr, fun D hD hDm => ?_⟩
+  have hLip : LipschitzWith 1 p := by
+    have hp' : ‖p‖₊ = 1 := NNReal.eq hp
+    simpa only [hp'] using p.lipschitz
+  calc (∫⁻ t in D, ENNReal.ofReal (q * ‖deriv γ t‖))
+      ≤ ∫⁻ t in D, ENNReal.ofReal (p (deriv γ t)) :=
+        setLIntegral_mono' hDm fun t ht => ENNReal.ofReal_le_ofReal (hball (hD ht)).le
+    _ = volume ((p ∘ γ) '' D) := lintegral_deriv_eq_volume_image_of_monotoneOn hDm
+      (fun t _ => (hd t).hasDerivWithinAt) (hm.mono hD)
+    _ ≤ μH[1] (γ '' D) := by
+      rw [← hausdorffMeasure_real, image_comp]
+      simpa using hLip.hausdorffMeasure_image_le (d := 1) zero_le_one (γ '' D)
+
+/-- On a Borel set of injectivity, the speed integral of a real-parametrized `C¹` curve
+is bounded by the one-dimensional Hausdorff measure of its image. -/
+theorem lintegral_norm_deriv_le_hausdorffMeasure_image {γ : ℝ → F} (hγ : ContDiff ℝ 1 γ)
+    {A : Set ℝ} (hA : MeasurableSet A) (hinj : InjOn γ A) :
+    (∫⁻ t in A, ENNReal.ofReal ‖deriv γ t‖) ≤ μH[1] (γ '' A) := by
+  classical
+  refine ENNReal.le_of_forall_lt_one_mul_le fun q hq => ?_
+  have hqfin : q ≠ ⊤ := (hq.trans ENNReal.one_lt_top).ne
+  have hqr : q.toReal < 1 := by
+    simpa using (ENNReal.toReal_lt_toReal hqfin ENNReal.one_ne_top).mpr hq
+  choose B hB hmem hlocal using exists_open_projected_length_bound hγ q.toReal_nonneg hqr
+  obtain ⟨k, hk⟩ := eq_open_union_nat B hB
+  let U := ⋃ n, B (k n)
+  have hUm : MeasurableSet U := MeasurableSet.iUnion fun n => (hB (k n)).measurableSet
+  let P := fun n => A ∩ B (k n)
+  let D := disjointed P
+  have hDm : ∀ n, MeasurableSet (D n) :=
+    MeasurableSet.disjointed fun n => hA.inter (hB (k n)).measurableSet
+  have hsub (n : ℕ) : D n ⊆ P n := disjointed_subset P n
+  have hd : Pairwise (Function.onFun Disjoint D) := disjoint_disjointed P
+  have hU : ⋃ n, D n = A ∩ U := by simp only [D, iUnion_disjointed, P, U, inter_iUnion]
+  have him (n : ℕ) : MeasurableSet (γ '' D n) :=
+    (hDm n).image_of_continuousOn_injOn hγ.continuous.continuousOn
+      (hinj.mono ((hsub n).trans inter_subset_left))
+  have hdisj : Pairwise (fun i j => Disjoint (γ '' D i) (γ '' D j)) := by
+    intro i j hij
+    refine disjoint_image_image fun a ha b hb hab => ?_
+    have he := hinj (hsub i ha).1 (hsub j hb).1 hab
+    exact Set.disjoint_left.mp (hd hij) ha (he ▸ hb)
+  let f := fun t => ENNReal.ofReal (q.toReal * ‖deriv γ t‖)
+  have hzero : ∫⁻ t in A \ U, f t = 0 := by
+    refine setLIntegral_eq_zero (hA.diff hUm) fun t ht => ?_
+    have hz : deriv γ t = 0 := by
+      by_contra hn
+      apply ht.2
+      change t ∈ ⋃ n, B (k n)
+      rw [hk]
+      exact mem_iUnion.mpr ⟨t, hmem t hn⟩
+    simp [f, hz]
+  calc q * (∫⁻ t in A, ENNReal.ofReal ‖deriv γ t‖) = ∫⁻ t in A, f t := by
+        simp only [f, ENNReal.ofReal_mul q.toReal_nonneg, ENNReal.ofReal_toReal hqfin,
+          lintegral_const_mul' _ _ hqfin]
+    _ = ∫⁻ t in ⋃ n, D n, f t := by
+        rw [hU, ← lintegral_inter_add_diff f A hUm, hzero, add_zero]
+    _ = ∑' n, ∫⁻ t in D n, f t := lintegral_iUnion hDm hd _
+    _ ≤ ∑' n, μH[1] (γ '' D n) :=
+        ENNReal.tsum_le_tsum fun n => hlocal (k n) _ ((hsub n).trans inter_subset_right) (hDm n)
+    _ = μH[1] (γ '' (⋃ n, D n)) := by rw [image_iUnion, measure_iUnion hdisj him]
+    _ ≤ μH[1] (γ '' A) := measure_mono (image_mono (hU ▸ inter_subset_left))
 
 end
 
