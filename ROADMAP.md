@@ -1286,6 +1286,16 @@ stages are polygons, with the symmetry group `G = ℤ/2`.
   re-read), and Jiang (arXiv:math/9508212) gives a dense set of infinitely renormalizable
   parameters with MLC. The dynamical inputs are hypotheses of the abstract monoid action; the
   tunings of `M` are not constructed.
+* *The tail property and the zero–one law* (`Mlc/Research/ShrinkingTail.lean`). The tuning is a
+  homeomorphism onto the copy (Douady–Hubbard; a hypothesis), so whether a word shrinks does not
+  depend on its first windows (`shrinking_drop_iff`). Hence either every word over a family `S` of
+  windows shrinks, or the words that do not are dense (`shrinking_forall_or_dense_compl`); the
+  shrinking words are exactly the `G_δ` set `⋂ k, Reaches k` (`shrinking_eq_iInter_reaches`); and
+  for independent random windows, with laws that may depend on the level, the probability of
+  shrinking is `0` or `1` (`shrinking_measure_zero_or_one`, Kolmogorov). *Open, a model question:*
+  for i.i.d. rotation numbers with a law `ν` of unbounded support, is the value `1`? Bounded
+  support gives `1` by the published bounded-type theory, a heavy enough tail makes the words
+  fast; a law between the two puts the mass on slow words, where Problem 4.3 starts.
 * *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
   is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
   need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem

@@ -535,6 +535,25 @@ CLAIMS: tuple[Claim, ...] = (
             "convergent_centre_mem_residual",
         ),
     ),
+    Claim(
+        "(N6)",
+        "Zero or one",
+        "Whether a chain shrinks does not depend on its first windows. Hence either every chain "
+        "over a family $S$ of windows shrinks or the chains that do not are dense in "
+        "$S^{\\mathbb N}$, and for independent random windows the probability that the chain "
+        "shrinks is $0$ or $1$.",
+        "The tuning $\\tau_u$ is a homeomorphism of $M$ onto its copy (Douady–Hubbard), so the "
+        "diameters of $\\tau_u(K_n)$ tend to $0$ exactly when those of the nest $K_n$ do. A bad "
+        "chain placed after any finite word stays bad, which gives the density. The set of the "
+        "shrinking chains is a measurable tail event, and Kolmogorov's law applies.",
+        "mixed",
+        (
+            "shrinking_drop_iff",
+            "shrinking_forall_or_dense_compl",
+            "shrinking_eq_iInter_reaches",
+            "shrinking_measure_zero_or_one",
+        ),
+    ),
 )
 
 

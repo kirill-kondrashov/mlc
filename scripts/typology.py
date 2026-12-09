@@ -588,7 +588,8 @@ OBJECTS: tuple[Obj, ...] = (
         "tend to $0$, finitely many large copies (the area argument of the survey) make every "
         "nest shrink, and the monoid of tunings, acting on binary words by substitution, has no "
         "unit but the identity and the exchange of the digits (complex conjugation).",
-        ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite"),
+        ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite",
+         "Research/ShrinkingTail"),
     ),
     Obj(
         "wave",
@@ -699,6 +700,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Finitely many large copies of M", "copies"),
     ("The tuning monoid acts on binary words", "copies"),
     ("Fast satellite words shrink", "copies"),
+    ("Shrinking of satellite chains is a tail property", "copies"),
     ("No Teichmüller contraction is needed", "tower"),
     ("The recursion runs on the published exponential form", "tower"),
     ("Lemma D is equivalent to an abstract period-independent threshold", "tower"),

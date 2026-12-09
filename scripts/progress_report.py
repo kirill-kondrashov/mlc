@@ -111,6 +111,9 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+SHRINKING_TAIL_THEOREM = re.compile(
+    r"^\s*theorem\s+shrinking_measure_zero_or_one\b", re.MULTILINE
+)
 FAST_SATELLITE_THEOREM = re.compile(r"^\s*theorem\s+shrinking_mem_residual\b", re.MULTILINE)
 UNBOUNDED_CAP_THEOREM = re.compile(
     r"^\s*theorem\s+aPrioriBounds_of_unbounded_cap\b", re.MULTILINE
@@ -227,6 +230,9 @@ PROGRESS_MILESTONES = (
      "satellite copies (the Yoccoz bound on the limbs) make every word that infinitely often "
      "outruns the modulus of continuity of its prefix shrink to a necklace point, and the "
      "shrinking words are residual in the space of words", FAST_SATELLITE_THEOREM, 1),
+    ("Shrinking of satellite chains is a tail property: all words over a family shrink or the "
+     "words that do not are dense, and for independent random windows the probability of "
+     "shrinking is 0 or 1 (Kolmogorov's law)", SHRINKING_TAIL_THEOREM, 1),
     ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
      "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
      "argument", UNBOUNDED_CAP_THEOREM, 1),
