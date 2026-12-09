@@ -34,7 +34,14 @@ Given Lemma D,
   polynomial in the period of the level this asks that the geometric means of the relative periods
   be bounded along a subsequence (`aPrioriBounds_of_period_bound`), which allows unbounded type;
 * for independent identically distributed levels with `E log D < ∞` a priori bounds hold almost
-  surely (`ae_aPrioriBounds_of_integrable_log`), by the strong law of large numbers.
+  surely (`ae_aPrioriBounds_of_integrable_log`), by the strong law of large numbers;
+* **sparse thresholds** (`width_le_linear_of_sparse_thresholds`): the error `E(p)` of the dichotomy
+  may be any function of the period if along the word it is at most linear in the level, `E (period
+  of the window at k) ≤ B (k + 1)` (large periods are sparse compared with the error), and the
+  degeneration is exponentially bounded at infinitely many levels. Then `W_k ≤ B' (k + 1)` and
+  the moduli have a divergent sum (`not_summable_one_div_width`). `uniformities_necessary` shows
+  that a superlinear error does not suffice for every word; the statement is about words whose
+  large periods are sparse.
 
 **The lemmas of the programme.** Call a tower free of runaway when infinitely many of its levels
 grow by less than a fixed factor.
@@ -302,6 +309,161 @@ theorem aPrioriBounds_of_period_bound (hD : T.LinearDichotomy) {A L : ℝ} {β :
     _ ≤ |A| * (L ^ n) ^ β :=
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) hn β) (abs_nonneg _)
     _ = |A| * (L ^ β) ^ n := by rw [← pow_mul, ← pow_mul, Nat.mul_comm n β]
+
+/-- The amplification with an arbitrary error, at a distance with `2 ≤ c 2^{n₀}`, halves the
+degeneration up to the error. -/
+theorem two_mul_le_of_amplifies_of_two_le {c : ℝ} {E : ℕ → ℝ} {k n : ℕ}
+    (hc : 0 < c) (hn : 2 ≤ c * 2 ^ n) (h : T.Amplifies c E k n) :
+    2 * T.width (k + n) ≤ T.width k + E (T.period k n) := by
+  have hp : (2 : ℝ) ^ n ≤ (T.period k n : ℝ) := by exact_mod_cast T.two_pow_le_period k n
+  have h1 : 2 ≤ c * (T.period k n : ℝ) := hn.trans (mul_le_mul_of_nonneg_left hp hc.le)
+  have h2 := mul_le_mul_of_nonneg_right h1 (T.width_pos (k + n)).le
+  unfold Amplifies at h
+  linarith
+
+/-- **Sparse thresholds: any error of the dichotomy, linear growth of the degeneration.** Let the
+dichotomy hold at the factor `C ≥ 2` with constants `c`, `E`, and let `n₀` satisfy
+`2 ≤ c 2^{n₀}`. Suppose the error is at most `B (k + 1)` at the period of the window that begins
+at the level `k` (the large periods are sparse along the word, whatever the function `E` is), and
+that `W_n ≤ A Δ^n` at infinitely many levels `n` with `Δ < C`. Then `W_k ≤ B' (k + 1)` for all
+`k`. The moduli `1 / W_k` then have a divergent sum. A uniform error is not needed, only an error
+that is linear in the level along the word. -/
+theorem width_le_linear_of_sparse_thresholds {C c : ℝ} {E : ℕ → ℝ} {n₀ : ℕ} {B A Δ : ℝ}
+    (hc : 0 < c) (hn₀ : 2 ≤ c * 2 ^ n₀) (hC : 2 ≤ C) (hΔ : 0 < Δ) (hΔC : Δ < C)
+    (hD : ∀ k n, T.Amplifies c E k n ∨ T.Jumps C (k + n))
+    (hB : ∀ k, E (T.period k n₀) ≤ B * ((k : ℝ) + 1))
+    (hexp : ∃ᶠ n in atTop, T.width n ≤ A * Δ ^ n) :
+    ∃ B' : ℝ, 0 < B' ∧ ∀ k, T.width k ≤ B' * ((k : ℝ) + 1) := by
+  set S : ℝ := ∑ j ∈ range n₀, T.width j with hS
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun j _ => (T.width_pos j).le
+  set B' : ℝ := 2 * |B| + S + 1 with hB'
+  have hB'pos : 0 < B' := by positivity
+  refine ⟨B', hB'pos, ?_⟩
+  by_contra hbad
+  push_neg at hbad
+  have hex : ∃ m : ℕ, B' * ((m : ℝ) + 1) < T.width m := by
+    obtain ⟨k, hk⟩ := hbad
+    exact ⟨k, hk⟩
+  classical
+  set m := Nat.find hex with hmdef
+  have hm : B' * ((m : ℝ) + 1) < T.width m := Nat.find_spec hex
+  have hbelow : ∀ i < m, T.width i ≤ B' * ((i : ℝ) + 1) := by
+    intro i hi
+    have := Nat.find_min hex hi
+    push_neg at this
+    exact this
+  have hmn : n₀ ≤ m := by
+    by_contra hlt
+    push_neg at hlt
+    have h1 : T.width m ≤ S :=
+      Finset.single_le_sum (f := T.width) (fun j _ => (T.width_pos j).le) (mem_range.mpr hlt)
+    have h2 : S ≤ B' * ((m : ℝ) + 1) := by
+      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+      nlinarith [abs_nonneg B]
+    linarith
+  have hcast : ∀ j : ℕ, (0 : ℝ) ≤ j := fun j => Nat.cast_nonneg j
+  -- the invariant: a level above the line, below which every level is smaller
+  have step : ∀ r : ℕ, B' * ((r : ℝ) + 1) < T.width r → (∀ i ≤ r, T.width i ≤ T.width r) →
+      n₀ ≤ r → T.Jumps C r := by
+    intro r hr hmax hn
+    have hk : r - n₀ + n₀ = r := Nat.sub_add_cancel hn
+    rcases hD (r - n₀) n₀ with hA | hJ
+    · exfalso
+      have h1 := T.two_mul_le_of_amplifies_of_two_le hc hn₀ hA
+      rw [hk] at h1
+      have h2 := hB (r - n₀)
+      have h3 : ((r - n₀ : ℕ) : ℝ) ≤ r := Nat.cast_le.2 (Nat.sub_le r n₀)
+      have h4 := hmax (r - n₀) (Nat.sub_le r n₀)
+      have h5 : B * (((r - n₀ : ℕ) : ℝ) + 1) ≤ |B| * ((r : ℝ) + 1) := by
+        calc B * (((r - n₀ : ℕ) : ℝ) + 1) ≤ |B| * (((r - n₀ : ℕ) : ℝ) + 1) :=
+              mul_le_mul_of_nonneg_right (le_abs_self B) (by positivity)
+          _ ≤ |B| * ((r : ℝ) + 1) := mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg B)
+      have h6 : 2 * |B| * ((r : ℝ) + 1) ≤ B' * ((r : ℝ) + 1) := by
+        nlinarith [hcast r]
+      nlinarith [abs_nonneg B]
+    · rw [hk] at hJ
+      exact hJ
+  have key : ∀ j : ℕ, B' * (((m + j : ℕ) : ℝ) + 1) < T.width (m + j) ∧
+      (∀ i ≤ m + j, T.width i ≤ T.width (m + j)) ∧ C ^ j * T.width m ≤ T.width (m + j) := by
+    intro j
+    induction j with
+    | zero =>
+      refine ⟨by simpa using hm, fun i hi => ?_, by simp⟩
+      rcases Nat.lt_or_ge i m with hlt | hge
+      · have := hbelow i hlt
+        have h2 : B' * ((i : ℝ) + 1) ≤ B' * ((m : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_left (by have : (i : ℝ) ≤ m := Nat.cast_le.2 hlt.le; linarith)
+            hB'pos.le
+        simpa using this.trans (h2.trans hm.le)
+      · have : i = m := le_antisymm (by simpa using hi) hge
+        simp [this]
+    | succ j ih =>
+      obtain ⟨h1, h2, h3⟩ := ih
+      have hjump := step (m + j) h1 h2 (by omega)
+      unfold Jumps at hjump
+      have hpos := T.width_pos (m + j)
+      have e : m + (j + 1) = m + j + 1 := by omega
+      rw [e]
+      have hC1 : T.width (m + j) ≤ T.width (m + j + 1) := by
+        have := mul_le_mul_of_nonneg_right (by linarith : (1 : ℝ) ≤ C) hpos.le
+        linarith
+      refine ⟨?_, fun i hi => ?_, ?_⟩
+      · have h4 : 2 * T.width (m + j) ≤ C * T.width (m + j) :=
+          mul_le_mul_of_nonneg_right hC hpos.le
+        have h5 : B' * (((m + j : ℕ) : ℝ) + 2) ≤ 2 * (B' * (((m + j : ℕ) : ℝ) + 1)) := by
+          nlinarith [mul_nonneg hB'pos.le (hcast (m + j))]
+        have h6 : ((m + j + 1 : ℕ) : ℝ) = ((m + j : ℕ) : ℝ) + 1 := by push_cast; ring
+        rw [h6]
+        have h7 : B' * (((m + j : ℕ) : ℝ) + 1 + 1) = B' * (((m + j : ℕ) : ℝ) + 2) := by ring
+        rw [h7]
+        linarith
+      · rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le hi) with hlt | heq
+        · exact (h2 i (by omega)).trans hC1
+        · rw [heq]
+      · calc C ^ (j + 1) * T.width m = C * (C ^ j * T.width m) := by ring
+          _ ≤ C * T.width (m + j) := mul_le_mul_of_nonneg_left h3 (by linarith)
+          _ ≤ T.width (m + j + 1) := hjump
+  have hWm : 0 < T.width m := T.width_pos m
+  have hr : 1 < C / Δ := by rw [one_lt_div hΔ]; exact hΔC
+  obtain ⟨J, hJ⟩ := pow_unbounded_of_one_lt (A * Δ ^ m / T.width m) hr
+  obtain ⟨n, hn, hnJ⟩ := (hexp.and_eventually (eventually_ge_atTop (m + J))).exists
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (le_trans (Nat.le_add_right m J) hnJ)
+  have hΔj : 0 < Δ ^ j := pow_pos hΔ j
+  have hΔJ : 0 < Δ ^ J := pow_pos hΔ J
+  have h1 : C ^ j * T.width m ≤ T.width (m + j) := (key j).2.2
+  have hJ' : A * Δ ^ m * Δ ^ J < C ^ J * T.width m := by
+    rw [div_pow, div_lt_div_iff₀ hWm hΔJ] at hJ
+    exact hJ
+  have h5 : C ^ J * Δ ^ j ≤ C ^ j * Δ ^ J := by
+    have h := pow_le_pow_right₀ hr.le (show J ≤ j by omega)
+    rw [div_pow, div_pow, div_le_div_iff₀ hΔJ hΔj] at h
+    exact h
+  have h8 : C ^ j * T.width m ≤ A * Δ ^ m * Δ ^ j := by
+    have h7 : A * Δ ^ (m + j) = A * Δ ^ m * Δ ^ j := by rw [pow_add]; ring
+    rw [← h7]
+    exact h1.trans hn
+  have hcontra : A * Δ ^ m * Δ ^ J * Δ ^ j < A * Δ ^ m * Δ ^ J * Δ ^ j :=
+    calc A * Δ ^ m * Δ ^ J * Δ ^ j < C ^ J * T.width m * Δ ^ j :=
+          mul_lt_mul_of_pos_right hJ' hΔj
+      _ = (C ^ J * Δ ^ j) * T.width m := by ring
+      _ ≤ (C ^ j * Δ ^ J) * T.width m := mul_le_mul_of_nonneg_right h5 hWm.le
+      _ = Δ ^ J * (C ^ j * T.width m) := by ring
+      _ ≤ Δ ^ J * (A * Δ ^ m * Δ ^ j) := mul_le_mul_of_nonneg_left h8 hΔJ.le
+      _ = A * Δ ^ m * Δ ^ J * Δ ^ j := by ring
+  exact lt_irrefl _ hcontra
+
+/-- **The sum of the moduli diverges** when the degeneration grows at most linearly. -/
+theorem not_summable_one_div_width {B' : ℝ} (hB' : 0 < B')
+    (h : ∀ k, T.width k ≤ B' * ((k : ℝ) + 1)) : ¬ Summable fun k => 1 / T.width k := by
+  intro hs
+  have hs' : Summable fun k : ℕ => 1 / (B' * ((k : ℝ) + 1)) :=
+    hs.of_nonneg_of_le (fun k => by positivity) fun k =>
+      one_div_le_one_div_of_le (T.width_pos k) (h k)
+  have h2 : Summable fun k : ℕ => 1 / ((k : ℝ) + 1) := by
+    have := hs'.mul_left B'
+    refine this.congr fun k => ?_
+    field_simp
+  exact Real.not_summable_one_div_natCast ((summable_nat_add_iff 1).1 (by simpa using h2))
 
 end WidthTower
 

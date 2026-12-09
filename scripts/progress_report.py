@@ -111,6 +111,9 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+SPARSE_THRESHOLDS_THEOREM = re.compile(
+    r"^\s*theorem\s+width_le_linear_of_sparse_thresholds\b", re.MULTILINE
+)
 RUNAWAY_GAP_THEOREM = re.compile(
     r"^\s*theorem\s+linearDichotomy_iff_bounded_or_runaway\b", re.MULTILINE
 )
@@ -240,6 +243,10 @@ PROGRESS_MILESTONES = (
      "its degeneration runs away; given the dichotomy the cap and the contraction of the "
      "programme say that it does not run away, and bounds on average type are enough",
      RUNAWAY_GAP_THEOREM, 1),
+    ("Sparse thresholds: an arbitrary error of the dichotomy at the periods of the windows, at "
+     "most linear in the level along the word, and an exponential bound at infinitely many levels "
+     "give a degeneration at most linear in the level, so the moduli have a divergent sum",
+     SPARSE_THRESHOLDS_THEOREM, 1),
     ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
      "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
      "argument", UNBOUNDED_CAP_THEOREM, 1),

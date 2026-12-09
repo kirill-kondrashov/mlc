@@ -834,9 +834,22 @@ level above a threshold jumps, and so does every level after it.
   period, relative periods with bounded geometric means are enough
   (`aPrioriBounds_of_period_bound`), which allows unbounded type.
 
+* **Sparse thresholds** (`width_le_linear_of_sparse_thresholds`): the error of the dichotomy may be
+  an arbitrary function `E(p)` of the period, if at the windows of the word it is at most linear
+  in the level (the large periods are sparse compared with `E`), and the degeneration is
+  exponentially bounded at infinitely many levels; then `W_k ≤ B'(k+1)` and the moduli have a
+  divergent sum (`not_summable_one_div_width`). So for such words the linear error of Lemma D is
+  replaced by the error that the published dichotomy has (`uniformities_necessary` shows that a
+  superlinear error does not suffice for every word).
+
 *What is not claimed.* The growth bounds in terms of the combinatorics are hypotheses that no
 source states: the published exponential bound is for periods bounded by `p̄`, with an unspecified
-dependence of the base on `p̄`. **Next question (analysis):** how does that base depend on `p̄`? A
+dependence of the base on `p̄`. Reading the proof of Proposition 2.7 (arXiv:2309.02107, §2.5): the
+dilatation of the hybrid conjugacy is a product over the levels, one factor from a compactness
+constant of the copy of that level, so the growth is one factor per level with a constant of a
+finite window of the word, which is the shape of the hypotheses above; the constants of
+Theorems 4.1 and 6.1 there are stated for a bound `p̄` on the periods of the whole tower, so their
+window-local form is a hypothesis too. **Next question (analysis):** how does that base depend on `p̄`? A
 base polynomial in the relative periods of a window of the word would, with D, give a priori bounds
 for all satellite words whose relative periods have bounded geometric means.
 

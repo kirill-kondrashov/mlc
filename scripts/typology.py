@@ -703,6 +703,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Fast satellite words shrink", "copies"),
     ("Shrinking of satellite chains is a tail property", "copies"),
     ("The gap theorem: a tower has the linear dichotomy", "tower"),
+    ("Sparse thresholds", "tower"),
     ("No Teichmüller contraction is needed", "tower"),
     ("The recursion runs on the published exponential form", "tower"),
     ("Lemma D is equivalent to an abstract period-independent threshold", "tower"),
