@@ -111,6 +111,12 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+BOUNDED_WINDOWS_THEOREM = re.compile(
+    r"^\s*theorem\s+aPrioriBounds_of_frequently_bounded_window\b", re.MULTILINE
+)
+AE_PERIODS_THEOREM = re.compile(
+    r"^\s*theorem\s+ae_aPrioriBounds_of_independent_periods\b", re.MULTILINE
+)
 SPARSE_THRESHOLDS_THEOREM = re.compile(
     r"^\s*theorem\s+width_le_linear_of_sparse_thresholds\b", re.MULTILINE
 )
@@ -247,6 +253,14 @@ PROGRESS_MILESTONES = (
      "most linear in the level along the word, and an exponential bound at infinitely many levels "
      "give a degeneration at most linear in the level, so the moduli have a divergent sum",
      SPARSE_THRESHOLDS_THEOREM, 1),
+    ("Bounded windows: the published compactness constant of a window of adjacent periods and the "
+     "linear dichotomy give a priori bounds as soon as infinitely many windows are bounded, so a "
+     "tower without bounds has a large period in every window from some level on",
+     BOUNDED_WINDOWS_THEOREM, 1),
+    ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
+     "and with no moment: two adjacent small periods occur infinitely often by the second "
+     "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "
+     "also residual, jointly with the shrinking words", AE_PERIODS_THEOREM, 1),
     ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
      "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
      "argument", UNBOUNDED_CAP_THEOREM, 1),

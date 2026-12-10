@@ -853,6 +853,28 @@ window-local form is a hypothesis too. **Next question (analysis):** how does th
 base polynomial in the relative periods of a window of the word would, with D, give a priori bounds
 for all satellite words whose relative periods have bounded geometric means.
 
+- **Bounded windows** (`Mlc/Research/BoundedWindows.lean`). The product over levels in the proof of
+  Proposition 2.7 has, at the level `k`, a compactness constant of a *window* of the word: the
+  copy of the level `k` and, because the parameter must stay away from the cusp of a satellite
+  copy, the next letter. The hypothesis `WindowGrowth m` records exactly this: for every `P` a
+  constant `C_P` with `W_{k+1} ≤ C_P W_k` at every level whose `m` relative periods are at most `P`.
+  Given the linear dichotomy, **infinitely many bounded windows give a priori bounds**
+  (`aPrioriBounds_of_frequently_bounded_window`: this is `aPrioriBounds_iff_frequently_growth` with
+  the growth at a bounded window), and so a tower without a priori bounds has a period above `P`
+  in every window from some level on, for every `P` (`eventually_large_window_of_not_aPrioriBounds`).
+  Two measure-theoretic and topological corollaries, both with no moment condition:
+  for independent relative periods that are not concentrated at infinity (every law, if they are
+  identically distributed: some `P` has positive probability) two adjacent periods at most `P`
+  occur infinitely often almost surely, by the second Borel–Cantelli lemma on the disjoint blocks
+  `{2k, 2k+1}` (`ae_frequently_bounded_window`), so **almost every tower has a priori bounds**
+  (`ae_aPrioriBounds_of_independent_periods`); and the words with infinitely many bounded windows
+  form a residual set of the Baire space of words, jointly with the shrinking words
+  (`generic_shrinking_and_bounded_windows`). The words left out are those in which every window
+  contains a large period, a null and meagre set, and they are where the pseudo-Siegel bounds
+  are needed. This is a soft reduction, in the model: it shows what the two missing dynamical
+  inputs (the dichotomy D and the window-local constants for windows of unbounded periods) would
+  imply, not that they hold.
+
 ### The decomposition wave: fifteen levels and the referee pass
 
 Update 53 split the open leaves of the trees much further, by the process that the project
