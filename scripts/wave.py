@@ -56,6 +56,8 @@ FOUNDATIONS: dict[str, tuple[str, str, str, str]] = {
               "p43", "R223–R237"),
     "FIll": ("Foundations · the ill-posed statements", "counterexamples and corrected forms",
              "p43", "R211–R222"),
+    "FDyn": ("Foundations · the dynamics of z² + c", "the Böttcher coordinate and the Green function",
+             "p43", "V.6.4.3.1.1.2, T.2.2.1.1.1"),
     "FNew": ("Foundations · new results on open entries", "Wielandt, combinatorics of hulls and trees",
              "p43", "the open entries"),
     "FGlue": ("Foundations · combinations of the areas", "collars from moduli, Hubbard matrices",

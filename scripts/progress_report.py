@@ -156,7 +156,7 @@ FOUNDATION_THEOREMS = {
         "argument_principle_disc", "rouche_disc", "janiszewski", "isConnected_compl_arc",
         "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
-        "collar_of_modulus_ge", "not_R36",
+        "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
     )
 }
 WAVE_THEOREMS = {
@@ -353,6 +353,9 @@ PROGRESS_MILESTONES = (
     ("Foundations · a full continuum of modulus at least m₀ in a simply connected domain has a "
      "round collar: a Riemann map sends it into the disc of radius 1 − e^{−2π/m₀} (entry R59, from "
      "the Riemann mapping theorem and Koebe)", FOUNDATION_THEOREMS["collar_of_modulus_ge"], 1),
+    ("Foundations · Böttcher's theorem near infinity: for z² + c the coordinate φ_c(z) = z·exp ∑ 2^{−(j+1)} Log(1 + c/z_j²) "
+     "is holomorphic and injective outside a disc, satisfies φ_c(z² + c) = φ_c(z)², has modulus exp of the Green function "
+     "of K_c, and is the only solution with φ(z)/z → 1", FOUNDATION_THEOREMS["bottcher_theorem"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

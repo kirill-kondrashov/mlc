@@ -1633,7 +1633,7 @@ that needs none of the 2015–2023 machinery. What the sources have for it, and 
 | Riemann mapping, Koebe, Bieberbach, Schwarz–Pick, argument principle, Rouché | `riemann_mapping` (`FRiemMap`), `FKoebe*`, `FHyp*`, `FWind*` | |
 | moduli and the Grötzsch inequality | `grotzsch_extremal`, `hypDistOn_le_of_grotzsch`, `extWidth` | |
 | quadratic-like levels, renormalization chains | `WDYPolyLike`, `WDYRenorm` | |
-| S1. Böttcher coordinate at `∞`, the Green function of `K_c`, `φ_c : ℂ ∖ K_c ≅ ℂ ∖ D̄` for `c ∈ M` | nothing (`diskGreen` is a disc) | the whole stage |
+| S1. Böttcher coordinate at `∞`, the Green function of `K_c`, `φ_c : ℂ ∖ K_c ≅ ℂ ∖ D̄` for `c ∈ M` | the Green function `green_function`, its continuity and `G(f z) = 2 G(z)` (package `yoccoz-theorem`); `bottcher_theorem` near `∞` (`FDynBottcher`, 2026-12-10) | the extension to `ℂ ∖ K_c` for `c ∈ M` |
 | S2. external rays, landing of the rational ones (Douady–Hubbard), a Carathéodory-type extension | nothing | the whole stage |
 | S3. the Yoccoz puzzle, the combinatorial lemma on the principal nest, divergence of the moduli | `Grötzsch` only | the whole stage |
 | S4. the parameter puzzle, the transfer by holomorphic motions, the case of finite renormalization | holomorphic motions are mentioned in three wave modules and not defined | the whole stage |
@@ -1645,11 +1645,33 @@ from the earlier stages of the programme; my estimate, not a measurement, is tha
 the same order as the whole of the foundations, and that S3 and S4 are the long ones. The lemmas N,
 QG and T rest on research of 2015–2023, and none of them has a textbook proof.
 
+**A correction.** The first version of this assessment looked only at `Mlc/` and said that the
+sources have no Green function. The project depends on the package `yoccoz-theorem` (the
+repository of the same author), which has the quadratic family `fc`, the orbits, the escape radius
+`R c`, the filled Julia set `K c`, the Green function with `G (f z) = 2 G z`, `G = 0 ↔ z ∈ K c`
+and continuity, a Grötzsch criterion, and `MLC.yoccoz_theorem`. That theorem is not Yoccoz's
+theorem: it says that if the sum of the moduli of the annuli between the components of the level
+sets `{G < 2^{-n}}` that contain `0` diverges, the intersection of those components is `{0}`. The
+definition `NonRenormalizable c := ¬ Summable (modulus (PuzzleAnnulus c n))` makes the deep part
+(non-renormalizable parameters have divergent moduli) a definition, and the pieces are not Yoccoz
+puzzle pieces (no external rays, no combinatorics). So the stages S2 to S4 stay open, and the
+catalogue lemma `Yoccoz` is not proved by the package.
+
+**Stage S1, first half (2026-12-10).** `Mlc/Foundations/FDynBottcher.lean`, `bottcher_theorem`: for
+every `c`, the coordinate `φ_c(z) = z · exp ∑ 2^{-(j+1)} Log (1 + c / z_j²)` is holomorphic on
+`‖z‖ > R c`, satisfies `φ_c (z² + c) = φ_c(z)²`, differs from `z` by at most `3‖c‖/‖z‖`, has
+`log ‖φ_c‖ = G_c` (the Green function of the package), is injective on `‖z‖ > 48 (1 + ‖c‖)`, and is
+the only function with the functional equation and `φ(z)/z → 1` (no regularity assumed). The
+extension to `ℂ ∖ K_c` for `c ∈ M` is the second half; it needs that a zero-free holomorphic
+function on that domain with the winding number zero around a large circle has a square root,
+that is, the simple connectivity of the complement of a connected compact set in the sphere (the
+sources have Eilenberg's criterion and Janiszewski's theorem, `FWindSep.lean`, and the equivalence
+of simple connectivity with the square root property, `FRiemEquiv.lean`).
+
 **Decision for the next stage.** There is no step on this list that fits a session and moves a
 metric by itself; the first brick that is both classical and self-contained is S1, the Böttcher
-coordinate near `∞` (the infinite product `lim (f_c^n z)^(1/2^n)`, the uniform limit of
-holomorphic functions) and its extension to `ℂ ∖ K_c`; it gives a milestone but no share of
-`classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
+coordinate (its first half is done, above) and its extension to `ℂ ∖ K_c`; it gives milestones but
+no share of `classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
 `factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
 dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the
 dynamics of the levels.
