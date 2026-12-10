@@ -157,6 +157,7 @@ FOUNDATION_THEOREMS = {
         "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
         "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
+        "exists_holomorphic_log_of_loops", "bottcher_global_theorem",
     )
 }
 WAVE_THEOREMS = {
@@ -356,6 +357,14 @@ PROGRESS_MILESTONES = (
     ("Foundations · Böttcher's theorem near infinity: for z² + c the coordinate φ_c(z) = z·exp ∑ 2^{−(j+1)} Log(1 + c/z_j²) "
      "is holomorphic and injective outside a disc, satisfies φ_c(z² + c) = φ_c(z)², has modulus exp of the Green function "
      "of K_c, and is the only solution with φ(z)/z → 1", FOUNDATION_THEOREMS["bottcher_theorem"], 1),
+    ("Foundations · logarithms from winding numbers: a zero-free holomorphic function on a connected open set "
+     "whose image under every loop winds zero times around 0 has a holomorphic logarithm (the lifting "
+     "criterion for exp, from the change of logarithm of a path)", FOUNDATION_THEOREMS["exists_holomorphic_log_of_loops"], 1),
+    ("Foundations · Böttcher's theorem on the whole basin of infinity: for c in the Mandelbrot set the coordinate "
+     "extends to a conformal isomorphism of the complement of K_c onto the exterior of the unit disc, with "
+     "φ(z² + c) = φ(z)², log|φ| the Green function, and a holomorphic inverse (the topological input is "
+     "that K_c is connected, through the winding numbers of loops around 0 and the two roots of z² + c)",
+     FOUNDATION_THEOREMS["bottcher_global_theorem"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

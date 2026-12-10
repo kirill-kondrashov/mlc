@@ -1662,16 +1662,42 @@ every `c`, the coordinate `φ_c(z) = z · exp ∑ 2^{-(j+1)} Log (1 + c / z_j²)
 `‖z‖ > R c`, satisfies `φ_c (z² + c) = φ_c(z)²`, differs from `z` by at most `3‖c‖/‖z‖`, has
 `log ‖φ_c‖ = G_c` (the Green function of the package), is injective on `‖z‖ > 48 (1 + ‖c‖)`, and is
 the only function with the functional equation and `φ(z)/z → 1` (no regularity assumed). The
-extension to `ℂ ∖ K_c` for `c ∈ M` is the second half; it needs that a zero-free holomorphic
-function on that domain with the winding number zero around a large circle has a square root,
-that is, the simple connectivity of the complement of a connected compact set in the sphere (the
-sources have Eilenberg's criterion and Janiszewski's theorem, `FWindSep.lean`, and the equivalence
-of simple connectivity with the square root property, `FRiemEquiv.lean`).
+extension to `ℂ ∖ K_c` for `c ∈ M` is the second half (below).
 
-**Decision for the next stage.** There is no step on this list that fits a session and moves a
-metric by itself; the first brick that is both classical and self-contained is S1, the Böttcher
-coordinate (its first half is done, above) and its extension to `ℂ ∖ K_c`; it gives milestones but
-no share of `classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
+**Stage S1, second half (2026-12-10).** `Mlc/Foundations/FDynBottcherGlobal.lean`,
+`bottcher_global_theorem`: for `c ∈ M`, `φ_c` extends to a conformal isomorphism
+`ℂ ∖ K_c → {|w| > 1}` with `φ_c (z² + c) = φ_c(z)²`, `log ‖φ_c‖ = G_c`, `‖φ_c z − z‖ ≤ 3‖c‖/‖z‖`
+for `‖z‖ > R c`, uniqueness (holomorphic, functional equation, `φ(z)/z → 1`), and a holomorphic
+inverse. The plan of the first half (a general simple-connectivity theorem for the complement of
+a connected compact set) was **not needed**; the whole topological input is one logarithm:
+
+* `FWindLogLift.lean`: a zero-free continuous `h` on a connected open `U ⊆ ℂ` has a continuous
+  logarithm as soon as `h ∘ κ` winds zero times around `0` for every loop `κ` in `U`
+  (`exists_log_of_loops`, from Mathlib's lifting through the local homeomorphism `exp` and the
+  change of logarithm of `FWindBasic`); holomorphic if `h` is (`exists_holomorphic_log_of_loops`).
+* `ℂ ∖ K_c` is connected for every `c` (`isConnected_compl_K`: a bounded component would have
+  its boundary in `K_c`, and the maximum principle bounds every `f^n` by `R c` on it).
+* For a loop `κ` in `ℂ ∖ K_c`, `(z² + c)/z² = (z − a)(z + a)/z²` winds
+  `ind(κ,a) + ind(κ,−a) − 2 ind(κ,0)` times around `0`, where `a² = −c`; the three points
+  `0, ±a` lie in the connected set `K_c ⊂ ℂ ∖ κ` (`filled_julia_set_connected_proved`, which is
+  where `c ∈ M` is used), so the index is the same at all three and the winding is `0`
+  (`windingNumber_one_add_div_sq`). Hence `1 + c/z²` has a holomorphic logarithm `ℓ`
+  (`exists_log_one_add_div_sq`), the principal one near `∞`.
+* The coordinate is then `Φ = z · exp Λ`, `Λ(z) = ∑ 2^{-(j+1)} ℓ(f^j z)`, computed by partial
+  sums that freeze when `f^n z` enters `‖z‖ > R c`. The functional equation is the identity
+  `Λ(f z) = 2Λ(z) − ℓ(z)`; `log ‖Φ‖ = G` follows by iterating; `Φ(−z) = −Φ(z)` by the identity
+  theorem (it holds near `∞`), which gives injectivity by induction on the first level where
+  two points merge; surjectivity: the image is open (open mapping) and closed in `{|w| > 1}`
+  because the sets `{α ≤ G ≤ β}` are compact.
+
+What this does not give: external rays, their landing, the puzzle (stages S2–S5). It is the
+first object of the dynamical plane of `z² + c` in the sources that is not a definition.
+
+**Decision for the next stage.** S1 is done (both halves). The next brick is S2: external rays
+`R_θ = φ_c^{-1}({r e^{2πiθ} : r > 1})` are now defined for `c ∈ M`; what is missing is their
+landing (Douady–Hubbard / Carathéodory), which needs the hyperbolic metric argument for periodic
+rays and the Carathéodory extension for the rest. It gives milestones but no share of
+`classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
 `factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
 dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the
 dynamics of the levels.

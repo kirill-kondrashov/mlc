@@ -2,6 +2,7 @@
 -- `Mlc/Foundations`): hyperbolic geometry, the Riemann mapping theorem, quasiconformal maps,
 -- winding numbers, univalent functions, and the closures of entries of the register.
 import Mlc.Foundations.FDynBottcher
+import Mlc.Foundations.FDynBottcherGlobal
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
@@ -114,5 +115,6 @@ import Mlc.Foundations.FWindJordanSeg
 import Mlc.Foundations.FWindJordanTools
 import Mlc.Foundations.FWindJordanCore
 import Mlc.Foundations.FWindJordanCurve
+import Mlc.Foundations.FWindLogLift
 import Mlc.Foundations.FWindSep
 import Mlc.Foundations.FWindJordanWind
