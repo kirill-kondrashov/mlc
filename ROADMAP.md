@@ -889,6 +889,34 @@ quantitative input, not a re-reading of the paper.
   inputs (the dichotomy D and the window-local constants for windows of unbounded periods) would
   imply, not that they hold.
 
+- **The fast words against the published criteria** (`Mlc/Research/PublishedCriteria.lean`; the
+  statements below are read from arXiv:1509.07843 and arXiv:0710.4406). For satellite parameters of
+  unbounded type three growth criteria for the denominators `q_k` of the rotation numbers are
+  published. *Cheraghi–Shishikura, Theorem D*: if `b_{1,1} ≥ N`, `b_{i,j+1} ≥ b_{i,j}²`,
+  `b_{i+1,1} ≥ q_i²` for all `i`, then `diam M(⟨p_i/q_i⟩_{i≤n}) ≤ Cλⁿ`, so `M` is locally connected
+  at `c` (the maps lack a priori bounds, by the authors). *Levin, Theorem 1(2)*: if along
+  satellite renormalizations of absolute period `n_m` one has `limsup log q_m / n_m > 0`, then `M`
+  is locally connected at `c`; it is a condition at infinitely many levels. *Levin, Theorem 2*
+  (and 7): `limsup |t_{m+1}|^{1/q_m} < 1` with `q_m → ∞` (for `t = ±1/q`: `log q_{m+1} ≥ ε q_m`)
+  gives local connectivity of `M` at `c` and a non-locally connected Julia set. The map of the
+  space of period sequences, proved in Lean:
+  * infinitely many bounded windows (any length `m`) ⇒ a priori bounds, given D and the
+    window-local growth; this contains the criterion on bounded geometric means, because a
+    tower without bounded windows has `L ^ n < period 0 n` for every `L`
+    (`lt_period_of_not_hasBoundedWindows`);
+  * quadratic growth ⇒ fast (`quadGrowthTail_not_hasBoundedWindows`), the extreme of the fast
+    part, where Cheraghi–Shishikura's near-parabolic method replaces a priori bounds;
+  * Levin's Theorem 1(2) has the form of `FastSatellite.lean` (infinitely often the next window is
+    below the threshold of its prefix) with the explicit threshold `exp(−ε·period)`, and it
+    needs only infinitely many levels;
+  * **the tower `q_k = k + 2` is fast, has an infinite geometric mean, and satisfies none of
+    the three published criteria** (`exists_fast_tower_outside_published`). By the same
+    inequalities `q_{k+1} ≈ q_k^{3/2}` and the alternating towers `2, H_1, 2, H_2, …` with
+    `H_{k+1} = H_k³` lie outside them (not formalized). So the part of Problem 4.3 that nothing
+    published reaches contains the polynomial and the moderately fast towers, and a priori bounds
+    there would need the window-local constants with a rate that the source does not give
+    (above).
+
 ### The decomposition wave: fifteen levels and the referee pass
 
 Update 53 split the open leaves of the trees much further, by the process that the project

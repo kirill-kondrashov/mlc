@@ -114,6 +114,12 @@ TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", r
 BOUNDED_WINDOWS_THEOREM = re.compile(
     r"^\s*theorem\s+aPrioriBounds_of_frequently_bounded_window\b", re.MULTILINE
 )
+GEOMETRIC_MEAN_THEOREM = re.compile(
+    r"^\s*theorem\s+lt_period_of_not_hasBoundedWindows\b", re.MULTILINE
+)
+OUTSIDE_PUBLISHED_THEOREM = re.compile(
+    r"^\s*theorem\s+exists_fast_tower_outside_published\b", re.MULTILINE
+)
 FAST_WORDS_THEOREM = re.compile(
     r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
 )
@@ -271,6 +277,12 @@ PROGRESS_MILESTONES = (
      "words: given VD1, VD2 and the window-local growth, VT1 with VG2 is equivalent to the "
      "absence of runaway of the virtual towers in which every window contains a large period",
      FAST_VIRTUAL_THEOREM, 1),
+    ("Fast towers have an infinite geometric mean: if no window of relative periods is bounded "
+     "infinitely often, the period of the level n exceeds L^n for every L, so the criterion on "
+     "geometric means is contained in the window criterion", GEOMETRIC_MEAN_THEOREM, 1),
+    ("A fast tower outside the published criteria: the relative periods k + 2 have no bounded "
+     "window, no quadratic growth (Cheraghi–Shishikura) and no growth of Levin, so Problem 4.3 "
+     "contains the polynomial towers", OUTSIDE_PUBLISHED_THEOREM, 1),
     ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
      "and with no moment: two adjacent small periods occur infinitely often by the second "
      "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "

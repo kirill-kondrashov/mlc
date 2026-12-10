@@ -32,6 +32,7 @@ import Mlc.Research.ShrinkingTail
 import Mlc.Research.RecordArgument
 import Mlc.Research.RunawayGap
 import Mlc.Research.BoundedWindows
+import Mlc.Research.PublishedCriteria
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave
