@@ -862,11 +862,18 @@ for all satellite words whose relative periods have bounded geometric means.
   (`aPrioriBounds_of_frequently_bounded_window`: this is `aPrioriBounds_iff_frequently_growth` with
   the growth at a bounded window), and so a tower without a priori bounds has a period above `P`
   in every window from some level on, for every `P` (`eventually_large_window_of_not_aPrioriBounds`).
+  In the dictionary this is a **reduction of Lemma G to the fast words**
+  (`Geometry.unboundedJumpCap_iff_fastNoRunaway`): given D and the window-local growth, the jump
+  cap of Problem 4.3 is equivalent to the absence of runaway for the towers in which every window
+  contains a large period from some level on; the other towers of the class have a priori bounds.
+  The same holds for Lemmas VT1 and VG2 of Problem 4.4
+  (`Geometry.virtual_lemmas_iff_fastNoRunaway`). The window length `m` is arbitrary throughout,
+  since it is not known how many neighbouring periods the published constants depend on.
   Two measure-theoretic and topological corollaries, both with no moment condition:
   for independent relative periods that are not concentrated at infinity (every law, if they are
   identically distributed: some `P` has positive probability) two adjacent periods at most `P`
   occur infinitely often almost surely, by the second Borel–Cantelli lemma on the disjoint blocks
-  `{2k, 2k+1}` (`ae_frequently_bounded_window`), so **almost every tower has a priori bounds**
+  `{mk, …, mk+m-1}` (`ae_frequently_bounded_window`), so **almost every tower has a priori bounds**
   (`ae_aPrioriBounds_of_independent_periods`); and the words with infinitely many bounded windows
   form a residual set of the Baire space of words, jointly with the shrinking words
   (`generic_shrinking_and_bounded_windows`). The words left out are those in which every window

@@ -114,6 +114,12 @@ TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", r
 BOUNDED_WINDOWS_THEOREM = re.compile(
     r"^\s*theorem\s+aPrioriBounds_of_frequently_bounded_window\b", re.MULTILINE
 )
+FAST_WORDS_THEOREM = re.compile(
+    r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
+)
+FAST_VIRTUAL_THEOREM = re.compile(
+    r"^\s*theorem\s+virtual_lemmas_iff_fastNoRunaway\b", re.MULTILINE
+)
 AE_PERIODS_THEOREM = re.compile(
     r"^\s*theorem\s+ae_aPrioriBounds_of_independent_periods\b", re.MULTILINE
 )
@@ -257,6 +263,14 @@ PROGRESS_MILESTONES = (
      "linear dichotomy give a priori bounds as soon as infinitely many windows are bounded, so a "
      "tower without bounds has a large period in every window from some level on",
      BOUNDED_WINDOWS_THEOREM, 1),
+    ("Lemma G of Problem 4.3 needs to be proved only for the fast words: given the dichotomy and "
+     "the window-local growth, the jump cap at the large periods is equivalent to the absence of "
+     "runaway for the towers in which every window contains a large period, and the other towers "
+     "have a priori bounds", FAST_WORDS_THEOREM, 1),
+    ("The contraction and the cap of Problem 4.4 need to be proved only for the fast virtual "
+     "words: given VD1, VD2 and the window-local growth, VT1 with VG2 is equivalent to the "
+     "absence of runaway of the virtual towers in which every window contains a large period",
+     FAST_VIRTUAL_THEOREM, 1),
     ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
      "and with no moment: two adjacent small periods occur infinitely often by the second "
      "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "
