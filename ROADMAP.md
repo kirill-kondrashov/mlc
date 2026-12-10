@@ -849,9 +849,16 @@ dilatation of the hybrid conjugacy is a product over the levels, one factor from
 constant of the copy of that level, so the growth is one factor per level with a constant of a
 finite window of the word, which is the shape of the hypotheses above; the constants of
 Theorems 4.1 and 6.1 there are stated for a bound `p̄` on the periods of the whole tower, so their
-window-local form is a hypothesis too. **Next question (analysis):** how does that base depend on `p̄`? A
-base polynomial in the relative periods of a window of the word would, with D, give a priori bounds
-for all satellite words whose relative periods have bounded geometric means.
+window-local form is a hypothesis too. **The question of how that base depends on `p̄` is answered,
+negatively, by the text:** every constant of the paper is qualitative. Proposition 2.7 takes
+`Δ = Δ_p̄` from the compactness of the finitely many maximal copies of period at most `p̄`;
+Theorems 4.1 and 6.1 hold for `n ≫_{p̄,δ} 1` and `K ≫_{p̄,δ,n} 1` (the dichotomy there is
+"`W•(F) ≥ 2K`, or the `n`-th renormalization is satellite and the previous level has a
+`δ`-almost periodic rectangle of width `≥ K/20`"); the beau bounds have a `μ` that depends only on
+`p̄`. No rate in `p̄` is stated or follows from a compactness argument, so a base polynomial in the
+periods of a window is not published, and the hypothesis `∀ P ∃ C` of `WindowGrowth` (no rate) is
+exactly the published shape. Bounds on the geometric means of the periods therefore need a new
+quantitative input, not a re-reading of the paper.
 
 - **Bounded windows** (`Mlc/Research/BoundedWindows.lean`). The product over levels in the proof of
   Proposition 2.7 has, at the level `k`, a compactness constant of a *window* of the word: the
