@@ -35,6 +35,7 @@ from programme import (
     COLLAR_ROOTS,
     CONTRACTION_MODEL_ROOTS,
     COPY_CHAIN_ROOTS,
+    BOUNDED_WINDOWS_ROOTS,
     CRITERION_ROOTS,
     DIMENSION_ROOTS,
     HARMONIC_ROOTS,
@@ -211,6 +212,7 @@ SIDE_ROOTS = (
     *COPY_CHAIN_ROOTS,
     *TUNING_WORDS_ROOTS,
     *RECORD_ARGUMENT_ROOTS,
+    *BOUNDED_WINDOWS_ROOTS,
     *CONTRACTION_MODEL_ROOTS,
     *HARMONIC_ROOTS,
     *PEANO_ROOTS,
@@ -1111,6 +1113,37 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Kahn–Kapiamba–Lyubich use, arXiv:2606.27272). That the pseudo-Siegel degeneration "
         "satisfies the cap and the dichotomy is the content of Problem 4.3 and stays open.",
         lemma_nodes["unboundedDichotomy"],
+    )
+    side_bud(
+        BOUNDED_WINDOWS_ROOTS,
+        "prog:bounded_windows",
+        "Fast words: the cap is needed only where every window has a large period",
+        "bounded windows, almost every word, the published criteria",
+        "Checked in Lean (WidthTower.width_le_linear_of_sparse_thresholds, "
+        "WidthTower.aPrioriBounds_of_frequently_bounded_window, "
+        "WidthTower.aPrioriBounds_of_period_bound, ae_aPrioriBounds_of_independent_periods, "
+        "FastChain.generic_shrinking_and_bounded_windows, "
+        "Geometry.unboundedJumpCap_iff_fastNoRunaway, Geometry.virtual_lemmas_iff_fastNoRunaway, "
+        "WidthTower.aPrioriBounds_of_geometric_mean, exists_fast_tower_outside_published). "
+        "A window of m consecutive levels is bounded by P when all its relative periods are at "
+        "most P. If the window growth W(k+1) ≤ C W(k) holds with a constant C that depends only "
+        "on P (the compactness of the finitely many maximal copies of period at most P, in the "
+        "proof of Proposition 2.7 of arXiv:2309.02107, where no rate in P is given), then the "
+        "linear dichotomy and infinitely many bounded windows give a priori bounds. The cap on "
+        "the jumps (Lemma G) therefore has to be proved only for the fast words, those with no "
+        "bounded window from some level on, and the same holds for the Teichmüller contraction "
+        "and the cap of Problem 4.4. Independent relative periods that are not concentrated at "
+        "infinity have infinitely many bounded windows almost surely, by the second "
+        "Borel–Cantelli lemma on disjoint blocks, with no moment condition, and the words with "
+        "infinitely many bounded windows form a residual set, jointly with the shrinking words. "
+        "A fast word has an infinite geometric mean of the relative periods. The tower with "
+        "relative period k+2 is fast and lies outside the criteria of the literature as encoded "
+        "here (the quadratic growth of Cheraghi–Shishikura, arXiv:1509.07843, and the growth of "
+        "Levin, arXiv:0710.4406); the encodings are the formalizer's reading of those "
+        "theorems. Lemma D, the growth of the width on windows that are not bounded, and the "
+        "cap on the fast words are the statements that stay open, so the theorems here leave "
+        "Problems 4.3 and 4.4 open.",
+        lemma_nodes["unboundedJumpCap"],
     )
     side_bud(
         CONTRACTION_MODEL_ROOTS,
