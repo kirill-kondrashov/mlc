@@ -1594,6 +1594,66 @@ Sources read since the first pass (2025–2026), and where each stops:
   infinitely renormalizable parameters in `∂M` at which `M` is locally connected.
 - The survey itself is a note for the proceedings of the ICM 2026.
 
+### The dynamical lemmas: which one Lean could reach (assessment of 2026-12-10)
+
+`classes_share` is the mean, over the eight classes of `CLASSES` (`scripts/programme.py`), of the
+share of the lemmas of the class that have a proving theorem; it moves only when a lemma of the
+programme is proved, and today it is 0%. What each lemma alone would add:
+
+| lemma | classes | gain | source | status of the source |
+|---|---|---|---|---|
+| T, transfer | bounded type, anti-Molecule, unbounded satellite | 14.58% | Kahn–Lyubich quasi-additivity; Lyubich's phase–parameter relation | research of the 2020s |
+| Y, Yoccoz | finite | 12.50% | Yoccoz; Hubbard; Milnor | textbook since the 1990s |
+| N, neutral | neutral | 12.50% | Dudko–Lyubich, Theorem 4.2 (arXiv:2309.02107) | research paper of 2023 |
+| QG | quadratic growth | 12.50% | Cheraghi–Shishikura, Theorem D (arXiv:1509.07843) | preprint of 2015, near-parabolic renormalization |
+| VT, VT1 | virtual bounded, virtual near-neutral | 7.29% each | Problem 4.4 | open |
+| A | anti-Molecule | 6.25% | Kahn–Lyubich | research |
+| G, D, VG2, VD1, VD2, TC, B | one class each | 3.1–4.2% each | Problems 4.3 and 4.4, Dudko–Lyubich | open or research |
+
+**What a proof has to be.** Every lemma is a statement about an arbitrary dictionary
+`G : Geometry` (`CaseTree.lean`): `cls` and `tower` are arbitrary functions, and the faithfulness
+of the dictionary to `f_c` is not a field. For an arbitrary `G` the lemmas are not provable: with
+`G.cls` constantly `finite`, `Geometry.Yoccoz` says that `M` is locally connected, with a budget
+of linear loss (`ParameterRealization.locallyConnectedAt`), at every boundary point, which is the statement of MLC on the boundary.
+So a proving theorem is a theorem about a faithful dictionary `G₀` that does not exist in the
+sources yet (the dictionaries that exist are `towerless`, in `Consistency.lean` and
+`WDYGeometry.lean`, and the models of `WV2AuditModel.lean`). For the class `finite` its `cls` is
+defined from the renormalization chains of `WDYRenorm.lean` (`RenormalizationChain c` with
+`len = ⊤` is infinite renormalizability), and the lemma `Yoccoz` for `G₀` reads: at a boundary
+parameter that has no infinite chain, `M` is locally connected in the form of a parameter
+realization.
+
+**The closest lemma is Y, and it is not close.** It is the only candidate whose proof is a
+textbook one (Hubbard's *three theorems of Yoccoz*, Milnor's expository lectures), and the only one
+that needs none of the 2015–2023 machinery. What the sources have for it, and what they lack:
+
+| stage of the proof | in the sources | missing |
+|---|---|---|
+| connectedness and compactness | `isCompact_mandelbrot`, `filled_julia_set_connected_proved` | |
+| Riemann mapping, Koebe, Bieberbach, Schwarz–Pick, argument principle, Rouché | `riemann_mapping` (`FRiemMap`), `FKoebe*`, `FHyp*`, `FWind*` | |
+| moduli and the Grötzsch inequality | `grotzsch_extremal`, `hypDistOn_le_of_grotzsch`, `extWidth` | |
+| quadratic-like levels, renormalization chains | `WDYPolyLike`, `WDYRenorm` | |
+| S1. Böttcher coordinate at `∞`, the Green function of `K_c`, `φ_c : ℂ ∖ K_c ≅ ℂ ∖ D̄` for `c ∈ M` | nothing (`diskGreen` is a disc) | the whole stage |
+| S2. external rays, landing of the rational ones (Douady–Hubbard), a Carathéodory-type extension | nothing | the whole stage |
+| S3. the Yoccoz puzzle, the combinatorial lemma on the principal nest, divergence of the moduli | `Grötzsch` only | the whole stage |
+| S4. the parameter puzzle, the transfer by holomorphic motions, the case of finite renormalization | holomorphic motions are mentioned in three wave modules and not defined | the whole stage |
+| S5. the `ParameterRealization` form with a linear-loss budget | the structure and `locallyConnectedAt` | a nest from the puzzle pieces, with its separation estimate |
+| S0. the faithful dictionary `G₀` and its class `finite` | `RenormalizationChain` | `cls`, and the proof that it is the class of the chain |
+
+The library of the foundations (`Mlc/Foundations`, 21,651 lines) and the wave (24,094 lines) came
+from the earlier stages of the programme; my estimate, not a measurement, is that S1 to S5 are of
+the same order as the whole of the foundations, and that S3 and S4 are the long ones. The lemmas N,
+QG and T rest on research of 2015–2023, and none of them has a textbook proof.
+
+**Decision for the next stage.** There is no step on this list that fits a session and moves a
+metric by itself; the first brick that is both classical and self-contained is S1, the Böttcher
+coordinate near `∞` (the infinite product `lim (f_c^n z)^(1/2^n)`, the uniform limit of
+holomorphic functions) and its extension to `ℂ ∖ K_c`; it gives a milestone but no share of
+`classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
+`factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
+dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the
+dynamics of the levels.
+
 ## Quantitative progress metrics
 
 Let `R` be the current residual parameter set:
