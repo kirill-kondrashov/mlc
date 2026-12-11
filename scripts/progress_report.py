@@ -158,7 +158,8 @@ FOUNDATION_THEOREMS = {
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
         "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
         "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
-        "rays_landing_together_separate",
+        "rays_landing_together_separate", "image_connectedComponentIn_preimage",
+        "puzzle_pieces_pull_back",
     )
 }
 WAVE_THEOREMS = {
@@ -376,6 +377,15 @@ PROGRESS_MILESTONES = (
      "the angles to a point of the complementary sector (winding numbers of the loops through the landing point "
      "closed up by the two arcs of an equipotential; no Jordan curve theorem)",
      FOUNDATION_THEOREMS["rays_landing_together_separate"], 1),
+    ("Foundations · the component of the preimage of an open set under a continuous open proper map of the plane is "
+     "mapped onto the component of the set (the image of the component is open, and closed in the target by "
+     "properness); used for the pull-back of puzzle pieces under z² + c",
+     FOUNDATION_THEOREMS["image_connectedComponentIn_preimage"], 1),
+    ("Foundations · pull-back of Yoccoz puzzle pieces under z² + c, over the rays at a fixed point (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData): the pieces of depth n+1 are open and nested in those of depth n, "
+     "f maps a piece of depth n+1 onto the piece of depth n, and f^(n+1) onto a piece of depth 0; the ray graph is "
+     "closed and forward invariant",
+     FOUNDATION_THEOREMS["puzzle_pieces_pull_back"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -5,6 +5,7 @@ import Mlc.Foundations.FDynBottcher
 import Mlc.Foundations.FDynBottcherGlobal
 import Mlc.Foundations.FDynRays
 import Mlc.Foundations.FDynRaySep
+import Mlc.Foundations.FDynPuzzle
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

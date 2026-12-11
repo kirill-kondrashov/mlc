@@ -1748,12 +1748,40 @@ sector, identified through the index of `C₁`), that `f` maps a piece onto a pi
 degree `1` or `2`, and the existence of rays at `α` (the second half of Douady–Hubbard, which stays
 a hypothesis structure for now: the conditional route chosen for S3).
 
-**Decision for the next stage.** S1, the landing half of S2 and the separation by rays at one
-point (first brick of S3) are done. The next brick is the pieces of the depth-0 puzzle over a
-hypothesis `RayData` (the cycle of rays at `α`); the second half of S2 is left as that hypothesis: the type of the landing point of a periodic ray (repelling or parabolic, never
-attracting or Siegel; Cremer points are the delicate case), the number of rays landing at a point
-and their rotation number, and the separation of `K_c` by the two rays at `β` and the cycle of rays
-at `α`. That is what the Yoccoz puzzle (S3) starts from. It gives milestones but no share of
+**Stage S3, second brick (2026-12-11).** `Mlc/Foundations/FDynPuzzle.lean`, the abstract
+topology of the pull-back of puzzle pieces. A puzzle base is a level `ρ > 0` and a closed
+forward-invariant set `Γ` (the rays at a fixed point `α`, with `α`); the domain of depth `n` is
+`f^{-n}({G < ρ} ∖ Γ)` and the piece `P_n(x)` is the connected component of `x` in it.
+`image_connectedComponentIn_preimage`: for a continuous, open, proper `F : ℂ → ℂ` and an open `S`,
+`F` maps the component of `F⁻¹ S` through `x` onto the component of `S` through `F x` (the image is
+open, and closed in the target by properness, by a subsequence argument). Consequences
+(`puzzle_pieces_pull_back`): the pieces are open and nested, `P_{n+1}(x) ⊆ P_n(x)`, `f` maps
+`P_{n+1}(x)` onto `P_n(f x)` and `f^{n+1}` maps it onto `P_0(f^{n+1} x)`. The set `Γ` of a
+`RayData` (finitely many rays whose angles are permuted by doubling, landing at a fixed point) is
+closed and forward invariant, so it gives a puzzle base.
+
+The conditionality, stated plainly: `RayData` is a hypothesis. For `c ∈ M` outside the main
+cardioid it is the theorem of Douady–Hubbard that the fixed point `α` is the landing point of
+`q ≥ 2` rays of rational angles permuted by doubling (Milnor, *Dynamics in one complex variable*,
+§18; Douady–Hubbard, exp. VIII), which is not proved here: our `rational_rays_land` says every
+rational ray lands, but not which rays land at `α`. Nothing in this brick depends on it except the
+construction of `Γ`; `puzzle_pieces_pull_back` and `image_connectedComponentIn_preimage` are
+theorems without hypotheses beyond the structure.
+
+What is still missing for Yoccoz's lemma: that `P_0` consists of exactly `q` pieces, each containing
+points of `K_c` (the winding index of the loops of `rays_separate`); that a piece not containing
+the critical point is mapped *conformally* (a proper holomorphic map without critical points onto
+a simply connected piece is a bijection: monodromy, or the Riemann–Hurwitz count); and then the
+moduli (S4) and the Grötzsch sum (S5).
+
+**Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
+point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
+done. The next brick is the count and the shape of the depth-0 pieces (exactly `q` pieces, one per
+sector, each meeting `K_c`) and the univalence of `f^n` on a piece without critical points; the
+second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
+(repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
+number of rays landing at a point and their rotation number, and the cycle of rays at `α`. That is
+what the Yoccoz puzzle (S3) starts from. It gives milestones but no share of
 `classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
 `factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
 dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the
