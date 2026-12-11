@@ -2007,6 +2007,24 @@ children and only excellent children. The proof that an excellent depth has a se
 chain of returns each in the shadow of the previous one (the critical orbit of a renormalizable map); this is where
 the non-periodicity of the tableau is used, and it is the content of the next bricks.
 
+**Stage S3, eighteenth brick (2026-12-11): the counting of the descendants.**
+`Mlc/Foundations/FDynPuzzleTree.lean`, purely combinatorial. `tsum_modulus_eq_top_of_binary_family`: given moduli
+`m p` of the annuli of depth `p` and a child relation `Child p q` with `p < q`, `m p ≤ 2 m q` and at most one
+parent for each `q`, if a family `S` of depths is closed under taking children and each member has two
+different children, then `∑ m p = ∞` as soon as `S` contains a depth `e` with `m e ≠ 0`. The proof is the one of
+Milnor's lectures: an injection of the generation `k` with its two children into the generation `k+1` shows that
+the generation `k` carries at least the modulus of `e`, and the generations are disjoint (uniqueness of the
+parent, the depth increases). The relation of the sixteenth brick is `Child p (p+N)` for the *strict* children
+(`h(N) ≥ p+2`, `h(i) ≤ p+N-1-i` for `0<i<N`, where `h(j)` is the number of depths `d` with `z_j ∈ P_d(0)`); its
+parent is unique (at the first column of the nearer parent the semi-critical depth is at most `p₂-1` and at least
+`p₂+2`). A numerical check on the Fibonacci tableau (`x² - 1.8705…`) shows that the strict relation keeps the
+doubling of the generations in the subtree of the depths `4, 7, 9, 12, …` (no `z_j` with `h(j) ∈ {p, p+1}`, the
+*strictly excellent* depths), although a depth just after a return (`3, 6, 11, …`) has only one strict child.
+The next bricks have to prove, from the rule of the tableau, that a strictly excellent depth has two strict
+children, that the children of a strictly excellent depth are strictly excellent (the third rule of the tableau,
+for `h(j) = p+N` and for `h(j) = p+N+1`), that every depth beyond `h(1)` has a child, and that the child of an
+only child is strictly excellent.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2014,7 +2032,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), and the children of a critical ring (sixteenth brick). The next bricks are the tableau combinatorics of Branner, Hubbard and Yoccoz (S5: the children of a critical annulus, the counting of the descendants) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), and the counting of the descendants (eighteenth brick). The next bricks are the tableau combinatorics of Branner, Hubbard and Yoccoz (S5: the children of a critical annulus, the counting of the descendants) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray

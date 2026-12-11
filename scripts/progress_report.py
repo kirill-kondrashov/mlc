@@ -175,6 +175,7 @@ FOUNDATION_THEOREMS = {
         "orbitGood_of_gapFree", "puzzle_shrinks_of_gapFree",
         "puzzle_ring_modulus_child",
         "puzzle_tableau_rule", "puzzle_child_preimage",
+        "tsum_modulus_eq_top_of_binary_family",
     )
 }
 WAVE_THEOREMS = {
@@ -550,6 +551,12 @@ PROGRESS_MILESTONES = (
      "semi-critical column at the depth of the parent (the iterate of f is injective on the piece around c by the univalence "
      "of each step)",
      FOUNDATION_THEOREMS["puzzle_child_preimage"], 1),
+    ("Foundations · the counting of the descendants of a critical annulus (Branner, Hubbard, Yoccoz): given moduli m p with "
+     "a child relation (p < q, m p <= 2 m q, at most one parent for each q) and a family of depths closed under children each "
+     "of whose members has two different children, the generation k of the descendants of a member of nonzero modulus has the "
+     "total modulus at least that of the member (an injection of the generation k with its two children into the generation k+1), "
+     "the generations are disjoint (one parent, the depth increases), so the sum of all the moduli is infinite",
+     FOUNDATION_THEOREMS["tsum_modulus_eq_top_of_binary_family"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
