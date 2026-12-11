@@ -1758,7 +1758,7 @@ open, and closed in the target by properness, by a subsequence argument). Conseq
 (`puzzle_pieces_pull_back`): the pieces are open and nested, `P_{n+1}(x) ⊆ P_n(x)`, `f` maps
 `P_{n+1}(x)` onto `P_n(f x)` and `f^{n+1}` maps it onto `P_0(f^{n+1} x)`. The set `Γ` of a
 `RayData` (finitely many rays whose angles are permuted by doubling, landing at a fixed point) is
-closed and forward invariant, so it gives a puzzle base.
+closed and forward invariant, so it gives a puzzle base. (The angles of a `RayData` are rational.)
 
 The conditionality, stated plainly: `RayData` is a hypothesis. For `c ∈ M` outside the main
 cardioid it is the theorem of Douady–Hubbard that the fixed point `α` is the landing point of
@@ -1774,10 +1774,30 @@ the critical point is mapped *conformally* (a proper holomorphic map without cri
 a simply connected piece is a bijection: monodromy, or the Riemann–Hurwitz count); and then the
 moduli (S4) and the Grötzsch sum (S5).
 
+**Stage S3, third brick (2026-12-11).** `Mlc/Foundations/FDynPuzzleSimple.lean`,
+`puzzle_pieces_simply_connected`: over a `RayData` (now with rational angles, nonempty) every loop
+in a piece `P_n(x)` has winding number `0` around every point outside it. No Riemann–Hurwitz
+formula and no Jordan theorem: the complement of the depth-`n` domain is
+`{G ≥ ρ/2^n} ∪ f^{-n}(Γ)`, and each of its points lies on an unbounded connected subset of it: a
+point of the exterior on the tail of its ray (`ψ` is surjective onto `ℂ ∖ K_c`, a field of
+`IsInvBottcher` added for this), a point of `f^{-n}(Γ)` off `K_c` on its preimage ray (injectivity
+of `ψ`), and a point `z` of `f^{-n}(α)` on a ray that lands at `z`. That every such `z` is a
+landing point is shown by induction on `n`: if `f z` is the landing point of the ray `θ'`, the
+rays `θ'/2` and `θ'/2 + 1/2` land, by `rational_rays_land`, at `w` and `-w` (`ψ` is odd for
+`c ∈ M`: `ψ(-w)/ψ(w) = ±1` is constant on the connected exterior and `-1` at infinity), the two
+preimages of the landing point of `θ'`. A point of another component `Q` of `D_n` is joined to the
+complement of `D_n` through a boundary point of `Q`. Consequence for the next stage: a piece that
+does not contain the critical value carries holomorphic logarithms of `w - c`
+(`exists_holomorphic_log_of_loops`), hence a holomorphic branch of `f^{-1}`, so `f` is a
+biholomorphism from each of the two components of its preimage onto it.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
-done. The next brick is the count and the shape of the depth-0 pieces (exactly `q` pieces, one per
-sector, each meeting `K_c`) and the univalence of `f^n` on a piece without critical points; the
+done, as is the simple connectivity of the pieces (third brick). The next brick is the univalence
+of `f` on a piece of depth `n + 1` that does not contain the critical point (branch of the inverse
+from the holomorphic logarithm of `w - c`, then the two components of the preimage), the case of
+the critical piece (degree `2`), and the count of the depth-0 pieces (exactly `q`, one per sector,
+each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
 number of rays landing at a point and their rotation number, and the cycle of rays at `α`. That is

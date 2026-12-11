@@ -43,6 +43,7 @@ structure IsInvBottcher (c : ℂ) (ψ : ℂ → ℂ) : Prop where
   sq : ∀ w : ℂ, 1 < ‖w‖ → ψ (w ^ 2) = fc c (ψ w)
   inj : Set.InjOn ψ {w : ℂ | 1 < ‖w‖}
   asymp : ∀ ε : ℝ, 0 < ε → ∃ R' : ℝ, ∀ w : ℂ, R' < ‖w‖ → ‖ψ w / w - 1‖ < ε
+  surj : ∀ z : ℂ, z ∉ K c → ∃ w : ℂ, 1 < ‖w‖ ∧ ψ w = z
 
 /-- For `c ∈ M` the inverse of the Böttcher coordinate of `bottcher_global_theorem` is an inverse
 Böttcher coordinate in the above sense. -/
@@ -52,7 +53,7 @@ theorem exists_isInvBottcher {c : ℂ} (hc : c ∈ MandelbrotSet) : ∃ ψ, IsIn
     have h1 := hlog (ψ w) (hψ w hw).1
     rw [(hψ w hw).2] at h1
     exact h1.symm
-  refine ⟨ψ, hψd, fun w hw => (hψ w hw).1, hgreen, fun w hw => ?_, ?_, ?_⟩
+  refine ⟨ψ, hψd, fun w hw => (hψ w hw).1, hgreen, fun w hw => ?_, ?_, ?_, ?_⟩
   · have hz : ψ w ∈ (K c)ᶜ := (hψ w hw).1
     have hfz : fc c (ψ w) ∈ (K c)ᶜ := fun h => hz (fc_mem_K_iff.1 h)
     have h2 : Φ (fc c (ψ w)) = w ^ 2 := by rw [hfun _ hz, (hψ w hw).2]
@@ -93,6 +94,12 @@ theorem exists_isInvBottcher {c : ℂ} (hc : c ∈ MandelbrotSet) : ∃ ψ, IsIn
         rw [div_lt_iff₀ (by positivity)] at h3
         rw [div_lt_iff₀ (by linarith)]
         nlinarith
+  · intro z hz
+    refine ⟨Φ z, ?_, hψΦ z hz⟩
+    have hpos : 0 < green_function c z := (green_function_pos_iff_not_mem_K c z).2 hz
+    rw [← hlog z hz] at hpos
+    by_contra hle
+    exact absurd hpos (not_lt.2 (Real.log_nonpos (norm_nonneg _) (not_lt.1 hle)))
 
 variable {c : ℂ} {ψ : ℂ → ℂ}
 

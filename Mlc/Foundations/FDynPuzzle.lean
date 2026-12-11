@@ -260,38 +260,39 @@ Douady–Hubbard, *Étude dynamique des polynômes complexes*, exp. VIII). -/
 structure RayData (c : ℂ) (ψ : ℂ → ℂ) where
   α : ℂ
   fixed : fc c α = α
-  Θ : Finset ℝ
-  land : ∀ θ ∈ Θ, Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 α)
-  doubling : ∀ θ ∈ Θ, ∃ θ' ∈ Θ, ∃ m : ℤ, θ' = 2 * θ + m
+  Θ : Finset ℚ
+  nonempty : Θ.Nonempty
+  land : ∀ θ ∈ Θ, Tendsto (extRay ψ (θ : ℝ)) (𝓝[>] 0) (𝓝 α)
+  doubling : ∀ θ ∈ Θ, ∃ θ' ∈ Θ, ∃ m : ℤ, (θ' : ℝ) = 2 * θ + m
 
 namespace RayData
 
 variable {c : ℂ} {ψ : ℂ → ℂ} (d : RayData c ψ)
 
 /-- The union of the closed rays of the angles in `Θ` (with their landing point `α`). -/
-def Γ : Set ℂ := {d.α} ∪ ⋃ θ ∈ d.Θ, rayG ψ d.α θ '' Ici 0
+def Γ : Set ℂ := {d.α} ∪ ⋃ θ ∈ d.Θ, rayG ψ d.α (θ : ℝ) '' Ici 0
 
-lemma green_landing (h : IsInvBottcher c ψ) {θ : ℝ} (hθ : θ ∈ d.Θ) :
+lemma green_landing (h : IsInvBottcher c ψ) {θ : ℚ} (hθ : θ ∈ d.Θ) :
     green_function c d.α = 0 := by
-  have h1 : Tendsto (fun s => green_function c (extRay ψ θ s)) (𝓝[>] 0)
+  have h1 : Tendsto (fun s => green_function c (extRay ψ (θ : ℝ) s)) (𝓝[>] 0)
       (𝓝 (green_function c d.α)) := ((continuous_green_function c).tendsto d.α).comp (d.land θ hθ)
-  have h2 : Tendsto (fun s : ℝ => green_function c (extRay ψ θ s)) (𝓝[>] 0) (𝓝 0) := by
+  have h2 : Tendsto (fun s : ℝ => green_function c (extRay ψ (θ : ℝ) s)) (𝓝[>] 0) (𝓝 0) := by
     have : Tendsto (fun s : ℝ => s) (𝓝[>] (0 : ℝ)) (𝓝 0) :=
       tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
     refine this.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with s hs
-    exact (h.green_extRay θ (show (0 : ℝ) < s from hs)).symm
+    exact (h.green_extRay (θ : ℝ) (show (0 : ℝ) < s from hs)).symm
   exact tendsto_nhds_unique h1 h2
 
-lemma green_rayG (h : IsInvBottcher c ψ) {θ : ℝ} (hθ : θ ∈ d.Θ) {s : ℝ} (hs : 0 ≤ s) :
-    green_function c (rayG ψ d.α θ s) = s := by
+lemma green_rayG (h : IsInvBottcher c ψ) {θ : ℚ} (hθ : θ ∈ d.Θ) {s : ℝ} (hs : 0 ≤ s) :
+    green_function c (rayG ψ d.α (θ : ℝ) s) = s := by
   rcases hs.eq_or_lt with rfl | hpos
   · rw [rayG_zero]
     exact d.green_landing h hθ
-  · rw [rayG_of_ne _ _ _ hpos.ne', h.green_extRay θ hpos]
+  · rw [rayG_of_ne _ _ _ hpos.ne', h.green_extRay (θ : ℝ) hpos]
 
-lemma isClosed_rayG_image (h : IsInvBottcher c ψ) {θ : ℝ} (hθ : θ ∈ d.Θ) :
-    IsClosed (rayG ψ d.α θ '' Ici 0) := by
+lemma isClosed_rayG_image (h : IsInvBottcher c ψ) {θ : ℚ} (hθ : θ ∈ d.Θ) :
+    IsClosed (rayG ψ d.α (θ : ℝ) '' Ici 0) := by
   refine isClosed_of_closure_subset fun w hw => ?_
   obtain ⟨u, hu, hut⟩ := mem_closure_iff_seq_limit.1 hw
   choose s hs hsu using hu
@@ -302,9 +303,10 @@ lemma isClosed_rayG_image (h : IsInvBottcher c ψ) {θ : ℝ} (hθ : θ ∈ d.Θ
     rw [← hsu k]; exact d.green_rayG h hθ (hs k)
   have hs0 : green_function c w ∈ Ici (0 : ℝ) := ge_of_tendsto' hsk hs
   have hcont := (h.continuousOn_rayG (d.land θ hθ)) _ hs0
-  have h1 : Tendsto (fun k => rayG ψ d.α θ (s k)) atTop (𝓝 (rayG ψ d.α θ (green_function c w))) :=
+  have h1 : Tendsto (fun k => rayG ψ d.α (θ : ℝ) (s k)) atTop
+      (𝓝 (rayG ψ d.α (θ : ℝ) (green_function c w))) :=
     hcont.tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hsk, Eventually.of_forall hs⟩)
-  have h2 : (fun k => rayG ψ d.α θ (s k)) = u := funext hsu
+  have h2 : (fun k => rayG ψ d.α (θ : ℝ) (s k)) = u := funext hsu
   rw [h2] at h1
   exact ⟨_, hs0, tendsto_nhds_unique h1 hut⟩
 
@@ -328,7 +330,7 @@ lemma inv_Γ (h : IsInvBottcher c ψ) : ∀ z ∈ d.Γ, fc c z ∈ d.Γ := by
     · obtain ⟨θ', hθ', m, hm⟩ := d.doubling θ hθ
       refine ⟨θ', hθ', 2 * s, mem_Ici.2 (by positivity), ?_⟩
       rw [rayG_of_ne _ _ _ (by positivity : 2 * s ≠ 0), rayG_of_ne _ _ _ hpos.ne']
-      have := h.iterate_extRay θ hpos 1 θ' m (by simpa using hm)
+      have := h.iterate_extRay (θ : ℝ) hpos 1 (θ' : ℝ) m (by simpa using hm)
       simpa using this.symm
 
 /-- The puzzle base of a ray datum. -/

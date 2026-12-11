@@ -159,7 +159,7 @@ FOUNDATION_THEOREMS = {
         "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
         "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
         "rays_landing_together_separate", "image_connectedComponentIn_preimage",
-        "puzzle_pieces_pull_back",
+        "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
     )
 }
 WAVE_THEOREMS = {
@@ -386,6 +386,12 @@ PROGRESS_MILESTONES = (
      "f maps a piece of depth n+1 onto the piece of depth n, and f^(n+1) onto a piece of depth 0; the ray graph is "
      "closed and forward invariant",
      FOUNDATION_THEOREMS["puzzle_pieces_pull_back"], 1),
+    ("Foundations · the Yoccoz puzzle pieces are simply connected, over the rays at a fixed point (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData, finitely many rational rays permuted by doubling): every loop in a "
+     "piece has winding number 0 about every point outside it, because each such point lies on an unbounded connected "
+     "set disjoint from the piece (rays, their landing points, tails of rays; psi is odd, so every preimage of the "
+     "landing point is the landing point of a preimage ray); no Riemann-Hurwitz formula",
+     FOUNDATION_THEOREMS["puzzle_pieces_simply_connected"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
