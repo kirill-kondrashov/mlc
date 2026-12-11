@@ -1724,8 +1724,33 @@ a periodic ray is repelling or parabolic, that rays at the same point are cyclic
 rotation number, nor that the rays at `α` and `β` cut the plane; those are the inputs of the puzzle
 (S3), and the first of them needs the snail lemma or the hyperbolic metric after all.
 
-**Decision for the next stage.** S1 and the landing half of S2 are done. The next brick is the
-second half of S2: the type of the landing point of a periodic ray (repelling or parabolic, never
+**Stage S3, first brick (2026-12-11).** `Mlc/Foundations/FDynRaySep.lean`,
+`rays_landing_together_separate`: for `c ∈ M`, if the rays of angles `θ₁ < θ₂ < θ₁ + 1` land at the
+same point `z`, no path from the sector `θ₁ < φ < θ₂` to the sector `θ₂ < φ < θ₁ + 1` avoids the two
+rays and `z` (`rays_separate`). This is the topological statement that makes a partition of the
+dynamical plane by rays meaningful. The proof does not use the Jordan curve theorem, whose
+classical form (two components, each with the curve as boundary) is not in the sources; it uses
+winding numbers only. For a potential `ρ` above everything on the path, let
+`C₁ = ray₁ · arc_A · ray₂⁻¹` and `C₂ = ray₂ · arc_B · ray₁⁻¹`, loops through `z` closed up by the arcs
+of the equipotential `G = ρ`. The rays cancel in `ind C₁ + ind C₂`, which is the index of the whole
+equipotential, `1` at a point of lower potential (`windingNumber_circ`: the loop `ψ ∘ circle` against
+the identity circle at a large radius by the leash lemma, and a homotopy in the radius, since `ψ`
+is injective). A point of one sector is joined to `∞` by its own radial ray off the loop through
+the other sector, so its index there is `0` (`windingNumber_eq_zero_of_not_isBounded`); hence
+`ind C₁ = 1` on `A` and `0` on `B`, and the index is constant along a path off `C₁`. The structure
+`IsInvBottcher` gained two fields for this: injectivity of `ψ` and `ψ(w)/w → 1`.
+
+What it gives and what is next. With the landing of rational rays (S2) this is the combinatorial
+skeleton of the depth-0 puzzle: a set of rays at one point cuts the exterior into sectors, and a
+sector at potential `< ρ` is cut off from the others. What is still missing for the pieces
+themselves is their part inside `K_c` (the component of `ℂ ∖ (rays ∪ {G ≥ ρ})` containing a
+sector, identified through the index of `C₁`), that `f` maps a piece onto a piece properly with
+degree `1` or `2`, and the existence of rays at `α` (the second half of Douady–Hubbard, which stays
+a hypothesis structure for now: the conditional route chosen for S3).
+
+**Decision for the next stage.** S1, the landing half of S2 and the separation by rays at one
+point (first brick of S3) are done. The next brick is the pieces of the depth-0 puzzle over a
+hypothesis `RayData` (the cycle of rays at `α`); the second half of S2 is left as that hypothesis: the type of the landing point of a periodic ray (repelling or parabolic, never
 attracting or Siegel; Cremer points are the delicate case), the number of rays landing at a point
 and their rotation number, and the separation of `K_c` by the two rays at `β` and the cycle of rays
 at `α`. That is what the Yoccoz puzzle (S3) starts from. It gives milestones but no share of

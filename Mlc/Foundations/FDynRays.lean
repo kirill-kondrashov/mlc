@@ -41,20 +41,58 @@ structure IsInvBottcher (c : ℂ) (ψ : ℂ → ℂ) : Prop where
   not_mem : ∀ w : ℂ, 1 < ‖w‖ → ψ w ∉ K c
   green : ∀ w : ℂ, 1 < ‖w‖ → green_function c (ψ w) = Real.log ‖w‖
   sq : ∀ w : ℂ, 1 < ‖w‖ → ψ (w ^ 2) = fc c (ψ w)
+  inj : Set.InjOn ψ {w : ℂ | 1 < ‖w‖}
+  asymp : ∀ ε : ℝ, 0 < ε → ∃ R' : ℝ, ∀ w : ℂ, R' < ‖w‖ → ‖ψ w / w - 1‖ < ε
 
 /-- For `c ∈ M` the inverse of the Böttcher coordinate of `bottcher_global_theorem` is an inverse
 Böttcher coordinate in the above sense. -/
 theorem exists_isInvBottcher {c : ℂ} (hc : c ∈ MandelbrotSet) : ∃ ψ, IsInvBottcher c ψ := by
-  obtain ⟨Φ, -, -, -, hfun, hlog, -, -, ψ, hψd, hψ, hψΦ⟩ := bottcher_global_theorem hc
-  refine ⟨ψ, hψd, fun w hw => (hψ w hw).1, fun w hw => ?_, fun w hw => ?_⟩
-  · have h1 := hlog (ψ w) (hψ w hw).1
+  obtain ⟨Φ, -, -, -, hfun, hlog, hasymp, -, ψ, hψd, hψ, hψΦ⟩ := bottcher_global_theorem hc
+  have hgreen : ∀ w : ℂ, 1 < ‖w‖ → green_function c (ψ w) = Real.log ‖w‖ := fun w hw => by
+    have h1 := hlog (ψ w) (hψ w hw).1
     rw [(hψ w hw).2] at h1
     exact h1.symm
+  refine ⟨ψ, hψd, fun w hw => (hψ w hw).1, hgreen, fun w hw => ?_, ?_, ?_⟩
   · have hz : ψ w ∈ (K c)ᶜ := (hψ w hw).1
     have hfz : fc c (ψ w) ∈ (K c)ᶜ := fun h => hz (fc_mem_K_iff.1 h)
     have h2 : Φ (fc c (ψ w)) = w ^ 2 := by rw [hfun _ hz, (hψ w hw).2]
     calc ψ (w ^ 2) = ψ (Φ (fc c (ψ w))) := by rw [h2]
       _ = fc c (ψ w) := hψΦ _ hfz
+  · intro w₁ h₁ w₂ h₂ h
+    rw [← (hψ w₁ h₁).2, ← (hψ w₂ h₂).2, h]
+  · intro ε hε
+    obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : ℂ) (R c)).exists_bound_of_continuousOn
+      (continuous_green_function c).continuousOn
+    have hRc : R c ≥ 2 := R_ge_two c
+    refine ⟨max (Real.exp C + 1) (3 * ‖c‖ / (R c * ε) + 1), fun w hw => ?_⟩
+    have hw1 : Real.exp C + 1 < ‖w‖ := lt_of_le_of_lt (le_max_left _ _) hw
+    have hw2 : 3 * ‖c‖ / (R c * ε) + 1 < ‖w‖ := lt_of_le_of_lt (le_max_right _ _) hw
+    have hCnn : 0 ≤ C := le_trans (norm_nonneg _) (hC 0 (by simp; linarith))
+    have hw0 : 1 < ‖w‖ := by
+      have := Real.exp_pos C; have := Real.add_one_le_exp C; linarith
+    have hzR : R c < ‖ψ w‖ := by
+      by_contra hle
+      push_neg at hle
+      have hG := hC (ψ w) (by simpa using hle)
+      rw [Real.norm_eq_abs, abs_of_nonneg (green_function_nonneg c _), hgreen w hw0] at hG
+      have : Real.exp C < ‖w‖ := by linarith
+      have := (Real.lt_log_iff_exp_lt (by linarith)).2 this
+      linarith
+    have hΦ := hasymp (ψ w) hzR
+    rw [(hψ w hw0).2] at hΦ
+    have hwne : w ≠ 0 := norm_pos_iff.1 (by linarith)
+    have : ψ w / w - 1 = (ψ w - w) / w := by field_simp
+    rw [this, norm_div, norm_sub_rev]
+    have hnw : 0 < ‖w‖ := by linarith
+    rw [div_lt_iff₀ hnw]
+    calc ‖w - ψ w‖ ≤ 3 * ‖c‖ / ‖ψ w‖ := hΦ
+      _ ≤ 3 * ‖c‖ / R c := by
+        apply div_le_div_of_nonneg_left (by positivity) (by linarith) hzR.le
+      _ < ε * ‖w‖ := by
+        have h3 : 3 * ‖c‖ / (R c * ε) < ‖w‖ := by linarith
+        rw [div_lt_iff₀ (by positivity)] at h3
+        rw [div_lt_iff₀ (by linarith)]
+        nlinarith
 
 variable {c : ℂ} {ψ : ℂ → ℂ}
 

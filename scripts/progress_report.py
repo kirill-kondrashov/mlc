@@ -158,6 +158,7 @@ FOUNDATION_THEOREMS = {
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
         "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
         "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
+        "rays_landing_together_separate",
     )
 }
 WAVE_THEOREMS = {
@@ -370,6 +371,11 @@ PROGRESS_MILESTONES = (
      "(the oscillation of the ray over a window [s, 2^p s] tends to 0 by Montel and the empty interior of ∂K_c; "
      "cluster values of a periodic ray are fixed points of f^p, whose zeros are isolated; preperiodic rays "
      "are pulled back along f^k)", FOUNDATION_THEOREMS["rational_rays_land"], 1),
+    ("Foundations · two external rays that land at the same point separate the exterior sectors: for c in the "
+     "Mandelbrot set, no path avoiding the two rays and their common landing point joins a point of the sector between "
+     "the angles to a point of the complementary sector (winding numbers of the loops through the landing point "
+     "closed up by the two arcs of an equipotential; no Jordan curve theorem)",
+     FOUNDATION_THEOREMS["rays_landing_together_separate"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
