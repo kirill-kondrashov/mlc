@@ -1813,17 +1813,38 @@ share `0`, so there is only one. Together with the univalent case, the pull-back
 completely described: degree `1` (a conformal isomorphism onto the image piece) or degree `2`
 (the whole preimage, two to one off `c`).
 
+**Stage S3, sixth brick (2026-12-11): the moduli of the rings.** `Mlc/Foundations/FDynPuzzleMod.lean`: the moduli of the
+puzzle rings under pull-back, without a conformal chart of the rings. The ring of the puzzle between
+`P_n(y)` and `P_{n+1}(y)` is `closure P_n(y) ∖ P_{n+1}(y)`; its modulus is the extremal length of the
+curves of the ring joining `∂P_{n+1}(y)` to `∂P_n(y)` (`ringMod`), the definition already used for
+round annuli in `FQcAnnulusComparison.lean`. The library lemma `extLength_joinFamily_image_le`
+(extremal length of the image family at most `d` times that of the source, for a holomorphic map with
+at most `d` preimages) gives, once the inclusions of the rings and of their ends are checked
+(`closure_image_subset`, `frontier_image_subset`: `f` maps `∂P_{n+1}(x)` into `∂P_n(f x)`, by the
+component argument):
+* `puzzle_ring_modulus_critical`: if the critical value lies in the inner piece, `ringMod n (f x) ≤
+  2 · ringMod (n+1) x` (`f` has at most two preimages, and the critical pieces are whole preimages);
+* `puzzle_ring_modulus_univalent`: if `f` is injective on `P_{m+1}(x)` (the critical value avoids
+  `P_m(f x)`), `ringMod (m+1) (f x) ≤ ringMod (m+2) x` (fibre bound `1` on `P_{m+1}(x)`, the injectivity
+  also excluding a second preimage of the inner piece in the ring).
+These are the two inequalities of Yoccoz's argument in the directions in which the modulus can only
+grow under pull-back. The **compact containment** `closure P_{k+1}(y) ⊆ P_k(y)` of the nested
+pieces is a hypothesis; `closure_piece_succ_subset` reduces it to the single *interior condition*
+that the closure of the depth-`1` piece around `f^k y` does not meet `Γ` (a piece along a ray at
+`α` is not nested compactly, so this is a genuine condition on the orbit, not a formality).
+Still conditional on `RayData`.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
-`f^n` on pieces that avoid the critical value (fourth brick), and the critical piece (fifth brick:
-the whole preimage, degree `2`). The next brick is the nested annuli `P_n(x) ∖ closure P_{n+1}(x)`
-and their moduli (S4): the compact containment `closure P_{n+1}(x) ⊂ P_n(x)` (which fails in
-general along the rays at `α`, so it must be a hypothesis or a case of the combinatorics), the
-invariance of the loop width under the univalent branches (`extWidth_loopFamily_univalent_eq`), the
-halving by the double cover (`extWidth_loopFamily_le_of_fibre_bound`) and the Grötzsch sum
-(`sum_extWidth_loopFamily_le`), all already in the library; and the count of the depth-0 pieces
-(exactly `q`, one per sector, each meeting `K_c`); the
+`f^n` on pieces that avoid the critical value (fourth brick), the critical piece (fifth brick: the
+whole preimage, degree `2`) and the two modulus inequalities of the rings (sixth brick). The
+next brick is the Grötzsch sum of the moduli of disjoint nested rings (series law for the joining
+curves, `extWidth_ge_of_series` and `sum_extWidth_loopFamily_le` in the library are stated for the
+loop width, so the join-curve version has to be proved or the duality for the rings assumed), the
+Teichmüller-type estimate (a ring of large modulus around a point has a small inner set), and the
+Yoccoz combinatorics of the principal nest (S5) which makes the sum of the moduli diverge; and the
+count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
 number of rays landing at a point and their rotation number, and the cycle of rays at `α`. That is

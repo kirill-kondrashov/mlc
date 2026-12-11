@@ -161,6 +161,7 @@ FOUNDATION_THEOREMS = {
         "rays_landing_together_separate", "image_connectedComponentIn_preimage",
         "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
         "exists_univalent_inverse", "puzzle_iterate_conformal", "puzzle_critical_piece",
+        "puzzle_ring_modulus_critical", "puzzle_ring_modulus_univalent",
     )
 }
 WAVE_THEOREMS = {
@@ -408,6 +409,17 @@ PROGRESS_MILESTONES = (
      "around x contains the critical point 0 and equals the full preimage under z² + c, because every component of the "
      "preimage maps onto the piece and so contains a preimage of the critical value; f has degree 2 on it",
      FOUNDATION_THEOREMS["puzzle_critical_piece"], 1),
+    ("Foundations · halving of the modulus of a Yoccoz puzzle ring by the double cover (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData and on the interior condition that the closure of a depth-1 piece "
+     "misses the rays): when the critical value lies in the inner piece, the modulus of the ring P_n(f x) minus P_{n+1}(f x) "
+     "is at most twice that of P_{n+1}(x) minus P_{n+2}(x); moduli are extremal lengths of the joining curves, compared by the "
+     "bounded-fibre transport lemma, with no conformal chart of the rings",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_critical"], 1),
+    ("Foundations · the modulus of a Yoccoz puzzle ring does not decrease under a univalent pull-back (conditional on "
+     "RayData and the interior conditions): when the critical value avoids P_m(f x), the modulus of P_{m+1}(f x) minus "
+     "P_{m+2}(f x) is at most that of P_{m+2}(x) minus P_{m+3}(x); the nesting closure P_{k+1}(y) in P_k(y) follows from the "
+     "closure of the depth-1 piece around f^k y missing the rays",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_univalent"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

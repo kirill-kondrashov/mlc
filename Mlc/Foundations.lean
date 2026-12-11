@@ -8,6 +8,7 @@ import Mlc.Foundations.FDynRaySep
 import Mlc.Foundations.FDynPuzzle
 import Mlc.Foundations.FDynPuzzleSimple
 import Mlc.Foundations.FDynPuzzleUniv
+import Mlc.Foundations.FDynPuzzleMod
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
