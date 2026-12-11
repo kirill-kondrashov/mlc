@@ -160,6 +160,7 @@ FOUNDATION_THEOREMS = {
         "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
         "rays_landing_together_separate", "image_connectedComponentIn_preimage",
         "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
+        "exists_univalent_inverse", "puzzle_iterate_conformal",
     )
 }
 WAVE_THEOREMS = {
@@ -392,6 +393,16 @@ PROGRESS_MILESTONES = (
      "set disjoint from the piece (rays, their landing points, tails of rays; psi is odd, so every preimage of the "
      "landing point is the landing point of a preimage ray); no Riemann-Hurwitz formula",
      FOUNDATION_THEOREMS["puzzle_pieces_simply_connected"], 1),
+    ("Foundations · univalent inverse branch of z² + c: on a connected open set U not containing the critical value c "
+     "and all of whose loops have winding number 0 about the points outside it, w - c has a holomorphic square root, the "
+     "preimage of U splits into two disjoint open connected components, and z² + c maps each biholomorphically onto U "
+     "(holomorphic logarithm from winding numbers, open mapping theorem)",
+     FOUNDATION_THEOREMS["exists_univalent_inverse"], 1),
+    ("Foundations · f^n is a conformal isomorphism of a Yoccoz puzzle piece of depth n onto a piece of depth 0 whenever "
+     "the critical value avoids the intermediate pieces (conditional on the Douady-Hubbard landing hypothesis RayData): "
+     "f^n is injective on the piece and maps it onto the depth-0 piece; the step is the univalent branch on the simply "
+     "connected piece",
+     FOUNDATION_THEOREMS["puzzle_iterate_conformal"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

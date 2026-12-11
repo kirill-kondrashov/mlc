@@ -1791,13 +1791,27 @@ does not contain the critical value carries holomorphic logarithms of `w - c`
 (`exists_holomorphic_log_of_loops`), hence a holomorphic branch of `f^{-1}`, so `f` is a
 biholomorphism from each of the two components of its preimage onto it.
 
+**Stage S3, fourth brick (2026-12-11).** `Mlc/Foundations/FDynPuzzleUniv.lean`. On a connected
+open `U ∌ c` all of whose loops have winding number `0` around the points outside (`WindingSimple`),
+`w - c` has a holomorphic logarithm (`exists_holomorphic_log_of_loops`: the winding number of `w - c`
+about `0` along a loop of `U` is that of the loop about `c ∉ U`), hence a holomorphic square root
+`s`; `f⁻¹(U) = s(U) ⊔ (-s)(U)`, two disjoint open connected sets (the images are open by the open
+mapping theorem, disjoint because `s w = 0` would put `c` in `U`), so they are the two components,
+and `f` maps each biholomorphically onto `U` with inverse `±s` (`exists_univalent_inverse`).
+With `puzzle_pieces_simply_connected` this gives `puzzle_piece_univalent`: if the piece `P_n(f x)`
+does not contain the critical value, `f : P_{n+1}(x) → P_n(f x)` is a conformal isomorphism; by
+induction `puzzle_iterate_conformal`: `f^n` is injective on `P_n(x)` and maps it onto `P_0(f^n x)`
+as soon as the critical value avoids the pieces `P_j(f^{n-j} x)`, `j < n`. This is the univalent
+half of the pull-back of annuli: the modulus of an annulus of the puzzle is preserved by `f^n` along
+such a branch. Still conditional on `RayData`.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
-done, as is the simple connectivity of the pieces (third brick). The next brick is the univalence
-of `f` on a piece of depth `n + 1` that does not contain the critical point (branch of the inverse
-from the holomorphic logarithm of `w - c`, then the two components of the preimage), the case of
-the critical piece (degree `2`), and the count of the depth-0 pieces (exactly `q`, one per sector,
-each meeting `K_c`); the
+done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
+`f^n` on pieces that avoid the critical value (fourth brick). The next brick is the critical piece
+(degree `2`: `f` is a double branched cover of `P_n(f x)` by `P_{n+1}(x)` when `c ∈ P_n(f x)`), the
+nested annuli `P_n(x) ∖ P_{n+1}(x)` and their moduli (S4), and the count of the depth-0 pieces
+(exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
 number of rays landing at a point and their rotation number, and the cycle of rays at `α`. That is
