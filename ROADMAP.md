@@ -1834,16 +1834,33 @@ that the closure of the depth-`1` piece around `f^k y` does not meet `Γ` (a pie
 `α` is not nested compactly, so this is a genuine condition on the orbit, not a formality).
 Still conditional on `RayData`.
 
+**Stage S3, seventh brick (2026-12-11): the Grötzsch sum of the rings.**
+`Mlc/Foundations/FQcRingSum.lean` and `FDynPuzzleSum.lean`. For open sets `P₀ ⊇ P₁ ⊇ … ⊇ P_N` with
+`closure P_{j+1} ⊆ P_j`, the moduli (extremal lengths of the joining curves) of the rings
+`closure P_j ∖ P_{j+1}` add up to at most the modulus of the total ring `closure P₀ ∖ P_N`
+(`extLength_ring_sum_le`). A joining arc (obtained by `exists_rectifiable_simple_subarc`) is cut
+at the last time it meets `∂P_{j+1}` and the next time it meets `∂P_j` (`exists_ring_times`: by
+compactness, and by `path_mem_of_no_frontier`, a path that misses the frontier of an open set stays
+on one side); the cuts lie in the open rings up to their two endpoints, which are `H¹`-null, and
+are `H¹`-disjoint, so the series law `extLength_series_finset` applies to the families of arcs of
+the *open* rings, whose extremal length is at least that of the closed rings (a bigger family has
+the smaller extremal length). `puzzle_ring_modulus_sum` is the instance for the pieces `P_j(y)`
+of a ray datum, under the interior condition for the orbit points `f^j y`, `j < N`.
+With the two inequalities of the sixth brick this is the *skeleton* of Yoccoz's estimate: the sum
+of the moduli of the rings along the nest is bounded by one modulus, and each term is transported
+by `f` with the factor `1` or `2`. What is still missing is the other half: the *lower* bound of the
+sum of the moduli along the principal nest (the combinatorics of the first-return maps, S5) and the
+conversion of a large modulus into a small diameter (a Teichmüller-type estimate for joining
+curves).
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
 `f^n` on pieces that avoid the critical value (fourth brick), the critical piece (fifth brick: the
-whole preimage, degree `2`) and the two modulus inequalities of the rings (sixth brick). The
-next brick is the Grötzsch sum of the moduli of disjoint nested rings (series law for the joining
-curves, `extWidth_ge_of_series` and `sum_extWidth_loopFamily_le` in the library are stated for the
-loop width, so the join-curve version has to be proved or the duality for the rings assumed), the
-Teichmüller-type estimate (a ring of large modulus around a point has a small inner set), and the
-Yoccoz combinatorics of the principal nest (S5) which makes the sum of the moduli diverge; and the
+whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
+Grötzsch sum of the moduli of nested rings (seventh brick). The next bricks are the Teichmüller-type
+estimate for joining curves (a ring of large modulus around a point has a small inner set), the
+Yoccoz combinatorics of the principal nest (S5) which makes the sum of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

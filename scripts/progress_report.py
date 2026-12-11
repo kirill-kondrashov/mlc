@@ -162,6 +162,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
         "exists_univalent_inverse", "puzzle_iterate_conformal", "puzzle_critical_piece",
         "puzzle_ring_modulus_critical", "puzzle_ring_modulus_univalent",
+        "extLength_ring_sum_le", "puzzle_ring_modulus_sum",
     )
 }
 WAVE_THEOREMS = {
@@ -420,6 +421,17 @@ PROGRESS_MILESTONES = (
      "P_{m+2}(f x) is at most that of P_{m+2}(x) minus P_{m+3}(x); the nesting closure P_{k+1}(y) in P_k(y) follows from the "
      "closure of the depth-1 piece around f^k y missing the rays",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_univalent"], 1),
+    ("Foundations · the Grötzsch sum for nested rings, in the joining-curve form: for open sets P_0, ..., P_N with "
+     "closure P_{j+1} in P_j, the extremal lengths of the curves joining the frontier of P_{j+1} to that of P_j in the "
+     "closed rings add up to at most the extremal length of the curves joining the frontier of P_N to that of P_0 "
+     "(a joining arc is cut at the last time it meets the frontier of P_{j+1} and the next time it meets that of P_j; "
+     "the cuts lie in the open rings up to H^1-null endpoints and are H^1-disjoint; no conformal chart of the rings)",
+     FOUNDATION_THEOREMS["extLength_ring_sum_le"], 1),
+    ("Foundations · the moduli of the Yoccoz puzzle rings add up (conditional on RayData and on the interior condition "
+     "that the closures of the depth-1 pieces around the orbit points miss the rays): the sum over j < N of the moduli "
+     "of P_j(y) minus P_{j+1}(y) is at most the modulus of P_0(y) minus P_N(y), the series law applied to the nest of "
+     "pieces compactly nested by the interior condition",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_sum"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

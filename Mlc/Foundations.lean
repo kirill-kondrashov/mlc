@@ -9,6 +9,7 @@ import Mlc.Foundations.FDynPuzzle
 import Mlc.Foundations.FDynPuzzleSimple
 import Mlc.Foundations.FDynPuzzleUniv
 import Mlc.Foundations.FDynPuzzleMod
+import Mlc.Foundations.FDynPuzzleSum
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
@@ -84,6 +85,7 @@ import Mlc.Foundations.FQcAdmissible
 import Mlc.Foundations.FQcRect
 import Mlc.Foundations.FQcDef
 import Mlc.Foundations.FQcCrossing
+import Mlc.Foundations.FQcRingSum
 import Mlc.Foundations.FQcAnnularChart
 import Mlc.Foundations.FQcAnnulusComparison
 import Mlc.Foundations.FQcGrotzsch
