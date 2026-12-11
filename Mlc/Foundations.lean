@@ -15,6 +15,7 @@ import Mlc.Foundations.FDynPuzzleUniform
 import Mlc.Foundations.FDynPuzzleShrink
 import Mlc.Foundations.FDynPuzzleRingAB
 import Mlc.Foundations.FDynPuzzleGood
+import Mlc.Foundations.FDynPuzzleChild
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

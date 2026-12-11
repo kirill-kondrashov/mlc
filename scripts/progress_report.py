@@ -173,6 +173,7 @@ FOUNDATION_THEOREMS = {
         "ringModAB_le_two_mul", "ringModAB_le_of_injOn", "puzzle_shrinks_of_divergent_subnest",
         "puzzle_shrinks_of_good_orbits",
         "orbitGood_of_gapFree", "puzzle_shrinks_of_gapFree",
+        "puzzle_ring_modulus_child",
     )
 }
 WAVE_THEOREMS = {
@@ -529,6 +530,13 @@ PROGRESS_MILESTONES = (
      "minus the number of critical steps diverges, every connected subset of the intersection of the pieces around y has at "
      "most one point; the hypothesis involves only the depth to which the orbit follows the critical value",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_gapFree"], 1),
+    ("Foundations · a child of the critical ring has at least half the modulus of its parent (conditional on RayData and "
+     "the interior condition): if the critical orbit is back in the piece of depth n+2 around 0 at time N and stays out of "
+     "the pieces of depth n+N-i around 0 at the times 0 < i < N in between, the modulus of the ring of depth n+1 around 0 "
+     "is at most twice the modulus of the ring of depth n+N+1 around 0; the critical value lies in the piece of depth k "
+     "around f x exactly when x lies in the piece of depth k+1 around 0, so the steps are read off from the returns of the "
+     "orbit to the critical pieces (the tableau of Branner, Hubbard and Yoccoz)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_child"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

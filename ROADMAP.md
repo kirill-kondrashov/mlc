@@ -1969,6 +1969,24 @@ sparse when the orbit follows `c` to a depth that does not repeat; and `|critSte
 returns still active at time `N`. What remains is to bound these two quantities for the critical orbit
 from the combinatorics of the principal nest.
 
+**Stage S3, sixteenth brick (2026-12-11): the children of a critical ring.**
+`Mlc/Foundations/FDynPuzzleChild.lean`. Reading Milnor's expository lectures (arXiv math/9207220, §1) shows
+that the proof of the divergence for a non-renormalizable quadratic map does not use the principal nest and
+needs no uniform definite modulus: it counts *children* of the critical annuli `A_d(0) = P_d(0) ∖ P_{d+1}(0)`.
+A child of `A_d(0)` is a critical annulus `A_{d+k}(0)` that `f^k` maps onto `A_d(0)` by an unramified double cover,
+so its modulus is half that of the parent. The combinatorics are the *tableau* of the orbit: the semi-critical
+depth `scd(z)` of a point of the orbit, `z ∈ P_d(0) ⟺ d ≤ scd(z)`. The lemma `critical_value_mem_piece_iff`
+(`c ∈ P_k(f x) ⟺ x ∈ P_{k+1}(0)`) reads the critical and univalent steps of the tenth brick off the returns of the
+orbit to the critical pieces, and `puzzle_ring_modulus_child` is the halving: if the orbit of `0` is back in
+`P_{n+2}(0)` at time `N` and stays out of `P_{n+N-i}(0)` at the times `0 < i < N`, then
+`mod A_{n+1}(0) ≤ 2 · mod A_{n+N+1}(0)`. The finiteness of the depth-`0` pieces is not used. Milnor's Lemma 1
+(for a recurrent but not periodic critical tableau: every critical annulus has a child, every excellent one has
+two, children of excellent ones are excellent, an only child is excellent) and his counting (either `2^k`
+descendants in the `k`-th generation, each of modulus `mod/2^k`, or an excellent descendant) are the next
+bricks. One point needs care: our univalent step is one depth stricter than the off-critical annulus of
+Milnor (the injectivity is used on `P_{m+1}(x)` and not on `P_{m+2}(x)`), so the child of the tableau has to
+be tested against the stricter condition at the column `k - 1`.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -1976,7 +1994,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), and the steps classified by the closeness to the critical value (fifteenth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), and the children of a critical ring (sixteenth brick). The next bricks are the tableau combinatorics of Branner, Hubbard and Yoccoz (S5: the children of a critical annulus, the counting of the descendants) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
