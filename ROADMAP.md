@@ -2025,6 +2025,25 @@ children, that the children of a strictly excellent depth are strictly excellent
 for `h(j) = p+N` and for `h(j) = p+N+1`), that every depth beyond `h(1)` has a child, and that the child of an
 only child is strictly excellent.
 
+**Stage S3, nineteenth brick (2026-12-11): the combinatorics of the tableau, the excellent depths.**
+`Mlc/Foundations/FDynTableauComb.lean`, purely combinatorial over `h : ℕ → ℕ` with the two rules of the tableau
+(`RuleT`: the seventeenth brick's `puzzle_tableau_rule`; `RuleA`: `puzzle_child_preimage`). `tableau_chain`: for the
+first return `k` to `P_{p+1}(0)` of an excellent depth `p` (no column of semi-critical depth `p` or `p+1`), the columns
+`k + t`, `1 ≤ t ≤ h k - p`, have reach at most that of `k`, and the returns among the columns `t` of the shadow are
+the multiples of `k` with heights `h k - (j-1)k` (strong induction on `t`: the rule of the tableau copies the
+first returns into the shadow, and the preimage of a child, for `q = h k - t - 1`, forbids the reach to exceed
+that of `k`). `tableau_two_children`: an excellent depth has the strict child `k` and the strict child `N`, the first
+return after `k + (h k - p)`. `tableau_excellent_child`: a column of semi-critical depth `p+N` or `p+N+1` is
+carried by the strict child `N` to a column of semi-critical depth `p` or `p+1`, so the strict children of an
+excellent depth are excellent. `tableau_first_return_strict`: for `p > h 1` the first return is a strict child
+(a column of semi-critical depth `p+1` before a return would give `h 1 ≥ p`). `tableau_tsum_modulus_top` assembles
+these with the eighteenth brick: if the critical orbit is recurrent, the tableau obeys the two rules, the moduli
+satisfy `m p ≤ 2 m (p+N)` for the strict children, and some excellent depth `e ≥ 1` has `m e ≠ 0`, then `∑ m p = ∞`.
+What is left of Lemma 1 is the existence of an excellent depth: Milnor's `(d)`, that an only child is excellent
+(numerically the second child is then the first return after the column `w + k`, `w` the first witness of the child),
+which needs an induction on the chain of overlapping shadows, whose extensions can repeat up to three times in
+random tableaux obeying the two rules; without it the final theorem keeps the hypothesis of an excellent depth.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2032,7 +2051,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), and the counting of the descendants (eighteenth brick). The next bricks are the tableau combinatorics of Branner, Hubbard and Yoccoz (S5: the children of a critical annulus, the counting of the descendants) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), and the excellent depths of the tableau (nineteenth brick). The next bricks are the dynamical instance of the abstract tableau (the semi-critical depths of the critical orbit satisfy the two rules) and the existence of an excellent depth (S5), which make the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray

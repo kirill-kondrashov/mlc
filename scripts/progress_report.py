@@ -176,6 +176,8 @@ FOUNDATION_THEOREMS = {
         "puzzle_ring_modulus_child",
         "puzzle_tableau_rule", "puzzle_child_preimage",
         "tsum_modulus_eq_top_of_binary_family",
+        "tableau_two_children", "tableau_excellent_child",
+        "tableau_first_return_strict", "tableau_tsum_modulus_top",
     )
 }
 WAVE_THEOREMS = {
@@ -557,6 +559,24 @@ PROGRESS_MILESTONES = (
      "total modulus at least that of the member (an injection of the generation k with its two children into the generation k+1), "
      "the generations are disjoint (one parent, the depth increases), so the sum of all the moduli is infinite",
      FOUNDATION_THEOREMS["tsum_modulus_eq_top_of_binary_family"], 1),
+    ("Foundations · an excellent depth has two strict children (Branner, Hubbard, Yoccoz; abstract tableau of the critical orbit): "
+     "if no column of the tableau has semi-critical depth p or p+1, the first return k to the piece of depth p+1 and the first "
+     "return after the shadow of k are two different children; the proof is a chain lemma, by strong induction, for the columns "
+     "k+t in the shadow of k (the returns among them are the multiples of k, their heights drop by k at each step, and their reach "
+     "does not exceed that of k), which uses the rule of the tableau and the preimage of a child",
+     FOUNDATION_THEOREMS["tableau_two_children"], 1),
+    ("Foundations · the strict child of an excellent depth is excellent: a column of semi-critical depth p+N or p+N+1 is carried "
+     "by the return N to a column of semi-critical depth p or p+1 (the third rule of the tableau), so an excellent depth has only "
+     "excellent descendants",
+     FOUNDATION_THEOREMS["tableau_excellent_child"], 1),
+    ("Foundations · the first return to the critical piece is a strict child beyond the depth of the critical value: if p exceeds "
+     "the semi-critical depth of the critical value, a return preceded by a column of semi-critical depth p+1 would give a "
+     "critical value in the piece of depth p; with the uniqueness of the parent of a strict child, every depth beyond that has a child",
+     FOUNDATION_THEOREMS["tableau_first_return_strict"], 1),
+    ("Foundations · the sum of the moduli of the critical annuli diverges as soon as a recurrent critical orbit obeying the rules of the "
+     "tableau has an excellent depth of nonzero modulus: the descendants of an excellent depth form a binary tree, counted by the "
+     "generations of the eighteenth brick",
+     FOUNDATION_THEOREMS["tableau_tsum_modulus_top"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
