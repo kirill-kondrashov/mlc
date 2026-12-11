@@ -1,6 +1,7 @@
 import Mlc.Foundations.FDynPuzzleMod
 import Mlc.Foundations.FQcRingSum
 import Mlc.Foundations.FQcJoinBound
+import Mlc.Foundations.FQcJoinLower
 
 /-!
 # The Grötzsch sum of the puzzle rings
@@ -55,7 +56,30 @@ lemma isBounded_closure_piece_zero (y : ℂ) : Bornology.IsBounded (closure (B.p
   rw [domain_zero] at hz'
   exact mem_closedBall_zero_iff.2 (norm_le_of_green_le c (le_of_lt hz'.1))
 
+/-- The pieces of the nest are bounded. -/
+lemma isBounded_piece (n : ℕ) (y : ℂ) : Bornology.IsBounded (B.piece n y) := by
+  refine (Metric.isBounded_closedBall (x := (0 : ℂ))
+    (r := max (48 * (1 + ‖c‖)) (Real.exp B.ρ + 1))).subset (fun z hz => ?_)
+  have hz' := B.mem_domain_of_le (Nat.zero_le n) (B.piece_subset_domain n y hz)
+  rw [domain_zero] at hz'
+  exact mem_closedBall_zero_iff.2 (norm_le_of_green_le c (le_of_lt hz'.1))
+
+/-- **A ring of compactly nested pieces has a positive modulus.** -/
+theorem ringMod_pos {n : ℕ} {y : ℂ} (hnest : closure (B.piece (n + 1) y) ⊆ B.piece n y) :
+    0 < B.ringMod n y :=
+  MLC.Foundations.Qc.extLength_join_pos (B.isOpen_piece (n + 1) y) (B.isOpen_piece n y) hnest
+    (B.isBounded_piece n y)
+
 end PuzzleBase
+
+/-- **A ring of the puzzle has a positive modulus** (stage S3, conditional route). Over a ray
+datum `d`: if `y` lies in the domain of depth `n + 1` and the closure of the depth-`1` piece around
+`f^n y` misses the rays, the ring `P_n(y) ∖ P_{n+1}(y)` has a positive modulus. -/
+theorem puzzle_ring_modulus_pos {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (d : RayData c ψ)
+    {ρ : ℝ} (hρ : 0 < ρ) {n : ℕ} {y : ℂ} (hy : y ∈ (d.toBase h hρ).domain (n + 1))
+    (hint : closure ((d.toBase h hρ).piece 1 ((fc c)^[n] y)) ∩ d.Γ = ∅) :
+    0 < (d.toBase h hρ).ringMod n y :=
+  (d.toBase h hρ).ringMod_pos ((d.toBase h hρ).closure_piece_succ_subset hy hint)
 
 /-- **The moduli of the puzzle rings add up** (stage S3, conditional route). Over a ray datum `d`:
 if `y` lies in the domain of depth `N` and the closure of the depth-`1` piece around `f^j y` misses

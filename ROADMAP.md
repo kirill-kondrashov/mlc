@@ -1877,14 +1877,27 @@ or `2` per step, so a definite modulus of the finitely many base rings (a test m
 `dist²/area`) propagates along the orbit; the Yoccoz combinatorics of the first-return maps decides
 how many of the steps are critical (S5), and the finiteness of the depth-`0` pieces is still open.
 
+**Stage S3, ninth brick (2026-12-11): a definite modulus from a positive width.**
+`Mlc/Foundations/FQcJoinLower.lean`. The easy direction for the joining-curve modulus: a *test
+metric* gives a lower bound. The curves of a set `G` of finite area joining two sets at distance at
+least `δ` have extremal length at least `δ²/area G` (`le_extLength_joinFamilyMeasures`: the metric
+is the indicator of `G`; a connected set with two points at distance `δ` has Hausdorff length at
+least `δ`, `dist_le_hausdorffMeasure_of_preconnected`, by the `1`-Lipschitz projection onto the line
+through them). Hence every ring of compactly nested bounded open sets has a positive modulus
+(`extLength_join_pos`) and, over a ray datum, `puzzle_ring_modulus_pos`. It is only qualitative:
+what Yoccoz needs is a *uniform* lower bound over the rings of depth `0`, which holds when there are
+finitely many pieces (open: the count of the depth-`0` pieces) and is then transported down the
+orbit by the two inequalities of the sixth brick; the number of critical steps is what the
+combinatorics of the principal nest (S5) must bound.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
 `f^n` on pieces that avoid the critical value (fourth brick), the critical piece (fifth brick: the
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
-shrinking of a nest of divergent moduli (eighth brick). The next bricks are a definite modulus of the
-base rings (a test metric), the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
+(ninth brick). The next bricks are the transport of the modulus along an orbit, the Yoccoz combinatorics of the principal nest (S5) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray

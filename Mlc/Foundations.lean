@@ -87,6 +87,7 @@ import Mlc.Foundations.FQcDef
 import Mlc.Foundations.FQcCrossing
 import Mlc.Foundations.FQcRingSum
 import Mlc.Foundations.FQcJoinBound
+import Mlc.Foundations.FQcJoinLower
 import Mlc.Foundations.FQcAnnularChart
 import Mlc.Foundations.FQcAnnulusComparison
 import Mlc.Foundations.FQcGrotzsch

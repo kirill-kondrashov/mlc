@@ -165,6 +165,7 @@ FOUNDATION_THEOREMS = {
         "extLength_ring_sum_le", "puzzle_ring_modulus_sum",
         "extLength_join_le_of_continuum", "subsingleton_of_tsum_ring_eq_top",
         "puzzle_shrinks_of_divergent_moduli",
+        "le_extLength_joinFamilyMeasures", "puzzle_ring_modulus_pos",
     )
 }
 WAVE_THEOREMS = {
@@ -451,6 +452,16 @@ PROGRESS_MILESTONES = (
      "moduli of the rings P_j(y) minus P_{j+1}(y) have divergent sum, every connected subset of the intersection of the "
      "pieces P_j(y) has at most one point",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_moduli"], 1),
+    ("Foundations · a definite modulus from a positive width: the extremal length of the curves of a set G of finite "
+     "area joining two sets at distance at least delta is at least delta squared over the area of G (the test metric is the "
+     "indicator of G, and a connected set containing two points at distance delta has Hausdorff length at least delta, by "
+     "the 1-Lipschitz projection onto the line through them)",
+     FOUNDATION_THEOREMS["le_extLength_joinFamilyMeasures"], 1),
+    ("Foundations · a ring of the Yoccoz puzzle has a positive modulus (conditional on RayData and on the interior "
+     "condition that the closure of the depth-1 piece around the orbit point misses the rays): the pieces are bounded and "
+     "compactly nested, so the frontiers of P_{n+1}(y) and P_n(y) are at positive distance, and the modulus of the ring is "
+     "at least delta squared over its area",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_pos"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
