@@ -166,6 +166,7 @@ FOUNDATION_THEOREMS = {
         "extLength_join_le_of_continuum", "subsingleton_of_tsum_ring_eq_top",
         "puzzle_shrinks_of_divergent_moduli",
         "le_extLength_joinFamilyMeasures", "puzzle_ring_modulus_pos",
+        "puzzle_ring_modulus_orbit", "puzzle_ring_modulus_orbit_lower",
     )
 }
 WAVE_THEOREMS = {
@@ -462,6 +463,15 @@ PROGRESS_MILESTONES = (
      "compactly nested, so the frontiers of P_{n+1}(y) and P_n(y) are at positive distance, and the modulus of the ring is "
      "at least delta squared over its area",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_pos"], 1),
+    ("Foundations · transport of the modulus along an orbit (conditional on RayData and on the interior condition): "
+     "over the orbit y, f y, ..., f^N y, a step is critical when the critical value lies in the inner piece and univalent "
+     "otherwise, and the modulus of the ring of depth n+1 at f^N y is at most 2 to the number of critical steps times the "
+     "modulus of the ring of depth n+N+1 at y (iteration of the halving and of the univalent pull-back of the sixth brick)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit"], 1),
+    ("Foundations · a definite modulus at the end of an orbit is a definite modulus at its beginning: any lower bound delta "
+     "for the modulus of the ring of depth n+1 at f^N y gives the lower bound delta over 2 to the number of critical steps "
+     "for the ring of depth n+N+1 at y",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_lower"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
