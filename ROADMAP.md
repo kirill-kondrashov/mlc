@@ -1987,6 +1987,26 @@ bricks. One point needs care: our univalent step is one depth stricter than the 
 Milnor (the injectivity is used on `P_{m+1}(x)` and not on `P_{m+2}(x)`), so the child of the tableau has to
 be tested against the stricter condition at the column `k - 1`.
 
+**Stage S3, seventeenth brick (2026-12-11): the rule of the tableau and the preimage of a child.**
+`Mlc/Foundations/FDynPuzzleTableau.lean`. `puzzle_tableau_rule`: if `z_i = f^i(0) ∈ P_s(0)` and `t ≤ s`, then
+`z_{i+t} ∈ P_{s-t}(0) ⟺ z_t ∈ P_{s-t}(0)`, because `f^t` carries `P_s(0)` onto `P_{s-t}(z_t)`
+(`image_piece_iterate_le`). Writing `h(j)` for the number of depths `d` with `z_j ∈ P_d(0)` and
+`ρ(j) = j + h(j) - 1` (the *reach* of the column `j`), the rule is
+`min(ρ(i+t), ρ(i)) = min(ρ(t) + i, ρ(i))` for `1 ≤ t ≤ ρ(i) - i`: inside the shadow `[i, ρ(i)]` of a return the
+columns copy the beginning of the tableau, truncated at the reach. `puzzle_child_preimage` is the unramified
+double cover of a child: if the orbit is back in `P_{p+1}(0)` at time `M+1` and stays out of `P_{p+M+1-i}(0)`
+for `0 < i ≤ M`, then `(f^{M+1})⁻¹(P_{p+1}(0)) ∩ P_{p+M+1}(0) = P_{p+M+2}(0)` (`f^M` is injective on `P_{p+M}(c)`
+as a composite of the univalent steps). With these two the tableau rules of Milnor's lectures are theorems.
+What is left of Lemma 1 is purely combinatorial, and an analysis of it, in terms of the reach `ρ`, shows its shape:
+the depth `n(d) = min{n ≥ 1 : ρ(n) ≥ d}` is a nondecreasing staircase whose jumps are the records of `ρ`; a depth `d` is a
+child of `d - n(d)` when `n(d) = n(d+1)` (and a child with the margin needed by our modulus inequality, one depth
+stricter than Milnor's, when also `n(d-1) = n(d)`); `m_d ≥ m_{d-n(d)} / 2` for such a depth; the parent is unique
+(a depth cannot be a child of two depths, because the diagonal of the nearer parent is critical). The average
+number of children of a depth is `1`; the divergence of `∑ m_d` comes from the excellent depths, which have two
+children and only excellent children. The proof that an excellent depth has a second child must exclude an infinite
+chain of returns each in the shadow of the previous one (the critical orbit of a renormalizable map); this is where
+the non-periodicity of the tableau is used, and it is the content of the next bricks.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of

@@ -174,6 +174,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_good_orbits",
         "orbitGood_of_gapFree", "puzzle_shrinks_of_gapFree",
         "puzzle_ring_modulus_child",
+        "puzzle_tableau_rule", "puzzle_child_preimage",
     )
 }
 WAVE_THEOREMS = {
@@ -537,6 +538,18 @@ PROGRESS_MILESTONES = (
      "around f x exactly when x lies in the piece of depth k+1 around 0, so the steps are read off from the returns of the "
      "orbit to the critical pieces (the tableau of Branner, Hubbard and Yoccoz)",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_child"], 1),
+    ("Foundations · the rule of the tableau of the critical orbit: if f^i(0) lies in the piece of depth s around 0 and t "
+     "is at most s, then f^(i+t)(0) lies in the piece of depth s-t around 0 exactly when f^t(0) does, because f^t carries the "
+     "piece of depth s around 0 onto the piece of depth s-t around f^t(0); this single statement contains the second and third "
+     "tableau rules of Branner, Hubbard and Yoccoz",
+     FOUNDATION_THEOREMS["puzzle_tableau_rule"], 1),
+    ("Foundations · the preimage property of a child of a critical ring (conditional on RayData): if the critical orbit is back "
+     "in the piece of depth p+1 around 0 at time M+1 and stays out of the pieces of depth p+M+1-i around 0 at the times "
+     "0 < i <= M, then every point of the piece of depth p+M+1 around 0 that f^(M+1) carries into the piece of depth p+1 "
+     "already lies in the critical piece of depth p+M+2, so a semi-critical column at the depth of the child is carried to a "
+     "semi-critical column at the depth of the parent (the iterate of f is injective on the piece around c by the univalence "
+     "of each step)",
+     FOUNDATION_THEOREMS["puzzle_child_preimage"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
