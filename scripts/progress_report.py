@@ -157,7 +157,7 @@ FOUNDATION_THEOREMS = {
         "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
         "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
-        "exists_holomorphic_log_of_loops", "bottcher_global_theorem",
+        "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
     )
 }
 WAVE_THEOREMS = {
@@ -365,6 +365,11 @@ PROGRESS_MILESTONES = (
      "φ(z² + c) = φ(z)², log|φ| the Green function, and a holomorphic inverse (the topological input is "
      "that K_c is connected, through the winding numbers of loops around 0 and the two roots of z² + c)",
      FOUNDATION_THEOREMS["bottcher_global_theorem"], 1),
+    ("Foundations · every external ray of rational angle lands (c in the Mandelbrot set): the ray "
+     "s ↦ ψ(exp(2πiq + s)) of the inverse Böttcher coordinate converges, as s → 0, to a point of the Julia set "
+     "(the oscillation of the ray over a window [s, 2^p s] tends to 0 by Montel and the empty interior of ∂K_c; "
+     "cluster values of a periodic ray are fixed points of f^p, whose zeros are isolated; preperiodic rays "
+     "are pulled back along f^k)", FOUNDATION_THEOREMS["rational_rays_land"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

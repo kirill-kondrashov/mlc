@@ -1634,7 +1634,7 @@ that needs none of the 2015–2023 machinery. What the sources have for it, and 
 | moduli and the Grötzsch inequality | `grotzsch_extremal`, `hypDistOn_le_of_grotzsch`, `extWidth` | |
 | quadratic-like levels, renormalization chains | `WDYPolyLike`, `WDYRenorm` | |
 | S1. Böttcher coordinate at `∞`, the Green function of `K_c`, `φ_c : ℂ ∖ K_c ≅ ℂ ∖ D̄` for `c ∈ M` | the Green function `green_function`, its continuity and `G(f z) = 2 G(z)` (package `yoccoz-theorem`); `bottcher_theorem` near `∞` (`FDynBottcher`, 2026-12-10) | the extension to `ℂ ∖ K_c` for `c ∈ M` |
-| S2. external rays, landing of the rational ones (Douady–Hubbard), a Carathéodory-type extension | nothing | the whole stage |
+| S2. external rays, landing of the rational ones (Douady–Hubbard), a Carathéodory-type extension | `rational_rays_land` (`FDynRays`, 2026-12-11): every rational ray lands on `∂K_c`, periodic ones at fixed points of `f^p` | the type of the landing point (repelling or parabolic), several rays at one point, the separation of `K_c` by the rays at `α` and `β`, the extension of `ψ` to the closed disc for locally connected `K_c` |
 | S3. the Yoccoz puzzle, the combinatorial lemma on the principal nest, divergence of the moduli | `Grötzsch` only | the whole stage |
 | S4. the parameter puzzle, the transfer by holomorphic motions, the case of finite renormalization | holomorphic motions are mentioned in three wave modules and not defined | the whole stage |
 | S5. the `ParameterRealization` form with a linear-loss budget | the structure and `locallyConnectedAt` | a nest from the puzzle pieces, with its separation estimate |
@@ -1693,10 +1693,42 @@ a connected compact set) was **not needed**; the whole topological input is one 
 What this does not give: external rays, their landing, the puzzle (stages S2–S5). It is the
 first object of the dynamical plane of `z² + c` in the sources that is not a definition.
 
-**Decision for the next stage.** S1 is done (both halves). The next brick is S2: external rays
-`R_θ = φ_c^{-1}({r e^{2πiθ} : r > 1})` are now defined for `c ∈ M`; what is missing is their
-landing (Douady–Hubbard / Carathéodory), which needs the hyperbolic metric argument for periodic
-rays and the Carathéodory extension for the rest. It gives milestones but no share of
+**Stage S2, first part (2026-12-11).** `Mlc/Foundations/FDynRays.lean`, `rational_rays_land`: for
+`c ∈ M` there is an inverse Böttcher coordinate `ψ` (`IsInvBottcher`: holomorphic on `{|w| > 1}`,
+values outside `K_c`, `G (ψ w) = log |w|`, `ψ (w²) = f (ψ w)`) such that for every rational `q` the
+ray `s ↦ ψ (exp (2πiq + s))` converges, as `s → 0⁺`, to a point of `J_c = ∂K_c`. The proof does
+**not** use the hyperbolic metric of `ℂ ∖ closure (postcritical set)` that the textbooks use; the
+Euclidean smallness of the dyadic pieces of a ray, which is what that metric is used for, is
+replaced by a normal-families argument:
+
+* *Oscillation lemma* (`oscillation_small`). For `α ∈ ℝ` and a compact `E ⊂ (0, ∞)`, the oscillation
+  of `v ↦ ψ (exp (iα + v/N))` over `E` tends to `0` as `N → ∞`. The functions
+  `u ↦ ψ (exp (iα + u/N))` on `{Re u > 0}` have Green function `Re u / N`, hence are locally
+  uniformly bounded (`norm_le_of_green_le`); by Montel (`FRiemMontel`) a subsequence converges
+  locally uniformly to a holomorphic `g` with `G ∘ g = 0` (so `g ∈ K_c`) and `g ∈ closure (ℂ ∖ K_c)`;
+  if `g` were not constant, `g` of the half-plane would be open and contained in `K_c` yet meet
+  `ℂ ∖ K_c`. So the limit is constant.
+* *Cluster values are fixed points.* For `2^p θ ≡ θ (mod 1)` one has `f^p (ray s) = ray (2^p s)`
+  (`iterate_extRay`), and `‖ray (2^p s) − ray s‖ → 0` (`extRay_oscillation`), so a cluster value of the
+  ray as `s → 0⁺` is fixed by `f^p` (`cluster_fixed`).
+* *Landing criterion* (`exists_tendsto_of_cluster_zeros`). A continuous bounded path whose cluster
+  values are zeros of a non-trivial entire function converges: zeros are isolated, and a path that
+  keeps returning to a sphere of small radius about one cluster value would, by the intermediate
+  value theorem and compactness, produce a second zero at that radius.
+* *Preperiodic and rational angles.* Pull back along `f^k` (`extRay_lands_preperiodic`); every
+  rational is preperiodic under doubling by the pigeonhole principle (`exists_preperiodic_rat`).
+
+What this gives and does not give. It is the first half of the Douady–Hubbard theorem (landing,
+at a periodic or preperiodic point of the right period). It does not say that the landing point of
+a periodic ray is repelling or parabolic, that rays at the same point are cyclically permuted with a
+rotation number, nor that the rays at `α` and `β` cut the plane; those are the inputs of the puzzle
+(S3), and the first of them needs the snail lemma or the hyperbolic metric after all.
+
+**Decision for the next stage.** S1 and the landing half of S2 are done. The next brick is the
+second half of S2: the type of the landing point of a periodic ray (repelling or parabolic, never
+attracting or Siegel; Cremer points are the delicate case), the number of rays landing at a point
+and their rotation number, and the separation of `K_c` by the two rays at `β` and the cycle of rays
+at `α`. That is what the Yoccoz puzzle (S3) starts from. It gives milestones but no share of
 `classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
 `factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
 dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the

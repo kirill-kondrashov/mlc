@@ -3,6 +3,7 @@
 -- winding numbers, univalent functions, and the closures of entries of the register.
 import Mlc.Foundations.FDynBottcher
 import Mlc.Foundations.FDynBottcherGlobal
+import Mlc.Foundations.FDynRays
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
