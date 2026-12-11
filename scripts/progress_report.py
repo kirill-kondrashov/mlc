@@ -172,6 +172,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_nonrecurrent",
         "ringModAB_le_two_mul", "ringModAB_le_of_injOn", "puzzle_shrinks_of_divergent_subnest",
         "puzzle_shrinks_of_good_orbits",
+        "orbitGood_of_gapFree", "puzzle_shrinks_of_gapFree",
     )
 }
 WAVE_THEOREMS = {
@@ -518,6 +519,16 @@ PROGRESS_MILESTONES = (
      "connected subset of the intersection of the pieces around y has at most one point (the non-recurrent case is "
      "G equal to the naturals and C(N) empty)",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_good_orbits"], 1),
+    ("Foundations · the steps of an orbit are classified by the position of the critical value in the pieces around the "
+     "orbit points: an orbit length is gap-free when at each step the critical value lies in the piece of depth n+k+2 "
+     "around the orbit point (a critical step) or avoids the piece of depth n+k (a univalent step), the two excluded depths "
+     "being the gap; a gap-free orbit length has good steps, with the critical steps read off from the position of c",
+     FOUNDATION_THEOREMS["orbitGood_of_gapFree"], 1),
+    ("Foundations · the pieces around y shrink when the gap-free orbit lengths are numerous enough (conditional on RayData, "
+     "the interior condition and the count of the depth-0 pieces): if the sum over the gap-free orbit lengths N of 2 to the "
+     "minus the number of critical steps diverges, every connected subset of the intersection of the pieces around y has at "
+     "most one point; the hypothesis involves only the depth to which the orbit follows the critical value",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_gapFree"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -1956,6 +1956,19 @@ harmonic series. The criterion is crude (it throws away the bad lengths and lose
 step) but it involves only the closeness of the orbit to the critical value; the next brick
 expresses `G` and `C_N` through the depth to which `f^m y` follows `c`.
 
+**Stage S3, fifteenth brick (2026-12-11): the steps classified by the closeness to the critical value.**
+`Mlc/Foundations/FDynPuzzleGood.lean`. At the step from `f^i y` to `f^{i+1} y`, with `k` steps still to
+come, the critical value either lies in `P_{n+k+2}(f^{i+1} y)` (critical: factor `2`), or avoids
+`P_{n+k}(f^{i+1} y)` (univalent: no loss); the depth `j` to which `f^{i+1} y` follows `c` decides, and
+`j ∈ {n+k, n+k+1}` is the gap. An orbit length `N` is *gap-free* (`GapFree`) when no step falls in the gap;
+then the steps are good with the critical set `critSteps` read off from `c` (`orbitGood_of_gapFree`), and
+`puzzle_shrinks_of_gapFree` states the shrinking criterion with no auxiliary data: if
+`∑_{N gap-free} 2^{-|critSteps N|} = +∞`, no connected subset of `⋂ P_j(y)` has two points. For each step
+`i` only two orbit lengths `N` (those with `k = j - n, j - n - 1`) fall in the gap, so the bad lengths are
+sparse when the orbit follows `c` to a depth that does not repeat; and `|critSteps N|` counts the
+returns still active at time `N`. What remains is to bound these two quantities for the critical orbit
+from the combinatorics of the principal nest.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -1963,7 +1976,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), and the shrinking criterion from the good orbit lengths (fourteenth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), and the steps classified by the closeness to the critical value (fifteenth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray

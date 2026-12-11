@@ -62,6 +62,76 @@ theorem puzzle_shrinks_of_good_orbits {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBot
             (fun a b hab => Subtype.ext (by simpa using hab)) (fun j => B.ringMod j y)
   exact puzzle_shrinks_of_divergent_moduli h d hρ hy (fun j => hint j) hdiv' hE hEP
 
+/-! ### The classification of the steps by the closeness of the orbit to the critical value -/
+
+/-- **Gap-free orbit lengths.** The orbit `y, …, f^N y` is gap-free at depth `n` when, at each step
+(with `k` steps still to come), the critical value either lies in `P_{n+k+2}(f^{i+1} y)` (a critical
+step) or avoids `P_{n+k}(f^{i+1} y)` (a univalent step): the two excluded values `n+k`, `n+k+1`
+of the depth to which `f^{i+1} y` follows `c` are the gap. -/
+def GapFree {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (n : ℕ) (y : ℂ) (N : ℕ) : Prop :=
+  ∀ i k, i + k + 1 = N →
+    c ∈ (d.toBase h hρ).piece (n + k + 1 + 1) (fc c ((fc c)^[i] y)) ∨
+      c ∉ (d.toBase h hρ).piece (n + k) (fc c ((fc c)^[i] y))
+
+/-- The critical steps of a gap-free orbit length. -/
+def critSteps {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (n : ℕ) (y : ℂ) (N : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.range N).filter fun i =>
+    c ∈ (d.toBase h hρ).piece (n + (N - 1 - i) + 1 + 1) (fc c ((fc c)^[i] y))
+
+/-- A gap-free orbit length has good steps. -/
+theorem orbitGood_of_gapFree {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (d : RayData c ψ)
+    {ρ : ℝ} (hρ : 0 < ρ) {n N : ℕ} {y : ℂ}
+    (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] y)) ∩ d.Γ = ∅)
+    (hg : GapFree h d hρ n y N) : OrbitGood h d hρ n N y (critSteps h d hρ n y N) := by
+  classical
+  have hit : ∀ i a, closure ((d.toBase h hρ).piece 1
+      ((fc c)^[a] (fc c ((fc c)^[i] y)))) ∩ d.Γ = ∅ := by
+    intro i a
+    rw [← Function.iterate_succ_apply' (fc c) i y, ← Function.iterate_add_apply]
+    exact hint _
+  have hit' : ∀ i a, closure ((d.toBase h hρ).piece 1 ((fc c)^[a] ((fc c)^[i] y))) ∩ d.Γ = ∅ := by
+    intro i a
+    rw [← Function.iterate_add_apply]
+    exact hint _
+  refine ⟨fun i k hik hi => ⟨?_, hit i _⟩, fun i k hik hi => ?_⟩
+  · simp only [critSteps, Finset.mem_filter] at hi
+    have : N - 1 - i = k := by omega
+    rw [this] at hi
+    exact hi.2
+  · have hcr : c ∉ (d.toBase h hρ).piece (n + k) (fc c ((fc c)^[i] y)) := by
+      rcases hg i k hik with hc | hc
+      · exfalso
+        apply hi
+        simp only [critSteps, Finset.mem_filter, Finset.mem_range]
+        have : N - 1 - i = k := by omega
+        exact ⟨by omega, by rw [this]; exact hc⟩
+      · exact hc
+    exact ⟨hcr, hit' i _, hit' i _⟩
+
+/-- **The pieces around `y` shrink when the gap-free orbit lengths are numerous enough** (stage S3,
+conditional route). The criterion of `puzzle_shrinks_of_good_orbits`, with the set of orbit
+lengths and the critical steps read off from the position of the critical value in the pieces
+around the orbit points: `G = {N | the orbit y, …, f^N y is gap-free}`, `C_N =` the steps with
+`c ∈ P_{n+k+2}(f^{i+1} y)`. -/
+theorem puzzle_shrinks_of_gapFree {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (h0 : (Set.range fun x : (d.toBase h hρ).domain 0 => (d.toBase h hρ).piece 0 x).Finite)
+    {y : ℂ} (hy : ∀ N, y ∈ (d.toBase h hρ).domain N)
+    (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] y)) ∩ d.Γ = ∅) {n : ℕ}
+    (hdiv : ∑' N : {N | GapFree h d hρ n y N},
+      ((2 : ℝ≥0∞) ^ (critSteps h d hρ n y N).card)⁻¹ = ⊤) {E : Set ℂ} (hE : IsPreconnected E)
+    (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j y) : E.Subsingleton :=
+  puzzle_shrinks_of_good_orbits h hc d hρ h0 hy hint (G := {N | GapFree h d hρ n y N})
+    (C := critSteps h d hρ n y)
+    (fun N _ => by
+      intro i hi
+      simp only [critSteps, Finset.mem_filter] at hi
+      exact hi.1)
+    (fun N hN => orbitGood_of_gapFree h d hρ hint hN) hdiv hE hEP
+
 end
 
 end MLC.Quadratic
