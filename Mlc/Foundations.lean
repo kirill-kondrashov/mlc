@@ -13,6 +13,7 @@ import Mlc.Foundations.FDynPuzzleSum
 import Mlc.Foundations.FDynPuzzleOrbit
 import Mlc.Foundations.FDynPuzzleUniform
 import Mlc.Foundations.FDynPuzzleShrink
+import Mlc.Foundations.FDynPuzzleRingAB
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

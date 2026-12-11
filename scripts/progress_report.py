@@ -170,6 +170,7 @@ FOUNDATION_THEOREMS = {
         "finite_pieces_of_zero", "exists_uniform_ringMod_pos",
         "puzzle_ring_modulus_orbit_definite_of_zero",
         "puzzle_shrinks_of_nonrecurrent",
+        "ringModAB_le_two_mul", "ringModAB_le_of_injOn", "puzzle_shrinks_of_divergent_subnest",
     )
 }
 WAVE_THEOREMS = {
@@ -495,6 +496,20 @@ PROGRESS_MILESTONES = (
      "depth above m has modulus at least a fixed positive constant, the moduli add up to infinity, and every connected "
      "subset of the intersection of the pieces around y has at most one point",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_nonrecurrent"], 1),
+    ("Foundations · halving of the modulus of the ring between pieces of arbitrary depths a and b (the generalization of "
+     "the critical case of the sixth brick, needed for the levels of the principal nest): if the critical value lies in "
+     "the inner piece of depth b around f(x) and its closure lies in the piece of depth a, the modulus of the ring "
+     "between depths a and b around f(x) is at most twice the modulus of the ring between depths a+1 and b+1 around x",
+     FOUNDATION_THEOREMS["ringModAB_le_two_mul"], 1),
+    ("Foundations · pull-back of the modulus of the ring between depths a and b along a univalent branch: if f is "
+     "injective on the piece of depth a around x, the modulus of the ring between depths a and b around f(x) is at most "
+     "the modulus of the ring between depths a+1 and b+1 around x",
+     FOUNDATION_THEOREMS["ringModAB_le_of_injOn"], 1),
+    ("Foundations · divergent moduli of a subnest shrink the pieces (the shrinking criterion for the principal nest of "
+     "Yoccoz; conditional on RayData and on the interior condition): for a strictly increasing sequence of depths, if the "
+     "moduli of the rings between consecutive depths around y have divergent sum, every connected subset of the "
+     "intersection of the pieces around y has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_subnest"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

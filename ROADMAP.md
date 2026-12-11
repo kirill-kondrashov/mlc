@@ -1930,6 +1930,20 @@ count of the depth-`0` pieces. The recurrent case — the orbit of the critical 
 its own piece — is the combinatorics of the principal nest (S5): there the steps are critical,
 `|C|` grows, and the divergence must be won against the factor `2^{|C|}`.
 
+**Stage S3, thirteenth brick (2026-12-11): rings between pieces of arbitrary depths.**
+`Mlc/Foundations/FDynPuzzleRingAB.lean`. The Yoccoz argument works along the *principal nest*, a
+subsequence of depths `ℓ₀ < ℓ₁ < …` (the first return times of the critical point to its own piece),
+not along all depths. The ring `closure P_a(y) ∖ P_b(y)` and its modulus `ringModAB a b y`
+generalize `ringMod n y` (`b = a + 1`, `ringModAB_succ`), and the two modulus inequalities are
+proved in this generality: `ringModAB_le_two_mul` (the critical value in the inner piece
+`P_b(f x)`: `mod_{a,b}(f x) ≤ 2 · mod_{a+1,b+1}(x)`) and `ringModAB_le_of_injOn` (`f` injective on
+`P_a(x)`: no loss). The shrinking criterion follows for subnests: the moduli of the rings of a
+subsequence of depths add up (`puzzle_ringModAB_sum_le`, the Grötzsch sum of the seventh brick) and,
+if the sum diverges, no connected subset of `⋂ P_j(y)` has two points
+(`puzzle_shrinks_of_divergent_subnest`). Between the two hypotheses there is a gap — the critical
+value lies in the ring itself, `c ∈ P_a(f x) ∖ P_b(f x)` — and avoiding it is the job of the first
+return structure of the principal nest, the next stage.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -1937,7 +1951,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), and the shrinking of the pieces around a non-recurrent point (twelfth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), and the rings between pieces of arbitrary depths (thirteenth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
