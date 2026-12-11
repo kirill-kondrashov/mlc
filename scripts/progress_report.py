@@ -180,6 +180,7 @@ FOUNDATION_THEOREMS = {
         "tableau_first_return_strict", "tableau_tsum_modulus_top",
         "tableau_rules_of_puzzle", "puzzle_ring_modulus_strict_child",
         "puzzle_shrinks_of_excellent_depth",
+        "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
     )
 }
 WAVE_THEOREMS = {
@@ -592,6 +593,11 @@ PROGRESS_MILESTONES = (
      "the moduli of the critical rings diverges by the binary tree of the descendants, so every connected subset of the "
      "intersection of the critical pieces is a point or empty",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_excellent_depth"], 1),
+    ("Foundations · the existence of an excellent depth is no longer a hypothesis (Milnor's lemma on an only child): every depth above "
+     "the semi-critical depth of the critical value has two strict children, or its only child is excellent, and the shift of the "
+     "tableau by a strict child produces a second child from a non-excellent one; so the pieces around the critical point shrink for "
+     "every recurrent critical orbit leaving the nest (conditional on a ray datum and on the closures of the depth-1 pieces missing the rays)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

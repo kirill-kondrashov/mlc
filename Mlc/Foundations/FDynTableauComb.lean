@@ -261,6 +261,188 @@ theorem tableau_tsum_modulus_top {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
   · rintro p q ⟨hp, hEx⟩ ⟨_, N, hS, rfl⟩
     exact ⟨by omega, tableau_excellent_child hT hA hp hEx hS⟩
 
+/-- **The shift of the semi-critical depth by a strict child.** Let `k` be a strict child of `p`
+(`Strict h p k`). A column `m` of semi-critical depth in `[p + k, h k + k - 1]` is carried by the
+return `k` to the column `m + k` of semi-critical depth `h m - k`: the rule of the tableau gives the
+lower bound, and the preimage of a child the upper bound. -/
+theorem tableau_shift {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) {p k : ℕ} (hp : 1 ≤ p)
+    (hS : Strict h p k) {m : ℕ} (hm : 1 ≤ m) (h1 : p + k ≤ h m) (h2 : h m + 1 ≤ h k + k) :
+    h (m + k) + k = h m := by
+  obtain ⟨hk, hkH, hdiag⟩ := hS
+  have hlow : h m - k ≤ h (m + k) := by
+    have key := (hT m k (h m - 1) hm hk (by omega) (by omega)).2 (by omega)
+    omega
+  have hup : h (m + k) ≤ h m - k := by
+    by_contra hbig
+    have := hA (h m - k - 1) k m hk hm (by omega)
+      (fun i hi0 hik => by
+        have := hdiag i hi0 hik
+        omega)
+      (by omega) (by omega)
+    omega
+  omega
+
+/-- **A return is never preceded by a column of semi-critical depth `p + 1`** when `p` exceeds the
+semi-critical depth of the critical value. -/
+theorem tableau_no_pred {h : ℕ → ℕ} (hT : RuleT h) {p i : ℕ} (hp : h 1 < p) (hi : 1 ≤ i)
+    (hN : p + 2 ≤ h (i + 1)) : h i ≠ p + 1 := by
+  intro heq
+  have key := hT i 1 p hi le_rfl (by omega) (by omega)
+  have := key.1 (by omega)
+  omega
+
+/-- **A non-excellent child forces a second child** (Milnor's `(d)`, stage S5). Let `k` be the first
+return to `P_{p+1}(0)`, a strict child of `p > h 1`, and suppose that the child `q = p + k` is not
+excellent: some column has semi-critical depth `q` or `q + 1`, the first one being `w`. Then the first
+return after the column `w + k` (where, by `tableau_shift`, the semi-critical depth is `p` or
+`p + 1`) is a second strict child of `p`. -/
+theorem tableau_second_child_of_witness {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
+    (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {p k : ℕ} (hp : h 1 < p) (hS : Strict h p k)
+    (hfirst : ∀ i, 0 < i → i < k → h i ≤ p + 1)
+    (hw : ∃ w, 1 ≤ w ∧ (h w = p + k ∨ h w = p + k + 1)) :
+    ∃ N, N ≠ k ∧ Strict h p N := by
+  classical
+  obtain ⟨w, ⟨hw1, hwv⟩, hwmin⟩ : ∃ w, (1 ≤ w ∧ (h w = p + k ∨ h w = p + k + 1)) ∧
+      ∀ t, t < w → ¬ (1 ≤ t ∧ (h t = p + k ∨ h t = p + k + 1)) :=
+    ⟨Nat.find hw, Nat.find_spec hw, fun t ht => Nat.find_min hw ht⟩
+  obtain ⟨hk1, hkH, hdiag⟩ := hS
+  have hshift : h (w + k) + k = h w :=
+    tableau_shift hT hA (by omega) ⟨hk1, hkH, hdiag⟩ hw1 (by omega) (by omega)
+  obtain ⟨N, hNX, hNH, hNmin⟩ : ∃ N, w + k ≤ N ∧ p + 2 ≤ h N ∧
+      ∀ i, i < N → ¬ (w + k ≤ i ∧ p + 2 ≤ h i) := by
+    have hex : ∃ j, w + k ≤ j ∧ p + 2 ≤ h j := hrec (p + 2) (w + k)
+    exact ⟨Nat.find hex, (Nat.find_spec hex).1, (Nat.find_spec hex).2,
+      fun i hi => Nat.find_min hex hi⟩
+  have hNne : N ≠ w + k := by
+    intro hEq
+    subst hEq
+    omega
+  have hNne1 : h w = p + k + 1 → N ≠ w + k + 1 := by
+    intro hwq hEq
+    have := tableau_no_pred hT hp (by omega : 1 ≤ w + k) (by rw [← hEq]; exact hNH)
+    omega
+  refine ⟨N, by omega, by omega, hNH, fun i hi0 hiN => ?_⟩
+  by_cases hret : p + 2 ≤ h i
+  · -- a return before `N` lies before `w + k`
+    have hiw2 : i < w + k := by
+      by_contra hge
+      exact hNmin i hiN ⟨by omega, hret⟩
+    rcases lt_trichotomy i w with hlt | heq | hgt
+    · -- `i < w`
+      obtain ⟨t, rfl⟩ : ∃ t, w = i + t := ⟨w - i, by omega⟩
+      have ht1 : 1 ≤ t := by omega
+      by_cases hts : h i ≤ t
+      · omega
+      · have hmin' := hwmin t (by omega)
+        -- the reach of `i` is at most `w + q + 1`
+        have hA1 : h i ≤ t + (p + k) + 1 := by
+          by_contra hbig
+          have e1 : ¬ (p + k + 1 < h t) := fun hh => by
+            have := (hT i t (p + k + 1 + t) hi0 ht1 (by omega) (by omega)).2 (by omega)
+            omega
+          have e2 := (hT i t (t + h (i + t) - 1) hi0 ht1 (by omega) (by omega)).1 (by omega)
+          exact hmin' ⟨ht1, by omega⟩
+        by_cases hc1 : h i + 1 ≤ t + (p + k)
+        · omega
+        by_cases hc2 : h i = t + (p + k)
+        · omega
+        · have hc3 : h i = t + (p + k) + 1 := by omega
+          rcases hwv with hwq | hwq
+          · -- `h w = q`: impossible
+            have e3 : ¬ (p + k < h t) := fun hh => by
+              have := (hT i t (t + p + k) hi0 ht1 (by omega) (by omega)).2 (by omega)
+              omega
+            have e4 := (hT i t (t + p + k - 1) hi0 ht1 (by omega) (by omega)).1 (by omega)
+            exact absurd (hmin' ⟨ht1, by omega⟩) (by simp)
+          · have := hNne1 hwq
+            omega
+    · subst heq
+      rcases hwv with hwq | hwq
+      · omega
+      · have := hNne1 hwq
+        omega
+    · -- `w < i < w + k`: not a return
+      obtain ⟨s, rfl⟩ : ∃ s, i = w + s := ⟨i - w, by omega⟩
+      have hs1 : 1 ≤ s := by omega
+      have hsk : h s ≤ p + 1 := hfirst s (by omega) (by omega)
+      by_cases hc : p + 1 + s < h w
+      · have h2 := hT w s (p + 1 + s) hw1 hs1 (by omega) hc
+        have := h2.1 (by omega)
+        omega
+      · have hsk' : s + 1 = k := by omega
+        have h2 := hT w s (p + s) hw1 hs1 (by omega) (by omega)
+        have h3 := h2.1 (by omega)
+        have h4 := tableau_no_pred hT hp hs1 (by rw [hsk']; exact hkH)
+        omega
+  · have h1 : h i ≤ p + 1 := by omega
+    by_cases hi2 : i + 2 ≤ N
+    · omega
+    · have hiN' : i + 1 = N := by omega
+      have := tableau_no_pred hT hp hi0 (by rw [hiN']; exact hNH)
+      omega
+
+/-- **Every depth above `h 1` is branching or has an excellent only child** (Milnor's `(d)`): the first
+return `k` to `P_{p+1}(0)` is a strict child of `p`; either the child `p + k` is excellent, or a
+second strict child exists. -/
+theorem tableau_two_children_or_excellent {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
+    (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {p : ℕ} (hp : h 1 < p) :
+    ∃ k, Strict h p k ∧ ((1 ≤ p + k ∧ Excellent h (p + k)) ∨ ∃ N, N ≠ k ∧ Strict h p N) := by
+  classical
+  have hex : ∃ j, 1 ≤ j ∧ p + 2 ≤ h j := by
+    obtain ⟨j, hj, hjh⟩ := hrec (p + 2) 1
+    exact ⟨j, hj, hjh⟩
+  obtain ⟨k, ⟨hk1, hkH⟩, hkmin⟩ : ∃ k, (1 ≤ k ∧ p + 2 ≤ h k) ∧
+      ∀ t, t < k → ¬ (1 ≤ t ∧ p + 2 ≤ h t) :=
+    ⟨Nat.find hex, Nat.find_spec hex, fun t ht => Nat.find_min hex ht⟩
+  have hS : Strict h p k :=
+    tableau_first_return_strict hT hp hk1 hkH (fun i hi0 hik => by
+      by_contra hc
+      exact hkmin i hik ⟨hi0, by omega⟩)
+  refine ⟨k, hS, ?_⟩
+  by_cases hEx : Excellent h (p + k)
+  · exact Or.inl ⟨by omega, hEx⟩
+  · right
+    have hw : ∃ w, 1 ≤ w ∧ (h w = p + k ∨ h w = p + k + 1) := by
+      by_contra hno
+      push_neg at hno
+      exact hEx fun j hj => ⟨fun h' => (hno j hj).1 h', fun h' => (hno j hj).2 h'⟩
+    exact tableau_second_child_of_witness hT hA hrec hp hS
+      (fun i hi0 hik => by
+        by_contra hc
+        exact hkmin i hik ⟨hi0, by omega⟩) hw
+
+open scoped ENNReal in
+/-- **The divergence of the moduli without any hypothesis on excellent depths** (Milnor's `(d)`
+absorbed into the counting): a recurrent tableau obeying the two rules, with strict children
+halving the modulus and every modulus nonzero, has `∑ m d = ∞`. -/
+theorem tableau_tsum_modulus_top_of_rules {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
+    (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {m : ℕ → ℝ≥0∞}
+    (hhalf : ∀ p N, 1 ≤ p → Strict h p N → m p ≤ 2 * m (p + N)) (hm : ∀ d, m d ≠ 0) :
+    ∑' d, m d = ⊤ := by
+  by_cases hE : ∃ e, 1 ≤ e ∧ Excellent h e
+  · obtain ⟨e, he1, hEx⟩ := hE
+    exact tableau_tsum_modulus_top hT hA hrec hhalf he1 hEx (hm e)
+  · push_neg at hE
+    refine tsum_modulus_eq_top_of_binary_family
+      (Child := fun p q => h 1 < p ∧ ∃ N, Strict h p N ∧ q = p + N)
+      (S := fun q => h 1 < q) ?_ ?_ ?_ ?_ ?_ (Nat.lt_succ_self (h 1) : h 1 < h 1 + 1) (hm _)
+    · rintro p q ⟨hp, N, hS, rfl⟩
+      exact hhalf p N (by omega) hS
+    · rintro p q ⟨hp, N, hS, rfl⟩
+      have := hS.1
+      omega
+    · rintro p p' q ⟨hp, N, hS, rfl⟩ ⟨hp', N', hS', hq⟩
+      have := hS.unique hS' hq
+      omega
+    · intro p hp
+      obtain ⟨k, hSk, hor⟩ := tableau_two_children_or_excellent hT hA hrec hp
+      rcases hor with ⟨h1, hEx⟩ | ⟨N, hNk, hSN⟩
+      · exact absurd hEx (hE _ h1)
+      · exact ⟨p + k, p + N, by omega, ⟨hp, k, hSk, rfl⟩, ⟨hp, N, hSN, rfl⟩⟩
+    · rintro p q hp ⟨_, N, hS, rfl⟩
+      have := hS.1
+      omega
+
 end Tableau
 
 end MLC.Quadratic

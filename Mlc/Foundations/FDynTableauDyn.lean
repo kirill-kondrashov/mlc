@@ -151,6 +151,33 @@ theorem puzzle_shrinks_of_excellent_depth {c : ℂ} {ψ : ℂ → ℂ} (h : IsIn
       (fun p N hp hS => puzzle_ring_modulus_strict_child h hc d hρ hy hint hsd hp hS) he hEx hpos
   exact puzzle_shrinks_of_divergent_moduli h d hρ hy hint hdiv hE hEP
 
+/-- **The pieces around the critical point shrink when the critical orbit is recurrent and leaves
+every nested piece** (stage S5, Milnor's `(d)` included). The same hypotheses as
+`puzzle_shrinks_of_excellent_depth`, without the excellent depth: either some depth is excellent, or
+every depth above the semi-critical depth of the critical value has two strict children
+(`tableau_two_children_or_excellent`), and in both cases the moduli have an infinite sum. -/
+theorem puzzle_shrinks_of_recurrent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
+    (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] 0)) ∩ d.Γ = ∅)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase h hρ).piece n 0)
+    (hrecur : ∀ n X, ∃ j, X ≤ j ∧ (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0)
+    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j 0) :
+    E.Subsingleton := by
+  obtain ⟨sd, hsd⟩ := exists_semiCritDepth h d hρ hy hfin
+  obtain ⟨hT, hA⟩ := tableau_rules_of_puzzle h hc d hρ hsd
+  have hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ sd j := by
+    intro B X
+    obtain ⟨j, hj, hjm⟩ := hrecur B (max X 1)
+    refine ⟨j, le_trans (le_max_left _ _) hj, ?_⟩
+    have := (hsd j (le_trans (le_max_right _ _) hj) B).1 hjm
+    omega
+  have hdiv : ∑' j, (d.toBase h hρ).ringMod j 0 = ⊤ :=
+    Tableau.tableau_tsum_modulus_top_of_rules hT hA hrec
+      (fun p N hp hS => puzzle_ring_modulus_strict_child h hc d hρ hy hint hsd hp hS)
+      (fun e => ((puzzle_ring_modulus_pos h d hρ (hy (e + 1)) (hint e))).ne')
+  exact puzzle_shrinks_of_divergent_moduli h d hρ hy hint hdiv hE hEP
+
 end
 
 end MLC.Quadratic

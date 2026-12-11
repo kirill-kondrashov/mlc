@@ -2058,6 +2058,21 @@ What is left to remove the hypothesis of an excellent depth is Milnor's `(d)`, a
 `RayData`, the interior condition, and recurrence versus non-recurrence (the non-recurrent critical orbit is the twelfth
 brick).
 
+**Stage S3, twenty-first brick (2026-12-11): the existence of an excellent depth (Milnor's `(d)`) and the shrinking at a recurrent critical orbit.**
+`Mlc/Foundations/FDynTableauComb.lean`, `FDynTableauDyn.lean`. `tableau_shift`: a strict child `k` of `p` carries a
+column of semi-critical depth in `[p + k, h k + k - 1]` to the column `m + k` of semi-critical depth `h m - k`
+(the rule of the tableau for the lower bound, the preimage of a child for the upper bound). `tableau_no_pred`: for
+`p > h 1` no column before a return has semi-critical depth `p + 1`. `tableau_second_child_of_witness`: let `k` be the
+first return of `p > h 1`; if the child `p + k` is not excellent, with the first witness `w`, then the first return
+after `w + k` is a second strict child of `p` (the cases `i < w`, `i = w`, `w < i < w + k` and `i` not a return).
+`tableau_two_children_or_excellent`: every depth `p > h 1` has two strict children, or its only strict child is
+excellent. `tableau_tsum_modulus_top_of_rules`: with the two rules, recurrence, the halving of the modulus by a strict
+child and nonzero moduli, `∑ m d = ∞`, with no excellent depth assumed. `puzzle_shrinks_of_recurrent`: over a ray
+datum, if `0` is in every domain, the closures of the depth-`1` pieces around the critical orbit miss the rays, the
+critical orbit does not hit the nest and is recurrent, then every connected subset of `⋂ P_n(0)` has at most one point.
+What is left: the discharge of `RayData` and of the interior condition, and the passage between recurrence and
+non-recurrence (the latter is the twelfth brick).
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2065,8 +2080,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick). The next brick is the existence of an excellent depth (S5, Milnor's `(d)`), which makes the sum
-of the moduli diverge, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick). The next brick is the discharge of the ray datum and of the interior condition, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
