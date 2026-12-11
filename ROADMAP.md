@@ -2044,6 +2044,20 @@ What is left of Lemma 1 is the existence of an excellent depth: Milnor's `(d)`, 
 which needs an induction on the chain of overlapping shadows, whose extensions can repeat up to three times in
 random tableaux obeying the two rules; without it the final theorem keeps the hypothesis of an excellent depth.
 
+**Stage S3, twentieth brick (2026-12-11): the critical orbit of the puzzle is a tableau, and the shrinking at an excellent depth.**
+`Mlc/Foundations/FDynTableauDyn.lean`. `exists_semiCritDepth`: over a ray datum with `0` in every domain, if no
+`z_j`, `j ≥ 1`, lies in all the pieces `P_n(0)`, there is `sd : ℕ → ℕ` with `z_j ∈ P_n(0) ⟺ n < sd j`.
+`tableau_rules_of_puzzle`: this `sd` obeys `RuleT` (`puzzle_tableau_rule`) and `RuleA` (`puzzle_child_preimage`).
+`puzzle_ring_modulus_strict_child`: a strict child has at least half the modulus of its parent
+(`puzzle_ring_modulus_child` with `n = p - 1`). `puzzle_shrinks_of_excellent_depth`: the conditional theorem. Over a ray
+datum, if `0` is in every domain, the closures of the depth-`1` pieces around the critical orbit miss the rays, no `z_j`
+lies in all the pieces `P_n(0)` (the nest does not hit the critical orbit), the orbit is recurrent (it returns to every
+`P_n(0)` after every time), and there is `e ≥ 1` with no `z_j`, `j ≥ 1`, in `P_{e-1}(0) ∖ P_{e+1}(0)` (an excellent
+annulus), then every connected subset of `⋂ P_n(0)` has at most one point. No finiteness of the pieces of depth `0` is needed.
+What is left to remove the hypothesis of an excellent depth is Milnor's `(d)`, and to remove the others is the discharge of
+`RayData`, the interior condition, and recurrence versus non-recurrence (the non-recurrent critical orbit is the twelfth
+brick).
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2051,7 +2065,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), and the excellent depths of the tableau (nineteenth brick). The next bricks are the dynamical instance of the abstract tableau (the semi-critical depths of the critical orbit satisfy the two rules) and the existence of an excellent depth (S5), which make the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick). The next brick is the existence of an excellent depth (S5, Milnor's `(d)`), which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray

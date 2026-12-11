@@ -178,6 +178,8 @@ FOUNDATION_THEOREMS = {
         "tsum_modulus_eq_top_of_binary_family",
         "tableau_two_children", "tableau_excellent_child",
         "tableau_first_return_strict", "tableau_tsum_modulus_top",
+        "tableau_rules_of_puzzle", "puzzle_ring_modulus_strict_child",
+        "puzzle_shrinks_of_excellent_depth",
     )
 }
 WAVE_THEOREMS = {
@@ -577,6 +579,19 @@ PROGRESS_MILESTONES = (
      "tableau has an excellent depth of nonzero modulus: the descendants of an excellent depth form a binary tree, counted by the "
      "generations of the eighteenth brick",
      FOUNDATION_THEOREMS["tableau_tsum_modulus_top"], 1),
+    ("Foundations · the puzzle satisfies the two rules of the tableau: the semi-critical depth of the orbit of the critical point "
+     "(the number of nested critical pieces containing z_j) obeys the rule of the tableau and the preimage of a child, so the "
+     "abstract combinatorics of the tableau applies to the critical orbit of a ray datum",
+     FOUNDATION_THEOREMS["tableau_rules_of_puzzle"], 1),
+    ("Foundations · a strict child of a critical ring has at least half its modulus: the return time N with the orbit back in the "
+     "piece of depth p+1 and out of the pieces of depth p+N-1-i at the times 0 < i < N gives mod(P_p(0) minus P_(p+1)(0)) at most "
+     "2 mod(P_(p+N)(0) minus P_(p+N+1)(0)), read off from the semi-critical depths",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_strict_child"], 1),
+    ("Foundations · the pieces around the critical point shrink when the critical orbit is recurrent, leaves every nested piece and "
+     "has an excellent depth (conditional on a ray datum and on the closures of the depth-1 pieces missing the rays): the sum of "
+     "the moduli of the critical rings diverges by the binary tree of the descendants, so every connected subset of the "
+     "intersection of the critical pieces is a point or empty",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_excellent_depth"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

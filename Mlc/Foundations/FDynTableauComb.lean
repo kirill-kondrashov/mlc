@@ -32,7 +32,7 @@ namespace Tableau
 
 /-- The rule of the tableau of the critical orbit. -/
 def RuleT (h : ℕ → ℕ) : Prop :=
-  ∀ i t s : ℕ, 1 ≤ i → t ≤ s → s < h i → (s - t < h (i + t) ↔ s - t < h t)
+  ∀ i t s : ℕ, 1 ≤ i → 1 ≤ t → t ≤ s → s < h i → (s - t < h (i + t) ↔ s - t < h t)
 
 /-- The preimage of a child under `f^N`: the third rule of the tableau. -/
 def RuleA (h : ℕ → ℕ) : Prop :=
@@ -79,7 +79,7 @@ theorem tableau_chain {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) {p k : ℕ
         have hle : h (k + t') + t' ≤ h k := hi'
         -- `h t ≤ h t'`
         have h1 : h (k + t') ≤ h t' := by
-          have := (hT k t' (t' + (h (k + t') - 1)) hk (by omega) (by omega)).1
+          have := (hT k t' (t' + (h (k + t') - 1)) hk ht'1 (by omega) (by omega)).1
           have h2 : t' + (h (k + t') - 1) - t' < h (k + t') := by omega
           have := this h2
           omega
@@ -89,7 +89,7 @@ theorem tableau_chain {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) {p k : ℕ
         have h3 : h (k + t') + t' = h k := by
           by_contra hne
           have hlt2 : h (k + t') + t' < h k := by omega
-          have key := hT k t' (t' + h (k + t')) hk (by omega) (by omega)
+          have key := hT k t' (t' + h (k + t')) hk ht'1 (by omega) (by omega)
           have hfalse : ¬ (t' + h (k + t') - t' < h (k + t')) := by omega
           have h5 : ¬ (t' + h (k + t') - t' < h t') := fun hh => hfalse (key.2 hh)
           omega
@@ -99,7 +99,7 @@ theorem tableau_chain {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) {p k : ℕ
     by_contra hbig
     have hbig' : h k < h (k + t) + t := by omega
     have hth : h k - t ≤ h t := by
-      have := (hT k t (h k - 1) hk (by omega) (by omega)).1
+      have := (hT k t (h k - 1) hk ht1 (by omega) (by omega)).1
       have h2 : h k - 1 - t < h (k + t) := by omega
       have := this h2
       omega
@@ -185,7 +185,7 @@ theorem tableau_first_return_strict {h : ℕ → ℕ} (hT : RuleT h) {p N : ℕ}
     have h1 := hfirst i hi0 hiN
     by_contra hbad
     have h2 : h i = p + 1 := by omega
-    have key := hT i 1 p hi0 (by omega) (by omega)
+    have key := hT i 1 p hi0 le_rfl (by omega) (by omega)
     rw [hiN'] at key
     have := key.1 (by omega)
     omega
@@ -218,7 +218,7 @@ theorem tableau_excellent_child {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) 
   · intro hmN
     -- `h m = p + N`
     have h1 : p + N - 1 - N < h (m + N) :=
-      (hT m N (p + N - 1) hm (by omega) (by omega)).2 (by omega)
+      (hT m N (p + N - 1) hm hN (by omega) (by omega)).2 (by omega)
     have h3 : ¬ (p - 1 + N + 2 ≤ h m) := by omega
     have h4 : ¬ (p - 1 + 2 ≤ h (m + N)) := fun hh =>
       h3 (hA (p - 1) N m hN hm (by omega) hd' (by omega) hh)
@@ -227,7 +227,7 @@ theorem tableau_excellent_child {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h) 
   · intro hmN
     -- `h m = p + N + 1`
     have h1 : p + N - N < h (m + N) :=
-      (hT m N (p + N) hm (by omega) (by omega)).2 (by omega)
+      (hT m N (p + N) hm hN (by omega) (by omega)).2 (by omega)
     have h3 : ¬ (p + N + 2 ≤ h m) := by omega
     have h4 : ¬ (p + 2 ≤ h (m + N)) := fun hh =>
       h3 (hA p N m hN hm hNH hd (by omega) hh)
