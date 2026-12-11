@@ -171,6 +171,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_ring_modulus_orbit_definite_of_zero",
         "puzzle_shrinks_of_nonrecurrent",
         "ringModAB_le_two_mul", "ringModAB_le_of_injOn", "puzzle_shrinks_of_divergent_subnest",
+        "puzzle_shrinks_of_good_orbits",
     )
 }
 WAVE_THEOREMS = {
@@ -510,6 +511,13 @@ PROGRESS_MILESTONES = (
      "moduli of the rings between consecutive depths around y have divergent sum, every connected subset of the "
      "intersection of the pieces around y has at most one point",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_subnest"], 1),
+    ("Foundations · the pieces around y shrink when the good orbit lengths are numerous enough (conditional on RayData, "
+     "the interior condition and the count of the depth-0 pieces): for a set G of orbit lengths N whose orbit has good "
+     "steps with the set C(N) of critical steps, a definite lower bound delta over 2 to the size of C(N) holds for the "
+     "modulus of the ring of depth n+N+1, so if the sum over G of 2 to the minus size of C(N) is infinite, every "
+     "connected subset of the intersection of the pieces around y has at most one point (the non-recurrent case is "
+     "G equal to the naturals and C(N) empty)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_good_orbits"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
