@@ -167,6 +167,8 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_divergent_moduli",
         "le_extLength_joinFamilyMeasures", "puzzle_ring_modulus_pos",
         "puzzle_ring_modulus_orbit", "puzzle_ring_modulus_orbit_lower",
+        "finite_pieces_of_zero", "exists_uniform_ringMod_pos",
+        "puzzle_ring_modulus_orbit_definite_of_zero",
     )
 }
 WAVE_THEOREMS = {
@@ -472,6 +474,20 @@ PROGRESS_MILESTONES = (
      "for the modulus of the ring of depth n+1 at f^N y gives the lower bound delta over 2 to the number of critical steps "
      "for the ring of depth n+N+1 at y",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_lower"], 1),
+    ("Foundations · finitely many pieces at depth 0 give finitely many pieces at every depth (conditional on the count q "
+     "of the sectors cut by the rays): every piece of depth n+1 maps onto a piece of depth n, so it contains one of the "
+     "at most two preimages of a chosen point of that piece",
+     FOUNDATION_THEOREMS["finite_pieces_of_zero"], 1),
+    ("Foundations · a uniform lower bound for the moduli of the rings of one depth: if there are finitely many pieces of "
+     "depth n+1 and the rings of depth n around the points of a set S are compactly nested, the moduli of those rings are "
+     "bounded below by a positive constant (the modulus depends on the point only through the piece of depth n+1, so it "
+     "takes finitely many values, each positive)",
+     FOUNDATION_THEOREMS["exists_uniform_ringMod_pos"], 1),
+    ("Foundations · a definite modulus along every good orbit (conditional on RayData, on the interior condition and on "
+     "the count of the depth-0 pieces): there is delta > 0 such that for every orbit y, ..., f^N y of good steps ending in "
+     "a set where the rings are compactly nested, the ring of depth n+N+1 at y has modulus at least delta over 2 to the "
+     "number of critical steps",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_definite_of_zero"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

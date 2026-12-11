@@ -1902,6 +1902,20 @@ bound `|C|` is the combinatorics of the principal nest: in the Yoccoz argument t
 return orbit of the critical point and the number of critical steps is bounded by the number of
 returns of the nest, which is what the divergence of the sum must beat.
 
+**Stage S3, eleventh brick (2026-12-11): a definite modulus along the good orbits.**
+`Mlc/Foundations/FDynPuzzleUniform.lean`. The modulus of the ring of depth `n` around `z` depends
+on `z` only through the piece of depth `n + 1` (`ringMod_congr`: that piece determines the piece of
+depth `n` around it). So if there are finitely many pieces of depth `n + 1`, the moduli of the rings
+around the points of a set `S` where the rings are compactly nested take finitely many values, all
+positive by the ninth brick, and have a positive lower bound `δ` (`exists_uniform_ringMod_pos`).
+The pieces are finitely many at every depth as soon as they are at depth `0` (`finite_pieces_of_zero`:
+a piece of depth `n + 1` maps onto a piece of depth `n` and so contains one of the at most two
+preimages of a point; the fibre bound is the one of the sixth brick). Combined with the tenth
+brick: `puzzle_ring_modulus_orbit_definite_of_zero`: for every good orbit `y, …, f^N y` ending in
+`S`, `mod_{n+N+1}(y) ≥ δ / 2^{|C|}`, with `δ` independent of the orbit. The count `q` of the depth-0
+pieces (the sectors cut by the rays at `α`) is still a hypothesis: it needs the plane topology of
+a disc cut by a star of `q` rays, which has no Jordan theorem in the library to rest on.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -1909,7 +1923,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), and the transport of the modulus along an orbit (tenth brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+(ninth brick), the transport of the modulus along an orbit (tenth brick), and a definite modulus along the good orbits (eleventh brick). The next bricks are the Yoccoz combinatorics of the principal nest (S5) which makes the sum
 of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
