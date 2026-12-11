@@ -251,6 +251,48 @@ theorem puzzle_iterate_conformal {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher
       rw [← (d.toBase h hρ).image_piece_succ hx]; exact ⟨z, hz, rfl⟩
     exact hf hz₁ hz₂ (hinj (hmem z₁ hz₁) (hmem z₂ hz₂) he)
 
+/-- **The critical piece is the whole preimage** (stage S3, conditional route). If the piece
+`P_n(f x)` contains the critical value `c`, then `P_{n+1}(x)` contains the critical point `0` and
+is the whole preimage `f⁻¹(P_n(f x))`: every component of the preimage maps onto `P_n(f x) ∋ c`, so
+contains a preimage of `c`, which is `0`. Thus `f : P_{n+1}(x) → P_n(f x)` is a proper map of degree
+`2`, two to one off `c`, with the fibre `{±√(w - c)}`. -/
+theorem puzzle_critical_piece {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) (n : ℕ) {x : ℂ}
+    (hx : x ∈ (d.toBase h hρ).domain (n + 1))
+    (hcrit : c ∈ (d.toBase h hρ).piece n (fc c x)) :
+    (0 : ℂ) ∈ (d.toBase h hρ).piece (n + 1) x ∧
+      (d.toBase h hρ).piece (n + 1) x = fc c ⁻¹' (d.toBase h hρ).piece n (fc c x) := by
+  set B := d.toBase h hρ with hB
+  have hx' : fc c x ∈ B.domain n := by rw [PuzzleBase.domain_succ] at hx; exact hx
+  have hUc : IsPreconnected (B.piece n (fc c x)) := isPreconnected_connectedComponentIn
+  have hUo : IsOpen (B.piece n (fc c x)) := B.isOpen_piece n (fc c x)
+  have key : ∀ y, fc c y ∈ B.piece n (fc c x) →
+      (0 : ℂ) ∈ connectedComponentIn (fc c ⁻¹' B.piece n (fc c x)) y := by
+    intro y hy
+    have himg := image_connectedComponentIn_preimage (differentiable_fc c).continuous
+      (isOpenMap_fc c) (fun _ hB => isBounded_preimage_fc c hB) hUo hy
+    rw [hUc.connectedComponentIn hy] at himg
+    obtain ⟨v, hv, hvc⟩ : c ∈ fc c '' connectedComponentIn (fc c ⁻¹' B.piece n (fc c x)) y := by
+      rw [himg]; exact hcrit
+    have hv0 : v = 0 := by
+      have : v ^ 2 = 0 := by simp only [fc] at hvc; linear_combination hvc
+      exact pow_eq_zero_iff two_ne_zero |>.1 this
+    rwa [hv0] at hv
+  have hxx := key x (B.mem_piece_self hx')
+  refine ⟨?_, ?_⟩
+  · rw [B.piece_succ_eq hx]; exact hxx
+  · rw [B.piece_succ_eq hx]
+    ext z
+    constructor
+    · intro hz
+      exact connectedComponentIn_subset _ _ hz
+    · intro hz
+      have hz0 := key z hz
+      have h1 := connectedComponentIn_eq hxx
+      have h2 := connectedComponentIn_eq hz0
+      rw [h1, ← h2]
+      exact mem_connectedComponentIn (show z ∈ fc c ⁻¹' B.piece n (fc c x) from hz)
+
 end
 
 end MLC.Quadratic

@@ -1805,12 +1805,24 @@ as soon as the critical value avoids the pieces `P_j(f^{n-j} x)`, `j < n`. This 
 half of the pull-back of annuli: the modulus of an annulus of the puzzle is preserved by `f^n` along
 such a branch. Still conditional on `RayData`.
 
+**Stage S3, fifth brick (2026-12-11).** `puzzle_critical_piece` (in `FDynPuzzleUniv.lean`): if
+`P_n(f x)` contains the critical value `c`, then `P_{n+1}(x)` contains `0` and is the whole preimage
+`f⁻¹(P_n(f x))`. Every component of `f⁻¹(U)` maps onto `U ∋ c` (properness,
+`image_connectedComponentIn_preimage`), so contains a preimage of `c`, which is `0`; all components
+share `0`, so there is only one. Together with the univalent case, the pull-back of pieces is
+completely described: degree `1` (a conformal isomorphism onto the image piece) or degree `2`
+(the whole preimage, two to one off `c`).
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
-`f^n` on pieces that avoid the critical value (fourth brick). The next brick is the critical piece
-(degree `2`: `f` is a double branched cover of `P_n(f x)` by `P_{n+1}(x)` when `c ∈ P_n(f x)`), the
-nested annuli `P_n(x) ∖ P_{n+1}(x)` and their moduli (S4), and the count of the depth-0 pieces
+`f^n` on pieces that avoid the critical value (fourth brick), and the critical piece (fifth brick:
+the whole preimage, degree `2`). The next brick is the nested annuli `P_n(x) ∖ closure P_{n+1}(x)`
+and their moduli (S4): the compact containment `closure P_{n+1}(x) ⊂ P_n(x)` (which fails in
+general along the rays at `α`, so it must be a hypothesis or a case of the combinatorics), the
+invariance of the loop width under the univalent branches (`extWidth_loopFamily_univalent_eq`), the
+halving by the double cover (`extWidth_loopFamily_le_of_fibre_bound`) and the Grötzsch sum
+(`sum_extWidth_loopFamily_le`), all already in the library; and the count of the depth-0 pieces
 (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

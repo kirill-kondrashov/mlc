@@ -160,7 +160,7 @@ FOUNDATION_THEOREMS = {
         "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
         "rays_landing_together_separate", "image_connectedComponentIn_preimage",
         "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
-        "exists_univalent_inverse", "puzzle_iterate_conformal",
+        "exists_univalent_inverse", "puzzle_iterate_conformal", "puzzle_critical_piece",
     )
 }
 WAVE_THEOREMS = {
@@ -403,6 +403,11 @@ PROGRESS_MILESTONES = (
      "f^n is injective on the piece and maps it onto the depth-0 piece; the step is the univalent branch on the simply "
      "connected piece",
      FOUNDATION_THEOREMS["puzzle_iterate_conformal"], 1),
+    ("Foundations · the critical Yoccoz puzzle piece is the whole preimage (conditional on the Douady-Hubbard landing "
+     "hypothesis RayData): if the piece of depth n around f(x) contains the critical value, the piece of depth n+1 "
+     "around x contains the critical point 0 and equals the full preimage under z² + c, because every component of the "
+     "preimage maps onto the piece and so contains a preimage of the critical value; f has degree 2 on it",
+     FOUNDATION_THEOREMS["puzzle_critical_piece"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
