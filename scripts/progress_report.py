@@ -169,6 +169,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_ring_modulus_orbit", "puzzle_ring_modulus_orbit_lower",
         "finite_pieces_of_zero", "exists_uniform_ringMod_pos",
         "puzzle_ring_modulus_orbit_definite_of_zero",
+        "puzzle_shrinks_of_nonrecurrent",
     )
 }
 WAVE_THEOREMS = {
@@ -488,6 +489,12 @@ PROGRESS_MILESTONES = (
      "a set where the rings are compactly nested, the ring of depth n+N+1 at y has modulus at least delta over 2 to the "
      "number of critical steps",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_definite_of_zero"], 1),
+    ("Foundations · the pieces around a non-recurrent point shrink (the first case of Yoccoz's argument; conditional on "
+     "RayData, on the interior condition along the orbit and on the count of the depth-0 pieces): if the orbit of y never "
+     "enters the piece of depth m of the critical value, every step of the orbit is univalent, every ring around y of "
+     "depth above m has modulus at least a fixed positive constant, the moduli add up to infinity, and every connected "
+     "subset of the intersection of the pieces around y has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nonrecurrent"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
