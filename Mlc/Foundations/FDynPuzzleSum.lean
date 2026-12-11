@@ -1,5 +1,6 @@
 import Mlc.Foundations.FDynPuzzleMod
 import Mlc.Foundations.FQcRingSum
+import Mlc.Foundations.FQcJoinBound
 
 /-!
 # The Grötzsch sum of the puzzle rings
@@ -44,6 +45,16 @@ theorem ringMod_sum_le {N : ℕ} {y : ℂ}
   MLC.Foundations.Qc.extLength_ring_sum_le (P := fun j => B.piece j y)
     (fun j _ => B.isOpen_piece j y) hnest
 
+/-- The closure of a depth-`0` piece is bounded: it lies in the sublevel set of the Green
+function. -/
+lemma isBounded_closure_piece_zero (y : ℂ) : Bornology.IsBounded (closure (B.piece 0 y)) := by
+  refine (Metric.isBounded_closedBall (x := (0 : ℂ))
+    (r := max (48 * (1 + ‖c‖)) (Real.exp B.ρ + 1))).subset ?_
+  refine closure_minimal (fun z hz => ?_) isClosed_closedBall
+  have hz' := B.piece_subset_domain 0 y hz
+  rw [domain_zero] at hz'
+  exact mem_closedBall_zero_iff.2 (norm_le_of_green_le c (le_of_lt hz'.1))
+
 end PuzzleBase
 
 /-- **The moduli of the puzzle rings add up** (stage S3, conditional route). Over a ray datum `d`:
@@ -61,6 +72,21 @@ theorem puzzle_ring_modulus_sum {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher 
   (d.toBase h hρ).ringMod_sum_le fun j hj =>
     (d.toBase h hρ).closure_piece_succ_subset
       ((d.toBase h hρ).mem_domain_of_le (Nat.succ_le_of_lt hj) hy) (hint j hj)
+
+/-- **Divergent moduli shrink the nest** (stage S3, conditional route; the shrinking half of
+Yoccoz's argument). Over a ray datum `d`: if `y` lies in every domain, the closures of the depth-`1`
+pieces around the orbit points `f^j y` miss the rays `Γ`, and the moduli of the rings
+`P_j(y) ∖ P_{j+1}(y)` have divergent sum, then every connected subset of `⋂ P_j(y)` has at most one
+point. -/
+theorem puzzle_shrinks_of_divergent_moduli {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {y : ℂ} (hy : ∀ N, y ∈ (d.toBase h hρ).domain N)
+    (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] y)) ∩ d.Γ = ∅)
+    (hdiv : ∑' j, (d.toBase h hρ).ringMod j y = ⊤) {E : Set ℂ} (hE : IsPreconnected E)
+    (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j y) : E.Subsingleton :=
+  MLC.Foundations.Qc.subsingleton_of_tsum_ring_eq_top (P := fun j => (d.toBase h hρ).piece j y)
+    (fun j => (d.toBase h hρ).isOpen_piece j y)
+    (fun j => (d.toBase h hρ).closure_piece_succ_subset (hy (j + 1)) (hint j))
+    ((d.toBase h hρ).isBounded_closure_piece_zero y) hdiv hE hEP
 
 end
 

@@ -222,9 +222,10 @@ lemma not_mem_of_mem_frontier {A : Set ℂ} (hA : IsOpen A) {z : ℂ} (hz : z �
   rw [hA.inter_frontier_eq] at h
   exact h
 
-/-- Two points of a rectifiable simple curve, at parameters `a ≤ b`, are joined by an arc that is
-injective on the whole parameter interval and lies in the trace of the stretch `[a, b]`. -/
-lemma exists_arc_between {δ : ℝ → ℂ} (hδ : IsRectifiable δ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
+/-- Two points of a continuous path of finite length, at parameters `a ≤ b`, are joined by an arc
+that is injective on the whole parameter interval and lies in the trace of the stretch `[a, b]`. -/
+lemma exists_arc_between {δ : ℝ → ℂ} (hδc : ContinuousOn δ (Icc 0 1))
+    (hδf : μH[1] (trace δ) ≠ ⊤) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
     (hb : b ∈ Icc (0 : ℝ) 1) (hab : a ≤ b) (hne : δ a ≠ δ b) :
     ∃ η : ℝ → ℂ, IsRectifiable η ∧ InjOn η (Icc 0 1) ∧ η 0 = δ a ∧ η 1 = δ b ∧
       trace η ⊆ δ '' Icc a b := by
@@ -239,8 +240,8 @@ lemma exists_arc_between {δ : ℝ → ℂ} (hδ : IsRectifiable δ) {a b : ℝ}
   have hsubδ : trace (δ ∘ l) ⊆ trace δ := by
     rintro _ ⟨t, ht, rfl⟩
     exact ⟨l t, hl ht, rfl⟩
-  have hcont : ContinuousOn (δ ∘ l) (Icc 0 1) := hδ.1.1.comp hc.continuousOn hl
-  have hfin : μH[1] (trace (δ ∘ l)) ≠ ⊤ := ne_top_of_le_ne_top hδ.2 (measure_mono hsubδ)
+  have hcont : ContinuousOn (δ ∘ l) (Icc 0 1) := hδc.comp hc.continuousOn hl
+  have hfin : μH[1] (trace (δ ∘ l)) ≠ ⊤ := ne_top_of_le_ne_top hδf (measure_mono hsubδ)
   have hx : δ a ∈ trace (δ ∘ l) := ⟨0, ⟨le_rfl, zero_le_one⟩, by simp [l]⟩
   have hy : δ b ∈ trace (δ ∘ l) := ⟨1, ⟨zero_le_one, le_rfl⟩, by simp [l]⟩
   obtain ⟨η, hη, hinj, h0, h1, ht⟩ := exists_rectifiable_simple_subarc hcont hfin hx hy hne
@@ -261,7 +262,7 @@ lemma exists_ring_arcs (hP : ∀ j, IsOpen (P j)) (hnest : ∀ j, closure (P (j 
       η 1 = δ (u j) ∧ trace η ⊆ δ '' Icc (s j) (u j) := by
     intro j hj
     obtain ⟨hs0, hlt, hu1, hsf, huf, -⟩ := hsu j hj
-    refine exists_arc_between hδ ⟨hs0, le_trans (le_of_lt hlt) hu1⟩ ⟨le_trans hs0 (le_of_lt hlt), hu1⟩
+    refine exists_arc_between hδ.1.1 hδ.2 ⟨hs0, le_trans (le_of_lt hlt) hu1⟩ ⟨le_trans hs0 (le_of_lt hlt), hu1⟩
       (le_of_lt hlt) fun heq => not_mem_of_mem_frontier (hP j) huf ?_
     rw [← heq]
     exact hcl j (j + 1) (by omega) (frontier_subset_closure hsf)

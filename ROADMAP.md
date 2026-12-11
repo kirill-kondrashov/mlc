@@ -1853,14 +1853,39 @@ sum of the moduli along the principal nest (the combinatorics of the first-retur
 conversion of a large modulus into a small diameter (a Teichmüller-type estimate for joining
 curves).
 
+**Stage S3, eighth brick (2026-12-11): the Teichmüller-type bound and the shrinking.**
+`Mlc/Foundations/FQcJoinBound.lean`. The upper bound that the sum of the moduli lacked, in the
+joining-curve form. A continuum `E ⊆ Pin` through `p` and a point at distance `≥ D` meets every
+circle of radius `s < D` about `p` (`exists_mem_sphere_of_preconnected`); from a point of `E` on
+such a circle follow the circle to a direction `α`, then the ray in that direction to radius `R`:
+this path leaves `closure Pout` and, cut at the first time it meets `∂Pout` and the last time before
+that on `∂Pin` (`exists_join_arc_of_path`), contains an arc of the ring, whose length measure is at
+most the Hausdorff measure of the circle plus that of the ray (`minLength_le_sphere_add_ray`, from
+the Lipschitz bound of the circle `hausdorff_restrict_sphere_le` and the isometric ray
+`hausdorff_restrict_ray`). Averaging over the directions `α` and the radii `s ∈ (D/2, D)` and two
+Cauchy–Schwarz estimates in polar coordinates (`radial_angle_bound`, `circle_radius_bound`) give
+`extLength ≤ 8π + log(2R/D)/π` (`extLength_join_le_of_continuum`): no symmetrization, no conformal
+map; the sharp constant `log(R/D)/2π + O(1)` is not needed. With the Grötzsch sum of the
+seventh brick, the partial sums of the moduli of the rings around a continuum are bounded
+(`extLength_ring_sum_le_of_continuum`), so divergent moduli leave no continuum
+(`subsingleton_of_tsum_ring_eq_top`) and, over a ray datum, `puzzle_shrinks_of_divergent_moduli`:
+if the moduli of `P_j(y) ∖ P_{j+1}(y)` have divergent sum, every connected subset of `⋂ P_j(y)` is a
+point. What is still missing is the *divergence*: the lower bound on the moduli along the principal
+nest. By the sixth brick a ring is controlled by the ring `n` levels below it, up to the factor `1`
+or `2` per step, so a definite modulus of the finitely many base rings (a test metric: the ring
+`P₀ ∖ closure P₁` of two pieces at positive distance has modulus at least
+`dist²/area`) propagates along the orbit; the Yoccoz combinatorics of the first-return maps decides
+how many of the steps are critical (S5), and the finiteness of the depth-`0` pieces is still open.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
 `f^n` on pieces that avoid the critical value (fourth brick), the critical piece (fifth brick: the
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
-Grötzsch sum of the moduli of nested rings (seventh brick). The next bricks are the Teichmüller-type
-estimate for joining curves (a ring of large modulus around a point has a small inner set), the
-Yoccoz combinatorics of the principal nest (S5) which makes the sum of the moduli diverge, and the
+Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
+shrinking of a nest of divergent moduli (eighth brick). The next bricks are a definite modulus of the
+base rings (a test metric), the Yoccoz combinatorics of the principal nest (S5) which makes the sum
+of the moduli diverge, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

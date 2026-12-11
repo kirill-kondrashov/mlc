@@ -163,6 +163,8 @@ FOUNDATION_THEOREMS = {
         "exists_univalent_inverse", "puzzle_iterate_conformal", "puzzle_critical_piece",
         "puzzle_ring_modulus_critical", "puzzle_ring_modulus_univalent",
         "extLength_ring_sum_le", "puzzle_ring_modulus_sum",
+        "extLength_join_le_of_continuum", "subsingleton_of_tsum_ring_eq_top",
+        "puzzle_shrinks_of_divergent_moduli",
     )
 }
 WAVE_THEOREMS = {
@@ -432,6 +434,23 @@ PROGRESS_MILESTONES = (
      "of P_j(y) minus P_{j+1}(y) is at most the modulus of P_0(y) minus P_N(y), the series law applied to the nest of "
      "pieces compactly nested by the interior condition",
      FOUNDATION_THEOREMS["puzzle_ring_modulus_sum"], 1),
+    ("Foundations · a Teichmüller-type bound for joining curves, by averaging a circle and a ray: if open sets "
+     "Pin and Pout have closure Pin in Pout and closure Pout in the disc B(p, R), and Pin contains a connected set through "
+     "p and a point at distance at least D, then the extremal length of the curves of the ring joining the frontier of Pin "
+     "to that of Pout is at most 8 pi + log(2R/D)/pi (every circle of radius s < D meets the continuum; a curve is a circular "
+     "arc to a direction followed by the ray; the average over the directions and the radii is bounded by two Cauchy-Schwarz "
+     "estimates in polar coordinates; no symmetrization, no conformal map)",
+     FOUNDATION_THEOREMS["extLength_join_le_of_continuum"], 1),
+    ("Foundations · divergent moduli leave no continuum: for open sets P_0, P_1, ... with closure P_{j+1} in P_j and P_0 "
+     "bounded, if the extremal lengths of the joining curves of the rings closure P_j minus P_{j+1} have divergent sum, "
+     "every connected subset of the intersection of the P_j has at most one point (the Grotzsch sum bounds the partial "
+     "sums by the Teichmuller-type bound whenever the intersection contains a connected set with two points)",
+     FOUNDATION_THEOREMS["subsingleton_of_tsum_ring_eq_top"], 1),
+    ("Foundations · divergent moduli shrink the Yoccoz nest (conditional on RayData and on the interior condition that the "
+     "closures of the depth-1 pieces around the orbit points miss the rays): if a point lies in every puzzle domain and the "
+     "moduli of the rings P_j(y) minus P_{j+1}(y) have divergent sum, every connected subset of the intersection of the "
+     "pieces P_j(y) has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_moduli"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
