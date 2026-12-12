@@ -201,6 +201,7 @@ FOUNDATION_THEOREMS = {
         "piece_zero_not_mem_of_separated", "puzzle_depth0_ge_sectors", "puzzle_depth0_ge_card",
         "piece_zero_eq_of_sector", "sector_action", "sector_piece_surjective",
         "critical_piece_both_sheets", "critical_sector_half_circle",
+        "gap_maps_to_piece", "ray_not_mem_domain_one", "gap_cut_of_critical",
     )
 }
 WAVE_THEOREMS = {
@@ -762,6 +763,11 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["critical_piece_both_sheets"], 1),
     ("Foundations · the angles of the rays at α miss an open half circle: the critical sector contains a half circle of angles",
      FOUNDATION_THEOREMS["critical_sector_half_circle"], 1),
+    ("Foundations · a gap of the rays at α whose double is a gap goes onto a single piece of depth 0 under f",
+     FOUNDATION_THEOREMS["gap_maps_to_piece"], 1),
+    ("Foundations · a gap whose double contains a ray angle is cut by a preimage ray, which f sends into the rays at α and so is "
+     "outside the domain of depth 1",
+     FOUNDATION_THEOREMS["gap_cut_of_critical"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

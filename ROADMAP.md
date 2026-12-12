@@ -2447,6 +2447,14 @@ Honest limits: this says the critical sector is at least half a circle wide, as 
 but does not say which gap it is, that it is unique, or that the other gaps map onto gaps (the rotation number of the cycle of sectors
 is still not defined). No improvement on the literature.
 
+**Problem 4.3, eighth step (2026-12-12): the action of `f` on a gap.** `Mlc/Foundations/FDynGapAction.lean`.
+* `gap_maps_to_piece`: for a gap `I = (a, b)` (off `Θ + ℤ`) whose double `J = (2a, 2b)` is also off `Θ + ℤ`, the depth-`1` pieces over all
+  points of the sector over `I` (potential `< ρ/2`) have one and the same image, a single piece `V` of depth `0`.
+* `ray_not_mem_domain_one`, `gap_cut_of_critical`: if `2φ₀ = θ + n` with `θ ∈ Θ`, the ray of angle `φ₀` is not in the domain of depth `1`
+  (`f` maps it into `Γ`); so if `J` contains a point of `Θ + ℤ`, the gap `I` contains such a preimage ray, which cuts it.
+Honest limits: this is the dichotomy "the gap goes onto a piece, or a preimage ray cuts it". It does not say that exactly one gap (the
+critical one) is of the second kind; that is the cyclic-order property of the cycle of rays, not proved. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
