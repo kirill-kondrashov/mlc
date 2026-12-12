@@ -412,36 +412,68 @@ theorem tableau_two_children_or_excellent {h : ℕ → ℕ} (hT : RuleT h) (hA :
         exact hkmin i hik ⟨hi0, by omega⟩) hw
 
 open scoped ENNReal in
+/-- **The divergence of the moduli from a depth `L` on** (Milnor's `(d)` absorbed into the counting).
+A recurrent tableau obeying the two rules, with the moduli nonzero from the depth `L` on and every
+strict child of a depth `p ≥ L` having at least half the modulus of its parent, has `∑ m d = ∞`.
+The rings of depths below `L` are not used: the tree of descendants lives above `L`. -/
+theorem tableau_tsum_modulus_top_from {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
+    (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {m : ℕ → ℝ≥0∞} (L : ℕ)
+    (hhalf : ∀ p N, L ≤ p → 1 ≤ p → Strict h p N → m p ≤ 2 * m (p + N))
+    (hm : ∀ d, L ≤ d → m d ≠ 0) : ∑' d, m d = ⊤ := by
+  by_cases hE : ∃ e, L ≤ e ∧ 1 ≤ e ∧ Excellent h e
+  · obtain ⟨e, heL, he1, hEx⟩ := hE
+    refine tsum_modulus_eq_top_of_binary_family
+      (Child := fun p q => L ≤ p ∧ 1 ≤ p ∧ ∃ N, Strict h p N ∧ q = p + N)
+      (S := fun q => L ≤ q ∧ 1 ≤ q ∧ Excellent h q) ?_ ?_ ?_ ?_ ?_ ⟨heL, he1, hEx⟩ (hm e heL)
+    · rintro p q ⟨hpL, hp, N, hS, rfl⟩
+      exact hhalf p N hpL hp hS
+    · rintro p q ⟨hpL, hp, N, hS, rfl⟩
+      have := hS.1
+      omega
+    · rintro p p' q ⟨_, hp, N, hS, rfl⟩ ⟨_, hp', N', hS', hq⟩
+      have := hS.unique hS' hq
+      omega
+    · rintro p ⟨hpL, hp, hEx⟩
+      obtain ⟨N₁, N₂, hne, hS₁, hS₂⟩ := tableau_two_children hT hA hrec hp hEx
+      exact ⟨p + N₁, p + N₂, by omega, ⟨hpL, hp, N₁, hS₁, rfl⟩, ⟨hpL, hp, N₂, hS₂, rfl⟩⟩
+    · rintro p q ⟨hpL, hp, hEx⟩ ⟨_, _, N, hS, rfl⟩
+      have := hS.1
+      exact ⟨by omega, by omega, tableau_excellent_child hT hA hp hEx hS⟩
+  · push_neg at hE
+    refine tsum_modulus_eq_top_of_binary_family
+      (Child := fun p q => max L (h 1 + 1) ≤ p ∧ ∃ N, Strict h p N ∧ q = p + N)
+      (S := fun q => max L (h 1 + 1) ≤ q) ?_ ?_ ?_ ?_ ?_ (le_refl (max L (h 1 + 1)))
+      (hm _ (le_max_left _ _))
+    · rintro p q ⟨hp, N, hS, rfl⟩
+      exact hhalf p N (le_trans (le_max_left _ _) hp)
+        (by have := le_trans (Nat.succ_le_succ (Nat.zero_le (h 1))) (le_trans (le_max_right _ _) hp)
+            omega) hS
+    · rintro p q ⟨hp, N, hS, rfl⟩
+      have := hS.1
+      omega
+    · rintro p p' q ⟨_, N, hS, rfl⟩ ⟨_, N', hS', hq⟩
+      have := hS.unique hS' hq
+      omega
+    · intro p hp
+      have hp1 : h 1 < p := by have := le_trans (le_max_right _ _) hp; omega
+      obtain ⟨k, hSk, hor⟩ := tableau_two_children_or_excellent hT hA hrec hp1
+      have hk := hSk.1
+      rcases hor with ⟨h1, hEx⟩ | ⟨N, hNk, hSN⟩
+      · exact absurd hEx (hE _ (by have := le_trans (le_max_left _ _) hp; omega) h1)
+      · exact ⟨p + k, p + N, by omega, ⟨hp, k, hSk, rfl⟩, ⟨hp, N, hSN, rfl⟩⟩
+    · rintro p q hp ⟨_, N, hS, rfl⟩
+      have := hS.1
+      omega
+
+open scoped ENNReal in
 /-- **The divergence of the moduli without any hypothesis on excellent depths** (Milnor's `(d)`
 absorbed into the counting): a recurrent tableau obeying the two rules, with strict children
 halving the modulus and every modulus nonzero, has `∑ m d = ∞`. -/
 theorem tableau_tsum_modulus_top_of_rules {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
     (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {m : ℕ → ℝ≥0∞}
     (hhalf : ∀ p N, 1 ≤ p → Strict h p N → m p ≤ 2 * m (p + N)) (hm : ∀ d, m d ≠ 0) :
-    ∑' d, m d = ⊤ := by
-  by_cases hE : ∃ e, 1 ≤ e ∧ Excellent h e
-  · obtain ⟨e, he1, hEx⟩ := hE
-    exact tableau_tsum_modulus_top hT hA hrec hhalf he1 hEx (hm e)
-  · push_neg at hE
-    refine tsum_modulus_eq_top_of_binary_family
-      (Child := fun p q => h 1 < p ∧ ∃ N, Strict h p N ∧ q = p + N)
-      (S := fun q => h 1 < q) ?_ ?_ ?_ ?_ ?_ (Nat.lt_succ_self (h 1) : h 1 < h 1 + 1) (hm _)
-    · rintro p q ⟨hp, N, hS, rfl⟩
-      exact hhalf p N (by omega) hS
-    · rintro p q ⟨hp, N, hS, rfl⟩
-      have := hS.1
-      omega
-    · rintro p p' q ⟨hp, N, hS, rfl⟩ ⟨hp', N', hS', hq⟩
-      have := hS.unique hS' hq
-      omega
-    · intro p hp
-      obtain ⟨k, hSk, hor⟩ := tableau_two_children_or_excellent hT hA hrec hp
-      rcases hor with ⟨h1, hEx⟩ | ⟨N, hNk, hSN⟩
-      · exact absurd hEx (hE _ h1)
-      · exact ⟨p + k, p + N, by omega, ⟨hp, k, hSk, rfl⟩, ⟨hp, N, hSN, rfl⟩⟩
-    · rintro p q hp ⟨_, N, hS, rfl⟩
-      have := hS.1
-      omega
+    ∑' d, m d = ⊤ :=
+  tableau_tsum_modulus_top_from hT hA hrec 0 (fun p N _ hp hS => hhalf p N hp hS) (fun d _ => hm d)
 
 end Tableau
 

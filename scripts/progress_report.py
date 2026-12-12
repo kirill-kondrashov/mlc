@@ -182,6 +182,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_excellent_depth",
         "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
         "puzzle_shrinks_of_critical_orbit", "puzzle_depth0_finite",
+        "puzzle_ring_modulus_orbit_nested", "puzzle_shrinks_of_recurrent_nested",
     )
 }
 WAVE_THEOREMS = {
@@ -609,6 +610,14 @@ PROGRESS_MILESTONES = (
      "(a component inside the filled Julia set would be closed in the plane minus the landing point and bounded); the count of the "
      "depth-0 pieces is no longer a hypothesis of the shrinking",
      FOUNDATION_THEOREMS["puzzle_depth0_finite"], 1),
+    ("Foundations · the transport of the modulus along an orbit needs only genuine rings at its start: the closure of a piece "
+     "inside its parent is carried by the dynamics (a power of f is a closed map), so no condition at the intermediate orbit points "
+     "is needed (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_nested"], 1),
+    ("Foundations · the pieces around the critical point shrink for a recurrent critical orbit leaving the nest when the critical "
+     "rings are genuine annuli from some depth on, with no interior condition at the orbit points, which fails already at c = -2 "
+     "(conditional on a ray datum); the tree of descendants lives above that depth",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_nested"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
