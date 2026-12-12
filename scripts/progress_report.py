@@ -205,6 +205,7 @@ FOUNDATION_THEOREMS = {
         "Θ_in_closed_half_circle", "doubling_on_half_circle", "doubling_injective_on_half_circle",
         "antipode_not_mem_domain_one", "long_gap_cut", "free_arc_gap_cut",
         "sheets_same_piece_of_critical", "critical_of_sheets_same_piece",
+        "antipodal_pair_unique",
     )
 }
 WAVE_THEOREMS = {
@@ -787,6 +788,9 @@ PROGRESS_MILESTONES = (
     ("Foundations · conversely, if the two preimage sheets of an exterior point lie in one piece of depth 1, the piece below contains "
      "the critical value: the critical sector is the only one whose two preimage sectors are glued",
      FOUNDATION_THEOREMS["critical_of_sheets_same_piece"], 1),
+    ("Foundations · the rays at α contain at most one pair of antipodal angles, and such a pair is the two endpoints of the closed "
+     "half circle that contains all the rays",
+     FOUNDATION_THEOREMS["antipodal_pair_unique"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

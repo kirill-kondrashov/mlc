@@ -2480,6 +2480,11 @@ doubling on the cycle, which is not part of the datum) and not the rotation numb
 So the critical sector is the only one whose two preimage sectors are glued; it is the sector-level meaning of the double cover `P_1(0) → P_0(c)`.
 Honest limits: it does not locate that sector among the gaps of `Θ`, and the rotation number is still not defined. No improvement on the literature.
 
+**Problem 4.3, twelfth step (2026-12-12): at most one antipodal pair.** `Mlc/Foundations/FDynHalfCircle.lean`.
+* `antipodal_pair_unique`: with `0` in the domain of depth `1`, all the angles of `Θ` have lifts in a closed half circle `[b, b + 1/2]`, and the only
+  antipodal pair of lifts in it is `{b, b + 1/2}`: the rays at `α` contain at most one antipodal pair (from `doubling_injective_on_half_circle`).
+Honest limits: a small corollary of the half circle; the rotation number and the unicity of the critical gap remain open. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

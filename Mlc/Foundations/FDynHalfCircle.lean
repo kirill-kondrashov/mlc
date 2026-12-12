@@ -68,6 +68,18 @@ theorem doubling_injective_on_half_circle {b r r' : ℝ} (hrb : r ∈ Icc b (b +
   push_cast at hm
   constructor <;> linarith [hrb.1, hrb.2, hrb'.1, hrb'.2]
 
+/-- **At most one antipodal pair of rays at `α`.** If `0` is in the domain of depth `1`, there is `b`
+such that every angle of `Θ` has a lift in `[b, b + 1/2]`, and the only antipodal pair of lifts in the window
+is `{b, b + 1/2}`: `Θ` contains at most one pair of antipodal angles. -/
+theorem antipodal_pair_unique (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (h0 : (0 : ℂ) ∈ (d.toBase h hρ).domain 1) :
+    ∃ b : ℝ, (∀ θ ∈ d.Θ, ∃ k : ℤ, (θ : ℝ) + k ∈ Icc b (b + 1 / 2)) ∧
+      ∀ r r' : ℝ, r ∈ Icc b (b + 1 / 2) → r' ∈ Icc b (b + 1 / 2) → r' = r + 1 / 2 →
+        r = b ∧ r' = b + 1 / 2 := by
+  obtain ⟨b, hb⟩ := Θ_in_closed_half_circle h d hρ h0
+  refine ⟨b, hb, fun r r' hr hr' hrr => ?_⟩
+  exact doubling_injective_on_half_circle hr hr' (by linarith) 1 (by rw [hrr]; push_cast; ring)
+
 end
 
 end MLC.Quadratic
