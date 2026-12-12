@@ -2424,6 +2424,17 @@ near the exterior, which is true but not proved), the identification of the sect
 cycle at `α`, the action of `f` on the sectors (doubling on `Θ`), and the pacman living in one sector are not proved. No improvement on
 the literature; the lemma of the snail is still what stands between this combinatorics and the dynamics at `α`.
 
+**Problem 4.3, sixth step (2026-12-12): the action of `f` on the sectors.** `Mlc/Foundations/FDynPuzzleSectorMap.lean`.
+* `fc_extRay`: `f (ray φ s) = ray (2φ) (2s)`. `piece_zero_eq_of_sector`: all points of one sector (angles in an order-connected set off
+  `Θ + ℤ`, potentials in `(0, ρ)`) lie in one piece of depth `0` (a sector is connected and avoids `Γ`).
+* `extRay_mem_domain_one`, `sector_action`: if `2φ` is congruent mod `1` to a point of a sector `I'` and `0 < s < ρ/2`, then `ray φ s` is
+  in the domain of depth `1` and `f` maps `P_1(ray φ s)` onto the depth-`0` piece of the sector `I'`: the sector over `φ` goes onto the
+  sector over `2φ`. `sector_piece_surjective`: every depth-`0` piece through a sector has the two preimage sectors `φ'/2`, `φ'/2 + 1/2`
+  (distinct points, both in the domain of depth `1`, both mapped onto it).
+Honest limits: this is the map induced by angle doubling on the gaps of `Θ`, point by point. It does not say that the doubled gap is a
+single gap (it is not for the critical one: the image arc is longer than a gap), does not define the cycle of sectors and its rotation
+number, does not locate the critical piece among the sectors, and does not use the dynamics at `α`. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

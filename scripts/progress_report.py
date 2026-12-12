@@ -199,6 +199,7 @@ FOUNDATION_THEOREMS = {
         "ringModAB_chain_sum_le", "chain_shrinks_of_divergent", "virtual_sheet_ring_modulus",
         "fc_iterate_fibre_finite", "pinch_dichotomy", "pinch_alpha_image",
         "piece_zero_not_mem_of_separated", "puzzle_depth0_ge_sectors", "puzzle_depth0_ge_card",
+        "piece_zero_eq_of_sector", "sector_action", "sector_piece_surjective",
     )
 }
 WAVE_THEOREMS = {
@@ -750,6 +751,11 @@ PROGRESS_MILESTONES = (
     ("Foundations · a datum with q rays at α has at least q pieces of depth 0: the sectors cut by the rays lie in pairwise "
      "different pieces",
      FOUNDATION_THEOREMS["puzzle_depth0_ge_card"], 1),
+    ("Foundations · all points of one sector at α lie in one piece of depth 0",
+     FOUNDATION_THEOREMS["piece_zero_eq_of_sector"], 1),
+    ("Foundations · f carries the depth-1 piece over the sector of angle φ onto the depth-0 piece over the sector of angle 2φ; every "
+     "depth-0 piece over a sector has two preimage sectors",
+     FOUNDATION_THEOREMS["sector_piece_surjective"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
