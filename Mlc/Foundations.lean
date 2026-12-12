@@ -35,6 +35,7 @@ import Mlc.Foundations.FDynVirtualRing
 import Mlc.Foundations.FDynPinch
 import Mlc.Foundations.FDynPuzzleSectors
 import Mlc.Foundations.FDynPuzzleSectorMap
+import Mlc.Foundations.FDynCriticalSector
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

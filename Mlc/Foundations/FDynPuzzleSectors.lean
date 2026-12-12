@@ -35,18 +35,24 @@ noncomputable section
 
 variable {c : ℂ} {ψ : ℂ → ℂ}
 
-/-- An angle that is an angle of `Θ` up to `1`. -/
+/-- An angle that is an angle of `Θ` up to an integer. -/
 def RayData.OnΘ (d : RayData c ψ) (θ : ℝ) : Prop :=
-  ∃ q ∈ d.Θ, (q : ℝ) = θ ∨ (q : ℝ) + 1 = θ
+  ∃ q ∈ d.Θ, ∃ k : ℤ, (q : ℝ) + k = θ
+
+/-- The ray of angle `θ + k` is the ray of angle `θ`, for an integer `k`. -/
+lemma extRay_add_int (ψ : ℂ → ℂ) (θ : ℝ) (k : ℤ) (s : ℝ) : extRay ψ (θ + k) s = extRay ψ θ s := by
+  unfold extRay
+  congr 1
+  rw [Complex.exp_eq_exp_iff_exists_int]
+  exact ⟨k, by push_cast; ring⟩
 
 lemma RayData.OnΘ.extRay_eq {d : RayData c ψ} {θ : ℝ} (hθ : d.OnΘ θ) :
     ∃ q ∈ d.Θ, extRay ψ θ = extRay ψ (q : ℝ) := by
-  obtain ⟨q, hq, h | h⟩ := hθ
-  · exact ⟨q, hq, by rw [← h]⟩
-  · refine ⟨q, hq, ?_⟩
-    rw [← h]
-    funext s
-    exact extRay_add_one ψ _ s
+  obtain ⟨q, hq, k, h⟩ := hθ
+  refine ⟨q, hq, ?_⟩
+  rw [← h]
+  funext s
+  exact extRay_add_int ψ _ k s
 
 lemma RayData.OnΘ.land {d : RayData c ψ} {θ : ℝ} (hθ : d.OnΘ θ) :
     Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 d.α) := by
@@ -120,9 +126,9 @@ theorem puzzle_depth0_ge_sectors (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ
     intro i hi
     rcases hi.lt_or_eq with hi | rfl
     · obtain ⟨θ, hθ, he⟩ := hΘ i hi
-      exact ⟨θ, hθ, Or.inl he⟩
+      exact ⟨θ, hθ, 0, by rw [he]; simp⟩
     · obtain ⟨θ, hθ, he⟩ := hΘ 0 hq
-      exact ⟨θ, hθ, Or.inr (by rw [hwrap, he])⟩
+      exact ⟨θ, hθ, 1, by rw [hwrap, he]; simp⟩
   have hgood : ∀ i, ∃ φ, i < q → φ ∈ Ioo (t i) (t (i + 1)) ∧
       ∀ θ ∈ d.Θ, ∀ n : ℤ, φ ≠ (θ : ℝ) + n := by
     intro i

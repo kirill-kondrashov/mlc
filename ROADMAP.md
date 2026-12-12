@@ -2435,6 +2435,18 @@ Honest limits: this is the map induced by angle doubling on the gaps of `Θ`, po
 single gap (it is not for the critical one: the image arc is longer than a gap), does not define the cycle of sectors and its rotation
 number, does not locate the critical piece among the sectors, and does not use the dynamics at `α`. No improvement on the literature.
 
+**Problem 4.3, seventh step (2026-12-12): the critical sector contains a half circle.** `Mlc/Foundations/FDynCriticalSector.lean`.
+* `critical_piece_both_sheets`: if `0` is in the domain of depth `1`, then `P_1(0) = f⁻¹(P_0(c))` contains both preimages
+  `ray φ s`, `ray (φ + 1/2) s` of an exterior point of `P_0(c)`: the critical piece covers both sheets over the sector of the
+  critical value.
+* `critical_sector_half_circle`: the angles `θ + n` (`θ ∈ Θ`, `n ∈ ℤ`) miss an open half circle `(a, a + 1/2)`. If both open half circles
+  between `φ` and `φ + 1/2` held a ray of `Θ`, those two rays would separate `ray φ s` from `ray (φ + 1/2) s`
+  (`piece_zero_not_mem_of_separated`), which lie in the same piece of depth `0`.
+(`OnΘ` now allows any integer shift; `extRay_add_int`.)
+Honest limits: this says the critical sector is at least half a circle wide, as in the classical picture of the rays at `α` for a limb,
+but does not say which gap it is, that it is unique, or that the other gaps map onto gaps (the rotation number of the cycle of sectors
+is still not defined). No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

@@ -200,6 +200,7 @@ FOUNDATION_THEOREMS = {
         "fc_iterate_fibre_finite", "pinch_dichotomy", "pinch_alpha_image",
         "piece_zero_not_mem_of_separated", "puzzle_depth0_ge_sectors", "puzzle_depth0_ge_card",
         "piece_zero_eq_of_sector", "sector_action", "sector_piece_surjective",
+        "critical_piece_both_sheets", "critical_sector_half_circle",
     )
 }
 WAVE_THEOREMS = {
@@ -756,6 +757,11 @@ PROGRESS_MILESTONES = (
     ("Foundations · f carries the depth-1 piece over the sector of angle φ onto the depth-0 piece over the sector of angle 2φ; every "
      "depth-0 piece over a sector has two preimage sectors",
      FOUNDATION_THEOREMS["sector_piece_surjective"], 1),
+    ("Foundations · the critical piece covers both sheets over the sector of the critical value: two antipodal exterior angles "
+     "lie in P_1(0)",
+     FOUNDATION_THEOREMS["critical_piece_both_sheets"], 1),
+    ("Foundations · the angles of the rays at α miss an open half circle: the critical sector contains a half circle of angles",
+     FOUNDATION_THEOREMS["critical_sector_half_circle"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
