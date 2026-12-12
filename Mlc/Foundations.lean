@@ -22,6 +22,8 @@ import Mlc.Foundations.FDynTableauComb
 import Mlc.Foundations.FDynPuzzleDepth0
 import Mlc.Foundations.FDynTableauDyn
 import Mlc.Foundations.FDynPuzzleNested
+import Mlc.Foundations.FDynPuzzleNull
+import Mlc.Foundations.FDynPuzzleSingle
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

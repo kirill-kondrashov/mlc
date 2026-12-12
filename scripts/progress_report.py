@@ -185,6 +185,8 @@ FOUNDATION_THEOREMS = {
         "puzzle_ring_modulus_orbit_nested", "puzzle_shrinks_of_recurrent_nested",
         "puzzle_shrinks_of_good_divergent", "puzzle_shrinks_of_recurrent_root",
         "puzzle_shrinks_of_nonrecurrent_good", "puzzle_shrinks_of_critical_orbit_good",
+        "volume_frontier_piece", "ringMod_le_of_injOn_single", "puzzle_shrinks_of_nested_divergent",
+        "puzzle_shrinks_of_critical_orbit_single",
     )
 }
 WAVE_THEOREMS = {
@@ -636,6 +638,19 @@ PROGRESS_MILESTONES = (
      "critical orbit lie in depth-1 pieces whose closures miss the rays; the interior condition at every orbit point, never met, is gone "
      "(conditional on a ray datum)",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_good"], 1),
+    ("Foundations · the frontiers of the puzzle pieces have zero area: rays and equipotentials are images of a line under the inverse "
+     "Böttcher coordinate, and the preimage of a null set under z^2 + c is null (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["volume_frontier_piece"], 1),
+    ("Foundations · the pull-back of a ring along a univalent branch does not decrease its modulus when only the image ring is a "
+     "genuine annulus, since the frontier of the outer piece is null (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["ringMod_le_of_injOn_single"], 1),
+    ("Foundations · divergent moduli of the genuine rings shrink the pieces, the degenerate rings counted as 0: along the enumeration "
+     "of the genuine depths the even or the odd terms diverge and the others interleave (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nested_divergent"], 1),
+    ("Foundations · the pieces around the critical point shrink, recurrent or not, when infinitely many points of the critical orbit "
+     "lie in depth-1 pieces whose closures miss the rays, that is when infinitely many critical rings are genuine annuli; this is the "
+     "hypothesis of the argument of Yoccoz (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_single"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
