@@ -2352,6 +2352,24 @@ per return, not the modulus of the pseudo-Siegel annulus of the survey. A unifor
 period, the content of Problem 4.3, is not proved; for it one would have to compare `mod_cut` with the modulus of the Siegel-type
 annulus around the pacman, which needs `q ≥ 2` rays at `α`.
 
+**Problem 4.4, first step (2026-12-12): the first return map and the virtual return.** `Mlc/Foundations/FDynVirtualReturn.lean`.
+The register entries R115, R131 and R237 ask for a faithful virtual return; the survey builds it on a quadratic-like map extended
+along curves, which Mathlib cannot express. What the puzzle gives is the first return map to a piece, and with it the shape of
+the regime:
+* `ReturnsAt m x z j` (`j` is the first return time of `z ∈ P_m(x)` to `P_m(x)`); `returnDomain`; for `z` returning at `j` the
+  branch `P_{m+j}(z)` lies in `P_m(x)`, `f^j` maps it onto `P_m(x)`, the time is constant on it (`ReturnsAt.const`), two branches are
+  equal or disjoint (`returnBranch_eq_or_disjoint`), the domain is open, and the return map `retMap` and the virtual Julia set
+  `virtualJulia` (the points that return forever) are defined, the latter forward invariant.
+* `firstReturn_univalent_or_pacman`: for the critical piece `P_m(0)`, a branch containing `0` is the pacman (`IsPacman m j`) and
+  every other branch is injective: the first return map has at most one critical point, in the central branch.
+* `virtual_branches_univalent`: if the critical orbit does not return (`NonReturning m`), every branch is a conformal isomorphism
+  onto `P_m(0)`: infinitely many univalent sheets and no critical point, the shape of the near-degenerate regime.
+* `critical_return_dichotomy`: for a critical orbit that avoids the rays, `NonReturning m ∨ ∃ k, IsPacman m k`.
+This is the singular-value count of R115 in the puzzle model (one critical value, the image of the central branch, and none when
+the critical orbit does not return). Not proved: that the virtual Julia set is a Cantor set (the sheets are not shown to shrink
+by a uniform contraction), the moduli of the virtual levels, any chain of virtual levels (nested returns) and the dependence on the
+parameter; the survey's virtual hull is a different object (a hull in `K_c` of a Cantor small Julia set).
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

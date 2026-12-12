@@ -193,6 +193,8 @@ FOUNDATION_THEOREMS = {
         "pacman_double_cover", "pinch_mem_Γ", "exists_isPacman_of_return",
         "pacman_ring_modulus", "pacman_ring_modulus_recurrent",
         "ringModCut_pos", "ringModCut_le_two_mul", "pacman_cut_ring_modulus",
+        "returnBranch_eq_or_disjoint", "firstReturn_univalent_or_pacman", "virtual_branches_univalent",
+        "critical_return_dichotomy",
     )
 }
 WAVE_THEOREMS = {
@@ -706,6 +708,18 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["ringModCut_le_two_mul"], 1),
     ("Foundations · the modulus of the cut rings around a first return loses at most a factor 2, for a pinched return as well",
      FOUNDATION_THEOREMS["pacman_cut_ring_modulus"], 1),
+    ("Foundations · the first return map to a puzzle piece: its branches are mapped onto the piece, with constant return time, and two "
+     "branches are equal or disjoint",
+     FOUNDATION_THEOREMS["returnBranch_eq_or_disjoint"], 1),
+    ("Foundations · the first return map to the critical piece has one double cover, the pacman, and every other branch is a "
+     "conformal isomorphism onto the piece",
+     FOUNDATION_THEOREMS["firstReturn_univalent_or_pacman"], 1),
+    ("Foundations · the virtual return: when the critical orbit does not return to the critical piece, every branch of the first "
+     "return map is a conformal isomorphism onto it, with no critical point",
+     FOUNDATION_THEOREMS["virtual_branches_univalent"], 1),
+    ("Foundations · pacman or virtual return: a critical orbit that avoids the rays either never returns to the critical piece or has "
+     "a first return, whose central branch is the pacman",
+     FOUNDATION_THEOREMS["critical_return_dichotomy"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
