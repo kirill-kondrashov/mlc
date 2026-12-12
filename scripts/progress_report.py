@@ -181,6 +181,7 @@ FOUNDATION_THEOREMS = {
         "tableau_rules_of_puzzle", "puzzle_ring_modulus_strict_child",
         "puzzle_shrinks_of_excellent_depth",
         "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
+        "puzzle_shrinks_of_critical_orbit",
     )
 }
 WAVE_THEOREMS = {
@@ -598,6 +599,11 @@ PROGRESS_MILESTONES = (
      "tableau by a strict child produces a second child from a non-excellent one; so the pieces around the critical point shrink for "
      "every recurrent critical orbit leaving the nest (conditional on a ray datum and on the closures of the depth-1 pieces missing the rays)",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent"], 1),
+    ("Foundations · the pieces around the critical point shrink at every critical orbit that leaves the nest, recurrent or not "
+     "(conditional on a ray datum, on finitely many pieces of depth 0 and on the closures of the depth-1 pieces missing the rays): "
+     "the recurrent case is the tableau, the other one is the shrinking around a point of the tail of the orbit pulled back by a "
+     "power of f, whose preimage of a point is finite",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

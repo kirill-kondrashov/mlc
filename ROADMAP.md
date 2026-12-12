@@ -2073,6 +2073,17 @@ critical orbit does not hit the nest and is recurrent, then every connected subs
 What is left: the discharge of `RayData` and of the interior condition, and the passage between recurrence and
 non-recurrence (the latter is the twelfth brick).
 
+**Stage S3, twenty-second brick (2026-12-12): the critical orbit leaving the nest, recurrent or not.**
+`Mlc/Foundations/FDynTableauDyn.lean`. `fc_iterate_preimage_finite`: the preimage of a point by `f^n` is finite.
+`puzzle_shrinks_of_critical_orbit`: over a ray datum, with finitely many pieces of depth `0`, `0` in every domain, the
+closures of the depth-`1` pieces around the critical orbit missing the rays, and no `z_j`, `j ≥ 1`, in all the pieces
+`P_n(0)`, every connected subset of `⋂ P_n(0)` has at most one point. The recurrent orbit is the twenty-first brick. If
+the orbit is not recurrent, from some time `X` on it avoids `P_n(0)`, hence the critical value avoids `P_n` of every
+later orbit point, and the twelfth brick shrinks the pieces around `z_X`; `f^X` maps `⋂ P_j(0)` into `⋂ P_j(z_X)`, so
+a connected subset of `⋂ P_j(0)` maps to one point and lies in a finite preimage, hence is a point. What is left is the
+discharge of `RayData`, of the interior condition, of the count of the depth-`0` pieces, and the case where the
+critical orbit hits the nest (the renormalizable parameters).
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2080,7 +2091,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick). The next brick is the discharge of the ray datum and of the interior condition, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick). The next brick is the discharge of the ray datum and of the interior condition, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

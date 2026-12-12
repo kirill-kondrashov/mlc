@@ -1,5 +1,7 @@
 import Mlc.Foundations.FDynTableauComb
 import Mlc.Foundations.FDynPuzzleTableau
+import Mlc.Foundations.FDynPuzzleShrink
+import Mathlib.Topology.Separation.Lemmas
 
 /-!
 # The tableau of the critical orbit: the puzzle satisfies the rules
@@ -177,6 +179,73 @@ theorem puzzle_shrinks_of_recurrent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottc
       (fun p N hp hS => puzzle_ring_modulus_strict_child h hc d hρ hy hint hsd hp hS)
       (fun e => ((puzzle_ring_modulus_pos h d hρ (hy (e + 1)) (hint e))).ne')
   exact puzzle_shrinks_of_divergent_moduli h d hρ hy hint hdiv hE hEP
+
+/-- The preimage of a point by an iterate of `z ↦ z² + c` is finite. -/
+lemma fc_iterate_preimage_finite (c : ℂ) (n : ℕ) (p : ℂ) : {x : ℂ | (fc c)^[n] x = p}.Finite := by
+  induction n generalizing p with
+  | zero => simp
+  | succ n ih =>
+    have hsub : {x : ℂ | (fc c)^[n + 1] x = p} ⊆
+        ⋃ w ∈ {w : ℂ | (fc c)^[n] w = p}, {x : ℂ | fc c x = w} := by
+      intro x hx
+      simp only [Set.mem_setOf_eq, Set.mem_iUnion] at hx ⊢
+      exact ⟨fc c x, by rwa [← Function.iterate_succ_apply], rfl⟩
+    refine Set.Finite.subset ((ih p).biUnion fun w _ => ?_) hsub
+    obtain ⟨r, hr⟩ := IsAlgClosed.exists_eq_mul_self (w - c)
+    refine (Set.toFinite {r, -r}).subset fun x hx => ?_
+    simp only [Set.mem_setOf_eq, fc] at hx
+    have : x ^ 2 = r ^ 2 := by linear_combination hx + hr
+    rcases sq_eq_sq_iff_eq_or_eq_neg.1 this with h1 | h1 <;> simp [h1]
+
+/-- **The pieces around the critical point shrink at every critical orbit leaving the nest** (stage
+S3, conditional route, recurrence removed). Over a ray datum `d`, with finitely many pieces of depth
+`0`, `0` in every domain, the closures of the depth-`1` pieces around the critical orbit missing the
+rays, and no point `z_j`, `j ≥ 1`, of the critical orbit in all the pieces `P_n(0)`: every connected
+subset of `⋂ P_n(0)` has at most one point. If the critical orbit is recurrent, this is
+`puzzle_shrinks_of_recurrent` (the combinatorics of the tableau); if not, the orbit from some time on
+avoids a piece `P_n(0)`, the pieces around the point `z_X` shrink by `puzzle_shrinks_of_nonrecurrent`,
+and `f^X` pulls the shrinking back to `0` (the preimage of a point is finite). -/
+theorem puzzle_shrinks_of_critical_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (h0 : (Set.range fun x : (d.toBase h hρ).domain 0 => (d.toBase h hρ).piece 0 x).Finite)
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
+    (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] 0)) ∩ d.Γ = ∅)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase h hρ).piece n 0)
+    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j 0) :
+    E.Subsingleton := by
+  by_cases hrecur : ∀ n X, ∃ j, X ≤ j ∧ (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0
+  · exact puzzle_shrinks_of_recurrent h hc d hρ hy hint hfin hrecur hE hEP
+  · push_neg at hrecur
+    obtain ⟨n, X, hnX⟩ := hrecur
+    set B := d.toBase h hρ with hB
+    -- the orbit from the time `X` on never enters `P_{n+1}(0)`
+    have hy' : ∀ N, (fc c)^[X] 0 ∈ B.domain N := fun N =>
+      PuzzleBase.iterate_mem_domain (a := N) (i := X) (hy _)
+    have hint' : ∀ j, closure (B.piece 1 ((fc c)^[j] ((fc c)^[X] 0))) ∩ d.Γ = ∅ := fun j => by
+      rw [← Function.iterate_add_apply]; exact hint _
+    have hnr : ∀ i, c ∉ B.piece n ((fc c)^[i + 1] ((fc c)^[X] 0)) := by
+      intro i hci
+      have e : (fc c)^[i + 1] ((fc c)^[X] 0) = fc c ((fc c)^[i + X] 0) := by
+        rw [← Function.iterate_add_apply, Nat.add_right_comm, Function.iterate_succ_apply']
+      rw [e, B.critical_value_mem_piece_iff] at hci
+      exact hnX (i + X) (by omega) (B.piece_anti (Nat.le_succ n) (hy _) hci)
+    -- the pieces around `z_X` shrink
+    have hsub : ((fc c)^[X] '' E).Subsingleton := by
+      refine puzzle_shrinks_of_nonrecurrent h hc d hρ h0 hy' hint' hnr
+        (hE.image _ (Continuous.continuousOn ?_)) fun j => ?_
+      · exact (continuous_fc c).iterate X
+      · rintro _ ⟨x, hx, rfl⟩
+        have := B.image_piece_iterate_le (s := j + X) (t := X) (by omega) (x := 0) (hy _)
+        rw [Nat.add_sub_cancel] at this
+        rw [← this]
+        exact ⟨x, hEP _ hx, rfl⟩
+    -- pull back by the finite preimage
+    by_cases hne : E.Nonempty
+    · obtain ⟨x₀, hx₀⟩ := hne
+      have hfinE : E.Finite := (fc_iterate_preimage_finite c X ((fc c)^[X] x₀)).subset fun x hx =>
+        hsub ⟨x, hx, rfl⟩ ⟨x₀, hx₀, rfl⟩
+      exact hfinE.countable.isTotallyDisconnected E subset_rfl hE
+    · rw [Set.not_nonempty_iff_eq_empty.1 hne]; exact Set.subsingleton_empty
 
 end
 
