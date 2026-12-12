@@ -2370,6 +2370,20 @@ the critical orbit does not return). Not proved: that the virtual Julia set is a
 by a uniform contraction), the moduli of the virtual levels, any chain of virtual levels (nested returns) and the dependence on the
 parameter; the survey's virtual hull is a different object (a hull in `K_c` of a Cantor small Julia set).
 
+**Problem 4.4, second step (2026-12-12): a chain of nested virtual returns.** `Mlc/Foundations/FDynVirtualChain.lean`.
+* `exists_retMap_iterate`, `retMap_eq_iterate`: if `U' = P_{m'}(x') ⊆ U = P_m(x)`, then for `z` returning to `U'` the first return
+  map to `U'` is an iterate `R_U^ℓ`, `ℓ > 0`, of the first return map to `U`, and the intermediate points `R_U^i z`, `i < ℓ`, are in the
+  domain of `R_U` (strong induction on the return time: the first return to `U` comes no later than the return to `U'`).
+* `returnDomain_mono`, `virtualJulia_mono`: the domain of the return and the virtual Julia set of the smaller piece lie in those of
+  the larger one.
+* `NonReturning.mono`: a non-returning critical orbit at depth `m` is non-returning at every depth `m' ≥ m`, so a virtual return stays
+  virtual along the critical nest; `virtual_chain` collects the chain: all levels non-returning, `J_{ℓ(i+1)} ⊆ J_{ℓ i}`, all branches
+  conformal isomorphisms onto the level piece.
+The relative period of a level over the previous one is the number `ℓ` of iterates of the previous return map; it is the quantity
+that Problem 4.4 has to control in the near-degenerate regime, and nothing here bounds it. Not proved either: the moduli of the
+annuli `P_{ℓ i}(0) ∖ P_{ℓ(i+1)}(0)` along the chain (they are rings of the puzzle, so `ringMod` and the cut moduli apply, but the
+lower bound for the sheets is the open input), the contraction of the sheets (Cantor property), and a parameter-dependent chain.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

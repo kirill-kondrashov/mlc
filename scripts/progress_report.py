@@ -195,6 +195,7 @@ FOUNDATION_THEOREMS = {
         "ringModCut_pos", "ringModCut_le_two_mul", "pacman_cut_ring_modulus",
         "returnBranch_eq_or_disjoint", "firstReturn_univalent_or_pacman", "virtual_branches_univalent",
         "critical_return_dichotomy",
+        "exists_retMap_iterate", "virtualJulia_mono", "virtual_chain",
     )
 }
 WAVE_THEOREMS = {
@@ -720,6 +721,15 @@ PROGRESS_MILESTONES = (
     ("Foundations · pacman or virtual return: a critical orbit that avoids the rays either never returns to the critical piece or has "
      "a first return, whose central branch is the pacman",
      FOUNDATION_THEOREMS["critical_return_dichotomy"], 1),
+    ("Foundations · the first return map to a smaller piece is an iterate of the first return map to a larger one, with the "
+     "intermediate points in its domain",
+     FOUNDATION_THEOREMS["exists_retMap_iterate"], 1),
+    ("Foundations · the virtual Julia sets of nested pieces are nested: a point that returns forever to the smaller piece returns "
+     "forever to the larger one",
+     FOUNDATION_THEOREMS["virtualJulia_mono"], 1),
+    ("Foundations · a chain of nested virtual returns: along the critical nest the critical orbit stays non-returning, the virtual "
+     "Julia sets decrease, and every branch of every return map is a conformal isomorphism onto its piece",
+     FOUNDATION_THEOREMS["virtual_chain"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
