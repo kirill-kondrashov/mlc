@@ -229,7 +229,8 @@ A commit that stages only documents and scripts passes unchecked and imports no 
 `python3 scripts/check_progress.py --ledger` is the consistency check for CI. The committed
 report `docs/mlc_progress.pdf` lists the updates. To include a new update in it, stage the Lean
 changes, record the update (`progress_ledger.py add --staged ...`), run `make report-pdf`, stage
-the PDF and commit; the hook then finds the ledger up to date. When the hook records the update
+the PDF and commit; the hook then finds the ledger up to date (`scripts/report/build_pdf.sh` does
+the same as `make report-pdf` in a Docker image, with no root and no TeX on the host). When the hook records the update
 itself, the PDF stays one update behind until the next `make report-pdf`. A squash
 merge brings the entries and the masks of the branch with it. When two branches both
 append updates, resolve the conflict of `ledger.json` by keeping both sides in the order

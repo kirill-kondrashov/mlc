@@ -812,6 +812,111 @@ area proof of the Covering Lemma, with a version for maps of infinite degree); Y
 the filled Julia set bundle); Lomonaco–Petersen, arXiv:2504.16195 (quasiconformal compatibility of
 satellite copies). Problems 4.3 and 4.4 stay open.
 
+### The gap theorem: bounded, or the degeneration runs away
+
+`Mlc/Research/RunawayGap.lean` reads the record argument by itself. Under a dichotomy the first
+level above a threshold jumps, and so does every level after it.
+
+* **What Lemma D is, in the model of widths** (`linearDichotomy_iff_bounded_or_runaway`): a tower
+  has the linear dichotomy exactly when it has a priori bounds or `W_{k+1}/W_k → ∞`. So D excludes a
+  moderately unbounded degeneration and says nothing about a runaway; for bounded relative periods
+  the dichotomy with any error `E(p)` is the same statement (`dichotomy_iff_linear_of_bounded`).
+* **Given D, the cap G is the absence of runaway** (`unboundedJumpCap_of_noRunaway`,
+  `unboundedNoRunaway_of_jumpCap`): infinitely many levels grow by less than a fixed factor.
+* **Problem 4.4:** given VD1 and VD2, the two lemmas VT1 and VG2 together are equivalent to the
+  absence of runaway of the virtual towers (`virtual_lemmas_iff_noRunaway`).
+* **Average type** (the passage from uniform to non-uniform hyperbolicity): given D, an
+  exponential bound at infinitely many levels is enough (`aPrioriBounds_of_frequently_le_pow`);
+  if the degeneration grows from a level to the next by at most `D k`, bounded geometric means of
+  the `D k` along a subsequence are enough (`aPrioriBounds_of_average_growth`), and so are
+  independent identically distributed levels with `E log D < ∞`
+  (`ae_aPrioriBounds_of_integrable_log`). If the degeneration of a level is polynomial in its
+  period, relative periods with bounded geometric means are enough
+  (`aPrioriBounds_of_period_bound`), which allows unbounded type.
+
+* **Sparse thresholds** (`width_le_linear_of_sparse_thresholds`): the error of the dichotomy may be
+  an arbitrary function `E(p)` of the period, if at the windows of the word it is at most linear
+  in the level (the large periods are sparse compared with `E`), and the degeneration is
+  exponentially bounded at infinitely many levels; then `W_k ≤ B'(k+1)` and the moduli have a
+  divergent sum (`not_summable_one_div_width`). So for such words the linear error of Lemma D is
+  replaced by the error that the published dichotomy has (`uniformities_necessary` shows that a
+  superlinear error does not suffice for every word).
+
+*What is not claimed.* The growth bounds in terms of the combinatorics are hypotheses that no
+source states: the published exponential bound is for periods bounded by `p̄`, with an unspecified
+dependence of the base on `p̄`. Reading the proof of Proposition 2.7 (arXiv:2309.02107, §2.5): the
+dilatation of the hybrid conjugacy is a product over the levels, one factor from a compactness
+constant of the copy of that level, so the growth is one factor per level with a constant of a
+finite window of the word, which is the shape of the hypotheses above; the constants of
+Theorems 4.1 and 6.1 there are stated for a bound `p̄` on the periods of the whole tower, so their
+window-local form is a hypothesis too. **The question of how that base depends on `p̄` is answered,
+negatively, by the text:** every constant of the paper is qualitative. Proposition 2.7 takes
+`Δ = Δ_p̄` from the compactness of the finitely many maximal copies of period at most `p̄`;
+Theorems 4.1 and 6.1 hold for `n ≫_{p̄,δ} 1` and `K ≫_{p̄,δ,n} 1` (the dichotomy there is
+"`W•(F) ≥ 2K`, or the `n`-th renormalization is satellite and the previous level has a
+`δ`-almost periodic rectangle of width `≥ K/20`"); the beau bounds have a `μ` that depends only on
+`p̄`. No rate in `p̄` is stated or follows from a compactness argument, so a base polynomial in the
+periods of a window is not published, and the hypothesis `∀ P ∃ C` of `WindowGrowth` (no rate) is
+exactly the published shape. Bounds on the geometric means of the periods therefore need a new
+quantitative input, not a re-reading of the paper.
+
+- **Bounded windows** (`Mlc/Research/BoundedWindows.lean`). The product over levels in the proof of
+  Proposition 2.7 has, at the level `k`, a compactness constant of a *window* of the word: the
+  copy of the level `k` and, because the parameter must stay away from the cusp of a satellite
+  copy, the next letter. The hypothesis `WindowGrowth m` records exactly this: for every `P` a
+  constant `C_P` with `W_{k+1} ≤ C_P W_k` at every level whose `m` relative periods are at most `P`.
+  Given the linear dichotomy, **infinitely many bounded windows give a priori bounds**
+  (`aPrioriBounds_of_frequently_bounded_window`: this is `aPrioriBounds_iff_frequently_growth` with
+  the growth at a bounded window), and so a tower without a priori bounds has a period above `P`
+  in every window from some level on, for every `P` (`eventually_large_window_of_not_aPrioriBounds`).
+  In the dictionary this is a **reduction of Lemma G to the fast words**
+  (`Geometry.unboundedJumpCap_iff_fastNoRunaway`): given D and the window-local growth, the jump
+  cap of Problem 4.3 is equivalent to the absence of runaway for the towers in which every window
+  contains a large period from some level on; the other towers of the class have a priori bounds.
+  The same holds for Lemmas VT1 and VG2 of Problem 4.4
+  (`Geometry.virtual_lemmas_iff_fastNoRunaway`). The window length `m` is arbitrary throughout,
+  since it is not known how many neighbouring periods the published constants depend on.
+  Two measure-theoretic and topological corollaries, both with no moment condition:
+  for independent relative periods that are not concentrated at infinity (every law, if they are
+  identically distributed: some `P` has positive probability) two adjacent periods at most `P`
+  occur infinitely often almost surely, by the second Borel–Cantelli lemma on the disjoint blocks
+  `{mk, …, mk+m-1}` (`ae_frequently_bounded_window`), so **almost every tower has a priori bounds**
+  (`ae_aPrioriBounds_of_independent_periods`); and the words with infinitely many bounded windows
+  form a residual set of the Baire space of words, jointly with the shrinking words
+  (`generic_shrinking_and_bounded_windows`). The words left out are those in which every window
+  contains a large period, a null and meagre set, and they are where the pseudo-Siegel bounds
+  are needed. This is a soft reduction, in the model: it shows what the two missing dynamical
+  inputs (the dichotomy D and the window-local constants for windows of unbounded periods) would
+  imply, not that they hold.
+
+- **The fast words against the published criteria** (`Mlc/Research/PublishedCriteria.lean`; the
+  statements below are read from arXiv:1509.07843 and arXiv:0710.4406). For satellite parameters of
+  unbounded type three growth criteria for the denominators `q_k` of the rotation numbers are
+  published. *Cheraghi–Shishikura, Theorem D*: if `b_{1,1} ≥ N`, `b_{i,j+1} ≥ b_{i,j}²`,
+  `b_{i+1,1} ≥ q_i²` for all `i`, then `diam M(⟨p_i/q_i⟩_{i≤n}) ≤ Cλⁿ`, so `M` is locally connected
+  at `c` (the maps lack a priori bounds, by the authors). *Levin, Theorem 1(2)*: if along
+  satellite renormalizations of absolute period `n_m` one has `limsup log q_m / n_m > 0`, then `M`
+  is locally connected at `c`; it is a condition at infinitely many levels. *Levin, Theorem 2*
+  (and 7): `limsup |t_{m+1}|^{1/q_m} < 1` with `q_m → ∞` (for `t = ±1/q`: `log q_{m+1} ≥ ε q_m`)
+  gives local connectivity of `M` at `c` and a non-locally connected Julia set. The map of the
+  space of period sequences, proved in Lean:
+  * infinitely many bounded windows (any length `m`) ⇒ a priori bounds, given D and the
+    window-local growth; this contains the criterion on bounded geometric means, because a
+    tower without bounded windows has `L ^ n < period 0 n` for every `L`
+    (`lt_period_of_not_hasBoundedWindows`);
+  * quadratic growth ⇒ fast (`quadGrowthTail_not_hasBoundedWindows`), the extreme of the fast
+    part, where Cheraghi–Shishikura's near-parabolic method replaces a priori bounds;
+  * Levin's Theorem 1(2) has the form of `FastSatellite.lean` (infinitely often the next window is
+    below the threshold of its prefix) with the explicit threshold `exp(−ε·period)`, and it
+    needs only infinitely many levels;
+  * **the tower `q_k = k + 2` is fast, has an infinite geometric mean, and satisfies none of
+    the three published criteria** (`exists_fast_tower_outside_published`). By the same
+    inequalities `q_{k+1} ≈ q_k^{3/2}` and the alternating towers `2, H_1, 2, H_2, …` with
+    `H_{k+1} = H_k³` lie outside them (not formalized). So the part of Problem 4.3 that nothing
+    published reaches contains the polynomial and the moderately fast towers, and a priori bounds
+    there would need the window-local constants with a rate that the source does not give
+    (above).
+
 ### The decomposition wave: fifteen levels and the referee pass
 
 Update 53 split the open leaves of the trees much further, by the process that the project
@@ -1267,6 +1372,35 @@ stages are polygons, with the symmetry group `G = ℤ/2`.
   (`TuningWords.eq_id_or_swap_of_inverse`). The full group of homeomorphisms of `M` has the
   cardinality of the continuum (Jung), so `G = ℤ/2` holds for the symmetries compatible with the
   dynamics only; scalings exist asymptotically at each `Z_w` (Tan Lei, McMullen).
+* *Fast satellite words* (`Mlc/Research/FastSatellite.lean`). Two published facts, the
+  continuity of the tuning (Douady–Hubbard) and the Yoccoz bound `diam L_{p/q} = O(1/q)` on the
+  limbs (so the `p/q`-satellite copies are small for large `q`), give a soft passage through the
+  class of Problem 4.3 with no a priori bound. Tuning by a fixed prefix `u` is uniformly
+  continuous on `M`, so there is a threshold `thr u n > 0` below which an appended copy makes the
+  copy of `u·v` smaller than `1/(n+1)` (`exists_diam_copyOf_mul_lt`). A word that infinitely often
+  appends a copy below the threshold of its prefix shrinks (`tendsto_diam_of_frequently_fast`) and
+  its centres converge to a necklace point (`exists_limit_of_frequently_fast`); in the Baire space
+  `ℕ → S` of satellite words the shrinking words are residual (`shrinking_mem_residual`, no Baire
+  theorem used), and so are the words whose centres converge (`convergent_centre_mem_residual`).
+  So, for the shrinking of copies, Problem 4.3 is needed only on the *slow* words, in which every
+  denominator stays below the threshold of its prefix from some level on. The threshold is the
+  modulus of continuity of the tuning by the prefix and is not effective: an effective modulus is
+  an a priori bound. A quantitative criterion of this kind is published (Sørensen, in Milnor's
+  expository lectures on local connectivity of Julia sets: for satellite words with fast decaying
+  multipliers `J_c` is not locally connected while `M` is locally connected at `c`; named, not
+  re-read), and Jiang (arXiv:math/9508212) gives a dense set of infinitely renormalizable
+  parameters with MLC. The dynamical inputs are hypotheses of the abstract monoid action; the
+  tunings of `M` are not constructed.
+* *The tail property and the zero–one law* (`Mlc/Research/ShrinkingTail.lean`). The tuning is a
+  homeomorphism onto the copy (Douady–Hubbard; a hypothesis), so whether a word shrinks does not
+  depend on its first windows (`shrinking_drop_iff`). Hence either every word over a family `S` of
+  windows shrinks, or the words that do not are dense (`shrinking_forall_or_dense_compl`); the
+  shrinking words are exactly the `G_δ` set `⋂ k, Reaches k` (`shrinking_eq_iInter_reaches`); and
+  for independent random windows, with laws that may depend on the level, the probability of
+  shrinking is `0` or `1` (`shrinking_measure_zero_or_one`, Kolmogorov). *Open, a model question:*
+  for i.i.d. rotation numbers with a law `ν` of unbounded support, is the value `1`? Bounded
+  support gives `1` by the published bounded-type theory, a heavy enough tail makes the words
+  fast; a law between the two puts the mass on slow words, where Problem 4.3 starts.
 * *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
   is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
   need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem
@@ -1459,6 +1593,839 @@ Sources read since the first pass (2025–2026), and where each stops:
 - Jiang, [arXiv:math/9508212](https://arxiv.org/abs/math/9508212): a dense set of
   infinitely renormalizable parameters in `∂M` at which `M` is locally connected.
 - The survey itself is a note for the proceedings of the ICM 2026.
+
+### The dynamical lemmas: which one Lean could reach (assessment of 2026-12-10)
+
+`classes_share` is the mean, over the eight classes of `CLASSES` (`scripts/programme.py`), of the
+share of the lemmas of the class that have a proving theorem; it moves only when a lemma of the
+programme is proved, and today it is 0%. What each lemma alone would add:
+
+| lemma | classes | gain | source | status of the source |
+|---|---|---|---|---|
+| T, transfer | bounded type, anti-Molecule, unbounded satellite | 14.58% | Kahn–Lyubich quasi-additivity; Lyubich's phase–parameter relation | research of the 2020s |
+| Y, Yoccoz | finite | 12.50% | Yoccoz; Hubbard; Milnor | textbook since the 1990s |
+| N, neutral | neutral | 12.50% | Dudko–Lyubich, Theorem 4.2 (arXiv:2309.02107) | research paper of 2023 |
+| QG | quadratic growth | 12.50% | Cheraghi–Shishikura, Theorem D (arXiv:1509.07843) | preprint of 2015, near-parabolic renormalization |
+| VT, VT1 | virtual bounded, virtual near-neutral | 7.29% each | Problem 4.4 | open |
+| A | anti-Molecule | 6.25% | Kahn–Lyubich | research |
+| G, D, VG2, VD1, VD2, TC, B | one class each | 3.1–4.2% each | Problems 4.3 and 4.4, Dudko–Lyubich | open or research |
+
+**What a proof has to be.** Every lemma is a statement about an arbitrary dictionary
+`G : Geometry` (`CaseTree.lean`): `cls` and `tower` are arbitrary functions, and the faithfulness
+of the dictionary to `f_c` is not a field. For an arbitrary `G` the lemmas are not provable: with
+`G.cls` constantly `finite`, `Geometry.Yoccoz` says that `M` is locally connected, with a budget
+of linear loss (`ParameterRealization.locallyConnectedAt`), at every boundary point, which is the statement of MLC on the boundary.
+So a proving theorem is a theorem about a faithful dictionary `G₀` that does not exist in the
+sources yet (the dictionaries that exist are `towerless`, in `Consistency.lean` and
+`WDYGeometry.lean`, and the models of `WV2AuditModel.lean`). For the class `finite` its `cls` is
+defined from the renormalization chains of `WDYRenorm.lean` (`RenormalizationChain c` with
+`len = ⊤` is infinite renormalizability), and the lemma `Yoccoz` for `G₀` reads: at a boundary
+parameter that has no infinite chain, `M` is locally connected in the form of a parameter
+realization.
+
+**The closest lemma is Y, and it is not close.** It is the only candidate whose proof is a
+textbook one (Hubbard's *three theorems of Yoccoz*, Milnor's expository lectures), and the only one
+that needs none of the 2015–2023 machinery. What the sources have for it, and what they lack:
+
+| stage of the proof | in the sources | missing |
+|---|---|---|
+| connectedness and compactness | `isCompact_mandelbrot`, `filled_julia_set_connected_proved` | |
+| Riemann mapping, Koebe, Bieberbach, Schwarz–Pick, argument principle, Rouché | `riemann_mapping` (`FRiemMap`), `FKoebe*`, `FHyp*`, `FWind*` | |
+| moduli and the Grötzsch inequality | `grotzsch_extremal`, `hypDistOn_le_of_grotzsch`, `extWidth` | |
+| quadratic-like levels, renormalization chains | `WDYPolyLike`, `WDYRenorm` | |
+| S1. Böttcher coordinate at `∞`, the Green function of `K_c`, `φ_c : ℂ ∖ K_c ≅ ℂ ∖ D̄` for `c ∈ M` | the Green function `green_function`, its continuity and `G(f z) = 2 G(z)` (package `yoccoz-theorem`); `bottcher_theorem` near `∞` (`FDynBottcher`, 2026-12-10) | the extension to `ℂ ∖ K_c` for `c ∈ M` |
+| S2. external rays, landing of the rational ones (Douady–Hubbard), a Carathéodory-type extension | `rational_rays_land` (`FDynRays`, 2026-12-11): every rational ray lands on `∂K_c`, periodic ones at fixed points of `f^p` | the type of the landing point (repelling or parabolic), several rays at one point, the separation of `K_c` by the rays at `α` and `β`, the extension of `ψ` to the closed disc for locally connected `K_c` |
+| S3. the Yoccoz puzzle, the combinatorial lemma on the principal nest, divergence of the moduli | `Grötzsch` only | the whole stage |
+| S4. the parameter puzzle, the transfer by holomorphic motions, the case of finite renormalization | holomorphic motions are mentioned in three wave modules and not defined | the whole stage |
+| S5. the `ParameterRealization` form with a linear-loss budget | the structure and `locallyConnectedAt` | a nest from the puzzle pieces, with its separation estimate |
+| S0. the faithful dictionary `G₀` and its class `finite` | `RenormalizationChain` | `cls`, and the proof that it is the class of the chain |
+
+The library of the foundations (`Mlc/Foundations`, 21,651 lines) and the wave (24,094 lines) came
+from the earlier stages of the programme; my estimate, not a measurement, is that S1 to S5 are of
+the same order as the whole of the foundations, and that S3 and S4 are the long ones. The lemmas N,
+QG and T rest on research of 2015–2023, and none of them has a textbook proof.
+
+**A correction.** The first version of this assessment looked only at `Mlc/` and said that the
+sources have no Green function. The project depends on the package `yoccoz-theorem` (the
+repository of the same author), which has the quadratic family `fc`, the orbits, the escape radius
+`R c`, the filled Julia set `K c`, the Green function with `G (f z) = 2 G z`, `G = 0 ↔ z ∈ K c`
+and continuity, a Grötzsch criterion, and `MLC.yoccoz_theorem`. That theorem is not Yoccoz's
+theorem: it says that if the sum of the moduli of the annuli between the components of the level
+sets `{G < 2^{-n}}` that contain `0` diverges, the intersection of those components is `{0}`. The
+definition `NonRenormalizable c := ¬ Summable (modulus (PuzzleAnnulus c n))` makes the deep part
+(non-renormalizable parameters have divergent moduli) a definition, and the pieces are not Yoccoz
+puzzle pieces (no external rays, no combinatorics). So the stages S2 to S4 stay open, and the
+catalogue lemma `Yoccoz` is not proved by the package.
+
+**Stage S1, first half (2026-12-10).** `Mlc/Foundations/FDynBottcher.lean`, `bottcher_theorem`: for
+every `c`, the coordinate `φ_c(z) = z · exp ∑ 2^{-(j+1)} Log (1 + c / z_j²)` is holomorphic on
+`‖z‖ > R c`, satisfies `φ_c (z² + c) = φ_c(z)²`, differs from `z` by at most `3‖c‖/‖z‖`, has
+`log ‖φ_c‖ = G_c` (the Green function of the package), is injective on `‖z‖ > 48 (1 + ‖c‖)`, and is
+the only function with the functional equation and `φ(z)/z → 1` (no regularity assumed). The
+extension to `ℂ ∖ K_c` for `c ∈ M` is the second half (below).
+
+**Stage S1, second half (2026-12-10).** `Mlc/Foundations/FDynBottcherGlobal.lean`,
+`bottcher_global_theorem`: for `c ∈ M`, `φ_c` extends to a conformal isomorphism
+`ℂ ∖ K_c → {|w| > 1}` with `φ_c (z² + c) = φ_c(z)²`, `log ‖φ_c‖ = G_c`, `‖φ_c z − z‖ ≤ 3‖c‖/‖z‖`
+for `‖z‖ > R c`, uniqueness (holomorphic, functional equation, `φ(z)/z → 1`), and a holomorphic
+inverse. The plan of the first half (a general simple-connectivity theorem for the complement of
+a connected compact set) was **not needed**; the whole topological input is one logarithm:
+
+* `FWindLogLift.lean`: a zero-free continuous `h` on a connected open `U ⊆ ℂ` has a continuous
+  logarithm as soon as `h ∘ κ` winds zero times around `0` for every loop `κ` in `U`
+  (`exists_log_of_loops`, from Mathlib's lifting through the local homeomorphism `exp` and the
+  change of logarithm of `FWindBasic`); holomorphic if `h` is (`exists_holomorphic_log_of_loops`).
+* `ℂ ∖ K_c` is connected for every `c` (`isConnected_compl_K`: a bounded component would have
+  its boundary in `K_c`, and the maximum principle bounds every `f^n` by `R c` on it).
+* For a loop `κ` in `ℂ ∖ K_c`, `(z² + c)/z² = (z − a)(z + a)/z²` winds
+  `ind(κ,a) + ind(κ,−a) − 2 ind(κ,0)` times around `0`, where `a² = −c`; the three points
+  `0, ±a` lie in the connected set `K_c ⊂ ℂ ∖ κ` (`filled_julia_set_connected_proved`, which is
+  where `c ∈ M` is used), so the index is the same at all three and the winding is `0`
+  (`windingNumber_one_add_div_sq`). Hence `1 + c/z²` has a holomorphic logarithm `ℓ`
+  (`exists_log_one_add_div_sq`), the principal one near `∞`.
+* The coordinate is then `Φ = z · exp Λ`, `Λ(z) = ∑ 2^{-(j+1)} ℓ(f^j z)`, computed by partial
+  sums that freeze when `f^n z` enters `‖z‖ > R c`. The functional equation is the identity
+  `Λ(f z) = 2Λ(z) − ℓ(z)`; `log ‖Φ‖ = G` follows by iterating; `Φ(−z) = −Φ(z)` by the identity
+  theorem (it holds near `∞`), which gives injectivity by induction on the first level where
+  two points merge; surjectivity: the image is open (open mapping) and closed in `{|w| > 1}`
+  because the sets `{α ≤ G ≤ β}` are compact.
+
+What this does not give: external rays, their landing, the puzzle (stages S2–S5). It is the
+first object of the dynamical plane of `z² + c` in the sources that is not a definition.
+
+**Stage S2, first part (2026-12-11).** `Mlc/Foundations/FDynRays.lean`, `rational_rays_land`: for
+`c ∈ M` there is an inverse Böttcher coordinate `ψ` (`IsInvBottcher`: holomorphic on `{|w| > 1}`,
+values outside `K_c`, `G (ψ w) = log |w|`, `ψ (w²) = f (ψ w)`) such that for every rational `q` the
+ray `s ↦ ψ (exp (2πiq + s))` converges, as `s → 0⁺`, to a point of `J_c = ∂K_c`. The proof does
+**not** use the hyperbolic metric of `ℂ ∖ closure (postcritical set)` that the textbooks use; the
+Euclidean smallness of the dyadic pieces of a ray, which is what that metric is used for, is
+replaced by a normal-families argument:
+
+* *Oscillation lemma* (`oscillation_small`). For `α ∈ ℝ` and a compact `E ⊂ (0, ∞)`, the oscillation
+  of `v ↦ ψ (exp (iα + v/N))` over `E` tends to `0` as `N → ∞`. The functions
+  `u ↦ ψ (exp (iα + u/N))` on `{Re u > 0}` have Green function `Re u / N`, hence are locally
+  uniformly bounded (`norm_le_of_green_le`); by Montel (`FRiemMontel`) a subsequence converges
+  locally uniformly to a holomorphic `g` with `G ∘ g = 0` (so `g ∈ K_c`) and `g ∈ closure (ℂ ∖ K_c)`;
+  if `g` were not constant, `g` of the half-plane would be open and contained in `K_c` yet meet
+  `ℂ ∖ K_c`. So the limit is constant.
+* *Cluster values are fixed points.* For `2^p θ ≡ θ (mod 1)` one has `f^p (ray s) = ray (2^p s)`
+  (`iterate_extRay`), and `‖ray (2^p s) − ray s‖ → 0` (`extRay_oscillation`), so a cluster value of the
+  ray as `s → 0⁺` is fixed by `f^p` (`cluster_fixed`).
+* *Landing criterion* (`exists_tendsto_of_cluster_zeros`). A continuous bounded path whose cluster
+  values are zeros of a non-trivial entire function converges: zeros are isolated, and a path that
+  keeps returning to a sphere of small radius about one cluster value would, by the intermediate
+  value theorem and compactness, produce a second zero at that radius.
+* *Preperiodic and rational angles.* Pull back along `f^k` (`extRay_lands_preperiodic`); every
+  rational is preperiodic under doubling by the pigeonhole principle (`exists_preperiodic_rat`).
+
+What this gives and does not give. It is the first half of the Douady–Hubbard theorem (landing,
+at a periodic or preperiodic point of the right period). It does not say that the landing point of
+a periodic ray is repelling or parabolic, that rays at the same point are cyclically permuted with a
+rotation number, nor that the rays at `α` and `β` cut the plane; those are the inputs of the puzzle
+(S3), and the first of them needs the snail lemma or the hyperbolic metric after all.
+
+**Stage S3, first brick (2026-12-11).** `Mlc/Foundations/FDynRaySep.lean`,
+`rays_landing_together_separate`: for `c ∈ M`, if the rays of angles `θ₁ < θ₂ < θ₁ + 1` land at the
+same point `z`, no path from the sector `θ₁ < φ < θ₂` to the sector `θ₂ < φ < θ₁ + 1` avoids the two
+rays and `z` (`rays_separate`). This is the topological statement that makes a partition of the
+dynamical plane by rays meaningful. The proof does not use the Jordan curve theorem, whose
+classical form (two components, each with the curve as boundary) is not in the sources; it uses
+winding numbers only. For a potential `ρ` above everything on the path, let
+`C₁ = ray₁ · arc_A · ray₂⁻¹` and `C₂ = ray₂ · arc_B · ray₁⁻¹`, loops through `z` closed up by the arcs
+of the equipotential `G = ρ`. The rays cancel in `ind C₁ + ind C₂`, which is the index of the whole
+equipotential, `1` at a point of lower potential (`windingNumber_circ`: the loop `ψ ∘ circle` against
+the identity circle at a large radius by the leash lemma, and a homotopy in the radius, since `ψ`
+is injective). A point of one sector is joined to `∞` by its own radial ray off the loop through
+the other sector, so its index there is `0` (`windingNumber_eq_zero_of_not_isBounded`); hence
+`ind C₁ = 1` on `A` and `0` on `B`, and the index is constant along a path off `C₁`. The structure
+`IsInvBottcher` gained two fields for this: injectivity of `ψ` and `ψ(w)/w → 1`.
+
+What it gives and what is next. With the landing of rational rays (S2) this is the combinatorial
+skeleton of the depth-0 puzzle: a set of rays at one point cuts the exterior into sectors, and a
+sector at potential `< ρ` is cut off from the others. What is still missing for the pieces
+themselves is their part inside `K_c` (the component of `ℂ ∖ (rays ∪ {G ≥ ρ})` containing a
+sector, identified through the index of `C₁`), that `f` maps a piece onto a piece properly with
+degree `1` or `2`, and the existence of rays at `α` (the second half of Douady–Hubbard, which stays
+a hypothesis structure for now: the conditional route chosen for S3).
+
+**Stage S3, second brick (2026-12-11).** `Mlc/Foundations/FDynPuzzle.lean`, the abstract
+topology of the pull-back of puzzle pieces. A puzzle base is a level `ρ > 0` and a closed
+forward-invariant set `Γ` (the rays at a fixed point `α`, with `α`); the domain of depth `n` is
+`f^{-n}({G < ρ} ∖ Γ)` and the piece `P_n(x)` is the connected component of `x` in it.
+`image_connectedComponentIn_preimage`: for a continuous, open, proper `F : ℂ → ℂ` and an open `S`,
+`F` maps the component of `F⁻¹ S` through `x` onto the component of `S` through `F x` (the image is
+open, and closed in the target by properness, by a subsequence argument). Consequences
+(`puzzle_pieces_pull_back`): the pieces are open and nested, `P_{n+1}(x) ⊆ P_n(x)`, `f` maps
+`P_{n+1}(x)` onto `P_n(f x)` and `f^{n+1}` maps it onto `P_0(f^{n+1} x)`. The set `Γ` of a
+`RayData` (finitely many rays whose angles are permuted by doubling, landing at a fixed point) is
+closed and forward invariant, so it gives a puzzle base. (The angles of a `RayData` are rational.)
+
+The conditionality, stated plainly: `RayData` is a hypothesis. For `c ∈ M` outside the main
+cardioid it is the theorem of Douady–Hubbard that the fixed point `α` is the landing point of
+`q ≥ 2` rays of rational angles permuted by doubling (Milnor, *Dynamics in one complex variable*,
+§18; Douady–Hubbard, exp. VIII), which is not proved here: our `rational_rays_land` says every
+rational ray lands, but not which rays land at `α`. Nothing in this brick depends on it except the
+construction of `Γ`; `puzzle_pieces_pull_back` and `image_connectedComponentIn_preimage` are
+theorems without hypotheses beyond the structure.
+
+What is still missing for Yoccoz's lemma: that `P_0` consists of exactly `q` pieces, each containing
+points of `K_c` (the winding index of the loops of `rays_separate`); that a piece not containing
+the critical point is mapped *conformally* (a proper holomorphic map without critical points onto
+a simply connected piece is a bijection: monodromy, or the Riemann–Hurwitz count); and then the
+moduli (S4) and the Grötzsch sum (S5).
+
+**Stage S3, third brick (2026-12-11).** `Mlc/Foundations/FDynPuzzleSimple.lean`,
+`puzzle_pieces_simply_connected`: over a `RayData` (now with rational angles, nonempty) every loop
+in a piece `P_n(x)` has winding number `0` around every point outside it. No Riemann–Hurwitz
+formula and no Jordan theorem: the complement of the depth-`n` domain is
+`{G ≥ ρ/2^n} ∪ f^{-n}(Γ)`, and each of its points lies on an unbounded connected subset of it: a
+point of the exterior on the tail of its ray (`ψ` is surjective onto `ℂ ∖ K_c`, a field of
+`IsInvBottcher` added for this), a point of `f^{-n}(Γ)` off `K_c` on its preimage ray (injectivity
+of `ψ`), and a point `z` of `f^{-n}(α)` on a ray that lands at `z`. That every such `z` is a
+landing point is shown by induction on `n`: if `f z` is the landing point of the ray `θ'`, the
+rays `θ'/2` and `θ'/2 + 1/2` land, by `rational_rays_land`, at `w` and `-w` (`ψ` is odd for
+`c ∈ M`: `ψ(-w)/ψ(w) = ±1` is constant on the connected exterior and `-1` at infinity), the two
+preimages of the landing point of `θ'`. A point of another component `Q` of `D_n` is joined to the
+complement of `D_n` through a boundary point of `Q`. Consequence for the next stage: a piece that
+does not contain the critical value carries holomorphic logarithms of `w - c`
+(`exists_holomorphic_log_of_loops`), hence a holomorphic branch of `f^{-1}`, so `f` is a
+biholomorphism from each of the two components of its preimage onto it.
+
+**Stage S3, fourth brick (2026-12-11).** `Mlc/Foundations/FDynPuzzleUniv.lean`. On a connected
+open `U ∌ c` all of whose loops have winding number `0` around the points outside (`WindingSimple`),
+`w - c` has a holomorphic logarithm (`exists_holomorphic_log_of_loops`: the winding number of `w - c`
+about `0` along a loop of `U` is that of the loop about `c ∉ U`), hence a holomorphic square root
+`s`; `f⁻¹(U) = s(U) ⊔ (-s)(U)`, two disjoint open connected sets (the images are open by the open
+mapping theorem, disjoint because `s w = 0` would put `c` in `U`), so they are the two components,
+and `f` maps each biholomorphically onto `U` with inverse `±s` (`exists_univalent_inverse`).
+With `puzzle_pieces_simply_connected` this gives `puzzle_piece_univalent`: if the piece `P_n(f x)`
+does not contain the critical value, `f : P_{n+1}(x) → P_n(f x)` is a conformal isomorphism; by
+induction `puzzle_iterate_conformal`: `f^n` is injective on `P_n(x)` and maps it onto `P_0(f^n x)`
+as soon as the critical value avoids the pieces `P_j(f^{n-j} x)`, `j < n`. This is the univalent
+half of the pull-back of annuli: the modulus of an annulus of the puzzle is preserved by `f^n` along
+such a branch. Still conditional on `RayData`.
+
+**Stage S3, fifth brick (2026-12-11).** `puzzle_critical_piece` (in `FDynPuzzleUniv.lean`): if
+`P_n(f x)` contains the critical value `c`, then `P_{n+1}(x)` contains `0` and is the whole preimage
+`f⁻¹(P_n(f x))`. Every component of `f⁻¹(U)` maps onto `U ∋ c` (properness,
+`image_connectedComponentIn_preimage`), so contains a preimage of `c`, which is `0`; all components
+share `0`, so there is only one. Together with the univalent case, the pull-back of pieces is
+completely described: degree `1` (a conformal isomorphism onto the image piece) or degree `2`
+(the whole preimage, two to one off `c`).
+
+**Stage S3, sixth brick (2026-12-11): the moduli of the rings.** `Mlc/Foundations/FDynPuzzleMod.lean`: the moduli of the
+puzzle rings under pull-back, without a conformal chart of the rings. The ring of the puzzle between
+`P_n(y)` and `P_{n+1}(y)` is `closure P_n(y) ∖ P_{n+1}(y)`; its modulus is the extremal length of the
+curves of the ring joining `∂P_{n+1}(y)` to `∂P_n(y)` (`ringMod`), the definition already used for
+round annuli in `FQcAnnulusComparison.lean`. The library lemma `extLength_joinFamily_image_le`
+(extremal length of the image family at most `d` times that of the source, for a holomorphic map with
+at most `d` preimages) gives, once the inclusions of the rings and of their ends are checked
+(`closure_image_subset`, `frontier_image_subset`: `f` maps `∂P_{n+1}(x)` into `∂P_n(f x)`, by the
+component argument):
+* `puzzle_ring_modulus_critical`: if the critical value lies in the inner piece, `ringMod n (f x) ≤
+  2 · ringMod (n+1) x` (`f` has at most two preimages, and the critical pieces are whole preimages);
+* `puzzle_ring_modulus_univalent`: if `f` is injective on `P_{m+1}(x)` (the critical value avoids
+  `P_m(f x)`), `ringMod (m+1) (f x) ≤ ringMod (m+2) x` (fibre bound `1` on `P_{m+1}(x)`, the injectivity
+  also excluding a second preimage of the inner piece in the ring).
+These are the two inequalities of Yoccoz's argument in the directions in which the modulus can only
+grow under pull-back. The **compact containment** `closure P_{k+1}(y) ⊆ P_k(y)` of the nested
+pieces is a hypothesis; `closure_piece_succ_subset` reduces it to the single *interior condition*
+that the closure of the depth-`1` piece around `f^k y` does not meet `Γ` (a piece along a ray at
+`α` is not nested compactly, so this is a genuine condition on the orbit, not a formality).
+Still conditional on `RayData`.
+
+**Stage S3, seventh brick (2026-12-11): the Grötzsch sum of the rings.**
+`Mlc/Foundations/FQcRingSum.lean` and `FDynPuzzleSum.lean`. For open sets `P₀ ⊇ P₁ ⊇ … ⊇ P_N` with
+`closure P_{j+1} ⊆ P_j`, the moduli (extremal lengths of the joining curves) of the rings
+`closure P_j ∖ P_{j+1}` add up to at most the modulus of the total ring `closure P₀ ∖ P_N`
+(`extLength_ring_sum_le`). A joining arc (obtained by `exists_rectifiable_simple_subarc`) is cut
+at the last time it meets `∂P_{j+1}` and the next time it meets `∂P_j` (`exists_ring_times`: by
+compactness, and by `path_mem_of_no_frontier`, a path that misses the frontier of an open set stays
+on one side); the cuts lie in the open rings up to their two endpoints, which are `H¹`-null, and
+are `H¹`-disjoint, so the series law `extLength_series_finset` applies to the families of arcs of
+the *open* rings, whose extremal length is at least that of the closed rings (a bigger family has
+the smaller extremal length). `puzzle_ring_modulus_sum` is the instance for the pieces `P_j(y)`
+of a ray datum, under the interior condition for the orbit points `f^j y`, `j < N`.
+With the two inequalities of the sixth brick this is the *skeleton* of Yoccoz's estimate: the sum
+of the moduli of the rings along the nest is bounded by one modulus, and each term is transported
+by `f` with the factor `1` or `2`. What is still missing is the other half: the *lower* bound of the
+sum of the moduli along the principal nest (the combinatorics of the first-return maps, S5) and the
+conversion of a large modulus into a small diameter (a Teichmüller-type estimate for joining
+curves).
+
+**Stage S3, eighth brick (2026-12-11): the Teichmüller-type bound and the shrinking.**
+`Mlc/Foundations/FQcJoinBound.lean`. The upper bound that the sum of the moduli lacked, in the
+joining-curve form. A continuum `E ⊆ Pin` through `p` and a point at distance `≥ D` meets every
+circle of radius `s < D` about `p` (`exists_mem_sphere_of_preconnected`); from a point of `E` on
+such a circle follow the circle to a direction `α`, then the ray in that direction to radius `R`:
+this path leaves `closure Pout` and, cut at the first time it meets `∂Pout` and the last time before
+that on `∂Pin` (`exists_join_arc_of_path`), contains an arc of the ring, whose length measure is at
+most the Hausdorff measure of the circle plus that of the ray (`minLength_le_sphere_add_ray`, from
+the Lipschitz bound of the circle `hausdorff_restrict_sphere_le` and the isometric ray
+`hausdorff_restrict_ray`). Averaging over the directions `α` and the radii `s ∈ (D/2, D)` and two
+Cauchy–Schwarz estimates in polar coordinates (`radial_angle_bound`, `circle_radius_bound`) give
+`extLength ≤ 8π + log(2R/D)/π` (`extLength_join_le_of_continuum`): no symmetrization, no conformal
+map; the sharp constant `log(R/D)/2π + O(1)` is not needed. With the Grötzsch sum of the
+seventh brick, the partial sums of the moduli of the rings around a continuum are bounded
+(`extLength_ring_sum_le_of_continuum`), so divergent moduli leave no continuum
+(`subsingleton_of_tsum_ring_eq_top`) and, over a ray datum, `puzzle_shrinks_of_divergent_moduli`:
+if the moduli of `P_j(y) ∖ P_{j+1}(y)` have divergent sum, every connected subset of `⋂ P_j(y)` is a
+point. What is still missing is the *divergence*: the lower bound on the moduli along the principal
+nest. By the sixth brick a ring is controlled by the ring `n` levels below it, up to the factor `1`
+or `2` per step, so a definite modulus of the finitely many base rings (a test metric: the ring
+`P₀ ∖ closure P₁` of two pieces at positive distance has modulus at least
+`dist²/area`) propagates along the orbit; the Yoccoz combinatorics of the first-return maps decides
+how many of the steps are critical (S5), and the finiteness of the depth-`0` pieces is still open.
+
+**Stage S3, ninth brick (2026-12-11): a definite modulus from a positive width.**
+`Mlc/Foundations/FQcJoinLower.lean`. The easy direction for the joining-curve modulus: a *test
+metric* gives a lower bound. The curves of a set `G` of finite area joining two sets at distance at
+least `δ` have extremal length at least `δ²/area G` (`le_extLength_joinFamilyMeasures`: the metric
+is the indicator of `G`; a connected set with two points at distance `δ` has Hausdorff length at
+least `δ`, `dist_le_hausdorffMeasure_of_preconnected`, by the `1`-Lipschitz projection onto the line
+through them). Hence every ring of compactly nested bounded open sets has a positive modulus
+(`extLength_join_pos`) and, over a ray datum, `puzzle_ring_modulus_pos`. It is only qualitative:
+what Yoccoz needs is a *uniform* lower bound over the rings of depth `0`, which holds when there are
+finitely many pieces (open: the count of the depth-`0` pieces) and is then transported down the
+orbit by the two inequalities of the sixth brick; the number of critical steps is what the
+combinatorics of the principal nest (S5) must bound.
+
+**Stage S3, tenth brick (2026-12-11): transport of the modulus along an orbit.**
+`Mlc/Foundations/FDynPuzzleOrbit.lean`. The two inequalities of the sixth brick (halving at a
+critical step, no loss at a univalent step) are iterated along `y, f y, …, f^N y`
+(`puzzle_ring_modulus_orbit`): `mod_{n+1}(f^N y) ≤ 2^{|C|} · mod_{n+N+1}(y)`, where `C` is the set of
+critical steps and the hypothesis `OrbitGood` lists, step by step, the position of the critical value
+(in `P_{n+k+2}(f^{i+1} y)` for a critical step, outside `P_{n+k}(f^{i+1} y)` otherwise) and the
+interior condition at the orbit points. The corollary `puzzle_ring_modulus_orbit_lower` turns a
+definite lower bound `δ` at the end of the orbit into `δ / 2^{|C|}` at its beginning. What is left to
+bound `|C|` is the combinatorics of the principal nest: in the Yoccoz argument the orbit is the first
+return orbit of the critical point and the number of critical steps is bounded by the number of
+returns of the nest, which is what the divergence of the sum must beat.
+
+**Stage S3, eleventh brick (2026-12-11): a definite modulus along the good orbits.**
+`Mlc/Foundations/FDynPuzzleUniform.lean`. The modulus of the ring of depth `n` around `z` depends
+on `z` only through the piece of depth `n + 1` (`ringMod_congr`: that piece determines the piece of
+depth `n` around it). So if there are finitely many pieces of depth `n + 1`, the moduli of the rings
+around the points of a set `S` where the rings are compactly nested take finitely many values, all
+positive by the ninth brick, and have a positive lower bound `δ` (`exists_uniform_ringMod_pos`).
+The pieces are finitely many at every depth as soon as they are at depth `0` (`finite_pieces_of_zero`:
+a piece of depth `n + 1` maps onto a piece of depth `n` and so contains one of the at most two
+preimages of a point; the fibre bound is the one of the sixth brick). Combined with the tenth
+brick: `puzzle_ring_modulus_orbit_definite_of_zero`: for every good orbit `y, …, f^N y` ending in
+`S`, `mod_{n+N+1}(y) ≥ δ / 2^{|C|}`, with `δ` independent of the orbit. The count `q` of the depth-0
+pieces (the sectors cut by the rays at `α`) is still a hypothesis: it needs the plane topology of
+a disc cut by a star of `q` rays, which has no Jordan theorem in the library to rest on.
+
+**Stage S3, twelfth brick (2026-12-11): the pieces around a non-recurrent point shrink.**
+`Mlc/Foundations/FDynPuzzleShrink.lean`. The first case of Yoccoz's argument, the one that needs no
+combinatorics of returns, closes with the bricks above. If the orbit of `y` never enters the piece
+`P_m(c)` of the critical value (`c ∉ P_m(f^{i+1} y)` for all `i`), then `c ∉ P_{m+k}(f^{i+1} y)`
+(`piece_add_subset`), so every step of every orbit segment `y, …, f^N y` is univalent
+(`OrbitGood` with `C = ∅`); the orbit points `f^N y` have compactly nested rings by the interior
+condition, so by the eleventh brick `mod(P_{m+N+1}(y) ∖ P_{m+N+2}(y)) ≥ δ` for a fixed `δ > 0` and
+all `N`. The moduli add up to `+∞`, and by the eighth brick (`puzzle_shrinks_of_divergent_moduli`)
+every connected subset of `⋂ P_j(y)` has at most one point (`puzzle_shrinks_of_nonrecurrent`). The
+hypotheses are those of the conditional route: `RayData`, the interior condition along the orbit, the
+count of the depth-`0` pieces. The recurrent case — the orbit of the critical point returns to
+its own piece — is the combinatorics of the principal nest (S5): there the steps are critical,
+`|C|` grows, and the divergence must be won against the factor `2^{|C|}`.
+
+**Stage S3, thirteenth brick (2026-12-11): rings between pieces of arbitrary depths.**
+`Mlc/Foundations/FDynPuzzleRingAB.lean`. The Yoccoz argument works along the *principal nest*, a
+subsequence of depths `ℓ₀ < ℓ₁ < …` (the first return times of the critical point to its own piece),
+not along all depths. The ring `closure P_a(y) ∖ P_b(y)` and its modulus `ringModAB a b y`
+generalize `ringMod n y` (`b = a + 1`, `ringModAB_succ`), and the two modulus inequalities are
+proved in this generality: `ringModAB_le_two_mul` (the critical value in the inner piece
+`P_b(f x)`: `mod_{a,b}(f x) ≤ 2 · mod_{a+1,b+1}(x)`) and `ringModAB_le_of_injOn` (`f` injective on
+`P_a(x)`: no loss). The shrinking criterion follows for subnests: the moduli of the rings of a
+subsequence of depths add up (`puzzle_ringModAB_sum_le`, the Grötzsch sum of the seventh brick) and,
+if the sum diverges, no connected subset of `⋂ P_j(y)` has two points
+(`puzzle_shrinks_of_divergent_subnest`). Between the two hypotheses there is a gap — the critical
+value lies in the ring itself, `c ∈ P_a(f x) ∖ P_b(f x)` — and avoiding it is the job of the first
+return structure of the principal nest, the next stage.
+
+**Stage S3, fourteenth brick (2026-12-11): the shrinking criterion from the good orbit lengths.**
+`Mlc/Foundations/FDynPuzzleGood.lean`. The twelfth brick used `C_N = ∅` for every orbit length `N`.
+In general the orbit lengths for which the steps are good form a subset `G ⊆ ℕ` (the others meet a
+step in which the critical value lies in the ring itself), and the set `C_N` of critical steps
+grows with `N`. By the tenth and eleventh bricks `mod_{n+N+1}(y) ≥ δ / 2^{|C_N|}` for `N ∈ G` with
+`δ > 0` independent of `N`, so the moduli add up to `+∞` as soon as `∑_{N∈G} 2^{-|C_N|} = +∞`
+(`puzzle_shrinks_of_good_orbits`): the non-recurrent case is `G = ℕ`, `C_N = ∅`; a slowly recurrent
+point has `|C_N| ≤ log₂ N + K` and a bad set `ℕ ∖ G` of density below `1`, and the sum is a
+harmonic series. The criterion is crude (it throws away the bad lengths and loses `2` per critical
+step) but it involves only the closeness of the orbit to the critical value; the next brick
+expresses `G` and `C_N` through the depth to which `f^m y` follows `c`.
+
+**Stage S3, fifteenth brick (2026-12-11): the steps classified by the closeness to the critical value.**
+`Mlc/Foundations/FDynPuzzleGood.lean`. At the step from `f^i y` to `f^{i+1} y`, with `k` steps still to
+come, the critical value either lies in `P_{n+k+2}(f^{i+1} y)` (critical: factor `2`), or avoids
+`P_{n+k}(f^{i+1} y)` (univalent: no loss); the depth `j` to which `f^{i+1} y` follows `c` decides, and
+`j ∈ {n+k, n+k+1}` is the gap. An orbit length `N` is *gap-free* (`GapFree`) when no step falls in the gap;
+then the steps are good with the critical set `critSteps` read off from `c` (`orbitGood_of_gapFree`), and
+`puzzle_shrinks_of_gapFree` states the shrinking criterion with no auxiliary data: if
+`∑_{N gap-free} 2^{-|critSteps N|} = +∞`, no connected subset of `⋂ P_j(y)` has two points. For each step
+`i` only two orbit lengths `N` (those with `k = j - n, j - n - 1`) fall in the gap, so the bad lengths are
+sparse when the orbit follows `c` to a depth that does not repeat; and `|critSteps N|` counts the
+returns still active at time `N`. What remains is to bound these two quantities for the critical orbit
+from the combinatorics of the principal nest.
+
+**Stage S3, sixteenth brick (2026-12-11): the children of a critical ring.**
+`Mlc/Foundations/FDynPuzzleChild.lean`. Reading Milnor's expository lectures (arXiv math/9207220, §1) shows
+that the proof of the divergence for a non-renormalizable quadratic map does not use the principal nest and
+needs no uniform definite modulus: it counts *children* of the critical annuli `A_d(0) = P_d(0) ∖ P_{d+1}(0)`.
+A child of `A_d(0)` is a critical annulus `A_{d+k}(0)` that `f^k` maps onto `A_d(0)` by an unramified double cover,
+so its modulus is half that of the parent. The combinatorics are the *tableau* of the orbit: the semi-critical
+depth `scd(z)` of a point of the orbit, `z ∈ P_d(0) ⟺ d ≤ scd(z)`. The lemma `critical_value_mem_piece_iff`
+(`c ∈ P_k(f x) ⟺ x ∈ P_{k+1}(0)`) reads the critical and univalent steps of the tenth brick off the returns of the
+orbit to the critical pieces, and `puzzle_ring_modulus_child` is the halving: if the orbit of `0` is back in
+`P_{n+2}(0)` at time `N` and stays out of `P_{n+N-i}(0)` at the times `0 < i < N`, then
+`mod A_{n+1}(0) ≤ 2 · mod A_{n+N+1}(0)`. The finiteness of the depth-`0` pieces is not used. Milnor's Lemma 1
+(for a recurrent but not periodic critical tableau: every critical annulus has a child, every excellent one has
+two, children of excellent ones are excellent, an only child is excellent) and his counting (either `2^k`
+descendants in the `k`-th generation, each of modulus `mod/2^k`, or an excellent descendant) are the next
+bricks. One point needs care: our univalent step is one depth stricter than the off-critical annulus of
+Milnor (the injectivity is used on `P_{m+1}(x)` and not on `P_{m+2}(x)`), so the child of the tableau has to
+be tested against the stricter condition at the column `k - 1`.
+
+**Stage S3, seventeenth brick (2026-12-11): the rule of the tableau and the preimage of a child.**
+`Mlc/Foundations/FDynPuzzleTableau.lean`. `puzzle_tableau_rule`: if `z_i = f^i(0) ∈ P_s(0)` and `t ≤ s`, then
+`z_{i+t} ∈ P_{s-t}(0) ⟺ z_t ∈ P_{s-t}(0)`, because `f^t` carries `P_s(0)` onto `P_{s-t}(z_t)`
+(`image_piece_iterate_le`). Writing `h(j)` for the number of depths `d` with `z_j ∈ P_d(0)` and
+`ρ(j) = j + h(j) - 1` (the *reach* of the column `j`), the rule is
+`min(ρ(i+t), ρ(i)) = min(ρ(t) + i, ρ(i))` for `1 ≤ t ≤ ρ(i) - i`: inside the shadow `[i, ρ(i)]` of a return the
+columns copy the beginning of the tableau, truncated at the reach. `puzzle_child_preimage` is the unramified
+double cover of a child: if the orbit is back in `P_{p+1}(0)` at time `M+1` and stays out of `P_{p+M+1-i}(0)`
+for `0 < i ≤ M`, then `(f^{M+1})⁻¹(P_{p+1}(0)) ∩ P_{p+M+1}(0) = P_{p+M+2}(0)` (`f^M` is injective on `P_{p+M}(c)`
+as a composite of the univalent steps). With these two the tableau rules of Milnor's lectures are theorems.
+What is left of Lemma 1 is purely combinatorial, and an analysis of it, in terms of the reach `ρ`, shows its shape:
+the depth `n(d) = min{n ≥ 1 : ρ(n) ≥ d}` is a nondecreasing staircase whose jumps are the records of `ρ`; a depth `d` is a
+child of `d - n(d)` when `n(d) = n(d+1)` (and a child with the margin needed by our modulus inequality, one depth
+stricter than Milnor's, when also `n(d-1) = n(d)`); `m_d ≥ m_{d-n(d)} / 2` for such a depth; the parent is unique
+(a depth cannot be a child of two depths, because the diagonal of the nearer parent is critical). The average
+number of children of a depth is `1`; the divergence of `∑ m_d` comes from the excellent depths, which have two
+children and only excellent children. The proof that an excellent depth has a second child must exclude an infinite
+chain of returns each in the shadow of the previous one (the critical orbit of a renormalizable map); this is where
+the non-periodicity of the tableau is used, and it is the content of the next bricks.
+
+**Stage S3, eighteenth brick (2026-12-11): the counting of the descendants.**
+`Mlc/Foundations/FDynPuzzleTree.lean`, purely combinatorial. `tsum_modulus_eq_top_of_binary_family`: given moduli
+`m p` of the annuli of depth `p` and a child relation `Child p q` with `p < q`, `m p ≤ 2 m q` and at most one
+parent for each `q`, if a family `S` of depths is closed under taking children and each member has two
+different children, then `∑ m p = ∞` as soon as `S` contains a depth `e` with `m e ≠ 0`. The proof is the one of
+Milnor's lectures: an injection of the generation `k` with its two children into the generation `k+1` shows that
+the generation `k` carries at least the modulus of `e`, and the generations are disjoint (uniqueness of the
+parent, the depth increases). The relation of the sixteenth brick is `Child p (p+N)` for the *strict* children
+(`h(N) ≥ p+2`, `h(i) ≤ p+N-1-i` for `0<i<N`, where `h(j)` is the number of depths `d` with `z_j ∈ P_d(0)`); its
+parent is unique (at the first column of the nearer parent the semi-critical depth is at most `p₂-1` and at least
+`p₂+2`). A numerical check on the Fibonacci tableau (`x² - 1.8705…`) shows that the strict relation keeps the
+doubling of the generations in the subtree of the depths `4, 7, 9, 12, …` (no `z_j` with `h(j) ∈ {p, p+1}`, the
+*strictly excellent* depths), although a depth just after a return (`3, 6, 11, …`) has only one strict child.
+The next bricks have to prove, from the rule of the tableau, that a strictly excellent depth has two strict
+children, that the children of a strictly excellent depth are strictly excellent (the third rule of the tableau,
+for `h(j) = p+N` and for `h(j) = p+N+1`), that every depth beyond `h(1)` has a child, and that the child of an
+only child is strictly excellent.
+
+**Stage S3, nineteenth brick (2026-12-11): the combinatorics of the tableau, the excellent depths.**
+`Mlc/Foundations/FDynTableauComb.lean`, purely combinatorial over `h : ℕ → ℕ` with the two rules of the tableau
+(`RuleT`: the seventeenth brick's `puzzle_tableau_rule`; `RuleA`: `puzzle_child_preimage`). `tableau_chain`: for the
+first return `k` to `P_{p+1}(0)` of an excellent depth `p` (no column of semi-critical depth `p` or `p+1`), the columns
+`k + t`, `1 ≤ t ≤ h k - p`, have reach at most that of `k`, and the returns among the columns `t` of the shadow are
+the multiples of `k` with heights `h k - (j-1)k` (strong induction on `t`: the rule of the tableau copies the
+first returns into the shadow, and the preimage of a child, for `q = h k - t - 1`, forbids the reach to exceed
+that of `k`). `tableau_two_children`: an excellent depth has the strict child `k` and the strict child `N`, the first
+return after `k + (h k - p)`. `tableau_excellent_child`: a column of semi-critical depth `p+N` or `p+N+1` is
+carried by the strict child `N` to a column of semi-critical depth `p` or `p+1`, so the strict children of an
+excellent depth are excellent. `tableau_first_return_strict`: for `p > h 1` the first return is a strict child
+(a column of semi-critical depth `p+1` before a return would give `h 1 ≥ p`). `tableau_tsum_modulus_top` assembles
+these with the eighteenth brick: if the critical orbit is recurrent, the tableau obeys the two rules, the moduli
+satisfy `m p ≤ 2 m (p+N)` for the strict children, and some excellent depth `e ≥ 1` has `m e ≠ 0`, then `∑ m p = ∞`.
+What is left of Lemma 1 is the existence of an excellent depth: Milnor's `(d)`, that an only child is excellent
+(numerically the second child is then the first return after the column `w + k`, `w` the first witness of the child),
+which needs an induction on the chain of overlapping shadows, whose extensions can repeat up to three times in
+random tableaux obeying the two rules; without it the final theorem keeps the hypothesis of an excellent depth.
+
+**Stage S3, twentieth brick (2026-12-11): the critical orbit of the puzzle is a tableau, and the shrinking at an excellent depth.**
+`Mlc/Foundations/FDynTableauDyn.lean`. `exists_semiCritDepth`: over a ray datum with `0` in every domain, if no
+`z_j`, `j ≥ 1`, lies in all the pieces `P_n(0)`, there is `sd : ℕ → ℕ` with `z_j ∈ P_n(0) ⟺ n < sd j`.
+`tableau_rules_of_puzzle`: this `sd` obeys `RuleT` (`puzzle_tableau_rule`) and `RuleA` (`puzzle_child_preimage`).
+`puzzle_ring_modulus_strict_child`: a strict child has at least half the modulus of its parent
+(`puzzle_ring_modulus_child` with `n = p - 1`). `puzzle_shrinks_of_excellent_depth`: the conditional theorem. Over a ray
+datum, if `0` is in every domain, the closures of the depth-`1` pieces around the critical orbit miss the rays, no `z_j`
+lies in all the pieces `P_n(0)` (the nest does not hit the critical orbit), the orbit is recurrent (it returns to every
+`P_n(0)` after every time), and there is `e ≥ 1` with no `z_j`, `j ≥ 1`, in `P_{e-1}(0) ∖ P_{e+1}(0)` (an excellent
+annulus), then every connected subset of `⋂ P_n(0)` has at most one point. No finiteness of the pieces of depth `0` is needed.
+What is left to remove the hypothesis of an excellent depth is Milnor's `(d)`, and to remove the others is the discharge of
+`RayData`, the interior condition, and recurrence versus non-recurrence (the non-recurrent critical orbit is the twelfth
+brick).
+
+**Stage S3, twenty-first brick (2026-12-11): the existence of an excellent depth (Milnor's `(d)`) and the shrinking at a recurrent critical orbit.**
+`Mlc/Foundations/FDynTableauComb.lean`, `FDynTableauDyn.lean`. `tableau_shift`: a strict child `k` of `p` carries a
+column of semi-critical depth in `[p + k, h k + k - 1]` to the column `m + k` of semi-critical depth `h m - k`
+(the rule of the tableau for the lower bound, the preimage of a child for the upper bound). `tableau_no_pred`: for
+`p > h 1` no column before a return has semi-critical depth `p + 1`. `tableau_second_child_of_witness`: let `k` be the
+first return of `p > h 1`; if the child `p + k` is not excellent, with the first witness `w`, then the first return
+after `w + k` is a second strict child of `p` (the cases `i < w`, `i = w`, `w < i < w + k` and `i` not a return).
+`tableau_two_children_or_excellent`: every depth `p > h 1` has two strict children, or its only strict child is
+excellent. `tableau_tsum_modulus_top_of_rules`: with the two rules, recurrence, the halving of the modulus by a strict
+child and nonzero moduli, `∑ m d = ∞`, with no excellent depth assumed. `puzzle_shrinks_of_recurrent`: over a ray
+datum, if `0` is in every domain, the closures of the depth-`1` pieces around the critical orbit miss the rays, the
+critical orbit does not hit the nest and is recurrent, then every connected subset of `⋂ P_n(0)` has at most one point.
+What is left: the discharge of `RayData` and of the interior condition, and the passage between recurrence and
+non-recurrence (the latter is the twelfth brick).
+
+**Stage S3, twenty-second brick (2026-12-12): the critical orbit leaving the nest, recurrent or not.**
+`Mlc/Foundations/FDynTableauDyn.lean`. `fc_iterate_preimage_finite`: the preimage of a point by `f^n` is finite.
+`puzzle_shrinks_of_critical_orbit`: over a ray datum, with finitely many pieces of depth `0`, `0` in every domain, the
+closures of the depth-`1` pieces around the critical orbit missing the rays, and no `z_j`, `j ≥ 1`, in all the pieces
+`P_n(0)`, every connected subset of `⋂ P_n(0)` has at most one point. The recurrent orbit is the twenty-first brick. If
+the orbit is not recurrent, from some time `X` on it avoids `P_n(0)`, hence the critical value avoids `P_n` of every
+later orbit point, and the twelfth brick shrinks the pieces around `z_X`; `f^X` maps `⋂ P_j(0)` into `⋂ P_j(z_X)`, so
+a connected subset of `⋂ P_j(0)` maps to one point and lies in a finite preimage, hence is a point. What is left is the
+discharge of `RayData`, of the interior condition, of the count of the depth-`0` pieces, and the case where the
+critical orbit hits the nest (the renormalizable parameters).
+
+**Stage S3, twenty-third brick (2026-12-12): the pieces of depth `0` are finitely many.**
+`Mlc/Foundations/FDynPuzzleDepth0.lean`. `puzzle_depth0_finite`: over a ray datum and a level `ρ > 0`, the components of
+`{G < ρ} ∖ Γ` are finite in number. In the exterior, `ψ` carries the points `exp (2πiφ + s)`, `0 < s < ρ`, with `φ ∉ Θ + ℤ`
+onto `{0 < G < ρ} ∖ Γ` (`angle_of_mem_Γ`: a point of the rays has an angle in `Θ + ℤ`, by the injectivity of `ψ`); the reals off
+a finite set are covered by finitely many order-connected sets (`exists_finite_ordConnected_cover`), each of which gives a
+connected sector (`sectorSet`), so the exterior part is a finite union of connected sets in `{G < ρ} ∖ Γ`. In the interior,
+`exists_pos_green_of_piece_zero`: a component of `{G < ρ} ∖ Γ` with `G = 0` everywhere lies in `K`, which meets `Γ` only at the
+landing point `α` (`Γ_inter_K`); such a component is open, closed in the connected set `ℂ ∖ {α}`, so it contains `ℂ ∖ {α}`,
+while `K` is bounded. Hence every component meets a sector, contains it, and the number of components is at most the number of
+sectors. The theorem `puzzle_shrinks_of_critical_orbit` no longer assumes the finiteness of the depth-`0` pieces. What is left:
+the discharge of `RayData` and of the interior condition, and the case where the critical orbit hits the nest.
+
+**Caveat on the interior condition (2026-12-12), for the bricks twelve to twenty-three.** The theorems that assume the
+interior condition at *every* orbit point (`closure (piece 1 (f^[j] 0)) ∩ Γ = ∅` for all `j`) are conditional on a
+hypothesis that fails in the simplest examples, so they say nothing there. This is an argument by hand, not formalized.
+At `c = −2` the rays of angles `1/3` and `2/3` land at `α = −1` and cut the domain of depth `0` into a left and a right
+sector, and `c = −2` lies in the left one. The piece `P_1(0)` is the component of `f⁻¹(left sector)` through `0`, whose
+real trace is `(−1, 1)`: its closure contains `α ∈ Γ`, so the condition fails at `j = 0`. The piece `P_1(c)` is the
+component of `f⁻¹(right sector)` through `−2`, whose trace is `[−2, −1)`: its closure contains `α`, so it fails at `j = 1`.
+The cause is general. Every depth-`0` sector touches `α`, and `f⁻¹` of a sector has two components, one adjacent to `α` and
+one adjacent to `−α`; the condition holds at `j` only if `z_j` lies in the component adjacent to `−α`, and an orbit
+that is not confined to such components violates it. What the argument of Yoccoz uses is weaker: the *critical rings* are
+genuine annuli, `closure P_{n+1}(0) ⊆ P_n(0)`, for all `n` from some depth on (for a ring of depth `p`, the images
+`f^i(P_{p+1}(0))` are then compactly nested in `f^i(P_p(0))` by properness, with no condition at the intermediate
+points). The lemmas of the bricks ten to sixteen state the condition at the depth-`1` pieces of every intermediate orbit
+point, which is stronger than needed. A statement with the genuineness of the ring at the last step only has to be
+re-derived in `puzzle_ring_modulus_orbit_lower` and in the transport lemmas; until then the theorems
+`puzzle_shrinks_of_nonrecurrent`, `puzzle_shrinks_of_excellent_depth`, `puzzle_shrinks_of_recurrent` and
+`puzzle_shrinks_of_critical_orbit` apply to the parameters whose orbit stays in the components adjacent to `−α`
+at every depth `1`, a class that excludes the example checked by hand and that is not known to contain any parameter of interest.
+
+**Stage S3, twenty-fourth brick (2026-12-12): genuine critical rings in place of the interior condition.**
+`Mlc/Foundations/FDynPuzzleNested.lean`. `isProperMap_iterate_fc`: `f^n` is proper, hence a closed map.
+`NestedAt n y` is `closure P_{n+1}(y) ⊆ P_n(y)` (the ring of depth `n` around `y` is a genuine annulus), and
+`NestedAt.iterate` carries it along the orbit: `NestedAt n y ⟹ NestedAt (n − i) (f^i y)`, because `f^i` maps the two
+pieces onto the pieces around `f^i y` and the closure of an image under a closed map is the image of the closure.
+`puzzle_ring_modulus_orbit_nested`: the transport of the modulus along an orbit (tenth brick) with the genuineness of the
+rings of depths `n + N` and `n + N + 1` around `y` in place of the interior condition at every intermediate orbit point;
+`puzzle_ring_modulus_child_nested` and `puzzle_ring_modulus_strict_child_nested` follow. `Tableau.tableau_tsum_modulus_top_from`:
+the counting of the descendants above a depth `L`, with the moduli and the halving needed only there.
+`puzzle_shrinks_of_recurrent_nested`: over a ray datum, with `0` in every domain, a recurrent critical orbit that does not
+hit the nest, and `closure P_{n+1}(0) ⊆ P_n(0)` for all `n ≥ N₀`, every connected subset of `⋂ P_n(0)` has at most one
+point. The interior condition at the orbit points is gone from the recurrent route; the hypothesis left is the
+genuineness of the critical rings from some depth on, which is the form in which the argument of Yoccoz uses it, and whose
+proof is open here. The non-recurrent route (`puzzle_shrinks_of_nonrecurrent`) still assumes the interior condition along
+the orbit.
+
+**Stage S3, twenty-fifth brick (2026-12-12): one genuine critical ring, propagated along the tableau.**
+The hypothesis of the twenty-fourth brick, all critical rings genuine from a depth `N₀` on, is never met by a recurrent
+critical orbit. The closure of `P_1(0)` contains `±α`, because `P_1(0)` is symmetric and `f` maps it onto a sector at `α`
+whose closure contains `α`. So the ring of depth `0` around any point of `P_1(0)` is degenerate. Rings pull back as well as
+push forward (`NestedAt.of_iterate`, below), so the ring of depth `n` around `0` is genuine exactly when the ring of depth `0`
+around `z_n` is. A recurrent orbit visits `P_1(0)` infinitely often. For the same reason the interior condition of the bricks
+twelve to twenty-three already fails at `j = 0`, for every parameter. This argument is by hand; the fact that every sector
+at `α` has `α` in its closure is not formalized. The form that Yoccoz uses is one genuine ring, propagated along the tableau.
+`Mlc/Foundations/FDynPuzzleNested.lean`:
+* `NestedAt.of_iterate`: a genuine ring around `f^N y` pulls back to a genuine ring around `y`.
+* `GoodDepth q`: the rings of depths `q − 1` and `q` around `0` are both genuine.
+* `goodDepth_strict_child`: a good depth passes to its strict children, because a strict child comes from a return
+  `z_N ∈ P_{q+1}(0)`.
+* `Tableau.tableau_tsum_modulus_top_good`: the counting of the twenty-first brick restricted to a hereditary set of depths.
+* `puzzle_shrinks_of_good_divergent`: divergent moduli at good depths shrink the pieces, with the degenerate rings counted as
+  `0`. One parity class of good depths carries the divergence. Each genuine ring around a continuum has a finite modulus, so
+  that class is infinite. Its enumeration has gaps of at least `2`, so `P_{ℓ j} ⊇ P_{ℓ j + 1} ⊇ P_{ℓ (j+1)}` are compactly
+  nested.
+* `puzzle_shrinks_of_recurrent_root`: over a ray datum, with `0` in every domain, a recurrent critical orbit that does not
+  hit the nest, and one `r` such that `c ∉ P_r(0)` and the closures of the depth-`1` pieces around `z_r` and `z_{r+1}` miss
+  the rays, every connected subset of `⋂ P_n(0)` has at most one point.
+
+The hypothesis is checked at one finite depth, and only two orbit points enter it. Whether such an `r` exists for every
+recurrent non-renormalizable parameter is open here. Classically one starts from a puzzle adapted to the parameter.
+
+**Stage S3, twenty-sixth brick (2026-12-12): the non-recurrent route without the interior condition.**
+`Mlc/Foundations/FDynPuzzleNested.lean`. Good depths and the shrinking by divergent moduli at good depths
+(`GoodDepthAt`, `puzzle_shrinks_of_gapped_good`, `puzzle_shrinks_of_good_divergent`) now work around any point `y`, not
+only around `0`.
+* `puzzle_shrinks_of_nonrecurrent_good`. The hypotheses: `y` lies in every domain; the critical value is in no piece
+  `P_m(f^{i+1} y)`; and infinitely often two consecutive orbit points `f^j y`, `f^{j+1} y` lie in depth-`1` pieces whose
+  closures miss the rays. Then the pieces around `y` shrink. At those times the rings of depths `m` and `m + 1` around
+  `f^{j−m} y` are genuine. There are finitely many pieces of depth `m + 2`, so these rings have a modulus at least some
+  `δ > 0`. The orbit from `y` is univalent, so it carries `δ` to the ring of depth `m + j − m + 1` around `y`, which is a
+  good depth (`puzzle_ring_modulus_orbit_nested`, `NestedAt.of_iterate`). This gives infinitely many good depths with
+  modulus at least `δ`.
+* `puzzle_shrinks_of_critical_orbit_good`. The hypotheses: a ray datum; `0` in every domain; no point `z_j`, `j ≥ 1`, in
+  all the pieces `P_n(0)`; and infinitely often two consecutive points of the critical orbit in depth-`1` pieces whose
+  closures miss the rays. Then the pieces around the critical point shrink, recurrent or not. The recurrent case takes such
+  a pair beyond the critical value as the root of the twenty-fifth brick. The other case uses the theorem above at a point
+  of the orbit that has left the critical piece, and pulls back by the finite preimage.
+
+The interior condition, which is never met, is gone from the shrinking of the critical nest. The new hypothesis is implied
+by it and is checked on pairs of orbit points. It is not vacuous: the depth-`1` pieces at `−α` lie strictly inside the
+critical sector, so their closures miss the rays at `α` (by hand). Whether it holds for every non-renormalizable parameter
+is open here.
+
+**Stage S3, twenty-seventh brick (2026-12-12): one genuine ring at a time.**
+The hypothesis of the twenty-fifth and twenty-sixth bricks, two consecutive critical orbit points in depth-`1` pieces whose
+closures miss the rays, is too strong (by hand). Let the rays at `α` cut `q` sectors. Outside the critical sector, every
+depth-`1` piece is adjacent to `α`. The pieces at `−α` (the good ones) all lie in the critical sector, and the piece `B_i`
+maps onto the sector `S_i`. So a good pair needs `z_j` in the good piece over the critical sector, with `z_{j+1}` in a good
+piece again. That is one depth-`2` piece. Take a critical orbit in the `1/3`-limb that follows `B_1 → A_1 → B_1 → …`: it has
+no good pair, yet it has infinitely many genuine critical rings. The pair came from the outer containment `hnestUp` in
+`ringMod_le_of_injOn`, and this brick removes it.
+* `Mlc/Foundations/FDynPuzzleNull.lean`, `volume_frontier_piece`: over a ray datum, the frontier of every puzzle piece has
+  zero area. The facts behind it:
+  * Rays and equipotentials are images of a line under maps differentiable on it, through the inverse Böttcher coordinate.
+  * The frontier of the depth-`0` domain lies in their union.
+  * The preimage of a null set under `z ↦ z² + c` is null (`volume_preimage_fc_null`, area formula with multiplicity two).
+  * The frontier of a component of an open set lies in the frontier of the set.
+* `Mlc/Foundations/FDynPuzzleSingle.lean`:
+  * `Qc.extLength_joinFamily_image_le_of_closure`: the push-forward of a metric with the ring in the closure of an open
+    set `U` whose frontier is null; only the fibres in `U` are counted.
+  * `ringMod_le_of_injOn_single`: the univalent step with only the image ring genuine.
+  * `puzzle_ring_modulus_orbit_single`, `puzzle_ring_modulus_strict_child_single`: the transport and the halving from the
+    genuineness of the ring that is measured.
+  * `puzzle_shrinks_of_interleaved`, `puzzle_shrinks_of_nested_divergent`: divergent moduli of the genuine rings shrink
+    the pieces. Along the enumeration of the genuine depths the even or the odd terms diverge, and the other terms
+    interleave, which gives the compact nesting.
+  * `puzzle_shrinks_of_recurrent_single`, `puzzle_shrinks_of_nonrecurrent_single`: the two cases.
+  * `puzzle_shrinks_of_critical_orbit_single`: over a ray datum, with `0` in every domain, no `z_j` (`j ≥ 1`) in all the
+    pieces `P_n(0)`, and infinitely many `z_j` in depth-`1` pieces whose closures miss the rays, the pieces around the
+    critical point shrink, recurrent or not.
+
+The ring of depth `j` around `0` is genuine exactly when `z_j` lies in such a piece (`NestedAt.iterate`,
+`NestedAt.of_iterate`). So the hypothesis says that infinitely many critical rings are genuine. Equivalently, the critical
+orbit is not eventually trapped in the depth-`1` pieces adjacent to `α`. Classically that trapping is excluded for the
+parameters not renormalizable at `α` (Yoccoz, via a thickened puzzle and a polynomial-like restriction). That step is not
+formalized.
+
+**Stage S3, twenty-eighth brick (2026-12-12): the trapped critical orbit.**
+`Mlc/Foundations/FDynPuzzleTrapped.lean`. The shrinking of the critical nest needs infinitely many genuine critical rings.
+This brick separates the complementary case.
+* `PuzzleBase.nestedAt_iff_interior`: the ring of depth `n` around `y` is genuine exactly when the closure of the depth-`1`
+  piece around `f^n y` misses the rays. So the hypothesis of the twenty-seventh brick is literally "infinitely many critical
+  rings are genuine" (`puzzle_shrinks_of_infinitely_many_genuine`).
+* `CriticalTrapped B`: from some time on, every point of the critical orbit lies in a depth-`1` piece whose closure meets
+  the rays.
+* `critical_nest_shrinks_or_trapped`: over a ray datum, the critical nest shrinks, or the critical orbit is trapped. This is
+  a logical dichotomy; its content is that the shrinking half is proved.
+* `CriticalTrapped.nest_touches`: for a trapped orbit, `closure P_{n+1}(0)` meets `∂P_n(0)` for every `n` from some depth on.
+  The critical nest touches itself at every depth.
+* `CriticalTrapped.exists_recurrent_piece`: a trapped orbit returns infinitely often to one fixed depth-`1` piece whose closure
+  meets the rays (the depth-`1` pieces are finitely many).
+
+By hand, not formalized: the trapped case is where the renormalization theory lives. The orbit stays in the sectors at `α`,
+which `f` permutes with the rotation number of `α`. The self-touching nest is the signature of a satellite renormalization, and
+the unbounded satellite case is the open problem 4.3. Whether the classical hypothesis (not renormalizable at `α`) excludes the
+trapped case is the Yoccoz step that is not formalized here. A formal proof needs polynomial-like maps and straightening,
+which Mathlib does not have.
+
+**Stage S2/S3, twenty-ninth brick (2026-12-12): the ray datum from a periodic ray landing at a fixed point.**
+`Mlc/Foundations/FDynRayDatum.lean`.
+* `IsInvBottcher.tendsto_extRay_of_iterate`: if the ray of angle `θ` lands at `z`, the ray of angle `2^k θ + m` lands at
+  `f^k z`. This is the converse direction of `tendsto_iterate_extRay`, by the rescaling `s ↦ s / 2^k`.
+* `exists_rayData_of_periodic_landing`: if the ray of a periodic rational angle `q` (`2^p q = q + m`, `p ≥ 1`) lands at a
+  *fixed* point `α`, then the cycle `{fract (2^k q) | k < p}` is a ray datum at `α`. All the rays of the cycle land at `α`,
+  because `f α = α`; the cycle is closed under doubling by construction.
+* `exists_rayData`: for every `c ∈ M` there are `ψ` and a ray datum with `0 ∈ Θ`. The ray of angle `0` is fixed by
+  doubling, so it lands at a fixed point of `f` (the point `β`, by the periodic landing of the second brick of S2).
+
+What is discharged and what is not. The hypothesis `RayData` is now a theorem for the cycle `{0}`: one ray at `β`. That
+datum cuts the disc into a single piece at depth `0`, so it carries no information about the critical nest; it is
+unconditional but weak. The datum that the shrinking theorems need has `q ≥ 2` rays at the fixed point `α` (for `c` outside
+the main cardioid, a cycle of rays with rotation number `p/q`). To produce it, a periodic angle `q ≠ 0` whose ray lands at a
+*fixed* point has to be found for each parameter. This is the Douady–Hubbard theorem on the limbs (Milnor, §18; Douady–Hubbard,
+exp. VIII), which uses the classification of the landing points (repelling or parabolic, the snail lemma or the hyperbolic
+metric) and the existence of a ray landing at `α`. It is not formalized here. Without it the downstream theorems stay
+conditional on a datum with `2 ≤ #Θ`.
+
+**Stage S2, thirtieth brick (2026-12-12): the landing point is not attracting.**
+`Mlc/Foundations/FDynLandingType.lean`.
+* `not_attracting_of_mem_J`: a periodic point `z ∈ J_c` of period `p` has `‖(f^p)'(z)‖ ≥ 1`. If `‖(f^p)'(z)‖ < 1`, then
+  `f^p` contracts a ball about `z` into itself (from the little-o form of the derivative), the orbits of the points of
+  the ball stay bounded (`f^b` of a compact set for `b < p`), so the ball lies in `K_c` and `z` is interior to `K_c`,
+  against `J_c = ∂K_c`.
+* `IsInvBottcher.landing_not_attracting`: the landing point of a periodic ray has `‖(f^p)'(z)‖ ≥ 1`.
+* `RayData.one_le_norm_two_mul`: the fixed point `α` of a ray datum has `‖2 α‖ ≥ 1`.
+
+So the landing point is repelling, parabolic or irrationally indifferent. What is left of the classification (by hand, not
+formalized): a Siegel disc is inside `K_c`, so the same argument excludes a Siegel point once its linearization is known; a
+Cremer point cannot be excluded this way, and the snail lemma (or the hyperbolic metric of `ℂ` minus the closure of the
+postcritical set) is what rules it out as the landing point of a ray. The parabolic case is the Leau–Fatou flower, with the
+rays of rotation number `0`. The existence of a ray landing at `α` is the other half of the Douady–Hubbard theorem.
+
+**Snail lemma: what was tried and why it does not close quickly (2026-12-12).** The Cremer case of the landing point
+(`|λ| = 1`, `λ ≠ 1`, `λ` not a root of unity) is what the snail lemma excludes. A direct attempt, by hand, for an invariant
+ray `f(γ(s)) = γ(2s)` gave the following; none of it is in Lean.
+* In the logarithmic coordinate `w = log (z − z₀)` the lifted ray satisfies `γ̃(2s) − γ̃(s) = iφ' + ε`, `|ε| ≤ C e^{Re γ̃(s)}`,
+  with `φ' ≠ 0` an integer shift of `arg λ` (the shift is constant by continuity). So the ray winds by `φ'` per halving of `s`.
+* Writing `r_n = |γ(2^{-n}) − z₀|`, one gets `r_{n+1} ≥ r_n (1 − C r_n)`, hence `r_n ≳ 1/n`. For irrational `λ` every term
+  `z^k` is non-resonant, so a polynomial change of coordinates gives `f = λ z + O(z^{N+1})` for any `N` (finite order, no small
+  divisor problem), and then `r_n ≳ n^{-1/N}`.
+* Neither bound contradicts `r_n → 0`: a hyperbolic spiral `r ≈ 1/θ` is injective and lands. The Hölder estimate
+  `G(z) ≤ M |z − z₀|^κ` (elementary, from `|f'| ≤ L` and `G ∘ f = 2 G`) only gives `G` very small along the ray, which is
+  consistent. Injectivity of the ray alone is also consistent. So the contradiction is not purely analytic or purely
+  topological in this form; it needs the interplay that Milnor's proof of the Snail Lemma uses, which I could not recover, and
+  the text was not available (the ar5iv rendering has only §1–2 of the lectures).
+* The case `λ` a root of unity `≠ 1` needs the Leau–Fatou petals: the arcs `A_n = g^n(A_0)` must cross the repelling axis,
+  where `g^q` pushes points away from `z₀`.
+
+Superseded by the next paragraph: the proof was found afterwards (Milnor, Lemma 13.2). Consequence at the time: the classification of the landing points stays an open input. The formal statement needed downstream is only
+"the multiplier of `f^p` at the landing point of a periodic ray is not `e^{2πi t}` with `t ≠ 0` mod `1`".
+
+**Snail lemma: the source found, and the cost of formalizing it (2026-12-12).** The proof is Milnor, *Dynamics in one complex
+variable*, Lemma 13.2 in the lecture-notes version (arXiv math/9201272; Lemma 16.2 in the book), with the corollary 13.3 used in
+the proof of the landing theorem 18.1: a path `p : (0,∞) → U ∖ {0}` with `p(t) → 0` and `f(p(t)) = p(t+1)` forces `|λ| < 1` or
+`λ = 1` (Buff–Chéritat state it and refer to Milnor). The argument, for `|λ| = 1`, `λ ≠ 1`:
+1. Lift to `Z = log z`: `P(t) = X(t) + iY(t)`, `P(t+1) = P(t) + ic + o(1)`, and `F(Z) = Z + ic + o(1)` as `X → −∞`, `c ≠ 0`,
+   say `c > 0`. On some half-plane `X < X₀` the map `F` is univalent and `Y` grows by at least `c/2` per step.
+2. The path `P`, for `t ≥ t₀`, cuts the half-plane `Y > Y(t₀)` into components. Let `V₀` be the one whose every horizontal
+   section is unbounded to the left. Then `V₀ ⊂ {X < X₀}`, and `F` maps `V₀` injectively into itself: `F(V₀)` is connected,
+   avoids the path (an `F`-image meeting `P` would be the `F`-image of a path point, and `F` is injective), so it stays in the
+   same component.
+3. Every orbit in `V₀` has `Y → ∞`, hence `X → −∞`, because `V₀` lies to the left of the path.
+4. `V = exp(V₀) ∪ {0}` is open (it contains a punctured disc), `f(V) ⊂ V`, every orbit in `V` tends to `0`, and `V` omits the
+   points of the path. So `f^n → 0` locally uniformly near `0` (Montel), and then `(f^n)'(0) = λ^n → 0`, against `|λ| = 1`.
+
+The cost. Step 1 needs the lift of a path through `exp` and a uniform `o(1)` estimate for `F`. Step 2 is the planar separation
+of a half-plane by a path that is not injective, with both ends at infinity; Mathlib has no Jordan curve theorem, and the
+separation is the real work. Step 4 needs the logarithm of `f(z)/z` as a holomorphic function and Montel (available) with
+Weierstrass for derivatives. I estimate several bricks, with step 2 the risk. The case of a root of unity `λ ≠ 1` is covered by
+the same argument (nothing used `λ` irrational). Parts of the repository that help: `janiszewski`, `isConnected_compl_arc`, the
+winding numbers of `FDynRaySep`.
+
+**Problem 4.3, first step (2026-12-12): the pacman, the first return to the critical piece.** `Mlc/Foundations/FDynPacman.lean`.
+* `PuzzleBase.IsPacman m k`: `k` is the least positive time at which the critical orbit returns to `P_m(0)`, and `0` lies in the
+  depth-`m + k` domain. `exists_isPacman_of_return`: a critical orbit that returns to `P_m(0)` has such a first return.
+* `pacman_double_cover`: if `k + 1` is the first return time, `P_{m+k+1}(0) = f⁻¹(P_{m+k}(c))` (the whole preimage of the piece
+  through the critical value, degree `2`), `f^k` is injective on `P_{m+k}(c)` with image `P_m(0)`, and `f^{k+1}` maps `P_{m+k+1}(0)`
+  onto `P_m(0)`. The injectivity uses `puzzle_iterate_injOn_shifted` (the shifted form of `puzzle_iterate_conformal`: depth `m + N`
+  to depth `m`) and the first-return condition, which says that no `f^j(P_{m+k+1}(0))`, `0 < j ≤ k`, contains `0`.
+* `PuzzleBase.Genuine m k` (the closure of the domain lies in the range: the quadratic-like case; `genuine_of_nestedAt`) and
+  `pinch_mem_Γ`: a point of the closure of the domain outside the range is mapped into `Γ` by `f^m`. A first return that is not
+  genuine is pinched against the rays.
+By hand: for a satellite renormalization the pinch point is `α` and this return is Lyubich's pacman; the a priori bounds are bounds
+on the moduli of the annuli around it. Not proved: that the pinch is `α`, that the domain is a disc with the range (each piece is
+simply connected, third brick), the dependence of the moduli on the relative period `q`. Those need `q ≥ 2` rays at `α`.
+
+**Problem 4.3, second step (2026-12-12): the modulus of the rings around the return.** `Mlc/Foundations/FDynPacman.lean`.
+* `pacman_ring_modulus`: if `k + 1` is the first return time to `P_m(0)`, `m ≤ n`, and the rings of depths `n + k + 1` and
+  `n + k + 2` around `0` are genuine, then `mod(P_{n+1}(v) ∖ P_{n+2}(v)) ≤ 2 · mod(P_{n+k+2}(0) ∖ P_{n+k+3}(0))` for `v = f^{k+1}(0)`.
+  It is `puzzle_ring_modulus_orbit_nested` for the orbit `0, f 0, …, f^k 0` with one critical step (the first); the univalent steps
+  `i = 1, …, k` are exactly what the first-return condition gives (`IsPacman.zero_not_mem_deep`).
+* `pacman_ring_modulus_recurrent`: if moreover `v ∈ P_{n+2}(0)`, then `mod(P_{n+1}(0) ∖ P_{n+2}(0)) ≤ 2 · mod(P_{n+k+2}(0) ∖
+  P_{n+k+3}(0))`. So along a chain of returns the moduli lose at most a factor `2` per return, independently of the return time
+  `k + 1`; this is the quantity that Problem 4.3 asks to bound below uniformly in the relative period.
+Caveat: the hypothesis is two genuine rings at depths `n + k + 1`, `n + k + 2`, which fails exactly when the return is pinched
+(`pinch_mem_Γ`). For a satellite renormalization the rings of the pacman are not genuine, so the next step is the modulus of the
+ring of the pacman *cut at `α`* (a ring in the complement of the rays), which needs the datum with `q ≥ 2` rays at `α`.
+
+**Problem 4.3, third step (2026-12-12): the pacman ring cut at the rays.** `Mlc/Foundations/FDynPacmanCut.lean`.
+* The ring `closure P_a(y) ∖ P_b(y)` of a pinched return has modulus `0` (the frontiers touch). The *cut* ring removes
+  `Γ_s = (f^s)⁻¹(Γ)`: `ringModCut s a b y` is the extremal length of the curves of `ringAB a b y ∖ Γ_s` joining `∂P_b ∖ Γ_s` to
+  `∂P_a ∖ Γ_s`. A curve of the cut ring ends on the equipotential part `{G = ρ/2^a}` of the outer frontier (the rest of
+  `∂P_a` lies in `Γ_a ⊆ Γ_s`), which is at a positive distance from `{G ≤ ρ/2^b}`, so `ringModCut_pos` holds for `a < b`
+  and `a ≤ s`, with the test metric `1_G`.
+* `ringModCut_le_two_mul`, `ringModCut_le_of_injOn`: the pull-back inequalities of `ringModAB` with `s ↦ s + 1`, and no
+  genuineness hypothesis. Both facts that needed genuineness are replaced by the cut: a point of `closure P_{a+1}(x) ∖ P_a(x)`
+  is mapped by `f^a` into `Γ` (`mem_cutSet_of_closure_diff`, the general form of `pinch_mem_Γ`), and the images of the two
+  frontiers lie on different equipotentials (`cut_disjoint`).
+* `cut_ring_modulus_orbit` and `pacman_cut_ring_modulus`: `mod_cut^s(P_{n+1}(v) ∖ P_{n+2}(v)) ≤ 2 · mod_cut^{s+k+1}(P_{n+k+2}(0) ∖
+  P_{n+k+3}(0))`, `v = f^{k+1}(0)`, `s ≥ n + 1`, for every first return, pinched or not. The orbit steps are the ones of
+  `pacman_ring_modulus` (`pacman_orbitSteps`).
+What this is not: the cut modulus is at least the modulus of the ring (a subfamily of curves has a larger extremal length), so it
+does not bound a diameter and gives no shrinking; and it is the modulus in the plane cut along `Γ_s`, with `s` growing by one
+per return, not the modulus of the pseudo-Siegel annulus of the survey. A uniform lower bound of `mod_cut` in the relative
+period, the content of Problem 4.3, is not proved; for it one would have to compare `mod_cut` with the modulus of the Siegel-type
+annulus around the pacman, which needs `q ≥ 2` rays at `α`.
+
+**Problem 4.4, first step (2026-12-12): the first return map and the virtual return.** `Mlc/Foundations/FDynVirtualReturn.lean`.
+The register entries R115, R131 and R237 ask for a faithful virtual return; the survey builds it on a quadratic-like map extended
+along curves, which Mathlib cannot express. What the puzzle gives is the first return map to a piece, and with it the shape of
+the regime:
+* `ReturnsAt m x z j` (`j` is the first return time of `z ∈ P_m(x)` to `P_m(x)`); `returnDomain`; for `z` returning at `j` the
+  branch `P_{m+j}(z)` lies in `P_m(x)`, `f^j` maps it onto `P_m(x)`, the time is constant on it (`ReturnsAt.const`), two branches are
+  equal or disjoint (`returnBranch_eq_or_disjoint`), the domain is open, and the return map `retMap` and the virtual Julia set
+  `virtualJulia` (the points that return forever) are defined, the latter forward invariant.
+* `firstReturn_univalent_or_pacman`: for the critical piece `P_m(0)`, a branch containing `0` is the pacman (`IsPacman m j`) and
+  every other branch is injective: the first return map has at most one critical point, in the central branch.
+* `virtual_branches_univalent`: if the critical orbit does not return (`NonReturning m`), every branch is a conformal isomorphism
+  onto `P_m(0)`: infinitely many univalent sheets and no critical point, the shape of the near-degenerate regime.
+* `critical_return_dichotomy`: for a critical orbit that avoids the rays, `NonReturning m ∨ ∃ k, IsPacman m k`.
+This is the singular-value count of R115 in the puzzle model (one critical value, the image of the central branch, and none when
+the critical orbit does not return). Not proved: that the virtual Julia set is a Cantor set (the sheets are not shown to shrink
+by a uniform contraction), the moduli of the virtual levels, any chain of virtual levels (nested returns) and the dependence on the
+parameter; the survey's virtual hull is a different object (a hull in `K_c` of a Cantor small Julia set).
+
+**Problem 4.4, second step (2026-12-12): a chain of nested virtual returns.** `Mlc/Foundations/FDynVirtualChain.lean`.
+* `exists_retMap_iterate`, `retMap_eq_iterate`: if `U' = P_{m'}(x') ⊆ U = P_m(x)`, then for `z` returning to `U'` the first return
+  map to `U'` is an iterate `R_U^ℓ`, `ℓ > 0`, of the first return map to `U`, and the intermediate points `R_U^i z`, `i < ℓ`, are in the
+  domain of `R_U` (strong induction on the return time: the first return to `U` comes no later than the return to `U'`).
+* `returnDomain_mono`, `virtualJulia_mono`: the domain of the return and the virtual Julia set of the smaller piece lie in those of
+  the larger one.
+* `NonReturning.mono`: a non-returning critical orbit at depth `m` is non-returning at every depth `m' ≥ m`, so a virtual return stays
+  virtual along the critical nest; `virtual_chain` collects the chain: all levels non-returning, `J_{ℓ(i+1)} ⊆ J_{ℓ i}`, all branches
+  conformal isomorphisms onto the level piece.
+The relative period of a level over the previous one is the number `ℓ` of iterates of the previous return map; it is the quantity
+that Problem 4.4 has to control in the near-degenerate regime, and nothing here bounds it. Not proved either: the moduli of the
+annuli `P_{ℓ i}(0) ∖ P_{ℓ(i+1)}(0)` along the chain (they are rings of the puzzle, so `ringMod` and the cut moduli apply, but the
+lower bound for the sheets is the open input), the contraction of the sheets (Cantor property), and a parameter-dependent chain.
+
+**Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
+lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
+theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
+already in Lean: the cyclic-order rotation (`FFormRotation`, entry R226 is stale), Wielandt's exponent and the covering time
+(`FNewWielandt*`, `FNewCoveringTime`, entry R30), the width calculus and the growth classes (R233). What remains is dynamical:
+* **4.3 (unbounded satellite).** The puzzle framework proves that the critical nest shrinks unless the critical orbit is
+  *trapped* (`critical_nest_shrinks_or_trapped`): from some time on every critical orbit point lies in a depth-1 piece whose
+  closure meets `Γ`. For a satellite renormalizable `c` the trapping is exactly the pinching of the little Julia set at its
+  `α`-fixed point: the return map to the critical piece is a degree-2 map whose domain touches its range at `α`, so it is a
+  *pacman*, not a quadratic-like map. The a priori bounds of the problem are bounds on the moduli of the annuli around such a
+  pacman uniformly in the relative period `q`. The first Lean-reachable object is the definition of the pacman return map
+  over a `RayData` with `q ≥ 2` rays at `α` (done in the paragraph above for a general base; the pinch at `α` is the part that needs the datum), with
+  the proof that the rings of the next level are genuine *relative to the pacman* (the critical nest of the next level
+  stays off the rays of the previous one); that needs the datum `q ≥ 2`, hence the classification of the landing point.
+* **4.4 (virtual molecule).** Nothing of the puzzle framework applies to a parameter outside `M`'s satellite chain before the
+  virtual return map is defined; entries R115, R131 and R237 (a faithful `VirtualJuliaNest`) are the foundation, and are
+  definitions, not estimates.
+* **What is published**: Dudko–Lyubich (arXiv 1808.10425, bounded satellite type, by pacman renormalization), Cheraghi–Shishikura
+  (growth `QG_N`), Levin (arXiv 0710.4406), Dudko's note (arXiv 2512.24171, the two problems). No 2026 preprint on the
+  unbounded satellite case was found.
+
+Assessment: the pacman route is the one on which a statement could improve on the literature, but each step needs the datum
+`q ≥ 2` (Douady–Hubbard, snail lemma, landing at `α`) plus polynomial-like maps and straightening, none of which is in Mathlib.
+So the cost to the first estimate that the literature lacks is far above one session, and nothing is claimed.
+
+**Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
+point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
+done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
+`f^n` on pieces that avoid the critical value (fourth brick), the critical piece (fifth brick: the
+whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
+Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
+shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick) and the ray datum is discharged for one ray (twenty-ninth brick); the landing point is shown not to be attracting (thirtieth brick); the next bricks are the datum with `q ≥ 2` rays at `α`, which needs the rest of the classification of the landing points (the snail lemma), the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
+count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
+second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
+(repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
+number of rays landing at a point and their rotation number, and the cycle of rays at `α`. That is
+what the Yoccoz puzzle (S3) starts from. It gives milestones but no share of
+`classes_share`. The abstract width-tower model of the previous stages is exhausted (the tower
+`factTower` satisfies the Teichmüller bound with a multiplier linear in the period and the linear
+dichotomy, and has no a priori bounds), so further passages of Problems 4.3 and 4.4 need the
+dynamics of the levels.
 
 ## Quantitative progress metrics
 

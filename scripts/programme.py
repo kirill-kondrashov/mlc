@@ -174,6 +174,29 @@ RECORD_ARGUMENT_ROOTS = (
     "MLC.Research.WidthTower.exists_jumpCap_iff",
     "MLC.Research.bounded_of_exists_double_window",
 )
+# The results of Mlc/Research/RunawayGap.lean, FastSatellite.lean, ShrinkingTail.lean,
+# BoundedWindows.lean and PublishedCriteria.lean that no other result uses: the tower with windows
+# of bounded relative period, the fast words, and the criteria of the literature.
+BOUNDED_WINDOWS_ROOTS = (
+    "MLC.Research.WidthTower.width_le_linear_of_sparse_thresholds",
+    "MLC.Research.WidthTower.aPrioriBounds_of_period_bound",
+    "MLC.Research.WidthTower.not_summable_one_div_width",
+    "MLC.Research.ae_aPrioriBounds_of_integrable_log",
+    "MLC.Research.FastChain.exists_limit_of_frequently_fast",
+    "MLC.Research.FastChain.convergent_centre_mem_residual",
+    "MLC.Research.FastChain.thr_pos",
+    "MLC.Research.FastChain.shrinking_forall_or_dense_compl",
+    "MLC.Research.FastChain.shrinking_measure_zero_or_one",
+    "MLC.Research.WidthTower.eventually_large_window_of_not_aPrioriBounds",
+    "MLC.Research.exists_uniform_lower_bound_of_identDistrib",
+    "MLC.Research.ae_aPrioriBounds_of_independent_periods",
+    "MLC.Research.FastChain.generic_shrinking_and_bounded_windows",
+    "MLC.Research.Geometry.unboundedJumpCap_iff_fastNoRunaway",
+    "MLC.Research.Geometry.virtual_lemmas_iff_fastNoRunaway",
+    "MLC.Research.WidthTower.aPrioriBounds_of_geometric_mean",
+    "MLC.Research.WidthTower.quadGrowthTail_not_hasBoundedWindows",
+    "MLC.Research.exists_fast_tower_outside_published",
+)
 # The results of Mlc/Research/ContractionModel.lean that no other result uses.
 CONTRACTION_MODEL_ROOTS = (
     "MLC.Research.ContractionModel.schwarz_pick",
