@@ -2283,7 +2283,7 @@ ray `f(γ(s)) = γ(2s)` gave the following; none of it is in Lean.
 * The case `λ` a root of unity `≠ 1` needs the Leau–Fatou petals: the arcs `A_n = g^n(A_0)` must cross the repelling axis,
   where `g^q` pushes points away from `z₀`.
 
-Consequence: the classification of the landing points stays an open input. The formal statement needed downstream is only
+Superseded by the next paragraph: the proof was found afterwards (Milnor, Lemma 13.2). Consequence at the time: the classification of the landing points stays an open input. The formal statement needed downstream is only
 "the multiplier of `f^p` at the landing point of a periodic ray is not `e^{2πi t}` with `t ≠ 0` mod `1`".
 
 **Snail lemma: the source found, and the cost of formalizing it (2026-12-12).** The proof is Milnor, *Dynamics in one complex
@@ -2306,6 +2306,31 @@ separation is the real work. Step 4 needs the logarithm of `f(z)/z` as a holomor
 Weierstrass for derivatives. I estimate several bricks, with step 2 the risk. The case of a root of unity `λ ≠ 1` is covered by
 the same argument (nothing used `λ` irrational). Parts of the repository that help: `janiszewski`, `isConnected_compl_arc`, the
 winding numbers of `FDynRaySep`.
+
+**Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
+lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
+theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
+already in Lean: the cyclic-order rotation (`FFormRotation`, entry R226 is stale), Wielandt's exponent and the covering time
+(`FNewWielandt*`, `FNewCoveringTime`, entry R30), the width calculus and the growth classes (R233). What remains is dynamical:
+* **4.3 (unbounded satellite).** The puzzle framework proves that the critical nest shrinks unless the critical orbit is
+  *trapped* (`critical_nest_shrinks_or_trapped`): from some time on every critical orbit point lies in a depth-1 piece whose
+  closure meets `Γ`. For a satellite renormalizable `c` the trapping is exactly the pinching of the little Julia set at its
+  `α`-fixed point: the return map to the critical piece is a degree-2 map whose domain touches its range at `α`, so it is a
+  *pacman*, not a quadratic-like map. The a priori bounds of the problem are bounds on the moduli of the annuli around such a
+  pacman uniformly in the relative period `q`. The first Lean-reachable object is the definition of the pacman return map
+  over a `RayData` with `q ≥ 2` rays at `α` (the first return of the critical piece, degree `2`, domain pinched at `α`), with
+  the proof that the rings of the next level are genuine *relative to the pacman* (the critical nest of the next level
+  stays off the rays of the previous one); that needs the datum `q ≥ 2`, hence the classification of the landing point.
+* **4.4 (virtual molecule).** Nothing of the puzzle framework applies to a parameter outside `M`'s satellite chain before the
+  virtual return map is defined; entries R115, R131 and R237 (a faithful `VirtualJuliaNest`) are the foundation, and are
+  definitions, not estimates.
+* **What is published**: Dudko–Lyubich (arXiv 1808.10425, bounded satellite type, by pacman renormalization), Cheraghi–Shishikura
+  (growth `QG_N`), Levin (arXiv 0710.4406), Dudko's note (arXiv 2512.24171, the two problems). No 2026 preprint on the
+  unbounded satellite case was found.
+
+Assessment: the pacman route is the one on which a statement could improve on the literature, but each step needs the datum
+`q ≥ 2` (Douady–Hubbard, snail lemma, landing at `α`) plus polynomial-like maps and straightening, none of which is in Mathlib.
+So the cost to the first estimate that the literature lacks is far above one session, and nothing is claimed.
 
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
