@@ -206,6 +206,7 @@ FOUNDATION_THEOREMS = {
         "antipode_not_mem_domain_one", "long_gap_cut", "free_arc_gap_cut",
         "sheets_same_piece_of_critical", "critical_of_sheets_same_piece",
         "antipodal_pair_unique",
+        "exists_doubling_preimage", "gap_double_off_Θ", "window_gap_maps_to_piece",
     )
 }
 WAVE_THEOREMS = {
@@ -791,6 +792,11 @@ PROGRESS_MILESTONES = (
     ("Foundations · the rays at α contain at most one pair of antipodal angles, and such a pair is the two endpoints of the closed "
      "half circle that contains all the rays",
      FOUNDATION_THEOREMS["antipodal_pair_unique"], 1),
+    ("Foundations · with no antipodal pair, doubling is onto the angles of the rays at α modulo 1 (an injective self-map of a finite set)",
+     FOUNDATION_THEOREMS["exists_doubling_preimage"], 1),
+    ("Foundations · the double of a gap inside the half circle of the rays at α contains no ray angle, so every such gap goes onto one "
+     "piece: the critical gap is the only one that can be cut",
+     FOUNDATION_THEOREMS["window_gap_maps_to_piece"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

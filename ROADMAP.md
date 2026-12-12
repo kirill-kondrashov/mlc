@@ -2485,6 +2485,15 @@ Honest limits: it does not locate that sector among the gaps of `Θ`, and the ro
   antipodal pair of lifts in it is `{b, b + 1/2}`: the rays at `α` contain at most one antipodal pair (from `doubling_injective_on_half_circle`).
 Honest limits: a small corollary of the half circle; the rotation number and the unicity of the critical gap remain open. No improvement on the literature.
 
+**Problem 4.3, thirteenth step (2026-12-12): the critical gap is the only one that can be cut.** `Mlc/Foundations/FDynGapWindow.lean`.
+* `exists_doubling_preimage`: with no antipodal pair among the angles, doubling modulo `1` is an injective self-map of the finite set `Θ mod 1`,
+  hence onto: every angle of `Θ` is the double of an angle of `Θ`.
+* `gap_double_off_Θ`: if `a < b` lie in the half-circle window `[w, w + 1/2]` and `(a, b)` has no point of `Θ + ℤ`, then `(2a, 2b)` has none:
+  such a point would be the double of a lift in the window, and both lie in `[2w, 2w + 1]`. `window_gap_maps_to_piece`: every gap inside the window
+  goes onto one piece of depth `0`; only the gap containing the free half circle can be cut by a preimage ray (`free_arc_gap_cut`).
+Honest limits: the assumption "no antipodal pair" excludes the degenerate cycles but is not derived; the rotation number and the identification of the
+sector of `c` with the image of the critical gap are not proved. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
