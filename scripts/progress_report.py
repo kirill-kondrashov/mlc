@@ -187,6 +187,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_nonrecurrent_good", "puzzle_shrinks_of_critical_orbit_good",
         "volume_frontier_piece", "ringMod_le_of_injOn_single", "puzzle_shrinks_of_nested_divergent",
         "puzzle_shrinks_of_critical_orbit_single",
+        "nestedAt_iff_interior", "critical_nest_shrinks_or_trapped", "nest_touches", "exists_recurrent_piece",
     )
 }
 WAVE_THEOREMS = {
@@ -651,6 +652,18 @@ PROGRESS_MILESTONES = (
      "lie in depth-1 pieces whose closures miss the rays, that is when infinitely many critical rings are genuine annuli; this is the "
      "hypothesis of the argument of Yoccoz (conditional on a ray datum)",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_single"], 1),
+    ("Foundations · the ring of depth n around a point is a genuine annulus exactly when the closure of the depth-1 piece around its "
+     "n-th image misses the rays (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["nestedAt_iff_interior"], 1),
+    ("Foundations · the critical nest shrinks or the critical orbit is trapped, that is from some time on every orbit point lies in a "
+     "depth-1 piece whose closure meets the rays (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["critical_nest_shrinks_or_trapped"], 1),
+    ("Foundations · a trapped critical orbit makes the critical nest touch itself at every depth from some depth on: the closure of "
+     "P_{n+1}(0) meets the frontier of P_n(0)",
+     FOUNDATION_THEOREMS["nest_touches"], 1),
+    ("Foundations · a trapped critical orbit returns infinitely often to one depth-1 piece whose closure meets the rays, by the "
+     "finiteness of the depth-1 pieces (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["exists_recurrent_piece"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

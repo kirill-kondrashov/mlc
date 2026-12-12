@@ -2212,6 +2212,27 @@ orbit is not eventually trapped in the depth-`1` pieces adjacent to `α`. Classi
 parameters not renormalizable at `α` (Yoccoz, via a thickened puzzle and a polynomial-like restriction). That step is not
 formalized.
 
+**Stage S3, twenty-eighth brick (2026-12-12): the trapped critical orbit.**
+`Mlc/Foundations/FDynPuzzleTrapped.lean`. The shrinking of the critical nest needs infinitely many genuine critical rings.
+This brick separates the complementary case.
+* `PuzzleBase.nestedAt_iff_interior`: the ring of depth `n` around `y` is genuine exactly when the closure of the depth-`1`
+  piece around `f^n y` misses the rays. So the hypothesis of the twenty-seventh brick is literally "infinitely many critical
+  rings are genuine" (`puzzle_shrinks_of_infinitely_many_genuine`).
+* `CriticalTrapped B`: from some time on, every point of the critical orbit lies in a depth-`1` piece whose closure meets
+  the rays.
+* `critical_nest_shrinks_or_trapped`: over a ray datum, the critical nest shrinks, or the critical orbit is trapped. This is
+  a logical dichotomy; its content is that the shrinking half is proved.
+* `CriticalTrapped.nest_touches`: for a trapped orbit, `closure P_{n+1}(0)` meets `∂P_n(0)` for every `n` from some depth on.
+  The critical nest touches itself at every depth.
+* `CriticalTrapped.exists_recurrent_piece`: a trapped orbit returns infinitely often to one fixed depth-`1` piece whose closure
+  meets the rays (the depth-`1` pieces are finitely many).
+
+By hand, not formalized: the trapped case is where the renormalization theory lives. The orbit stays in the sectors at `α`,
+which `f` permutes with the rotation number of `α`. The self-touching nest is the signature of a satellite renormalization, and
+the unbounded satellite case is the open problem 4.3. Whether the classical hypothesis (not renormalizable at `α`) excludes the
+trapped case is the Yoccoz step that is not formalized here. A formal proof needs polynomial-like maps and straightening,
+which Mathlib does not have.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2219,7 +2240,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the next bricks are the exclusion of a critical orbit eventually trapped in the depth-`1` pieces adjacent to `α` for the parameters not renormalizable at `α`, and the discharge of the ray datum, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick); the next bricks are the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
