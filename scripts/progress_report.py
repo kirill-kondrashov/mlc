@@ -191,6 +191,7 @@ FOUNDATION_THEOREMS = {
         "exists_rayData_of_periodic_landing", "exists_rayData",
         "not_attracting_of_mem_J", "IsInvBottcher.landing_not_attracting", "RayData.one_le_norm_two_mul",
         "pacman_double_cover", "pinch_mem_Γ", "exists_isPacman_of_return",
+        "pacman_ring_modulus", "pacman_ring_modulus_recurrent",
     )
 }
 WAVE_THEOREMS = {
@@ -690,6 +691,12 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["pinch_mem_Γ"], 1),
     ("Foundations · a critical orbit that returns to the critical piece has a first return, the least positive return time",
      FOUNDATION_THEOREMS["exists_isPacman_of_return"], 1),
+    ("Foundations · the modulus of the rings around the first return: the ring around the return value has at most twice the modulus "
+     "of the ring k + 1 levels deeper around the critical point, since only the double cover of the return costs a factor 2",
+     FOUNDATION_THEOREMS["pacman_ring_modulus"], 1),
+    ("Foundations · a recurrent first return halves the modulus at most: the ring k + 1 levels deeper around the critical point "
+     "has at least half the modulus of the ring around the critical point",
+     FOUNDATION_THEOREMS["pacman_ring_modulus_recurrent"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

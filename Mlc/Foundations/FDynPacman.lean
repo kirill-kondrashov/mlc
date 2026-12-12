@@ -1,4 +1,5 @@
 import Mlc.Foundations.FDynPuzzleTrapped
+import Mlc.Foundations.FDynPuzzleNested
 
 /-!
 # The pacman: the first return to the critical piece
@@ -22,6 +23,10 @@ pinched against its range. This is the object of the satellite case, Problem 4.3
   `PuzzleBase.pinch_mem_Γ`: a point of the closure of the domain that is not in the range is
   mapped by `f^m` into the rays `Γ`.
 * `exists_isPacman_of_return`: a critical orbit that returns to `P_m(0)` has a first return.
+* `pacman_ring_modulus`: the ring of depth `n + 1` around the return value `f^{k+1}(0)` has at most twice the
+  modulus of the ring of depth `n + k + 2` around `0`, given genuine rings at depths `n + k + 1`, `n + k + 2`;
+  `pacman_ring_modulus_recurrent`: if the return value lies in `P_{n+2}(0)`, the ring `k + 1` levels deeper
+  has at least half the modulus of the ring of depth `n + 1` around `0`.
 
 By hand: for a satellite renormalization the pinch point is the fixed point `α`, the return map is
 the pacman of Milnor and of the pacman renormalization of Lyubich, and the a priori bounds of Problem
@@ -237,6 +242,95 @@ theorem exists_isPacman_of_return {c : ℂ} (B : PuzzleBase c) (h0 : (0 : ℂ) �
   obtain ⟨hpos, hmem⟩ := Nat.find_spec hret
   exact ⟨hpos, B.mem_domain_of_mem_K h0 (hΓ _), hmem, fun j hj hjk hjm =>
     Nat.find_min hret hjk ⟨hj, hjm⟩⟩
+
+/-! ## The modulus of the rings around the return -/
+
+/-- A point whose depth-`n` piece contains `0` lies in the depth-`n` domain. -/
+lemma PuzzleBase.mem_domain_of_zero_mem_piece {c : ℂ} {B : PuzzleBase c} {n : ℕ} {x : ℂ}
+    (h0 : (0 : ℂ) ∈ B.piece n x) : x ∈ B.domain n := by
+  by_contra hx
+  have : B.piece n x = ∅ := connectedComponentIn_eq_empty hx
+  rw [this] at h0
+  exact h0
+
+/-- Along a first return the intermediate critical pieces are never at depth `≥ m` around an
+orbit point: for `0 < i ≤ k`, `0 ∉ P_{n+(k-i)+1}(f^i 0)` as soon as `m ≤ n`. -/
+lemma PuzzleBase.IsPacman.zero_not_mem_deep {c : ℂ} {B : PuzzleBase c} {m k : ℕ}
+    (hP : B.IsPacman m (k + 1)) {n : ℕ} (hmn : m ≤ n) {i : ℕ} (hi : 0 < i) (hik : i ≤ k) :
+    (0 : ℂ) ∉ B.piece (n + (k - i) + 1) ((fc c)^[i] 0) := by
+  intro h0
+  have hx := PuzzleBase.mem_domain_of_zero_mem_piece h0
+  have hd : (fc c)^[i] 0 ∈ B.domain (m + (k + 1) - i + (n - m)) := by
+    rwa [show m + (k + 1) - i + (n - m) = n + (k - i) + 1 by omega]
+  have hsub := B.piece_mono (m := m + (k + 1) - i) (d := n - m) hd
+  rw [show m + (k + 1) - i + (n - m) = n + (k - i) + 1 by omega] at hsub
+  exact hP.zero_not_mem hi (by omega) (hsub h0)
+
+/-- **The modulus of the rings around the return** (stage S4, Problem 4.3). Over a ray datum, let
+`k + 1` be the first return time of the critical orbit to `P_m(0)`, `m ≤ n`, and let the rings of
+depths `n + k + 1` and `n + k + 2` around `0` be genuine annuli. Then the ring of depth `n + 1`
+around the return value `v = f^{k+1}(0)` has at most twice the modulus of the ring of depth
+`n + k + 2` around the critical point: the first return is the double cover `f` followed by the
+conformal isomorphism `f^k`, and only the double cover costs a factor `2`. -/
+theorem pacman_ring_modulus {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet)
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {m k n : ℕ} (hP : (d.toBase h hρ).IsPacman m (k + 1))
+    (hmn : m ≤ n) (hy : (0 : ℂ) ∈ (d.toBase h hρ).domain (n + k + 3))
+    (hn0 : (d.toBase h hρ).NestedAt (n + k + 1) 0) (hn1 : (d.toBase h hρ).NestedAt (n + k + 2) 0) :
+    (d.toBase h hρ).ringMod (n + 1) ((fc c)^[k + 1] 0) ≤
+      2 * (d.toBase h hρ).ringMod (n + k + 2) 0 := by
+  set B := d.toBase h hρ with hB
+  have hf0 : fc c 0 = c := by simp [fc]
+  have hO : OrbitSteps h d hρ n (k + 1) 0 {0} := by
+    refine ⟨?_, ?_⟩
+    · intro i k' hik hi
+      have hi0 : i = 0 := by simpa using hi
+      subst hi0
+      have hk' : k' = k := by omega
+      subst hk'
+      have hfy : fc c 0 ∈ B.domain (n + k' + 1 + 1) := by
+        have : (0 : ℂ) ∈ B.domain (n + k' + 1 + 1 + 1) :=
+          B.mem_domain_of_le (by omega) hy
+        rw [PuzzleBase.domain_succ] at this; exact this
+      rw [Function.iterate_zero_apply, hf0]
+      rw [hf0] at hfy
+      exact B.mem_piece_self hfy
+    · intro i k' hik hi hcm
+      have hi0 : i ≠ 0 := by simpa using hi
+      have hx : (fc c)^[i] 0 ∈ B.domain (n + k' + 1) := by
+        have h1 : (0 : ℂ) ∈ B.domain (n + k' + 1 + i) :=
+          B.mem_domain_of_le (by omega) hy
+        exact PuzzleBase.iterate_mem_domain h1
+      have h0 := (puzzle_critical_piece h d hρ (n + k') hx hcm).1
+      have hk'' : k' = k - i := by omega
+      exact hP.zero_not_mem_deep hmn (Nat.pos_of_ne_zero hi0) (by omega)
+        (by rw [← hk'']; exact h0)
+  have hy2 : (0 : ℂ) ∈ B.domain (n + (k + 1) + 2) := by
+    rw [show n + (k + 1) + 2 = n + k + 3 by omega]; exact hy
+  have := puzzle_ring_modulus_orbit_nested h hc d hρ (n := n) (N := k + 1) (y := 0) hy2
+    (C := {0}) (by simp) hO (by rwa [show n + (k + 1) = n + k + 1 by omega])
+    (by rwa [show n + (k + 1) + 1 = n + k + 2 by omega])
+  simpa [show n + (k + 1) + 1 = n + k + 2 by omega] using this
+
+/-- **A recurrent return halves the modulus at most** (stage S4, Problem 4.3). If, in addition, the
+return value `f^{k+1}(0)` lies in `P_{n+2}(0)` (the critical orbit returns to the depth-`n + 2`
+critical piece at time `k + 1`), the ring of depth `n + 1` around `v` is the ring around `0`, and
+`mod(P_{n+1}(0) ∖ P_{n+2}(0)) ≤ 2 · mod(P_{n+k+2}(0) ∖ P_{n+k+3}(0))`: the ring `k + 1` levels deeper
+has at least half the modulus, at the cost of the single double cover of the first return. -/
+theorem pacman_ring_modulus_recurrent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {m k n : ℕ}
+    (hP : (d.toBase h hρ).IsPacman m (k + 1)) (hmn : m ≤ n)
+    (hy : (0 : ℂ) ∈ (d.toBase h hρ).domain (n + k + 3))
+    (hn0 : (d.toBase h hρ).NestedAt (n + k + 1) 0) (hn1 : (d.toBase h hρ).NestedAt (n + k + 2) 0)
+    (hv : (fc c)^[k + 1] 0 ∈ (d.toBase h hρ).piece (n + 2) 0) :
+    (d.toBase h hρ).ringMod (n + 1) 0 ≤ 2 * (d.toBase h hρ).ringMod (n + k + 2) 0 := by
+  set B := d.toBase h hρ with hB
+  have hy2 : (0 : ℂ) ∈ B.domain (n + 2) := B.mem_domain_of_le (by omega) hy
+  have e2 : B.piece (n + 2) ((fc c)^[k + 1] 0) = B.piece (n + 2) 0 := B.piece_eq_of_mem hv
+  have hv1 : (fc c)^[k + 1] 0 ∈ B.piece (n + 1) 0 := B.piece_succ_subset hy2 hv
+  have e1 : B.piece (n + 1) ((fc c)^[k + 1] 0) = B.piece (n + 1) 0 := B.piece_eq_of_mem hv1
+  have := pacman_ring_modulus h hc d hρ hP hmn hy hn0 hn1
+  unfold PuzzleBase.ringMod PuzzleBase.ring at this ⊢
+  rwa [e1, e2] at this
 
 end
 

@@ -2321,6 +2321,18 @@ By hand: for a satellite renormalization the pinch point is `α` and this return
 on the moduli of the annuli around it. Not proved: that the pinch is `α`, that the domain is a disc with the range (each piece is
 simply connected, third brick), the dependence of the moduli on the relative period `q`. Those need `q ≥ 2` rays at `α`.
 
+**Problem 4.3, second step (2026-12-12): the modulus of the rings around the return.** `Mlc/Foundations/FDynPacman.lean`.
+* `pacman_ring_modulus`: if `k + 1` is the first return time to `P_m(0)`, `m ≤ n`, and the rings of depths `n + k + 1` and
+  `n + k + 2` around `0` are genuine, then `mod(P_{n+1}(v) ∖ P_{n+2}(v)) ≤ 2 · mod(P_{n+k+2}(0) ∖ P_{n+k+3}(0))` for `v = f^{k+1}(0)`.
+  It is `puzzle_ring_modulus_orbit_nested` for the orbit `0, f 0, …, f^k 0` with one critical step (the first); the univalent steps
+  `i = 1, …, k` are exactly what the first-return condition gives (`IsPacman.zero_not_mem_deep`).
+* `pacman_ring_modulus_recurrent`: if moreover `v ∈ P_{n+2}(0)`, then `mod(P_{n+1}(0) ∖ P_{n+2}(0)) ≤ 2 · mod(P_{n+k+2}(0) ∖
+  P_{n+k+3}(0))`. So along a chain of returns the moduli lose at most a factor `2` per return, independently of the return time
+  `k + 1`; this is the quantity that Problem 4.3 asks to bound below uniformly in the relative period.
+Caveat: the hypothesis is two genuine rings at depths `n + k + 1`, `n + k + 2`, which fails exactly when the return is pinched
+(`pinch_mem_Γ`). For a satellite renormalization the rings of the pacman are not genuine, so the next step is the modulus of the
+ring of the pacman *cut at `α`* (a ring in the complement of the rays), which needs the datum with `q ≥ 2` rays at `α`.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
