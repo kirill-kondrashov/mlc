@@ -1,6 +1,7 @@
 import Mlc.Foundations.FDynTableauComb
 import Mlc.Foundations.FDynPuzzleTableau
 import Mlc.Foundations.FDynPuzzleShrink
+import Mlc.Foundations.FDynPuzzleDepth0
 import Mathlib.Topology.Separation.Lemmas
 
 /-!
@@ -198,16 +199,14 @@ lemma fc_iterate_preimage_finite (c : ℂ) (n : ℕ) (p : ℂ) : {x : ℂ | (fc 
     rcases sq_eq_sq_iff_eq_or_eq_neg.1 this with h1 | h1 <;> simp [h1]
 
 /-- **The pieces around the critical point shrink at every critical orbit leaving the nest** (stage
-S3, conditional route, recurrence removed). Over a ray datum `d`, with finitely many pieces of depth
-`0`, `0` in every domain, the closures of the depth-`1` pieces around the critical orbit missing the
-rays, and no point `z_j`, `j ≥ 1`, of the critical orbit in all the pieces `P_n(0)`: every connected
+S3, conditional route, recurrence removed). Over a ray datum `d`, with `0` in every domain, the
+closures of the depth-`1` pieces around the critical orbit missing the rays, and no point `z_j`, `j ≥ 1`, of the critical orbit in all the pieces `P_n(0)`: every connected
 subset of `⋂ P_n(0)` has at most one point. If the critical orbit is recurrent, this is
 `puzzle_shrinks_of_recurrent` (the combinatorics of the tableau); if not, the orbit from some time on
 avoids a piece `P_n(0)`, the pieces around the point `z_X` shrink by `puzzle_shrinks_of_nonrecurrent`,
 and `f^X` pulls the shrinking back to `0` (the preimage of a point is finite). -/
 theorem puzzle_shrinks_of_critical_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
     (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
-    (h0 : (Set.range fun x : (d.toBase h hρ).domain 0 => (d.toBase h hρ).piece 0 x).Finite)
     (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
     (hint : ∀ j, closure ((d.toBase h hρ).piece 1 ((fc c)^[j] 0)) ∩ d.Γ = ∅)
     (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase h hρ).piece n 0)
@@ -231,7 +230,7 @@ theorem puzzle_shrinks_of_critical_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
       exact hnX (i + X) (by omega) (B.piece_anti (Nat.le_succ n) (hy _) hci)
     -- the pieces around `z_X` shrink
     have hsub : ((fc c)^[X] '' E).Subsingleton := by
-      refine puzzle_shrinks_of_nonrecurrent h hc d hρ h0 hy' hint' hnr
+      refine puzzle_shrinks_of_nonrecurrent h hc d hρ (puzzle_depth0_finite h d hρ) hy' hint' hnr
         (hE.image _ (Continuous.continuousOn ?_)) fun j => ?_
       · exact (continuous_fc c).iterate X
       · rintro _ ⟨x, hx, rfl⟩

@@ -181,7 +181,7 @@ FOUNDATION_THEOREMS = {
         "tableau_rules_of_puzzle", "puzzle_ring_modulus_strict_child",
         "puzzle_shrinks_of_excellent_depth",
         "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
-        "puzzle_shrinks_of_critical_orbit",
+        "puzzle_shrinks_of_critical_orbit", "puzzle_depth0_finite",
     )
 }
 WAVE_THEOREMS = {
@@ -604,6 +604,11 @@ PROGRESS_MILESTONES = (
      "the recurrent case is the tableau, the other one is the shrinking around a point of the tail of the orbit pulled back by a "
      "power of f, whose preimage of a point is finite",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit"], 1),
+    ("Foundations · the pieces of depth 0 are finitely many over a ray datum: the rays cut the exterior of the filled Julia set into "
+     "finitely many connected sectors, and every component of the disc of potential below rho minus the rays meets the exterior "
+     "(a component inside the filled Julia set would be closed in the plane minus the landing point and bounded); the count of the "
+     "depth-0 pieces is no longer a hypothesis of the shrinking",
+     FOUNDATION_THEOREMS["puzzle_depth0_finite"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

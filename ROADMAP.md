@@ -2084,6 +2084,18 @@ a connected subset of `⋂ P_j(0)` maps to one point and lies in a finite preima
 discharge of `RayData`, of the interior condition, of the count of the depth-`0` pieces, and the case where the
 critical orbit hits the nest (the renormalizable parameters).
 
+**Stage S3, twenty-third brick (2026-12-12): the pieces of depth `0` are finitely many.**
+`Mlc/Foundations/FDynPuzzleDepth0.lean`. `puzzle_depth0_finite`: over a ray datum and a level `ρ > 0`, the components of
+`{G < ρ} ∖ Γ` are finite in number. In the exterior, `ψ` carries the points `exp (2πiφ + s)`, `0 < s < ρ`, with `φ ∉ Θ + ℤ`
+onto `{0 < G < ρ} ∖ Γ` (`angle_of_mem_Γ`: a point of the rays has an angle in `Θ + ℤ`, by the injectivity of `ψ`); the reals off
+a finite set are covered by finitely many order-connected sets (`exists_finite_ordConnected_cover`), each of which gives a
+connected sector (`sectorSet`), so the exterior part is a finite union of connected sets in `{G < ρ} ∖ Γ`. In the interior,
+`exists_pos_green_of_piece_zero`: a component of `{G < ρ} ∖ Γ` with `G = 0` everywhere lies in `K`, which meets `Γ` only at the
+landing point `α` (`Γ_inter_K`); such a component is open, closed in the connected set `ℂ ∖ {α}`, so it contains `ℂ ∖ {α}`,
+while `K` is bounded. Hence every component meets a sector, contains it, and the number of components is at most the number of
+sectors. The theorem `puzzle_shrinks_of_critical_orbit` no longer assumes the finiteness of the depth-`0` pieces. What is left:
+the discharge of `RayData` and of the interior condition, and the case where the critical orbit hits the nest.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2091,7 +2103,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick). The next brick is the discharge of the ray datum and of the interior condition, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The next brick is the discharge of the ray datum and of the interior condition, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
