@@ -197,6 +197,7 @@ FOUNDATION_THEOREMS = {
         "critical_return_dichotomy",
         "exists_retMap_iterate", "virtualJulia_mono", "virtual_chain",
         "ringModAB_chain_sum_le", "chain_shrinks_of_divergent", "virtual_sheet_ring_modulus",
+        "fc_iterate_fibre_finite", "pinch_dichotomy", "pinch_alpha_image",
     )
 }
 WAVE_THEOREMS = {
@@ -737,6 +738,12 @@ PROGRESS_MILESTONES = (
     ("Foundations · the univalent pull-back of the critical ring by a branch of a virtual return does not lose modulus: the sheet ring "
      "has at least the modulus of the critical ring",
      FOUNDATION_THEOREMS["virtual_sheet_ring_modulus"], 1),
+    ("Foundations · the preimages of a point under an iterate of the quadratic map form a finite set, so the pinch points of a "
+     "first return that lie over the fixed point α are finitely many",
+     FOUNDATION_THEOREMS["fc_iterate_fibre_finite"], 1),
+    ("Foundations · a pinch point of the pacman lies over α in the Julia set or over an open ray outside K_c; the first return carries "
+     "the pinch over α into the frontier of the critical piece over α",
+     FOUNDATION_THEOREMS["pinch_alpha_image"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -2397,6 +2397,19 @@ produce a lower bound. What the sheet statement gives is a lower bound for the r
 itself (the sum along the chain is still open), the rings are assumed genuine, and nothing is uniform in `j`. A uniform lower
 bound for the chain moduli in the virtual regime is exactly the open input of Problem 4.4; no improvement on the literature.
 
+**Problem 4.3, fourth step (2026-12-12): the pinch of the pacman over `α`.** `Mlc/Foundations/FDynPinch.lean`.
+* `PuzzleBase.pinchSet m k = closure P_{m+k}(0) ∖ P_m(0)`; the return is genuine iff it is empty (`genuine_iff_pinchSet_empty`).
+* `pinch_dichotomy`: over a ray datum, a pinch point `w` is either over `α` (`f^m w = α`, `G w = 0`) or outside `K_c` over an open
+  ray (`G w > 0`, `f^m w ∈ Γ ∖ {α}`).
+* `fc_iterate_fibre_finite`, `pinch_alpha_finite`: the pinch points over `α` are among the at most `2^m` preimages of `α` under `f^m`.
+* `pinch_alpha_image`: `f^k` carries a pinch point over `α` to a point of `∂P_m(0)` over `α`, so the pinch over `α` is invariant under the
+  first return through a finite set.
+Honest limits: this is bookkeeping about where the closures touch, not a modulus estimate. It does not show that a satellite pinch is a
+single point, does not count the sectors cut by the `q ≥ 2` rays at `α`, does not use the dynamics at `α` (Leau–Fatou, the snail lemma),
+and gives no bound uniform in `q`. It also records why the finite set over `α` cannot simply be deleted from the moduli: where the frontiers
+touch, the family of curves joining them has extremal length `0`, which is why the cut moduli of the previous steps cut along the rays.
+No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
