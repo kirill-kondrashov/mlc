@@ -2252,6 +2252,21 @@ exp. VIII), which uses the classification of the landing points (repelling or pa
 metric) and the existence of a ray landing at `α`. It is not formalized here. Without it the downstream theorems stay
 conditional on a datum with `2 ≤ #Θ`.
 
+**Stage S2, thirtieth brick (2026-12-12): the landing point is not attracting.**
+`Mlc/Foundations/FDynLandingType.lean`.
+* `not_attracting_of_mem_J`: a periodic point `z ∈ J_c` of period `p` has `‖(f^p)'(z)‖ ≥ 1`. If `‖(f^p)'(z)‖ < 1`, then
+  `f^p` contracts a ball about `z` into itself (from the little-o form of the derivative), the orbits of the points of
+  the ball stay bounded (`f^b` of a compact set for `b < p`), so the ball lies in `K_c` and `z` is interior to `K_c`,
+  against `J_c = ∂K_c`.
+* `IsInvBottcher.landing_not_attracting`: the landing point of a periodic ray has `‖(f^p)'(z)‖ ≥ 1`.
+* `RayData.one_le_norm_two_mul`: the fixed point `α` of a ray datum has `‖2 α‖ ≥ 1`.
+
+So the landing point is repelling, parabolic or irrationally indifferent. What is left of the classification (by hand, not
+formalized): a Siegel disc is inside `K_c`, so the same argument excludes a Siegel point once its linearization is known; a
+Cremer point cannot be excluded this way, and the snail lemma (or the hyperbolic metric of `ℂ` minus the closure of the
+postcritical set) is what rules it out as the landing point of a ray. The parabolic case is the Leau–Fatou flower, with the
+rays of rotation number `0`. The existence of a ray landing at `α` is the other half of the Douady–Hubbard theorem.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2259,7 +2274,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick) and the ray datum is discharged for one ray (twenty-ninth brick); the next bricks are the datum with `q ≥ 2` rays at `α`, which needs the classification of the landing points, the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick) and the ray datum is discharged for one ray (twenty-ninth brick); the landing point is shown not to be attracting (thirtieth brick); the next bricks are the datum with `q ≥ 2` rays at `α`, which needs the rest of the classification of the landing points (the snail lemma), the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

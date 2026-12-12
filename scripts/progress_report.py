@@ -189,6 +189,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_critical_orbit_single",
         "nestedAt_iff_interior", "critical_nest_shrinks_or_trapped", "nest_touches", "exists_recurrent_piece",
         "exists_rayData_of_periodic_landing", "exists_rayData",
+        "not_attracting_of_mem_J", "IsInvBottcher.landing_not_attracting", "RayData.one_le_norm_two_mul",
     )
 }
 WAVE_THEOREMS = {
@@ -671,6 +672,14 @@ PROGRESS_MILESTONES = (
     ("Foundations · every parameter of the Mandelbrot set has a ray datum, with the ray of angle 0 at the fixed point beta; the "
      "hypothesis of ray data is discharged for one ray, and what remains is the cycle of q >= 2 rays at the fixed point alpha",
      FOUNDATION_THEOREMS["exists_rayData"], 1),
+    ("Foundations · a periodic point of the Julia set is not attracting: an attracting periodic point has a neighbourhood of bounded "
+     "orbits, so it is interior to the filled Julia set, while the Julia set is its boundary",
+     FOUNDATION_THEOREMS["not_attracting_of_mem_J"], 1),
+    ("Foundations · the landing point of a periodic external ray has multiplier of modulus at least 1: it is repelling, parabolic or "
+     "irrationally indifferent",
+     FOUNDATION_THEOREMS["IsInvBottcher.landing_not_attracting"], 1),
+    ("Foundations · the fixed point of a ray datum has multiplier of modulus at least 1, that is the modulus of 2 alpha is at least 1",
+     FOUNDATION_THEOREMS["RayData.one_le_norm_two_mul"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
