@@ -2455,6 +2455,15 @@ is still not defined). No improvement on the literature.
 Honest limits: this is the dichotomy "the gap goes onto a piece, or a preimage ray cuts it". It does not say that exactly one gap (the
 critical one) is of the second kind; that is the cyclic-order property of the cycle of rays, not proved. No improvement on the literature.
 
+**Problem 4.3, ninth step (2026-12-12): doubling preserves the cyclic order of the rays.** `Mlc/Foundations/FDynHalfCircle.lean`.
+* `Θ_in_closed_half_circle`: since the angles of `Θ` miss an open half circle, every angle has a lift in a closed half circle `[b, b + 1/2]`.
+* `doubling_on_half_circle`: for lifts `r < r'` of angles of `Θ` in the window, `2r < 2r' ≤ 2r + 1` and `2r`, `2r'` are again lifts of angles
+  of `Θ`; `doubling_injective_on_half_circle`: `2r' ≡ 2r (mod 1)` forces `r = b`, `r' = b + 1/2`. So, modulo `1`, doubling preserves the
+  cyclic order of the rays and is injective except at the two endpoints of the window.
+Honest limits: the cyclic-order property is obtained from the half circle that the critical piece forces (it is Goldberg's lemma in this
+setting), but it is not yet turned into the rotation number, nor into the statement that exactly one gap (the critical one) is not mapped
+onto a gap. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

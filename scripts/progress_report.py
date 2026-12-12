@@ -202,6 +202,7 @@ FOUNDATION_THEOREMS = {
         "piece_zero_eq_of_sector", "sector_action", "sector_piece_surjective",
         "critical_piece_both_sheets", "critical_sector_half_circle",
         "gap_maps_to_piece", "ray_not_mem_domain_one", "gap_cut_of_critical",
+        "Θ_in_closed_half_circle", "doubling_on_half_circle", "doubling_injective_on_half_circle",
     )
 }
 WAVE_THEOREMS = {
@@ -768,6 +769,11 @@ PROGRESS_MILESTONES = (
     ("Foundations · a gap whose double contains a ray angle is cut by a preimage ray, which f sends into the rays at α and so is "
      "outside the domain of depth 1",
      FOUNDATION_THEOREMS["gap_cut_of_critical"], 1),
+    ("Foundations · the rays at α have lifts in a closed half circle, because the critical sector contains an open half circle",
+     FOUNDATION_THEOREMS["Θ_in_closed_half_circle"], 1),
+    ("Foundations · doubling is order-preserving on the half-circle lifts of the rays at α and injective modulo 1 except at the two "
+     "endpoints: the cyclic order of the rays is preserved",
+     FOUNDATION_THEOREMS["doubling_injective_on_half_circle"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
