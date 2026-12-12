@@ -2384,6 +2384,19 @@ that Problem 4.4 has to control in the near-degenerate regime, and nothing here 
 annuli `P_{ℓ i}(0) ∖ P_{ℓ(i+1)}(0)` along the chain (they are rings of the puzzle, so `ringMod` and the cut moduli apply, but the
 lower bound for the sheets is the open input), the contraction of the sheets (Cantor property), and a parameter-dependent chain.
 
+**Problem 4.4, third step (2026-12-12): the moduli of the rings of the chain.** `Mlc/Foundations/FDynVirtualRing.lean`.
+* `ringModAB_chain_sum_le`: for any nest of puzzle pieces with compact nesting of the chosen levels, the moduli of the rings
+  `closure P_{ℓ j}(y) ∖ P_{ℓ(j+1)}(y)` add up to at most the modulus of the total ring (the series law of Grötzsch, from
+  `extLength_ring_sum_le`). `chain_shrinks_of_divergent`: if the sum of these moduli is `∞`, every connected subset of
+  `⋂ P_{ℓ j}(y)` is a point.
+* `branch_orbitSteps`, `virtual_sheet_ring_modulus`: for a branch `P_{m+j}(z)` of the first return to `P_m(0)` that does not contain
+  `0`, all steps of the orbit `z, …, f^j z` are univalent at every depth `n ≥ m`. With genuine rings of depths `n+j`, `n+j+1`
+  around `z` and `f^j z ∈ P_{n+2}(0)`, the sheet ring has `mod(P_{n+1}(0) ∖ P_{n+2}(0)) ≤ mod(P_{n+j+1}(z) ∖ P_{n+j+2}(z))`.
+Honest limits: the sum law and the shrinking criterion are the cheap half of Yoccoz's argument and apply to any nest; they do not
+produce a lower bound. What the sheet statement gives is a lower bound for the rings of the *sheets*, not for the rings of the chain
+itself (the sum along the chain is still open), the rings are assumed genuine, and nothing is uniform in `j`. A uniform lower
+bound for the chain moduli in the virtual regime is exactly the open input of Problem 4.4; no improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

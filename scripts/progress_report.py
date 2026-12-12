@@ -196,6 +196,7 @@ FOUNDATION_THEOREMS = {
         "returnBranch_eq_or_disjoint", "firstReturn_univalent_or_pacman", "virtual_branches_univalent",
         "critical_return_dichotomy",
         "exists_retMap_iterate", "virtualJulia_mono", "virtual_chain",
+        "ringModAB_chain_sum_le", "chain_shrinks_of_divergent", "virtual_sheet_ring_modulus",
     )
 }
 WAVE_THEOREMS = {
@@ -730,6 +731,12 @@ PROGRESS_MILESTONES = (
     ("Foundations · a chain of nested virtual returns: along the critical nest the critical orbit stays non-returning, the virtual "
      "Julia sets decrease, and every branch of every return map is a conformal isomorphism onto its piece",
      FOUNDATION_THEOREMS["virtual_chain"], 1),
+    ("Foundations · the moduli of the rings between consecutive levels of a chain of critical pieces add up to at most the modulus "
+     "of the total ring, and a divergent sum makes every connected subset of the intersection a point",
+     FOUNDATION_THEOREMS["chain_shrinks_of_divergent"], 1),
+    ("Foundations · the univalent pull-back of the critical ring by a branch of a virtual return does not lose modulus: the sheet ring "
+     "has at least the modulus of the critical ring",
+     FOUNDATION_THEOREMS["virtual_sheet_ring_modulus"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
