@@ -266,6 +266,38 @@ lemma PuzzleBase.IsPacman.zero_not_mem_deep {c : ℂ} {B : PuzzleBase c} {m k : 
   rw [show m + (k + 1) - i + (n - m) = n + (k - i) + 1 by omega] at hsub
   exact hP.zero_not_mem hi (by omega) (hsub h0)
 
+/-- **The steps of the critical orbit along a first return**: one critical step (the first) and
+`k` univalent steps. -/
+lemma pacman_orbitSteps {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {m k n : ℕ} (hP : (d.toBase h hρ).IsPacman m (k + 1))
+    (hmn : m ≤ n) (hy : (0 : ℂ) ∈ (d.toBase h hρ).domain (n + k + 3)) :
+    OrbitSteps h d hρ n (k + 1) 0 {0} := by
+  set B := d.toBase h hρ with hB
+  have hf0 : fc c 0 = c := by simp [fc]
+  refine ⟨?_, ?_⟩
+  · intro i k' hik hi
+    have hi0 : i = 0 := by simpa using hi
+    subst hi0
+    have hk' : k' = k := by omega
+    subst hk'
+    have hfy : fc c 0 ∈ B.domain (n + k' + 1 + 1) := by
+      have : (0 : ℂ) ∈ B.domain (n + k' + 1 + 1 + 1) :=
+        B.mem_domain_of_le (by omega) hy
+      rw [PuzzleBase.domain_succ] at this; exact this
+    rw [Function.iterate_zero_apply, hf0]
+    rw [hf0] at hfy
+    exact B.mem_piece_self hfy
+  · intro i k' hik hi hcm
+    have hi0 : i ≠ 0 := by simpa using hi
+    have hx : (fc c)^[i] 0 ∈ B.domain (n + k' + 1) := by
+      have h1 : (0 : ℂ) ∈ B.domain (n + k' + 1 + i) :=
+        B.mem_domain_of_le (by omega) hy
+      exact PuzzleBase.iterate_mem_domain h1
+    have h0 := (puzzle_critical_piece h d hρ (n + k') hx hcm).1
+    have hk'' : k' = k - i := by omega
+    exact hP.zero_not_mem_deep hmn (Nat.pos_of_ne_zero hi0) (by omega)
+      (by rw [← hk'']; exact h0)
+
 /-- **The modulus of the rings around the return** (stage S4, Problem 4.3). Over a ray datum, let
 `k + 1` be the first return time of the critical orbit to `P_m(0)`, `m ≤ n`, and let the rings of
 depths `n + k + 1` and `n + k + 2` around `0` be genuine annuli. Then the ring of depth `n + 1`
@@ -279,31 +311,7 @@ theorem pacman_ring_modulus {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ
     (d.toBase h hρ).ringMod (n + 1) ((fc c)^[k + 1] 0) ≤
       2 * (d.toBase h hρ).ringMod (n + k + 2) 0 := by
   set B := d.toBase h hρ with hB
-  have hf0 : fc c 0 = c := by simp [fc]
-  have hO : OrbitSteps h d hρ n (k + 1) 0 {0} := by
-    refine ⟨?_, ?_⟩
-    · intro i k' hik hi
-      have hi0 : i = 0 := by simpa using hi
-      subst hi0
-      have hk' : k' = k := by omega
-      subst hk'
-      have hfy : fc c 0 ∈ B.domain (n + k' + 1 + 1) := by
-        have : (0 : ℂ) ∈ B.domain (n + k' + 1 + 1 + 1) :=
-          B.mem_domain_of_le (by omega) hy
-        rw [PuzzleBase.domain_succ] at this; exact this
-      rw [Function.iterate_zero_apply, hf0]
-      rw [hf0] at hfy
-      exact B.mem_piece_self hfy
-    · intro i k' hik hi hcm
-      have hi0 : i ≠ 0 := by simpa using hi
-      have hx : (fc c)^[i] 0 ∈ B.domain (n + k' + 1) := by
-        have h1 : (0 : ℂ) ∈ B.domain (n + k' + 1 + i) :=
-          B.mem_domain_of_le (by omega) hy
-        exact PuzzleBase.iterate_mem_domain h1
-      have h0 := (puzzle_critical_piece h d hρ (n + k') hx hcm).1
-      have hk'' : k' = k - i := by omega
-      exact hP.zero_not_mem_deep hmn (Nat.pos_of_ne_zero hi0) (by omega)
-        (by rw [← hk'']; exact h0)
+  have hO := pacman_orbitSteps h d hρ hP hmn hy
   have hy2 : (0 : ℂ) ∈ B.domain (n + (k + 1) + 2) := by
     rw [show n + (k + 1) + 2 = n + k + 3 by omega]; exact hy
   have := puzzle_ring_modulus_orbit_nested h hc d hρ (n := n) (N := k + 1) (y := 0) hy2

@@ -2333,6 +2333,25 @@ Caveat: the hypothesis is two genuine rings at depths `n + k + 1`, `n + k + 2`, 
 (`pinch_mem_Γ`). For a satellite renormalization the rings of the pacman are not genuine, so the next step is the modulus of the
 ring of the pacman *cut at `α`* (a ring in the complement of the rays), which needs the datum with `q ≥ 2` rays at `α`.
 
+**Problem 4.3, third step (2026-12-12): the pacman ring cut at the rays.** `Mlc/Foundations/FDynPacmanCut.lean`.
+* The ring `closure P_a(y) ∖ P_b(y)` of a pinched return has modulus `0` (the frontiers touch). The *cut* ring removes
+  `Γ_s = (f^s)⁻¹(Γ)`: `ringModCut s a b y` is the extremal length of the curves of `ringAB a b y ∖ Γ_s` joining `∂P_b ∖ Γ_s` to
+  `∂P_a ∖ Γ_s`. A curve of the cut ring ends on the equipotential part `{G = ρ/2^a}` of the outer frontier (the rest of
+  `∂P_a` lies in `Γ_a ⊆ Γ_s`), which is at a positive distance from `{G ≤ ρ/2^b}`, so `ringModCut_pos` holds for `a < b`
+  and `a ≤ s`, with the test metric `1_G`.
+* `ringModCut_le_two_mul`, `ringModCut_le_of_injOn`: the pull-back inequalities of `ringModAB` with `s ↦ s + 1`, and no
+  genuineness hypothesis. Both facts that needed genuineness are replaced by the cut: a point of `closure P_{a+1}(x) ∖ P_a(x)`
+  is mapped by `f^a` into `Γ` (`mem_cutSet_of_closure_diff`, the general form of `pinch_mem_Γ`), and the images of the two
+  frontiers lie on different equipotentials (`cut_disjoint`).
+* `cut_ring_modulus_orbit` and `pacman_cut_ring_modulus`: `mod_cut^s(P_{n+1}(v) ∖ P_{n+2}(v)) ≤ 2 · mod_cut^{s+k+1}(P_{n+k+2}(0) ∖
+  P_{n+k+3}(0))`, `v = f^{k+1}(0)`, `s ≥ n + 1`, for every first return, pinched or not. The orbit steps are the ones of
+  `pacman_ring_modulus` (`pacman_orbitSteps`).
+What this is not: the cut modulus is at least the modulus of the ring (a subfamily of curves has a larger extremal length), so it
+does not bound a diameter and gives no shrinking; and it is the modulus in the plane cut along `Γ_s`, with `s` growing by one
+per return, not the modulus of the pseudo-Siegel annulus of the survey. A uniform lower bound of `mod_cut` in the relative
+period, the content of Problem 4.3, is not proved; for it one would have to compare `mod_cut` with the modulus of the Siegel-type
+annulus around the pacman, which needs `q ≥ 2` rays at `α`.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

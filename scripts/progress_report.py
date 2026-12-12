@@ -192,6 +192,7 @@ FOUNDATION_THEOREMS = {
         "not_attracting_of_mem_J", "IsInvBottcher.landing_not_attracting", "RayData.one_le_norm_two_mul",
         "pacman_double_cover", "pinch_mem_Γ", "exists_isPacman_of_return",
         "pacman_ring_modulus", "pacman_ring_modulus_recurrent",
+        "ringModCut_pos", "ringModCut_le_two_mul", "pacman_cut_ring_modulus",
     )
 }
 WAVE_THEOREMS = {
@@ -697,6 +698,14 @@ PROGRESS_MILESTONES = (
     ("Foundations · a recurrent first return halves the modulus at most: the ring k + 1 levels deeper around the critical point "
      "has at least half the modulus of the ring around the critical point",
      FOUNDATION_THEOREMS["pacman_ring_modulus_recurrent"], 1),
+    ("Foundations · the ring cut at the backward orbit of the rays has a positive modulus: a curve of the cut ring joining the two "
+     "frontiers ends on the equipotential part of the outer frontier, away from the pinch",
+     FOUNDATION_THEOREMS["ringModCut_pos"], 1),
+    ("Foundations · halving of the cut modulus by the double cover, with no genuineness hypothesis: the points of the closure of a "
+     "deeper piece outside the shallower one are mapped into the rays, so the cut removes them",
+     FOUNDATION_THEOREMS["ringModCut_le_two_mul"], 1),
+    ("Foundations · the modulus of the cut rings around a first return loses at most a factor 2, for a pinched return as well",
+     FOUNDATION_THEOREMS["pacman_cut_ring_modulus"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
