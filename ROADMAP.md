@@ -2267,6 +2267,46 @@ Cremer point cannot be excluded this way, and the snail lemma (or the hyperbolic
 postcritical set) is what rules it out as the landing point of a ray. The parabolic case is the Leau–Fatou flower, with the
 rays of rotation number `0`. The existence of a ray landing at `α` is the other half of the Douady–Hubbard theorem.
 
+**Snail lemma: what was tried and why it does not close quickly (2026-12-12).** The Cremer case of the landing point
+(`|λ| = 1`, `λ ≠ 1`, `λ` not a root of unity) is what the snail lemma excludes. A direct attempt, by hand, for an invariant
+ray `f(γ(s)) = γ(2s)` gave the following; none of it is in Lean.
+* In the logarithmic coordinate `w = log (z − z₀)` the lifted ray satisfies `γ̃(2s) − γ̃(s) = iφ' + ε`, `|ε| ≤ C e^{Re γ̃(s)}`,
+  with `φ' ≠ 0` an integer shift of `arg λ` (the shift is constant by continuity). So the ray winds by `φ'` per halving of `s`.
+* Writing `r_n = |γ(2^{-n}) − z₀|`, one gets `r_{n+1} ≥ r_n (1 − C r_n)`, hence `r_n ≳ 1/n`. For irrational `λ` every term
+  `z^k` is non-resonant, so a polynomial change of coordinates gives `f = λ z + O(z^{N+1})` for any `N` (finite order, no small
+  divisor problem), and then `r_n ≳ n^{-1/N}`.
+* Neither bound contradicts `r_n → 0`: a hyperbolic spiral `r ≈ 1/θ` is injective and lands. The Hölder estimate
+  `G(z) ≤ M |z − z₀|^κ` (elementary, from `|f'| ≤ L` and `G ∘ f = 2 G`) only gives `G` very small along the ray, which is
+  consistent. Injectivity of the ray alone is also consistent. So the contradiction is not purely analytic or purely
+  topological in this form; it needs the interplay that Milnor's proof of the Snail Lemma uses, which I could not recover, and
+  the text was not available (the ar5iv rendering has only §1–2 of the lectures).
+* The case `λ` a root of unity `≠ 1` needs the Leau–Fatou petals: the arcs `A_n = g^n(A_0)` must cross the repelling axis,
+  where `g^q` pushes points away from `z₀`.
+
+Consequence: the classification of the landing points stays an open input. The formal statement needed downstream is only
+"the multiplier of `f^p` at the landing point of a periodic ray is not `e^{2πi t}` with `t ≠ 0` mod `1`".
+
+**Snail lemma: the source found, and the cost of formalizing it (2026-12-12).** The proof is Milnor, *Dynamics in one complex
+variable*, Lemma 13.2 in the lecture-notes version (arXiv math/9201272; Lemma 16.2 in the book), with the corollary 13.3 used in
+the proof of the landing theorem 18.1: a path `p : (0,∞) → U ∖ {0}` with `p(t) → 0` and `f(p(t)) = p(t+1)` forces `|λ| < 1` or
+`λ = 1` (Buff–Chéritat state it and refer to Milnor). The argument, for `|λ| = 1`, `λ ≠ 1`:
+1. Lift to `Z = log z`: `P(t) = X(t) + iY(t)`, `P(t+1) = P(t) + ic + o(1)`, and `F(Z) = Z + ic + o(1)` as `X → −∞`, `c ≠ 0`,
+   say `c > 0`. On some half-plane `X < X₀` the map `F` is univalent and `Y` grows by at least `c/2` per step.
+2. The path `P`, for `t ≥ t₀`, cuts the half-plane `Y > Y(t₀)` into components. Let `V₀` be the one whose every horizontal
+   section is unbounded to the left. Then `V₀ ⊂ {X < X₀}`, and `F` maps `V₀` injectively into itself: `F(V₀)` is connected,
+   avoids the path (an `F`-image meeting `P` would be the `F`-image of a path point, and `F` is injective), so it stays in the
+   same component.
+3. Every orbit in `V₀` has `Y → ∞`, hence `X → −∞`, because `V₀` lies to the left of the path.
+4. `V = exp(V₀) ∪ {0}` is open (it contains a punctured disc), `f(V) ⊂ V`, every orbit in `V` tends to `0`, and `V` omits the
+   points of the path. So `f^n → 0` locally uniformly near `0` (Montel), and then `(f^n)'(0) = λ^n → 0`, against `|λ| = 1`.
+
+The cost. Step 1 needs the lift of a path through `exp` and a uniform `o(1)` estimate for `F`. Step 2 is the planar separation
+of a half-plane by a path that is not injective, with both ends at infinity; Mathlib has no Jordan curve theorem, and the
+separation is the real work. Step 4 needs the logarithm of `f(z)/z` as a holomorphic function and Montel (available) with
+Weierstrass for derivatives. I estimate several bricks, with step 2 the risk. The case of a root of unity `λ ≠ 1` is covered by
+the same argument (nothing used `λ` irrational). Parts of the repository that help: `janiszewski`, `isConnected_compl_arc`, the
+winding numbers of `FDynRaySep`.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
