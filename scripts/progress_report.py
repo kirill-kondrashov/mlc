@@ -184,6 +184,7 @@ FOUNDATION_THEOREMS = {
         "puzzle_shrinks_of_critical_orbit", "puzzle_depth0_finite",
         "puzzle_ring_modulus_orbit_nested", "puzzle_shrinks_of_recurrent_nested",
         "puzzle_shrinks_of_good_divergent", "puzzle_shrinks_of_recurrent_root",
+        "puzzle_shrinks_of_nonrecurrent_good", "puzzle_shrinks_of_critical_orbit_good",
     )
 }
 WAVE_THEOREMS = {
@@ -627,6 +628,14 @@ PROGRESS_MILESTONES = (
      "beyond the critical value, two consecutive orbit points in depth-1 pieces whose closures miss the rays; good depths pass to strict "
      "children and the halving counts their tree, as in the argument of Yoccoz (conditional on a ray datum)",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_root"], 1),
+    ("Foundations · the pieces around a point whose orbit avoids the critical piece shrink when infinitely often two consecutive orbit "
+     "points lie in depth-1 pieces whose closures miss the rays: the rings at those times have a definite modulus, carried to good depths "
+     "by the univalent orbit (conditional on a ray datum, no interior condition)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nonrecurrent_good"], 1),
+    ("Foundations · the pieces around the critical point shrink, recurrent or not, when infinitely often two consecutive points of the "
+     "critical orbit lie in depth-1 pieces whose closures miss the rays; the interior condition at every orbit point, never met, is gone "
+     "(conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_good"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -298,10 +298,13 @@ theorem puzzle_shrinks_of_recurrent_nested {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
     dsimp only
     rw [e]
 
-/-- A *good* depth `q` for the critical nest: `q ≥ 1` and the rings of depths `q − 1` and `q` around
-`0` are genuine annuli. -/
-def GoodDepth {c : ℂ} (B : PuzzleBase c) (q : ℕ) : Prop :=
-  1 ≤ q ∧ B.NestedAt (q - 1) 0 ∧ B.NestedAt q 0
+/-- A *good* depth `q` around `y`: `q ≥ 1` and the rings of depths `q − 1` and `q` around `y` are
+genuine annuli. -/
+def GoodDepthAt {c : ℂ} (B : PuzzleBase c) (y : ℂ) (q : ℕ) : Prop :=
+  1 ≤ q ∧ B.NestedAt (q - 1) y ∧ B.NestedAt q y
+
+/-- A *good* depth for the critical nest: a good depth around `0`. -/
+abbrev GoodDepth {c : ℂ} (B : PuzzleBase c) (q : ℕ) : Prop := GoodDepthAt B 0 q
 
 /-- **Good depths are inherited by strict children**: a strict child `p + N` of `p` comes from a
 return `f^N 0 ∈ P_{p+1}(0)`, and the two genuine rings around `0` at depths `p − 1`, `p` are the
@@ -325,19 +328,19 @@ lemma goodDepth_strict_child {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c �
 
 /-- **Divergent moduli over gapped genuine depths shrink the pieces.** If `ℓ` is a sequence of
 good depths with gaps at least `2`, and the moduli of the rings at the depths `ℓ j` have divergent
-sum, then every connected subset of `⋂ P_j(0)` has at most one point. The pieces
+sum, then every connected subset of `⋂ P_j(y)` has at most one point. The pieces
 `P_{ℓ 0} ⊇ P_{ℓ 0 + 1} ⊇ P_{ℓ 1} ⊇ P_{ℓ 1 + 1} ⊇ …` are compactly nested: the second inclusion
 because the ring of depth `ℓ (j+1) − 1` is genuine. -/
 theorem puzzle_shrinks_of_gapped_good {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
-    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
-    {ℓ : ℕ → ℕ} (hgap : ∀ j, ℓ j + 2 ≤ ℓ (j + 1)) (hgood : ∀ j, GoodDepth (d.toBase h hρ) (ℓ j))
-    (hdiv : ∑' j, (d.toBase h hρ).ringMod (ℓ j) 0 = ⊤) {E : Set ℂ} (hE : IsPreconnected E)
-    (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j 0) : E.Subsingleton := by
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {y : ℂ} (hy : ∀ N, y ∈ (d.toBase h hρ).domain N)
+    {ℓ : ℕ → ℕ} (hgap : ∀ j, ℓ j + 2 ≤ ℓ (j + 1)) (hgood : ∀ j, GoodDepthAt (d.toBase h hρ) y (ℓ j))
+    (hdiv : ∑' j, (d.toBase h hρ).ringMod (ℓ j) y = ⊤) {E : Set ℂ} (hE : IsPreconnected E)
+    (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j y) : E.Subsingleton := by
   set B := d.toBase h hρ with hB
-  set Q : ℕ → Set ℂ := fun k => B.piece (ℓ (k / 2) + k % 2) 0 with hQ
-  have hQe : ∀ j, Q (2 * j) = B.piece (ℓ j) 0 := fun j => by
+  set Q : ℕ → Set ℂ := fun k => B.piece (ℓ (k / 2) + k % 2) y with hQ
+  have hQe : ∀ j, Q (2 * j) = B.piece (ℓ j) y := fun j => by
     simp only [hQ, show 2 * j / 2 = j by omega, show 2 * j % 2 = 0 by omega, add_zero]
-  have hQo : ∀ j, Q (2 * j + 1) = B.piece (ℓ j + 1) 0 := fun j => by
+  have hQo : ∀ j, Q (2 * j + 1) = B.piece (ℓ j + 1) y := fun j => by
     simp only [hQ, show (2 * j + 1) / 2 = j by omega, show (2 * j + 1) % 2 = 1 by omega]
   have hnest : ∀ k, closure (Q (k + 1)) ⊆ Q k := by
     intro k
@@ -353,40 +356,40 @@ theorem puzzle_shrinks_of_gapped_good {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBot
   set F : ℕ → ℝ≥0∞ := fun k => MLC.Research.extLength MeasureTheory.volume
     (MLC.Foundations.Qc.joinFamilyMeasures (closure (Q k) \ Q (k + 1)) (frontier (Q (k + 1)))
       (frontier (Q k))) with hF
-  have hFe : ∀ j, F (2 * j) = B.ringMod (ℓ j) 0 := fun j => by
+  have hFe : ∀ j, F (2 * j) = B.ringMod (ℓ j) y := fun j => by
     simp only [hF, hQe, hQo]
     rfl
   have hFtop : ∑' k, F k = ⊤ := by
     refine top_unique (le_trans (le_of_eq hdiv.symm) ?_)
-    calc ∑' j, B.ringMod (ℓ j) 0 = ∑' j, F (2 * j) := tsum_congr fun j => (hFe j).symm
+    calc ∑' j, B.ringMod (ℓ j) y = ∑' j, F (2 * j) := tsum_congr fun j => (hFe j).symm
       _ ≤ ∑' k, F k := ENNReal.tsum_comp_le_tsum_of_injective
           (fun a b hab => by simpa using hab) F
   refine MLC.Foundations.Qc.subsingleton_of_tsum_ring_eq_top (P := Q)
     (fun k => B.isOpen_piece _ _) hnest ?_ hFtop hE (fun k => hEP _)
-  exact (B.isBounded_closure_piece_zero 0).subset
+  exact (B.isBounded_closure_piece_zero y).subset
     (closure_mono (B.piece_anti (Nat.zero_le _) (hy _)))
 
 /-- **Divergent moduli at good depths shrink the pieces.** With the degenerate rings counted as
 `0`, if the moduli of the rings at the good depths have divergent sum, every connected subset of
-`⋂ P_j(0)` has at most one point. One of the two parity classes of good depths carries a divergent
+`⋂ P_j(y)` has at most one point. One of the two parity classes of good depths carries a divergent
 sum; it is infinite because each ring around a nontrivial continuum has a finite modulus, and its
 enumeration has gaps at least `2`. -/
 theorem puzzle_shrinks_of_good_divergent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
-    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
-    [DecidablePred (GoodDepth (d.toBase h hρ))]
-    (hdiv : ∑' j, (if GoodDepth (d.toBase h hρ) j then (d.toBase h hρ).ringMod j 0 else 0) = ⊤)
-    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j 0) :
+    (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {y : ℂ} (hy : ∀ N, y ∈ (d.toBase h hρ).domain N)
+    [DecidablePred (GoodDepthAt (d.toBase h hρ) y)]
+    (hdiv : ∑' j, (if GoodDepthAt (d.toBase h hρ) y j then (d.toBase h hρ).ringMod j y else 0) = ⊤)
+    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j y) :
     E.Subsingleton := by
-  set m : ℕ → ℝ≥0∞ := fun j => if GoodDepth (d.toBase h hρ) j then (d.toBase h hρ).ringMod j 0
+  set m : ℕ → ℝ≥0∞ := fun j => if GoodDepthAt (d.toBase h hρ) y j then (d.toBase h hρ).ringMod j y
     else 0 with hm
   intro a ha b hb
   by_contra hne
   -- each genuine ring around the continuum has a finite modulus
-  have hfin : ∀ j, GoodDepth (d.toBase h hρ) j → (d.toBase h hρ).ringMod j 0 ≠ ⊤ := by
+  have hfin : ∀ j, GoodDepthAt (d.toBase h hρ) y j → (d.toBase h hρ).ringMod j y ≠ ⊤ := by
     intro j hj
     have hD : 0 < dist b a := dist_pos.2 (Ne.symm hne)
-    obtain ⟨r, hr⟩ := ((d.toBase h hρ).isBounded_closure_piece_zero 0).subset_ball a
-    have hcl : closure ((d.toBase h hρ).piece j 0) ⊆ Metric.ball a (max r (dist b a + 1)) :=
+    obtain ⟨r, hr⟩ := ((d.toBase h hρ).isBounded_closure_piece_zero y).subset_ball a
+    have hcl : closure ((d.toBase h hρ).piece j y) ⊆ Metric.ball a (max r (dist b a + 1)) :=
       (closure_mono ((d.toBase h hρ).piece_anti (Nat.zero_le _) (hy _))).trans
         (hr.trans (Metric.ball_subset_ball (le_max_left _ _)))
     refine ne_top_of_le_ne_top ENNReal.ofReal_ne_top
@@ -399,7 +402,7 @@ theorem puzzle_shrinks_of_good_divergent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
   replace hsplit := hdiv'
   have key : ∀ i : ℕ, ∑' k, m (2 * k + i) = ⊤ → False := by
     intro i hi
-    set s : Set ℕ := {k | GoodDepth (d.toBase h hρ) (2 * k + i)} with hs
+    set s : Set ℕ := {k | GoodDepthAt (d.toBase h hρ) y (2 * k + i)} with hs
     by_cases hsf : s.Finite
     · have hlt : ∑' k, m (2 * k + i) ≠ ⊤ := by
         rw [tsum_eq_sum (s := hsf.toFinset) (fun k hk => by
@@ -417,10 +420,10 @@ theorem puzzle_shrinks_of_good_divergent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
         have h' : (e j : ℕ) < e (j + 1) := e.strictMono (show j < j + 1 by omega)
         simp only [hℓ]
         omega
-      have hgood : ∀ j, GoodDepth (d.toBase h hρ) (ℓ j) := fun j => (e j).2
-      have hdivℓ : ∑' j, (d.toBase h hρ).ringMod (ℓ j) 0 = ⊤ := by
+      have hgood : ∀ j, GoodDepthAt (d.toBase h hρ) y (ℓ j) := fun j => (e j).2
+      have hdivℓ : ∑' j, (d.toBase h hρ).ringMod (ℓ j) y = ⊤ := by
         rw [← hi]
-        have h1 : ∑' j, (d.toBase h hρ).ringMod (ℓ j) 0 = ∑' x : s, m (2 * (x : ℕ) + i) := by
+        have h1 : ∑' j, (d.toBase h hρ).ringMod (ℓ j) y = ∑' x : s, m (2 * (x : ℕ) + i) := by
           rw [← e.toEquiv.tsum_eq]
           refine tsum_congr fun j => ?_
           simp only [hm, OrderIso.coe_toEquiv]
@@ -488,6 +491,129 @@ theorem puzzle_shrinks_of_recurrent_root {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
     · simp only [hm, if_pos hj]
       exact (B.ringMod_pos hj.2.2).ne'
   exact puzzle_shrinks_of_good_divergent h d hρ hy hdiv hE hEP
+
+/-- **The pieces around a point whose orbit avoids the critical piece shrink, with genuine rings
+infinitely often** (stage S3, the interior condition removed from the non-recurrent route). Over a
+ray datum `d`: if `y` lies in every domain, the critical value lies in no piece `P_m(f^{i+1} y)`, and
+infinitely often two consecutive orbit points `f^j y`, `f^{j+1} y` lie in depth-`1` pieces whose
+closures miss the rays, then every connected subset of `⋂ P_n(y)` has at most one point. At those
+times the rings of depths `m`, `m + 1` around `f^{j-m} y` are genuine; their moduli are bounded
+below (finitely many pieces), the univalent orbit carries the bound to the good depths around `y`,
+and the moduli at good depths diverge. -/
+theorem puzzle_shrinks_of_nonrecurrent_good {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    {y : ℂ} (hy : ∀ N, y ∈ (d.toBase h hρ).domain N) {m : ℕ}
+    (hnr : ∀ i, c ∉ (d.toBase h hρ).piece m ((fc c)^[i + 1] y))
+    (hgood : ∀ X, ∃ j, X ≤ j ∧ closure ((d.toBase h hρ).piece 1 ((fc c)^[j] y)) ∩ d.Γ = ∅ ∧
+      closure ((d.toBase h hρ).piece 1 ((fc c)^[j + 1] y)) ∩ d.Γ = ∅)
+    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j y) :
+    E.Subsingleton := by
+  classical
+  set B := d.toBase h hρ with hB
+  have hdom : ∀ a N, (fc c)^[N] y ∈ B.domain a := fun a N =>
+    PuzzleBase.iterate_mem_domain (a := a) (i := N) (hy _)
+  -- a genuine ring of depth `p` around `f^N y` from the orbit point `f^{N+p} y`
+  have hpull : ∀ p N, closure (B.piece 1 ((fc c)^[p + N] y)) ∩ d.Γ = ∅ →
+      B.NestedAt p ((fc c)^[N] y) := by
+    intro p N hΓ
+    have h0 : B.NestedAt 0 ((fc c)^[p] ((fc c)^[N] y)) := by
+      rw [← Function.iterate_add_apply]
+      exact B.nestedAt_of_interior (n := 0) (hdom _ _) (by simpa using hΓ)
+    simpa using PuzzleBase.NestedAt.of_iterate (p := 0) (N := p) (hdom _ _) h0
+  set J : Set ℕ := {N | B.NestedAt m ((fc c)^[N] y) ∧ B.NestedAt (m + 1) ((fc c)^[N] y)} with hJ
+  have hJinf : J.Infinite := by
+    refine Set.infinite_of_forall_exists_gt fun X => ?_
+    obtain ⟨j, hj, hΓ0, hΓ1⟩ := hgood (X + m + 1)
+    refine ⟨j - m, ⟨hpull m _ ?_, hpull (m + 1) _ ?_⟩, by omega⟩
+    · rwa [show m + (j - m) = j by omega]
+    · rwa [show m + 1 + (j - m) = j + 1 by omega]
+  -- a uniform lower bound for the rings of depth `m + 1` at those times
+  obtain ⟨δ, hδ, hδS⟩ := B.exists_uniform_ringMod_pos (n := m + 1)
+    (B.finite_pieces_of_zero (puzzle_depth0_finite h d hρ) (m + 2))
+    (S := (fun N => (fc c)^[N] y) '' J) (by rintro _ ⟨N, -, rfl⟩; exact hdom _ _)
+    (by rintro _ ⟨N, hN, rfl⟩; exact hN.2)
+  have hlow : ∀ N ∈ J, δ ≤ B.ringMod (m + N + 1) y ∧ GoodDepthAt B y (m + N + 1) := by
+    intro N hN
+    have hn0 : B.NestedAt (m + N) y := PuzzleBase.NestedAt.of_iterate (hy _) hN.1
+    have hn1 : B.NestedAt (m + N + 1) y := by
+      have := PuzzleBase.NestedAt.of_iterate (p := m + 1) (hy _) hN.2
+      rwa [show m + 1 + N = m + N + 1 by omega] at this
+    have hO : OrbitSteps h d hρ m N y ∅ := by
+      refine ⟨fun i k _ hi => absurd hi (Finset.notMem_empty i), fun i k _ _ hcm => ?_⟩
+      have hz : (fc c)^[i + 1] y ∈ B.domain (m + k) := hdom _ _
+      exact hnr i (B.piece_add_subset m hz (by rwa [Function.iterate_succ_apply']))
+    have horb := puzzle_ring_modulus_orbit_nested h hc d hρ (hy _) (Finset.empty_subset _) hO hn0 hn1
+    rw [Finset.card_empty, pow_zero, one_mul] at horb
+    refine ⟨(hδS _ ⟨N, hN, rfl⟩).trans horb, by omega, ?_, hn1⟩
+    rwa [show m + N + 1 - 1 = m + N by omega]
+  set g : ℕ → ℝ≥0∞ := fun j => if GoodDepthAt B y j then B.ringMod j y else 0 with hg
+  have hdiv : ∑' j, g j = ⊤ := by
+    haveI : Infinite J := hJinf.to_subtype
+    refine top_unique ?_
+    calc (⊤ : ℝ≥0∞) = ∑' _ : J, δ := (ENNReal.tsum_const_eq_top_of_ne_zero hδ.ne').symm
+      _ ≤ ∑' x : J, g (m + (x : ℕ) + 1) := ENNReal.tsum_le_tsum fun x => by
+          obtain ⟨hδx, hGx⟩ := hlow x x.2
+          simp only [hg, if_pos hGx]
+          exact hδx
+      _ ≤ ∑' j, g j := ENNReal.tsum_comp_le_tsum_of_injective
+          (f := fun x : J => m + (x : ℕ) + 1)
+          (fun a b hab => Subtype.ext (by simpa using hab)) g
+  exact puzzle_shrinks_of_good_divergent h d hρ hy hdiv hE hEP
+
+/-- **The pieces around the critical point shrink when, infinitely often, two consecutive points
+of the critical orbit lie in depth-`1` pieces whose closures miss the rays** (stage S3/S5, recurrent
+or not, with no interior condition). Over a ray datum `d`, with `0` in every domain and no point
+`z_j`, `j ≥ 1`, of the critical orbit in all the pieces `P_n(0)`: every connected subset of
+`⋂ P_n(0)` has at most one point. The recurrent case takes a good depth beyond the critical value as
+a root; the other case shrinks the pieces around a point of the orbit that has left the critical
+piece and pulls back by the finite preimage. -/
+theorem puzzle_shrinks_of_critical_orbit_good {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase h hρ).piece n 0)
+    (hgood : ∀ X, ∃ j, X ≤ j ∧ closure ((d.toBase h hρ).piece 1 ((fc c)^[j] 0)) ∩ d.Γ = ∅ ∧
+      closure ((d.toBase h hρ).piece 1 ((fc c)^[j + 1] 0)) ∩ d.Γ = ∅)
+    {E : Set ℂ} (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ (d.toBase h hρ).piece j 0) :
+    E.Subsingleton := by
+  set B := d.toBase h hρ with hB
+  by_cases hrecur : ∀ n X, ∃ j, X ≤ j ∧ (fc c)^[j] 0 ∈ B.piece n 0
+  · obtain ⟨n₁, hn₁⟩ := hfin 1 le_rfl
+    obtain ⟨r, hr, hΓ0, hΓ1⟩ := hgood n₁
+    have hcr : c ∉ B.piece r 0 := fun hc' =>
+      hn₁ (by simpa [fc] using B.piece_anti hr (hy _) hc')
+    exact puzzle_shrinks_of_recurrent_root h hc d hρ hy hfin hrecur hcr hΓ0 hΓ1 hE hEP
+  · push_neg at hrecur
+    obtain ⟨n, X, hnX⟩ := hrecur
+    have hy' : ∀ N, (fc c)^[X] 0 ∈ B.domain N := fun N =>
+      PuzzleBase.iterate_mem_domain (a := N) (i := X) (hy _)
+    have hnr : ∀ i, c ∉ B.piece n ((fc c)^[i + 1] ((fc c)^[X] 0)) := by
+      intro i hci
+      have e : (fc c)^[i + 1] ((fc c)^[X] 0) = fc c ((fc c)^[i + X] 0) := by
+        rw [← Function.iterate_add_apply, Nat.add_right_comm, Function.iterate_succ_apply']
+      rw [e, B.critical_value_mem_piece_iff] at hci
+      exact hnX (i + X) (by omega) (B.piece_anti (Nat.le_succ n) (hy _) hci)
+    have hgood' : ∀ X', ∃ j, X' ≤ j ∧
+        closure (B.piece 1 ((fc c)^[j] ((fc c)^[X] 0))) ∩ d.Γ = ∅ ∧
+        closure (B.piece 1 ((fc c)^[j + 1] ((fc c)^[X] 0))) ∩ d.Γ = ∅ := by
+      intro X'
+      obtain ⟨j, hj, hΓ0, hΓ1⟩ := hgood (X' + X)
+      refine ⟨j - X, by omega, ?_, ?_⟩
+      · rwa [← Function.iterate_add_apply, show j - X + X = j by omega]
+      · rwa [← Function.iterate_add_apply, show j - X + 1 + X = j + 1 by omega]
+    have hsub : ((fc c)^[X] '' E).Subsingleton := by
+      refine puzzle_shrinks_of_nonrecurrent_good h hc d hρ hy' hnr hgood'
+        (hE.image _ (Continuous.continuousOn ((continuous_fc c).iterate X))) fun j => ?_
+      rintro _ ⟨x, hx, rfl⟩
+      have := B.image_piece_iterate_le (s := j + X) (t := X) (by omega) (x := 0) (hy _)
+      rw [Nat.add_sub_cancel] at this
+      rw [← this]
+      exact ⟨x, hEP _ hx, rfl⟩
+    by_cases hne : E.Nonempty
+    · obtain ⟨x₀, hx₀⟩ := hne
+      have hfinE : E.Finite := (fc_iterate_preimage_finite c X ((fc c)^[X] x₀)).subset fun x hx =>
+        hsub ⟨x, hx, rfl⟩ ⟨x₀, hx₀, rfl⟩
+      exact hfinE.countable.isTotallyDisconnected E subset_rfl hE
+    · rw [Set.not_nonempty_iff_eq_empty.1 hne]; exact Set.subsingleton_empty
 
 end
 

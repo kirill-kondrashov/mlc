@@ -2156,6 +2156,28 @@ at `α` has `α` in its closure is not formalized. The form that Yoccoz uses is 
 The hypothesis is checked at one finite depth, and only two orbit points enter it. Whether such an `r` exists for every
 recurrent non-renormalizable parameter is open here. Classically one starts from a puzzle adapted to the parameter.
 
+**Stage S3, twenty-sixth brick (2026-12-12): the non-recurrent route without the interior condition.**
+`Mlc/Foundations/FDynPuzzleNested.lean`. Good depths and the shrinking by divergent moduli at good depths
+(`GoodDepthAt`, `puzzle_shrinks_of_gapped_good`, `puzzle_shrinks_of_good_divergent`) now work around any point `y`, not
+only around `0`.
+* `puzzle_shrinks_of_nonrecurrent_good`. The hypotheses: `y` lies in every domain; the critical value is in no piece
+  `P_m(f^{i+1} y)`; and infinitely often two consecutive orbit points `f^j y`, `f^{j+1} y` lie in depth-`1` pieces whose
+  closures miss the rays. Then the pieces around `y` shrink. At those times the rings of depths `m` and `m + 1` around
+  `f^{j−m} y` are genuine. There are finitely many pieces of depth `m + 2`, so these rings have a modulus at least some
+  `δ > 0`. The orbit from `y` is univalent, so it carries `δ` to the ring of depth `m + j − m + 1` around `y`, which is a
+  good depth (`puzzle_ring_modulus_orbit_nested`, `NestedAt.of_iterate`). This gives infinitely many good depths with
+  modulus at least `δ`.
+* `puzzle_shrinks_of_critical_orbit_good`. The hypotheses: a ray datum; `0` in every domain; no point `z_j`, `j ≥ 1`, in
+  all the pieces `P_n(0)`; and infinitely often two consecutive points of the critical orbit in depth-`1` pieces whose
+  closures miss the rays. Then the pieces around the critical point shrink, recurrent or not. The recurrent case takes such
+  a pair beyond the critical value as the root of the twenty-fifth brick. The other case uses the theorem above at a point
+  of the orbit that has left the critical piece, and pulls back by the finite preimage.
+
+The interior condition, which is never met, is gone from the shrinking of the critical nest. The new hypothesis is implied
+by it and is checked on pairs of orbit points. It is not vacuous: the depth-`1` pieces at `−α` lie strictly inside the
+critical sector, so their closures miss the rays at `α` (by hand). Whether it holds for every non-renormalizable parameter
+is open here.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2163,7 +2185,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the next bricks are the existence of a good depth (for the parameters not renormalizable at `α`), the same replacement in the non-recurrent route, and the discharge of the ray datum, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); the next bricks are the existence, infinitely often, of two consecutive critical orbit points in depth-`1` pieces whose closures miss the rays (for the parameters not renormalizable at `α`), and the discharge of the ray datum, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
