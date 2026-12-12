@@ -2472,6 +2472,14 @@ onto a gap. No improvement on the literature.
 Honest limits: this identifies the gap that doubling does not send onto a gap, but not that it is the only one (that needs surjectivity of
 doubling on the cycle, which is not part of the datum) and not the rotation number. No improvement on the literature.
 
+**Problem 4.3, eleventh step (2026-12-12): the sheets are glued exactly over the critical value.** `Mlc/Foundations/FDynSheets.lean`.
+* `fc_extRay_antipode`: `f (ray (φ + 1/2) s) = f (ray φ s)`, and the two sheets are different points.
+* `sheets_same_piece_of_critical`: if `c ∈ P_0(f x₀)` for `x₀ = ray φ s` in the domain of depth `1`, then `ray (φ + 1/2) s ∈ P_1(x₀)` (the critical
+  piece is the whole preimage). `critical_of_sheets_same_piece`: conversely, if the two sheets lie in one piece of depth `1`, then
+  `c ∈ P_0(f x₀)` (off the critical value `f` is injective on `P_1(x₀)`, and the two sheets have the same image).
+So the critical sector is the only one whose two preimage sectors are glued; it is the sector-level meaning of the double cover `P_1(0) → P_0(c)`.
+Honest limits: it does not locate that sector among the gaps of `Θ`, and the rotation number is still not defined. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
