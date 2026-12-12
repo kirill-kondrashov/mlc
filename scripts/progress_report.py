@@ -183,6 +183,7 @@ FOUNDATION_THEOREMS = {
         "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
         "puzzle_shrinks_of_critical_orbit", "puzzle_depth0_finite",
         "puzzle_ring_modulus_orbit_nested", "puzzle_shrinks_of_recurrent_nested",
+        "puzzle_shrinks_of_good_divergent", "puzzle_shrinks_of_recurrent_root",
     )
 }
 WAVE_THEOREMS = {
@@ -618,6 +619,14 @@ PROGRESS_MILESTONES = (
      "rings are genuine annuli from some depth on, with no interior condition at the orbit points, which fails already at c = -2 "
      "(conditional on a ray datum); the tree of descendants lives above that depth",
      FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_nested"], 1),
+    ("Foundations · divergent moduli at the depths whose rings are genuine shrink the pieces, the degenerate rings counted as 0: "
+     "a parity class of genuine depths carries the divergence and its rings, interleaved with the next ones, are compactly nested "
+     "(conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_good_divergent"], 1),
+    ("Foundations · the pieces around the critical point shrink for a recurrent critical orbit leaving the nest with one good depth "
+     "beyond the critical value, two consecutive orbit points in depth-1 pieces whose closures miss the rays; good depths pass to strict "
+     "children and the halving counts their tree, as in the argument of Yoccoz (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_root"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

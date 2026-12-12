@@ -2131,6 +2131,31 @@ genuineness of the critical rings from some depth on, which is the form in which
 proof is open here. The non-recurrent route (`puzzle_shrinks_of_nonrecurrent`) still assumes the interior condition along
 the orbit.
 
+**Stage S3, twenty-fifth brick (2026-12-12): one genuine critical ring, propagated along the tableau.**
+The hypothesis of the twenty-fourth brick, all critical rings genuine from a depth `N₀` on, is never met by a recurrent
+critical orbit. The closure of `P_1(0)` contains `±α`, because `P_1(0)` is symmetric and `f` maps it onto a sector at `α`
+whose closure contains `α`. So the ring of depth `0` around any point of `P_1(0)` is degenerate. Rings pull back as well as
+push forward (`NestedAt.of_iterate`, below), so the ring of depth `n` around `0` is genuine exactly when the ring of depth `0`
+around `z_n` is. A recurrent orbit visits `P_1(0)` infinitely often. For the same reason the interior condition of the bricks
+twelve to twenty-three already fails at `j = 0`, for every parameter. This argument is by hand; the fact that every sector
+at `α` has `α` in its closure is not formalized. The form that Yoccoz uses is one genuine ring, propagated along the tableau.
+`Mlc/Foundations/FDynPuzzleNested.lean`:
+* `NestedAt.of_iterate`: a genuine ring around `f^N y` pulls back to a genuine ring around `y`.
+* `GoodDepth q`: the rings of depths `q − 1` and `q` around `0` are both genuine.
+* `goodDepth_strict_child`: a good depth passes to its strict children, because a strict child comes from a return
+  `z_N ∈ P_{q+1}(0)`.
+* `Tableau.tableau_tsum_modulus_top_good`: the counting of the twenty-first brick restricted to a hereditary set of depths.
+* `puzzle_shrinks_of_good_divergent`: divergent moduli at good depths shrink the pieces, with the degenerate rings counted as
+  `0`. One parity class of good depths carries the divergence. Each genuine ring around a continuum has a finite modulus, so
+  that class is infinite. Its enumeration has gaps of at least `2`, so `P_{ℓ j} ⊇ P_{ℓ j + 1} ⊇ P_{ℓ (j+1)}` are compactly
+  nested.
+* `puzzle_shrinks_of_recurrent_root`: over a ray datum, with `0` in every domain, a recurrent critical orbit that does not
+  hit the nest, and one `r` such that `c ∉ P_r(0)` and the closures of the depth-`1` pieces around `z_r` and `z_{r+1}` miss
+  the rays, every connected subset of `⋂ P_n(0)` has at most one point.
+
+The hypothesis is checked at one finite depth, and only two orbit points enter it. Whether such an `r` exists for every
+recurrent non-renormalizable parameter is open here. Classically one starts from a puzzle adapted to the parameter.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2138,7 +2163,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by the genuineness of the critical rings from some depth on (twenty-fourth brick); the next bricks are the proof of that genuineness, the same replacement in the non-recurrent route, and the discharge of the ray datum, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the next bricks are the existence of a good depth (for the parameters not renormalizable at `α`), the same replacement in the non-recurrent route, and the discharge of the ray datum, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the

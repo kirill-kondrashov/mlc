@@ -466,6 +466,58 @@ theorem tableau_tsum_modulus_top_from {h : ℕ → ℕ} (hT : RuleT h) (hA : Rul
       omega
 
 open scoped ENNReal in
+/-- **The divergence of the moduli over the tree of good depths** (Milnor's `(d)` with a hereditary
+predicate). Let `G` be a predicate on depths inherited by strict children, with the moduli nonzero
+at good depths and every strict child of a good depth having at least half the modulus of its
+parent. If some depth `q > h 1` is good, then `∑ m d = ∞`. Only the good depths are used: in the
+dynamical setting they are the depths whose rings are genuine annuli. -/
+theorem tableau_tsum_modulus_top_good {h : ℕ → ℕ} (hT : RuleT h) (hA : RuleA h)
+    (hrec : ∀ B X : ℕ, ∃ j, X ≤ j ∧ B ≤ h j) {m : ℕ → ℝ≥0∞} (G : ℕ → Prop)
+    (hG : ∀ p N, 1 ≤ p → G p → Strict h p N → G (p + N))
+    (hhalf : ∀ p N, 1 ≤ p → G p → Strict h p N → m p ≤ 2 * m (p + N))
+    (hm : ∀ d, G d → m d ≠ 0) {q : ℕ} (hq : h 1 < q) (hGq : G q) : ∑' d, m d = ⊤ := by
+  by_cases hE : ∃ e, 1 ≤ e ∧ G e ∧ Excellent h e
+  · obtain ⟨e, he1, hGe, hEx⟩ := hE
+    refine tsum_modulus_eq_top_of_binary_family
+      (Child := fun p q => 1 ≤ p ∧ G p ∧ ∃ N, Strict h p N ∧ q = p + N)
+      (S := fun q => 1 ≤ q ∧ G q ∧ Excellent h q) ?_ ?_ ?_ ?_ ?_ ⟨he1, hGe, hEx⟩ (hm e hGe)
+    · rintro p q ⟨hp, hGp, N, hS, rfl⟩
+      exact hhalf p N hp hGp hS
+    · rintro p q ⟨_, _, N, hS, rfl⟩
+      have := hS.1
+      omega
+    · rintro p p' q ⟨_, _, N, hS, rfl⟩ ⟨_, _, N', hS', hq⟩
+      have := hS.unique hS' hq
+      omega
+    · rintro p ⟨hp, hGp, hEx⟩
+      obtain ⟨N₁, N₂, hne, hS₁, hS₂⟩ := tableau_two_children hT hA hrec hp hEx
+      exact ⟨p + N₁, p + N₂, by omega, ⟨hp, hGp, N₁, hS₁, rfl⟩, ⟨hp, hGp, N₂, hS₂, rfl⟩⟩
+    · rintro p q ⟨hp, hGp, hEx⟩ ⟨_, _, N, hS, rfl⟩
+      have := hS.1
+      exact ⟨by omega, hG p N hp hGp hS, tableau_excellent_child hT hA hp hEx hS⟩
+  · push_neg at hE
+    refine tsum_modulus_eq_top_of_binary_family
+      (Child := fun p q => h 1 < p ∧ G p ∧ ∃ N, Strict h p N ∧ q = p + N)
+      (S := fun q => h 1 < q ∧ G q) ?_ ?_ ?_ ?_ ?_ ⟨hq, hGq⟩ (hm q hGq)
+    · rintro p q ⟨hp, hGp, N, hS, rfl⟩
+      exact hhalf p N (by omega) hGp hS
+    · rintro p q ⟨_, _, N, hS, rfl⟩
+      have := hS.1
+      omega
+    · rintro p p' q ⟨_, _, N, hS, rfl⟩ ⟨_, _, N', hS', hq⟩
+      have := hS.unique hS' hq
+      omega
+    · rintro p ⟨hp, hGp⟩
+      obtain ⟨k, hSk, hor⟩ := tableau_two_children_or_excellent hT hA hrec hp
+      have hk := hSk.1
+      rcases hor with ⟨h1, hEx⟩ | ⟨N, hNk, hSN⟩
+      · exact absurd hEx (hE _ h1 (hG p k (by omega) hGp hSk))
+      · exact ⟨p + k, p + N, by omega, ⟨hp, hGp, k, hSk, rfl⟩, ⟨hp, hGp, N, hSN, rfl⟩⟩
+    · rintro p q ⟨hp, hGp⟩ ⟨_, _, N, hS, rfl⟩
+      have := hS.1
+      exact ⟨by omega, hG p N (by omega) hGp hS⟩
+
+open scoped ENNReal in
 /-- **The divergence of the moduli without any hypothesis on excellent depths** (Milnor's `(d)`
 absorbed into the counting): a recurrent tableau obeying the two rules, with strict children
 halving the modulus and every modulus nonzero, has `∑ m d = ∞`. -/
