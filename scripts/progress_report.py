@@ -190,6 +190,7 @@ FOUNDATION_THEOREMS = {
         "nestedAt_iff_interior", "critical_nest_shrinks_or_trapped", "nest_touches", "exists_recurrent_piece",
         "exists_rayData_of_periodic_landing", "exists_rayData",
         "not_attracting_of_mem_J", "IsInvBottcher.landing_not_attracting", "RayData.one_le_norm_two_mul",
+        "pacman_double_cover", "pinch_mem_Γ", "exists_isPacman_of_return",
     )
 }
 WAVE_THEOREMS = {
@@ -680,6 +681,15 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["IsInvBottcher.landing_not_attracting"], 1),
     ("Foundations · the fixed point of a ray datum has multiplier of modulus at least 1, that is the modulus of 2 alpha is at least 1",
      FOUNDATION_THEOREMS["RayData.one_le_norm_two_mul"], 1),
+    ("Foundations · the first return of the critical orbit to the critical piece is a double cover followed by a conformal "
+     "isomorphism: the domain is the whole preimage of the piece through the critical value, and the remaining iterate is injective "
+     "onto the range",
+     FOUNDATION_THEOREMS["pacman_double_cover"], 1),
+    ("Foundations · a first return that is not genuine is pinched against the rays: a point of the closure of the domain outside "
+     "the range is mapped into the rays by the depth iterate, which is the shape of the pacman at a satellite renormalization",
+     FOUNDATION_THEOREMS["pinch_mem_Γ"], 1),
+    ("Foundations · a critical orbit that returns to the critical piece has a first return, the least positive return time",
+     FOUNDATION_THEOREMS["exists_isPacman_of_return"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

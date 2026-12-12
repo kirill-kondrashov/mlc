@@ -2307,6 +2307,20 @@ Weierstrass for derivatives. I estimate several bricks, with step 2 the risk. Th
 the same argument (nothing used `λ` irrational). Parts of the repository that help: `janiszewski`, `isConnected_compl_arc`, the
 winding numbers of `FDynRaySep`.
 
+**Problem 4.3, first step (2026-12-12): the pacman, the first return to the critical piece.** `Mlc/Foundations/FDynPacman.lean`.
+* `PuzzleBase.IsPacman m k`: `k` is the least positive time at which the critical orbit returns to `P_m(0)`, and `0` lies in the
+  depth-`m + k` domain. `exists_isPacman_of_return`: a critical orbit that returns to `P_m(0)` has such a first return.
+* `pacman_double_cover`: if `k + 1` is the first return time, `P_{m+k+1}(0) = f⁻¹(P_{m+k}(c))` (the whole preimage of the piece
+  through the critical value, degree `2`), `f^k` is injective on `P_{m+k}(c)` with image `P_m(0)`, and `f^{k+1}` maps `P_{m+k+1}(0)`
+  onto `P_m(0)`. The injectivity uses `puzzle_iterate_injOn_shifted` (the shifted form of `puzzle_iterate_conformal`: depth `m + N`
+  to depth `m`) and the first-return condition, which says that no `f^j(P_{m+k+1}(0))`, `0 < j ≤ k`, contains `0`.
+* `PuzzleBase.Genuine m k` (the closure of the domain lies in the range: the quadratic-like case; `genuine_of_nestedAt`) and
+  `pinch_mem_Γ`: a point of the closure of the domain outside the range is mapped into `Γ` by `f^m`. A first return that is not
+  genuine is pinched against the rays.
+By hand: for a satellite renormalization the pinch point is `α` and this return is Lyubich's pacman; the a priori bounds are bounds
+on the moduli of the annuli around it. Not proved: that the pinch is `α`, that the domain is a disc with the range (each piece is
+simply connected, third brick), the dependence of the moduli on the relative period `q`. Those need `q ≥ 2` rays at `α`.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
@@ -2318,7 +2332,7 @@ already in Lean: the cyclic-order rotation (`FFormRotation`, entry R226 is stale
   `α`-fixed point: the return map to the critical piece is a degree-2 map whose domain touches its range at `α`, so it is a
   *pacman*, not a quadratic-like map. The a priori bounds of the problem are bounds on the moduli of the annuli around such a
   pacman uniformly in the relative period `q`. The first Lean-reachable object is the definition of the pacman return map
-  over a `RayData` with `q ≥ 2` rays at `α` (the first return of the critical piece, degree `2`, domain pinched at `α`), with
+  over a `RayData` with `q ≥ 2` rays at `α` (done in the paragraph above for a general base; the pinch at `α` is the part that needs the datum), with
   the proof that the rings of the next level are genuine *relative to the pacman* (the critical nest of the next level
   stays off the rays of the previous one); that needs the datum `q ≥ 2`, hence the classification of the landing point.
 * **4.4 (virtual molecule).** Nothing of the puzzle framework applies to a parameter outside `M`'s satellite chain before the

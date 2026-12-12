@@ -27,6 +27,7 @@ import Mlc.Foundations.FDynPuzzleSingle
 import Mlc.Foundations.FDynPuzzleTrapped
 import Mlc.Foundations.FDynRayDatum
 import Mlc.Foundations.FDynLandingType
+import Mlc.Foundations.FDynPacman
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
