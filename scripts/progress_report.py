@@ -188,6 +188,7 @@ FOUNDATION_THEOREMS = {
         "volume_frontier_piece", "ringMod_le_of_injOn_single", "puzzle_shrinks_of_nested_divergent",
         "puzzle_shrinks_of_critical_orbit_single",
         "nestedAt_iff_interior", "critical_nest_shrinks_or_trapped", "nest_touches", "exists_recurrent_piece",
+        "exists_rayData_of_periodic_landing", "exists_rayData",
     )
 }
 WAVE_THEOREMS = {
@@ -664,6 +665,12 @@ PROGRESS_MILESTONES = (
     ("Foundations · a trapped critical orbit returns infinitely often to one depth-1 piece whose closure meets the rays, by the "
      "finiteness of the depth-1 pieces (conditional on a ray datum)",
      FOUNDATION_THEOREMS["exists_recurrent_piece"], 1),
+    ("Foundations · a periodic rational ray landing at a fixed point gives a ray datum: all the rays of the cycle of doubling land at "
+     "that fixed point, since the image of a landing ray lands at the image of the landing point",
+     FOUNDATION_THEOREMS["exists_rayData_of_periodic_landing"], 1),
+    ("Foundations · every parameter of the Mandelbrot set has a ray datum, with the ray of angle 0 at the fixed point beta; the "
+     "hypothesis of ray data is discharged for one ray, and what remains is the cycle of q >= 2 rays at the fixed point alpha",
+     FOUNDATION_THEOREMS["exists_rayData"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

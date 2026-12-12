@@ -2233,6 +2233,25 @@ the unbounded satellite case is the open problem 4.3. Whether the classical hypo
 trapped case is the Yoccoz step that is not formalized here. A formal proof needs polynomial-like maps and straightening,
 which Mathlib does not have.
 
+**Stage S2/S3, twenty-ninth brick (2026-12-12): the ray datum from a periodic ray landing at a fixed point.**
+`Mlc/Foundations/FDynRayDatum.lean`.
+* `IsInvBottcher.tendsto_extRay_of_iterate`: if the ray of angle `θ` lands at `z`, the ray of angle `2^k θ + m` lands at
+  `f^k z`. This is the converse direction of `tendsto_iterate_extRay`, by the rescaling `s ↦ s / 2^k`.
+* `exists_rayData_of_periodic_landing`: if the ray of a periodic rational angle `q` (`2^p q = q + m`, `p ≥ 1`) lands at a
+  *fixed* point `α`, then the cycle `{fract (2^k q) | k < p}` is a ray datum at `α`. All the rays of the cycle land at `α`,
+  because `f α = α`; the cycle is closed under doubling by construction.
+* `exists_rayData`: for every `c ∈ M` there are `ψ` and a ray datum with `0 ∈ Θ`. The ray of angle `0` is fixed by
+  doubling, so it lands at a fixed point of `f` (the point `β`, by the periodic landing of the second brick of S2).
+
+What is discharged and what is not. The hypothesis `RayData` is now a theorem for the cycle `{0}`: one ray at `β`. That
+datum cuts the disc into a single piece at depth `0`, so it carries no information about the critical nest; it is
+unconditional but weak. The datum that the shrinking theorems need has `q ≥ 2` rays at the fixed point `α` (for `c` outside
+the main cardioid, a cycle of rays with rotation number `p/q`). To produce it, a periodic angle `q ≠ 0` whose ray lands at a
+*fixed* point has to be found for each parameter. This is the Douady–Hubbard theorem on the limbs (Milnor, §18; Douady–Hubbard,
+exp. VIII), which uses the classification of the landing points (repelling or parabolic, the snail lemma or the hyperbolic
+metric) and the existence of a ray landing at `α`. It is not formalized here. Without it the downstream theorems stay
+conditional on a datum with `2 ≤ #Θ`.
+
 **Decision for the next stage.** S1, the landing half of S2, the separation by rays at one
 point and the pull-back of puzzle pieces over a hypothesis `RayData` (S3, bricks one and two) are
 done, as are the simple connectivity of the pieces (third brick) and the univalence of `f` and of
@@ -2240,7 +2259,7 @@ done, as are the simple connectivity of the pieces (third brick) and the univale
 whole preimage, degree `2`), the two modulus inequalities of the rings (sixth brick) and the
 Grötzsch sum of the moduli of nested rings (seventh brick) and the Teichmüller-type bound with the
 shrinking of a nest of divergent moduli (eighth brick), and a definite modulus from a positive width
-(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick); the next bricks are the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
+(ninth brick), the transport of the modulus along an orbit (tenth brick), a definite modulus along the good orbits (eleventh brick), the shrinking of the pieces around a non-recurrent point (twelfth brick), the rings between pieces of arbitrary depths (thirteenth brick), the shrinking criterion from the good orbit lengths (fourteenth brick), the steps classified by the closeness to the critical value (fifteenth brick), the children of a critical ring (sixteenth brick), the rule of the tableau and the preimage of a child (seventeenth brick), the counting of the descendants (eighteenth brick), the excellent depths of the tableau (nineteenth brick), and the critical orbit of the puzzle as a tableau with the shrinking at an excellent depth (twentieth brick), and the existence of an excellent depth with the shrinking at a recurrent critical orbit (twenty-first brick), and the shrinking at every critical orbit leaving the nest (twenty-second brick), and the finiteness of the pieces of depth `0` (twenty-third brick). The interior condition is replaced in the recurrent route by one good depth beyond the critical value (twenty-fifth brick); the non-recurrent route needs no interior condition either (twenty-sixth brick); one genuine critical ring at a time suffices (twenty-seventh brick); the trapped case is isolated (twenty-eighth brick) and the ray datum is discharged for one ray (twenty-ninth brick); the next bricks are the datum with `q ≥ 2` rays at `α`, which needs the classification of the landing points, the exclusion of the trapped case for the parameters not renormalizable at `α`, which needs polynomial-like maps, and the discharge of the ray datum, and the
 count of the depth-0 pieces (exactly `q`, one per sector, each meeting `K_c`); the
 second half of S2 is left as the hypothesis: the type of the landing point of a periodic ray
 (repelling or parabolic, never attracting or Siegel; Cremer points are the delicate case), the
