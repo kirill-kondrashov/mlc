@@ -2410,6 +2410,20 @@ and gives no bound uniform in `q`. It also records why the finite set over `α` 
 touch, the family of curves joining them has extremal length `0`, which is why the cut moduli of the previous steps cut along the rays.
 No improvement on the literature.
 
+**Problem 4.3, fifth step (2026-12-12): the sectors of `q ≥ 2` rays at `α`.** `Mlc/Foundations/FDynPuzzleSectors.lean`.
+* `piece_zero_not_mem_of_separated`: if `θ₁ < θ₂ < θ₁ + 1` are angles of `Θ` (up to `1`), a point of the exterior in the sector
+  `θ₁ < φ₁ < θ₂` and one in the sector `θ₂ < φ₂ < θ₁ + 1` are not in one piece of depth `0`. Proof: a piece is open and connected, hence
+  path connected, and avoids `Γ`; a path inside it would avoid the two rays and their landing point `α`, against `rays_separate`
+  (the winding-number separation of `FDynRaySep`).
+* `puzzle_depth0_ge_sectors`, `puzzle_depth0_ge_card`: for a cyclic chain of `q` angles of `Θ` (`t 0 < … < t (q-1) < t 0 + 1`), and in
+  particular for a datum with `q` angles in `[0, 1)`, there are at least `q` pieces of depth `0`. This is the converse of
+  `puzzle_depth0_finite` (finitely many pieces, each meeting a sector): the depth-`0` puzzle has between `q` and (the number of sectors)
+  pieces. The sector points are chosen off the countable set `Θ + ℤ`.
+Honest limits: the exact count (the upper bound is the number of sectors, equal to `q` only once one shows that a sector is a whole piece
+near the exterior, which is true but not proved), the identification of the sector of the critical piece with the rotation number of the
+cycle at `α`, the action of `f` on the sectors (doubling on `Θ`), and the pacman living in one sector are not proved. No improvement on
+the literature; the lemma of the snail is still what stands between this combinatorics and the dynamics at `α`.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

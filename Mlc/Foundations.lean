@@ -33,6 +33,7 @@ import Mlc.Foundations.FDynVirtualReturn
 import Mlc.Foundations.FDynVirtualChain
 import Mlc.Foundations.FDynVirtualRing
 import Mlc.Foundations.FDynPinch
+import Mlc.Foundations.FDynPuzzleSectors
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
