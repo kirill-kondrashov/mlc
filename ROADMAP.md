@@ -2503,6 +2503,16 @@ sector of `c` with the image of the critical gap are not proved. No improvement 
 Honest limits: this is the exterior picture only; it does not say that a piece consists of nothing but such cells, nor count the pieces of depth `n`.
 No improvement on the literature.
 
+**Problem 4.3, fifteenth step (2026-12-12): pieces of every depth.** `Mlc/Foundations/FDynPieceCount.lean` (and a refactor of `FDynPuzzleSectors.lean`).
+* `exists_sector_points`: the `q` sector points of a cyclic chain of rays (factored out of `puzzle_depth0_ge_sectors`).
+* `PuzzleBase.piece_ne_of_image_ne`: points of the domain of depth `n` whose `f^n`-images lie in different depth-`0` pieces lie in different pieces of
+  depth `n`. `puzzle_depth_ge_sectors`: at every depth `n` there are `q` points of the domain in pairwise different pieces of depth `n`
+  (pull-backs `ray (φ_i/2^n) (s/2^n)` of the sector points).
+* `sheets_distinct_of_noncritical`: over a depth-`0` piece that does not contain the critical value, the two preimage sheets are in different pieces of
+  depth `1`.
+Honest limits: the count `q` does not grow with the depth; the growth (`2^n` sheets) needs the separation of the pull-back rays, which land at preimages of
+`α`, not at `α`. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

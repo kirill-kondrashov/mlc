@@ -106,13 +106,17 @@ lemma exists_angle_off_Θ (d : RayData c ψ) {a b : ℝ} (hab : a < b) :
   refine ⟨φ, hφI, fun θ hθ n hn => hφ ?_⟩
   exact mem_iUnion₂.2 ⟨θ, hθ, n, hn.symm⟩
 
-/-- **A cyclic chain of `q` rays gives at least `q` pieces of depth `0`.** Over a ray datum, let `t`
-be angles with `t i < t (i+1)` for `i < q`, `t q = t 0 + 1`, and `t i` an angle of `Θ` (up to `1`)
-for `i < q`. Then the pieces of depth `0` are at least `q` in number. -/
-theorem puzzle_depth0_ge_sectors (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+/-- **Sector points of a cyclic chain of `q` rays.** Over a ray datum, for a cyclic chain of `q` angles of `Θ`
+there are angles `φ i` off `Θ + ℤ` and a potential `0 < s < ρ` such that the points `ray (φ i) s`,
+`i < q`, are in the domain of depth `0` and lie in pairwise different pieces of depth `0`. -/
+theorem exists_sector_points (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
     {q : ℕ} (hq : 0 < q) (t : ℕ → ℝ) (hmono : ∀ i < q, t i < t (i + 1)) (hwrap : t q = t 0 + 1)
     (hΘ : ∀ i < q, ∃ θ ∈ d.Θ, (θ : ℝ) = t i) :
-    q ≤ (Set.range fun x : (d.toBase h hρ).domain 0 => (d.toBase h hρ).piece 0 x).ncard := by
+    ∃ (φ : ℕ → ℝ) (s : ℝ), 0 < s ∧ s < ρ ∧
+      (∀ i < q, ∀ θ ∈ d.Θ, ∀ n : ℤ, φ i ≠ (θ : ℝ) + n) ∧
+      (∀ i < q, extRay ψ (φ i) s ∈ (d.toBase h hρ).domain 0) ∧
+      ∀ i j, i < j → j < q →
+        (d.toBase h hρ).piece 0 (extRay ψ (φ i) s) ≠ (d.toBase h hρ).piece 0 (extRay ψ (φ j) s) := by
   set B := d.toBase h hρ with hB
   have hlt : ∀ i j, i < j → j ≤ q → t i < t j := by
     intro i j hij hj
@@ -174,6 +178,18 @@ theorem puzzle_depth0_ge_sectors (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ
       ⟨by linarith [hφi.1, hφi.2, hmono i (by omega)], by linarith [hφi.2]⟩ hs0 hs0 ?_
     have : extRay ψ (φ i + 1) s = x i := extRay_add_one ψ _ s
     rw [this]; exact hxi
+  exact ⟨φ, s, hs0, hsρ, fun i hi => (hφ i hi).2, hxD, hne⟩
+
+/-- **A cyclic chain of `q` rays gives at least `q` pieces of depth `0`.** Over a ray datum, let `t`
+be angles with `t i < t (i+1)` for `i < q`, `t q = t 0 + 1`, and `t i` an angle of `Θ` (up to `1`)
+for `i < q`. Then the pieces of depth `0` are at least `q` in number. -/
+theorem puzzle_depth0_ge_sectors (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
+    {q : ℕ} (hq : 0 < q) (t : ℕ → ℝ) (hmono : ∀ i < q, t i < t (i + 1)) (hwrap : t q = t 0 + 1)
+    (hΘ : ∀ i < q, ∃ θ ∈ d.Θ, (θ : ℝ) = t i) :
+    q ≤ (Set.range fun x : (d.toBase h hρ).domain 0 => (d.toBase h hρ).piece 0 x).ncard := by
+  set B := d.toBase h hρ with hB
+  obtain ⟨φ, s, hs0, hsρ, hoff, hxD, hne⟩ := exists_sector_points h d hρ hq t hmono hwrap hΘ
+  set x : ℕ → ℂ := fun i => extRay ψ (φ i) s with hx
   -- the pieces through the sector points are `q` different pieces of depth `0`
   have hinj : Function.Injective fun i : Fin q => B.piece 0 (x i) := by
     intro i j hij

@@ -208,6 +208,7 @@ FOUNDATION_THEOREMS = {
         "antipodal_pair_unique",
         "exists_doubling_preimage", "gap_double_off_Θ", "window_gap_maps_to_piece",
         "sector_action_iter", "piece_eq_of_sector_iter",
+        "exists_sector_points", "puzzle_depth_ge_sectors", "sheets_distinct_of_noncritical",
     )
 }
 WAVE_THEOREMS = {
@@ -803,6 +804,13 @@ PROGRESS_MILESTONES = (
     ("Foundations · a piece of depth n contains a whole angular cell: all exterior points over an interval whose 2^n-multiple stays "
      "off the ray angles lie in one piece of depth n",
      FOUNDATION_THEOREMS["piece_eq_of_sector_iter"], 1),
+    ("Foundations · q rays at α give q sector points of the exterior lying in pairwise different depth-0 pieces",
+     FOUNDATION_THEOREMS["exists_sector_points"], 1),
+    ("Foundations · at every depth n there are at least q pieces of depth n, pulled back from the q sector pieces",
+     FOUNDATION_THEOREMS["puzzle_depth_ge_sectors"], 1),
+    ("Foundations · over a depth-0 piece that does not contain the critical value, the two preimage sheets lie in different "
+     "pieces of depth 1",
+     FOUNDATION_THEOREMS["sheets_distinct_of_noncritical"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
