@@ -2464,6 +2464,14 @@ Honest limits: the cyclic-order property is obtained from the half circle that t
 setting), but it is not yet turned into the rotation number, nor into the statement that exactly one gap (the critical one) is not mapped
 onto a gap. No improvement on the literature.
 
+**Problem 4.3, tenth step (2026-12-12): the antipodes cut the critical gap.** `Mlc/Foundations/FDynAntipode.lean`.
+* `antipode_not_mem_domain_one`: `f` identifies `φ` and `φ + 1/2`, so for `r ∈ Θ + ℤ` the ray of angle `r + 1/2` is mapped into `Γ` and is not
+  in the domain of depth `1`. `long_gap_cut`: a gap `(r, b)` longer than `1/2` contains the antipode of its left endpoint, so it is cut.
+* `free_arc_gap_cut`: an open half circle `(a, a + 1/2)` free of `Θ + ℤ` (it exists by the previous step) lies in the gap to the right of some
+  `r ∈ Θ + ℤ`, `r ≤ a`, and the antipode ray of `r` is outside the domain of depth `1`: the critical gap is cut by a preimage ray.
+Honest limits: this identifies the gap that doubling does not send onto a gap, but not that it is the only one (that needs surjectivity of
+doubling on the cycle, which is not part of the datum) and not the rotation number. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

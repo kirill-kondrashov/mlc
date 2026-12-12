@@ -38,6 +38,7 @@ import Mlc.Foundations.FDynPuzzleSectorMap
 import Mlc.Foundations.FDynCriticalSector
 import Mlc.Foundations.FDynGapAction
 import Mlc.Foundations.FDynHalfCircle
+import Mlc.Foundations.FDynAntipode
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
