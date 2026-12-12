@@ -2494,6 +2494,15 @@ Honest limits: a small corollary of the half circle; the rotation number and the
 Honest limits: the assumption "no antipodal pair" excludes the degenerate cycles but is not derived; the rotation number and the identification of the
 sector of `c` with the image of the critical gap are not proved. No improvement on the literature.
 
+**Problem 4.3, fourteenth step (2026-12-12): the itinerary of a sector.** `Mlc/Foundations/FDynSectorIter.lean`.
+* `iterate_extRay_double`: `f^n (ray φ s) = ray (2^n φ) (2^n s)`. `extRay_mem_domain_iter`: if `2^n φ ∉ Θ + ℤ` and `2^n s < ρ`, `ray φ s` is in the
+  domain of depth `n`.
+* `sector_action_iter`: `f^n` maps the piece of depth `n` through `ray φ s` onto the depth-`0` piece over the gap containing `2^n φ` (mod `1`).
+* `piece_eq_of_sector_iter`: if `2^n φ ∉ Θ + ℤ` for all `φ` in an order-connected `I`, all exterior points over `I` with `0 < s < ρ/2^n` lie in one piece of
+  depth `n`: a piece of depth `n` contains a whole angular cell, of length the gap over `2^n`.
+Honest limits: this is the exterior picture only; it does not say that a piece consists of nothing but such cells, nor count the pieces of depth `n`.
+No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

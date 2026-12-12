@@ -41,6 +41,7 @@ import Mlc.Foundations.FDynHalfCircle
 import Mlc.Foundations.FDynAntipode
 import Mlc.Foundations.FDynSheets
 import Mlc.Foundations.FDynGapWindow
+import Mlc.Foundations.FDynSectorIter
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre
