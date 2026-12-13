@@ -215,6 +215,9 @@ FOUNDATION_THEOREMS = {
         "tsum_ringModAB_eq_top", "parameterRealization_of_transfer", "chainSystem_realization",
         "ringModAB_pos", "ringModAB_ne_top", "parameterRealization_of_eta",
         "phiM_differentiableOn", "phiM_injOn", "phiM_sq", "log_norm_phiM",
+        "isPreconnected_orbit_preimage", "green_le_of_frontier", "isConnected_green_gt",
+        "windingNumber_one_add_div_sq_outside", "exists_log_one_add_div_sq_outside",
+        "bottcherU_differentiableOn", "bottcherU_fc", "log_norm_bottcherU",
     )
 }
 WAVE_THEOREMS = {
@@ -859,6 +862,24 @@ PROGRESS_MILESTONES = (
     ("Foundations · log |Φ_M(c)| = G_c(c): the modulus of the Douady-Hubbard coordinate is the Green function of the "
      "critical value",
      FOUNDATION_THEOREMS["log_norm_phiM"], 1),
+    ("Foundations · pull-backs of a closed connected set along the orbit of the critical value stay connected "
+     "(iterating the double cover z² + c)",
+     FOUNDATION_THEOREMS["isPreconnected_orbit_preimage"], 1),
+    ("Foundations · maximum principle for the Green function at a positive level (via the polynomials f_cⁿ)",
+     FOUNDATION_THEOREMS["green_le_of_frontier"], 1),
+    ("Foundations · the level set {G_c > t} is connected for every t > 0",
+     FOUNDATION_THEOREMS["isConnected_green_gt"], 1),
+    ("Foundations · for c ∉ M a loop in {G_c > G_c(0)} winds zero times around 0 under z ↦ 1 + c/z² "
+     "(the three critical points lie in a connected pull-back of a ball missing the loop)",
+     FOUNDATION_THEOREMS["windingNumber_one_add_div_sq_outside"], 1),
+    ("Foundations · a holomorphic logarithm of 1 + c/z² on {G_c > G_c(0)} for c ∉ M, principal near infinity",
+     FOUNDATION_THEOREMS["exists_log_one_add_div_sq_outside"], 1),
+    ("Foundations · the Böttcher coordinate Φ_c is holomorphic on {G_c > G_c(0)} for c ∉ M",
+     FOUNDATION_THEOREMS["bottcherU_differentiableOn"], 1),
+    ("Foundations · its functional equation Φ_c(f_c z) = Φ_c(z)² on {G_c > G_c(0)}",
+     FOUNDATION_THEOREMS["bottcherU_fc"], 1),
+    ("Foundations · log |Φ_c(z)| = G_c(z) on {G_c > G_c(0)}: the extended coordinate has the Green function as modulus",
+     FOUNDATION_THEOREMS["log_norm_bottcherU"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -49,6 +49,10 @@ import Mlc.Foundations.FDynRotationIter
 import Mlc.Foundations.FDynRingBudget
 import Mlc.Foundations.FDynChainFinite
 import Mlc.Foundations.FDynPhiM
+import Mlc.Foundations.FDynPullbackConnected
+import Mlc.Foundations.FDynGreenLevel
+import Mlc.Foundations.FDynLogLiftOutside
+import Mlc.Foundations.FDynBottcherOutside
 import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
