@@ -213,6 +213,7 @@ FOUNDATION_THEOREMS = {
         "doubling_rotates_ranks_iter", "periodic_card_dvd",
         "chain_shrinks_of_linearLoss", "apriori_iff_linearLoss",
         "tsum_ringModAB_eq_top", "parameterRealization_of_transfer", "chainSystem_realization",
+        "ringModAB_pos", "ringModAB_ne_top", "parameterRealization_of_eta",
     )
 }
 WAVE_THEOREMS = {
@@ -840,6 +841,13 @@ PROGRESS_MILESTONES = (
     ("Foundations · the realization half of Problem 4.3 holds for the system of chains with a transfer; only the coverage "
      "of the boundary remains",
      FOUNDATION_THEOREMS["chainSystem_realization"], 1),
+    ("Foundations · a ring of compactly nested puzzle pieces between depths a and b has a positive modulus",
+     FOUNDATION_THEOREMS["ringModAB_pos"], 1),
+    ("Foundations · a ring around a piece through its centre has a finite modulus (Teichmüller-type bound)",
+     FOUNDATION_THEOREMS["ringModAB_ne_top"], 1),
+    ("Foundations · a uniform lower bound on the ring moduli of a nested chain through the critical point, plus the "
+     "transfer, gives a parameter realization (finiteness and positivity are proved, not assumed)",
+     FOUNDATION_THEOREMS["parameterRealization_of_eta"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

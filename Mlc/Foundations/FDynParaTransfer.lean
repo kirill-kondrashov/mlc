@@ -1,4 +1,4 @@
-import Mlc.Foundations.FDynRingBudget
+import Mlc.Foundations.FDynChainFinite
 import Mlc.Research.NestModulus
 import Mlc.Research.Programme
 
@@ -71,6 +71,16 @@ theorem parameterRealization_of_transfer (T : ParaTransfer B ℓ D) (R : RingBud
     Nonempty (MLC.Research.ParameterRealization MandelbrotSet c b) :=
   MLC.Research.ConnectedNest.nonempty_parameterRealization D
     (T.divergentModuli_of_transfer (R.tsum_ringModAB_eq_top hLL)) b
+
+/-- **Uniform bounds on the rings plus transfer give a parameter realization.** For a compactly nested chain of
+critical pieces through the critical point, with `0` in every domain, the only inputs are the uniform lower bound
+`η` on the moduli of the rings (a priori bounds) and the transfer to a parameter nest `D`. -/
+theorem parameterRealization_of_eta (T : ParaTransfer B ℓ D)
+    (hnest : ∀ n, closure (B.piece (ℓ (n + 1)) 0) ⊆ B.piece (ℓ n) 0) (h0 : ∀ n, (0 : ℂ) ∈ B.domain n)
+    (hη : ∃ η > (0 : ℝ), ∀ n, η ≤ B.ringModulus ℓ (n + 1)) (b : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c b) :=
+  T.parameterRealization_of_transfer (RingBudgetData.univalentOfNested hnest h0)
+    ((RingBudgetData.univalentOfNested_linearLoss_iff hnest h0).2 hη) b
 
 end ParaTransfer
 
