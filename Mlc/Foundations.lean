@@ -58,6 +58,7 @@ import Mlc.Foundations.FDynLogParam
 import Mlc.Foundations.FDynPhiMOutside
 import Mlc.Foundations.FDynGreenUniform
 import Mlc.Foundations.FDynPhiMProper
+import Mlc.Foundations.FDynPhiMInjective
 import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping

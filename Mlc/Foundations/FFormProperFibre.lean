@@ -98,18 +98,22 @@ theorem not_eventuallyEq_const (hU : Bornology.IsBounded U) {z : ℂ} (hz : z �
   rw [← huniv]
   exact hU.subset hCU
 
+/-- On a bounded domain a proper holomorphic map is locally non-constant everywhere. -/
+theorem nonconst_of_bounded (hU : Bornology.IsBounded U) :
+    ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z) := fun _ hz => h.not_eventuallyEq_const hU hz
+
 /-- **Fibres of a proper holomorphic map on a bounded domain are finite.** -/
-theorem finite_fibre (hU : Bornology.IsBounded U) (w : ℂ) : (U ∩ f ⁻¹' {w}).Finite := by
+theorem finite_fibre (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) (w : ℂ) : (U ∩ f ⁻¹' {w}).Finite := by
   refine finite_of_isCompact_of_isolated (h.isCompact_fibre w) subset_rfl fun z hz => ?_
   have hfz : f z = w := hz.2
   rcases (h.analyticOnNhd z hz.1).eventually_eq_or_eventually_ne
     (analyticAt_const (v := w)) with h1 | h1
-  · exact absurd (by simpa [hfz] using h1) (h.not_eventuallyEq_const hU hz.1)
+  · exact absurd (by simpa [hfz] using h1) (hU z hz.1)
   · exact h1.mono fun y hy hyF => hy hyF.2
 
 /-- **The critical points of a proper holomorphic map on a bounded domain are isolated**: every
 point of `U` has a punctured neighbourhood without zeros of `f'`. -/
-theorem critical_isolated (hU : Bornology.IsBounded U) {z : ℂ} (hz : z ∈ U) :
+theorem critical_isolated (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) {z : ℂ} (hz : z ∈ U) :
     ∀ᶠ y in 𝓝[≠] z, deriv f y ≠ 0 := by
   rcases (h.analyticOnNhd.deriv z hz).eventually_eq_or_eventually_ne
     (analyticAt_const (v := (0 : ℂ))) with h1 | h1
@@ -123,14 +127,14 @@ theorem critical_isolated (hU : Bornology.IsBounded U) {z : ℂ} (hz : z ∈ U) 
       have hy0 : deriv f y = 0 := (hball hy).2
       rw [← deriv_fderiv, hy0]
       simp
-    apply h.not_eventuallyEq_const hU hz
+    apply hU z hz
     filter_upwards [ball_mem_nhds z hr] with y hy
     exact isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball z r).isPreconnected hdiff hfd hy
       (mem_ball_self hr)
   · exact h1
 
 /-- **The preimage of a compact set contains finitely many critical points.** -/
-theorem finite_critical_of_compact (hU : Bornology.IsBounded U) {K : Set ℂ} (hKV : K ⊆ V)
+theorem finite_critical_of_compact (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) {K : Set ℂ} (hKV : K ⊆ V)
     (hK : IsCompact K) : {z | z ∈ U ∩ f ⁻¹' K ∧ deriv f z = 0}.Finite := by
   refine finite_of_isCompact_of_isolated (h.proper K hKV hK) (fun z hz => hz.1) fun z hz => ?_
   exact (h.critical_isolated hU hz.1).mono fun y hy hyS => hy hyS.2

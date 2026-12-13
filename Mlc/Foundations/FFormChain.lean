@@ -119,10 +119,10 @@ theorem PolynomialLike.properHolomorphic {d : ℕ} (f : PolynomialLike d) :
 
 theorem PolynomialLike.finite_fibre {d : ℕ} (f : PolynomialLike d) (w : ℂ) :
     (f.dom ∩ f.toFun ⁻¹' {w}).Finite :=
-  (PolynomialLike.properHolomorphic f).finite_fibre (f.isCompact_closure_dom.isBounded.subset subset_closure) w
+  (PolynomialLike.properHolomorphic f).finite_fibre ((PolynomialLike.properHolomorphic f).nonconst_of_bounded (f.isCompact_closure_dom.isBounded.subset subset_closure)) w
 
 theorem PolynomialLike.critical_isolated {d : ℕ} (f : PolynomialLike d) {z : ℂ} (hz : z ∈ f.dom) :
     ∀ᶠ y in nhdsWithin z {z}ᶜ, deriv f.toFun y ≠ 0 :=
-  (PolynomialLike.properHolomorphic f).critical_isolated (f.isCompact_closure_dom.isBounded.subset subset_closure) hz
+  (PolynomialLike.properHolomorphic f).critical_isolated ((PolynomialLike.properHolomorphic f).nonconst_of_bounded (f.isCompact_closure_dom.isBounded.subset subset_closure)) hz
 
 end MLC.Foundations.Form

@@ -2569,6 +2569,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `isCompact_phiMExt_preimage` (properness) and `phiMExt_surjective`: `|Φ_M(c)| = exp (G_c(c))`; the image of `ℂ ∖ M` is open (open mapping theorem; `Φ_M` is unbounded, hence not constant) and closed in `{|w| > 1}` (properness), hence everything.
 * Next: injectivity and `Φ_M' ≠ 0` (a degree argument for the proper holomorphic map: the number of preimages is locally constant off the critical values, and equals `1` near `∞`), then connectedness of `M`. No improvement on the literature.
 
+**Parameter plane, fifth step (2026-12-13): `Φ_M : ℂ ∖ M → {|w| > 1}` is a conformal isomorphism.** `Mlc/Foundations/FDynPhiMInjective.lean`. The degree argument is not redone: `Mlc/Foundations/FFormProperDegree.lean` (Rouché on discs, `ProperHolomorphic`, `fibre_bound_of_regular_value`) already provides it; its hypothesis "bounded domain" was weakened to "`f` is locally non-constant at every point of the domain" (the only use of boundedness), with `nonconst_of_bounded` recovering the old statements.
+* `properHolomorphic_phiMExt`: properness is `isCompact_phiMExt_preimage`, and non-constancy comes from the identity theorem on the connected set `ℂ ∖ M` (and `|Φ_M(c)| = exp G_c(c) → ∞`).
+* `exists_regular_single_fibre`: for `c₀ = t > 2 exp B + 51`, where `B` bounds `G_c(c)` on `|c| ≤ 50`, the fibre of `Φ_M(c₀)` is `{c₀}` (every preimage has `G_c(c) > B`, so `|c| > 50`, where `Φ_M = ε·PhiM` and `PhiM` is injective for `|c| > 24`) and `Φ_M'(c₀) ≠ 0` (`‖deriv (PhiM − id)‖ ≤ ½`).
+* `phiMExt_injOn`: every fibre has at most as many points as the regular fibre, i.e. at most one. `deriv_phiMExt_ne_zero`: the total zero count of `Φ_M − w` is `1` for all `w`, so no zero has order `≥ 2`.
+* Next: connectedness of `M` as `⋂_{r ↓ 1} K_r` with `K_r = ℂ ∖ Φ_M⁻¹({|w| > r})` compact and connected (it is `{G_c(c) = log r}`, the homeomorphic image of a circle, together with the closures of the components of `{G_c(c) < log r}`); then parameter rays. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

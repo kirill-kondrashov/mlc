@@ -61,7 +61,7 @@ private lemma eventually_fibre_subset (h : ProperHolomorphic f U V) {w : ℂ} (h
   exact hvA ⟨z, ⟨⟨hz.1, hzK⟩, hno⟩, he⟩
 
 /-- Sum the zero counts on disjoint pieces covering this fibre. -/
-private lemma zeroCount_partition (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+private lemma zeroCount_partition (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     {w : ℂ} (I : Finset ℂ) (D : ℂ → Set ℂ) (hDU : ∀ i ∈ I, D i ⊆ U)
     (hdisj : (I : Set ℂ).PairwiseDisjoint D)
     (hcover : U ∩ f ⁻¹' {w} ⊆ ⋃ i ∈ I, D i) :
@@ -102,7 +102,7 @@ private lemma eventually_zeroCount_disk {c w : ℂ} {r : ℝ} (hr : 0 < r)
   rw [show f z - v - (f z - w) = w - v by ring, norm_sub_rev]
   exact (show dist v w < _ from hv).trans_le (hmin hz)
 
-private lemma eventually_zeroCount_eq (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+private lemma eventually_zeroCount_eq (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     {w : ℂ} (hw : w ∈ V) : ∀ᶠ v in 𝓝 w, zeroCount f U v = zeroCount f U w := by
   classical
   have hF := h.finite_fibre hU w
@@ -140,7 +140,7 @@ private lemma eventually_zeroCount_eq (h : ProperHolomorphic f U V) (hU : Bornol
 
 /-- The sum of the zero orders on the source is the same over any two target
 values, including critical values. -/
-theorem sum_divisor_eq_of_mem (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+theorem sum_divisor_eq_of_mem (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     (hV : IsPreconnected V) {v w : ℂ} (hv : v ∈ V) (hw : w ∈ V) :
     ∑ᶠ z, MeromorphicOn.divisor (fun t => f t - v) U z =
       ∑ᶠ z, MeromorphicOn.divisor (fun t => f t - w) U z :=
@@ -150,7 +150,7 @@ theorem sum_divisor_eq_of_mem (h : ProperHolomorphic f U V) (hU : Bornology.IsBo
 /-- For a proper holomorphic map with bounded source and preconnected target, the
 number of distinct preimages is at most the size of any regular fibre. -/
 theorem fibre_bound_of_regular_value (h : ProperHolomorphic f U V)
-    (hU : Bornology.IsBounded U) (hV : IsPreconnected V) {w₀ : ℂ} (hw₀ : w₀ ∈ V)
+    (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) (hV : IsPreconnected V) {w₀ : ℂ} (hw₀ : w₀ ∈ V)
     (hreg : ∀ z ∈ U, f z = w₀ → deriv f z ≠ 0) :
     ∀ w : ℂ, {z : ℂ | z ∈ U ∧ f z = w}.encard ≤
       ({z : ℂ | z ∈ U ∧ f z = w₀}.ncard : ℕ∞) := by
@@ -186,7 +186,7 @@ theorem fibre_bound_of_regular_value (h : ProperHolomorphic f U V)
           apply Wind.divisor_pos_of_eq_zero ha hu (sub_eq_zero.mpr he)
           rw [(ha z hu).meromorphicOrderAt_eq, ne_eq, ENat.map_eq_top_iff]
           intro ht
-          exact h.not_eventuallyEq_const hU hu ((analyticOrderAt_eq_top.mp ht).mono
+          exact hU _ hu ((analyticOrderAt_eq_top.mp ht).mono
             fun t ht => (sub_eq_zero.mp ht).trans he.symm)
     rw [hconst, hsimple] at hle
     change (U ∩ f ⁻¹' {w}).encard ≤ ((U ∩ f ⁻¹' {w₀}).ncard : ℕ∞)
@@ -200,7 +200,7 @@ theorem fibre_bound_of_regular_value (h : ProperHolomorphic f U V)
 
 /-- A proper holomorphic map with nonempty bounded source and preconnected target has
 a regular value in the target with a nonempty fibre. -/
-theorem exists_regular_value (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+theorem exists_regular_value (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     (hne : U.Nonempty) (hV : IsPreconnected V) :
     ∃ w ∈ V, (U ∩ f ⁻¹' {w}).Nonempty ∧ ∀ z ∈ U, f z = w → deriv f z ≠ 0 := by
   obtain ⟨z₀, hz₀⟩ := hne
@@ -220,7 +220,7 @@ theorem exists_regular_value (h : ProperHolomorphic f U V) (hU : Bornology.IsBou
 
 /-- The sharp area factor supplied by a single regular fibre. -/
 theorem areaMultiplicity_of_regular_value (h : ProperHolomorphic f U V)
-    (hU : Bornology.IsBounded U) (hV : IsPreconnected V) {w₀ : ℂ} (hw₀ : w₀ ∈ V)
+    (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) (hV : IsPreconnected V) {w₀ : ℂ} (hw₀ : w₀ ∈ V)
     (hreg : ∀ z ∈ U, f z = w₀ → deriv f z ≠ 0) :
     AreaMultiplicity (volume.restrict U) volume f (fun z => ENNReal.ofReal ‖deriv f z‖)
       {z : ℂ | z ∈ U ∧ f z = w₀}.ncard :=
@@ -228,7 +228,7 @@ theorem areaMultiplicity_of_regular_value (h : ProperHolomorphic f U V)
 
 /-- The cardinality of a nonempty regular fibre supplies a positive finite bound for
 all distinct fibres and the same factor in the area inequality. -/
-theorem exists_pos_fibre_bound (h : ProperHolomorphic f U V) (hU : Bornology.IsBounded U)
+theorem exists_pos_fibre_bound (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     (hne : U.Nonempty) (hV : IsPreconnected V) :
     ∃ d : ℕ, 0 < d ∧ (∀ w : ℂ, {z ∈ U | f z = w}.encard ≤ (d : ℕ∞)) ∧
       AreaMultiplicity (volume.restrict U) volume f (fun z => ENNReal.ofReal ‖deriv f z‖) d := by

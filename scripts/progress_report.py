@@ -223,6 +223,7 @@ FOUNDATION_THEOREMS = {
         "phiMExt_eq_sign_phiM",
         "dist_potential_seq_green_le", "continuous_green_joint", "isCompact_greenM_band",
         "isConnected_compl_mandelbrot", "isCompact_phiMExt_preimage", "phiMExt_surjective",
+        "properHolomorphic_phiMExt", "phiMExt_injOn", "deriv_phiMExt_ne_zero",
     )
 }
 WAVE_THEOREMS = {
@@ -915,6 +916,12 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["isCompact_phiMExt_preimage"], 1),
     ("Foundations · Φ_M maps ℂ ∖ M onto {|w| > 1} (open mapping theorem plus properness)",
      FOUNDATION_THEOREMS["phiMExt_surjective"], 1),
+    ("Foundations · Φ_M : ℂ ∖ M → {|w| > 1} is a proper holomorphic map (the hypotheses of the degree machinery)",
+     FOUNDATION_THEOREMS["properHolomorphic_phiMExt"], 1),
+    ("Foundations · Φ_M is injective on ℂ ∖ M (Rouché fibre bound against a regular fibre far from M)",
+     FOUNDATION_THEOREMS["phiMExt_injOn"], 1),
+    ("Foundations · Φ_M' ≠ 0 on ℂ ∖ M: the total zero count of Φ_M − w is 1 over every w",
+     FOUNDATION_THEOREMS["deriv_phiMExt_ne_zero"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
