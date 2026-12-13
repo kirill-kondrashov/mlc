@@ -218,6 +218,9 @@ FOUNDATION_THEOREMS = {
         "isPreconnected_orbit_preimage", "green_le_of_frontier", "isConnected_green_gt",
         "windingNumber_one_add_div_sq_outside", "exists_log_one_add_div_sq_outside",
         "bottcherU_differentiableOn", "bottcherU_fc", "log_norm_bottcherU",
+        "continuousAt_green_of_not_mem_K", "continuousAt_ellOut", "continuousAt_phiMExt",
+        "differentiableAt_of_pow_eq", "phiMExt_differentiableOn", "log_norm_phiMExt",
+        "phiMExt_eq_sign_phiM",
     )
 }
 WAVE_THEOREMS = {
@@ -880,6 +883,23 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["bottcherU_fc"], 1),
     ("Foundations · log |Φ_c(z)| = G_c(z) on {G_c > G_c(0)}: the extended coordinate has the Green function as modulus",
      FOUNDATION_THEOREMS["log_norm_bottcherU"], 1),
+    ("Foundations · the Green function is jointly continuous in (c, z) at escaping points",
+     FOUNDATION_THEOREMS["continuousAt_green_of_not_mem_K"], 1),
+    ("Foundations · the logarithm ℓ_c(z) of 1 + c/z² on {G_c > G_c(0)} is jointly continuous in (c, z) "
+     "(open-closed argument along the connected set {G_c > G_c(0)})",
+     FOUNDATION_THEOREMS["continuousAt_ellOut"], 1),
+    ("Foundations · the Douady-Hubbard coordinate Φ_M(c) = Φ_c(c) is continuous on ℂ ∖ M",
+     FOUNDATION_THEOREMS["continuousAt_phiMExt"], 1),
+    ("Foundations · a continuous m-th root of a nonvanishing holomorphic function is holomorphic "
+     "(roots of unity form a discrete set)",
+     FOUNDATION_THEOREMS["differentiableAt_of_pow_eq"], 1),
+    ("Foundations · Φ_M is holomorphic on ℂ ∖ M (extension of the Douady-Hubbard coordinate to the whole "
+     "complement of the Mandelbrot set)",
+     FOUNDATION_THEOREMS["phiMExt_differentiableOn"], 1),
+    ("Foundations · log |Φ_M(c)| = G_c(c) on ℂ ∖ M",
+     FOUNDATION_THEOREMS["log_norm_phiMExt"], 1),
+    ("Foundations · Φ_M = ± Φ_M^{near ∞} for ‖c‖ > 50 (the extension agrees with the series near infinity)",
+     FOUNDATION_THEOREMS["phiMExt_eq_sign_phiM"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

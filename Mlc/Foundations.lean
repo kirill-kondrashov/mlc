@@ -53,6 +53,9 @@ import Mlc.Foundations.FDynPullbackConnected
 import Mlc.Foundations.FDynGreenLevel
 import Mlc.Foundations.FDynLogLiftOutside
 import Mlc.Foundations.FDynBottcherOutside
+import Mlc.Foundations.FDynGreenJoint
+import Mlc.Foundations.FDynLogParam
+import Mlc.Foundations.FDynPhiMOutside
 import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
