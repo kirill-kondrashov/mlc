@@ -72,12 +72,10 @@ def toBudget : MLC.Research.ReturnBudget where
   injection_ge := fun _ => le_rfl
   step := D.step
 
-/-- **A chain with linear loss control shrinks to points.** -/
-theorem chain_shrinks_of_linearLoss (hLL : D.toBudget.LinearLossControl)
-    (hnest : ∀ j, closure (B.piece (ℓ (j + 1)) 0) ⊆ B.piece (ℓ j) 0) {E : Set ℂ}
-    (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ B.piece (ℓ j) 0) : E.Subsingleton := by
+/-- **Linear loss control makes the moduli of the rings of the chain add up to `∞`.** -/
+theorem tsum_ringModAB_eq_top (hLL : D.toBudget.LinearLossControl) :
+    ∑' j, B.ringModAB (ℓ j) (ℓ (j + 1)) 0 = ⊤ := by
   have hun := D.toBudget.unbounded_of_linearLossControl hLL
-  refine B.chain_shrinks_of_divergent hnest ?_ hE hEP
   by_contra hne
   set T : ℝ := (∑' j, B.ringModAB (ℓ j) (ℓ (j + 1)) 0).toReal with hT
   have hfin : ∀ N, (∑ j ∈ Finset.range N, B.ringModulus ℓ j) ≤ T := by
@@ -96,6 +94,12 @@ theorem chain_shrinks_of_linearLoss (hLL : D.toBudget.LinearLossControl)
   rw [Finset.sum_range_succ'] at h4
   have h5 : 0 ≤ B.ringModulus ℓ 0 := ENNReal.toReal_nonneg
   linarith
+
+/-- **A chain with linear loss control shrinks to points.** -/
+theorem chain_shrinks_of_linearLoss (hLL : D.toBudget.LinearLossControl)
+    (hnest : ∀ j, closure (B.piece (ℓ (j + 1)) 0) ⊆ B.piece (ℓ j) 0) {E : Set ℂ}
+    (hE : IsPreconnected E) (hEP : ∀ j, E ⊆ B.piece (ℓ j) 0) : E.Subsingleton :=
+  B.chain_shrinks_of_divergent hnest (D.tsum_ringModAB_eq_top hLL) hE hEP
 
 /-- **The budget of a chain of univalent returns**: degree `1`, distortion `1`, attenuation `0`, and the collar of
 level `n` is the modulus of the next ring. -/

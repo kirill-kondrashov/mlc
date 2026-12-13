@@ -47,6 +47,7 @@ import Mlc.Foundations.FDynCyclicRank
 import Mlc.Foundations.FDynRotation
 import Mlc.Foundations.FDynRotationIter
 import Mlc.Foundations.FDynRingBudget
+import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

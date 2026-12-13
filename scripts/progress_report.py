@@ -212,6 +212,7 @@ FOUNDATION_THEOREMS = {
         "rank_rotation", "doubling_rotates_ranks",
         "doubling_rotates_ranks_iter", "periodic_card_dvd",
         "chain_shrinks_of_linearLoss", "apriori_iff_linearLoss",
+        "tsum_ringModAB_eq_top", "parameterRealization_of_transfer", "chainSystem_realization",
     )
 }
 WAVE_THEOREMS = {
@@ -831,6 +832,14 @@ PROGRESS_MILESTONES = (
     ("Foundations · for univalent returns, linear loss control of the budget is exactly a uniform lower bound on the "
      "moduli of the rings of the chain (a priori bounds)",
      FOUNDATION_THEOREMS["apriori_iff_linearLoss"], 1),
+    ("Foundations · linear loss control of the budget of a chain makes the moduli of its rings add up to infinity",
+     FOUNDATION_THEOREMS["tsum_ringModAB_eq_top"], 1),
+    ("Foundations · a priori bounds on the chain plus the transfer of moduli to a connected parameter nest give a "
+     "parameter realization for every return budget",
+     FOUNDATION_THEOREMS["parameterRealization_of_transfer"], 1),
+    ("Foundations · the realization half of Problem 4.3 holds for the system of chains with a transfer; only the coverage "
+     "of the boundary remains",
+     FOUNDATION_THEOREMS["chainSystem_realization"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
