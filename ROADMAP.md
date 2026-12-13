@@ -2541,6 +2541,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `RingBudgetData.univalentOfNested`: the univalent budget of a compactly nested chain through the critical point, with `0` in every domain. The finiteness and positivity fields are proved. `univalentOfNested_linearLoss_iff`: linear loss control is then exactly `∃ η > 0, ∀ n, η ≤ mod (n+1)`.
 * `parameterRealization_of_eta`: with that nested chain, the uniform bound `η` and the transfer `ParaTransfer` give a `ParameterRealization` for every budget. So the open inputs of 4.3 on this route are exactly three: (1) the uniform lower bound `η` (a priori bounds), (2) the transfer (parapuzzle), (3) the coverage of the boundary. The parapuzzle needs, in order, the joint holomorphy of the Boettcher coordinate in `(c, z)`, `Φ_M(c) = φ_c(c)` on the exterior of `M`, the connectedness of `M` and the conformality of `Φ_M`, the landing of parameter rays, and the transfer itself; none of this is in the repository. No improvement on the literature.
 
+**Parameter plane, first step (2026-12-13): the Douady-Hubbard coordinate near infinity.** `Mlc/Foundations/FDynPhiM.lean`. Stage 2 of the parapuzzle plan (the joint holomorphy of `φ_c(z)` in `(c, z)` turned out not to be needed here: on the diagonal everything is a function of the single variable `c`).
+* `PhiM c := bottcher c c`, the Böttcher series at the critical value. For `‖c‖ > 4` the orbit of `c` satisfies `‖z_j‖ ≥ ‖c‖`, the terms are bounded by `(1/2)^{j+1} · 3/8`, and `phiM_differentiableOn` shows `Φ_M` holomorphic on `{4 < ‖c‖}`; `norm_phiM_sub_le`: `‖Φ_M(c) − c‖ ≤ 3`.
+* `phiM_injOn`: injective on `{24 < ‖c‖}` (Cauchy estimate for `Φ_M − id`, as for `bottcher_injOn`).
+* `phiM_sq`: `φ_c(f_c(c)) = Φ_M(c)²`, with `f_c(c)` in the domain of `φ_c`; `log_norm_phiM`: `log ‖Φ_M(c)‖ = G_c(c)`.
+* Next in the parapuzzle plan: extension of `Φ_M` to `ℂ ∖ M` (stage 3), then connectedness of `M` and conformality of `Φ_M` (stage 4), parameter rays and their landing (stage 5), the transfer `ParaTransfer` (stage 6). No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

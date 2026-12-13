@@ -214,6 +214,7 @@ FOUNDATION_THEOREMS = {
         "chain_shrinks_of_linearLoss", "apriori_iff_linearLoss",
         "tsum_ringModAB_eq_top", "parameterRealization_of_transfer", "chainSystem_realization",
         "ringModAB_pos", "ringModAB_ne_top", "parameterRealization_of_eta",
+        "phiM_differentiableOn", "phiM_injOn", "phiM_sq", "log_norm_phiM",
     )
 }
 WAVE_THEOREMS = {
@@ -848,6 +849,16 @@ PROGRESS_MILESTONES = (
     ("Foundations · a uniform lower bound on the ring moduli of a nested chain through the critical point, plus the "
      "transfer, gives a parameter realization (finiteness and positivity are proved, not assumed)",
      FOUNDATION_THEOREMS["parameterRealization_of_eta"], 1),
+    ("Foundations · the Böttcher coordinate of the critical value, Φ_M(c) = φ_c(c), is holomorphic on {‖c‖ > 4} "
+     "(Douady-Hubbard coordinate of the parameter plane near infinity)",
+     FOUNDATION_THEOREMS["phiM_differentiableOn"], 1),
+    ("Foundations · Φ_M is injective on {‖c‖ > 24} (Cauchy estimate for the derivative of Φ_M − id)",
+     FOUNDATION_THEOREMS["phiM_injOn"], 1),
+    ("Foundations · the functional equation at the critical value: φ_c(f_c(c)) = Φ_M(c)²",
+     FOUNDATION_THEOREMS["phiM_sq"], 1),
+    ("Foundations · log |Φ_M(c)| = G_c(c): the modulus of the Douady-Hubbard coordinate is the Green function of the "
+     "critical value",
+     FOUNDATION_THEOREMS["log_norm_phiM"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
