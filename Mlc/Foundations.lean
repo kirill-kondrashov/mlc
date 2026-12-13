@@ -61,6 +61,7 @@ import Mlc.Foundations.FDynPhiMProper
 import Mlc.Foundations.FDynPhiMInjective
 import Mlc.Foundations.FDynMandelbrotConnected
 import Mlc.Foundations.FDynParaRay
+import Mlc.Foundations.FDynBottcherUc
 import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
