@@ -230,7 +230,7 @@ FOUNDATION_THEOREMS = {
         "paraRay_eq_iff", "rayAccum_subset_mandelbrot", "isCompact_rayAccum",
         "isConnected_rayAccum",
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
-        "continuousOn_dynRay",
+        "continuousOn_dynRay", "iterate_eq_of_accum",
     )
 }
 WAVE_THEOREMS = {
@@ -961,6 +961,8 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["dynRayOut_paraRay"], 1),
     ("Foundations · dynamical rays depend continuously on the parameter, across the boundary of M: (c, ξ, s) ↦ γ_c(ξ, s) is continuous on {s > exp G_c(0)}",
      FOUNDATION_THEOREMS["continuousOn_dynRay"], 1),
+    ("Foundations · stability of landing at a repelling point: a preperiodic parameter ray accumulates only at Misiurewicz parameters f^{k+p}(c) = f^k(c) whose periodic ray lands at a repelling point",
+     FOUNDATION_THEOREMS["iterate_eq_of_accum"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -63,6 +63,7 @@ import Mlc.Foundations.FDynMandelbrotConnected
 import Mlc.Foundations.FDynParaRay
 import Mlc.Foundations.FDynBottcherUc
 import Mlc.Foundations.FDynRayContinuity
+import Mlc.Foundations.FDynLandingStable
 import Mlc.Foundations.FDynParaTransfer
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping

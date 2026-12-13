@@ -1,20 +1,20 @@
-import Mlc
 import Lean
 
 open Lean Meta
 
-def main : IO UInt32 := do
+unsafe def main : IO UInt32 := do
   initSearchPath (← findSysroot)
-  let env ← importModules #[{ module := `Mlc }] {}
+  enableInitializersExecution
+  let env ← importModules #[{ module := `Mlc }] {} (loadExts := true)
 
-  let rootName := ``MLC.mlc_conjecture
-  let categoricalName := ``MLC.Categorical.categorical_mlc_conjecture
+  let rootName := `MLC.mlc_conjecture
+  let categoricalName := `MLC.Categorical.categorical_mlc_conjecture
   let expectedAxioms : List Name :=
     [``Quot.sound, ``propext, ``Classical.choice]
   let coreDeclarations := #[
-    ``MLC.Problem44VirtualMoleculeData.coverage,
-    ``MLC.mlc_of_problem43_problem44,
-    ``MLC.RootInput.locallyConnectedSpace
+    `MLC.Problem44VirtualMoleculeData.coverage,
+    `MLC.mlc_of_problem43_problem44,
+    `MLC.RootInput.locallyConnectedSpace
   ]
 
   let coreContext : Core.Context :=
@@ -33,13 +33,13 @@ def main : IO UInt32 := do
         some declaration
       else
         none
-    -- One traversal with a shared set of visited constants gives the union of the axioms of every
-    -- research theorem, at the cost of the union of their dependency cones. The theorem that uses
-    -- an unexpected axiom is looked up (one traversal per theorem) only when the union has one.
-    let (_, shared) := ((research.forM Lean.CollectAxioms.collect).run env).run {}
-    if shared.axioms.any (fun ax => !(expectedAxioms.contains ax)) then
-      for declaration in research do
-        checked := checked.push (declaration, ← Lean.collectAxioms declaration)
+    -- Since Lean 4.36 `collectAxioms` reads the precomputed axioms of imported declarations (the
+    -- environment extensions must be loaded, `loadExts := true`), so one query per research theorem
+    -- is cheap; a theorem is kept in the audit only if it uses an unexpected axiom.
+    for declaration in research do
+      let axioms ← Lean.collectAxioms declaration
+      if axioms.any (fun ax => !(expectedAxioms.contains ax)) then
+        checked := checked.push (declaration, axioms)
     pure (rootAxioms, categoricalAxioms, checked)
 
   try
@@ -72,7 +72,11 @@ def main : IO UInt32 := do
       IO.println s!"✅ The proof of '{rootName}' is free of 'sorry'."
 
     IO.println "All axioms used:"
-    for ax in rootAxioms do
+    -- Print in a fixed order (the order of the array depends on the Lean version).
+    let rank (n : Name) : Nat :=
+      if n == `propext then 0 else if n == `Quot.sound then 1
+      else if n == `Classical.choice then 2 else 3
+    for ax in rootAxioms.qsort (fun a b => rank a < rank b) do
       IO.println s!"- {ax}"
 
     IO.println "Conditional root: Dudko Problems 4.3 and 4.4 are explicit root inputs."
