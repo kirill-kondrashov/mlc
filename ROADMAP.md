@@ -2525,6 +2525,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `periodic_card_dvd`: if `2^n t ≡ t (mod 1)` for `t ∈ L`, then `#L ∣ n p`: all doubling periods of angles of `Θ` are multiples of `#L/gcd(#L,p)`, i.e. the
   rays at `α` form `gcd(#L,p)` cycles of the same length. Not shown: `gcd = 1`. No improvement on the literature.
 
+**Problem 4.3, eighteenth step (2026-12-13): the return budget of a chain.** `Mlc/Foundations/FDynRingBudget.lean`. The first object that attaches the dynamical-plane puzzle to the interface of the parameter-side programme (`MLC.Research.ReturnBudget`, `CandidateSystem.Realization`).
+* `RingBudgetData B ℓ`: `degree, distortion, collar, attenuation` with the budget inequality for the moduli of the rings `closure P_{ℓ n}(0) ∖ P_{ℓ(n+1)}(0)` (finite); `toBudget` is the `ReturnBudget` with `modulus n` this ring modulus. The inequality is a field (the covering/Koebe input of a return), not proved.
+* `chain_shrinks_of_linearLoss`: linear loss control of the budget plus compact nesting gives that every connected subset of `⋂ P_{ℓ n}(0)` is a point (costs `≤` moduli, so the moduli diverge; `chain_shrinks_of_divergent`).
+* `RingBudgetData.univalent` (degree 1, distortion 1, attenuation 0, collar = next modulus) and `apriori_iff_linearLoss`: for univalent returns, linear loss control is exactly a uniform lower bound on the ring moduli; `chain_shrinks_of_apriori`.
+* Not done: a chain of returns of degree 2 (the pacman levels) needs the covering lemma for the budget inequality; the parameter-side `ConnectedNest` (parapuzzle and the transfer) is the next definition. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

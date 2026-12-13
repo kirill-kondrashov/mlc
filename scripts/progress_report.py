@@ -211,6 +211,7 @@ FOUNDATION_THEOREMS = {
         "exists_sector_points", "puzzle_depth_ge_sectors", "sheets_distinct_of_noncritical",
         "rank_rotation", "doubling_rotates_ranks",
         "doubling_rotates_ranks_iter", "periodic_card_dvd",
+        "chain_shrinks_of_linearLoss", "apriori_iff_linearLoss",
     )
 }
 WAVE_THEOREMS = {
@@ -824,6 +825,12 @@ PROGRESS_MILESTONES = (
     ("Foundations · every doubling period of an angle of Θ is a multiple of #L/gcd(#L,p): the rays at α fall into "
      "gcd(#L,p) cycles of equal length",
      FOUNDATION_THEOREMS["periodic_card_dvd"], 1),
+    ("Foundations · a chain of virtual returns with a return budget of linear loss control shrinks to points "
+     "(the dynamical side of Problem 4.3 stated in the budget interface of the parameter-side programme)",
+     FOUNDATION_THEOREMS["chain_shrinks_of_linearLoss"], 1),
+    ("Foundations · for univalent returns, linear loss control of the budget is exactly a uniform lower bound on the "
+     "moduli of the rings of the chain (a priori bounds)",
+     FOUNDATION_THEOREMS["apriori_iff_linearLoss"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
