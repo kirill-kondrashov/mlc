@@ -2562,6 +2562,13 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `phiMExt_eq_sign_phiM`: for `‖c‖ > 50`, `Φ_M = ε · PhiM` with a constant `ε² = 1` (the squares agree, the sign is constant on the connected set `{‖c‖ > 50}`).
 * Next (stage 4): `G_c(c) → 0` as `c → M` (a uniform bound `|2⁻ⁿ log max(1, ‖f_cⁿ z‖) − G_c(z)| ≤ C(c)/2ⁿ` for all `z`, giving joint continuity of `G` also on the filled Julia set), properness and degree one of `Φ_M : ℂ ∖ M → {|w| > 1}`, hence connectedness of `M` and conformality of `Φ_M`. No improvement on the literature.
 
+**Parameter plane, fourth step (2026-12-13): `Φ_M : ℂ ∖ M → {|w| > 1}` is proper and onto, and `ℂ ∖ M` is connected.** `Mlc/Foundations/FDynGreenUniform.lean`, `FDynPhiMProper.lean`. First half of stage 4.
+* `dist_potential_seq_green_le`: `|2⁻ⁿ log max 1 ‖f_cⁿ z‖ − G_c(z)| ≤ potC(c) / 2ⁿ` for **all** `z` (one step changes the potential by at most `potC(c)/2^{k+1}`: for `‖w‖ ≤ R` both logarithms are bounded by `log (R² + ‖c‖)`; for `‖w‖ > R`, `‖f w‖/‖w‖²` lies in `[1/2, 2]`), with `potC` increasing in `‖c‖`. Hence `continuous_green_joint`: `(c, z) ↦ G_c(z)` is jointly continuous on all of `ℂ × ℂ`, in particular at points of the filled Julia set; `greenM c = G_c(c)` is continuous, zero exactly on `M`.
+* `isCompact_greenM_band`: `{a ≤ G_c(c) ≤ b}` is compact (`G_c(c) ≥ log ‖c‖ − ½ log 2` for `‖c‖ > 50`, from the lower bound `G_c(w) ≥ log (‖w‖ − 3‖c‖/‖w‖)` at `w = f_c(c)`).
+* `isConnected_compl_mandelbrot`: a bounded component `U` of `ℂ ∖ M` has its frontier in `M`, where `‖f_cⁿ(c)‖ ≤ R(c) ≤ 3`; the maximum modulus principle for the polynomial `c ↦ f_cⁿ(c)` gives `‖f_cⁿ(c)‖ ≤ 3` on `U` for all `n`, so `U ⊂ M`.
+* `isCompact_phiMExt_preimage` (properness) and `phiMExt_surjective`: `|Φ_M(c)| = exp (G_c(c))`; the image of `ℂ ∖ M` is open (open mapping theorem; `Φ_M` is unbounded, hence not constant) and closed in `{|w| > 1}` (properness), hence everything.
+* Next: injectivity and `Φ_M' ≠ 0` (a degree argument for the proper holomorphic map: the number of preimages is locally constant off the critical values, and equals `1` near `∞`), then connectedness of `M`. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
