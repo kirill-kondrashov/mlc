@@ -2614,6 +2614,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `iterate_eq_or_indifferent`: if `c₀ ∈ rayAccum θ` and `2^{k+p}θ ≡ 2^kθ`, then either `f_{c₀}^{k+p}(c₀) = f_{c₀}^k(c₀)` or the ray of angle `2^kθ` of `f_{c₀}` lands at a fixed point of `f_{c₀}^p` with multiplier of modulus exactly `1`.
 * What is missing for the landing of preperiodic parameter rays is therefore only the exclusion of the second alternative (Fatou: an indifferent landing point of a periodic ray is parabolic with multiplier `1`; then the critical orbit is attracted, and the parameter lies in the finite set of parabolic roots of period dividing `p` which cannot carry a preperiodic ray), plus the finiteness of the Misiurewicz set and the fact that a finite connected set is a point. No improvement on the literature.
 
+**Parameter plane, twelfth step (2026-12-13): a preperiodic parameter ray accumulates at one point, modulo the indifferent case.** `Mlc/Foundations/FDynMisiurewicz.lean`.
+* `critPoly n`: the polynomial in `c` with `critPoly n (c) = f_c^n(c)`; it is monic of degree `2^n` (`critPoly_monic`), so `f^{k+p}(c) − f^k(c)` is a non-zero polynomial and the Misiurewicz set `{c : f_c^{k+p}(c) = f_c^k(c)}` is finite (`finite_misiurewicz`).
+* `subsingleton_of_finite_preconnected`; `rayAccum_subsingleton`: if every accumulation point of `R_θ` is Misiurewicz, `rayAccum θ` (connected by `isConnected_rayAccum`) is at most a point.
+* `rayAccum_subsingleton_of_no_indifferent`: for `2^{k+p}θ ≡ 2^kθ`, if no accumulation point `c₀` has the periodic ray of angle `2^kθ` of `f_{c₀}` landing at a fixed point of `f_{c₀}^p` with multiplier of modulus `1` (`IndifferentLanding`), then `rayAccum θ` is a single point.
+* The landing of preperiodic parameter rays is thus reduced to excluding `IndifferentLanding`: by Fatou's theory the landing point is then parabolic with multiplier `1`, the critical value is attracted to the cycle, and such `c₀` is a parabolic root, which carries no preperiodic ray. This needs the Leau–Fatou flower / Fatou's attracting-petal theory, which the repository does not have yet. For periodic `θ` the same theory is needed. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
