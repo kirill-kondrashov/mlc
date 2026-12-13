@@ -43,6 +43,8 @@ import Mlc.Foundations.FDynSheets
 import Mlc.Foundations.FDynGapWindow
 import Mlc.Foundations.FDynSectorIter
 import Mlc.Foundations.FDynPieceCount
+import Mlc.Foundations.FDynCyclicRank
+import Mlc.Foundations.FDynRotation
 import Mlc.Foundations.FFormArea
 import Mlc.Foundations.FFormBookkeeping
 import Mlc.Foundations.FFormProperFibre

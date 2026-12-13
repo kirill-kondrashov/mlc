@@ -209,6 +209,7 @@ FOUNDATION_THEOREMS = {
         "exists_doubling_preimage", "gap_double_off_Θ", "window_gap_maps_to_piece",
         "sector_action_iter", "piece_eq_of_sector_iter",
         "exists_sector_points", "puzzle_depth_ge_sectors", "sheets_distinct_of_noncritical",
+        "rank_rotation", "doubling_rotates_ranks",
     )
 }
 WAVE_THEOREMS = {
@@ -811,6 +812,12 @@ PROGRESS_MILESTONES = (
     ("Foundations · over a depth-0 piece that does not contain the critical value, the two preimage sheets lie in different "
      "pieces of depth 1",
      FOUNDATION_THEOREMS["sheets_distinct_of_noncritical"], 1),
+    ("Foundations · a bijection of a finite set of reals that is increasing on two parts and sends the upper part below "
+     "the lower one acts on the ranks as a rotation",
+     FOUNDATION_THEOREMS["rank_rotation"], 1),
+    ("Foundations · doubling rotates the ranks of the lifts of the angles of Θ in the half circle window "
+     "(rotation of the cycle of rays at α, no antipodal pair)",
+     FOUNDATION_THEOREMS["doubling_rotates_ranks"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

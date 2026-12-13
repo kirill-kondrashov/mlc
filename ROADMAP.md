@@ -2513,6 +2513,13 @@ No improvement on the literature.
 Honest limits: the count `q` does not grow with the depth; the growth (`2^n` sheets) needs the separation of the pull-back rays, which land at preimages of
 `α`, not at `α`. No improvement on the literature.
 
+**Problem 4.3, sixteenth step (2026-12-13): doubling rotates the rays at α.** `Mlc/Foundations/FDynCyclicRank.lean`, `Mlc/Foundations/FDynRotation.lean`.
+* `rank_rotation` (pure combinatorics): a self-map of a finite set `L ⊂ ℝ` that is increasing on `u ≤ cut`, increasing on `cut < u`, and sends the upper part
+  below the lower part is injective, and acts on ranks `#{s ∈ L | s < t}` by `r ↦ r + p (mod #L)`, `p = #{u ∈ L | cut < u}`.
+* `doubling_rotates_ranks`: with the critical piece cut and no antipodal pair, doubling on the lifts of `Θ` in the half circle window `[b, b+1/2]`
+  satisfies the hypotheses, so it rotates the ranks of the angles by `p` (mod `#L`): the rotation of the cycle of rays at `α`. It is not shown that `p/#L`
+  is the rotation number of `α`, nor that `Θ` is one cycle. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
