@@ -210,6 +210,7 @@ FOUNDATION_THEOREMS = {
         "sector_action_iter", "piece_eq_of_sector_iter",
         "exists_sector_points", "puzzle_depth_ge_sectors", "sheets_distinct_of_noncritical",
         "rank_rotation", "doubling_rotates_ranks",
+        "doubling_rotates_ranks_iter", "periodic_card_dvd",
     )
 }
 WAVE_THEOREMS = {
@@ -818,6 +819,11 @@ PROGRESS_MILESTONES = (
     ("Foundations · doubling rotates the ranks of the lifts of the angles of Θ in the half circle window "
      "(rotation of the cycle of rays at α, no antipodal pair)",
      FOUNDATION_THEOREMS["doubling_rotates_ranks"], 1),
+    ("Foundations · the n-th doubling rotates the ranks of the angles of Θ in the half circle window by n·p (mod #L)",
+     FOUNDATION_THEOREMS["doubling_rotates_ranks_iter"], 1),
+    ("Foundations · every doubling period of an angle of Θ is a multiple of #L/gcd(#L,p): the rays at α fall into "
+     "gcd(#L,p) cycles of equal length",
+     FOUNDATION_THEOREMS["periodic_card_dvd"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

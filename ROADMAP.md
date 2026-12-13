@@ -2520,6 +2520,11 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
   satisfies the hypotheses, so it rotates the ranks of the angles by `p` (mod `#L`): the rotation of the cycle of rays at `α`. It is not shown that `p/#L`
   is the rotation number of `α`, nor that `Θ` is one cycle. No improvement on the literature.
 
+**Problem 4.3, seventeenth step (2026-12-13): iterates of the rotation and periods.** `Mlc/Foundations/FDynRotationIter.lean` (and a closure clause added to `doubling_rotates_ranks`).
+* `doubling_rotates_ranks_iter`: if `t, t' ∈ L` and `t' ≡ 2^n t (mod 1)`, then `rank t' ≡ rank t + n p (mod #L)`.
+* `periodic_card_dvd`: if `2^n t ≡ t (mod 1)` for `t ∈ L`, then `#L ∣ n p`: all doubling periods of angles of `Θ` are multiples of `#L/gcd(#L,p)`, i.e. the
+  rays at `α` form `gcd(#L,p)` cycles of the same length. Not shown: `gcd = 1`. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

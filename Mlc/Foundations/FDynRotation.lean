@@ -11,7 +11,7 @@ lift `t` has exactly one lift of `2t` in the window. Doubling on `L` is increasi
 `rank_rotation` applied to the lifts.
 
 * `doubling_rotates_ranks`: there are `cut` and `p` such that for `t, t' ∈ L` with `t' ≡ 2t (mod 1)`,
-  `rank t' + (if t ≤ cut then 0 else #L) = rank t + p`: doubling acts on the ranks of the angles of `Θ` (in the
+  `rank t' + (if t ≤ cut then 0 else #L) = rank t + p` (and every `t ∈ L` has such a `t' ∈ L`): doubling acts on the ranks of the angles of `Θ` (in the
   half circle) as a rotation by `p` (mod `#L`).
 
 By hand: this is the rotation number of the cycle of rays at `α` (Goldberg), here obtained from the half circle
@@ -43,6 +43,7 @@ theorem doubling_rotates_ranks (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ :
     (h0 : (0 : ℂ) ∈ (d.toBase h hρ).domain 1)
     (hna : ∀ θ ∈ d.Θ, ∀ θ' ∈ d.Θ, ∀ k : ℤ, (θ' : ℝ) ≠ θ + 1 / 2 + k) :
     ∃ (b : ℝ) (L : Finset ℝ), (∀ r, r ∈ L ↔ r ∈ Icc b (b + 1 / 2) ∧ d.OnΘ r) ∧
+      (∀ t ∈ L, ∃ t' ∈ L, ∃ m : ℤ, t' = 2 * t + m) ∧
       ∃ (cut : ℝ) (p : ℕ), ∀ t ∈ L, ∀ t' ∈ L, (∃ m : ℤ, t' = 2 * t + m) →
         rank L t' + (if t ≤ cut then 0 else L.card) = rank L t + p := by
   classical
@@ -124,7 +125,8 @@ theorem doubling_rotates_ranks (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ :
     obtain ⟨θ, hθ, k, hk⟩ := hOnu
     obtain ⟨θ', hθ', k', hk'⟩ := hOnv
     exact hna θ hθ θ' hθ' (k - k') (by push_cast; linarith)
-  refine ⟨b, L, hmemL, cut, (L.filter (cut < ·)).card, fun t ht t' ht' hm => ?_⟩
+  refine ⟨b, L, hmemL, fun t ht => ⟨σ t, hmap t ht, -⌈2 * t - b - 1 / 2⌉, by
+    simp only [hσ]; push_cast; ring⟩, cut, (L.filter (cut < ·)).card, fun t ht t' ht' hm => ?_⟩
   rw [huniq t ht t' ht' hm]
   exact rank_rotation hmap hmono_low hmono_high hcross ht
 
