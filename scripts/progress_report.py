@@ -230,6 +230,7 @@ FOUNDATION_THEOREMS = {
         "paraRay_eq_iff", "rayAccum_subset_mandelbrot", "isCompact_rayAccum",
         "isConnected_rayAccum",
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
+        "continuousOn_dynRay",
     )
 }
 WAVE_THEOREMS = {
@@ -958,6 +959,8 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["continuousOn_psiC"], 1),
     ("Foundations · parameter–dynamical dictionary: on the parameter ray R_θ(r) the critical value lies on the dynamical ray of angle θ at level r",
      FOUNDATION_THEOREMS["dynRayOut_paraRay"], 1),
+    ("Foundations · dynamical rays depend continuously on the parameter, across the boundary of M: (c, ξ, s) ↦ γ_c(ξ, s) is continuous on {s > exp G_c(0)}",
+     FOUNDATION_THEOREMS["continuousOn_dynRay"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
