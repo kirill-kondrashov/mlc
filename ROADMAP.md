@@ -2588,6 +2588,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `rayAccum θ = ⋂ₙ closure R_θ((1, 1 + 1/(n+1)))` is a non-empty compact connected subset of `M` (`rayAccum_subset_mandelbrot`, `isCompact_rayAccum`, `isConnected_rayAccum`).
 * Next: landing. For a rational angle the accumulation set is one point (a parabolic or Misiurewicz parameter); this needs the dynamical rays and the Yoccoz-type argument, and is where the parapuzzle transfer `ParaTransfer` will start to be usable. No improvement on the literature.
 
+**Parameter plane, eighth step (2026-12-13): dynamical rays outside `M` and the parameter–dynamical dictionary.** `Mlc/Foundations/FDynBottcherUc.lean`. First step of the landing of parameter rays.
+* For `c ∉ M` the Böttcher coordinate `Φ_c` on `U_c = {G_c > G_c(0)}` is odd (identity theorem on the connected set `U_c`), injective (`f^N z = f^N z'` for large `N` since `Φ_c` is injective far out; the functional equation pulls this back, and the sign `z = -z'` is excluded by oddness and `Φ_c ≠ 0`), and maps onto `{|w| > exp G_c(0)}` (open mapping, compact bands `{a ≤ G_c ≤ b}`).
+* `continuousOn_psiC`: the inverse is continuous; so `dynRayOut c ℓ ξ s = Φ_c⁻¹(s e^{2πiξ})` is a dynamical ray of `f_c` down to the critical level, with no `K_c` connected hypothesis.
+* `dynRayOut_paraRay`: on the parameter ray `R_θ(r)` the critical value `c` is the point of the dynamical ray of angle `θ` of `f_c` at the level `r`. This is the dictionary that turns the landing of parameter rays into a statement about dynamical rays.
+* Next: for preperiodic `θ`, show that the accumulation set of `R_θ` lies in the finite set `{c : f_c^{k+p}(c) = f_c^k(c)}` (Misiurewicz parameters); for periodic `θ`, in the finite set of parabolic roots. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
