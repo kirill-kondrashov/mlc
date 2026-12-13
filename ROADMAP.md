@@ -2582,6 +2582,12 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `isConnected_mandelbrot_set`: `M = ⋂ₙ K_{1/(n+1)}`; if `M = A ⊔ B` with `A`, `B` compact, disjoint open neighbourhoods `P ⊇ A`, `Q ⊇ B` eventually contain the compact connected `K_{1/(n+1)}` (a decreasing family of compact sets with empty intersection outside `P ∪ Q`), contradicting connectedness.
 * This is the classical theorem, not new; it closes stage 4 of the parapuzzle plan. Next: parameter rays (stage 5) and their landing, then the transfer `ParaTransfer`. No improvement on the literature.
 
+**Parameter plane, seventh step (2026-12-13): parameter rays and their accumulation sets.** `Mlc/Foundations/FDynParaRay.lean`. Stage 5 begins.
+* `paraRay θ r = Φ_M⁻¹(r e^{2πiθ})` for `r > 1`: `G_c(c) = log r` along it (`greenM_paraRay`), it is continuous (`continuousOn_paraRay`), and `R_θ(r) = R_θ'(r')` iff `r e^{2πiθ} = r' e^{2πiθ'}` (`paraRay_eq_iff`), so rays of different angles are disjoint.
+* `isPreconnected_iInter_antitone`: a nested sequence of compact connected planar sets has connected intersection (the argument used for `M` itself, now general).
+* `rayAccum θ = ⋂ₙ closure R_θ((1, 1 + 1/(n+1)))` is a non-empty compact connected subset of `M` (`rayAccum_subset_mandelbrot`, `isCompact_rayAccum`, `isConnected_rayAccum`).
+* Next: landing. For a rational angle the accumulation set is one point (a parabolic or Misiurewicz parameter); this needs the dynamical rays and the Yoccoz-type argument, and is where the parapuzzle transfer `ParaTransfer` will start to be usable. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is

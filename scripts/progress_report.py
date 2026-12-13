@@ -226,6 +226,9 @@ FOUNDATION_THEOREMS = {
         "properHolomorphic_phiMExt", "phiMExt_injOn", "deriv_phiMExt_ne_zero",
         "isOpenMap_phiMExt", "isConnected_equipotential", "isPreconnected_sublevel_greenM",
         "isConnected_mandelbrot_set",
+        "isPreconnected_iInter_antitone", "greenM_paraRay", "continuousOn_paraRay",
+        "paraRay_eq_iff", "rayAccum_subset_mandelbrot", "isCompact_rayAccum",
+        "isConnected_rayAccum",
     )
 }
 WAVE_THEOREMS = {
@@ -932,6 +935,20 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["isPreconnected_sublevel_greenM"], 1),
     ("Foundations · the Mandelbrot set is connected (Douady–Hubbard), as a nested intersection of compact connected sets",
      FOUNDATION_THEOREMS["isConnected_mandelbrot_set"], 1),
+    ("Foundations · a nested sequence of compact connected planar sets has connected intersection",
+     FOUNDATION_THEOREMS["isPreconnected_iInter_antitone"], 1),
+    ("Foundations · parameter rays R_θ(r) = Φ_M⁻¹(r e^{2πiθ}): G_c(c) = log r along the ray",
+     FOUNDATION_THEOREMS["greenM_paraRay"], 1),
+    ("Foundations · parameter rays are continuous curves in ℂ ∖ M",
+     FOUNDATION_THEOREMS["continuousOn_paraRay"], 1),
+    ("Foundations · parameter rays are disjoint and injective: R_θ(r) = R_θ'(r') iff r e^{2πiθ} = r' e^{2πiθ'}",
+     FOUNDATION_THEOREMS["paraRay_eq_iff"], 1),
+    ("Foundations · the accumulation set of a parameter ray at r ↓ 1 lies in the Mandelbrot set",
+     FOUNDATION_THEOREMS["rayAccum_subset_mandelbrot"], 1),
+    ("Foundations · the accumulation set of a parameter ray is compact",
+     FOUNDATION_THEOREMS["isCompact_rayAccum"], 1),
+    ("Foundations · the accumulation set of a parameter ray is non-empty and connected",
+     FOUNDATION_THEOREMS["isConnected_rayAccum"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
