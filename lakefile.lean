@@ -10,6 +10,10 @@ package mlc
 lean_lib Mlc where
   weakLeanArgs := #["--tstack=65536"]
 
+/-- The Yoccoz theorem package, vendored from `kirill-kondrashov/yoccoz-theorem` (to be moved back
+to that repository once the programme is done). -/
+lean_lib Yoccoz
+
 /-- The search program of the certified grid (`scripts/grid_hints.lean`), compiled natively. -/
 lean_exe gridhints where
   root := `scripts.grid_hints
@@ -17,5 +21,3 @@ lean_exe gridhints where
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "v4.28.0"
 
-require «yoccoz-theorem» from git
-  "https://github.com/kirill-kondrashov/yoccoz-theorem" @ "main"
