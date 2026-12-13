@@ -224,6 +224,8 @@ FOUNDATION_THEOREMS = {
         "dist_potential_seq_green_le", "continuous_green_joint", "isCompact_greenM_band",
         "isConnected_compl_mandelbrot", "isCompact_phiMExt_preimage", "phiMExt_surjective",
         "properHolomorphic_phiMExt", "phiMExt_injOn", "deriv_phiMExt_ne_zero",
+        "isOpenMap_phiMExt", "isConnected_equipotential", "isPreconnected_sublevel_greenM",
+        "isConnected_mandelbrot_set",
     )
 }
 WAVE_THEOREMS = {
@@ -922,6 +924,14 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["phiMExt_injOn"], 1),
     ("Foundations · Φ_M' ≠ 0 on ℂ ∖ M: the total zero count of Φ_M − w is 1 over every w",
      FOUNDATION_THEOREMS["deriv_phiMExt_ne_zero"], 1),
+    ("Foundations · Φ_M is an open map on ℂ ∖ M, so its inverse is continuous: Φ_M is a homeomorphism onto {|w| > 1}",
+     FOUNDATION_THEOREMS["isOpenMap_phiMExt"], 1),
+    ("Foundations · the equipotentials {G_c(c) = t}, t > 0, of the parameter plane are connected (images of circles)",
+     FOUNDATION_THEOREMS["isConnected_equipotential"], 1),
+    ("Foundations · the filled parameter equipotentials {G_c(c) ≤ t} are connected",
+     FOUNDATION_THEOREMS["isPreconnected_sublevel_greenM"], 1),
+    ("Foundations · the Mandelbrot set is connected (Douady–Hubbard), as a nested intersection of compact connected sets",
+     FOUNDATION_THEOREMS["isConnected_mandelbrot_set"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

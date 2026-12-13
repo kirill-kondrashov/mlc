@@ -2575,6 +2575,13 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `phiMExt_injOn`: every fibre has at most as many points as the regular fibre, i.e. at most one. `deriv_phiMExt_ne_zero`: the total zero count of `Φ_M − w` is `1` for all `w`, so no zero has order `≥ 2`.
 * Next: connectedness of `M` as `⋂_{r ↓ 1} K_r` with `K_r = ℂ ∖ Φ_M⁻¹({|w| > r})` compact and connected (it is `{G_c(c) = log r}`, the homeomorphic image of a circle, together with the closures of the components of `{G_c(c) < log r}`); then parameter rays. No improvement on the literature.
 
+**Parameter plane, sixth step (2026-12-13): the Mandelbrot set is connected (Douady–Hubbard).** `Mlc/Foundations/FDynMandelbrotConnected.lean`.
+* `isOpenMap_phiMExt` (open mapping theorem on the connected set `ℂ ∖ M`), hence the inverse `psiM` of `Φ_M` is continuous on `{|w| > 1}`.
+* `isConnected_equipotential`: `{G_c(c) = t}` is `psiM` of the circle of radius `eᵗ`, hence connected for `t > 0`.
+* `isPreconnected_sublevel_greenM`: `K_t = {G_c(c) ≤ t}` is the union of the equipotential with the closures of the components of `{G_c(c) < t}`; each such component is bounded, hence has a boundary point, which lies on the equipotential (a point of `K_t` outside the open set `{G_c(c) < t}` has `G_c(c) = t`).
+* `isConnected_mandelbrot_set`: `M = ⋂ₙ K_{1/(n+1)}`; if `M = A ⊔ B` with `A`, `B` compact, disjoint open neighbourhoods `P ⊇ A`, `Q ⊇ B` eventually contain the compact connected `K_{1/(n+1)}` (a decreasing family of compact sets with empty intersection outside `P ∪ Q`), contradicting connectedness.
+* This is the classical theorem, not new; it closes stage 4 of the parapuzzle plan. Next: parameter rays (stage 5) and their landing, then the transfer `ParaTransfer`. No improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
