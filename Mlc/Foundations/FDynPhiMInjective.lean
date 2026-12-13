@@ -45,6 +45,7 @@ theorem properHolomorphic_phiMExt :
   proper := fun K hK hKc => by
     have := isCompact_phiMExt_preimage hKc hK
     convert this using 1
+    ext c; simp
 
 /-- `Φ_M` is locally non-constant at every point of `ℂ ∖ M`. -/
 lemma phiMExt_nonconst : ∀ z ∈ (MandelbrotSetᶜ : Set ℂ),
@@ -66,7 +67,8 @@ lemma deriv_phiM_ne_zero {u : ℂ} (hu : 12 < ‖u‖) : deriv PhiM u ≠ 0 := b
     phiM_differentiableOn.differentiableAt ((isOpen_lt continuous_const continuous_norm).mem_nhds hu4)
   have h1 : deriv (fun v => PhiM v - v) u = deriv PhiM u - 1 := by
     have := deriv_sub (f := PhiM) (g := fun v : ℂ => v) hP differentiableAt_id
-    simpa using this
+    rw [deriv_id''] at this
+    exact this
   have h2 := norm_deriv_phiM_sub_le hu
   rw [h1] at h2
   intro h0
@@ -115,7 +117,9 @@ lemma exists_regular_single_fibre :
     exact phiM_injOn (by show 24 < ‖z‖; linarith) (by show 24 < ‖c₀‖; linarith)
       (mul_left_cancel₀ hε0 hz)
   · have hev : PhiMExt =ᶠ[𝓝 c₀] fun c => ε * PhiM c := by
-      filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds h50] with c hc
+      have hmem : {b : ℂ | (50 : ℝ) < ‖b‖} ∈ 𝓝 c₀ :=
+        (isOpen_lt continuous_const continuous_norm).mem_nhds h50
+      filter_upwards [hmem] with c hc
       exact hεeq c hc
     rw [hev.deriv_eq, deriv_const_mul_field']
     exact mul_ne_zero hε0 (deriv_phiM_ne_zero (by linarith))

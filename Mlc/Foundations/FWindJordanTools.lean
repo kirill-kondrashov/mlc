@@ -76,7 +76,7 @@ theorem norm_segPath_le {a b : ℂ} {r : ℝ} (ha : ‖a‖ ≤ r) (hb : ‖b‖
     _ = (1 - t) * ‖a‖ + t * ‖b‖ := by
         rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
           Real.norm_eq_abs, abs_of_nonneg (by linarith), abs_of_nonneg h0]
-    _ ≤ (1 - t) * r + t * r := by gcongr ; linarith
+    _ ≤ (1 - t) * r + t * r := by gcongr
     _ = r := by ring
 
 /-- Points of a segment between two points of the imaginary axis. -/

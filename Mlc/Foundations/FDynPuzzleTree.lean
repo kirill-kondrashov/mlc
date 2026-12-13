@@ -166,7 +166,7 @@ theorem tsum_modulus_eq_top_of_binary_family {m : ℕ → ℝ≥0∞} {Child : �
   have hbase : m e ≤ ∑' q : T 0, m q := by
     have : (⟨e, rfl⟩ : T 0) ∈ (Set.univ : Set (T 0)) := trivial
     calc m e = m (⟨e, rfl⟩ : T 0) := rfl
-      _ ≤ ∑' q : T 0, m q := ENNReal.le_tsum _
+      _ ≤ ∑' q : T 0, m q := ENNReal.le_tsum (f := fun q : T 0 => m q) _
   have hge : ∀ k, m e ≤ ∑' q : T k, m q := by
     intro k
     induction k with

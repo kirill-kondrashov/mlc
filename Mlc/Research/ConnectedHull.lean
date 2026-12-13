@@ -57,7 +57,7 @@ theorem directed_intersection_continuum
     apply hICover
     rwa [sInter_eq_iInter]
   obtain ⟨i, hi⟩ := exists_subset_nhds_of_isCompact hSd.directed_val
-    (fun i : S => hSc i i.2) hUnhds
+    (fun i : S => hSc i i.2) (mem_nhdsSet_iff_forall.2 hUnhds)
   have hxI : x ∈ (i : Set X) := (sInter_subset_of_mem i.2) hxS
   have hyI : y ∈ (i : Set X) := (sInter_subset_of_mem i.2) hyS
   have hxVn : x ∈ V := hVsub ⟨hxS, hxV⟩

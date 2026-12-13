@@ -28,7 +28,7 @@ namespace MLC.Foundations.Wind
 /-- **Lifting criterion for `exp`.** If the change of logarithm of `f ∘ γ` only depends on the
 endpoint of the path `γ` starting at `a₀`, then `f` has a continuous logarithm. -/
 theorem exists_continuous_log_of_pathIndependent {A : Type*} [TopologicalSpace A]
-    [PathConnectedSpace A] [LocPathConnectedSpace A] (f : C(A, ℂ)) (hf : ∀ a, f a ≠ 0) (a₀ : A)
+    [PathConnectedSpace A] [LocallyPathConnectedSpace A] (f : C(A, ℂ)) (hf : ∀ a, f a ≠ 0) (a₀ : A)
     (hind : ∀ γ γ' : C(𝕀, A), γ 0 = a₀ → γ' 0 = a₀ → γ 1 = γ' 1 →
       logChange (f.comp γ) 0 = logChange (f.comp γ') 0) :
     ∃ F : C(A, ℂ), ∀ a, exp (F a) = f a := by
@@ -68,7 +68,7 @@ theorem exists_log_of_loops {U : Set ℂ} (hU : IsOpen U) (hUc : IsConnected U) 
     ∃ L : ℂ → ℂ, ContinuousOn L U ∧ ∀ z ∈ U, exp (L z) = h z := by
   haveI : PathConnectedSpace U :=
     isPathConnected_iff_pathConnectedSpace.mp ((hU.isConnected_iff_isPathConnected).mp hUc)
-  haveI : LocPathConnectedSpace U := hU.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
   obtain ⟨a₀⟩ : Nonempty U := hUc.nonempty.to_subtype
   let f : C(U, ℂ) := ⟨fun a => h a, hh.restrict⟩
   have hf : ∀ a, f a ≠ 0 := fun a => hh0 a a.2
@@ -114,7 +114,8 @@ theorem exists_log_of_loops {U : Set ℂ} (hU : IsOpen U) (hUc : IsConnected U) 
     convert F.continuous using 1
     funext z
     simp [z.2]
-  · simpa [hz, f] using hF ⟨z, hz⟩
+  · show cexp (if hz : z ∈ U then F ⟨z, hz⟩ else 0) = h z
+    rw [dif_pos hz]; exact hF ⟨z, hz⟩
 
 /-- **Holomorphic logarithms from winding numbers.** If moreover `h` is holomorphic on `U`, the
 logarithm is holomorphic. -/

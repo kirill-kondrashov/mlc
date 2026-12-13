@@ -122,8 +122,11 @@ section Quadratic
 imaginary axis. -/
 def sqHalf : Set ℂ := {z | 0 < z.re ∨ (z.re = 0 ∧ 0 ≤ z.im)}
 
-lemma measurableSet_sqHalf : MeasurableSet sqHalf :=
-  (measurableSet_lt measurable_const Complex.measurable_re).union
+lemma measurableSet_sqHalf : MeasurableSet sqHalf := by
+  have h : sqHalf = {z : ℂ | 0 < z.re} ∪ ({z : ℂ | z.re = 0} ∩ {z : ℂ | 0 ≤ z.im}) := by
+    ext z; simp [sqHalf]
+  rw [h]
+  exact (measurableSet_lt measurable_const Complex.measurable_re).union
     ((measurableSet_eq_fun Complex.measurable_re measurable_const).inter
       (measurableSet_le measurable_const Complex.measurable_im))
 

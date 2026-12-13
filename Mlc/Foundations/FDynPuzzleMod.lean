@@ -247,7 +247,8 @@ theorem ringMod_le_of_injOn {m : ℕ} {x : ℂ} (hx : x ∈ B.domain (m + 3))
     (differentiable_fc c).continuous.measurable
     (fun b hb => hnestUp hb.1) ?_ one_pos ?_ ?_ (B.frontier_image_subset hx)
     (B.frontier_image_subset hx2)
-  · simpa using this
+  · simp at this
+    exact this
   · refine Set.disjoint_left.2 ?_
     rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
     have h1 := B.frontier_image_subset hx ⟨a, ha, rfl⟩

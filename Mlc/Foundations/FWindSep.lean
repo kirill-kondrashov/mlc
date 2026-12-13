@@ -78,9 +78,16 @@ theorem not_exists_log_of_isBounded {K : Set ℂ} (hK : IsCompact K) {x y : ℂ}
     rw [← hLt]; rfl
   let g : ℂ → ℂ := fun z => (z - x) / (z - y) * exp (-Lt z)
   have hg_cont : ContinuousOn g (closure C) := by
-    refine ContinuousOn.mul ?_ (by fun_prop)
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) (fun z hz => sub_ne_zero.mpr ?_)
-    rintro rfl; exact hycl hz
+    have hxz : ContinuousOn (fun z : ℂ => z - x) (closure C) :=
+      (continuous_id.sub continuous_const).continuousOn
+    have hyz : ContinuousOn (fun z : ℂ => z - y) (closure C) :=
+      (continuous_id.sub continuous_const).continuousOn
+    have hdiv0 := ContinuousOn.div hxz hyz
+      (fun z hz => sub_ne_zero.mpr (by rintro rfl; exact hycl hz))
+    have hdiv : ContinuousOn (fun z : ℂ => (z - x) / (z - y)) (closure C) := hdiv0
+    have hexp : ContinuousOn (fun z : ℂ => exp (-Lt z)) (closure C) :=
+      (Complex.continuous_exp.comp Lt.continuous.neg).continuousOn
+    exact hdiv.mul hexp
   have hgK : ∀ z ∈ K, g z = 1 := fun z hz => by
     simp only [g, hLtK z hz, ← hL ⟨z, hz⟩, ← exp_add, add_neg_cancel, exp_zero]
   classical
@@ -158,9 +165,12 @@ theorem not_exists_log_of_isBounded {K : Set ℂ} (hK : IsCompact K) {x y : ℂ}
     hball (closedBall_subset_ball (by linarith) hz)
   have hyr : ∀ z ∈ closedBall x r, z - y ≠ 0 := fun z hz h => by
     rw [sub_eq_zero] at h; exact hxy (h ▸ hsmall z hz)
+  have hgc0 := ContinuousOn.div (f := fun z : ℂ => exp (-Lt z)) (g := fun z : ℂ => z - y)
+    (Complex.continuous_exp.comp Lt.continuous.neg).continuousOn
+    (continuous_id.sub continuous_const).continuousOn hyr
+  have hgc : ContinuousOn (fun z : ℂ => exp (-Lt z) / (z - y)) (closedBall x r) := hgc0
   have h1 := windingNumber_of_factor hrpos {x} (fun _ => 1) (by simp [hrpos])
-    (g := fun z => exp (-Lt z) / (z - y))
-    (ContinuousOn.div (by fun_prop) (by fun_prop) hyr)
+    (g := fun z => exp (-Lt z) / (z - y)) hgc
     (fun z hz => div_ne_zero (exp_ne_zero _) (hyr z hz))
     ⟨fun t => Φ (circleLoop x r 1 t), by fun_prop⟩
     (fun t => by
@@ -292,25 +302,25 @@ theorem janiszewski {A B : Set ℂ} (hA : IsCompact A) (hB : IsCompact B)
   let ℓ : ℂ → ℂ := fun z =>
     if h : z ∈ A then LA ⟨z, h⟩ else if h' : z ∈ B then LB ⟨z, h'⟩ + n * (2 * π * I) else 0
   have hℓA : ContinuousOn ℓ A := by
-    rw [continuousOn_iff_continuous_restrict]
-    have : A.restrict ℓ = LA := by
-      funext z; simp [ℓ, Set.restrict_apply, z.2]
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : A.domRestrict ℓ = LA := by
+      funext z; simp [ℓ, Set.domRestrict_apply, z.2]
     rw [this]; exact LA.continuous
   have hℓB : ContinuousOn ℓ B := by
-    rw [continuousOn_iff_continuous_restrict]
-    have : B.restrict ℓ = fun z => LB z + n * (2 * π * I) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : B.domRestrict ℓ = fun z => LB z + n * (2 * π * I) := by
       funext z
-      simp only [Set.restrict_apply, ℓ]
+      simp only [Set.domRestrict_apply, ℓ]
       by_cases h : (z : ℂ) ∈ A
       · rw [dif_pos h]; exact hn ⟨z, h, z.2⟩
       · rw [dif_neg h, dif_pos z.2]
     rw [this]; fun_prop
   have hℓ := hℓA.union_of_isClosed hℓB hA.isClosed hB.isClosed
-  rw [continuousOn_iff_continuous_restrict] at hℓ
+  rw [continuousOn_iff_continuous_domRestrict] at hℓ
   rw [mem_connectedComponentIn_iff_exists_log (hA.union hB) (by simp [hxA, hxB])
     (by simp [hyA, hyB])]
   refine ⟨⟨_, hℓ⟩, fun z => ?_⟩
-  simp only [ContinuousMap.coe_mk, Set.restrict_apply, ℓ]
+  simp only [ContinuousMap.coe_mk, Set.domRestrict_apply, ℓ]
   by_cases h : (z : ℂ) ∈ A
   · rw [dif_pos h]; exact hLA ⟨z, h⟩
   · have hzB : (z : ℂ) ∈ B := z.2.resolve_left h

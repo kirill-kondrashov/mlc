@@ -261,7 +261,7 @@ theorem levinNonLC_not (p : ℕ → ℤ) (hp0 : ∀ m, p m ≠ 0)
     have h4' : Tendsto (fun m : ℕ => -(Real.log ((m : ℝ) + 3) / ((m : ℝ) + 2))) atTop (𝓝 0) := by
       simpa using h4.neg
     have h5 := (Real.continuous_exp.tendsto 0).comp h4'
-    simpa using h5
+    simpa [Function.comp_def] using h5
   have hy : Tendsto y atTop (𝓝 1) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds hlow hup
   have : limsup (fun m => (y m : EReal)) atTop = 1 := by

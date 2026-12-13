@@ -306,7 +306,7 @@ lemma exists_ring_arcs (hP : ∀ j, IsOpen (P j)) (hnest : ∀ j, closure (P (j 
       rcases lt_or_gt_of_ne hjk with h | h
       · exact key j k h (Finset.mem_range.1 hk)
       · exact (key k j h (Finset.mem_range.1 hj)).symm
-    simp only [Measure.coe_finset_sum, Finset.sum_apply, curveMeasure, Measure.restrict_apply hS]
+    simp only [Measure.coe_finsetSum, Finset.sum_apply, curveMeasure, Measure.restrict_apply hS]
     calc ∑ j ∈ Finset.range N, μH[1] (S ∩ trace (η j))
         ≤ ∑ j ∈ Finset.range N, μH[1] (S ∩ D j) :=
           Finset.sum_le_sum fun j hj => measure_mono

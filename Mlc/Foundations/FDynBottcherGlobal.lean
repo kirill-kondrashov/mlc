@@ -203,8 +203,10 @@ theorem windingNumber_one_add_div_sq {c : ℂ} (hc : c ∈ MandelbrotSet) {κ q 
 
 lemma differentiableAt_one_add_div_sq {c z : ℂ} (hz : z ≠ 0) :
     DifferentiableAt ℂ (fun w : ℂ => 1 + c / w ^ 2) z := by
-  have : DifferentiableAt ℂ (fun w : ℂ => w ^ 2) z := by fun_prop
-  exact (differentiableAt_const _).add ((differentiableAt_const _).div this (pow_ne_zero 2 hz))
+  have h2 : DifferentiableAt ℂ (fun w : ℂ => w ^ 2) z := differentiableAt_id.pow 2
+  have h3 := (differentiableAt_const (1 : ℂ)).add
+    ((differentiableAt_const c).div h2 (pow_ne_zero 2 hz))
+  exact h3
 
 /-- **A holomorphic logarithm of `1 + c/z²` on the basin of infinity.** For `c ∈ M` there is a
 holomorphic `ℓ` on `ℂ ∖ K_c` with `exp ℓ = 1 + c/z²` that is the principal logarithm

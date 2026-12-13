@@ -100,7 +100,8 @@ theorem jordan_curve_not_isPreconnected (Γ : C(𝕀, ℂ)) (hloop : Γ 0 = Γ 1
     (hinj : InjOn Γ (Ico 0 1)) : ¬ IsPreconnected (range Γ)ᶜ := by
   -- a diameter
   obtain ⟨⟨u₁, u₂⟩, -, hmax⟩ := (isCompact_univ (X := 𝕀 × 𝕀)).exists_isMaxOn univ_nonempty
-    (f := fun p => ‖Γ p.1 - Γ p.2‖) (by fun_prop)
+    (f := fun p : 𝕀 × 𝕀 => ‖Γ p.1 - Γ p.2‖)
+    (((Γ.continuous.comp continuous_fst).sub (Γ.continuous.comp continuous_snd)).norm.continuousOn)
   have hdiam : ∀ s t, ‖Γ s - Γ t‖ ≤ ‖Γ u₁ - Γ u₂‖ := fun s t => hmax (mem_univ (s, t))
   -- representatives in `[0, 1)`
   let r : 𝕀 → 𝕀 := fun u => if u = 1 then 0 else u

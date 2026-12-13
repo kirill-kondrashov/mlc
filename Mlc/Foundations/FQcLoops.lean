@@ -106,7 +106,7 @@ lemma contDiffOn_arg : ContDiffOn ℝ 1 (fun z : ℂ => Complex.arg z) Complex.s
 
 lemma norm_fderiv_arg_le {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     ‖fderiv ℝ (fun z : ℂ => Complex.arg z) z‖ ≤ ‖z‖⁻¹ := by
-  have hlog : DifferentiableAt ℂ Complex.log z := (Complex.hasStrictDerivAt_log hz).differentiableAt
+  have hlog : DifferentiableAt ℂ Complex.log z := (Complex.hasDerivAt_log hz).differentiableAt
   have hfun : (fun z : ℂ => Complex.arg z) = fun z => Complex.imCLM (Complex.log z) := by
     funext w; simp [Complex.log_im]
   rw [hfun, fderiv_comp' z Complex.imCLM.differentiableAt (hlog.restrictScalars ℝ),
@@ -245,7 +245,9 @@ lemma curveMeasure_circleLoop'_le {s : ℝ} (hs : 0 < s) :
   have hdens : ∀ θ, ENNReal.ofReal ‖fderiv ℝ (fun θ : ℝ => pol (s, θ)) θ‖ = ENNReal.ofReal s := by
     intro θ
     rw [← norm_deriv_eq_norm_fderiv, (hasDerivAt_pol_right s θ).deriv, norm_pol hs.le]
-  simp only [hdens, hausdorffMeasure_real, withDensity_const, Measure.map_smul] at hcore
+  have hae : AEMeasurable (fun θ : ℝ => pol (s, θ)) (volume.restrict (Ioo (-π) π)) :=
+    (measurable_pol_right s).aemeasurable
+  simp only [hdens, hausdorffMeasure_real, withDensity_const, Measure.map_smul _ hae] at hcore
   haveI := Measure.noAtoms_hausdorff ℂ one_pos
   calc curveMeasure (circleLoop' s) = μH[1].restrict (sphere 0 s) := by
         rw [curveMeasure, trace_circleLoop' hs]
@@ -283,7 +285,7 @@ lemma circleLoop'_mem {r R s : ℝ} (hr : 0 < r) (hs : s ∈ Ioc r R) :
       (isConnected_trace hc).isPreconnected.image _ continuous_norm.continuousOn
     have := hconn.Icc_subset (mem_image_of_mem (fun z : ℂ => ‖z‖) ha)
       (mem_image_of_mem (fun z : ℂ => ‖z‖) hb)
-    rw [show (fun z : ℂ => ‖z‖) a = r from haE, show (fun z : ℂ => ‖z‖) b = R from hbF] at this
+    rw [haE, hbF] at this
     obtain ⟨w, hw, hws⟩ := this ⟨hs.1.le, hs.2⟩
     refine ⟨w, ?_, hw⟩
     rw [trace_circleLoop' hs0, mem_sphere_zero_iff_norm]

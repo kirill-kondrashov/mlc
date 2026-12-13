@@ -45,7 +45,6 @@ theorem not_attracting_of_mem_J {c z : ℂ} (hz : z ∈ J c) {p : ℕ} (hp : 1 �
     intro w hw
     have h1 := hball (show dist w z < r from hw)
     rw [hfix] at h1
-    simp only [ContinuousLinearMap.toSpanSingleton_apply] at h1
     have h2 : ‖g w - z‖ ≤ ‖g w - z - (w - z) • lam‖ + ‖(w - z) • lam‖ := by
       have := norm_add_le (g w - z - (w - z) • lam) ((w - z) • lam)
       simpa using this
@@ -101,8 +100,8 @@ theorem RayData.one_le_norm_two_mul {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottc
   have := not_attracting_of_mem_J hJ (p := 1) le_rfl (by simpa using d.fixed)
   have hd : deriv (fc c) d.α = 2 * d.α := by
     have : HasDerivAt (fc c) (2 * d.α) d.α := by
-      have := ((hasDerivAt_id d.α).pow 2).add_const c
-      convert this using 1
+      have := ((hasDerivAt_id d.α).fun_pow 2).add_const c
+      refine this.congr_deriv ?_
       simp
     exact this.deriv
   simpa [hd] using this

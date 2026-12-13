@@ -295,7 +295,6 @@ theorem puzzle_shrinks_of_recurrent_nested {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
     show _ = MLC.Research.extLength MeasureTheory.volume (MLC.Foundations.Qc.joinFamilyMeasures
       (closure (B.piece (j + L) 0) \ B.piece (j + L + 1) 0)
       (frontier (B.piece (j + L + 1) 0)) (frontier (B.piece (j + L) 0)))
-    dsimp only
     rw [e]
 
 /-- A *good* depth `q` around `y`: `q ≥ 1` and the rings of depths `q − 1` and `q` around `y` are
@@ -470,11 +469,11 @@ theorem puzzle_shrinks_of_recurrent_root {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
     PuzzleBase.iterate_mem_domain (by simpa using hy (1 + k))
   have hroot : GoodDepth B (r + 1) := by
     refine ⟨by omega, ?_, ?_⟩
-    · have h0 := B.nestedAt_of_interior (n := 0) (by simpa using hdomr r) (by simpa using hΓ0)
+    · have h0 := B.nestedAt_of_interior (n := 0) (by simpa using hdomr r) (by rw [Function.iterate_zero_apply]; exact hΓ0)
       have := PuzzleBase.NestedAt.of_iterate (p := 0) (N := r) (hy _) h0
       simpa using this
     · have h0 := B.nestedAt_of_interior (n := 0) (by simpa using hdomr (r + 1))
-        (by simpa using hΓ1)
+        (by rw [Function.iterate_zero_apply]; exact hΓ1)
       have := PuzzleBase.NestedAt.of_iterate (p := 0) (N := r + 1) (hy _) h0
       simpa using this
   have hr1 : sd 1 < r + 1 := by
@@ -518,7 +517,7 @@ theorem puzzle_shrinks_of_nonrecurrent_good {c : ℂ} {ψ : ℂ → ℂ} (h : Is
     intro p N hΓ
     have h0 : B.NestedAt 0 ((fc c)^[p] ((fc c)^[N] y)) := by
       rw [← Function.iterate_add_apply]
-      exact B.nestedAt_of_interior (n := 0) (hdom _ _) (by simpa using hΓ)
+      exact B.nestedAt_of_interior (n := 0) (hdom _ _) (by rw [Function.iterate_zero_apply]; exact hΓ)
     simpa using PuzzleBase.NestedAt.of_iterate (p := 0) (N := p) (hdom _ _) h0
   set J : Set ℕ := {N | B.NestedAt m ((fc c)^[N] y) ∧ B.NestedAt (m + 1) ((fc c)^[N] y)} with hJ
   have hJinf : J.Infinite := by
@@ -545,7 +544,9 @@ theorem puzzle_shrinks_of_nonrecurrent_good {c : ℂ} {ψ : ℂ → ℂ} (h : Is
     have horb := puzzle_ring_modulus_orbit_nested h hc d hρ (hy _) (Finset.empty_subset _) hO hn0 hn1
     rw [Finset.card_empty, pow_zero, one_mul] at horb
     refine ⟨(hδS _ ⟨N, hN, rfl⟩).trans horb, by omega, ?_, hn1⟩
-    rwa [show m + N + 1 - 1 = m + N by omega]
+    have e1 : m + N + 1 - 1 = m + N := by omega
+    rw [e1]
+    exact hn0
   set g : ℕ → ℝ≥0∞ := fun j => if GoodDepthAt B y j then B.ringMod j y else 0 with hg
   have hdiv : ∑' j, g j = ⊤ := by
     haveI : Infinite J := hJinf.to_subtype

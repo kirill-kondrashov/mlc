@@ -103,7 +103,8 @@ lemma differentiableOn_Epart_far (hℓd : DifferentiableOn ℂ ℓ (Uc c)) (n : 
   · refine DifferentiableOn.const_mul ?_ _
     exact hℓd.comp (differentiable_orbit c j).differentiableOn (fun z hz => orbit_mem_Uc hz.1 j)
   · exact DifferentiableOn.const_mul ((bottcherExp_differentiableOn c).comp
-      (differentiable_orbit c n).differentiableOn (fun z hz => far_subset_dom hz.2)) _
+      (differentiable_orbit c n).differentiableOn
+      (fun z (hz : z ∈ {z : ℂ | z ∈ Uc c ∧ farRadius c < ‖orbit c z n‖}) => far_subset_dom hz.2)) _
 
 lemma isOpen_far_at (c : ℂ) (n : ℕ) :
     IsOpen {z : ℂ | z ∈ Uc c ∧ farRadius c < ‖orbit c z n‖} :=

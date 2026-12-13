@@ -75,12 +75,12 @@ theorem two_pow_le_period (k n : ℕ) : 2 ^ n ≤ T.period k n := by
   unfold period
   calc 2 ^ n = ∏ _j ∈ range n, 2 := by simp
     _ ≤ ∏ j ∈ range n, T.rel (k + j) :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => T.two_le (k + j))
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun j _ => T.two_le (k + j))
 
 theorem period_le_pow {P : ℕ} (hP : ∀ k, T.rel k ≤ P) (k n : ℕ) : T.period k n ≤ P ^ n := by
   unfold period
   calc ∏ j ∈ range n, T.rel (k + j) ≤ ∏ _j ∈ range n, P :=
-        Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => hP (k + j))
+        Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun j _ => hP (k + j))
     _ = P ^ n := by simp
 
 /-- The tower has a priori bounds: the degeneration of all its levels is bounded, that is,

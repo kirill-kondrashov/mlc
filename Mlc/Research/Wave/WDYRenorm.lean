@@ -193,7 +193,7 @@ theorem filled_antitone {k n : ℕ} (hkn : k ≤ n) (hn : (n : ℕ∞) ≤ C.len
 include C in
 /-- A chain exists only for parameters of the Mandelbrot set: the critical orbit does not escape. -/
 theorem mem_mandelbrotSet : c ∈ MandelbrotSet := by
-  have h := C.filled_subset_K (k := 0) (zero_le _) (C.zero_mem_filled 0 (zero_le _))
+  have h := C.filled_subset_K (k := 0) (by simp) (C.zero_mem_filled 0 (by simp))
   exact h
 
 /-- The critical point lies in the filled Julia set of every level. -/

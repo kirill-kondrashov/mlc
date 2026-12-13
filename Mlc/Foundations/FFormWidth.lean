@@ -143,7 +143,7 @@ theorem extWidth_iUnion_le {ι : Type*} [Countable ι] (F : ι → Set (Measure 
   obtain ⟨ε', hε'pos, hε'sum⟩ := ENNReal.exists_pos_sum_of_countable (ε := ε)
     (by exact_mod_cast hε.ne') ι
   have hfin_i : ∀ i, modulus m (F i) ≠ ⊤ := fun i =>
-    ne_top_of_le_ne_top hfin.ne (ENNReal.le_tsum i)
+    ne_top_of_le_ne_top hfin.ne (ENNReal.le_tsum (f := fun i => modulus m (F i)) i)
   have hchoose : ∀ i, ∃ ρ : α → ℝ≥0∞, Measurable ρ ∧ 1 ≤ minLength ρ (F i) ∧
       rhoArea m ρ < modulus m (F i) + ε' i := by
     intro i
@@ -198,7 +198,7 @@ theorem extWidth_union_le (F₁ F₂ : Set (Measure α)) :
 /-- Non-vacuity of the subadditivity: the width of the empty family is `0`. -/
 theorem extWidth_empty : extWidth m (∅ : Set (Measure α)) = 0 := by
   rw [extWidth_eq_iInf]
-  refine le_antisymm ?_ (zero_le _)
+  refine le_antisymm ?_ zero_le
   calc modulus m ∅ ≤ rhoArea m 0 := modulus_le measurable_zero (by simp [minLength])
     _ = 0 := rhoArea_zero m
 
@@ -264,7 +264,7 @@ theorem extLength_series_finset {ι : Type*} (s : Finset ι) {Γ : Set (Measure 
         (fun hja => ha (hja ▸ hj))
     have hsupp₂ : ∀ μ ∈ Γ₂, μ (⋃ j ∈ s, Ω j)ᶜ = 0 := by
       rintro μ ⟨ν, hν, rfl⟩
-      rw [Measure.coe_finset_sum, Finset.sum_apply]
+      rw [Measure.coe_finsetSum, Finset.sum_apply]
       refine Finset.sum_eq_zero fun j hj => ?_
       exact measure_mono_null (Set.compl_subset_compl.2 (Set.subset_iUnion₂ j hj))
         (hsupp j (hs j hj) (ν j) (hν j hj))

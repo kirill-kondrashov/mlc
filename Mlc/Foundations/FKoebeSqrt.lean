@@ -111,7 +111,8 @@ theorem exists_sqrt_transform (hf : IsSchlicht f) :
       intro z hz
       have h1 := (hPd (-z) (neg_mem_ball hz)).comp z (hasDerivAt_neg z)
       have h2 := h1.sub (hPd z hz)
-      convert h2 using 1
+      have h3 : HasDerivAt Q (deriv G (-z) / G (-z) * -1 - deriv G z / G z) z := h2
+      convert h3 using 1
       simp only [hGd', show G (-z) = G z by simpa using congrFun hGeven z]
       ring
     intro z hz

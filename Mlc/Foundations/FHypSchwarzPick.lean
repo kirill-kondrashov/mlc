@@ -48,8 +48,7 @@ theorem hasDerivAt_mobius {a z : ℂ} (hz : 1 - (starRingEnd ℂ) a * z ≠ 0) :
   have h2 : HasDerivAt (fun u : ℂ => 1 - (starRingEnd ℂ) a * u) (-(starRingEnd ℂ) a) z := by
     simpa using ((hasDerivAt_id z).const_mul ((starRingEnd ℂ) a)).const_sub 1
   have h3 := h1.div h2 hz
-  convert h3 using 1
-  ring
+  convert h3 using 1 <;> first | rfl | (unfold mobius; rfl) | ring
 
 theorem differentiableOn_mobius {a : ℂ} (ha : ‖a‖ < 1) :
     DifferentiableOn ℂ (mobius a) (ball 0 1) := fun _ hz =>

@@ -50,7 +50,7 @@ theorem sum_sq_norm_circleCoeff_le {F : ℂ → ℂ} {ρ : ℝ}
   have hcoeff : ∀ n : ℤ, fourierCoeffOn hab f n = circleCoeff F ρ n := by
     intro n
     rw [fourierCoeffOn_eq_integral, circleCoeff, sub_zero, one_div]
-    congr 1
+    refine congrArg ((2 * π)⁻¹ • ·) ?_
     refine intervalIntegral.integral_congr fun x _ => ?_
     simp only [f]
     congr 1
@@ -62,6 +62,7 @@ theorem sum_sq_norm_circleCoeff_le {F : ℂ → ℂ} {ρ : ℝ}
   have h := sum_le_hasSum S (fun i _ => sq_nonneg _) H
   simp only [hcoeff, sub_zero] at h
   convert h using 1
+  simp [circleAverage, f]
 
 /-- The Fourier coefficient of nonnegative order as a circle integral. -/
 theorem circleCoeff_eq_circleIntegral (F : ℂ → ℂ) {ρ : ℝ} (hρ : 0 < ρ) (n : ℕ) :
@@ -85,9 +86,9 @@ theorem circleCoeff_eq_circleIntegral (F : ℂ → ℂ) {ρ : ℝ} (hρ : 0 < ρ
   have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
   push_cast
   field_simp
-  congr 1
-  ext x
-  ring_nf
+  refine intervalIntegral.integral_congr fun x _ => ?_
+  show cexp (-(↑n * ↑x * I)) • F (circleMap 0 ρ x) = cexp (-(↑n * I * ↑x)) • F (circleMap 0 ρ x)
+  rw [show (n : ℂ) * I * (x : ℂ) = n * x * I by ring]
 
 /-- For a function holomorphic on the closed disc of radius `ρ`, the Fourier coefficient of order
 `n ≥ 0` on the circle `|z| = ρ` is `ρⁿ aₙ`. -/

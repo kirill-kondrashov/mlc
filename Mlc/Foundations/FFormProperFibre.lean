@@ -108,7 +108,7 @@ theorem finite_fibre (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) (w : �
   have hfz : f z = w := hz.2
   rcases (h.analyticOnNhd z hz.1).eventually_eq_or_eventually_ne
     (analyticAt_const (v := w)) with h1 | h1
-  · exact absurd (by simpa [hfz] using h1) (hU z hz.1)
+  · exact absurd (h1.mono fun y hy => hy.trans hfz.symm) (hU z hz.1)
   · exact h1.mono fun y hy hyF => hy hyF.2
 
 /-- **The critical points of a proper holomorphic map on a bounded domain are isolated**: every
@@ -125,8 +125,7 @@ theorem critical_isolated (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z)) {
     have hfd : EqOn (fderiv ℂ f) 0 (ball z r) := by
       intro y hy
       have hy0 : deriv f y = 0 := (hball hy).2
-      rw [← deriv_fderiv, hy0]
-      simp
+      exact ContinuousLinearMap.ext_ring (by simpa using hy0)
     apply hU z hz
     filter_upwards [ball_mem_nhds z hr] with y hy
     exact isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball z r).isPreconnected hdiff hfd hy

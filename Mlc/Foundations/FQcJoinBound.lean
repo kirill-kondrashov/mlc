@@ -345,7 +345,7 @@ lemma radial_angle_bound {r R : ℝ} (hr : 0 < r) (hrR : r ≤ R) {ρ : ℂ → 
     calc ∫⁻ α in Ioo (-π) π, ∫⁻ t in Ioc r R, ENNReal.ofReal t * ρ (pol (t, α)) ^ 2
         ≤ ∫⁻ α in Ioo (-π) π, ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal t * ρ (pol (t, α)) ^ 2 :=
           lintegral_mono fun α =>
-            lintegral_mono' (Measure.restrict_mono (fun t ht => hr.trans ht.1) le_rfl) le_rfl
+            lintegral_mono' (Measure.restrict_mono (fun t (ht : t ∈ Ioc r R) => hr.trans ht.1) le_rfl) le_rfl
       _ = ∫⁻ q in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ENNReal.ofReal q.1 * ρ (pol q) ^ 2 :=
           (lintegral_polar_rectangle _ hF2).symm
       _ = rhoArea volume ρ := lintegral_polar fun z => ρ z ^ 2
@@ -413,7 +413,7 @@ lemma circle_radius_bound {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr : r₁ ≤ r�
           rw [lintegral_const_mul]
           exact (hρ.comp (measurable_pol_right s)).pow_const 2
       _ ≤ ∫⁻ s in Ioi (0 : ℝ), ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2 :=
-          lintegral_mono' (Measure.restrict_mono (fun s hs => hr₁.trans hs.1) le_rfl) le_rfl
+          lintegral_mono' (Measure.restrict_mono (fun s (hs : s ∈ Ioo r₁ r₂) => hr₁.trans hs.1) le_rfl) le_rfl
       _ = ∫⁻ q in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ENNReal.ofReal q.1 * ρ (pol q) ^ 2 :=
           (lintegral_polar_rectangle' _ hF2).symm
       _ = rhoArea volume ρ := lintegral_polar fun z => ρ z ^ 2

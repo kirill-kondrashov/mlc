@@ -61,8 +61,8 @@ theorem groetzsch_inequality {A B S : Set ℂ} (h_disj : Disjoint A B) (h_sub : 
     modulus A + modulus B ≤ modulus S := by
   unfold modulus
   
-  -- integral_union_ae requires NullMeasurableSet for the sets
-  rw [← integral_union_ae (Disjoint.aedisjoint h_disj) h_meas_B weight_integrable.integrableOn weight_integrable.integrableOn]
+  -- setIntegral_union₀ requires NullMeasurableSet for the sets
+  rw [← setIntegral_union₀ (Disjoint.aedisjoint h_disj) h_meas_B weight_integrable.integrableOn weight_integrable.integrableOn]
   
   -- Monotonicity of integral
   apply integral_mono_measure (Measure.restrict_mono h_sub le_rfl)

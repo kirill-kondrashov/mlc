@@ -42,7 +42,10 @@ lemma finite_pieces_succ {n : ℕ}
   have hfibre : ∀ w : ℂ, ((fun x' => B.piece (n + 1) x') '' (fc c ⁻¹' {w})).Finite := by
     intro w
     refine Set.Finite.image _ (Set.finite_of_encard_le_coe (k := 2) ?_)
-    simpa using encard_fc_fibre_le c w
+    have h := encard_fc_fibre_le c w
+    have e : {z | z ∈ (Set.univ : Set ℂ) ∧ fc c z = w} = fc c ⁻¹' {w} := by ext z; simp
+    rw [e] at h
+    exact_mod_cast h
   refine (hfin.biUnion fun Q _ => hfibre (rep Q)).subset ?_
   rintro _ ⟨⟨x, hx⟩, rfl⟩
   have hfx : fc c x ∈ B.domain n := by rw [domain_succ] at hx; exact hx

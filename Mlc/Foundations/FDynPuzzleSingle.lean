@@ -107,7 +107,7 @@ theorem ringMod_le_of_injOn_single {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottch
         obtain ⟨u, ⟨hu1, hu0⟩, hu⟩ := mem_closure_iff.1 hbcl _ hVo hbV
         have := hinj hu hu1 (by simp [fc])
         exact hu0 (by linear_combination this / 2)
-    refine le_trans (MLC.Research.extLength_mono ?_) (by simpa using this)
+    refine le_trans (MLC.Research.extLength_mono ?_) (by simp at this; exact this)
     rintro μ ⟨γ, ⟨⟨hs, htr, hEγ, hFγ⟩, hr⟩, rfl⟩
     exact ⟨MLC.Foundations.Qc.curveMeasure γ, ⟨γ, ⟨⟨hs, htr.trans hG,
       hEγ.mono (inter_subset_inter_right _ (B.frontier_image_subset hx)),
@@ -349,7 +349,7 @@ theorem puzzle_shrinks_of_recurrent_single {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
   have hdom1 : (fc c)^[r + 1] 0 ∈ B.domain 1 :=
     PuzzleBase.iterate_mem_domain (by simpa using hy (1 + (r + 1)))
   have hroot : B.NestedAt (r + 1) 0 := by
-    have h0 := B.nestedAt_of_interior (n := 0) (by simpa using hdom1) (by simpa using hΓ)
+    have h0 := B.nestedAt_of_interior (n := 0) (by simpa using hdom1) (by rw [Function.iterate_zero_apply]; exact hΓ)
     simpa using PuzzleBase.NestedAt.of_iterate (p := 0) (N := r + 1) (hy _) h0
   have hr1 : sd 1 < r + 1 := by
     have := (hsd 1 le_rfl r).not.1 (by simpa [fc] using hcr)
@@ -387,7 +387,7 @@ theorem puzzle_shrinks_of_nonrecurrent_single {c : ℂ} {ψ : ℂ → ℂ} (h : 
     intro p N hΓ
     have h0 : B.NestedAt 0 ((fc c)^[p] ((fc c)^[N] y)) := by
       rw [← Function.iterate_add_apply]
-      exact B.nestedAt_of_interior (n := 0) (hdom _ _) (by simpa using hΓ)
+      exact B.nestedAt_of_interior (n := 0) (hdom _ _) (by rw [Function.iterate_zero_apply]; exact hΓ)
     simpa using PuzzleBase.NestedAt.of_iterate (p := 0) (N := p) (hdom _ _) h0
   set J : Set ℕ := {N | B.NestedAt (m + 1) ((fc c)^[N] y)} with hJ
   have hJinf : J.Infinite := by

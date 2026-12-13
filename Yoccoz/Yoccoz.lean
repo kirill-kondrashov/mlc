@@ -67,7 +67,7 @@ theorem yoccoz_theorem (c : ℂ) :
   · exfalso
     apply h_div
     rcases dynamical_puzzle_piece_empty_of_large_n c hc with ⟨N, hN⟩
-    apply summable_of_finite_support
+    apply summable_of_hasFiniteSupport
     have : (Function.support fun n ↦ modulus (PuzzleAnnulus c n)) ⊆ Iio N := by
       intro n hn
       rw [Function.mem_support, ne_eq] at hn

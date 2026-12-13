@@ -175,7 +175,7 @@ theorem ratio_radialFamily_le {r R : ℝ} (hr : 0 < r) (hrR : r < R) {ρ : ℂ �
     calc ∫⁻ θ in Ioo (-π) π, ∫⁻ s in Ioc r R, ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2
         ≤ ∫⁻ θ in Ioo (-π) π, ∫⁻ s in Ioi (0 : ℝ), ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2 :=
           lintegral_mono fun θ =>
-            lintegral_mono' (Measure.restrict_mono (fun s hs => hr.trans hs.1) le_rfl) le_rfl
+            lintegral_mono' (Measure.restrict_mono (fun s (hs : s ∈ Ioc r R) => hr.trans hs.1) le_rfl) le_rfl
       _ = ∫⁻ p in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ENNReal.ofReal p.1 * ρ (pol p) ^ 2 :=
           (lintegral_polar_rectangle _ hF).symm
       _ = A := lintegral_polar fun z => ρ z ^ 2
@@ -359,7 +359,7 @@ theorem ratio_circleFamily_le {r R : ℝ} (hr : 0 < r) (hrR : r < R) {ρ : ℂ �
   have hpolar : ∫⁻ s in Ioc r R, ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2 ≤ A := by
     calc ∫⁻ s in Ioc r R, ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2
         ≤ ∫⁻ s in Ioi (0 : ℝ), ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal s * ρ (pol (s, θ)) ^ 2 :=
-          lintegral_mono' (Measure.restrict_mono (fun s hs => hr.trans hs.1) le_rfl) le_rfl
+          lintegral_mono' (Measure.restrict_mono (fun s (hs : s ∈ Ioc r R) => hr.trans hs.1) le_rfl) le_rfl
       _ = ∫⁻ p in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ENNReal.ofReal p.1 * ρ (pol p) ^ 2 :=
           (lintegral_polar_rectangle' _ hF).symm
       _ = A := lintegral_polar fun z => ρ z ^ 2

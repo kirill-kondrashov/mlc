@@ -53,7 +53,10 @@ open Set MeasureTheory
 
 noncomputable section
 
-deriving instance Fintype for BoundaryClass
+instance : Fintype BoundaryClass where
+  elems := {.finite, .neutral, .boundedType, .antiMolecule, .quadraticGrowth, .unboundedSatellite,
+    .virtualBounded, .virtualNearNeutral}
+  complete x := by cases x <;> simp
 
 /-- `c` has an **indifferent cycle**: `z² + c` has a periodic cycle whose multiplier has modulus
 `1`. The parameters of the roots (parabolic), Siegel and Cremer cycles are of this kind. -/
@@ -122,7 +125,7 @@ theorem dimH_noIndifferentCycle_eq_two {ι : Type*} [Countable ι] {γ : ι → 
     (hskel : ∀ c ∈ frontier MLC.Quadratic.MandelbrotSet, HasIndifferentCycle c →
       c ∈ ⋃ i, range (γ i)) :
     dimH {c ∈ frontier MLC.Quadratic.MandelbrotSet | ¬ HasIndifferentCycle c} = 2 := by
-  refine le_antisymm ((dimH_mono fun c hc => hc.1).trans_eq hS) ?_
+  refine le_antisymm ((dimH_mono fun c (hc : c ∈ {c ∈ frontier MLC.Quadratic.MandelbrotSet | ¬ HasIndifferentCycle c}) => hc.1).trans_eq hS) ?_
   rw [← hS.dimH_wildPart_eq_two hγ]
   exact dimH_mono fun c hc => ⟨hc.1, fun hi => hc.2 (hskel c hc.1 hi)⟩
 

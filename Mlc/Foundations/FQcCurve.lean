@@ -169,7 +169,7 @@ theorem curveMeasure_segment' {x₀ x₁ : ℝ} (hx : x₀ < x₁) (y : ℝ) :
     Measure.restrict_apply (hm hS), trace_segment' hx, inter_comm, ← image_inter_preimage,
     (isometry_rc_left y).hausdorffMeasure_image (Or.inl zero_le_one), hausdorffMeasure_real,
     inter_comm]
-  exact measure_congr ((ae_eq_refl _).inter Ioc_ae_eq_Icc.symm)
+  exact measure_congr (ae_eq_set_inter (by rfl) Ioc_ae_eq_Icc.symm)
 
 /-- **The length measure of a `C¹` curve** is at most the push-forward of `|γ'| dt` on `[0, 1]`. -/
 theorem curveMeasure_le_map_of_contDiff {γ : ℝ → ℂ} (hγ : ContDiff ℝ 1 γ) :

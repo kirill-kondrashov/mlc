@@ -98,12 +98,12 @@ lemma one_sub_ne_zero_of_mem_ball {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) : 1 - 
 lemma hasDerivAt_koebe {z : ℂ} (hz : 1 - z ≠ 0) :
     HasDerivAt koebe ((1 + z) / (1 - z) ^ 3) z := by
   have h1 : HasDerivAt (fun w : ℂ => (1 - w) ^ 2) (2 * (1 - z) * (-1)) z := by
-    have := ((hasDerivAt_id z).const_sub 1).pow 2
+    have := ((hasDerivAt_id z).const_sub 1).fun_pow 2
     simpa [mul_comm] using this
   have h := (hasDerivAt_id z).div h1 (pow_ne_zero 2 hz)
-  convert h using 1
-  field_simp
+  refine h.congr_deriv ?_
   simp only [id]
+  field_simp
   ring
 
 lemma deriv_koebe_eventually :
@@ -142,7 +142,7 @@ theorem isSchlicht_koebe : IsSchlicht koebe where
 theorem coeff_two_koebe : coeff koebe 2 = 2 := by
   rw [coeff_two, deriv_koebe_eventually.deriv_eq]
   have h1 : HasDerivAt (fun w : ℂ => (1 - w) ^ 3) (3 * (1 - 0) ^ 2 * (-1)) 0 := by
-    have := ((hasDerivAt_id (0 : ℂ)).const_sub 1).pow 3
+    have := ((hasDerivAt_id (0 : ℂ)).const_sub 1).fun_pow 3
     simpa [mul_comm] using this
   have h : HasDerivAt (fun z : ℂ => (1 + z) / (1 - z) ^ 3) _ 0 :=
     ((hasDerivAt_id (0 : ℂ)).const_add 1).div h1 (by norm_num)

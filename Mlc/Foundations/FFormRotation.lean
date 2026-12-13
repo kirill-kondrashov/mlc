@@ -1,6 +1,7 @@
 import Mathlib.Order.Circular
 import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Data.ZMod.Coprime
+import Mathlib.Data.ZMod.Units
 import Mathlib.Data.ZMod.ValMinAbs
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.Tactic.LinearCombination
@@ -158,7 +159,7 @@ theorem isCycle_addRight_of_isUnit {p : ZMod q} (hp : IsUnit p) :
 
 theorem isCycle_addRight_of_isCoprime {p : ℤ} (hp : IsCoprime (q : ℤ) p) :
     (Equiv.addRight (p : ZMod q)).IsCycle ∧ ∀ y, (Equiv.addRight (p : ZMod q)) y ≠ y :=
-  isCycle_addRight_of_isUnit ((ZMod.coe_int_isUnit_iff_isCoprime p q).2 hp)
+  isCycle_addRight_of_isUnit ((ZMod.isUnit_intCast_iff_isCoprime p q).2 hp)
 
 /-- **Cyclic permutations of `q` circle points that preserve the cyclic order are rotations by
 `p/q` with `gcd(p, q) = 1`.** If `σ` preserves the cyclic order of the counterclockwise labelled
@@ -185,7 +186,7 @@ theorem rotation_of_preserves_of_isCycle (hx : Function.Injective x) (hccw : CCW
         linear_combination hn
       exact isUnit_iff_exists_inv'.2 ⟨_, h1⟩
   refine ⟨p0.valMinAbs, ?_, ?_, ?_, ?_⟩
-  · rw [← ZMod.coe_int_isUnit_iff_isCoprime, ZMod.coe_valMinAbs]
+  · rw [← ZMod.isUnit_intCast_iff_isCoprime, ZMod.coe_valMinAbs]
     exact hunit
   · have := p0.valMinAbs_mem_Ioc
     linarith [this.1]

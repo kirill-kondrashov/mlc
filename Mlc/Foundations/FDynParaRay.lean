@@ -62,12 +62,12 @@ theorem isPreconnected_iInter_antitone {S : ℕ → Set ℂ} (hanti : Antitone S
     rw [Set.mem_iInter] at hx
     have hxT : x ∈ T := Set.mem_iInter.2 fun n => (hx n).1
     exact (hx 0).2 (hTPQ hxT)
-  obtain ⟨n, hn⟩ := (hc 0).elim_directed_family_closed _ hF hint hdir
+  obtain ⟨n, hn⟩ := (hc 0).elim_directed_family_closed _ hF (Set.disjoint_iff_inter_eq_empty.2 hint) hdir
   have hSn : S n ⊆ P ∪ Q := by
     intro x hx
     by_contra hxPQ
     have : x ∈ S 0 ∩ (S n \ (P ∪ Q)) := ⟨hanti (Nat.zero_le n) hx, hx, hxPQ⟩
-    rw [hn] at this; exact this
+    exact Set.disjoint_iff.1 hn this
   obtain ⟨x, -, hxP, hxQ⟩ := hconn n P Q hP hQ hSn
     ⟨a, Set.mem_iInter.1 haS n, hAP haA⟩ ⟨b, Set.mem_iInter.1 hbS n, hBQ hbB⟩
   exact Set.disjoint_left.1 hPQ hxP hxQ

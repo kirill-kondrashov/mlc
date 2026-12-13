@@ -100,7 +100,9 @@ private lemma eventually_zeroCount_disk {c w : ℂ} {r : ℝ} (hr : 0 < r)
   intro z hz
   change ‖f z - v - (f z - w)‖ < ‖f z - w‖
   rw [show f z - v - (f z - w) = w - v by ring, norm_sub_rev]
-  exact (show dist v w < _ from hv).trans_le (hmin hz)
+  have h3 := hmin hz
+  simp only [Pi.sub_apply] at h3
+  exact lt_of_lt_of_le (by rw [← dist_eq_norm]; exact hv) h3
 
 private lemma eventually_zeroCount_eq (h : ProperHolomorphic f U V) (hU : ∀ z ∈ U, ¬ (f =ᶠ[𝓝 z] fun _ => f z))
     {w : ℂ} (hw : w ∈ V) : ∀ᶠ v in 𝓝 w, zeroCount f U v = zeroCount f U w := by
@@ -196,7 +198,7 @@ theorem fibre_bound_of_regular_value (h : ProperHolomorphic f U V)
   · have hempty : {z : ℂ | z ∈ U ∧ f z = w} = ∅ := eq_empty_iff_forall_notMem.2
       fun z hz => hw (hz.2 ▸ h.mapsTo hz.1)
     rw [hempty, encard_empty]
-    exact zero_le _
+    exact zero_le
 
 /-- A proper holomorphic map with nonempty bounded source and preconnected target has
 a regular value in the target with a nonempty fibre. -/

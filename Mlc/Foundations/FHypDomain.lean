@@ -265,14 +265,17 @@ def upperHalfPlane : DiscChart {z : ℂ | 0 < z.im} where
   isOpen := isOpen_lt continuous_const Complex.continuous_im
   differentiableOn := by
     intro z hz
-    have : DifferentiableAt ℂ (fun w : ℂ => (w - I) / (w + I)) z :=
-      DifferentiableAt.div (by fun_prop) (by fun_prop) (add_I_ne_zero hz)
+    have hn : DifferentiableAt ℂ (fun w : ℂ => w - I) z := differentiableAt_id.sub_const I
+    have hd : DifferentiableAt ℂ (fun w : ℂ => w + I) z := differentiableAt_id.add_const I
+    have := hn.div hd (add_I_ne_zero hz)
     exact this.differentiableWithinAt
   differentiableOn_inv := by
     intro z hz
-    have : DifferentiableAt ℂ (fun u : ℂ => I * (1 + u) / (1 - u)) z :=
-      DifferentiableAt.div (by fun_prop) (by fun_prop)
-        (one_sub_ne_zero_of_norm_lt_one (mem_ball_zero_iff.1 hz))
+    have hn : DifferentiableAt ℂ (fun u : ℂ => I * (1 + u)) z :=
+      (differentiableAt_const I).mul ((differentiableAt_const (1 : ℂ)).add differentiableAt_id)
+    have hd : DifferentiableAt ℂ (fun u : ℂ => 1 - u) z :=
+      (differentiableAt_const (1 : ℂ)).sub differentiableAt_id
+    have := hn.div hd (one_sub_ne_zero_of_norm_lt_one (mem_ball_zero_iff.1 hz))
     exact this.differentiableWithinAt
   mapsTo _ hz := cayley_mem_ball hz
   mapsTo_inv _ hz := cayleyInv_im_pos (mem_ball_zero_iff.1 hz)
@@ -290,9 +293,8 @@ theorem upperHalfPlane_density {z : ℂ} (hz : 0 < z.im) :
   have hd : HasDerivAt cayley (2 * I / (z + I) ^ 2) z := by
     have := ((hasDerivAt_id z).sub_const I).div ((hasDerivAt_id z).add_const I) hne
     convert this using 1
-    simp only [id]
-    field_simp
-    ring
+    · funext w; rfl
+    · simp only [id]; ring
   have hN : 0 < ‖z + I‖ := norm_pos_iff.2 hne
   have key : ‖z + I‖ ^ 2 - ‖z - I‖ ^ 2 = 4 * z.im := by
     rw [Complex.sq_norm, Complex.sq_norm]; exact normSq_add_I_sub_normSq_sub_I z

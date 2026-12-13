@@ -55,15 +55,17 @@ lemma eventually_disc_data {c₀ z₀ : ℂ} (hc₀ : c₀ ∉ MandelbrotSet) (h
     ∀ᶠ p : ℂ × ℂ in 𝓝 (c₀, z₀), p.1 ∉ MandelbrotSet ∧ p.2 ∈ Uc p.1 ∧
       (1 + p.1 / p.2 ^ 2) / (1 + c₀ / z₀ ^ 2) ∈ slitPlane := by
   have h1 : ∀ᶠ p : ℂ × ℂ in 𝓝 (c₀, z₀), p.1 ∉ MandelbrotSet :=
-    continuousAt_fst.eventually (eventually_not_mem_M hc₀)
+    (continuousAt_fst (p := (c₀, z₀))).eventually (eventually_not_mem_M hc₀)
   have h2 := eventually_mem_Uc hc₀ hz₀
   have hz0 := ne_zero_of_mem_Uc hz₀
   have hg0 := one_add_div_sq_ne_zero_of_mem_Uc hz₀
   have hcont : ContinuousAt (fun p : ℂ × ℂ => (1 + p.1 / p.2 ^ 2) / (1 + c₀ / z₀ ^ 2))
       (c₀, z₀) := by
     refine ContinuousAt.div_const ?_ _
-    exact continuousAt_const.add
-      (continuousAt_fst.div (continuousAt_snd.pow 2) (pow_ne_zero 2 hz0))
+    have hq : ContinuousAt (fun p : ℂ × ℂ => p.1 / p.2 ^ 2) (c₀, z₀) :=
+      ContinuousAt.div (f := fun p : ℂ × ℂ => p.1) (g := fun p : ℂ × ℂ => p.2 ^ 2)
+        continuousAt_fst (continuousAt_snd.pow 2) (pow_ne_zero 2 hz0)
+    exact continuousAt_const.add hq
   have h3 : (fun p : ℂ × ℂ => (1 + p.1 / p.2 ^ 2) / (1 + c₀ / z₀ ^ 2)) (c₀, z₀) ∈ slitPlane := by
     simp only
     rw [div_self hg0]

@@ -55,7 +55,7 @@ theorem tree_edges_le {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V
   · omega
   · push_neg at hn
     haveI : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 hn
-    have hmin := hG.isConnected.preconnected.minDegree_pos_of_nontrivial
+    have hmin := hG.connected.preconnected.minDegree_pos_of_nontrivial
     have hdeg1 : ∀ v, 1 ≤ G.degree v := fun v => le_trans hmin (G.minDegree_le_degree v)
     have hA : V₁.card • 1 ≤ ∑ v ∈ V₁, G.degree v :=
       Finset.card_nsmul_le_sum _ _ _ (fun v _ => hdeg1 v)

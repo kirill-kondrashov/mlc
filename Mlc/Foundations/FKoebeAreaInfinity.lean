@@ -277,11 +277,11 @@ theorem mem_image_of_lt (hφ : DifferentiableOn ℂ φ (ball 0 1)) (hφ0 : φ 0 
     ring
   let f'symm : (ContinuousLinearMap.id ℂ ℂ).NonlinearRightInverse :=
     { toFun := id
-      nnnorm := 1
+      nnNorm := 1
       bound' := fun y => by simp
       right_inv' := fun y => rfl }
   have hsurj := happrox.surjOn_closedBall_of_nonlinearRightInverse f'symm hε0 subset_rfl
-  have hwmem : w ∈ closedBall (extMap φ ζ₀) (((f'symm.nnnorm : ℝ)⁻¹ - c) * ε) := by
+  have hwmem : w ∈ closedBall (extMap φ ζ₀) (((f'symm.nnNorm : ℝ)⁻¹ - c) * ε) := by
     rw [mem_closedBall, dist_eq_norm, norm_sub_rev]
     show ‖extMap φ ζ₀ - w‖ ≤ (((1 : NNReal) : ℝ)⁻¹ - c) * ε
     rw [NNReal.coe_one, inv_one]

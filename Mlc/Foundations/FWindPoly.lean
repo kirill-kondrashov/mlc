@@ -165,7 +165,6 @@ theorem norm_eval_sub_leading_le (p : ℂ[X]) (hn : 1 ≤ p.natDegree) {z : ℂ}
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
   rw [norm_mul, norm_pow]
   gcongr
-  · exact hz
   · have := Finset.mem_range.mp hi; omega
 
 /-- The winding number of `t ↦ a (R e^{2πit})^n` around `0` is `n`. -/

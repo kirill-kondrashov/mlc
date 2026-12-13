@@ -340,7 +340,7 @@ theorem exists_tendsto_of_cluster_zeros {γ : ℝ → ℂ} {Q : ℂ → ℂ}
     obtain ⟨s₂, hs₂, hs₂mem⟩ := (hfreq.and_eventually (Filter.mem_of_superset hIoo
       fun x hx => hx : ∀ᶠ x in 𝓝[>] (0 : ℝ), x ∈ Ioo 0 s₁)).exists
     have hcont : ContinuousOn (fun s => ‖γ s - z‖) (Icc s₂ s₁) :=
-      ((hγc.mono fun x hx => lt_of_lt_of_le hs₂mem.1 hx.1).sub continuousOn_const).norm
+      ((hγc.mono fun x (hx : x ∈ Icc s₂ s₁) => lt_of_lt_of_le hs₂mem.1 hx.1).sub continuousOn_const).norm
     obtain ⟨s, hs, hsval⟩ := intermediate_value_Icc' hs₂mem.2.le hcont
       ⟨by linarith, hs₂⟩
     exact ⟨s, lt_of_lt_of_le hs₂mem.1 hs.1, lt_of_le_of_lt hs.2 hj2, hsval⟩

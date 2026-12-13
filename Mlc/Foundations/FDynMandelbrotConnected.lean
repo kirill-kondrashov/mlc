@@ -199,7 +199,7 @@ theorem isPreconnected_mandelbrot : IsPreconnected MandelbrotSet := by
       linarith
     have hcM : c ∈ MandelbrotSet := by rw [mandelbrot_eq_sublevel]; exact hg
     exact (hc 0).2 (hMPQ hcM)
-  obtain ⟨n, hn⟩ := hK1.elim_directed_family_closed F hFc hinter hFdir
+  obtain ⟨n, hn⟩ := hK1.elim_directed_family_closed F hFc (Set.disjoint_iff_inter_eq_empty.2 hinter) hFdir
   have hnpos : 0 < 1 / ((n : ℝ) + 1) := by positivity
   have hKn : {c : ℂ | greenM c ≤ 1 / ((n : ℝ) + 1)} ⊆ P ∪ Q := by
     intro c hc
@@ -209,7 +209,7 @@ theorem isPreconnected_mandelbrot : IsPreconnected MandelbrotSet := by
       apply one_div_le_one_div_of_le (by norm_num)
       simp
     have : c ∈ {c : ℂ | greenM c ≤ 1 / (((0 : ℕ) : ℝ) + 1)} ∩ F n := ⟨hc1, hc, hcPQ⟩
-    rw [hn] at this; exact this
+    exact Set.disjoint_iff.1 hn this
   have hcon := isPreconnected_sublevel_greenM hnpos
   have haK : a ∈ {c : ℂ | greenM c ≤ 1 / ((n : ℝ) + 1)} := by
     have : greenM a = 0 := greenM_eq_zero_iff.mpr haM

@@ -62,10 +62,11 @@ lemma continuousOn_bottcherExp_joint :
       intro h0
       rw [h0, norm_zero] at hj
       linarith [R_pos p.1]
+    have hq : ContinuousAt (fun q : ℂ × ℂ => q.1 / orbit q.1 q.2 j ^ 2) p :=
+      ContinuousAt.div (f := fun q : ℂ × ℂ => q.1) (g := fun q : ℂ × ℂ => orbit q.1 q.2 j ^ 2)
+        continuousAt_fst (((continuous_orbit_joint j).continuousAt).pow 2) (pow_ne_zero 2 hne)
     have hcont : ContinuousAt (fun q : ℂ × ℂ => Complex.log (1 + q.1 / orbit q.1 q.2 j ^ 2)) p :=
-      ContinuousAt.clog (continuousAt_const.add (continuousAt_fst.div
-        (((continuous_orbit_joint j).continuousAt).pow 2) (pow_ne_zero 2 hne)))
-        (one_add_div_sq_mem_slitPlane hj)
+      ContinuousAt.clog (continuousAt_const.add hq) (one_add_div_sq_mem_slitPlane hj)
     exact (continuousAt_const.mul hcont).continuousWithinAt
   · have hg : Summable fun j : ℕ => (1 / 2 : ℝ) ^ j :=
       summable_geometric_of_lt_one (by norm_num) (by norm_num)
@@ -127,7 +128,7 @@ theorem continuousAt_phiMExt {c₀ : ℂ} (hc₀ : c₀ ∉ MandelbrotSet) :
       (continuous_id.prodMk (continuous_orbit_diag j)).continuousAt
   have hEpart : ContinuousAt (fun c : ℂ => Epart c (ellOut c) c n) c₀ := by
     unfold Epart
-    exact (tendsto_finset_sum (Finset.range n) hterm).add
+    exact (tendsto_finsetSum (Finset.range n) hterm).add
       (continuousAt_const.mul (continuousAt_bottcherExp_diag hRn))
   have hmain : ContinuousAt (fun c : ℂ => c * Complex.exp (Epart c (ellOut c) c n)) c₀ :=
     continuousAt_id.mul hEpart.cexp
@@ -205,8 +206,10 @@ lemma differentiableOn_bottcher_orbit_diag (n : ℕ) :
       rw [h0, norm_zero] at hj
       linarith [R_pos c]
     have h1 : DifferentiableAt ℂ (fun c : ℂ => orbit c c (j + n)) c := differentiable_orbit_diag _ c
+    have hne2 : orbit c c (j + n) ^ 2 ≠ 0 := pow_ne_zero 2 hne
+    have h1sq : DifferentiableAt ℂ (fun c : ℂ => orbit c c (j + n) ^ 2) c := h1.pow 2
     have h2 : DifferentiableAt ℂ (fun c : ℂ => 1 + c / orbit c c (j + n) ^ 2) c :=
-      (differentiableAt_const _).add (differentiableAt_id.div (h1.pow 2) (pow_ne_zero 2 hne))
+      (differentiableAt_const (1 : ℂ)).add ((differentiableAt_id (𝕜 := ℂ)).div h1sq hne2)
     have h3 := h2.clog (one_add_div_sq_mem_slitPlane hj)
     simp only [bottcherTerm, orbit_orbit]
     exact ((differentiableAt_const _).mul h3).differentiableWithinAt

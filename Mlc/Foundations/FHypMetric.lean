@@ -116,7 +116,7 @@ theorem pseudoDist_cayley {z w : ℂ} (hz : 0 < z.im) (hw : 0 < w.im) :
   have e2 : 1 - conj (cayley w) * cayley z = 2 * I * (conj w - z) / ((conj w - I) * (z + I)) := by
     have hc : conj (cayley w) = (conj w + I) / (conj w - I) := by
       rw [cayley, map_div₀, map_sub, map_add, Complex.conj_I]
-      congr 1; ring
+      congr 1
     rw [hc, cayley, div_mul_div_comm, one_sub_div (mul_ne_zero hw'' hz')]
     congr 1; ring
   have hn : ‖conj w - I‖ = ‖w + I‖ := by
@@ -175,15 +175,26 @@ def toUHP : PoincareDisc ≃ₜ ℍ where
   left_inv z := coe_injective (cayley_cayleyInv (norm_coe_lt_one z))
   right_inv w := UpperHalfPlane.ext (cayleyInv_cayley w.im_pos)
   continuous_toFun := by
-    refine Continuous.upperHalfPlaneMk ?_ _
     have hc : Continuous ((↑) : PoincareDisc → ℂ) := isEmbedding_coe.continuous
-    refine Continuous.div (continuous_const.mul (continuous_const.add hc))
-      (continuous_const.sub hc) (fun z => one_sub_ne_zero_of_norm_lt_one (norm_coe_lt_one z))
+    have hnum : Continuous fun z : PoincareDisc => I * (1 + (z : ℂ)) :=
+      continuous_const.mul (continuous_const.add hc)
+    have hden : Continuous fun z : PoincareDisc => 1 - (z : ℂ) := continuous_const.sub hc
+    have hq : Continuous fun z : PoincareDisc => cayleyInv (z : ℂ) := by
+      unfold cayleyInv
+      exact Continuous.div (f := fun z : PoincareDisc => I * (1 + (z : ℂ)))
+        (g := fun z : PoincareDisc => 1 - (z : ℂ)) hnum hden
+        (fun z => one_sub_ne_zero_of_norm_lt_one (norm_coe_lt_one z))
+    exact Continuous.upperHalfPlaneMk hq _
   continuous_invFun := by
     refine isEmbedding_coe.continuous_iff.2 ?_
     have hc : Continuous ((↑) : ℍ → ℂ) := UpperHalfPlane.continuous_coe
-    exact Continuous.div (hc.sub continuous_const) (hc.add continuous_const)
-      (fun w => add_I_ne_zero w.im_pos)
+    have hnum : Continuous fun w : ℍ => (w : ℂ) - I := hc.sub continuous_const
+    have hden : Continuous fun w : ℍ => (w : ℂ) + I := hc.add continuous_const
+    have hq : Continuous fun w : ℍ => cayley (w : ℂ) := by
+      unfold cayley
+      exact Continuous.div (f := fun w : ℍ => (w : ℂ) - I) (g := fun w : ℍ => (w : ℂ) + I)
+        hnum hden (fun w => add_I_ne_zero w.im_pos)
+    exact hq
 
 @[simp] theorem coe_toUHP (z : PoincareDisc) : ((toUHP z : ℍ) : ℂ) = cayleyInv z := rfl
 

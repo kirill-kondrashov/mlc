@@ -66,8 +66,12 @@ theorem RoundAnnulusChart.extLength_joinFamily_eq_extWidth {K O : Set ℂ} (C : 
   have transport {E F : Set ℂ} (hE : e '' sphere 0 C.r = E) (hF : e '' sphere 0 C.R = F) :
       modulus (joinFamily (closure O \ interior K) E F) = modulus (annulusFamily C.r C.R) := by
     apply le_antisymm
-    · simpa using hqc.modulus_joinFamily_image_le C.ring_subset hi ho C.image_ring hE hF
-    · simpa using hqc.modulus_joinFamily_le_image C.ring_subset hi ho C.image_ring hE hF
+    · have h := hqc.modulus_joinFamily_image_le C.ring_subset hi ho C.image_ring hE hF
+      rw [ENNReal.coe_one, one_mul] at h
+      exact h
+    · have h := hqc.modulus_joinFamily_le_image C.ring_subset hi ho C.image_ring hE hF
+      rw [ENNReal.coe_one, one_mul] at h
+      exact h
   have hm : modulus (joinFamily (closure O \ interior K) (frontier K) (frontier O)) =
       modulus (annulusFamily C.r C.R) := by
     rcases C.image_ends with ⟨hE, hF⟩ | ⟨hE, hF⟩

@@ -82,9 +82,10 @@ theorem mob_neg_mob {a u : ℂ} (ha : ‖a‖ < 1) (hu : ‖u‖ < 1) : mob (-a)
 
 theorem differentiableOn_mob {a : ℂ} (ha : ‖a‖ < 1) : DifferentiableOn ℂ (mob a) (ball 0 1) := by
   unfold mob
-  refine DifferentiableOn.div (differentiableOn_id.sub_const a)
-    (differentiableOn_const _ |>.sub (differentiableOn_const _ |>.mul differentiableOn_id))
-    (fun u hu => one_sub_conj_mul_ne_zero ha (mem_ball_zero_iff.mp hu))
+  have h1 : DifferentiableOn ℂ (fun u : ℂ => u - a) (ball 0 1) := differentiableOn_id.sub_const a
+  have h2 : DifferentiableOn ℂ (fun u : ℂ => 1 - (starRingEnd ℂ) a * u) (ball 0 1) :=
+    (differentiableOn_const _).sub ((differentiableOn_const _).mul differentiableOn_id)
+  exact h1.div h2 (fun u hu => one_sub_conj_mul_ne_zero ha (mem_ball_zero_iff.mp hu))
 
 /-- **The Schwarz–Pick lemma** for self-maps of the unit disc, from Mathlib's Schwarz lemma: the
 pseudo-hyperbolic distance `‖mob w z‖ = |z - w| / |1 - conj w z|` does not increase. -/

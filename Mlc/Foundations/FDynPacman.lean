@@ -129,7 +129,7 @@ theorem puzzle_iterate_injOn_shifted {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBott
     refine ⟨?_, B.image_piece_iterate_le (by omega) hx |>.trans (by rw [Nat.add_sub_cancel])⟩
     have h0 : (0 : ℂ) ∉ B.piece (m + N + 1) x := by
       have := hnot 0 (by omega)
-      simpa using this
+      exact this
     have hcnot : c ∉ B.piece (m + N) (fc c x) := fun hcm => h0
       ((puzzle_critical_piece h d hρ (m + N) hx1 hcm).1)
     have hnot' : ∀ i < N, (0 : ℂ) ∉ B.piece (m + N - i) ((fc c)^[i] (fc c x)) := by
@@ -315,8 +315,8 @@ theorem pacman_ring_modulus {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ
   have hy2 : (0 : ℂ) ∈ B.domain (n + (k + 1) + 2) := by
     rw [show n + (k + 1) + 2 = n + k + 3 by omega]; exact hy
   have := puzzle_ring_modulus_orbit_nested h hc d hρ (n := n) (N := k + 1) (y := 0) hy2
-    (C := {0}) (by simp) hO (by rwa [show n + (k + 1) = n + k + 1 by omega])
-    (by rwa [show n + (k + 1) + 1 = n + k + 2 by omega])
+    (C := {0}) (by simp) hO (by rw [show n + (k + 1) = n + k + 1 by omega]; exact hn0)
+    (by rw [show n + (k + 1) + 1 = n + k + 2 by omega]; exact hn1)
   simpa [show n + (k + 1) + 1 = n + k + 2 by omega] using this
 
 /-- **A recurrent return halves the modulus at most** (stage S4, Problem 4.3). If, in addition, the

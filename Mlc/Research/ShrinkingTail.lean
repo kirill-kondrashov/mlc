@@ -148,7 +148,7 @@ theorem measurableSet_reaches (k : ℕ) : MeasurableSet (Reaches (S := S) ι X k
       simp [(congrFun hba ⟨i, hi⟩).symm]]
   rw [this]
   exact MeasurableSet.iUnion fun n =>
-    (to_countable _).measurableSet.preimage (measurable_pi_lambda _ fun i => measurable_pi_apply _)
+    (to_countable _).measurableSet.preimage (Measurable.of_eval fun i => measurable_pi_apply _)
 
 theorem measurableSet_shrinking : MeasurableSet (Shrinking (S := S) ι X) := by
   rw [shrinking_eq_iInter_reaches]

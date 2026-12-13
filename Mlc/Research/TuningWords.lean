@@ -70,7 +70,7 @@ theorem length_le_length_map (f : Word →* Word) (hf : ∀ x : Bool, f (of x) �
     y.length ≤ (f y).length := by
   induction y using FreeMonoid.inductionOn' with
   | one => simp
-  | mul_of b a iha =>
+  | of_mul b a iha =>
     rw [map_mul, FreeMonoid.length_mul, FreeMonoid.length_mul, FreeMonoid.length_of]
     have := length_ne_zero_of_ne_one (hf b)
     omega
@@ -79,7 +79,7 @@ theorem length_le_length_map (f : Word →* Word) (hf : ∀ x : Bool, f (of x) �
 theorem exists_of_length_eq_one {x : Word} (h : x.length = 1) : ∃ y : Bool, x = of y := by
   have h' : (FreeMonoid.toList x).length = 1 := h
   obtain ⟨y, hy⟩ := List.length_eq_one_iff.1 h'
-  exact ⟨y, FreeMonoid.toList.injective (by simpa using hy)⟩
+  exact ⟨y, FreeMonoid.ext (by simpa using hy)⟩
 
 /-- **The invertible substitutions of two letters are the identity and the exchange.** A monoid
 endomorphism of the free monoid on `{0, 1}` that has a two-sided inverse is either the identity or
@@ -94,13 +94,13 @@ theorem eq_id_or_swap_of_inverse (f g : Word →* Word) (hfg : f.comp g = Monoid
     have h1 := hgf' (of x)
     rw [h, map_one] at h1
     have := congrArg FreeMonoid.length h1
-    simp at this
+    simp [FreeMonoid.length] at this
   have hg_ne : ∀ x : Bool, g (of x) ≠ 1 := by
     intro x h
     have h1 := hfg' (of x)
     rw [h, map_one] at h1
     have := congrArg FreeMonoid.length h1
-    simp at this
+    simp [FreeMonoid.length] at this
   have hlen : ∀ x : Bool, (g (of x)).length = 1 := by
     intro x
     have h1 := length_le_length_map f hne (g (of x))
@@ -134,7 +134,7 @@ theorem swapUnit_ne_one : swapUnit ≠ 1 := by
   intro h
   have h1 : swap (of false) = (1 : Monoid.End Word) (of false) := by
     have := congrArg (fun u : (Monoid.End Word)ˣ => (u : Monoid.End Word) (of false)) h
-    simpa [swapUnit] using this
+    exact this
   have h2 : (of true : Word) = of false := by simpa [swap] using h1
   exact absurd (FreeMonoid.of_injective h2) (by decide)
 
@@ -163,6 +163,8 @@ theorem toList_subst (a b x : Word) :
   rw [subst, FreeMonoid.lift_apply, FreeMonoid.toList_prod, substList, List.flatMap,
     List.map_map]
   congr 2
+  funext c
+  by_cases hc : c = true <;> simp [hc]
 
 @[simp] theorem substList_nil (a b : List Bool) : substList a b [] = [] := rfl
 

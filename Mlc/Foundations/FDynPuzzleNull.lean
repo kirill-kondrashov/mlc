@@ -110,7 +110,7 @@ lemma volume_preimage_fc_null (c : ℂ) {N : Set ℂ} (hN : MeasurableSet N) (h0
   have hmeas : Measurable (fc c) := (differentiable_fc c).continuous.measurable
   have hle := harea N
   rw [Measure.map_apply hmeas hN, Measure.smul_apply, h0, smul_zero, Measure.restrict_univ] at hle
-  have hz : (volume.withDensity fun z => J z ^ 2) (fc c ⁻¹' N) = 0 := le_antisymm hle (zero_le _)
+  have hz : (volume.withDensity fun z => J z ^ 2) (fc c ⁻¹' N) = 0 := le_antisymm hle zero_le
   rw [withDensity_apply_eq_zero hJm] at hz
   refine measure_mono_null (t := ({z | J z ^ 2 ≠ 0} ∩ fc c ⁻¹' N) ∪ {0}) ?_
     (measure_union_null hz (measure_singleton 0))
@@ -121,8 +121,8 @@ lemma volume_preimage_fc_null (c : ℂ) {N : Set ℂ} (hN : MeasurableSet N) (h0
     refine ⟨?_, hzN⟩
     have hd : deriv (fc c) z = 2 * z := by
       have : HasDerivAt (fc c) (2 * z) z := by
-        have := ((hasDerivAt_id z).pow 2).add_const c
-        convert this using 1
+        have := ((hasDerivAt_id z).fun_pow 2).add_const c
+        refine this.congr_deriv ?_
         simp
       exact this.deriv
     simp only [hJ, Set.mem_setOf_eq, hd]

@@ -494,7 +494,7 @@ theorem tendsto_diam_zero_of_volume_kernel_zero {K : ℕ → Set ℂ} (hK : ∀ 
     rwa [hnull] at this
   have hreal : Tendsto (fun n => (volume (K n)).toReal) atTop (𝓝 0) := by
     have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hlim
-    simpa using this
+    simpa [Function.comp_def] using this
   have hle : ∀ n, κ * diam (K n) ^ 2 ≤ (volume (K n)).toReal := fun n =>
     (ENNReal.ofReal_le_iff_le_toReal (hK n).measure_lt_top.ne).1 (hfat n)
   have h2 : Tendsto (fun n => κ * diam (K n) ^ 2) atTop (𝓝 0) :=

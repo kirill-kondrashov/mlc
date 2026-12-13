@@ -134,8 +134,10 @@ lemma differentiableOn_bottcherTerm_diag (j : ℕ) :
     rw [h0, norm_zero] at this
     linarith
   have h1 : DifferentiableAt ℂ (fun c => orbit c c j) c := (differentiable_orbit_diag j) c
+  have hne2 : orbit c c j ^ 2 ≠ 0 := pow_ne_zero 2 hne
+  have h1sq : DifferentiableAt ℂ (fun c => orbit c c j ^ 2) c := h1.pow 2
   have h2 : DifferentiableAt ℂ (fun c => 1 + c / orbit c c j ^ 2) c :=
-    (differentiableAt_const _).add (differentiableAt_id.div (h1.pow 2) (pow_ne_zero 2 hne))
+    (differentiableAt_const (1 : ℂ)).add ((differentiableAt_id (𝕜 := ℂ)).div h1sq hne2)
   have hslit : 1 + c / orbit c c j ^ 2 ∈ Complex.slitPlane := by
     refine Complex.mem_slitPlane_of_norm_lt_one ?_
     exact lt_of_le_of_lt (norm_div_orbit_diag_le hc' j) (by linarith [one_div_norm_lt hc'])

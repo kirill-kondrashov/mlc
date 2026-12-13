@@ -136,8 +136,10 @@ lemma differentiableOn_bottcherTerm (c : ℂ) (j : ℕ) :
     rw [h0, norm_zero] at this
     linarith [R_pos c]
   have h1 : DifferentiableAt ℂ (fun z => orbit c z j) z := (differentiable_orbit c j) z
+  have hne2 : orbit c z j ^ 2 ≠ 0 := pow_ne_zero 2 hne
+  have h1sq : DifferentiableAt ℂ (fun z => orbit c z j ^ 2) z := h1.pow 2
   have h2 : DifferentiableAt ℂ (fun z => 1 + c / orbit c z j ^ 2) z :=
-    (differentiableAt_const _).add ((differentiableAt_const _).div (h1.pow 2) (pow_ne_zero 2 hne))
+    (differentiableAt_const (1 : ℂ)).add ((differentiableAt_const c).div h1sq hne2)
   have h3 : DifferentiableAt ℂ (fun z => Complex.log (1 + c / orbit c z j ^ 2)) z :=
     h2.clog (one_add_div_sq_mem_slitPlane (norm_gt_of_mem_dom hz j))
   exact (((differentiableAt_const _).mul h3).differentiableWithinAt)

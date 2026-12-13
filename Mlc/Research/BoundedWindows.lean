@@ -272,7 +272,7 @@ theorem boundedWindows_mem_residual (m : ℕ) {P : ℕ} (hP : ∃ s : S, ρ s �
       exists_prop, ge_iff_le]
   rw [hEq]
   exact countable_iInter_mem.2 fun N =>
-    residual_of_dense_open (isOpen_biUnion fun k _ => isOpen_window ρ m P k)
+    residual_of_dense_open (isOpen_iUnion fun k => isOpen_iUnion fun _ => isOpen_window ρ m P k)
       (dense_window_union ρ m hP N)
 
 variable {W X : Type*} [Monoid W] [MulAction W X] [MetricSpace X] [CompactSpace X]
