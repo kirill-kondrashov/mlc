@@ -195,3 +195,4 @@ import Mlc.Foundations.FDynRayIndiff
 import Mlc.Foundations.FDynParabolicFinite
 import Mlc.Foundations.FExtCoord
 import Mlc.Foundations.FDynParaSep
+import Mlc.Foundations.FDynWake
