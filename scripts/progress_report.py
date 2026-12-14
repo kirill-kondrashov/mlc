@@ -231,7 +231,7 @@ FOUNDATION_THEOREMS = {
         "isConnected_rayAccum",
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
-        "snail_lemma", "iterate_eq_or_parabolic",
+        "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic",
     )
 }
 WAVE_THEOREMS = {
@@ -972,6 +972,8 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["snail_lemma"], 1),
     ("Foundations · a periodic ray landing at an indifferent point lands at a point of multiplier exactly 1 (Snail Lemma applied along the ray, with a continuous logarithm of the ray by lifting through exp); an accumulation point of a preperiodic parameter ray is Misiurewicz or has a parabolic landing point",
      FOUNDATION_THEOREMS["iterate_eq_or_parabolic"], 1),
+    ("Foundations · landing of preperiodic parameter rays: the accumulation set of R_θ is a single point for every preperiodic θ (the parameters with a fixed point of multiplier 1 of f^p are the zeros of a resultant, hence finite; Misiurewicz parameters are finite; the set is connected)",
+     FOUNDATION_THEOREMS["rayAccum_subsingleton_preperiodic"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

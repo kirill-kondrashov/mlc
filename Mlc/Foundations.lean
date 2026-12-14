@@ -192,3 +192,4 @@ import Mlc.Foundations.FDynSnailRegion
 import Mlc.Foundations.FDynSnailInvariant
 import Mlc.Foundations.FDynSnailLemma
 import Mlc.Foundations.FDynRayIndiff
+import Mlc.Foundations.FDynParabolicFinite
