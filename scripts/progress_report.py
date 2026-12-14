@@ -231,7 +231,7 @@ FOUNDATION_THEOREMS = {
         "isConnected_rayAccum",
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
-        "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat",
+        "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate",
     )
 }
 WAVE_THEOREMS = {
@@ -976,6 +976,8 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["rayAccum_subsingleton_preperiodic"], 1),
     ("Foundations · every rational parameter ray, periodic or preperiodic, accumulates at a single point (a rational angle is eventually periodic under doubling; the case k = 0 covers periodic angles)",
      FOUNDATION_THEOREMS["rayAccum_subsingleton_of_rat"], 1),
+    ("Foundations · parapuzzle, first step: two parameter rays landing at one point separate the exterior sectors of the Mandelbrot set (the separation theorem of the dynamical plane generalised to an abstract exterior coordinate; the inverse Riemann map of the exterior of M is one)",
+     FOUNDATION_THEOREMS["para_rays_separate"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

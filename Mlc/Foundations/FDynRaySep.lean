@@ -1,4 +1,5 @@
 import Mlc.Foundations.FDynRays
+import Mlc.Foundations.FExtCoord
 import Mlc.Foundations.FWindJordan
 import Mlc.Foundations.FWindProps
 
@@ -35,7 +36,7 @@ noncomputable section
 
 open MLC.Foundations.Wind
 
-variable {c : ℂ} {ψ : ℂ → ℂ}
+variable {G : ℂ → ℝ} {ψ : ℂ → ℂ}
 
 /-! ## Angles and potentials -/
 
@@ -64,7 +65,7 @@ lemma extRay_add_one (ψ : ℂ → ℂ) (θ s : ℝ) : extRay ψ (θ + 1) s = ex
   exact ⟨1, by push_cast; ring⟩
 
 /-- Two points of the exterior rays coincide iff the potentials agree and the angles agree mod `1`. -/
-lemma IsInvBottcher.extRay_eq_iff (h : IsInvBottcher c ψ) {θ θ' s s' : ℝ} (hs : 0 < s)
+lemma IsExtCoord.extRay_eq_iff (h : IsExtCoord G ψ) {θ θ' s s' : ℝ} (hs : 0 < s)
     (hs' : 0 < s') :
     extRay ψ θ s = extRay ψ θ' s' ↔ s = s' ∧ ∃ k : ℤ, θ = θ' + k := by
   constructor
@@ -82,25 +83,25 @@ lemma IsInvBottcher.extRay_eq_iff (h : IsInvBottcher c ψ) {θ θ' s s' : ℝ} (
     rw [Complex.exp_eq_exp_iff_exists_int]
     exact ⟨k, by rw [hk]; push_cast; ring⟩
 
-lemma IsInvBottcher.extRay_ne_of_angle (h : IsInvBottcher c ψ) {θ φ s s' : ℝ} (hs : 0 < s)
+lemma IsExtCoord.extRay_ne_of_angle (h : IsExtCoord G ψ) {θ φ s s' : ℝ} (hs : 0 < s)
     (hs' : 0 < s') (hang : ∀ k : ℤ, θ ≠ φ + k) : extRay ψ θ s ≠ extRay ψ φ s' := fun heq =>
   let ⟨_, k, hk⟩ := (h.extRay_eq_iff hs hs').1 heq
   hang k hk
 
-lemma IsInvBottcher.extRay_ne_of_potential (h : IsInvBottcher c ψ) {θ φ s s' : ℝ} (hs : 0 < s)
+lemma IsExtCoord.extRay_ne_of_potential (h : IsExtCoord G ψ) {θ φ s s' : ℝ} (hs : 0 < s)
     (hs' : 0 < s') (hss : s ≠ s') : extRay ψ θ s ≠ extRay ψ φ s' := fun heq =>
   hss ((h.extRay_eq_iff hs hs').1 heq).1
 
 /-! ## Continuity of the rays in both variables -/
 
-lemma IsInvBottcher.continuousOn_extRay2 (h : IsInvBottcher c ψ) :
+lemma IsExtCoord.continuousOn_extRay2 (h : IsExtCoord G ψ) :
     ContinuousOn (fun p : ℝ × ℝ => extRay ψ p.1 p.2) {p | 0 < p.2} :=
   h.diff.continuousOn.comp
     (by fun_prop : Continuous fun p : ℝ × ℝ =>
       Complex.exp (((2 * π * p.1 : ℝ) : ℂ) * I + (p.2 : ℂ))).continuousOn
     (fun p hp => one_lt_norm_exp_ray hp)
 
-lemma IsInvBottcher.continuous_extRay_angle (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) :
+lemma IsExtCoord.continuous_extRay_angle (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) :
     Continuous (fun x : ℝ => extRay ψ x ρ) := by
   have := h.continuousOn_extRay2.comp_continuous (f := fun x : ℝ => (x, ρ)) (by fun_prop)
     (fun x => hρ)
@@ -116,7 +117,7 @@ lemma rayG_zero (ψ : ℂ → ℂ) (z : ℂ) (θ : ℝ) : rayG ψ z θ 0 = z := 
 lemma rayG_of_ne (ψ : ℂ → ℂ) (z : ℂ) (θ : ℝ) {s : ℝ} (hs : s ≠ 0) :
     rayG ψ z θ s = extRay ψ θ s := by simp [rayG, hs]
 
-lemma IsInvBottcher.continuousOn_rayG (h : IsInvBottcher c ψ) {z : ℂ} {θ : ℝ}
+lemma IsExtCoord.continuousOn_rayG (h : IsExtCoord G ψ) {z : ℂ} {θ : ℝ}
     (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) : ContinuousOn (rayG ψ z θ) (Ici 0) := by
   intro s hs
   rcases (mem_Ici.1 hs).eq_or_lt with rfl | hpos
@@ -133,7 +134,7 @@ lemma IsInvBottcher.continuousOn_rayG (h : IsInvBottcher c ψ) {z : ℂ} {θ : �
     exact (rayG_of_ne ψ z θ (ne_of_gt hx)).symm
 
 /-- The ray of angle `θ` from its landing point `z` up to potential `ρ`. -/
-def rayPath (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
+def rayPath (h : IsExtCoord G ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
     (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) : Path z (extRay ψ θ ρ) where
   toFun t := rayG ψ z θ (ρ * (t : ℝ))
   continuous_toFun :=
@@ -142,12 +143,12 @@ def rayPath (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
   source' := by simp [rayG_zero]
   target' := by simp [rayG_of_ne ψ z θ hρ.ne']
 
-lemma rayPath_apply (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
+lemma rayPath_apply (h : IsExtCoord G ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
     (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) (t : 𝕀) :
     rayPath h hρ hz t = rayG ψ z θ (ρ * (t : ℝ)) := rfl
 
 /-- Every point of the ray path is the landing point or a point of the ray below potential `ρ`. -/
-lemma rayPath_cases (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
+lemma rayPath_cases (h : IsExtCoord G ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
     (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) (t : 𝕀) :
     rayPath h hρ hz t = z ∨ ∃ s : ℝ, 0 < s ∧ rayPath h hρ hz t = extRay ψ θ s := by
   rw [rayPath_apply]
@@ -157,33 +158,33 @@ lemma rayPath_cases (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < 
     refine ⟨ρ * t, lt_of_le_of_ne (mul_nonneg hρ.le t.2.1) (Ne.symm h0), rayG_of_ne ψ z θ h0⟩
 
 /-- The arc of the equipotential `G = ρ` from angle `α` to angle `β`. -/
-def arcPath (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α β : ℝ) :
+def arcPath (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α β : ℝ) :
     Path (extRay ψ α ρ) (extRay ψ β ρ) where
   toFun t := extRay ψ (α + (t : ℝ) * (β - α)) ρ
   continuous_toFun := (h.continuous_extRay_angle hρ).comp (by fun_prop)
   source' := by simp
   target' := by simp
 
-lemma arcPath_apply (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α β : ℝ) (t : 𝕀) :
+lemma arcPath_apply (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α β : ℝ) (t : 𝕀) :
     arcPath h hρ α β t = extRay ψ (α + (t : ℝ) * (β - α)) ρ := rfl
 
 /-! ## The equipotential circle winds once around a point of lower potential -/
 
 /-- The full equipotential `G = ρ`, starting at angle `α`, as a loop. -/
-def circ (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) : C(𝕀, ℂ) :=
+def circ (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) : C(𝕀, ℂ) :=
   ⟨fun t => extRay ψ (α + (t : ℝ)) ρ, (h.continuous_extRay_angle hρ).comp (by fun_prop)⟩
 
-lemma circ_apply (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) (t : 𝕀) :
+lemma circ_apply (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) (t : 𝕀) :
     circ h hρ α t = extRay ψ (α + (t : ℝ)) ρ := rfl
 
-lemma circ_loop (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) :
+lemma circ_loop (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ) :
     circ h hρ α 0 = circ h hρ α 1 := by
   simp only [circ_apply, Set.Icc.coe_zero, Set.Icc.coe_one, add_zero, extRay_add_one]
 
 /-- **The equipotential winds once.** For `q` of Green function below `ρ`, the loop
 `t ↦ ψ (exp (ρ + 2πi (α + t)))` has winding number `1` around `q`. -/
-theorem IsInvBottcher.windingNumber_circ (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ)
-    {q : ℂ} (hq : green_function c q < ρ) : windingNumber (circ h hρ α) q = 1 := by
+theorem IsExtCoord.windingNumber_circ (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (α : ℝ)
+    {q : ℂ} (hq : G q < ρ) : windingNumber (circ h hρ α) q = 1 := by
   obtain ⟨R', hR'⟩ := h.asymp (1 / 4) (by norm_num)
   obtain ⟨T, hTρ, hTR, hTq⟩ : ∃ T : ℝ, ρ ≤ T ∧ R' < Real.exp T ∧ 2 * ‖q‖ < Real.exp T := by
     refine ⟨max ρ (Real.log (max R' (2 * ‖q‖) + 1)), le_max_left _ _, ?_, ?_⟩ <;>
@@ -279,11 +280,11 @@ theorem IsInvBottcher.windingNumber_circ (h : IsInvBottcher c ψ) {ρ : ℝ} (h�
 
 /-! ## Radial sets reach infinity -/
 
-lemma IsInvBottcher.isPreconnected_radial (h : IsInvBottcher c ψ) (φ : ℝ) {s₀ : ℝ} (hs₀ : 0 < s₀) :
+lemma IsExtCoord.isPreconnected_radial (h : IsExtCoord G ψ) (φ : ℝ) {s₀ : ℝ} (hs₀ : 0 < s₀) :
     IsPreconnected (extRay ψ φ '' Ici s₀) :=
   isPreconnected_Ici.image _ ((h.extRay_continuousOn φ).mono fun _ hs => lt_of_lt_of_le hs₀ hs)
 
-lemma IsInvBottcher.not_isBounded_radial (h : IsInvBottcher c ψ) (φ : ℝ) {s₀ : ℝ}
+lemma IsExtCoord.not_isBounded_radial (h : IsExtCoord G ψ) (φ : ℝ) {s₀ : ℝ}
     (hs₀ : 0 < s₀) : ¬ Bornology.IsBounded (extRay ψ φ '' Ici s₀) := by
   intro hb
   obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1 hb
@@ -326,15 +327,15 @@ lemma IsInvBottcher.not_isBounded_radial (h : IsInvBottcher c ψ) (φ : ℝ) {s�
 /-! ## The sum of the two arcs -/
 
 /-- The arc of the equipotential back from angle `θ₂` to angle `θ₁ + 1 ≡ θ₁`. -/
-def arcPathB (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (θ₁ θ₂ : ℝ) :
+def arcPathB (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (θ₁ θ₂ : ℝ) :
     Path (extRay ψ θ₂ ρ) (extRay ψ θ₁ ρ) :=
   (arcPath h hρ θ₂ (θ₁ + 1)).cast rfl (extRay_add_one ψ θ₁ ρ).symm
 
-lemma arcPathB_apply (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) (θ₁ θ₂ : ℝ) (t : 𝕀) :
+lemma arcPathB_apply (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) (θ₁ θ₂ : ℝ) (t : 𝕀) :
     arcPathB h hρ θ₁ θ₂ t = extRay ψ (θ₂ + (t : ℝ) * (θ₁ + 1 - θ₂)) ρ := rfl
 
 /-- The changes of logarithm along the two arcs add up to the one along the whole equipotential. -/
-lemma IsInvBottcher.logChange_arcs (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) {θ₁ θ₂ : ℝ}
+lemma IsExtCoord.logChange_arcs (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) {θ₁ θ₂ : ℝ}
     (h12 : θ₁ < θ₂) (h21 : θ₂ < θ₁ + 1) {q : ℂ} (hq : ∀ x : ℝ, extRay ψ x ρ ≠ q) :
     logChange (arcPath h hρ θ₁ θ₂).toContinuousMap q +
       logChange (arcPathB h hρ θ₁ θ₂).toContinuousMap q = logChange (circ h hρ θ₁) q := by
@@ -397,14 +398,14 @@ lemma ne_int_of_mem_Ioo {x : ℝ} (m : ℤ) (h0 : (m : ℝ) < x) (h1 : x < m + 1
   have b : k < m + 1 := by exact_mod_cast h1
   omega
 
-lemma IsInvBottcher.rayPath_ne (h : IsInvBottcher c ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
-    (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) (hzK : z ∈ K c) {φ s : ℝ} (hs : 0 < s)
+lemma IsExtCoord.rayPath_ne (h : IsExtCoord G ψ) {z : ℂ} {θ ρ : ℝ} (hρ : 0 < ρ)
+    (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) (hzK : G z = 0) {φ s : ℝ} (hs : 0 < s)
     (hang : ∀ k : ℤ, θ ≠ φ + k) (t : 𝕀) : rayPath h hρ hz t ≠ extRay ψ φ s := by
   rcases rayPath_cases h hρ hz t with h1 | ⟨s', hs', h1⟩
-  · rw [h1]; intro heq; exact h.extRay_not_mem φ hs (heq ▸ hzK)
+  · rw [h1]; intro heq; have := h.green_extRay φ hs; rw [← heq, hzK] at this; exact absurd this hs.ne
   · rw [h1]; exact h.extRay_ne_of_angle hs' hs hang
 
-lemma IsInvBottcher.arcPath_ne (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ) {α β : ℝ}
+lemma IsExtCoord.arcPath_ne (h : IsExtCoord G ψ) {ρ : ℝ} (hρ : 0 < ρ) {α β : ℝ}
     (hαβ : α ≤ β) {φ s : ℝ} (hs : 0 < s)
     (hang : s ≠ ρ ∨ ∀ x ∈ Icc α β, ∀ k : ℤ, x ≠ φ + k) (t : 𝕀) :
     arcPath h hρ α β t ≠ extRay ψ φ s := by
@@ -420,27 +421,26 @@ lemma IsInvBottcher.arcPath_ne (h : IsInvBottcher c ψ) {ρ : ℝ} (hρ : 0 < ρ
 /-- **Two rays landing at one point separate the exterior sectors.** If the rays of angles
 `θ₁ < θ₂ < θ₁ + 1` land at the same point `z`, no path from a point of the sector
 `θ₁ < φ₁ < θ₂` to a point of the sector `θ₂ < φ₂ < θ₁ + 1` avoids the two rays and `z`. -/
-theorem IsInvBottcher.rays_separate (h : IsInvBottcher c ψ) {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂)
+theorem IsExtCoord.rays_separate (h : IsExtCoord G ψ) {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂)
     (h21 : θ₂ < θ₁ + 1) {z : ℂ} (hz₁ : Tendsto (extRay ψ θ₁) (𝓝[>] 0) (𝓝 z))
     (hz₂ : Tendsto (extRay ψ θ₂) (𝓝[>] 0) (𝓝 z)) {φ₁ φ₂ s₁ s₂ : ℝ}
     (hφ₁ : θ₁ < φ₁ ∧ φ₁ < θ₂) (hφ₂ : θ₂ < φ₂ ∧ φ₂ < θ₁ + 1) (hs₁ : 0 < s₁) (hs₂ : 0 < s₂)
     (p : C(𝕀, ℂ)) (hp0 : p 0 = extRay ψ φ₁ s₁) (hp1 : p 1 = extRay ψ φ₂ s₂)
     (hpz : ∀ t, p t ≠ z) (hp₁ : ∀ t, ∀ s : ℝ, 0 < s → p t ≠ extRay ψ θ₁ s)
     (hp₂ : ∀ t, ∀ s : ℝ, 0 < s → p t ≠ extRay ψ θ₂ s) : False := by
-  have hzK : z ∈ K c := (filled_julia_set_compact c).isClosed.frontier_subset
-    (h.landing_mem_J hz₁)
+  have hzK : G z = 0 := h.landing_green hz₁
   -- a potential above everything on the path
   obtain ⟨M, hM⟩ := (isCompact_univ (X := 𝕀)).exists_bound_of_continuousOn
-    (f := fun t => green_function c (p t))
-    ((continuous_green_function c).comp p.continuous).continuousOn
+    (f := fun t => G (p t))
+    (h.cont.comp p.continuous).continuousOn
   set ρ : ℝ := max (max s₁ s₂) M + 1 with hρdef
   have hρ1 : s₁ < ρ := by have := le_max_left (max s₁ s₂) M; have := le_max_left s₁ s₂; linarith
   have hρ2 : s₂ < ρ := by have := le_max_left (max s₁ s₂) M; have := le_max_right s₁ s₂; linarith
   have hρ : 0 < ρ := lt_trans hs₁ hρ1
-  have hρp : ∀ t, green_function c (p t) < ρ := fun t => by
+  have hρp : ∀ t, G (p t) < ρ := fun t => by
     have := hM t (mem_univ t)
     have := le_max_right (max s₁ s₂) M
-    have := le_abs_self (green_function c (p t))
+    have := le_abs_self (G (p t))
     rw [Real.norm_eq_abs] at *
     linarith
   -- the angles
@@ -548,7 +548,7 @@ theorem IsInvBottcher.rays_separate (h : IsInvBottcher c ψ) {θ₁ θ₂ : ℝ}
     rintro _ ⟨s, hs, rfl⟩ t
     exact hC₁ne (lt_of_lt_of_le hs₂ hs) hB1 hB2 (Or.inr hBarcA) t
   -- the path from a to b cannot cross C₁
-  have hGarc : ∀ x : ℝ, green_function c (extRay ψ x ρ) = ρ := fun x => h.green_extRay x hρ
+  have hGarc : ∀ x : ℝ, G (extRay ψ x ρ) = ρ := fun x => h.green_extRay x hρ
   have hpC₁ : ∀ s t, C₁ t ≠ p s := by
     intro s t
     have hrp : ∀ (θ : ℝ) (hθ : θ = θ₁ ∨ θ = θ₂) (u : ℂ) (hu : u = z ∨ ∃ s' : ℝ, 0 < s' ∧
@@ -589,7 +589,7 @@ def rayGraph (ψ : ℂ → ℂ) (θ₁ θ₂ : ℝ) (z : ℂ) : Set ℂ :=
 def NoPathAvoiding (Γ : Set ℂ) (a b : ℂ) : Prop :=
   ¬ ∃ p : C(𝕀, ℂ), p 0 = a ∧ p 1 = b ∧ ∀ t, p t ∉ Γ
 
-lemma IsInvBottcher.noPathAvoiding_rayGraph (h : IsInvBottcher c ψ) {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂)
+lemma IsExtCoord.noPathAvoiding_rayGraph (h : IsExtCoord G ψ) {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂)
     (h21 : θ₂ < θ₁ + 1) {z : ℂ} (hz₁ : Tendsto (extRay ψ θ₁) (𝓝[>] 0) (𝓝 z))
     (hz₂ : Tendsto (extRay ψ θ₂) (𝓝[>] 0) (𝓝 z)) {φ₁ φ₂ s₁ s₂ : ℝ} (hφ₁ : θ₁ < φ₁ ∧ φ₁ < θ₂)
     (hφ₂ : θ₂ < φ₂ ∧ φ₂ < θ₁ + 1) (hs₁ : 0 < s₁) (hs₂ : 0 < s₂) :
@@ -598,6 +598,31 @@ lemma IsInvBottcher.noPathAvoiding_rayGraph (h : IsInvBottcher c ψ) {θ₁ θ�
   refine h.rays_separate h12 h21 hz₁ hz₂ hφ₁ hφ₂ hs₁ hs₂ p hp0 hp1
     (fun t ht => hp t (Or.inl ht)) (fun t s hs ht => hp t (Or.inr ⟨s, hs, Or.inl ht⟩))
     (fun t s hs ht => hp t (Or.inr ⟨s, hs, Or.inr ht⟩))
+
+/-! ### The dynamical forms of the lemmas used elsewhere -/
+
+lemma IsInvBottcher.continuousOn_rayG {c : ℂ} (h : IsInvBottcher c ψ) {z : ℂ} {θ : ℝ}
+    (hz : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 z)) : ContinuousOn (rayG ψ z θ) (Ici 0) :=
+  h.toExt.continuousOn_rayG hz
+
+lemma IsInvBottcher.extRay_eq_iff {c : ℂ} (h : IsInvBottcher c ψ) {θ θ' s s' : ℝ} (hs : 0 < s)
+    (hs' : 0 < s') :
+    extRay ψ θ s = extRay ψ θ' s' ↔ s = s' ∧ ∃ k : ℤ, θ = θ' + k :=
+  h.toExt.extRay_eq_iff hs hs'
+
+lemma IsInvBottcher.extRay_ne_of_angle {c : ℂ} (h : IsInvBottcher c ψ) {θ φ s s' : ℝ}
+    (hs : 0 < s) (hs' : 0 < s') (hang : ∀ k : ℤ, θ ≠ φ + k) :
+    extRay ψ θ s ≠ extRay ψ φ s' :=
+  h.toExt.extRay_ne_of_angle hs hs' hang
+
+/-- The dynamical form. -/
+lemma IsInvBottcher.noPathAvoiding_rayGraph {c : ℂ} (h : IsInvBottcher c ψ) {θ₁ θ₂ : ℝ}
+    (h12 : θ₁ < θ₂) (h21 : θ₂ < θ₁ + 1) {z : ℂ} (hz₁ : Tendsto (extRay ψ θ₁) (𝓝[>] 0) (𝓝 z))
+    (hz₂ : Tendsto (extRay ψ θ₂) (𝓝[>] 0) (𝓝 z)) {φ₁ φ₂ s₁ s₂ : ℝ}
+    (hφ₁ : θ₁ < φ₁ ∧ φ₁ < θ₂) (hφ₂ : θ₂ < φ₂ ∧ φ₂ < θ₁ + 1) (hs₁ : 0 < s₁) (hs₂ : 0 < s₂) :
+    NoPathAvoiding (rayGraph ψ θ₁ θ₂ z) (extRay ψ φ₁ s₁) (extRay ψ φ₂ s₂) :=
+  h.toExt.noPathAvoiding_rayGraph h12 h21 hz₁ hz₂ hφ₁ hφ₂ hs₁ hs₂
+
 
 end
 
@@ -615,6 +640,6 @@ theorem rays_landing_together_separate {c : ℂ} (hc : c ∈ MandelbrotSet) :
           NoPathAvoiding (rayGraph ψ θ₁ θ₂ z) (extRay ψ φ₁ s₁) (extRay ψ φ₂ s₂) := by
   obtain ⟨ψ, hψ, hrat⟩ := rational_rays_land hc
   exact ⟨ψ, hψ, hrat, fun θ₁ θ₂ z h12 h21 hz₁ hz₂ φ₁ φ₂ s₁ s₂ hφ₁ hφ₁' hφ₂ hφ₂' hs₁ hs₂ =>
-    hψ.noPathAvoiding_rayGraph h12 h21 hz₁ hz₂ ⟨hφ₁, hφ₁'⟩ ⟨hφ₂, hφ₂'⟩ hs₁ hs₂⟩
+    hψ.toExt.noPathAvoiding_rayGraph h12 h21 hz₁ hz₂ ⟨hφ₁, hφ₁'⟩ ⟨hφ₂, hφ₂'⟩ hs₁ hs₂⟩
 
 end MLC.Quadratic

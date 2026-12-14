@@ -193,3 +193,5 @@ import Mlc.Foundations.FDynSnailInvariant
 import Mlc.Foundations.FDynSnailLemma
 import Mlc.Foundations.FDynRayIndiff
 import Mlc.Foundations.FDynParabolicFinite
+import Mlc.Foundations.FExtCoord
+import Mlc.Foundations.FDynParaSep
