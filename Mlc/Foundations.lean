@@ -196,3 +196,4 @@ import Mlc.Foundations.FDynParabolicFinite
 import Mlc.Foundations.FExtCoord
 import Mlc.Foundations.FDynParaSep
 import Mlc.Foundations.FDynWake
+import Mlc.Foundations.FDynRootParabolic
