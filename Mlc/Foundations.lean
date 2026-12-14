@@ -185,3 +185,9 @@ import Mlc.Foundations.FWindJordanCurve
 import Mlc.Foundations.FWindLogLift
 import Mlc.Foundations.FWindSep
 import Mlc.Foundations.FWindJordanWind
+import Mlc.Foundations.FDynSnailAnalytic
+import Mlc.Foundations.FDynSnailLift
+import Mlc.Foundations.FDynSnailCross
+import Mlc.Foundations.FDynSnailRegion
+import Mlc.Foundations.FDynSnailInvariant
+import Mlc.Foundations.FDynSnailLemma
