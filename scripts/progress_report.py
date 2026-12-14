@@ -231,7 +231,7 @@ FOUNDATION_THEOREMS = {
         "isConnected_rayAccum",
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
-        "snail_lemma",
+        "snail_lemma", "iterate_eq_or_parabolic",
     )
 }
 WAVE_THEOREMS = {
@@ -970,6 +970,8 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["rayAccum_subsingleton_of_no_indifferent"], 1),
     ("Foundations · the Snail Lemma (Douady–Sullivan): a holomorphic germ with multiplier of modulus 1 other than 1 admits no path converging to its fixed point and mapped into itself by the germ (proved without the Jordan curve theorem: an invariant region in the logarithmic plane, cut out by a crossing lemma from Brouwer's theorem, plus a Schwarz–Cauchy argument)",
      FOUNDATION_THEOREMS["snail_lemma"], 1),
+    ("Foundations · a periodic ray landing at an indifferent point lands at a point of multiplier exactly 1 (Snail Lemma applied along the ray, with a continuous logarithm of the ray by lifting through exp); an accumulation point of a preperiodic parameter ray is Misiurewicz or has a parabolic landing point",
+     FOUNDATION_THEOREMS["iterate_eq_or_parabolic"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

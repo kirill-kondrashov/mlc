@@ -191,3 +191,4 @@ import Mlc.Foundations.FDynSnailCross
 import Mlc.Foundations.FDynSnailRegion
 import Mlc.Foundations.FDynSnailInvariant
 import Mlc.Foundations.FDynSnailLemma
+import Mlc.Foundations.FDynRayIndiff
