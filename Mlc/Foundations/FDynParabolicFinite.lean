@@ -190,3 +190,35 @@ theorem rayAccum_subsingleton_preperiodic {θ : ℝ} {k p : ℕ} (hp : 1 ≤ p) 
 end
 
 end MLC.Quadratic
+
+namespace MLC.Quadratic
+
+noncomputable section
+
+/-- A rational angle is eventually periodic under doubling: `2^{k+p}θ ≡ 2^kθ` for some `k`, `p ≥ 1`. -/
+theorem exists_preperiodic_of_rat (q : ℚ) :
+    ∃ (k p : ℕ) (m : ℤ), 1 ≤ p ∧ (2 : ℝ) ^ (k + p) * (q : ℝ) = 2 ^ k * (q : ℝ) + m := by
+  have : NeZero q.den := ⟨q.den_nz⟩
+  obtain ⟨a, b, hab, heq⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun n : ℕ => (((2 : ℤ) ^ n * q.num : ℤ) : ZMod q.den))
+  wlog hlt : a < b generalizing a b
+  · exact this b a hab.symm heq.symm (lt_of_le_of_ne (not_lt.1 hlt) hab.symm)
+  obtain ⟨m, hm⟩ := (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).1 heq
+  refine ⟨a, b - a, m, by omega, ?_⟩
+  have hq : (q : ℝ) = q.num / q.den := by exact_mod_cast (Rat.num_div_den q).symm
+  have hd : (q.den : ℝ) ≠ 0 := by exact_mod_cast q.den_nz
+  have hm' : ((2 : ℝ) ^ b * q.num - 2 ^ a * q.num) = q.den * m := by
+    exact_mod_cast hm
+  have hba : a + (b - a) = b := by omega
+  rw [hba, hq]
+  field_simp
+  linear_combination hm'
+
+/-- **Every rational parameter ray accumulates at a single point.** -/
+theorem rayAccum_subsingleton_of_rat (q : ℚ) : (rayAccum (q : ℝ)).Subsingleton := by
+  obtain ⟨k, p, m, hp, hm⟩ := exists_preperiodic_of_rat q
+  exact rayAccum_subsingleton_preperiodic hp hm
+
+end
+
+end MLC.Quadratic

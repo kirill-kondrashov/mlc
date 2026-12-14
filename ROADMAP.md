@@ -2637,6 +2637,11 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `rayAccum_subsingleton_preperiodic`: for every preperiodic `θ` (`2^{k+p}θ ≡ 2^kθ`, `p ≥ 1`) the accumulation set of `R_θ` is a point. By `iterate_eq_or_parabolic` each accumulation parameter is Misiurewicz (a finite set, `finite_misiurewicz`) or has a multiplier-1 fixed point of `f^p` (a finite set, `finite_parabolic`), and `rayAccum θ` is connected. The Snail Lemma was used to turn the indifferent case into the parabolic one; the Leau–Fatou flower and Fatou's critical point theorem are not needed for the landing of preperiodic parameter rays.
 * Next: identify the landing point (Misiurewicz or the parabolic parameter), periodic `θ` (needs the parabolic root), and then the passage from rays to the parapuzzle. Not yet an improvement on the literature.
 
+**Parameter plane, sixteenth step (2026-12-14): periodic angles are already covered; every rational ray lands.** `Mlc/Foundations/FDynParabolicFinite.lean`.
+* The theorem `rayAccum_subsingleton_preperiodic` is stated for `2^{k+p}θ ≡ 2^kθ` with `k : ℕ` arbitrary, so `k = 0` gives periodic `θ`: an accumulation parameter has `f^p(c₀) = c₀` (a superattracting centre: a finite set) or a multiplier-1 fixed point of `f^p` (a finite set). No Fatou theory is needed for the landing of periodic parameter rays either.
+* `exists_preperiodic_of_rat` (pigeonhole on `2^n·num mod den`) and `rayAccum_subsingleton_of_rat`: for every rational `θ` the accumulation set of `R_θ` is a single point.
+* What is still open on the parameter plane: identifying the landing point (a Misiurewicz parameter for strictly preperiodic `θ`, the root of a hyperbolic component for periodic `θ`; the latter needs parabolic theory), the converse (every Misiurewicz parameter and every root is the landing point of a rational ray), and the passage from rays to the parapuzzle. Not yet an improvement on the literature.
+
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard
 theory, not a gain over the literature). A survey of the register shows that the abstract periphery of both problems is
