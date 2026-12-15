@@ -111,6 +111,34 @@ COPY_CHAIN_THEOREM = re.compile(
     r"^\s*theorem\s+exists_unique_limit_of_fat_cores\b", re.MULTILINE
 )
 TUNING_WORDS_THEOREM = re.compile(r"^\s*theorem\s+eq_id_or_swap_of_inverse\b", re.MULTILINE)
+BOUNDED_WINDOWS_THEOREM = re.compile(
+    r"^\s*theorem\s+aPrioriBounds_of_frequently_bounded_window\b", re.MULTILINE
+)
+GEOMETRIC_MEAN_THEOREM = re.compile(
+    r"^\s*theorem\s+lt_period_of_not_hasBoundedWindows\b", re.MULTILINE
+)
+OUTSIDE_PUBLISHED_THEOREM = re.compile(
+    r"^\s*theorem\s+exists_fast_tower_outside_published\b", re.MULTILINE
+)
+FAST_WORDS_THEOREM = re.compile(
+    r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
+)
+FAST_VIRTUAL_THEOREM = re.compile(
+    r"^\s*theorem\s+virtual_lemmas_iff_fastNoRunaway\b", re.MULTILINE
+)
+AE_PERIODS_THEOREM = re.compile(
+    r"^\s*theorem\s+ae_aPrioriBounds_of_independent_periods\b", re.MULTILINE
+)
+SPARSE_THRESHOLDS_THEOREM = re.compile(
+    r"^\s*theorem\s+width_le_linear_of_sparse_thresholds\b", re.MULTILINE
+)
+RUNAWAY_GAP_THEOREM = re.compile(
+    r"^\s*theorem\s+linearDichotomy_iff_bounded_or_runaway\b", re.MULTILINE
+)
+SHRINKING_TAIL_THEOREM = re.compile(
+    r"^\s*theorem\s+shrinking_measure_zero_or_one\b", re.MULTILINE
+)
+FAST_SATELLITE_THEOREM = re.compile(r"^\s*theorem\s+shrinking_mem_residual\b", re.MULTILINE)
 UNBOUNDED_CAP_THEOREM = re.compile(
     r"^\s*theorem\s+aPrioriBounds_of_unbounded_cap\b", re.MULTILINE
 )
@@ -128,7 +156,82 @@ FOUNDATION_THEOREMS = {
         "argument_principle_disc", "rouche_disc", "janiszewski", "isConnected_compl_arc",
         "jordan_curve_not_isPreconnected", "interleaved_paths_meet_closedBall", "area_theorem_tsum",
         "bieberbach", "koebe_quarter", "disc_distortion_ratio", "wielandt", "not_thickeningClaim",
-        "collar_of_modulus_ge", "not_R36",
+        "collar_of_modulus_ge", "not_R36", "bottcher_theorem",
+        "exists_holomorphic_log_of_loops", "bottcher_global_theorem", "rational_rays_land",
+        "rays_landing_together_separate", "image_connectedComponentIn_preimage",
+        "puzzle_pieces_pull_back", "puzzle_pieces_simply_connected",
+        "exists_univalent_inverse", "puzzle_iterate_conformal", "puzzle_critical_piece",
+        "puzzle_ring_modulus_critical", "puzzle_ring_modulus_univalent",
+        "extLength_ring_sum_le", "puzzle_ring_modulus_sum",
+        "extLength_join_le_of_continuum", "subsingleton_of_tsum_ring_eq_top",
+        "puzzle_shrinks_of_divergent_moduli",
+        "le_extLength_joinFamilyMeasures", "puzzle_ring_modulus_pos",
+        "puzzle_ring_modulus_orbit", "puzzle_ring_modulus_orbit_lower",
+        "finite_pieces_of_zero", "exists_uniform_ringMod_pos",
+        "puzzle_ring_modulus_orbit_definite_of_zero",
+        "puzzle_shrinks_of_nonrecurrent",
+        "ringModAB_le_two_mul", "ringModAB_le_of_injOn", "puzzle_shrinks_of_divergent_subnest",
+        "puzzle_shrinks_of_good_orbits",
+        "orbitGood_of_gapFree", "puzzle_shrinks_of_gapFree",
+        "puzzle_ring_modulus_child",
+        "puzzle_tableau_rule", "puzzle_child_preimage",
+        "tsum_modulus_eq_top_of_binary_family",
+        "tableau_two_children", "tableau_excellent_child",
+        "tableau_first_return_strict", "tableau_tsum_modulus_top",
+        "tableau_rules_of_puzzle", "puzzle_ring_modulus_strict_child",
+        "puzzle_shrinks_of_excellent_depth",
+        "tableau_tsum_modulus_top_of_rules", "puzzle_shrinks_of_recurrent",
+        "puzzle_shrinks_of_critical_orbit", "puzzle_depth0_finite",
+        "puzzle_ring_modulus_orbit_nested", "puzzle_shrinks_of_recurrent_nested",
+        "puzzle_shrinks_of_good_divergent", "puzzle_shrinks_of_recurrent_root",
+        "puzzle_shrinks_of_nonrecurrent_good", "puzzle_shrinks_of_critical_orbit_good",
+        "volume_frontier_piece", "ringMod_le_of_injOn_single", "puzzle_shrinks_of_nested_divergent",
+        "puzzle_shrinks_of_critical_orbit_single",
+        "nestedAt_iff_interior", "critical_nest_shrinks_or_trapped", "nest_touches", "exists_recurrent_piece",
+        "exists_rayData_of_periodic_landing", "exists_rayData",
+        "not_attracting_of_mem_J", "IsInvBottcher.landing_not_attracting", "RayData.one_le_norm_two_mul",
+        "pacman_double_cover", "pinch_mem_Γ", "exists_isPacman_of_return",
+        "pacman_ring_modulus", "pacman_ring_modulus_recurrent",
+        "ringModCut_pos", "ringModCut_le_two_mul", "pacman_cut_ring_modulus",
+        "returnBranch_eq_or_disjoint", "firstReturn_univalent_or_pacman", "virtual_branches_univalent",
+        "critical_return_dichotomy",
+        "exists_retMap_iterate", "virtualJulia_mono", "virtual_chain",
+        "ringModAB_chain_sum_le", "chain_shrinks_of_divergent", "virtual_sheet_ring_modulus",
+        "fc_iterate_fibre_finite", "pinch_dichotomy", "pinch_alpha_image",
+        "piece_zero_not_mem_of_separated", "puzzle_depth0_ge_sectors", "puzzle_depth0_ge_card",
+        "piece_zero_eq_of_sector", "sector_action", "sector_piece_surjective",
+        "critical_piece_both_sheets", "critical_sector_half_circle",
+        "gap_maps_to_piece", "ray_not_mem_domain_one", "gap_cut_of_critical",
+        "Θ_in_closed_half_circle", "doubling_on_half_circle", "doubling_injective_on_half_circle",
+        "antipode_not_mem_domain_one", "long_gap_cut", "free_arc_gap_cut",
+        "sheets_same_piece_of_critical", "critical_of_sheets_same_piece",
+        "antipodal_pair_unique",
+        "exists_doubling_preimage", "gap_double_off_Θ", "window_gap_maps_to_piece",
+        "sector_action_iter", "piece_eq_of_sector_iter",
+        "exists_sector_points", "puzzle_depth_ge_sectors", "sheets_distinct_of_noncritical",
+        "rank_rotation", "doubling_rotates_ranks",
+        "doubling_rotates_ranks_iter", "periodic_card_dvd",
+        "chain_shrinks_of_linearLoss", "apriori_iff_linearLoss",
+        "tsum_ringModAB_eq_top", "parameterRealization_of_transfer", "chainSystem_realization",
+        "ringModAB_pos", "ringModAB_ne_top", "parameterRealization_of_eta",
+        "phiM_differentiableOn", "phiM_injOn", "phiM_sq", "log_norm_phiM",
+        "isPreconnected_orbit_preimage", "green_le_of_frontier", "isConnected_green_gt",
+        "windingNumber_one_add_div_sq_outside", "exists_log_one_add_div_sq_outside",
+        "bottcherU_differentiableOn", "bottcherU_fc", "log_norm_bottcherU",
+        "continuousAt_green_of_not_mem_K", "continuousAt_ellOut", "continuousAt_phiMExt",
+        "differentiableAt_of_pow_eq", "phiMExt_differentiableOn", "log_norm_phiMExt",
+        "phiMExt_eq_sign_phiM",
+        "dist_potential_seq_green_le", "continuous_green_joint", "isCompact_greenM_band",
+        "isConnected_compl_mandelbrot", "isCompact_phiMExt_preimage", "phiMExt_surjective",
+        "properHolomorphic_phiMExt", "phiMExt_injOn", "deriv_phiMExt_ne_zero",
+        "isOpenMap_phiMExt", "isConnected_equipotential", "isPreconnected_sublevel_greenM",
+        "isConnected_mandelbrot_set",
+        "isPreconnected_iInter_antitone", "greenM_paraRay", "continuousOn_paraRay",
+        "paraRay_eq_iff", "rayAccum_subset_mandelbrot", "isCompact_rayAccum",
+        "isConnected_rayAccum",
+        "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
+        "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
+        "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
     )
 }
 WAVE_THEOREMS = {
@@ -222,6 +325,43 @@ PROGRESS_MILESTONES = (
     ("The tuning monoid acts on binary words by substitution, and its only invertible elements "
      "are the identity and the exchange of the digits, which is complex conjugation",
      TUNING_WORDS_THEOREM, 1),
+    ("Fast satellite words shrink with no a priori bound: the continuity of the tuning and small "
+     "satellite copies (the Yoccoz bound on the limbs) make every word that infinitely often "
+     "outruns the modulus of continuity of its prefix shrink to a necklace point, and the "
+     "shrinking words are residual in the space of words", FAST_SATELLITE_THEOREM, 1),
+    ("Shrinking of satellite chains is a tail property: all words over a family shrink or the "
+     "words that do not are dense, and for independent random windows the probability of "
+     "shrinking is 0 or 1 (Kolmogorov's law)", SHRINKING_TAIL_THEOREM, 1),
+    ("The gap theorem: a tower has the linear dichotomy exactly when it has a priori bounds or "
+     "its degeneration runs away; given the dichotomy the cap and the contraction of the "
+     "programme say that it does not run away, and bounds on average type are enough",
+     RUNAWAY_GAP_THEOREM, 1),
+    ("Sparse thresholds: an arbitrary error of the dichotomy at the periods of the windows, at "
+     "most linear in the level along the word, and an exponential bound at infinitely many levels "
+     "give a degeneration at most linear in the level, so the moduli have a divergent sum",
+     SPARSE_THRESHOLDS_THEOREM, 1),
+    ("Bounded windows: the published compactness constant of a window of adjacent periods and the "
+     "linear dichotomy give a priori bounds as soon as infinitely many windows are bounded, so a "
+     "tower without bounds has a large period in every window from some level on",
+     BOUNDED_WINDOWS_THEOREM, 1),
+    ("Lemma G of Problem 4.3 needs to be proved only for the fast words: given the dichotomy and "
+     "the window-local growth, the jump cap at the large periods is equivalent to the absence of "
+     "runaway for the towers in which every window contains a large period, and the other towers "
+     "have a priori bounds", FAST_WORDS_THEOREM, 1),
+    ("The contraction and the cap of Problem 4.4 need to be proved only for the fast virtual "
+     "words: given VD1, VD2 and the window-local growth, VT1 with VG2 is equivalent to the "
+     "absence of runaway of the virtual towers in which every window contains a large period",
+     FAST_VIRTUAL_THEOREM, 1),
+    ("Fast towers have an infinite geometric mean: if no window of relative periods is bounded "
+     "infinitely often, the period of the level n exceeds L^n for every L, so the criterion on "
+     "geometric means is contained in the window criterion", GEOMETRIC_MEAN_THEOREM, 1),
+    ("A fast tower outside the published criteria: the relative periods k + 2 have no bounded "
+     "window, no quadratic growth (Cheraghi–Shishikura) and no growth of Levin, so Problem 4.3 "
+     "contains the polynomial towers", OUTSIDE_PUBLISHED_THEOREM, 1),
+    ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
+     "and with no moment: two adjacent small periods occur infinitely often by the second "
+     "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "
+     "also residual, jointly with the shrinking words", AE_PERIODS_THEOREM, 1),
     ("No Teichmüller contraction is needed for a tower of unbounded relative periods: a cap on "
      "the jumps at the large periods and the linear dichotomy give a priori bounds by a record "
      "argument", UNBOUNDED_CAP_THEOREM, 1),
@@ -288,6 +428,562 @@ PROGRESS_MILESTONES = (
     ("Foundations · a full continuum of modulus at least m₀ in a simply connected domain has a "
      "round collar: a Riemann map sends it into the disc of radius 1 − e^{−2π/m₀} (entry R59, from "
      "the Riemann mapping theorem and Koebe)", FOUNDATION_THEOREMS["collar_of_modulus_ge"], 1),
+    ("Foundations · Böttcher's theorem near infinity: for z² + c the coordinate φ_c(z) = z·exp ∑ 2^{−(j+1)} Log(1 + c/z_j²) "
+     "is holomorphic and injective outside a disc, satisfies φ_c(z² + c) = φ_c(z)², has modulus exp of the Green function "
+     "of K_c, and is the only solution with φ(z)/z → 1", FOUNDATION_THEOREMS["bottcher_theorem"], 1),
+    ("Foundations · logarithms from winding numbers: a zero-free holomorphic function on a connected open set "
+     "whose image under every loop winds zero times around 0 has a holomorphic logarithm (the lifting "
+     "criterion for exp, from the change of logarithm of a path)", FOUNDATION_THEOREMS["exists_holomorphic_log_of_loops"], 1),
+    ("Foundations · Böttcher's theorem on the whole basin of infinity: for c in the Mandelbrot set the coordinate "
+     "extends to a conformal isomorphism of the complement of K_c onto the exterior of the unit disc, with "
+     "φ(z² + c) = φ(z)², log|φ| the Green function, and a holomorphic inverse (the topological input is "
+     "that K_c is connected, through the winding numbers of loops around 0 and the two roots of z² + c)",
+     FOUNDATION_THEOREMS["bottcher_global_theorem"], 1),
+    ("Foundations · every external ray of rational angle lands (c in the Mandelbrot set): the ray "
+     "s ↦ ψ(exp(2πiq + s)) of the inverse Böttcher coordinate converges, as s → 0, to a point of the Julia set "
+     "(the oscillation of the ray over a window [s, 2^p s] tends to 0 by Montel and the empty interior of ∂K_c; "
+     "cluster values of a periodic ray are fixed points of f^p, whose zeros are isolated; preperiodic rays "
+     "are pulled back along f^k)", FOUNDATION_THEOREMS["rational_rays_land"], 1),
+    ("Foundations · two external rays that land at the same point separate the exterior sectors: for c in the "
+     "Mandelbrot set, no path avoiding the two rays and their common landing point joins a point of the sector between "
+     "the angles to a point of the complementary sector (winding numbers of the loops through the landing point "
+     "closed up by the two arcs of an equipotential; no Jordan curve theorem)",
+     FOUNDATION_THEOREMS["rays_landing_together_separate"], 1),
+    ("Foundations · the component of the preimage of an open set under a continuous open proper map of the plane is "
+     "mapped onto the component of the set (the image of the component is open, and closed in the target by "
+     "properness); used for the pull-back of puzzle pieces under z² + c",
+     FOUNDATION_THEOREMS["image_connectedComponentIn_preimage"], 1),
+    ("Foundations · pull-back of Yoccoz puzzle pieces under z² + c, over the rays at a fixed point (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData): the pieces of depth n+1 are open and nested in those of depth n, "
+     "f maps a piece of depth n+1 onto the piece of depth n, and f^(n+1) onto a piece of depth 0; the ray graph is "
+     "closed and forward invariant",
+     FOUNDATION_THEOREMS["puzzle_pieces_pull_back"], 1),
+    ("Foundations · the Yoccoz puzzle pieces are simply connected, over the rays at a fixed point (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData, finitely many rational rays permuted by doubling): every loop in a "
+     "piece has winding number 0 about every point outside it, because each such point lies on an unbounded connected "
+     "set disjoint from the piece (rays, their landing points, tails of rays; psi is odd, so every preimage of the "
+     "landing point is the landing point of a preimage ray); no Riemann-Hurwitz formula",
+     FOUNDATION_THEOREMS["puzzle_pieces_simply_connected"], 1),
+    ("Foundations · univalent inverse branch of z² + c: on a connected open set U not containing the critical value c "
+     "and all of whose loops have winding number 0 about the points outside it, w - c has a holomorphic square root, the "
+     "preimage of U splits into two disjoint open connected components, and z² + c maps each biholomorphically onto U "
+     "(holomorphic logarithm from winding numbers, open mapping theorem)",
+     FOUNDATION_THEOREMS["exists_univalent_inverse"], 1),
+    ("Foundations · f^n is a conformal isomorphism of a Yoccoz puzzle piece of depth n onto a piece of depth 0 whenever "
+     "the critical value avoids the intermediate pieces (conditional on the Douady-Hubbard landing hypothesis RayData): "
+     "f^n is injective on the piece and maps it onto the depth-0 piece; the step is the univalent branch on the simply "
+     "connected piece",
+     FOUNDATION_THEOREMS["puzzle_iterate_conformal"], 1),
+    ("Foundations · the critical Yoccoz puzzle piece is the whole preimage (conditional on the Douady-Hubbard landing "
+     "hypothesis RayData): if the piece of depth n around f(x) contains the critical value, the piece of depth n+1 "
+     "around x contains the critical point 0 and equals the full preimage under z² + c, because every component of the "
+     "preimage maps onto the piece and so contains a preimage of the critical value; f has degree 2 on it",
+     FOUNDATION_THEOREMS["puzzle_critical_piece"], 1),
+    ("Foundations · halving of the modulus of a Yoccoz puzzle ring by the double cover (conditional on the "
+     "Douady-Hubbard landing hypothesis RayData and on the interior condition that the closure of a depth-1 piece "
+     "misses the rays): when the critical value lies in the inner piece, the modulus of the ring P_n(f x) minus P_{n+1}(f x) "
+     "is at most twice that of P_{n+1}(x) minus P_{n+2}(x); moduli are extremal lengths of the joining curves, compared by the "
+     "bounded-fibre transport lemma, with no conformal chart of the rings",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_critical"], 1),
+    ("Foundations · the modulus of a Yoccoz puzzle ring does not decrease under a univalent pull-back (conditional on "
+     "RayData and the interior conditions): when the critical value avoids P_m(f x), the modulus of P_{m+1}(f x) minus "
+     "P_{m+2}(f x) is at most that of P_{m+2}(x) minus P_{m+3}(x); the nesting closure P_{k+1}(y) in P_k(y) follows from the "
+     "closure of the depth-1 piece around f^k y missing the rays",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_univalent"], 1),
+    ("Foundations · the Grötzsch sum for nested rings, in the joining-curve form: for open sets P_0, ..., P_N with "
+     "closure P_{j+1} in P_j, the extremal lengths of the curves joining the frontier of P_{j+1} to that of P_j in the "
+     "closed rings add up to at most the extremal length of the curves joining the frontier of P_N to that of P_0 "
+     "(a joining arc is cut at the last time it meets the frontier of P_{j+1} and the next time it meets that of P_j; "
+     "the cuts lie in the open rings up to H^1-null endpoints and are H^1-disjoint; no conformal chart of the rings)",
+     FOUNDATION_THEOREMS["extLength_ring_sum_le"], 1),
+    ("Foundations · the moduli of the Yoccoz puzzle rings add up (conditional on RayData and on the interior condition "
+     "that the closures of the depth-1 pieces around the orbit points miss the rays): the sum over j < N of the moduli "
+     "of P_j(y) minus P_{j+1}(y) is at most the modulus of P_0(y) minus P_N(y), the series law applied to the nest of "
+     "pieces compactly nested by the interior condition",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_sum"], 1),
+    ("Foundations · a Teichmüller-type bound for joining curves, by averaging a circle and a ray: if open sets "
+     "Pin and Pout have closure Pin in Pout and closure Pout in the disc B(p, R), and Pin contains a connected set through "
+     "p and a point at distance at least D, then the extremal length of the curves of the ring joining the frontier of Pin "
+     "to that of Pout is at most 8 pi + log(2R/D)/pi (every circle of radius s < D meets the continuum; a curve is a circular "
+     "arc to a direction followed by the ray; the average over the directions and the radii is bounded by two Cauchy-Schwarz "
+     "estimates in polar coordinates; no symmetrization, no conformal map)",
+     FOUNDATION_THEOREMS["extLength_join_le_of_continuum"], 1),
+    ("Foundations · divergent moduli leave no continuum: for open sets P_0, P_1, ... with closure P_{j+1} in P_j and P_0 "
+     "bounded, if the extremal lengths of the joining curves of the rings closure P_j minus P_{j+1} have divergent sum, "
+     "every connected subset of the intersection of the P_j has at most one point (the Grotzsch sum bounds the partial "
+     "sums by the Teichmuller-type bound whenever the intersection contains a connected set with two points)",
+     FOUNDATION_THEOREMS["subsingleton_of_tsum_ring_eq_top"], 1),
+    ("Foundations · divergent moduli shrink the Yoccoz nest (conditional on RayData and on the interior condition that the "
+     "closures of the depth-1 pieces around the orbit points miss the rays): if a point lies in every puzzle domain and the "
+     "moduli of the rings P_j(y) minus P_{j+1}(y) have divergent sum, every connected subset of the intersection of the "
+     "pieces P_j(y) has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_moduli"], 1),
+    ("Foundations · a definite modulus from a positive width: the extremal length of the curves of a set G of finite "
+     "area joining two sets at distance at least delta is at least delta squared over the area of G (the test metric is the "
+     "indicator of G, and a connected set containing two points at distance delta has Hausdorff length at least delta, by "
+     "the 1-Lipschitz projection onto the line through them)",
+     FOUNDATION_THEOREMS["le_extLength_joinFamilyMeasures"], 1),
+    ("Foundations · a ring of the Yoccoz puzzle has a positive modulus (conditional on RayData and on the interior "
+     "condition that the closure of the depth-1 piece around the orbit point misses the rays): the pieces are bounded and "
+     "compactly nested, so the frontiers of P_{n+1}(y) and P_n(y) are at positive distance, and the modulus of the ring is "
+     "at least delta squared over its area",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_pos"], 1),
+    ("Foundations · transport of the modulus along an orbit (conditional on RayData and on the interior condition): "
+     "over the orbit y, f y, ..., f^N y, a step is critical when the critical value lies in the inner piece and univalent "
+     "otherwise, and the modulus of the ring of depth n+1 at f^N y is at most 2 to the number of critical steps times the "
+     "modulus of the ring of depth n+N+1 at y (iteration of the halving and of the univalent pull-back of the sixth brick)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit"], 1),
+    ("Foundations · a definite modulus at the end of an orbit is a definite modulus at its beginning: any lower bound delta "
+     "for the modulus of the ring of depth n+1 at f^N y gives the lower bound delta over 2 to the number of critical steps "
+     "for the ring of depth n+N+1 at y",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_lower"], 1),
+    ("Foundations · finitely many pieces at depth 0 give finitely many pieces at every depth (conditional on the count q "
+     "of the sectors cut by the rays): every piece of depth n+1 maps onto a piece of depth n, so it contains one of the "
+     "at most two preimages of a chosen point of that piece",
+     FOUNDATION_THEOREMS["finite_pieces_of_zero"], 1),
+    ("Foundations · a uniform lower bound for the moduli of the rings of one depth: if there are finitely many pieces of "
+     "depth n+1 and the rings of depth n around the points of a set S are compactly nested, the moduli of those rings are "
+     "bounded below by a positive constant (the modulus depends on the point only through the piece of depth n+1, so it "
+     "takes finitely many values, each positive)",
+     FOUNDATION_THEOREMS["exists_uniform_ringMod_pos"], 1),
+    ("Foundations · a definite modulus along every good orbit (conditional on RayData, on the interior condition and on "
+     "the count of the depth-0 pieces): there is delta > 0 such that for every orbit y, ..., f^N y of good steps ending in "
+     "a set where the rings are compactly nested, the ring of depth n+N+1 at y has modulus at least delta over 2 to the "
+     "number of critical steps",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_definite_of_zero"], 1),
+    ("Foundations · the pieces around a non-recurrent point shrink (the first case of Yoccoz's argument; conditional on "
+     "RayData, on the interior condition along the orbit and on the count of the depth-0 pieces): if the orbit of y never "
+     "enters the piece of depth m of the critical value, every step of the orbit is univalent, every ring around y of "
+     "depth above m has modulus at least a fixed positive constant, the moduli add up to infinity, and every connected "
+     "subset of the intersection of the pieces around y has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nonrecurrent"], 1),
+    ("Foundations · halving of the modulus of the ring between pieces of arbitrary depths a and b (the generalization of "
+     "the critical case of the sixth brick, needed for the levels of the principal nest): if the critical value lies in "
+     "the inner piece of depth b around f(x) and its closure lies in the piece of depth a, the modulus of the ring "
+     "between depths a and b around f(x) is at most twice the modulus of the ring between depths a+1 and b+1 around x",
+     FOUNDATION_THEOREMS["ringModAB_le_two_mul"], 1),
+    ("Foundations · pull-back of the modulus of the ring between depths a and b along a univalent branch: if f is "
+     "injective on the piece of depth a around x, the modulus of the ring between depths a and b around f(x) is at most "
+     "the modulus of the ring between depths a+1 and b+1 around x",
+     FOUNDATION_THEOREMS["ringModAB_le_of_injOn"], 1),
+    ("Foundations · divergent moduli of a subnest shrink the pieces (the shrinking criterion for the principal nest of "
+     "Yoccoz; conditional on RayData and on the interior condition): for a strictly increasing sequence of depths, if the "
+     "moduli of the rings between consecutive depths around y have divergent sum, every connected subset of the "
+     "intersection of the pieces around y has at most one point",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_divergent_subnest"], 1),
+    ("Foundations · the pieces around y shrink when the good orbit lengths are numerous enough (conditional on RayData, "
+     "the interior condition and the count of the depth-0 pieces): for a set G of orbit lengths N whose orbit has good "
+     "steps with the set C(N) of critical steps, a definite lower bound delta over 2 to the size of C(N) holds for the "
+     "modulus of the ring of depth n+N+1, so if the sum over G of 2 to the minus size of C(N) is infinite, every "
+     "connected subset of the intersection of the pieces around y has at most one point (the non-recurrent case is "
+     "G equal to the naturals and C(N) empty)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_good_orbits"], 1),
+    ("Foundations · the steps of an orbit are classified by the position of the critical value in the pieces around the "
+     "orbit points: an orbit length is gap-free when at each step the critical value lies in the piece of depth n+k+2 "
+     "around the orbit point (a critical step) or avoids the piece of depth n+k (a univalent step), the two excluded depths "
+     "being the gap; a gap-free orbit length has good steps, with the critical steps read off from the position of c",
+     FOUNDATION_THEOREMS["orbitGood_of_gapFree"], 1),
+    ("Foundations · the pieces around y shrink when the gap-free orbit lengths are numerous enough (conditional on RayData, "
+     "the interior condition and the count of the depth-0 pieces): if the sum over the gap-free orbit lengths N of 2 to the "
+     "minus the number of critical steps diverges, every connected subset of the intersection of the pieces around y has at "
+     "most one point; the hypothesis involves only the depth to which the orbit follows the critical value",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_gapFree"], 1),
+    ("Foundations · a child of the critical ring has at least half the modulus of its parent (conditional on RayData and "
+     "the interior condition): if the critical orbit is back in the piece of depth n+2 around 0 at time N and stays out of "
+     "the pieces of depth n+N-i around 0 at the times 0 < i < N in between, the modulus of the ring of depth n+1 around 0 "
+     "is at most twice the modulus of the ring of depth n+N+1 around 0; the critical value lies in the piece of depth k "
+     "around f x exactly when x lies in the piece of depth k+1 around 0, so the steps are read off from the returns of the "
+     "orbit to the critical pieces (the tableau of Branner, Hubbard and Yoccoz)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_child"], 1),
+    ("Foundations · the rule of the tableau of the critical orbit: if f^i(0) lies in the piece of depth s around 0 and t "
+     "is at most s, then f^(i+t)(0) lies in the piece of depth s-t around 0 exactly when f^t(0) does, because f^t carries the "
+     "piece of depth s around 0 onto the piece of depth s-t around f^t(0); this single statement contains the second and third "
+     "tableau rules of Branner, Hubbard and Yoccoz",
+     FOUNDATION_THEOREMS["puzzle_tableau_rule"], 1),
+    ("Foundations · the preimage property of a child of a critical ring (conditional on RayData): if the critical orbit is back "
+     "in the piece of depth p+1 around 0 at time M+1 and stays out of the pieces of depth p+M+1-i around 0 at the times "
+     "0 < i <= M, then every point of the piece of depth p+M+1 around 0 that f^(M+1) carries into the piece of depth p+1 "
+     "already lies in the critical piece of depth p+M+2, so a semi-critical column at the depth of the child is carried to a "
+     "semi-critical column at the depth of the parent (the iterate of f is injective on the piece around c by the univalence "
+     "of each step)",
+     FOUNDATION_THEOREMS["puzzle_child_preimage"], 1),
+    ("Foundations · the counting of the descendants of a critical annulus (Branner, Hubbard, Yoccoz): given moduli m p with "
+     "a child relation (p < q, m p <= 2 m q, at most one parent for each q) and a family of depths closed under children each "
+     "of whose members has two different children, the generation k of the descendants of a member of nonzero modulus has the "
+     "total modulus at least that of the member (an injection of the generation k with its two children into the generation k+1), "
+     "the generations are disjoint (one parent, the depth increases), so the sum of all the moduli is infinite",
+     FOUNDATION_THEOREMS["tsum_modulus_eq_top_of_binary_family"], 1),
+    ("Foundations · an excellent depth has two strict children (Branner, Hubbard, Yoccoz; abstract tableau of the critical orbit): "
+     "if no column of the tableau has semi-critical depth p or p+1, the first return k to the piece of depth p+1 and the first "
+     "return after the shadow of k are two different children; the proof is a chain lemma, by strong induction, for the columns "
+     "k+t in the shadow of k (the returns among them are the multiples of k, their heights drop by k at each step, and their reach "
+     "does not exceed that of k), which uses the rule of the tableau and the preimage of a child",
+     FOUNDATION_THEOREMS["tableau_two_children"], 1),
+    ("Foundations · the strict child of an excellent depth is excellent: a column of semi-critical depth p+N or p+N+1 is carried "
+     "by the return N to a column of semi-critical depth p or p+1 (the third rule of the tableau), so an excellent depth has only "
+     "excellent descendants",
+     FOUNDATION_THEOREMS["tableau_excellent_child"], 1),
+    ("Foundations · the first return to the critical piece is a strict child beyond the depth of the critical value: if p exceeds "
+     "the semi-critical depth of the critical value, a return preceded by a column of semi-critical depth p+1 would give a "
+     "critical value in the piece of depth p; with the uniqueness of the parent of a strict child, every depth beyond that has a child",
+     FOUNDATION_THEOREMS["tableau_first_return_strict"], 1),
+    ("Foundations · the sum of the moduli of the critical annuli diverges as soon as a recurrent critical orbit obeying the rules of the "
+     "tableau has an excellent depth of nonzero modulus: the descendants of an excellent depth form a binary tree, counted by the "
+     "generations of the eighteenth brick",
+     FOUNDATION_THEOREMS["tableau_tsum_modulus_top"], 1),
+    ("Foundations · the puzzle satisfies the two rules of the tableau: the semi-critical depth of the orbit of the critical point "
+     "(the number of nested critical pieces containing z_j) obeys the rule of the tableau and the preimage of a child, so the "
+     "abstract combinatorics of the tableau applies to the critical orbit of a ray datum",
+     FOUNDATION_THEOREMS["tableau_rules_of_puzzle"], 1),
+    ("Foundations · a strict child of a critical ring has at least half its modulus: the return time N with the orbit back in the "
+     "piece of depth p+1 and out of the pieces of depth p+N-1-i at the times 0 < i < N gives mod(P_p(0) minus P_(p+1)(0)) at most "
+     "2 mod(P_(p+N)(0) minus P_(p+N+1)(0)), read off from the semi-critical depths",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_strict_child"], 1),
+    ("Foundations · the pieces around the critical point shrink when the critical orbit is recurrent, leaves every nested piece and "
+     "has an excellent depth (conditional on a ray datum and on the closures of the depth-1 pieces missing the rays): the sum of "
+     "the moduli of the critical rings diverges by the binary tree of the descendants, so every connected subset of the "
+     "intersection of the critical pieces is a point or empty",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_excellent_depth"], 1),
+    ("Foundations · the existence of an excellent depth is no longer a hypothesis (Milnor's lemma on an only child): every depth above "
+     "the semi-critical depth of the critical value has two strict children, or its only child is excellent, and the shift of the "
+     "tableau by a strict child produces a second child from a non-excellent one; so the pieces around the critical point shrink for "
+     "every recurrent critical orbit leaving the nest (conditional on a ray datum and on the closures of the depth-1 pieces missing the rays)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent"], 1),
+    ("Foundations · the pieces around the critical point shrink at every critical orbit that leaves the nest, recurrent or not "
+     "(conditional on a ray datum, on finitely many pieces of depth 0 and on the closures of the depth-1 pieces missing the rays): "
+     "the recurrent case is the tableau, the other one is the shrinking around a point of the tail of the orbit pulled back by a "
+     "power of f, whose preimage of a point is finite",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit"], 1),
+    ("Foundations · the pieces of depth 0 are finitely many over a ray datum: the rays cut the exterior of the filled Julia set into "
+     "finitely many connected sectors, and every component of the disc of potential below rho minus the rays meets the exterior "
+     "(a component inside the filled Julia set would be closed in the plane minus the landing point and bounded); the count of the "
+     "depth-0 pieces is no longer a hypothesis of the shrinking",
+     FOUNDATION_THEOREMS["puzzle_depth0_finite"], 1),
+    ("Foundations · the transport of the modulus along an orbit needs only genuine rings at its start: the closure of a piece "
+     "inside its parent is carried by the dynamics (a power of f is a closed map), so no condition at the intermediate orbit points "
+     "is needed (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_ring_modulus_orbit_nested"], 1),
+    ("Foundations · the pieces around the critical point shrink for a recurrent critical orbit leaving the nest when the critical "
+     "rings are genuine annuli from some depth on, with no interior condition at the orbit points, which fails already at c = -2 "
+     "(conditional on a ray datum); the tree of descendants lives above that depth",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_nested"], 1),
+    ("Foundations · divergent moduli at the depths whose rings are genuine shrink the pieces, the degenerate rings counted as 0: "
+     "a parity class of genuine depths carries the divergence and its rings, interleaved with the next ones, are compactly nested "
+     "(conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_good_divergent"], 1),
+    ("Foundations · the pieces around the critical point shrink for a recurrent critical orbit leaving the nest with one good depth "
+     "beyond the critical value, two consecutive orbit points in depth-1 pieces whose closures miss the rays; good depths pass to strict "
+     "children and the halving counts their tree, as in the argument of Yoccoz (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_recurrent_root"], 1),
+    ("Foundations · the pieces around a point whose orbit avoids the critical piece shrink when infinitely often two consecutive orbit "
+     "points lie in depth-1 pieces whose closures miss the rays: the rings at those times have a definite modulus, carried to good depths "
+     "by the univalent orbit (conditional on a ray datum, no interior condition)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nonrecurrent_good"], 1),
+    ("Foundations · the pieces around the critical point shrink, recurrent or not, when infinitely often two consecutive points of the "
+     "critical orbit lie in depth-1 pieces whose closures miss the rays; the interior condition at every orbit point, never met, is gone "
+     "(conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_good"], 1),
+    ("Foundations · the frontiers of the puzzle pieces have zero area: rays and equipotentials are images of a line under the inverse "
+     "Böttcher coordinate, and the preimage of a null set under z^2 + c is null (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["volume_frontier_piece"], 1),
+    ("Foundations · the pull-back of a ring along a univalent branch does not decrease its modulus when only the image ring is a "
+     "genuine annulus, since the frontier of the outer piece is null (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["ringMod_le_of_injOn_single"], 1),
+    ("Foundations · divergent moduli of the genuine rings shrink the pieces, the degenerate rings counted as 0: along the enumeration "
+     "of the genuine depths the even or the odd terms diverge and the others interleave (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_nested_divergent"], 1),
+    ("Foundations · the pieces around the critical point shrink, recurrent or not, when infinitely many points of the critical orbit "
+     "lie in depth-1 pieces whose closures miss the rays, that is when infinitely many critical rings are genuine annuli; this is the "
+     "hypothesis of the argument of Yoccoz (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["puzzle_shrinks_of_critical_orbit_single"], 1),
+    ("Foundations · the ring of depth n around a point is a genuine annulus exactly when the closure of the depth-1 piece around its "
+     "n-th image misses the rays (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["nestedAt_iff_interior"], 1),
+    ("Foundations · the critical nest shrinks or the critical orbit is trapped, that is from some time on every orbit point lies in a "
+     "depth-1 piece whose closure meets the rays (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["critical_nest_shrinks_or_trapped"], 1),
+    ("Foundations · a trapped critical orbit makes the critical nest touch itself at every depth from some depth on: the closure of "
+     "P_{n+1}(0) meets the frontier of P_n(0)",
+     FOUNDATION_THEOREMS["nest_touches"], 1),
+    ("Foundations · a trapped critical orbit returns infinitely often to one depth-1 piece whose closure meets the rays, by the "
+     "finiteness of the depth-1 pieces (conditional on a ray datum)",
+     FOUNDATION_THEOREMS["exists_recurrent_piece"], 1),
+    ("Foundations · a periodic rational ray landing at a fixed point gives a ray datum: all the rays of the cycle of doubling land at "
+     "that fixed point, since the image of a landing ray lands at the image of the landing point",
+     FOUNDATION_THEOREMS["exists_rayData_of_periodic_landing"], 1),
+    ("Foundations · every parameter of the Mandelbrot set has a ray datum, with the ray of angle 0 at the fixed point beta; the "
+     "hypothesis of ray data is discharged for one ray, and what remains is the cycle of q >= 2 rays at the fixed point alpha",
+     FOUNDATION_THEOREMS["exists_rayData"], 1),
+    ("Foundations · a periodic point of the Julia set is not attracting: an attracting periodic point has a neighbourhood of bounded "
+     "orbits, so it is interior to the filled Julia set, while the Julia set is its boundary",
+     FOUNDATION_THEOREMS["not_attracting_of_mem_J"], 1),
+    ("Foundations · the landing point of a periodic external ray has multiplier of modulus at least 1: it is repelling, parabolic or "
+     "irrationally indifferent",
+     FOUNDATION_THEOREMS["IsInvBottcher.landing_not_attracting"], 1),
+    ("Foundations · the fixed point of a ray datum has multiplier of modulus at least 1, that is the modulus of 2 alpha is at least 1",
+     FOUNDATION_THEOREMS["RayData.one_le_norm_two_mul"], 1),
+    ("Foundations · the first return of the critical orbit to the critical piece is a double cover followed by a conformal "
+     "isomorphism: the domain is the whole preimage of the piece through the critical value, and the remaining iterate is injective "
+     "onto the range",
+     FOUNDATION_THEOREMS["pacman_double_cover"], 1),
+    ("Foundations · a first return that is not genuine is pinched against the rays: a point of the closure of the domain outside "
+     "the range is mapped into the rays by the depth iterate, which is the shape of the pacman at a satellite renormalization",
+     FOUNDATION_THEOREMS["pinch_mem_Γ"], 1),
+    ("Foundations · a critical orbit that returns to the critical piece has a first return, the least positive return time",
+     FOUNDATION_THEOREMS["exists_isPacman_of_return"], 1),
+    ("Foundations · the modulus of the rings around the first return: the ring around the return value has at most twice the modulus "
+     "of the ring k + 1 levels deeper around the critical point, since only the double cover of the return costs a factor 2",
+     FOUNDATION_THEOREMS["pacman_ring_modulus"], 1),
+    ("Foundations · a recurrent first return halves the modulus at most: the ring k + 1 levels deeper around the critical point "
+     "has at least half the modulus of the ring around the critical point",
+     FOUNDATION_THEOREMS["pacman_ring_modulus_recurrent"], 1),
+    ("Foundations · the ring cut at the backward orbit of the rays has a positive modulus: a curve of the cut ring joining the two "
+     "frontiers ends on the equipotential part of the outer frontier, away from the pinch",
+     FOUNDATION_THEOREMS["ringModCut_pos"], 1),
+    ("Foundations · halving of the cut modulus by the double cover, with no genuineness hypothesis: the points of the closure of a "
+     "deeper piece outside the shallower one are mapped into the rays, so the cut removes them",
+     FOUNDATION_THEOREMS["ringModCut_le_two_mul"], 1),
+    ("Foundations · the modulus of the cut rings around a first return loses at most a factor 2, for a pinched return as well",
+     FOUNDATION_THEOREMS["pacman_cut_ring_modulus"], 1),
+    ("Foundations · the first return map to a puzzle piece: its branches are mapped onto the piece, with constant return time, and two "
+     "branches are equal or disjoint",
+     FOUNDATION_THEOREMS["returnBranch_eq_or_disjoint"], 1),
+    ("Foundations · the first return map to the critical piece has one double cover, the pacman, and every other branch is a "
+     "conformal isomorphism onto the piece",
+     FOUNDATION_THEOREMS["firstReturn_univalent_or_pacman"], 1),
+    ("Foundations · the virtual return: when the critical orbit does not return to the critical piece, every branch of the first "
+     "return map is a conformal isomorphism onto it, with no critical point",
+     FOUNDATION_THEOREMS["virtual_branches_univalent"], 1),
+    ("Foundations · pacman or virtual return: a critical orbit that avoids the rays either never returns to the critical piece or has "
+     "a first return, whose central branch is the pacman",
+     FOUNDATION_THEOREMS["critical_return_dichotomy"], 1),
+    ("Foundations · the first return map to a smaller piece is an iterate of the first return map to a larger one, with the "
+     "intermediate points in its domain",
+     FOUNDATION_THEOREMS["exists_retMap_iterate"], 1),
+    ("Foundations · the virtual Julia sets of nested pieces are nested: a point that returns forever to the smaller piece returns "
+     "forever to the larger one",
+     FOUNDATION_THEOREMS["virtualJulia_mono"], 1),
+    ("Foundations · a chain of nested virtual returns: along the critical nest the critical orbit stays non-returning, the virtual "
+     "Julia sets decrease, and every branch of every return map is a conformal isomorphism onto its piece",
+     FOUNDATION_THEOREMS["virtual_chain"], 1),
+    ("Foundations · the moduli of the rings between consecutive levels of a chain of critical pieces add up to at most the modulus "
+     "of the total ring, and a divergent sum makes every connected subset of the intersection a point",
+     FOUNDATION_THEOREMS["chain_shrinks_of_divergent"], 1),
+    ("Foundations · the univalent pull-back of the critical ring by a branch of a virtual return does not lose modulus: the sheet ring "
+     "has at least the modulus of the critical ring",
+     FOUNDATION_THEOREMS["virtual_sheet_ring_modulus"], 1),
+    ("Foundations · the preimages of a point under an iterate of the quadratic map form a finite set, so the pinch points of a "
+     "first return that lie over the fixed point α are finitely many",
+     FOUNDATION_THEOREMS["fc_iterate_fibre_finite"], 1),
+    ("Foundations · a pinch point of the pacman lies over α in the Julia set or over an open ray outside K_c; the first return carries "
+     "the pinch over α into the frontier of the critical piece over α",
+     FOUNDATION_THEOREMS["pinch_alpha_image"], 1),
+    ("Foundations · two rays of the datum at α separate the depth-0 pieces of the exterior sectors on their two sides",
+     FOUNDATION_THEOREMS["piece_zero_not_mem_of_separated"], 1),
+    ("Foundations · a datum with q rays at α has at least q pieces of depth 0: the sectors cut by the rays lie in pairwise "
+     "different pieces",
+     FOUNDATION_THEOREMS["puzzle_depth0_ge_card"], 1),
+    ("Foundations · all points of one sector at α lie in one piece of depth 0",
+     FOUNDATION_THEOREMS["piece_zero_eq_of_sector"], 1),
+    ("Foundations · f carries the depth-1 piece over the sector of angle φ onto the depth-0 piece over the sector of angle 2φ; every "
+     "depth-0 piece over a sector has two preimage sectors",
+     FOUNDATION_THEOREMS["sector_piece_surjective"], 1),
+    ("Foundations · the critical piece covers both sheets over the sector of the critical value: two antipodal exterior angles "
+     "lie in P_1(0)",
+     FOUNDATION_THEOREMS["critical_piece_both_sheets"], 1),
+    ("Foundations · the angles of the rays at α miss an open half circle: the critical sector contains a half circle of angles",
+     FOUNDATION_THEOREMS["critical_sector_half_circle"], 1),
+    ("Foundations · a gap of the rays at α whose double is a gap goes onto a single piece of depth 0 under f",
+     FOUNDATION_THEOREMS["gap_maps_to_piece"], 1),
+    ("Foundations · a gap whose double contains a ray angle is cut by a preimage ray, which f sends into the rays at α and so is "
+     "outside the domain of depth 1",
+     FOUNDATION_THEOREMS["gap_cut_of_critical"], 1),
+    ("Foundations · the rays at α have lifts in a closed half circle, because the critical sector contains an open half circle",
+     FOUNDATION_THEOREMS["Θ_in_closed_half_circle"], 1),
+    ("Foundations · doubling is order-preserving on the half-circle lifts of the rays at α and injective modulo 1 except at the two "
+     "endpoints: the cyclic order of the rays is preserved",
+     FOUNDATION_THEOREMS["doubling_injective_on_half_circle"], 1),
+    ("Foundations · the antipode of a ray at α is a preimage ray: f identifies the rays of angles φ and φ + 1/2, so the antipodal "
+     "ray is outside the domain of depth 1",
+     FOUNDATION_THEOREMS["antipode_not_mem_domain_one"], 1),
+    ("Foundations · the gap containing the free half circle of the rays at α is cut by the antipode of its left endpoint",
+     FOUNDATION_THEOREMS["free_arc_gap_cut"], 1),
+    ("Foundations · over a piece containing the critical value the two preimage sheets of an exterior point lie in one piece of "
+     "depth 1",
+     FOUNDATION_THEOREMS["sheets_same_piece_of_critical"], 1),
+    ("Foundations · conversely, if the two preimage sheets of an exterior point lie in one piece of depth 1, the piece below contains "
+     "the critical value: the critical sector is the only one whose two preimage sectors are glued",
+     FOUNDATION_THEOREMS["critical_of_sheets_same_piece"], 1),
+    ("Foundations · the rays at α contain at most one pair of antipodal angles, and such a pair is the two endpoints of the closed "
+     "half circle that contains all the rays",
+     FOUNDATION_THEOREMS["antipodal_pair_unique"], 1),
+    ("Foundations · with no antipodal pair, doubling is onto the angles of the rays at α modulo 1 (an injective self-map of a finite set)",
+     FOUNDATION_THEOREMS["exists_doubling_preimage"], 1),
+    ("Foundations · the double of a gap inside the half circle of the rays at α contains no ray angle, so every such gap goes onto one "
+     "piece: the critical gap is the only one that can be cut",
+     FOUNDATION_THEOREMS["window_gap_maps_to_piece"], 1),
+    ("Foundations · f^n carries the depth-n piece over an angle onto the depth-0 piece over its 2^n-multiple: the itinerary of a sector",
+     FOUNDATION_THEOREMS["sector_action_iter"], 1),
+    ("Foundations · a piece of depth n contains a whole angular cell: all exterior points over an interval whose 2^n-multiple stays "
+     "off the ray angles lie in one piece of depth n",
+     FOUNDATION_THEOREMS["piece_eq_of_sector_iter"], 1),
+    ("Foundations · q rays at α give q sector points of the exterior lying in pairwise different depth-0 pieces",
+     FOUNDATION_THEOREMS["exists_sector_points"], 1),
+    ("Foundations · at every depth n there are at least q pieces of depth n, pulled back from the q sector pieces",
+     FOUNDATION_THEOREMS["puzzle_depth_ge_sectors"], 1),
+    ("Foundations · over a depth-0 piece that does not contain the critical value, the two preimage sheets lie in different "
+     "pieces of depth 1",
+     FOUNDATION_THEOREMS["sheets_distinct_of_noncritical"], 1),
+    ("Foundations · a bijection of a finite set of reals that is increasing on two parts and sends the upper part below "
+     "the lower one acts on the ranks as a rotation",
+     FOUNDATION_THEOREMS["rank_rotation"], 1),
+    ("Foundations · doubling rotates the ranks of the lifts of the angles of Θ in the half circle window "
+     "(rotation of the cycle of rays at α, no antipodal pair)",
+     FOUNDATION_THEOREMS["doubling_rotates_ranks"], 1),
+    ("Foundations · the n-th doubling rotates the ranks of the angles of Θ in the half circle window by n·p (mod #L)",
+     FOUNDATION_THEOREMS["doubling_rotates_ranks_iter"], 1),
+    ("Foundations · every doubling period of an angle of Θ is a multiple of #L/gcd(#L,p): the rays at α fall into "
+     "gcd(#L,p) cycles of equal length",
+     FOUNDATION_THEOREMS["periodic_card_dvd"], 1),
+    ("Foundations · a chain of virtual returns with a return budget of linear loss control shrinks to points "
+     "(the dynamical side of Problem 4.3 stated in the budget interface of the parameter-side programme)",
+     FOUNDATION_THEOREMS["chain_shrinks_of_linearLoss"], 1),
+    ("Foundations · for univalent returns, linear loss control of the budget is exactly a uniform lower bound on the "
+     "moduli of the rings of the chain (a priori bounds)",
+     FOUNDATION_THEOREMS["apriori_iff_linearLoss"], 1),
+    ("Foundations · linear loss control of the budget of a chain makes the moduli of its rings add up to infinity",
+     FOUNDATION_THEOREMS["tsum_ringModAB_eq_top"], 1),
+    ("Foundations · a priori bounds on the chain plus the transfer of moduli to a connected parameter nest give a "
+     "parameter realization for every return budget",
+     FOUNDATION_THEOREMS["parameterRealization_of_transfer"], 1),
+    ("Foundations · the realization half of Problem 4.3 holds for the system of chains with a transfer; only the coverage "
+     "of the boundary remains",
+     FOUNDATION_THEOREMS["chainSystem_realization"], 1),
+    ("Foundations · a ring of compactly nested puzzle pieces between depths a and b has a positive modulus",
+     FOUNDATION_THEOREMS["ringModAB_pos"], 1),
+    ("Foundations · a ring around a piece through its centre has a finite modulus (Teichmüller-type bound)",
+     FOUNDATION_THEOREMS["ringModAB_ne_top"], 1),
+    ("Foundations · a uniform lower bound on the ring moduli of a nested chain through the critical point, plus the "
+     "transfer, gives a parameter realization (finiteness and positivity are proved, not assumed)",
+     FOUNDATION_THEOREMS["parameterRealization_of_eta"], 1),
+    ("Foundations · the Böttcher coordinate of the critical value, Φ_M(c) = φ_c(c), is holomorphic on {‖c‖ > 4} "
+     "(Douady-Hubbard coordinate of the parameter plane near infinity)",
+     FOUNDATION_THEOREMS["phiM_differentiableOn"], 1),
+    ("Foundations · Φ_M is injective on {‖c‖ > 24} (Cauchy estimate for the derivative of Φ_M − id)",
+     FOUNDATION_THEOREMS["phiM_injOn"], 1),
+    ("Foundations · the functional equation at the critical value: φ_c(f_c(c)) = Φ_M(c)²",
+     FOUNDATION_THEOREMS["phiM_sq"], 1),
+    ("Foundations · log |Φ_M(c)| = G_c(c): the modulus of the Douady-Hubbard coordinate is the Green function of the "
+     "critical value",
+     FOUNDATION_THEOREMS["log_norm_phiM"], 1),
+    ("Foundations · pull-backs of a closed connected set along the orbit of the critical value stay connected "
+     "(iterating the double cover z² + c)",
+     FOUNDATION_THEOREMS["isPreconnected_orbit_preimage"], 1),
+    ("Foundations · maximum principle for the Green function at a positive level (via the polynomials f_cⁿ)",
+     FOUNDATION_THEOREMS["green_le_of_frontier"], 1),
+    ("Foundations · the level set {G_c > t} is connected for every t > 0",
+     FOUNDATION_THEOREMS["isConnected_green_gt"], 1),
+    ("Foundations · for c ∉ M a loop in {G_c > G_c(0)} winds zero times around 0 under z ↦ 1 + c/z² "
+     "(the three critical points lie in a connected pull-back of a ball missing the loop)",
+     FOUNDATION_THEOREMS["windingNumber_one_add_div_sq_outside"], 1),
+    ("Foundations · a holomorphic logarithm of 1 + c/z² on {G_c > G_c(0)} for c ∉ M, principal near infinity",
+     FOUNDATION_THEOREMS["exists_log_one_add_div_sq_outside"], 1),
+    ("Foundations · the Böttcher coordinate Φ_c is holomorphic on {G_c > G_c(0)} for c ∉ M",
+     FOUNDATION_THEOREMS["bottcherU_differentiableOn"], 1),
+    ("Foundations · its functional equation Φ_c(f_c z) = Φ_c(z)² on {G_c > G_c(0)}",
+     FOUNDATION_THEOREMS["bottcherU_fc"], 1),
+    ("Foundations · log |Φ_c(z)| = G_c(z) on {G_c > G_c(0)}: the extended coordinate has the Green function as modulus",
+     FOUNDATION_THEOREMS["log_norm_bottcherU"], 1),
+    ("Foundations · the Green function is jointly continuous in (c, z) at escaping points",
+     FOUNDATION_THEOREMS["continuousAt_green_of_not_mem_K"], 1),
+    ("Foundations · the logarithm ℓ_c(z) of 1 + c/z² on {G_c > G_c(0)} is jointly continuous in (c, z) "
+     "(open-closed argument along the connected set {G_c > G_c(0)})",
+     FOUNDATION_THEOREMS["continuousAt_ellOut"], 1),
+    ("Foundations · the Douady-Hubbard coordinate Φ_M(c) = Φ_c(c) is continuous on ℂ ∖ M",
+     FOUNDATION_THEOREMS["continuousAt_phiMExt"], 1),
+    ("Foundations · a continuous m-th root of a nonvanishing holomorphic function is holomorphic "
+     "(roots of unity form a discrete set)",
+     FOUNDATION_THEOREMS["differentiableAt_of_pow_eq"], 1),
+    ("Foundations · Φ_M is holomorphic on ℂ ∖ M (extension of the Douady-Hubbard coordinate to the whole "
+     "complement of the Mandelbrot set)",
+     FOUNDATION_THEOREMS["phiMExt_differentiableOn"], 1),
+    ("Foundations · log |Φ_M(c)| = G_c(c) on ℂ ∖ M",
+     FOUNDATION_THEOREMS["log_norm_phiMExt"], 1),
+    ("Foundations · Φ_M = ± Φ_M^{near ∞} for ‖c‖ > 50 (the extension agrees with the series near infinity)",
+     FOUNDATION_THEOREMS["phiMExt_eq_sign_phiM"], 1),
+    ("Foundations · uniform rate of convergence of the potentials: |2⁻ⁿ log max 1 ‖f_cⁿ z‖ − G_c(z)| ≤ C(c)/2ⁿ for all z",
+     FOUNDATION_THEOREMS["dist_potential_seq_green_le"], 1),
+    ("Foundations · (c, z) ↦ G_c(z) is jointly continuous on all of ℂ × ℂ (including the filled Julia sets)",
+     FOUNDATION_THEOREMS["continuous_green_joint"], 1),
+    ("Foundations · the bands {a ≤ G_c(c) ≤ b} of the parameter plane are compact (properness of Φ_M)",
+     FOUNDATION_THEOREMS["isCompact_greenM_band"], 1),
+    ("Foundations · the complement of the Mandelbrot set is connected (bounded components are excluded by the "
+     "maximum principle for the polynomials c ↦ f_cⁿ(c))",
+     FOUNDATION_THEOREMS["isConnected_compl_mandelbrot"], 1),
+    ("Foundations · Φ_M : ℂ ∖ M → {|w| > 1} is proper: preimages of compact sets are compact",
+     FOUNDATION_THEOREMS["isCompact_phiMExt_preimage"], 1),
+    ("Foundations · Φ_M maps ℂ ∖ M onto {|w| > 1} (open mapping theorem plus properness)",
+     FOUNDATION_THEOREMS["phiMExt_surjective"], 1),
+    ("Foundations · Φ_M : ℂ ∖ M → {|w| > 1} is a proper holomorphic map (the hypotheses of the degree machinery)",
+     FOUNDATION_THEOREMS["properHolomorphic_phiMExt"], 1),
+    ("Foundations · Φ_M is injective on ℂ ∖ M (Rouché fibre bound against a regular fibre far from M)",
+     FOUNDATION_THEOREMS["phiMExt_injOn"], 1),
+    ("Foundations · Φ_M' ≠ 0 on ℂ ∖ M: the total zero count of Φ_M − w is 1 over every w",
+     FOUNDATION_THEOREMS["deriv_phiMExt_ne_zero"], 1),
+    ("Foundations · Φ_M is an open map on ℂ ∖ M, so its inverse is continuous: Φ_M is a homeomorphism onto {|w| > 1}",
+     FOUNDATION_THEOREMS["isOpenMap_phiMExt"], 1),
+    ("Foundations · the equipotentials {G_c(c) = t}, t > 0, of the parameter plane are connected (images of circles)",
+     FOUNDATION_THEOREMS["isConnected_equipotential"], 1),
+    ("Foundations · the filled parameter equipotentials {G_c(c) ≤ t} are connected",
+     FOUNDATION_THEOREMS["isPreconnected_sublevel_greenM"], 1),
+    ("Foundations · the Mandelbrot set is connected (Douady–Hubbard), as a nested intersection of compact connected sets",
+     FOUNDATION_THEOREMS["isConnected_mandelbrot_set"], 1),
+    ("Foundations · a nested sequence of compact connected planar sets has connected intersection",
+     FOUNDATION_THEOREMS["isPreconnected_iInter_antitone"], 1),
+    ("Foundations · parameter rays R_θ(r) = Φ_M⁻¹(r e^{2πiθ}): G_c(c) = log r along the ray",
+     FOUNDATION_THEOREMS["greenM_paraRay"], 1),
+    ("Foundations · parameter rays are continuous curves in ℂ ∖ M",
+     FOUNDATION_THEOREMS["continuousOn_paraRay"], 1),
+    ("Foundations · parameter rays are disjoint and injective: R_θ(r) = R_θ'(r') iff r e^{2πiθ} = r' e^{2πiθ'}",
+     FOUNDATION_THEOREMS["paraRay_eq_iff"], 1),
+    ("Foundations · the accumulation set of a parameter ray at r ↓ 1 lies in the Mandelbrot set",
+     FOUNDATION_THEOREMS["rayAccum_subset_mandelbrot"], 1),
+    ("Foundations · the accumulation set of a parameter ray is compact",
+     FOUNDATION_THEOREMS["isCompact_rayAccum"], 1),
+    ("Foundations · the accumulation set of a parameter ray is non-empty and connected",
+     FOUNDATION_THEOREMS["isConnected_rayAccum"], 1),
+    ("Foundations · for c ∉ M the Böttcher coordinate is injective on {G_c > G_c(0)} (oddness, then the functional equation)",
+     FOUNDATION_THEOREMS["bottcherU_injOn"], 1),
+    ("Foundations · for c ∉ M the Böttcher coordinate maps {G_c > G_c(0)} onto {|w| > exp G_c(0)}",
+     FOUNDATION_THEOREMS["bottcherU_surjOn"], 1),
+    ("Foundations · the inverse Böttcher coordinate is continuous: dynamical rays of f_c, c ∉ M, down to the critical level",
+     FOUNDATION_THEOREMS["continuousOn_psiC"], 1),
+    ("Foundations · parameter–dynamical dictionary: on the parameter ray R_θ(r) the critical value lies on the dynamical ray of angle θ at level r",
+     FOUNDATION_THEOREMS["dynRayOut_paraRay"], 1),
+    ("Foundations · dynamical rays depend continuously on the parameter, across the boundary of M: (c, ξ, s) ↦ γ_c(ξ, s) is continuous on {s > exp G_c(0)}",
+     FOUNDATION_THEOREMS["continuousOn_dynRay"], 1),
+    ("Foundations · stability of landing at a repelling point: a preperiodic parameter ray accumulates only at Misiurewicz parameters f^{k+p}(c) = f^k(c) whose periodic ray lands at a repelling point",
+     FOUNDATION_THEOREMS["iterate_eq_of_accum"], 1),
+    ("Foundations · the canonical inverse Böttcher coordinate is an inverse Böttcher coordinate and lands periodic rays; an accumulation point of a preperiodic parameter ray is Misiurewicz or has an indifferent landing point",
+     FOUNDATION_THEOREMS["iterate_eq_or_indifferent"], 1),
+    ("Foundations · a preperiodic parameter ray accumulates at a single point unless the periodic ray of the accumulation parameter lands at an indifferent point (the Misiurewicz set is finite)",
+     FOUNDATION_THEOREMS["rayAccum_subsingleton_of_no_indifferent"], 1),
+    ("Foundations · the Snail Lemma (Douady–Sullivan): a holomorphic germ with multiplier of modulus 1 other than 1 admits no path converging to its fixed point and mapped into itself by the germ (proved without the Jordan curve theorem: an invariant region in the logarithmic plane, cut out by a crossing lemma from Brouwer's theorem, plus a Schwarz–Cauchy argument)",
+     FOUNDATION_THEOREMS["snail_lemma"], 1),
+    ("Foundations · a periodic ray landing at an indifferent point lands at a point of multiplier exactly 1 (Snail Lemma applied along the ray, with a continuous logarithm of the ray by lifting through exp); an accumulation point of a preperiodic parameter ray is Misiurewicz or has a parabolic landing point",
+     FOUNDATION_THEOREMS["iterate_eq_or_parabolic"], 1),
+    ("Foundations · landing of preperiodic parameter rays: the accumulation set of R_θ is a single point for every preperiodic θ (the parameters with a fixed point of multiplier 1 of f^p are the zeros of a resultant, hence finite; Misiurewicz parameters are finite; the set is connected)",
+     FOUNDATION_THEOREMS["rayAccum_subsingleton_preperiodic"], 1),
+    ("Foundations · every rational parameter ray, periodic or preperiodic, accumulates at a single point (a rational angle is eventually periodic under doubling; the case k = 0 covers periodic angles)",
+     FOUNDATION_THEOREMS["rayAccum_subsingleton_of_rat"], 1),
+    ("Foundations · parapuzzle, first step: two parameter rays landing at one point separate the exterior sectors of the Mandelbrot set (the separation theorem of the dynamical plane generalised to an abstract exterior coordinate; the inverse Riemann map of the exterior of M is one)",
+     FOUNDATION_THEOREMS["para_rays_separate"], 1),
+    ("Foundations · parapuzzle, second step: the wake of a pair of parameter rays landing at one point is an open connected set whose boundary lies on the two rays and their landing point, and whose part in the exterior of the Mandelbrot set is exactly the sector between the rays",
+     FOUNDATION_THEOREMS["wake_diff_M"], 1),
+    ("Foundations · the root of a wake is parabolic: a centre lies in the interior of the Mandelbrot set, so an accumulation point of a periodic parameter ray is a parabolic parameter whose periodic dynamical ray lands at a fixed point of multiplier exactly 1",
+     FOUNDATION_THEOREMS["rayAccum_periodic_parabolic"], 1),
+    ("Foundations · landing of periodic rays is continuous at repelling points; on a preconnected set of non-parabolic parameters two rays land together everywhere or nowhere",
+     FOUNDATION_THEOREMS["landing_together_dichotomy"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

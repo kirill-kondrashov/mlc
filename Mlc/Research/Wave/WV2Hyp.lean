@@ -199,10 +199,13 @@ theorem hypDist_disc {R r : ℝ} (hr : 0 ≤ r) (hrR : r < R) :
     ring
   have hcont : IntervalIntegrable (fun t : ℝ => 2 * R / (R ^ 2 - t ^ 2)) MeasureTheory.volume 0 r := by
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div continuousOn_const (by fun_prop)
+    have hc2 : ContinuousOn (fun t : ℝ => R ^ 2 - t ^ 2) (Set.uIcc 0 r) :=
+      (continuous_const.sub (continuous_pow 2)).continuousOn
+    refine ContinuousOn.div continuousOn_const hc2 ?_
     intro t ht
     rw [Set.uIcc_of_le hr] at ht
-    nlinarith [ht.1, ht.2]
+    have hpos : 0 < R ^ 2 - t ^ 2 := by nlinarith [ht.1, ht.2]
+    exact hpos.ne'
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont]
   simp only [add_zero, sub_zero, Real.log_div (by linarith : R + r ≠ 0) (by linarith : R - r ≠ 0)]
   ring

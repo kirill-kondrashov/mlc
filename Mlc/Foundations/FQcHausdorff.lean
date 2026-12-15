@@ -196,7 +196,7 @@ private lemma exists_open_projected_length_bound {γ : ℝ → F} (hγ : ContDif
   have hm : MonotoneOn (p ∘ γ) (ball x r) :=
     monotoneOn_of_hasDerivWithinAt_nonneg (convex_ball x r)
       (p.continuous.comp hγ.continuous).continuousOn (fun t _ => (hd t).hasDerivWithinAt)
-      (fun t ht => (mul_nonneg hq (norm_nonneg _)).trans (hball (interior_subset ht)).le)
+      (fun t ht => (mul_nonneg hq (norm_nonneg _)).trans (show q * ‖deriv γ t‖ < p (deriv γ t) from hball (interior_subset ht)).le)
   refine ⟨ball x r, isOpen_ball, fun _ => mem_ball_self hr, fun D hD hDm => ?_⟩
   have hLip : LipschitzWith 1 p := by
     have hp' : ‖p‖₊ = 1 := NNReal.eq hp

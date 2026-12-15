@@ -344,7 +344,7 @@ lemma exists_tile_index (n : ℕ) (hn : 1 ≤ n) {t : ℝ} (h0 : 0 ≤ t) (h1 : 
       rw [hcast]; linarith
 
 /-- Parameters of `M` that are not interior points. -/
-def Unresolved : Set ℂ := MandelbrotSet \ interior MandelbrotSet
+noncomputable def Unresolved : Set ℂ := MandelbrotSet \ interior MandelbrotSet
 
 lemma orbit_conj (c : ℂ) (n : ℕ) : orbit (conj c) 0 n = conj (orbit c 0 n) := by
   induction n with

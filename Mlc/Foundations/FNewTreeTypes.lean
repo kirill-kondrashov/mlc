@@ -40,7 +40,7 @@ theorem card_add_two_le_of_isTree (G : SimpleGraph V) [DecidableRel G.Adj] (hG :
     (S : Finset V) (hbranch : ∀ v, v ∉ S → 3 ≤ G.degree v) (h2 : 2 ≤ Fintype.card V) :
     Fintype.card V + 2 ≤ 2 * S.card := by
   have hnt : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
-  have hpos : ∀ v, 1 ≤ G.degree v := fun v => hG.isConnected.preconnected.degree_pos_of_nontrivial v
+  have hpos : ∀ v, 1 ≤ G.degree v := fun v => hG.connected.preconnected.degree_pos_of_nontrivial v
   have hsum := G.sum_degrees_eq_twice_card_edges
   have hE := hG.card_edgeFinset
   rw [← Finset.sum_add_sum_compl S] at hsum

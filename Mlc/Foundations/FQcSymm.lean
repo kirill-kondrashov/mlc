@@ -50,8 +50,7 @@ theorem circle_meets_of_isPreconnected {E : Set ℂ} (hE : IsPreconnected E) (h0
   have hconn : IsPreconnected ((fun z : ℂ => ‖z‖) '' E) := hE.image _ continuous_norm.continuousOn
   have := hconn.Icc_subset (mem_image_of_mem (fun z : ℂ => ‖z‖) h0)
     (mem_image_of_mem (fun z : ℂ => ‖z‖) hw)
-  rw [show (fun z : ℂ => ‖z‖) 0 = 0 from norm_zero, show (fun z : ℂ => ‖z‖) w = r from hwr]
-    at this
+  simp only [norm_zero, hwr] at this
   obtain ⟨z, hz, hzρ⟩ := this hρ
   exact ⟨z, hz, mem_sphere_zero_iff_norm.2 hzρ⟩
 
@@ -68,7 +67,7 @@ theorem Icc_subset_circSymm {E : Set ℂ} (hE : IsPreconnected E) (h0 : (0 : ℂ
     refine ⟨by simp only []; exact_mod_cast h.ne', ?_, ?_⟩
     · rw [hn]; exact circle_meets_of_isPreconnected hE h0 hr hx
     · rw [Complex.arg_ofReal_of_nonneg h.le, abs_zero, mul_zero, ENNReal.ofReal_zero]
-      exact zero_le _
+      exact zero_le
 
 /-! ### The condenser capacity -/
 

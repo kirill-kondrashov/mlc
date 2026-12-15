@@ -217,7 +217,7 @@ lemma hasDerivAt_mobius {z : ℂ} (hz : 1 - (s : ℂ) * z ≠ 0) :
   have h2 : HasDerivAt (fun w : ℂ => 1 - (s : ℂ) * w) (-(s : ℂ)) z := by
     simpa using ((hasDerivAt_id z).const_mul (s : ℂ)).const_sub 1
   have h := h1.div h2 hz
-  convert h using 1
+  refine h.congr_deriv ?_
   ring
 
 lemma measurable_mobius (s : ℝ) : Measurable (mobius s) := by

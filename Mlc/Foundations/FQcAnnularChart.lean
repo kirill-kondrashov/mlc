@@ -43,7 +43,10 @@ theorem exists_annular_subinterval {X : Type*} [TopologicalSpace X] {K O : Set X
     exact hp.mono hsub
   have hclosed : MapsTo p (Icc u v) (closure O \ interior K) := fun t ht =>
     ⟨closure_mono diff_subset (hcl ht),
-      by simpa only [closure_compl] using closure_mono (diff_subset_compl O K) (hcl ht)⟩
+      by
+        have := closure_mono (diff_subset_compl O K) (hcl ht)
+        rw [closure_compl] at this
+        exact this⟩
   exact ⟨u, v, hu.1.1, huv, hvab.2, ⟨subset_closure hu.2, (hclosed (left_mem_Icc.mpr huv.le)).2⟩,
     hO.frontier_eq ▸ ⟨(hclosed (right_mem_Icc.mpr huv.le)).1, hv.2⟩, hmid, hclosed⟩
 

@@ -137,10 +137,10 @@ theorem differentiable_phaseParameter (l : ℕ) :
       refine ⟨?_, fun w hw => ?_⟩
       · have := ih.2 (fun c => c) differentiable_id
         simp only [Function.iterate_succ_apply']
-        simpa [fc] using (this.pow 2).add differentiable_id
+        simpa [fc] using (this.fun_pow 2).add differentiable_id
       · have := ih.2 w hw
         simp only [Function.iterate_succ_apply']
-        simpa [fc] using (this.pow 2).add differentiable_id
+        simpa [fc] using (this.fun_pow 2).add differentiable_id
   exact (key l).1
 
 open MeasureTheory ENNReal MLC.Research in

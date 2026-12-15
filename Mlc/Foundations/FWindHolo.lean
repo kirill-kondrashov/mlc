@@ -203,6 +203,6 @@ theorem rouche_disc {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
   rw [← argument_principle_disc hR hf hf0 γf (fun t => rfl),
     ← argument_principle_disc hR hg hg0 γg (fun t => rfl)]
   exact windingNumber_eq_of_leash γf γg 0 (by simp [γf, circleLoop_zero, circleLoop_one])
-    (by simp [γg, circleLoop_zero, circleLoop_one]) (fun t => by simpa using h _ (hsph t))
+    (by simp [γg, circleLoop_zero, circleLoop_one]) (fun t => by simpa [γf, γg] using h _ (hsph t))
 
 end MLC.Foundations.Wind

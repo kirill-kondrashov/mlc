@@ -140,7 +140,7 @@ lemma curveMeasure_radialSeg {r R : ℝ} (hrR : r < R) (θ : ℝ) :
     Measure.restrict_apply (hm hS), trace_radialSeg hrR, inter_comm, ← image_inter_preimage,
     (isometry_pol_left θ).hausdorffMeasure_image (Or.inl zero_le_one), hausdorffMeasure_real,
     inter_comm]
-  exact measure_congr ((ae_eq_refl _).inter Ioc_ae_eq_Icc.symm)
+  exact measure_congr (ae_eq_set_inter (by rfl) Ioc_ae_eq_Icc.symm)
 
 lemma radialSeg_mem {r R : ℝ} (hr : 0 < r) (hrR : r < R) (θ : ℝ) :
     radialSeg r R θ ∈ annulusFamily r R ∧ IsRectifiable (radialSeg r R θ) := by

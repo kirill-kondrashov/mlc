@@ -189,7 +189,8 @@ lemma rhoArea_gluedMetric_le (m : Measure α) (hΩ₁ : MeasurableSet Ω₁)
       _ = c ^ 2 * rhoArea m ρ := lintegral_const_mul _ (hρ.pow_const 2)
   rw [rhoArea]
   simp only [key]
-  rw [lintegral_add_left ((measurable_const.mul (hρ₁.pow_const 2)).indicator hΩ₁)]
+  have hm : Measurable (fun y => c₁ ^ 2 * ρ₁ y ^ 2) := measurable_const.mul (hρ₁.pow_const 2)
+  rw [lintegral_add_left (hm.indicator hΩ₁)]
   exact add_le_add (hle Ω₁ c₁ ρ₁ hρ₁) (hle Ω₂ c₂ ρ₂ hρ₂)
 
 lemma sq_div_self_of_ne {r : ℝ≥0∞} (h0 : r ≠ 0) (htop : r ≠ ⊤) : r ^ 2 / r = r := by
@@ -218,7 +219,7 @@ lemma series_main {m : Measure α} {Γ Γ₁ Γ₂ : Set (Measure α)} (hΩ₁ :
   set A₂ := rhoArea m ρ₂
   rcases eq_or_ne (ℓ₁ ^ 2 / A₁ + ℓ₂ ^ 2 / A₂) 0 with h0 | h0
   · rw [h0]
-    exact zero_le _
+    exact zero_le
   set ρ := gluedMetric Ω₁ Ω₂ (ℓ₁ / A₁) (ℓ₂ / A₂) ρ₁ ρ₂
   have hlen : ℓ₁ ^ 2 / A₁ + ℓ₂ ^ 2 / A₂ ≤ minLength ρ Γ := by
     refine le_minLength fun μ hμ => ?_

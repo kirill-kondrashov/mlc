@@ -100,7 +100,7 @@ theorem prevPeriod_ge_two_pow (q : ℕ → ℝ) (h2 : ∀ i, 1 ≤ i → 2 ≤ q
   calc (2 : ℝ) ^ (i - 1) = ∏ _l ∈ Finset.Ico 1 i, (2 : ℝ) := by
         rw [Finset.prod_const, hcard]
     _ ≤ ∏ l ∈ Finset.Ico 1 i, q l :=
-        Finset.prod_le_prod (fun _ _ => by norm_num) fun l hl => h2 l (Finset.mem_Ico.1 hl).1
+        Finset.prod_le_prod₀ (fun _ _ => by norm_num) fun l hl => h2 l (Finset.mem_Ico.1 hl).1
 
 /-- **Bounded denominators give an unbounded loss.** If `2 ≤ q_i ≤ Q` for all `i ≥ 1`, then
 `k_i / q_i ≥ 2^{i-1} / Q` is unbounded: the Pommerenke–Levin–Yoccoz inequality, applied to the

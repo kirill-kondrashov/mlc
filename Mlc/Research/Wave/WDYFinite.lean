@@ -282,8 +282,9 @@ theorem analyticOrderAt_le_fiberMult {f : ℂ → ℂ} {S : Set ℂ} {w z₀ : �
   set o : ℂ → ℕ∞ := fun z => analyticOrderAt (fun x => f x - w) z with ho
   have hz : z₀ ∈ T := ⟨hz₀, hfw⟩
   have hfin : (T ∩ Function.support o).Finite := by
-    have h1 := finite_support_of_finsum_ne_zero (by rwa [finsum_mem_def] at hne)
-    rwa [Set.support_indicator] at h1
+    have h1 := hasFiniteSupport_of_finsum_ne_zero (by rwa [finsum_mem_def] at hne)
+    have h1' : (Function.support (T.indicator o)).Finite := h1
+    rwa [Set.support_indicator] at h1'
   have hsplit : ∑ᶠ z ∈ T, o z = o z₀ + ∑ᶠ z ∈ T \ {z₀}, o z := by
     conv_lhs => rw [← Set.insert_diff_self_of_mem hz]
     exact finsum_mem_insert' o (by simp)

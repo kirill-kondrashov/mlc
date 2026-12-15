@@ -66,7 +66,9 @@ lemma dilatation_of_comp_mul (A D : ℂ →L[ℝ] ℂ) (w : ℂ) (hAD : ∀ z, A
     rw [h1, hAD z]
     simp [mulCLM_apply', mul_comm]
   have hdetD : D.det = B.det * ‖w‖ ^ 2 := by
-    rw [hD, ContinuousLinearMap.det, ContinuousLinearMap.coe_comp, LinearMap.det_comp,
+    rw [hD, ContinuousLinearMap.det,
+      show ((B.comp (mulCLM w) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ)
+        = (B : ℂ →ₗ[ℝ] ℂ) ∘ₗ (mulCLM w : ℂ →ₗ[ℝ] ℂ) from rfl, LinearMap.det_comp,
       ← ContinuousLinearMap.det, ← ContinuousLinearMap.det, det_mulCLM]
   have hnorm : ‖D‖ ≤ ‖B‖ * ‖w‖ := by
     calc ‖D‖ = ‖B.comp (mulCLM w)‖ := by rw [← hD]

@@ -59,10 +59,13 @@ theorem hyperbolic_exterior_length {r₁ r₂ : ℝ} (h1 : 1 < r₁) (h : r₁ �
     ring
   have hint : IntervalIntegrable (fun r : ℝ => 2 / (r ^ 2 - 1)) volume r₁ r₂ := by
     have hcont : ContinuousOn (fun r : ℝ => 2 / (r ^ 2 - 1)) (Set.uIcc r₁ r₂) := by
-      apply ContinuousOn.div continuousOn_const (by fun_prop)
+      have hc2 : ContinuousOn (fun r : ℝ => r ^ 2 - 1) (Set.uIcc r₁ r₂) :=
+        ((continuous_pow 2).sub continuous_const).continuousOn
+      refine ContinuousOn.div continuousOn_const hc2 ?_
       intro x hx
       have hx1 : 1 < x := hpos x hx
-      nlinarith
+      have hx2 : 0 < x ^ 2 - 1 := by nlinarith
+      exact hx2.ne'
     exact hcont.intervalIntegrable
   rw [integral_eq_sub_of_hasDerivAt hderiv hint]
   have e1 : Real.log ((r₂ - 1) / (r₂ + 1)) = Real.log (r₂ - 1) - Real.log (r₂ + 1) :=

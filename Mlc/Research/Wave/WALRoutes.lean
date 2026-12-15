@@ -212,7 +212,7 @@ theorem attractorDatum_example : Nonempty (AttractorDatum ℝ exampleTower) := b
             attracted := ?_
             width_eq := fun k => ?_ }⟩
   · refine Continuous.lowerSemicontinuous ?_
-    exact continuous_const.div (continuous_const.add (continuous_pow 2)) fun x => by positivity
+    exact continuous_const.div (continuous_const.add (continuous_pow 2)) fun x => by show (1 : ℝ) + x ^ 2 ≠ 0; positivity
   · intro x hx
     rw [mem_singleton_iff] at hx
     subst hx

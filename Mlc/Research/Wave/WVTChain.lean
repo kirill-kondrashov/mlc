@@ -74,14 +74,14 @@ theorem two_pow_le_period {s : ℕ} (hs : s ≤ C.n + 1) : 2 ^ s ≤ C.period s 
   unfold period
   calc 2 ^ s = ∏ _j ∈ range s, 2 := by simp
     _ ≤ ∏ j ∈ range s, C.rel j :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) fun j hj =>
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) fun j hj =>
         C.two_le j (by have := Finset.mem_range.1 hj; omega)
 
 theorem period_le_pow {P : ℕ} (hP : ∀ s, s ≤ C.n → C.rel s ≤ P) {s : ℕ} (hs : s ≤ C.n + 1) :
     C.period s ≤ P ^ s := by
   unfold period
   calc ∏ j ∈ range s, C.rel j ≤ ∏ _j ∈ range s, P :=
-        Finset.prod_le_prod (fun _ _ => Nat.zero_le _) fun j hj =>
+        Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) fun j hj =>
           hP j (by have := Finset.mem_range.1 hj; omega)
     _ = P ^ s := by simp
 

@@ -58,8 +58,8 @@ theorem differentiableAt_of_exp_eq {g h : ℂ → ℂ} {z₀ : ℂ} (hg : Differ
   have hdc : ContinuousAt (fun z => h z - L z) z₀ := hh.sub (continuousAt_const.add hgc)
   have hd0 : h z₀ - L z₀ = 0 := by simp [hL, div_self hg0]
   have hsmall : ∀ᶠ z in 𝓝 z₀, ‖h z - L z‖ < 2 * Real.pi := by
-    have := hdc.norm.eventually (gt_mem_nhds (a := ‖h z₀ - L z₀‖) (b := 2 * Real.pi)
-      (by rw [hd0, norm_zero]; positivity))
+    have := hdc.norm.eventually (gt_mem_nhds (a := 2 * Real.pi) (b := ‖h z₀ - L z₀‖)
+      (by rw [hd0, norm_zero]; linarith [Real.pi_pos]))
     exact this
   have hne : ∀ᶠ z in 𝓝 z₀, g z ≠ 0 := hg.continuousAt.eventually_ne hg0
   have heq : h =ᶠ[𝓝 z₀] L := by
@@ -80,7 +80,7 @@ theorem exists_log_of_isSimplyConnected {U : Set ℂ} (hU : IsOpen U) (hsc : IsS
     {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g U) (hg0 : ∀ z ∈ U, g z ≠ 0) :
     ∃ h : ℂ → ℂ, DifferentiableOn ℂ h U ∧ ∀ z ∈ U, exp (h z) = g z := by
   haveI : SimplyConnectedSpace U := hsc
-  haveI : LocPathConnectedSpace U := hU.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
   obtain ⟨a₀⟩ : Nonempty U := inferInstance
   let f : C(U, ℂ) := ⟨U.restrict g, hg.continuousOn.restrict⟩
   have he : exp (log (g a₀)) = f a₀ := Complex.exp_log (hg0 a₀ a₀.2)
@@ -91,7 +91,8 @@ theorem exists_log_of_isSimplyConnected {U : Set ℂ} (hU : IsOpen U) (hsc : IsS
   have hexp : ∀ z ∈ U, exp (h z) = g z := by
     intro z hz
     have := congrFun hF ⟨z, hz⟩
-    simpa [hh, hz, f] using this
+    have e1 : h z = F ⟨z, hz⟩ := by simp [hh, hz]
+    rw [e1]; exact this
   have hcont : ContinuousOn h U := by
     rw [continuousOn_iff_continuous_restrict]
     convert F.continuous using 1

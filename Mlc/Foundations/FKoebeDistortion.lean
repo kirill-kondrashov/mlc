@@ -25,9 +25,11 @@ open Complex Set Metric Filter Topology
 theorem hasDerivAt_log_norm {F : ℝ → ℂ} {F' : ℂ} {t : ℝ} (hF : HasDerivAt F F' t)
     (hne : F t ≠ 0) : HasDerivAt (fun s => Real.log ‖F s‖) ((F' / F t).re) t := by
   have hre : HasDerivAt (fun s => (F s).re) F'.re t := by
-    simpa using Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hF
+    have := Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hF
+    exact this
   have him : HasDerivAt (fun s => (F s).im) F'.im t := by
-    simpa using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hF
+    have := Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hF
+    exact this
   have hn : HasDerivAt (fun s => (F s).re ^ 2 + (F s).im ^ 2)
       ((2 : ℕ) * (F t).re ^ (2 - 1) * F'.re + (2 : ℕ) * (F t).im ^ (2 - 1) * F'.im) t :=
     (hre.pow 2).add (him.pow 2)
@@ -130,9 +132,8 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
     have h2 : 0 < 1 - t := by linarith [ht.2]
     have := (((hasDerivAt_id t).const_add 1).log h1.ne').sub
       ((((hasDerivAt_id t).const_sub 1).log h2.ne').const_mul 3)
-    convert this using 1
-    simp
-    ring
+    refine this.congr_deriv ?_
+    simp <;> ring
   have hB2 : ∀ t ∈ Icc (0 : ℝ) r, HasDerivAt (fun s => -Real.log (1 - s) + 3 * Real.log (1 + s))
       (1 / (1 - t) + 3 / (1 + t)) t := by
     intro t ht
@@ -140,9 +141,8 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
     have h2 : 0 < 1 - t := by linarith [ht.2]
     have := ((((hasDerivAt_id t).const_sub 1).log h2.ne').neg).add
       ((((hasDerivAt_id t).const_add 1).log h1.ne').const_mul 3)
-    convert this using 1
-    simp
-    ring
+    refine this.congr_deriv ?_
+    simp <;> ring
   have hrmem : r ∈ Icc (0 : ℝ) r := ⟨hr0, le_rfl⟩
   constructor
   · -- lower bound via `-log|f'|`
@@ -164,10 +164,8 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
           have h3 : 1 - t ^ 2 ≠ 0 := by nlinarith [ht.1]
           field_simp
           ring
-        simp only
         rw [e]
         linarith) hrmem
-    simp only at this
     linarith
   · have := image_le_of_deriv_right_le_deriv_boundary (a := 0) (b := r)
       (f := fun s : ℝ => Real.log ‖deriv f (s * u)‖)
@@ -186,7 +184,6 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
           have h3 : 1 - t ^ 2 ≠ 0 := by nlinarith [ht.1]
           field_simp
           ring
-        simp only
         rw [e]
         exact hhi) hrmem
     simpa using this

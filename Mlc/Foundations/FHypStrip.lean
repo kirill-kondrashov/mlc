@@ -74,8 +74,10 @@ end DiscChart
 /-- The vertical strip `{0 < Re ζ < L}`. -/
 def strip (L : ℝ) : Set ℂ := {ζ | 0 < ζ.re ∧ ζ.re < L}
 
-theorem isOpen_strip (L : ℝ) : IsOpen (strip L) :=
-  (isOpen_lt continuous_const Complex.continuous_re).inter
+theorem isOpen_strip (L : ℝ) : IsOpen (strip L) := by
+  have h : strip L = {ζ : ℂ | 0 < ζ.re} ∩ {ζ : ℂ | ζ.re < L} := rfl
+  rw [h]
+  exact (isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt Complex.continuous_re continuous_const)
 
 /-- `E(ζ) = exp (i (π / L) ζ)`, mapping the strip onto the upper half plane. -/
@@ -154,8 +156,8 @@ theorem hasDerivAt_stripExp (ζ : ℂ) :
     HasDerivAt (stripExp L) (I * ((π / L : ℝ) : ℂ) * stripExp L ζ) ζ := by
   have h := ((hasDerivAt_id ζ).const_mul (I * ((π / L : ℝ) : ℂ))).cexp
   simp only [id, mul_one] at h
-  convert h using 1
-  rw [stripExp]; ring
+  refine h.congr_deriv ?_
+  simp only [stripExp]; ring
 
 /-- The **disc chart of the strip** `S_L`: Cayley after `exp (i π ζ / L)`. -/
 def stripChart : DiscChart (strip L) :=
@@ -177,7 +179,9 @@ theorem stripChart_density {ζ : ℂ} (hζ : ζ ∈ strip L) :
     (stripChart hL).density ζ = (π / L) / Real.sin (π / L * ζ.re) := by
   obtain ⟨h1, h2⟩ := mul_re_mem_Ioo hL hζ
   have hs := Real.sin_pos_of_pos_of_lt_pi h1 h2
-  rw [stripChart, DiscChart.comp_density _ _ _ _ _ _ _ _ hζ,
+  rw [stripChart]
+  erw [DiscChart.comp_density _ _ _ _ _ _ _ _ hζ]
+  rw [
     DiscChart.upperHalfPlane_density (stripExp_im_pos hL hζ), (hasDerivAt_stripExp (L := L) ζ).deriv,
     norm_mul, norm_mul, norm_stripExp, stripExp_im, Complex.norm_I, one_mul, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (by positivity : 0 < π / L)]

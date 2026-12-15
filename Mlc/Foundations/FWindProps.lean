@@ -62,7 +62,7 @@ theorem logChange_eq_of_leash (γ₁ γ₂ : C(𝕀, ℂ)) (z : ℂ)
   obtain ⟨L, hL⟩ := exists_lift γ₂ h₂
   set q : 𝕀 → ℂ := fun t => (γ₁ t - z) / (γ₂ t - z) with hq_def
   have hq_cont : Continuous q := by
-    refine Continuous.div (by fun_prop) (by fun_prop) h₂'
+    exact (γ₁.continuous.sub continuous_const).div (γ₂.continuous.sub continuous_const) h₂'
   have hq_ball : ∀ t, q t ∈ ball (1 : ℂ) 1 := fun t => by
     rw [mem_ball, dist_eq_norm, hq_def]
     have : (γ₁ t - z) / (γ₂ t - z) - 1 = (γ₁ t - γ₂ t) / (γ₂ t - z) := by

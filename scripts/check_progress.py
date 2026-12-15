@@ -2,7 +2,10 @@
 """The pre-commit policy of the proof progress and the check of the progress ledger.
 
     check_progress.py            the hook: a commit that stages Lean sources must improve
-                                 at least one progress metric and worsen none; the hook
+                                 at least one progress metric and worsen none (a commit that
+                                 also stages `lean-toolchain` or `lake-manifest.json`, i.e. a
+                                 toolchain or Mathlib upgrade with its compatibility fixes,
+                                 only has to worsen none); the hook
                                  then records the update in the ledger when the ledger lags
                                  the staged tree, and stages docs/progress
     check_progress.py --ledger   the consistency check that CI runs: the ledger is
@@ -42,6 +45,18 @@ def staged_lean_sources(repo_root: Path) -> list[str]:
         for path in proc.stdout.splitlines()
         if path.endswith(".lean") and (path.startswith("Mlc/") or path == "Mlc.lean")
     ]
+
+
+def staged_toolchain_bump(repo_root: Path) -> bool:
+    """True when the staged change moves the Lean toolchain or the dependency manifest."""
+    proc = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--no-renames"],
+        cwd=repo_root,
+        check=True,
+        text=True,
+        capture_output=True,
+    )
+    return any(path in ("lean-toolchain", "lake-manifest.json") for path in proc.stdout.splitlines())
 
 
 def check_ledger(repo_root: Path) -> int:
@@ -131,6 +146,9 @@ def main() -> int:
         or staged_area < head_area - eps
         or staged_classes > head_classes + eps
     )
+    if staged_toolchain_bump(repo_root) and not worse:
+        print("Toolchain or dependency upgrade: no metric worsened, no improvement required.")
+        return record_update(repo_root, staged)
     if worse or not better:
         print(
             "Refusing commit: staged Lean changes must improve at least one of "

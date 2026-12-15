@@ -122,7 +122,6 @@ theorem hurwitz_ne_zero {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
   have hle := Finset.single_le_sum (f := fun z => MeromorphicOn.divisor f (closedBall z₀ R) z)
     (fun z _ => MeromorphicOn.AnalyticOnNhd.divisor_nonneg (hfa.mono hBU) z)
     (show z₀ ∈ hfin.toFinset by simpa using hpos.ne')
-  simp only at hle
   linarith
 
 /-- **Hurwitz's theorem for injective functions**: a locally uniform limit of injective

@@ -126,7 +126,7 @@ theorem width_iterate_le_pow {R : X → X} (hR : G.Restricts G R) {W : X → ℝ
   have hw0 : 0 ≤ w₀ := (hW0 (a 0)).trans (hw 0)
   have h2 : ∏ k ∈ range n, K k ≤ Δ ^ n := by
     calc ∏ k ∈ range n, K k ≤ ∏ _k ∈ range n, Δ :=
-          Finset.prod_le_prod (fun k _ => zero_le_one.trans (G.one_le (hstep k))) fun k _ => hΔ k
+          Finset.prod_le_prod₀ (fun k _ => zero_le_one.trans (G.one_le (hstep k))) fun k _ => hΔ k
       _ = Δ ^ n := by simp
   calc W (R^[n] (a 0)) ≤ (∏ k ∈ range n, K k) * w₀ := h1
     _ ≤ Δ ^ n * w₀ := mul_le_mul_of_nonneg_right h2 hw0

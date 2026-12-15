@@ -48,9 +48,8 @@ theorem continuous_bMap : Continuous bMap := by
 
 theorem hasDerivAt_bMap (u : ℂ) : HasDerivAt bMap (4 * u ^ 3 - 4 * u) u := by
   have h := ((hasDerivAt_pow 4 u).sub ((hasDerivAt_pow 2 u).const_mul 2))
-  convert h using 1
-  simp
-  ring
+  refine h.congr_deriv ?_
+  simp <;> ring
 
 theorem differentiable_bMap : Differentiable ℂ bMap := fun u => (hasDerivAt_bMap u).differentiableAt
 

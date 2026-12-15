@@ -99,6 +99,7 @@ lemma loopMeasure_circleLoop {s : ℝ} (hs : 0 < s) :
     have hm2 : Measurable fun t : ℝ => 2 * π * t := measurable_const.mul measurable_id
     rw [h, ← Measure.map_map hm1 hm2, Real.map_volume_mul_left (by positivity),
       Measure.map_smul, map_sub_right_eq_self, abs_of_pos (by positivity)]
+    all_goals exact hm1.aemeasurable
   have hmap : (volume.restrict (Ioc (0 : ℝ) 1)).map (fun t : ℝ => 2 * π * t - π) =
       ENNReal.ofReal (2 * π)⁻¹ • volume.restrict (Ioo (-π) π) := by
     rw [← hpre, ← Measure.restrict_map hmeas measurableSet_Ioc, hvol, Measure.restrict_smul,
@@ -111,6 +112,9 @@ lemma loopMeasure_circleLoop {s : ℝ} (hs : 0 < s) :
   rw [← ENNReal.ofReal_mul (by positivity)]
   congr 1
   field_simp
+  · exact (measurable_pol_right s).aemeasurable
+  · have hc : circleLoop s = (fun θ : ℝ => pol (s, θ)) ∘ (fun t : ℝ => 2 * π * t - π) := rfl
+    rw [hc]; exact ((measurable_pol_right s).comp hmeas).aemeasurable
 
 /-! ### The circle is run through every point of itself -/
 

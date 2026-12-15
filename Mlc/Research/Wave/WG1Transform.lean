@@ -41,7 +41,7 @@ theorem width_pullback_critical_visits {α β : Type*} [MeasurableSpace α] [Mea
   have h := extWidth_pullback_le hφ hJ hd0 hdtop hmult hcurve
   have hle : ((2 ^ visits q p k n {0} : ℕ) : ℝ≥0∞) ≤ ((2 ^ (n / q + 1) : ℕ) : ℝ≥0∞) := by
     exact_mod_cast critical_degree_le (k := k) hp
-  exact h.trans (mul_le_mul_of_nonneg_right hle (zero_le _))
+  exact h.trans (mul_le_mul_of_nonneg_right hle zero_le)
 
 end
 

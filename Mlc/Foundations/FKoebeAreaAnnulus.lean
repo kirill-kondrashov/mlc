@@ -103,10 +103,13 @@ lemma circleCoeff_extDerivAux_succ (hφ : DifferentiableOn ℂ φ (ball 0 1)) {s
     simpa using hsph z hz
   have hc2 : CircleIntegrable (fun z : ℂ => (1 / (z - 0) ^ (j + 1)) • deriv φ z) 0 s := by
     refine ContinuousOn.circleIntegrable hs0.le ?_
-    refine ContinuousOn.smul ?_ (hd.continuousOn.mono sphere_subset_closedBall)
-    refine ContinuousOn.div continuousOn_const (by fun_prop) fun z hz => ?_
-    simp only [sub_zero]
-    exact pow_ne_zero _ (hsph z hz)
+    have hp : ContinuousOn (fun z : ℂ => (z - 0) ^ (j + 1)) (sphere (0 : ℂ) s) :=
+      ((continuous_id.sub continuous_const).pow _).continuousOn
+    have hf0 := ContinuousOn.div (f := fun _ : ℂ => (1 : ℂ)) (g := fun z : ℂ => (z - 0) ^ (j + 1))
+      continuousOn_const hp (fun z hz => by simp only [sub_zero]; exact pow_ne_zero _ (hsph z hz))
+    have hf : ContinuousOn (fun z : ℂ => 1 / (z - 0) ^ (j + 1)) (sphere (0 : ℂ) s) := hf0
+    have hsm := ContinuousOn.smul hf (hd.continuousOn.mono sphere_subset_closedBall)
+    exact hsm
   rw [hsplit, circleIntegral.integral_sub hc1 hc2,
     circleIntegral.integral_sub_zpow_of_ne (by omega), hd.circleIntegral_one_div_sub_center_pow_smul hs0 j,
     ← iteratedDeriv_succ', coeff, smul_eq_mul, Nat.factorial_succ]
@@ -182,7 +185,7 @@ lemma ofReal_setIntegral_le_setLIntegral {f : ℝ → ℝ} {s : Set ℝ} (hs : M
   · rw [integral_eq_lintegral_of_nonneg_ae ((ae_restrict_iff' hs).2 (Eventually.of_forall h0)) hm]
     exact ENNReal.ofReal_toReal_le
   · rw [integral_non_aestronglyMeasurable hm, ENNReal.ofReal_zero]
-    exact zero_le _
+    exact zero_le
 
 /-- The radial density `2πρ (1 + Σ (j+1)² |b_{j+1}|² ρ^{-2(j+2)})`. -/
 noncomputable def radialDensity (φ : ℂ → ℂ) (N : ℕ) (ρ : ℝ) : ℝ :=

@@ -37,7 +37,7 @@ theorem pow_pos_iff_reach {A : Matrix n n R} (hA : ∀ i j, 0 ≤ A i j) (k : �
     · simp
     · simp [h, Matrix.one_apply_ne h]
   | succ k ih =>
-    rw [pow_succ, mul_apply, reach_succ]
+    rw [pow_succ, Matrix.mul_apply, reach_succ]
     rw [Finset.sum_pos_iff_of_nonneg
       (fun l _ => mul_nonneg (pow_apply_nonneg hA k i l) (hA l j))]
     constructor
@@ -91,13 +91,13 @@ omit [PosMulStrictMono R] [Nontrivial R] in
 nonnegative matrix. -/
 theorem pow_apply_ge_mul {A : Matrix n n R} (hA : ∀ i j, 0 ≤ A i j) (a b : ℕ) (x i j y : n) :
     (A ^ a) x i * A i j * (A ^ b) j y ≤ (A ^ (a + 1 + b)) x y := by
-  rw [pow_add, pow_succ, mul_apply]
+  rw [pow_add, pow_succ, Matrix.mul_apply]
   have hA1 : ∀ m, 0 ≤ (A ^ a * A) x m := fun m => by
-    rw [mul_apply]; exact Finset.sum_nonneg fun l _ => mul_nonneg (pow_apply_nonneg hA a x l) (hA l m)
+    rw [Matrix.mul_apply]; exact Finset.sum_nonneg fun l _ => mul_nonneg (pow_apply_nonneg hA a x l) (hA l m)
   refine le_trans ?_ (Finset.single_le_sum (f := fun m => (A ^ a * A) x m * (A ^ b) m y)
     (fun m _ => mul_nonneg (hA1 m) (pow_apply_nonneg hA b m y)) (Finset.mem_univ j))
   refine mul_le_mul_of_nonneg_right ?_ (pow_apply_nonneg hA b j y)
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   exact Finset.single_le_sum (f := fun l => (A ^ a) x l * A l j)
     (fun l _ => mul_nonneg (pow_apply_nonneg hA a x l) (hA l j)) (Finset.mem_univ i)
 

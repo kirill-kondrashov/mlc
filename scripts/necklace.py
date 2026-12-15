@@ -509,6 +509,51 @@ CLAIMS: tuple[Claim, ...] = (
             "tendsto_diam_zero_iff_volume_kernel_zero",
         ),
     ),
+    Claim(
+        "(N5)",
+        "Fast and generic words",
+        "For every finite word $u$ and every $n$ there is $\\delta(u,n)>0$ such that "
+        "$\\operatorname{diam}M_v<\\delta(u,n)$ implies $\\operatorname{diam}M_{uv}<1/(n+1)$. "
+        "A chain that infinitely often appends a window $v$ with "
+        "$\\operatorname{diam}M_v<\\delta(u,n)$ after its prefix $u$ shrinks, and its centers "
+        "converge. If the windows of a family $S$ have copies of arbitrarily small diameter, the "
+        "chains over $S$ that shrink form a residual subset of $S^{\\mathbb N}$.",
+        "The tuning $\\tau_u$ is continuous (Douady–Hubbard), hence uniformly continuous on the "
+        "compact set $M$; this gives $\\delta(u,n)$. The diameters of a nest decrease, so one "
+        "step below the threshold at a level $n\\ge N$ makes every later copy smaller than "
+        "$1/(N+1)$. The words that reach diameter $1/(k+1)$ form an open set (the condition reads "
+        "a finite prefix) that is dense (append a small window after any prefix); the shrinking "
+        "words contain the intersection over $k$. For the $p/q$-satellites the small copies are "
+        "given by the Yoccoz bound $\\operatorname{diam}L_{p/q}=O(1/q)$. The threshold is not "
+        "effective, so Problem 4.3 is needed only on the slow words.",
+        "mixed",
+        (
+            "exists_diam_copyOf_mul_lt",
+            "tendsto_diam_of_frequently_fast",
+            "exists_limit_of_frequently_fast",
+            "shrinking_mem_residual",
+            "convergent_centre_mem_residual",
+        ),
+    ),
+    Claim(
+        "(N6)",
+        "Zero or one",
+        "Whether a chain shrinks does not depend on its first windows. Hence either every chain "
+        "over a family $S$ of windows shrinks or the chains that do not are dense in "
+        "$S^{\\mathbb N}$, and for independent random windows the probability that the chain "
+        "shrinks is $0$ or $1$.",
+        "The tuning $\\tau_u$ is a homeomorphism of $M$ onto its copy (Douady–Hubbard), so the "
+        "diameters of $\\tau_u(K_n)$ tend to $0$ exactly when those of the nest $K_n$ do. A bad "
+        "chain placed after any finite word stays bad, which gives the density. The set of the "
+        "shrinking chains is a measurable tail event, and Kolmogorov's law applies.",
+        "mixed",
+        (
+            "shrinking_drop_iff",
+            "shrinking_forall_or_dense_compl",
+            "shrinking_eq_iInter_reaches",
+            "shrinking_measure_zero_or_one",
+        ),
+    ),
 )
 
 

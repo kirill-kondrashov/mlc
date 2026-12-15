@@ -45,7 +45,6 @@ theorem isSchlicht_omit (hf : IsSchlicht f) {w : ℂ} (hw : w ∉ f '' ball 0 1)
     rw [h.deriv, hf.map_zero]
     field_simp
     ring_nf
-    rw [← mul_pow, mul_inv_cancel₀ hw0, one_pow]
 
 /-- `a₂(w f/(w - f)) = a₂(f) + 1/w`. -/
 theorem coeff_two_omit (hf : IsSchlicht f) {w : ℂ} (hw : w ∉ f '' ball 0 1) :
@@ -144,8 +143,11 @@ theorem isSchlicht_normalize {ψ : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hρ : 0 < 
     rcases mul_eq_zero.1 this with h0 | h0
     · exact absurd h0 hρc
     · exact sub_eq_zero.1 h0
-  · have h1 := (hψ.differentiableAt (isOpen_ball.mem_nhds (hmaps 0 (mem_ball_self one_pos)))
-      |>.hasDerivAt.comp (0 : ℂ) (haff 0))
+  · have h0ball : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self (by norm_num)
+    have hm0 : c + (ρ : ℂ) * 0 ∈ ball c ρ := hmaps 0 h0ball
+    have hdiff0 : DifferentiableAt ℂ ψ (c + (ρ : ℂ) * 0) :=
+      hψ.differentiableAt (isOpen_ball.mem_nhds hm0)
+    have h1 := HasDerivAt.comp (h := fun z : ℂ => c + (ρ : ℂ) * z) (0 : ℂ) hdiff0.hasDerivAt (haff 0)
     simp only [mul_zero, add_zero] at h1
     have h2 : HasDerivAt (fun z => (ψ (c + ρ * z) - ψ c) / (ρ * deriv ψ c)) _ 0 :=
       (h1.sub_const (ψ c)).div_const _

@@ -211,7 +211,7 @@ end QuasiEquiv
 theorem prod_dilatation_le {D : ℕ → ℝ} {Δ : ℝ} (h0 : ∀ j, 0 ≤ D j) (h1 : ∀ j, D j ≤ Δ) (k : ℕ) :
     ∏ j ∈ range k, D j ≤ Δ ^ k := by
   calc ∏ j ∈ range k, D j ≤ ∏ _j ∈ range k, Δ :=
-        Finset.prod_le_prod (fun j _ => h0 j) (fun j _ => h1 j)
+        Finset.prod_le_prod₀ (fun j _ => h0 j) (fun j _ => h1 j)
     _ = Δ ^ k := by simp
 
 /-- **A submultiplicative distortion with a one-step bound is at most `Δ^k`.** The dilatation of the

@@ -123,10 +123,10 @@ theorem brouwer_of_homeomorph {X : Type*} [TopologicalSpace X] (φ : X ≃ₜ cl
   classical
   let F : ℂ → ℂ := fun z =>
     if h : z ∈ closedBall (0 : ℂ) 1 then (φ (g (φ.symm ⟨z, h⟩)) : ℂ) else 0
-  have hFr : (closedBall (0 : ℂ) 1).restrict F = fun z => (φ (g (φ.symm z)) : ℂ) := by
-    funext z; simp only [Set.restrict_apply, F, dif_pos z.2, Subtype.coe_eta]
+  have hFr : (closedBall (0 : ℂ) 1).domRestrict F = fun z => (φ (g (φ.symm z)) : ℂ) := by
+    funext z; show F (z : ℂ) = _; simp only [F]; rw [dif_pos z.2]
   have hF : ContinuousOn F (closedBall 0 1) := by
-    rw [continuousOn_iff_continuous_restrict, hFr]; fun_prop
+    rw [continuousOn_iff_continuous_domRestrict, hFr]; fun_prop
   obtain ⟨z, hz, hFz⟩ := brouwer_closedBall_unit hF (fun z hz => by
     simp only [F]; rw [dif_pos hz]; exact (φ (g (φ.symm ⟨z, hz⟩))).2)
   refine ⟨φ.symm ⟨z, hz⟩, φ.injective (Subtype.ext ?_)⟩

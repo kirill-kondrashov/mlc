@@ -53,7 +53,6 @@ theorem image_closedBall_subset (hψ : DifferentiableOn ℂ ψ (ball 0 1))
   have hzn : ‖z‖ ≤ ρ := mem_closedBall_zero_iff.1 hz
   have hzb : z ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.2 (hzn.trans_lt hρ1)
   have h := norm_le hS hzb
-  simp only at h
   rw [norm_div] at h
   have hz1 : ‖z‖ < 1 := hzn.trans_lt hρ1
   have hmono : ‖z‖ / (1 - ‖z‖) ^ 2 ≤ ρ / (1 - ρ) ^ 2 := by

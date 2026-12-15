@@ -75,8 +75,8 @@ theorem locallyConnectedSpace_of_isQuotientMap {X Y : Type*} [TopologicalSpace X
 
 /-- The closed unit interval is locally connected (it is a manifold with boundary). -/
 instance : LocallyConnectedSpace unitInterval := by
-  haveI : LocPathConnectedSpace unitInterval :=
-    ChartedSpace.locPathConnectedSpace (EuclideanHalfSpace 1) unitInterval
+  haveI : LocallyPathConnectedSpace unitInterval :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 1) unitInterval
   infer_instance
 
 /-- The closed unit interval as an object of the category of compact Hausdorff spaces. -/
@@ -112,7 +112,7 @@ Thurston and Douady–Hubbard, which is not formalized. -/
 theorem IsPeanoObject.exists_regularEpi {X : CompHaus.{0}} (h : IsPeanoObject X) :
     ∃ f : intervalObject ⟶ X, Nonempty (RegularEpi f) := by
   obtain ⟨f, hf⟩ := h
-  haveI : EffectiveEpi f := ((CompHaus.effectiveEpi_tfae f).out 0 1).2 hf
+  haveI : EffectiveEpi f := ((CompHaus.effectiveEpi_tfae f).out 1 2).2 hf
   exact ⟨f, ⟨regularEpiOfEffectiveEpi f⟩⟩
 
 /-! ### The Mandelbrot set and its boundary -/

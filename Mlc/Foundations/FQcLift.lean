@@ -45,8 +45,8 @@ lemma norm_comp_mulCLM (A : ℂ →L[ℝ] ℂ) {c : ℂ} (hc : c ≠ 0) :
     _ = ‖A.comp (mulCLM c)‖ := by field_simp
 
 lemma det_comp' (A B : ℂ →L[ℝ] ℂ) : (A.comp B).det = A.det * B.det := by
-  rw [ContinuousLinearMap.det, ContinuousLinearMap.det, ContinuousLinearMap.det,
-    ContinuousLinearMap.coe_comp, LinearMap.det_comp]
+  rw [ContinuousLinearMap.det, ContinuousLinearMap.det, ContinuousLinearMap.det]
+  exact LinearMap.det_comp (A : ℂ →ₗ[ℝ] ℂ) (B : ℂ →ₗ[ℝ] ℂ)
 
 /-- **Conjugating by complex multiplications preserves the dilatation bound.** If
 `c · B = A · b` with `c, b ≠ 0` and `‖A‖² ≤ K |det A|`, then `‖B‖² ≤ K |det B|` and `det B ≠ 0`

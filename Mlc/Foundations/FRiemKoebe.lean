@@ -29,6 +29,7 @@ theorem id_mem_koebeFamily_ball : id ∈ koebeFamily (ball (0 : ℂ) 1) 0 :=
 
 variable {U : Set ℂ} {a : ℂ}
 
+set_option maxHeartbeats 1600000 in
 /-- If `U ≠ ℂ` has the square root property, the Koebe family is nonempty. -/
 theorem koebeFamily_nonempty (hU : IsOpen U) (hsq : HasSqrtProperty U) (hne : U ≠ univ)
     (ha : a ∈ U) : (koebeFamily U a).Nonempty := by

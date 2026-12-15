@@ -230,7 +230,7 @@ private lemma exists_subarc_endpoints {p : ℝ → ℂ} (hp : ContinuousOn p (Ic
     exact mul_right_cancel₀ hpos.ne' (add_left_cancel hl)
   have hend {t : ℝ} (ht : t ∈ Icc 0 1) (hct : t ∈ C) (hvt : v t = L t) : δ t = p t := by
     apply dist_le_zero.mp
-    simpa only [htime t ht, hvt, dist_self] using hdist (hσ t ht) hct
+    simpa only [δ, Function.comp_apply, htime t ht, hvt, dist_self] using hdist (hσ t ht) hct
   have htrace : trace δ ⊆ trace p := by
     rintro _ ⟨t, ht, rfl⟩
     exact ⟨σ t, hCI (hσ t ht), rfl⟩

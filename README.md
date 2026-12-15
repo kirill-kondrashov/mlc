@@ -30,6 +30,7 @@ make build
 make check
 make graphs       # the proof spine and the progress page, in site/
 make report-pdf   # docs/mlc_progress.pdf
+scripts/report/build_pdf.sh   # the same without make, xelatex, inkscape or root: in Docker
 ```
 
 Expected `make check` output:

@@ -119,7 +119,7 @@ theorem norm_ge (hf : IsSchlicht f) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     have hlin : HasDerivAt (fun w : ℂ => w * w₀) w₀ (t : ℂ) := by
       simpa using (hasDerivAt_id (t : ℂ)).mul_const w₀
     have := (h1.comp (t : ℂ) hlin).comp_ofReal
-    convert this using 1
+    refine this.congr_deriv ?_
     ring
   have hγne : ∀ t ∈ Icc (0 : ℝ) 1, t ≠ 0 → γ t ≠ 0 := by
     intro t ht ht0 h
@@ -136,6 +136,7 @@ theorem norm_ge (hf : IsSchlicht f) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     have hc : ContinuousAt γ t := (hγd t ht).continuousAt
     have : ContinuousAt (fun s => ‖γ s‖ / (1 + ‖γ s‖) ^ 2) t := by
       refine ContinuousAt.div hc.norm (ContinuousAt.pow (continuousAt_const.add hc.norm) 2) ?_
+      show (1 + ‖γ t‖) ^ 2 ≠ 0
       positivity
     exact ((continuousAt_id.mul continuousAt_const).sub this).continuousWithinAt
   have hkd : ∀ t ∈ Ioo (0 : ℝ) 1, HasDerivAt k

@@ -67,7 +67,7 @@ lemma differentiableAt {z : ℂ} (hz : z ∈ Ω) : DifferentiableAt ℝ φ z :=
   (h.contDiffOn.differentiableOn one_ne_zero).differentiableAt (h.isOpen.mem_nhds hz)
 
 lemma hasStrictFDerivAt {z : ℂ} (hz : z ∈ Ω) : HasStrictFDerivAt φ (fderiv ℝ φ z) z :=
-  ((h.contDiffOn.contDiffAt (h.isOpen.mem_nhds hz)).hasStrictFDerivAt one_ne_zero)
+  ((h.contDiffOn.contDiffAt (h.isOpen.mem_nhds hz)).hasStrictFDerivAt_fderiv one_ne_zero)
 
 /-- A `C¹` embedding with invertible derivative is open. -/
 lemma image_mem_nhds {z : ℂ} (hz : z ∈ Ω) {s : Set ℂ} (hs : s ∈ 𝓝 z) : φ '' s ∈ 𝓝 (φ z) := by
@@ -293,7 +293,7 @@ lemma Separates.image {γ : ℝ → ℂ} {K O : Set ℂ} {φ : ℂ → ℂ} (hse
   let q : ℝ → ℂ := fun σ => if hσ : σ ∈ Icc a τ then ((q' ⟨σ, hσ⟩ : T) : ℂ) else z₀
   have hqcont : ContinuousOn q (Icc a τ) := by
     rw [continuousOn_iff_continuous_restrict]
-    have : (Icc a τ).restrict q = fun σ : Icc a τ => ((q' σ : T) : ℂ) := by
+    have : (Icc a τ).domRestrict q = fun σ : Icc a τ => ((q' σ : T) : ℂ) := by
       funext σ
       show q σ = ((q' σ : T) : ℂ)
       simp only [q, dif_pos σ.2]

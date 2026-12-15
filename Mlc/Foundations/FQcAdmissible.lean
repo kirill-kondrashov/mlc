@@ -69,7 +69,7 @@ theorem modulus_eq_iInf_admissible (Γ : Set (ℝ → ℂ)) :
         · refine (iInf₂_le (fun z => 1 * ρ z)
             (hadm ρ hρ 1 (by change 1 ≤ 1 * L; rw [hLt]; simp))).trans ?_
           calc rhoArea volume (fun z => 1 * ρ z) = 1 ^ 2 * A := harea ρ hρ 1
-            _ ≤ ε := by rw [hA0, mul_zero]; exact zero_le _
+            _ ≤ ε := by rw [hA0, mul_zero]; exact zero_le
         set c : ℝ≥0∞ := (ε / A) ^ (1 / 2 : ℝ) with hc
         have hc0 : c ≠ 0 := by
           rw [hc]
@@ -82,7 +82,7 @@ theorem modulus_eq_iInf_admissible (Γ : Set (ℝ → ℂ)) :
             rw [hc, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
             norm_num
             exact ENNReal.div_mul_cancel hA0 hA.ne
-      exact this.trans (zero_le _)
+      exact this.trans (zero_le)
     · -- the normalized metric `ρ / L`
       have hadm' := hadm ρ hρ L⁻¹ (by change 1 ≤ L⁻¹ * L; rw [ENNReal.inv_mul_cancel hL0 hLt])
       refine (iInf₂_le _ hadm').trans (le_of_eq ?_)
