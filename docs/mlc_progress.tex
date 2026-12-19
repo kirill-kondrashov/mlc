@@ -19,14 +19,439 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \setlength{\emergencystretch}{3em}
 
-\title{MLC proof progress and the virtual-Molecule roadmap}
+\title{Mandelbrot local connectivity in Lean~4:\\ a reduction to Dudko's Problems~4.3 and~4.4}
 \author{Lean formalization status report}
 \date{\today}
+
 
 \begin{document}
 \maketitle
 
-\section{Verified state}
+\begin{abstract}
+\noindent
+This report documents a Lean~4 formalization that reduces the local connectivity of the Mandelbrot
+set (MLC) to operational forms of the two open problems that Dudko states at the end of
+\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}, Problems~4.3 and~4.4. The reduction is
+checked by the kernel and uses only the three ground axioms of Lean (\texttt{propext},
+\texttt{Quot.sound}, \texttt{Classical.choice}); no \texttt{sorry} or \texttt{admit} occurs. Both
+problems remain open, and nothing in this report claims MLC. The repository adds a decomposition of
+the two inputs into fourteen lemmas, a register of the open statements, a library of the classical
+theory that Mathlib lacks, a certified area bound for the non-interior part of the Mandelbrot set, and
+the \emph{necklace statement}, which is equivalent to MLC and whose towers of centers have a
+measured analytic form. Section~\ref{sec:main} lists the results with links to the Lean source;
+the appendices hold the generated tables.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+The Mandelbrot set \(M\) is the set of parameters \(c\in\mathbb C\) for which the orbit of \(0\)
+under \(z\mapsto z^2+c\) stays bounded. MLC asserts that \(M\) is locally connected. By the
+Douady--Hubbard theory this gives a combinatorial model of \(\partial M\), and MLC implies that
+the hyperbolic parameters are dense in \(M\).
+Dudko's survey (arXiv:2512.24171) collects what is known and ends with two open problems: a priori
+bounds for the remaining pseudo-Siegel satellite cases (Problem~4.3) and the completion of the
+virtual Molecule (Problem~4.4). The survey states that these problems, together with the arguments
+of \S\S4.1--4.4, should imply MLC.
+
+The repository turns this statement into a Lean theorem whose hypotheses are exactly two
+structures, one per problem. The remaining work of the programme is to construct elements of these
+structures. The report is organized in the order of a paper:
+
+\begin{itemize}
+  \item Section~\ref{sec:main}: the main results, each with a link to its Lean declaration.
+  \item Section~\ref{sec:conventions}: what the Lean statements mean, and what they do not say.
+  \item Section~\ref{sec:defs}: the dictionary from mathematical objects to Lean declarations.
+  \item Section~\ref{sec:overview}: the proof in outline and the status of the open statements.
+  \item Section~\ref{sec:necklace}: the necklace statement and the analytic form of its towers.
+  \item Section~\ref{sec:related}: related mathematics, including the architecture of a recent
+        success in a different field.
+  \item Section~\ref{sec:repro}: how to rebuild and audit everything.
+  \item Appendices: the detailed record of the checked results, the progress dashboard, the trees
+        of Problems~4.3 and~4.4 with the register of the open statements.
+\end{itemize}
+
+\section{Main results}\label{sec:main}
+
+All links point to the \texttt{main} branch of
+\href{https://github.com/kirill-kondrashov/mlc}{kirill-kondrashov/mlc}.
+
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[Theorem A (conditional reduction).]
+  If the two operational forms of Problems~4.3 and~4.4 are inhabited, the Mandelbrot set is locally
+  connected:
+  \begin{center}
+  \texttt{mlc\_of\_problem43\_problem44 (p43 : Problem43PseudoSiegelAPrioriBoundsData)}\\
+  \texttt{\phantom{mlc\_of\_problem43\_problem44 }(p44 : Problem44VirtualMoleculeData p43) :}\\
+  \texttt{LocallyConnectedSpace MLC.Quadratic.MandelbrotSet}
+  \end{center}
+  Source: \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/Dudko.lean\#L44-L52}%
+  {\texttt{Mlc/Dudko.lean}, lines 44--52}. The two structures are defined there (lines 25--34);
+  the root form is \texttt{MLC.mlc\_conjecture} in
+  \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/Core.lean\#L8-L13}%
+  {\texttt{Mlc/Core.lean}}.
+
+  \item[Corollary B (axiom audit).]
+  \texttt{MLC.mlc\_conjecture} depends on \texttt{propext}, \texttt{Quot.sound} and
+  \texttt{Classical.choice} only. The check is \texttt{make check}
+  (\href{https://github.com/kirill-kondrashov/mlc/blob/main/check_axioms.lean}{\texttt{check\_axioms.lean}});
+  the same traversal covers \texttt{MLC.Research} and \texttt{MLC.Foundations}.
+
+  \item[Corollary C (decomposition into fourteen lemmas).]
+  The two inputs follow from the fields of one structure with fourteen propositions: a transfer
+  statement, six published cases, two statements of Problem~4.3 and five of Problem~4.4:
+  \begin{center}
+  \texttt{mlc\_of\_programme (h : Research.ProgrammeInput G) :
+  LocallyConnectedSpace mandelbrotSet}
+  \end{center}
+  Source: \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/ProgrammeRoot.lean\#L45-L134}%
+  {\texttt{Mlc/ProgrammeRoot.lean}, lines 45--134}. The structure \texttt{ProgrammeInput} is the
+  list of what is left to prove.
+
+  \item[Theorem D (certified area).]
+  The non-interior part \(R=M\setminus\operatorname{int}M\) of the Mandelbrot set has
+  Lebesgue outer measure at most \(2\cdot556432512/4^{16}\approx0.259\), that is, \(2.1\%\) of the
+  area of the disk envelope. The proof is a kernel-checked dyadic grid of depth 13 with first-order
+  models of the critical orbit
+  (\texttt{unresolved\_volume\_le\_grid} in
+  \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/GridCertified.lean\#L103720-L103722}%
+  {\texttt{Mlc/GridCertified.lean}}). Area zero would not imply MLC: the bound
+  measures progress and enters no step of Theorem~A.
+
+  \item[Theorem E (the necklace statement).]
+  MLC is equivalent (claim N4) to the convergence of every chain of tuned copies of \(M\) along
+  \(\partial M\) (claim N1), and to the finiteness, for every \(\varepsilon>0\), of the little
+  copies of diameter at least \(\varepsilon\); the claims N0--N6 add the enumeration, the symmetry, fast words and
+  the zero--one law, partly checked in Lean. The Lean parts are in
+  \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/Research/CopyChains.lean}{\texttt{CopyChains.lean}} and
+  \href{https://github.com/kirill-kondrashov/mlc/blob/main/Mlc/Research/TuningWords.lean}{\texttt{TuningWords.lean}}
+  (Section~\ref{sec:necklace}).
+\end{description}
+
+\paragraph{What is not claimed.}
+Both root inputs are open. Numerical statements (the grid is a checked certificate; the
+experiments of Section~\ref{sec:necklace} are evidence in double precision) are labelled by their
+status wherever they occur.
+
+\section{Statement conventions and scope}\label{sec:conventions}
+
+\begin{itemize}
+  \item \textbf{The two inputs are operational forms.} Dudko states the problems in prose;
+        \texttt{Problem43PseudoSiegelAPrioriBoundsData} and \texttt{Problem44VirtualMoleculeData}
+        are one reading of them, chosen so that Theorem~A is a theorem of Lean. A solution of the
+        problems in the sense of the survey gives the two structures by the arguments of
+        \S\S4.1--4.4 and the decomposition of Section~\ref{sec:overview}; that this reading is faithful
+        is a claim about the survey, not a theorem.
+  \item \textbf{Hypotheses of the programme are propositions.} The fields of
+        \texttt{ProgrammeInput} are hypotheses whose sources and attack plans are in
+        \texttt{ROADMAP.md}. Statements that conclude with a parameter realization follow from MLC
+        for every dictionary (\texttt{mlc\_iff\_exists\_programme}), so the content of the programme
+        is the faithfulness of the dictionary to the dynamics.
+  \item \textbf{Virtual Julia nests cannot be quantified over.} The statement for all virtual Julia
+        nests with hulls inside \(J_c\) is false at every parameter whose filled Julia set has empty
+        interior and contains a Cantor set (\texttt{not\_forall\_virtualJuliaNest\_separation}, two
+        classical hypotheses not formalized), and at \(c=-2\) without further hypothesis
+        (\texttt{not\_forall\_virtualJuliaNest\_separation\_neg\_two}). The programme asks for a
+        \emph{chosen} nest.
+  \item \textbf{Scope of the numerics.} The tables of centers and ratios in Section~\ref{sec:necklace}
+        come from Newton's method in double precision with a cap on the cycle period; the output
+        is evidence that guides the choice of statements, and no Lean statement uses it.
+  \item \textbf{Scope of the register.} A node of the register counts as proved only when a Lean
+        theorem listed on it exists; closures were re-read, and a node whose theorem proves an
+        abstraction lost its closure.
+\end{itemize}
+
+\section{Definitions and usage}\label{sec:defs}
+
+\begingroup\footnotesize
+\begin{xltabular}{\linewidth}{@{}p{0.25\linewidth}p{0.36\linewidth}X@{}}
+  \toprule
+  Mathematical object & Lean declaration & File \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Mathematical object & Lean declaration & File \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Mandelbrot set \(M\) & \texttt{MLC.Quadratic.MandelbrotSet} (alias \texttt{MLC.mandelbrotSet}) &
+  \texttt{Yoccoz/Quadratic/Complex/Basic.lean}:43; \texttt{Mlc/CategoricalRoot.lean}:10 \\
+  Local connectivity of \(M\) & \texttt{LocallyConnectedSpace} (Mathlib) &
+  \texttt{Mlc/Core.lean}:8 \\
+  Interior and non-interior part \(R\) & \texttt{Unresolved} &
+  \texttt{Mlc/GridCertificate.lean}:347 \\
+  Candidate system of classes of parameters & \texttt{CandidateSystem} &
+  \texttt{Mlc/Research/Programme.lean}:54 \\
+  Parameter nest and its separation estimate & \texttt{ConnectedNest}, \texttt{SeparationEstimate} &
+  \texttt{Mlc/Research/ParameterGeometry.lean}:60, 117 \\
+  Parameter realization (nest with divergent budget) & \texttt{ParameterRealization} &
+  \texttt{Mlc/Research/ParameterGeometry.lean}:197 \\
+  Problem~4.3 (operational form) & \texttt{Problem43PseudoSiegelAPrioriBoundsData} &
+  \texttt{Mlc/Dudko.lean}:25 \\
+  Problem~4.4 (operational form) & \texttt{Problem44VirtualMoleculeData},
+  \texttt{CandidateSystem.VirtualMoleculeCompletion} &
+  \texttt{Mlc/Dudko.lean}:30; \texttt{Mlc/Research/VirtualMolecule.lean}:276 \\
+  Fourteen lemmas of the programme & \texttt{Research.ProgrammeInput} &
+  \texttt{Mlc/ProgrammeRoot.lean}:45 \\
+  Virtual transfer from a hull route & \texttt{Geometry.virtualTransfer\_of\_hullRoute} &
+  \texttt{Mlc/Research/Problem44.lean}:160 \\
+  A priori bounds from a cap on jumps & \texttt{aPrioriBounds\_of\_jumpCap},
+  \texttt{aPrioriBounds\_iff\_jumpCap} &
+  \texttt{Mlc/Research/Degeneration.lean}:281, 311 \\
+  Record argument (unbounded periods) & \texttt{aPrioriBounds\_of\_unbounded\_cap} &
+  \texttt{Mlc/Research/RecordArgument.lean}:114 \\
+  Necessity of both uniformities & \texttt{uniformities\_necessary} &
+  \texttt{Mlc/Research/Degeneration.lean}:545 \\
+  Tuning as substitution on words & \texttt{subst}, \texttt{swap}, \texttt{subst\_comp} &
+  \texttt{Mlc/Research/TuningWords.lean}:42--57 \\
+  Nested compact sets shrink to a point & \texttt{exists\_unique\_limit} &
+  \texttt{Mlc/Research/CopyChains.lean}:178 \\
+  Classical theory missing from Mathlib & modules \texttt{FDyn*} and the others in
+  \texttt{Mlc/Foundations} & \texttt{Mlc/Foundations/} \\
+  \bottomrule
+\end{xltabular}
+\endgroup
+
+\paragraph{Example.}
+The following lines instantiate the root with the programme input and recover Theorem~A.
+Any proof of the fourteen lemmas supplies \texttt{h}.
+\begin{center}\small
+\texttt{example (h : Research.ProgrammeInput G) :
+LocallyConnectedSpace mandelbrotSet := mlc\_of\_programme h}
+\end{center}
+
+\section{Proof overview and status}\label{sec:overview}
+
+\paragraph{Shape of the argument.}
+A parameter \(c\in\partial M\) is either covered by a case for which the a priori control of the
+renormalization levels is a published or checked statement, or it lies in the part that Problems~4.3
+and~4.4 address. The reduction has four checked steps.
+\begin{enumerate}
+  \item \emph{Nests and moduli.} A parameter realization, that is, a nest of connected sets with a
+        divergent separation budget, at every parameter of \(\partial M\) gives the local connectivity of
+        \(M\) (\texttt{locallyConnectedSpace\_of\_realization\_coverage}).
+  \item \emph{Degeneration and a priori bounds.} A cap on the jumps of the degeneration of the
+        renormalization levels, together with a dichotomy whose error is at most linear in the
+        period, gives a priori bounds for every tower (\texttt{aPrioriBounds\_of\_jumpCap}). The
+        two ingredients are necessary, and for unbounded relative periods a record argument
+        replaces the Teichm\"uller contraction (\texttt{aPrioriBounds\_of\_unbounded\_cap}).
+  \item \emph{Virtual completion.} The virtual transfer asks for a parameter nest of a chosen
+        virtual hull route (\texttt{virtualTransfer\_of\_hullRoute}); the construction of this nest
+        from finite-return virtual Julia hulls is Problem~4.4.
+  \item \emph{Coverage.} A coverage theorem combines the realization of Problem~4.3 with the
+        completion of Problem~4.4.
+\end{enumerate}
+Appendix~\ref{app:verified} records every checked statement with its Lean name.
+
+\paragraph{What remains open.}
+The two root obligations are mathematical existence statements.
+(i) Pseudo-Siegel a priori realization for all remaining unbounded satellite quadratic-like cases
+(Problem~4.3); (ii) virtual-Molecule completion at every uncovered boundary parameter by a
+parameter nest with a divergent a priori separation budget (Problem~4.4). Their decomposition is the
+register of 237 open statements in 14 groups, with the trees of Appendix~\ref{app:trees}; the
+counts by status are generated there. The open core consists of the entries marked
+\emph{open} and \emph{unclear} in the register, among them the q-uniform
+near-parabolic statements that Section~\ref{sec:necklace} calibrates numerically.
+
+\section{The necklace statement}\label{sec:necklace}
+
+Traverse \(\partial M\), record the little copies of \(M\) in the order met, and take the limits of
+the sequences of their centers. The statement below is equivalent to MLC; it does not change the
+status of Problems~4.3 and~4.4. Each part is followed by the proof in brief and by the Lean names
+(\texttt{Mlc/Research/CopyChains.lean}, \texttt{Mlc/Research/TuningWords.lean}, ground axioms only)
+that carry its formal part.
+
+\subsection{Statement}
+
+\input{docs/mlc_progress_necklace_claims.tex}
+
+\medskip
+\noindent The analogue of the finiteness in the last part for the limbs of \(M\) in place of the
+copies is false: the limbs of repeated \(1/2\) combinatorics stay large.
+
+\subsection{Figures and numbers}
+
+Figure~\ref{fig:necklace-global} shows the iterated tunings of the \(1/q\) bulbs, \(q\le8\): the
+centers \(z_q^j\) of period \(q^j\) and their limits \(Z_q\) (the limits are Aitken
+extrapolations of the last three centers). Figure~\ref{fig:necklace-zoom} shows the
+self-similarity at \(Z_3\): the centers spiral into \(Z_3\) with the ratio \(\rho\) of
+successive differences, and the window around \(Z_3\), scaled by \(\rho\) and turned by
+\(\arg\rho\), shows the same set. For \(q=2\) the limit is the Feigenbaum point
+\(-1.40115519\dots\) and \(|\rho|=1/\delta\) with \(\delta=4.6692\dots\).
+The pictures are numerical illustrations: no Lean statement uses them.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.78\linewidth]{docs/mlc_necklace_global.pdf}
+  \caption{The towers of the \(1/q\) bulbs (dots: the centers \(z_q^j\), \(j\ge1\); diamonds: the
+  limits \(Z_q\); white dots: the centers of the \(1/q\) bulbs for \(q\le14\), which accumulate at
+  the cusp \(1/4\)). The dashed polygon runs through the cusp and the points \(Z_q\) in the order
+  of the angles of their wakes; the lower half is the conjugate of the upper half.}
+  \label{fig:necklace-global}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{docs/mlc_necklace_zoom.pdf}
+  \caption{The point \(Z_3\), the limit of the tower of the \(1/3\) bulb. Left: \(M-Z_3\) in the window of
+  half-width \(0.13\). Right: the same set divided by \(\rho\) (half-width \(0.13|\rho|\), turned by
+  \(\arg\rho\)); the centers \(z^1,z^2\) on the left and \(z^2,z^3\) on the right lie at the same
+  places of their windows.}
+  \label{fig:necklace-zoom}
+\end{figure}
+
+\begin{table}[ht]
+  \centering\footnotesize
+  \input{docs/mlc_progress_necklace_towers.tex}
+  \caption{The limits \(Z_q\) of the towers, the last ratio \(\rho\) of successive differences of
+  the centers, and the angles of the wake of the \(1/q\) bulb.}
+  \label{tab:necklace-towers}
+\end{table}
+
+\subsection{The analytic form of the series of centers}\label{sec:necklace-analytic}
+
+For a window \(p/q\), let \(z^1\) be the center of the \(p/q\) satellite of the main cardioid and
+\(z^{j+1}\) the center of the \(p/q\) satellite of the component of center \(z^j\) (period
+\(q^{j+1}\)); in terms of tuning \(z^j=\tau_{p/q}^j(0)\). The script
+\texttt{scripts/necklace\_analytic.py} computes the towers of all 31 windows with \(q\le10\)
+(double precision; the cycle period \(q^{\text{levels}}\) is capped at 1000, because beyond it Newton's
+method returns artefacts) and fits
+\[
+  z^j \;=\; Z_{p/q} + A_{p/q}\,\rho_{p/q}^{\,j}\,(1+o(1)).
+\]
+The ratio converges geometrically: for \(q=2\) the moduli of the successive ratios are
+\(0.3107,\,0.2280,\,0.2174,\,0.2148,\,0.2143\to1/\delta\). Writing \(r=\mu/2-\mu^2/4\),
+\(\mu=e^{2\pi ip/q}\), for the root of the \(p/q\) bulb, the measurements are as follows
+(numerical evidence; the error of the last digit of each entry is a few percent).
+
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+  \toprule
+  Law & Statement & Support \\
+  \midrule
+  L1 & \(|\rho_{p/q}|=\kappa_{p/q}\,q^{-2}\), \(\kappa\in[0.857,1.149]\) &
+  all 31 windows; \(\kappa_{1/q}\to0.99\pm0.02\) (Richardson fit over \(q=5..10\)); \(\kappa\) depends
+  on the arithmetic of \(p/q\) (\(\kappa_{2/5}=1.04\), \(\kappa_{3/7}=1.12\), \(\kappa_{4/9}=1.15\)) \\
+  L2 & \(\arg\rho_{p/q}=\pi(2p/q-1)+O(\text{few degrees})\) &
+  deviations at most \(5.5^\circ\); for \(p=1\) from \(-2.9^\circ\) (\(q=3\)) to \(-1.0^\circ\) (\(q=10\)) \\
+  L3 & \(|z^1-r|\,q^3\to3.2\) for \(p=1\) & fit residual \(5\cdot10^{-4}\) \\
+  L4 & \(|Z-r|\,q^4\to\approx20\) for \(p=1\) &
+  the limit is within \(q^{-4}\) of the root of the bulb, while \(z^1\) is at \(q^{-3}\); the leading
+  terms cancel, \(|A|\approx3.3/q\), so \(z^j-Z\approx3.3\,q^{-1}(-\kappa q^{-2}\mu)^j\) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The tuning map is far from a similarity: the three scales \(q^{-2},q^{-3},q^{-4}\) differ, so its
+distortion grows polynomially in \(q\). The conjugation symmetry \(\rho_{1-\theta}=\overline{\rho_\theta}\)
+holds to \(3\cdot10^{-13}\) in the modulus, which checks the numerics.
+
+\paragraph{Chains with varying windows.}
+For a sequence of windows \(w_1,w_2,\dots\) the experiment builds \(z^{j+1}\) as the \(w_{j+1}\)
+satellite of \(z^j\). On six chains of four to seven levels and periods up to 720 the ratio
+\((z^{j+1}-z^j)/(z^j-z^{j-1})\) satisfies, for \(j\ge2\),
+\[
+  \Bigl|\tfrac{z^{j+1}-z^j}{z^j-z^{j-1}}\Bigr|=|\rho(w_j)|\,(1+\varepsilon),\quad
+  0.956\le1+\varepsilon\le1.165,\qquad
+  \arg\tfrac{z^{j+1}-z^j}{z^j-z^{j-1}}=\arg\rho(w_{j+1})\pm8.2^\circ.
+\]
+The contraction is governed by the previous window and the rotation by the next one.
+
+\subsection{Relation to Problems 4.3 and 4.4}
+
+The tower is a function on the pairs \((q,j)\). The axis \(q\to\infty\) at a bounded number of
+levels is the regime of Problem~4.3 (unbounded satellite periods); the axis \(j\to\infty\) at
+bounded \(q\) is the first branch of Problem~4.4 (long virtual chains of bounded periods).
+
+\begin{itemize}
+  \item \emph{For Problem~4.3} the scales of the tower are polynomial in \(q\) (laws L1, L3, L4), and
+        \(Z_q\) collapses to the parabolic parameter \(r_{p/q}\). A q-uniform a priori bound is
+        therefore expected with polynomial losses. The register flags published losses of the
+        type \(p^{8p}\) (entry D.2.3.A2.1), exponentially worse than the scales measured here.
+  \item \emph{For Problem~4.4} the nest diameters of a bounded-period chain multiply the factors
+        \(|\rho(w_k)|\), at most \(0.2143\) for \(q\le10\), so the nests shrink geometrically with a
+        rate that depends on the largest period only. This is the form of the output that the
+        parameter nest of the virtual transfer (Lemma~VT) is to supply; the gap is the passage from
+        these exact tuning chains to the virtual chains of the survey.
+  \item \emph{Where the necklace stops.} The parameters that carry the open problems (pseudo-Siegel,
+        near-neutral, unbounded satellite periods) are not tuned along a bounded-period sequence all
+        the way. The towers give calibration for them: the polynomial size that a uniform statement
+        has to reproduce and the form \(Z+A\rho^j\) that a chain-wise statement has to contain.
+\end{itemize}
+
+\noindent Numerical conjectures to test next: \(\kappa_{p/q}\in[0.85,1.15]\) for all coprime
+\(p<q\) and \(\kappa_{1/q}\to1\); \(\arg\rho_{p/q}=\pi(2p/q-1)+O(1/q)\);
+\(|Z_{1/q}-r_{1/q}|\asymp q^{-4}\). The details, the data and the scripts are in
+\texttt{docs/necklace/structure.md} (branch \texttt{necklace\_structure}).
+
+\section{Related mathematics}\label{sec:related}
+
+\paragraph{An architecture that worked.}
+The proof of the Whitehead asphericity conjecture
+(\href{https://arxiv.org/abs/2612.22493}{arXiv:2612.22493}, Bartholdi, Ionin, Kuzminskiy and
+Mikhailov, December 2026; its AI use statement names ChatGPT 6.3 Astra as an aid) has the shape that
+this repository follows. A class of objects is characterized by three closure properties; one
+external theorem, the solvability of nonsingular systems of equations over arbitrary groups
+(Howie's conjecture, proved in an OpenAI preprint of October 2026), is isolated; the rest is
+elementary, with a minimal counterexample and a count of edge ends that contradicts the vanishing of
+the first rational homology. The main theorem, including the external input, was verified in Lean~4.
+The parallel to Theorem~A is the isolation of the two inputs in Section~\ref{sec:main}. The
+counting step has an analogue (a non-locally-connected parameter has a non-shrinking nest, hence a
+convergent sum of annulus moduli, which the area argument opposes); the analogy is structural and
+asserts no transfer of the method.
+
+\paragraph{The OpenAI mathematics catalogue.}
+The public catalogue \texttt{openai/math} (752 manuscripts in 380 families, about 42\% of the
+top-line results with a Lean formalization, with the warning that unformalized results may have
+issues) has no complex-dynamics family. Families of related methods are: Cannon's conjecture by
+a modulus argument (annulus moduli replacing explicit return estimates, relevant to the q-uniform
+bound of Problem~4.3), the circle-domain conjecture of Koebe and Brennan's integral-means conjecture
+(univalent functions and distortion), and the equations-over-groups family that supplied the
+Whitehead input (completion first, embedding second, the shape of the virtual-Molecule step of
+Problem~4.4). The cross-field dictionary with the questions for specialists is in
+\texttt{docs/necklace/cross\_fields.md}; each transfer is by analogy of method, and none of the
+manuscripts was read beyond its public summary.
+
+\section{Reproducibility}\label{sec:repro}
+
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[Environment.] Lean~4 with Mathlib (see \texttt{lean-toolchain} and
+        \texttt{lake-manifest.json}); the library \texttt{Yoccoz} is vendored.
+  \item[Build and audit.] \texttt{make build} compiles \texttt{Mlc}; \texttt{make check} prints the
+        axioms of \texttt{MLC.mlc\_conjecture} and fails on \texttt{sorry}; \texttt{make graphs}
+        builds the proof spine and the progress page in \texttt{site/}; \texttt{make report-pdf}
+        builds this report; \texttt{make test-scripts} runs the tests of the generators.
+  \item[Figures.] The figure PDFs are generated and are not tracked. The build fails
+        (\texttt{scripts/check\_figures.py}) when an exported figure contains no raster image,
+        which is the failure that once left the necklace pictures blank.
+  \item[Numerical experiments.] \texttt{scripts/necklace\_analytic.py} reproduces the data of
+        Section~\ref{sec:necklace-analytic} in about two minutes on ten cores.
+  \item[Continuous integration.] See \texttt{docs/ci.md}; the pre-commit hook admits a Lean change only
+        with a strict improvement of a progress metric.
+\end{description}
+
+\section{Literature and provenance}\label{sec:lit}
+
+\begin{itemize}
+  \item D.~Dudko, survey on MLC, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171},
+        \S\S4.1--4.4: the arguments and the open Problems~4.3 and~4.4.
+  \item D.~Dudko and M.~Lyubich, arXiv:2210.09280: pseudo-Siegel discs for neutral quadratics
+        (survey Theorem~4.2), cited by the register.
+  \item J.-C.~Yoccoz, the reduction of MLC to infinitely renormalizable parameters
+        (formalized in \texttt{Yoccoz/}).
+  \item L.~Bartholdi, V.~Ionin, A.~Kuzminskiy, R.~Mikhailov, \emph{On the Whitehead asphericity
+        conjecture}, \href{https://arxiv.org/abs/2612.22493}{arXiv:2612.22493}.
+  \item OpenAI, \texttt{openai/math} catalogue, \url{https://github.com/openai/math} (Apache-2.0).
+  \item The register and its sources: \texttt{docs/problems/register.json}; the roadmap with the
+        attack plans: \texttt{ROADMAP.md}.
+\end{itemize}
+
+\appendix
+
+\section{Detailed record of the checked results}\label{app:verified}
+
 
 The repository contains a checked conditional reduction
 \[
@@ -77,6 +502,8 @@ statements:
         finite-return, connected virtual Julia hulls).
 \end{enumerate}
 
+
+\paragraph{Decomposition into fourteen statements.}
 Both are decomposed into statements in \texttt{Mlc/ProgrammeRoot.lean}: the
 structure \texttt{ProgrammeInput} has one field per open statement of the programme,
 fourteen in all (a transfer statement, six published cases, two statements of
@@ -85,7 +512,9 @@ that they give the root input. The virtual Julia sets of the survey are not amon
 root consumes only the parameter nest of the virtual transfer, and a chosen nest of virtual Julia
 hulls with a phase--parameter chart gives it by a theorem
 (\texttt{Geometry.virtualTransfer\_of\_hullRoute} in \texttt{Mlc/Research/Problem44.lean}), so the
-programme asks for a weaker statement than the survey's route. The nest has to be chosen: the
+programme asks for a weaker statement than the survey's route. 
+\paragraph{Virtual Julia nests cannot be quantified over.}
+The nest has to be chosen: the
 statement for every virtual Julia nest with its hulls inside \(J_c\) is false at each parameter
 whose filled Julia set has empty interior and contains a Cantor set
 (\texttt{not\_forall\_virtualJuliaNest\_separation} in
@@ -95,13 +524,17 @@ hypothesis: \texttt{not\_forall\_virtualJuliaNest\_separation\_neg\_two} in
 \texttt{Mlc/Research/ChebyshevWitness.lean}). The virtual transfer of the programme before
 update~47 had that form, so for a dictionary that gives such a parameter a virtual class and a
 degeneration bound its conditional theorem said nothing there; update~47 replaced it by the
-parameter nest and update~48 states the route as an existence statement. The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
+parameter nest and update~48 states the route as an existence statement. 
+\paragraph{The skeleton of \S4.1--\S4.3.}
+The skeleton of the argument of \S4.1--\S4.3 is checked: a cap on the
 jumps of the degeneration of the renormalization levels (a jump by a fixed factor
 lands below a fixed ceiling) and a dichotomy with an error at most linear in the
 period give a priori bounds for every tower
 (\texttt{aPrioriBounds\_of\_jumpCap}). Given the dichotomy, the cap is also
 necessary for the a priori bounds (\texttt{aPrioriBounds\_iff\_jumpCap}), so it is
-the weakest hypothesis of its shape. A Teichm\"uller contraction is not needed for a tower of
+the weakest hypothesis of its shape. 
+\paragraph{Unbounded relative periods.}
+A Teichm\"uller contraction is not needed for a tower of
 unbounded relative periods: a cap on the jumps at the levels of relative period above \(P_0\), the
 linear dichotomy and infinitely many such levels give a priori bounds by a record argument
 (\texttt{aPrioriBounds\_of\_unbounded\_cap} in \texttt{Mlc/Research/RecordArgument.lean}). At a level
@@ -113,7 +546,9 @@ lemma TC$'$ of the earlier programme, the contraction for the pseudo-Siegel dege
 therefore redundant and left the programme in update~52, and the dictionary records that the
 relative periods of the class of unbounded satellite type are unbounded; the virtual lemma VT1 is
 stated for every virtual tower of bounded relative periods, so that the virtual near-neutral class
-is covered whether its periods are bounded or not. The sources prove the contraction
+is covered whether its periods are bounded or not. 
+\paragraph{What the sources prove.}
+The sources prove the contraction
 in a weaker form than the one-step bound that the field had: the degeneration of the level \(m\) of a
 tower of bounded type is at most \(A\Delta^m\) (Dudko--Lyubich, Proposition~2.7), and the recursion
 runs on it (\texttt{aPrioriBounds\_of\_expGrowth}; \texttt{expGrowth\_of\_teichmuller} shows that the
@@ -131,7 +566,9 @@ linear error but has uncapped jumps and unbounded degeneration. The widths of th
 class of Problem~4.3 are the pseudo-Siegel degenerations: the quadratic-like
 degeneration is unbounded in some classes of unbounded satellite type
 (S{\o}rensen; Cheraghi--Shishikura), whose class of quadratic growth is a published
-case. The conformal estimates behind the Gr\"otzsch step (4.6) and the Teichm\"uller
+case. 
+\paragraph{Extremal length.}
+The conformal estimates behind the Gr\"otzsch step (4.6) and the Teichm\"uller
 contraction are proved in \texttt{Mlc/Research/ExtremalLength.lean}: the series law,
 the parallel law, \(W(G\setminus G')\ge\delta^{-1}W(G)\) and the pullback law
 \(W(\Gamma_X)\le d\,W(\Gamma_Y)\). Its hypothesis, the area formula with multiplicity at most
@@ -147,7 +584,9 @@ annulus \(\{r<|z|<R\}\) have extremal length \(\log(R/r)/2\pi\) and its separati
 \texttt{Mlc/Research/AnnulusModulus.lean}). The same holds for a rectangle: the horizontal
 segments of \((x_0,x_1]\times(y_0,y_1]\) have extremal length \((x_1-x_0)/(y_1-y_0)\)
 (\texttt{extLength\_horizFamily} in \texttt{Mlc/Research/RectangleModulus.lean}), which
-computes the widths of the rectangles of Figure~13. For the nested pieces of a
+computes the widths of the rectangles of Figure~13. 
+\paragraph{Nests and moduli.}
+For the nested pieces of a
 parameter neighbourhood the Gr\"otzsch--Teichm\"uller estimate is proved: if the closure of
 the piece \(n\) of a nest in the disk \(B(c,R)\) has a point at distance \(\delta\) from \(c\),
 the moduli of its first \(n\) annuli (the extremal widths of the \(C^1\) loops that separate the
@@ -159,7 +598,9 @@ the moduli of the annuli \(P_j\setminus\overline{P_{j+1}}\), \(n\le j<m\)
 (\texttt{ConnectedNest.sum\_extWidth\_loops\_le\_coarse}, Gr\"otzsch's inequality). Conversely, a shrinking nest has a
 subnest whose annuli contain round annuli of modulus \(\log(3/2)/2\pi\), so Lemma~T is equivalent
 to the phase--parameter relation in moduli form (\texttt{Geometry.transfer\_iff\_phaseParameter}),
-and the concentric disks give an example of a nest with divergent moduli. The extremal width of a
+and the concentric disks give an example of a nest with divergent moduli. 
+\paragraph{Invariance under charts, and collars.}
+The extremal width of a
 family of curves is at most \(K\) times that of any family that contains the images of its curves
 under a \(C^1\) embedding of dilatation at most \(K\); such an embedding carries a nest to a nest
 whose annuli have at least \(1/K\) times the moduli, so divergent moduli are transported by such a
@@ -179,6 +620,8 @@ lies in \(B(c,R)\) and the first \(n\) annuli have total modulus at least \(s\) 
 \(B(c,8Re^{-\kappa s})\) (a Teichm\"uller-type estimate with non-optimal constants,
 \texttt{ConnectedNest.closure\_piece\_subset\_closedBall\_of\_sum} in
 \texttt{Mlc/Research/NestRate.lean}), so uniform collars give pieces that shrink geometrically.
+
+\paragraph{Collars and the cap on jumps.}
 A level whose annulus has a collar has degeneration at most
 \(2\pi K_d/\log(R/r)\), so collars of bounded dilatation and definite modulus at the levels that
 follow a jump cap the jumps (Lemma~G in the reading of PS4), and a comparison of the moduli of
@@ -188,14 +631,18 @@ the levels with the moduli of a parameter nest gives Lemma~T
 loops of the annulus, which is at most the classical modulus and equals it for round annuli, and
 the sets of the levels are data of the dictionary: every width tower is realized by round levels
 (\texttt{WidthTower.exists\_levelTower} in \texttt{Mlc/Research/RoundTower.lean}), so the
-hypotheses are meaningful for the sets that the dictionary provides. The chain closes at a point: a set is locally connected at
+hypotheses are meaningful for the sets that the dictionary provides. 
+\paragraph{The chain closes at a point.}
+The chain closes at a point: a set is locally connected at
 the center of a nest whose moduli add up to infinity (the Yoccoz criterion), and for a uniform
 lower bound \(w\) of the moduli the connected neighbourhoods of the center are reached at depth
 \(O(\log(1/\varepsilon))\) for the radius \(\varepsilon\), a bound on the depth and not on the size of
 the neighbourhood; collars at the jumps of a level tower,
 the linear dichotomy and the phase--parameter comparison give the local connectivity of \(M\) at the
 parameter (\texttt{Geometry.locallyConnectedAt\_of\_collars\_and\_comparison} in
-\texttt{Mlc/Research/CollarCriterion.lean}), and these three hypotheses are open. A proposed
+\texttt{Mlc/Research/CollarCriterion.lean}), and these three hypotheses are open. 
+\paragraph{Stacked annuli.}
+A proposed
 sufficient geometric form of Lemma~D is also checked: if for every pair of levels and every
 threshold \(C\), with uniform constants \(c'>0\) and \(A'\ge0\), either the degeneration jumps by the
 factor \(C\) at the level \(k+n\) or the annulus of that level contains \(p\) disjoint sub-annuli,
@@ -213,7 +660,9 @@ stacked annuli and the phase--parameter comparison, for the towers and for the v
 replace seven of the abstract lemmas, and
 \texttt{MLC.mlc\_of\_levelGeometry} derives MLC from them together with the published lemmas and
 the exponential bound for the virtual levels of bounded type (the lemma VT1); the statements depend on the dictionary (for a dictionary
-without towers the six are vacuous). The loops with
+without towers the six are vacuous). 
+\paragraph{Dimension: why no \(C^1\) chart exists.}
+The loops with
 which the moduli are measured are curves of
 Hausdorff dimension at most~1, while the boundary of the Mandelbrot set is a fractal of Hausdorff
 dimension~2 (Shishikura); a \(C^1\) chart preserves the Hausdorff dimension, a quasi-conformal map
@@ -230,7 +679,9 @@ at best \(\tfrac12\)-H\"older (\texttt{ShishikuraDimension.holder\_exponent\_le\
 \texttt{ShishikuraDimension.holder\_exponent\_le\_half\_of\_epi} in
 \texttt{Mlc/Research/PeanoObject.lean}, where \texttt{mlc\_iff\_peano} states, given the
 Hahn--Mazurkiewicz theorem and the connectedness of \(M\), that MLC holds exactly when \(M\) is a
-continuous image of the interval). What
+continuous image of the interval). 
+\paragraph{What is open in the transfer.}
+What
 is open is the construction of the nest from an a priori bound, since the correspondence between
 the dynamical and the parameter annuli in the phase--parameter relation is quasi-conformal and no
 \(C^1\) chart is available. The same holds for the virtual transfer, Lemma~VT: a bound on the
@@ -241,12 +692,16 @@ separation estimate on the hulls is
 equivalent to the shrinking of the hulls to their origins, for the canonical cost of a degeneration
 bound (\texttt{VirtualJuliaNest.separationEstimate\_iff} in
 \texttt{Mlc/Research/VirtualShrinking.lean}); the estimate fails for the constant nest of one
-Cantor set, which is why the nest cannot be quantified over. The three statements of Problem~4.3 and the a priori
+Cantor set, which is why the nest cannot be quantified over. 
+\paragraph{Invariance under untuning.}
+The three statements of Problem~4.3 and the a priori
 bounds are invariant under the removal of a finite prefix of levels, which is the
 untuning of a tuned parameter (\texttt{lemmas\_shift\_iff} in
 \texttt{Mlc/Research/TailInvariance.lean}): they hold for a tower exactly when they hold
 for the tower without its first \(n\) levels. This is the exact, combinatorial
 self-similarity of \(M\); the uniform metric comparison of the tuned copies stays open.
+
+\paragraph{Consistency with MLC.}
 The programme is consistent with MLC: a locally connected set realizes every budget at each of its
 points (\texttt{nonempty\_parameterRealization\_of\_locallyConnectedSpace} in
 \texttt{Mlc/Research/Consistency.lean}), so the statements that conclude with a parameter
@@ -256,6 +711,7 @@ dictionary that satisfies the programme (\texttt{mlc\_iff\_exists\_programme}), 
 the programme lies in the faithfulness of the dictionary to the dynamics.
 The statements of the programme
 are hypotheses; the roadmap lists their sources and an attack plan for each.
+
 
 \section{Progress dashboard}
 
@@ -384,7 +840,7 @@ mastered and the classes whose statements depend on it (computed from the depend
 declarations), and the dimension ladder. A picture accompanies each subset and each object: an
 example of it in the parameter plane, in the dynamical plane of one polynomial, or as a diagram of
 its model (a numerical rendering that the Lean proof does not use). The page ends with the
-statement of the necklace of Appendix~\ref{app:necklace}.
+statement of the necklace of Section~\ref{sec:necklace}.
 
 \begin{table}[ht]
   \centering\footnotesize
@@ -537,63 +993,6 @@ The next accepted progress commits must establish, in order:
 The terminal commit must discharge both open root obligations and instantiate
 `RootInput` without an additional input argument.
 
-\appendix
-
-\section{The necklace statement}\label{app:necklace}
-
-Traverse \(\partial M\), record the little copies of \(M\) in the order met, and take the limits of
-the sequences of their centers. The statement below is equivalent to MLC; it does not change the
-status of Problems~4.3 and~4.4. Each part is followed by the proof in brief and by the Lean names
-(\texttt{Mlc/Research/CopyChains.lean}, \texttt{Mlc/Research/TuningWords.lean}, ground axioms only)
-that carry its formal part.
-
-\subsection*{Statement}
-
-\input{docs/mlc_progress_necklace_claims.tex}
-
-\medskip
-\noindent The analogue of the finiteness in the last part for the limbs of \(M\) in place of the
-copies is false: the limbs of repeated \(1/2\) combinatorics stay large.
-
-\subsection*{Figures and numbers}
-
-Figure~\ref{fig:necklace-global} shows the iterated tunings of the \(1/q\) bulbs, \(q\le8\): the
-centers \(z_q^j\) of period \(q^j\) and their limits \(Z_q\) (the limits are Aitken
-extrapolations of the last three centers). Figure~\ref{fig:necklace-zoom} shows the
-self-similarity at \(Z_3\): the centers spiral into \(Z_3\) with the ratio \(\rho\) of
-successive differences, and the window around \(Z_3\), scaled by \(\rho\) and turned by
-\(\arg\rho\), shows the same set. For \(q=2\) the limit is the Feigenbaum point
-\(-1.40115519\dots\) and \(|\rho|=1/\delta\) with \(\delta=4.6692\dots\).
-The pictures are numerical illustrations: no Lean statement uses them.
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.78\linewidth]{docs/mlc_necklace_global.pdf}
-  \caption{The towers of the \(1/q\) bulbs (dots: the centers \(z_q^j\), \(j\ge1\); diamonds: the
-  limits \(Z_q\); white dots: the centers of the \(1/q\) bulbs for \(q\le14\), which accumulate at
-  the cusp \(1/4\)). The dashed polygon runs through the cusp and the points \(Z_q\) in the order
-  of the angles of their wakes; the lower half is the conjugate of the upper half.}
-  \label{fig:necklace-global}
-\end{figure}
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\linewidth]{docs/mlc_necklace_zoom.pdf}
-  \caption{The point \(Z_3\), the limit of the tower of the \(1/3\) bulb. Left: \(M-Z_3\) in the window of
-  half-width \(0.13\). Right: the same set divided by \(\rho\) (half-width \(0.13|\rho|\), turned by
-  \(\arg\rho\)); the centers \(z^1,z^2\) on the left and \(z^2,z^3\) on the right lie at the same
-  places of their windows.}
-  \label{fig:necklace-zoom}
-\end{figure}
-
-\begin{table}[ht]
-  \centering\footnotesize
-  \input{docs/mlc_progress_necklace_towers.tex}
-  \caption{The limits \(Z_q\) of the towers, the last ratio \(\rho\) of successive differences of
-  the centers, and the angles of the wake of the \(1/q\) bulb.}
-  \label{tab:necklace-towers}
-\end{table}
-
 \section{Analogies from other areas}\label{app:analogies}
 
 The search for the necklace statement went through group theory, combinatorics and algebraic
@@ -669,6 +1068,7 @@ the statement.
   linear error of the dichotomy of Problem~4.3. & template (not the dynamical dichotomy) & read \\
 \end{xltabular}
 \endgroup
+
 
 \section{The trees of Problems 4.3 and 4.4}\label{app:trees}
 
