@@ -6,8 +6,8 @@ check: 19 December 2026. Status of the claim after the check: **claimed, not ver
 the literature and with our numerics; no Lean statement changes.**
 
 The GitHub account `todesstille` shows no real name. The issue says “I have recently published two
-preprints” and links to the two Zenodo records, whose creator is Dmitry Redkin, so the account is presumed to
-belong to him; this identification is not confirmed, and the reply is addressed to the account.
+preprints” and links to the two Zenodo records, whose creator is Dmitry Redkin. The owner of the repository
+confirmed that the issue author is Dmitry Redkin.
 
 ## 1. What is claimed
 
@@ -81,14 +81,11 @@ Both state that the pseudo-Siegel a priori bounds of Problem 4.3 are **not** est
    whose proofs are complete. The reply is in the untracked file `ISSUE_101_REPLY.md` of the root.
 4. Re-run the first check when a referee report, a revised version or a formalization appears.
 
-## 7. Draft of the reply (to post on the issue)
+## 7. The reply
 
-> Thank you for the preprints. We checked them at the level of statements and consistency: the
-> tower `q_k = k + 2` of your Theorem A is the one of `exists_fast_tower_outside_published`, the
-> cited theorems of Kapiamba (arXiv:2103.03211, Theorems 1.3–1.4) have the shape that you use, and
-> in numerical experiments the centers of chains with `q_j = j + 2` and independent signs give a
-> lower bound for the diameters of the copies that decays like `∏ q_k⁻²`, in line with shrinking.
-> We have not verified the proofs, and we record the result as a claim. Could you share the exact
-> statements of the two analytic hypotheses of Part II, and where your Lean formalization is (even partial)?
-> We would like to look at it. A Lean statement of the shrinking of the chains `X_n` would fit the necklace
-> statement of the report (claim N1) and could be added to the tree as soon as there is a proof.
+The reply to the author, with the mathematics in LaTeX, is prepared as an untracked file of the repository root
+(`ISSUE_101_REPLY.md`). Its content: thanks; the tower $q_k = k+2$ of Theorem A is the one of
+`exists_fast_tower_outside_published`; the cited theorems of Kapiamba exist with the shape that is used; the numerical
+check $0.80\le |z^{n+1}-z^n|\prod_{k\le n}q_k^2\le 1.15$ for $n\le 4$ (a lower bound for $\operatorname{diam}X_n$,
+consistent with shrinking and no test of the upper bound); the claim is recorded as claimed; and three questions: the two
+analytic hypotheses of Part II, the lemmas that are complete, and the location of the Lean formalization.
