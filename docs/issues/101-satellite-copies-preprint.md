@@ -1,0 +1,90 @@
+# Issue #101: a preprint on shrinking satellite copies with angles ±1/q
+
+First check of the suggestion of 15 December 2026 (issue
+[#101](https://github.com/kirill-kondrashov/mlc/issues/101), opened by `todesstille`). Date of the
+check: 19 December 2026. Status of the claim after the check: **claimed, not verified; consistent with
+the literature and with our numerics; no Lean statement changes.**
+
+## 1. What is claimed
+
+Two Zenodo preprints by Dmitry Redkin (15 December 2026):
+
+* **Part I**, doi:[10.5281/zenodo.25247529](https://doi.org/10.5281/zenodo.25247529), 21 pages.
+  Let `X_0 = M` and `X_n = τ_{θ_1} ∘ … ∘ τ_{θ_n}(M)` with `θ_j = ε_j / q_j`, `ε_j ∈ {−1, 1}`,
+  `q_j ≥ 2`, where `τ_θ` is tuning into the satellite of the main cardioid at the internal angle
+  `θ`. **Theorem A.** If `q_j → ∞` and `q_{j+1} ≥ q_j` eventually, then `diam X_n → 0`. The signs are
+  independent. Corollary 2.6, through Schleicher's theorem on trivial fibers, gives local
+  connectivity of `M` at the common point of each such chain. Theorem 2.4 and Corollary 2.5 give a
+  finite criterion that also allows decreases.
+* **Part II**, doi:[10.5281/zenodo.25251537](https://doi.org/10.5281/zenodo.25251537), 13 pages. For
+  all denominators above a threshold, **conditional on two analytic hypotheses that the author
+  states are not established in general**, `diam ≤ C exp(−c √(log P))` for a copy of period `P`.
+
+Both state that the pseudo-Siegel a priori bounds of Problem 4.3 are **not** established.
+
+## 2. Provenance
+
+* One author, who states a university background in mathematics and no professional position;
+  no peer review, no journal, preprints on Zenodo.
+* Part I discloses that generative AI proposed and developed arguments, searched the literature,
+  checked intermediate steps and wrote the manuscript, and states: *“The full argument has not
+  been independently verified or formally certified.”* A Lean formalization is not available
+  (the issue says it was attempted for parts only).
+
+## 3. Structure of the argument (as stated)
+
+* Straighten one satellite at a time; at relative depth `d` a repelling cycle has a logarithm of
+  the multiplier of size `O(1/T)`, its parent one of size `≈ 2π/Z`, with `Z = q_{j+1}`,
+  `T = q_{j+2}`; this gives `0 < Re M ≲ 1/(Z² T²)`-type information (page 2).
+* The comparison of logarithms `|Λ − M|² ≲ N p² Re Λ Re M` comes from an area calculation on two
+  linearization tori and is claimed to be independent of the period of the deep cycle.
+* The starting scale is the finite-height estimate of Kapiamba; the induction transports it back
+  along the chain without reducing the height `d`.
+
+## 4. Checks made
+
+| Check | Result |
+|---|---|
+| The cited theorems exist: Kapiamba, arXiv:2103.03211 (“An optimal Yoccoz inequality for near-parabolic quadratic polynomials”), Theorems 1.3 and 1.4 (bounds `C_N/q²` on the size of limbs of bounded height) | Both theorems exist with the stated shape, and Theorem 1.3 states that `O(1/q²)` is optimal. The use made of them inside the proof was not checked. |
+| The cited results of Schleicher (fibers, arXiv:math/9902155 and 9902156), Dudko–Lyubich 2023, Cheraghi–Shishikura (arXiv:1509.07843), Levin | They are real references of the field; the comparison in §1.2 (Cheraghi–Shishikura assume `q_{j+1} ≥ q_j²`, which excludes `q_j = Q + j`) agrees with our formalization. |
+| Agreement with `Mlc/Research/PublishedCriteria.lean` | The theorem `exists_fast_tower_outside_published` states that the tower `q_k = k + 2` has no bounded window of any length, no quadratic growth, and neither of Levin's growth conditions. The preprint addresses exactly this tower. The Lean statement is unchanged, because the preprint's shrinking is a claim, and it does not give the a priori bounds that the Lean tree asks for. |
+| Agreement with the necklace claims | The claim is the necklace claim N1 for the chains with windows `±1/q_j`, `q_j → ∞` nondecreasing. |
+| Numerical consistency (`scripts/necklace_analytic.py` tools, double precision) | For `q_j = j + 2`, `j ≤ 5` (period up to 720) with four sign patterns, the lower bound `|z^{n+1} − z^n| ≤ diam X_n` satisfies `|z^{n+1} − z^n| · ∏_{k ≤ n} q_k² ∈ [0.80, 1.15]` for `n = 1..4`, for all signs. The lower bound for the diameter decays like `∏ q_k⁻²`, with a weak dependence on the signs. This is consistent with shrinking; it checks no upper bound for `diam X_n`, which is what the claim needs. |
+| Consistency with Part II's rate | `exp(−c √(log P))` is weaker than the decay of the lower bound `P⁻²`-type that the numerics show, so there is no conflict. |
+| Consistency with the literature on the geometry of satellite copies | Lomonaco–Petersen (arXiv:2504.16195): two satellite copies are quasiconformally equivalent iff their rotation numbers have the same denominator. The distortion of tuning at the root therefore depends on `q`; the preprint's multiplier comparison avoids quasiconformal constants, and no conflict with that result appears. |
+
+## 5. What was not checked, and the risks
+
+* The proofs of Propositions 2.1–2.2, Lemma 2.3 and of the comparison across a straightening
+  (Sections 3–8), in particular that the constants are uniform in the period of the marked orbit and
+  that the single choice of depth `d` makes every backward step work. This is the whole content of
+  the claim; a first check cannot replace refereeing.
+* The passage from shrinking of `X_n` to local connectivity (Corollary 2.6) uses containment of
+  the parameter fiber in every tuned copy; the preprint says the copies need not be neighbourhoods
+  of the limit point.
+* Part II depends on two unproved hypotheses. Its theorem is conditional.
+
+## 6. Decision
+
+1. Record the claim as **`claimed`** (not `answered`) in `docs/programme/questions.json`
+   (question Q19), with the exact hypotheses and the provenance above.
+2. Do not import the claim into the Lean tree as a hypothesis or a field. If its proof is
+   formalized (the author mentions a partial attempt), the natural statement is the shrinking of
+   the chains `X_n` (necklace claim N1) for the windows `±1/q_j`, and it would give a Lean-closed
+   case of the necklace statement; it would not close Lemma G or Lemma D.
+3. Ask the author for: the location of the Lean formalization (repository, branch or files, even
+   partial), the exact statement of the two analytic hypotheses of Part II, and the list of lemmas
+   whose proofs are complete. The reply is in the untracked file `ISSUE_101_REPLY.md` of the root.
+4. Re-run the first check when a referee report, a revised version or a formalization appears.
+
+## 7. Draft of the reply (to post on the issue)
+
+> Thank you for the preprints. We checked them at the level of statements and consistency: the
+> tower `q_k = k + 2` of your Theorem A is the one of `exists_fast_tower_outside_published`, the
+> cited theorems of Kapiamba (arXiv:2103.03211, Theorems 1.3–1.4) have the shape that you use, and
+> in numerical experiments the centers of chains with `q_j = j + 2` and independent signs give a
+> lower bound for the diameters of the copies that decays like `∏ q_k⁻²`, in line with shrinking.
+> We have not verified the proofs, and we record the result as a claim. Could you share the exact
+> statements of the two analytic hypotheses of Part II, and where your Lean formalization is (even partial)?
+> We would like to look at it. A Lean statement of the shrinking of the chains `X_n` would fit the necklace
+> statement of the report (claim N1) and could be added to the tree as soon as there is a proof.

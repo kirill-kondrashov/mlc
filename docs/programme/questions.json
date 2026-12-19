@@ -1,0 +1,357 @@
+{
+ "description": "The sequential questions of the programme. A question is posed, answered (by the literature, by numerics or by a proof), formalized (a Lean declaration exists) and closed (it discharges a lemma of ProgrammeInput). A new question is a generalization, a corner case, a dual form or an entry into a new area, and it becomes a lemma of the tree when it is answered and formalized.",
+ "lemmas_open": [
+  "T",
+  "G",
+  "D",
+  "VT1",
+  "VD1",
+  "VG2",
+  "VD2",
+  "VT"
+ ],
+ "areas": {
+  "R": "renormalization and a priori bounds",
+  "N": "near-parabolic and neutral dynamics",
+  "M": "moduli and quasiconformal geometry",
+  "W": "words, numbers and monoids",
+  "G": "groups and monodromy",
+  "K": "categories and K-theory",
+  "F": "formal statement and audit"
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "area": "R",
+   "kind": "main",
+   "text": "Is the shrinking of every chain of tuned copies (necklace claim N1) equivalent to MLC?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "answered",
+   "by": "literature",
+   "evidence": [
+    "Yoccoz reduction, survey (2.1)",
+    "Lyubich, book, Theorem 47.13 and Conjecture 47.18"
+   ],
+   "lean": [
+    "Mlc/Research/CopyChains.lean"
+   ],
+   "lean_note": "partly",
+   "children": [
+    "Q02",
+    "Q03",
+    "Q16"
+   ]
+  },
+  {
+   "id": "Q02",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Does every tower of a constant window of bounded period converge, with a geometric series of centers?",
+   "bears_on": [
+    "VT1"
+   ],
+   "status": "answered",
+   "by": "literature and numerics",
+   "evidence": [
+    "Dudko--Lyubich 2023, Theorems B and D (MLC and C^{1+delta} self-similarity at Feigenbaum points)",
+    "scripts/necklace_analytic.py: 31 windows, q <= 10"
+   ],
+   "lean": [],
+   "children": [
+    "Q04",
+    "Q05"
+   ]
+  },
+  {
+   "id": "Q03",
+   "area": "R",
+   "kind": "dual",
+   "text": "Does a continuous traversal of the boundary of M by the little copies exist exactly when M is locally connected (claim N0)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "answered",
+   "by": "literature",
+   "evidence": [
+    "Lyubich, book, Theorem 47.13: M is homeomorphic to its combinatorial model"
+   ],
+   "lean": [
+    "Mlc/Research/PeanoObject.lean"
+   ],
+   "lean_note": "mlc_iff_peano, given Hahn--Mazurkiewicz",
+   "children": []
+  },
+  {
+   "id": "Q04",
+   "area": "N",
+   "kind": "generalization",
+   "text": "How does the ratio rho of the tower of the window p/q depend on q as q goes to infinity?",
+   "bears_on": [
+    "G",
+    "D"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "|rho| = kappa q^-2, kappa in [0.857, 1.149]; |z^1 - r| ~ 3.2 q^-3; |Z - r| ~ 20 q^-4 (double precision, q <= 10)"
+   ],
+   "lean": [],
+   "children": [
+    "Q06",
+    "Q07",
+    "Q17"
+   ]
+  },
+  {
+   "id": "Q05",
+   "area": "R",
+   "kind": "generalization",
+   "text": "How do the successive differences behave for a chain with varying windows?",
+   "bears_on": [
+    "VT1",
+    "VD1"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "ratio = |rho(previous window)| (0.96--1.17) with the rotation of the next window (within 8 degrees); six chains, periods up to 720"
+   ],
+   "lean": [],
+   "children": [
+    "Q08"
+   ]
+  },
+  {
+   "id": "Q06",
+   "area": "N",
+   "kind": "main",
+   "text": "Can a polynomial (in q) bound for the scale of the tower be proved from near-parabolic renormalization at the root of the bulb?",
+   "bears_on": [
+    "G",
+    "D"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Inou--Shishikura; Cheraghi--Shishikura (arXiv:1509.07843); Dudko--Lyubich (arXiv:2210.09280); register: no q-uniform class found"
+   ],
+   "lean": [],
+   "children": [
+    "Q09",
+    "Q10"
+   ]
+  },
+  {
+   "id": "Q07",
+   "area": "R",
+   "kind": "corner",
+   "text": "Does the necklace argument extend to chains of small copies that approach the cusp, and what remains for satellite copies?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Kahn--Kapiamba--Lyubich 2026: primitive renormalization approaching the cusp; Elephant Eyes (arXiv:2601.21905)"
+   ],
+   "lean": [],
+   "children": [
+    "Q19"
+   ]
+  },
+  {
+   "id": "Q08",
+   "area": "R",
+   "kind": "main",
+   "text": "Is the product law for chains of bounded periods a theorem, with an explicit distortion bound?",
+   "bears_on": [
+    "VT1",
+    "VD1",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Q05 numerics; Dudko--Lyubich 2023 Theorem D gives the constant window"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q09",
+   "area": "M",
+   "kind": "main",
+   "text": "Can the q-uniform lower bound for the moduli of the annuli of the nest be obtained by a modulus argument in the style of the proof of Cannon's conjecture?",
+   "bears_on": [
+    "D"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "openai/math family 246 (Lean-linked); annulus moduli replace explicit return estimates"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q10",
+   "area": "M",
+   "kind": "main",
+   "text": "Can the quasiconformal correspondence between dynamical and parameter annuli be controlled with dimension-distortion and holomorphic-motion tools (Astala)?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Astala 1994; Tyson, arXiv:2603.11217; the loops measuring moduli have dimension <= 1, the boundary of M has dimension 2 (Shishikura)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q11",
+   "area": "G",
+   "kind": "new-area",
+   "text": "Do the iterated monodromy groups of the centers z^j satisfy recursions in which tuning is a substitution, so that the fixed point of tuning solves an equation over a group?",
+   "bears_on": [
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Bedford--Grigorchuk--Dang--Lyubich 2026 (basilica group = IMG of z^2 - 1); Milnor, Theorem 8.2: tuning is a free monoid"
+   ],
+   "lean": [
+    "Mlc/Research/TuningWords.lean"
+   ],
+   "lean_note": "the monoid of substitutions",
+   "children": [
+    "Q12"
+   ]
+  },
+  {
+   "id": "Q12",
+   "area": "G",
+   "kind": "generalization",
+   "text": "Can the realization of a virtual chain be organized as completion first and embedding second, as in the solution of Howie's conjecture on equations over groups?",
+   "bears_on": [
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "openai/math family 256 (Lean-linked); Whitehead asphericity, arXiv:2612.22493"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q13",
+   "area": "W",
+   "kind": "new-area",
+   "text": "Are the external angles of the points Z_q automatic, and is there a closed form for rho as a function of p/q?",
+   "bears_on": [],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "numerics: kappa jumps with the arithmetic of p/q (2/5, 3/7, 4/9)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q14",
+   "area": "K",
+   "kind": "new-area",
+   "text": "Does MLC have a sheaf-theoretic form (the topos or the stable category of sheaves on M is locally connected), and what do the continuous K-theory and localizing invariants of the sheaf categories of the finite necklace stages say in the limit?",
+   "bears_on": [],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Efimov, arXiv:2405.12169, 2502.04123, 2510.17010, 2603.08653; the earlier Efimov-style interface (commit a14f52fb) was dropped after the universal Green-sublevel carving statement was refuted"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q15",
+   "area": "F",
+   "kind": "audit",
+   "text": "Does Theorem A conclude the statement of MLC in Formal Conjectures (FormalConjectures/Wikipedia/Mandelbrot.lean)?",
+   "bears_on": [],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Formal Conjectures defines the set by non-escape (not tending to infinity in the cobounded filter); the repository uses a bounded orbit"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q16",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is the real case (q = 2, period doubling) consistent: rho = 1/delta and the real nests shrink?",
+   "bears_on": [],
+   "status": "answered",
+   "by": "literature and numerics",
+   "evidence": [
+    "Lyubich, book, Theorem 47.19; measured |rho| = 0.2143 = 1/delta"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q17",
+   "area": "W",
+   "kind": "corner",
+   "text": "How does kappa depend on the continued fraction of p/q (large partial quotients, convergents of the golden mean)?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Dudko--Lyubich--Selinger: self-similarity near Siegel parameters of constant type"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q18",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is there a primitive analogue of the scale law (tuning by a primitive copy of period n)?",
+   "bears_on": [
+    "VT1"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Kahn--Lyubich a priori bounds, parts I--IV (bounded primitive combinatorics)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q19",
+   "area": "R",
+   "kind": "audit",
+   "text": "Does the claimed shrinking of nested satellite copies with angles +-1/q_j and q_j nondecreasing to infinity (Redkin, issue 101) hold, and can it be formalized as a case of claim N1?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Zenodo doi:10.5281/zenodo.25247529 and 25251537; first check: docs/issues/101-satellite-copies-preprint.md (claimed, AI-assisted, unverified; consistent with the literature and with our numerics)"
+   ],
+   "lean": [],
+   "children": []
+  }
+ ]
+}

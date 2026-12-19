@@ -1,0 +1,390 @@
+{
+ "2309.02107": {
+  "read": "theorems and outline",
+  "bears_on": [
+   "Q02",
+   "VT1"
+  ],
+  "verdict": "theorem",
+  "gives": "A priori bounds, MLC and parameter universality (C^{1+delta} self-similarity of the straightening) for Feigenbaum and satellite tripling combinatorics: the constant-window towers of the necklace. Constants depend on the combinatorial bound, so no q-uniformity.",
+  "title": "MLC at Feigenbaum points",
+  "authors": [
+   "Dzmitry Dudko",
+   "Mikhail Lyubich"
+  ],
+  "date": "2023-09-05"
+ },
+ "1808.10425": {
+  "read": "abstract and theorems",
+  "bears_on": [
+   "Q02"
+  ],
+  "verdict": "theorem",
+  "gives": "MLC at certain infinitely renormalizable parameters of bounded satellite type; self-similarity of M near Siegel parameters of constant type, through the unstable manifold of the pacman operator.",
+  "title": "Local connectivity of the Mandelbrot set at some satellite parameters of bounded type",
+  "authors": [
+   "Dzmitry Dudko",
+   "Mikhail Lyubich"
+  ],
+  "date": "2018-08-30"
+ },
+ "2606.27272": {
+  "read": "abstract",
+  "bears_on": [
+   "G",
+   "D"
+  ],
+  "verdict": "template",
+  "gives": "A priori bounds and MLC for primitive renormalization approaching the cusp: Thin-Thick Decomposition, Value Calculus, Wanderers Theorem, Wave Lemma. The satellite analogue is Problem 4.3."
+ },
+ "2601.21905": {
+  "read": "abstract",
+  "bears_on": [
+   "G",
+   "D"
+  ],
+  "verdict": "template",
+  "gives": "Elephant-eye combinatorics with copies converging to the cusp; uniform thin-thick decompositions for bordered Riemann surfaces."
+ },
+ "2609.37383": {
+  "read": "abstract",
+  "bears_on": [
+   "T",
+   "VT"
+  ],
+  "verdict": "template",
+  "gives": "Rigidity of the attractor of neutral renormalization: towers with the same combinatorics are conformally conjugate near mother hedgehogs; uniform butterfly bounds for neutral cascades."
+ },
+ "2609.15500": {
+  "read": "abstract",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "template",
+  "gives": "Uniform bounds for pseudo-bubbles independent of the rotation number: the neutral analogue of q-uniformity."
+ },
+ "2610.37468": {
+  "read": "abstract",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "template",
+  "gives": "Uniform multicritical pseudo-Siegel bounds; optimality of the Brjuno condition (with BCR26) for all neutral polynomials."
+ },
+ "2509.23031": {
+  "read": "abstract",
+  "bears_on": [
+   "G",
+   "D"
+  ],
+  "verdict": "template",
+  "gives": "Uniform a priori bounds for neutral renormalization, Variation II (psi-bullet quadratic-like Siegel maps)."
+ },
+ "2609.35563": {
+  "read": "abstract",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "calibration",
+  "gives": "Lebesgue measure of the postcritical set of neutral quadratic polynomials (Lim)."
+ },
+ "2607.11408": {
+  "read": "abstract",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "template",
+  "gives": "Arithmetic and combinatorics of sector renormalization on rigid rotations: modified continued fractions (relevant to the dependence of kappa on p/q)."
+ },
+ "2504.16195": {
+  "read": "abstract",
+  "bears_on": [
+   "T",
+   "VT",
+   "Q04"
+  ],
+  "verdict": "theorem",
+  "gives": "Two satellite copies of M are quasiconformally equivalent iff their rotation numbers have the same denominator; with part I, copies with different denominators are not quasiconformally homeomorphic. The distortion of tuning at the roots depends on q, in line with the scales q^-2, q^-3, q^-4 measured here."
+ },
+ "2610.33328": {
+  "read": "abstract",
+  "bears_on": [
+   "T"
+  ],
+  "verdict": "calibration",
+  "gives": "For every infinitely renormalizable quadratic polynomial the intersection of the nested little filled Julia sets has zero area (Petersen); compare Conjecture 1.2 and the area argument for MLC."
+ },
+ "2612.29256": {
+  "read": "abstract",
+  "bears_on": [
+   "T"
+  ],
+  "verdict": "template",
+  "gives": "All renormalizable polynomials have non-trivial rational laminations: renormalizations are realized by Yoccoz puzzles (Inou--Wang)."
+ },
+ "2610.11793": {
+  "read": "abstract",
+  "bears_on": [
+   "VT"
+  ],
+  "verdict": "calibration",
+  "gives": "Local connectivity of the filled Julia set bundle over M with mixed puzzle pieces from Yoccoz puzzles and parapuzzles; fails at some real parabolic parameters."
+ },
+ "2611.04190": {
+  "read": "abstract",
+  "bears_on": [
+   "Q13"
+  ],
+  "verdict": "template",
+  "gives": "Finite state machines for the angles of rays landing on Hubbard trees: automata for external angles (Sodre)."
+ },
+ "2608.20008": {
+  "read": "abstract",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "calibration",
+  "gives": "Arithmetic approach to parabolic multiplicity for omega z (1 - z) with omega a root of unity: the multiplier of the bulb root enters the Ecalle cylinder data."
+ },
+ "2603.28577": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Parabolic implosion in dimension 2 (Astorg, Lopez-Hernanz, Raissy)."
+ },
+ "2603.27686": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Non-autonomous parabolic implosion (Astorg, Bianchi)."
+ },
+ "2508.16430": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Parabolic implosion in the parameter space of cubic polynomials (Zhang)."
+ },
+ "2510.13305": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Invariant classes for parabolic renormalization in the multicritical case (Cheritat, Roesch)."
+ },
+ "2606.24833": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Biggest bounded-type Siegel disks of monic polynomials (Buff, Cheritat, Roesch)."
+ },
+ "2509.07266": {
+  "read": "abstract",
+  "bears_on": [
+   "T"
+  ],
+  "verdict": "calibration",
+  "gives": "Tan Lei similarity for the Multibrot set of correspondences z^r + c: similarity at Misiurewicz parameters (contrast with the non-similar towers of tuning)."
+ },
+ "2609.28311": {
+  "read": "abstract",
+  "bears_on": [
+   "T",
+   "VT",
+   "Q10"
+  ],
+  "verdict": "calibration",
+  "gives": "Iwaniec's conjecture (1982): the L^p norm of the Beurling--Ahlfors transform is p-1 for p >= 2 (Agazzi, Astala, Banuelos); sharp higher integrability, input for quasiconformal distortion estimates."
+ },
+ "2603.11217": {
+  "read": "abstract",
+  "bears_on": [
+   "Q10"
+  ],
+  "verdict": "calibration",
+  "gives": "Survey of dimension distortion by quasiconformal and Sobolev maps; Astala's theorem by holomorphic motions and thermodynamic formalism.",
+  "title": "Quasiconformal and Sobolev distortion of dimension",
+  "authors": [
+   "Jeremy T. Tyson"
+  ],
+  "date": "2026-03-11"
+ },
+ "2610.31961": {
+  "read": "abstract",
+  "bears_on": [
+   "Q11"
+  ],
+  "verdict": "template",
+  "gives": "Spectrum of the basilica group (the iterated monodromy group of z^2 - 1) and associated real and complex 2D dynamics (Bedford, Grigorchuk, Dang, Lyubich)."
+ },
+ "2507.05033": {
+  "read": "title",
+  "bears_on": [
+   "Q11"
+  ],
+  "verdict": "none",
+  "gives": "Profinite geometric iterated monodromy groups of postcritically finite polynomials (Hlushchanka, Lukina, Wardell)."
+ },
+ "2504.13028": {
+  "read": "title",
+  "bears_on": [
+   "Q11"
+  ],
+  "verdict": "none",
+  "gives": "Profinite iterated monodromy groups of unicritical polynomials (Adams, Hyde)."
+ },
+ "2603.08653": {
+  "read": "abstract and TeX source (earlier review)",
+  "bears_on": [
+   "Q14"
+  ],
+  "verdict": "none",
+  "gives": "Theorem of the heart for homotopy K-theory; the TeX source of the five Efimov papers contains none of Mandelbrot, Julia, Green, holomorphic motion, Douady, Yoccoz."
+ },
+ "2510.17010": {
+  "read": "abstract and TeX source (earlier review)",
+  "bears_on": [
+   "Q14"
+  ],
+  "verdict": "none",
+  "gives": "Rigidity of the category of localizing motives."
+ },
+ "2502.04123": {
+  "read": "abstract and TeX source (earlier review)",
+  "bears_on": [
+   "Q14"
+  ],
+  "verdict": "none",
+  "gives": "Localizing invariants of inverse limits; continuous K-theory of nuclear modules."
+ },
+ "2505.13260": {
+  "read": "abstract and TeX source (earlier review)",
+  "bears_on": [
+   "Q14"
+  ],
+  "verdict": "none",
+  "gives": "Remarks on Quillen's devissage theorem."
+ },
+ "2512.24171": {
+  "read": "full text",
+  "bears_on": [
+   "T",
+   "G",
+   "D",
+   "VT1",
+   "VD1",
+   "VG2",
+   "VD2",
+   "VT"
+  ],
+  "verdict": "theorem",
+  "gives": "The survey: Yoccoz reduction (2.1), Conjecture 1.2, Problems 4.3 and 4.4."
+ },
+ "_noise": [
+  "2612.21376",
+  "2612.02554",
+  "2611.14414",
+  "2611.11385",
+  "2610.40017",
+  "2610.35317",
+  "2610.19533",
+  "2610.19023",
+  "2610.10768",
+  "2610.07770",
+  "2610.03619",
+  "2609.25046",
+  "2608.28121",
+  "2607.27552",
+  "2607.22920",
+  "2607.03892",
+  "2606.28629",
+  "2606.23558",
+  "2606.17184",
+  "2606.07430",
+  "2606.01268",
+  "2605.22466",
+  "2605.18824",
+  "2605.10131",
+  "2604.14513",
+  "2604.04524",
+  "2603.10407",
+  "2602.20588",
+  "2602.13428",
+  "2602.07093",
+  "2601.16869",
+  "2601.16311",
+  "2512.09330",
+  "2511.19415",
+  "2511.08812",
+  "2509.12357",
+  "2509.06391",
+  "2508.12122",
+  "2506.07004",
+  "2505.19649",
+  "2505.05028",
+  "2504.19081",
+  "2504.10753",
+  "2504.06024",
+  "2504.02242",
+  "2504.02240",
+  "2503.09105",
+  "2503.08868",
+  "2503.03894",
+  "2503.03738",
+  "2503.00185",
+  "2502.06221",
+  "2501.07675"
+ ],
+ "2608.24316": {
+  "read": "title",
+  "bears_on": [
+   "G"
+  ],
+  "verdict": "none",
+  "gives": "Arithmetic conditions for Julia sets to have positive area (Qiao, Qu); near-parabolic and Brjuno-type conditions."
+ },
+ "2509.25658": {
+  "read": "abstract (earlier review)",
+  "bears_on": [
+   "T"
+  ],
+  "verdict": "none",
+  "gives": "Sierpinski carpet hyperbolic components of disjoint type are bounded (Dudko, Luo)."
+ },
+ "zenodo:25247529": {
+  "title": "Shrinking satellite copies of the Mandelbrot set with angles +-1/q and growing denominators",
+  "authors": [
+   "Dmitry Redkin"
+  ],
+  "date": "2026-12-15",
+  "read": "statements, first check",
+  "bears_on": [
+   "G",
+   "Q19"
+  ],
+  "verdict": "claimed",
+  "gives": "Claims diam X_n -> 0 for nested satellite copies with angles eps_j/q_j, q_j -> infinity nondecreasing, signs independent (necklace claim N1 for these chains); AI-assisted, not verified; consistent with our numerics (lower bound for diam decays like the product of q_k^-2)."
+ },
+ "zenodo:25251537": {
+  "title": "A finite criterion for uniform shrinking of satellite copies of the Mandelbrot set at angles +-1/q",
+  "authors": [
+   "Dmitry Redkin"
+  ],
+  "date": "2026-12-15",
+  "read": "abstract, first check",
+  "bears_on": [
+   "G",
+   "Q19"
+  ],
+  "verdict": "claimed",
+  "gives": "Rate C exp(-c sqrt(log P)) for copies of period P, conditional on two analytic hypotheses that are not established."
+ }
+}

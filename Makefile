@@ -1,4 +1,4 @@
-.PHONY: all build check check-progress test-scripts install-hooks cache clean graphs serve report-pdf seed
+.PHONY: slices all build check check-progress test-scripts install-hooks cache clean graphs serve report-pdf seed
 
 all: check
 
@@ -22,6 +22,9 @@ test-scripts:
 	python3 scripts/test_gallery.py
 	python3 scripts/test_subsets.py
 	python3 scripts/test_problems.py
+	python3 scripts/test_repo_ref.py
+	python3 scripts/test_bibliography.py
+	python3 scripts/test_programme_questions.py
 
 install-hooks:
 	git config core.hooksPath .githooks
@@ -31,6 +34,12 @@ graphs: build
 
 serve: graphs
 	python3 scripts/serve_graph_site.py --directory site --port 8000
+
+# The tower of the 1/3 bulb, slice by slice (appendix of the report); a few minutes, cached in docs/slices.
+slices:
+	python3 scripts/necklace_slices.py --out docs/slices
+	for f in docs/slices/slice_?.svg docs/slices/stack3d.svg; do inkscape $$f --export-filename=$${f%.svg}.pdf; done
+	python3 scripts/check_figures.py docs/slices/slice_?.pdf docs/slices/stack3d.pdf
 
 report-pdf: graphs
 	mkdir -p docs
@@ -45,6 +54,10 @@ report-pdf: graphs
 	inkscape site/mlc_conjecture/progress_necklace_global.svg --export-filename=docs/mlc_necklace_global.pdf
 	inkscape site/mlc_conjecture/progress_necklace_zoom.svg --export-filename=docs/mlc_necklace_zoom.pdf
 	python3 scripts/check_figures.py docs/mlc_progress_map.pdf docs/mlc_necklace_global.pdf docs/mlc_necklace_zoom.pdf
+	python3 scripts/repo_ref.py $(if $(REPO_REF),--ref $(REPO_REF))
+	python3 scripts/programme_questions.py --diagram docs/mlc_progress_programme_diagram.tex --table docs/mlc_progress_questions.tex
+	python3 scripts/bibliography.py --tex docs/mlc_progress_bibliography.tex --counts-tex docs/mlc_progress_bibliography_counts.tex
+	python3 scripts/literature_scan.py --no-fetch --tex docs/mlc_progress_literature.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex

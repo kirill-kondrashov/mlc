@@ -1,0 +1,28 @@
+{
+  "authors": [
+    {"name": "Astala", "q": "au:Astala", "area": "quasiconformal geometry"},
+    {"name": "Lyubich", "q": "au:Lyubich", "lemmas": ["T", "G", "D", "VT1", "VD1", "VG2", "VD2", "VT"]},
+    {"name": "Dudko", "q": "au:Dudko AND cat:math.DS", "lemmas": ["T", "G", "D", "VT1", "VD1", "VG2", "VD2", "VT"]},
+    {"name": "Efimov", "q": "au:Efimov AND (cat:math.KT OR cat:math.AG OR cat:math.CT OR cat:math.GR OR cat:math.DS)", "area": "K-theory and categories"},
+    {"name": "Kahn", "q": "au:Kahn AND cat:math.DS", "lemmas": ["G", "D", "T"]},
+    {"name": "Kapiamba", "q": "au:Kapiamba", "lemmas": ["G", "D"]},
+    {"name": "Cheraghi", "q": "au:Cheraghi", "lemmas": ["G", "D"]},
+    {"name": "Shishikura", "q": "au:Shishikura", "lemmas": ["G", "D"]},
+    {"name": "Inou", "q": "au:Inou AND cat:math.DS", "lemmas": ["G", "D"]},
+    {"name": "Milnor", "q": "au:Milnor AND cat:math.DS", "area": "expository"},
+    {"name": "Hubbard", "q": "au:Hubbard AND cat:math.DS", "area": "expository"},
+    {"name": "Schleicher", "q": "au:Schleicher AND cat:math.DS", "lemmas": ["T"]},
+    {"name": "Buff-Cheritat", "q": "(au:Buff OR au:Cheritat) AND cat:math.DS", "lemmas": ["G", "D"]}
+  ],
+  "keywords": [
+    {"name": "MLC", "q": "abs:\"Mandelbrot set\" AND (abs:\"locally connected\" OR abs:MLC) AND cat:math.DS", "lemmas": ["T", "G", "D", "VT1", "VD1", "VG2", "VD2", "VT"]},
+    {"name": "a priori bounds", "q": "abs:\"a priori bounds\" AND cat:math.DS", "lemmas": ["G", "D", "VT1"]},
+    {"name": "renormalization quadratic", "q": "abs:renormalization AND abs:quadratic AND cat:math.DS", "lemmas": ["G", "D", "VT"]},
+    {"name": "near-parabolic", "q": "(abs:\"near-parabolic\" OR abs:\"pseudo-Siegel\" OR abs:\"parabolic implosion\") AND cat:math.DS", "lemmas": ["G", "D"]},
+    {"name": "tuning copies", "q": "abs:\"Mandelbrot set\" AND (abs:tuning OR abs:\"small copies\" OR abs:\"little copies\") AND cat:math.DS", "lemmas": ["T", "VT"]},
+    {"name": "hyperbolic components", "q": "abs:\"hyperbolic components\" AND abs:Mandelbrot", "lemmas": ["T"]},
+    {"name": "qc dimension", "q": "abs:quasiconformal AND (abs:\"Hausdorff dimension\" OR abs:\"area distortion\" OR abs:\"integral means\") AND (cat:math.CV OR cat:math.DS)", "area": "quasiconformal geometry"},
+    {"name": "monodromy groups", "q": "abs:\"iterated monodromy\" AND (abs:quadratic OR abs:Mandelbrot OR abs:polynomial)", "area": "group theory"},
+    {"name": "automatic sequences", "q": "(abs:\"external angles\" OR abs:\"kneading\") AND (abs:automatic OR abs:substitution OR abs:transcendence) AND cat:math.DS", "area": "words and number theory"}
+  ]
+}
