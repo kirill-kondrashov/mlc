@@ -123,7 +123,7 @@ def tex_title(text: str) -> str:
 
 
 def triage_tex(scan_entries: list[dict], triage: dict) -> tuple[str, int, int, int]:
-    """A longtable of the triaged entries (newest first) and the count of the unread ones."""
+    """The records (`\\rec`) of the triaged entries, newest first, and the count of the unread ones."""
     by_id = {e["id"]: e for e in scan_entries}
     noise = set(triage.get("_noise", []))  # hits of the author queries that are other people or other fields
     triage = {k: v for k, v in triage.items() if k != "_noise"}
@@ -137,14 +137,15 @@ def triage_tex(scan_entries: list[dict], triage: dict) -> tuple[str, int, int, i
     rows.sort(reverse=True)
     out = []
     for date, ident, names, title, r in rows:
+        link = (("https://doi.org/10.5281/zenodo." + ident[7:]) if ident.startswith("zenodo:")
+                else "https://arxiv.org/abs/" + ident)
+        fields = [tex_escape(names), "read: " + tex_escape(r.get("read", "")),
+                  "bears on: " + tex_escape(", ".join(r.get("bears_on", []))),
+                  "verdict: " + tex_escape(r.get("verdict", ""))]
         out.append(
-            "  \\href{%s}{%s} & %s & %s & %s & %s & %s \\\\\n"
-            % (("https://doi.org/10.5281/zenodo." + ident[7:]) if ident.startswith("zenodo:")
-               else "https://arxiv.org/abs/" + ident, tex_escape(ident), tex_escape(names), tex_title(title),
-               tex_escape(r.get("read", "")), tex_escape(", ".join(r.get("bears_on", []))),
-               tex_escape(r.get("verdict", "")))
+            "\\rec{\\href{%s}{%s}\\enspace %s}\n  {%s}\n  {%s}\n"
+            % (link, tex_escape(ident), tex_title(title), "\\recsep ".join(fields), tex_text(r.get("gives", "")))
         )
-        out.append("  \\multicolumn{6}{@{}p{\\linewidth}@{}}{\\footnotesize %s} \\\\\n" % tex_text(r.get("gives", "")))
     unread = [e for e in scan_entries if e["id"] not in triage and e["id"] not in noise]
     out.append("%% unread entries of the scan: %d\n" % len(unread))
     return "".join(out), len(unread), len(rows), len(noise)

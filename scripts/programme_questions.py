@@ -174,19 +174,21 @@ def diagram(data: dict) -> str:
 
 
 def questions_table(data: dict) -> str:
-    out = [r"\begingroup\footnotesize", r"\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.14\linewidth}X"
-           r">{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}@{}}",
-           r"  \toprule Id & Kind & Question & Status & Bears on \\ \midrule \endhead", r"  \bottomrule \endfoot"]
+    """The questions as records (`\\rec`, defined in the report), grouped by area: the identifier
+    and kind, then status and the lemmas they bear on, then the question at full width."""
+    out = [r"\begin{records}{The sequential questions of the programme, by area: the identifier and kind, "
+           r"the status and the lemmas each bears on, then the question.}{tab:questions}"]
     for area, title in data["areas"].items():
         rows = [q for q in data["questions"] if q["area"] == area]
         if not rows:
             continue
-        out.append(rf"  \multicolumn{{5}}{{@{{}}l}}{{\textbf{{{tex_text(title)}}}}} \\")
+        out.append(rf"  \par\addvspace{{6pt}}\noindent{{\small\bfseries {tex_text(title)}}}\par\nopagebreak")
         for q in rows:
             by = "" if q.get("by", "none") == "none" else f" ({tex_text(q['by'])})"
             lemmas = ", ".join(q.get("bears_on", [])) or "calibration"
-            out.append(f"  {q['id']} & {q['kind']} & {tex_text(q['text'])} & {q['status']}{by} & {tex_text(lemmas)} \\\\")
-    out += [r"\end{xltabular}", r"\endgroup"]
+            out.append(f"  \\rec{{{q['id']}\\enspace {q['kind']}}}\n    {{status: {q['status']}{by}\\recsep "
+                       f"bears on: {tex_text(lemmas)}}}\n    {{{tex_text(q['text'])}}}")
+    out += [r"\end{records}"]
     return "\n".join(out) + "\n"
 
 

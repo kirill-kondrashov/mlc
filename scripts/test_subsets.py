@@ -74,8 +74,8 @@ def test_the_card_and_the_table_are_complete() -> None:
         assert f'id="sub-ss-{s.key}"' in html and f'href="#sub-ss-{s.key}"' in html
     assert "$" not in re.sub(r"<[^>]*>", "", html)  # the math became MathML
     tex = ss.subsets_tex()
-    assert tex.startswith("% Generated") and tex.rstrip().endswith(r"\end{xltabular}")
-    assert tex.count(r"\\") == len(ss.SUBSETS) + 3  # the rows, the caption and the two copies of the header
+    assert tex.startswith("% Generated") and tex.rstrip().endswith(r"\end{records}")
+    assert tex.count(r"\rec{") == len(ss.SUBSETS)
     plain = tex.replace(r"\allowbreak{}", "")
     for s in ss.SUBSETS:
         for name in s.lean:

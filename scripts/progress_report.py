@@ -2718,31 +2718,24 @@ def tex_swatch(color: str | None) -> str:
 
 
 def commits_tex(rows: list[dict[str, object]]) -> str:
-    """Rows of the table of updates. The environment (``xltabular``, which breaks across
-    pages) with its header and footer is in ``docs/mlc_progress.tex``."""
+    """The updates as records (``\\rec``, one line each): number and subject, then the date and the
+    resolved share, then what the update resolved. The environment with the caption is in
+    ``docs/mlc_progress.tex``."""
     lines = []
     for row in rows:
         headline, _ = share_label(row)
         delta = format_delta(row["delta"])
-        share_cell = tex_escape(headline)
+        share = "resolved share: " + tex_escape(headline)
         if row["baseline"]:
-            share_cell += r"\newline{\scriptsize Dudko 4.3, 4.4}"
+            share += " (Dudko 4.3, 4.4)"
         elif delta:
-            share_cell += r"\newline{\scriptsize " + tex_escape(delta) + "}"
+            share += " (" + tex_escape(delta) + ")"
         text = shown_note(row)
-        note = "---" if text is None else tex_rich(text)
-        dot = tex_swatch(swatch_color(row)) or r"\hphantom{\rule{1.1ex}{1.1ex}\,}"
+        note = "" if text is None else tex_rich(text)
+        dot = tex_swatch(swatch_color(row))
         lines.append(
-            " & ".join(
-                [
-                    dot + str(row["number"]),
-                    tex_escape(row["date"]),
-                    tex_escape(row["subject"]),
-                    share_cell,
-                    note,
-                ]
-            )
-            + r" \\"
+            r"\rec{" + dot + str(row["number"]) + r"\enspace " + tex_escape(row["subject"]) + "}{"
+            + tex_escape(row["date"]) + ("" if headline == "—" else r"\recsep " + share) + "}{" + note + "}"
         )
     return "\n".join(lines) + "\n"
 
