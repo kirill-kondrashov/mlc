@@ -53,6 +53,10 @@ NEST_ROOTS = (
     "MLC.Research.realization_sandwich",
     "MLC.Research.nonempty_parameterRealization_of_interior",
     "MLC.Quadratic.mandelbrot_real_slice",
+    "MLC.Research.RayBridge.mem_mandelbrot_iff_not_tendsto",
+    "MLC.Research.RayBridge.isConnected_mandelbrot_via_ray",
+    "MLC.Research.RayBridge.isConnected_compl_mandelbrot_via_ray",
+    "MLC.Research.RayBridge.mlc_iff_multibrot",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

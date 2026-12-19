@@ -598,7 +598,7 @@ OBJECTS: tuple[Obj, ...] = (
         "nest shrink, and the monoid of tunings, acting on binary words by substitution, has no "
         "unit but the identity and the exchange of the digits (complex conjugation).",
         ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite",
-         "Research/ShrinkingTail", "Research/RealSlice"),
+         "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge"),
     ),
     Obj(
         "wave",
@@ -725,6 +725,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Redkin's counting lemmas", "tower"),
     ("Round parameter pieces", "nest"),
     ("The real slice of the Mandelbrot set", "copies"),
+    ("Girving's ray library joined to the tree", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

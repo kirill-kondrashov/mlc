@@ -138,6 +138,9 @@ FIELD_INDEPENDENCE_THEOREM = re.compile(
 TRANSFER_TIGHT_THEOREM = re.compile(
     r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
 )
+RAY_BRIDGE_THEOREM = re.compile(
+    r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
+)
 REAL_SLICE_THEOREM = re.compile(
     r"^\s*theorem\s+mandelbrot_real_slice\b", re.MULTILINE
 )
@@ -407,6 +410,10 @@ PROGRESS_MILESTONES = (
     ("The real slice of the Mandelbrot set is [-2, 1/4]: the interval [-b, b] with b^2 = b - c is "
      "invariant for c in [-2, 1/4], and the real orbit grows by c - 1/4 at every step for c > 1/4; the "
      "base of the real-line subclass of Lemma T", REAL_SLICE_THEOREM, 1),
+    ("Girving's ray library joined to the tree: the Multibrot set of degree 2 of girving/ray, defined by "
+     "non-escape on the Riemann sphere, is MandelbrotSet, so its Böttcher isomorphism and the "
+     "connectedness of M and of its complement apply; bounded and non-escaping critical orbits agree "
+     "(the statement of Formal Conjectures is the statement of the tree)", RAY_BRIDGE_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "
