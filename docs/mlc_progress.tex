@@ -56,7 +56,7 @@ the appendices hold the generated tables.
 \textbf{Conclusion.} The work is organized as a state machine, and the report states in which state
 it is. Step~1 is done (the necklace form), step~2 is done at the level of a checked reduction and a
 heuristic dictionary, and step~3 is active: Appendix~\ref{app:questions} lists the sequential
-questions, of which six are formalized in Lean (Q21 and Q24--Q27, and Q29) and none closes a lemma. The diagram and
+questions, of which seven are formalized in Lean (Q21, Q24--Q27, Q29 and Q30) and none closes a lemma. The diagram and
 the table are generated from \texttt{docs/programme/questions.json}, so they change when that
 file changes.
 
@@ -645,7 +645,7 @@ attachment, followed from the center \(z^j\) to the center \(z^n\), \(n\ge j+2\)
 These agree with (2.2)--(2.3) on five levels. They test neither Proposition~2.2, nor the uniformity in the period, nor
 the upper bound for the diameters.
 
-\textbf{Lean modules.} Four modules are part of the tree, with progress milestones and side roots of the spine. They are built
+\textbf{Lean modules.} Four modules on the preprints are part of the tree, with progress milestones and side roots of the spine. They are built
 against the real imports (\texttt{lake build Mlc.Research.RedkinScheme} and \texttt{lake build Mlc.Research.NecklaceNest}; neither closure
 contains a grid tile), and every theorem uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. \texttt{Mlc/Research/RedkinLogs.lean} proves outright, over the complex numbers and with no hypothesis about the
@@ -1541,6 +1541,20 @@ lemmas. The new material of the necklace and of the two preprints touches two of
 such chains from the pointwise readings of one marked cycle, by a different route. The Coverage-Uncertainty Profile does not move, because it
 changes only with a closed lemma or a finer grid: the area component stays at the checked bound, the class component at its value, and what
 drops is the formalization-debt proxy of the progress ledger, which counts proved milestones.
+
+\paragraph{Attempts to close one lemma.} Four routes that need no new analysis were checked (question Q30), and none closes a
+lemma. \emph{Redundancy:} the lemmas that act on one tower are pairwise independent, in Lean
+(\texttt{boundedPair\_independent}, \texttt{unboundedPair\_independent} in \texttt{Mlc/Research/FieldIndependence.lean}): for bounded
+relative periods the dichotomy and the exponential bound (VD1, VT1) do not imply each other, for unbounded ones the linear dichotomy and
+the jump cap (D, G; VD2, VG2) do not, and no single member gives a priori bounds. \emph{A vacuous dictionary:} MLC is equivalent to the
+existence of some dictionary that satisfies the programme (\texttt{mlc\_iff\_exists\_programme}), and emptying a class makes its lemmas
+vacuous, but its parameters then fall into a class whose published lemma is published only for the faithful dictionary. \emph{The finite
+virtual chain:} the survey's chain \(M(0)\supsetneq\dots\supsetneq M(n)\) of one renormalization level is finite, and a bound at one
+parameter for a finite tower is trivial; the virtual tower of the programme concatenates the chains of all levels, so the bound has
+content. \emph{The literature:} the survey leaves Problem~4.4 open (\S4.5), Kahn--Kapiamba--Lyubich (arXiv:2606.27272) treat primitive
+families near the cusp, a parabolic point of rotation number~0, and the near-neutral subcase has a satellite \(M(1)\) of large period;
+the preprints of issue~101 are claims and give neither G nor D. What remains is new analysis, first the roundness of the parameter pieces
+(Q28), which would close Lemma~T at the parameters of the chains with a scale law and only there.
 
 \section{The tower of the 1/3 bulb, slice by slice}\label{app:slices}
 

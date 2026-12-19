@@ -106,3 +106,37 @@ one step (`n = 0`), not an infinite tower, in the reading of §4.5 of `Problem44
   `Comparison` (Lemma T) for chains with growing denominators to the roundness of the parameter pieces (Q28), and the
   scheme gives shrinking of such chains from the pointwise readings (Q25), by a different route.
 * No sketch closes a lemma; the state diagram of the programme keeps `0 of 8` closed.
+
+## Attempts to close one lemma (19 December 2026)
+
+The state diagram moves a lemma to *closed* only when a proof discharges its field of `ProgrammeInput`. Four routes that do
+not need new analysis were checked. None closes a lemma; each failure is recorded here so that it is not tried again.
+
+1. **Redundancy among the fields.** A field is closed if the other fields imply it, as happened to the one-step Teichmüller
+   contraction of an earlier programme (`WidthTower.aPrioriBounds_of_unbounded_cap`). Here every pair is independent, and
+   this is checked in Lean (`Mlc/Research/FieldIndependence.lean`): `boundedPair_independent` (rel = 2: the tower `(k+1)!` has the
+   linear dichotomy and no exponential bound, the tower `2^k` the exponential bound and no dichotomy, so VT1 and VD1 do not imply
+   each other) and `unboundedPair_independent` (rel `k + 2`: `factTower` has the linear dichotomy and no jump cap at any threshold,
+   the tower `k + 2` a cap at every threshold and no linear dichotomy, so G and D, and VG2 and VD2, do not imply each other); in
+   each case neither member gives a priori bounds. The two transfers act on different towers of the dictionary (`tower` and
+   `vtower`).
+2. **A vacuous dictionary.** MLC is equivalent to the existence of *some* dictionary that satisfies the programme
+   (`mlc_iff_exists_programme`), and a lemma holds vacuously for a dictionary whose class is empty. The parameters of that class
+   then fall into another class, and the published lemma of that class (for instance `yoccoz`) is published only for the
+   faithful dictionary. Emptying a class moves its content into a field that is then neither published nor proved.
+3. **The finite virtual chain.** For one renormalization level the survey's chain `M = M(0) ⊋ … ⊋ M(n)` is finite (§4.5;
+   `n = 0` in the near-neutral subcase), and a bound for a finite tower at one parameter is trivial. The virtual tower of the
+   programme concatenates these chains over all the renormalization levels of `c`, so it is infinite and the bound has
+   content; Lemmas VT1, VD1, VG2 and VD2 stay.
+4. **The literature.** Theorem 4.1 (bounded type) and the anti-Molecule case are already published fields; the survey says
+   that the puzzle levels fail between `M` and `M(n)` (Problem 4.4 open); Kahn–Kapiamba–Lyubich (arXiv:2606.27272) treat
+   primitive families that approach the cusp, whose parabolic point has rotation number `0`, and the near-neutral subcase has a
+   satellite `M(1)` of large period; Redkin's preprints are claims and give shrinking, without Lemmas G and D; a priori bounds
+   imply MLC at `c` in the survey class by class (Theorem 4.1, [27, 28]), with no general theorem that would publish Lemma T.
+
+**What follows for the programme.** Two narrowings are available without new analysis, and neither closes a lemma:
+Theorem 4.1 and the anti-Molecule theorem give MLC at their parameters directly, so Lemma T is needed only at the parameters of
+Problems 4.3 and 4.4 (the classes `unboundedSatellite`, `virtualBounded`, `virtualNearNeutral`); and Lemma G is needed only for
+the fast words (`Geometry.unboundedJumpCap_iff_fastNoRunaway`). The first analytic statement that would close a lemma is the
+roundness of the parameter pieces with constants independent of `q` (Q28), which closes Lemma T for the chains whose
+denominators grow with a scale law, and with it Lemma T at the parameters of those chains only.

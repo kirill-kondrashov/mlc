@@ -132,6 +132,9 @@ REDKIN_GROWTH_THEOREM = re.compile(
 REDKIN_COUNTING_THEOREM = re.compile(
     r"^\s*theorem\s+predecessor_of_threshold\b", re.MULTILINE
 )
+FIELD_INDEPENDENCE_THEOREM = re.compile(
+    r"^\s*theorem\s+unboundedPair_independent\b", re.MULTILINE
+)
 ROUND_NEST_THEOREM = re.compile(
     r"^\s*theorem\s+divergentModuli_of_scale_law\b", re.MULTILINE
 )
@@ -387,6 +390,10 @@ PROGRESS_MILESTONES = (
      "predecessors (Lemma 3.2: q(s) <= q(k)^(7/8) at an earlier index within C0 log q(k) positions), "
      "over real sequences, with the threshold chosen first; the analytic hypotheses (A) and (B) "
      "are not used", REDKIN_COUNTING_THEOREM, 1),
+    ("The open lemmas are pairwise independent: for bounded relative periods the dichotomy and the "
+     "exponential bound (VD1, VT1) do not imply each other, for unbounded ones the linear dichotomy and "
+     "the jump cap (D, G; VD2, VG2) do not, and neither member of a pair gives a priori bounds, so no "
+     "lemma closes by the logic of the programme alone", FIELD_INDEPENDENCE_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

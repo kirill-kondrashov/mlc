@@ -36,6 +36,7 @@ import Mlc.Research.PublishedCriteria
 import Mlc.Research.RedkinLogs
 import Mlc.Research.RedkinScheme
 import Mlc.Research.RedkinCounting
+import Mlc.Research.FieldIndependence
 import Mlc.Research.NecklaceNest
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums

@@ -543,6 +543,34 @@
     "Mlc/Research/RedkinCounting.lean"
    ],
    "children": []
+  },
+  {
+   "id": "Q30",
+   "area": "F",
+   "kind": "audit",
+   "text": "Can one of the eight lemmas be closed without new analysis: by redundancy among the fields, by a vacuous dictionary, by the finiteness of the virtual chain of one level, or by a published theorem?",
+   "bears_on": [
+    "T",
+    "G",
+    "D",
+    "VT1",
+    "VD1",
+    "VG2",
+    "VD2",
+    "VT"
+   ],
+   "status": "formalized",
+   "by": "audit and proof",
+   "evidence": [
+    "Mlc/Research/FieldIndependence.lean: boundedPair_independent, unboundedPair_independent (built; axioms propext, Classical.choice, Quot.sound)",
+    "docs/programme/sketches.md, section Attempts to close one lemma: the fields are pairwise independent (uniformities_necessary, factTower, the tower 2^k); a vacuous class moves its content into an unpublished field; the virtual tower concatenates the chains of all renormalization levels; no published theorem covers a lemma (survey section 4.5, arXiv:2606.27272, the claims of issue 101). Answer: no; the lemmas need new analysis, first of all Q28"
+   ],
+   "lean": [
+    "Mlc/Research/FieldIndependence.lean"
+   ],
+   "children": [
+    "Q28"
+   ]
   }
  ]
 }

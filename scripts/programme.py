@@ -174,6 +174,8 @@ RECORD_ARGUMENT_ROOTS = (
     "MLC.Research.WidthTower.APrioriBounds.linearDichotomy",
     "MLC.Research.WidthTower.exists_jumpCap_iff",
     "MLC.Research.bounded_of_exists_double_window",
+    "MLC.Research.WidthTower.boundedPair_independent",
+    "MLC.Research.WidthTower.unboundedPair_independent",
 )
 # The results of Mlc/Research/RunawayGap.lean, FastSatellite.lean, ShrinkingTail.lean,
 # BoundedWindows.lean and PublishedCriteria.lean that no other result uses: the tower with windows
