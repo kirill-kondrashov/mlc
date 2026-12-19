@@ -140,3 +140,41 @@ Problems 4.3 and 4.4 (the classes `unboundedSatellite`, `virtualBounded`, `virtu
 the fast words (`Geometry.unboundedJumpCap_iff_fastNoRunaway`). The first analytic statement that would close a lemma is the
 roundness of the parameter pieces with constants independent of `q` (Q28), which closes Lemma T for the chains whose
 denominators grow with a scale law, and with it Lemma T at the parameters of those chains only.
+
+## New analysis of Lemma T, and the extension of the state machine (20 December 2026)
+
+**Lemma T is tight.** `Mlc/Research/TransferTight.lean` proves that a realization of a budget at `c` lies between the two
+pointwise forms of the local connectivity of `M` at `c` (`realization_sandwich`): an open connected neighbourhood basis gives a
+realization of every budget (`nonempty_parameterRealization_of_openBasis`), and a realization of a budget with linear loss gives
+local connectivity at `c` in the weak sense (`ParameterRealization.locallyConnectedAt`). So Lemmas T and VT are MLC at the
+parameters of their classes, with nothing to gain from the analysis of the degeneration alone. A closure of T on a subclass is
+exactly MLC on that subclass.
+
+**The closures that exist now.**
+
+* *On a subclass (Q32):* Lemma T and VT hold at the interior parameters (`nonempty_parameterRealization_of_interior`). Elementary;
+  it removes the interior from the fields.
+* *Conditional (Q27, condition Q28):* Lemma T holds at the parameters of the chains whose scales obey
+  `s_{j+1} q_{j+1}² ≤ C s_j` and whose denominators exceed `4βC/α`, if the parameter pieces are round with constants `α, β`
+  (`ConnectedNest.divergentModuli_of_scale_law`).
+
+No lemma is closed on its whole class. The first boundary subclass where a closure is plausible within the repository is a set of
+parameters with a classical proof of local connectivity (Misiurewicz parameters such as `c = −2`, the real line, the veins;
+question Q33).
+
+**Extension of the state machine (Figure 1).** The machine had one terminal state per lemma, *closed*, and the eight lemmas sit
+in it all or nothing. Since each lemma is tight (T, VT proved here) or carries the whole difficulty of its class (G, D, VT1,
+VD1, VG2, VD2, which are pairwise independent, `FieldIndependence.lean`), progress is visible only below the level of a whole
+class. The extended machine has two more states and three more transitions:
+
+| state | meaning | entered by |
+| --- | --- | --- |
+| 3e. closed on a subclass | a Lean theorem discharges the lemma on a named subclass of its parameters (`subclass` field) | *split the class* from 3c |
+| 3f. conditionally closed | a Lean theorem discharges the lemma, or a subclass of it, from a named open claim (`condition` field) | *from a named claim* from 3e |
+
+Transitions: 3e → 3d when the subclasses cover the class; 3f → 3a, the claim becomes a posed question; 3e → 2, *tight*: a lemma
+proved equivalent to MLC on its class is restated by splitting its class, not by new reasoning about the degeneration.
+`scripts/programme_questions.py` enforces the fields (`condition` names a question, `subclass` is nonempty, a Lean file exists)
+and counts the lemmas with a closure of each kind. The next measure to add is the *share* of a class that the closed subclasses
+cover (weighted by the frozen class weights of the Coverage-Uncertainty Profile), so that the class component of the profile can
+move before a lemma closes.

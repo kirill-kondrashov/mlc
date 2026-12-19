@@ -135,6 +135,9 @@ REDKIN_COUNTING_THEOREM = re.compile(
 FIELD_INDEPENDENCE_THEOREM = re.compile(
     r"^\s*theorem\s+unboundedPair_independent\b", re.MULTILINE
 )
+TRANSFER_TIGHT_THEOREM = re.compile(
+    r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
+)
 ROUND_NEST_THEOREM = re.compile(
     r"^\s*theorem\s+divergentModuli_of_scale_law\b", re.MULTILINE
 )
@@ -394,6 +397,10 @@ PROGRESS_MILESTONES = (
      "exponential bound (VD1, VT1) do not imply each other, for unbounded ones the linear dichotomy and "
      "the jump cap (D, G; VD2, VG2) do not, and neither member of a pair gives a priori bounds, so no "
      "lemma closes by the logic of the programme alone", FIELD_INDEPENDENCE_THEOREM, 1),
+    ("Lemma T is tight: a realization of a budget at c lies between the two pointwise forms of the "
+     "local connectivity of M at c, so the transfer lemmas are pointwise MLC on their classes; at the "
+     "interior parameters every budget is realized, so the field is needed only on the boundary",
+     TRANSFER_TIGHT_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

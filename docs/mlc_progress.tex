@@ -56,7 +56,7 @@ the appendices hold the generated tables.
 \textbf{Conclusion.} The work is organized as a state machine, and the report states in which state
 it is. Step~1 is done (the necklace form), step~2 is done at the level of a checked reduction and a
 heuristic dictionary, and step~3 is active: Appendix~\ref{app:questions} lists the sequential
-questions, of which seven are formalized in Lean (Q21, Q24--Q27, Q29 and Q30) and none closes a lemma. The diagram and
+questions, of which ten are formalized in Lean (Q21, Q24--Q27, Q29--Q32), none closes a lemma on its whole class, one closes Lemmas~T and VT on a subclass (the interior of \(M\), Q32), and one closes Lemma~T conditionally (Q27, on the chains with a scale law, given the roundness of the pieces, Q28). The diagram and
 the table are generated from \texttt{docs/programme/questions.json}, so they change when that
 file changes.
 
@@ -73,6 +73,11 @@ file changes.
         an entry into another area (here: renormalization, near-parabolic dynamics, moduli, words
         and numbers, groups, categories, and the formal statement). A question becomes a lemma
         when it is answered and formalized, and the loop closes when the eight lemmas are closed.
+  \item \textbf{Partial and conditional closures (extension of 20 December 2026).} Lemmas~T and VT are tight: a realization at
+        \(c\) is the local connectivity of \(M\) at \(c\) (\texttt{realization\_sandwich}), and the other six lemmas are pairwise
+        independent (\texttt{FieldIndependence.lean}). A lemma therefore closes only class by class, and the machine has two more
+        states: \emph{closed on a subclass} (a Lean theorem discharges the lemma on a named subclass) and \emph{conditionally closed}
+        (from a named open claim, which becomes a question). A tight lemma is restated by splitting its class.
 \end{enumerate}
 
 \begin{figure}[ht]
@@ -1541,6 +1546,15 @@ lemmas. The new material of the necklace and of the two preprints touches two of
 such chains from the pointwise readings of one marked cycle, by a different route. The Coverage-Uncertainty Profile does not move, because it
 changes only with a closed lemma or a finer grid: the area component stays at the checked bound, the class component at its value, and what
 drops is the formalization-debt proxy of the progress ledger, which counts proved milestones.
+
+\paragraph{New analysis of Lemma T.} A realization of a budget at \(c\) lies between the two pointwise forms of the local
+connectivity of \(M\) at \(c\): an open connected neighbourhood basis gives a realization of every budget, and a realization of a
+budget with linear loss gives local connectivity in the weak sense (\texttt{realization\_sandwich} in
+\texttt{Mlc/Research/TransferTight.lean}). Lemmas~T and VT are therefore MLC at the parameters of their classes. At the interior
+parameters every budget is realized (\texttt{nonempty\_parameterRealization\_of\_interior}), so the two fields are needed only on
+\(\partial M\): this is the first closure on a subclass (Q32), and it is elementary. On \(\partial M\) the chains with a scale law carry a
+conditional closure (Q27, given the roundness of the pieces, Q28). The first boundary subclass with a classical proof of local
+connectivity that could be formalized is question Q33 (Misiurewicz parameters, the real line, the veins).
 
 \paragraph{Attempts to close one lemma.} Four routes that need no new analysis were checked (question Q30), and none closes a
 lemma. \emph{Redundancy:} the lemmas that act on one tower are pairwise independent, in Lean

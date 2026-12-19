@@ -50,6 +50,8 @@ NEST_ROOTS = (
     "MLC.Research.ConnectedNest.sum_extWidth_loops_le_coarse",
     "MLC.Research.extWidth_loopFamily_round",
     "MLC.Research.ConnectedNest.shrinks_of_scale_law",
+    "MLC.Research.realization_sandwich",
+    "MLC.Research.nonempty_parameterRealization_of_interior",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

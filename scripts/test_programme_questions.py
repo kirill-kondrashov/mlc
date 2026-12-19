@@ -11,7 +11,7 @@ def test_questions_are_consistent() -> None:
     data = pq.load()
     assert pq.check(data) == []
     c = pq.counts(data)
-    assert c["posed"] + c["answered"] + c["formalized"] + c["closed"] == len(data["questions"])
+    assert sum(c[s] for s in pq.STATUSES) == len(data["questions"])
     assert c["lemmas_total"] == 8
 
 
@@ -42,10 +42,21 @@ def test_tex_text_keeps_math_and_escapes() -> None:
     assert pq.tex_text("|rho| = kappa q^-2 & x_1") == r"$|\rho|$ = $\kappa$ $q^{-2}$ \& x\_1"
     assert "\\begin{tikzpicture}" in pq.diagram(pq.load())
 
+def test_conditional_and_subclass_closures_name_their_data() -> None:
+    data = copy.deepcopy(pq.load())
+    q = next(x for x in data["questions"] if x["status"] == "conditional")
+    q.pop("condition")
+    assert any("condition" in p for p in pq.check(data))
+    data = copy.deepcopy(pq.load())
+    q = next(x for x in data["questions"] if x["status"] == "subclass")
+    q.pop("subclass")
+    assert any("subclass" in p for p in pq.check(data))
+
 
 if __name__ == "__main__":
     test_questions_are_consistent()
     test_check_detects_problems()
     test_closing_a_lemma_is_counted()
     test_tex_text_keeps_math_and_escapes()
+    test_conditional_and_subclass_closures_name_their_data()
     print("test_programme_questions: ok")

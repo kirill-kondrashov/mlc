@@ -38,6 +38,7 @@ import Mlc.Research.RedkinScheme
 import Mlc.Research.RedkinCounting
 import Mlc.Research.FieldIndependence
 import Mlc.Research.NecklaceNest
+import Mlc.Research.TransferTight
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

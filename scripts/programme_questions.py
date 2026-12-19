@@ -30,7 +30,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUESTIONS = os.path.join(ROOT, "docs", "programme", "questions.json")
-STATUSES = ("posed", "answered", "formalized", "closed")
+STATUSES = ("posed", "answered", "formalized", "conditional", "subclass", "closed")
 KINDS = ("main", "generalization", "corner", "dual", "new-area", "audit")
 LEMMAS = ("T", "G", "D", "VT1", "VD1", "VG2", "VD2", "VT")
 
@@ -62,10 +62,16 @@ def check(data: dict, root: str = ROOT) -> list[str]:
         for path in q.get("lean", []):
             if not os.path.exists(os.path.join(root, path)):
                 problems.append(f"{where}: the Lean file {path} does not exist")
-        if q["status"] in ("formalized", "closed") and not q.get("lean"):
+        if q["status"] in ("formalized", "conditional", "subclass", "closed") and not q.get("lean"):
             problems.append(f"{where}: {q['status']} needs a Lean declaration or file")
         if q["status"] != "posed" and q.get("by", "none") == "none":
             problems.append(f"{where}: answered without a source")
+        if q["status"] == "conditional" and q.get("condition") not in ids:
+            problems.append(f"{where}: a conditional closure names the question of its condition")
+        if q["status"] == "subclass" and not q.get("subclass"):
+            problems.append(f"{where}: a closure on a subclass names the subclass")
+        if q["status"] in ("conditional", "subclass") and not q.get("bears_on"):
+            problems.append(f"{where}: a closure names its lemma")
     return problems
 
 
@@ -75,6 +81,10 @@ def counts(data: dict) -> dict:
         out[q["status"]] += 1
     closed = {lemma for q in data["questions"] if q["status"] == "closed" for lemma in q.get("bears_on", [])}
     out["lemmas_closed"] = len(closed & set(data.get("lemmas_open", LEMMAS)))
+    part = {lemma for q in data["questions"] if q["status"] == "subclass" for lemma in q.get("bears_on", [])}
+    cond = {lemma for q in data["questions"] if q["status"] == "conditional" for lemma in q.get("bears_on", [])}
+    out["lemmas_subclass"] = len(part & set(data.get("lemmas_open", LEMMAS)))
+    out["lemmas_conditional"] = len(cond & set(data.get("lemmas_open", LEMMAS)))
     out["lemmas_total"] = len(data.get("lemmas_open", LEMMAS))
     return out
 
@@ -133,6 +143,10 @@ def diagram(data: dict) -> str:
         ("s4", "3c. Formalized in Lean", f"{c['formalized']} added to the tree", todo, "16.2,-3"),
         ("s5", "3d. Lemma closed", f"{c['lemmas_closed']} of {c['lemmas_total']} lemmas", s5, "16.2,-6"),
         ("s6", "MLC", "Theorem A without open inputs", todo, "10.8,-6"),
+        ("s7", "3e. Closed on a subclass", f"{c['subclass']} closures, {c['lemmas_subclass']} lemmas",
+         active if c["subclass"] else todo, "22.6,-3"),
+        ("s8", "3f. Conditionally closed", f"{c['conditional']} closures, {c['lemmas_conditional']} lemmas",
+         active if c["conditional"] else todo, "22.6,-6"),
     ]
     lines = [r"\begin{tikzpicture}[>=Stealth, font=\footnotesize,",
              r"  state/.style={rounded corners=3pt, thick, align=center, minimum width=35mm, minimum height=12mm, inner sep=3pt},",
@@ -149,6 +163,11 @@ def diagram(data: dict) -> str:
         r"  \draw[edge] (s5) -- node[lab, above] {all eight closed} (s6);",
         r"  \draw[edge, dashed] (s3.north) to[bend right=35] node[lab, above=1pt, pos=0.45] {refuted: restate} (s1.east);",
         r"  \draw[edge, dashed] (s4.south west) to[bend left=22] node[lab, below, pos=0.5] {new questions: generalization, corner case, dual form, new area} (s2.south east);",
+        r"  \draw[edge] (s4) -- node[lab, above] {split the class} (s7);",
+        r"  \draw[edge] (s7) -- node[lab, right] {from a named claim} (s8);",
+        r"  \draw[edge] (s7.south west) -- node[lab, below, sloped] {all subclasses} (s5.north east);",
+        r"  \draw[edge, dashed] (s8.south) .. controls (22.6,-8.2) and (5.4,-8.2) .. node[lab, below, pos=0.5] {the claim becomes a question} (s2.south);",
+        r"  \draw[edge, dashed] (s7.north) to[bend right=25] node[lab, above, pos=0.5] {tight: the lemma is MLC on its class; restate by class} (s1.north east);",
         r"\end{tikzpicture}",
     ]
     return "\n".join(lines) + "\n"

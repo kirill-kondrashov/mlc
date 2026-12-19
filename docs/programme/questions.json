@@ -1,5 +1,5 @@
 {
- "description": "The sequential questions of the programme. A question is posed, answered (by the literature, by numerics or by a proof), formalized (a Lean declaration exists) and closed (it discharges a lemma of ProgrammeInput). A new question is a generalization, a corner case, a dual form or an entry into a new area, and it becomes a lemma of the tree when it is answered and formalized.",
+ "description": "The sequential questions of the programme. A question is posed, answered (by the literature, by numerics or by a proof), formalized (a Lean declaration exists) and closed (it discharges a lemma of ProgrammeInput). Two intermediate closures record progress on a lemma that is not yet closed: subclass (a Lean theorem discharges the lemma on a named subclass of its parameters) and conditional (a Lean theorem discharges it, or a subclass of it, from a named open claim, which is itself a question). A lemma proved to be equivalent to MLC on its class is tight: it closes only by splitting its class. A new question is a generalization, a corner case, a dual form or an entry into a new area, and it becomes a lemma of the tree when it is answered and formalized.",
  "lemmas_open": [
   "T",
   "G",
@@ -497,17 +497,20 @@
     "T",
     "VT"
    ],
-   "status": "formalized",
+   "status": "conditional",
    "by": "proof",
    "evidence": [
-    "Mlc/Research/NecklaceNest.lean: isCollar_of_round, divergentModuli_of_round, divergentModuli_of_scale_law, shrinks_of_scale_law (built against the real imports)"
+    "Mlc/Research/NecklaceNest.lean: isCollar_of_round, divergentModuli_of_round, divergentModuli_of_scale_law, shrinks_of_scale_law (built against the real imports)",
+    "closure of Lemma T on the subclass of these chains, conditional on the roundness of the parameter pieces (Q28)"
    ],
    "lean": [
     "Mlc/Research/NecklaceNest.lean"
    ],
    "children": [
     "Q28"
-   ]
+   ],
+   "condition": "Q28",
+   "subclass": "the chains of satellite copies whose scales obey s(j+1) q(j+1)^2 <= C s(j) and whose denominators exceed the threshold 4 beta C / alpha"
   },
   {
    "id": "Q28",
@@ -571,6 +574,64 @@
    "children": [
     "Q28"
    ]
+  },
+  {
+   "id": "Q31",
+   "area": "F",
+   "kind": "audit",
+   "text": "Is Lemma T (and VT) at one parameter weaker than the local connectivity of M at that parameter?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/TransferTight.lean: nonempty_parameterRealization_of_openBasis, realization_sandwich: an open connected neighbourhood basis at c gives a realization of every budget, and a realization of a budget with linear loss gives local connectivity at c in the weak sense. Answer: no; the transfer lemmas are tight, they are pointwise MLC on their classes"
+   ],
+   "lean": [
+    "Mlc/Research/TransferTight.lean"
+   ],
+   "children": [
+    "Q32",
+    "Q33"
+   ]
+  },
+  {
+   "id": "Q32",
+   "area": "F",
+   "kind": "corner",
+   "text": "Does Lemma T hold at the interior parameters of M, so that the field is needed only on the boundary?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "subclass",
+   "by": "proof",
+   "subclass": "the interior of M",
+   "evidence": [
+    "Mlc/Research/TransferTight.lean: nonempty_parameterRealization_of_interior (balls inside the interior form an open connected basis); elementary, and it removes the interior from the transfer lemmas"
+   ],
+   "lean": [
+    "Mlc/Research/TransferTight.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q33",
+   "area": "R",
+   "kind": "main",
+   "text": "Which subclass of the boundary of M carries a proof of local connectivity that can be formalized first (Misiurewicz parameters such as c = -2 by the landing of rational parameter rays, the real line, the veins), so that Lemma T closes on it?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "tightness (Q31): a closure of Lemma T on a subclass is MLC on that subclass; the survey cites MLC along the real line and along the veins ([14] with Theorem 4.1)"
+   ],
+   "lean": [],
+   "children": []
   }
  ]
 }
