@@ -1480,29 +1480,40 @@ Figure~\ref{fig:programme}.
 \section{The tower of the 1/3 bulb, slice by slice}\label{app:slices}
 
 \textbf{Conclusion.} The slices of the parameter plane around \(Z_3\) at the scales \(0.13\,|\rho|^j\), turned by
-\(j\arg\rho\), show the same shape, a copy of the main cardioid with its bulbs and the center \(z^{j+1}\) at one
-place, up to the error of the geometric series: the numbers of Table~\ref{tab:slices} agree to three digits from
-the slice 1 on, and the small differences between the slices show how far the tuning is from a similarity.
-The slices are numerical illustrations; no Lean statement uses them.
+\(j\arg\rho\), show the same shape for \(j=0,\dots,9\): a copy of the main cardioid with its bulbs, and the center
+\(z^{j+1}\) at one place, up to the error of the geometric series (Table~\ref{tab:slices}: the places agree to three
+digits from the slice 1 on). The small differences between the slices show how far the tuning is from a similarity.
+The slices exist at every level \(j\); ten of them are computed, and \emph{the reach is limited}. The binding limit is
+the number of iterations: a point of the window outside \(M\) escapes only after about \(3^j\) times the escape time of its
+straightened parameter, so that the exterior of the window to the depth of 40 base iterations needs \(40\cdot3^j\)
+iterations per pixel, that is, \(1\cdot10^4\) at \(j=5\), \(8\cdot10^5\) at \(j=9\), \(2\cdot10^6\) at \(j=10\) and
+\(1.4\cdot10^8\) at \(j=14\). The cost grows like \(3^j\), and the pixels per side are reduced from 1400 to 360 to
+compensate; a slice with too few iterations is dark, the color of the interior, and looks like a silent picture, so the
+slices stop at \(j=9\) here. The precision is the second limit: the half-width is \(1.2\cdot10^{-10}\) at \(j=9\), the center
+\(Z_3\) is known to \(10^{-27}\) (from the centers up to the period \(3^{15}\), computed with 60 digits; the limit points
+\(Z_k\) converge by a factor \(0.0098\) per level), double precision tells the pixels apart down to a half-width of about
+\(10^{-12}\) and long double to about \(10^{-15}\). A slice at \(j=20\) (half-width \(10^{-21}\)) needs arbitrary-precision
+reference orbits with a perturbation method that skips iterations, which this repository does not have. The slices are
+numerical illustrations: no Lean statement uses them.
 
 \IfFileExists{docs/slices/stack3d.pdf}{%
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.56\linewidth]{docs/slices/stack3d.pdf}
-  \caption{The slices \(j=0,\dots,5\) as planes along a vertical axis over \(Z_3\), seen from above at
+  \includegraphics[height=0.8\textheight,keepaspectratio]{docs/slices/stack3d.pdf}
+  \caption{The slices \(j=0,\dots,9\) as planes along a vertical axis over \(Z_3\), seen from above at
   \(58^\circ\). The dashed line joins the positions of \(Z_3\); the plane \(j\) shows
-  \((M-Z_3)/\rho^j\) at the half-width \(0.13\,|\rho|^j\) (from \(1.3\cdot10^{-1}\) to
-  \(1.2\cdot10^{-6}\)), so a vertical step is a magnification by \(1/|\rho|\approx10.1\) and a turn
-  by \(-62.9^\circ\).}
+  \((M-Z_3)/\rho^j\) at the half-width \(0.13\,|\rho|^j\), so a vertical step is a magnification by
+  \(1/|\rho|\approx10.1\) and a turn by \(-62.9^\circ\).}
   \label{fig:stack}
 \end{figure}}{\paragraph{Missing figures.} Run \texttt{make slices} to build the slices of this appendix.}
 
 \begin{table}[ht]
   \centering\footnotesize
   \IfFileExists{docs/slices/slices_table.tex}{\input{docs/slices/slices_table.tex}}{(table not built)}
-  \caption{The slices of the tower of the \(1/3\) bulb. The columns \(z^{j+1}\), \(z^{j+2}\), \(z^{j+3}\) give
-  the places \((z^i-Z_3)/(0.13\,\rho^j)\) of the centers in the frame of the slice \(j\) (the slice is the square
-  \(|\mathrm{Re}|,|\mathrm{Im}|\le1\)); a geometric series would give the same numbers in every row.}
+  \caption{The slices of the tower of the \(1/3\) bulb: half-width, turn (mod \(360^\circ\)), pixels per side, arithmetic
+  of the iteration, and the places \((z^i-Z_3)/(0.13\,\rho^j)\) of the centers \(z^{j+1}\) and \(z^{j+2}\) in the frame of the
+  slice \(j\) (the slice is the square \(|\mathrm{Re}|,|\mathrm{Im}|\le1\)); a geometric series would give the same numbers
+  in every row.}
   \label{tab:slices}
 \end{table}
 
@@ -1510,11 +1521,12 @@ The slices are numerical illustrations; no Lean statement uses them.
   \IfFileExists{docs/slices/slice_#1.pdf}{\clearpage\begin{figure}[p]
   \centering
   \includegraphics[width=\linewidth]{docs/slices/slice_#1.pdf}
-  \caption{Slice #1 of the tower of the \(1/3\) bulb: \(M\) around \(Z_3\), \(1400\times1400\) pixels, boundary
-  glow by the distance estimate, interior dark. Markers: the centers \(z^i\) in the window and the point
-  \(Z_3\) (diamond).}
+  \caption{Slice #1 of the tower of the \(1/3\) bulb: \(M\) around \(Z_3\) (pixels and arithmetic in
+  Table~\ref{tab:slices}), boundary glow by the distance estimate, interior dark. Markers: the centers \(z^i\) in the
+  window and the point \(Z_3\) (diamond).}
   \end{figure}}{}}
-\sliceframe{0}\sliceframe{1}\sliceframe{2}\sliceframe{3}\sliceframe{4}\sliceframe{5}
+\sliceframe{0}\sliceframe{1}\sliceframe{2}\sliceframe{3}\sliceframe{4}\sliceframe{5}\sliceframe{6}\sliceframe{7}%
+\sliceframe{8}\sliceframe{9}
 \clearpage
 
 \section{The trees of Problems 4.3 and 4.4}\label{app:trees}

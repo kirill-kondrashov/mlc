@@ -35,11 +35,12 @@ graphs: build
 serve: graphs
 	python3 scripts/serve_graph_site.py --directory site --port 8000
 
-# The tower of the 1/3 bulb, slice by slice (appendix of the report); a few minutes, cached in docs/slices.
+# The tower of the 1/3 bulb, slice by slice (appendix of the report): ten slices, about half an hour on eight cores,
+# cached in docs/slices; the centers and the limit come from docs/necklace/tower_hp.json (scripts/necklace_deep.py).
 slices:
 	python3 scripts/necklace_slices.py --out docs/slices
-	for f in docs/slices/slice_?.svg docs/slices/stack3d.svg; do inkscape $$f --export-filename=$${f%.svg}.pdf; done
-	python3 scripts/check_figures.py docs/slices/slice_?.pdf docs/slices/stack3d.pdf
+	for f in docs/slices/slice_*.svg docs/slices/stack3d.svg; do inkscape $$f --export-filename=$${f%.svg}.pdf; done
+	python3 scripts/check_figures.py docs/slices/slice_*.pdf docs/slices/stack3d.pdf
 
 report-pdf: graphs
 	mkdir -p docs
