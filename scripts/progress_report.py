@@ -138,6 +138,9 @@ FIELD_INDEPENDENCE_THEOREM = re.compile(
 TRANSFER_TIGHT_THEOREM = re.compile(
     r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
 )
+REAL_SLICE_THEOREM = re.compile(
+    r"^\s*theorem\s+mandelbrot_real_slice\b", re.MULTILINE
+)
 ROUND_NEST_THEOREM = re.compile(
     r"^\s*theorem\s+divergentModuli_of_scale_law\b", re.MULTILINE
 )
@@ -401,6 +404,9 @@ PROGRESS_MILESTONES = (
      "local connectivity of M at c, so the transfer lemmas are pointwise MLC on their classes; at the "
      "interior parameters every budget is realized, so the field is needed only on the boundary",
      TRANSFER_TIGHT_THEOREM, 1),
+    ("The real slice of the Mandelbrot set is [-2, 1/4]: the interval [-b, b] with b^2 = b - c is "
+     "invariant for c in [-2, 1/4], and the real orbit grows by c - 1/4 at every step for c > 1/4; the "
+     "base of the real-line subclass of Lemma T", REAL_SLICE_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

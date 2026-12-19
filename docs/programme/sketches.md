@@ -178,3 +178,13 @@ proved equivalent to MLC on its class is restated by splitting its class, not by
 and counts the lemmas with a closure of each kind. The next measure to add is the *share* of a class that the closed subclasses
 cover (weighted by the frozen class weights of the Coverage-Uncertainty Profile), so that the class component of the profile can
 move before a lemma closes.
+
+## The next target, Q33: a boundary subclass for Lemma T (20 December 2026)
+
+Since Lemma T is tight, a closure on a boundary subclass is MLC on that subclass. Every classical proof for a boundary point uses
+one of two tools that the repository lacks: the landing of parameter rays (Douady–Hubbard; for `c = −2` and the Misiurewicz
+points, the real line, the veins) or the Yoccoz inequality for the sizes of the limbs (for the points of the main cardioid and the
+cusp `1/4`). The `Yoccoz` package of the repository has Green sublevel components and no rays. The first step of the real-line
+subclass is checked: `M ∩ ℝ = [−2, 1/4]` (`Mlc/Research/RealSlice.lean`, `mandelbrot_real_slice`, Q34). The infrastructure
+questions are Q35 (the Douady–Hubbard uniformization of the complement of `M` and the landing of rational parameter rays) and
+Q36 (the Yoccoz inequality). They are the critical path of every non-trivial closure of Lemma T.

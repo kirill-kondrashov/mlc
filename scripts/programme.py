@@ -52,6 +52,7 @@ NEST_ROOTS = (
     "MLC.Research.ConnectedNest.shrinks_of_scale_law",
     "MLC.Research.realization_sandwich",
     "MLC.Research.nonempty_parameterRealization_of_interior",
+    "MLC.Quadratic.mandelbrot_real_slice",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

@@ -56,7 +56,7 @@ the appendices hold the generated tables.
 \textbf{Conclusion.} The work is organized as a state machine, and the report states in which state
 it is. Step~1 is done (the necklace form), step~2 is done at the level of a checked reduction and a
 heuristic dictionary, and step~3 is active: Appendix~\ref{app:questions} lists the sequential
-questions, of which ten are formalized in Lean (Q21, Q24--Q27, Q29--Q32), none closes a lemma on its whole class, one closes Lemmas~T and VT on a subclass (the interior of \(M\), Q32), and one closes Lemma~T conditionally (Q27, on the chains with a scale law, given the roundness of the pieces, Q28). The diagram and
+questions, of which eleven are formalized in Lean (Q21, Q24--Q27, Q29--Q32, Q34), none closes a lemma on its whole class, one closes Lemmas~T and VT on a subclass (the interior of \(M\), Q32), and one closes Lemma~T conditionally (Q27, on the chains with a scale law, given the roundness of the pieces, Q28). The diagram and
 the table are generated from \texttt{docs/programme/questions.json}, so they change when that
 file changes.
 
@@ -1554,7 +1554,10 @@ budget with linear loss gives local connectivity in the weak sense (\texttt{real
 parameters every budget is realized (\texttt{nonempty\_parameterRealization\_of\_interior}), so the two fields are needed only on
 \(\partial M\): this is the first closure on a subclass (Q32), and it is elementary. On \(\partial M\) the chains with a scale law carry a
 conditional closure (Q27, given the roundness of the pieces, Q28). The first boundary subclass with a classical proof of local
-connectivity that could be formalized is question Q33 (Misiurewicz parameters, the real line, the veins).
+connectivity that could be formalized is question Q33. Its answer: every classical proof at a boundary point uses the landing of parameter
+rays or the Yoccoz inequality for the sizes of the limbs, and the repository has neither; the first step of the real-line subclass is checked,
+\(M\cap\mathbb R=[-2,1/4]\) (\texttt{mandelbrot\_real\_slice} in \texttt{Mlc/Research/RealSlice.lean}, Q34), and the infrastructure is
+questions Q35 (parameter rays) and Q36 (the Yoccoz inequality).
 
 \paragraph{Attempts to close one lemma.} Four routes that need no new analysis were checked (question Q30), and none closes a
 lemma. \emph{Redundancy:} the lemmas that act on one tower are pairwise independent, in Lean

@@ -625,10 +625,65 @@
    "bears_on": [
     "T"
    ],
+   "status": "answered",
+   "by": "analysis of the classical proofs",
+   "evidence": [
+    "tightness (Q31): a closure of Lemma T on a subclass is MLC on that subclass; the survey cites MLC along the real line and along the veins ([14] with Theorem 4.1)",
+    "answer: every classical proof of the local connectivity of M at a boundary point (c = -2 and the Misiurewicz points, the cusp 1/4 and the points of the main cardioid, the real line, the veins) uses the landing of parameter rays (Douady-Hubbard) or the Yoccoz inequality for the sizes of the limbs; the repository has neither (its Yoccoz package has Green sublevel components, with no rays). The first step, the real slice M cap R = [-2, 1/4], is formalized (Q34)"
+   ],
+   "lean": [],
+   "children": [
+    "Q34",
+    "Q35",
+    "Q36"
+   ]
+  },
+  {
+   "id": "Q34",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is the real slice of M the interval [-2, 1/4]?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RealSlice.lean: mem_mandelbrot_of_real, not_mem_mandelbrot_of_gt, mandelbrot_real_slice (axioms propext, Classical.choice, Quot.sound)"
+   ],
+   "lean": [
+    "Mlc/Research/RealSlice.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q35",
+   "area": "R",
+   "kind": "main",
+   "text": "Can the Douady-Hubbard conformal isomorphism of the complement of M with the complement of the closed unit disk, and the landing of the parameter rays of rational angles, be formalized (the infrastructure of every boundary closure of Lemma T)?",
+   "bears_on": [
+    "T"
+   ],
    "status": "posed",
    "by": "none",
    "evidence": [
-    "tightness (Q31): a closure of Lemma T on a subclass is MLC on that subclass; the survey cites MLC along the real line and along the veins ([14] with Theorem 4.1)"
+    "Douady-Hubbard; Milnor, Dynamics in one complex variable, sections 9 and 18; Mathlib has the Riemann mapping theorem only in part"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q36",
+   "area": "N",
+   "kind": "main",
+   "text": "Can the Yoccoz inequality for the sizes of the p/q limbs be formalized, so that M is locally connected at the points of the boundary of the main cardioid that are not roots (a closure of Lemma T on that subclass)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); needs the Yoccoz puzzle with rays (Q35)"
    ],
    "lean": [],
    "children": []
