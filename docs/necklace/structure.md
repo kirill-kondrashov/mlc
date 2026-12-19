@@ -12,7 +12,7 @@ remain open, and nothing here proves a step of either.
 * **Tower of a window `p/q`.** `z¹` is the center of the `p/q` satellite of the main cardioid
   (period `q`), and `z^{j+1}` is the center of the `p/q` satellite of the component of center `z^j`
   (period `q^{j+1}`). In terms of tuning, `z^j = τ_{p/q}^j(0)`, where `τ_{p/q}` is the tuning map.
-* **Necklace statement** (`Mlc/Research/CopyChains.lean`, claims N0–N4 in the report): the nested
+* **Necklace statement** (`Mlc/Research/CopyChains.lean`, claims N0–N6 in the report): the nested
   copies shrink to one point `Z_{p/q}`, the fixed point of `τ_{p/q}`. Every center `z^j` is also an
   algebraic integer (a root of a Gleason polynomial), so `Z_{p/q}` is a limit of algebraic integers
   of degrees growing like `q^j`.
@@ -149,10 +149,12 @@ Heuristic reading, each item stated in the form that a proof would have to estab
 
 ## 5. Statements to test next (numerical conjectures, no proof)
 
-* **N5.** `κ_{p/q} := q² |ρ_{p/q}| ∈ [0.85, 1.15]` for all coprime `p < q`, and `κ_{1/q} → 1`.
-* **N6.** `arg ρ_{p/q} = π(2p/q − 1) + O(1/q)`.
-* **N7.** `|Z_{1/q} − r_{1/q}| ≍ q⁻⁴` and `|z¹_{1/q} − r_{1/q}| ≍ q⁻³`.
-* **N8.** (mixed chains) `|d_{j+1}/d_j| = |ρ(w_j)| (1 + O(0.2))` and `arg(d_{j+1}/d_j) = arg ρ(w_{j+1}) + O(8°)`.
+The labels Q1–Q4 (quantitative) avoid a clash with the claims N0–N6 of the necklace statement.
+
+* **Q1.** `κ_{p/q} := q² |ρ_{p/q}| ∈ [0.85, 1.15]` for all coprime `p < q`, and `κ_{1/q} → 1`.
+* **Q2.** `arg ρ_{p/q} = π(2p/q − 1) + O(1/q)`.
+* **Q3.** `|Z_{1/q} − r_{1/q}| ≍ q⁻⁴` and `|z¹_{1/q} − r_{1/q}| ≍ q⁻³`.
+* **Q4.** (mixed chains) `|d_{j+1}/d_j| = |ρ(w_j)| (1 + O(0.2))` and `arg(d_{j+1}/d_j) = arg ρ(w_{j+1}) + O(8°)`.
 
 Checks that would raise the confidence: higher precision (`mpmath`) to reach `q ≤ 30` and four
 levels (the double-precision cap `q^levels ≤ 1000` is the current limit); windows `p/q` with large
