@@ -667,7 +667,8 @@
    "status": "posed",
    "by": "none",
    "evidence": [
-    "Douady-Hubbard; Milnor, Dynamics in one complex variable, sections 9 and 18; Mathlib has the Riemann mapping theorem only in part"
+    "Douady-Hubbard; Milnor, Dynamics in one complex variable, sections 9 and 18; Mathlib has the Riemann mapping theorem only in part",
+    "first half available in Lean: github.com/girving/ray (G. Irving) formalizes the analytic Bottcher homeomorphism from the exterior of M to the exterior of the closed unit disk and the connectedness of M; the landing of rational parameter rays is not there. Next step: vendor or depend on ray (it pins its own Mathlib; the repository is on v4.36.0) and formalize the landing at Misiurewicz and parabolic angles"
    ],
    "lean": [],
    "children": []
