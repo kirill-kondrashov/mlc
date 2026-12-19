@@ -1032,7 +1032,7 @@
    "role": "claimed (unreviewed, AI-assisted)",
    "store": "read: abstract, introduction and Section 2 in full, the statements of Sections 3--8; the proofs of Sections 3--8 are not verified",
    "digest": "",
-   "used": "Theorem A: diam $X_n \\to 0$ for nested satellite copies with angles $\\varepsilon_j/q_j$, $q_j\\to\\infty$ nondecreasing; estimate (2.3) is the law L1 with $\\kappa\\to1$; the tower $q_k=k+2$ of PublishedCriteria; integrated in docs/redkin/ (numerical checks, Lean prototype)"
+   "used": "Theorem A: diam $X_n \\to 0$ for nested satellite copies with angles $\\varepsilon_j/q_j$, $q_j\\to\\infty$ nondecreasing; estimate (2.3) is the law L1 with $\\kappa\\to1$; the tower $q_k=k+2$ of PublishedCriteria; integrated in docs/redkin/ (numerical checks) and Mlc/Research/RedkinScheme.lean (conditional formalization)"
   },
   {
    "key": "redkin-shrinking-2",

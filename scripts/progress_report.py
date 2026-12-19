@@ -120,6 +120,9 @@ GEOMETRIC_MEAN_THEOREM = re.compile(
 OUTSIDE_PUBLISHED_THEOREM = re.compile(
     r"^\s*theorem\s+exists_fast_tower_outside_published\b", re.MULTILINE
 )
+REDKIN_SCHEME_THEOREM = re.compile(
+    r"^\s*theorem\s+polyTower_redkin_shrinks\b", re.MULTILINE
+)
 FAST_WORDS_THEOREM = re.compile(
     r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
 )
@@ -358,6 +361,10 @@ PROGRESS_MILESTONES = (
     ("A fast tower outside the published criteria: the relative periods k + 2 have no bounded "
      "window, no quadratic growth (Cheraghi–Shishikura) and no growth of Levin, so Problem 4.3 "
      "contains the polynomial towers", OUTSIDE_PUBLISHED_THEOREM, 1),
+    ("Redkin's backward scheme (a claim; its analytic estimates are hypotheses of the theorem and "
+     "not of the root): the backward induction of Theorem 2.4, the gap condition for nondecreasing "
+     "denominators, and the shrinking of the nested copies of the tower k + 2, which no published "
+     "criterion reaches; Lemmas G and D do not follow", REDKIN_SCHEME_THEOREM, 1),
     ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
      "and with no moment: two adjacent small periods occur infinitely often by the second "
      "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "

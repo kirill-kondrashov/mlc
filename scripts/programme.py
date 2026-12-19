@@ -196,6 +196,8 @@ BOUNDED_WINDOWS_ROOTS = (
     "MLC.Research.WidthTower.aPrioriBounds_of_geometric_mean",
     "MLC.Research.WidthTower.quadGrowthTail_not_hasBoundedWindows",
     "MLC.Research.exists_fast_tower_outside_published",
+    "MLC.Research.RedkinScheme.polyTower_redkin_shrinks",
+    "MLC.Research.RedkinScheme.redkin_exists_unique_limit",
 )
 # The results of Mlc/Research/ContractionModel.lean that no other result uses.
 CONTRACTION_MODEL_ROOTS = (

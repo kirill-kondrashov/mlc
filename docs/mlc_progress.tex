@@ -20,6 +20,10 @@
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \setlength{\emergencystretch}{3em}
+\sloppy
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak{}}
+\newcommand{\issuenote}{\texttt{docs/\allowbreak issues/\allowbreak 101-\allowbreak satellite-\allowbreak copies-\allowbreak preprint.md}}
 
 \input{docs/mlc_progress_ref.tex}
 \title{Mandelbrot local connectivity in Lean~4:\\ a reduction to Dudko's Problems~4.3 and~4.4}
@@ -347,40 +351,40 @@ and line.
   \endhead
   \bottomrule
   \endfoot
-  Mandelbrot set \(M\) & \texttt{MLC.Quadratic.MandelbrotSet} (alias \texttt{MLC.mandelbrotSet}) &
-  \texttt{Yoccoz/Quadratic/Complex/Basic.lean}:43; \texttt{Mlc/CategoricalRoot.lean}:10 \\
+  Mandelbrot set \(M\) & \texttt{MLC.\allowbreak{}Quadratic.\allowbreak{}MandelbrotSet} (alias \texttt{MLC.\allowbreak{}mandelbrotSet}) &
+  \texttt{Yoccoz/\allowbreak{}Quadratic/\allowbreak{}Complex/\allowbreak{}Basic.lean}:43; \texttt{Mlc/\allowbreak{}CategoricalRoot.lean}:10 \\
   Local connectivity of \(M\) & \texttt{LocallyConnectedSpace} (Mathlib) &
-  \texttt{Mlc/Core.lean}:8 \\
+  \texttt{Mlc/\allowbreak{}Core.lean}:8 \\
   Interior and non-interior part \(R\) & \texttt{Unresolved} &
-  \texttt{Mlc/GridCertificate.lean}:347 \\
+  \texttt{Mlc/\allowbreak{}GridCertificate.lean}:347 \\
   Candidate system of classes of parameters & \texttt{CandidateSystem} &
-  \texttt{Mlc/Research/Programme.lean}:54 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}Programme.lean}:54 \\
   Parameter nest and its separation estimate & \texttt{ConnectedNest}, \texttt{SeparationEstimate} &
-  \texttt{Mlc/Research/ParameterGeometry.lean}:60, 117 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}ParameterGeometry.lean}:60, 117 \\
   Parameter realization (nest with divergent budget) & \texttt{ParameterRealization} &
-  \texttt{Mlc/Research/ParameterGeometry.lean}:197 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}ParameterGeometry.lean}:197 \\
   Problem~4.3 (operational form) & \texttt{Problem43PseudoSiegelAPrioriBoundsData} &
-  \texttt{Mlc/Dudko.lean}:25 \\
+  \texttt{Mlc/\allowbreak{}Dudko.lean}:25 \\
   Problem~4.4 (operational form) & \texttt{Problem44VirtualMoleculeData},
-  \texttt{CandidateSystem.VirtualMoleculeCompletion} &
-  \texttt{Mlc/Dudko.lean}:30; \texttt{Mlc/Research/VirtualMolecule.lean}:276 \\
-  Fourteen lemmas of the programme & \texttt{Research.ProgrammeInput} &
-  \texttt{Mlc/ProgrammeRoot.lean}:45 \\
+  \texttt{CandidateSystem.\allowbreak{}VirtualMoleculeCompletion} &
+  \texttt{Mlc/\allowbreak{}Dudko.lean}:30; \texttt{Mlc/\allowbreak{}Research/\allowbreak{}VirtualMolecule.lean}:276 \\
+  Fourteen lemmas of the programme & \texttt{Research.\allowbreak{}ProgrammeInput} &
+  \texttt{Mlc/\allowbreak{}ProgrammeRoot.lean}:45 \\
   Virtual transfer from a hull route & \texttt{Geometry.virtualTransfer\_of\_hullRoute} &
-  \texttt{Mlc/Research/Problem44.lean}:160 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}Problem44.lean}:160 \\
   A priori bounds from a cap on jumps & \texttt{aPrioriBounds\_of\_jumpCap},
   \texttt{aPrioriBounds\_iff\_jumpCap} &
-  \texttt{Mlc/Research/Degeneration.lean}:281, 311 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}Degeneration.lean}:281, 311 \\
   Record argument (unbounded periods) & \texttt{aPrioriBounds\_of\_unbounded\_cap} &
-  \texttt{Mlc/Research/RecordArgument.lean}:114 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}RecordArgument.lean}:114 \\
   Necessity of both uniformities & \texttt{uniformities\_necessary} &
-  \texttt{Mlc/Research/Degeneration.lean}:545 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}Degeneration.lean}:545 \\
   Tuning as substitution on words & \texttt{subst}, \texttt{swap}, \texttt{subst\_comp} &
-  \texttt{Mlc/Research/TuningWords.lean}:42--57 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}TuningWords.lean}:42--57 \\
   Nested compact sets shrink to a point & \texttt{exists\_unique\_limit} &
-  \texttt{Mlc/Research/CopyChains.lean}:178 \\
+  \texttt{Mlc/\allowbreak{}Research/\allowbreak{}CopyChains.lean}:178 \\
   Classical theory missing from Mathlib & modules \texttt{FDyn*} and the others in
-  \texttt{Mlc/Foundations} & \texttt{Mlc/Foundations/} \\
+  \texttt{Mlc/\allowbreak{}Foundations} & \texttt{Mlc/\allowbreak{}Foundations/\allowbreak{}} \\
   \bottomrule
 \end{xltabular}
 \endgroup
@@ -594,7 +598,7 @@ far as the stated level (Section~\ref{sec:lit}).
   N4: only finitely many copies of diameter \(\ge\varepsilon\) & not located in the survey, in Lyubich's book or in Milnor; it follows from N1 by the proof in brief of the claim & not located \\
   N1 for a constant window of bounded period; the geometric series \(Z+A\rho^j\) & Dudko--Lyubich, \emph{MLC at Feigenbaum points}: Theorem~B (MLC), Theorem~C (hyperbolic renormalization horseshoe), Theorem~D (the straightening is \(C^{1+\delta}\)-conformal at the points of the chains); for satellite triplings this confirms the Goldberg--Khanin--Sinai conjecture; Dudko--Lyubich 2018 for bounded satellite type & theorem; the constants depend on the combinatorial bound \\
   Scale of \(\rho_{p/q}\) as \(q\to\infty\) (laws L1--L4) & not located; consistent with the optimal \(O(1/q^2)\) bound for the size of limbs (Kapiamba, arXiv:2103.03211, Theorem~1.3) and with the classification of satellite copies by the denominator (Lomonaco--Petersen, arXiv:2504.16195) & numerical evidence here; the leading constant is the claim \((2.3)\) of Redkin's Part~I (below) \\
-  Chains with angles \(\pm1/q_j\), \(q_j\to\infty\) nondecreasing & Redkin, two Zenodo preprints suggested in issue~101: Theorem~A claims shrinking & claimed, AI-assisted, first check made (\texttt{docs/issues/101-satellite-copies-preprint.md}) \\
+  Chains with angles \(\pm1/q_j\), \(q_j\to\infty\) nondecreasing & Redkin, two Zenodo preprints suggested in issue~101: Theorem~A claims shrinking & claimed, AI-assisted, first check made (\issuenote{}) \\
   The word ``necklace'' & Lyubich's book has a ``Necklace Lemma'' (\S21.7) about germs at a neutral fixed point: a different notion & unrelated \\
 \end{xltabular}
 \endgroup
@@ -604,7 +608,7 @@ far as the stated level (Section~\ref{sec:lit}).
 \textbf{Conclusion.} The two preprints of Redkin (Part~I, doi:10.5281/zenodo.25247529; Part~II,
 doi:10.5281/zenodo.25251537) are a claim, AI-assisted and not verified, and they enter the programme as such. Their
 content is integrated at three levels: the structure of the argument (Table~\ref{tab:redkin}), its quantitative
-predictions, which agree with our numerics on chains of up to five levels, and a Lean prototype of its combinatorial
+predictions, which agree with our numerics on chains of up to five levels, and a Lean module for its combinatorial
 part. Nothing of it is a hypothesis of the Lean tree. Details: \texttt{docs/redkin/README.md}.
 
 \begingroup\footnotesize
@@ -613,7 +617,7 @@ part. Nothing of it is a hypothesis of the Lean tree. Details: \texttt{docs/redk
   \toprule Item & Content & Kind \\ \midrule \endfirsthead \toprule Item & Content & Kind \\ \midrule \endhead \bottomrule \endfoot
   Part~I, Prop.~2.1 & Scales \(s_j\) with \(\log s_j=-2\log P_j-\log q_1+O(1+\sum1/q_{l-1})\) and \(s_{j+1}/s_j=q_{j+1}^{-2}(1+O(1/q_{j+1}))\); for a small multiplier logarithm \(L\) of the mark of level \(j\): \(0\le\mathrm{Re}\,L\le C|L|^2\), \(|c-r_j|\le Cs_j|L|\); a start \(R_{i,i+d;n}\le B_0/q_{i+d+1}\) far along the word (from Kapiamba's finite-height estimate, arXiv:2103.03211) & analytic \\
   Part~I, Prop.~2.2 & Comparison across a straightening, \(|\Lambda-M|^2\le CNp^2\,\mathrm{Re}\Lambda\,\mathrm{Re}M\), uniform in the period of the marked orbit (Sections 4--7: a disk free of the deep cycle, a straightening with prescribed boundary values, a boundary integral on two linearization tori) & analytic; the crux \\
-  Part~I, Lemma~2.3, Thm~2.4, Cor.~2.5, Thm~A & Backward induction from plane \(b\) to plane \(0\) at a fixed depth \(d\), then \(X_n\subset B(r_d,Cs_d/q_{d+1})\) and \(\mathrm{diam}\,X_n\to0\) & combinatorial; Lean prototype \\
+  Part~I, Lemma~2.3, Thm~2.4, Cor.~2.5, Thm~A & Backward induction from plane \(b\) to plane \(0\) at a fixed depth \(d\), then \(X_n\subset B(r_d,Cs_d/q_{d+1})\) and \(\mathrm{diam}\,X_n\to0\) & combinatorial; Lean module \\
   Part~I, Cor.~2.6 & Shrinking gives MLC at the limit point, by Schleicher's theorem on trivial fibers & uses the fibers \\
   Part~II, (A), (B) & A single-straightening loss \(U_{b-1,j}\ge U_{b,j}-C_AS_b^{3/4}\) and a bound on the loss over an interval of distant levels, giving \(\mathrm{diam}\,X_n\le C\exp(-c\sqrt{\log P_n})\) & open hypotheses; (A) is stronger than Part~I (loss of order \(q^{3/2}\)) \\
 \end{xltabular}
@@ -641,11 +645,14 @@ attachment, followed from the center \(z^j\) to the center \(z^n\), \(n\ge j+2\)
 These agree with (2.2)--(2.3) on five levels. They test neither Proposition~2.2, nor the uniformity in the period, nor
 the upper bound for the diameters.
 
-\textbf{Lean prototype.} \texttt{docs/redkin/RedkinScheme.lean} compiles (Lean 4.36.0 with Mathlib, no \texttt{sorry}) and is
-outside \texttt{Mlc/}, so it is not part of the build or of the spine. Its structure \texttt{Hypotheses} has one field for each analytic
-input (the one-step transfer, the start (2.4), the localization (2.2), the radii (2.1), the gap condition (2.12)), the theorem
-\texttt{backward} is Theorem~2.4, and \texttt{tendsto\_diam} is Corollary~2.5 with the proof of Theorem~A. It proves nothing analytic; it
-records what the analytic estimates have to give. The questions Q19--Q22 of Appendix~\ref{app:questions} follow from this integration.
+\textbf{Lean module.} \texttt{Mlc/Research/RedkinScheme.lean} is part of the tree (a progress milestone, update~139, and two side roots of the
+spine). Over the \texttt{WidthTower} of the tree it proves, with the analytic estimates as hypotheses of its theorems and of nothing else: the
+backward induction of Theorem~2.4 (\texttt{backward}), the gap condition for nondecreasing denominators (\texttt{gap\_of\_monotone}, proved
+outright), the shrinking of the nested copies (\texttt{redkin\_shrinking\_of\_analytic\_inputs}), the unique common point through
+\texttt{Nest.exists\_unique\_limit} of \texttt{CopyChains.lean} (\texttt{redkin\_exists\_unique\_limit}), and the application to the tower
+\(k+2\) of \texttt{exists\_fast\_tower\_outside\_published} (\texttt{polyTower\_redkin\_shrinks}). The analytic inputs are the fields of
+\texttt{Analytic}: the one-step transfer, the start (2.4), the localization (2.2) and the radii (2.1). On this machine the module was compiled against
+stubs of its two imports, and the Lean CI builds it. The questions Q19--Q22 of Appendix~\ref{app:questions} follow from this integration.
 
 \subsection{Recent works on the open statements}
 
@@ -666,7 +673,7 @@ geometry, Iwaniec's conjecture on the Beurling--Ahlfors transform (Agazzi, Astal
 al., 2026).
 
 \begingroup\footnotesize
-\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.13\linewidth}X>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}@{}}
+\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.12\linewidth}X>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}@{}}
   \caption{The triaged entries of the scan of 19 December 2026, newest first.}\label{tab:literature}\\
   \toprule arXiv & Authors & Title & Read & Bears on & Verdict \\ \midrule \endfirsthead
   \toprule arXiv & Authors & Title & Read & Bears on & Verdict \\ \midrule \endhead
@@ -780,7 +787,7 @@ AI; whether the cited theorems exist and say what is used; agreement with the li
 Lean tree; a numerical consistency test, stating what it does and does not test; the places that were not
 checked; and the decision. The decision is that the claim enters the programme as \emph{claimed},
 never as a hypothesis of the Lean tree. The first instance is the check of the two preprints of issue~101
-(\texttt{docs/issues/101-satellite-copies-preprint.md}): the claimed shrinking of nested satellite
+(\issuenote{}): the claimed shrinking of nested satellite
 copies with angles \(\pm1/q_j\), \(q_j\to\infty\) nondecreasing, is consistent with the literature and
 with the numerics, and its proofs were not verified.
 
@@ -1394,7 +1401,7 @@ the statement.
 
 \begingroup
 \footnotesize
-\begin{xltabular}{\linewidth}{@{}p{0.11\linewidth}Xp{0.17\linewidth}p{0.08\linewidth}@{}}
+\begin{xltabular}{\linewidth}{@{}p{0.14\linewidth}Xp{0.17\linewidth}p{0.08\linewidth}@{}}
   \toprule
   Field & Statement and what it gives & Verdict & Checked \\
   \midrule

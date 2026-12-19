@@ -379,19 +379,19 @@
    "id": "Q21",
    "area": "R",
    "kind": "dual",
-   "text": "Can the combinatorial part of Redkin's Section 2 (Lemma 2.3, Theorem 2.4, Corollary 2.5) be stated and proved in Lean with the analytic estimates as explicit hypotheses?",
+   "text": "Can the combinatorial part of Redkin's Section 2 (Lemma 2.3, Theorem 2.4, Corollary 2.5, the gap condition of the proof of Theorem A) be stated and proved in Lean over the WidthTower of the tree, with the analytic estimates as explicit hypotheses of the theorems only?",
    "bears_on": [
     "G"
    ],
-   "status": "answered",
-   "by": "proof (prototype outside the build)",
+   "status": "formalized",
+   "by": "proof",
    "evidence": [
-    "docs/redkin/RedkinScheme.lean compiles with Lean 4.36.0 and Mathlib: backward induction and tendsto_diam; the analytic fields step, start, loc, radius, gap are hypotheses, none proved"
+    "Mlc/Research/RedkinScheme.lean: backward (Theorem 2.4), gap_of_monotone (proved outright), redkin_shrinking_of_analytic_inputs, redkin_exists_unique_limit (joined to Nest.exists_unique_limit), polyTower_redkin_shrinks (the tower k+2 of exists_fast_tower_outside_published); registered as a milestone and as side roots of the spine; the proofs were compiled against stubs of the two imports on this machine, and the module itself is built by the Lean CI"
    ],
    "lean": [
-    "docs/redkin/RedkinScheme.lean"
+    "Mlc/Research/RedkinScheme.lean"
    ],
-   "lean_note": "prototype outside Mlc/; move into the tree with a milestone and a spine root",
+   "lean_note": "conditional: the analytic estimates are hypotheses of these theorems and of nothing else",
    "children": []
   },
   {

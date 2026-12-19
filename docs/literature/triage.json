@@ -373,7 +373,7 @@
    "Q21"
   ],
   "verdict": "claimed",
-  "gives": "Claims diam X_n -> 0 for nested satellite copies with angles eps_j/q_j, q_j -> infinity nondecreasing, signs independent (necklace claim N1 for these chains); AI-assisted, not verified. Estimate (2.3), s_{j+1}/s_j = q^-2 (1+O(1/q)), is the law L1 with kappa -> 1 (our fit 0.99 +- 0.02); estimates (2.1)-(2.3) agree with our numerics (docs/redkin/README.md); its Section 2 is a Lean prototype (docs/redkin/RedkinScheme.lean)."
+  "gives": "Claims diam X_n -> 0 for nested satellite copies with angles eps_j/q_j, q_j -> infinity nondecreasing, signs independent (necklace claim N1 for these chains); AI-assisted, not verified. Estimate (2.3), s_{j+1}/s_j = q^-2 (1+O(1/q)), is the law L1 with kappa -> 1 (our fit 0.99 +- 0.02); estimates (2.1)-(2.3) agree with our numerics (docs/redkin/README.md); its Section 2 is formalized conditionally in Mlc/Research/RedkinScheme.lean."
  },
  "zenodo:25251537": {
   "title": "A finite criterion for uniform shrinking of satellite copies of the Mandelbrot set at angles +-1/q",

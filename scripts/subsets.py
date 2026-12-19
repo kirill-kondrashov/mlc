@@ -15,6 +15,7 @@ schematically, as the caption says; no Lean statement uses them.
 
 from __future__ import annotations
 
+from texnames import tex_name
 import cmath
 import math
 from dataclasses import dataclass
@@ -702,9 +703,7 @@ def subsets_tex() -> str:
     for s in SUBSETS:
         indent = r"\hspace{" + f"{0.9 * depth(s.key):.1f}" + r"em}"
         names = ", ".join(
-            r"\texttt{"
-            + tex_escape(n).replace(r"\_", r"\_\allowbreak{}").replace(".", r".\allowbreak{}")
-            + "}"
+            r"\texttt{" + tex_name(n) + "}"
             for n in s.lean
         )
         lines.append(

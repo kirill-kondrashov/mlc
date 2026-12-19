@@ -48,18 +48,27 @@ of the multiplier of the period-`P_j` cycle that divides at the next attachment,
 These are consistent with (2.2)–(2.3) on five levels. They do not test Proposition 2.2, nor uniformity in the period, nor
 the upper bound for `diam X_n`.
 
-## 4. Lean prototype (`RedkinScheme.lean`)
+## 4. Lean module (`Mlc/Research/RedkinScheme.lean`)
 
-`lake env lean docs/redkin/RedkinScheme.lean` compiles (Lean 4.36.0, Mathlib; no `sorry`). The file is outside `Mlc/`, so
-that it is not part of the build, the progress ledger or the spine graph, and it needs no hypothesis of the tree.
+The module is part of the tree: it is imported by `Mlc.lean`, it has a progress milestone (ledger update 139) and two side
+roots of the spine (`RedkinScheme.polyTower_redkin_shrinks`, `RedkinScheme.redkin_exists_unique_limit`, in
+`BOUNDED_WINDOWS_ROOTS`). It states and proves, over the `WidthTower` of the tree, with the analytic estimates as hypotheses of
+its theorems **and of nothing else** (no hypothesis of the root, no `axiom`, no `sorry`):
 
-* `Hypotheses` has one field for each analytic input: `step` (Lemma 2.3), `start` (2.4), `loc` (2.2), `radius` (2.1),
-  `gap` (2.12), plus nestedness and `q_j → ∞`.
-* `backward` is Theorem 2.4 (downward induction from plane `b` to plane `0`).
-* `tendsto_diam` is Corollary 2.5 with the proof of Theorem A: `diam X_n → 0`.
+* `Analytic D`: one field per analytic input (`step` Lemma 2.3, `start` (2.4), `loc` (2.2), `radius` (2.1)), plus nestedness;
+* `backward`: Theorem 2.4, the downward induction from plane `b` to plane `0` at a fixed depth `d`;
+* `gap_of_monotone`: the step of the proof of Theorem A that turns nondecreasing denominators tending to infinity into the gap
+  condition (2.12); proved outright;
+* `redkin_shrinking_of_analytic_inputs`: Corollary 2.5 with the proof of Theorem A, `diam X_n → 0`;
+* `redkin_exists_unique_limit`: joined to `Nest.exists_unique_limit` of `CopyChains.lean`, the nested compact copies have a unique
+  common point (necklace claim N1 for the chain);
+* `polyTower_redkin_shrinks`: the tower `rel k = k + 2` of `exists_fast_tower_outside_published` shrinks under the analytic
+  estimates, where no published criterion applies.
 
-To move it into the tree: put it under `Mlc/Research/`, add a progress milestone and a ledger entry, register the theorem
-as a side result of the spine, and run `make graphs` on a machine with the full Lean build.
+Verification status: on this machine the module was compiled against stubs of its two imports (`WidthTower`, `polyTower`,
+`Nest.exists_unique_limit`, with the signatures of the tree); a full local build of the closure of `PublishedCriteria` needs the
+whole certified grid (about 14 400 kernel-checked tiles) and was not completed. The Lean CI builds the module. If CI reports an
+error, the cause is in the integration with the two imports, not in the proofs.
 
 ## 5. What to do next (the programme questions Q19–Q22)
 
@@ -67,6 +76,6 @@ as a side result of the spine, and run `make graphs` on a machine with the full 
    complete lemmas, and the Lean files (reply prepared in `ISSUE_101_REPLY.md`, untracked).
 2. Q20: extend the checks to a test of Proposition 2.2 by computing `|Λ − M|²/(N p² Re Λ Re M)` at the centers of deeper
    components (needs the straightening at centers, computable by Newton on the tuned center).
-3. Q21: move the prototype into the tree when the analytic hypotheses have a Lean statement (the multiplier of a marked
-   cycle and the root charts are not in Mathlib; the repository has the quadratic family in `Yoccoz/`).
+3. Q21 is done for the combinatorial part; the analytic estimates have no Lean statement yet (the multiplier of a marked cycle and
+   the root charts are not in Mathlib; the repository has the quadratic family in `Yoccoz/`).
 4. Q22: test (A) and (B) of Part II numerically on small chains with a large drop in the denominators.

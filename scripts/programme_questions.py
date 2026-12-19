@@ -153,8 +153,8 @@ def diagram(data: dict) -> str:
 
 
 def questions_table(data: dict) -> str:
-    out = [r"\begingroup\footnotesize", r"\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.09\linewidth}X"
-           r">{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}@{}}",
+    out = [r"\begingroup\footnotesize", r"\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.14\linewidth}X"
+           r">{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}@{}}",
            r"  \toprule Id & Kind & Question & Status & Bears on \\ \midrule \endhead", r"  \bottomrule \endfoot"]
     for area, title in data["areas"].items():
         rows = [q for q in data["questions"] if q["area"] == area]

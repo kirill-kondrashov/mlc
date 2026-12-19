@@ -917,6 +917,16 @@ quantitative input, not a re-reading of the paper.
     there would need the window-local constants with a rate that the source does not give
     (above).
 
+**A claimed route for the tower `k + 2` (issue 101).** Two Zenodo preprints of D. Redkin
+(doi:10.5281/zenodo.25247529 and 25251537; AI-assisted, not verified, first check in
+`docs/issues/101-satellite-copies-preprint.md` and `docs/redkin/README.md`) claim the shrinking of the
+nested satellite copies with angles `±1/q_j`, `q_j` nondecreasing to infinity, by a comparison of the
+logarithms of the multipliers of marked cycles under straightening, started by Kapiamba's finite-height
+estimate; they say that this gives neither Lemma G nor Lemma D. `Mlc/Research/RedkinScheme.lean` formalizes the
+combinatorial part over the `WidthTower` (the backward induction, the gap condition, the shrinking and the
+unique common point, `polyTower_redkin_shrinks` for the tower `k + 2`), with the analytic estimates as
+hypotheses of those theorems only; the estimates are not in the tree, and their proofs are not verified.
+
 ### The decomposition wave: fifteen levels and the referee pass
 
 Update 53 split the open leaves of the trees much further, by the process that the project
