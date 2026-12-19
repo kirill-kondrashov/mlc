@@ -88,6 +88,8 @@ _MATH = [
     (re.compile(r"\b([a-zA-Z])\^(-?\d+|[a-z])\b"), r"$\1^{\2}$"),
     (re.compile(r"\brho\b"), r"$\\rho$"),
     (re.compile(r"\bkappa\b"), r"$\\kappa$"),
+    (re.compile(r"\balpha\b"), r"$\\alpha$"),
+    (re.compile(r"\bbeta\b"), r"$\\beta$"),
     (re.compile(r"\bdelta\b"), r"$\\delta$"),
     (re.compile(r"<="), r"$\\le$"),
     (re.compile(r"(?<=\s)~(?=\s)"), r"$\\sim$"),

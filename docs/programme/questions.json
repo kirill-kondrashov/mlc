@@ -492,7 +492,7 @@
    "id": "Q27",
    "area": "M",
    "kind": "main",
-   "text": "Do pieces that are round at the scales s_j, with s_{j+1} q_{j+1}^2 <= C s_j and the next centre inside the previous piece, have divergent moduli (Lemma T for the chains of the necklace with growing denominators)?",
+   "text": "Do pieces that are round at the scales s(j), with s(j+1) q(j+1) squared <= C s(j) and the next centre inside the previous piece, have divergent moduli (Lemma T for the chains of the necklace with growing denominators)?",
    "bears_on": [
     "T",
     "VT"
@@ -513,7 +513,7 @@
    "id": "Q28",
    "area": "M",
    "kind": "main",
-   "text": "Are the parameter pieces of the chains of windows 1/q round with constants alpha, beta independent of q (the piece contains the disk of radius alpha s_j around the centre, and its closure lies in the disk of radius beta s_{j+1})?",
+   "text": "Are the parameter pieces of the chains of windows 1/q round with constants alpha, beta independent of q (the piece j contains the disk of radius alpha s(j) around its centre, and the closure of the piece j+1 lies in the disk of radius beta s(j+1))?",
    "bears_on": [
     "T",
     "VT"
