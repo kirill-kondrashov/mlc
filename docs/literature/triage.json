@@ -368,10 +368,12 @@
   "read": "statements, first check",
   "bears_on": [
    "G",
-   "Q19"
+   "Q19",
+   "Q20",
+   "Q21"
   ],
   "verdict": "claimed",
-  "gives": "Claims diam X_n -> 0 for nested satellite copies with angles eps_j/q_j, q_j -> infinity nondecreasing, signs independent (necklace claim N1 for these chains); AI-assisted, not verified; consistent with our numerics (lower bound for diam decays like the product of q_k^-2)."
+  "gives": "Claims diam X_n -> 0 for nested satellite copies with angles eps_j/q_j, q_j -> infinity nondecreasing, signs independent (necklace claim N1 for these chains); AI-assisted, not verified. Estimate (2.3), s_{j+1}/s_j = q^-2 (1+O(1/q)), is the law L1 with kappa -> 1 (our fit 0.99 +- 0.02); estimates (2.1)-(2.3) agree with our numerics (docs/redkin/README.md); its Section 2 is a Lean prototype (docs/redkin/RedkinScheme.lean)."
  },
  "zenodo:25251537": {
   "title": "A finite criterion for uniform shrinking of satellite copies of the Mandelbrot set at angles +-1/q",
@@ -382,7 +384,8 @@
   "read": "abstract, first check",
   "bears_on": [
    "G",
-   "Q19"
+   "Q19",
+   "Q22"
   ],
   "verdict": "claimed",
   "gives": "Rate C exp(-c sqrt(log P)) for copies of period P, conditional on two analytic hypotheses that are not established."

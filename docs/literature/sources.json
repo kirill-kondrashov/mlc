@@ -1030,9 +1030,9 @@
    "id": "doi:10.5281/zenodo.25247529",
    "url": "https://doi.org/10.5281/zenodo.25247529",
    "role": "claimed (unreviewed, AI-assisted)",
-   "store": "read at the level of statements (docs/issues/101-satellite-copies-preprint.md)",
+   "store": "read: abstract, introduction and Section 2 in full, the statements of Sections 3--8; the proofs of Sections 3--8 are not verified",
    "digest": "",
-   "used": "Theorem A: diam $X_n \\to 0$ for nested satellite copies with angles $\\varepsilon_j/q_j$, $q_j\\to\\infty$ nondecreasing; the tower $q_k=k+2$ of the Lean file PublishedCriteria"
+   "used": "Theorem A: diam $X_n \\to 0$ for nested satellite copies with angles $\\varepsilon_j/q_j$, $q_j\\to\\infty$ nondecreasing; estimate (2.3) is the law L1 with $\\kappa\\to1$; the tower $q_k=k+2$ of PublishedCriteria; integrated in docs/redkin/ (numerical checks, Lean prototype)"
   },
   {
    "key": "redkin-shrinking-2",

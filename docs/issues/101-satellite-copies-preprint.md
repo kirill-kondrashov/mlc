@@ -81,11 +81,19 @@ Both state that the pseudo-Siegel a priori bounds of Problem 4.3 are **not** est
    whose proofs are complete. The reply is in the untracked file `ISSUE_101_REPLY.md` of the root.
 4. Re-run the first check when a referee report, a revised version or a formalization appears.
 
+## 6a. Integration (second pass)
+
+A closer reading of Section 2 of Part I and of the hypotheses of Part II, the numerical checks of Proposition 2.1 and a
+Lean prototype of the combinatorial part are in [`../redkin/README.md`](../redkin/README.md). Result: estimate (2.3),
+`s_{j+1}/s_j = q_{j+1}^{-2}(1 + O(1/q))`, is the law L1 of the necklace study with `κ → 1`, and our extrapolation gives
+`0.99 ± 0.02`; (2.2) holds numerically on three chains of five levels; Proposition 2.2 and the uniformity in the period
+remain untested, and the status is still *claimed*.
+
 ## 7. The reply
 
 The reply to the author, with the mathematics in LaTeX, is prepared as an untracked file of the repository root
 (`ISSUE_101_REPLY.md`). Its content: thanks; the tower $q_k = k+2$ of Theorem A is the one of
 `exists_fast_tower_outside_published`; the cited theorems of Kapiamba exist with the shape that is used; the numerical
-check $0.80\le |z^{n+1}-z^n|\prod_{k\le n}q_k^2\le 1.15$ for $n\le 4$ (a lower bound for $\operatorname{diam}X_n$,
+check $0.80\le |z^{n+1}-z^n|\prod_{k\le n}q_k^2\le 1.15$ for $n\le 4$ (a lower bound for $\mathrm{diam}\,X_n$,
 consistent with shrinking and no test of the upper bound); the claim is recorded as claimed; and three questions: the two
 analytic hypotheses of Part II, the lemmas that are complete, and the location of the Lean formalization.

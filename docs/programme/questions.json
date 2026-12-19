@@ -348,7 +348,64 @@
    "status": "posed",
    "by": "none",
    "evidence": [
-    "Zenodo doi:10.5281/zenodo.25247529 and 25251537; first check: docs/issues/101-satellite-copies-preprint.md (claimed, AI-assisted, unverified; consistent with the literature and with our numerics)"
+    "Zenodo doi:10.5281/zenodo.25247529 and 25251537; first check: docs/issues/101-satellite-copies-preprint.md; integration: docs/redkin/README.md (claimed, AI-assisted, unverified; consistent with the literature and with our numerics)"
+   ],
+   "lean": [],
+   "children": [
+    "Q20",
+    "Q21",
+    "Q22"
+   ]
+  },
+  {
+   "id": "Q20",
+   "area": "R",
+   "kind": "audit",
+   "text": "Do the estimates (2.1)--(2.3) of Redkin's Proposition 2.1 (scale ratio q^-2 (1+O(1/q)), small multiplier logarithm L with Re L <= C|L|^2 and |c - r_j| <= C s_j |L|) hold numerically on chains of windows 1/q?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "scripts/redkin_checks.py, docs/redkin/checks.json: |L| q/2pi in [0.95, 0.97], Re L/|L|^2 in [0.012, 0.038], |c - r_j|/(s_j|L|) in [1.65, 2.7]; kappa_{1/q} -> 0.99 +- 0.02 agrees with the leading constant 1 (double precision, five levels; Proposition 2.2 and uniformity in the period untested)"
+   ],
+   "lean": [],
+   "children": [
+    "Q22"
+   ]
+  },
+  {
+   "id": "Q21",
+   "area": "R",
+   "kind": "dual",
+   "text": "Can the combinatorial part of Redkin's Section 2 (Lemma 2.3, Theorem 2.4, Corollary 2.5) be stated and proved in Lean with the analytic estimates as explicit hypotheses?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "answered",
+   "by": "proof (prototype outside the build)",
+   "evidence": [
+    "docs/redkin/RedkinScheme.lean compiles with Lean 4.36.0 and Mathlib: backward induction and tendsto_diam; the analytic fields step, start, loc, radius, gap are hypotheses, none proved"
+   ],
+   "lean": [
+    "docs/redkin/RedkinScheme.lean"
+   ],
+   "lean_note": "prototype outside Mlc/; move into the tree with a milestone and a spine root",
+   "children": []
+  },
+  {
+   "id": "Q22",
+   "area": "R",
+   "kind": "corner",
+   "text": "Do the two analytic hypotheses (A) and (B) of Redkin's Part II (loss at a single straightening, loss over an interval of distant levels) hold on small chains with a large drop of the denominators?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Part II Section 2.4; (A) asks a loss of order S_b^{3/4}, while Part I gives q^{3/2}; test by computing U_{i,j} = 1/R_{i,j;n} on chains such as (6,3,6,3)"
    ],
    "lean": [],
    "children": []
