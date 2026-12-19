@@ -5,6 +5,10 @@ First check of the suggestion of 15 December 2026 (issue
 check: 19 December 2026. Status of the claim after the check: **claimed, not verified; consistent with
 the literature and with our numerics; no Lean statement changes.**
 
+The GitHub account `todesstille` shows no real name. The issue says “I have recently published two
+preprints” and links to the two Zenodo records, whose creator is Dmitry Redkin, so the account is presumed to
+belong to him; this identification is not confirmed, and the reply is addressed to the account.
+
 ## 1. What is claimed
 
 Two Zenodo preprints by Dmitry Redkin (15 December 2026):
