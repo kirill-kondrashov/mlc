@@ -49,6 +49,7 @@ NEST_ROOTS = (
     "MLC.Research.nonempty_parameterRealization_concentric",
     "MLC.Research.ConnectedNest.sum_extWidth_loops_le_coarse",
     "MLC.Research.extWidth_loopFamily_round",
+    "MLC.Research.ConnectedNest.shrinks_of_scale_law",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (
@@ -196,8 +197,15 @@ BOUNDED_WINDOWS_ROOTS = (
     "MLC.Research.WidthTower.aPrioriBounds_of_geometric_mean",
     "MLC.Research.WidthTower.quadGrowthTail_not_hasBoundedWindows",
     "MLC.Research.exists_fast_tower_outside_published",
-    "MLC.Research.RedkinScheme.polyTower_redkin_shrinks",
+    "MLC.Research.RedkinScheme.polyTowerFrom_redkin_shrinks",
     "MLC.Research.RedkinScheme.redkin_exists_unique_limit",
+    "MLC.Research.RedkinScheme.shrinking_after_tuning",
+    "MLC.Research.RedkinScheme.gap_of_growth",
+    "MLC.Research.RedkinScheme.exampleQ_growth",
+    "MLC.Research.RedkinScheme.exampleQ_pos",
+    "MLC.Research.RedkinLogs.K_add_inv",
+    "MLC.Research.RedkinCounting.predecessor_of_threshold",
+    "MLC.Research.RedkinCounting.row_shape_unique_partial",
 )
 # The results of Mlc/Research/ContractionModel.lean that no other result uses.
 CONTRACTION_MODEL_ROOTS = (

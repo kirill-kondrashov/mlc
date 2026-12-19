@@ -48,27 +48,60 @@ of the multiplier of the period-`P_j` cycle that divides at the next attachment,
 These are consistent with (2.2)–(2.3) on five levels. They do not test Proposition 2.2, nor uniformity in the period, nor
 the upper bound for `diam X_n`.
 
-## 4. Lean module (`Mlc/Research/RedkinScheme.lean`)
+## 4. Lean modules (`RedkinLogs.lean`, `RedkinScheme.lean`, `RedkinCounting.lean`, `NecklaceNest.lean`)
 
-The module is part of the tree: it is imported by `Mlc.lean`, it has a progress milestone (ledger update 139) and two side
-roots of the spine (`RedkinScheme.polyTower_redkin_shrinks`, `RedkinScheme.redkin_exists_unique_limit`, in
-`BOUNDED_WINDOWS_ROOTS`). It states and proves, over the `WidthTower` of the tree, with the analytic estimates as hypotheses of
-its theorems **and of nothing else** (no hypothesis of the root, no `axiom`, no `sorry`):
+All three are part of the tree: they are imported by `Mlc.lean`, they carry progress milestones and side roots of the
+spine. They were **built against the real imports** in this checkout (`lake build Mlc.Research.RedkinScheme`,
+`lake build Mlc.Research.NecklaceNest`; the import closures contain no grid tile), and every theorem depends on the three
+standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). No `sorry`, no hypothesis of the root.
 
-* `Analytic D`: one field per analytic input (`step` Lemma 2.3, `start` (2.4), `loc` (2.2), `radius` (2.1)), plus nestedness;
+**`Mlc/Research/RedkinLogs.lean`: proved outright, over the complex numbers, with no hypothesis about the Mandelbrot set.**
+
+* `ratio_bounds`, `sub_bound`, `K_add_inv`, `K_sub_one_le`: the algebra (2.6)–(2.7) of the comparison of logarithms
+  (`(A − a)² ≤ D A a` gives `K⁻¹ ≤ A/a ≤ K` and `|Λ − M| ≤ (K − 1) Re M`, `|Λ − M| ≤ √D √(Re Λ Re M)`,
+  `K + K⁻¹ − 2 = D`);
+* `one_level_transfer`: Lemma 2.3 in its pointwise form with the order of the constants of the proof: for the constants
+  `C, C₀, c*` and every `B ≥ 4π + 2 C c*` there are `η₀ > 0` and thresholds so that `R ≤ 2B/T` and `w ≤ η₀ Z T` give
+  `|Λ| ≤ B/Z`; the bound `4π + 2 C c*` does not depend on `B`, which is the point of the order that "prevents a multiplicative
+  loss at each step".
+
+**`Mlc/Research/RedkinScheme.lean`: the scheme, with the analytic estimates as hypotheses of its theorems only.**
+
+* `Base D`: nestedness, the start (2.4), the location (2.2), the radii (2.1); `Pointwise D ρ C C₀ c* Q₀`: the reading of one
+  marked cycle at one parameter (Propositions 2.1 and 2.2: the parent logarithm `M` (2.3), the logarithm `Λ` of the comparison
+  (2.5) with the weight `D ≤ C₀ q_{i+1} q_{i+2}`, and `Re Λ ≤ C|Λ|²` (2.2)); `Analytic D Q δ`: `Base` with the one-step
+  transfer;
+* `step_of_pointwise`: the one-step transfer **derived** from `Pointwise` by `one_level_transfer`;
 * `backward`: Theorem 2.4, the downward induction from plane `b` to plane `0` at a fixed depth `d`;
-* `gap_of_monotone`: the step of the proof of Theorem A that turns nondecreasing denominators tending to infinity into the gap
-  condition (2.12); proved outright;
-* `redkin_shrinking_of_analytic_inputs`: Corollary 2.5 with the proof of Theorem A, `diam X_n → 0`;
-* `redkin_exists_unique_limit`: joined to `Nest.exists_unique_limit` of `CopyChains.lean`, the nested compact copies have a unique
-  common point (necklace claim N1 for the chain);
-* `polyTower_redkin_shrinks`: the tower `rel k = k + 2` of `exists_fast_tower_outside_published` shrinks under the analytic
-  estimates, where no published criterion applies.
+* `gap_of_monotone`, `gap_of_growth`: the gap condition (2.12) from nondecreasing denominators (proof of Theorem A) and from
+  the growth hypothesis (2.13) (Corollary 2.5, written without a fractional power); `exampleQ_growth`: the example
+  `q(2k−1) = k⁵ + 2`, `q(2k) = k³ + 2` (unbounded ratios) satisfies (2.13);
+* `redkin_shrinking_of_analytic_inputs`, `redkin_shrinking_of_pointwise`: `diam X_n → 0`;
+* `redkin_exists_unique_limit`: joined to `Nest.exists_unique_limit` of `CopyChains.lean`, the nested compact copies have a
+  unique common point (necklace claim N1 for the chain);
+* `shrinking_after_tuning`: a fixed preliminary tuning (uniformly continuous on a set containing the copies) preserves
+  shrinking;
+* `polyTowerFrom_redkin_shrinks`: for the constants and every `m ≥ Q₁`, the copies of the tower `rel k = k + m + 2` (the tower
+  `k + 2` of `exists_fast_tower_outside_published` after an initial word) shrink; no published criterion reaches it.
 
-Verification status: on this machine the module was compiled against stubs of its two imports (`WidthTower`, `polyTower`,
-`Nest.exists_unique_limit`, with the signatures of the tree); a full local build of the closure of `PublishedCriteria` needs the
-whole certified grid (about 14 400 kernel-checked tiles) and was not completed. The Lean CI builds the module. If CI reports an
-error, the cause is in the integration with the two imports, not in the proofs.
+**`Mlc/Research/RedkinCounting.lean`: the arithmetic lemmas of Part II, proved outright over real sequences.**
+
+* `row_shape`, `row_shape_unique_partial`: Lemma 2.1 (shape of a row: if a positive entry is preceded by a full entry, a row
+  consists of full entries, at most one partial entry, then zeros);
+* `exists_threshold`, `predecessor`, `predecessor_of_threshold`: Lemma 3.2 (predecessors): from `q_s ≤ f_s + C Σ S_b^{3/4}`
+  with the bounds (3.4) (each `b` has an index `k_b < s` with `s − k_b ≤ C₀ log q_{k_b}`, `S_b ≤ 2 q_{k_b}`, each index chosen at most
+  twice), `q_s > 2 f_s` and denominators above a threshold, there is `k < s` with `s − k ≤ C₀ log q_k` and `q_s ≤ q_k^{7/8}`.
+  The analytic hypotheses (A), (B) are not used; they are the origin of (3.2) and stay unproved (question Q22).
+
+**`Mlc/Research/NecklaceNest.lean`: Lemma T for the chains of the necklace, from round pieces and the scale law.**
+
+* `isCollar_of_round`: a round collar (identity chart) has dilatation 1;
+* `ConnectedNest.divergentModuli_of_round`, `divergentModuli_of_scale_law`, `shrinks_of_scale_law`: pieces that contain the
+  disk of radius `α s_j` and lie in the disk of radius `β s_{j+1}`, with `s_{j+1} q_{j+1}² ≤ C s_j` (the estimate (2.1), the
+  necklace law L1) and `4βC ≤ α q_{j+1}²`, have divergent moduli, so they shrink. The one analytic input is the **roundness of
+  the parameter pieces** (RP); it is the q-uniform quasi-circle estimate that Lemma T needs at these parameters (question Q28).
+
+None of this gives Lemma G or Lemma D; the preprint says so too.
 
 ## 5. What to do next (the programme questions Q19–Q22)
 

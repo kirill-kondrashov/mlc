@@ -56,7 +56,7 @@ the appendices hold the generated tables.
 \textbf{Conclusion.} The work is organized as a state machine, and the report states in which state
 it is. Step~1 is done (the necklace form), step~2 is done at the level of a checked reduction and a
 heuristic dictionary, and step~3 is active: Appendix~\ref{app:questions} lists the sequential
-questions, of which none has yet been formalized in Lean and none closes a lemma. The diagram and
+questions, of which six are formalized in Lean (Q21 and Q24--Q27, and Q29) and none closes a lemma. The diagram and
 the table are generated from \texttt{docs/programme/questions.json}, so they change when that
 file changes.
 
@@ -645,14 +645,28 @@ attachment, followed from the center \(z^j\) to the center \(z^n\), \(n\ge j+2\)
 These agree with (2.2)--(2.3) on five levels. They test neither Proposition~2.2, nor the uniformity in the period, nor
 the upper bound for the diameters.
 
-\textbf{Lean module.} \texttt{Mlc/Research/RedkinScheme.lean} is part of the tree (a progress milestone, update~139, and two side roots of the
-spine). Over the \texttt{WidthTower} of the tree it proves, with the analytic estimates as hypotheses of its theorems and of nothing else: the
-backward induction of Theorem~2.4 (\texttt{backward}), the gap condition for nondecreasing denominators (\texttt{gap\_of\_monotone}, proved
-outright), the shrinking of the nested copies (\texttt{redkin\_shrinking\_of\_analytic\_inputs}), the unique common point through
-\texttt{Nest.exists\_unique\_limit} of \texttt{CopyChains.lean} (\texttt{redkin\_exists\_unique\_limit}), and the application to the tower
-\(k+2\) of \texttt{exists\_fast\_tower\_outside\_published} (\texttt{polyTower\_redkin\_shrinks}). The analytic inputs are the fields of
-\texttt{Analytic}: the one-step transfer, the start (2.4), the localization (2.2) and the radii (2.1). On this machine the module was compiled against
-stubs of its two imports, and the Lean CI builds it. The questions Q19--Q22 of Appendix~\ref{app:questions} follow from this integration.
+\textbf{Lean modules.} Four modules are part of the tree, with progress milestones and side roots of the spine. They are built
+against the real imports (\texttt{lake build Mlc.Research.RedkinScheme} and \texttt{lake build Mlc.Research.NecklaceNest}; neither closure
+contains a grid tile), and every theorem uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. \texttt{Mlc/Research/RedkinLogs.lean} proves outright, over the complex numbers and with no hypothesis about the
+Mandelbrot set, the algebra (2.6)--(2.7) of the comparison of the logarithms (\texttt{ratio\_bounds}, \texttt{sub\_bound},
+\texttt{K\_add\_inv}) and Lemma~2.3 in its pointwise form (\texttt{one\_level\_transfer}), with the order of the constants that prevents a loss
+at every step: every \(B\ge4\pi+2Cc_*\) is admissible and the bound \(4\pi+2Cc_*\) does not depend on~\(B\).
+\texttt{Mlc/Research/RedkinScheme.lean} proves, over the \texttt{WidthTower} of the tree and with the analytic estimates as hypotheses of its
+theorems and of nothing else: the one-step transfer derived from the pointwise reading of one marked cycle
+(\texttt{step\_of\_pointwise}; the hypothesis \texttt{Pointwise} is Propositions~2.1 and~2.2 at one parameter), the backward induction of
+Theorem~2.4 (\texttt{backward}), the gap conditions (2.12) and (2.13) (\texttt{gap\_of\_monotone}, \texttt{gap\_of\_growth}, and
+\texttt{exampleQ\_growth} for the example \(q_{2k-1}=k^5+2\), \(q_{2k}=k^3+2\) with unbounded ratios), the shrinking of the nested copies
+(\texttt{redkin\_shrinking\_of\_pointwise}), the unique common point through \texttt{Nest.exists\_unique\_limit} of \texttt{CopyChains.lean}, the
+preservation of shrinking by a fixed preliminary tuning (\texttt{shrinking\_after\_tuning}, by uniform continuity), and the towers
+\(k+m+2\) (\texttt{polyTowerFrom\_redkin\_shrinks}), the tower \(k+2\) of \texttt{exists\_fast\_tower\_outside\_published} after an initial word.
+\texttt{Mlc/Research/RedkinCounting.lean} proves outright the arithmetic lemmas of Part~II over real sequences: the shape of a row (Lemma~2.1, \texttt{row\_shape}) and the predecessors (Lemma~3.2, \texttt{predecessor\_of\_threshold}: \(q_s\le q_k^{7/8}\) at an earlier index within \(C_0\log q_k\) positions); the hypotheses (A) and (B) are not used.
+\texttt{Mlc/Research/NecklaceNest.lean} is the phase--parameter step for chains with a scale law
+(\texttt{ConnectedNest.divergentModuli\_of\_scale\_law}): pieces that contain the disk of radius \(\alpha s_j\) and lie in the disk of radius
+\(\beta s_{j+1}\), with \(s_{j+1}q_{j+1}^2\le Cs_j\) and \(4\beta C\le\alpha q_{j+1}^2\), have divergent moduli and therefore shrink. The only
+analytic input is the roundness of the parameter pieces, uniformly in the denominators (question Q28). None of this gives Lemma~G or
+Lemma~D. The questions Q19--Q28 of Appendix~\ref{app:questions} follow from this integration; Appendix~\ref{app:sketches} gives the proof
+sketches of the eight lemmas.
 
 \subsection{Recent works on the open statements}
 
@@ -1476,6 +1490,57 @@ Figure~\ref{fig:programme}.
 \begingroup\footnotesize
 \input{docs/mlc_progress_questions.tex}
 \endgroup
+
+\section{Proof sketches of the eight lemmas}\label{app:sketches}
+
+\textbf{Conclusion.} No lemma is closed: the state diagram keeps 0 of 8. Each sketch below is the chain of implications that the tree
+contains for one lemma, with the checked links named, and the single analytic claim that is missing. The Lean form of the chains is
+\texttt{Mlc/Research/LevelGeometry.lean} (six geometric statements and the exponential bound of Lemma~VT1 imply MLC, \texttt{mlc\_of\_levelGeometry}),
+\texttt{NecklaceNest.lean} and the Redkin modules. The full text is in \texttt{docs/programme/sketches.md}.
+
+\begingroup\footnotesize
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}X>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+  \caption{The sketches of the eight open lemmas.}\label{tab:sketches}\\
+  \toprule
+  Lemma & Checked links & Missing analytic claim & Added by this branch \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Lemma & Checked links & Missing claim & Added by this branch \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  T, VT & divergent moduli force shrinking (\texttt{DivergentModuli.shrinking}); collars give divergent moduli
+  (\texttt{divergentModuli\_of\_collars}); the moduli form is equivalent to the lemma (\texttt{transfer\_iff\_phaseParameter},
+  \texttt{virtualTransfer\_iff\_virtualNest}) & the phase--parameter comparison of the dynamical annuli with parameter annuli
+  (\texttt{LevelGeometry.Comparison}, \texttt{VirtualComparison}); the correspondence is quasi-conformal and no \(C^1\) chart is available &
+  the scale law reduces it for chains with growing denominators to the roundness of the parameter pieces (Q27, Q28) \\
+  G & with Lemma~D the jump cap is equivalent to a priori bounds (\texttt{aPrioriBounds\_iff\_jumpCap}), and it is needed only for the fast words
+  (\texttt{unboundedJumpCap\_iff\_fastNoRunaway}); collars give the cap (\texttt{largePeriodJumpCap\_of\_collars}) &
+  a collar of definite modulus for the pseudo-Siegel level, uniform in the period, from near-parabolic renormalization
+  (\texttt{LevelGeometry.UnboundedCollars}, Q06) & the scheme of Redkin gives shrinking for monotone denominators by another route (claimed); it
+  does not give G \\
+  D & stacked annuli give the linear dichotomy (\texttt{linearDichotomy\_of\_stacked}); in the round model the two are equivalent
+  (\texttt{linearDichotomy\_iff\_stacked}) & the dynamical dichotomy with an additive error linear in the period, not the topological
+  decomposition of Kahn and Lyubich (\texttt{LevelGeometry.UnboundedStacked}) & none \\
+  VT1 & the contraction \(W_{k+1}\le\Delta_PW_k\) implies the exponential bound (\texttt{expGrowth\_of\_teichmuller}), which with the dichotomy
+  gives a priori bounds; in the round model it is the Schwarz--Pick lemma (\texttt{ContractionModel.schwarz\_pick}) & the virtual return is a
+  holomorphic contraction between the right domains of the extended map; no geometric statement of \texttt{LevelGeometry} states it & none \\
+  VD1 & stacked annuli give the dichotomy of the bounded subcase (\texttt{LinearDichotomy.toDichotomy}) & stacked annuli for the virtual
+  levels (\texttt{LevelGeometry.VirtualStacked}) & none \\
+  VG2 & collars at the jumps (\texttt{largePeriodJumpCap\_of\_collars}) & collars for the near-neutral virtual step
+  (\texttt{LevelGeometry.VirtualCollars}) & none \\
+  VD2 & stacked annuli with the linear error (\texttt{linearDichotomy\_of\_stacked}) & the same stacked annuli as for VD1, with the linear error & none \\
+\end{xltabular}
+\endgroup
+
+The sketches say three things together. The six geometric statements and the exponential bound are the whole analytic content behind the eight
+lemmas. The new material of the necklace and of the two preprints touches two of them with proved links: the scale law reduces the comparison
+(Lemma~T) for chains with growing denominators to the roundness of the parameter pieces, and the scheme of Redkin derives the shrinking of
+such chains from the pointwise readings of one marked cycle, by a different route. The Coverage-Uncertainty Profile does not move, because it
+changes only with a closed lemma or a finer grid: the area component stays at the checked bound, the class component at its value, and what
+drops is the formalization-debt proxy of the progress ledger, which counts proved milestones.
 
 \section{The tower of the 1/3 bulb, slice by slice}\label{app:slices}
 

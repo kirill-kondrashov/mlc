@@ -922,10 +922,17 @@ quantitative input, not a re-reading of the paper.
 `docs/issues/101-satellite-copies-preprint.md` and `docs/redkin/README.md`) claim the shrinking of the
 nested satellite copies with angles `±1/q_j`, `q_j` nondecreasing to infinity, by a comparison of the
 logarithms of the multipliers of marked cycles under straightening, started by Kapiamba's finite-height
-estimate; they say that this gives neither Lemma G nor Lemma D. `Mlc/Research/RedkinScheme.lean` formalizes the
-combinatorial part over the `WidthTower` (the backward induction, the gap condition, the shrinking and the
-unique common point, `polyTower_redkin_shrinks` for the tower `k + 2`), with the analytic estimates as
-hypotheses of those theorems only; the estimates are not in the tree, and their proofs are not verified.
+estimate; they say that this gives neither Lemma G nor Lemma D. Three modules formalize it, built against the real
+imports and depending on the three standard axioms only. `Mlc/Research/RedkinLogs.lean` proves outright, over the
+complex numbers, the algebra (2.6)–(2.7) of the comparison of the logarithms and Lemma 2.3 (`one_level_transfer`, with the
+order of the constants that prevents a loss at every step). `Mlc/Research/RedkinScheme.lean` formalizes the scheme over the
+`WidthTower` (the one-step transfer derived from the pointwise readings of Propositions 2.1 and 2.2, the backward induction,
+the gap conditions (2.12) and (2.13) with the example of unbounded ratios, the shrinking, the unique common point, the
+preliminary tuning, `polyTowerFrom_redkin_shrinks` for the towers `k + m + 2`), with the analytic estimates as hypotheses of
+those theorems only; the estimates are not in the tree, and their proofs are not verified.
+`Mlc/Research/NecklaceNest.lean` is the phase–parameter step for chains with a scale law: pieces that are round at the scales
+`s_j`, with `s_{j+1} q_{j+1}² ≤ C s_j`, have divergent moduli (`divergentModuli_of_scale_law`); the roundness of the parameter
+pieces, uniform in the denominators, is the one analytic input (question Q28).
 
 ### The decomposition wave: fifteen levels and the referee pass
 

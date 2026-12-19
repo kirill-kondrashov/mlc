@@ -387,13 +387,18 @@
    "status": "formalized",
    "by": "proof",
    "evidence": [
-    "Mlc/Research/RedkinScheme.lean: backward (Theorem 2.4), gap_of_monotone (proved outright), redkin_shrinking_of_analytic_inputs, redkin_exists_unique_limit (joined to Nest.exists_unique_limit), polyTower_redkin_shrinks (the tower k+2 of exists_fast_tower_outside_published); registered as a milestone and as side roots of the spine; the proofs were compiled against stubs of the two imports on this machine, and the module itself is built by the Lean CI"
+    "Mlc/Research/RedkinScheme.lean, built against the real imports (lake build Mlc.Research.RedkinScheme; axioms propext, Classical.choice, Quot.sound): backward (Theorem 2.4), gap_of_monotone, redkin_shrinking_of_analytic_inputs, redkin_exists_unique_limit (joined to Nest.exists_unique_limit), polyTowerFrom_redkin_shrinks (towers k + m + 2); registered as a milestone and as roots of the spine"
    ],
    "lean": [
     "Mlc/Research/RedkinScheme.lean"
    ],
    "lean_note": "conditional: the analytic estimates are hypotheses of these theorems and of nothing else",
-   "children": []
+   "children": [
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q29"
+   ]
   },
   {
    "id": "Q22",
@@ -425,6 +430,118 @@
     "scripts/necklace_slices.py: 40 q^j iterations per pixel are needed (8e5 at j = 9, 1.4e8 at j = 14); precision limits: double about 1e-12, long double about 1e-15 of half-width; the centers and Z are known to 1e-27 (scripts/necklace_deep.py)"
    ],
    "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q24",
+   "area": "R",
+   "kind": "dual",
+   "text": "Can the algebra (2.6)-(2.7) of Redkin's comparison of logarithms and Lemma 2.3 (one level of transfer, with the order of the constants that prevents a loss at every step) be proved over the complex numbers, with no hypothesis about the Mandelbrot set?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinLogs.lean: ratio_bounds, sub_bound, K_add_inv, one_level_transfer (every B >= 4 pi + 2 C c* is admissible; the bound does not depend on B)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinLogs.lean"
+   ],
+   "children": [
+    "Q25"
+   ]
+  },
+  {
+   "id": "Q25",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Can the one-step transfer of the scheme be derived from the pointwise readings of one marked cycle (Propositions 2.1 and 2.2) instead of being assumed?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinScheme.lean: Pointwise, step_of_pointwise, redkin_shrinking_of_pointwise; the hypothesis is now the reading of a single marked cycle at a single parameter"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinScheme.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q26",
+   "area": "R",
+   "kind": "corner",
+   "text": "Does the growth hypothesis (2.13) of Corollary 2.5 give the gap condition (2.12), and does the example with unbounded ratios q(2k-1) = k^5 + 2, q(2k) = k^3 + 2 satisfy it?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinScheme.lean: gap_of_growth, exampleQ_growth (the hypothesis is written (max q)^3 <= eps (q_l q_{l+1})^2, which is (2.13) squared)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinScheme.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q27",
+   "area": "M",
+   "kind": "main",
+   "text": "Do pieces that are round at the scales s_j, with s_{j+1} q_{j+1}^2 <= C s_j and the next centre inside the previous piece, have divergent moduli (Lemma T for the chains of the necklace with growing denominators)?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/NecklaceNest.lean: isCollar_of_round, divergentModuli_of_round, divergentModuli_of_scale_law, shrinks_of_scale_law (built against the real imports)"
+   ],
+   "lean": [
+    "Mlc/Research/NecklaceNest.lean"
+   ],
+   "children": [
+    "Q28"
+   ]
+  },
+  {
+   "id": "Q28",
+   "area": "M",
+   "kind": "main",
+   "text": "Are the parameter pieces of the chains of windows 1/q round with constants alpha, beta independent of q (the piece contains the disk of radius alpha s_j around the centre, and its closure lies in the disk of radius beta s_{j+1})?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "the single analytic input of Q27; the slices of docs/slices show the copies at the scales s_j without a test of the pieces; Q09 asks the same for the annuli of the nest"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q29",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Do the arithmetic lemmas of Redkin's Part II (the shape of a row, Lemma 2.1, and the predecessors, Lemma 3.2 with the exponent 7/8) hold as stated, independently of the analytic hypotheses (A) and (B)?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinCounting.lean: row_shape, row_shape_unique_partial, exists_threshold, predecessor, predecessor_of_threshold (built against Mathlib only; axioms propext, Classical.choice, Quot.sound); (A) and (B) are not used and stay open (Q22)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinCounting.lean"
+   ],
    "children": []
   }
  ]

@@ -121,7 +121,19 @@ OUTSIDE_PUBLISHED_THEOREM = re.compile(
     r"^\s*theorem\s+exists_fast_tower_outside_published\b", re.MULTILINE
 )
 REDKIN_SCHEME_THEOREM = re.compile(
-    r"^\s*theorem\s+polyTower_redkin_shrinks\b", re.MULTILINE
+    r"^\s*theorem\s+polyTowerFrom_redkin_shrinks\b", re.MULTILINE
+)
+REDKIN_TRANSFER_THEOREM = re.compile(
+    r"^\s*theorem\s+one_level_transfer\b", re.MULTILINE
+)
+REDKIN_GROWTH_THEOREM = re.compile(
+    r"^\s*theorem\s+exampleQ_growth\b", re.MULTILINE
+)
+REDKIN_COUNTING_THEOREM = re.compile(
+    r"^\s*theorem\s+predecessor_of_threshold\b", re.MULTILINE
+)
+ROUND_NEST_THEOREM = re.compile(
+    r"^\s*theorem\s+divergentModuli_of_scale_law\b", re.MULTILINE
 )
 FAST_WORDS_THEOREM = re.compile(
     r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
@@ -365,6 +377,20 @@ PROGRESS_MILESTONES = (
      "not of the root): the backward induction of Theorem 2.4, the gap condition for nondecreasing "
      "denominators, and the shrinking of the nested copies of the tower k + 2, which no published "
      "criterion reaches; Lemmas G and D do not follow", REDKIN_SCHEME_THEOREM, 1),
+    ("Redkin's one-level transfer, proved: the algebra (2.6)-(2.7) of the comparison of logarithms "
+     "and Lemma 2.3 with the order of the constants that prevents a loss at every step, over the "
+     "complex numbers and with no hypothesis about the Mandelbrot set", REDKIN_TRANSFER_THEOREM, 1),
+    ("Redkin's growth criterion, proved: the hypothesis (2.13) gives the gap condition (2.12), and "
+     "the example q(2k-1) = k^5 + 2, q(2k) = k^3 + 2, whose ratios are unbounded, satisfies it",
+     REDKIN_GROWTH_THEOREM, 1),
+    ("Redkin's counting lemmas, proved (Part II, a claim): the shape of a row (Lemma 2.1) and the "
+     "predecessors (Lemma 3.2: q(s) <= q(k)^(7/8) at an earlier index within C0 log q(k) positions), "
+     "over real sequences, with the threshold chosen first; the analytic hypotheses (A) and (B) "
+     "are not used", REDKIN_COUNTING_THEOREM, 1),
+    ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
+     "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
+     "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "
+     "with growing denominators", ROUND_NEST_THEOREM, 1),
     ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
      "and with no moment: two adjacent small periods occur infinitely often by the second "
      "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "
