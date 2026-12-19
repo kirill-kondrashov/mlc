@@ -44,6 +44,7 @@ report-pdf: graphs
 	inkscape site/mlc_conjecture/progress_map.svg --export-filename=docs/mlc_progress_map.pdf
 	inkscape site/mlc_conjecture/progress_necklace_global.svg --export-filename=docs/mlc_necklace_global.pdf
 	inkscape site/mlc_conjecture/progress_necklace_zoom.svg --export-filename=docs/mlc_necklace_zoom.pdf
+	python3 scripts/check_figures.py docs/mlc_progress_map.pdf docs/mlc_necklace_global.pdf docs/mlc_necklace_zoom.pdf
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
 	xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=docs docs/mlc_progress.tex
