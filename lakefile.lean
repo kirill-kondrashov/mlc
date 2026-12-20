@@ -14,6 +14,17 @@ lean_lib Mlc where
 to that repository once the programme is done). -/
 lean_lib Yoccoz
 
+/-- Girving's formalization of the Böttcher map and the connectedness of the Multibrot sets, vendored
+from `girving/ray` at commit 75d38a90 (Apache License 2.0, see `Ray/LICENSE`) and ported to the
+Lean/Mathlib version of this repository. -/
+lean_lib Ray where
+  leanOptions := #[
+    ⟨`pp.unicode.fun, true⟩,
+    ⟨`linter.docPrime, false⟩,
+    ⟨`autoImplicit, false⟩,
+    ⟨`experimental.module, true⟩
+  ]
+
 /-- The search program of the certified grid (`scripts/grid_hints.lean`), compiled natively. -/
 lean_exe gridhints where
   root := `scripts.grid_hints

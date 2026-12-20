@@ -49,6 +49,16 @@ NEST_ROOTS = (
     "MLC.Research.nonempty_parameterRealization_concentric",
     "MLC.Research.ConnectedNest.sum_extWidth_loops_le_coarse",
     "MLC.Research.extWidth_loopFamily_round",
+    "MLC.Research.ConnectedNest.shrinks_of_scale_law",
+    "MLC.Research.realization_sandwich",
+    "MLC.Research.nonempty_parameterRealization_of_interior",
+    "MLC.Quadratic.mandelbrot_real_slice",
+    "MLC.Research.RayBridge.mem_mandelbrot_iff_not_tendsto",
+    "MLC.Research.RayBridge.isConnected_mandelbrot_via_ray",
+    "MLC.Research.RayBridge.isConnected_compl_mandelbrot_via_ray",
+    "MLC.Research.RayBridge.mlc_iff_multibrot",
+    "MLC.Quadratic.isConnected_halfLimb",
+    "MLC.Quadratic.locallyConnectedAt_of_shrinking_wakes",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (
@@ -173,6 +183,8 @@ RECORD_ARGUMENT_ROOTS = (
     "MLC.Research.WidthTower.APrioriBounds.linearDichotomy",
     "MLC.Research.WidthTower.exists_jumpCap_iff",
     "MLC.Research.bounded_of_exists_double_window",
+    "MLC.Research.WidthTower.boundedPair_independent",
+    "MLC.Research.WidthTower.unboundedPair_independent",
 )
 # The results of Mlc/Research/RunawayGap.lean, FastSatellite.lean, ShrinkingTail.lean,
 # BoundedWindows.lean and PublishedCriteria.lean that no other result uses: the tower with windows
@@ -196,6 +208,15 @@ BOUNDED_WINDOWS_ROOTS = (
     "MLC.Research.WidthTower.aPrioriBounds_of_geometric_mean",
     "MLC.Research.WidthTower.quadGrowthTail_not_hasBoundedWindows",
     "MLC.Research.exists_fast_tower_outside_published",
+    "MLC.Research.RedkinScheme.polyTowerFrom_redkin_shrinks",
+    "MLC.Research.RedkinScheme.redkin_exists_unique_limit",
+    "MLC.Research.RedkinScheme.shrinking_after_tuning",
+    "MLC.Research.RedkinScheme.gap_of_growth",
+    "MLC.Research.RedkinScheme.exampleQ_growth",
+    "MLC.Research.RedkinScheme.exampleQ_pos",
+    "MLC.Research.RedkinLogs.K_add_inv",
+    "MLC.Research.RedkinCounting.predecessor_of_threshold",
+    "MLC.Research.RedkinCounting.row_shape_unique_partial",
 )
 # The results of Mlc/Research/ContractionModel.lean that no other result uses.
 CONTRACTION_MODEL_ROOTS = (

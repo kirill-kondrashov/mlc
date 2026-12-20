@@ -59,7 +59,7 @@ class Panel:
             f'<clipPath id="{self.clip}"><rect x="{self.x0}" y="{self.y0}" width="{self.size}" '
             f'height="{self.size}"/></clipPath>'
             f'<image x="{self.x0}" y="{self.y0}" width="{self.size}" height="{self.size}" '
-            f'href="{self.uri}"/>'
+            f'xlink:href="{self.uri}"/>'  # SVG 1.1 form: the plain `href` of SVG 2 is dropped by older Inkscape
         )
 
     def clipped(self, body: str) -> str:
@@ -278,13 +278,20 @@ def math_tspans(text: str, size: float) -> str:
     return "".join(out)
 
 
+XLINK_NS = ' xmlns:xlink="http://www.w3.org/1999/xlink"'
+BACKGROUND = "#0b1220"
+
+
 def svg_open(width: float, height: float, label: str, css: str = "nk-fig",
-             xlink: bool = False) -> str:
-    extra = ' xmlns:xlink="http://www.w3.org/1999/xlink"' if xlink else ""
+             xlink: bool = True) -> str:
+    """The opening of a figure: the dark background is part of the figure, so that the light
+    labels stay readable on a white page when a renderer drops the image; the namespace of
+    `xlink:href` (the form of the images) is declared, as standalone files need it."""
+    extra = XLINK_NS if xlink else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg"{extra} viewBox="0 0 {width:g} {height:g}" '
         f'class="{css}" role="img" aria-label="{label}">'
-        f'<rect width="{width:g}" height="{height:g}" fill="#0b1220"/>'
+        f'<rect width="{width:g}" height="{height:g}" fill="{BACKGROUND}"/>'
     )
 
 

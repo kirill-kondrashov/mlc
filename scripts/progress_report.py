@@ -120,6 +120,41 @@ GEOMETRIC_MEAN_THEOREM = re.compile(
 OUTSIDE_PUBLISHED_THEOREM = re.compile(
     r"^\s*theorem\s+exists_fast_tower_outside_published\b", re.MULTILINE
 )
+REDKIN_SCHEME_THEOREM = re.compile(
+    r"^\s*theorem\s+polyTowerFrom_redkin_shrinks\b", re.MULTILINE
+)
+REDKIN_TRANSFER_THEOREM = re.compile(
+    r"^\s*theorem\s+one_level_transfer\b", re.MULTILINE
+)
+REDKIN_FIRST_STAGE_THEOREM = re.compile(
+    r"^\s*theorem\s+norm_le_cs_core\b", re.MULTILINE
+)
+REDKIN_GROWTH_THEOREM = re.compile(
+    r"^\s*theorem\s+exampleQ_growth\b", re.MULTILINE
+)
+REDKIN_COUNTING_THEOREM = re.compile(
+    r"^\s*theorem\s+predecessor_of_threshold\b", re.MULTILINE
+)
+FIELD_INDEPENDENCE_THEOREM = re.compile(
+    r"^\s*theorem\s+unboundedPair_independent\b", re.MULTILINE
+)
+TRANSFER_TIGHT_THEOREM = re.compile(
+    r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
+)
+WAKE_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_of_shrinking_wakes\b", re.MULTILINE)
+REAL_SEGMENT_RAYS_THEOREM = re.compile(
+    r"^\s*theorem\s+third_rays_land_at_fixed_point_real\b", re.MULTILINE
+)
+HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
+RAY_BRIDGE_THEOREM = re.compile(
+    r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
+)
+REAL_SLICE_THEOREM = re.compile(
+    r"^\s*theorem\s+mandelbrot_real_slice\b", re.MULTILINE
+)
+ROUND_NEST_THEOREM = re.compile(
+    r"^\s*theorem\s+divergentModuli_of_scale_law\b", re.MULTILINE
+)
 FAST_WORDS_THEOREM = re.compile(
     r"^\s*theorem\s+unboundedJumpCap_iff_fastNoRunaway\b", re.MULTILINE
 )
@@ -232,6 +267,8 @@ FOUNDATION_THEOREMS = {
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
+        "phiMExt_conj", "paraRay_one_third_lands",
+        "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
     )
 }
 WAVE_THEOREMS = {
@@ -358,6 +395,54 @@ PROGRESS_MILESTONES = (
     ("A fast tower outside the published criteria: the relative periods k + 2 have no bounded "
      "window, no quadratic growth (Cheraghi–Shishikura) and no growth of Levin, so Problem 4.3 "
      "contains the polynomial towers", OUTSIDE_PUBLISHED_THEOREM, 1),
+    ("Redkin's backward scheme (a claim; its analytic estimates are hypotheses of the theorem and "
+     "not of the root): the backward induction of Theorem 2.4, the gap condition for nondecreasing "
+     "denominators, and the shrinking of the nested copies of the tower k + 2, which no published "
+     "criterion reaches; Lemmas G and D do not follow", REDKIN_SCHEME_THEOREM, 1),
+    ("Redkin's one-level transfer, proved: the algebra (2.6)-(2.7) of the comparison of logarithms "
+     "and Lemma 2.3 with the order of the constants that prevents a loss at every step, over the "
+     "complex numbers and with no hypothesis about the Mandelbrot set", REDKIN_TRANSFER_THEOREM, 1),
+    ("Redkin's transfer in two stages, proved: the bound |Λ| ≤ c* (2.9) holds without the quadratic "
+     "estimate (2.2), so the scheme reads (2.2) only once R ≤ c* on the whole copy, as Proposition 2.1 "
+     "requires; the weight of one step is √q(i+1)·q(i+2) of Proposition 2.2 and the indices stay in "
+     "d ≥ 3, i + d + 2 ≤ n (the review of D. Redkin on PR #102)", REDKIN_FIRST_STAGE_THEOREM, 1),
+    ("Redkin's growth criterion, proved: the hypothesis (2.13) gives the gap condition (2.12), and "
+     "the example q(2k-1) = k^5 + 2, q(2k) = k^3 + 2, whose ratios are unbounded, satisfies it",
+     REDKIN_GROWTH_THEOREM, 1),
+    ("Redkin's counting lemmas, proved (Part II, a claim): the shape of a row (Lemma 2.1) and the "
+     "predecessors (Lemma 3.2: q(s) <= q(k)^(7/8) at an earlier index within C0 log q(k) positions), "
+     "over real sequences, with the threshold chosen first; the analytic hypotheses (A) and (B) "
+     "are not used", REDKIN_COUNTING_THEOREM, 1),
+    ("The open lemmas are pairwise independent: for bounded relative periods the dichotomy and the "
+     "exponential bound (VD1, VT1) do not imply each other, for unbounded ones the linear dichotomy and "
+     "the jump cap (D, G; VD2, VG2) do not, and neither member of a pair gives a priori bounds, so no "
+     "lemma closes by the logic of the programme alone", FIELD_INDEPENDENCE_THEOREM, 1),
+    ("Lemma T is tight: a realization of a budget at c lies between the two pointwise forms of the "
+     "local connectivity of M at c, so the transfer lemmas are pointwise MLC on their classes; at the "
+     "interior parameters every budget is realized, so the field is needed only on the boundary",
+     TRANSFER_TIGHT_THEOREM, 1),
+    ("The real slice of the Mandelbrot set is [-2, 1/4]: the interval [-b, b] with b^2 = b - c is "
+     "invariant for c in [-2, 1/4], and the real orbit grows by c - 1/4 at every step for c > 1/4; the "
+     "base of the real-line subclass of Lemma T", REAL_SLICE_THEOREM, 1),
+    ("Girving's ray library joined to the tree: the Multibrot set of degree 2 of girving/ray, defined by "
+     "non-escape on the Riemann sphere, is MandelbrotSet, so its Böttcher isomorphism and the "
+     "connectedness of M and of its complement apply; bounded and non-escaping critical orbits agree "
+     "(the statement of Formal Conjectures is the statement of the tree)", RAY_BRIDGE_THEOREM, 1),
+    ("The 1/2-limb located: the parameter ray of angle 1/2 lands at the tip −2 and the ray of angle 0 at "
+     "the cusp 1/4, the tip lies in the wake of the rays 1/3 and 2/3 at the root −3/4, and the closed "
+     "limb M ∩ closure(wake) is connected; the first wake around the tip, where Lemma T is to be closed",
+     HALF_LIMB_THEOREM, 1),
+    ("Shrinking wakes give local connectivity in the weak sense: if a parameter lies in wakes of ray "
+     "pairs whose closed limbs shrink to it, M is connected im kleinen there; the open form that Lemma T "
+     "asks for needs, in addition, M connected in the open wakes", WAKE_LC_THEOREM, 1),
+    ("The rays 1/3 and 2/3 along the real segment: for every real c in [−2, −3/4) the dynamical rays of "
+     "angles 1/3 and 2/3 land together at a fixed point of f_c (mirror rays, real fixed points of f² at "
+     "the tip, and the landing dichotomy on the segment); a first step of the parameter–dynamical link "
+     "inside the 1/2-limb", REAL_SEGMENT_RAYS_THEOREM, 1),
+    ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
+     "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
+     "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "
+     "with growing denominators", ROUND_NEST_THEOREM, 1),
     ("Independent relative periods have a priori bounds almost surely, for any law of the periods "
      "and with no moment: two adjacent small periods occur infinitely often by the second "
      "Borel–Cantelli lemma on disjoint blocks; the words with infinitely many bounded windows are "
@@ -984,6 +1069,23 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["rayAccum_periodic_parabolic"], 1),
     ("Foundations · landing of periodic rays is continuous at repelling points; on a preconnected set of non-parabolic parameters two rays land together everywhere or nowhere",
      FOUNDATION_THEOREMS["landing_together_dichotomy"], 1),
+    ("Foundations · conjugation symmetry: Φ_M(c̄) is the conjugate of Φ_M(c), so the parameter rays of "
+     "angles θ and 1 − θ are mirror images; an inverse Böttcher coordinate is unique, so for real c in M "
+     "the dynamical rays of angles θ and −θ are mirror images",
+     FOUNDATION_THEOREMS["phiMExt_conj"], 1),
+    ("Foundations · the root of the 1/2-limb: the parameter rays of angles 1/3 and 2/3 land at −3/4 "
+     "(the cusp 1/4 is excluded: near the parabolic point 1/2, f(1/2 + u) = 1/2 + u + u² keeps the side "
+     "of the real axis, while f exchanges the mirror rays 1/3 and 2/3)",
+     FOUNDATION_THEOREMS["paraRay_one_third_lands"], 1),
+    ("Foundations · at a Misiurewicz landing point c₀ of the parameter ray θ (the periodic image ray "
+     "lands at a repelling point) the dynamical ray θ of f_{c₀} lands at the critical value c₀; the tail "
+     "of a periodic or preperiodic ray stays uniformly close to its repelling landing point for every c "
+     "near c₀, inside M or not",
+     FOUNDATION_THEOREMS["dynRay_lands_at_paraRay_landing"], 1),
+    ("Foundations · whether two preperiodic rays land together is locally constant in c ∈ M; on a "
+     "preconnected set of non-parabolic parameters where the common landing point is not precritical, "
+     "two preperiodic rays land together everywhere or nowhere",
+     FOUNDATION_THEOREMS["landing_together_dichotomy_preperiodic"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
@@ -2665,31 +2767,24 @@ def tex_swatch(color: str | None) -> str:
 
 
 def commits_tex(rows: list[dict[str, object]]) -> str:
-    """Rows of the table of updates. The environment (``xltabular``, which breaks across
-    pages) with its header and footer is in ``docs/mlc_progress.tex``."""
+    """The updates as records (``\\rec``, one line each): number and subject, then the date and the
+    resolved share, then what the update resolved. The environment with the caption is in
+    ``docs/mlc_progress.tex``."""
     lines = []
     for row in rows:
         headline, _ = share_label(row)
         delta = format_delta(row["delta"])
-        share_cell = tex_escape(headline)
+        share = "resolved share: " + tex_escape(headline)
         if row["baseline"]:
-            share_cell += r"\newline{\scriptsize Dudko 4.3, 4.4}"
+            share += " (Dudko 4.3, 4.4)"
         elif delta:
-            share_cell += r"\newline{\scriptsize " + tex_escape(delta) + "}"
+            share += " (" + tex_escape(delta) + ")"
         text = shown_note(row)
-        note = "---" if text is None else tex_rich(text)
-        dot = tex_swatch(swatch_color(row)) or r"\hphantom{\rule{1.1ex}{1.1ex}\,}"
+        note = "" if text is None else tex_rich(text)
+        dot = tex_swatch(swatch_color(row))
         lines.append(
-            " & ".join(
-                [
-                    dot + str(row["number"]),
-                    tex_escape(row["date"]),
-                    tex_escape(row["subject"]),
-                    share_cell,
-                    note,
-                ]
-            )
-            + r" \\"
+            r"\rec{" + dot + str(row["number"]) + r"\enspace " + tex_escape(row["subject"]) + "}{"
+            + tex_escape(row["date"]) + ("" if headline == "—" else r"\recsep " + share) + "}{" + note + "}"
         )
     return "\n".join(lines) + "\n"
 

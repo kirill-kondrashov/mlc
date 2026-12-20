@@ -1,4 +1,3 @@
-import Mlc.Research.LevelGeometry
 import Yoccoz.Quadratic.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -20,9 +19,9 @@ For `f = f_c : z ↦ z² + c` (`MLC.Quadratic.fc`) this file proves:
   there (`hasStrictDerivAt_iterate_fc`);
 * `differentiable_phaseParameter` (leaf V.6.3.1.2.3.1 / V.6.3.2.1.1): the phase–parameter map
   `Φ_l(c) = f_c^l(c)` is a polynomial in `c`, hence entire;
-* `virtualComparison_of_degree_bound` (leaf V.6.3.2.3): the assembly of the comparison of
-  Lemma VT from moduli bounds `mod(virtual level k) ≤ d_k · mod(parameter annulus k)` with
-  `d_k ≤ D`.
+* `virtualComparison_of_degree_bound` (leaf V.6.3.2.3, in `FFormIterateComparison.lean`, so that
+  this file does not depend on the programme): the assembly of the comparison of Lemma VT from
+  moduli bounds `mod(virtual level k) ≤ d_k · mod(parameter annulus k)` with `d_k ≤ D`.
 
 Not proved: the degree `2^κ` of `f^q : Λ' → B'` as a proper map (Mathlib has no degree of a proper
 holomorphic map), the global injectivity of `f^q` on a pull-back without critical points, and the
@@ -142,28 +141,6 @@ theorem differentiable_phaseParameter (l : ℕ) :
         simp only [Function.iterate_succ_apply']
         simpa [fc] using (this.fun_pow 2).add differentiable_id
   exact (key l).1
-
-open MeasureTheory ENNReal MLC.Research in
-/-- **Assembly of the comparison of Lemma VT from bounded degrees.** If, under the hypotheses of
-`LevelGeometry.VirtualComparison`, the modulus of each virtual level is at most `d_k` times the
-width of the loops of the `k`-th annulus of a parameter nest, with `d_k ≤ D`, then the comparison
-holds with the constant `K_d = D`, and the virtual transfer follows. -/
-theorem virtualComparison_of_degree_bound (LG : LevelGeometry) (D : ℕ) (hD : 0 < D)
-    (h : ∀ c ∈ MLC.Quadratic.MandelbrotSet, c ∉ interior MLC.Quadratic.MandelbrotSet →
-      LG.toGeometry.IsVirtual c → ∀ (B : ℝ), 0 < B →
-        (∃ T, LG.toGeometry.vtower c = some T ∧ ∀ k, T.width k ≤ B) →
-          ∃ L : LevelTower, LG.vlevels c = some L ∧
-            ∃ (N : ConnectedNest MLC.Quadratic.MandelbrotSet c) (d : ℕ → ℕ), (∀ k, d k ≤ D) ∧
-              ∀ k, L.modulus k ≤ (d k : ℝ≥0∞) * extWidth volume (N.loops k)) :
-    LG.VirtualComparison ∧ LG.toGeometry.VirtualTransfer := by
-  have hcmp : LG.VirtualComparison := by
-    intro c hc hi hv B hB hbound
-    obtain ⟨L, hL, N, d, hd, hmod⟩ := h c hc hi hv B hB hbound
-    refine ⟨L, hL, N, D, by exact_mod_cast hD, fun k => (hmod k).trans ?_⟩
-    gcongr
-    rw [ENNReal.ofReal_natCast]
-    exact_mod_cast hd k
-  exact ⟨hcmp, LG.virtualTransfer hcmp⟩
 
 end
 

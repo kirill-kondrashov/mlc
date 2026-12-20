@@ -164,7 +164,7 @@ def test_numbers_dates_and_dots() -> None:
         assert '<b class="no">2</b>' in legend and "depth 2 for" in legend
         tex = report.commits_tex(rows).splitlines()
         assert len(tex) == 3 and "2026-01-02" in tex[2]
-        assert tex[2].startswith(r"\textcolor[HTML]{38bdf8}{\rule{1.1ex}{1.1ex}}\,2 &")
+        assert tex[2].startswith(r"\rec{\textcolor[HTML]{38bdf8}{\rule{1.1ex}{1.1ex}}\,2\enspace ")
 
 
 def test_recording_a_milestone_and_a_grid() -> None:

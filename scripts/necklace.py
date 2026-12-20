@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from plane import Panel, c_panel, note, sub
+from plane import Panel, c_panel, note, sub, svg_open
 
 # The windows of the figure: the 1/q bulbs, with the number of iterations that are computed.
 LEVELS = {2: 7, 3: 5, 4: 4, 5: 3, 6: 3, 7: 3, 8: 3}
@@ -282,9 +282,7 @@ def global_svg(size: int = 720, compact: bool = False) -> str:
     panel = _Panel(complex(-0.775, 0.0), 1.4, size, 400)
     big, small = (11, 12) if compact else (14, 18)
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" class="nk-fig" '
-        f'role="img" aria-label="Towers of iterated tunings of the 1/q bulbs and their limit '
-        f'points">',
+        svg_open(size, size, "Towers of iterated tunings of the 1/q bulbs and their limit points"),
         panel.image(),
         panel.line(polygon(), "#ffffff", 1.4, "7 5", 0.65, close=True),
     ]
@@ -328,9 +326,8 @@ def zoom_svg(size: int = 430, gap: int = 12, base: float = 0.13) -> str:
     left = _Panel(z3, base, size, 1500)
     right = _Panel(z3, base * abs(rho), size, 2500, x0=size + gap, rotation=cmath.phase(rho))
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * size + gap} {size}" '
-        f'class="nk-fig" role="img" aria-label="Two windows around the limit point Z3 of the '
-        f'tuning of the 1/3 bulb that show the self-similarity of the set at that point">',
+        svg_open(2 * size + gap, size, "Two windows around the limit point Z3 of the tuning of the "
+                 "1/3 bulb that show the self-similarity of the set at that point"),
         left.image(),
         right.image(),
     ]

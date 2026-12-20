@@ -75,6 +75,7 @@ import Mlc.Foundations.FFormChain
 import Mlc.Foundations.FFormDilatation
 import Mlc.Foundations.FFormGrowth
 import Mlc.Foundations.FFormIterate
+import Mlc.Foundations.FFormIterateComparison
 import Mlc.Foundations.FFormNest
 import Mlc.Foundations.FFormRotation
 import Mlc.Foundations.FFormThreshold
@@ -198,3 +199,5 @@ import Mlc.Foundations.FDynParaSep
 import Mlc.Foundations.FDynWake
 import Mlc.Foundations.FDynRootParabolic
 import Mlc.Foundations.FDynLandingContinuity
+import Mlc.Foundations.FDynConj
+import Mlc.Foundations.FDynPreperiodicLanding

@@ -1,0 +1,728 @@
+{
+ "description": "The sequential questions of the programme. A question is posed, answered (by the literature, by numerics or by a proof), formalized (a Lean declaration exists) and closed (it discharges a lemma of ProgrammeInput). Two intermediate closures record progress on a lemma that is not yet closed: subclass (a Lean theorem discharges the lemma on a named subclass of its parameters) and conditional (a Lean theorem discharges it, or a subclass of it, from a named open claim, which is itself a question). A lemma proved to be equivalent to MLC on its class is tight: it closes only by splitting its class. A new question is a generalization, a corner case, a dual form or an entry into a new area, and it becomes a lemma of the tree when it is answered and formalized.",
+ "lemmas_open": [
+  "T",
+  "G",
+  "D",
+  "VT1",
+  "VD1",
+  "VG2",
+  "VD2",
+  "VT"
+ ],
+ "areas": {
+  "R": "renormalization and a priori bounds",
+  "N": "near-parabolic and neutral dynamics",
+  "M": "moduli and quasiconformal geometry",
+  "W": "words, numbers and monoids",
+  "G": "groups and monodromy",
+  "K": "categories and K-theory",
+  "F": "formal statement and audit"
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "area": "R",
+   "kind": "main",
+   "text": "Is the shrinking of every chain of tuned copies (necklace claim N1) equivalent to MLC?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "answered",
+   "by": "literature",
+   "evidence": [
+    "Yoccoz reduction, survey (2.1)",
+    "Lyubich, book, Theorem 47.13 and Conjecture 47.18"
+   ],
+   "lean": [
+    "Mlc/Research/CopyChains.lean"
+   ],
+   "lean_note": "partly",
+   "children": [
+    "Q02",
+    "Q03",
+    "Q16"
+   ]
+  },
+  {
+   "id": "Q02",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Does every tower of a constant window of bounded period converge, with a geometric series of centers?",
+   "bears_on": [
+    "VT1"
+   ],
+   "status": "answered",
+   "by": "literature and numerics",
+   "evidence": [
+    "Dudko--Lyubich 2023, Theorems B and D (MLC and C^{1+delta} self-similarity at Feigenbaum points)",
+    "scripts/necklace_analytic.py: 31 windows, q <= 10"
+   ],
+   "lean": [],
+   "children": [
+    "Q04",
+    "Q05"
+   ]
+  },
+  {
+   "id": "Q03",
+   "area": "R",
+   "kind": "dual",
+   "text": "Does a continuous traversal of the boundary of M by the little copies exist exactly when M is locally connected (claim N0)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "answered",
+   "by": "literature",
+   "evidence": [
+    "Lyubich, book, Theorem 47.13: M is homeomorphic to its combinatorial model"
+   ],
+   "lean": [
+    "Mlc/Research/PeanoObject.lean"
+   ],
+   "lean_note": "mlc_iff_peano, given Hahn--Mazurkiewicz",
+   "children": []
+  },
+  {
+   "id": "Q04",
+   "area": "N",
+   "kind": "generalization",
+   "text": "How does the ratio rho of the tower of the window p/q depend on q as q goes to infinity?",
+   "bears_on": [
+    "G",
+    "D"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "|rho| = kappa q^-2, kappa in [0.857, 1.149]; |z^1 - r| ~ 3.2 q^-3; |Z - r| ~ 20 q^-4 (double precision, q <= 10)"
+   ],
+   "lean": [],
+   "children": [
+    "Q06",
+    "Q07",
+    "Q17",
+    "Q23"
+   ]
+  },
+  {
+   "id": "Q05",
+   "area": "R",
+   "kind": "generalization",
+   "text": "How do the successive differences behave for a chain with varying windows?",
+   "bears_on": [
+    "VT1",
+    "VD1"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "ratio = |rho(previous window)| (0.96--1.17) with the rotation of the next window (within 8 degrees); six chains, periods up to 720"
+   ],
+   "lean": [],
+   "children": [
+    "Q08"
+   ]
+  },
+  {
+   "id": "Q06",
+   "area": "N",
+   "kind": "main",
+   "text": "Can a polynomial (in q) bound for the scale of the tower be proved from near-parabolic renormalization at the root of the bulb?",
+   "bears_on": [
+    "G",
+    "D"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Inou--Shishikura; Cheraghi--Shishikura (arXiv:1509.07843); Dudko--Lyubich (arXiv:2210.09280); register: no q-uniform class found"
+   ],
+   "lean": [],
+   "children": [
+    "Q09",
+    "Q10"
+   ]
+  },
+  {
+   "id": "Q07",
+   "area": "R",
+   "kind": "corner",
+   "text": "Does the necklace argument extend to chains of small copies that approach the cusp, and what remains for satellite copies?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Kahn--Kapiamba--Lyubich 2026: primitive renormalization approaching the cusp; Elephant Eyes (arXiv:2601.21905)"
+   ],
+   "lean": [],
+   "children": [
+    "Q19"
+   ]
+  },
+  {
+   "id": "Q08",
+   "area": "R",
+   "kind": "main",
+   "text": "Is the product law for chains of bounded periods a theorem, with an explicit distortion bound?",
+   "bears_on": [
+    "VT1",
+    "VD1",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Q05 numerics; Dudko--Lyubich 2023 Theorem D gives the constant window"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q09",
+   "area": "M",
+   "kind": "main",
+   "text": "Can the q-uniform lower bound for the moduli of the annuli of the nest be obtained by a modulus argument in the style of the proof of Cannon's conjecture?",
+   "bears_on": [
+    "D"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "openai/math family 246 (Lean-linked); annulus moduli replace explicit return estimates"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q10",
+   "area": "M",
+   "kind": "main",
+   "text": "Can the quasiconformal correspondence between dynamical and parameter annuli be controlled with dimension-distortion and holomorphic-motion tools (Astala)?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Astala 1994; Tyson, arXiv:2603.11217; the loops measuring moduli have dimension <= 1, the boundary of M has dimension 2 (Shishikura)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q11",
+   "area": "G",
+   "kind": "new-area",
+   "text": "Do the iterated monodromy groups of the centers z^j satisfy recursions in which tuning is a substitution, so that the fixed point of tuning solves an equation over a group?",
+   "bears_on": [
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Bedford--Grigorchuk--Dang--Lyubich 2026 (basilica group = IMG of z^2 - 1); Milnor, Theorem 8.2: tuning is a free monoid"
+   ],
+   "lean": [
+    "Mlc/Research/TuningWords.lean"
+   ],
+   "lean_note": "the monoid of substitutions",
+   "children": [
+    "Q12"
+   ]
+  },
+  {
+   "id": "Q12",
+   "area": "G",
+   "kind": "generalization",
+   "text": "Can the realization of a virtual chain be organized as completion first and embedding second, as in the solution of Howie's conjecture on equations over groups?",
+   "bears_on": [
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "openai/math family 256 (Lean-linked); Whitehead asphericity, arXiv:2612.22493"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q13",
+   "area": "W",
+   "kind": "new-area",
+   "text": "Are the external angles of the points Z_q automatic, and is there a closed form for rho as a function of p/q?",
+   "bears_on": [],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "numerics: kappa jumps with the arithmetic of p/q (2/5, 3/7, 4/9)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q14",
+   "area": "K",
+   "kind": "new-area",
+   "text": "Does MLC have a sheaf-theoretic form (the topos or the stable category of sheaves on M is locally connected), and what do the continuous K-theory and localizing invariants of the sheaf categories of the finite necklace stages say in the limit?",
+   "bears_on": [],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Efimov, arXiv:2405.12169, 2502.04123, 2510.17010, 2603.08653; the earlier Efimov-style interface (commit a14f52fb) was dropped after the universal Green-sublevel carving statement was refuted"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q15",
+   "area": "F",
+   "kind": "audit",
+   "text": "Does Theorem A conclude the statement of MLC in Formal Conjectures (FormalConjectures/Wikipedia/Mandelbrot.lean)?",
+   "bears_on": [],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Formal Conjectures defines the set by non-escape (not tending to infinity in the cobounded filter); the repository uses a bounded orbit",
+    "Mlc/Research/RayBridge.lean: mem_mandelbrot_iff_not_tendsto (bounded and non-escaping critical orbits agree) and mlc_iff_multibrot: the non-escape statement of Formal Conjectures is the statement of the tree"
+   ],
+   "lean": [
+    "Mlc/Research/RayBridge.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q16",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is the real case (q = 2, period doubling) consistent: rho = 1/delta and the real nests shrink?",
+   "bears_on": [],
+   "status": "answered",
+   "by": "literature and numerics",
+   "evidence": [
+    "Lyubich, book, Theorem 47.19; measured |rho| = 0.2143 = 1/delta"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q17",
+   "area": "W",
+   "kind": "corner",
+   "text": "How does kappa depend on the continued fraction of p/q (large partial quotients, convergents of the golden mean)?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Dudko--Lyubich--Selinger: self-similarity near Siegel parameters of constant type"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q18",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is there a primitive analogue of the scale law (tuning by a primitive copy of period n)?",
+   "bears_on": [
+    "VT1"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Kahn--Lyubich a priori bounds, parts I--IV (bounded primitive combinatorics)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q19",
+   "area": "R",
+   "kind": "audit",
+   "text": "Does the claimed shrinking of nested satellite copies with angles +-1/q_j and q_j nondecreasing to infinity (Redkin, issue 101) hold, and can it be formalized as a case of claim N1?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Zenodo doi:10.5281/zenodo.25247529 and 25251537; first check: docs/issues/101-satellite-copies-preprint.md; integration: docs/redkin/README.md (claimed, AI-assisted, unverified; consistent with the literature and with our numerics)"
+   ],
+   "lean": [],
+   "children": [
+    "Q20",
+    "Q21",
+    "Q22"
+   ]
+  },
+  {
+   "id": "Q20",
+   "area": "R",
+   "kind": "audit",
+   "text": "Do the estimates of Redkin's Part I, Proposition 2.1 with (3.2) (scale ratio q^-2 (1+O(1/q)), small multiplier logarithm L with Re L <= C|L|^2 and |c - r_j| <= C s_j |L|) hold numerically on chains of windows 1/q?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "answered",
+   "by": "numerics",
+   "evidence": [
+    "scripts/redkin_checks.py, docs/redkin/checks.json: |L| q/2pi in [0.95, 0.97], Re L/|L|^2 in [0.012, 0.038], |c - r_j|/(s_j|L|) in [1.65, 2.7]; kappa_{1/q} -> 0.99 +- 0.02 agrees with the leading constant 1 (double precision, five levels; Proposition 2.2 and uniformity in the period untested)"
+   ],
+   "lean": [],
+   "children": [
+    "Q22"
+   ]
+  },
+  {
+   "id": "Q21",
+   "area": "R",
+   "kind": "dual",
+   "text": "Can the combinatorial part of Redkin's Section 2 (Lemma 2.3, Theorem 2.4, Corollary 2.5, the gap condition of the proof of Theorem A) be stated and proved in Lean over the WidthTower of the tree, with the analytic estimates as explicit hypotheses of the theorems only?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinScheme.lean, built against the real imports (lake build Mlc.Research.RedkinScheme; axioms propext, Classical.choice, Quot.sound): backward (Theorem 2.4), gap_of_monotone, redkin_shrinking_of_analytic_inputs, redkin_exists_unique_limit (joined to Nest.exists_unique_limit), polyTowerFrom_redkin_shrinks (towers k + m + 2); registered as a milestone and as roots of the spine"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinScheme.lean"
+   ],
+   "lean_note": "conditional: the analytic estimates are hypotheses of these theorems and of nothing else",
+   "children": [
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q29"
+   ]
+  },
+  {
+   "id": "Q22",
+   "area": "R",
+   "kind": "corner",
+   "text": "Do the two analytic hypotheses (A) and (B) of Redkin's Part II (loss at a single straightening, loss over an interval of distant levels) hold on small chains with a large drop of the denominators?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Part II Section 2.4; (A) asks a loss of order S_b^{3/4}, while Part I gives q^{3/2}; test by computing U_{i,j} = 1/R_{i,j;n} on chains with a drop. Correction (review of PR #102): (6,3,6,3) illustrates a drop, but (A) needs n >= 7 (b >= 1 and b + d <= j <= n - 2 with d >= 4), and (B) needs in addition the logarithmic separation m - b >= K l_b; sampling at centers explores the mechanism only, since R_{i,j;n} is a maximum over the full copy"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q23",
+   "area": "N",
+   "kind": "corner",
+   "text": "Can slices of the tower of the 1/3 bulb beyond j = 9 be computed (a perturbation method with arbitrary-precision reference orbits and iteration skipping), and do the places of the centers z^{j+1}, z^{j+2} in the frame of the slice stay constant to the digits that the geometric series predicts?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "scripts/necklace_slices.py: 40 q^j iterations per pixel are needed (8e5 at j = 9, 1.4e8 at j = 14); precision limits: double about 1e-12, long double about 1e-15 of half-width; the centers and Z are known to 1e-27 (scripts/necklace_deep.py)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q24",
+   "area": "R",
+   "kind": "dual",
+   "text": "Can the algebra (2.6)-(2.7) of Redkin's comparison of logarithms and Lemma 2.3 (one level of transfer, with the order of the constants that prevents a loss at every step) be proved over the complex numbers, with no hypothesis about the Mandelbrot set?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinLogs.lean: ratio_bounds, sub_bound, K_add_inv, one_level_transfer (every B >= 4 pi + 2 C c* is admissible; the bound does not depend on B)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinLogs.lean"
+   ],
+   "children": [
+    "Q25"
+   ]
+  },
+  {
+   "id": "Q25",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Can the one-step transfer of the scheme be derived from the pointwise readings of one marked cycle (Propositions 2.1 and 2.2) instead of being assumed?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinScheme.lean: Pointwise, step_of_pointwise, redkin_shrinking_of_pointwise; the hypothesis is now the reading of a single marked cycle at a single parameter, with the weight sqrt(q_{i+1}) q_{i+2} of Proposition 2.2 (E <= C0 N p^2) and the quadratic estimate (2.2) read only once R <= c* on the whole copy (two stages, as in the proof of Lemma 2.3)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinScheme.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q26",
+   "area": "R",
+   "kind": "corner",
+   "text": "Does the growth hypothesis (2.13) of Corollary 2.5 give the gap condition (2.12), and does the example with unbounded ratios q(2k-1) = k^5 + 2, q(2k) = k^3 + 2 satisfy it?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinScheme.lean: gap_of_growth, exampleQ_growth (the hypothesis is written (max q)^3 <= eps (q_l q_{l+1})^2, which is (2.13) squared)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinScheme.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q27",
+   "area": "M",
+   "kind": "main",
+   "text": "Do pieces that are round at the scales s(j), with s(j+1) q(j+1) squared <= C s(j) and the next centre inside the previous piece, have divergent moduli (Lemma T for the chains of the necklace with growing denominators)?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "conditional",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/NecklaceNest.lean: isCollar_of_round, divergentModuli_of_round, divergentModuli_of_scale_law, shrinks_of_scale_law (built against the real imports)",
+    "closure of Lemma T on the subclass of these chains, conditional on the roundness of the parameter pieces (Q28)"
+   ],
+   "lean": [
+    "Mlc/Research/NecklaceNest.lean"
+   ],
+   "children": [
+    "Q28"
+   ],
+   "condition": "Q28",
+   "subclass": "the chains of satellite copies whose scales obey s(j+1) q(j+1)^2 <= C s(j) and whose denominators exceed the threshold 4 beta C / alpha"
+  },
+  {
+   "id": "Q28",
+   "area": "M",
+   "kind": "main",
+   "text": "Are the parameter pieces of the chains of windows 1/q round with constants alpha, beta independent of q (the piece j contains the disk of radius alpha s(j) around its centre, and the closure of the piece j+1 lies in the disk of radius beta s(j+1))?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "the single analytic input of Q27; the slices of docs/slices show the copies at the scales s_j without a test of the pieces; Q09 asks the same for the annuli of the nest"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q29",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Do the arithmetic lemmas of Redkin's Part II (the shape of a row, Lemma 2.1, and the predecessors, Lemma 3.2 with the exponent 7/8) hold as stated, independently of the analytic hypotheses (A) and (B)?",
+   "bears_on": [
+    "G"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RedkinCounting.lean: row_shape, row_shape_unique_partial, exists_threshold, predecessor, predecessor_of_threshold (built against Mathlib only; axioms propext, Classical.choice, Quot.sound); (A) and (B) are not used and stay open (Q22)"
+   ],
+   "lean": [
+    "Mlc/Research/RedkinCounting.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q30",
+   "area": "F",
+   "kind": "audit",
+   "text": "Can one of the eight lemmas be closed without new analysis: by redundancy among the fields, by a vacuous dictionary, by the finiteness of the virtual chain of one level, or by a published theorem?",
+   "bears_on": [
+    "T",
+    "G",
+    "D",
+    "VT1",
+    "VD1",
+    "VG2",
+    "VD2",
+    "VT"
+   ],
+   "status": "formalized",
+   "by": "audit and proof",
+   "evidence": [
+    "Mlc/Research/FieldIndependence.lean: boundedPair_independent, unboundedPair_independent (built; axioms propext, Classical.choice, Quot.sound)",
+    "docs/programme/sketches.md, section Attempts to close one lemma: the fields are pairwise independent (uniformities_necessary, factTower, the tower 2^k); a vacuous class moves its content into an unpublished field; the virtual tower concatenates the chains of all renormalization levels; no published theorem covers a lemma (survey section 4.5, arXiv:2606.27272, the claims of issue 101). Answer: no; the lemmas need new analysis, first of all Q28"
+   ],
+   "lean": [
+    "Mlc/Research/FieldIndependence.lean"
+   ],
+   "children": [
+    "Q28"
+   ]
+  },
+  {
+   "id": "Q31",
+   "area": "F",
+   "kind": "audit",
+   "text": "Is Lemma T (and VT) at one parameter weaker than the local connectivity of M at that parameter?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/TransferTight.lean: nonempty_parameterRealization_of_openBasis, realization_sandwich: an open connected neighbourhood basis at c gives a realization of every budget, and a realization of a budget with linear loss gives local connectivity at c in the weak sense. Answer: no; the transfer lemmas are tight, they are pointwise MLC on their classes"
+   ],
+   "lean": [
+    "Mlc/Research/TransferTight.lean"
+   ],
+   "children": [
+    "Q32",
+    "Q33"
+   ]
+  },
+  {
+   "id": "Q32",
+   "area": "F",
+   "kind": "corner",
+   "text": "Does Lemma T hold at the interior parameters of M, so that the field is needed only on the boundary?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "subclass",
+   "by": "proof",
+   "subclass": "the interior of M",
+   "evidence": [
+    "Mlc/Research/TransferTight.lean: nonempty_parameterRealization_of_interior (balls inside the interior form an open connected basis); elementary, and it removes the interior from the transfer lemmas"
+   ],
+   "lean": [
+    "Mlc/Research/TransferTight.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q33",
+   "area": "R",
+   "kind": "main",
+   "text": "Which subclass of the boundary of M carries a proof of local connectivity that can be formalized first (Misiurewicz parameters such as c = -2 by the landing of rational parameter rays, the real line, the veins), so that Lemma T closes on it?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "answered",
+   "by": "analysis of the classical proofs",
+   "evidence": [
+    "tightness (Q31): a closure of Lemma T on a subclass is MLC on that subclass; the survey cites MLC along the real line and along the veins ([14] with Theorem 4.1)",
+    "answer: every classical proof of the local connectivity of M at a boundary point (c = -2 and the Misiurewicz points, the cusp 1/4 and the points of the main cardioid, the real line, the veins) uses the landing of parameter rays (Douady-Hubbard) or the Yoccoz inequality for the sizes of the limbs; the repository has neither (its Yoccoz package has Green sublevel components, with no rays). The first step, the real slice M cap R = [-2, 1/4], is formalized (Q34)",
+    "Correction: the claim that the repository has no parameter rays was wrong; Mlc/Foundations has the landing of rational parameter rays and wakes. The tip c = -2 is the first target (Q37)"
+   ],
+   "lean": [],
+   "children": [
+    "Q34",
+    "Q35",
+    "Q36"
+   ]
+  },
+  {
+   "id": "Q34",
+   "area": "R",
+   "kind": "corner",
+   "text": "Is the real slice of M the interval [-2, 1/4]?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Mlc/Research/RealSlice.lean: mem_mandelbrot_of_real, not_mem_mandelbrot_of_gt, mandelbrot_real_slice (axioms propext, Classical.choice, Quot.sound)"
+   ],
+   "lean": [
+    "Mlc/Research/RealSlice.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q35",
+   "area": "R",
+   "kind": "main",
+   "text": "Can the Douady-Hubbard conformal isomorphism of the complement of M with the complement of the closed unit disk, and the landing of the parameter rays of rational angles, be formalized (the infrastructure of every boundary closure of Lemma T)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "formalized",
+   "by": "proof",
+   "evidence": [
+    "Douady-Hubbard; Milnor, Dynamics in one complex variable, sections 9 and 18; Mathlib has the Riemann mapping theorem only in part",
+    "first half available in Lean: github.com/girving/ray (G. Irving) formalizes the analytic Bottcher homeomorphism from the exterior of M to the exterior of the closed unit disk and the connectedness of M; the landing of rational parameter rays is not there. Next step: vendor or depend on ray (it pins its own Mathlib; the repository is on v4.36.0) and formalize the landing at Misiurewicz and parabolic angles",
+    "Correction (20 Dec 2026): the repository already had both halves in Mlc/Foundations: the conformal isomorphism Phi_M of the complement of M onto the exterior of the unit disk (FDynPhiM*, FDynMandelbrotConnected), the landing of every rational parameter ray (exists_paraRay_landing), wakes and their separation (FDynWake, FDynParaSep); girving/ray is now vendored (Ray/) and joined to the tree (Mlc/Research/RayBridge.lean: multibrot_two_eq)",
+    "First identified landing points: Mlc/Foundations/FDynConj.lean paraRay_one_third_lands, paraRay_two_thirds_lands (the rays 1/3, 2/3 land at -3/4); Mlc/Research/HalfLimb.lean paraRay_zero_lands (1/4), paraRay_half_lands (-2)"
+   ],
+   "lean": [
+    "Mlc/Foundations/FDynConj.lean",
+    "Mlc/Research/HalfLimb.lean",
+    "Mlc/Research/RayBridge.lean"
+   ],
+   "children": [
+    "Q37"
+   ]
+  },
+  {
+   "id": "Q36",
+   "area": "N",
+   "kind": "main",
+   "text": "Can the Yoccoz inequality for the sizes of the p/q limbs be formalized, so that M is locally connected at the points of the boundary of the main cardioid that are not roots (a closure of Lemma T on that subclass)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); needs the Yoccoz puzzle with rays (Q35)"
+   ],
+   "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q37",
+   "area": "R",
+   "kind": "main",
+   "text": "Is M locally connected at the tip c = -2 (Lemma T closed at -2): is there a sequence of wakes shrinking to -2 whose intersections with M are connected?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "done: the first wake. The rays 1/3, 2/3 land at the root -3/4, the ray 1/2 lands at -2, -2 lies in the wake, and M meets the closed wake in a connected set (Mlc/Research/HalfLimb.lean: isConnected_halfLimb)",
+    "done: the reduction. Wakes containing -2 whose closed limbs shrink to -2 make M connected im kleinen at -2 (Mlc/Research/HalfLimb.lean: locallyConnectedAt_of_shrinking_wakes); the closed limbs are connected for every wake. So the weak form needs only (i) and (iii) below, and the open form of Lemma T needs (ii) as well",
+    "done: the seed of the parameter-dynamical link (Mlc/Foundations/FDynPreperiodicLanding.lean). If the parameter ray theta lands at c0 and the periodic image ray lands at a repelling point, the dynamical ray theta of f_c0 lands at the critical value c0 (dynRay_lands_at_paraRay_landing); the tail of a periodic or preperiodic ray is uniformly close to its repelling landing point for all c near c0, inside M or not (dynRay_tail_uniform_preperiodic); two preperiodic rays land together everywhere or nowhere on a preconnected set of non-parabolic parameters (landing_together_dichotomy_preperiodic)",
+    "done: along the real segment [-2, -3/4) the dynamical rays 1/3 and 2/3 land together at a fixed point (Mlc/Research/HalfLimb.lean: third_rays_land_at_fixed_point_real; the seed at -2, where every fixed point of f^2 is real). This excludes the real root -1.8393 of c^3 + c^2 - c + 1 as landing point of the ray 5/12",
+    "missing: (i) deeper wakes around -2, bounded by mirror rays landing at real Misiurewicz points; (ii) connectedness of M in the open wake (the landing point has two branches only), needed because Lemma T asks for open pieces; (iii) the shrinking, by the parameter-dynamical link in the wake (landing_together_dichotomy) and the shrinking of the dynamical pieces around the repelling fixed point beta, where the critical value goes after one step at c = -2. Analysis (update of the plan): for theta_2 = 5/12 the landing point L is -3/4 or a Misiurewicz parameter whose critical orbit reaches the fixed point in two steps (roots of c^3 + 2c^2 + 2c + 2) or the 2-cycle (roots of c^3 + c^2 - c + 1, and +-i). Every candidate except the real root -1.5437 of the first cubic must be shown to lie outside the wake: +-i because the ray 1/6 lands there, the real root -1.8393 of the second cubic because the rays 1/3 and 2/3 land at the fixed point along the real segment [-2, -3/4); the four non-real roots and -3/4 need the converse of the seed (a Misiurewicz parameter whose dynamical ray theta lands at its critical value is the landing point of the parameter ray theta) and the fact that a preperiodic parameter ray does not land at a parabolic parameter"
+   ],
+   "lean": [
+    "Mlc/Research/HalfLimb.lean",
+    "Mlc/Foundations/FDynPreperiodicLanding.lean"
+   ],
+   "children": []
+  }
+ ]
+}

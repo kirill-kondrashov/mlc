@@ -7,8 +7,15 @@ output*.txt
 *.log
 *.out
 *.aux
+*.toc
 /.ci/
 /docs/mlc_progress_map.pdf
+/docs/slices/
+/docs/mlc_progress_programme_diagram.tex
+/docs/mlc_progress_questions.tex
+/docs/mlc_progress_bibliography.tex
+/docs/mlc_progress_bibliography_counts.tex
+/docs/mlc_progress_literature.tex
 /docs/mlc_progress_commits.tex
 /docs/mlc_progress_routes.tex
 /docs/mlc_progress_types.tex
