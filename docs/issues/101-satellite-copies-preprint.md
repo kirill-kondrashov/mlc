@@ -97,3 +97,37 @@ The reply to the author, with the mathematics in LaTeX, is prepared as an untrac
 check $0.80\le |z^{n+1}-z^n|\prod_{k\le n}q_k^2\le 1.15$ for $n\le 4$ (a lower bound for $\mathrm{diam}\,X_n$,
 consistent with shrinking and no test of the upper bound); the claim is recorded as claimed; and three questions: the two
 analytic hypotheses of Part II, the lemmas that are complete, and the location of the Lean formalization.
+
+## 8. The author's answers (issue comment and review of PR #102, 2026-12-20)
+
+**The hypotheses of Part II, stated exactly.** `R_{i,j;n}` is the maximum over the whole finite copy in plane `i` of the
+smallest modulus of a logarithm of the level-`j` marked multiplier; `U_{i,j} = 1/R_{i,j;n}`, `S_b = q_b + q_{b+1}`,
+`ℓ_b = 1 + log S_b`, `t_j = κ q_{j+1}`, `y_{i,j} = min{t_j, (U_{i,j} − T)_+}`. One choice of `d ≥ 4`, `T` large, `κ > 0`
+small, `C_A > 0`, `K ≥ 1` and `Q_0` must work for every finite word with all `q_s ≥ Q_0`, independently of the signs, the
+length and the drops. For `b ≥ 1`:
+
+* (A) for `b + d ≤ j ≤ n − 2`: `U_{b−1,j} ≥ U_{b,j} − C_A S_b^{3/4}` (only `j − b < K ℓ_b` is needed; any fixed exponent in
+  `(0, 1)` would do instead of `3/4`);
+* (B) for `b + d ≤ m ≤ h ≤ n − 2` with `m − b ≥ K ℓ_b`: `Σ_{j=m}^{h} (y_{b,j} − y_{b−1,j}) ≤ K ℓ_b`, a bound independent of the
+  length of the interval. Sections 5–6 of Part II give sufficient conditions; the author says that they are open in general.
+
+So a numerical test of (A) needs `n ≥ 7`, and of (B) the separation `m − b ≥ K ℓ_b` (question Q22).
+
+**Part I.** The author regards Part I as complete, subject to independent verification, and suggests checking Lemma 6.1
+first, then Lemmas 7.1, 7.2 and the identification of the physical marked cycles in §3. Uniformity in the marked period:
+in Proposition 2.2, `N` is the period of the straightened block; the deep marked orbit has period `ℓ = P_{b,j}` after
+straightening and `N ℓ` before. The paired cells embed with disjoint interiors on the two linearization tori (first-exit
+argument of Lemma 6.1), so `Σ_ν V_ν ≤ 2π Re M`, `Σ_ν U_ν ≤ 2π Re Λ`, and Cauchy–Schwarz on the cell bounds
+`C p √(N U_ν V_ν)` gives the comparison without counting the `ℓ` points of the orbit.
+
+**The review of the Lean scheme** (three points, all adopted in update 149, `Mlc/Research/RedkinScheme.lean`): the one-step
+weight is `√q_{i+1} q_{i+2}` (Proposition 2.2 gives `E ≤ C_0 N p²` with `N = q_{i+1}`, `p = q_{i+2}`); the quadratic estimate
+(2.2) is available only once `R ≤ c*` on the whole copy, so the transfer has two stages (`RedkinLogs.norm_le_cs_core`); the
+ranges `d ≥ 3`, `i + d + 2 ≤ n` and `b + d + 1 ≤ n` are explicit.
+
+**Further claims, not checked here.** An unpublished argument for qualitative shrinking with arbitrary drops, for signed
+continued fractions of any fixed bounded length with all digits large depending on the length (AI-assisted review only). A
+Lean-checked counterexample to both estimates of Cheraghi–Shishikura, arXiv:1509.07843, Lemma 3.13, as stated (the period
+`1/α` of the lifted displacement varies with the parameter); the author's argument does not use them. The tree uses
+Theorem D of that paper as a published input (`Published.QuadraticGrowth`, `PublishedCriteria`); whether Theorem D depends on
+Lemma 3.13 in its stated form is to be checked when the counterexample is available.
