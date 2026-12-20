@@ -148,6 +148,9 @@ REAL_SEGMENT_RAYS_THEOREM = re.compile(
 REAL_FIVE_TWELFTHS_THEOREM = re.compile(
     r"^\s*theorem\s+real_five_twelfths_landing\b", re.MULTILINE
 )
+QUARTER_CUSP_THEOREM = re.compile(
+    r"^\s*theorem\s+quarter_not_mem_rayAccum_five_twelfths\b", re.MULTILINE
+)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -447,6 +450,10 @@ PROGRESS_MILESTONES = (
      "landing point of the ray 5/12 in [−2, −3/4) is the real root −1.5437 of c³ + 2c² + 2c + 2; at the "
      "tip the Böttcher coordinate is the Joukowski map and the ray θ of f_{−2} lands at 2 cos 2πθ",
      REAL_FIVE_TWELFTHS_THEOREM, 1),
+    ("The cusp is not a landing point of the rays 1/6, 1/12 and 5/12: at c = 1/4 the ray 0 lands at the "
+     "parabolic fixed point 1/2, and a periodic ray landing at the landing point of a fixed ray is fixed "
+     "(doubling rotates the ranks of the rays at α, and the fixed ray makes the rotation trivial)",
+     QUARTER_CUSP_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

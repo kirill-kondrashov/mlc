@@ -33,7 +33,7 @@ theorem doubling_rotates_ranks_iter (h : IsInvBottcher c ψ) (d : RayData c ψ) 
     ∃ (b : ℝ) (L : Finset ℝ), (∀ r, r ∈ L ↔ r ∈ Icc b (b + 1 / 2) ∧ d.OnΘ r) ∧ ∃ p : ℕ,
       ∀ (n : ℕ), ∀ t ∈ L, ∀ t' ∈ L, (∃ m : ℤ, t' = 2 ^ n * t + m) →
         rank L t' ≡ rank L t + n * p [MOD L.card] := by
-  obtain ⟨b, L, hmem, hcl, cut, p, hrot⟩ := doubling_rotates_ranks h d hρ h0 hna
+  obtain ⟨b, L, hmem, -, hcl, cut, p, hrot⟩ := doubling_rotates_ranks h d hρ h0 hna
   have hstep : ∀ t ∈ L, ∀ t' ∈ L, (∃ m : ℤ, t' = 2 * t + m) →
       rank L t' ≡ rank L t + p [MOD L.card] := by
     intro t ht t' ht' hm

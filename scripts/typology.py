@@ -732,6 +732,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Shrinking wakes give local connectivity in the weak sense", "nest"),
     ("The rays 1/3 and 2/3 along the real segment", "copies"),
     ("The second wake around the tip", "copies"),
+    ("The cusp is not a landing point", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

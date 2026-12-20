@@ -1,5 +1,6 @@
 import Mlc.Foundations.FDynConj
 import Mlc.Foundations.FDynPreperiodicLanding
+import Mlc.Foundations.FDynRotationFixed
 import Mlc.Research.RealSlice
 import Mlc.Research.ParameterGeometry
 import Mlc.Research.ChebyshevJulia
@@ -563,6 +564,63 @@ theorem rayAccum_five_twelfths_cases {c : ℂ} (hc : c ∈ rayAccum (5 / 12)) :
     c = -2 ∨ c = I ∨ c = -I ∨ c ^ 3 + c ^ 2 - c + 1 = 0 ∨ c ^ 3 + 2 * c ^ 2 + 2 * c + 2 = 0 ∨
       c = 1 / 4 ∨ c = -3 / 4 :=
   rayAccum_twelfths_cases (m := 5) (by norm_num) hc
+
+/-! ## The cusp `1/4` is not a landing point of the rays `1/6`, `1/12`, `5/12`
+
+At the cusp the ray `0` of `f_{1/4}` lands at the parabolic fixed point `1/2`, so a periodic ray landing at
+`1/2` has an integer angle (`dynRay_periodic_landing_integer`). The images `1/3`, `2/3` of the rays `1/6`,
+`1/12`, `5/12` therefore do not land at `1/2`, and the critical orbit of `f_{1/4}` is not preperiodic. -/
+
+/-- The ray `0` of `f_{1/4}` lands at the parabolic fixed point `1/2`. -/
+lemma dynRay_quarter_zero_lands (hM : (1 / 4 : ℂ) ∈ MandelbrotSet) :
+    Tendsto (fun s : ℝ => dynRay (1 / 4) 0 s) (𝓝[>] 1) (𝓝 (1 / 2)) := by
+  obtain ⟨z, hz, hfix, -⟩ := dynRay_lands_periodic hM (p := 1) (ϑ := 0) (m := 0) le_rfl (by simp)
+  simp only [Function.iterate_one, fc] at hfix
+  have : (z - 1 / 2) ^ 2 = 0 := by linear_combination hfix
+  rwa [show z = 1 / 2 by linear_combination pow_eq_zero_iff (n := 2) two_ne_zero |>.1 this] at hz
+
+/-- **The cusp is not an accumulation point of a preperiodic ray with a non-integer period-`2` image**,
+when the critical orbit of `f_{1/4}` does not satisfy the Misiurewicz equation. -/
+lemma quarter_not_mem_rayAccum {θ : ℝ} {k : ℕ} {m : ℤ} (hm : (2 : ℝ) ^ (k + 2) * θ = 2 ^ k * θ + m)
+    (hmis : (fc (1 / 4))^[k + 2] (1 / 4 : ℂ) ≠ (fc (1 / 4))^[k] (1 / 4)) {q : ℚ}
+    (hq : (2 : ℝ) ^ k * θ = q) (hqn : ¬ ∃ n : ℤ, (q : ℝ) = n) : (1 / 4 : ℂ) ∉ rayAccum θ := by
+  intro hc
+  have hM := rayAccum_subset_mandelbrot θ hc
+  rcases iterate_eq_or_parabolic (by norm_num) hm hc with h | ⟨z, hz, hfix, hd⟩
+  · exact hmis h
+  rcases parabolic_two_cases hfix hd with ⟨-, rfl⟩ | h
+  · rw [hq] at hz
+    exact hqn (dynRay_periodic_landing_integer hM (by norm_num) (by norm_num)
+      (dynRay_quarter_zero_lands hM) (p := 2) (m := m) (by norm_num) (by rw [← hq]; linear_combination hm)
+      hz)
+  · norm_num at h
+
+/-- **The ray `1/6` does not land at the cusp `1/4`.** -/
+theorem quarter_not_mem_rayAccum_sixth : (1 / 4 : ℂ) ∉ rayAccum (1 / 6) := by
+  refine quarter_not_mem_rayAccum (k := 1) (m := 1) (q := 1 / 3) (by norm_num) ?_ (by norm_num) ?_
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc]; norm_num
+  · rintro ⟨n, hn⟩
+    have h1 : (0 : ℤ) < n := by exact_mod_cast (by push_cast at hn; linarith : (0 : ℝ) < n)
+    have h2 : n < 1 := by exact_mod_cast (by push_cast at hn; linarith : (n : ℝ) < 1)
+    omega
+
+/-- **The ray `1/12` does not land at the cusp `1/4`.** -/
+theorem quarter_not_mem_rayAccum_one_twelfth : (1 / 4 : ℂ) ∉ rayAccum (1 / 12) := by
+  refine quarter_not_mem_rayAccum (k := 2) (m := 1) (q := 1 / 3) (by norm_num) ?_ (by norm_num) ?_
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc]; norm_num
+  · rintro ⟨n, hn⟩
+    have h1 : (0 : ℤ) < n := by exact_mod_cast (by push_cast at hn; linarith : (0 : ℝ) < n)
+    have h2 : n < 1 := by exact_mod_cast (by push_cast at hn; linarith : (n : ℝ) < 1)
+    omega
+
+/-- **The ray `5/12` does not land at the cusp `1/4`.** -/
+theorem quarter_not_mem_rayAccum_five_twelfths : (1 / 4 : ℂ) ∉ rayAccum (5 / 12) := by
+  refine quarter_not_mem_rayAccum (k := 2) (m := 5) (q := 5 / 3) (by norm_num) ?_ (by norm_num) ?_
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc]; norm_num
+  · rintro ⟨n, hn⟩
+    have h1 : (1 : ℤ) < n := by exact_mod_cast (by push_cast at hn; linarith : (1 : ℝ) < n)
+    have h2 : n < 2 := by exact_mod_cast (by push_cast at hn; linarith : (n : ℝ) < 2)
+    omega
 
 lemma dynRay_add_int (c : ℂ) (θ : ℝ) (k : ℤ) {s : ℝ} (hs : 0 < s) :
     dynRay c (θ + k) s = dynRay c θ s := by
