@@ -84,8 +84,8 @@ Both state that the pseudo-Siegel a priori bounds of Problem 4.3 are **not** est
 ## 6a. Integration (second pass)
 
 A closer reading of Section 2 of Part I and of the hypotheses of Part II, the numerical checks of Proposition 2.1 and a
-Lean module `Mlc/Research/RedkinScheme.lean` (the combinatorial part, conditional) are in [`../redkin/README.md`](../redkin/README.md). Result: estimate (2.3),
-`s_{j+1}/s_j = q_{j+1}^{-2}(1 + O(1/q))`, is the law L1 of the necklace study with `κ → 1`, and our extrapolation gives
+Lean module `Mlc/Research/RedkinScheme.lean` (the combinatorial part, conditional) are in [`../redkin/README.md`](../redkin/README.md). Result: estimate (3.2) of Part I
+((2.3) of Part II), `s_{j+1}/s_j = q_{j+1}^{-2}(1 + O(1/q))`, is the law L1 of the necklace study with `κ → 1`, and our extrapolation gives
 `0.99 ± 0.02`; (2.2) holds numerically on three chains of five levels; Proposition 2.2 and the uniformity in the period
 remain untested, and the status is still *claimed*.
 

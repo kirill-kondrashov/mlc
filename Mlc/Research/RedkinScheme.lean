@@ -19,6 +19,12 @@ only. What the file proves, with the analytic estimates as hypotheses:
 * `step_of_pointwise` derives the one-step transfer (the `step` field of `Analytic`) from the pointwise
   form of Propositions 2.1 and 2.2 (`Pointwise`), by `RedkinLogs.one_level_transfer`, the proved
   Lemma 2.3. This is the replacement of an assumed step by assumed *readings of one marked cycle*.
+  The weight of one step is `√q_{i+1} q_{i+2}` (Proposition 2.2 gives `E ≤ C₀ N p²` with `N = q_{i+1}`,
+  `p = q_{i+2}`), and the proof has the two stages of Lemma 2.3: `|Λ| ≤ c*` at every parameter, hence
+  `R ≤ c*` on the whole copy, and only then the quadratic estimate (2.2) of Proposition 2.1. The
+  indices stay in the range `d ≥ 3`, `i + d + 2 ≤ n` of Theorem 2.4. (These three points follow the
+  review of D. Redkin on PR #102; the earlier version asked for an estimate stronger by a factor
+  `q_{i+2}` and read (2.2) at a single parameter.)
 * `backward` is Theorem 2.4: the backward induction from the plane `b` to the plane `0` at a fixed
   depth `d`.
 * `gap_of_monotone` and `gap_of_growth` give the gap condition (2.12) for an unbounded set of depths
@@ -74,12 +80,14 @@ structure Base {T : WidthTower} (D : Data T) : Prop where
   radius : Tendsto (fun d : ℕ => D.C * D.s d / (T.rel (d + 1) : ℝ)) atTop (𝓝 0)
 
 /-- The one-step transfer of the multiplier bound (Lemma 2.3 as it is used in Theorem 2.4) with the
-gap constant `δ` and the common threshold `Q` of the denominators. -/
+gap constant `δ` and the common threshold `Q` of the denominators. The weight of one step is
+`√q_{i+1} q_{i+2}` (Proposition 2.2 with `N = q_{i+1}`, `p = q_{i+2}`), and the indices stay in the range
+`d ≥ 3`, `i + d + 2 ≤ n` of Theorem 2.4, where the marked cycles are available. -/
 structure Analytic {T : WidthTower} (D : Data T) (Q : ℕ) (δ : ℝ) : Prop extends Base D where
   δ_pos : 0 < δ
-  step : ∀ n i d : ℕ, (∀ l, i < l → l ≤ i + d + 2 → Q ≤ T.rel l) →
+  step : ∀ n i d : ℕ, 3 ≤ d → i + d + 2 ≤ n → (∀ l, i < l → l ≤ i + d + 2 → Q ≤ T.rel l) →
     D.R n (i + 1) (i + 1 + d) ≤ 2 * D.B / (T.rel (i + d + 2) : ℝ) →
-    Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ≤
+    Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2) ≤
       δ * ((T.rel (i + d + 1) : ℝ) * T.rel (i + d + 2)) →
     D.R n i (i + d) ≤ D.B / (T.rel (i + d + 1) : ℝ)
 
@@ -87,20 +95,25 @@ structure Analytic {T : WidthTower} (D : Data T) (Q : ℕ) (δ : ℝ) : Prop ext
 multiplier of the level `j` mark in the plane `i` at the parameter `c ∈ X n`, and `R n i j` is the
 least upper bound of these values over the copy. Reading a mark at `c` (with `Z = q_{i+d+1}` and
 `R = R n (i+1) (i+1+d) ≤ c*`) gives the parent logarithm `M` near `2πiθ` (2.3) and the logarithm `Λ`
-of the comparison across one straightening (2.5), with the weight `D ≤ C₀ q_{i+1} q_{i+2}`, and `Λ`
-bounds `ρ`; the bound `Re Λ ≤ C |Λ|²` is (2.2) for `|Λ| ≤ c*`. -/
+of the comparison across one straightening (2.5), with the weight `E ≤ C₀ N p² = C₀ q_{i+1} q_{i+2}²` of
+Proposition 2.2 (`N = q_{i+1}` is the period of the straightened block, `p = q_{i+2}`), and `Λ` bounds `ρ`.
+The bound `Re Λ ≤ C |Λ|²` is (2.2) for `|Λ| ≤ c*`; Proposition 2.1 gives it only once `R n i (i+d) ≤ c*`
+holds on the **whole copy**, so it is read under that hypothesis (the two stages of the proof of
+Lemma 2.3). The indices are in the range `d ≥ 3`, `i + d + 2 ≤ n` of Theorem 2.4. -/
 structure Pointwise {T : WidthTower} (D : Data T) (ρ : ℕ → ℕ → ℕ → ℂ → ℝ) (C C₀ cs : ℝ)
     (Q₀ : ℕ) : Prop where
   R_nonneg : ∀ n i j, 0 ≤ D.R n i j
   lub : ∀ n i j (b : ℝ), (∀ c ∈ D.X n, ρ n i j c ≤ b) → D.R n i j ≤ b
-  read : ∀ n i d : ℕ, ∀ c ∈ D.X n, (∀ l, i < l → l ≤ i + d + 2 → Q₀ ≤ T.rel l) →
+  read : ∀ n i d : ℕ, 3 ≤ d → i + d + 2 ≤ n → ∀ c ∈ D.X n,
+    (∀ l, i < l → l ≤ i + d + 2 → Q₀ ≤ T.rel l) →
     D.R n (i + 1) (i + 1 + d) ≤ cs →
     ∃ (μ M Λ : ℂ) (E : ℝ),
       ‖μ‖ ≤ 2 * Real.pi / (T.rel (i + d + 1) : ℝ) ∧
       ‖M - μ‖ ≤ C * D.R n (i + 1) (i + 1 + d) / (T.rel (i + d + 1) : ℝ) ^ 2 ∧
       M.re ≤ C * D.R n (i + 1) (i + 1 + d) ^ 2 / (T.rel (i + d + 1) : ℝ) ^ 2 ∧
-      0 < M.re ∧ 0 < Λ.re ∧ 0 ≤ E ∧ E ≤ C₀ * ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ∧
-      ‖Λ - M‖ ^ 2 ≤ E * Λ.re * M.re ∧ (‖Λ‖ ≤ cs → Λ.re ≤ C * ‖Λ‖ ^ 2) ∧
+      0 < M.re ∧ 0 < Λ.re ∧ 0 ≤ E ∧ E ≤ C₀ * ((T.rel (i + 1) : ℝ) * (T.rel (i + 2) : ℝ) ^ 2) ∧
+      ‖Λ - M‖ ^ 2 ≤ E * Λ.re * M.re ∧
+      (D.R n i (i + d) ≤ cs → ‖Λ‖ ≤ cs → Λ.re ≤ C * ‖Λ‖ ^ 2) ∧
       ρ n i (i + d) c ≤ ‖Λ‖
 
 /-- **The one-step transfer from the pointwise readings.** For the constants `C, C₀, c*` and every
@@ -110,10 +123,10 @@ theorem step_of_pointwise {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀
     (hB : 4 * Real.pi + 2 * C * cs ≤ B) (Q₀ : ℕ) :
     ∃ η₀ : ℝ, 0 < η₀ ∧ ∃ Q₁ : ℕ, Q₀ ≤ Q₁ ∧
       ∀ {T : WidthTower} (D : Data T) (ρ : ℕ → ℕ → ℕ → ℂ → ℝ), D.B = B →
-        Pointwise D ρ C C₀ cs Q₀ → ∀ n i d : ℕ,
+        Pointwise D ρ C C₀ cs Q₀ → ∀ n i d : ℕ, 3 ≤ d → i + d + 2 ≤ n →
           (∀ l, i < l → l ≤ i + d + 2 → Q₁ ≤ T.rel l) →
           D.R n (i + 1) (i + 1 + d) ≤ 2 * D.B / (T.rel (i + d + 2) : ℝ) →
-          Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ≤
+          Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2) ≤
             η₀ * ((T.rel (i + d + 1) : ℝ) * T.rel (i + d + 2)) →
           D.R n i (i + d) ≤ D.B / (T.rel (i + d + 1) : ℝ) := by
   obtain ⟨η₀, Z₀, hη, key⟩ := RedkinLogs.one_level_transfer hC hC₀ hcs hB
@@ -122,10 +135,8 @@ theorem step_of_pointwise {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀
     have : 0 < C * cs := mul_pos (by linarith) hcs
     linarith
   refine ⟨η₀, hη, max Q₀ (max ⌈Z₀⌉₊ ⌈2 * B / cs⌉₊), le_max_left _ _, ?_⟩
-  intro T D ρ hDB hP n i d hthr hR hw
+  intro T D ρ hDB hP n i d hd hn hthr hR hw
   rw [hDB] at hR ⊢
-  apply hP.lub
-  intro c hc
   have hZ0 : Z₀ ≤ (T.rel (i + d + 1) : ℝ) := by
     have h1 : max Q₀ (max ⌈Z₀⌉₊ ⌈2 * B / cs⌉₊) ≤ T.rel (i + d + 1) :=
       hthr (i + d + 1) (by omega) (by omega)
@@ -142,38 +153,54 @@ theorem step_of_pointwise {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀
     rw [div_le_iff₀ hTpos]
     have := (div_le_iff₀ hcs).1 hT
     linarith
-  obtain ⟨μ, M, Λ, E, hμ, hM1, hM2, hMre, hΛre, hE, hEw, hcmp, hquad, hρ⟩ :=
-    hP.read n i d c hc (fun l h1 h2 => (le_max_left _ _).trans (hthr l h1 h2)) hRcs
-  have hq : (0 : ℝ) ≤ (T.rel (i + 1) : ℝ) * T.rel (i + 2) :=
-    mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-  have hw1 : (1 : ℝ) ≤ Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) := by
-    apply Real.one_le_sqrt.2
-    have h1 : (2 : ℝ) ≤ T.rel (i + 1) := by exact_mod_cast T.two_le _
-    have h2 : (2 : ℝ) ≤ T.rel (i + 2) := by exact_mod_cast T.two_le _
-    nlinarith
-  have hEw' : E ≤ C₀ * Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ^ 2 := by
-    rwa [Real.sq_sqrt hq]
-  have hwB : Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ≤
+  have h1 : (2 : ℝ) ≤ T.rel (i + 1) := by exact_mod_cast T.two_le _
+  have h2 : (2 : ℝ) ≤ T.rel (i + 2) := by exact_mod_cast T.two_le _
+  have hs1 : (1 : ℝ) ≤ Real.sqrt (T.rel (i + 1) : ℝ) := Real.one_le_sqrt.2 (by linarith)
+  have hw1 : (1 : ℝ) ≤ Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2) := by nlinarith
+  have hwsq : (Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2)) ^ 2 =
+      (T.rel (i + 1) : ℝ) * (T.rel (i + 2) : ℝ) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+  have hwB : Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2) ≤
       η₀ * (T.rel (i + d + 1) : ℝ) * T.rel (i + d + 2) := by
     rw [mul_assoc]; exact hw
-  exact hρ.trans (key _ _ _ _ _ μ M Λ hZ0 hT (hP.R_nonneg _ _ _) hw1 hR hwB hμ hM1 hM2 hMre hΛre
-    hE hEw' hcmp hquad)
+  -- the reading at one parameter: the first stage `‖Λ‖ ≤ c*`, and the second stage under (2.2)
+  have hstage : ∀ c ∈ D.X n, ∃ Λ : ℂ, ρ n i (i + d) c ≤ ‖Λ‖ ∧ ‖Λ‖ ≤ cs ∧
+      (D.R n i (i + d) ≤ cs → ‖Λ‖ ≤ B / (T.rel (i + d + 1) : ℝ)) := by
+    intro c hc
+    obtain ⟨μ, M, Λ, E, hμ, hM1, hM2, hMre, hΛre, hE, hEw, hcmp, hquad, hρ⟩ :=
+      hP.read n i d hd hn c hc (fun l h1 h2 => (le_max_left _ _).trans (hthr l h1 h2)) hRcs
+    have hEw' : E ≤ C₀ * (Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2)) ^ 2 := by
+      rwa [hwsq]
+    obtain ⟨k1, k2⟩ := key _ _ _ _ _ μ M Λ hZ0 hT (hP.R_nonneg _ _ _) hw1 hR hwB hμ hM1 hM2 hMre
+      hΛre hE hEw' hcmp
+    exact ⟨Λ, hρ, k1, fun hRw => k2 (hquad hRw)⟩
+  -- first stage on the whole copy: `R n i (i + d) ≤ c*`
+  have hRw : D.R n i (i + d) ≤ cs := hP.lub _ _ _ _ fun c hc => by
+    obtain ⟨Λ, hρ, k1, -⟩ := hstage c hc
+    exact hρ.trans k1
+  -- second stage: (2.2) is now available at every parameter
+  apply hP.lub
+  intro c hc
+  obtain ⟨Λ, hρ, -, k2⟩ := hstage c hc
+  exact hρ.trans (k2 hRw)
 
 variable {T : WidthTower} {D : Data T}
 
 /-- **Theorem 2.4 (the backward induction)**: from the plane `b` down to the plane `0`, with the
 same depth `d`, provided the gap condition holds at every step and the denominators are above the
-threshold `Q`. -/
+threshold `Q`. The depth is `d ≥ 3` and the start plane satisfies `b + d + 1 ≤ n`, so that every step
+stays in the range `i + d + 2 ≤ n`. -/
 theorem backward {Q : ℕ} {δ : ℝ} (h : Analytic D Q δ) (hQ : ∀ l, 1 ≤ l → Q ≤ T.rel l) (n d : ℕ)
-    (hgap : ∀ i : ℕ, Real.sqrt ((T.rel (i + 1) : ℝ) * T.rel (i + 2)) ≤
+    (hd : 3 ≤ d)
+    (hgap : ∀ i : ℕ, Real.sqrt (T.rel (i + 1) : ℝ) * T.rel (i + 2) ≤
       δ * ((T.rel (i + d + 1) : ℝ) * T.rel (i + d + 2))) :
-    ∀ b : ℕ, D.R n b (b + d) ≤ D.B / (T.rel (b + d + 1) : ℝ) →
+    ∀ b : ℕ, b + d + 1 ≤ n → D.R n b (b + d) ≤ D.B / (T.rel (b + d + 1) : ℝ) →
       D.R n 0 d ≤ D.B / (T.rel (d + 1) : ℝ) := by
   intro b
   induction b with
-  | zero => intro hb; simpa using hb
+  | zero => intro _ hb; simpa using hb
   | succ b ih =>
-    intro hb
+    intro hn hb
     have hb' : D.R n (b + 1) (b + 1 + d) ≤ 2 * D.B / (T.rel (b + d + 2) : ℝ) := by
       have h1 : D.R n (b + 1) (b + 1 + d) ≤ D.B / (T.rel (b + 1 + d + 1) : ℝ) := hb
       have e2 : b + 1 + d + 1 = b + d + 2 := by omega
@@ -183,16 +210,16 @@ theorem backward {Q : ℕ} {δ : ℝ} (h : Analytic D Q δ) (hQ : ∀ l, 1 ≤ l
       calc D.R n (b + 1) (b + 1 + d) ≤ D.B / (T.rel (b + d + 2) : ℝ) := h1
         _ ≤ 2 * D.B / (T.rel (b + d + 2) : ℝ) := by
           rw [mul_div_assoc]; linarith
-    exact ih (h.step n b d (fun l h1 _ => hQ l (by omega)) hb' (hgap b))
+    exact ih (by omega) (h.step n b d hd (by omega) (fun l h1 _ => hQ l (by omega)) hb' (hgap b))
 
 /-- **The gap condition for nondecreasing denominators** (the proof of Theorem A, the passage from
 (2.12) to the growth hypothesis): if `q` is nondecreasing, positive and tends to infinity, then for
-every `δ > 0` and every `N` there is a depth `d ≥ N` at which `√(q_{i+1} q_{i+2}) ≤ δ q_{i+d+1} q_{i+d+2}`
-for all `i`. -/
+every `δ > 0` and every `N` there is a depth `d ≥ N` at which `√q_{i+1} q_{i+2} ≤ δ q_{i+d+1} q_{i+d+2}`
+for all `i`. The ratio of the two sides is at most `1/√q_{i+d+1}`. -/
 theorem gap_of_monotone {q : ℕ → ℕ} (hmono : Monotone q) (htend : Tendsto q atTop atTop)
-    (hq1 : ∀ k, 1 ≤ q k) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
+    {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     ∃ d : ℕ, N ≤ d ∧ ∀ i : ℕ,
-      Real.sqrt ((q (i + 1) : ℝ) * q (i + 2)) ≤ δ * ((q (i + d + 1) : ℝ) * q (i + d + 2)) := by
+      Real.sqrt (q (i + 1) : ℝ) * q (i + 2) ≤ δ * ((q (i + d + 1) : ℝ) * q (i + d + 2)) := by
   obtain ⟨M, hM⟩ := (Filter.tendsto_atTop.1 htend ⌈δ⁻¹ ^ 2⌉₊).exists_forall_of_atTop
   refine ⟨max N M, le_max_left _ _, fun i => ?_⟩
   set d := max N M with hd
@@ -203,31 +230,20 @@ theorem gap_of_monotone {q : ℕ → ℕ} (hmono : Monotone q) (htend : Tendsto 
   have hA' : δ⁻¹ ^ 2 ≤ (q (i + d + 1) : ℝ) := by
     have h1 : ⌈δ⁻¹ ^ 2⌉₊ ≤ q (i + d + 1) := hM _ (by omega)
     exact (Nat.le_ceil _).trans (by exact_mod_cast h1)
-  have hB1 : (1 : ℝ) ≤ q (i + d + 2) := by exact_mod_cast hq1 _
-  have hA0 : (0 : ℝ) ≤ q (i + 1) := Nat.cast_nonneg _
-  have hP : (q (i + 1) : ℝ) * q (i + 2) ≤ (q (i + d + 1) : ℝ) * q (i + d + 2) :=
-    mul_le_mul hA hB (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-  have hsq : Real.sqrt ((q (i + 1) : ℝ) * q (i + 2)) ≤
-      Real.sqrt ((q (i + d + 1) : ℝ) * q (i + d + 2)) := Real.sqrt_le_sqrt hP
-  set x := Real.sqrt ((q (i + d + 1) : ℝ) * q (i + d + 2)) with hx
-  have hxsq : x ^ 2 = (q (i + d + 1) : ℝ) * q (i + d + 2) :=
-    Real.sq_sqrt (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+  set x := Real.sqrt (q (i + d + 1) : ℝ) with hx
+  have hxsq : x ^ 2 = (q (i + d + 1) : ℝ) := Real.sq_sqrt (Nat.cast_nonneg _)
   have hx0 : 0 ≤ x := Real.sqrt_nonneg _
-  have hge : δ⁻¹ ≤ x := by
-    have h2 : δ⁻¹ ^ 2 ≤ x ^ 2 := by
-      rw [hxsq]
-      calc δ⁻¹ ^ 2 ≤ (q (i + d + 1) : ℝ) := hA'
-        _ = (q (i + d + 1) : ℝ) * 1 := by ring
-        _ ≤ (q (i + d + 1) : ℝ) * q (i + d + 2) :=
-          mul_le_mul_of_nonneg_left hB1 (Nat.cast_nonneg _)
-    exact le_of_sq_le_sq h2 hx0
+  have hsq : Real.sqrt (q (i + 1) : ℝ) ≤ x := Real.sqrt_le_sqrt hA
+  have hge : δ⁻¹ ≤ x := le_of_sq_le_sq (by rw [hxsq]; exact hA') hx0
   have hδx : 1 ≤ δ * x := by
     have := mul_le_mul_of_nonneg_left hge hδ.le
     rwa [mul_inv_cancel₀ hδ.ne'] at this
-  calc Real.sqrt ((q (i + 1) : ℝ) * q (i + 2)) ≤ x := hsq
-    _ = x * 1 := by ring
-    _ ≤ x * (δ * x) := mul_le_mul_of_nonneg_left hδx hx0
-    _ = δ * x ^ 2 := by ring
+  have hB0 : (0 : ℝ) ≤ q (i + d + 2) := Nat.cast_nonneg _
+  calc Real.sqrt (q (i + 1) : ℝ) * q (i + 2) ≤ x * q (i + d + 2) :=
+        mul_le_mul hsq hB (Nat.cast_nonneg _) hx0
+    _ = 1 * (x * q (i + d + 2)) := by ring
+    _ ≤ (δ * x) * (x * q (i + d + 2)) := mul_le_mul_of_nonneg_right hδx (mul_nonneg hx0 hB0)
+    _ = δ * (x ^ 2 * q (i + d + 2)) := by ring
     _ = δ * ((q (i + d + 1) : ℝ) * q (i + d + 2)) := by rw [hxsq]
 
 /-- The running maximum `max_{k ≤ l} q_k`. -/
@@ -239,39 +255,42 @@ theorem le_runMax (q : ℕ → ℕ) {k l : ℕ} (h : k ≤ l) : q k ≤ runMax q
 /-- **The gap condition from the growth hypothesis (2.13).** The hypothesis `max_{k ≤ l} q_k^{3/2} =
 o(q_l q_{l+1})` is written without a fractional power: for every `ε > 0` eventually
 `(max_{k ≤ l} q_k)^3 ≤ ε (q_l q_{l+1})^2`. Then for every `δ > 0` and every `N` there is a depth `d ≥ N`
-with `√(q_{i+1} q_{i+2}) ≤ δ q_{i+d+1} q_{i+d+2}` for all `i` (the gap condition (2.12)). -/
-theorem gap_of_growth {q : ℕ → ℕ} (hq1 : ∀ k, 1 ≤ q k)
+with `√q_{i+1} q_{i+2} ≤ δ q_{i+d+1} q_{i+d+2}` for all `i` (the gap condition (2.12)): the square of the
+left side, `q_{i+1} q_{i+2}²`, is at most the cube of the running maximum through `i + d + 1`, which is
+exactly the power of the growth hypothesis. -/
+theorem gap_of_growth {q : ℕ → ℕ}
     (hgrow : ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, ∀ l, L ≤ l →
       (runMax q l : ℝ) ^ 3 ≤ ε * ((q l : ℝ) * q (l + 1)) ^ 2)
     {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     ∃ d : ℕ, N ≤ d ∧ ∀ i : ℕ,
-      Real.sqrt ((q (i + 1) : ℝ) * q (i + 2)) ≤ δ * ((q (i + d + 1) : ℝ) * q (i + d + 2)) := by
+      Real.sqrt (q (i + 1) : ℝ) * q (i + 2) ≤ δ * ((q (i + d + 1) : ℝ) * q (i + d + 2)) := by
   obtain ⟨L, hL⟩ := hgrow (δ ^ 2) (by positivity)
   refine ⟨max N L + 1, by omega, fun i => ?_⟩
   set l := i + (max N L + 1) + 1 with hl
   have hlL : L ≤ l := by omega
   have hqa : (q (i + 1) : ℝ) ≤ (runMax q l : ℝ) := by exact_mod_cast le_runMax q (by omega : i + 1 ≤ l)
   have hqb : (q (i + 2) : ℝ) ≤ (runMax q l : ℝ) := by exact_mod_cast le_runMax q (by omega : i + 2 ≤ l)
-  have hq0 : (q 0 : ℝ) ≤ (runMax q l : ℝ) := by exact_mod_cast le_runMax q (by omega : 0 ≤ l)
-  have hq01 : (1 : ℝ) ≤ q 0 := by exact_mod_cast hq1 0
   set M : ℝ := (runMax q l : ℝ) with hM
-  have hM1 : (1 : ℝ) ≤ M := by linarith
-  have h1 : Real.sqrt ((q (i + 1) : ℝ) * q (i + 2)) ≤ M := by
-    rw [Real.sqrt_le_left (by linarith)]
-    nlinarith [Nat.cast_nonneg (α := ℝ) (q (i + 1)), Nat.cast_nonneg (α := ℝ) (q (i + 2))]
+  have ha0 : (0 : ℝ) ≤ q (i + 1) := Nat.cast_nonneg _
+  have hb0 : (0 : ℝ) ≤ q (i + 2) := Nat.cast_nonneg _
   have hP : (q (i + (max N L + 1) + 1) : ℝ) * q (i + (max N L + 1) + 2) = (q l : ℝ) * q (l + 1) := by
     rw [hl]
   have hP0 : 0 ≤ (q l : ℝ) * q (l + 1) := mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   have h3 : M ^ 3 ≤ δ ^ 2 * ((q l : ℝ) * q (l + 1)) ^ 2 := hL l hlL
-  have h4 : M ^ 2 ≤ M ^ 3 := by nlinarith
-  have h5 : M ^ 2 ≤ (δ * ((q l : ℝ) * q (l + 1))) ^ 2 := by
-    calc M ^ 2 ≤ M ^ 3 := h4
+  have hlhs : (Real.sqrt (q (i + 1) : ℝ) * q (i + 2)) ^ 2 = (q (i + 1) : ℝ) * (q (i + 2) : ℝ) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt ha0]
+  have h4 : (q (i + 1) : ℝ) * (q (i + 2) : ℝ) ^ 2 ≤ M ^ 3 := by
+    have h5 : (q (i + 2) : ℝ) ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ hb0 hqb 2
+    calc (q (i + 1) : ℝ) * (q (i + 2) : ℝ) ^ 2 ≤ M * M ^ 2 :=
+          mul_le_mul hqa h5 (by positivity) (ha0.trans hqa)
+      _ = M ^ 3 := by ring
+  have h6 : (Real.sqrt (q (i + 1) : ℝ) * q (i + 2)) ^ 2 ≤ (δ * ((q l : ℝ) * q (l + 1))) ^ 2 := by
+    rw [hlhs]
+    calc (q (i + 1) : ℝ) * (q (i + 2) : ℝ) ^ 2 ≤ M ^ 3 := h4
       _ ≤ δ ^ 2 * ((q l : ℝ) * q (l + 1)) ^ 2 := h3
       _ = (δ * ((q l : ℝ) * q (l + 1))) ^ 2 := by ring
-  have h6 : M ≤ δ * ((q l : ℝ) * q (l + 1)) :=
-    le_of_sq_le_sq h5 (mul_nonneg hδ.le hP0)
   rw [hP]
-  exact h1.trans h6
+  exact le_of_sq_le_sq h6 (mul_nonneg hδ.le hP0)
 
 /-- The example of the preprint after Corollary 2.5: `q_{2k-1} = k^5 + 2` and `q_{2k} = k^3 + 2`
 (and `q_0 = 2`). The ratios `q_{2k-1}/q_{2k}` are unbounded. -/
@@ -380,14 +399,14 @@ theorem redkin_shrinking_of_analytic_inputs {Q : ℕ} {δ : ℝ} (h : Analytic D
   rw [Metric.tendsto_atTop]
   intro ε hε
   obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 h.radius) (ε / 2) (by linarith)
-  obtain ⟨d, hdN, hgap⟩ :=
-    gap_of_monotone hmono htend (fun k => (T.two_le k).trans' (by norm_num)) h.δ_pos N
+  obtain ⟨d, hdN, hgap⟩ := gap_of_monotone hmono htend h.δ_pos (max N 3)
   obtain ⟨Q', hQ'⟩ := h.start d
   obtain ⟨b, hb⟩ := (Filter.tendsto_atTop.1 htend Q').exists_forall_of_atTop
   set n₀ := b + d + 1 with hn₀
   have hstart : D.R n₀ b (b + d) ≤ D.B / (T.rel (b + d + 1) : ℝ) :=
     hQ' b n₀ le_rfl (fun l hl _ => hb l (le_of_lt hl))
-  have hR : D.R n₀ 0 d ≤ D.B / (T.rel (d + 1) : ℝ) := backward h hQ n₀ d hgap b hstart
+  have hR : D.R n₀ 0 d ≤ D.B / (T.rel (d + 1) : ℝ) :=
+    backward h hQ n₀ d (le_of_max_le_right hdN) hgap b le_rfl hstart
   have hsub : D.X n₀ ⊆ ball (D.r d) (D.C * D.s d / (T.rel (d + 1) : ℝ)) :=
     h.loc n₀ d (by omega) hR
   refine ⟨n₀, fun m hm => ?_⟩
@@ -396,7 +415,7 @@ theorem redkin_shrinking_of_analytic_inputs {Q : ℕ} {δ : ℝ} (h : Analytic D
   have hdiam : Metric.diam (D.X m) ≤ 2 * (D.C * D.s d / (T.rel (d + 1) : ℝ)) :=
     (Metric.diam_mono hX Metric.isBounded_ball).trans (Metric.diam_ball (h.radius_nonneg d))
   have hrad : D.C * D.s d / (T.rel (d + 1) : ℝ) < ε / 2 := by
-    have := hN d hdN
+    have := hN d (le_of_max_le_left hdN)
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (h.radius_nonneg d)] at this
     exact this
   rw [Real.dist_eq, sub_zero, abs_of_nonneg Metric.diam_nonneg]
@@ -414,7 +433,7 @@ theorem redkin_shrinking_of_pointwise {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ 
   obtain ⟨η₀, hη, Q₁, -, hstep⟩ := step_of_pointwise hC hC₀ hcs hB Q₀
   refine ⟨Q₁, fun D ρ hDB hb hP hQ hmono htend => ?_⟩
   exact redkin_shrinking_of_analytic_inputs
-    ⟨hb, hη, fun n i d hthr hR hw => hstep D ρ hDB hP n i d hthr hR hw⟩ hQ hmono htend
+    ⟨hb, hη, fun n i d hd hn hthr hR hw => hstep D ρ hDB hP n i d hd hn hthr hR hw⟩ hQ hmono htend
 
 /-- **The nested copies have a unique common point** (joined to `exists_unique_limit` of
 `CopyChains.lean`, the necklace claim N1 for the chain `X`). -/

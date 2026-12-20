@@ -721,6 +721,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("A fast tower outside the published criteria", "tower"),
     ("Redkin's backward scheme", "tower"),
     ("Redkin's one-level transfer", "tower"),
+    ("Redkin's transfer in two stages", "tower"),
     ("Redkin's growth criterion", "tower"),
     ("Redkin's counting lemmas", "tower"),
     ("Round parameter pieces", "nest"),

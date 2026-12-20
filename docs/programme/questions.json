@@ -365,7 +365,7 @@
    "id": "Q20",
    "area": "R",
    "kind": "audit",
-   "text": "Do the estimates (2.1)--(2.3) of Redkin's Proposition 2.1 (scale ratio q^-2 (1+O(1/q)), small multiplier logarithm L with Re L <= C|L|^2 and |c - r_j| <= C s_j |L|) hold numerically on chains of windows 1/q?",
+   "text": "Do the estimates of Redkin's Part I, Proposition 2.1 with (3.2) (scale ratio q^-2 (1+O(1/q)), small multiplier logarithm L with Re L <= C|L|^2 and |c - r_j| <= C s_j |L|) hold numerically on chains of windows 1/q?",
    "bears_on": [
     "G"
    ],
@@ -414,7 +414,7 @@
    "status": "posed",
    "by": "none",
    "evidence": [
-    "Part II Section 2.4; (A) asks a loss of order S_b^{3/4}, while Part I gives q^{3/2}; test by computing U_{i,j} = 1/R_{i,j;n} on chains such as (6,3,6,3)"
+    "Part II Section 2.4; (A) asks a loss of order S_b^{3/4}, while Part I gives q^{3/2}; test by computing U_{i,j} = 1/R_{i,j;n} on chains with a drop. Correction (review of PR #102): (6,3,6,3) illustrates a drop, but (A) needs n >= 7 (b >= 1 and b + d <= j <= n - 2 with d >= 4), and (B) needs in addition the logarithmic separation m - b >= K l_b; sampling at centers explores the mechanism only, since R_{i,j;n} is a maximum over the full copy"
    ],
    "lean": [],
    "children": []
@@ -466,7 +466,7 @@
    "status": "formalized",
    "by": "proof",
    "evidence": [
-    "Mlc/Research/RedkinScheme.lean: Pointwise, step_of_pointwise, redkin_shrinking_of_pointwise; the hypothesis is now the reading of a single marked cycle at a single parameter"
+    "Mlc/Research/RedkinScheme.lean: Pointwise, step_of_pointwise, redkin_shrinking_of_pointwise; the hypothesis is now the reading of a single marked cycle at a single parameter, with the weight sqrt(q_{i+1}) q_{i+2} of Proposition 2.2 (E <= C0 N p^2) and the quadratic estimate (2.2) read only once R <= c* on the whole copy (two stages, as in the proof of Lemma 2.3)"
    ],
    "lean": [
     "Mlc/Research/RedkinScheme.lean"

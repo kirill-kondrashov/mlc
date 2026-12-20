@@ -656,7 +656,7 @@ far as the stated level (Section~\ref{sec:lit}).
     {status: theorem; the constants depend on the combinatorial bound}
     {Dudko--Lyubich, \emph{MLC at Feigenbaum points}: Theorem~B (MLC), Theorem~C (hyperbolic renormalization horseshoe), Theorem~D (the straightening is \(C^{1+\delta}\)-conformal at the points of the chains); for satellite triplings this confirms the Goldberg--Khanin--Sinai conjecture; Dudko--Lyubich 2018 for bounded satellite type}
   \rec{Scale of \(\rho_{p/q}\) as \(q\to\infty\) (laws L1--L4)}
-    {status: numerical evidence here; the leading constant is the claim \((2.3)\) of Redkin's Part~I (below)}
+    {status: numerical evidence here; the leading constant is the claim \((3.2)\) of Redkin's Part~I, \((2.3)\) of Part~II (below)}
     {not located; consistent with the optimal \(O(1/q^2)\) bound for the size of limbs (Kapiamba, arXiv:2103.03211, Theorem~1.3) and with the classification of satellite copies by the denominator (Lomonaco--Petersen, arXiv:2504.16195)}
   \rec{Chains with angles \(\pm1/q_j\), \(q_j\to\infty\) nondecreasing}
     {status: claimed, AI-assisted, first check made (\issuenote{})}
@@ -711,7 +711,7 @@ attachment, followed from the center \(z^j\) to the center \(z^n\), \(n\ge j+2\)
   \bottomrule
 \end{tabular}
 \end{center}
-These agree with (2.2)--(2.3) on five levels. They test neither Proposition~2.2, nor the uniformity in the period, nor
+These agree with (2.2), (2.3) and (3.2) of Part~I on five levels. They test neither Proposition~2.2, nor the uniformity in the period, nor
 the upper bound for the diameters.
 
 \textbf{Lean modules.} Four modules on the preprints are part of the tree, with progress milestones and side roots of the spine. They are built
@@ -723,7 +723,8 @@ Mandelbrot set, the algebra (2.6)--(2.7) of the comparison of the logarithms (\t
 at every step: every \(B\ge4\pi+2Cc_*\) is admissible and the bound \(4\pi+2Cc_*\) does not depend on~\(B\).
 \texttt{Mlc/Research/RedkinScheme.lean} proves, over the \texttt{WidthTower} of the tree and with the analytic estimates as hypotheses of its
 theorems and of nothing else: the one-step transfer derived from the pointwise reading of one marked cycle
-(\texttt{step\_of\_pointwise}; the hypothesis \texttt{Pointwise} is Propositions~2.1 and~2.2 at one parameter), the backward induction of
+(\texttt{step\_of\_pointwise}; the hypothesis \texttt{Pointwise} is Propositions~2.1 and~2.2 at one parameter, with the weight
+\(\sqrt{q_{i+1}}\,q_{i+2}\) of one step, \(E\le C_0Np^2\), and with (2.2) read only once \(R_{i,i+d;n}\le c_*\) on the whole copy, the two stages of the proof of Lemma~2.3), the backward induction of
 Theorem~2.4 (\texttt{backward}), the gap conditions (2.12) and (2.13) (\texttt{gap\_of\_monotone}, \texttt{gap\_of\_growth}, and
 \texttt{exampleQ\_growth} for the example \(q_{2k-1}=k^5+2\), \(q_{2k}=k^3+2\) with unbounded ratios), the shrinking of the nested copies
 (\texttt{redkin\_shrinking\_of\_pointwise}), the unique common point through \texttt{Nest.exists\_unique\_limit} of \texttt{CopyChains.lean}, the

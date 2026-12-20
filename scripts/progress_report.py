@@ -126,6 +126,9 @@ REDKIN_SCHEME_THEOREM = re.compile(
 REDKIN_TRANSFER_THEOREM = re.compile(
     r"^\s*theorem\s+one_level_transfer\b", re.MULTILINE
 )
+REDKIN_FIRST_STAGE_THEOREM = re.compile(
+    r"^\s*theorem\s+norm_le_cs_core\b", re.MULTILINE
+)
 REDKIN_GROWTH_THEOREM = re.compile(
     r"^\s*theorem\s+exampleQ_growth\b", re.MULTILINE
 )
@@ -399,6 +402,10 @@ PROGRESS_MILESTONES = (
     ("Redkin's one-level transfer, proved: the algebra (2.6)-(2.7) of the comparison of logarithms "
      "and Lemma 2.3 with the order of the constants that prevents a loss at every step, over the "
      "complex numbers and with no hypothesis about the Mandelbrot set", REDKIN_TRANSFER_THEOREM, 1),
+    ("Redkin's transfer in two stages, proved: the bound |Λ| ≤ c* (2.9) holds without the quadratic "
+     "estimate (2.2), so the scheme reads (2.2) only once R ≤ c* on the whole copy, as Proposition 2.1 "
+     "requires; the weight of one step is √q(i+1)·q(i+2) of Proposition 2.2 and the indices stay in "
+     "d ≥ 3, i + d + 2 ≤ n (the review of D. Redkin on PR #102)", REDKIN_FIRST_STAGE_THEOREM, 1),
     ("Redkin's growth criterion, proved: the hypothesis (2.13) gives the gap condition (2.12), and "
      "the example q(2k-1) = k^5 + 2, q(2k) = k^3 + 2, whose ratios are unbounded, satisfies it",
      REDKIN_GROWTH_THEOREM, 1),

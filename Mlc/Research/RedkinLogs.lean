@@ -19,6 +19,9 @@ numbers `Z, T, R, w, D` and complex numbers `M, Λ` only.
 * `one_level_transfer` is Lemma 2.3 with the order of the constants of its proof: given the constants of
   the estimates (2.2), (2.3), (2.5) and the start constant `B₀`, there are `B ≥ B₀`, `η > 0` and a threshold
   `Q` such that `R ≤ 2B/T` and `w ≤ η Z T` give `|Λ| ≤ B/Z`, with no loss that multiplies from step to step.
+  It is split into the two stages of the proof of Lemma 2.3: first `|Λ| ≤ c*` (2.9) without (2.2)
+  (`norm_le_cs_core`), at every parameter of the copy; then `|Λ| ≤ B/Z` once (2.2) is available, which
+  Proposition 2.1 gives only when `R ≤ c*` holds on the whole copy.
   Here `M` is the parent logarithm of (2.3) (`|M − 2πiθ| ≤ C₁R/Z²`, `Re M ≤ C₁R²/Z²`, `|θ| = 1/Z`),
   `Λ` the logarithm of the comparison (2.5) (`|Λ − M|² ≤ D Re Λ Re M`, `D ≤ C_cmp w²`), and
   `Re Λ ≤ C₂|Λ|²` is (2.2) when `|Λ| ≤ c*`.
@@ -167,6 +170,58 @@ theorem exists_small {C C₀ cs : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀) (hcs 
       nlinarith
     linarith
 
+/-- The first stage of the core of Lemma 2.3: without the quadratic estimate (2.2), the smallness
+`w R / Z ≤ δ₀` already gives `|Λ| ≤ c*` (the bound (2.9)). It holds at every parameter of the copy, so
+that `R ≤ c*` on the whole copy follows before (2.2) is applied. -/
+theorem norm_le_cs_core {C C₀ cs δ₀ Z R w D : ℝ} {μ M Λ : ℂ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀)
+    (hcs : 0 < cs) (hsmall : (C₀ + Real.sqrt C₀) * C * δ₀ ^ 2 ≤ cs / 3)
+    (hZ1 : 1 ≤ Z) (hZ2 : 6 * π / cs ≤ Z) (hZ3 : 3 * C ≤ Z)
+    (hR : 0 ≤ R) (hRcs : R ≤ cs) (hw : 1 ≤ w) (hx : w * R / Z ≤ δ₀)
+    (hμ : ‖μ‖ ≤ 2 * π / Z) (hM1 : ‖M - μ‖ ≤ C * R / Z ^ 2) (hM2 : M.re ≤ C * R ^ 2 / Z ^ 2)
+    (hMre : 0 < M.re) (hΛre : 0 < Λ.re) (hD : 0 ≤ D) (hDw : D ≤ C₀ * w ^ 2)
+    (hcmp : ‖Λ - M‖ ^ 2 ≤ D * Λ.re * M.re) :
+    ‖Λ‖ ≤ cs := by
+  have hpi := Real.pi_pos
+  have hZpos : 0 < Z := by linarith
+  have hC0' : 0 ≤ C := by linarith
+  have hx0 : 0 ≤ w * R / Z := by positivity
+  obtain ⟨hd1, -⟩ := sub_bound hD hΛre hMre hcmp
+  have hKw := K_sub_one_le_weight hC₀ hD hDw hw
+  have hSC : 0 ≤ (C₀ + Real.sqrt C₀) * C := mul_nonneg (by positivity) hC0'
+  have hdiff1 : ‖Λ - M‖ ≤ cs / 3 := by
+    have h1 : (K D - 1) * M.re ≤ ((C₀ + Real.sqrt C₀) * w ^ 2) * (C * R ^ 2 / Z ^ 2) :=
+      mul_le_mul hKw hM2 hMre.le (by positivity)
+    have h2 : ((C₀ + Real.sqrt C₀) * w ^ 2) * (C * R ^ 2 / Z ^ 2) =
+        (C₀ + Real.sqrt C₀) * C * (w * R / Z) ^ 2 := by field_simp
+    have h3 : (w * R / Z) ^ 2 ≤ δ₀ ^ 2 := pow_le_pow_left₀ hx0 hx 2
+    have h4 : (C₀ + Real.sqrt C₀) * C * (w * R / Z) ^ 2 ≤ (C₀ + Real.sqrt C₀) * C * δ₀ ^ 2 :=
+      mul_le_mul_of_nonneg_left h3 hSC
+    linarith
+  have hMn : ‖M‖ ≤ 2 * π / Z + C * R / Z ^ 2 := by
+    calc ‖M‖ = ‖μ + (M - μ)‖ := by rw [add_sub_cancel]
+      _ ≤ ‖μ‖ + ‖M - μ‖ := norm_add_le _ _
+      _ ≤ _ := add_le_add hμ hM1
+  have hpiZ : 2 * π / Z ≤ cs / 3 := by
+    rw [div_le_iff₀ hZpos]
+    have := (div_le_iff₀ hcs).1 hZ2
+    linarith
+  have hCRZ : C * R / Z ^ 2 ≤ C * cs / Z := by
+    rw [div_le_div_iff₀ (by positivity) hZpos]
+    have h2 : C * R ≤ C * cs := mul_le_mul_of_nonneg_left hRcs hC0'
+    have h3 : C * R * Z ≤ C * cs * Z := mul_le_mul_of_nonneg_right h2 hZpos.le
+    have h4 : C * cs * Z ≤ C * cs * Z ^ 2 := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      nlinarith
+    linarith
+  have hCR : C * R / Z ^ 2 ≤ cs / 3 := by
+    refine hCRZ.trans ?_
+    rw [div_le_iff₀ hZpos]
+    have : C * cs * 3 ≤ cs * Z := by nlinarith
+    linarith
+  calc ‖Λ‖ = ‖M + (Λ - M)‖ := by rw [add_sub_cancel]
+    _ ≤ ‖M‖ + ‖Λ - M‖ := norm_add_le _ _
+    _ ≤ cs := by linarith
+
 /-- The core of Lemma 2.3 with the thresholds as hypotheses: `Z ≥ 1`, `Z ≥ 6π/c*`, `Z ≥ 3C`,
 `R ≤ c*` and the smallness `w R / Z ≤ δ₀`. The bound `4π + 2 C c*` does not depend on `B`. -/
 theorem transfer_core {C C₀ cs δ₀ Z R w D : ℝ} {μ M Λ : ℂ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀)
@@ -256,20 +311,21 @@ and `T ≥ 2B/c*` (for `T = q_{j+2}`) follow.
 
 Here `μ = 2πiθ` is the centre of the parent logarithm (`‖μ‖ ≤ 2π/Z`), `M` the parent logarithm
 (2.3), and `Λ` the logarithm of the comparison (2.5); the conclusion bounds the norm of `Λ`, which
-bounds `ρ(λ)`. -/
+bounds `ρ(λ)`. The conclusion has two stages: `|Λ| ≤ c*` with no use of (2.2), and `|Λ| ≤ B/Z` given (2.2)
+for `|Λ| ≤ c*`. -/
 theorem one_level_transfer {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C₀) (hcs : 0 < cs)
     (hB : 4 * π + 2 * C * cs ≤ B) :
     ∃ η₀ Z₀ : ℝ, 0 < η₀ ∧ ∀ (Z T R w D : ℝ) (μ M Λ : ℂ),
       Z₀ ≤ Z → 2 * B / cs ≤ T → 0 ≤ R → 1 ≤ w → R ≤ 2 * B / T → w ≤ η₀ * Z * T →
       ‖μ‖ ≤ 2 * π / Z → ‖M - μ‖ ≤ C * R / Z ^ 2 → M.re ≤ C * R ^ 2 / Z ^ 2 →
       0 < M.re → 0 < Λ.re → 0 ≤ D → D ≤ C₀ * w ^ 2 → ‖Λ - M‖ ^ 2 ≤ D * Λ.re * M.re →
-      (‖Λ‖ ≤ cs → Λ.re ≤ C * ‖Λ‖ ^ 2) → ‖Λ‖ ≤ B / Z := by
+      ‖Λ‖ ≤ cs ∧ ((‖Λ‖ ≤ cs → Λ.re ≤ C * ‖Λ‖ ^ 2) → ‖Λ‖ ≤ B / Z) := by
   obtain ⟨δ₀, hδ₀, hsmall, hhalf⟩ := exists_small hC hC₀ hcs
   have hpi := Real.pi_pos
   have hCcs : 0 < C * cs := mul_pos (by linarith) hcs
   have hBpos : 0 < B := by linarith
   refine ⟨δ₀ / (2 * B), max 1 (max (6 * π / cs) (3 * C)), by positivity, ?_⟩
-  intro Z T R w D μ M Λ hZ hT hR hw hRB hwB hμ hM1 hM2 hMre hΛre hD hDw hcmp hquad
+  intro Z T R w D μ M Λ hZ hT hR hw hRB hwB hμ hM1 hM2 hMre hΛre hD hDw hcmp
   have hZ1 : 1 ≤ Z := (le_max_left _ _).trans hZ
   have hZ2 : 6 * π / cs ≤ Z := ((le_max_left _ _).trans (le_max_right _ _)).trans hZ
   have hZ3 : 3 * C ≤ Z := ((le_max_right _ _).trans (le_max_right _ _)).trans hZ
@@ -292,6 +348,8 @@ theorem one_level_transfer {C C₀ cs B : ℝ} (hC : 1 ≤ C) (hC₀ : 0 ≤ C�
     have h4 : δ₀ / (2 * B) * Z * (2 * B) = δ₀ * Z := by field_simp
     rw [div_le_iff₀ hZpos]
     linarith
+  refine ⟨norm_le_cs_core hC hC₀ hcs hsmall hZ1 hZ2 hZ3 hR hRcs hw hx hμ hM1 hM2 hMre hΛre hD hDw
+    hcmp, fun hquad => ?_⟩
   exact (transfer_core hC hC₀ hcs hsmall hhalf hZ1 hZ2 hZ3 hR hRcs hw hx hμ hM1 hM2 hMre hΛre hD
     hDw hcmp hquad).trans (div_le_div_of_nonneg_right hB hZpos.le)
 

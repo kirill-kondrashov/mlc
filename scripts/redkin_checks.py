@@ -2,7 +2,7 @@
 """Numerical checks of the estimates of Redkin's Proposition 2.1 on chains with angles `1/q_j`.
 
 Preprint: D. Redkin, "Shrinking satellite copies of the Mandelbrot set with angles +-1/q and growing
-denominators" (Zenodo, doi:10.5281/zenodo.25247529), Section 2.1, estimates (2.1)--(2.3). The checks
+denominators" (Zenodo, doi:10.5281/zenodo.25247529), Section 2.1, estimates (2.1)--(2.3), and the scale ratio (3.2). The checks
 use the centers `z^j` of the chain (the center of the `j`-th satellite component, period
 `P_j = q_1 ... q_j`) and the roots `r_j` (the bifurcation point from the component `j - 1`):
 

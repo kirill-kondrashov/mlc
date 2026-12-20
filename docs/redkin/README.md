@@ -13,7 +13,7 @@ Part I, doi:10.5281/zenodo.25247529 (21 pages); Part II, doi:10.5281/zenodo.2525
 |---|---|---|
 | Part I, Prop. 2.1 | reading a small mark: scales `s_j` with `log s_j = −2 log P_j − log q_1 + O(1+Σ 1/q_{l−1})`, `s_{j+1} ≲ s_j/q_{j+1}²`; for `R_{i,j;n} ≤ c*` the small logarithm `L` satisfies `0 ≤ Re L ≤ C|L|²`, `|c − r_j| ≤ C s_j |L|`; the parent has `|M − 2πiθ_j| ≤ C|L|/q_j²`; start `R_{i,i+d;n} ≤ B_0/q_{i+d+1}` | analytic (§3, from Kapiamba's finite-height estimate, arXiv:2103.03211, Thms 1.3–1.4) |
 | Part I, Prop. 2.2 | comparison across a straightening: `|Λ − M|² ≤ C N p² Re Λ Re M`, uniform in the period of the marked orbit | analytic (§§4–7: a disk free of the deep cycle, a straightening with prescribed boundary values, a boundary integral over paired cells on two linearization tori) |
-| Part I, Lemma 2.3, Thm 2.4, Cor. 2.5, Thm A | the backward induction `R_{i+1,i+1+d} ≤ 2B/q_{i+d+2}` and `√(q_{i+1}q_{i+2}) ≤ δ q_{i+d+1}q_{i+d+2}` ⟹ `R_{i,i+d} ≤ B/q_{i+d+1}`, from plane `b` to plane `0`; then `X_n ⊂ B(r_d, C s_d/q_{d+1})` and `diam X_n → 0` | **combinatorial** (the algebra (2.6)–(2.7) and a downward induction) |
+| Part I, Lemma 2.3, Thm 2.4, Cor. 2.5, Thm A | the backward induction `R_{i+1,i+1+d} ≤ 2B/q_{i+d+2}` and `√q_{i+1} q_{i+2} ≤ δ q_{i+d+1}q_{i+d+2}` ⟹ `R_{i,i+d} ≤ B/q_{i+d+1}`, from plane `b` to plane `0`; then `X_n ⊂ B(r_d, C s_d/q_{d+1})` and `diam X_n → 0` | **combinatorial** (the algebra (2.6)–(2.7) and a downward induction) |
 | Part I, Cor. 2.6 | shrinking ⟹ MLC at the limit point, through Schleicher's theorem on trivial fibers | uses [Sc1, Sc2] |
 | Part II, (A), (B) | two analytic hypotheses: a single-straightening loss `U_{b−1,j} ≥ U_{b,j} − C_A S_b^{3/4}` and a bound `Σ_{j=m}^h (y_{b,j} − y_{b−1,j}) ≤ K ℓ_b` on an interval of distant levels | open hypotheses (the author says they are not established; (A) is stronger than what Part I proves, a loss of order `q^{3/2}`) |
 | Part II, Thm A, B | `diam X_n ≤ C exp(−c √(log P_n))` under (A), (B); `log diam X_n = −2 L_n + O(log²(n+1))` for `q_s = Q + s` | combinatorial counting under (A), (B) |
@@ -22,7 +22,7 @@ Part I, doi:10.5281/zenodo.25247529 (21 pages); Part II, doi:10.5281/zenodo.2525
 ## 2. Dictionary to the necklace and to the open problems
 
 * The chains `X_n` are the necklace chains of windows `±1/q_j`; Theorem A is claim N1 for them.
-* **Estimate (2.3), `s_{j+1}/s_j = q_{j+1}^{-2}(1 + O(1/q_{j+1}))`, is the law L1** of `docs/necklace/structure.md`
+* **Estimate (3.2) of Part I ((2.3) of Part II), `s_{j+1}/s_j = q_{j+1}^{-2}(1 + O(1/q_{j+1}))`, is the law L1** of `docs/necklace/structure.md`
   (`|ρ_{1/q}| = κ q^{-2}`, with `κ → 1`): the measured `κ_{1/q} = 0.857 … 0.918` for `q = 2 … 10` extrapolates to
   `0.99 ± 0.02`. The preprint gives a candidate proof of the leading constant and of the `O(1/q)` form.
 * `diam X_j ≳ s_j ≍ P_j^{-2}` is the lower bound that the center spacings show (`|z^{n+1} − z^n| ∏ q_k² ∈ [0.8, 1.15]`).
@@ -45,7 +45,7 @@ of the multiplier of the period-`P_j` cycle that divides at the next attachment,
 | `|z^n − r_j| / (s_j |L|)` | `≤ C` | `1.65 … 2.7` (stable in `j` and `n` along a chain) |
 | `(|z^{j+1}−z^j|/|z^j−z^{j−1}|) q_{j+1}²` | `1 + O(1/q)` | `0.89 … 0.90` |
 
-These are consistent with (2.2)–(2.3) on five levels. They do not test Proposition 2.2, nor uniformity in the period, nor
+These are consistent with (2.2), (2.3) and (3.2) of Part I on five levels. They do not test Proposition 2.2, nor uniformity in the period, nor
 the upper bound for `diam X_n`.
 
 ## 4. Lean modules (`RedkinLogs.lean`, `RedkinScheme.lean`, `RedkinCounting.lean`, `NecklaceNest.lean`)
@@ -60,6 +60,7 @@ standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). No `sorry`, 
 * `ratio_bounds`, `sub_bound`, `K_add_inv`, `K_sub_one_le`: the algebra (2.6)–(2.7) of the comparison of logarithms
   (`(A − a)² ≤ D A a` gives `K⁻¹ ≤ A/a ≤ K` and `|Λ − M| ≤ (K − 1) Re M`, `|Λ − M| ≤ √D √(Re Λ Re M)`,
   `K + K⁻¹ − 2 = D`);
+* `norm_le_cs_core`: the first stage of Lemma 2.3, `|Λ| ≤ c*` without the quadratic estimate (2.2);
 * `one_level_transfer`: Lemma 2.3 in its pointwise form with the order of the constants of the proof: for the constants
   `C, C₀, c*` and every `B ≥ 4π + 2 C c*` there are `η₀ > 0` and thresholds so that `R ≤ 2B/T` and `w ≤ η₀ Z T` give
   `|Λ| ≤ B/Z`; the bound `4π + 2 C c*` does not depend on `B`, which is the point of the order that "prevents a multiplicative
@@ -69,10 +70,12 @@ standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). No `sorry`, 
 
 * `Base D`: nestedness, the start (2.4), the location (2.2), the radii (2.1); `Pointwise D ρ C C₀ c* Q₀`: the reading of one
   marked cycle at one parameter (Propositions 2.1 and 2.2: the parent logarithm `M` (2.3), the logarithm `Λ` of the comparison
-  (2.5) with the weight `D ≤ C₀ q_{i+1} q_{i+2}`, and `Re Λ ≤ C|Λ|²` (2.2)); `Analytic D Q δ`: `Base` with the one-step
-  transfer;
-* `step_of_pointwise`: the one-step transfer **derived** from `Pointwise` by `one_level_transfer`;
-* `backward`: Theorem 2.4, the downward induction from plane `b` to plane `0` at a fixed depth `d`;
+  (2.5) with the weight `E ≤ C₀ N p² = C₀ q_{i+1} q_{i+2}²` of one step, and `Re Λ ≤ C|Λ|²` (2.2), which is read only under
+  `R_{i,i+d;n} ≤ c*` on the whole copy); `Analytic D Q δ`: `Base` with the one-step transfer; both in the index range
+  `d ≥ 3`, `i + d + 2 ≤ n` of Theorem 2.4;
+* `step_of_pointwise`: the one-step transfer **derived** from `Pointwise` by `one_level_transfer`, in the two stages of the
+  proof of Lemma 2.3: first `|Λ| ≤ c*` (2.9) at every parameter, hence `R_{i,i+d;n} ≤ c*` on the whole copy, and only then (2.2);
+* `backward`: Theorem 2.4, the downward induction from plane `b` (with `b + d + 1 ≤ n`) to plane `0` at a fixed depth `d ≥ 3`;
 * `gap_of_monotone`, `gap_of_growth`: the gap condition (2.12) from nondecreasing denominators (proof of Theorem A) and from
   the growth hypothesis (2.13) (Corollary 2.5, written without a fractional power); `exampleQ_growth`: the example
   `q(2k−1) = k⁵ + 2`, `q(2k) = k³ + 2` (unbounded ratios) satisfies (2.13);
@@ -111,4 +114,7 @@ None of this gives Lemma G or Lemma D; the preprint says so too.
    components (needs the straightening at centers, computable by Newton on the tuned center).
 3. Q21 is done for the combinatorial part; the analytic estimates have no Lean statement yet (the multiplier of a marked cycle and
    the root charts are not in Mathlib; the repository has the quadratic family in `Yoccoz/`).
-4. Q22: test (A) and (B) of Part II numerically on small chains with a large drop in the denominators.
+4. Q22: test (A) and (B) of Part II numerically on chains with a large drop in the denominators. The ranges matter: (A) is
+   stated for `b ≥ 1` and `b + d ≤ j ≤ n − 2` with `d ≥ 4`, so it needs `n ≥ 7` (the chain `(6,3,6,3)` illustrates a drop
+   but is too short), and (B) needs in addition the logarithmic separation `m − b ≥ K ℓ_b`. Sampling at centers explores the
+   mechanism only: `R_{i,j;n}` is a maximum over the full copy.
