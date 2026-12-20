@@ -599,7 +599,7 @@ OBJECTS: tuple[Obj, ...] = (
         "unit but the identity and the exchange of the digits (complex conjugation).",
         ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite",
          "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge", "Research/HalfLimb",
-         "Research/ChebyshevJulia"),
+         "Research/ChebyshevJulia", "Research/CuspRays"),
     ),
     Obj(
         "wave",
@@ -733,6 +733,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The rays 1/3 and 2/3 along the real segment", "copies"),
     ("The second wake around the tip", "copies"),
     ("The cusp is not a landing point", "copies"),
+    ("The ray 1/4 does not land at the cusp", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

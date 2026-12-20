@@ -622,6 +622,57 @@ theorem quarter_not_mem_rayAccum_five_twelfths : (1 / 4 : ℂ) ∉ rayAccum (5 /
     have h2 : n < 2 := by exact_mod_cast (by push_cast at hn; linarith : (n : ℝ) < 2)
     omega
 
+/-- At the cusp the only fixed point of `f^3` with multiplier `1` is the parabolic fixed point `1/2`
+(the Bezout identity of `f^3(z) - z` and `(f^3)'(z) - 1`, whose greatest common divisor is `z - 1/2`). -/
+lemma parabolic_three_quarter {z : ℂ} (hfix : (fc (1 / 4))^[3] z = z)
+    (hd : deriv ((fc (1 / 4))^[3]) z = 1) : z = 1 / 2 := by
+  have hfun : (fc (1 / 4 : ℂ))^[3] = fun z => ((z ^ 2 + 1 / 4) ^ 2 + 1 / 4) ^ 2 + 1 / 4 := by
+    funext z; simp [fc]
+  have hder : HasDerivAt (fun z : ℂ => ((z ^ 2 + 1 / 4) ^ 2 + 1 / 4) ^ 2 + 1 / 4)
+      (2 * ((z ^ 2 + 1 / 4) ^ 2 + 1 / 4) * (2 * (z ^ 2 + 1 / 4) * (2 * z))) z := by
+    have h1 : HasDerivAt (fun z : ℂ => z ^ 2 + 1 / 4) (2 * z) z := by
+      simpa using (hasDerivAt_pow 2 z).add_const (1 / 4 : ℂ)
+    have h2 := (h1.pow 2).add_const (1 / 4 : ℂ)
+    have h3 := (h2.pow 2).add_const (1 / 4 : ℂ)
+    convert h3 using 1
+    simp only [Nat.cast_ofNat, Pi.pow_apply]
+    ring
+  rw [hfun] at hfix hd
+  rw [hder.deriv] at hd
+  simp only at hfix
+  linear_combination
+    (-4 * z ^ 5 / 9 - 2 * z ^ 4 / 9 - 7 * z ^ 3 / 9 - 5 * z ^ 2 / 18 - z / 2 - 4 / 3) * hfix +
+    (z ^ 6 / 18 + z ^ 5 / 36 + z ^ 4 / 9 + z ^ 3 / 24 + 29 * z ^ 2 / 288 + 35 * z / 192 + 7 / 192) * hd
+
+/-- **Periodic rays of period at most `3` do not land at the cusp**, unless their angle is an integer: the
+ray lands at a parabolic point of period dividing `3`, which at `c = 1/4` is only `1/2`, where the ray `0`
+lands. -/
+theorem quarter_not_mem_rayAccum_periodic {φ : ℚ} {p : ℕ} (hp1 : 1 ≤ p) (hp3 : p ≤ 3) {m : ℤ}
+    (hm : (2 : ℝ) ^ p * φ = φ + m) (hφ : ¬ ∃ n : ℤ, (φ : ℝ) = n) : (1 / 4 : ℂ) ∉ rayAccum φ := by
+  intro hc
+  have hM := rayAccum_subset_mandelbrot _ hc
+  obtain ⟨z, hz, hfix, hd⟩ := rayAccum_periodic_parabolic hp1 hm hc
+  have hz2 : z = 1 / 2 := by
+    interval_cases p
+    · exact (parabolic_one_cases hfix hd).2
+    · rcases parabolic_two_cases hfix hd with ⟨-, h⟩ | h
+      · exact h
+      · norm_num at h
+    · exact parabolic_three_quarter hfix hd
+  rw [hz2] at hz
+  exact hφ (dynRay_periodic_landing_integer hM (by norm_num) (by norm_num)
+    (dynRay_quarter_zero_lands hM) hp1 hm hz)
+
+/-- **The ray `1/7` does not land at the cusp `1/4`.** -/
+theorem quarter_not_mem_rayAccum_one_seventh : (1 / 4 : ℂ) ∉ rayAccum (1 / 7) := by
+  have h := quarter_not_mem_rayAccum_periodic (φ := 1 / 7) (p := 3) (m := 1) (by norm_num) le_rfl
+    (by push_cast; norm_num) ?_
+  · simpa using h
+  · rintro ⟨n, hn⟩
+    have h1 : (0 : ℤ) < n := by exact_mod_cast (by push_cast at hn; linarith : (0 : ℝ) < n)
+    have h2 : n < 1 := by exact_mod_cast (by push_cast at hn; linarith : (n : ℝ) < 1)
+    omega
+
 lemma dynRay_add_int (c : ℂ) (θ : ℝ) (k : ℤ) {s : ℝ} (hs : 0 < s) :
     dynRay c (θ + k) s = dynRay c θ s := by
   show psiU c (paraRayPt _ s) = psiU c (paraRayPt _ s)

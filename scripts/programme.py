@@ -68,6 +68,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.quarter_not_mem_rayAccum_sixth",
     "MLC.Quadratic.quarter_not_mem_rayAccum_one_twelfth",
     "MLC.Quadratic.quarter_not_mem_rayAccum_five_twelfths",
+    "MLC.Quadratic.rayAccum_quarter_cases'",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (
