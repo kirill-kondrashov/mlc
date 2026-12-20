@@ -262,6 +262,7 @@ FOUNDATION_THEOREMS = {
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
         "phiMExt_conj", "paraRay_one_third_lands",
+        "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
     )
 }
 WAVE_THEOREMS = {
@@ -1062,6 +1063,15 @@ PROGRESS_MILESTONES = (
      "(the cusp 1/4 is excluded: near the parabolic point 1/2, f(1/2 + u) = 1/2 + u + u² keeps the side "
      "of the real axis, while f exchanges the mirror rays 1/3 and 2/3)",
      FOUNDATION_THEOREMS["paraRay_one_third_lands"], 1),
+    ("Foundations · at a Misiurewicz landing point c₀ of the parameter ray θ (the periodic image ray "
+     "lands at a repelling point) the dynamical ray θ of f_{c₀} lands at the critical value c₀; the tail "
+     "of a periodic or preperiodic ray stays uniformly close to its repelling landing point for every c "
+     "near c₀, inside M or not",
+     FOUNDATION_THEOREMS["dynRay_lands_at_paraRay_landing"], 1),
+    ("Foundations · whether two preperiodic rays land together is locally constant in c ∈ M; on a "
+     "preconnected set of non-parabolic parameters where the common landing point is not precritical, "
+     "two preperiodic rays land together everywhere or nowhere",
+     FOUNDATION_THEOREMS["landing_together_dichotomy_preperiodic"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
