@@ -2,6 +2,7 @@ import Mlc.Foundations.FDynConj
 import Mlc.Foundations.FDynPreperiodicLanding
 import Mlc.Research.RealSlice
 import Mlc.Research.ParameterGeometry
+import Mlc.Research.ChebyshevJulia
 
 /-!
 # The `1/2`-limb: its root, its tip, and its connectedness
@@ -453,6 +454,194 @@ theorem third_rays_land_at_fixed_point_real {x : ℝ} (hx : x ∈ Ico (-2 : ℝ)
   · exfalso
     obtain ⟨z, h1, h2⟩ := third_rays_land_together_neg_two (hTM h2T)
     exact h _ h2T z z h1 h2 rfl
+
+/-! ## Candidate landing points of the rays `1/6`, `1/4`, `1/12`, `5/12`
+
+The deeper wakes around the tip `-2` are bounded by preperiodic rays whose images have period `1` or
+`2`. By `iterate_eq_or_parabolic`, an accumulation point of such a ray is a parabolic parameter of
+period dividing `2` (`1/4` or `-3/4`) or satisfies the Misiurewicz equation, whose factors are listed
+below; the centres `0` and `-1` are interior and drop out. -/
+
+lemma neg_one_mem_interior : (-1 : ℂ) ∈ interior MandelbrotSet :=
+  periodic_critical_mem_interior (p := 2) (by norm_num) (by norm_num [fc])
+
+lemma zero_mem_interior : (0 : ℂ) ∈ interior MandelbrotSet :=
+  periodic_critical_mem_interior (p := 1) le_rfl (by simp [fc])
+
+lemma eq_I_or_neg_I {c : ℂ} (h : c ^ 2 + 1 = 0) : c = I ∨ c = -I := by
+  have : (c - I) * (c + I) = 0 := by linear_combination h - I_sq
+  rcases mul_eq_zero.1 this with h | h
+  · exact Or.inl (by linear_combination h)
+  · exact Or.inr (by linear_combination h)
+
+/-- A preperiodic ray whose image has period `2`: its accumulation points are Misiurewicz or `1/4`,
+`-3/4`. -/
+lemma rayAccum_period_two_cases {θ : ℝ} {k : ℕ} {m : ℤ}
+    (hm : (2 : ℝ) ^ (k + 2) * θ = 2 ^ k * θ + m) {c : ℂ} (hc : c ∈ rayAccum θ) :
+    (fc c)^[k + 2] c = (fc c)^[k] c ∨ c = 1 / 4 ∨ c = -3 / 4 := by
+  rcases iterate_eq_or_parabolic (by norm_num) hm hc with h | ⟨z, -, hfix, hd⟩
+  · exact Or.inl h
+  · rcases parabolic_two_cases hfix hd with ⟨h, -⟩ | h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr h)
+
+/-- **The landing point of the ray `1/6`** is `-2`, `±i`, or one of the parabolic parameters `1/4`,
+`-3/4`. -/
+theorem rayAccum_sixth_cases {c : ℂ} (hc : c ∈ rayAccum (1 / 6)) :
+    c = -2 ∨ c = I ∨ c = -I ∨ c = 1 / 4 ∨ c = -3 / 4 := by
+  have hm : (2 : ℝ) ^ (1 + 2) * (1 / 6) = 2 ^ 1 * (1 / 6) + ((1 : ℤ) : ℝ) := by norm_num
+  rcases rayAccum_period_two_cases hm hc with h | h
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at h
+    have hfac : (c + 2) * (c + 1) ^ 2 * c ^ 3 * (c ^ 2 + 1) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 hfac with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · rcases mul_eq_zero.1 h with h | h
+        · exact Or.inl (by linear_combination h)
+        · have : c = -1 := by linear_combination pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h
+          exact absurd (this ▸ neg_one_mem_interior) (rayAccum_not_mem_interior hc)
+      · have : c = 0 := pow_eq_zero_iff (n := 3) (by norm_num) |>.1 h
+        exact absurd (this ▸ zero_mem_interior) (rayAccum_not_mem_interior hc)
+    · rcases eq_I_or_neg_I h with h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr h))
+
+/-- **The landing point of the ray `1/4`** is `-2`, a root of `c³ + 2c² + 2c + 2` (the real root
+`≈ -1.5437` or the pair `≈ -0.2282 ± 1.1151 i`), or the cusp `1/4`. -/
+theorem rayAccum_quarter_cases {c : ℂ} (hc : c ∈ rayAccum (1 / 4)) :
+    c = -2 ∨ c ^ 3 + 2 * c ^ 2 + 2 * c + 2 = 0 ∨ c = 1 / 4 := by
+  have hm : (2 : ℝ) ^ (2 + 1) * (1 / 4) = 2 ^ 2 * (1 / 4) + ((1 : ℤ) : ℝ) := by norm_num
+  rcases iterate_eq_or_parabolic (by norm_num) hm hc with h | ⟨z, -, hfix, hd⟩
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at h
+    have hfac : (c + 2) * c ^ 4 * (c ^ 3 + 2 * c ^ 2 + 2 * c + 2) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 hfac with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · exact Or.inl (by linear_combination h)
+      · have : c = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.1 h
+        exact absurd (this ▸ zero_mem_interior) (rayAccum_not_mem_interior hc)
+    · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr (parabolic_one_cases hfix hd).1)
+
+/-- The Misiurewicz equation `f^4(c) = f^2(c)` of the rays `1/12` and `5/12`, without the centres. -/
+lemma rayAccum_twelfths_cases {θ : ℝ} {m : ℤ} (hm : (2 : ℝ) ^ (2 + 2) * θ = 2 ^ 2 * θ + m) {c : ℂ}
+    (hc : c ∈ rayAccum θ) :
+    c = -2 ∨ c = I ∨ c = -I ∨ c ^ 3 + c ^ 2 - c + 1 = 0 ∨ c ^ 3 + 2 * c ^ 2 + 2 * c + 2 = 0 ∨
+      c = 1 / 4 ∨ c = -3 / 4 := by
+  rcases rayAccum_period_two_cases hm hc with h | h
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at h
+    have hfac : (c + 2) * (c + 1) ^ 3 * c ^ 4 * (c ^ 2 + 1) * (c ^ 3 + c ^ 2 - c + 1) *
+        (c ^ 3 + 2 * c ^ 2 + 2 * c + 2) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 hfac with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · rcases mul_eq_zero.1 h with h | h
+        · rcases mul_eq_zero.1 h with h | h
+          · rcases mul_eq_zero.1 h with h | h
+            · exact Or.inl (by linear_combination h)
+            · have : c = -1 := by linear_combination pow_eq_zero_iff (n := 3) (by norm_num) |>.1 h
+              exact absurd (this ▸ neg_one_mem_interior) (rayAccum_not_mem_interior hc)
+          · have : c = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.1 h
+            exact absurd (this ▸ zero_mem_interior) (rayAccum_not_mem_interior hc)
+        · rcases eq_I_or_neg_I h with h | h
+          · exact Or.inr (Or.inl h)
+          · exact Or.inr (Or.inr (Or.inl h))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  · rcases h with h | h
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+
+/-- **The landing point of the ray `1/12`**: `-2`, `±i`, a root of `c³ + c² - c + 1` or of
+`c³ + 2c² + 2c + 2`, or `1/4`, `-3/4`. -/
+theorem rayAccum_one_twelfth_cases {c : ℂ} (hc : c ∈ rayAccum (1 / 12)) :
+    c = -2 ∨ c = I ∨ c = -I ∨ c ^ 3 + c ^ 2 - c + 1 = 0 ∨ c ^ 3 + 2 * c ^ 2 + 2 * c + 2 = 0 ∨
+      c = 1 / 4 ∨ c = -3 / 4 :=
+  rayAccum_twelfths_cases (m := 1) (by norm_num) hc
+
+/-- **The landing point of the ray `5/12`** (the second wake around `-2`): the same candidates as for
+`1/12`. -/
+theorem rayAccum_five_twelfths_cases {c : ℂ} (hc : c ∈ rayAccum (5 / 12)) :
+    c = -2 ∨ c = I ∨ c = -I ∨ c ^ 3 + c ^ 2 - c + 1 = 0 ∨ c ^ 3 + 2 * c ^ 2 + 2 * c + 2 = 0 ∨
+      c = 1 / 4 ∨ c = -3 / 4 :=
+  rayAccum_twelfths_cases (m := 5) (by norm_num) hc
+
+lemma dynRay_add_int (c : ℂ) (θ : ℝ) (k : ℤ) {s : ℝ} (hs : 0 < s) :
+    dynRay c (θ + k) s = dynRay c θ s := by
+  show psiU c (paraRayPt _ s) = psiU c (paraRayPt _ s)
+  rw [(paraRayPt_eq_iff hs hs).2 ⟨rfl, k, rfl⟩]
+
+/-- For real `c < -3/4` both fixed points of `f_c` are repelling for `f_c^2`. -/
+lemma one_lt_norm_deriv_two_of_fixed {x : ℝ} (hx : x < -3 / 4) {z : ℂ} (hz : fc (x : ℂ) z = z) :
+    1 < ‖deriv ((fc (x : ℂ))^[2]) z‖ := by
+  have hfun : (fc (x : ℂ))^[2] = fun z : ℂ => (z ^ 2 + x) ^ 2 + x := by funext z; simp [fc]
+  have hder : HasDerivAt (fun z : ℂ => (z ^ 2 + x) ^ 2 + x) (2 * (z ^ 2 + x) * (2 * z)) z := by
+    have h1 : HasDerivAt (fun z : ℂ => z ^ 2 + x) (2 * z) z := by
+      simpa using (hasDerivAt_pow 2 z).add_const (x : ℂ)
+    have h2 := (h1.pow 2).add_const (x : ℂ)
+    simpa [pow_one, mul_comm, mul_left_comm, mul_assoc] using h2
+  have hz' : z ^ 2 + x = z := by simpa [fc] using hz
+  rw [hfun, hder.deriv, hz']
+  set t := Real.sqrt (1 - 4 * x)
+  have ht2 : 2 < t := by
+    rw [show (2 : ℝ) = Real.sqrt 4 by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
+  have htt : (t : ℂ) ^ 2 = 1 - 4 * x := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt (by linarith)]; push_cast; ring
+  have hprod : (2 * z - 1 - t) * (2 * z - 1 + t) = 0 := by linear_combination 4 * hz' - htt
+  have hreal : ∃ u : ℝ, 1 < |u| ∧ 2 * z = u := by
+    rcases mul_eq_zero.1 hprod with h | h
+    · exact ⟨1 + t, by rw [abs_of_pos (by linarith)]; linarith, by push_cast; linear_combination h⟩
+    · exact ⟨1 - t, by rw [abs_of_neg (by linarith)]; linarith, by push_cast; linear_combination h⟩
+  obtain ⟨u, hu, hzu⟩ := hreal
+  have e : 2 * z * (2 * z) = ((u ^ 2 : ℝ) : ℂ) := by rw [hzu]; push_cast; ring
+  rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg u)]
+  nlinarith [abs_nonneg u, sq_abs u]
+
+/-- **A real landing point of the ray `5/12` in `[-2, -3/4)` is the real root `≈ -1.5437` of
+`c³ + 2c² + 2c + 2`.** At such a parameter `L` the rays `1/3`, `2/3` land at a repelling fixed point
+(`third_rays_land_at_fixed_point_real`), so the dynamical ray `5/12` lands at `L`
+(`dynRay_lands_at_paraRay_landing`) and `f_L^2(L)` is that fixed point; hence `f_L^3(L) = f_L^2(L)`, and
+`L = -2` is excluded because there the ray `2/3` lands at `2 cos (4π/3) = -1 ≠ f_{-2}^2(-2) = 2`
+(`dynRay_neg_two_lands`). This excludes the real root `≈ -1.8393` of `c³ + c² - c + 1` and the tip
+`-2` left by `rayAccum_five_twelfths_cases`. -/
+theorem real_five_twelfths_landing {x : ℝ} (hx : x ∈ Ico (-2 : ℝ) (-3 / 4))
+    (hpara : Tendsto (paraRay (5 / 12)) (𝓝[>] 1) (𝓝 (x : ℂ))) :
+    x ^ 3 + 2 * x ^ 2 + 2 * x + 2 = 0 := by
+  obtain ⟨z, -, h2, hfz⟩ := third_rays_land_at_fixed_point_real hx
+  have hM : (x : ℂ) ∈ MandelbrotSet := mem_mandelbrot_of_tendsto hpara
+  have h2' : Tendsto (fun s : ℝ => dynRay (x : ℂ) (2 ^ 2 * (5 / 12)) s) (𝓝[>] 1) (𝓝 z) := by
+    refine h2.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    rw [show (2 : ℝ) ^ 2 * (5 / 12) = 2 / 3 + ((1 : ℤ) : ℝ) by norm_num,
+      dynRay_add_int _ _ _ (by linarith [show (1 : ℝ) < s from hs])]
+  have hdyn := dynRay_lands_at_paraRay_landing (k := 2) (p := 2) (m := 5) (by norm_num)
+    (by norm_num) hpara h2' (one_lt_norm_deriv_two_of_fixed hx.2 hfz)
+  have hit := iterate_landing hM 2 hdyn h2'
+  have h3 : (fc (x : ℂ))^[3] (x : ℂ) = (fc (x : ℂ))^[2] (x : ℂ) := by
+    rw [Function.iterate_succ_apply', hit, hfz]
+  simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at h3
+  have hfac : ((x + 2) * x ^ 4 * (x ^ 3 + 2 * x ^ 2 + 2 * x + 2) : ℝ) = 0 := by
+    have : ((x : ℂ) + 2) * (x : ℂ) ^ 4 * ((x : ℂ) ^ 3 + 2 * (x : ℂ) ^ 2 + 2 * x + 2) = 0 := by
+      linear_combination h3
+    exact_mod_cast this
+  rcases mul_eq_zero.1 hfac with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · exfalso
+      have hx2 : (x : ℂ) = -2 := by rw [show x = -2 by linarith]; push_cast; ring
+      rw [hx2] at h2 hit
+      have hz := tendsto_nhds_unique h2 (MLC.Research.dynRay_neg_two_lands (2 / 3))
+      have hcos : Real.cos (2 * Real.pi * (2 / 3)) = -1 / 2 := by
+        rw [show 2 * Real.pi * (2 / 3) = Real.pi / 3 + Real.pi by ring, Real.cos_add_pi,
+          Real.cos_pi_div_three]
+        norm_num
+      rw [hcos] at hz
+      simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at hit
+      rw [hz] at hit
+      have := congrArg Complex.re hit
+      norm_num at this
+    · have : x = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.1 h
+      linarith [hx.2]
+  · exact h
 
 end
 

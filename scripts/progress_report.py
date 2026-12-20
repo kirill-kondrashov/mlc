@@ -145,6 +145,9 @@ WAKE_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_of_shrinking_wak
 REAL_SEGMENT_RAYS_THEOREM = re.compile(
     r"^\s*theorem\s+third_rays_land_at_fixed_point_real\b", re.MULTILINE
 )
+REAL_FIVE_TWELFTHS_THEOREM = re.compile(
+    r"^\s*theorem\s+real_five_twelfths_landing\b", re.MULTILINE
+)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -439,6 +442,11 @@ PROGRESS_MILESTONES = (
      "angles 1/3 and 2/3 land together at a fixed point of f_c (mirror rays, real fixed points of f² at "
      "the tip, and the landing dichotomy on the segment); a first step of the parameter–dynamical link "
      "inside the 1/2-limb", REAL_SEGMENT_RAYS_THEOREM, 1),
+    ("The second wake around the tip, real case: the landing points of the parameter rays 1/6, 1/4, "
+     "1/12 and 5/12 are reduced to explicit roots and the parabolic parameters 1/4, −3/4, and a real "
+     "landing point of the ray 5/12 in [−2, −3/4) is the real root −1.5437 of c³ + 2c² + 2c + 2; at the "
+     "tip the Böttcher coordinate is the Joukowski map and the ray θ of f_{−2} lands at 2 cos 2πθ",
+     REAL_FIVE_TWELFTHS_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

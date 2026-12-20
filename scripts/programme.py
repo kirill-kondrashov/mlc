@@ -60,6 +60,11 @@ NEST_ROOTS = (
     "MLC.Quadratic.isConnected_halfLimb",
     "MLC.Quadratic.locallyConnectedAt_of_shrinking_wakes",
     "MLC.Quadratic.third_rays_land_at_fixed_point_real",
+    "MLC.Quadratic.rayAccum_sixth_cases",
+    "MLC.Quadratic.rayAccum_quarter_cases",
+    "MLC.Quadratic.rayAccum_one_twelfth_cases",
+    "MLC.Quadratic.rayAccum_five_twelfths_cases",
+    "MLC.Quadratic.real_five_twelfths_landing",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

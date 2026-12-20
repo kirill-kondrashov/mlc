@@ -2032,8 +2032,8 @@
    "difficulty": 1,
    "sources": [
     {
-     "ref": "Mlc/Research/ChebyshevWitness.lean",
-     "url": "repo:Mlc/Research/ChebyshevWitness.lean",
+     "ref": "Mlc/Research/ChebyshevJulia.lean",
+     "url": "repo:Mlc/Research/ChebyshevJulia.lean",
      "verified": true,
      "what": "neg_two_K_eq: K (-2) is the interval [-2, 2]."
     }

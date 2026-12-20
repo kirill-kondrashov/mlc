@@ -598,7 +598,8 @@ OBJECTS: tuple[Obj, ...] = (
         "nest shrink, and the monoid of tunings, acting on binary words by substitution, has no "
         "unit but the identity and the exchange of the digits (complex conjugation).",
         ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite",
-         "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge", "Research/HalfLimb"),
+         "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge", "Research/HalfLimb",
+         "Research/ChebyshevJulia"),
     ),
     Obj(
         "wave",
@@ -730,6 +731,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The 1/2-limb located", "copies"),
     ("Shrinking wakes give local connectivity in the weak sense", "nest"),
     ("The rays 1/3 and 2/3 along the real segment", "copies"),
+    ("The second wake around the tip", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),
