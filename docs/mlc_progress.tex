@@ -216,7 +216,18 @@ B\"ottcher coordinate is unique (\texttt{FDynConj.lean}); the parameter rays of 
 \(2/3\) land at the root \(-3/4\), the ray of angle \(1/2\) at \(-2\) and the ray of angle \(0\) at
 \(1/4\); \(-2\) lies in the wake of the \(1/2\)-limb, and \(M\) meets the closure of every wake in a
 connected set (\texttt{HalfLimb.lean}); wakes around \(-2\) whose closed limbs shrink to \(-2\) make
-\(M\) connected im kleinen at \(-2\) (\texttt{locallyConnectedAt\_of\_shrinking\_wakes}). Missing:
+\(M\) connected im kleinen at \(-2\) (\texttt{locallyConnectedAt\_of\_shrinking\_wakes}). The seed of
+the parameter--dynamical link is proved (\texttt{FDynPreperiodicLanding.lean}): the tail of a periodic
+or preperiodic ray stays uniformly close to its repelling landing point for every \(c\) near
+\(c_0\), inside \(M\) or not; if the parameter ray of angle \(\theta\) lands at a Misiurewicz
+parameter \(c_0\), the dynamical ray of angle \(\theta\) of \(f_{c_0}\) lands at the critical value
+\(c_0\); and two preperiodic rays land together on all or none of a preconnected set of
+non-parabolic parameters. For \(\theta=5/12\) the landing point is reduced by algebra to \(-3/4\)
+and the roots of \(c^3+2c^2+2c+2\), \(c^3+c^2-c+1\) and \(c^2+1\); the real root \(-1.5437\) of the
+first cubic is the expected one, and excluding the others needs two classical facts that are not yet
+formalized: a strictly preperiodic parameter ray does not land at a parabolic parameter (here
+\(1/4\) or \(-3/4\)), and a Misiurewicz parameter whose dynamical ray of angle \(\theta\) lands at
+its critical value is the landing point of the parameter ray of angle \(\theta\). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the
