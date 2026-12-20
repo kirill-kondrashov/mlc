@@ -58,6 +58,7 @@ NEST_ROOTS = (
     "MLC.Research.RayBridge.isConnected_compl_mandelbrot_via_ray",
     "MLC.Research.RayBridge.mlc_iff_multibrot",
     "MLC.Quadratic.isConnected_halfLimb",
+    "MLC.Quadratic.locallyConnectedAt_of_shrinking_wakes",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

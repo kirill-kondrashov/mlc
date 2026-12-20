@@ -1,5 +1,6 @@
 import Mlc.Foundations.FDynConj
 import Mlc.Research.RealSlice
+import Mlc.Research.ParameterGeometry
 
 /-!
 # The `1/2`-limb: its root, its tip, and its connectedness
@@ -327,6 +328,43 @@ theorem neg_two_mem_halfWake : (-2 : ℂ) ∈ halfWake := by
 theorem isConnected_halfLimb : IsConnected (MandelbrotSet ∩ closure halfWake) :=
   ⟨⟨-2, mem_mandelbrot_of_tendsto paraRay_half_lands, subset_closure neg_two_mem_halfWake⟩,
     isPreconnected_mandelbrot_inter_closure_wake paraRay_one_third_lands paraRay_two_thirds_lands⟩
+
+
+/-! ## Shrinking wakes give local connectivity in the weak sense -/
+
+/-- **Wakes that shrink to a parameter make `M` connected im kleinen there.** If `c₀` lies in the
+wakes `W_n` of pairs of parameter rays landing at common points, and the closed limbs
+`M ∩ closure W_n` shrink to `c₀`, then every neighbourhood of `c₀` in `M` contains a connected one
+(the closed limbs are connected by `isPreconnected_mandelbrot_inter_closure_wake`, and they are
+neighbourhoods of `c₀` because the wakes are open). The open form of Lemma T needs, in addition,
+that `M` meet the open wakes in connected sets. -/
+theorem locallyConnectedAt_of_shrinking_wakes {c₀ : ℂ} (hc₀ : c₀ ∈ MandelbrotSet)
+    (θ₁ θ₂ : ℕ → ℝ) (c : ℕ → ℂ)
+    (h₁ : ∀ n, Tendsto (paraRay (θ₁ n)) (𝓝[>] 1) (𝓝 (c n)))
+    (h₂ : ∀ n, Tendsto (paraRay (θ₂ n)) (𝓝[>] 1) (𝓝 (c n)))
+    (hmem : ∀ n, c₀ ∈ wake (θ₁ n) (θ₂ n) (c n))
+    (hshrink : ∀ ε > 0, ∃ n, MandelbrotSet ∩ closure (wake (θ₁ n) (θ₂ n) (c n)) ⊆ ball c₀ ε) :
+    MLC.Research.LocallyConnectedAtSet MandelbrotSet ⟨c₀, hc₀⟩ := by
+  intro U hU
+  obtain ⟨ε, hε, hball⟩ : ∃ ε > 0, ∀ x : MandelbrotSet, dist x.1 c₀ < ε → x ∈ U := by
+    obtain ⟨ε, hε, h⟩ := Metric.mem_nhds_iff.1 hU
+    exact ⟨ε, hε, fun x hx => h (by simpa [Subtype.dist_eq] using hx)⟩
+  obtain ⟨n, hn⟩ := hshrink ε hε
+  set W := wake (θ₁ n) (θ₂ n) (c n)
+  refine ⟨{x : MandelbrotSet | x.1 ∈ closure W}, ?_, ?_, ?_⟩
+  · have hWo : IsOpen W := isOpen_wake (h₁ n) (h₂ n)
+    have hopen : IsOpen {x : MandelbrotSet | x.1 ∈ W} := hWo.preimage continuous_subtype_val
+    exact Filter.mem_of_superset (hopen.mem_nhds (hmem n)) (fun x hx => subset_closure hx)
+  · have himg : ((↑) : MandelbrotSet → ℂ) '' {x : MandelbrotSet | x.1 ∈ closure W} =
+        MandelbrotSet ∩ closure W := by
+      ext z
+      constructor
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x.2, hx⟩
+      · rintro ⟨hz, hzW⟩; exact ⟨⟨z, hz⟩, hzW, rfl⟩
+    rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, himg]
+    exact isPreconnected_mandelbrot_inter_closure_wake (h₁ n) (h₂ n)
+  · intro x hx
+    exact hball x (by simpa [dist_eq_norm] using hn ⟨x.2, hx⟩)
 
 end
 

@@ -727,6 +727,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The real slice of the Mandelbrot set", "copies"),
     ("Girving's ray library joined to the tree", "copies"),
     ("The 1/2-limb located", "copies"),
+    ("Shrinking wakes give local connectivity in the weak sense", "nest"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

@@ -138,6 +138,7 @@ FIELD_INDEPENDENCE_THEOREM = re.compile(
 TRANSFER_TIGHT_THEOREM = re.compile(
     r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
 )
+WAKE_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_of_shrinking_wakes\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -420,6 +421,9 @@ PROGRESS_MILESTONES = (
      "the cusp 1/4, the tip lies in the wake of the rays 1/3 and 2/3 at the root −3/4, and the closed "
      "limb M ∩ closure(wake) is connected; the first wake around the tip, where Lemma T is to be closed",
      HALF_LIMB_THEOREM, 1),
+    ("Shrinking wakes give local connectivity in the weak sense: if a parameter lies in wakes of ray "
+     "pairs whose closed limbs shrink to it, M is connected im kleinen there; the open form that Lemma T "
+     "asks for needs, in addition, M connected in the open wakes", WAKE_LC_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

@@ -713,6 +713,7 @@
    "by": "none",
    "evidence": [
     "done: the first wake. The rays 1/3, 2/3 land at the root -3/4, the ray 1/2 lands at -2, -2 lies in the wake, and M meets the closed wake in a connected set (Mlc/Research/HalfLimb.lean: isConnected_halfLimb)",
+    "done: the reduction. Wakes containing -2 whose closed limbs shrink to -2 make M connected im kleinen at -2 (Mlc/Research/HalfLimb.lean: locallyConnectedAt_of_shrinking_wakes); the closed limbs are connected for every wake. So the weak form needs only (i) and (iii) below, and the open form of Lemma T needs (ii) as well",
     "missing: (i) deeper wakes around -2, bounded by mirror rays landing at real Misiurewicz points; (ii) connectedness of M in the open wake (the landing point has two branches only), needed because Lemma T asks for open pieces; (iii) the shrinking, by the parameter-dynamical link in the wake (landing_together_dichotomy) and the shrinking of the dynamical pieces around the repelling fixed point beta, where the critical value goes after one step at c = -2"
    ],
    "lean": [
