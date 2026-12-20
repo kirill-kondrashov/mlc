@@ -1,4 +1,5 @@
 import Mlc.Foundations.FDynConj
+import Mlc.Foundations.FDynPreperiodicLanding
 import Mlc.Research.RealSlice
 import Mlc.Research.ParameterGeometry
 
@@ -365,6 +366,93 @@ theorem locallyConnectedAt_of_shrinking_wakes {c₀ : ℂ} (hc₀ : c₀ ∈ Man
     exact isPreconnected_mandelbrot_inter_closure_wake (h₁ n) (h₂ n)
   · intro x hx
     exact hball x (by simpa [dist_eq_norm] using hn ⟨x.2, hx⟩)
+
+/-! ## The rays `1/3` and `2/3` along the real segment `[-2, -3/4)` -/
+
+/-- For real `c ∈ M` the dynamical rays of angles `1/3` and `2/3` are mirror images. -/
+lemma dynRay_two_thirds_eq_conj {c : ℂ} (hc : conj c = c) (hM : c ∈ MandelbrotSet) {s : ℝ}
+    (hs : 1 < s) : dynRay c (2 / 3) s = conj (dynRay c (1 / 3) s) := by
+  have e : paraRayPt (2 / 3) s = paraRayPt (-(1 / 3)) s :=
+    (paraRayPt_eq_iff (by linarith) (by linarith)).2 ⟨rfl, 1, by norm_num⟩
+  show psiU c (paraRayPt (2 / 3) s) = _
+  rw [e]
+  exact dynRay_neg hc hM (1 / 3) hs
+
+lemma third_periodic : (2 : ℝ) ^ 2 * (1 / 3) = 1 / 3 + ((1 : ℤ) : ℝ) := by norm_num
+lemma two_thirds_periodic : (2 : ℝ) ^ 2 * (2 / 3) = 2 / 3 + ((2 : ℤ) : ℝ) := by norm_num
+
+/-- The fixed points of `f_{-2}^2` are real. -/
+lemma conj_eq_of_fixed_two_neg_two {z : ℂ} (hz : (fc (-2))^[2] z = z) : conj z = z := by
+  have h : (z - 2) * (z + 1) * ((z + 1 / 2) ^ 2 - ((Real.sqrt 5 / 2 : ℝ) : ℂ) ^ 2) = 0 := by
+    have h5 : ((Real.sqrt 5 / 2 : ℝ) : ℂ) ^ 2 = 5 / 4 := by
+      rw [← Complex.ofReal_pow, div_pow, Real.sq_sqrt (by norm_num)]; push_cast; ring
+    rw [h5]
+    simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id, fc] at hz
+    linear_combination hz
+  rcases mul_eq_zero.1 h with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · rw [sub_eq_zero.1 h]; exact map_ofNat _ 2
+    · rw [eq_neg_of_add_eq_zero_left h, map_neg, map_one]
+  · rw [sq_sub_sq] at h
+    rcases mul_eq_zero.1 h with h | h
+    · have : z = ((-(Real.sqrt 5 / 2) - 1 / 2 : ℝ) : ℂ) := by push_cast at h ⊢; linear_combination h
+      rw [this, Complex.conj_ofReal]
+    · have : z = ((Real.sqrt 5 / 2 - 1 / 2 : ℝ) : ℂ) := by push_cast at h ⊢; linear_combination h
+
+      rw [this, Complex.conj_ofReal]
+
+/-- At the tip `-2` the rays `1/3` and `2/3` land at one point. -/
+lemma third_rays_land_together_neg_two (hM : (-2 : ℂ) ∈ MandelbrotSet) :
+    ∃ z, Tendsto (fun s : ℝ => dynRay (-2) (1 / 3) s) (𝓝[>] 1) (𝓝 z) ∧
+      Tendsto (fun s : ℝ => dynRay (-2) (2 / 3) s) (𝓝[>] 1) (𝓝 z) := by
+  have hc : conj (-2 : ℂ) = -2 := by rw [map_neg, map_ofNat]
+  obtain ⟨z, hz, hfix, -⟩ := dynRay_lands_periodic hM (by norm_num) third_periodic
+  refine ⟨z, hz, ?_⟩
+  have h2 : Tendsto (fun s : ℝ => conj (dynRay (-2) (1 / 3) s)) (𝓝[>] 1) (𝓝 (conj z)) :=
+    (Complex.continuous_conj.tendsto z).comp hz
+  rw [conj_eq_of_fixed_two_neg_two hfix] at h2
+  refine h2.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  exact (dynRay_two_thirds_eq_conj hc hM hs).symm
+
+/-- **Along the real segment `[-2, -3/4)` the rays `1/3` and `2/3` land together, at a fixed point.**
+The segment lies in `M`, has no parabolic parameter of period dividing `2`, and the rays land together
+at `-2`; the dichotomy does the rest, and `f` exchanges the two rays, so their common landing point is
+fixed. -/
+theorem third_rays_land_at_fixed_point_real {x : ℝ} (hx : x ∈ Ico (-2 : ℝ) (-3 / 4)) :
+    ∃ z, Tendsto (fun s : ℝ => dynRay (x : ℂ) (1 / 3) s) (𝓝[>] 1) (𝓝 z) ∧
+      Tendsto (fun s : ℝ => dynRay (x : ℂ) (2 / 3) s) (𝓝[>] 1) (𝓝 z) ∧ fc (x : ℂ) z = z := by
+  set T : Set ℂ := (fun y : ℝ => (y : ℂ)) '' Ico (-2 : ℝ) (-3 / 4) with hT
+  have hTM : T ⊆ MandelbrotSet := by
+    rintro _ ⟨y, hy, rfl⟩
+    have hmem : y ∈ Icc (-2 : ℝ) (1 / 4) := ⟨hy.1, by linarith [hy.2]⟩
+    rw [← mandelbrot_real_slice] at hmem
+    exact hmem
+  have hTF : ∀ c ∈ T, c ∉ {c : ℂ | ∃ z, (fc c)^[2] z = z ∧ deriv ((fc c)^[2]) z = 1} := by
+    rintro _ ⟨y, hy, rfl⟩ ⟨z, hfix, hd⟩
+    rcases parabolic_two_cases hfix hd with ⟨h, -⟩ | h
+    · have h' : (y : ℂ) = 1 / 4 := h
+      have := congrArg Complex.re h'
+      norm_num at this
+      linarith [hy.2]
+    · have h' : (y : ℂ) = -3 / 4 := h
+      have := congrArg Complex.re h'
+      norm_num at this
+      linarith [hy.2]
+  have hTc : IsPreconnected T := isPreconnected_Ico.image _ Complex.continuous_ofReal.continuousOn
+  have h2T : (-2 : ℂ) ∈ T := ⟨-2, ⟨le_rfl, by norm_num⟩, by push_cast; ring⟩
+  have hxT : (x : ℂ) ∈ T := ⟨x, hx, rfl⟩
+  rcases landing_together_dichotomy (by norm_num) third_periodic two_thirds_periodic hTM hTF hTc with
+    h | h
+  · obtain ⟨z, h1, h2⟩ := h _ hxT
+    refine ⟨z, h1, h2, ?_⟩
+    have h2' : Tendsto (fun s : ℝ => dynRay (x : ℂ) (2 ^ 1 * (1 / 3)) s) (𝓝[>] 1) (𝓝 z) := by
+      norm_num; exact h2
+    have := iterate_landing (hTM hxT) 1 h1 h2'
+    simpa using this
+  · exfalso
+    obtain ⟨z, h1, h2⟩ := third_rays_land_together_neg_two (hTM h2T)
+    exact h _ h2T z z h1 h2 rfl
 
 end
 

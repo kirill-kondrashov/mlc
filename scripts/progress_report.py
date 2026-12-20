@@ -139,6 +139,9 @@ TRANSFER_TIGHT_THEOREM = re.compile(
     r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
 )
 WAKE_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_of_shrinking_wakes\b", re.MULTILINE)
+REAL_SEGMENT_RAYS_THEOREM = re.compile(
+    r"^\s*theorem\s+third_rays_land_at_fixed_point_real\b", re.MULTILINE
+)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -425,6 +428,10 @@ PROGRESS_MILESTONES = (
     ("Shrinking wakes give local connectivity in the weak sense: if a parameter lies in wakes of ray "
      "pairs whose closed limbs shrink to it, M is connected im kleinen there; the open form that Lemma T "
      "asks for needs, in addition, M connected in the open wakes", WAKE_LC_THEOREM, 1),
+    ("The rays 1/3 and 2/3 along the real segment: for every real c in [−2, −3/4) the dynamical rays of "
+     "angles 1/3 and 2/3 land together at a fixed point of f_c (mirror rays, real fixed points of f² at "
+     "the tip, and the landing dichotomy on the segment); a first step of the parameter–dynamical link "
+     "inside the 1/2-limb", REAL_SEGMENT_RAYS_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "
