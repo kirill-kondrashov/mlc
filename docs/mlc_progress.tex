@@ -208,6 +208,22 @@ Four further gaps lie behind the table.
         survey.
 \end{itemize}
 
+\paragraph{Toward a boundary closure of Lemma~T: the tip \(c=-2\).}
+Lemma~T at one parameter is the local connectivity of \(M\) there (question Q31), so a closure on a
+subclass of \(\partial M\) is MLC on that subclass. The first target is the tip \(c=-2\) (question Q37).
+Proved: \(\Phi_M\) and the parameter rays commute with complex conjugation, and an inverse
+B\"ottcher coordinate is unique (\texttt{FDynConj.lean}); the parameter rays of angles \(1/3\) and
+\(2/3\) land at the root \(-3/4\), the ray of angle \(1/2\) at \(-2\) and the ray of angle \(0\) at
+\(1/4\); \(-2\) lies in the wake of the \(1/2\)-limb, and \(M\) meets the closure of every wake in a
+connected set (\texttt{HalfLimb.lean}); wakes around \(-2\) whose closed limbs shrink to \(-2\) make
+\(M\) connected im kleinen at \(-2\) (\texttt{locallyConnectedAt\_of\_shrinking\_wakes}). Missing:
+(i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
+(ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
+point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the
+parameter--dynamical link inside the wakes and the shrinking of the dynamical pieces around the
+repelling fixed point \(\beta\).
+
+
 \section{Expected methods}\label{sec:methods}
 
 \textbf{Conclusion.} The methods below are the ones that the sources and the register name for each
