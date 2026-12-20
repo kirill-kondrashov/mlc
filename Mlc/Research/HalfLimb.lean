@@ -1,0 +1,333 @@
+import Mlc.Foundations.FDynConj
+import Mlc.Research.RealSlice
+
+/-!
+# The `1/2`-limb: its root, its tip, and its connectedness
+
+With the conjugation symmetry of `FDynConj.lean`, the rays of angles `0` and `1/2` are real, and the
+first pieces of the parameter plane around the tip `c = -2` are located.
+
+* `paraRay_zero_lands`: the parameter ray of angle `0` lands at the cusp `1/4` (it is periodic of
+  period `1`, so it lands at a parameter where `f_c` has a fixed point of multiplier `1`).
+* `paraRay_half_lands`: the parameter ray of angle `1/2` lands at `-2`. Its landing point is a
+  Misiurewicz parameter with `f_c(c)` fixed (`c = -2`, or the centre `0`, which is interior) or the
+  cusp `1/4`; the cusp is excluded because the rays of angles `0` and `1/2` are both real, so both
+  would fill the half-line `(1/4, ∞)` and meet.
+* `isPreconnected_mandelbrot_inter_closure_wake`: for any two parameter rays landing at one point,
+  `M ∩ closure(wake)` is connected (a clopen piece of it that misses the landing point would be
+  clopen in `M`).
+* `neg_two_mem_halfWake`, `isConnected_halfLimb`: the tip `-2` lies in the wake of the rays `1/3`,
+  `2/3` at the root `-3/4`, and the closed `1/2`-limb `M ∩ closure(wake)` is connected.
+
+This is the start of the closure of Lemma T at the tip `c = -2` (question Q33). What remains for it is
+a sequence of wakes shrinking to `-2` whose intersections with `M` are connected (the landing points
+of their rays must be cut points of `M` with two branches only), and the shrinking itself, which needs
+the parameter–dynamical link inside the wakes (`landing_together_dichotomy`) and the shrinking of the
+dynamical pieces around the repelling fixed point `β`.
+-/
+
+open Complex Filter Topology Set Metric
+open scoped Real ComplexConjugate
+
+namespace MLC.Quadratic
+
+noncomputable section
+
+/-! ## The real rays -/
+
+lemma paraRay_half_im {r : ℝ} (hr : 1 < r) : (paraRay (1 / 2) r).im = 0 := by
+  have h := paraRay_one_sub (1 / 2) hr
+  rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] at h
+  exact Complex.conj_eq_iff_im.1 h.symm
+
+lemma paraRay_zero_im {r : ℝ} (hr : 1 < r) : (paraRay 0 r).im = 0 := by
+  have h := paraRay_one_sub 0 hr
+  rw [sub_zero, show (1 : ℝ) = 0 + ((1 : ℤ) : ℝ) by norm_num, paraRay_add_int _ _ hr] at h
+  exact Complex.conj_eq_iff_im.1 h.symm
+
+lemma deriv_iterate_one_fc (c z : ℂ) : deriv ((fc c)^[1]) z = 2 * z := by
+  have h : HasDerivAt (fun z : ℂ => z ^ 2 + c) (2 * z) z := by
+    simpa using (hasDerivAt_pow 2 z).add_const c
+  have e : (fc c)^[1] = fun z => z ^ 2 + c := by funext z; simp [fc]
+  rw [e, h.deriv]
+
+/-- A fixed point of multiplier `1` exists only at the cusp. -/
+lemma parabolic_one_cases {c z : ℂ} (hfix : (fc c)^[1] z = z) (hd : deriv ((fc c)^[1]) z = 1) :
+    c = 1 / 4 ∧ z = 1 / 2 := by
+  rw [deriv_iterate_one_fc] at hd
+  have hz : z = 1 / 2 := by linear_combination hd / 2
+  refine ⟨?_, hz⟩
+  simp only [Function.iterate_one, fc] at hfix
+  rw [hz] at hfix
+  linear_combination hfix
+
+lemma rayAccum_nonempty_landing (q : ℚ) :
+    ∃ c₀ ∈ rayAccum (q : ℝ), Tendsto (paraRay (q : ℝ)) (𝓝[>] 1) (𝓝 c₀) := by
+  obtain ⟨c₀, hc₀⟩ := (isConnected_rayAccum (q : ℝ)).nonempty
+  exact ⟨c₀, hc₀, paraRay_tendsto_of_subsingleton hc₀ (rayAccum_subsingleton_of_rat q)⟩
+
+/-- **The parameter ray of angle `0` lands at the cusp `1/4`.** -/
+theorem paraRay_zero_lands : Tendsto (paraRay 0) (𝓝[>] 1) (𝓝 (1 / 4)) := by
+  obtain ⟨c₀, hc₀, hland⟩ := rayAccum_nonempty_landing 0
+  simp only [Rat.cast_zero] at hc₀ hland
+  have hm : (2 : ℝ) ^ 1 * 0 = 0 + ((0 : ℤ) : ℝ) := by norm_num
+  obtain ⟨z, -, hfix, hd⟩ := rayAccum_periodic_parabolic (p := 1) le_rfl hm hc₀
+  rw [← (parabolic_one_cases hfix hd).1]
+  exact hland
+
+/-- The real part of a real ray of `M`'s exterior stays on one side of the real slice of `M`, and
+near its landing point at the cusp it is to the right. -/
+lemma re_paraRay_gt_quarter {θ : ℝ} (him : ∀ r : ℝ, 1 < r → (paraRay θ r).im = 0)
+    (hland : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 (1 / 4))) {r : ℝ} (hr : 1 < r) :
+    1 / 4 < (paraRay θ r).re := by
+  have hout : ∀ r : ℝ, 1 < r → (paraRay θ r).re ∉ Icc (-2 : ℝ) (1 / 4) := by
+    intro r hr hmem
+    have hM : (((paraRay θ r).re : ℝ) : ℂ) ∈ MandelbrotSet := by
+      have := mandelbrot_real_slice ▸ hmem
+      exact this
+    have e : (((paraRay θ r).re : ℝ) : ℂ) = paraRay θ r := Complex.ext (by simp) (by simp [him r hr])
+    rw [e] at hM
+    exact paraRay_mem hr hM
+  have hcont : ContinuousOn (fun r => (paraRay θ r).re) (Ioi 1) :=
+    Complex.continuous_re.comp_continuousOn (continuousOn_paraRay θ)
+  -- a point close to the landing point is to the right of the slice
+  obtain ⟨r₀, hr₀, hr₀1⟩ : ∃ r₀ : ℝ, ‖paraRay θ r₀ - 1 / 4‖ < 1 ∧ 1 < r₀ := by
+    obtain ⟨r₀, h1, h2⟩ :=
+      ((hland.eventually (Metric.ball_mem_nhds (1 / 4 : ℂ) one_pos)).and self_mem_nhdsWithin).exists
+    exact ⟨r₀, by simpa [dist_eq_norm] using h1, h2⟩
+  have hgt₀ : 1 / 4 < (paraRay θ r₀).re := by
+    have h1 : |(paraRay θ r₀ - 1 / 4).re| < 1 := lt_of_le_of_lt (abs_re_le_norm _) hr₀
+    have h2 : (paraRay θ r₀ - 1 / 4).re = (paraRay θ r₀).re - 1 / 4 := by simp
+    rw [h2] at h1
+    have h3 := (abs_lt.1 h1).1
+    by_contra hle
+    exact hout r₀ hr₀1 ⟨by linarith, not_lt.1 hle⟩
+  by_contra hle
+  push Not at hle
+  have hlt : (paraRay θ r).re < -2 := by
+    by_contra h
+    exact hout r hr ⟨not_lt.1 h, hle⟩
+  -- the values at `r` and `r₀` are on two sides of `0`, which lies in the slice
+  have hpre : IsPreconnected ((fun r => (paraRay θ r).re) '' Ioi 1) :=
+    (isPreconnected_Ioi).image _ hcont
+  have hzero : (0 : ℝ) ∈ (fun r => (paraRay θ r).re) '' Ioi 1 :=
+    hpre.Icc_subset ⟨r, hr, rfl⟩ ⟨r₀, hr₀1, rfl⟩ ⟨by linarith, by linarith⟩
+  obtain ⟨r', hr', h0⟩ := hzero
+  exact hout r' hr' (by simp only at h0; rw [h0]; constructor <;> norm_num)
+
+/-- The rays of angles `0` and `1/2` do not both land at the cusp. -/
+lemma not_paraRay_half_lands_quarter : ¬ Tendsto (paraRay (1 / 2)) (𝓝[>] 1) (𝓝 (1 / 4)) := by
+  intro hb
+  have ha := paraRay_zero_lands
+  have hA : ∀ r : ℝ, 1 < r → 1 / 4 < (paraRay 0 r).re := fun r hr =>
+    re_paraRay_gt_quarter (fun r hr => paraRay_zero_im hr) ha hr
+  have hB : ∀ r : ℝ, 1 < r → 1 / 4 < (paraRay (1 / 2) r).re := fun r hr =>
+    re_paraRay_gt_quarter (fun r hr => paraRay_half_im hr) hb hr
+  set t₀ := (paraRay (1 / 2) 2).re with ht₀
+  have ht₀q : 1 / 4 < t₀ := hB 2 (by norm_num)
+  -- a point of the ray `0` to the left of `t₀`
+  obtain ⟨r₁, hr₁, hr₁1⟩ : ∃ r₁ : ℝ, (paraRay 0 r₁).re < t₀ ∧ 1 < r₁ := by
+    have hre : Tendsto (fun r => (paraRay 0 r).re) (𝓝[>] 1) (𝓝 (1 / 4)) := by
+      have := (Complex.continuous_re.tendsto _).comp ha
+      exact this.congr (fun r => rfl) |>.trans (by norm_num)
+    obtain ⟨r₁, h1, h2⟩ := ((hre.eventually (Iio_mem_nhds ht₀q)).and self_mem_nhdsWithin).exists
+    exact ⟨r₁, h1, h2⟩
+  -- a point of the ray `0` to the right of `t₀`
+  obtain ⟨R, hR⟩ := exists_norm_psiM_gt (t₀ + 1)
+  set r₂ : ℝ := max R 1 + 1 with hr₂
+  have hr₂1 : 1 < r₂ := by simp only [hr₂]; linarith [le_max_right R 1]
+  have hr₂R : R < ‖paraRayPt 0 r₂‖ := by
+    rw [norm_paraRayPt 0 (by linarith)]; simp only [hr₂]; linarith [le_max_left R 1]
+  have hnorm : t₀ + 1 < ‖paraRay 0 r₂‖ := hR _ hr₂R
+  have hr₂t : t₀ < (paraRay 0 r₂).re := by
+    have e : ‖paraRay 0 r₂‖ = (paraRay 0 r₂).re := by
+      have h0 := paraRay_zero_im hr₂1
+      rw [← Complex.re_add_im (paraRay 0 r₂), h0]
+      simp only [Complex.ofReal_zero, zero_mul, add_zero, Complex.norm_real, Real.norm_eq_abs]
+      exact abs_of_pos (by linarith [hA r₂ hr₂1])
+    linarith
+  -- the intermediate value theorem on the ray `0`
+  have hcont : ContinuousOn (fun r => (paraRay 0 r).re) (Ioi 1) :=
+    Complex.continuous_re.comp_continuousOn (continuousOn_paraRay 0)
+  have hpre : IsPreconnected ((fun r => (paraRay 0 r).re) '' Ioi 1) := isPreconnected_Ioi.image _ hcont
+  obtain ⟨r, hr, hrt⟩ := hpre.Icc_subset ⟨r₁, hr₁1, rfl⟩ ⟨r₂, hr₂1, rfl⟩ ⟨hr₁.le, hr₂t.le⟩
+  have heq : paraRay 0 r = paraRay (1 / 2) 2 :=
+    Complex.ext hrt (by rw [paraRay_zero_im hr, paraRay_half_im (by norm_num)])
+  obtain ⟨-, k, hk⟩ := (paraRay_eq_iff' hr (by norm_num)).1 heq
+  have h2k : (2 * k : ℝ) = -1 := by linarith
+  have : (2 * k : ℤ) = -1 := by exact_mod_cast h2k
+  omega
+
+/-- **The parameter ray of angle `1/2` lands at the tip `-2`.** -/
+theorem paraRay_half_lands : Tendsto (paraRay (1 / 2)) (𝓝[>] 1) (𝓝 (-2)) := by
+  obtain ⟨c₀, hc₀, hland⟩ := rayAccum_nonempty_landing (1 / 2)
+  have hq : (((1 / 2 : ℚ)) : ℝ) = 1 / 2 := by norm_num
+  rw [hq] at hc₀ hland
+  have hm : (2 : ℝ) ^ (1 + 1) * (1 / 2) = 2 ^ 1 * (1 / 2) + ((1 : ℤ) : ℝ) := by norm_num
+  rcases iterate_eq_or_parabolic (k := 1) (p := 1) le_rfl hm hc₀ with h | ⟨z, -, hfix, hd⟩
+  · simp only [Function.iterate_succ_apply', Function.iterate_zero, id, fc] at h
+    have hfac : c₀ ^ 3 * (c₀ + 2) = 0 := by linear_combination h
+    rcases mul_eq_zero.1 hfac with h0 | h2
+    · exfalso
+      have hc : c₀ = 0 := pow_eq_zero_iff (n := 3) (by norm_num) |>.1 h0
+      have hint : (0 : ℂ) ∈ interior MandelbrotSet :=
+        periodic_critical_mem_interior (p := 1) le_rfl (by simp [fc])
+      exact rayAccum_not_mem_interior hc₀ (hc ▸ hint)
+    · rwa [show c₀ = -2 by linear_combination h2] at hland
+  · exfalso
+    rw [(parabolic_one_cases hfix hd).1] at hland
+    exact not_paraRay_half_lands_quarter hland
+
+/-! ## Connectedness of a closed limb -/
+
+/-- **`M` meets the closure of a wake in a connected set.** A piece of `M ∩ closure W` that is
+clopen there and misses the landing point `c` lies in the open wake, so it is clopen in `M`. -/
+theorem isPreconnected_mandelbrot_inter_closure_wake {θ₁ θ₂ : ℝ} {c : ℂ}
+    (h₁ : Tendsto (paraRay θ₁) (𝓝[>] 1) (𝓝 c)) (h₂ : Tendsto (paraRay θ₂) (𝓝[>] 1) (𝓝 c)) :
+    IsPreconnected (MandelbrotSet ∩ closure (wake θ₁ θ₂ c)) := by
+  set W := wake θ₁ θ₂ c with hW
+  set Kc := MandelbrotSet ∩ closure W with hKc
+  have hWo : IsOpen W := isOpen_wake h₁ h₂
+  have hcW : c ∉ W := fun h => wake_subset_compl h (Or.inl rfl)
+  -- `M ∩ closure W ⊆ W ∪ {c}`
+  have hsub : ∀ x ∈ Kc, x ≠ c → x ∈ W := by
+    intro x ⟨hxM, hxcl⟩ hxc
+    by_contra hxW
+    have hfr : x ∈ frontier W := ⟨hxcl, by rwa [hWo.interior_eq]⟩
+    rcases frontier_wake_subset h₁ h₂ hfr with h | ⟨r, hr, h | h⟩
+    · exact hxc h
+    · exact paraRay_mem hr (h ▸ hxM)
+    · exact paraRay_mem hr (h ▸ hxM)
+  have hKcl : IsClosed Kc := isClosed_mandelbrot.inter isClosed_closure
+  have hcM : c ∈ MandelbrotSet := mem_mandelbrot_of_tendsto h₁
+  have hMconn : IsPreconnected MandelbrotSet := isConnected_mandelbrot_set.isPreconnected
+  -- a closed piece missing `c`, with a closed complement in `Kc`, is empty
+  have key : ∀ t t' : Set ℂ, IsClosed t → IsClosed t' → Kc ⊆ t ∪ t' → Kc ∩ (t ∩ t') = ∅ →
+      c ∉ Kc ∩ t' → (Kc ∩ t').Nonempty → False := by
+    intro t t' ht ht' hcov hdisj hct' hne
+    set O := W \ (Kc ∩ t) with hO
+    have hOo : IsOpen O := hWo.sdiff (hKcl.inter ht)
+    have hMO : MandelbrotSet ∩ O = Kc ∩ t' := by
+      ext x
+      constructor
+      · rintro ⟨hxM, hxW, hxA⟩
+        have hxK : x ∈ Kc := ⟨hxM, subset_closure hxW⟩
+        rcases hcov hxK with h | h
+        · exact absurd ⟨hxK, h⟩ hxA
+        · exact ⟨hxK, h⟩
+      · rintro ⟨hxK, hxt'⟩
+        have hxc : x ≠ c := fun h => hct' (h ▸ ⟨hxK, hxt'⟩)
+        refine ⟨hxK.1, hsub x hxK hxc, fun ⟨_, hxt⟩ => ?_⟩
+        have : x ∈ Kc ∩ (t ∩ t') := ⟨hxK, hxt, hxt'⟩
+        rw [hdisj] at this
+        exact this
+    have hcov' : MandelbrotSet ⊆ O ∪ (Kc ∩ t')ᶜ := by
+      intro x hx
+      by_cases h : x ∈ Kc ∩ t'
+      · left; rw [← hMO] at h; exact h.2
+      · right; exact h
+    have hcO : c ∉ Kc ∩ t' := hct'
+    obtain ⟨x, hxM, hxO, hxB⟩ := hMconn O (Kc ∩ t')ᶜ hOo (hKcl.inter ht').isOpen_compl hcov'
+      (by obtain ⟨x, hx⟩ := hne; rw [← hMO] at hx; exact ⟨x, hx⟩) ⟨c, hcM, hcO⟩
+    exact hxB (hMO ▸ ⟨hxM, hxO⟩)
+  rw [isPreconnected_closed_iff]
+  intro t t' ht ht' hcov hne hne'
+  by_contra hempty
+  rw [not_nonempty_iff_eq_empty] at hempty
+  by_cases hcK : c ∈ Kc ∩ t'
+  · have hct : c ∉ Kc ∩ t := fun h => by
+      have : c ∈ Kc ∩ (t ∩ t') := ⟨h.1, h.2, hcK.2⟩
+      rw [hempty] at this; exact this
+    exact key t' t ht' ht (by rw [union_comm]; exact hcov) (by rw [inter_comm t' t]; exact hempty)
+      hct hne
+  · exact key t t' ht ht' hcov hempty hcK hne'
+
+
+/-! ## The tip lies in the wake of the `1/2`-limb -/
+
+/-- The ray of angle `1/2` is the half-line to the left of `-2`. -/
+lemma re_paraRay_half_lt {r : ℝ} (hr : 1 < r) : (paraRay (1 / 2) r).re < -2 := by
+  have him : ∀ r : ℝ, 1 < r → (paraRay (1 / 2) r).im = 0 := fun r hr => paraRay_half_im hr
+  have hland := paraRay_half_lands
+  have hout : ∀ r : ℝ, 1 < r → (paraRay (1 / 2) r).re ∉ Icc (-2 : ℝ) (1 / 4) := by
+    intro r hr hmem
+    have hM : (((paraRay (1 / 2) r).re : ℝ) : ℂ) ∈ MandelbrotSet := by
+      have := mandelbrot_real_slice ▸ hmem
+      exact this
+    have e : (((paraRay (1 / 2) r).re : ℝ) : ℂ) = paraRay (1 / 2) r :=
+      Complex.ext (by simp) (by rw [Complex.ofReal_im, him r hr])
+    rw [e] at hM
+    exact paraRay_mem hr hM
+  have hcont : ContinuousOn (fun r => (paraRay (1 / 2) r).re) (Ioi 1) :=
+    Complex.continuous_re.comp_continuousOn (continuousOn_paraRay _)
+  obtain ⟨r₀, hr₀, hr₀1⟩ : ∃ r₀ : ℝ, ‖paraRay (1 / 2) r₀ - (-2)‖ < 1 ∧ 1 < r₀ := by
+    obtain ⟨r₀, h1, h2⟩ :=
+      ((hland.eventually (Metric.ball_mem_nhds (-2 : ℂ) one_pos)).and self_mem_nhdsWithin).exists
+    exact ⟨r₀, by simpa [dist_eq_norm] using h1, h2⟩
+  have hlt₀ : (paraRay (1 / 2) r₀).re < -2 := by
+    have h1 : |(paraRay (1 / 2) r₀ - (-2)).re| < 1 := lt_of_le_of_lt (abs_re_le_norm _) hr₀
+    have h2 : (paraRay (1 / 2) r₀ - (-2)).re = (paraRay (1 / 2) r₀).re + 2 := by simp
+    rw [h2] at h1
+    have h3 := (abs_lt.1 h1).2
+    by_contra hle
+    exact hout r₀ hr₀1 ⟨not_lt.1 hle, by linarith⟩
+  by_contra hge
+  push Not at hge
+  have hgt : 1 / 4 < (paraRay (1 / 2) r).re := by
+    by_contra h
+    exact hout r hr ⟨hge, not_lt.1 h⟩
+  have hpre : IsPreconnected ((fun r => (paraRay (1 / 2) r).re) '' Ioi 1) :=
+    isPreconnected_Ioi.image _ hcont
+  obtain ⟨r', hr', h0⟩ :=
+    hpre.Icc_subset ⟨r₀, hr₀1, rfl⟩ ⟨r, hr, rfl⟩ (⟨by linarith, by linarith⟩ : (0 : ℝ) ∈ Icc _ _)
+  exact hout r' hr' (by simp only at h0; rw [h0]; constructor <;> norm_num)
+
+lemma sin_two_pi_third_ne_zero : Real.sin (2 * π * (1 / 3)) ≠ 0 := by
+  apply ne_of_gt
+  apply Real.sin_pos_of_pos_of_lt_pi <;> nlinarith [Real.pi_pos]
+
+lemma sin_two_pi_two_thirds_ne_zero : Real.sin (2 * π * (2 / 3)) ≠ 0 := by
+  have e : 2 * π * (2 / 3) = π / 3 + π := by ring
+  rw [e, Real.sin_add_pi]
+  refine neg_ne_zero.2 (ne_of_gt ?_)
+  apply Real.sin_pos_of_pos_of_lt_pi <;> nlinarith [Real.pi_pos]
+
+/-- The wake of the `1/2`-limb, bounded by the rays of angles `1/3` and `2/3` at the root `-3/4`. -/
+abbrev halfWake : Set ℂ := wake (1 / 3) (2 / 3) (-3 / 4)
+
+/-- **The tip `-2` lies in the wake of the `1/2`-limb.** The real half-line `(-∞, -2]` misses the two
+(non-real) rays and the root, and contains the ray of angle `1/2`. -/
+theorem neg_two_mem_halfWake : (-2 : ℂ) ∈ halfWake := by
+  set a : ℂ := paraRay (1 / 2) 2 with ha
+  have hangle : ((1 : ℝ) / 3 + 2 / 3) / 2 = 1 / 2 := by norm_num
+  have hW : halfWake = connectedComponentIn (paraRayGraph (1 / 3) (2 / 3) (-3 / 4))ᶜ a := by
+    show connectedComponentIn _ (paraRay ((1 / 3 + 2 / 3) / 2) 2) = _
+    rw [hangle]
+  have hare : a.re < -2 := re_paraRay_half_lt (by norm_num)
+  have haim : a.im = 0 := paraRay_half_im (by norm_num)
+  have hseg : segment ℝ a (-2) ⊆ (paraRayGraph (1 / 3) (2 / 3) (-3 / 4))ᶜ := by
+    intro x hx hxΓ
+    obtain ⟨t, u, ht, hu, htu, rfl⟩ := hx
+    have him : (t • a + u • (-2 : ℂ)).im = 0 := by
+      simp only [Complex.add_im, Complex.smul_im, haim]; simp
+    have hre' : (t • a + u • (-2 : ℂ)).re = t * a.re - 2 * u := by
+      simp only [Complex.add_re, Complex.smul_re]; simp; ring
+    have hre : (t • a + u • (-2 : ℂ)).re ≤ -2 := by rw [hre']; nlinarith
+    rcases hxΓ with h | ⟨r, hr, h | h⟩
+    · rw [h] at hre; norm_num at hre
+    · exact paraRay_im_ne_zero hr sin_two_pi_third_ne_zero (h ▸ him)
+    · exact paraRay_im_ne_zero hr sin_two_pi_two_thirds_ne_zero (h ▸ him)
+  have hsubW : segment ℝ a (-2) ⊆ halfWake := by
+    rw [hW]
+    exact (convex_segment a (-2 : ℂ)).isPreconnected.subset_connectedComponentIn
+      (left_mem_segment ℝ a (-2)) hseg
+  exact hsubW (right_mem_segment ℝ a (-2))
+
+/-- **The closed `1/2`-limb is connected**, and it contains the tip `-2`. -/
+theorem isConnected_halfLimb : IsConnected (MandelbrotSet ∩ closure halfWake) :=
+  ⟨⟨-2, mem_mandelbrot_of_tendsto paraRay_half_lands, subset_closure neg_two_mem_halfWake⟩,
+    isPreconnected_mandelbrot_inter_closure_wake paraRay_one_third_lands paraRay_two_thirds_lands⟩
+
+end
+
+end MLC.Quadratic

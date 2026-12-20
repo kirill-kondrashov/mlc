@@ -138,6 +138,7 @@ FIELD_INDEPENDENCE_THEOREM = re.compile(
 TRANSFER_TIGHT_THEOREM = re.compile(
     r"^\s*theorem\s+realization_sandwich\b", re.MULTILINE
 )
+HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
 )
@@ -259,6 +260,7 @@ FOUNDATION_THEOREMS = {
         "bottcherU_injOn", "bottcherU_surjOn", "continuousOn_psiC", "dynRayOut_paraRay",
         "continuousOn_dynRay", "iterate_eq_of_accum", "iterate_eq_or_indifferent", "rayAccum_subsingleton_of_no_indifferent",
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
+        "phiMExt_conj", "paraRay_one_third_lands",
     )
 }
 WAVE_THEOREMS = {
@@ -414,6 +416,10 @@ PROGRESS_MILESTONES = (
      "non-escape on the Riemann sphere, is MandelbrotSet, so its Böttcher isomorphism and the "
      "connectedness of M and of its complement apply; bounded and non-escaping critical orbits agree "
      "(the statement of Formal Conjectures is the statement of the tree)", RAY_BRIDGE_THEOREM, 1),
+    ("The 1/2-limb located: the parameter ray of angle 1/2 lands at the tip −2 and the ray of angle 0 at "
+     "the cusp 1/4, the tip lies in the wake of the rays 1/3 and 2/3 at the root −3/4, and the closed "
+     "limb M ∩ closure(wake) is connected; the first wake around the tip, where Lemma T is to be closed",
+     HALF_LIMB_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "
@@ -1044,6 +1050,14 @@ PROGRESS_MILESTONES = (
      FOUNDATION_THEOREMS["rayAccum_periodic_parabolic"], 1),
     ("Foundations · landing of periodic rays is continuous at repelling points; on a preconnected set of non-parabolic parameters two rays land together everywhere or nowhere",
      FOUNDATION_THEOREMS["landing_together_dichotomy"], 1),
+    ("Foundations · conjugation symmetry: Φ_M(c̄) is the conjugate of Φ_M(c), so the parameter rays of "
+     "angles θ and 1 − θ are mirror images; an inverse Böttcher coordinate is unique, so for real c in M "
+     "the dynamical rays of angles θ and −θ are mirror images",
+     FOUNDATION_THEOREMS["phiMExt_conj"], 1),
+    ("Foundations · the root of the 1/2-limb: the parameter rays of angles 1/3 and 2/3 land at −3/4 "
+     "(the cusp 1/4 is excluded: near the parabolic point 1/2, f(1/2 + u) = 1/2 + u + u² keeps the side "
+     "of the real axis, while f exchanges the mirror rays 1/3 and 2/3)",
+     FOUNDATION_THEOREMS["paraRay_one_third_lands"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

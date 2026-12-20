@@ -284,12 +284,15 @@
    "kind": "audit",
    "text": "Does Theorem A conclude the statement of MLC in Formal Conjectures (FormalConjectures/Wikipedia/Mandelbrot.lean)?",
    "bears_on": [],
-   "status": "posed",
-   "by": "none",
+   "status": "formalized",
+   "by": "proof",
    "evidence": [
-    "Formal Conjectures defines the set by non-escape (not tending to infinity in the cobounded filter); the repository uses a bounded orbit"
+    "Formal Conjectures defines the set by non-escape (not tending to infinity in the cobounded filter); the repository uses a bounded orbit",
+    "Mlc/Research/RayBridge.lean: mem_mandelbrot_iff_not_tendsto (bounded and non-escaping critical orbits agree) and mlc_iff_multibrot: the non-escape statement of Formal Conjectures is the statement of the tree"
    ],
-   "lean": [],
+   "lean": [
+    "Mlc/Research/RayBridge.lean"
+   ],
    "children": []
   },
   {
@@ -629,7 +632,8 @@
    "by": "analysis of the classical proofs",
    "evidence": [
     "tightness (Q31): a closure of Lemma T on a subclass is MLC on that subclass; the survey cites MLC along the real line and along the veins ([14] with Theorem 4.1)",
-    "answer: every classical proof of the local connectivity of M at a boundary point (c = -2 and the Misiurewicz points, the cusp 1/4 and the points of the main cardioid, the real line, the veins) uses the landing of parameter rays (Douady-Hubbard) or the Yoccoz inequality for the sizes of the limbs; the repository has neither (its Yoccoz package has Green sublevel components, with no rays). The first step, the real slice M cap R = [-2, 1/4], is formalized (Q34)"
+    "answer: every classical proof of the local connectivity of M at a boundary point (c = -2 and the Misiurewicz points, the cusp 1/4 and the points of the main cardioid, the real line, the veins) uses the landing of parameter rays (Douady-Hubbard) or the Yoccoz inequality for the sizes of the limbs; the repository has neither (its Yoccoz package has Green sublevel components, with no rays). The first step, the real slice M cap R = [-2, 1/4], is formalized (Q34)",
+    "Correction: the claim that the repository has no parameter rays was wrong; Mlc/Foundations has the landing of rational parameter rays and wakes. The tip c = -2 is the first target (Q37)"
    ],
    "lean": [],
    "children": [
@@ -664,14 +668,22 @@
    "bears_on": [
     "T"
    ],
-   "status": "posed",
-   "by": "none",
+   "status": "formalized",
+   "by": "proof",
    "evidence": [
     "Douady-Hubbard; Milnor, Dynamics in one complex variable, sections 9 and 18; Mathlib has the Riemann mapping theorem only in part",
-    "first half available in Lean: github.com/girving/ray (G. Irving) formalizes the analytic Bottcher homeomorphism from the exterior of M to the exterior of the closed unit disk and the connectedness of M; the landing of rational parameter rays is not there. Next step: vendor or depend on ray (it pins its own Mathlib; the repository is on v4.36.0) and formalize the landing at Misiurewicz and parabolic angles"
+    "first half available in Lean: github.com/girving/ray (G. Irving) formalizes the analytic Bottcher homeomorphism from the exterior of M to the exterior of the closed unit disk and the connectedness of M; the landing of rational parameter rays is not there. Next step: vendor or depend on ray (it pins its own Mathlib; the repository is on v4.36.0) and formalize the landing at Misiurewicz and parabolic angles",
+    "Correction (20 Dec 2026): the repository already had both halves in Mlc/Foundations: the conformal isomorphism Phi_M of the complement of M onto the exterior of the unit disk (FDynPhiM*, FDynMandelbrotConnected), the landing of every rational parameter ray (exists_paraRay_landing), wakes and their separation (FDynWake, FDynParaSep); girving/ray is now vendored (Ray/) and joined to the tree (Mlc/Research/RayBridge.lean: multibrot_two_eq)",
+    "First identified landing points: Mlc/Foundations/FDynConj.lean paraRay_one_third_lands, paraRay_two_thirds_lands (the rays 1/3, 2/3 land at -3/4); Mlc/Research/HalfLimb.lean paraRay_zero_lands (1/4), paraRay_half_lands (-2)"
    ],
-   "lean": [],
-   "children": []
+   "lean": [
+    "Mlc/Foundations/FDynConj.lean",
+    "Mlc/Research/HalfLimb.lean",
+    "Mlc/Research/RayBridge.lean"
+   ],
+   "children": [
+    "Q37"
+   ]
   },
   {
    "id": "Q36",
@@ -687,6 +699,25 @@
     "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); needs the Yoccoz puzzle with rays (Q35)"
    ],
    "lean": [],
+   "children": []
+  },
+  {
+   "id": "Q37",
+   "area": "R",
+   "kind": "main",
+   "text": "Is M locally connected at the tip c = -2 (Lemma T closed at -2): is there a sequence of wakes shrinking to -2 whose intersections with M are connected?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "done: the first wake. The rays 1/3, 2/3 land at the root -3/4, the ray 1/2 lands at -2, -2 lies in the wake, and M meets the closed wake in a connected set (Mlc/Research/HalfLimb.lean: isConnected_halfLimb)",
+    "missing: (i) deeper wakes around -2, bounded by mirror rays landing at real Misiurewicz points; (ii) connectedness of M in the open wake (the landing point has two branches only), needed because Lemma T asks for open pieces; (iii) the shrinking, by the parameter-dynamical link in the wake (landing_together_dichotomy) and the shrinking of the dynamical pieces around the repelling fixed point beta, where the critical value goes after one step at c = -2"
+   ],
+   "lean": [
+    "Mlc/Research/HalfLimb.lean"
+   ],
    "children": []
   }
  ]
