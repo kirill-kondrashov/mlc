@@ -154,6 +154,9 @@ QUARTER_CUSP_THEOREM = re.compile(
 QUARTER_RAY_CUSP_THEOREM = re.compile(
     r"^\s*theorem\s+quarter_not_mem_rayAccum_quarter\b", re.MULTILINE
 )
+HALF_ROOT_THEOREM = re.compile(
+    r"^\s*theorem\s+neg_three_quarters_not_mem_rayAccum_five_twelfths\b", re.MULTILINE
+)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -462,6 +465,12 @@ PROGRESS_MILESTONES = (
      "of the rays 0, 1/4 and 3/4, 1 at the roots of 16c² + 4c + 7, and the ray 2/7 at −7/4, which the ray 1/3 "
      "and the real segment [−3/4, 1/4] exclude",
      QUARTER_RAY_CUSP_THEOREM, 1),
+    ("The root −3/4 is not a landing point of the rays 1/6, 1/12 and 5/12: the wake of such a ray and the "
+     "ray 1/3 would separate two rays that land together (1/7 and 2/7, 1/15 and 2/15, 2/5 and 3/5); the ray "
+     "2/5 lands on the real axis because the non-real parabolic parameters of period 4 are landing points of "
+     "the rays 1/15, 14/15, 1/5, 4/5 outside the 1/2-limb, and a ray of period 4 does not land at −3/4 (all "
+     "periodic rays at a fixed point have one period)",
+     HALF_ROOT_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

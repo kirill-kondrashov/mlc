@@ -246,10 +246,19 @@ landed at the cusp, the rays \(1/7\) and \(6/7\) would land in the two wakes the
 ray \(0\), at the two roots of \(16c^2+4c+7\), so the ray \(2/7\), which lies outside both wakes, would
 land at \(-7/4\); then the rays \(2/7\), \(5/7\) would bound a wake containing the ray \(1/3\), whose
 landing point \(-3/4\) is joined to the cusp by the real segment \([-3/4,1/4]\).
-Proving that the landing point is real needs two classical facts that
-are not yet formalized: a strictly preperiodic parameter ray does not land at a parabolic parameter (here
-\(-3/4\)), and a Misiurewicz parameter whose dynamical ray of angle \(\theta\) lands at
-its critical value is the landing point of the parameter ray of angle \(\theta\). Missing:
+The root \(-3/4\) of the \(1/2\)-limb is excluded for the rays \(1/6\), \(1/12\) and \(5/12\)
+(\texttt{neg\_three\_quarters\_not\_mem\_rayAccum\_five\_twelfths} and its companions,
+\texttt{HalfRootRays.lean}): the wake of such a ray and the ray \(1/3\) would separate two rays that land
+together, namely \(1/7\) and \(2/7\), \(1/15\) and \(2/15\), or \(2/5\) and \(3/5\). A ray of period \(4\)
+lands at \(1/4\), \(-3/4\), \(-5/4\), at a root of \(16c^2-8c+5\) or of \(64c^3+144c^2+108c+135\); it does
+not land at \(-3/4\), because there the only parabolic point of period dividing \(4\) is \(-1/2\), where the
+rays \(1/3\), \(2/3\) of period \(2\) land, and all periodic rays at a fixed point have one period
+(\texttt{FDynRotationPeriod.lean}). Two rays from both sides of the \(1/2\)-limb land together only on the
+real segment \([-3/4,1/4]\); hence the rays \(1/7\), \(2/7\) land together, the four non-real parabolic
+parameters of period \(4\) are the landing points of the rays \(1/15\), \(14/15\), \(1/5\), \(4/5\) outside
+the \(1/2\)-limb, and the ray \(2/5\), which lands inside it, lands on the real axis.
+Proving that the landing point of the ray \(5/12\) is real still needs the exclusion of the non-real
+candidates (the landing points of the rays \(1/6\), \(1/4\), \(1/12\) from outside the \(1/2\)-limb). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the

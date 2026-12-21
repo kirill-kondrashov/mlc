@@ -7,7 +7,8 @@ With `L` the lifts of `Θ` in the window `[b, b + 1/2]` and `p` the rotation of 
 `doubling_rotates_ranks`:
 
 * `doubling_rotates_ranks_iter`: if `t, t' ∈ L` and `t' ≡ 2^n t (mod 1)`, then
-  `rank t' ≡ rank t + n p (mod #L)`: the `n`-th doubling rotates the ranks by `n p`.
+  `rank t' ≡ rank t + n p (mod #L)`: the `n`-th doubling rotates the ranks by `n p` (every angle of `Θ` has a
+  lift in `L`).
 * `periodic_card_dvd`: if `t ∈ L` and `2^n t ≡ t (mod 1)`, then `#L` divides `n p`. So every doubling period of an
   angle of `Θ` is a multiple of `#L / gcd (#L, p)`: the rays at `α` fall into `gcd (#L, p)` cycles, all of the
   same length.
@@ -30,10 +31,11 @@ variable {c : ℂ} {ψ : ℂ → ℂ}
 theorem doubling_rotates_ranks_iter (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ)
     (h0 : (0 : ℂ) ∈ (d.toBase h hρ).domain 1)
     (hna : ∀ θ ∈ d.Θ, ∀ θ' ∈ d.Θ, ∀ k : ℤ, (θ' : ℝ) ≠ θ + 1 / 2 + k) :
-    ∃ (b : ℝ) (L : Finset ℝ), (∀ r, r ∈ L ↔ r ∈ Icc b (b + 1 / 2) ∧ d.OnΘ r) ∧ ∃ p : ℕ,
+    ∃ (b : ℝ) (L : Finset ℝ), (∀ r, r ∈ L ↔ r ∈ Icc b (b + 1 / 2) ∧ d.OnΘ r) ∧
+      (∀ θ ∈ d.Θ, ∃ k : ℤ, (θ : ℝ) + k ∈ L) ∧ ∃ p : ℕ,
       ∀ (n : ℕ), ∀ t ∈ L, ∀ t' ∈ L, (∃ m : ℤ, t' = 2 ^ n * t + m) →
         rank L t' ≡ rank L t + n * p [MOD L.card] := by
-  obtain ⟨b, L, hmem, -, hcl, cut, p, hrot⟩ := doubling_rotates_ranks h d hρ h0 hna
+  obtain ⟨b, L, hmem, hlift, hcl, cut, p, hrot⟩ := doubling_rotates_ranks h d hρ h0 hna
   have hstep : ∀ t ∈ L, ∀ t' ∈ L, (∃ m : ℤ, t' = 2 * t + m) →
       rank L t' ≡ rank L t + p [MOD L.card] := by
     intro t ht t' ht' hm
@@ -43,7 +45,7 @@ theorem doubling_rotates_ranks_iter (h : IsInvBottcher c ψ) (d : RayData c ψ) 
     · have h1 : (rank L t' + L.card) ≡ rank L t' [MOD L.card] := by simp [Nat.ModEq]
       rw [this] at h1
       exact h1.symm
-  refine ⟨b, L, hmem, p, fun n => ?_⟩
+  refine ⟨b, L, hmem, hlift, p, fun n => ?_⟩
   induction n with
   | zero =>
     intro t ht t' ht' ⟨m, hm⟩
@@ -73,7 +75,7 @@ theorem periodic_card_dvd (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ}
     (hna : ∀ θ ∈ d.Θ, ∀ θ' ∈ d.Θ, ∀ k : ℤ, (θ' : ℝ) ≠ θ + 1 / 2 + k) :
     ∃ (b : ℝ) (L : Finset ℝ), (∀ r, r ∈ L ↔ r ∈ Icc b (b + 1 / 2) ∧ d.OnΘ r) ∧ ∃ p : ℕ,
       ∀ (n : ℕ), ∀ t ∈ L, (∃ m : ℤ, 2 ^ n * t = t + m) → L.card ∣ n * p := by
-  obtain ⟨b, L, hmem, p, hit⟩ := doubling_rotates_ranks_iter h d hρ h0 hna
+  obtain ⟨b, L, hmem, -, p, hit⟩ := doubling_rotates_ranks_iter h d hρ h0 hna
   refine ⟨b, L, hmem, p, fun n t ht ⟨m, hm⟩ => ?_⟩
   have := hit n t ht t ht ⟨-m, by push_cast; linarith⟩
   have h2 : rank L t + 0 ≡ rank L t + n * p [MOD L.card] := by simpa using this
