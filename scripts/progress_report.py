@@ -284,7 +284,7 @@ FOUNDATION_THEOREMS = {
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
         "phiMExt_conj", "paraRay_one_third_lands",
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
-        "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant",
+        "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
     )
 }
 WAVE_THEOREMS = {
@@ -1150,6 +1150,12 @@ PROGRESS_MILESTONES = (
      "interval of the sector (the continued rays separate the sectors above the critical level, by the "
      "normalized exterior coordinate)",
      FOUNDATION_THEOREMS["side_locally_constant"], 1),
+    ("Foundations · the two sides of a pair of landing rays are clopen in a preconnected set of parameters: "
+     "on the side of an interval I a parameter of M has the rays landing together and the critical value joined "
+     "to a sector point of I off the rays, a parameter outside M has the angle of its parameter ray in I; the "
+     "sides cover the set (off the two parameter rays), are disjoint (the sectors are separated, the angle is "
+     "unique mod 1) and open (side stability inside M, continuity of Φ_M outside), so the set lies on one side",
+     FOUNDATION_THEOREMS["side_clopen"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

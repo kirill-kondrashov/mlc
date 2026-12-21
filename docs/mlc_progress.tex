@@ -292,7 +292,14 @@ interval of that side (\texttt{side\_locally\_constant}). The hypothesis on \(c_
 not the landing point, because a point off the two rays and their landing point is joined off them to a
 sector: a component of the complement of the closed set cannot lie in the compact filled Julia set, whose
 intersection with the rays is at most the landing point (\texttt{exists\_joinedOff\_not\_mem},
-\texttt{side\_locally\_constant\_of\_ne}). Missing:
+\texttt{side\_locally\_constant\_of\_ne}).
+The abstract clopen argument is done (\texttt{FDynSideClopen.lean}). A parameter is on the side \((a,b)\) of the
+pair of rays if, for \(c\in M\), the rays land together and the critical value is joined off them to a point of
+the sector \((a,b)\), and, for \(c\notin M\), the angle of a parameter ray through \(c\) lies in \((a,b)\)
+modulo \(1\). In a preconnected set of parameters off the two parameter rays, at each point of which in \(M\) the
+data of \texttt{side\_locally\_constant\_of\_ne} are available, the two sides cover the set, are disjoint (the
+sectors are separated; the angle is unique modulo \(1\)) and are open (\texttt{side\_locally\_constant} inside
+\(M\), continuity of \(\Phi_M\) outside), so the set lies on one side (\texttt{side\_clopen}). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the

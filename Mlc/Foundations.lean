@@ -210,3 +210,4 @@ import Mlc.Foundations.FDynExtNorm
 import Mlc.Foundations.FDynSideStable
 import Mlc.Foundations.FDynSectorJoin
 import Mlc.Foundations.FDynAngleMatch
+import Mlc.Foundations.FDynSideClopen
