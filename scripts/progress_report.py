@@ -286,7 +286,7 @@ FOUNDATION_THEOREMS = {
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
-        "paraRays_land_together",
+        "paraRays_land_together", "exists_land_together_of_sideIn",
     )
 }
 WAVE_THEOREMS = {
@@ -1173,6 +1173,13 @@ PROGRESS_MILESTONES = (
      "the pair; if the landing points differed, Ω minus the rays and the finite set would be connected, hence on "
      "one side of the pair, which the two exterior parameters contradict, so the landing points coincide",
      FOUNDATION_THEOREMS["paraRays_land_together"], 1),
+    ("Foundations · the pull-back of a pair of landing rays: if the critical value of f_c, c in M, is joined off "
+     "the rays θ', 1 − θ' (θ' = 2θ − 1/2, 3/8 < θ < 1/2) that land together to a point of the sector between them, "
+     "then the rays θ and 1 − θ land together, whenever they land. Otherwise their landing points are u and −u, the "
+     "rays θ and 3/2 − θ land together at u, and the critical value would be joined to the sector of the image rays "
+     "that it does not belong to; the path is lifted through z ↦ z² + c up to the critical point, from p and from "
+     "−p, and joins two points that the pair of rays separates",
+     FOUNDATION_THEOREMS["exists_land_together_of_sideIn"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

@@ -319,7 +319,26 @@ two sectors. If the landing points differed, \(\Omega\) minus the rays and \(S\)
 side of the pair, which the two exterior parameters contradict. So the two parameter rays land together. The
 hypothesis on the data is the input of the induction: it asks that, for every parameter of \(M\) in the previous
 wake, the rays \(\theta_n,1-\theta_n\) of \(f_c\) land together at a point other than \(c\) (the pull-back step F8),
-so the order is first F8 for \(c\in M\) in the wake, then this statement. Missing:
+so the order is first F8 for \(c\in M\) in the wake, then this statement.
+The core of F8 is done (\texttt{FDynSectorPullback.lean}, \texttt{FDynSqrtLift.lean}). Let \(c\in M\),
+\(3/8<\theta<1/2\), \(\theta'=2\theta-1/2\), and let the rays \(\theta',1-\theta'\) of \(f_c\) land together at
+\(w'\) with the critical value joined, off the two rays and \(w'\), to a point of the sector between them. If the rays
+\(\theta\) and \(1-\theta\) land, at \(u_1\) and \(u_2\), then \(u_1=u_2\) (\texttt{rays\_land\_together\_of\_side}).
+Indeed \(f_c\) maps them to the rays \(\theta'+1/2\) and \(3/2-\theta'\), which land at \(-w'\); so otherwise
+\(u_2=-u_1\), and the rays \(\theta\) and \(3/2-\theta\) (the opposite of the ray \(1-\theta\)) land together at
+\(u_1\). Their graph \(\Gamma_a\) separates \(p_1=R_{5/4}(1)=-p_2\) from \(p_2=R_{3/4}(1)\) and is mapped by \(f_c\) into
+the graph \(\Lambda\) of the image rays. The path from the critical value to the sector point does not meet \(\Lambda\): a
+point of \(\Lambda\) is joined off the rays \(\theta',1-\theta'\) to the far side of the sector opposite to the
+one of \(c\), so a path off \(\Gamma'\) through it would join the two sides of \(\Gamma'\)
+(\texttt{path\_not\_mem\_opposite}). Extending the path by one inside the sector of \(\Lambda\) to \(f_c(p_1)=R_{1/2}(2)\)
+and lifting it through \(z\mapsto z^2+c\) up to its first visit of the critical value, where the lift ends at the
+critical point \(0\) (\texttt{exists\_sqrt\_lift}), from \(p_1\) and from \(p_2=-p_1\), gives two paths to \(0\) off
+\(\Gamma_a\), since their images avoid \(\Lambda\supseteq f_c(\Gamma_a)\). Then \(p_1\) is joined to \(p_2\) off
+\(\Gamma_a\), which the separation forbids. For preperiodic angles the rays land, so they land together
+(\texttt{exists\_land\_together\_of\_sideIn}); this argument is applied at each parameter of \(M\) off the finite
+set \(Z\), so the points of \(Z\) need not be crossed. What is left of F8 is the induction: the data
+\texttt{SideData} at the parameters of \(M\) in \(W_{n-1}\) off \(Z\), their side with respect to the new pair, and the
+position of the new rays inside \(W_{n-1}\). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the

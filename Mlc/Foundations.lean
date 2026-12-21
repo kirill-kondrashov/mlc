@@ -214,3 +214,5 @@ import Mlc.Foundations.FDynSideClopen
 import Mlc.Foundations.FDynWakeConnected
 import Mlc.Foundations.FDynWakeRays
 import Mlc.Foundations.FDynWakeClopen
+import Mlc.Foundations.FDynSqrtLift
+import Mlc.Foundations.FDynSectorPullback
