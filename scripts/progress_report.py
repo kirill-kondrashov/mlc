@@ -285,6 +285,7 @@ FOUNDATION_THEOREMS = {
         "phiMExt_conj", "paraRay_one_third_lands",
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
+        "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
     )
 }
 WAVE_THEOREMS = {
@@ -1156,6 +1157,14 @@ PROGRESS_MILESTONES = (
      "sides cover the set (off the two parameter rays), are disjoint (the sectors are separated, the angle is "
      "unique mod 1) and open (side stability inside M, continuity of Φ_M outside), so the set lies on one side",
      FOUNDATION_THEOREMS["side_clopen"], 1),
+    ("Foundations · a wake stays connected after the removal of two parameter rays: an open connected set Ω "
+     "minus two rays to infinity that land at distinct points of Ω (parameter rays whose angles differ by a "
+     "non-integer, which run off to infinity because Green's function of M is bounded on compact sets, and meet M "
+     "only at their landing point) and a finite set is connected; after the inversion z ↦ 1/(z − a) the "
+     "complement of Ω and the two rays become compact sets meeting in one point, none separating the plane "
+     "(Janiszewski's theorem and arcs do not separate), and an open connected planar set minus a point is "
+     "connected",
+     FOUNDATION_THEOREMS["isPreconnected_diff_two_paraRays"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

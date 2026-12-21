@@ -211,3 +211,5 @@ import Mlc.Foundations.FDynSideStable
 import Mlc.Foundations.FDynSectorJoin
 import Mlc.Foundations.FDynAngleMatch
 import Mlc.Foundations.FDynSideClopen
+import Mlc.Foundations.FDynWakeConnected
+import Mlc.Foundations.FDynWakeRays

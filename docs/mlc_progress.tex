@@ -299,7 +299,18 @@ the sector \((a,b)\), and, for \(c\notin M\), the angle of a parameter ray throu
 modulo \(1\). In a preconnected set of parameters off the two parameter rays, at each point of which in \(M\) the
 data of \texttt{side\_locally\_constant\_of\_ne} are available, the two sides cover the set, are disjoint (the
 sectors are separated; the angle is unique modulo \(1\)) and are open (\texttt{side\_locally\_constant} inside
-\(M\), continuity of \(\Phi_M\) outside), so the set lies on one side (\texttt{side\_clopen}). Missing:
+\(M\), continuity of \(\Phi_M\) outside), so the set lies on one side (\texttt{side\_clopen}).
+The topological part is done as well (\texttt{FDynWakeConnected.lean}, \texttt{FDynWakeRays.lean}). A parameter ray
+runs off to infinity, because \(G_M(R_\theta(r))=\log r\) and \(G_M\) is bounded on compact sets, and a ray that
+lands is, with its landing point, a closed arc from infinity that meets \(M\) only at the landing point
+(\texttt{rayToInfty\_paraRay}). In an open connected set \(\Omega\) that contains two such rays, of angles not
+congruent modulo \(1\) and with distinct landing points, \(\Omega\) minus the two rays and one more point \(a\)
+is connected: after the inversion \(z\mapsto 1/(z-a)\) the inverted complement of \(\Omega\) with \(0\) and the
+two inverted arcs are compact sets that meet only in \(0\), and none of them separates the plane (an open
+connected planar set minus a point is connected; arcs do not separate), so Janiszewski's theorem applies twice
+(\texttt{isPreconnected\_diff\_two\_rays}). Adding \(a\) back and removing any finite set keeps the set connected
+(\texttt{isPreconnected\_diff\_two\_paraRays}). This is the connectedness of the wake off the two parameter rays,
+their landing points and the finite exceptional set that the clopen argument needs. Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the
