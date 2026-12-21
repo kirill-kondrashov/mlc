@@ -310,7 +310,16 @@ two inverted arcs are compact sets that meet only in \(0\), and none of them sep
 connected planar set minus a point is connected; arcs do not separate), so Janiszewski's theorem applies twice
 (\texttt{isPreconnected\_diff\_two\_rays}). Adding \(a\) back and removing any finite set keeps the set connected
 (\texttt{isPreconnected\_diff\_two\_paraRays}). This is the connectedness of the wake off the two parameter rays,
-their landing points and the finite exceptional set that the clopen argument needs. Missing:
+their landing points and the finite exceptional set that the clopen argument needs.
+The two parts are assembled in \texttt{FDynWakeClopen.lean} (\texttt{paraRays\_land\_together}). Let \(\Omega\) be
+open and connected and contain two parameter rays \(\theta_1<\theta_2<\theta_1+1\) with their landing points,
+and let \(S\) be finite. Suppose that every parameter of \(M\) in \(\Omega\) off the rays and \(S\) carries the data
+of \texttt{side\_locally\_constant\_of\_ne}, and that \(\Omega\setminus S\) contains an exterior parameter in each of the
+two sectors. If the landing points differed, \(\Omega\) minus the rays and \(S\) would be connected, hence on one
+side of the pair, which the two exterior parameters contradict. So the two parameter rays land together. The
+hypothesis on the data is the input of the induction: it asks that, for every parameter of \(M\) in the previous
+wake, the rays \(\theta_n,1-\theta_n\) of \(f_c\) land together at a point other than \(c\) (the pull-back step F8),
+so the order is first F8 for \(c\in M\) in the wake, then this statement. Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the

@@ -286,6 +286,7 @@ FOUNDATION_THEOREMS = {
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
+        "paraRays_land_together",
     )
 }
 WAVE_THEOREMS = {
@@ -1165,6 +1166,13 @@ PROGRESS_MILESTONES = (
      "(Janiszewski's theorem and arcs do not separate), and an open connected planar set minus a point is "
      "connected",
      FOUNDATION_THEOREMS["isPreconnected_diff_two_paraRays"], 1),
+    ("Foundations · two parameter rays land together if the clopen argument applies: in a connected open Ω "
+     "containing the two rays and their landing points, off a finite set, suppose that every parameter of M "
+     "carries the data of the local side stability (the rays of f_c land together at a point other than c, "
+     "and their images land at a repelling point) and that there are exterior parameters of Ω on both sides of "
+     "the pair; if the landing points differed, Ω minus the rays and the finite set would be connected, hence on "
+     "one side of the pair, which the two exterior parameters contradict, so the landing points coincide",
+     FOUNDATION_THEOREMS["paraRays_land_together"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
