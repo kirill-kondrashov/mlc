@@ -30,21 +30,21 @@ What the repository takes from elsewhere, and why.
 - [Mathlib](https://github.com/leanprover-community/mathlib4) `v4.36.0`, a Lake dependency: the library every
   file builds on.
 - [`girving/ray`](https://github.com/girving/ray) at commit `75d38a90` (Apache License 2.0,
-  [`Ray/LICENSE`](Ray/LICENSE)), vendored in [`Ray/`](Ray): the Böttcher map of `z^d + c`, the Böttcher
+  [`Ray/LICENSE`](Ray/LICENSE)), vendored in [`Ray/`](Ray): the Böttcher map of $z^d + c$, the Böttcher
   isomorphism of the exterior of the Multibrot set, the connectedness of the Multibrot set and of its
   complement. It is an independent, published check of the parameter-plane foundations:
   [`Mlc/Research/RayBridge.lean`](Mlc/Research/RayBridge.lean) proves that its `multibrot 2` is our
-  `MandelbrotSet` (`multibrot_two_eq`) and transports the connectedness of `M` and of `ℂ ∖ M`
+  `MandelbrotSet` (`multibrot_two_eq`) and transports the connectedness of $M$ and of $\mathbb{C} \setminus M$
   (`isConnected_mandelbrot_via_ray`), alongside our own proof in `Mlc/Foundations/FDynMandelbrotConnected.lean`.
   It is vendored because `ray` targets an older Lean/Mathlib; the port to `v4.36.0` needed eight local fixes
   (commit `298af2cb`). Only `RayBridge` imports it; the proof of `MLC.mlc_conjecture` does not depend on it.
 - [`kirill-kondrashov/yoccoz-theorem`](https://github.com/kirill-kondrashov/yoccoz-theorem), vendored in
-  [`Yoccoz/`](Yoccoz): the quadratic family `f_c`, the filled Julia set, `MandelbrotSet` (bounded critical
-  orbit), escape and Green function basics — the definitions the whole tree is stated in. It is vendored so
+  [`Yoccoz/`](Yoccoz): the quadratic family $f_c$, the filled Julia set, `MandelbrotSet` (bounded critical
+  orbit), escape and Green function basics: the definitions the whole tree is stated in. It is vendored so
   that both evolve together during the programme, and will move back to that repository once it is done.
 - [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures),
   `FormalConjectures/Wikipedia/Mandelbrot.lean`, referenced and not imported: its statement `Mandelbrot.MLC`
-  defines `M` by non-escape; `mem_mandelbrot_iff_not_tendsto` in `RayBridge` shows it is our statement
+  defines $M$ by non-escape; `mem_mandelbrot_iff_not_tendsto` in `RayBridge` shows it is our statement
   (question Q15).
 - D. Dudko, [arXiv:2512.24171](https://arxiv.org/abs/2512.24171), §4: Problems 4.3 and 4.4, the two open
   inputs of the reduction ([`Mlc/Dudko.lean`](Mlc/Dudko.lean)).
