@@ -6,7 +6,6 @@
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blue)](https://github.com/leanprover-community/mathlib4)
 [![axioms](https://img.shields.io/badge/axioms-propext%20%7C%20Quot.sound%20%7C%20Classical.choice-brightgreen)](#build-and-check)
 [![report](https://img.shields.io/badge/progress-PDF-orange)](docs/mlc_progress.pdf)
-[![arXiv](https://img.shields.io/badge/arXiv-2512.24171-b31b1b)](https://arxiv.org/abs/2512.24171)
 
 A Lean 4 reduction of the local connectivity of the Mandelbrot set (MLC) to operational forms of the
 two open problems that Dudko states at the end of [arXiv:2512.24171](https://arxiv.org/abs/2512.24171)
