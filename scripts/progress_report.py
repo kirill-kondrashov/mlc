@@ -157,6 +157,9 @@ QUARTER_RAY_CUSP_THEOREM = re.compile(
 HALF_ROOT_THEOREM = re.compile(
     r"^\s*theorem\s+neg_three_quarters_not_mem_rayAccum_five_twelfths\b", re.MULTILINE
 )
+SECOND_WAKE_ROOT_THEOREM = re.compile(
+    r"^\s*theorem\s+five_twelfths_lands_real\b", re.MULTILINE
+)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -471,6 +474,10 @@ PROGRESS_MILESTONES = (
      "the rays 1/15, 14/15, 1/5, 4/5 outside the 1/2-limb, and a ray of period 4 does not land at −3/4 (all "
      "periodic rays at a fixed point have one period)",
      HALF_ROOT_THEOREM, 1),
+    ("The rays 5/12 and 7/12 land at the real root −1.5437 of c³ + 2c² + 2c + 2: the landing point lies in the "
+     "1/2-limb, and its non-real candidates are the landing points of the rays 1/6 (±i), 1/4 and 1/12 or of their "
+     "mirror images, all outside the 1/2-limb; on the real axis it lies left of −3/4",
+     SECOND_WAKE_ROOT_THEOREM, 1),
     ("Round parameter pieces: pieces that contain a disk at the scale s(j) and lie in a disk at "
      "the scale s(j+1), with s(j+1) q(j+1)^2 <= C s(j), have divergent moduli; the roundness of "
      "the pieces is the only analytic input, so this is Lemma T for the chains of the necklace "

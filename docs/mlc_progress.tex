@@ -257,8 +257,14 @@ rays \(1/3\), \(2/3\) of period \(2\) land, and all periodic rays at a fixed poi
 real segment \([-3/4,1/4]\); hence the rays \(1/7\), \(2/7\) land together, the four non-real parabolic
 parameters of period \(4\) are the landing points of the rays \(1/15\), \(14/15\), \(1/5\), \(4/5\) outside
 the \(1/2\)-limb, and the ray \(2/5\), which lands inside it, lands on the real axis.
-Proving that the landing point of the ray \(5/12\) is real still needs the exclusion of the non-real
-candidates (the landing points of the rays \(1/6\), \(1/4\), \(1/12\) from outside the \(1/2\)-limb). Missing:
+The rays \(5/12\) and \(7/12\) land together at the real root \(x\approx-1.5437\) of \(c^3+2c^2+2c+2\)
+(\texttt{five\_twelfths\_lands\_real}, \texttt{SecondWakeRoot.lean}). The landing point lies in the wake of
+the \(1/2\)-limb, and its non-real candidates are landing points of rays from outside this wake: the ray
+\(1/6\) lands at \(\pm i\), the ray \(1/4\) at a non-real root of \(c^3+2c^2+2c+2\), the ray \(1/12\) at a
+non-real root of \(c^3+c^2-c+1\) (a common landing point with the ray \(1/6\) or \(1/4\) would bound a wake
+separating the rays \(1/15\), \(2/15\), which land together), and the mirror rays land at the conjugates. On
+the real axis the landing point lies left of \(-3/4\), since \((-3/4,1/4]\) is outside the wake. This is the
+second wake \(W_2\) around the tip. Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the
