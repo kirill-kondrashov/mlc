@@ -6,6 +6,7 @@
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blue)](https://github.com/leanprover-community/mathlib4)
 [![axioms](https://img.shields.io/badge/axioms-propext%20%7C%20Quot.sound%20%7C%20Classical.choice-brightgreen)](#build-and-check)
 [![report](https://img.shields.io/badge/progress-PDF-orange)](docs/mlc_progress.pdf)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A Lean 4 reduction of the local connectivity of the Mandelbrot set (MLC) to operational forms of the
 two open problems that Dudko states at the end of [arXiv:2512.24171](https://arxiv.org/abs/2512.24171)
@@ -81,3 +82,8 @@ All axioms used:
 ```
 
 Lean 4.36.0 (`lean-toolchain`); the scripts use Python 3.12 (`pip install -r scripts/requirements.txt` for the map).
+
+## License
+
+The repository is released under the [MIT License](LICENSE). The vendored [`Ray/`](Ray) keeps its own
+Apache License 2.0 ([`Ray/LICENSE`](Ray/LICENSE)).
