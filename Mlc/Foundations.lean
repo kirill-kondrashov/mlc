@@ -203,3 +203,8 @@ import Mlc.Foundations.FDynConj
 import Mlc.Foundations.FDynPreperiodicLanding
 import Mlc.Foundations.FDynRotationFixed
 import Mlc.Foundations.FDynRotationPeriod
+import Mlc.Foundations.FDynLocalInverse
+import Mlc.Foundations.FDynRayExtension
+import Mlc.Foundations.FDynCurveSep
+import Mlc.Foundations.FDynExtNorm
+import Mlc.Foundations.FDynSideStable

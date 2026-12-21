@@ -264,7 +264,21 @@ the \(1/2\)-limb, and its non-real candidates are landing points of rays from ou
 non-real root of \(c^3+c^2-c+1\) (a common landing point with the ray \(1/6\) or \(1/4\) would bound a wake
 separating the rays \(1/15\), \(2/15\), which land together), and the mirror rays land at the conjugates. On
 the real axis the landing point lies left of \(-3/4\), since \((-3/4,1/4]\) is outside the wake. This is the
-second wake \(W_2\) around the tip. Missing:
+second wake \(W_2\) around the tip. The dynamical half of the Douady--Hubbard matching is proved
+(\texttt{FDynLocalInverse.lean}, \texttt{FDynRayExtension.lean}, \texttt{FDynCurveSep.lean},
+\texttt{FDynExtNorm.lean}, \texttt{FDynSideStable.lean}). Let \(c_0\in M\) and let two preperiodic rays
+of \(f_{c_0}\) land together at a point \(w_0\) that is not precritical and whose periodic images land at a
+repelling point \(z_0\). For every \(c\) near \(c_0\), inside \(M\) or not, \(f_c^k\) has an inverse near
+\(w_0\) and \(f_c^p\) a contracting inverse branch near \(z_0\), both continuous in \((c,y)\); pulling the two
+rays back along them continues the rays of \(f_c\) below the critical level
+(\texttt{exists\_extended\_pair}): the continued curves have Green function \(\log s\), are the rays of
+\(f_c\) where these are defined, and land together at a point near \(w_0\). The normalized inverse
+B\"ottcher coordinate \(w\mapsto\psi_c(ew)/e\), \(e=e^{G_c(0)}\), is an exterior coordinate for every \(c\),
+so two curves that are rays above a level and meet at a point separate the exterior sectors
+(\texttt{IsExtCoord.curves\_separate}, the winding-number proof of the separation by two rays). Hence the
+side of a point is stable under perturbation of \(c\): a point joined to a sector point of \(f_{c_0}\) by a
+path off the two rays and their landing point is joined, for \(c\) and the point near \(c_0\) and the
+point, to the sector point of \(f_c\) by a path off the continued rays (\texttt{side\_stable}). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the

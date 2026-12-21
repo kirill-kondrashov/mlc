@@ -284,6 +284,7 @@ FOUNDATION_THEOREMS = {
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
         "phiMExt_conj", "paraRay_one_third_lands",
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
+        "exists_extended_pair", "side_stable",
     )
 }
 WAVE_THEOREMS = {
@@ -1125,6 +1126,18 @@ PROGRESS_MILESTONES = (
      "preconnected set of non-parabolic parameters where the common landing point is not precritical, "
      "two preperiodic rays land together everywhere or nowhere",
      FOUNDATION_THEOREMS["landing_together_dichotomy_preperiodic"], 1),
+    ("Foundations · two preperiodic rays that land together at a non-precritical point of f_{c₀}, c₀ ∈ M, "
+     "with periodic images landing at a repelling point, continue below the critical level for every c near "
+     "c₀, inside M or not, by inverse branches of f_c^k and f_c^p that are continuous in c; the continued "
+     "rays have Green function log s, are the rays of f_c where these are defined, and land together at a "
+     "point near the landing point at c₀",
+     FOUNDATION_THEOREMS["exists_extended_pair"], 1),
+    ("Foundations · the side of a point with respect to two rays and their landing point is stable under "
+     "perturbation of the parameter, inside M or not: a point x₀ joined to a sector point of f_{c₀} by a "
+     "path off the rays and their landing point is, for c and x near c₀ and x₀, joined to the sector point "
+     "of f_c by a path off the continued rays (the dynamical half of the Douady–Hubbard correspondence "
+     "between the sectors of the dynamical plane and of the parameter plane)",
+     FOUNDATION_THEOREMS["side_stable"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
