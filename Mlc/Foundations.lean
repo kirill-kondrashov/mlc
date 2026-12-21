@@ -208,3 +208,5 @@ import Mlc.Foundations.FDynRayExtension
 import Mlc.Foundations.FDynCurveSep
 import Mlc.Foundations.FDynExtNorm
 import Mlc.Foundations.FDynSideStable
+import Mlc.Foundations.FDynSectorJoin
+import Mlc.Foundations.FDynAngleMatch

@@ -284,7 +284,7 @@ FOUNDATION_THEOREMS = {
         "snail_lemma", "iterate_eq_or_parabolic", "rayAccum_subsingleton_preperiodic", "rayAccum_subsingleton_of_rat", "para_rays_separate", "wake_diff_M", "rayAccum_periodic_parabolic", "landing_together_dichotomy",
         "phiMExt_conj", "paraRay_one_third_lands",
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
-        "exists_extended_pair", "side_stable",
+        "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant",
     )
 }
 WAVE_THEOREMS = {
@@ -1138,6 +1138,18 @@ PROGRESS_MILESTONES = (
      "of f_c by a path off the continued rays (the dynamical half of the Douady–Hubbard correspondence "
      "between the sectors of the dynamical plane and of the parameter plane)",
      FOUNDATION_THEOREMS["side_stable"], 1),
+    ("Foundations · a component of the complement of a closed set whose intersection with a compact set K is "
+     "at most one point is not contained in K (the frontier would lie in that point, so the component would be "
+     "all of the connected plane minus the point); hence every point off two rays that land together and their "
+     "landing point is joined, off them, to a point of one of the two sectors, and the points of one sector are "
+     "joined to each other: the complement has exactly two sides",
+     FOUNDATION_THEOREMS["exists_joinedOff_not_mem"], 1),
+    ("Foundations · the exterior angle of the critical value matches its side: near a parameter c₀ ∈ M at which "
+     "two preperiodic rays land together at a non-precritical point, the critical value of every c ∈ M stays on "
+     "the same side of the rays, and for c outside M the angle of the parameter ray through c lies in the "
+     "interval of the sector (the continued rays separate the sectors above the critical level, by the "
+     "normalized exterior coordinate)",
+     FOUNDATION_THEOREMS["side_locally_constant"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

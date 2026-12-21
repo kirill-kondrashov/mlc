@@ -278,7 +278,21 @@ so two curves that are rays above a level and meet at a point separate the exter
 (\texttt{IsExtCoord.curves\_separate}, the winding-number proof of the separation by two rays). Hence the
 side of a point is stable under perturbation of \(c\): a point joined to a sector point of \(f_{c_0}\) by a
 path off the two rays and their landing point is joined, for \(c\) and the point near \(c_0\) and the
-point, to the sector point of \(f_c\) by a path off the continued rays (\texttt{side\_stable}). Missing:
+point, to the sector point of \(f_c\) by a path off the continued rays (\texttt{side\_stable}).
+The exterior angle of the parameter matches the side of the critical value
+(\texttt{FDynAngleMatch.lean}, \texttt{FDynSectorJoin.lean}). The continued rays and their landing point are,
+in the normalized exterior coordinate, two curves that are rays above a level, so they separate the sectors
+above the critical level (\texttt{continued\_curves\_noPath}). For \(c=R_\xi(r)\notin M\) the critical value
+lies on the ray of angle \(\xi\) of \(f_c\) above the critical level; if it is joined off the continued rays
+to a sector point of \((\theta_1,\theta_2)\) or of \((\theta_2,\theta_1+1)\), then \(\xi\) lies in that
+interval modulo \(1\) (\texttt{angle\_sector\_of\_joinedOff}). With \texttt{side\_stable}: near a parameter
+\(c_0\in M\) with the rays landing together at a non-precritical point, every \(c\in M\) has the rays landing
+together and the critical value on the same side, and every \(c\notin M\) has its parameter angle in the
+interval of that side (\texttt{side\_locally\_constant}). The hypothesis on \(c_0\) is automatic when \(c_0\) is
+not the landing point, because a point off the two rays and their landing point is joined off them to a
+sector: a component of the complement of the closed set cannot lie in the compact filled Julia set, whose
+intersection with the rays is at most the landing point (\texttt{exists\_joinedOff\_not\_mem},
+\texttt{side\_locally\_constant\_of\_ne}). Missing:
 (i) deeper wakes around \(-2\), bounded by mirror rays landing at real Misiurewicz parameters;
 (ii) the connectedness of \(M\) in the open wakes, which the open form of Lemma~T needs (a landing
 point with two rays cuts \(M\) into two pieces only); (iii) the shrinking, by the
