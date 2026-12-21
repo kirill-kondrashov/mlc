@@ -46,7 +46,7 @@ parameters of period dividing 2 are 1/4 and âˆ’3/4, both outside cl W_n for n â‰
 
 ## Rules
 
-* Commits: **no `Co-authored-by` trailer** (the owner's standing rule). One branch per series of lemmas; merging into `main` only when
+* One branch per series of lemmas; merging into `main` only when
   the owner says so. Replies to reviews are untracked drafts in the repository root (listed in `.git/info/exclude`): one line per
   paragraph, never `_*` in inline math.
 * Builds: `LEAN_NUM_THREADS=10 taskset -c 0-9 nice lake build Mlc.Foundations.FDynAngleMatch` (one module); axioms: `#print axioms`
