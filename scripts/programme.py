@@ -73,6 +73,10 @@ NEST_ROOTS = (
     "MLC.Quadratic.rayAccum_one_twelfth_cases'",
     "MLC.Quadratic.rayAccum_five_twelfths_cases'",
     "MLC.Quadratic.five_twelfths_lands_real",
+    "MLC.Quadratic.exists_third_rays_data_second_wake",
+    "MLC.Quadratic.sideData_of_sideIn",
+    "MLC.Quadratic.finite_misiurewiczTail",
+    "MLC.Quadratic.two_mul_thetaN_sub",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

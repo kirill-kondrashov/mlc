@@ -600,7 +600,8 @@ OBJECTS: tuple[Obj, ...] = (
         ("Research/CopyChains", "Research/TuningWords", "Research/FastSatellite",
          "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge", "Research/HalfLimb",
          "Research/ChebyshevJulia", "Research/CuspRays",
-         "Research/HalfRootRays", "Research/SecondWakeRoot"),
+         "Research/HalfRootRays", "Research/SecondWakeRoot", "Research/ThirdRaysInWake",
+         "Research/WakeInduction"),
     ),
     Obj(
         "wave",
@@ -737,6 +738,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The ray 1/4 does not land at the cusp", "copies"),
     ("The root −3/4 is not a landing point", "copies"),
     ("The rays 5/12 and 7/12 land at the real root", "copies"),
+    ("The data of the next wake from the side", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

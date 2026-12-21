@@ -160,6 +160,7 @@ HALF_ROOT_THEOREM = re.compile(
 SECOND_WAKE_ROOT_THEOREM = re.compile(
     r"^\s*theorem\s+five_twelfths_lands_real\b", re.MULTILINE
 )
+SIDE_DATA_THEOREM = re.compile(r"^\s*theorem\s+sideData_of_sideIn\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1180,6 +1181,14 @@ PROGRESS_MILESTONES = (
      "that it does not belong to; the path is lifted through z ↦ z² + c up to the critical point, from p and from "
      "−p, and joins two points that the pair of rays separates",
      FOUNDATION_THEOREMS["exists_land_together_of_sideIn"], 1),
+    ("The data of the next wake from the side in the previous one: for c in M off the finite set of parameters "
+     "with f^{k+2}(c) = f^k(c), k ≤ n, if the rays 1/3, 2/3 land at a repelling fixed point (this holds on M ∩ closure "
+     "of the second wake: the landing dichotomy propagates the landing at the tip through the connected set "
+     "M ∩ closure W, which misses the parabolic parameters 1/4 and −3/4 because they are landing points of rays in the "
+     "opposite sector) and the critical value is on the side (θ_{n−1}, 1 − θ_{n−1}) of the pair of rays θ_{n−1}, "
+     "1 − θ_{n−1}, then the rays θ_n, 1 − θ_n (θ_n = 1/2 − 1/(3·2^n)) land together at a point that is neither c nor "
+     "precritical, with images of period 2 at the repelling point",
+     SIDE_DATA_THEOREM, 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
