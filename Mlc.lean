@@ -52,6 +52,7 @@ import Mlc.Research.TipWakes
 import Mlc.Research.TipShrink
 import Mlc.Research.TipApprox
 import Mlc.Research.TipOpen
+import Mlc.Research.SeventhsInWake
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

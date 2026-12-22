@@ -220,6 +220,7 @@ import Mlc.Foundations.FDynInverseBranch
 import Mlc.Foundations.FDynPointSide
 import Mlc.Foundations.FDynStrip
 import Mlc.Foundations.FDynExteriorLanding
+import Mlc.Foundations.FDynExteriorLimit
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull

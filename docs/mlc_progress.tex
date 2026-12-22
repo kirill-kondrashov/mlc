@@ -398,8 +398,15 @@ from \(c\) to infinity, \(\sqrt{z-c}\) has holomorphic branches; the rays and th
 branch \(Q\) inverts \(f_c\) on all of it. \(Q\) maps the connected domain \(\{G_c<G_c(c)\}\) into itself, and by the Schwarz lemma
 the basin of the fixed point \(z\) of \(Q^p\) is the whole domain, so \(f_c(z)\), another fixed point of \(Q^p\), is \(z\). For
 \(\xi\in(1/7,2/7)\) this applies to the rays \(1/7\), \(2/7\), \(4/7\).
-Missing: the common landing point of the rays \(1/7\), \(2/7\), \(4/7\) for every \(c\in M\) in the wake of the rays \(1/7\), \(2/7\), and
-all that depends on it.
+The passage to \(M\) completes this step (\texttt{FDynExteriorLimit.lean}, \texttt{SeventhsInWake.lean},
+\texttt{sevenths\_land\_at\_fixed\_point}): for every \(c\in M\) in the wake \(W\) of the parameter rays \(1/7\), \(2/7\), the
+rays \(1/7\), \(2/7\), \(4/7\) of \(f_c\) land at one repelling fixed point. No parameter of \(W\) is parabolic of period
+dividing \(3\), so the landing points move continuously. The set of \(c\in M\cap W\) at which the landing point is not
+fixed is closed in \(W\). It is also open: near such a \(c\) the rays continue to all parameters, still land at a cycle that is
+not a fixed point, and by the result above no parameter near \(c\) is in \(W\setminus M\). Since \(W\) is connected and not inside \(M\),
+the set is empty.
+Missing: the pairs of rays around \(1/6\) in this wake, for \(f_c\) and for the parameters, the shrinking of their wakes, and
+the open form.
 
 
 \section{Expected methods}\label{sec:methods}

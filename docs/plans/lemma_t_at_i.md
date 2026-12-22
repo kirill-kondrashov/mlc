@@ -13,7 +13,7 @@ wakes is written down yet).
 
 ## State (2026-12-22)
 
-Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1) and 170 (E2, step 1) are done; E2, step 2 is next.
+Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1) and 170–171 (E2) are done; E3 is next.
 
 * **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
   `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
@@ -26,6 +26,9 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 * **Update 170 (E2, step 1 done; route A works)**, `Mlc/Foundations/FDynExteriorLanding.lean`: **`fc_eq_self_of_exterior`** (c = R_ξ(r) ∉ M, continued
   rays E_j of angles θ_j ∈ (ξ/2, ξ/2 + 1/2) landing at a cycle z_j, repelling at z_0, give f(z_0) = z_0). Also `isPreconnected_sublevel_green`
   ({G_c < a}, a > G_c(0)), `exists_sqrt_sub`, `dynRay_eq`, `exists_dynRay_eq`, and `tendsto_iterate_of_attracting` (`FDynInverseBranch`).
+* **Update 171 (E2 closed)**: **`sevenths_land_at_fixed_point`** (`Mlc/Research/SeventhsInWake.lean`): for c ∈ M ∩ W_0 the rays 1/7, 2/7, 4/7 land at one α,
+  f(α) = α, |2α| > 1, |(f^3)'(α)| > 1. Also `not_parabolic_three_of_mem_wake`, `tendsto_dynRay_double`; for other cycles
+  `Mlc/Foundations/FDynExteriorLimit.lean`: `eventually_exists_continued`, `eventually_not_exterior`. `exists_extended_pair` now also gives f^{k+p}(w) = f^k(w).
 * **Checked numerically only** (double precision): the parameter rays L_n, R_n land together for n = 1, 2, 3, at −0.1011 + 0.9563i, −0.0166 + 1.0060i,
   −0.0014 + 1.0028i; at c = i and at two other parameters of M ∩ cl W_1 the dynamical rays 1/7, 2/7, 4/7 land together, and so do L_n, R_n (n = 1, 2) and
   a_k, b_k (k = 0, 1, 2); the inner parameter pairs of W_1 land together for k = 0, 1, 2.
@@ -44,7 +47,7 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
   (2a, 2b) of f(u): the condition b − a < 1/2 puts a + 1/2, b + 1/2 in the opposite sector (b, a + 1), which is all that `path_opposite`, `PtSide.not_neg_of_lt`,
   `injOn_fc_ptSide`, `image_fc_ptSide` use. Likewise the pull-back: if 2a, 2b land together and c is on the side (2b, 2a + 1), then a, b land together.
   Generalize in place and derive the symmetric statements. Beware of b − a = 1/2 (the critical graph) and b − a > 1/2 (the side then contains 0).
-* **E2 (the base, the main risk).** For c ∈ M ∩ W_0 the rays 1/7, 2/7, 4/7 land together at a repelling fixed point α. At −2 the seed was explicit (Chebyshev);
+* **E2 (done, updates 170–171; the base, the main risk).** For c ∈ M ∩ W_0 the rays 1/7, 2/7, 4/7 land together at a repelling fixed point α. At −2 the seed was explicit (Chebyshev);
   here there is none. Route A:
   1. **Done (update 170).** For c ∉ M on a parameter ray ξ ∈ (1/7, 2/7), if the continued rays 1/7, 2/7, 4/7 land at a repelling cycle, the cycle is
      a fixed point. The proof needs no separation by the critical rays: one branch Q of √(z − c), off the ray ξ from c to infinity, inverts f on the
@@ -52,9 +55,7 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
   2. The set N of c ∈ M ∩ W_0 where 1/7, 2/7 do not land together is relatively clopen in M ∩ W_0 (`landing_together_dichotomy`; no parabolic parameter of
      period 1 or 3 in W_0). The continued rays (`FDynRayExtension`) carry "not together" to nearby c ∉ M, against 1., so N is open in ℂ. It is closed in W_0,
      and W_0 is connected and not inside M: N = ∅.
-     To do in Lean: with z_0(c_0) the landing point of 1/7 at c_0 ∈ N, f(z_0) ≠ z_0. Apply `perExt_uniform` at c_0 to each of the angles 1/7, 2/7, 4/7 with its own
-     landing point (ϑ1 = ϑ2); for c near c_0 take E_j = `extRayP`, z_j = the fixed point of the branch (`PerExt.exists_fixed`, `tendsto_extRayP`).
-     f(z_j) = z_{j+1} because the branch has one fixed point near the landing point; |(f^3)'(z_0)| > 1 by `PerExt.exp`; f(z_0(c)) ≠ z_0(c) by continuity.
+     **Done (update 171)**, in this form.
 
   Route B, if 1. is too long: at c = i the rays 1/12, 7/12 land at 0 and 1/7, 2/7, 4/7 are on one side; this needs the inverse branch off the closed rays
   1/6, 1/3, 2/3, and that M ∩ W_0 is connected at the root r, which is not proved.
@@ -78,9 +79,9 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 1. Done: the branch is on GitHub, Q38 is in `docs/programme/questions.json`, update 169 (E1).
 2. Lean trap met in E1: `congr 1` on `extRay ψ (2a + 1) s = extRay ψ (2a + ((1 : ℤ) : ℝ)) s` runs into a timeout; use `extRay_add_one` (`FDynRaySep`).
 3. `test_typology.py` takes about 2.5 minutes: run it next to the build, not after it.
-4. Update 171: E2, step 2 (the passage from c ∉ M to M ∩ W_0), as described in E2 above.
-5. If E2 closes: E3 and E4 (update 172), E5 (update 173, the weak form at ±i), E6 (update 174). If E2 does not close in the session, record the obstruction here
-   and stop there: every later step depends on it.
+   A milestone whose text does not start with "Foundations" also needs its first words in `MILESTONE_OBJECTS` (`scripts/typology.py`).
+4. Update 172: E3 (the pairs Q_n and (L_n, R_n) for c ∈ M ∩ W_0, `SideData` off a finite set), then E4 (the parameter pairs).
+5. Then E5 (the weak form at ±i) and E6 (the open form), one update each.
 6. At the end: update State here, rebuild the PDF on the branch, push to the branch only. **No merge into `main` after each update**: every push to `main`
    rebuilds the published dependency graph. The owner opens one PR for the whole chain of lemmas. Build the graph locally only
    (`generate_dependency_graph_site.py --output` to a directory outside the repository); do not name the branch `ci/**`, which starts CI.

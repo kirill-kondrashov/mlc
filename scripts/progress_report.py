@@ -167,6 +167,7 @@ TIP_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_neg_two\b", re.MU
 TIP_APPROX_THEOREM = re.compile(r"^\s*theorem\s+exists_tipApprox\b", re.MULTILINE)
 TIP_STRIP_THEOREM = re.compile(r"^\s*theorem\s+eq_of_strip\b", re.MULTILINE)
 TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_two\b", re.MULTILINE)
+SEVENTHS_THEOREM = re.compile(r"^\s*theorem\s+sevenths_land_at_fixed_point\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1240,6 +1241,11 @@ PROGRESS_MILESTONES = (
      "rays, and it maps the connected domain {G < G(c)} into itself, so its iterate has only one fixed point there. For "
      "ξ in (1/7, 2/7) this applies to the rays 1/7, 2/7, 4/7",
      FOUNDATION_THEOREMS["fc_eq_self_of_exterior"], 1),
+    ("The rays 1/7, 2/7, 4/7 of f_c land at one repelling fixed point for every c in M in the wake W of the parameter rays "
+     "1/7, 2/7: the base of the pull-backs of rays for c = i. The parameters of M ∩ W for which the landing point is not "
+     "fixed form a set that is closed in W, and open, because near such a parameter the rays continue to every c outside "
+     "M, where the exterior theorem forbids it; W is connected and not inside M, so the set is empty",
+     SEVENTHS_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
