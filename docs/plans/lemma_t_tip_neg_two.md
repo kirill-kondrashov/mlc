@@ -39,23 +39,40 @@ The induction is closed; the points of Z_n were removed at every level (Z_n ⊆ 
 * **D1 (−2 ∈ W_n, K).** −2 ∈ cl W_n (`neg_two_mem_closure_wake`); M ∩ cl W_{n+1} ⊆ W_{n+1} ∪ {x_{n+1}} ⊆ W_n (`frontier_wake_subset`,
   `mem_wake_of_tendsto` with x_{n+1} ≠ x_n: extract this from the proof of `TipWake.succ`). So K = ⋂ M ∩ cl W_n is compact, connected (nested,
   `isPreconnected_mandelbrot_inter_closure_wake`), contains −2 and lies in every W_n.
-* **D2 (K ⊆ {−2} ∪ ⋃ Z_n).** Let c ∈ K ∖ ⋃ Z_n: SideIn at all levels n ≥ 2, and at level 1 (the pair 1/3, 2/3: inside the proof of
-  `exists_tipWake_two`, to be extracted as a lemma). Let z be the fixed point of `ThirdsAt`, P_n the side of 1/2 of the pair θ_n, h(w) = −f(w). Then
-  h maps P_{n+1} into P_n, so h^k(c) = −f^k(c) ∈ P_1 for k ≥ 1: the points f^k(c), k ≥ 1, stay in Q = −P_1, the piece of the ray 0 bounded by the
-  rays 1/6, 5/6 at −z. Claim: then f(c) = β (landing point of the ray 0), so c = −β (c = β is excluded: c would be fixed, c ∈ Z_0) and
-  c² + 2c = 0, c = −2 (0 ∉ cl W_2). Two routes for the claim:
-  (a) `puzzle_shrinks_of_nonrecurrent` (`FDynPuzzleShrink`) for y = f(c), m = 1, with the ray datum 1/3, 2/3: its `hint` should hold, since the
-  depth-1 piece Q has closure off the rays 1/3, 2/3 (to be checked in Lean, as is `y ∈ domain N`); the conclusion is about connected subsets of
-  ⋂ P_j(y), so a connected set containing f(c) and β is needed (nested closures of the pieces);
-  (b) by hand: f is injective on Q and cl Q ∩ K(f) ⊆ f(Q), the inverse branch G : f(Q) → Q lowers the potential, so its iterates are bounded on a
-  sublevel set, `montel_of_bounded` and the attracting fixed point β of G give G^k → β uniformly on the compact set cl Q ∩ K(f).
-* **D3.** K ∖ {−2} is countable, a countable preconnected subset of ℂ is a point, so K = {−2}; by compactness M ∩ cl W_n ⊆ ball (−2) ε for some n,
-  and `locallyConnectedAt_of_shrinking_wakes` gives local connectivity of M at −2 (closed form).
-* **D4 (open form, for `nonempty_parameterRealization_of_openBasis`).** U = W_n ∩ ball must have U ∩ M connected: show M ∩ W_n connected, that is, x_n
-  does not cut M ∩ cl W_n (only two rays land at x_n from outside; the sector (θ_n, 1 − θ_n) is connected). Not designed in detail yet.
-  M ∩ W_n ⊆ ball ε suffices together with U = W_n ∩ ball (−2) ε, since then U ∩ M = W_n ∩ M.
+* **D2 (K ⊆ {−2} ∪ ⋃ Z_n), the main step.** Let c ∈ K ∖ ⋃ Z_n, z the fixed point of `ThirdsAt`, ψ = `psiU c`, w_n the landing point of the
+  rays θ_n, 1 − θ_n (from `SideIn` at level n ≥ 2), Γ_n = `rayGraph ψ θ_n (1 − θ_n) w_n`, h(w) = −f(w).
+  1. *Pointwise side.* Define `PtSide n p`: p is joined off Γ_n (`JoinedOff`) to a point of the sector (θ_n, 1 − θ_n); for p = c this is `SideIn`.
+     Show `PtSide (n+1) p → PtSide n (h p)`: f maps Γ_{n+1} to −Γ_n (f(w_{n+1}) = −w_n), so h∘q meets Γ_n only if q meets ±Γ_{n+1}; the path q
+     avoids Γ_{n+1} by hypothesis and −Γ_{n+1} by `IsInvBottcher.path_not_mem_opposite` (the angles θ_{n+1} + 1/2, 3/2 − θ_{n+1} are in the
+     opposite sector). The endpoint angle φ goes to 2φ + 1/2 mod 1. Level 1 is Γ_1 = the rays 1/3, 2/3 at z.
+  2. By induction h^k(c) = −f^k(c) has `PtSide 1` for every k ≥ 1 (from c at level k + 1 ≥ 2), so f^k(c) ∈ Q := −(side 1), the piece of the
+     ray 0 bounded by the rays 1/6, 5/6 at −z.
+  3. *Shrinking*, for y = f(c): `puzzle_shrinks_of_nonrecurrent` with the `RayData` α = z, Θ = {1/3, 2/3}; `h0` is `puzzle_depth0_finite`;
+     `hy`: f^j(y) ≠ z because c ∉ Z_n for all n; `hnr`: c is on the side of 1/2, not in Q; `hint`: the depth-1 piece around f^j(y) is Q cut by the
+     potential, whose closure meets the rays only at −z ∉ Γ (to be checked first, this is the risk of the route). It gives: a
+     connected E inside all pieces P_j(y) is a point. Take E = ⋂ (closure of P_j(β)) ∩ (filled Julia set), or the closed pieces themselves
+     (`isPreconnected_iInter_antitone`), β = landing point of the ray 0; P_j(y) = P_j(β) by induction on j, since f is injective on Q
+     (0 ∉ Q and Q ∩ −Q = ∅). Hence f(c) = β.
+  4. f(c) = β gives c = ±β; c = β makes c fixed (c ∈ Z_0), so c = −β, c² + c = −c, c = −2 (c = 0 ∉ cl W_2).
+  *Fallback for 3*: the inverse branch G : f(Q) → Q of f lowers the potential, so its iterates are bounded on a sublevel set;
+  `MLC.Foundations.Riem.montel_of_bounded` and the attracting fixed point β of G give G^k → β uniformly on cl Q ∩ K(f), which is compact in f(Q).
+* **D3.** K ∖ {−2} ⊆ ⋃ Z_n is countable, so K is countable and connected: a point (`Set.Countable.isTotallyDisconnected`). Connectedness of K:
+  `isPreconnected_iInter_antitone`. By compactness M ∩ cl W_n ⊆ ball (−2) ε for some n, and `locallyConnectedAt_of_shrinking_wakes` gives
+  **`LocallyConnectedAtSet` of M at −2**, the first complete result of the series.
+* **D4 (open form, for `nonempty_parameterRealization_of_openBasis`; open question).** With U = W_n ∩ ball (−2) ε and M ∩ W_n ⊆ ball (−2) ε,
+  it remains that M ∩ W_n is connected. If M ∩ W_n = A ⊔ B with A, B relatively clopen, then A ∪ {x_n}, B ∪ {x_n} are compact and meet only in
+  x_n, and an angle of (θ_n, 1 − θ_n) between them would give a third parameter ray accumulating at x_n; so one needs that only two rays
+  land at x_n (dynamically: only the rays 1/3, 2/3 land at z), for an angle that may be irrational. Do not start before D3 is done.
 
-Order: D1 + D2 in one or two updates, D3 with them, D4 last.
+## Next session
+
+1. `git switch lemma_t_tip_neg_two_g2`; read this file, `Mlc/Research/TipWakes.lean` and the header of `Mlc/Foundations/FDynSectorPullback.lean` only.
+2. Update 165: D1 in a new `Mlc/Research/TipShrink.lean` (short, topology of the wakes), and D2.1–D2.2 in a new
+   `Mlc/Foundations/FDynPointSide.lean`. Milestone: −f^k(c) is on the side of 1/2 for all k ≥ 1.
+3. Before proving D2.3, check `hint` on paper and in Lean; if it fails, take the fallback.
+4. Update 166: D2.3, D2.4 and D3 (M is locally connected at −2). Then decide about D4.
+5. The build has no warnings since commit 7ebdcf98: keep it so (`push Not`, not `push_neg`; `ite_eq_left`, not `if_pos`; `Set.mem_ofPred_eq`,
+   not `Set.mem_setOf_eq`; `have`, not `haveI`, in proofs). Never edit `Mlc/GridDefs.lean` or `Mlc/GridTiles` (50 CPU hours).
 
 ## Rules
 
