@@ -35,6 +35,7 @@ require mathlib from git
 
 /-- Tau Ceti, the AI-written library downstream of Mathlib (Apache License 2.0). The tag is the one of
 our toolchain and pins the Mathlib revision of our manifest, so the two are updated together. Only the
-modules that `Mlc/Foundations/FCara*.lean` and `FWindJordanFull.lean` import are built. -/
+modules that `Mlc/Foundations/FCara*.lean`, `FWindJordanFull.lean` and
+`Mlc/Research/Wave/WT1AgmGauss.lean` import are built. -/
 require TauCeti from git
   "https://github.com/TauCetiProject/TauCeti" @ "v4.36.0"

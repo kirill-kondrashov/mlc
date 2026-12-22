@@ -71,6 +71,7 @@ import Mlc.Research.Wave.WT1OpenLC
 import Mlc.Research.Wave.WT1Shrink
 import Mlc.Research.Wave.WT1Steps
 import Mlc.Research.Wave.WT1Agm
+import Mlc.Research.Wave.WT1AgmGauss
 import Mlc.Research.Wave.WT1Chart
 import Mlc.Research.Wave.WT1Cut
 import Mlc.Research.Wave.WT1Glue

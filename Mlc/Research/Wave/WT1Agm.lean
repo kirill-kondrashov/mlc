@@ -7,7 +7,7 @@ The iteration `(a, b) ↦ ((a + b)/2, √(a b))` started at `0 < b ≤ a` keeps 
 `(a - b)/2ⁿ`, one step contracts it quadratically (`agm_step`), and both sequences converge to a
 common limit, the AGM of `a` and `b`. This is the elementary core of Gauss's formula for the complete
 elliptic integrals used in the asymptotics of the Grötzsch modulus; the formula itself and the
-asymptotics `AGM(1, k) ~ π / (2 log (4/k))` are not formalized.
+asymptotics `AGM(1, k) ~ π / (2 log (4/k))` are in `WT1AgmGauss.lean`.
 -/
 
 namespace MLC.Research.WT1

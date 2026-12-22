@@ -3226,7 +3226,7 @@
    "statement": "For 0 < k < 1 and k' = √(1-k²): K(k) = π/(2 AGM(1,k')) and K'(k) = π/(2 AGM(1,k)), where AGM(a,b) is the common limit of a_0 = a, b_0 = b, a_{n+1} = (a_n+b_n)/2, b_{n+1} = √(a_n b_n). Hence μ_G(k) = (π/2) AGM(1,k')/AGM(1,k), and as k -> 0, k' -> 1, AGM(1,k') -> 1 while AGM(1,k) = (π/2)/log(4/k)·(1 + o(1)), giving μ_G(k) = log(4/k) + o(1) (the O(k²) remainder follows from the series).",
    "kind": "and",
    "status": "published",
-   "formal": "lean-hard",
+   "formal": "lean-now",
    "difficulty": 4,
    "sources": [
     {
@@ -3244,7 +3244,18 @@
      "source": "Borwein-Borwein (not fetched); inference mine"
     }
    ],
-   "pitfalls": "The step AGM(1,k) ~ π/(2 log(4/k)) is itself the classical asymptotic of K' and is not independent of the claim being proved; a self-contained proof goes through the series or Landen's transformation."
+   "pitfalls": "The step AGM(1,k) ~ π/(2 log(4/k)) is itself the classical asymptotic of K' and is not independent of the claim being proved; a self-contained proof goes through the series or Landen's transformation. Formalized in WT1AgmGauss: Gauss's formula and the asymptotics of K at modulus one come from Tau Ceti; the remainder is proved as o(1), not as O(k²), and μ_G is (π/2) K'/K by definition.",
+   "lean": [
+    "MLC.Research.WT1.legendreK_eq_agmLim",
+    "MLC.Research.WT1.legendreK_compl_eq_agmLim",
+    "MLC.Research.WT1.agmLim_isEquivalent",
+    "MLC.Research.WT1.grotzschMu_eq_agmLim",
+    "MLC.Research.WT1.tendsto_grotzschMu_sub_log"
+   ],
+   "related": [
+    "MLC.Research.WT1.agmSeq_tendsto_agmLim",
+    "MLC.Research.WT1.tendsto_agmLim_sub_log"
+   ]
   },
   {
    "id": "T.2.1.2.3.2.2.1.1.2.1.1",
@@ -3263,7 +3274,7 @@
      "what": "standard argument; the quadratic bound is my computation from a_{n+1} - b_{n+1} = (√a_n - √b_n)²/2"
     }
    ],
-   "pitfalls": "The ordering, the quadratic step estimate and the convergence to a common limit are formalized (WT1Agm); the identification of the limit with the elliptic integrals (Gauss's formula) is not.",
+   "pitfalls": "The ordering, the quadratic step estimate and the convergence to a common limit are formalized (WT1Agm); the identification of the limit with the elliptic integrals (Gauss's formula) is in WT1AgmGauss.",
    "lean": [
     "MLC.Research.WT1.agm_tendsto",
     "MLC.Research.WT1.agmSeq_quadratic",

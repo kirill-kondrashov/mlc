@@ -300,6 +300,7 @@ WAVE_THEOREMS = {
         "linearDichotomy_iff_recordTrichotomy", "transfer_iff_phaseParameter_iff_openLC",
         "aPrioriBounds_of_expGrowth_halving", "hulls_shrink_iff_generating_shrink", "chain_bound",
         "virtualTransfer_of_charts", "identification_of_parameter", "freeAPrioriBounds_iff",
+        "agmLim_isEquivalent",
     )
 }
 
@@ -1206,6 +1207,9 @@ PROGRESS_MILESTONES = (
     ("MLC as a Peano parametrization of the boundary, without the Hahn–Mazurkiewicz theorem: M is locally connected "
      "exactly when its boundary is a continuous image of the interval",
      PEANO_BOUNDARY_THEOREM, 1),
+    ("Wave 1 · The arithmetic-geometric mean at a small modulus: AGM(1, k) ~ π/(2 log(4/k)) as k → 0, and "
+     "(π/2) K(k')/K(k) = log(4/k) + o(1) (from Gauss's formula and the asymptotics of K in Tau Ceti)",
+     WAVE_THEOREMS["agmLim_isEquivalent"], 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),
