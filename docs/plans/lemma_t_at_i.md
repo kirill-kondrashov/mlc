@@ -13,7 +13,7 @@ wakes is written down yet).
 
 ## State (2026-12-22)
 
-Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1) and 170 (E2, step 1) are done; E2, step 2 is next.
+Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1) and 170 (E2, step 1) are done; E2, step 2 is next.
 
 * **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
   `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
@@ -81,7 +81,9 @@ Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): up
 4. Update 171: E2, step 2 (the passage from c ∉ M to M ∩ W_0), as described in E2 above.
 5. If E2 closes: E3 and E4 (update 172), E5 (update 173, the weak form at ±i), E6 (update 174). If E2 does not close in the session, record the obstruction here
    and stop there: every later step depends on it.
-6. At the end: update State here, rebuild the PDF on the branch, ask the owner about the merge (squash).
+6. At the end: update State here, rebuild the PDF on the branch, push to the branch only. **No merge into `main` after each update**: every push to `main`
+   rebuilds the published dependency graph. The owner opens one PR for the whole chain of lemmas. Build the graph locally only
+   (`generate_dependency_graph_site.py --output` to a directory outside the repository); do not name the branch `ci/**`, which starts CI.
 
 Pitfall of the last merge: on `main` the pre-commit hook refuses a commit while `docs/mlc_progress_ref.tex` points to a branch. Run `git merge --squash`, then
 `python3 scripts/repo_ref.py --ref main`, rebuild the PDF, stage both, and only then make the single commit; check that it succeeded before the push.
