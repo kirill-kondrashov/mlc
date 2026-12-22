@@ -604,7 +604,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/HalfRootRays", "Research/SecondWakeRoot", "Research/ThirdRaysInWake",
          "Research/WakeInduction", "Research/TipWakes", "Research/TipShrink",
          "Research/TipApprox", "Research/TipOpen", "Research/SeventhsInWake",
-         "Research/SixthPairs", "Research/SixthWakes"),
+         "Research/SixthPairs", "Research/SixthWakes", "Research/SixthShrink"),
     ),
     Obj(
         "wave",
@@ -750,6 +750,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Lemma T holds at the tip", "copies"),
     ("The rays 1/7, 2/7, 4/7 of f_c land", "copies"),
     ("The parameter rays around 1/6 land", "copies"),
+    ("The Mandelbrot set is locally connected at i and", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

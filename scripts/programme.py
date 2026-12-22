@@ -83,9 +83,8 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_neg_two",
     "MLC.Quadratic.sevenths_land_at_fixed_point",
     "MLC.Quadratic.sixth_pairs_land_of_mem_wake",
-    "MLC.Quadratic.exists_sixthNest",
-    "MLC.Quadratic.SixthNest.sideIn",
-    "MLC.Quadratic.SixthNest.exists_mem_wake",
+    "MLC.Quadratic.locallyConnectedAt_I",
+    "MLC.Quadratic.locallyConnectedAt_neg_I",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

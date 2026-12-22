@@ -13,7 +13,8 @@ wakes is written down yet).
 
 ## State (2026-12-22)
 
-Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1) and 170–171 (E2) are done; E3 is next.
+Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1), 170–171 (E2), 172 (E3, E4) and
+173 (E5) are done; only E6, the open form, is left.
 
 * **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
   `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
@@ -29,10 +30,15 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 * **Update 171 (E2 closed)**: **`sevenths_land_at_fixed_point`** (`Mlc/Research/SeventhsInWake.lean`): for c ∈ M ∩ W_0 the rays 1/7, 2/7, 4/7 land at one α,
   f(α) = α, |2α| > 1, |(f^3)'(α)| > 1. Also `not_parabolic_three_of_mem_wake`, `tendsto_dynRay_double`; for other cycles
   `Mlc/Foundations/FDynExteriorLimit.lean`: `eventually_exists_continued`, `eventually_not_exterior`. `exists_extended_pair` now also gives f^{k+p}(w) = f^k(w).
-* **Checked numerically only** (double precision): the parameter rays L_n, R_n land together for n = 1, 2, 3, at −0.1011 + 0.9563i, −0.0166 + 1.0060i,
-  −0.0014 + 1.0028i; at c = i and at two other parameters of M ∩ cl W_1 the dynamical rays 1/7, 2/7, 4/7 land together, and so do L_n, R_n (n = 1, 2) and
-  a_k, b_k (k = 0, 1, 2); the inner parameter pairs of W_1 land together for k = 0, 1, 2.
-* **On paper only:** everything else below.
+* **Update 172 (E3, E4 done)**: `Mlc/Research/SixthPairs.lean`: `sixthL`, `sixthR`, `SeventhsAt`, `SideIn.mono`, `SideIn.add_int`,
+  **`sixth_pairs_land_of_mem_wake`**, `sideData_sixth`, `sideIn_sevenths_of_mem_wake`. `Mlc/Research/SixthWakes.lean`: `false_of_ray_in_domain`,
+  `wake_subset_wake_of_le` (sectors with a common ray and one root), **`exists_sixthNest`**, `SixthNest.sideIn`, `SixthNest.exists_mem_wake`.
+* **Update 173 (E5 done)**: `Mlc/Research/SixthShrink.lean`: **`locallyConnectedAt_I`, `locallyConnectedAt_neg_I`** (weak form), `SixthNest.shrink`,
+  `eq_landing_third`, `image_two_side`, `injOn_two_side`, `ptSide_two_iterate`, `locallyConnectedAt_conj`.
+* **Not proved, and not needed so far:** x_n ≠ r for n ≥ 1, x_n ≠ x_{n+1}, which of i, −i is in W_0.
+* **Checked numerically only** (double precision): the inner pairs a_k, b_k (k = 0, 1, 2) land together at c = i and at two other parameters of
+  M ∩ cl W_1; the inner parameter pairs of W_1 land together for k = 0, 1, 2.
+* **On paper only:** E6.
 
 ## Notation
 
@@ -59,15 +65,14 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 
   Route B, if 1. is too long: at c = i the rays 1/12, 7/12 land at 0 and 1/7, 2/7, 4/7 are on one side; this needs the inverse branch off the closed rays
   1/6, 1/3, 2/3, and that M ∩ W_0 is connected at the root r, which is not proved.
-* **E3 (all the pairs, for c ∈ M ∩ W_0).** c is on the side (1/7, 2/7) (`sideIn_of_wake`, with `SideData` of preperiod 0). Then Q_{n+1} is pulled back from Q_n in two steps,
-  and (L_n, R_n) in one more; each step only needs that c is off the sides Q_n, (Q_n + 1)/2, Q_{n+1}, all disjoint from (1/7, 2/7) (`PtSide.mono`). No
-  induction on the wakes is needed, unlike at −2. Off a finite set the pairs carry `SideData` (period 3: a new finite tail with f^{k+3}(c) = f^k(c)).
-* **E4 (parameter pairs).** `paraRays_land_together` in W_0, then nested: x_n exists for n ≥ 1, W_{n+1} ⊆ W_n. The landing points are not real: prove for **both** rays that
-  they do not land at x_{n−1}, by the images at α and −α and α ≠ 0 (compare `landing_succ_ne`).
-* **E5 (shrinking, weak form).** Let c ∈ ⋂ M ∩ cl W_n be off the countable tail. Then f(c) stays on the side Q_1 under f²; f² maps Q_1 bijectively onto Q_0 ∋ z (E1 twice), and
-  z is repelling (1/4, −3/4 ∉ cl W_0). `eq_fixed_of_orbit_mem` gives f(c) = z, so f³(c) = f(c), and c ∈ {0, −1, −2, i, −i}. The ray 1/6 lands in the intersection, −2 is not in
-  cl W_0 (the ray 1/2 is in the opposite sector), so the intersection is one point of {i, −i}. By conjugation (`FDynConj`) the result holds at both i and −i; it is not
-  necessary to decide which one is in W_0.
+* **E3 (done, update 172).** c is on the side (1/7, 2/7) (`sideIn_of_wake`, no exceptional set). From −w_n, the landing point of the rays L_n + 1/2, R_n + 1/2, two
+  pull-backs give the pairs Q_{n+1} and (L_{n+1}, R_{n+1}); c + 1 turn is inside both required sectors (`SideIn.mono`). The images of L_n, R_n under
+  2n + 1 doublings land at the fixed point α, so the finite set is the old `misiurewiczTail (2n + 1)`; no tail of period 3 is needed.
+* **E4 (done, update 172).** The feared step, that L_n, R_n do not land at the parabolic root r, is avoided: if both landing points are in W_0, use
+  `paraRays_land_together`; if exactly one is r, a smaller wake contains one ray of the pair and both of its sides (`false_of_ray_in_domain`, with the
+  auxiliary ray 1/6); if both are r, they are equal.
+* **E5 (done, update 173).** As planned, with S = the side Q_1, U = the side Q_0, h = f², g = √G. The conclusion f³(c) = f(c) puts c in
+  `misiurewiczTail 1`, so there is no equation to solve. The roots x_n are countably many, so M ∩ cl W_{n+1} ⊆ W_n is not needed either.
 * **E6 (open form).** For n ≥ 1, M ∩ W_n is connected. Inner pairs: pull (a_k, b_k) back to (L_n, R_n). The pair (a_{k+1}, b_{k+1}) exists if c is on the side
   (a_k/4, b_k/4) ⊇ (9/56, 15/56) ⊇ (L_1, R_1), true on W_1 (this fails on W_0, whose root is parabolic: do not try n = 0). The first inclusion of sectors shares the ray
   9/56 with W_1, with the same landing point: `PtSide.mono` needs a version with one common ray. Rigidity: U = the component of α off the graphs of (a_0, b_0), (a_0/2, b_0/2),
@@ -78,10 +83,10 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 
 1. Done: the branch is on GitHub, Q38 is in `docs/programme/questions.json`, update 169 (E1).
 2. Lean trap met in E1: `congr 1` on `extRay ψ (2a + 1) s = extRay ψ (2a + ((1 : ℤ) : ℝ)) s` runs into a timeout; use `extRay_add_one` (`FDynRaySep`).
-3. `test_typology.py` takes about 2.5 minutes: run it next to the build, not after it.
+3. `test_typology.py` and `test_problems.py`: split the tests by node id over 12 processes on disjoint cores (about 40 s in all).
    A milestone whose text does not start with "Foundations" also needs its first words in `MILESTONE_OBJECTS` (`scripts/typology.py`).
-4. Update 172: E3 (the pairs Q_n and (L_n, R_n) for c ∈ M ∩ W_0, `SideData` off a finite set), then E4 (the parameter pairs).
-5. Then E5 (the weak form at ±i) and E6 (the open form), one update each.
+4. Lean trap met in E3 and E4: `rwa [sixthL_zero]` inside an anonymous constructor runs into a timeout; rewrite the goal first, then `exact`.
+5. Update 174: E6 (the open form). Start with the inner pairs (a_k, b_k) for c ∈ M ∩ W_1 and the version of `PtSide.mono` with one common ray.
 6. At the end: update State here, rebuild the PDF on the branch, push to the branch only. **No merge into `main` after each update**: every push to `main`
    rebuilds the published dependency graph. The owner opens one PR for the whole chain of lemmas. Build the graph locally only
    (`generate_dependency_graph_site.py --output` to a directory outside the repository); do not name the branch `ci/**`, which starts CI.

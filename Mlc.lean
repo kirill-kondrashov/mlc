@@ -55,6 +55,7 @@ import Mlc.Research.TipOpen
 import Mlc.Research.SeventhsInWake
 import Mlc.Research.SixthPairs
 import Mlc.Research.SixthWakes
+import Mlc.Research.SixthShrink
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

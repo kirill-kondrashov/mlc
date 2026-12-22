@@ -169,6 +169,7 @@ TIP_STRIP_THEOREM = re.compile(r"^\s*theorem\s+eq_of_strip\b", re.MULTILINE)
 TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_two\b", re.MULTILINE)
 SEVENTHS_THEOREM = re.compile(r"^\s*theorem\s+sevenths_land_at_fixed_point\b", re.MULTILINE)
 SIXTH_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_sixthNest\b", re.MULTILINE)
+I_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_I\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1253,6 +1254,12 @@ PROGRESS_MILESTONES = (
      "one of the two parameter rays landed at the root of the 1/3-limb, a smaller wake would contain the other ray alone "
      "and the two sides of the pair would be joined in it",
      SIXTH_NEST_THEOREM, 1),
+    ("The Mandelbrot set is locally connected at i and at −i, in the weak sense (every neighbourhood in M contains a connected "
+     "one): the closed limbs M ∩ closure W_n of the parameter rays L_n, R_n shrink to the landing point of the ray 1/6. For c "
+     "in all the wakes W_n, off the countable union of the exceptional finite sets, the orbit of f(c) under f² stays on one "
+     "side of a pair of rays around 1/3, on which f² expands, so f(c) is the landing point of the ray 1/3 and f³(c) = f(c); "
+     "the intersection of the limbs is then countable and connected, that is, a point",
+     I_LC_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
