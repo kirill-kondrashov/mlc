@@ -210,7 +210,7 @@ Four further gaps lie behind the table.
 
 \paragraph{Toward a boundary closure of Lemma~T: the tip \(c=-2\).}
 Lemma~T at one parameter is the local connectivity of \(M\) there (question Q31), so a closure on a
-subclass of \(\partial M\) is MLC on that subclass. The first target is the tip \(c=-2\) (question Q37).
+subclass of \(\partial M\) is MLC on that subclass. The first case is the tip \(c=-2\) (question Q37), where Lemma~T is now proved.
 Proved: \(\Phi_M\) and the parameter rays commute with complex conjugation, and an inverse
 B\"ottcher coordinate is unique (\texttt{FDynConj.lean}); the parameter rays of angles \(1/3\) and
 \(2/3\) land at the root \(-3/4\), the ray of angle \(1/2\) at \(-2\) and the ray of angle \(0\) at
@@ -366,8 +366,24 @@ of the opposite rays \(1/6,5/6\), and \(\overline S\cap K_c\subset U\) (\texttt{
 branch \(U\to S\) halve the potential, so they are locally bounded, equicontinuous by the Schwarz lemma, and converge to the
 repelling fixed point \(-\beta\) of \(H\), where \(\beta\) is the landing point of the ray \(0\) (\texttt{FDynInverseBranch.lean}).
 Hence \(f_c(c)=\beta\), \(c=-\beta\) and \(c=-2\). So \(K\) is countable and connected, that is, \(K=\{-2\}\).
-Missing: the open form of Lemma~T at \(-2\), for which \(M\cap W_n\) should be connected, or have finitely many
-components: the landing point \(x_n\) must not cut \(M\cap\overline{W_n}\) into infinitely many pieces.
+For the open form of Lemma~T, the pair \(\theta_n,1-\theta_n\) is approximated from inside by rational pairs
+(\texttt{TipApprox.lean}, \texttt{exists\_tipApprox}): for \(n\ge 2\), \(k\ge 1\) and
+\(a_{n,k}=\theta_n+1/(6\cdot 2^n4^k)\) the parameter rays \(a_{n,k}\), \(1-a_{n,k}\) land together at a real point of \(W_n\), so
+their wake \(V_k\) lies in \(W_n\). In the dynamical plane the pairs come from the pair \(5/12,7/12\) by the pull-back
+\((t,1-t)\mapsto((1-t)/2,(1+t)/2)\) inside the sector of the critical value and by the pull-back of the wakes; the landing point
+is not \(x_n\), because under \(n+2k\) doublings the dynamical rays \(\theta_n,a_{n,k}\) of \(f_{x_n}\) land at \(z\) and \(-z\).
+In the dynamical plane, let \(t_0=5/12\), \(t_{j+1}=(1-t_j)/2\), so that \(t_{2i+1}<1/3<t_{2i}\) and \(t_j\to 1/3\). The map
+\(f\) sends the strip between the pairs \(t_1\) and \(t_2\) bijectively onto the strip between \(t_1\) and \(t_0\), which is
+connected; by the same Schwarz argument the only point of \(K_c\) between all these pairs is the repelling fixed point \(z\)
+(\texttt{FDynStrip.lean}, \texttt{eq\_of\_strip}).
+Hence \(M\cap W_n\) is connected, and Lemma~T holds at \(-2\) (\texttt{TipOpen.lean},
+\texttt{nonempty\_parameterRealization\_neg\_two}). Let \(c\in M\cap W_n\) be off a countable set and outside every \(V_k\). By the
+clopen argument on the component of \(c\) off the two parameter graphs, \(c\) is not on the side \((a_{n,k},1-a_{n,k})\) of the
+dynamical pair, for all \(k\ge 1\); then \(H^{n-1}(c)\) is between all the pairs \(t_j\), so it is \(z\), but it is also on the
+side \((1/3,2/3)\) of the rays that land at \(z\), a contradiction. So the connected sets \(M\cap\overline{V_k}\ni -2\) cover
+\(M\cap W_n\) up to a countable set; a relatively open countable piece of the connected set \(M\cap\overline{W_n}\) is empty,
+because it would meet all the small circles around each of its points. The sets \(W_n\) intersected with small discs are the
+open neighbourhoods that Lemma~T asks for. This closes Lemma~T at one parameter of \(\partial M\), not on all of \(\partial M\).
 
 
 \section{Expected methods}\label{sec:methods}

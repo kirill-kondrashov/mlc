@@ -164,6 +164,9 @@ PEANO_BOUNDARY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_peano_boundary\b", r
 SIDE_DATA_THEOREM = re.compile(r"^\s*theorem\s+sideData_of_sideIn\b", re.MULTILINE)
 TIP_WAKES_THEOREM = re.compile(r"^\s*theorem\s+exists_tipWakes\b", re.MULTILINE)
 TIP_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_neg_two\b", re.MULTILINE)
+TIP_APPROX_THEOREM = re.compile(r"^\s*theorem\s+exists_tipApprox\b", re.MULTILINE)
+TIP_STRIP_THEOREM = re.compile(r"^\s*theorem\s+eq_of_strip\b", re.MULTILINE)
+TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_two\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1208,6 +1211,23 @@ PROGRESS_MILESTONES = (
      "lemma and converge to −β, so f(c) is the fixed point β and c = −2; the intersection of the limbs is then countable "
      "and connected, that is, a point",
      TIP_LC_THEOREM, 1),
+    ("Rational pairs of parameter rays that approximate the pair θ_n, 1 − θ_n from inside: for n ≥ 2, k ≥ 1 and "
+     "a = θ_n + 1/(6·2^n·4^k) the parameter rays a, 1 − a land together at a real point of the wake W_n, so W_n contains the "
+     "nested wakes of these pairs. The dynamical rays a, 1 − a land together by a pull-back from the pair 5/12, 7/12 inside "
+     "the sector of the critical value; the landing point is not x_n, because n + 2k doublings send the two rays to opposite "
+     "points z and −z",
+     TIP_APPROX_THEOREM, 1),
+    ("The orbits that stay in the strip around a rotating fixed point: let the rays 1/3, 2/3 land at a repelling fixed point z "
+     "and the rays t_j, 1 − t_j, t_j = 1/3 + (−1/2)^j/12, land in pairs. The only point of the filled Julia set between all "
+     "these pairs is z: f maps the strip between the pairs t_1 and t_2 bijectively onto the larger strip between t_1 and t_0, "
+     "which is connected, and the expansion is the Schwarz lemma for the inverse branch",
+     TIP_STRIP_THEOREM, 1),
+    ("Lemma T holds at the tip c = −2: −2 has arbitrarily small open neighbourhoods U with U ∩ M connected, so every return "
+     "budget has a realization there. The sets M ∩ W_n are connected: they are covered, up to a countable set, by the closed "
+     "limbs of the wakes of the rational pairs a ↓ θ_n, which are connected and contain −2; a parameter outside all of them "
+     "would send the critical value into the strip around z for ever, so to z itself, which is on the wrong side; and a "
+     "relatively open countable piece of a connected set is empty",
+     TIP_OPEN_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

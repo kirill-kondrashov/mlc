@@ -218,6 +218,7 @@ import Mlc.Foundations.FDynSqrtLift
 import Mlc.Foundations.FDynSectorPullback
 import Mlc.Foundations.FDynInverseBranch
 import Mlc.Foundations.FDynPointSide
+import Mlc.Foundations.FDynStrip
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull

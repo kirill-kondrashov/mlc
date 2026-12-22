@@ -81,10 +81,11 @@ theorem IsExtCoord.isClosed_rayGraph (h : IsExtCoord G ψ) {θ₁ θ₂ : ℝ} {
 
 /-! ## Components of the complement -/
 
-/-- **A component of the complement of a closed set `Γ` with `Γ ∩ K ⊆ {z}` is not inside the compact `K`**:
+/-- **A component of the complement of a closed set `Γ` with `Γ ∩ K` countable is not inside the compact `K`**:
 every `x ∉ Γ` is joined off `Γ` to a point outside `K`. -/
-theorem exists_joinedOff_not_mem {Γ K : Set ℂ} (hΓ : IsClosed Γ) (hK : IsCompact K) {z : ℂ}
-    (hΓK : Γ ∩ K ⊆ {z}) {x : ℂ} (hx : x ∉ Γ) : ∃ y : ℂ, y ∉ K ∧ JoinedOff Γ x y := by
+theorem exists_joinedOff_not_mem_of_countable {Γ K : Set ℂ} (hΓ : IsClosed Γ) (hK : IsCompact K) {F : Set ℂ}
+    (hF : F.Countable)
+    (hΓK : Γ ∩ K ⊆ F) {x : ℂ} (hx : x ∉ Γ) : ∃ y : ℂ, y ∉ K ∧ JoinedOff Γ x y := by
   set C := connectedComponentIn Γᶜ x with hC
   have hCo : IsOpen C := hΓ.isOpen_compl.connectedComponentIn
   have hCp : IsPreconnected C := isPreconnected_connectedComponentIn
@@ -109,10 +110,10 @@ theorem exists_joinedOff_not_mem {Γ K : Set ℂ} (hΓ : IsClosed Γ) (hK : IsCo
     rw [h2] at h1
     exact hy.2 (hCo.interior_eq ▸ (isOpen_ball.subset_interior_iff.2 h1) (mem_ball_self hε))
   have hclK : closure C ⊆ K := closure_minimal hCK hK.isClosed
-  have hfr : frontier C ⊆ {z} := fun y hy => hΓK ⟨hfrΓ hy, hclK hy.1⟩
-  have hD : IsPreconnected ({z}ᶜ : Set ℂ) :=
-    (isConnected_compl_singleton_of_one_lt_rank (by simp) z).isPreconnected
-  have hcover : ({z}ᶜ : Set ℂ) ⊆ C ∪ (closure C)ᶜ := by
+  have hfr : frontier C ⊆ F := fun y hy => hΓK ⟨hfrΓ hy, hclK hy.1⟩
+  have hD : IsPreconnected (Fᶜ : Set ℂ) :=
+    (hF.isConnected_compl_of_one_lt_rank (by simp)).isPreconnected
+  have hcover : (Fᶜ : Set ℂ) ⊆ C ∪ (closure C)ᶜ := by
     intro y hy
     by_cases hyc : y ∈ closure C
     · left
@@ -121,22 +122,27 @@ theorem exists_joinedOff_not_mem {Γ K : Set ℂ} (hΓ : IsClosed Γ) (hK : IsCo
     · right; exact hyc
   rcases hD.subset_or_subset hCo isClosed_closure.isOpen_compl
     (Set.disjoint_compl_right_iff_subset.2 subset_closure) hcover with h | h
-  · -- `C ⊇ ℂ ∖ {z}` is unbounded, but `C ⊆ K`
-    have hdense : closure (({z}ᶜ : Set ℂ)) = univ := (dense_compl_singleton z).closure_eq
+  · -- `C ⊇ ℂ ∖ F` is unbounded, but `C ⊆ K`
+    have hdense : closure ((Fᶜ : Set ℂ)) = univ := (hF.dense_compl ℝ).closure_eq
     have : (univ : Set ℂ) ⊆ K := by
       rw [← hdense]
       exact closure_minimal (fun y hy => hCK y (h hy)) hK.isClosed
     exact noncompact_univ ℂ (by
       have : K = univ := eq_univ_of_univ_subset this
       rw [← this]; exact hK)
-  · -- `C ⊆ {z}`
-    have hCz : C ⊆ {z} := by
+  · -- `C ⊆ F`
+    have hCz : C ⊆ F := by
       intro y hy
       by_contra hyz
       exact h hyz (subset_closure hy)
-    have : C ⊆ interior {z} := hCo.subset_interior_iff.2 hCz
-    rw [interior_singleton] at this
+    have : C ⊆ interior F := hCo.subset_interior_iff.2 hCz
+    rw [interior_eq_empty_iff_dense_compl.2 (hF.dense_compl ℝ)] at this
     exact this hxC
+
+/-- The case of one common point, `Γ ∩ K ⊆ {z}`. -/
+theorem exists_joinedOff_not_mem {Γ K : Set ℂ} (hΓ : IsClosed Γ) (hK : IsCompact K) {z : ℂ}
+    (hΓK : Γ ∩ K ⊆ {z}) {x : ℂ} (hx : x ∉ Γ) : ∃ y : ℂ, y ∉ K ∧ JoinedOff Γ x y :=
+  exists_joinedOff_not_mem_of_countable hΓ hK (countable_singleton z) hΓK hx
 
 /-! ## Sectors -/
 
