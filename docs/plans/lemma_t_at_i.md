@@ -1,0 +1,76 @@
+# Plan: Lemma T at c = i (new question Q38)
+
+For the next agent or contributor. The first closed case is c = −2, [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md): its **Rules** section (builds,
+registration of an update, report, Lean tips) applies here unchanged. Read this file and that section first.
+
+**Goal.** `Nonempty (ParameterRealization MandelbrotSet I b)` for every budget b, by `nonempty_parameterRealization_of_openBasis`: arbitrarily small open
+U ∋ i with U ∩ M connected. Weak form first (`locallyConnectedAt_of_shrinking_wakes`).
+
+**Why i.** It is the simplest boundary parameter off the real line: i ↦ −1 + i ↦ −i ↦ −1 + i. The pairs of rays are not symmetric and the landing points are not real,
+so the proof has to drop what was special to −2 (pairs (a, 1 − a), conjugation, the fixed point z of the rays 1/3, 2/3). The general lemmas of E1 are those
+that other Misiurewicz parameters need too. Alternatives not taken: the Yoccoz inequality (Q36, needs the puzzle), all the tips f^k(c) = β at once (no uniform nest of
+wakes is written down yet).
+
+## State (2026-12-22)
+
+Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): so far only this plan, no Lean.
+
+* **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
+  `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
+  `paraRays_land_together`, `wake_subset_wake`, `SideData`, `PtSide.mono`, `PtSide.neg`, `eq_fixed_of_orbit_mem`, `exists_joinedOff_not_mem_of_countable`,
+  `isPreconnected_inter_of_countable`, `isPreconnected_mandelbrot_inter_closure_wake`.
+* **Checked numerically only** (double precision): the parameter rays L_n, R_n land together for n = 1, 2, 3, at −0.1011 + 0.9563i, −0.0166 + 1.0060i,
+  −0.0014 + 1.0028i; at c = i and at two other parameters of M ∩ cl W_1 the dynamical rays 1/7, 2/7, 4/7 land together, and so do L_n, R_n (n = 1, 2) and
+  a_k, b_k (k = 0, 1, 2); the inner parameter pairs of W_1 land together for k = 0, 1, 2.
+* **On paper only:** everything else below.
+
+## Notation
+
+* Q_n = (1/3 − 1/(21·4^n), 1/3 + 5/(21·4^n)): Q_0 = (2/7, 4/7), Q_1 = (9/28, 11/28); it contains 1/3, and 4θ − 1 maps Q_{n+1} onto Q_n.
+* (L_n, R_n) = Q_n/2: (1/7, 2/7), (9/56, 11/56), (37/224, 39/224), …; it contains 1/6. W_n = wake(L_n, R_n, x_n), x_0 = r.
+* α = the common landing point of the dynamical rays 1/7, 2/7, 4/7, a fixed point; z = the landing point of the dynamical ray 1/3, of period 2.
+* a_k = 4/7 + 1/(14·8^k), b_k = 8/7 − 1/(14·8^k): a_k ↓ 4/7, b_k ↑ 8/7; (a_0, b_0) = (9/14, 15/14) lands at −α.
+
+## Steps
+
+* **E1 (general pairs; `FDynPointSide`, `FDynSectorPullback`).** For a < b < a + 1/2, with rays a, b landing at u, f maps the side (a, b) bijectively onto the side
+  (2a, 2b) of f(u): the condition b − a < 1/2 puts a + 1/2, b + 1/2 in the opposite sector (b, a + 1), which is all that `path_opposite`, `PtSide.not_neg_of_lt`,
+  `injOn_fc_ptSide`, `image_fc_ptSide` use. Likewise the pull-back: if 2a, 2b land together and c is on the side (2b, 2a + 1), then a, b land together.
+  Generalize in place and derive the symmetric statements. Beware of b − a = 1/2 (the critical graph) and b − a > 1/2 (the side then contains 0).
+* **E2 (the base, the main risk).** For c ∈ M ∩ W_0 the rays 1/7, 2/7, 4/7 land together at a repelling fixed point α. At −2 the seed was explicit (Chebyshev);
+  here there is none. Route A:
+  1. For c ∉ M on a parameter ray ξ ∈ (1/7, 2/7): the domain {G < G(c)} has two preimages, separated at 0 by the rays ξ/2, ξ/2 + 1/2; the angles 1/7, 2/7, 4/7 are
+     all in (ξ/2, ξ/2 + 1/2), so the three landing points follow one inverse branch, and `eq_fixed_of_orbit_mem` for f^3 makes them equal.
+  2. The set N of c ∈ M ∩ W_0 where 1/7, 2/7 do not land together is relatively clopen in M ∩ W_0 (`landing_together_dichotomy`; no parabolic parameter of
+     period 1 or 3 in W_0). The continued rays (`FDynRayExtension`) carry "not together" to nearby c ∉ M, against 1., so N is open in ℂ. It is closed in W_0,
+     and W_0 is connected and not inside M: N = ∅.
+
+  Route B, if 1. is too long: at c = i the rays 1/12, 7/12 land at 0 and 1/7, 2/7, 4/7 are on one side; this needs the inverse branch off the closed rays
+  1/6, 1/3, 2/3, and that M ∩ W_0 is connected at the root r, which is not proved.
+* **E3 (all the pairs, for c ∈ M ∩ W_0).** c is on the side (1/7, 2/7) (`sideIn_of_wake`, with `SideData` of preperiod 0). Then Q_{n+1} is pulled back from Q_n in two steps,
+  and (L_n, R_n) in one more; each step only needs that c is off the sides Q_n, (Q_n + 1)/2, Q_{n+1}, all disjoint from (1/7, 2/7) (`PtSide.mono`). No
+  induction on the wakes is needed, unlike at −2. Off a finite set the pairs carry `SideData` (period 3: a new finite tail with f^{k+3}(c) = f^k(c)).
+* **E4 (parameter pairs).** `paraRays_land_together` in W_0, then nested: x_n exists for n ≥ 1, W_{n+1} ⊆ W_n. The landing points are not real: prove for **both** rays that
+  they do not land at x_{n−1}, by the images at α and −α and α ≠ 0 (compare `landing_succ_ne`).
+* **E5 (shrinking, weak form).** Let c ∈ ⋂ M ∩ cl W_n be off the countable tail. Then f(c) stays on the side Q_1 under f²; f² maps Q_1 bijectively onto Q_0 ∋ z (E1 twice), and
+  z is repelling (1/4, −3/4 ∉ cl W_0). `eq_fixed_of_orbit_mem` gives f(c) = z, so f³(c) = f(c), and c ∈ {0, −1, −2, i, −i}. The ray 1/6 lands in the intersection, −2 is not in
+  cl W_0 (the ray 1/2 is in the opposite sector), so the intersection is one point of {i, −i}. By conjugation (`FDynConj`) the result holds at both i and −i; it is not
+  necessary to decide which one is in W_0.
+* **E6 (open form).** For n ≥ 1, M ∩ W_n is connected. Inner pairs: pull (a_k, b_k) back to (L_n, R_n). The pair (a_{k+1}, b_{k+1}) exists if c is on the side
+  (a_k/4, b_k/4) ⊇ (9/56, 15/56) ⊇ (L_1, R_1), true on W_1 (this fails on W_0, whose root is parabolic: do not try n = 0). The first inclusion of sectors shares the ray
+  9/56 with W_1, with the same landing point: `PtSide.mono` needs a version with one common ray. Rigidity: U = the component of α off the graphs of (a_0, b_0), (a_0/2, b_0/2),
+  (a_0/4, b_0/4), an inverse branch of f that fixes α and permutes the three sectors; the argument of `FDynStrip` (`isPreconnected_strip`,
+  `eq_of_strip`) with three graphs in place of two. Then `not_side_of_not_mem_wake` for general pairs, and `isPreconnected_inter_of_countable`.
+
+## Next session
+
+1. `git switch lemma_t_at_i` (created, with this plan committed); push it with `-u` if it is not on GitHub yet.
+2. Add Q38 to `docs/programme/questions.json` (status `posed`, bears on T, kind `generalization`) with the first Lean commit.
+3. Update 169: E1. Milestone: `image_fc_ptSide` for every pair with b − a < 1/2. Check that the results at −2 still build.
+4. Update 170: E2, step 1 first as a statement on one c ∉ M only (a new `Mlc/Foundations/FDynExteriorLanding.lean`), since it decides between the routes.
+5. If E2 closes: E3 and E4 (update 171), E5 (update 172, the weak form at ±i), E6 (update 173). If E2 does not close in the session, record the obstruction here
+   and stop there: every later step depends on it.
+6. At the end: update State here, rebuild the PDF on the branch, ask the owner about the merge (squash).
+
+Pitfall of the last merge: on `main` the pre-commit hook refuses a commit while `docs/mlc_progress_ref.tex` points to a branch. Run `git merge --squash`, then
+`python3 scripts/repo_ref.py --ref main`, rebuild the PDF, stage both, and only then make the single commit; check that it succeeded before the push.
