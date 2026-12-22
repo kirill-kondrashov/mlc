@@ -162,6 +162,7 @@ SECOND_WAKE_ROOT_THEOREM = re.compile(
 )
 PEANO_BOUNDARY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_peano_boundary\b", re.MULTILINE)
 SIDE_DATA_THEOREM = re.compile(r"^\s*theorem\s+sideData_of_sideIn\b", re.MULTILINE)
+TIP_WAKES_THEOREM = re.compile(r"^\s*theorem\s+exists_tipWakes\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1193,6 +1194,12 @@ PROGRESS_MILESTONES = (
      "1 − θ_{n−1}, then the rays θ_n, 1 − θ_n (θ_n = 1/2 − 1/(3·2^n)) land together at a point that is neither c nor "
      "precritical, with images of period 2 at the repelling point",
      SIDE_DATA_THEOREM, 1),
+    ("The parameter rays 1/2 ± 1/(3·2^n) land together for every n ≥ 2, at a real parameter x_n: the wakes W_n of these "
+     "rays decrease, and every c in M ∩ W_n off the finite set of parameters with f^{k+2}(c) = f^k(c), k ≤ n, has its "
+     "critical value on the side of the angle 1/2 of the dynamical rays of the same angles; by induction on n, from the "
+     "landing of 5/12 and 7/12, the pull-back of ray pairs and the clopen argument in W_n; consecutive rays do not land "
+     "at one point, because n doublings send them to opposite points z and −z",
+     TIP_WAKES_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

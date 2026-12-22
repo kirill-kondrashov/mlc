@@ -602,7 +602,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/ShrinkingTail", "Research/RealSlice", "Research/RayBridge", "Research/HalfLimb",
          "Research/ChebyshevJulia", "Research/CuspRays",
          "Research/HalfRootRays", "Research/SecondWakeRoot", "Research/ThirdRaysInWake",
-         "Research/WakeInduction"),
+         "Research/WakeInduction", "Research/TipWakes"),
     ),
     Obj(
         "wave",
@@ -741,6 +741,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The root −3/4 is not a landing point", "copies"),
     ("The rays 5/12 and 7/12 land at the real root", "copies"),
     ("The data of the next wake from the side", "copies"),
+    ("The parameter rays 1/2 ± 1/(3·2^n) land together", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),
