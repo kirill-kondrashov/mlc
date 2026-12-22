@@ -9,7 +9,7 @@ Let `W_n` be the wakes around the tip (`exists_tipWakes`), and `V_k ⊆ W_n` the
 `1 - a_{n,k}`, `a_{n,k} ↓ θ_n`, landing at `y_k` (`tipApprox_of_tipWakes`).
 
 * `not_side_of_not_mem_wake`: a parameter `c ∈ M ∩ W_n` outside `V_k`, `c ≠ y_k`, off a finite set, is not on the side
-  `(a, 1 - a)` of the dynamical pair `a = a_{n,k}`.
+  `(a, 1 - a)` of the dynamical pair `a = a_{n,k}` (the lemma is for every pair `a < b < a + 1`).
 * `false_of_not_side`: no parameter on the sides `(θ_m, 1 - θ_m)`, `2 ≤ m ≤ n`, is off the sides `(a_{n,k}, 1 - a_{n,k})` for
   all `k ≥ 1`. Indeed `(-f)^{n-1}(c)` would be in the strip around the fixed point `z` for all times, hence `z`
   (`StripData.eq_of_strip`), but it is on the side `(1/3, 2/3)` of the rays that land at `z`.
@@ -75,19 +75,19 @@ theorem isPreconnected_inter_of_countable {M W A : Set ℂ} (hW : IsOpen W) (hT 
 
 /-! ## The side outside the wake `V_k` -/
 
-/-- **The side outside a wake.** Let `V = wake a (1 - a) y` lie in the wake `W` of the rays `θ`, `1 - θ`, and let the parameters
-of `M ∩ W` off a finite set `Z` carry the data of the pair `a`, `1 - a`. A parameter `c ∈ M ∩ W` off `V`, `y` and `Z` is not
-on the side `(a, 1 - a)` of the dynamical pair. -/
-theorem not_side_of_not_mem_wake {θ a : ℝ} {x y : ℂ} (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 x))
-    (h₂ : Tendsto (paraRay (1 - θ)) (𝓝[>] 1) (𝓝 x)) (h0 : 0 < a) (h12 : a < 1 / 2)
-    (hy₁ : Tendsto (paraRay a) (𝓝[>] 1) (𝓝 y)) (hy₂ : Tendsto (paraRay (1 - a)) (𝓝[>] 1) (𝓝 y))
+/-- **The side outside a wake.** Let `V = wake a b y` lie in the wake `W` of the rays `θ₁`, `θ₂`, and let the parameters
+of `M ∩ W` off a finite set `Z` carry the data of the pair `a`, `b`. A parameter `c ∈ M ∩ W` off `V`, `y` and `Z` is not
+on the side `(a, b)` of the dynamical pair. -/
+theorem not_side_of_not_mem_wake {θ₁ θ₂ a b : ℝ} {x y : ℂ} (h₁ : Tendsto (paraRay θ₁) (𝓝[>] 1) (𝓝 x))
+    (h₂ : Tendsto (paraRay θ₂) (𝓝[>] 1) (𝓝 x)) (h12 : a < b) (h21 : b < a + 1)
+    (hy₁ : Tendsto (paraRay a) (𝓝[>] 1) (𝓝 y)) (hy₂ : Tendsto (paraRay b) (𝓝[>] 1) (𝓝 y))
     {Z : Set ℂ} (hZ : Z.Finite)
-    (hD : ∀ c ∈ MandelbrotSet, c ∈ wake θ (1 - θ) x → c ∉ Z → SideData a (1 - a) c) {c : ℂ}
-    (hcM : c ∈ MandelbrotSet) (hcW : c ∈ wake θ (1 - θ) x) (hcV : c ∉ wake a (1 - a) y) (hcy : c ≠ y) (hcZ : c ∉ Z) :
-    ¬ SideIn a (1 - a) a (1 - a) c := by
+    (hD : ∀ c ∈ MandelbrotSet, c ∈ wake θ₁ θ₂ x → c ∉ Z → SideData a b c) {c : ℂ}
+    (hcM : c ∈ MandelbrotSet) (hcW : c ∈ wake θ₁ θ₂ x) (hcV : c ∉ wake a b y) (hcy : c ≠ y) (hcZ : c ∉ Z) :
+    ¬ SideIn a b a b c := by
   have hcl₁ := isClosed_paraRayGraph h₁ h₂
   have hcl₂ := isClosed_paraRayGraph hy₁ hy₂
-  set Γ := paraRayGraph θ (1 - θ) x ∪ paraRayGraph a (1 - a) y with hΓ
+  set Γ := paraRayGraph θ₁ θ₂ x ∪ paraRayGraph a b y with hΓ
   have hcl : IsClosed Γ := hcl₁.union hcl₂
   have hΓM : Γ ∩ MandelbrotSet ⊆ {x, y} := by
     rintro w ⟨(h | ⟨r, hr, h | h⟩) | (h | ⟨r, hr, h | h⟩), hwM⟩
@@ -97,7 +97,7 @@ theorem not_side_of_not_mem_wake {θ a : ℝ} {x y : ℂ} (h₁ : Tendsto (paraR
     · exact Or.inr h
     · exact (paraRay_mem hr (h ▸ hwM)).elim
     · exact (paraRay_mem hr (h ▸ hwM)).elim
-  have hcΓ₂ : c ∉ paraRayGraph a (1 - a) y := by
+  have hcΓ₂ : c ∉ paraRayGraph a b y := by
     rintro (h | ⟨r, hr, h | h⟩)
     · exact hcy h
     · exact paraRay_mem hr (h ▸ hcM)
@@ -107,10 +107,10 @@ theorem not_side_of_not_mem_wake {θ a : ℝ} {x y : ℂ} (h₁ : Tendsto (paraR
   set C := connectedComponentIn Γᶜ c with hC
   have hCo : IsOpen C := hcl.isOpen_compl.connectedComponentIn
   have hcC : c ∈ C := mem_connectedComponentIn hcΓ
-  have hCW : C ⊆ wake θ (1 - θ) x := by
+  have hCW : C ⊆ wake θ₁ θ₂ x := by
     have h := isPreconnected_connectedComponentIn.subset_connectedComponentIn hcC
-      ((connectedComponentIn_subset _ _).trans (compl_subset_compl.2 (subset_union_left (s := paraRayGraph θ (1 - θ) x)
-        (t := paraRayGraph a (1 - a) y))))
+      ((connectedComponentIn_subset _ _).trans (compl_subset_compl.2 (subset_union_left (s := paraRayGraph θ₁ θ₂ x)
+        (t := paraRayGraph a b y))))
     rwa [← connectedComponentIn_eq hcW] at h
   obtain ⟨e, he, q, hq0, hq1, hq⟩ := exists_joinedOff_not_mem_of_countable hcl isCompact_mandelbrot
     ((Set.toFinite {x, y}).countable) hΓM hcΓ
@@ -121,7 +121,7 @@ theorem not_side_of_not_mem_wake {θ a : ℝ} {x y : ℂ} (h₁ : Tendsto (paraR
   have hV : IsPreconnected (C \ Z) :=
     IsPreconnected.diff_finite_of_isOpen hCo isPreconnected_connectedComponentIn hZ
   have hoff : ∀ w ∈ C \ Z, w ∉ MandelbrotSet →
-      ∀ ξ r : ℝ, 1 < r → paraRay ξ r = w → ∀ m : ℤ, ξ ≠ a + m ∧ ξ ≠ 1 - a + m := by
+      ∀ ξ r : ℝ, 1 < r → paraRay ξ r = w → ∀ m : ℤ, ξ ≠ a + m ∧ ξ ≠ b + m := by
     intro w hw _ ξ r hr hξ m
     have hwΓ : w ∉ Γ := connectedComponentIn_subset _ _ hw.1
     constructor
@@ -130,20 +130,20 @@ theorem not_side_of_not_mem_wake {θ a : ℝ} {x y : ℂ} (h₁ : Tendsto (paraR
     · intro e
       exact hwΓ (Or.inr (Or.inr ⟨r, hr, Or.inr (by rw [← hξ, e, paraRay_add_int _ _ hr])⟩))
   intro hside
-  rcases side_clopen (by linarith) (by linarith) hV (fun w hw hwM => hD w hwM (hCW hw.1) hw.2) hoff with h | h
-  · -- `e'` is in the sector `(a, 1 - a)`, so the component meets the wake `V`
+  rcases side_clopen h12 h21 hV (fun w hw hwM => hD w hwM (hCW hw.1) hw.2) hoff with h | h
+  · -- `e'` is in the sector `(a, b)`, so the component meets the wake `V`
     obtain ⟨ξ, r, hr, hξ, k, hk1, hk2⟩ := ((h e' ⟨he'C, he'Z⟩).resolve_left fun h => he'M h.1).2
-    have he'V : e' ∈ wake a (1 - a) y := by
-      refine paraSector_subset_wake (by linarith) (by linarith) (mem_mandelbrot_of_tendsto hy₁)
+    have he'V : e' ∈ wake a b y := by
+      refine paraSector_subset_wake h12 h21 (mem_mandelbrot_of_tendsto hy₁)
         ⟨(ξ + k, r), ⟨⟨hk1, hk2⟩, hr⟩, ?_⟩
       show paraRay (ξ + k) r = e'
       rw [paraRay_add_int _ _ hr, hξ]
     have h := isPreconnected_connectedComponentIn.subset_connectedComponentIn he'C
-      ((connectedComponentIn_subset _ _).trans (compl_subset_compl.2 (subset_union_right (s := paraRayGraph θ (1 - θ) x)
-        (t := paraRayGraph a (1 - a) y))))
+      ((connectedComponentIn_subset _ _).trans (compl_subset_compl.2 (subset_union_right (s := paraRayGraph θ₁ θ₂ x)
+        (t := paraRayGraph a b y))))
     rw [← connectedComponentIn_eq he'V] at h
     exact hcV (h hcC)
-  · exact sideOn_disjoint (by linarith) (by linarith) (Or.inl ⟨hcM, hside⟩) (h c ⟨hcC, hcZ⟩)
+  · exact sideOn_disjoint h12 h21 (Or.inl ⟨hcM, hside⟩) (h c ⟨hcC, hcZ⟩)
 
 /-! ## Rigidity -/
 
@@ -294,8 +294,8 @@ theorem isPreconnected_mandelbrot_inter_tipWake {x : ℕ → ℂ} {W' : Set ℂ}
     rwa [tendsto_nhds_unique hu hu₁]
   · obtain ⟨k, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     have hcV : c ∉ V k := fun h => hcA (mem_iUnion.2 ⟨k, hcM, subset_closure h⟩)
-    have hns := not_side_of_not_mem_wake hWn.land₁ hWn.land₂ (by linarith [(hak k).1]) (hak k).2 (hy₁ k) (hy₂ k)
-      (finite_misiurewiczTail _) (hD k) hcM hcW hcV (fun e => hcy ⟨k, e.symm⟩) (hcZ _)
+    have hns := not_side_of_not_mem_wake hWn.land₁ hWn.land₂ (by linarith [(hak k).2]) (by linarith [(hak k).1]) (hy₁ k)
+      (hy₂ k) (finite_misiurewiczTail _) (hD k) hcM hcW hcV (fun e => hcy ⟨k, e.symm⟩) (hcZ _)
     obtain ⟨z₀, w₀, k₀, p, m₁, m₂, -, -, -, -, -, -, hw₁, hw₂, -, hne⟩ := hD k c hcM hcW (hcZ _)
     have hvw : v = w₀ := tendsto_nhds_unique hv (tendsto_extRay_of_dynRay hw₁)
     subst hvw

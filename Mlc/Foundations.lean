@@ -219,6 +219,7 @@ import Mlc.Foundations.FDynSectorPullback
 import Mlc.Foundations.FDynInverseBranch
 import Mlc.Foundations.FDynPointSide
 import Mlc.Foundations.FDynStrip
+import Mlc.Foundations.FDynStar
 import Mlc.Foundations.FDynExteriorLanding
 import Mlc.Foundations.FDynExteriorLimit
 import Mlc.Foundations.FCaraExtension

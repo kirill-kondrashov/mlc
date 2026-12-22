@@ -1,4 +1,4 @@
-# Plan: Lemma T at c = i (new question Q38)
+# Lemma T at c = i (question Q38): closed in update 174
 
 For the next agent or contributor. The first closed case is c = −2, [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md): its **Rules** section (builds,
 registration of an update, report, Lean tips) applies here unchanged. Read this file and that section first.
@@ -14,7 +14,8 @@ wakes is written down yet).
 ## State (2026-12-22)
 
 Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started from `main` at `2ceeb74a` (updates up to 168): updates 169 (E1), 170–171 (E2), 172 (E3, E4) and
-173 (E5) are done; only E6, the open form, is left.
+173 (E5) and 174 (E6) are done. **Lemma T holds at i and at −i** (`nonempty_parameterRealization_I`, `nonempty_parameterRealization_neg_I`).
+Q38 has the status `subclass` (two parameters of ∂M; the lemma T of the programme stays open). The branch waits for the owner's pull request.
 
 * **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
   `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
@@ -35,10 +36,12 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
   `wake_subset_wake_of_le` (sectors with a common ray and one root), **`exists_sixthNest`**, `SixthNest.sideIn`, `SixthNest.exists_mem_wake`.
 * **Update 173 (E5 done)**: `Mlc/Research/SixthShrink.lean`: **`locallyConnectedAt_I`, `locallyConnectedAt_neg_I`** (weak form), `SixthNest.shrink`,
   `eq_landing_third`, `image_two_side`, `injOn_two_side`, `ptSide_two_iterate`, `locallyConnectedAt_conj`.
-* **Not proved, and not needed so far:** x_n ≠ r for n ≥ 1, x_n ≠ x_{n+1}, which of i, −i is in W_0.
-* **Checked numerically only** (double precision): the inner pairs a_k, b_k (k = 0, 1, 2) land together at c = i and at two other parameters of
-  M ∩ cl W_1; the inner parameter pairs of W_1 land together for k = 0, 1, 2.
-* **On paper only:** E6.
+* **Update 174 (E6 done)**: `Mlc/Foundations/FDynStar.lean`: `rayGraph_opposite`, `ptSide_or_opposite`, `not_ptSide_opposite`, `opposite_of_not_side` (the two
+  sides of a general pair), `isPreconnected_of_rays` (general), `StarData`, **`StarData.eq_of_star`**. `Mlc/Research/SixthInner.lean`: `innerL`, `innerR`, `Falls`
+  (angles that fall on 1/7, 2/7, 4/7), `PtSide.mono_left`, `star_land`, `inner_pairs_land`, `sideData_inner`, **`false_of_not_inner`**.
+  `Mlc/Research/SixthOpen.lean`: `SixthNest.inner_paraRays_land`, `SixthNest.isPreconnected_inter_wake`, `exists_open_connected_I_and_neg`.
+  `not_side_of_not_mem_wake` (`TipOpen`) is now for every pair.
+* **Not proved, and not needed:** x_n ≠ r for every n ≥ 1 (proved for large n only), which of i, −i is in W_0.
 
 ## Notation
 
@@ -73,11 +76,10 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
   auxiliary ray 1/6); if both are r, they are equal.
 * **E5 (done, update 173).** As planned, with S = the side Q_1, U = the side Q_0, h = f², g = √G. The conclusion f³(c) = f(c) puts c in
   `misiurewiczTail 1`, so there is no equation to solve. The roots x_n are countably many, so M ∩ cl W_{n+1} ⊆ W_n is not needed either.
-* **E6 (open form).** For n ≥ 1, M ∩ W_n is connected. Inner pairs: pull (a_k, b_k) back to (L_n, R_n). The pair (a_{k+1}, b_{k+1}) exists if c is on the side
-  (a_k/4, b_k/4) ⊇ (9/56, 15/56) ⊇ (L_1, R_1), true on W_1 (this fails on W_0, whose root is parabolic: do not try n = 0). The first inclusion of sectors shares the ray
-  9/56 with W_1, with the same landing point: `PtSide.mono` needs a version with one common ray. Rigidity: U = the component of α off the graphs of (a_0, b_0), (a_0/2, b_0/2),
-  (a_0/4, b_0/4), an inverse branch of f that fixes α and permutes the three sectors; the argument of `FDynStrip` (`isPreconnected_strip`,
-  `eq_of_strip`) with three graphs in place of two. Then `not_side_of_not_mem_wake` for general pairs, and `isPreconnected_inter_of_countable`.
+* **E6 (done, update 174).** With e_k = 1/(56·8^k): C_k = (1/7 + e_k, 2/7 − e_k), B_k = 2C_k, A_k = 2B_k = (a_k, b_k), 2A_{k+1} ≡ C_k. The pull-back C_k → A_{k+1} uses the
+  complementary pair (b_{k+1} − 1, a_{k+1}), shorter than 1/2, and needs c inside C_k ⊇ C_0 = (9/56, 15/56) ⊇ (L_1, R_1) (common ray 9/56: `PtSide.mono_left`).
+  Rigidity: U = the common outer side of A_0, B_0, C_0; S = {x outside A_1, f(x) ∈ U}, so that f(S) = U needs no separate computation. The inner pairs of level n are
+  L_n + e_k/4^n, R_n − e_k/4^n. The roots: x_n ≠ r for large n, since the wakes shrink to ±i ≠ r.
 
 ## Next session
 
@@ -86,7 +88,8 @@ Branch `lemma_t_misiurewicz` (called `lemma_t_at_i` before update 171), started 
 3. `test_typology.py` and `test_problems.py`: split the tests by node id over 12 processes on disjoint cores (about 40 s in all).
    A milestone whose text does not start with "Foundations" also needs its first words in `MILESTONE_OBJECTS` (`scripts/typology.py`).
 4. Lean trap met in E3 and E4: `rwa [sixthL_zero]` inside an anonymous constructor runs into a timeout; rewrite the goal first, then `exact`.
-5. Update 174: E6 (the open form). Start with the inner pairs (a_k, b_k) for c ∈ M ∩ W_1 and the version of `PtSide.mono` with one common ray.
+5. No step of this plan is left. A next series is the owner's choice. A candidate: the same scheme for a general Misiurewicz parameter; still special to i are the base
+   (E2: the rays at α from the parameters outside M), the explicit angles, and the star with three rays (`StarData`).
 6. At the end: update State here, rebuild the PDF on the branch, push to the branch only. **No merge into `main` after each update**: every push to `main`
    rebuilds the published dependency graph. The owner opens one PR for the whole chain of lemmas. Build the graph locally only
    (`generate_dependency_graph_site.py --output` to a directory outside the repository); do not name the branch `ci/**`, which starts CI.

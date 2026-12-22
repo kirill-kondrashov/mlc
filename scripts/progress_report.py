@@ -170,6 +170,8 @@ TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_
 SEVENTHS_THEOREM = re.compile(r"^\s*theorem\s+sevenths_land_at_fixed_point\b", re.MULTILINE)
 SIXTH_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_sixthNest\b", re.MULTILINE)
 I_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_I\b", re.MULTILINE)
+STAR_THEOREM = re.compile(r"^\s*theorem\s+eq_of_star\b", re.MULTILINE)
+I_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_I\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1260,6 +1262,17 @@ PROGRESS_MILESTONES = (
      "side of a pair of rays around 1/3, on which f² expands, so f(c) is the landing point of the ray 1/3 and f³(c) = f(c); "
      "the intersection of the limbs is then countable and connected, that is, a point",
      I_LC_THEOREM, 1),
+    ("The orbits that stay near a fixed point with three rays: let the rays 1/7, 2/7, 4/7 land at a repelling fixed point α and "
+     "let three families of rational pairs, converging to the sides of the three sectors at α, land together. The only point of "
+     "the filled Julia set that is not inside any of these pairs is α: f maps a neighbourhood of α bijectively onto a larger "
+     "connected one, bounded by three pairs of rays, and the expansion is the Schwarz lemma for the inverse branch",
+     STAR_THEOREM, 1),
+    ("Lemma T holds at c = i and at c = −i: these points have arbitrarily small open neighbourhoods U with U ∩ M connected, so "
+     "every return budget has a realization there. For large n the root of the wake W_n of the rays L_n, R_n is not the root of "
+     "the 1/3-limb, and M ∩ W_n is connected: it is covered, up to a countable set, by the closed limbs of the wakes of rational "
+     "pairs inside (L_n, R_n), because a parameter outside all of them would send an iterate of the critical value to the fixed "
+     "point α, which is on no side of its own rays",
+     I_OPEN_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

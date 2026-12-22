@@ -780,8 +780,9 @@
    "bears_on": [
     "T"
    ],
-   "status": "posed",
-   "by": "none",
+   "status": "subclass",
+   "subclass": "the points c = i and c = -i, two parameters of the boundary of M",
+   "by": "proof",
    "evidence": [
     "the plan is in docs/plans/lemma_t_at_i.md: i is the simplest boundary parameter off the real line (i -> -1 + i -> -i -> -1 + i); its pairs of rays are not symmetric and their landing points are not real",
     "done: general pairs of rays (Mlc/Foundations/FDynPointSide.lean, FDynSectorPullback.lean). For c in M and a landing pair of rays a < b < a + 1/2, f maps the side (a, b) bijectively onto the side (2a, 2b) (image_fc_ptSide, injOn_fc_ptSide), because the opposite pair a + 1/2, b + 1/2 is in the sector (b, a + 1). If the rays 2b, 2a + 1 land together with c on the side (2b, 2a + 1), the preperiodic rays a, b land together (rays_land_together_of_double, exists_land_together_of_double). The symmetric lemmas used at -2 are special cases",
@@ -789,7 +790,8 @@
     "done: the base in M (Mlc/Foundations/FDynExteriorLimit.lean, Mlc/Research/SeventhsInWake.lean, sevenths_land_at_fixed_point). For every c in M in the wake W of the parameter rays 1/7, 2/7, the rays 1/7, 2/7, 4/7 of f_c land at one repelling fixed point. W has no parabolic parameter of period dividing 3 (not_parabolic_three_of_mem_wake). The set of c in M meet W whose landing point is not fixed is closed in W; it is open because the rays continue to every parameter near c (eventually_exists_continued) and fc_eq_self_of_exterior excludes the parameters of W outside M near c (eventually_not_exterior); W is connected and not inside M, so the set is empty",
     "done: the pairs of rays around 1/6 (Mlc/Research/SixthPairs.lean, Mlc/Research/SixthWakes.lean). For every c in M meet W and every n the dynamical rays L_n = 1/6 - 1/(42 4^n), R_n = 1/6 + 5/(42 4^n) land together (sixth_pairs_land_of_mem_wake), by two pull-backs from level n to level n + 1. The parameter rays L_n, R_n land together at x_n (exists_sixthNest); it is not excluded that x_n is the root r of W, only that exactly one of the two rays lands at r (false_of_ray_in_domain). The wakes W_n decrease (SixthNest.wake_succ_subset), c in M meet W_n off a finite set is on the side (L_n, R_n) (SixthNest.sideIn), and the landing point i or -i of the ray 1/6 is in every W_n (SixthNest.exists_mem_wake)",
     "done: the shrinking, and local connectivity of M at i and at -i in the weak sense, connected im kleinen (Mlc/Research/SixthShrink.lean, locallyConnectedAt_I, locallyConnectedAt_neg_I). For c in all the wakes W_n, off the finite exceptional sets, the orbit of f(c) under f^2 stays on the side (2L_1, 2R_1), and f^2 maps the side of level n + 1 bijectively onto the side of level n (image_two_side, injOn_two_side); so f(c) is the landing point of the ray 1/3, a repelling fixed point of f^2 (eq_landing_third), and c is in a finite set. The intersection of the closed limbs is countable, compact and connected, that is, the landing point i or -i of the ray 1/6 (SixthNest.shrink); the other point follows by complex conjugation (locallyConnectedAt_conj)",
-    "missing: the open form of Lemma T at i, that is, that M meet W_n is connected for n >= 1"
+    "done: the rigidity at the fixed point with three rays (Mlc/Foundations/FDynStar.lean, StarData.eq_of_star). With e_k = 1/(56 8^k) let the pairs C_k = (1/7 + e_k, 2/7 - e_k), B_k = 2 C_k, A_k = 2 B_k land together for all k; 2 A_{k+1} = C_k modulo 1. The only point of K_c inside none of these pairs is the common landing point alpha of the rays 1/7, 2/7, 4/7. The set of such points is invariant (outer_fc). U, the common outer side of A_0, B_0, C_0, is connected (isPreconnected_star, by the general isPreconnected_of_rays), and f maps S, the points x on the outer side of A_1 with f(x) in U, bijectively onto U, because it maps the outer side of A_1 onto that of C_0 (image_outA); eq_fixed_of_orbit_mem applies",
+    "done: the open form, Lemma T at i and at -i (Mlc/Research/SixthInner.lean, Mlc/Research/SixthOpen.lean, nonempty_parameterRealization_I, nonempty_parameterRealization_neg_I, exists_open_connected_I_and_neg). For c on the side (L_1, R_1) the pairs of the star land together (star_land), and so do the pairs L_{n,k} = L_n + e_k/4^n, R_{n,k} = R_n - e_k/4^n (inner_pairs_land); if c is on the side (L_n, R_n), it is on the side of one of them (false_of_not_inner), otherwise (-f^2)^n(c) would be alpha. The root x_n of W_n is not the root r of W for large n, because the wakes shrink to a point different from r; for such n the parameter rays L_{n,k}, R_{n,k} land together inside W_n (SixthNest.inner_paraRays_land), and M meet W_n is connected (SixthNest.isPreconnected_inter_wake) by not_side_of_not_mem_wake, now for general pairs, and isPreconnected_inter_of_countable. The point -i follows by complex conjugation"
    ],
    "lean": [
     "Mlc/Foundations/FDynPointSide.lean",
@@ -800,7 +802,10 @@
     "Mlc/Research/SeventhsInWake.lean",
     "Mlc/Research/SixthPairs.lean",
     "Mlc/Research/SixthWakes.lean",
-    "Mlc/Research/SixthShrink.lean"
+    "Mlc/Research/SixthShrink.lean",
+    "Mlc/Foundations/FDynStar.lean",
+    "Mlc/Research/SixthInner.lean",
+    "Mlc/Research/SixthOpen.lean"
    ],
    "children": []
   }
