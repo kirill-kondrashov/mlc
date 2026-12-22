@@ -9,7 +9,7 @@ t_0 = 5/12` and `t_{j+1} = (1 - t_j)/2`. Suppose that the rays `t_j`, `1 - t_j` 
 the rays `1/3`, `2/3` land together at a repelling fixed point `z`. Write `In_j` for the side `(t_j, 1 - t_j)` and `Out_j` for
 the side `(1 - t_j, 1 + t_j)` of the pair `t_j`.
 
-* `f` maps `In_{j+1}` bijectively onto `Out_j` (`image_fc_ptSide`), so it maps `S = In_1 ∩ Out_2` bijectively onto
+* `f` maps `In_{j+1}` bijectively onto `Out_j` (`image_fc_ptSide_symm`), so it maps `S = In_1 ∩ Out_2` bijectively onto
   `U = In_1 ∩ Out_0`, a strip around `z` with `closure S ∩ K_c ⊆ U`.
 * `U` is connected (`isPreconnected_strip`): a component of the complement of the two graphs is not inside `K_c`, so it contains
   a point of a ray of angle in `(t_1, t_0)` or `(1 - t_0, 1 - t_1)`, and these two sectors have `z` in their closure.
@@ -91,14 +91,15 @@ theorem fc_not_mem_side (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ 
     fc c x ∉ rayGraph ψ (2 * a) (2 - 2 * a) (fc c v) ∧ ¬ PtSide ψ (2 * a) (2 - 2 * a) (fc c v) (fc c x) := by
   constructor
   · intro hx'
+    rw [show 2 - 2 * a = 2 * (1 - a) by ring] at hx'
     rcases mem_or_neg_mem_rayGraph_of_fc h hx' with e | e
     · exact hΓ e
-    · exact PtSide.not_neg_of_lt h hc h14 (by linarith) hu₁ hu₂ hx
+    · exact PtSide.not_neg_of_lt h hc (by linarith) hu₁ hu₂ hx
         (h.ptSide_of_mem_rayGraph (by linarith) hu₁ ⟨hθa, by linarith⟩ ⟨by linarith, by linarith⟩ hv₁ hne e)
   · intro ho
     obtain ⟨x', hx', e⟩ : fc c x ∈ fc c '' {p | PtSide ψ a (1 - a) v p} := by
-      rw [image_fc_ptSide h hc (by linarith) ha hv₁ hv₂]; exact ho
-    have : x' = x := injOn_fc_ptSide h hc h14 (by linarith) hu₁ hu₂
+      rw [image_fc_ptSide_symm h hc (by linarith) ha hv₁ hv₂]; exact ho
+    have : x' = x := injOn_fc_ptSide h hc (by linarith) hu₁ hu₂
       (PtSide.mono_symm h hc (by linarith) hθa ha hv₁ hv₂ hu₂ hx') hx e
     exact hi (this ▸ hx')
 
@@ -182,7 +183,7 @@ lemma w_ne (D : StripData c ψ w z) (j i : ℕ) : w (j + (i + 1)) ≠ w j := by
 
 /-- **`f` maps `In_{j+1}` onto `Out_j`.** -/
 lemma image_in (D : StripData c ψ w z) (j : ℕ) : fc c '' {x | InS ψ w (j + 1) x} = {x | OutS ψ w j x} := by
-  have h := image_fc_ptSide D.inv D.mem (θ := innerAngle (j + 1)) (by linarith [(innerAngle_bounds (j + 1)).1])
+  have h := image_fc_ptSide_symm D.inv D.mem (θ := innerAngle (j + 1)) (by linarith [(innerAngle_bounds (j + 1)).1])
     (by linarith [(innerAngle_bounds (j + 1)).2]) (D.land₁ _) (D.land₂ _)
   rwa [D.fc_w, show 2 - 2 * innerAngle (j + 1) = 1 + innerAngle j by rw [innerAngle_succ]; ring,
     show 2 * innerAngle (j + 1) = 1 - innerAngle j by rw [innerAngle_succ]; ring] at h
@@ -192,11 +193,11 @@ lemma out_of_in (D : StripData c ψ w z) {j : ℕ} (hx : InS ψ w (j + 1) x) : O
   exact this
 
 lemma injOn_in (D : StripData c ψ w z) (j : ℕ) : InjOn (fc c) {x | InS ψ w j x} :=
-  injOn_fc_ptSide D.inv D.mem (by linarith [(innerAngle_bounds j).1]) (by linarith [(innerAngle_bounds j).2])
+  injOn_fc_ptSide D.inv D.mem (by linarith [(innerAngle_bounds j).1])
     (D.land₁ _) (D.land₂ _)
 
 lemma not_in_neg (D : StripData c ψ w z) {j : ℕ} (hx : InS ψ w j x) : ¬ InS ψ w j (-x) :=
-  PtSide.not_neg_of_lt D.inv D.mem (by linarith [(innerAngle_bounds j).1]) (by linarith [(innerAngle_bounds j).2])
+  PtSide.not_neg_of_lt D.inv D.mem (by linarith [(innerAngle_bounds j).1])
     (D.land₁ _) (D.land₂ _) hx
 
 lemma in_mono (D : StripData c ψ w z) {i j : ℕ} (hij : innerAngle i < innerAngle j) (hx : InS ψ w j x) :
@@ -385,6 +386,7 @@ theorem eq_of_strip (D : StripData c ψ w z) (hrep : 1 < ‖2 * z‖) {p : ℂ} 
       obtain ⟨x, hx, rfl⟩ : y ∈ fc c '' {x | InS ψ w (0 + 1) x} := by rw [D.image_in]; exact h2
       refine ⟨x, ⟨hx, (D.cover 2 fun hΓ => ?_).resolve_left fun hi => D.not_both h1 (D.out_of_in hi)⟩, rfl⟩
       have := fc_mem_rayGraph D.inv hΓ
+      rw [show 2 * (1 - innerAngle 2) = 2 - 2 * innerAngle 2 by ring] at this
       rw [D.fc_w, show 2 - 2 * innerAngle 2 = 1 + innerAngle 1 by rw [e1, e2]; norm_num,
         show 2 * innerAngle 2 = 1 - innerAngle 1 by rw [e1, e2]; norm_num, rayGraph_swap] at this
       exact PtSide.not_mem h1 this

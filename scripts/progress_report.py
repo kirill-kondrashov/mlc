@@ -293,7 +293,7 @@ FOUNDATION_THEOREMS = {
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
-        "paraRays_land_together", "exists_land_together_of_sideIn",
+        "paraRays_land_together", "exists_land_together_of_sideIn", "exists_land_together_of_double",
         "exists_continuousOn_closedBall_of_compl_joined", "mandelbrot_locallyConnected_tfae",
         "natCard_components_compl_jordan",
     )
@@ -1228,6 +1228,11 @@ PROGRESS_MILESTONES = (
      "would send the critical value into the strip around z for ever, so to z itself, which is on the wrong side; and a "
      "relatively open countable piece of a connected set is empty",
      TIP_OPEN_THEOREM, 1),
+    ("Foundations · pairs of rays that are not symmetric: for a < b < a + 1/2 and rays a, b of f_c, c in M, that land "
+     "together, f maps the side (a, b) of the two rays bijectively onto the side (2a, 2b) of the image rays, because the "
+     "opposite rays a + 1/2, b + 1/2 are in the other sector; and preperiodic rays a, b land together if the rays 2a, 2b "
+     "do and the critical value is on their side (2b, 2a + 1). At the tip −2 this was known only for the pairs θ, 1 − θ",
+     FOUNDATION_THEOREMS["exists_land_together_of_double"], 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

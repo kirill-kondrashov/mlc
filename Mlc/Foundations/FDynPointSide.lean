@@ -9,10 +9,11 @@ import Mlc.Foundations.FDynPacmanCut
 Let `c ∈ M`, `ψ` an inverse Böttcher coordinate, and `H w = -f_c(w)`. `PtSide ψ a b w p`: the point `p` is joined, off the
 rays `a, b` and their landing point `w`, to a point of the sector `(a, b)`. For `p = c` this is `SideIn`.
 
+* `image_fc_ptSide`: for every landing pair `a < b < a + 1/2`, `f` maps the side `(a, b)` bijectively onto the side
+  `(2a, 2b)` (`injOn_fc_ptSide`), because the opposite pair `a + 1/2`, `b + 1/2` is in the other sector `(b, a + 1)`.
 * `PtSide.neg_fc`: if the rays `θ`, `1 - θ` land together, `1/4 < θ`, then `H` maps the side `(θ, 1 - θ)` into the
   side `(2θ - 1/2, 3/2 - 2θ)` of the pair of rays `2θ - 1/2`, `3/2 - 2θ`.
 * `PtSide.mono_symm`: the side `(a, 1 - a)` of a landing pair lies in the side `(t, 1 - t)` of a landing pair, `t < a`.
-* `image_fc_ptSide`: `f` maps the side `(θ, 1 - θ)`, `1/4 < θ`, bijectively onto the side `(2θ, 2 - 2θ)`.
 * Let the rays `1/3`, `2/3` land together at a fixed point `z ≠ 0`; `S` is the side `(1/3, 2/3)` and `U` the side
   `(1/6, 5/6)` of the opposite pair, which lands at `-z`. Then `S ⊆ U` and `H : S → U` is bijective (`image_neg_fc_thirds`,
   `injOn_neg_fc_thirds`).
@@ -103,48 +104,6 @@ lemma IsInvBottcher.neg_fc_extRay (h : IsInvBottcher c ψ) (hc : c ∈ Mandelbro
 lemma fc_eq_fc_iff {x y : ℂ} : fc c x = fc c y ↔ x = y ∨ x = -y := by
   rw [fc_eq, fc_eq, add_left_inj, sq_eq_sq_iff_eq_or_eq_neg]
 
-/-- **`-f` maps the side `(θ, 1 - θ)` into the side `(2θ - 1/2, 3/2 - 2θ)`.** -/
-theorem PtSide.neg_fc (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ} (h14 : 1 / 4 < θ)
-    {u w' : ℂ} (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u))
-    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u))
-    (hw' : Tendsto (extRay ψ (2 * θ - 1 / 2)) (𝓝[>] 0) (𝓝 w')) (hp : PtSide ψ θ (1 - θ) u p) :
-    PtSide ψ (2 * θ - 1 / 2) (3 / 2 - 2 * θ) w' (-fc c p) := by
-  obtain ⟨φ, s, hs, h1, h2, q, hq0, hq1, hq⟩ := hp
-  have hfu : fc c u = -w' := by
-    have := h.tendsto_extRay_add_half hc hw'
-    rw [show 2 * θ - 1 / 2 + 1 / 2 = 2 * θ by ring] at this
-    exact tendsto_nhds_unique (h.tendsto_extRay_double hu₁) this
-  -- the path avoids the opposite graph
-  have hneg := h.path_not_mem_opposite hc (a₁ := θ) (a₂ := 1 - θ) (by linarith) (by linarith) hu₁ hu₂
-    (b₁ := θ + 1 / 2) (b₂ := 1 - θ + 1 / 2) (β₁ := θ + 1 / 2) (β₂ := 1 - θ + 1 / 2) rfl rfl
-    ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ (h.tendsto_extRay_add_half hc hu₂) hs
-    ⟨h1, h2⟩ q hq1 hq
-  refine ⟨2 * φ - 1 / 2, 2 * s, by linarith, by linarith, by linarith,
-    ⟨fun t => -fc c (q t), ((continuous_fc c).comp q.continuous).neg⟩, ?_, ?_, fun t => ?_⟩
-  · show -fc c (q 0) = _
-    rw [hq0]
-  · show -fc c (q 1) = _
-    rw [hq1, h.neg_fc_extRay hc φ hs]
-  · show -fc c (q t) ∉ _
-    have key : ∀ (ξ s' : ℝ), 0 < s' → -fc c (q t) = extRay ψ (2 * ξ - 1 / 2) s' →
-        q t = extRay ψ ξ (s' / 2) ∨ q t = extRay ψ (ξ + 1 / 2) (s' / 2) := by
-      intro ξ s' hs' e
-      have e' := h.neg_fc_extRay hc ξ (half_pos hs')
-      rw [show 2 * (s' / 2) = s' by ring, ← e, neg_inj] at e'
-      rw [h.extRay_add_half hc ξ (half_pos hs')]
-      exact fc_eq_fc_iff.1 e'.symm
-    rintro (e | ⟨s', hs', e | e⟩)
-    · have : fc c (q t) = fc c u := by rw [hfu, ← e, neg_neg]
-      rcases fc_eq_fc_iff.1 this with e' | e'
-      · exact hq t (Or.inl e')
-      · exact hneg t (Or.inl e')
-    · rcases key θ s' hs' e with e' | e'
-      · exact hq t (Or.inr ⟨_, half_pos hs', Or.inl e'⟩)
-      · exact hneg t (Or.inr ⟨_, half_pos hs', Or.inl e'⟩)
-    · rcases key (1 - θ) s' hs' (by rw [e]; congr 1; ring) with e' | e'
-      · exact hq t (Or.inr ⟨_, half_pos hs', Or.inr e'⟩)
-      · exact hneg t (Or.inr ⟨_, half_pos hs', Or.inr e'⟩)
-
 /-- **Transfer to a larger sector.** If `a' < a < b < b' < a' + 1`, the side `(a, b)` of a landing pair lies in the side
 `(a', b')` of a landing pair. -/
 theorem PtSide.mono (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {a' b' : ℝ} {w' : ℂ} (haa : a' < a)
@@ -201,11 +160,6 @@ lemma IsInvBottcher.ptSide_of_mem_rayGraph (h : IsInvBottcher c ψ) (hba : b < a
   · exact h.ptSide_extRay hba ha ha'.1 ha'.2 hs
   · exact h.ptSide_extRay hba ha hb'.1 hb'.2 hs
 
-lemma rayGraph_add_int (ψ : ℂ → ℂ) (a b : ℝ) (w : ℂ) (k : ℤ) :
-    rayGraph ψ (a + k) (b + k) w = rayGraph ψ a b w := by
-  unfold rayGraph
-  simp only [extRay_add_int]
-
 lemma PtSide.add_int (hp : PtSide ψ a b w p) (k : ℤ) : PtSide ψ (a + k) (b + k) w p := by
   obtain ⟨φ, s, hs, h1, h2, hJ⟩ := hp
   exact ⟨φ + k, s, hs, by linarith, by linarith, by rwa [rayGraph_add_int, extRay_add_int]⟩
@@ -231,29 +185,29 @@ lemma neg_mem_rayGraph (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (hp :
   · exact Or.inr ⟨s, hs, Or.inl (h.extRay_add_half hc a hs).symm⟩
   · exact Or.inr ⟨s, hs, Or.inr (h.extRay_add_half hc b hs).symm⟩
 
-/-! ## `f` on the side `(θ, 1 - θ)`, `1/4 < θ` -/
+/-! ## `f` on the side `(a, b)`, `a < b < a + 1/2` -/
 
 section Double
 
-variable {θ : ℝ} {u : ℂ}
+variable {u : ℂ}
 
-/-- A path from the side `(θ, 1 - θ)` avoids the opposite graph. -/
-lemma IsInvBottcher.path_opposite (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (h14 : 1 / 4 < θ)
-    (_h12 : θ < 1 / 2) (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u))
-    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u)) {φ s : ℝ} (hs : 0 < s) (hφ : θ < φ ∧ φ < 1 - θ)
-    (q : C(𝕀, ℂ)) (hq1 : q 1 = extRay ψ φ s) (hq : ∀ t, q t ∉ rayGraph ψ θ (1 - θ) u) :
-    ∀ t, q t ∉ rayGraph ψ (θ + 1 / 2) (1 - θ + 1 / 2) (-u) :=
+/-- A path from the side `(a, b)` avoids the opposite graph. -/
+lemma IsInvBottcher.path_opposite (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet)
+    (hba : b < a + 1 / 2) (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u))
+    (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u)) {φ s : ℝ} (hs : 0 < s) (hφ : a < φ ∧ φ < b)
+    (q : C(𝕀, ℂ)) (hq1 : q 1 = extRay ψ φ s) (hq : ∀ t, q t ∉ rayGraph ψ a b u) :
+    ∀ t, q t ∉ rayGraph ψ (a + 1 / 2) (b + 1 / 2) (-u) :=
   h.path_not_mem_opposite hc (by linarith) (by linarith) hu₁ hu₂ rfl rfl ⟨by linarith, by linarith⟩
     ⟨by linarith, by linarith⟩ (h.tendsto_extRay_add_half hc hu₂) hs hφ q hq1 hq
 
-/-- The side `(θ, 1 - θ)` is disjoint from its opposite. -/
-lemma PtSide.not_neg_of_lt (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (h14 : 1 / 4 < θ) (h12 : θ < 1 / 2)
-    (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u))
-    (hp : PtSide ψ θ (1 - θ) u p) : ¬ PtSide ψ θ (1 - θ) u (-p) := by
+/-- The side `(a, b)` is disjoint from its opposite. -/
+lemma PtSide.not_neg_of_lt (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (hba : b < a + 1 / 2)
+    (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u))
+    (hp : PtSide ψ a b u p) : ¬ PtSide ψ a b u (-p) := by
   rintro ⟨φ', s', hs', hφ1', hφ2', hJ'⟩
   obtain ⟨φ, s, hs, hφ1, hφ2, q, hq0, hq1, hq⟩ := hp
-  have hop := h.path_opposite hc h14 h12 hu₁ hu₂ hs ⟨hφ1, hφ2⟩ q hq1 hq
-  have hJ : JoinedOff (rayGraph ψ θ (1 - θ) u) (-p) (extRay ψ (φ + 1 / 2) s) := by
+  have hop := h.path_opposite hc hba hu₁ hu₂ hs ⟨hφ1, hφ2⟩ q hq1 hq
+  have hJ : JoinedOff (rayGraph ψ a b u) (-p) (extRay ψ (φ + 1 / 2) s) := by
     refine ⟨⟨fun t => -q t, q.continuous.neg⟩, by simp [hq0], ?_, fun t => ?_⟩
     · show -q 1 = _
       rw [hq1, h.extRay_add_half hc φ hs]
@@ -263,22 +217,22 @@ lemma PtSide.not_neg_of_lt (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (
       · exact hop t (Or.inr ⟨r, hr, Or.inl (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩)
       · exact hop t (Or.inr ⟨r, hr, Or.inr (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩)
   exact h.noPathAvoiding_rayGraph (by linarith) (by linarith) hu₁ hu₂ ⟨hφ1', hφ2'⟩
-    (show 1 - θ < φ + 1 / 2 ∧ φ + 1 / 2 < θ + 1 from ⟨by linarith, by linarith⟩) hs' hs
+    (show b < φ + 1 / 2 ∧ φ + 1 / 2 < a + 1 from ⟨by linarith, by linarith⟩) hs' hs
     (hJ'.symm.trans hJ)
 
-/-- `f` is injective on the side `(θ, 1 - θ)`. -/
-lemma injOn_fc_ptSide (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (h14 : 1 / 4 < θ) (h12 : θ < 1 / 2)
-    (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u)) :
-    InjOn (fc c) {p | PtSide ψ θ (1 - θ) u p} := by
+/-- `f` is injective on the side `(a, b)`. -/
+lemma injOn_fc_ptSide (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (hba : b < a + 1 / 2)
+    (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u)) :
+    InjOn (fc c) {p | PtSide ψ a b u p} := by
   intro x hx y hy e
   rcases fc_eq_fc_iff.1 e with e | e
   · exact e
-  · exact (PtSide.not_neg_of_lt h hc h14 h12 hu₁ hu₂ hy (e ▸ hx)).elim
+  · exact (PtSide.not_neg_of_lt h hc hba hu₁ hu₂ hy (e ▸ hx)).elim
 
-/-- The preimage of the graph of the rays `2θ`, `2 - 2θ` is the graph of `θ`, `1 - θ` with its opposite. -/
+/-- The preimage of the graph of the rays `2a`, `2b` is the graph of `a`, `b` with its opposite. -/
 lemma mem_or_neg_mem_rayGraph_of_fc (h : IsInvBottcher c ψ) {x : ℂ}
-    (hx : fc c x ∈ rayGraph ψ (2 * θ) (2 - 2 * θ) (fc c u)) :
-    x ∈ rayGraph ψ θ (1 - θ) u ∨ -x ∈ rayGraph ψ θ (1 - θ) u := by
+    (hx : fc c x ∈ rayGraph ψ (2 * a) (2 * b) (fc c u)) :
+    x ∈ rayGraph ψ a b u ∨ -x ∈ rayGraph ψ a b u := by
   have key : ∀ (ξ s' : ℝ), 0 < s' → fc c x = extRay ψ (2 * ξ) s' →
       x = extRay ψ ξ (s' / 2) ∨ -x = extRay ψ ξ (s' / 2) := by
     intro ξ s' hs' e
@@ -291,64 +245,69 @@ lemma mem_or_neg_mem_rayGraph_of_fc (h : IsInvBottcher c ψ) {x : ℂ}
   · rcases fc_eq_fc_iff.1 e with e | e
     · exact Or.inl (Or.inl e)
     · exact Or.inr (Or.inl (by rw [e, neg_neg]))
-  · rcases key θ s' hs' e with e | e
+  · rcases key a s' hs' e with e | e
     · exact Or.inl (Or.inr ⟨_, half_pos hs', Or.inl e⟩)
     · exact Or.inr (Or.inr ⟨_, half_pos hs', Or.inl e⟩)
-  · rcases key (1 - θ) s' hs' (by rw [e]; congr 1; ring) with e | e
+  · rcases key b s' hs' e with e | e
     · exact Or.inl (Or.inr ⟨_, half_pos hs', Or.inr e⟩)
     · exact Or.inr (Or.inr ⟨_, half_pos hs', Or.inr e⟩)
 
-lemma fc_mem_rayGraph (h : IsInvBottcher c ψ) {x : ℂ} (hx : x ∈ rayGraph ψ θ (1 - θ) u) :
-    fc c x ∈ rayGraph ψ (2 * θ) (2 - 2 * θ) (fc c u) := by
+lemma fc_mem_rayGraph (h : IsInvBottcher c ψ) {x : ℂ} (hx : x ∈ rayGraph ψ a b u) :
+    fc c x ∈ rayGraph ψ (2 * a) (2 * b) (fc c u) := by
   rcases hx with rfl | ⟨s, hs, rfl | rfl⟩
   · exact Or.inl rfl
   · exact Or.inr ⟨2 * s, by linarith, Or.inl (fc_extRay h _ hs)⟩
-  · exact Or.inr ⟨2 * s, by linarith, Or.inr (by rw [fc_extRay h _ hs]; congr 1; ring)⟩
+  · exact Or.inr ⟨2 * s, by linarith, Or.inr (fc_extRay h _ hs)⟩
 
-/-- **`f` maps the side `(θ, 1 - θ)`, `1/4 < θ`, onto the side `(2θ, 2 - 2θ)` of the image pair.** -/
-theorem image_fc_ptSide (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (h14 : 1 / 4 < θ) (h12 : θ < 1 / 2)
-    (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u)) :
-    fc c '' {p | PtSide ψ θ (1 - θ) u p} = {p | PtSide ψ (2 * θ) (2 - 2 * θ) (fc c u) p} := by
-  have hv₁ : Tendsto (extRay ψ (2 * θ)) (𝓝[>] 0) (𝓝 (fc c u)) := h.tendsto_extRay_double hu₁
-  have hv₂ : Tendsto (extRay ψ (2 - 2 * θ)) (𝓝[>] 0) (𝓝 (fc c u)) := by
-    have := h.tendsto_extRay_double hu₂
-    rwa [show 2 * (1 - θ) = 2 - 2 * θ by ring] at this
+/-- `f` maps the side `(a, b)`, `b < a + 1/2`, into the side `(2a, 2b)`. -/
+lemma PtSide.map_fc (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (hba : b < a + 1 / 2)
+    (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u))
+    (hp : PtSide ψ a b u p) : PtSide ψ (2 * a) (2 * b) (fc c u) (fc c p) := by
+  obtain ⟨φ, s, hs, h1, h2, q, hq0, hq1, hq⟩ := hp
+  have hop := h.path_opposite hc hba hu₁ hu₂ hs ⟨h1, h2⟩ q hq1 hq
+  refine ⟨2 * φ, 2 * s, by linarith, by linarith, by linarith,
+    ⟨fun t => fc c (q t), (continuous_fc c).comp q.continuous⟩, ?_, ?_, fun t => ?_⟩
+  · show fc c (q 0) = _
+    rw [hq0]
+  · show fc c (q 1) = _
+    rw [hq1, fc_extRay h φ hs]
+  · show fc c (q t) ∉ _
+    intro ht
+    rcases mem_or_neg_mem_rayGraph_of_fc h ht with e | e
+    · exact hq t e
+    · refine hop t ?_
+      rcases e with e | ⟨r, hr, e | e⟩
+      · exact Or.inl (by rw [← e, neg_neg])
+      · exact Or.inr ⟨r, hr, Or.inl (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩
+      · exact Or.inr ⟨r, hr, Or.inr (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩
+
+/-- **`f` maps the side `(a, b)`, `a < b < a + 1/2`, onto the side `(2a, 2b)` of the image pair.** -/
+theorem image_fc_ptSide (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (hab : a < b) (hba : b < a + 1 / 2)
+    (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u)) (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u)) :
+    fc c '' {p | PtSide ψ a b u p} = {p | PtSide ψ (2 * a) (2 * b) (fc c u) p} := by
+  have hv₁ : Tendsto (extRay ψ (2 * a)) (𝓝[>] 0) (𝓝 (fc c u)) := h.tendsto_extRay_double hu₁
+  have hv₂ : Tendsto (extRay ψ (2 * b)) (𝓝[>] 0) (𝓝 (fc c u)) := h.tendsto_extRay_double hu₂
   have hSeq := h.setOf_ptSide (by linarith) (by linarith) hu₁ hu₂
   have hUeq := h.setOf_ptSide (by linarith) (by linarith) hv₁ hv₂
   have hSo := h.isOpen_ptSide (by linarith) (by linarith) hu₁ hu₂
-  set S := {p | PtSide ψ θ (1 - θ) u p} with hS
-  set U := {p | PtSide ψ (2 * θ) (2 - 2 * θ) (fc c u) p} with hU
-  have hΓ : IsOpen (rayGraph ψ θ (1 - θ) u)ᶜ := (h.toExt.isClosed_rayGraph hu₁ hu₂).isOpen_compl
+  set S := {p | PtSide ψ a b u p} with hS
+  set U := {p | PtSide ψ (2 * a) (2 * b) (fc c u) p} with hU
+  have hΓ : IsOpen (rayGraph ψ a b u)ᶜ := (h.toExt.isClosed_rayGraph hu₁ hu₂).isOpen_compl
   have hUc : IsPreconnected U := by rw [hUeq]; exact isPreconnected_connectedComponentIn
   have hsub : fc c '' S ⊆ U := by
-    rintro _ ⟨x, ⟨φ, s, hs, h1, h2, q, hq0, hq1, hq⟩, rfl⟩
-    have hop := h.path_opposite hc h14 h12 hu₁ hu₂ hs ⟨h1, h2⟩ q hq1 hq
-    refine ⟨2 * φ, 2 * s, by linarith, by linarith, by linarith,
-      ⟨fun t => fc c (q t), (continuous_fc c).comp q.continuous⟩, ?_, ?_, fun t => ?_⟩
-    · show fc c (q 0) = _
-      rw [hq0]
-    · show fc c (q 1) = _
-      rw [hq1, fc_extRay h φ hs]
-    · show fc c (q t) ∉ _
-      intro ht
-      rcases mem_or_neg_mem_rayGraph_of_fc h ht with e | e
-      · exact hq t e
-      · refine hop t ?_
-        rcases e with e | ⟨r, hr, e | e⟩
-        · exact Or.inl (by rw [← e, neg_neg])
-        · exact Or.inr ⟨r, hr, Or.inl (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩
-        · exact Or.inr ⟨r, hr, Or.inr (by rw [h.extRay_add_half hc _ hr, ← e, neg_neg])⟩
+    rintro _ ⟨x, hx, rfl⟩
+    exact PtSide.map_fc h hc hba hu₁ hu₂ hx
   refine hsub.antisymm ?_
   -- the points off `Γ ∪ S` with their opposites
-  have hTo : IsOpen ((rayGraph ψ θ (1 - θ) u)ᶜ \ S) := by
+  have hTo : IsOpen ((rayGraph ψ a b u)ᶜ \ S) := by
     rw [hSeq]; exact isOpen_diff_connectedComponentIn hΓ _
-  set T := (rayGraph ψ θ (1 - θ) u)ᶜ \ S with hT
+  set T := (rayGraph ψ a b u)ᶜ \ S with hT
   have hNo : IsOpen (T ∩ (fun x => -x) ⁻¹' T) := hTo.inter (hTo.preimage continuous_neg)
   have hcov : U ⊆ fc c '' S ∪ fc c '' (T ∩ (fun x => -x) ⁻¹' T) := by
     intro y hy
     obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (y - c) (n := 2) (by norm_num)
     have hry : fc c r = y := by rw [fc_eq, hr]; ring
-    have hΓr : ∀ x, fc c x = y → x ∉ rayGraph ψ θ (1 - θ) u := fun x hx hxΓ =>
+    have hΓr : ∀ x, fc c x = y → x ∉ rayGraph ψ a b u := fun x hx hxΓ =>
       PtSide.not_mem hy (hx ▸ fc_mem_rayGraph h hxΓ)
     by_cases h1 : r ∈ S
     · exact Or.inl ⟨r, h1, hry⟩
@@ -363,9 +322,31 @@ theorem image_fc_ptSide (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) (h14
     · refine hy2.2 ?_
       show -y ∈ S
       rwa [e, neg_neg]
-  have hmid : extRay ψ (1 / 2) 1 ∈ S := h.ptSide_extRay (by linarith) hu₁ h12 (by linarith) one_pos
+  have hmid : extRay ψ ((a + b) / 2) 1 ∈ S :=
+    h.ptSide_extRay (by linarith) hu₁ (by linarith) (by linarith) one_pos
   exact hUc.subset_left_of_subset_union (isOpenMap_fc c _ hSo) (isOpenMap_fc c _ hNo) hdisj hcov
     ⟨_, hsub (mem_image_of_mem _ hmid), mem_image_of_mem _ hmid⟩
+
+/-- The symmetric case: `f` maps the side `(θ, 1 - θ)`, `1/4 < θ < 1/2`, onto the side `(2θ, 2 - 2θ)`. -/
+theorem image_fc_ptSide_symm (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ} (h14 : 1 / 4 < θ)
+    (h12 : θ < 1 / 2) (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u))
+    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u)) :
+    fc c '' {p | PtSide ψ θ (1 - θ) u p} = {p | PtSide ψ (2 * θ) (2 - 2 * θ) (fc c u) p} := by
+  rw [image_fc_ptSide h hc (by linarith) (by linarith) hu₁ hu₂, show 2 * (1 - θ) = 2 - 2 * θ by ring]
+
+/-- **`-f` maps the side `(θ, 1 - θ)`, `1/4 < θ`, into the side `(2θ - 1/2, 3/2 - 2θ)`.** -/
+theorem PtSide.neg_fc (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ} (h14 : 1 / 4 < θ)
+    {w' : ℂ} (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u))
+    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u))
+    (hw' : Tendsto (extRay ψ (2 * θ - 1 / 2)) (𝓝[>] 0) (𝓝 w')) (hp : PtSide ψ θ (1 - θ) u p) :
+    PtSide ψ (2 * θ - 1 / 2) (3 / 2 - 2 * θ) w' (-fc c p) := by
+  have hfu : fc c u = -w' := by
+    have := h.tendsto_extRay_add_half hc hw'
+    rw [show 2 * θ - 1 / 2 + 1 / 2 = 2 * θ by ring] at this
+    exact tendsto_nhds_unique (h.tendsto_extRay_double hu₁) this
+  have := ((hp.map_fc h hc (by linarith) hu₁ hu₂).neg h hc).add_int (-1)
+  rw [hfu, neg_neg] at this
+  convert this using 1 <;> push_cast <;> ring
 
 end Double
 
@@ -400,7 +381,7 @@ lemma PtSide.not_neg (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet)
     (h₁ : Tendsto (extRay ψ (1 / 3)) (𝓝[>] 0) (𝓝 z)) (h₂ : Tendsto (extRay ψ (2 / 3)) (𝓝[>] 0) (𝓝 z))
     (hp : PtSide ψ (1 / 3) (2 / 3) z p) : ¬ PtSide ψ (1 / 3) (2 / 3) z (-p) := by
   have e : (1 - 1 / 3 : ℝ) = 2 / 3 := by norm_num
-  have := PtSide.not_neg_of_lt h hc (θ := 1 / 3) (p := p) (by norm_num) (by norm_num) h₁ (by rwa [e]) (by rwa [e])
+  have := PtSide.not_neg_of_lt h hc (a := 1 / 3) (b := 1 - 1 / 3) (p := p) (by norm_num) h₁ (by rwa [e]) (by rwa [e])
   rwa [e] at this
 
 lemma differentiable_neg_fc (c : ℂ) : Differentiable ℂ fun x : ℂ => -fc c x := by
@@ -425,7 +406,7 @@ theorem image_neg_fc_thirds (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet)
     (hfz : fc c z = z) :
     (fun x : ℂ => -fc c x) '' {p | PtSide ψ (1 / 3) (2 / 3) z p} = {p | PtSide ψ (1 / 6) (5 / 6) (-z) p} := by
   have e : (1 - 1 / 3 : ℝ) = 2 / 3 := by norm_num
-  have himg := image_fc_ptSide h hc (θ := 1 / 3) (by norm_num) (by norm_num) h₁ (by rwa [e])
+  have himg := image_fc_ptSide_symm h hc (θ := 1 / 3) (by norm_num) (by norm_num) h₁ (by rwa [e])
   rw [e, hfz] at himg
   ext y
   constructor

@@ -13,12 +13,16 @@ wakes is written down yet).
 
 ## State (2026-12-22)
 
-Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): so far only this plan, no Lean.
+Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): update 169 (E1) is done.
 
 * **In Lean already:** `sevenths_land_together` (the parameter rays 1/7, 2/7 land together at a root r of 16c² + 4c + 7, `HalfRootRays.lean`);
   `rayAccum_sixth_cases'` (the ray 1/6 lands at −2, i or −i); `parabolic_three_cases`; and, for arbitrary pairs of angles, `side_clopen`, `sideIn_of_wake`,
   `paraRays_land_together`, `wake_subset_wake`, `SideData`, `PtSide.mono`, `PtSide.neg`, `eq_fixed_of_orbit_mem`, `exists_joinedOff_not_mem_of_countable`,
   `isPreconnected_inter_of_countable`, `isPreconnected_mandelbrot_inter_closure_wake`.
+* **Update 169 (E1 done)**, for every pair, in `FDynPointSide` and `FDynSectorPullback`: `image_fc_ptSide`, `injOn_fc_ptSide`, `PtSide.map_fc`,
+  `PtSide.not_neg_of_lt`, `path_opposite` (b < a + 1/2; only `image_fc_ptSide` also asks for a < b); the pull-back `rays_land_together_of_double` and, for
+  preperiodic angles, `exists_land_together_of_double` (hypothesis: `SideIn (2b) (2a+1) (2b) (2a+1) c`). Symmetric versions: `image_fc_ptSide_symm`,
+  `rays_land_together_of_sector`, `PtSide.neg_fc`. The results at −2 build unchanged.
 * **Checked numerically only** (double precision): the parameter rays L_n, R_n land together for n = 1, 2, 3, at −0.1011 + 0.9563i, −0.0166 + 1.0060i,
   −0.0014 + 1.0028i; at c = i and at two other parameters of M ∩ cl W_1 the dynamical rays 1/7, 2/7, 4/7 land together, and so do L_n, R_n (n = 1, 2) and
   a_k, b_k (k = 0, 1, 2); the inner parameter pairs of W_1 land together for k = 0, 1, 2.
@@ -33,7 +37,7 @@ Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): so
 
 ## Steps
 
-* **E1 (general pairs; `FDynPointSide`, `FDynSectorPullback`).** For a < b < a + 1/2, with rays a, b landing at u, f maps the side (a, b) bijectively onto the side
+* **E1 (done, update 169; general pairs; `FDynPointSide`, `FDynSectorPullback`).** For a < b < a + 1/2, with rays a, b landing at u, f maps the side (a, b) bijectively onto the side
   (2a, 2b) of f(u): the condition b − a < 1/2 puts a + 1/2, b + 1/2 in the opposite sector (b, a + 1), which is all that `path_opposite`, `PtSide.not_neg_of_lt`,
   `injOn_fc_ptSide`, `image_fc_ptSide` use. Likewise the pull-back: if 2a, 2b land together and c is on the side (2b, 2a + 1), then a, b land together.
   Generalize in place and derive the symmetric statements. Beware of b − a = 1/2 (the critical graph) and b − a > 1/2 (the side then contains 0).
@@ -64,9 +68,9 @@ Branch `lemma_t_at_i`, started from `main` at `2ceeb74a` (updates up to 168): so
 
 ## Next session
 
-1. `git switch lemma_t_at_i` (created, with this plan committed); push it with `-u` if it is not on GitHub yet.
-2. Add Q38 to `docs/programme/questions.json` (status `posed`, bears on T, kind `generalization`) with the first Lean commit.
-3. Update 169: E1. Milestone: `image_fc_ptSide` for every pair with b − a < 1/2. Check that the results at −2 still build.
+1. Done: the branch is on GitHub, Q38 is in `docs/programme/questions.json`, update 169 (E1).
+2. Lean trap met in E1: `congr 1` on `extRay ψ (2a + 1) s = extRay ψ (2a + ((1 : ℤ) : ℝ)) s` runs into a timeout; use `extRay_add_one` (`FDynRaySep`).
+3. `test_typology.py` takes about 2.5 minutes: run it next to the build, not after it.
 4. Update 170: E2, step 1 first as a statement on one c ∉ M only (a new `Mlc/Foundations/FDynExteriorLanding.lean`), since it decides between the routes.
 5. If E2 closes: E3 and E4 (update 171), E5 (update 172, the weak form at ±i), E6 (update 173). If E2 does not close in the session, record the obstruction here
    and stop there: every later step depends on it.
