@@ -168,6 +168,7 @@ TIP_APPROX_THEOREM = re.compile(r"^\s*theorem\s+exists_tipApprox\b", re.MULTILIN
 TIP_STRIP_THEOREM = re.compile(r"^\s*theorem\s+eq_of_strip\b", re.MULTILINE)
 TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_two\b", re.MULTILINE)
 SEVENTHS_THEOREM = re.compile(r"^\s*theorem\s+sevenths_land_at_fixed_point\b", re.MULTILINE)
+SIXTH_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_sixthNest\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1246,6 +1247,12 @@ PROGRESS_MILESTONES = (
      "fixed form a set that is closed in W, and open, because near such a parameter the rays continue to every c outside "
      "M, where the exterior theorem forbids it; W is connected and not inside M, so the set is empty",
      SEVENTHS_THEOREM, 1),
+    ("The parameter rays around 1/6 land together in pairs: L_n = 1/6 − 1/(42·4^n) and R_n = 1/6 + 5/(42·4^n), for every n, "
+     "and their wakes decrease and contain the landing point ±i of the ray 1/6. For c in M in the wake of the rays 1/7, 2/7 "
+     "the dynamical rays L_n, R_n land together by pull-back, since the critical value is on the side (1/7, 2/7). If only "
+     "one of the two parameter rays landed at the root of the 1/3-limb, a smaller wake would contain the other ray alone "
+     "and the two sides of the pair would be joined in it",
+     SIXTH_NEST_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

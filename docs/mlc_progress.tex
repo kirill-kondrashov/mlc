@@ -405,8 +405,16 @@ dividing \(3\), so the landing points move continuously. The set of \(c\in M\cap
 fixed is closed in \(W\). It is also open: near such a \(c\) the rays continue to all parameters, still land at a cycle that is
 not a fixed point, and by the result above no parameter near \(c\) is in \(W\setminus M\). Since \(W\) is connected and not inside \(M\),
 the set is empty.
-Missing: the pairs of rays around \(1/6\) in this wake, for \(f_c\) and for the parameters, the shrinking of their wakes, and
-the open form.
+The pairs of rays around \(1/6\) follow (\texttt{SixthPairs.lean}, \texttt{SixthWakes.lean}, \texttt{exists\_sixthNest}). Put
+\(L_n=\frac16-\frac1{42\cdot4^n}\), \(R_n=\frac16+\frac5{42\cdot4^n}\), so that \((L_0,R_0)=(1/7,2/7)\) and the images of
+\(L_{n+1},R_{n+1}\) under two doublings are \(L_n+\frac12,R_n+\frac12\). For \(c\in M\cap W\) the critical value is on the side
+\((1/7,2/7)\), hence on the side needed in each pull-back, and the rays \(L_n,R_n\) of \(f_c\) land together for every \(n\); no
+induction on wakes is needed. The parameter rays \(L_n,R_n\) land together too. If both landing points are in \(W\), the two
+sides of the pair are open and closed there. If exactly one of them is the root \(r\) of \(W\), say that of \(L_n\), the wake
+of the rays \(L_n,2/7\) contains \(R_n\) and not \(L_n\); it stays connected after the removal of \(R_n\), and it meets both
+sides of the pair, a contradiction. The case of two rays landing at \(r\) needs no exclusion. The wakes \(W_n\) of the pairs decrease, and
+each of them contains the landing point \(\pm i\) of the ray \(1/6\).
+Missing: the shrinking of the wakes \(W_n\), and the open form.
 
 
 \section{Expected methods}\label{sec:methods}

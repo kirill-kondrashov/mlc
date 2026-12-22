@@ -787,7 +787,8 @@
     "done: general pairs of rays (Mlc/Foundations/FDynPointSide.lean, FDynSectorPullback.lean). For c in M and a landing pair of rays a < b < a + 1/2, f maps the side (a, b) bijectively onto the side (2a, 2b) (image_fc_ptSide, injOn_fc_ptSide), because the opposite pair a + 1/2, b + 1/2 is in the sector (b, a + 1). If the rays 2b, 2a + 1 land together with c on the side (2b, 2a + 1), the preperiodic rays a, b land together (rays_land_together_of_double, exists_land_together_of_double). The symmetric lemmas used at -2 are special cases",
     "done: the base outside M (Mlc/Foundations/FDynExteriorLanding.lean, fc_eq_self_of_exterior). For c = R_xi(r) outside M, continued rays with angles in (xi/2, xi/2 + 1/2) that land at the points of a cycle, repelling at z, give f(z) = z. Off the ray xi from c to infinity one branch Q of the square root of z - c inverts f on the connected set of these rays and the sector (exists_sqrt_sub); Q maps the connected domain {G < G(c)} (isPreconnected_sublevel_green) into itself, and the basin of the fixed point z of Q^p is all of it (tendsto_iterate_of_attracting). For xi in (1/7, 2/7) this applies to the rays 1/7, 2/7, 4/7",
     "done: the base in M (Mlc/Foundations/FDynExteriorLimit.lean, Mlc/Research/SeventhsInWake.lean, sevenths_land_at_fixed_point). For every c in M in the wake W of the parameter rays 1/7, 2/7, the rays 1/7, 2/7, 4/7 of f_c land at one repelling fixed point. W has no parabolic parameter of period dividing 3 (not_parabolic_three_of_mem_wake). The set of c in M meet W whose landing point is not fixed is closed in W; it is open because the rays continue to every parameter near c (eventually_exists_continued) and fc_eq_self_of_exterior excludes the parameters of W outside M near c (eventually_not_exterior); W is connected and not inside M, so the set is empty",
-    "missing: the pairs of rays around 1/6 for c in M meet W and for the parameters, the shrinking of their wakes, and the open form"
+    "done: the pairs of rays around 1/6 (Mlc/Research/SixthPairs.lean, Mlc/Research/SixthWakes.lean). For every c in M meet W and every n the dynamical rays L_n = 1/6 - 1/(42 4^n), R_n = 1/6 + 5/(42 4^n) land together (sixth_pairs_land_of_mem_wake), by two pull-backs from level n to level n + 1. The parameter rays L_n, R_n land together at x_n (exists_sixthNest); it is not excluded that x_n is the root r of W, only that exactly one of the two rays lands at r (false_of_ray_in_domain). The wakes W_n decrease (SixthNest.wake_succ_subset), c in M meet W_n off a finite set is on the side (L_n, R_n) (SixthNest.sideIn), and the landing point i or -i of the ray 1/6 is in every W_n (SixthNest.exists_mem_wake)",
+    "missing: the shrinking of the wakes W_n, and the open form"
    ],
    "lean": [
     "Mlc/Foundations/FDynPointSide.lean",
@@ -795,7 +796,9 @@
     "Mlc/Foundations/FDynInverseBranch.lean",
     "Mlc/Foundations/FDynExteriorLanding.lean",
     "Mlc/Foundations/FDynExteriorLimit.lean",
-    "Mlc/Research/SeventhsInWake.lean"
+    "Mlc/Research/SeventhsInWake.lean",
+    "Mlc/Research/SixthPairs.lean",
+    "Mlc/Research/SixthWakes.lean"
    ],
    "children": []
   }
