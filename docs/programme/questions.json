@@ -785,11 +785,14 @@
    "evidence": [
     "the plan is in docs/plans/lemma_t_at_i.md: i is the simplest boundary parameter off the real line (i -> -1 + i -> -i -> -1 + i); its pairs of rays are not symmetric and their landing points are not real",
     "done: general pairs of rays (Mlc/Foundations/FDynPointSide.lean, FDynSectorPullback.lean). For c in M and a landing pair of rays a < b < a + 1/2, f maps the side (a, b) bijectively onto the side (2a, 2b) (image_fc_ptSide, injOn_fc_ptSide), because the opposite pair a + 1/2, b + 1/2 is in the sector (b, a + 1). If the rays 2b, 2a + 1 land together with c on the side (2b, 2a + 1), the preperiodic rays a, b land together (rays_land_together_of_double, exists_land_together_of_double). The symmetric lemmas used at -2 are special cases",
-    "missing: the base of the pull-back, that the dynamical rays 1/7, 2/7, 4/7 land together at a repelling fixed point for every c in M in the wake of the parameter rays 1/7, 2/7 (these land together: sevenths_land_together); then the parameter pairs, the shrinking and the open form"
+    "done: the base outside M (Mlc/Foundations/FDynExteriorLanding.lean, fc_eq_self_of_exterior). For c = R_xi(r) outside M, continued rays with angles in (xi/2, xi/2 + 1/2) that land at the points of a cycle, repelling at z, give f(z) = z. Off the ray xi from c to infinity one branch Q of the square root of z - c inverts f on the connected set of these rays and the sector (exists_sqrt_sub); Q maps the connected domain {G < G(c)} (isPreconnected_sublevel_green) into itself, and the basin of the fixed point z of Q^p is all of it (tendsto_iterate_of_attracting). For xi in (1/7, 2/7) this applies to the rays 1/7, 2/7, 4/7",
+    "missing: the base of the pull-back, that the dynamical rays 1/7, 2/7, 4/7 land together at a repelling fixed point for every c in M in the wake of the parameter rays 1/7, 2/7 (these land together: sevenths_land_together), by the passage from the parameters outside M to M; then the parameter pairs, the shrinking and the open form"
    ],
    "lean": [
     "Mlc/Foundations/FDynPointSide.lean",
-    "Mlc/Foundations/FDynSectorPullback.lean"
+    "Mlc/Foundations/FDynSectorPullback.lean",
+    "Mlc/Foundations/FDynInverseBranch.lean",
+    "Mlc/Foundations/FDynExteriorLanding.lean"
    ],
    "children": []
   }

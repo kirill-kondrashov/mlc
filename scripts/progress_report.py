@@ -294,6 +294,7 @@ FOUNDATION_THEOREMS = {
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
         "paraRays_land_together", "exists_land_together_of_sideIn", "exists_land_together_of_double",
+        "fc_eq_self_of_exterior",
         "exists_continuousOn_closedBall_of_compl_joined", "mandelbrot_locallyConnected_tfae",
         "natCard_components_compl_jordan",
     )
@@ -1233,6 +1234,12 @@ PROGRESS_MILESTONES = (
      "opposite rays a + 1/2, b + 1/2 are in the other sector; and preperiodic rays a, b land together if the rays 2a, 2b "
      "do and the critical value is on their side (2b, 2a + 1). At the tip −2 this was known only for the pairs θ, 1 − θ",
      FOUNDATION_THEOREMS["exists_land_together_of_double"], 1),
+    ("Foundations · outside M, periodic rays on one side of the critical rays land at a fixed point: let c = R_ξ(r) be "
+     "outside M, and let continued rays of f_c with angles in (ξ/2, ξ/2 + 1/2) land at the points of a cycle, repelling at "
+     "z. Then f(z) = z. One branch of the square root of z − c off the ray ξ from c to infinity inverts f on all these "
+     "rays, and it maps the connected domain {G < G(c)} into itself, so its iterate has only one fixed point there. For "
+     "ξ in (1/7, 2/7) this applies to the rays 1/7, 2/7, 4/7",
+     FOUNDATION_THEOREMS["fc_eq_self_of_exterior"], 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

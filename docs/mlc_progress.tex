@@ -391,6 +391,13 @@ pair \(a<b<a+1/2\) of rays of \(f_c\), \(c\in M\). If the rays \(a,b\) land toge
 onto the side \((2a,2b)\) of the image rays (\texttt{image\_fc\_ptSide}): the opposite rays \(a+1/2\), \(b+1/2\) are in the
 other sector \((b,a+1)\), so the side is disjoint from its opposite. If the rays \(2a,2b\) land together with \(c\) on the side
 \((2b,2a+1)\), and \(a,b\) are preperiodic, then the rays \(a,b\) land together (\texttt{exists\_land\_together\_of\_double}).
+The second step is done for parameters outside \(M\) (\texttt{FDynExteriorLanding.lean},
+\texttt{fc\_eq\_self\_of\_exterior}). Let \(c=R_\xi(r)\notin M\), and let continued rays of \(f_c\) with angles in
+\((\xi/2,\xi/2+1/2)\) land at the points of a cycle that is repelling at \(z\); then \(f_c(z)=z\). Off the dynamical ray \(\xi\)
+from \(c\) to infinity, \(\sqrt{z-c}\) has holomorphic branches; the rays and the sector between them form a connected set, so one
+branch \(Q\) inverts \(f_c\) on all of it. \(Q\) maps the connected domain \(\{G_c<G_c(c)\}\) into itself, and by the Schwarz lemma
+the basin of the fixed point \(z\) of \(Q^p\) is the whole domain, so \(f_c(z)\), another fixed point of \(Q^p\), is \(z\). For
+\(\xi\in(1/7,2/7)\) this applies to the rays \(1/7\), \(2/7\), \(4/7\).
 Missing: the common landing point of the rays \(1/7\), \(2/7\), \(4/7\) for every \(c\in M\) in the wake of the rays \(1/7\), \(2/7\), and
 all that depends on it.
 
