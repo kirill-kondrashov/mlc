@@ -132,7 +132,7 @@ theorem phiMExt_injOn : Set.InjOn PhiMExt (MandelbrotSetᶜ : Set ℂ) := by
   have hw₀ : PhiMExt c₀ ∈ {w : ℂ | 1 < ‖w‖} := one_lt_norm_phiMExt hc₀W
   have hfib : {z : ℂ | z ∈ (MandelbrotSetᶜ : Set ℂ) ∧ PhiMExt z = PhiMExt c₀} = {c₀} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
     exact ⟨fun h => hsingle z h.1 h.2, by rintro rfl; exact ⟨hc₀W, rfl⟩⟩
   have hbound := hP.fibre_bound_of_regular_value (phiMExt_nonconst) hΩc hw₀
     (fun z hz hzz => by rw [hsingle z hz hzz]; exact hder)
@@ -181,7 +181,7 @@ theorem deriv_phiMExt_ne_zero {c : ℂ} (hc : c ∈ (MandelbrotSetᶜ : Set ℂ)
   have hord := hAc.analyticOrderAt_deriv_add_one
   have hge : (2 : ℕ∞) ≤ analyticOrderAt (fun t => PhiMExt t - PhiMExt c) c := by
     rw [← hord]
-    have : (1 : ℕ∞) ≤ analyticOrderAt (deriv PhiMExt) c := ENat.one_le_iff_ne_zero.2 hdne
+    have : (1 : ℕ∞) ≤ analyticOrderAt (deriv PhiMExt) c := Order.one_le_iff_ne_zero.2 hdne
     calc (2 : ℕ∞) = 1 + 1 := by norm_num
       _ ≤ _ := by rw [add_comm]; exact add_le_add_left this 1
   have hfin : analyticOrderAt (fun t => PhiMExt t - PhiMExt c) c ≠ ⊤ := by
@@ -195,7 +195,7 @@ theorem deriv_phiMExt_ne_zero {c : ℂ} (hc : c ∈ (MandelbrotSetᶜ : Set ℂ)
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 hfin
     rw [← hm] at hge ⊢
     have : 2 ≤ m := by exact_mod_cast hge
-    simp only [ENat.map_coe, WithTop.untop₀_coe]
+    simp only [ENat.map_natCast, WithTop.untop₀_coe]
     exact_mod_cast this
   -- total count over `Φ_M(c)` is at least `2`
   have hnn : ∀ z, 0 ≤ MeromorphicOn.divisor (fun t => PhiMExt t - PhiMExt c)

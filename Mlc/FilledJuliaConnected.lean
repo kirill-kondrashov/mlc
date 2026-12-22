@@ -221,22 +221,22 @@ theorem isPreconnected_iInter_of_sequence {X : Type*} [TopologicalSpace X]
       -- Cantor: ∃ N, S_N ⊆ W₁ ∪ W₂
       have h_eventually : ∃ N, S N ⊆ W₁ ∪ W₂ := by
         by_contra h
-        push_neg at h
+        push Not at h
         have h_ne' : ∀ n, (S n \ (W₁ ∪ W₂)).Nonempty :=
           fun n => nonempty_of_not_subset (h n)
         have h_closed' : ∀ n, IsClosed (S n \ (W₁ ∪ W₂)) := fun n =>
           (h_compact n).isClosed.sdiff (hW₁open.union hW₂open)
         have h_anti' : ∀ n, S (n + 1) \ (W₁ ∪ W₂) ⊆ S n \ (W₁ ∪ W₂) :=
-          fun n => diff_subset_diff_left (h_anti (Nat.le_succ n))
+          fun n => sdiff_subset_sdiff_left (h_anti (Nat.le_succ n))
         have h_sub0 : ∀ n, S n \ (W₁ ∪ W₂) ⊆ S 0 :=
-          fun n => (diff_subset_diff_left (h_anti (Nat.zero_le n))).trans diff_subset
+          fun n => (sdiff_subset_sdiff_left (h_anti (Nat.zero_le n))).trans sdiff_subset
         have h_compact_n : ∀ n, IsCompact (S n \ (W₁ ∪ W₂)) := fun n =>
           (h_compact 0).of_isClosed_subset (h_closed' n) (h_sub0 n)
         have h_iInter_ne :=
           IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
             (fun n => S n \ (W₁ ∪ W₂)) h_anti' h_ne' (h_compact_n 0) h_closed'
         have h_eq : (⋂ n, S n \ (W₁ ∪ W₂)) = I \ (W₁ ∪ W₂) := by
-          ext x; simp only [mem_iInter, mem_diff, mem_union, hI_def]; constructor
+          ext x; simp only [mem_iInter, Set.mem_sdiff, mem_union, hI_def]; constructor
           · intro h; exact ⟨fun i => (h i).1, fun huv => (h 0).2 huv⟩
           · intro ⟨h1, h2⟩ i; exact ⟨h1 i, h2⟩
         rw [h_eq] at h_iInter_ne

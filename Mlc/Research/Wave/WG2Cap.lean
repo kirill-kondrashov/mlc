@@ -144,10 +144,10 @@ theorem exists_expGrowth_not_jumpCap :
       exact hev.add_one
     have hw0 : spikeTower.width k = 1 := by
       show (if Even k then (1 : ℝ) else 2 ^ k) = 1
-      rw [if_pos hev]
+      rw [ite_eq_left hev]
     have hw1 : spikeTower.width (k + 1) = 2 ^ (k + 1) := by
       show (if Even (k + 1) then (1 : ℝ) else 2 ^ (k + 1)) = 2 ^ (k + 1)
-      rw [if_neg hodd]
+      rw [ite_eq_right hodd]
     have hjk : (2 : ℝ) ^ j ≤ 2 ^ (k + 1) :=
       pow_le_pow_right₀ (by norm_num) (by omega)
     have hlt : max C₀ B₀ < 2 ^ (k + 1) := lt_of_lt_of_le hj hjk
@@ -195,10 +195,10 @@ theorem exists_bounded_not_teichmuller :
     have h1 := hΔ k le_rfl
     have hw1 : dipTower.width (k + 1) = 1 := by
       show (if Even (k + 1) then (1 : ℝ) else 1 / (((k + 1 : ℕ) : ℝ) + 1)) = 1
-      rw [if_pos hev]
+      rw [ite_eq_left hev]
     have hw0 : dipTower.width k = 1 / ((k : ℝ) + 1) := by
       show (if Even k then (1 : ℝ) else 1 / ((k : ℝ) + 1)) = 1 / ((k : ℝ) + 1)
-      rw [if_neg hodd]
+      rw [ite_eq_right hodd]
     rw [hw1, hw0] at h1
     have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
     have h2 : (k : ℝ) + 1 ≤ Δ := by
@@ -345,7 +345,7 @@ theorem exists_ge_lt_of_unbounded (B : ℕ → ℝ) (hB : ∀ x : ℝ, ∃ p, x 
   obtain ⟨p, hp⟩ := hB (|x| + ∑ q ∈ range N, |B q|)
   refine ⟨p, ?_, ?_⟩
   · by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |B p| ≤ ∑ q ∈ range N, |B q| :=
       Finset.single_le_sum (f := fun q => |B q|) (fun q _ => abs_nonneg _)
         (Finset.mem_range.mpr hlt)
@@ -380,7 +380,7 @@ theorem periodCap_suffices_iff (B : ℕ → ℝ) :
   constructor
   · intro h
     by_contra hne
-    push_neg at hne
+    push Not at hne
     obtain ⟨T, hT, hD, hcap, hnb⟩ := exists_unbounded_periodCap B hne
     exact hnb (h T hT hD hcap)
   · rintro ⟨B₀, hB₀⟩ T _ hD hcap

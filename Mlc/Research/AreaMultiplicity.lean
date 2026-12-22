@@ -83,7 +83,7 @@ lemma AreaMultiplicity.comp {mX : Measure α} {mY : Measure β} {mZ : Measure γ
         rw [Measure.map_apply hφ₂ hB, withDensity_apply _ hS, ← lintegral_indicator hS]
     _ ≤ d₁ * (d₂ • mZ) B := mul_le_mul_right (Measure.le_iff'.1 h₂ B) d₁
     _ = ((d₁ * d₂) • mZ) B := by
-        simp [Measure.smul_apply, mul_assoc]
+        simp [mul_assoc]
 
 end General
 
@@ -133,7 +133,7 @@ lemma measurableSet_sqHalf : MeasurableSet sqHalf := by
 /-- Exactly one of `z` and `-z` lies in `sqHalf`, for `z ≠ 0`. -/
 lemma mem_sqHalf_iff_neg_not_mem {z : ℂ} (hz : z ≠ 0) : z ∈ sqHalf ↔ -z ∉ sqHalf := by
   have him : z.re = 0 → z.im ≠ 0 := fun h h' => hz (Complex.ext h h')
-  simp only [sqHalf, mem_setOf_eq, Complex.neg_re, Complex.neg_im]
+  simp only [sqHalf, mem_ofPred_eq, Complex.neg_re, Complex.neg_im]
   constructor
   · rintro (h | ⟨h1, h2⟩) (h' | ⟨h1', h2'⟩)
     · linarith
@@ -143,7 +143,7 @@ lemma mem_sqHalf_iff_neg_not_mem {z : ℂ} (hz : z ≠ 0) : z ∈ sqHalf ↔ -z 
   · intro h
     by_contra h'
     apply h
-    push_neg at h'
+    push Not at h'
     obtain ⟨h1, h2⟩ := h'
     rcases lt_or_eq_of_le h1 with hr | hr
     · exact Or.inl (by linarith)

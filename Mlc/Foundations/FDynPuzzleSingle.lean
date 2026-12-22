@@ -42,7 +42,7 @@ theorem extLength_joinFamily_image_le_of_closure {U G E F : Set ℂ} {f : ℂ �
       extLength volume (joinFamilyMeasures G E F) := by
     have hae : volume.restrict U = volume.restrict (closure U) := by
       refine Measure.restrict_congr_set (ae_eq_set.2 ⟨?_, ?_⟩)
-      · rw [diff_eq_empty.2 subset_closure, measure_empty]
+      · rw [sdiff_eq_empty.2 subset_closure, measure_empty]
       · rw [← hU.frontier_eq]; exact hfr
     rw [hae]
     apply extLength_restrict_le isClosed_closure.measurableSet
@@ -150,9 +150,9 @@ theorem puzzle_ring_modulus_orbit_single {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
       have := hn1.iterate hy2 (i := j + 1) (by omega)
       rwa [show n + N + 1 - (j + 1) = n + k + 1 by omega, Function.iterate_succ_apply'] at this
     by_cases hjC : j ∈ C
-    · rw [if_pos hjC]
+    · rw [ite_eq_left hjC]
       exact B.ringMod_le_two_mul hx (hO.1 j k hk hjC) hdown
-    · rw [if_neg hjC, one_mul]
+    · rw [ite_eq_right hjC, one_mul]
       have hx' : (fc c)^[j] y ∈ B.domain (n + k + 3) := hx
       have hx1 : (fc c)^[j] y ∈ B.domain (n + k + 1) :=
         B.domain_succ_subset _ (B.domain_succ_subset _ hx')
@@ -250,7 +250,7 @@ theorem puzzle_shrinks_of_interleaved {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBot
   have hFtop : ∑' k, F k = ⊤ := by
     refine top_unique (le_trans (le_of_eq hdiv.symm) ?_)
     calc ∑' j, B.ringMod (ℓ j) y = ∑' j, F (2 * j) := tsum_congr fun j => (hFe j).symm
-      _ ≤ ∑' k, F k := ENNReal.tsum_comp_le_tsum_of_injective
+      _ ≤ ∑' k, F k := tsum_comp_le_tsum_of_injective
           (fun a b hab => by simpa using hab) F
   refine MLC.Foundations.Qc.subsingleton_of_tsum_ring_eq_top (P := Q)
     (fun k => B.isOpen_piece _ _) hnestQ ?_ hFtop hE (fun k => hEP _)
@@ -287,14 +287,14 @@ theorem puzzle_shrinks_of_nested_divergent {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
     intro hDf
     have : ∑' j, m j ≠ ⊤ := by
       rw [tsum_eq_sum (s := hDf.toFinset) (fun k hk => by
-        simp only [Set.Finite.mem_toFinset, hD, Set.mem_setOf_eq] at hk
-        simp only [hm, if_neg hk])]
+        simp only [Set.Finite.mem_toFinset, hD, Set.mem_ofPred_eq] at hk
+        simp only [hm, ite_eq_right hk])]
       refine ENNReal.sum_ne_top.2 fun k hk => ?_
-      simp only [Set.Finite.mem_toFinset, hD, Set.mem_setOf_eq] at hk
-      simp only [hm, if_pos hk]
+      simp only [Set.Finite.mem_toFinset, hD, Set.mem_ofPred_eq] at hk
+      simp only [hm, ite_eq_left hk]
       exact hfin _ hk
     exact this hdiv
-  haveI : Infinite D := hDinf.to_subtype
+  have : Infinite D := hDinf.to_subtype
   set e := Nat.Subtype.orderIsoOfNat D with he
   set r : ℕ → ℝ≥0∞ := fun k => (d.toBase h hρ).ringMod (e k) y with hr
   have hmono : ∀ i j, i < j → (e i : ℕ) < e j := fun i j hij => e.strictMono hij
@@ -305,12 +305,12 @@ theorem puzzle_shrinks_of_nested_divergent {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
       rw [← e.toEquiv.tsum_eq]
       refine tsum_congr fun k => ?_
       simp only [hm, hr, OrderIso.coe_toEquiv]
-      rw [if_pos (hgood k)]
+      rw [ite_eq_left (hgood k)]
     rw [h1]
     refine tsum_subtype_eq_of_support_subset (f := m) (s := D) fun k hk => ?_
     by_contra hks
-    exact hk (by simp only [hm]; exact if_neg hks)
-  have hsplit := tsum_even_add_odd (f := r) ENNReal.summable ENNReal.summable
+    exact hk (by simp only [hm]; exact ite_eq_right hks)
+  have hsplit := tsum_even_add_odd (f := r) CompleteLattice.summable CompleteLattice.summable
   rw [hrtop, ENNReal.add_eq_top] at hsplit
   have key : ∀ i : ℕ, ∑' k, r (2 * k + i) = ⊤ → False := by
     intro i hi
@@ -363,9 +363,9 @@ theorem puzzle_shrinks_of_recurrent_single {c : ℂ} {ψ : ℂ → ℂ} (h : IsI
     refine Tableau.tableau_tsum_modulus_top_good hT hA hrec (fun q => B.NestedAt q 0) hchild
       (fun p N hp hG hS => ?_) (fun j hj => ?_) hr1 hroot
     · have hG' : B.NestedAt (p + N) 0 := hchild p N hp hG hS
-      simp only [hm, if_pos hG, if_pos hG']
+      simp only [hm, ite_eq_left hG, ite_eq_left hG']
       exact puzzle_ring_modulus_strict_child_single h hc d hρ hy hsd hp hS hG'
-    · simp only [hm, if_pos hj]
+    · simp only [hm, ite_eq_left hj]
       exact (B.ringMod_pos hj).ne'
   exact puzzle_shrinks_of_nested_divergent h d hρ hy hdiv hE hEP
 
@@ -413,14 +413,14 @@ theorem puzzle_shrinks_of_nonrecurrent_single {c : ℂ} {ψ : ℂ → ℂ} (h : 
     exact ⟨(hδS _ ⟨N, hN, rfl⟩).trans horb, hn1⟩
   set g : ℕ → ℝ≥0∞ := fun j => if B.NestedAt j y then B.ringMod j y else 0 with hg
   have hdiv : ∑' j, g j = ⊤ := by
-    haveI : Infinite J := hJinf.to_subtype
+    have : Infinite J := hJinf.to_subtype
     refine top_unique ?_
     calc (⊤ : ℝ≥0∞) = ∑' _ : J, δ := (ENNReal.tsum_const_eq_top_of_ne_zero hδ.ne').symm
-      _ ≤ ∑' x : J, g (m + (x : ℕ) + 1) := ENNReal.tsum_le_tsum fun x => by
+      _ ≤ ∑' x : J, g (m + (x : ℕ) + 1) := tsum_le_tsum fun x => by
           obtain ⟨hδx, hGx⟩ := hlow x x.2
-          simp only [hg, if_pos hGx]
+          simp only [hg, ite_eq_left hGx]
           exact hδx
-      _ ≤ ∑' j, g j := ENNReal.tsum_comp_le_tsum_of_injective
+      _ ≤ ∑' j, g j := tsum_comp_le_tsum_of_injective
           (f := fun x : J => m + (x : ℕ) + 1)
           (fun a b hab => Subtype.ext (by simpa using hab)) g
   exact puzzle_shrinks_of_nested_divergent h d hρ hy hdiv hE hEP
@@ -445,7 +445,7 @@ theorem puzzle_shrinks_of_critical_orbit_single {c : ℂ} {ψ : ℂ → ℂ} (h 
       hn₁ (by simpa [fc] using B.piece_anti (show n₁ ≤ j - 1 by omega) (hy _) hc')
     refine puzzle_shrinks_of_recurrent_single h hc d hρ hy hfin hrecur hcr ?_ hE hEP
     rwa [show j - 1 + 1 = j by omega]
-  · push_neg at hrecur
+  · push Not at hrecur
     obtain ⟨n, X, hnX⟩ := hrecur
     have hy' : ∀ N, (fc c)^[X] 0 ∈ B.domain N := fun N =>
       PuzzleBase.iterate_mem_domain (a := N) (i := X) (hy _)

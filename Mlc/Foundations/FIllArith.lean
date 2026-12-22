@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Order.Monotone.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!
@@ -176,7 +176,7 @@ theorem next_level_reading_fails :
   have h1 : (2 * j + 1) % 2 ≠ 0 := by omega
   have h2 : (2 * j) % 2 = 0 := by omega
   have h3 : 2 * j / 2 = j := by omega
-  simp only [h1, h2, h3, if_true, if_false, mul_one]
+  simp only [h1, h2, h3, ite_true, ite_false, mul_one]
   have := le_abs_self K
   have := le_abs_self C
   linarith

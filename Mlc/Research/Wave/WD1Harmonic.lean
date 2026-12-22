@@ -215,7 +215,7 @@ theorem sum_extB (n : ℕ) : ∑ i ∈ range (n + 1), extB i = 3 - 2 * (1 / 2) ^
   | zero => norm_num [extB]
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
-    simp only [extB, if_neg (Nat.succ_ne_zero n), Nat.add_sub_cancel]
+    simp only [extB, ite_eq_right (Nat.succ_ne_zero n), Nat.add_sub_cancel]
     ring
 
 /-- **The constant `4/3` of the Quasi-Additivity inequality is sharp**: for every `c < 4/3` there
@@ -239,7 +239,7 @@ theorem four_thirds_sharp {c : ℝ} (hc : c < 4 / 3) :
     field_simp
     ring
   · rw [sum_extA, sum_extB]
-    simp only [extB, if_true, mul_one]
+    simp only [extB, ite_true, mul_one]
     set t : ℝ := (1 / 2) ^ n with ht
     have ht0 : 0 < t := by positivity
     have : t * (4 - 2 * c) < 4 - 3 * c := by

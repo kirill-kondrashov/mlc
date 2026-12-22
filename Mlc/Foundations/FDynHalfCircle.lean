@@ -38,7 +38,7 @@ theorem Θ_in_closed_half_circle (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ
     have := Int.ceil_lt_add_one (a + 1 / 2 - (θ : ℝ)); linarith
   refine ⟨k, h1, ?_⟩
   by_contra hgt
-  push_neg at hgt
+  push Not at hgt
   apply ha θ hθ (k - 1)
   push_cast
   constructor <;> linarith

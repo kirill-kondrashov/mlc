@@ -28,7 +28,7 @@ def ellOut (c : ℂ) : ℂ → ℂ :=
 
 lemma ellOut_spec {c : ℂ} (hc : c ∉ MandelbrotSet) : IsBottcherLogU c (ellOut c) := by
   unfold ellOut
-  rw [dif_pos hc]
+  rw [dite_eq_left hc]
   exact Classical.choose_spec (exists_isBottcherLogU hc)
 
 lemma continuousAt_green_zero {c₀ : ℂ} (hc₀ : c₀ ∉ MandelbrotSet) :
@@ -81,7 +81,7 @@ lemma ellOut_sub_eq {c₀ z₀ c : ℂ} {r : ℝ} (hc : c ∉ MandelbrotSet)
         Complex.log ((1 + c / z' ^ 2) / (1 + c₀ / z₀ ^ 2)) := by
   have h := ellOut_spec hc
   set g₀ : ℂ := 1 + c₀ / z₀ ^ 2 with hg₀
-  haveI : PreconnectedSpace (ball z₀ r) :=
+  have : PreconnectedSpace (ball z₀ r) :=
     isPreconnected_iff_preconnectedSpace.mp (convex_ball _ _).isPreconnected
   have hlogc : ContinuousOn (fun x : ℂ => Complex.log ((1 + c / x ^ 2) / g₀)) (ball z₀ r) :=
     fun x hx => (((differentiableAt_one_add_div_sq (ne_zero_of_mem_Uc (hD x hx).1)).div_const
@@ -99,7 +99,7 @@ lemma ellOut_sub_eq {c₀ z₀ c : ℂ} {r : ℝ} (hc : c ∉ MandelbrotSet)
     (X := ball z₀ r)
     (L₁ := fun x => ellOut c x - Complex.log ((1 + c / (x : ℂ) ^ 2) / g₀))
     (L₂ := fun _ => Complex.log g₀)
-    ((hℓc.sub hlogc).restrict) continuous_const hexp
+    ((hℓc.sub hlogc).domRestrict) continuous_const hexp
   have e1 := hn ⟨z, hz⟩
   have e2 := hn ⟨z', hz'⟩
   simp only at e1 e2

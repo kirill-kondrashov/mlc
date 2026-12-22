@@ -21,7 +21,7 @@ theorem directed_intersection_continuum
     (hSconn : ∀ s ∈ S, IsConnected s) :
     IsCompact (⋂₀ S) ∧ IsConnected (⋂₀ S) := by
   classical
-  letI : Nonempty S := hSne.to_subtype
+  let : Nonempty S := hSne.to_subtype
   have hsclosed : ∀ s ∈ S, IsClosed s := fun s hs => (hSc s hs).isClosed
   have hIntClosed : IsClosed (⋂₀ S) := isClosed_sInter hsclosed
   obtain ⟨K0, hK0⟩ := hSne

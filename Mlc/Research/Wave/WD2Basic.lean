@@ -73,7 +73,7 @@ theorem uniformThreshold_of_linear {C c A : ℝ} (hc : 0 < c)
   · by_cases hW : T.width (k + n) ≤ 2 * A / c
     · exact Or.inl hW
     · right; left
-      push_neg at hW
+      push Not at hW
       have hp : (0 : ℝ) ≤ (T.period k n : ℝ) := Nat.cast_nonneg _
       have h2 : 2 * A < T.width (k + n) * c := (div_lt_iff₀ hc).1 hW
       unfold WidthTower.Amplifies at h1
@@ -144,7 +144,7 @@ theorem aPrioriBounds_of_superOptimisticRecord (T : WidthTower) {C₀ B₀ : ℝ
   set B : ℝ := max (max (∑ j ∈ range n₀, T.width j) Θ) (B₀ / C₀) with hB
   refine ⟨B, fun m₁ => ?_⟩
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨m, hm, hmax⟩ := Finset.exists_max_image (range (m₁ + 1)) T.width ⟨0, by simp⟩
   have hm1 : m ≤ m₁ := Nat.lt_succ_iff.1 (Finset.mem_range.1 hm)
   have hWm : B < T.width m := lt_of_lt_of_le hlt (hmax m₁ (by simp))
@@ -152,7 +152,7 @@ theorem aPrioriBounds_of_superOptimisticRecord (T : WidthTower) {C₀ B₀ : ℝ
   have hrec : IsRecord T m := fun j hj => hle j (by omega)
   have hn : n₀ ≤ m := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have : T.width m ≤ ∑ j ∈ range n₀, T.width j :=
       Finset.single_le_sum (fun j _ => (T.width_pos j).le) (Finset.mem_range.2 hcon)
     have : (∑ j ∈ range n₀, T.width j) ≤ B := le_max_of_le_left (le_max_left _ _)

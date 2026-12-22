@@ -34,7 +34,7 @@ theorem shrink_rate {S : Set ℂ} {c : ℂ} (D : ConnectedNest S c) {R : ℝ} (h
   intro z hz
   rw [mem_closedBall]
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hmono : closure (D.piece n) ⊆ closure (D.piece 0) :=
     antitone_nat_of_succ_le (f := fun m => closure (D.piece m)) D.closure_nested (Nat.zero_le n)
   have hδR : dist z c ≤ R := mem_closedBall.1 (hR (hmono hz))

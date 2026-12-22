@@ -77,7 +77,7 @@ theorem jordan_segment_not_isPreconnected {a b : ℂ} (hab : a ≠ b) (A : Path 
     intro s hs
     have hq : (1 / 4 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
     have hΓq : Γ ⟨1 / 4, hq⟩ = (a + b) / 2 := by
-      rw [hΓdef, Path.trans_apply, dif_pos (by norm_num)]
+      rw [hΓdef, Path.trans_apply, dite_eq_left (by norm_num)]
       change a + ((2 * (1 / 4) : ℝ) : ℂ) * (b - a) = _
       push_cast; ring
     rcases eq_or_lt_of_le s.2.1 with h0 | h0
@@ -90,7 +90,7 @@ theorem jordan_segment_not_isPreconnected {a b : ℂ} (hab : a ≠ b) (A : Path 
       exact hab (by linear_combination 2 * hs)
     have ht : ((1 + s) / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
     have hΓt : Γ ⟨(1 + s) / 2, ht⟩ = A s := by
-      rw [hΓdef, Path.trans_apply, dif_neg (by simp only; linarith)]
+      rw [hΓdef, Path.trans_apply, dite_eq_right (by simp only; linarith)]
       congr 1; ext; simp only; ring
     have hmem : (⟨(1 + s) / 2, ht⟩ : 𝕀) ∈ Ico 0 1 := by
       rw [mem_Ico]; constructor

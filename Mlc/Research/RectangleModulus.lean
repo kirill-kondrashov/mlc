@@ -131,11 +131,11 @@ lemma rhoArea_rectMetric (x₀ x₁ y₀ y₁ : ℝ) :
     by_cases h : p ∈ Ioc x₀ x₁ ×ˢ Ioc y₀ y₁
     · simp only [Set.indicator_of_mem h]
       have h' : (rc p).re ∈ Ioc x₀ x₁ ∧ (rc p).im ∈ Ioc y₀ y₁ := h
-      rw [show rectMetric x₀ x₁ y₀ y₁ (rc p) = 1 from if_pos h']
+      rw [show rectMetric x₀ x₁ y₀ y₁ (rc p) = 1 from ite_eq_left h']
       simp
     · simp only [Set.indicator_of_notMem h]
       have h' : ¬((rc p).re ∈ Ioc x₀ x₁ ∧ (rc p).im ∈ Ioc y₀ y₁) := h
-      rw [show rectMetric x₀ x₁ y₀ y₁ (rc p) = 0 from if_neg h']
+      rw [show rectMetric x₀ x₁ y₀ y₁ (rc p) = 0 from ite_eq_right h']
       simp
   unfold rhoArea
   rw [← lintegral_rc fun z => rectMetric x₀ x₁ y₀ y₁ z ^ 2]

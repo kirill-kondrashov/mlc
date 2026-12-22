@@ -178,7 +178,7 @@ theorem satellite_domains_meet {k : ℕ} (h : C.IsSatelliteStep k) :
       ((C.level k).toFun^[i] '' (C.level (k + 1)).dom ∩
         (C.level k).toFun^[j] '' (C.level (k + 1)).dom).Nonempty := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have : C.IsPrimitiveStep k := by
     refine isPrimitiveStep_of_domains_disjoint fun i j hi hj hij => ?_
     exact Set.disjoint_iff_inter_eq_empty.2 (hcon i j hi hj hij)

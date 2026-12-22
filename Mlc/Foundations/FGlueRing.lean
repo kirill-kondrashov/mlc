@@ -73,7 +73,7 @@ theorem exists_ring_uniformization {V : Set ℂ} (hV : IsOpen V) (hsc : IsSimply
     rw [mul_div_cancel₀ _ (by positivity : (2 * π) ≠ 0), Real.exp_log (by positivity)]
   rw [hexp]
   ext w
-  simp only [mem_image, mem_diff, mem_setOf_eq]
+  simp only [mem_image, Set.mem_sdiff, mem_ofPred_eq]
   constructor
   · rintro ⟨z, ⟨hzV, hzE⟩, rfl⟩
     have hφz : ‖φ z‖ < 1 := mem_ball_zero_iff.1 (hc.mapsTo hzV)

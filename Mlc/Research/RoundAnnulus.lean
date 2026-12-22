@@ -119,7 +119,7 @@ theorem extWidth_loopFamily_round_open {c : ℂ} {r R : ℝ} (hr : 0 < r) (hrR :
     extWidth volume (loopFamily (ball c R \ closedBall c r) (closedBall c r) (ball c R)) =
       ENNReal.ofReal (Real.log (R / r) / (2 * π)) := by
   refine le_antisymm ?_ ?_
-  · exact (extWidth_mono (loopFamily_mono (diff_subset_diff_left ball_subset_closedBall)
+  · exact (extWidth_mono (loopFamily_mono (sdiff_subset_sdiff_left ball_subset_closedBall)
       subset_rfl subset_rfl)).trans (extWidth_loopFamily_round hr hrR).le
   · have hc : ContinuousAt (fun R' : ℝ => Real.log (R' / r) / (2 * π)) R := by
       have hne : R / r ≠ 0 := (div_pos (hr.trans hrR) hr).ne'

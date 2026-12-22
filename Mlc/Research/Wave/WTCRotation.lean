@@ -33,7 +33,7 @@ theorem inv_le_rotation_of_period_le {p q P₀ : ℕ} (hp : 1 ≤ p) (hq : 0 < q
 theorem period_gt_of_rotation_lt {p q P₀ : ℕ} (hp : 1 ≤ p) (hq : 0 < q)
     (h : (p : ℝ) / q < 1 / P₀) : P₀ < q := by
   by_contra hle
-  push_neg at hle
+  push Not at hle
   exact absurd (inv_le_rotation_of_period_le hp hq hle) (not_le.mpr h)
 
 /-- Rotation numbers away from `0` occur at arbitrarily large relative periods: `p/q` with

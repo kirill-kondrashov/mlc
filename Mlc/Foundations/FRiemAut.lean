@@ -173,7 +173,7 @@ noncomputable def domainPseudoHyp (U : Set ℂ) (z w : ℂ) : ℝ :=
 theorem domainPseudoHyp_eq {U : Set ℂ} (hU : IsOpen U) {F : ℂ → ℂ} (hF : IsConformalOntoDisc U F)
     {z w : ℂ} (hz : z ∈ U) (hw : w ∈ U) : domainPseudoHyp U z w = ‖mobius (F z) (F w)‖ := by
   have h : ∃ F, IsConformalOntoDisc U F := ⟨F, hF⟩
-  rw [domainPseudoHyp, dif_pos h]
+  rw [domainPseudoHyp, dite_eq_left h]
   exact pseudoHyp_indep hU h.choose_spec hF hz hw
 
 /-- On the disc, `domainPseudoHyp` is the pseudo-hyperbolic distance `|w - z| / |1 - z̄ w|`. -/

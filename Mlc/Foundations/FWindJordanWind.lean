@@ -126,7 +126,7 @@ theorem exists_windingNumber_ne_zero {Γ : C(𝕀, ℂ)} (hloop : Γ 0 = Γ 1)
     have := hM h; rw [mem_closedBall, dist_zero_right, hxn] at this; linarith [le_abs_self M]
   obtain ⟨y, hy, hxy⟩ : ∃ y ∉ range Γ, y ∉ connectedComponentIn (range Γ)ᶜ x := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hnp
     have : (range Γ)ᶜ = connectedComponentIn (range Γ)ᶜ x :=
       Subset.antisymm (fun y hy => h y hy) (connectedComponentIn_subset _ _)
@@ -135,7 +135,7 @@ theorem exists_windingNumber_ne_zero {Γ : C(𝕀, ℂ)} (hloop : Γ 0 = Γ 1)
   -- the component of `y` is bounded: otherwise it would contain far points, joined to `x`
   by_contra hnb
   obtain ⟨w, hw, hwM⟩ : ∃ w ∈ connectedComponentIn (range Γ)ᶜ y, |M| < ‖w‖ := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     exact hnb (isBounded_iff_forall_norm_le.mpr ⟨_, h⟩)
   have hM' : range Γ ⊆ closedBall 0 |M| :=
     hM.trans (closedBall_subset_closedBall (le_abs_self M))

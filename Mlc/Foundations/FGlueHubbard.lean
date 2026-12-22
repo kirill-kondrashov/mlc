@@ -188,7 +188,7 @@ theorem norm_le_of_isPerronRoot {A : Matrix ι ι ℝ} (hA : ∀ i j, 0 ≤ A i 
     (hAx : (A.map (fun a : ℝ => (a : ℂ))) *ᵥ x = μ • x) : ‖μ‖ ≤ r := by
   obtain ⟨u, hu, hAu⟩ := hr
   obtain ⟨j₀, hj₀⟩ := Function.ne_iff.1 hx
-  haveI : Nonempty ι := ⟨j₀⟩
+  have : Nonempty ι := ⟨j₀⟩
   obtain ⟨i₀, -, hmax⟩ :=
     Finset.exists_max_image Finset.univ (fun i => ‖x i‖ / u i) Finset.univ_nonempty
   set s := ‖x i₀‖ / u i₀ with hs_def
@@ -283,7 +283,7 @@ theorem exists_isPerronRoot_chain (hn : 2 ≤ n) :
 /-- Every Perron root of the chain matrix of size `n ≥ 2` lies in `(3/2, 2)`. -/
 theorem isPerronRoot_chain_bounds (hn : 2 ≤ n) {r : ℝ} (hr : IsPerronRoot (chainMatrixR n) r) :
     3 / 2 < r ∧ r < 2 := by
-  haveI : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
   obtain ⟨x, hx1, hx2, hx⟩ := exists_isPerronRoot_chain hn
   rw [isPerronRoot_unique chainMatrixR_nonneg hr hx]
   exact ⟨hx1, hx2⟩

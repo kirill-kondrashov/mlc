@@ -34,7 +34,7 @@ set_option maxHeartbeats 1600000 in
 theorem koebeFamily_nonempty (hU : IsOpen U) (hsq : HasSqrtProperty U) (hne : U ≠ univ)
     (ha : a ∈ U) : (koebeFamily U a).Nonempty := by
   obtain ⟨p, hp⟩ : ∃ p, p ∉ U := by
-    by_contra h; push_neg at h; exact hne (eq_univ_of_forall h)
+    by_contra h; push Not at h; exact hne (eq_univ_of_forall h)
   obtain ⟨q, hqd, hq⟩ := hsq (fun z => z - p) (differentiableOn_id.sub_const p)
     (fun z hz h => hp (by rw [sub_eq_zero] at h; rwa [← h]))
   have hqinj : InjOn q U := by
@@ -61,7 +61,7 @@ theorem koebeFamily_nonempty (hU : IsOpen U) (hsq : HasSqrtProperty U) (hne : U 
   have hbound : ∀ z ∈ U, ρ ≤ ‖q z + q a‖ := by
     intro z hz
     by_contra h
-    push_neg at h
+    push Not at h
     have hmem : -q z ∈ ball (q a) ρ := by
       rw [mem_ball, dist_eq_norm, show -q z - q a = -(q z + q a) by ring, norm_neg]
       exact h
@@ -153,7 +153,7 @@ theorem exists_mem_koebeFamily_norm_deriv_gt (hU : IsOpen U) (hsq : HasSqrtPrope
     rw [norm_mul, norm_div, norm_one, norm_one_sub_conj_mul_self hb]; ring
   rw [hnormG, lt_div_iff₀ (by nlinarith)]
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have h1 : 2 * t * Q ≤ 2 * t * (A * (1 - t ^ 2)) := by gcongr
   have h2 : 0 < A * (1 - t ^ 2) * (1 - t) ^ 2 := by
     have : 0 < 1 - t ^ 2 := by nlinarith

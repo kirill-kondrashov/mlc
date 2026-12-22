@@ -48,7 +48,7 @@ lemma norm_le_of_sq {z : ℂ} {B : ℝ} (hB : 0 ≤ B)
     rw [Complex.sq_norm, Complex.normSq_apply]
     nlinarith
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   nlinarith [norm_nonneg z]
 
 lemma fx_norm_le {a b : ℤ} {N : ℕ} (h : a * a + b * b ≤ (N : ℤ) * (N : ℤ)) :
@@ -124,7 +124,7 @@ lemma escaped_sound {c₀ : ℂ} {r : ℝ} {k : ℕ} {m : Ball} (hE : Encl c₀ 
     exact_mod_cast h1
   have hnorm : 2 + (m.R : ℝ) / SN < ‖fx m.a m.b‖ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h2 : ‖fx m.a m.b‖ ^ 2 ≤ (2 + (m.R : ℝ) / SN) ^ 2 := by
       have := norm_nonneg (fx m.a m.b)
       nlinarith
@@ -217,7 +217,7 @@ lemma Sq.mem_iff (q : Sq) (c : ℂ) : c ∈ q.set ↔
     (q.x : ℝ) ≤ c.re * 2 ^ q.k ∧ c.re * 2 ^ q.k ≤ q.x + 1 ∧
     (q.y : ℝ) ≤ c.im * 2 ^ q.k ∧ c.im * 2 ^ q.k ≤ q.y + 1 := by
   have hp : (0 : ℝ) < 2 ^ q.k := by positivity
-  simp only [Sq.set, Set.mem_setOf_eq, div_le_iff₀ hp, le_div_iff₀ hp]
+  simp only [Sq.set, Set.mem_ofPred_eq, div_le_iff₀ hp, le_div_iff₀ hp]
 
 lemma Sq.volume_set (q : Sq) : volume q.set = ENNReal.ofReal (1 / 4 ^ q.k) := by
   have hp : (0 : ℝ) < 2 ^ q.k := by positivity
@@ -225,7 +225,7 @@ lemma Sq.volume_set (q : Sq) : volume q.set = ENNReal.ofReal (1 / 4 ^ q.k) := by
       (Set.Icc ((q.x : ℝ) / 2 ^ q.k) (((q.x : ℝ) + 1) / 2 ^ q.k) ×ˢ
         Set.Icc ((q.y : ℝ) / 2 ^ q.k) (((q.y : ℝ) + 1) / 2 ^ q.k)) := by
     ext c
-    simp only [Sq.set, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_Icc,
+    simp only [Sq.set, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_prod, Set.mem_Icc,
       Complex.measurableEquivRealProd_apply, and_assoc]
   rw [hset, Complex.volume_preserving_equiv_real_prod.measure_preimage
     ((measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet),
@@ -289,7 +289,7 @@ lemma Sq.volume_openSet (q : Sq) : volume q.openSet = ENNReal.ofReal (1 / 4 ^ q.
       (Set.Ioo ((q.x : ℝ) / 2 ^ q.k) (((q.x : ℝ) + 1) / 2 ^ q.k) ×ˢ
         Set.Ioo ((q.y : ℝ) / 2 ^ q.k) (((q.y : ℝ) + 1) / 2 ^ q.k)) := by
     ext c
-    simp only [Sq.openSet, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_Ioo,
+    simp only [Sq.openSet, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_prod, Set.mem_Ioo,
       Complex.measurableEquivRealProd_apply, and_assoc]
   rw [hset, Complex.volume_preserving_equiv_real_prod.measure_preimage
     ((measurableSet_Ioo.prod measurableSet_Ioo).nullMeasurableSet),
@@ -307,7 +307,7 @@ lemma Sq.volume_openSet (q : Sq) : volume q.openSet = ENNReal.ofReal (1 / 4 ^ q.
   ring
 
 lemma Sq.volume_boundary (q : Sq) : volume (q.set \ q.openSet) = 0 := by
-  rw [measure_diff q.openSet_subset q.isOpen_openSet.measurableSet.nullMeasurableSet
+  rw [measure_sdiff q.openSet_subset q.isOpen_openSet.measurableSet.nullMeasurableSet
     (by rw [Sq.volume_openSet]; exact ENNReal.ofReal_ne_top),
     Sq.volume_set, Sq.volume_openSet, tsub_self]
 
@@ -332,7 +332,7 @@ lemma exists_tile_index (n : ℕ) (hn : 1 ≤ n) {t : ℝ} (h0 : 0 ≤ t) (h1 : 
     ∃ i : ℕ, i < n ∧ (i : ℝ) ≤ t ∧ t ≤ i + 1 := by
   by_cases h : ⌊t⌋₊ < n
   · exact ⟨⌊t⌋₊, h, Nat.floor_le h0, (Nat.lt_floor_add_one t).le⟩
-  · push_neg at h
+  · push Not at h
     refine ⟨n - 1, by omega, ?_, ?_⟩
     · have : (n : ℝ) ≤ ⌊t⌋₊ := by exact_mod_cast h
       have := Nat.floor_le h0
@@ -368,7 +368,7 @@ lemma conj_preimage_interior : conj ⁻¹' interior MandelbrotSet = interior Man
   exact h
 
 lemma conj_preimage_unresolved : conj ⁻¹' Unresolved = Unresolved := by
-  simp only [Unresolved, Set.preimage_diff, conj_preimage_mandelbrot, conj_preimage_interior]
+  simp only [Unresolved, Set.preimage_sdiff, conj_preimage_mandelbrot, conj_preimage_interior]
 
 lemma volume_conj_preimage (S : Set ℂ) (hS : MeasurableSet S) : volume (conj ⁻¹' S) = volume S :=
   (Complex.conjLIE.measurePreserving).measure_preimage hS.nullMeasurableSet

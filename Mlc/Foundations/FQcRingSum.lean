@@ -52,12 +52,12 @@ def ringArcs (A E F : Set ℂ) : Set (Measure ℂ) :=
 
 /-- A point of the plane is `H¹`-null. -/
 lemma hausdorff_one_singleton (z : ℂ) : μH[1] ({z} : Set ℂ) = 0 := by
-  haveI := Measure.noAtoms_hausdorff ℂ (zero_lt_one : (0 : ℝ) < 1)
+  have := Measure.nullSingletonClass_hausdorff ℂ (zero_lt_one : (0 : ℝ) < 1)
   exact measure_singleton z
 
 /-- A pair of points of the plane is `H¹`-null. -/
 lemma hausdorff_one_pair (z w : ℂ) : μH[1] ({z, w} : Set ℂ) = 0 := by
-  haveI := Measure.noAtoms_hausdorff ℂ (zero_lt_one : (0 : ℝ) < 1)
+  have := Measure.nullSingletonClass_hausdorff ℂ (zero_lt_one : (0 : ℝ) < 1)
   exact (Set.toFinite {z, w}).measure_zero _
 
 /-- An arc of the open ring has its length measure supported in the open ring. -/
@@ -306,7 +306,7 @@ lemma exists_ring_arcs (hP : ∀ j, IsOpen (P j)) (hnest : ∀ j, closure (P (j 
       rcases lt_or_gt_of_ne hjk with h | h
       · exact key j k h (Finset.mem_range.1 hk)
       · exact (key k j h (Finset.mem_range.1 hj)).symm
-    simp only [Measure.coe_finsetSum, Finset.sum_apply, curveMeasure, Measure.restrict_apply hS]
+    simp only [FunLike.coe_sum, Finset.sum_apply, curveMeasure, Measure.restrict_apply hS]
     calc ∑ j ∈ Finset.range N, μH[1] (S ∩ trace (η j))
         ≤ ∑ j ∈ Finset.range N, μH[1] (S ∩ D j) :=
           Finset.sum_le_sum fun j hj => measure_mono
@@ -396,18 +396,18 @@ theorem extLength_ring_sum_le {N : ℕ} (hP : ∀ j ≤ N, IsOpen (P j))
   let Q : ℕ → Set ℂ := fun j => if j ≤ N then P j else ∅
   have hQ : ∀ j, IsOpen (Q j) := fun j => by
     by_cases h : j ≤ N
-    · simp only [Q, if_pos h]; exact hP j h
-    · simp only [Q, if_neg h]; exact isOpen_empty
+    · simp only [Q, ite_eq_left h]; exact hP j h
+    · simp only [Q, ite_eq_right h]; exact isOpen_empty
   have hQn : ∀ j, closure (Q (j + 1)) ⊆ Q j := fun j => by
     by_cases h : j + 1 ≤ N
-    · simp only [Q, if_pos h, if_pos (le_trans (Nat.le_succ j) h)]; exact hnest j (by omega)
-    · simp only [Q, if_neg h, closure_empty]; exact empty_subset _
+    · simp only [Q, ite_eq_left h, ite_eq_left (le_trans (Nat.le_succ j) h)]; exact hnest j (by omega)
+    · simp only [Q, ite_eq_right h, closure_empty]; exact empty_subset _
   have := ring_sum_le_global hQ hQn N
   have e1 : ∀ j ∈ Finset.range N, Q j = P j ∧ Q (j + 1) = P (j + 1) := fun j hj => by
     have hj' := Finset.mem_range.1 hj
-    exact ⟨if_pos (by omega), if_pos (by omega)⟩
-  have e0 : Q 0 = P 0 := if_pos (Nat.zero_le _)
-  have eN : Q N = P N := if_pos le_rfl
+    exact ⟨ite_eq_left (by omega), ite_eq_left (by omega)⟩
+  have e0 : Q 0 = P 0 := ite_eq_left (Nat.zero_le _)
+  have eN : Q N = P N := ite_eq_left le_rfl
   rw [e0, eN] at this
   refine le_trans (le_of_eq (Finset.sum_congr rfl fun j hj => ?_)) this
   rw [(e1 j hj).1, (e1 j hj).2]

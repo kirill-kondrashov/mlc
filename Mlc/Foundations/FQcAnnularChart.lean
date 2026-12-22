@@ -42,9 +42,9 @@ theorem exists_annular_subinterval {X : Type*} [TopologicalSpace X] {K O : Set X
     rw [closure_Ioo huv.ne]
     exact hp.mono hsub
   have hclosed : MapsTo p (Icc u v) (closure O \ interior K) := fun t ht =>
-    ⟨closure_mono diff_subset (hcl ht),
+    ⟨closure_mono sdiff_subset (hcl ht),
       by
-        have := closure_mono (diff_subset_compl O K) (hcl ht)
+        have := closure_mono (sdiff_subset_compl O K) (hcl ht)
         rw [closure_compl] at this
         exact this⟩
   exact ⟨u, v, hu.1.1, huv, hvab.2, ⟨subset_closure hu.2, (hclosed (left_mem_Icc.mpr huv.le)).2⟩,
@@ -85,7 +85,7 @@ theorem Separates.image_annular {γ : ℝ → ℂ} {K O K' O' : Set ℂ} {f g : 
 private theorem openRing_eq_diff_frontiers {K O : Set ℂ} (hK : IsClosed K) (hO : IsOpen O) :
     O \ K = (closure O \ interior K) \ (frontier K ∪ frontier O) := by
   ext z
-  simp only [hK.frontier_eq, hO.frontier_eq, mem_diff, mem_union]
+  simp only [hK.frontier_eq, hO.frontier_eq, mem_sdiff, mem_union]
   have hi : z ∈ interior K → z ∈ K := fun h => interior_subset h
   have hc : z ∈ O → z ∈ closure O := fun h => subset_closure h
   tauto
@@ -131,7 +131,7 @@ theorem extWidth_loopFamily_annular_eq {K O K' O' Ω Ω' : Set ℂ} {f g : ℂ �
     rcases hends with ⟨hi, ho⟩ | ⟨hi, ho⟩ <;> simp only [hi, ho, union_comm]
   have hopen : f '' (O \ K) = O' \ K' := by
     rw [openRing_eq_diff_frontiers hK hO, openRing_eq_diff_frontiers hK' hO',
-      (hgf.injOn.mono hA).image_diff_subset (union_subset hinner houter), hring, hunion]
+      (hgf.injOn.mono hA).image_sdiff_subset (union_subset hinner houter), hring, hunion]
   have hopenΩ : O \ K ⊆ Ω := fun _ hz => hA ⟨subset_closure hz.1, fun h => hz.2 (interior_subset h)⟩
   have hopenΩ' : O' \ K' ⊆ Ω' := fun _ hz => hA' ⟨subset_closure hz.1, fun h => hz.2 (interior_subset h)⟩
   have forward {S T : Set ℂ} (he : f '' S = T) : MapsTo f S T := mapsTo_iff_image_subset.mpr he.le

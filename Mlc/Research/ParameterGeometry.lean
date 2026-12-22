@@ -34,11 +34,11 @@ theorem hasBasis_nhds_of_iInter_singleton
     let F := fun n => K n \ V
     have hF_nonempty : ∀ n, (F n).Nonempty := by
       intro n
-      rw [Set.diff_nonempty]
+      rw [Set.sdiff_nonempty]
       intro h_sub
       exact (h_neg n trivial) (h_sub.trans hV_sub)
     have hF_nested : ∀ n, F (n + 1) ⊆ F n :=
-      fun n => diff_subset_diff (h_nested n) (subset_refl V)
+      fun n => sdiff_subset_sdiff (h_nested n) (subset_refl V)
     have hF_compact : ∀ n, IsCompact (F n) :=
       fun n => (h_compact n).diff hV_open
     have hF_closed : ∀ n, IsClosed (F n) :=
@@ -51,7 +51,7 @@ theorem hasBasis_nhds_of_iInter_singleton
       simp [F, forall_and]
     rw [h_inter_F, h_inter] at hy
     have h_empty : ({x} : Set α) \ V = ∅ :=
-      Set.diff_eq_empty.mpr (singleton_subset_iff.mpr hxV)
+      Set.sdiff_eq_empty.mpr (singleton_subset_iff.mpr hxV)
     rw [h_empty] at hy
     exact (Set.mem_empty_iff_false y).mp hy
   · exact mem_of_superset (h_nhd n) hn_sub

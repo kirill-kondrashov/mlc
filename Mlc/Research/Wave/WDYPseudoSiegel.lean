@@ -64,8 +64,8 @@ def toConnectedNest : ConnectedNest Set.univ a where
   open_piece := N.isOpen_disk
   contains := fun m => N.hedgehog_subset m N.mem_hedgehog
   connected := fun m => by
-    haveI := N.simplyConnected_disk m
-    haveI : PathConnectedSpace (N.disk m) := inferInstance
+    have := N.simplyConnected_disk m
+    have : PathConnectedSpace (N.disk m) := inferInstance
     rw [inter_univ]
     exact isConnected_iff_connectedSpace.mpr inferInstance
   compact_closure := N.isCompact_closure

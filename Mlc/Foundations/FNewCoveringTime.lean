@@ -73,7 +73,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- Row sums of the next power. -/
 theorem rowSum_pow_succ (A : Matrix n n ℤ) (N : ℕ) (i : n) :
     ∑ j, (A ^ (N + 1)) i j = ∑ l, (A ^ N) i l * ∑ j, A l j := by
-  simp only [pow_succ, mul_apply, Finset.mul_sum]
+  simp only [pow_succ, Finset.mul_sum]
   exact Finset.sum_comm
 
 /-- **Row sums grow along a branching side.** -/

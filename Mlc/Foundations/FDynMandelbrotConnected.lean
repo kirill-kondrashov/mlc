@@ -71,10 +71,10 @@ theorem isConnected_equipotential {t : ℝ} (ht : 0 < t) : IsConnected {c : ℂ 
     · intro hc
       have hcW : c ∈ (MandelbrotSetᶜ : Set ℂ) := fun hM => by
         have := greenM_eq_zero_iff.mpr hM
-        simp only [Set.mem_setOf_eq] at hc; linarith
+        simp only [Set.mem_ofPred_eq] at hc; linarith
       refine ⟨PhiMExt c, ?_, psiM_phiMExt hcW⟩
       rw [mem_sphere, dist_zero_right, norm_phiMExt hcW]
-      simp only [Set.mem_setOf_eq] at hc; rw [hc]
+      simp only [Set.mem_ofPred_eq] at hc; rw [hc]
     · rintro ⟨w, hw, rfl⟩
       rw [mem_sphere, dist_zero_right] at hw
       have hw1 : 1 < ‖w‖ := by rw [hw]; exact hr
@@ -110,7 +110,7 @@ theorem isPreconnected_sublevel_greenM {t : ℝ} (ht : 0 < t) :
   -- a point of `closure U` outside `U`
   have hfr : ∃ p ∈ closure U, p ∉ U := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hcl : IsClosed U := closure_subset_iff_isClosed.1 hno
     have := IsClopen.eq_univ ⟨hcl, hUo⟩ ⟨y, hyU⟩
     exact NormedSpace.unbounded_univ ℝ ℂ (this ▸ hUb)
@@ -132,7 +132,7 @@ theorem isPreconnected_sublevel_greenM {t : ℝ} (ht : 0 < t) :
 lemma mandelbrot_eq_sublevel : MandelbrotSet = {c : ℂ | greenM c ≤ 0} := by
   ext c
   rw [← greenM_eq_zero_iff]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · intro h; exact h.le
   · intro h; exact le_antisymm h (greenM_nonneg c)
@@ -213,10 +213,10 @@ theorem isPreconnected_mandelbrot : IsPreconnected MandelbrotSet := by
   have hcon := isPreconnected_sublevel_greenM hnpos
   have haK : a ∈ {c : ℂ | greenM c ≤ 1 / ((n : ℝ) + 1)} := by
     have : greenM a = 0 := greenM_eq_zero_iff.mpr haM
-    simp only [Set.mem_setOf_eq, this]; exact hnpos.le
+    simp only [Set.mem_ofPred_eq, this]; exact hnpos.le
   have hbK : b ∈ {c : ℂ | greenM c ≤ 1 / ((n : ℝ) + 1)} := by
     have : greenM b = 0 := greenM_eq_zero_iff.mpr hbM
-    simp only [Set.mem_setOf_eq, this]; exact hnpos.le
+    simp only [Set.mem_ofPred_eq, this]; exact hnpos.le
   obtain ⟨x, -, hxP, hxQ⟩ := hcon P Q hP hQ hKn ⟨a, haK, hAP haA⟩ ⟨b, hbK, hBQ hbB⟩
   exact Set.disjoint_left.1 hPQ hxP hxQ
 

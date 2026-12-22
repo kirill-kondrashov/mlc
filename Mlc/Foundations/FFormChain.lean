@@ -57,8 +57,8 @@ theorem rel_eq_of_filled_eq (hT : TransferHyp) (C C' : RenormalizationChain c)
   have hlt : ∀ (D D' : RenormalizationChain c), D.len = ⊤ → D'.len = ⊤ →
       (D.level k).filled = (D'.level k).filled → ¬ D.rel k < D'.rel k := by
     intro D D' hD hD' hkD hlt
-    have hkl : ((k : ℕ) : ℕ∞) < D.len := by rw [hD]; exact ENat.coe_lt_top k
-    have hkl' : ((k : ℕ) : ℕ∞) < D'.len := by rw [hD']; exact ENat.coe_lt_top k
+    have hkl : ((k : ℕ) : ℕ∞) < D.len := by rw [hD]; exact ENat.natCast_lt_top k
+    have hkl' : ((k : ℕ) : ℕ∞) < D'.len := by rw [hD']; exact ENat.natCast_lt_top k
     have h0 : (0 : ℂ) ∈ (D.level (k + 1)).filled :=
       D.zero_mem_filled (k + 1) (by rw [hD]; exact le_top)
     obtain ⟨g', hg', h0'⟩ := hT _ _ hkD (D.rel k) _ (D.step k hkl) h0
@@ -78,8 +78,8 @@ theorem rel_eq_of_hyps (hT : TransferHyp) (hU : UniqueFilledHyp) (C C' : Renorma
     induction k with
     | zero => rw [C.filled_zero, C'.filled_zero]
     | succ k ih =>
-      have hkl : ((k : ℕ) : ℕ∞) < C.len := by rw [hC]; exact ENat.coe_lt_top k
-      have hkl' : ((k : ℕ) : ℕ∞) < C'.len := by rw [hC']; exact ENat.coe_lt_top k
+      have hkl : ((k : ℕ) : ℕ∞) < C.len := by rw [hC]; exact ENat.natCast_lt_top k
+      have hkl' : ((k : ℕ) : ℕ∞) < C'.len := by rw [hC']; exact ENat.natCast_lt_top k
       have hrel := rel_eq_of_filled_eq hT C C' hC hC' ih
       have hstep' := C'.step k hkl'
       rw [← hrel] at hstep'

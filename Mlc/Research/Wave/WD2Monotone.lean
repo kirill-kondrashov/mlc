@@ -42,13 +42,13 @@ that separate `K'` from the complement of `V` is at most that of the loops of `V
 separate `K` from it: the modulus decreases when the inner set grows. -/
 theorem extWidth_loopFamily_anti_inner {K K' V : Set ℂ} (h : K ⊆ K') :
     extWidth volume (loopFamily (V \ K') K' V) ≤ extWidth volume (loopFamily (V \ K) K V) :=
-  extWidth_mono (loopFamily_mono (Set.diff_subset_diff_right h) h subset_rfl)
+  extWidth_mono (loopFamily_mono (Set.sdiff_subset_sdiff_right h) h subset_rfl)
 
 /-- **Monotonicity in the outer set.** If `V ⊆ V'`, the modulus of `V ∖ K` is at most the modulus
 of `V' ∖ K`: the modulus increases when the domain grows. -/
 theorem extWidth_loopFamily_mono_outer {K V V' : Set ℂ} (h : V ⊆ V') :
     extWidth volume (loopFamily (V \ K) K V) ≤ extWidth volume (loopFamily (V' \ K) K V') :=
-  extWidth_mono (loopFamily_mono (Set.diff_subset_diff_left h) subset_rfl h)
+  extWidth_mono (loopFamily_mono (Set.sdiff_subset_sdiff_left h) subset_rfl h)
 
 /-- The degeneration is the inverse of the modulus: a smaller modulus is a larger degeneration. -/
 lemma width_le_of_modulus_le {L L' : LevelTower} {k : ℕ} (h : L'.modulus k ≤ L.modulus k) :

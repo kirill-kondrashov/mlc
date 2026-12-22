@@ -33,7 +33,7 @@ theorem harmonic_sums_sq_le (n : ℕ) (a b : ℕ → ℝ) (ha : ∀ i ≤ n, 0 <
     have hge : a i * a (i + 1) ≤ b (i + 1) * (a i - a (i + 1)) := by nlinarith [h]
     have hlt : a (i + 1) < a i := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       nlinarith [mul_pos hu hv, mul_nonneg hw.le (sub_nonneg.2 hcon)]
     refine ⟨hlt, ?_⟩
     have hd : 0 < a i - a (i + 1) := sub_pos.2 hlt

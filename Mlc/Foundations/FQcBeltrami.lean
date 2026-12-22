@@ -169,7 +169,7 @@ lemma dzbar_eq_zero_of_holomorphic {f : ℂ → ℂ} {z : ℂ} (hf : Differentia
     simp [mul_comm]
   unfold dzbar dz dbarPart dPart
   rw [h]
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul, mul_one]
+  simp only [smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul, mul_one]
   constructor
   · ring_nf; rw [Complex.I_sq]; ring
   · ring_nf; rw [Complex.I_sq]; ring

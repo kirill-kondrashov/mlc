@@ -100,7 +100,7 @@ theorem chain_jumps (T : WidthTower) {L n₀ P₀ m : ℕ} {C₀ B₀ C E₁ M :
     have hjump' : C * T.width (m + j) ≤ T.width (m + j + 1) := hjump
     have hrel : T.rel (m + j) ≤ P₀ := by
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       have hJ₀ : T.Jumps C₀ (m + j) := by
         show C₀ * T.width (m + j) ≤ T.width (m + j + 1)
         have := mul_le_mul_of_nonneg_right hC0 hwpos.le
@@ -176,11 +176,11 @@ theorem chain_bound (T : WidthTower) {L n₀ j₀ P₀ : ℕ} {C₀ B₀ K Δ C 
     have hrec : ∀ i < m, T.width i ≤ M := by
       intro i hi
       have := Nat.find_min hex hi
-      push_neg at this
+      push Not at this
       exact this (by omega)
     have hnm : n₀ ≤ m := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
         Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
           (mem_range.mpr hlt)
@@ -191,7 +191,7 @@ theorem chain_bound (T : WidthTower) {L n₀ j₀ P₀ : ℕ} {C₀ B₀ K Δ C 
     -- the chain of jumps is short
     have hshort : L - m < j₀ := by
       by_contra hge
-      push_neg at hge
+      push Not at hge
       obtain ⟨hsm, hpow, -, -⟩ := hjumps (L - m) (by omega)
       have hmL : m + (L - m) = L := by omega
       rw [hmL] at hpow hsm
@@ -227,19 +227,19 @@ theorem chain_bound (T : WidthTower) {L n₀ j₀ P₀ : ℕ} {C₀ B₀ K Δ C 
           apply mul_le_mul_of_nonneg_right _ hΔpos.le
           exact mul_le_mul_of_nonneg_left (by linarith) hK0
         exact le_trans (le_trans this h2) (le_max_right _ _)
-      · push_neg at hsmall
+      · push Not at hsmall
         by_cases hj : T.Jumps C₀ m₁
         · have := hcap m₁ hm₁L hsmall hj
           rw [← hm₁] at this
           exact le_trans this (le_trans (le_max_left _ _) (le_max_left _ _))
         · have hj' : ¬ C₀ * T.width m₁ ≤ T.width (m₁ + 1) := hj
-          push_neg at hj'
+          push Not at hj'
           rw [← hm₁] at hj'
           have h2 : C₀ * T.width m₁ ≤ C₀ * M := mul_le_mul_of_nonneg_left hw₁ hC₀.le
           exact le_trans (by linarith) (le_trans (le_max_right _ _) (le_max_left _ _))
     by_cases hsm : s < m
     · exact le_trans (hrec s hsm) hMB'
-    · push_neg at hsm
+    · push Not at hsm
       obtain ⟨hsmall, -, -, -⟩ := hjumps (s - m) (by omega)
       have hsmL : m + (s - m) = s := by omega
       rw [hsmL] at hsmall
@@ -253,7 +253,7 @@ theorem chain_bound (T : WidthTower) {L n₀ j₀ P₀ : ℕ} {C₀ B₀ K Δ C 
         _ ≤ K * (1 + B₁) * Δ ^ j₀ :=
           mul_le_mul_of_nonneg_left hΔj (by positivity)
         _ ≤ chainBound M B₁ K Δ j₀ := le_max_right _ _
-  · push_neg at hex
+  · push Not at hex
     exact le_trans (hex s hs) hMB'
 
 /-- **No case split.** A tower that satisfies, at every level, the relative exponential bound on the
@@ -335,10 +335,10 @@ theorem stepTower_halving (L : ℕ) (C : ℝ) :
   left
   have h1 : (stepTower L).width (k + 1) = 1 := by
     show (if k + 1 < L then (1 : ℝ) else (2 : ℝ) ^ L) = 1
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
   have h2 : (stepTower L).width k = 1 := by
     show (if k < L then (1 : ℝ) else (2 : ℝ) ^ L) = 1
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   rw [h1, h2]
   norm_num
 
@@ -352,7 +352,7 @@ theorem not_chain_bound_of_absolute (B : ℝ) :
   obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt B (by norm_num : (1 : ℝ) < 2)
   refine ⟨stepTower L, L, stepTower_width_le L, fun _ => rfl, stepTower_halving L 3, ?_⟩
   show B < (if L < L then (1 : ℝ) else (2 : ℝ) ^ L)
-  rw [if_neg (lt_irrefl L)]
+  rw [ite_eq_right (lt_irrefl L)]
   exact hL
 
 end

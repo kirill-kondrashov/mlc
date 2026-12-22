@@ -143,7 +143,7 @@ theorem lsc_necessary :
       simp [hy] at this
     have h1 : spikeAt y = 1 := by
       unfold spikeAt
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
     refine ⟨y, fun i hi => by simp [hy, hi], ⟨1, fun k => ?_⟩, fun m hm => ?_⟩
     · show spikeAt y ≤ 1
       rw [h1]
@@ -157,7 +157,7 @@ theorem lsc_necessary :
     have := h (fun _ => false) 0
     have h3 : spikeAt (fun _ => false) = 3 := by
       unfold spikeAt
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     have h4 : (S.tow (fun _ => false)).width 0 = spikeAt (fun _ => false) := rfl
     rw [h4, h3] at this
     norm_num at this

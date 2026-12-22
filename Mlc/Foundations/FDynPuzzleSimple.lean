@@ -258,7 +258,7 @@ lemma exists_unbounded_of_not_mem_domain (h : IsInvBottcher c ψ) (hc : c ∈ Ma
       S ⊆ ((d.toBase h hρ).domain n)ᶜ := by
   have hcomp : ρ ≤ green_function c ((fc c)^[n] a) ∨ (fc c)^[n] a ∈ d.Γ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact ha ⟨hcon.1, hcon.2⟩
   have hnot : ∀ z, (ρ ≤ green_function c ((fc c)^[n] z) ∨ (fc c)^[n] z ∈ d.Γ) →
       z ∈ ((d.toBase h hρ).domain n)ᶜ := by
@@ -358,7 +358,7 @@ lemma exists_unbounded_of_not_mem_piece (h : IsInvBottcher c ψ) (hc : c ∈ Man
         (B.green_lt_of_mem_domain (B.piece_subset_domain n a hz)).le
     obtain ⟨b, hbcl, hbQ⟩ : ∃ b ∈ closure Q, b ∉ Q := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hclosed : IsClosed Q := isClosed_of_closure_subset hcon
       have huniv : Q = univ := IsClopen.eq_univ (s := Q) ⟨hclosed, hQo⟩ ⟨a, haQ⟩
       rw [huniv] at hQb

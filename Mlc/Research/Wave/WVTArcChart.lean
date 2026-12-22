@@ -204,7 +204,7 @@ theorem VirtualPhaseParameter.nonempty_of_arcs {c : ℂ} {V : VirtualJuliaNest c
           calc dist z c ≤ 2 * dist (γ n (σ n (dist z c))) (γ n 0) := this
             _ ≤ max 2 Λ * dist (γ n (σ n (dist z c))) (γ n 0) :=
               mul_le_mul_of_nonneg_right (le_max_left _ _) dist_nonneg
-        · push_neg at hcase
+        · push Not at hcase
           rw [min_eq_right hcase.le] at hlow ⊢
           rw [Hfun_one] at hlow ⊢
           have hlow' : dist (γ n 1) (γ n 0) ≤ dist (γ n (σ n (2 * dist (γ n 1) (γ n 0)))) (γ n 0) := by

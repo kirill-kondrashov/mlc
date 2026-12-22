@@ -142,7 +142,7 @@ theorem mandelbrot_subset_closedBall :
   intro c hc
   by_contra hnot
   rw [Metric.mem_closedBall, dist_zero_right] at hnot
-  push_neg at hnot
+  push Not at hnot
   exact parameter_gt_two_escapes hnot hc
 
 theorem ball_quarter_subset_mandelbrot :

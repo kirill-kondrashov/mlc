@@ -60,8 +60,8 @@ theorem virtual_aPriori (T : WidthTower) (hD : T.LinearDichotomy)
   by_cases hb : ∃ P : ℕ, ∀ k, T.rel k ≤ P
   · obtain ⟨P, hP⟩ := hb
     exact virtual_aPriori_bounded T hP hD.toDichotomy (hexp ⟨P, hP⟩)
-  · push_neg at hb
-    obtain ⟨P₀, C₀, B₀, -, hL⟩ := hcap (by push_neg; exact hb)
+  · push Not at hb
+    obtain ⟨P₀, C₀, B₀, -, hL⟩ := hcap (by push Not; exact hb)
     exact virtual_aPriori_unbounded T hL hD hb
 
 /-! ### A tower whose widths jump by every factor satisfies the linear dichotomy -/
@@ -168,7 +168,7 @@ theorem expGrowth_iff_eventually (T : WidthTower) :
   · rintro ⟨A, Δ, K, hΔ, h⟩
     have hA : 0 ≤ A := by
       by_contra hneg
-      push_neg at hneg
+      push Not at hneg
       have h1 := h K le_rfl
       have h2 := T.width_pos K
       have h3 := pow_pos hΔ K
@@ -180,7 +180,7 @@ theorem expGrowth_iff_eventually (T : WidthTower) :
     have hpos := pow_pos hΔ k
     by_cases hk : K ≤ k
     · nlinarith [h k hk]
-    · push_neg at hk
+    · push Not at hk
       have h1 : T.width k / Δ ^ k ≤ s :=
         Finset.single_le_sum (f := fun j => T.width j / Δ ^ j)
           (fun j _ => by have := T.width_pos j; positivity) (Finset.mem_range.2 hk)

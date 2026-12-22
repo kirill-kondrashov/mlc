@@ -95,7 +95,7 @@ theorem expGrowth_of_teichmuller {P : ℕ} (hP : ∀ k, T.rel k ≤ P) (hT : T.T
 theorem exists_large_rel_ge (h : ∀ P : ℕ, ∃ k, P < T.rel k) (P₀ N : ℕ) :
     ∃ k, N ≤ k ∧ P₀ < T.rel k := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   obtain ⟨k, hk⟩ := h (max P₀ ((Finset.range N).sup T.rel))
   have hk₀ : P₀ < T.rel k := lt_of_le_of_lt (le_max_left _ _) hk
   by_cases hkN : N ≤ k
@@ -125,7 +125,7 @@ theorem aPrioriBounds_of_unbounded_cap {P₀ : ℕ} {C₀ B₀ : ℝ}
   have hunb' : ∀ B : ℝ, ∃ k, B < T.width k := by
     intro B
     by_contra hB
-    push_neg at hB
+    push Not at hB
     exact hunb ⟨B, hB⟩
   have hex : ∃ m, M < T.width m := hunb' M
   classical
@@ -134,11 +134,11 @@ theorem aPrioriBounds_of_unbounded_cap {P₀ : ℕ} {C₀ B₀ : ℝ}
   have hbelow : ∀ i < m, T.width i ≤ M := by
     intro i hi
     have := Nat.find_min hex hi
-    push_neg at this
+    push Not at this
     exact this
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -162,7 +162,7 @@ theorem aPrioriBounds_of_unbounded_cap {P₀ : ℕ} {C₀ B₀ : ℝ}
       unfold Jumps at hJ
       have hrel : T.rel m' ≤ P₀ := by
         by_contra hnot
-        push_neg at hnot
+        push Not at hnot
         have hJ₀ : T.Jumps C₀ m' := by
           unfold Jumps
           have := mul_le_mul_of_nonneg_right hCC₀ hwpos.le
@@ -222,7 +222,7 @@ theorem aPrioriBounds_of_expGrowth {P : ℕ} (hP : ∀ k, T.rel k ≤ P) (hD : T
   have hunb' : ∀ B : ℝ, ∃ k, B < T.width k := by
     intro B
     by_contra hB
-    push_neg at hB
+    push Not at hB
     exact hunb ⟨B, hB⟩
   have hex : ∃ m, M < T.width m := hunb' M
   classical
@@ -231,11 +231,11 @@ theorem aPrioriBounds_of_expGrowth {P : ℕ} (hP : ∀ k, T.rel k ≤ P) (hD : T
   have hbelow : ∀ i < m, T.width i ≤ M := by
     intro i hi
     have := Nat.find_min hex hi
-    push_neg at this
+    push Not at this
     exact this
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -330,7 +330,7 @@ theorem linearDichotomy_iff_uniformThreshold : T.LinearDichotomy ↔ T.UniformTh
     · by_cases hW : T.width (k + n) ≤ 2 * A / c
       · exact Or.inl hW
       · right; left
-        push_neg at hW
+        push Not at hW
         have hp : (0 : ℝ) ≤ (T.period k n : ℝ) := Nat.cast_nonneg _
         have h2 : 2 * A < T.width (k + n) * c := (div_lt_iff₀ hc).1 hW
         unfold WidthTower.Amplifies at h1
@@ -391,14 +391,14 @@ theorem aPrioriBounds_of_superOptimistic {C₀ B₀ : ℝ} (hC : 0 < C₀) (hJ :
   set B : ℝ := max (max (∑ j ∈ range n₀, T.width j) Θ) (B₀ / C₀) with hB
   refine ⟨B, fun m₁ => ?_⟩
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨m, hm, hmax⟩ := Finset.exists_max_image (range (m₁ + 1)) T.width ⟨0, by simp⟩
   have hm1 : m ≤ m₁ := Nat.lt_succ_iff.1 (Finset.mem_range.1 hm)
   have hWm : B < T.width m := lt_of_lt_of_le hlt (hmax m₁ (by simp))
   have hle : ∀ j ≤ m₁, T.width j ≤ T.width m := fun j hj => hmax j (by simp; omega)
   have hn : n₀ ≤ m := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have : T.width m ≤ ∑ j ∈ range n₀, T.width j :=
       Finset.single_le_sum (fun j _ => (T.width_pos j).le) (Finset.mem_range.2 hcon)
     have : (∑ j ∈ range n₀, T.width j) ≤ B := le_max_of_le_left (le_max_left _ _)
@@ -475,7 +475,7 @@ theorem bounded_of_exists_double_window (w : ℕ → ℝ) (N : ℕ) (C : ℝ) (h
       · refine ⟨n, hnN, ?_⟩
         rw [Nat.div_eq_of_lt hnN]
         simp
-      · push_neg at hnN
+      · push Not at hnN
         obtain ⟨m, hm1, hm2, hm3⟩ := h n hnN hn
         have hwn : 0 < w n := lt_of_le_of_lt hC hn
         have hwm : C < w m := by linarith

@@ -85,13 +85,13 @@ theorem ball_subset_image_ball (hf : IsSchlicht f) {r : ℝ} (hr0 : 0 < r) (hr1 
   refine ⟨z, ?_, rfl⟩
   rw [mem_ball_zero_iff] at hw ⊢
   by_contra hzr
-  push_neg at hzr
+  push Not at hzr
   have hlo := norm_ge hf hz
   have hz1 : ‖z‖ < 1 := mem_ball_zero_iff.1 hz
   -- `s ↦ s/(1 + s)²` is increasing on `[0, 1]`
   have hmono : r / (1 + r) ^ 2 ≤ ‖z‖ / (1 + ‖z‖) ^ 2 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith [mul_nonneg (sub_nonneg.2 hzr) (sub_nonneg.2 (mul_le_one₀ hr1 (norm_nonneg z) hz1.le)),
+    nlinarith [mul_nonneg (sub_nonneg.2 hzr) (sub_nonneg.2 ((mul_le_of_le_one_left (norm_nonneg z) hr1).trans hz1.le)),
       norm_nonneg z]
   linarith
 

@@ -300,7 +300,7 @@ theorem extWidth_loopFamily_conformal_round {a : ℂ} {r R R' : ℝ} (hr : 0 < r
   have hOΩ : closure (ball a R) ⊆ ball a R' := by
     rw [closure_ball _ (hr.trans hrR).ne']
     exact closedBall_subset_ball hRR'
-  have hAO : ball a R \ closedBall a r ⊆ ball a R := diff_subset
+  have hAO : ball a R \ closedBall a r ⊆ ball a R := sdiff_subset
   have hKO : closedBall a r ⊆ ball a R := closedBall_subset_ball hrR
   have hround := extWidth_loopFamily_round_open (c := a) hr hrR
   refine le_antisymm ?_ ?_

@@ -63,7 +63,7 @@ def CriticalTrapped {c : ℂ} (B : PuzzleBase c) : Prop :=
 lemma not_criticalTrapped_iff {c : ℂ} (B : PuzzleBase c) :
     ¬ CriticalTrapped B ↔ ∀ X, ∃ j, X ≤ j ∧ closure (B.piece 1 ((fc c)^[j] 0)) ∩ B.Γ = ∅ := by
   unfold CriticalTrapped
-  push_neg
+  push Not
   exact Iff.rfl
 
 /-- **The critical nest shrinks, or the critical orbit is trapped.** Over a ray datum, with `0` in
@@ -121,7 +121,7 @@ theorem exists_recurrent_piece {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ) (d : 
   set B := d.toBase h hρ with hB
   obtain ⟨X, hX⟩ := hT
   have hfin := B.finite_pieces_of_zero (puzzle_depth0_finite h d hρ) 1
-  haveI : Finite ↥(Set.range fun x : B.domain 1 => B.piece 1 x) := hfin.to_subtype
+  have : Finite ↥(Set.range fun x : B.domain 1 => B.piece 1 x) := hfin.to_subtype
   have hdom : ∀ j, (fc c)^[j] 0 ∈ B.domain 1 := fun j =>
     PuzzleBase.iterate_mem_domain (a := 1) (i := j) (hy _)
   let g : ℕ → ↥(Set.range fun x : B.domain 1 => B.piece 1 x) := fun j =>

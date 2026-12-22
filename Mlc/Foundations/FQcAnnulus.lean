@@ -103,7 +103,7 @@ theorem log_le_rhoLength_annulusMetric {r R : ℝ} (hr : 0 < r) (hrR : r ≤ R) 
     _ = ∫⁻ z in T, annulusMetric r R z ∂μH[1] := by
         have : annulusMetric r R = A'.indicator fun z => ENNReal.ofReal ‖z‖⁻¹ := by
           funext z
-          simp only [annulusMetric, Set.indicator, hA', mem_setOf_eq]
+          simp only [annulusMetric, Set.indicator, hA', mem_ofPred_eq]
         rw [this, lintegral_indicator hA'm, Measure.restrict_restrict hA'm, inter_comm]
 
 /-- The radial segment `t ↦ (r + t (R - r)) e^{iθ}`. -/
@@ -155,7 +155,7 @@ lemma radialSeg_mem {r R : ℝ} (hr : 0 < r) (hrR : r < R) (θ : ℝ) :
   refine ⟨⟨hsimple, ?_, ?_, ?_⟩, hsimple, ?_⟩
   · rw [trace_radialSeg hrR]
     rintro _ ⟨s, ⟨h0, h1⟩, rfl⟩
-    rw [closedAnnulus, mem_setOf_eq, norm_pol (hr.le.trans h0)]
+    rw [closedAnnulus, mem_ofPred_eq, norm_pol (hr.le.trans h0)]
     exact ⟨h0, h1⟩
   · refine ⟨radialSeg r R θ 0, ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩, ?_⟩
     rw [mem_sphere_zero_iff_norm, radialSeg, zero_mul, add_zero, norm_pol hr.le]

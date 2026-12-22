@@ -104,7 +104,7 @@ theorem extLength_join_pos {Pin Pout : Set ℂ} (hin : IsOpen Pin) (hout : IsOpe
     exact not_mem_of_mem_frontier hout hy (hth this)
   have hGm : MeasurableSet (closure Pout \ Pin) := isClosed_closure.measurableSet.diff hin.measurableSet
   have hGf : volume (closure Pout \ Pin) ≠ ⊤ :=
-    (hbd.closure.measure_lt_top.trans_le' (measure_mono diff_subset)).ne
+    (hbd.closure.measure_lt_top.trans_le' (measure_mono sdiff_subset)).ne
   refine lt_of_lt_of_le ?_ (le_extLength_joinFamilyMeasures hGm hδd)
   exact ENNReal.div_pos (pow_ne_zero 2 (by simpa using hδ)) hGf
 

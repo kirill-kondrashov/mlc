@@ -42,11 +42,11 @@ theorem continuous_wrapFun : Continuous (wrapFun Γ hloop) := by
 
 theorem wrapFun_of_le {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     wrapFun Γ hloop x = Γ ⟨x, h0, h1⟩ := by
-  rw [wrapFun, if_pos h1, Path.extend_apply]; rfl
+  rw [wrapFun, ite_eq_left h1, Path.extend_apply]; rfl
 
 theorem wrapFun_of_gt {x : ℝ} (h1 : 1 < x) (h2 : x ≤ 2) :
     wrapFun Γ hloop x = Γ ⟨x - 1, by linarith, by linarith⟩ := by
-  rw [wrapFun, if_neg (not_le.mpr h1), Path.extend_apply]; rfl
+  rw [wrapFun, ite_eq_right (not_le.mpr h1), Path.extend_apply]; rfl
 
 variable {s₁ s₂ : 𝕀}
 
@@ -143,7 +143,7 @@ theorem jordan_curve_not_isPreconnected (Γ : C(𝕀, ℂ)) (hloop : Γ 0 = Γ 1
   have hφb : φ b = 1 := by simp only [φ]; field_simp; ring
   have hφinj : Injective φ := fun z w h => by
     simp only [φ] at h
-    rw [div_left_inj' hba] at h
+    rw [div_left_inj₀ hba] at h
     linear_combination h / 2
   have hφlens : ∀ t, φ (Γ t) ∈ lens := by
     intro t
@@ -249,7 +249,7 @@ theorem jordan_curve_not_isPreconnected (Γ : C(𝕀, ℂ)) (hloop : Γ 0 = Γ 1
         rw [hJu]; congr 2; apply Subtype.ext; rw [hp, hu]; simp only
         rw [div_mul_cancel₀ _ hd]; ring
       · right
-        push_neg at hw1
+        push Not at hw1
         have hden : (0 : ℝ) < 1 + s₁ - s₂ := by linarith [s₁.2.1]
         by_cases hw2 : (s₂ : ℝ) ≤ w
         · -- `x = w`
@@ -262,9 +262,9 @@ theorem jordan_curve_not_isPreconnected (Γ : C(𝕀, ℂ)) (hloop : Γ 0 = Γ 1
           rw [show (s₂ : ℝ) + ((w : ℝ) - s₂) / (1 + s₁ - s₂) * (1 + s₁ - s₂) = w by
             field_simp; ring, wrapFun_of_le Γ hloop w.2.1 w.2.2]
         · -- `x = w + 1`
-          push_neg at hw2
+          push Not at hw2
           have hws : (w : ℝ) < s₁ := by
-            by_contra h; push_neg at h; exact absurd (hw1 h) (not_lt.mpr hw2.le)
+            by_contra h; push Not at h; exact absurd (hw1 h) (not_lt.mpr hw2.le)
           have hu0 : 0 ≤ ((w : ℝ) + 1 - s₂) / (1 + s₁ - s₂) :=
             div_nonneg (by linarith [w.2.1]) hden.le
           have hu1 : ((w : ℝ) + 1 - s₂) / (1 + s₁ - s₂) ≤ 1 :=
@@ -339,7 +339,7 @@ theorem not_range_subset_of_interior_eq_empty {K : Set ℂ} (hK : IsPreconnected
       have hwz := hKsub hwK
       rw [connectedComponentIn_eq hwz, ← connectedComponentIn_eq hwy]
       exact mem_connectedComponentIn hy
-    · push_neg at hW
+    · push Not at hW
       have : y ∈ interior K :=
         interior_maximal (fun w hw => hW w hw) hWo |> fun h => h (mem_connectedComponentIn hy)
       rw [hint] at this

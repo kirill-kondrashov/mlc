@@ -103,7 +103,7 @@ theorem areaMultiplicity_of_fibre_bound {U : Set ℂ} (hU : IsOpen U) {f : ℂ �
   exact h.trans (by
     rw [← Nat.cast_smul_eq_nsmul ℝ≥0∞]
     exact Measure.le_iff'.2 fun t => by
-      simpa only [Measure.smul_apply, smul_eq_mul] using
+      simpa only [smul_apply, smul_eq_mul] using
         mul_le_mul_right (Measure.le_iff'.1 Measure.restrict_le_self t) (d : ℝ≥0∞))
 
 end MLC.Foundations.Form

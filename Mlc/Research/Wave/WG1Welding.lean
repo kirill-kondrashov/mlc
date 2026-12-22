@@ -64,7 +64,7 @@ theorem snake_iteration_stops {stop : ℕ → Prop} {w : ℕ → ℝ} {r K B : �
   · have hn0 : stop (Nat.find hex) := Nat.find_spec hex
     have hlt : ∀ k < Nat.find hex, ¬ stop k := fun k hk => Nat.find_min hex hk
     exact ⟨Nat.find hex, hn0, (key _ hlt).trans (hbdd _ hlt)⟩
-  · push_neg at hex
+  · push Not at hex
     exfalso
     obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (B / K) hr
     have h1 := key j (fun k _ => hex k)

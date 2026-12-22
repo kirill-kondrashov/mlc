@@ -59,7 +59,7 @@ lemma imageFamily_id (Γ : Set (ℝ → ℂ)) : imageFamily id Γ = Γ := by
 
 lemma IsSimpleCurve.congr {γ γ' : ℝ → ℂ} (h : IsSimpleCurve γ) (he : EqOn γ γ' (Icc 0 1)) :
     IsSimpleCurve γ' :=
-  ⟨h.1.congr fun t ht => (he ht).symm, h.2.congr (he.mono Ico_subset_Icc_self)⟩
+  ⟨h.1.congr fun _ ht => (he ht).symm, h.2.congr (he.mono Ico_subset_Icc_self)⟩
 
 lemma trace_congr {γ γ' : ℝ → ℂ} (he : EqOn γ γ' (Icc 0 1)) : trace γ = trace γ' :=
   he.image_eq

@@ -74,7 +74,7 @@ theorem lt_of_forwardAmplification {w : ℕ → ℝ} {K lam : ℝ} (hK : 0 < K) 
     (hb : ∃ B, ∀ n, w n ≤ B) (h : ForwardAmplification w K lam) : ∀ m, w m < K := by
   intro m
   by_contra hm
-  push_neg at hm
+  push Not at hm
   obtain ⟨B, hB⟩ := hb
   obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (B / K) hlam
   obtain ⟨n, hn⟩ := h.iterate hK hlam.le j hm
@@ -165,7 +165,7 @@ theorem lt_of_doubling_window_expBound {w : ℕ → ℝ} {K lam A Δ : ℝ} {N :
           _ ≤ w n := hn
   intro m
   by_contra hm
-  push_neg at hm
+  push Not at hm
   have hΔ0 : 0 < Δ := by linarith
   have hΔN : 0 < Δ ^ N := pow_pos hΔ0 N
   have hr : 1 < lam / Δ ^ N := by
@@ -179,7 +179,7 @@ theorem lt_of_doubling_window_expBound {w : ℕ → ℝ} {K lam A Δ : ℝ} {N :
     have h0 := hw m
     have hp : 0 < Δ ^ m := pow_pos hΔ0 m
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     nlinarith
   have h2 : w n ≤ A * Δ ^ (m + j * N) :=
     (hw n).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hΔ hnN) hA.le)
@@ -221,7 +221,7 @@ theorem lt_of_tail_and_persistence {w : ℕ → ℝ} {K : ℝ} (N : ℕ) (htail 
     | succ j ih =>
       intro m hm
       by_contra h
-      push_neg at h
+      push Not at h
       obtain ⟨n, hmn, hn⟩ := hpers m h
       exact absurd (ih n (by omega)) (not_lt.2 hn)
   intro m
@@ -252,7 +252,7 @@ theorem lt_of_tail_doubling_persistence {w : ℕ → ℝ} {K : ℝ} (hK : 0 < K)
   refine lt_of_tail_and_persistence N htail (fun m hm => ?_)
   by_cases hmN : m < N
   · exact hpers m hmN hm
-  · push_neg at hmN
+  · push Not at hmN
     obtain ⟨n, hmn, hn⟩ := hdouble m hmN hm
     exact ⟨n, hmn, by linarith⟩
 

@@ -38,7 +38,7 @@ noncomputable section
 
 /-- The determinant of a composite of real-linear maps of the plane is the product. -/
 theorem clm_det_comp (A B : ℂ →L[ℝ] ℂ) : (A.comp B).det = A.det * B.det := by
-  simp only [ContinuousLinearMap.det, ContinuousLinearMap.coe_comp]
+  simp only [ContinuousLinearMap.det]
   exact LinearMap.det_comp _ _
 
 /-- **Restriction does not increase the dilatation**: a `C¹` embedding with dilatation at most `K`
@@ -61,7 +61,7 @@ theorem qcEmbedding_id {Ω : Set ℂ} (hΩ : IsOpen Ω) : QcEmbedding Ω id 1 wh
     simp [ContinuousLinearMap.det]
   dilatation z _ := by
     rw [fderiv_id]
-    simp [ContinuousLinearMap.det, ContinuousLinearMap.norm_id_le]
+    simp [ContinuousLinearMap.det]
 
 /-- **Dilatations multiply** under composition of `C¹` embeddings. -/
 theorem qcEmbedding_comp {Ω Ω' : Set ℂ} {φ ψ : ℂ → ℂ} {K L : ℝ} (hφ : QcEmbedding Ω φ K)
@@ -80,11 +80,11 @@ theorem qcEmbedding_comp {Ω Ω' : Set ℂ} {φ ψ : ℂ → ℂ} {K L : ℝ} (h
     have hdψ : 0 < |(fderiv ℝ ψ (φ z)).det| := abs_pos.2 (hψ.det_ne _ (hmaps hz))
     have hK : 0 ≤ K := by
       by_contra hK
-      push_neg at hK
+      push Not at hK
       nlinarith [sq_nonneg ‖fderiv ℝ φ z‖, mul_pos_of_neg_of_neg hK (neg_neg_of_pos hdφ)]
     have hL : 0 ≤ L := by
       by_contra hL
-      push_neg at hL
+      push Not at hL
       nlinarith [sq_nonneg ‖fderiv ℝ ψ (φ z)‖, mul_pos_of_neg_of_neg hL (neg_neg_of_pos hdψ)]
     have h3 : ‖(fderiv ℝ ψ (φ z)).comp (fderiv ℝ φ z)‖ ≤
         ‖fderiv ℝ ψ (φ z)‖ * ‖fderiv ℝ φ z‖ := ContinuousLinearMap.opNorm_comp_le _ _

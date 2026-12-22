@@ -57,7 +57,7 @@ theorem exists_realCentre {p : ℕ} (hp : 3 ≤ p) :
     (isClosed_biUnion_finset fun k _ => isClosed_le (continuous_orb k) continuous_const)
   have hm1 : (-1 : ℝ) ∈ S := by
     refine ⟨⟨by norm_num, by norm_num⟩, ?_⟩
-    simp only [mem_iUnion, mem_setOf_eq]
+    simp only [mem_iUnion, mem_ofPred_eq]
     exact ⟨2, Finset.mem_Icc.2 ⟨le_rfl, by omega⟩, by rw [orb_two]; norm_num⟩
   have hbdd : BddBelow S := ⟨-2, fun c hc => hc.1.1⟩
   set c := sInf S with hcdef
@@ -66,13 +66,13 @@ theorem exists_realCentre {p : ℕ} (hp : 3 ≤ p) :
   have hlow : ∀ c' ∈ Icc (-2 : ℝ) 0, c' < c → ∀ k, 2 ≤ k → k ≤ p → 0 < orb c' k := by
     intro c' hc' hlt k hk1 hk2
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have hmem : c' ∈ S := ⟨hc', by
-      simp only [mem_iUnion, mem_setOf_eq]
+      simp only [mem_iUnion, mem_ofPred_eq]
       exact ⟨k, Finset.mem_Icc.2 ⟨hk1, hk2⟩, hneg⟩⟩
     exact absurd (csInf_le hbdd hmem) (not_le.2 hlt)
   obtain ⟨⟨hc2, hc0⟩, hcU⟩ := hcS
-  simp only [mem_iUnion, mem_setOf_eq] at hcU
+  simp only [mem_iUnion, mem_ofPred_eq] at hcU
   obtain ⟨k, hk, hck⟩ := hcU
   obtain ⟨hk1, hk2⟩ := Finset.mem_Icc.1 hk
   have hcne : (-2 : ℝ) ≠ c := by
@@ -99,7 +99,7 @@ theorem exists_realCentre {p : ℕ} (hp : 3 ≤ p) :
   refine ⟨c, lt_of_le_of_ne hc2 hcne, hc1, le_antisymm hck (hnonneg k (by omega) le_rfl), ?_⟩
   intro j hj1 hj2
   by_contra h
-  push_neg at h
+  push Not at h
   exact absurd (hk_eq j hj1 hj2.le h) (by omega)
 
 /-- **The order of the critical orbit**: `x_2 > x_3 > ⋯ > x_p`. -/

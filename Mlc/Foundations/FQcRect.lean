@@ -36,7 +36,7 @@ def rectFamily (x₀ x₁ y₀ y₁ : ℝ) : Set (ℝ → ℂ) :=
 
 lemma closedRect_eq (x₀ x₁ y₀ y₁ : ℝ) :
     closedRect x₀ x₁ y₀ y₁ = Complex.measurableEquivRealProd ⁻¹' (Icc x₀ x₁ ×ˢ Icc y₀ y₁) := by
-  ext z; simp only [closedRect, mem_setOf_eq, mem_preimage, Complex.measurableEquivRealProd_apply, mem_prod]
+  ext z; simp only [closedRect, mem_ofPred_eq, mem_preimage, Complex.measurableEquivRealProd_apply, mem_prod]
 
 lemma isClosed_closedRect (x₀ x₁ y₀ y₁ : ℝ) : IsClosed (closedRect x₀ x₁ y₀ y₁) :=
   (isClosed_Icc.preimage Complex.continuous_re).inter (isClosed_Icc.preimage Complex.continuous_im)

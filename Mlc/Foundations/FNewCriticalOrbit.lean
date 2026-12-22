@@ -68,7 +68,7 @@ theorem critValues_subset (c : ℂ) (n : ℕ) (U : Set ℂ) [DecidablePred (· �
       ((Icc 1 n).filter (fun m => (quad c)^[m] 0 ∈ U)).image (fun m => (quad c)^[m] 0) := by
   rintro w ⟨hwU, z, hz, rfl⟩
   obtain ⟨m, h1, h2, heq⟩ := critValue_mem_orbit hz
-  simp only [coe_image, coe_filter, mem_Icc, Set.mem_image, Set.mem_setOf_eq]
+  simp only [coe_image, coe_filter, mem_Icc, Set.mem_image, Set.mem_ofPred_eq]
   exact ⟨m, ⟨⟨h1, h2⟩, heq ▸ hwU⟩, heq.symm⟩
 
 /-- **Counting the critical values in the target.** The set of critical values of `f_c^n` in `U`

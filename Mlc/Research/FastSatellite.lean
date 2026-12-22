@@ -191,7 +191,7 @@ omit [TopologicalSpace S] [DiscreteTopology S] in
 theorem iInter_reaches_subset_shrinking :
     (⋂ k, Reaches (S := S) ι X k) ⊆ Shrinking (S := S) ι X := by
   intro a ha
-  rw [Shrinking, mem_setOf_eq, Metric.tendsto_atTop]
+  rw [Shrinking, mem_ofPred_eq, Metric.tendsto_atTop]
   intro ε hε
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt hε
   obtain ⟨n, hn⟩ := mem_iInter.1 ha k

@@ -199,7 +199,7 @@ theorem virtual_hasBound (hT1 : G.VirtualTeichmuller) (hD1 : G.VirtualDichotomy)
       obtain ⟨B, hBd⟩ :=
         T.aPrioriBounds_of_expGrowth hP hDich.toDichotomy (hT1 c hc hi (Or.inr h2) T hT ⟨P, hP⟩)
       exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩
-    · push_neg at hb
+    · push Not at hb
       obtain ⟨B, hBd⟩ :=
         T.aPrioriBounds_of_unbounded_cap hL hDich (T.exists_large_rel_ge hb P₀)
       exact ⟨B, lt_of_lt_of_le (T.width_pos 0) (hBd 0), T, hT, hBd⟩

@@ -127,7 +127,7 @@ theorem eventually_jumps_of_not_bounded (hD : T.HalvingDichotomy) (hunb : ¬ T.A
   set M : ℝ := max M₀ (∑ j ∈ range n₀, |T.width j|) with hM
   have hex : ∃ m, M < T.width m := by
     by_contra hB
-    push_neg at hB
+    push Not at hB
     exact hunb ⟨M, hB⟩
   classical
   set m := Nat.find hex with hmdef
@@ -135,11 +135,11 @@ theorem eventually_jumps_of_not_bounded (hD : T.HalvingDichotomy) (hunb : ¬ T.A
   have hbelow : ∀ i < m, T.width i ≤ M := by
     intro i hi
     have := Nat.find_min hex hi
-    push_neg at this
+    push Not at this
     exact this
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -340,7 +340,7 @@ theorem width_le_linear_of_sparse_thresholds {C c : ℝ} {E : ℕ → ℝ} {n₀
   have hB'pos : 0 < B' := by positivity
   refine ⟨B', hB'pos, ?_⟩
   by_contra hbad
-  push_neg at hbad
+  push Not at hbad
   have hex : ∃ m : ℕ, B' * ((m : ℝ) + 1) < T.width m := by
     obtain ⟨k, hk⟩ := hbad
     exact ⟨k, hk⟩
@@ -350,11 +350,11 @@ theorem width_le_linear_of_sparse_thresholds {C c : ℝ} {E : ℕ → ℝ} {n₀
   have hbelow : ∀ i < m, T.width i ≤ B' * ((i : ℝ) + 1) := by
     intro i hi
     have := Nat.find_min hex hi
-    push_neg at this
+    push Not at this
     exact this
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : T.width m ≤ S :=
       Finset.single_le_sum (f := T.width) (fun j _ => (T.width_pos j).le) (mem_range.mpr hlt)
     have h2 : S ≤ B' * ((m : ℝ) + 1) := by

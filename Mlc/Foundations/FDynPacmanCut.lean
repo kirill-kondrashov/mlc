@@ -245,7 +245,7 @@ theorem ringModCut_pos {a b s : ℕ} (hab : a < b) (hsa : a ≤ s) {y : ℂ} :
       (B.isClosed_cutSet s).measurableSet
   have hGf : volume (B.ringAB a b y \ B.cutSet s) ≠ ⊤ :=
     ((B.isBounded_piece a y).closure.measure_lt_top.trans_le'
-      (measure_mono (diff_subset.trans diff_subset))).ne
+      (measure_mono (sdiff_subset.trans sdiff_subset))).ne
   refine lt_of_lt_of_le ?_ (MLC.Foundations.Qc.le_extLength_joinFamilyMeasures hGm hsep)
   exact ENNReal.div_pos (pow_ne_zero 2 (by simpa using hδ)) hGf
 
@@ -273,10 +273,10 @@ theorem cut_ring_modulus_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c
     have hx : (fc c)^[j] y ∈ B.domain (n + k + 1 + 2) :=
       PuzzleBase.iterate_mem_domain (by rwa [show n + k + 1 + 2 + j = n + N + 2 by omega])
     by_cases hjC : j ∈ C
-    · rw [if_pos hjC]
+    · rw [ite_eq_left hjC]
       exact B.ringModCut_le_two_mul (a := n + k + 1) (b := n + k + 2) (s := s + k) (by omega)
         (by omega) hx (hO.1 j k hk hjC)
-    · rw [if_neg hjC, one_mul]
+    · rw [ite_eq_right hjC, one_mul]
       have hx1 : (fc c)^[j] y ∈ B.domain (n + k + 1) :=
         B.mem_domain_of_le (by omega) hx
       exact B.ringModCut_le_of_injOn (a := n + k + 1) (b := n + k + 2) (s := s + k) (by omega)

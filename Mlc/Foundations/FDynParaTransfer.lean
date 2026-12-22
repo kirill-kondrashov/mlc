@@ -53,7 +53,7 @@ theorem divergentModuli_of_transfer (T : ParaTransfer B ℓ D) (htop : ∑' j, B
     D.DivergentModuli := by
   intro C hC
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hle : ∀ n, ∑ j ∈ Finset.range n, B.ringModAB (ℓ j) (ℓ (j + 1)) 0 ≤ T.K * C := fun n =>
     calc ∑ j ∈ Finset.range n, B.ringModAB (ℓ j) (ℓ (j + 1)) 0
         ≤ ∑ j ∈ Finset.range n, T.K * MLC.Research.extWidth volume (D.loops j) :=

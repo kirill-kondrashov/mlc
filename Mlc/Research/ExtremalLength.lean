@@ -100,7 +100,7 @@ lemma extLength_le {c : ℝ≥0∞}
 lemma extLength_eq_biSup (m : Measure α) (Γ : Set (Measure α)) :
     extLength m Γ = ⨆ ρ ∈ {ρ : α → ℝ≥0∞ | Measurable ρ ∧ rhoArea m ρ < ⊤},
       minLength ρ Γ ^ 2 / rhoArea m ρ := by
-  simp only [extLength, Set.mem_setOf_eq, iSup_and]
+  simp only [extLength, Set.mem_ofPred_eq, iSup_and]
 
 /-- A bound for the sums of quotients of pairs of admissible metrics bounds the sum of two
 extremal lengths. -/

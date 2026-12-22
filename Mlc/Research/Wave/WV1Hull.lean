@@ -120,7 +120,7 @@ theorem isConnected_compl_of_subset_K (c : ℂ) (hint : interior (K c) = ∅) {H
     intro z hz
     have hex : ∃ w ∈ connectedComponentIn Hᶜ z, R c < ‖w‖ := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       apply hunb z hz
       refine (isBounded_iff_subset_closedBall (0 : ℂ)).2 ⟨R c, fun w hw => ?_⟩
       rw [mem_closedBall, dist_zero_right]

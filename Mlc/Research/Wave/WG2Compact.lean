@@ -74,7 +74,7 @@ def omegaOrbit [TopologicalSpace X] (R : X → X) (x : X) : Set X :=
 /-- The `ω`-limit set of an orbit in a compact set is compact. -/
 theorem isCompact_omegaOrbit [TopologicalSpace X] [T2Space X] {x : X} {K : Set X} (hK : IsCompact K)
     (hx : ∀ n, R^[n] x ∈ K) : IsCompact (omegaOrbit R x) := by
-  refine hK.of_isClosed_subset isClosed_setOf_clusterPt fun z hz => ?_
+  refine hK.of_isClosed_subset isClosed_setOfPred_clusterPt fun z hz => ?_
   exact hK.isClosed.mem_of_mapClusterPt hz (Eventually.of_forall hx)
 
 /-- The `ω`-limit set of an orbit in a compact set is nonempty. -/

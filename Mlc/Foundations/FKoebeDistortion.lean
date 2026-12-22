@@ -133,7 +133,7 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
     have := (((hasDerivAt_id t).const_add 1).log h1.ne').sub
       ((((hasDerivAt_id t).const_sub 1).log h2.ne').const_mul 3)
     refine this.congr_deriv ?_
-    simp <;> ring
+    simp; ring
   have hB2 : ∀ t ∈ Icc (0 : ℝ) r, HasDerivAt (fun s => -Real.log (1 - s) + 3 * Real.log (1 + s))
       (1 / (1 - t) + 3 / (1 + t)) t := by
     intro t ht
@@ -142,7 +142,7 @@ theorem log_norm_deriv_bounds (hf : IsSchlicht f) {u : ℂ} (hu : ‖u‖ = 1) {
     have := ((((hasDerivAt_id t).const_sub 1).log h2.ne').neg).add
       ((((hasDerivAt_id t).const_add 1).log h1.ne').const_mul 3)
     refine this.congr_deriv ?_
-    simp <;> ring
+    simp; ring
   have hrmem : r ∈ Icc (0 : ℝ) r := ⟨hr0, le_rfl⟩
   constructor
   · -- lower bound via `-log|f'|`

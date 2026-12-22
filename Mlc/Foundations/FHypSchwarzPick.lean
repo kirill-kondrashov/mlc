@@ -48,7 +48,7 @@ theorem hasDerivAt_mobius {a z : ℂ} (hz : 1 - (starRingEnd ℂ) a * z ≠ 0) :
   have h2 : HasDerivAt (fun u : ℂ => 1 - (starRingEnd ℂ) a * u) (-(starRingEnd ℂ) a) z := by
     simpa using ((hasDerivAt_id z).const_mul ((starRingEnd ℂ) a)).const_sub 1
   have h3 := h1.div h2 hz
-  convert h3 using 1 <;> first | rfl | (unfold mobius; rfl) | ring
+  convert h3 using 1 <;> first | rfl | ring
 
 theorem differentiableOn_mobius {a : ℂ} (ha : ‖a‖ < 1) :
     DifferentiableOn ℂ (mobius a) (ball 0 1) := fun _ hz =>
@@ -80,7 +80,7 @@ theorem hypDensity_mobius {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
 theorem hypDensity_rotation {u z : ℂ} (hu : ‖u‖ = 1) :
     hypDensity (u * z) * ‖deriv (fun x => u * x) z‖ = hypDensity z := by
   have : deriv (fun x => u * x) z = u := by
-    simpa using ((hasDerivAt_id z).const_mul u).deriv
+    simp
   simp [hypDensity, this, hu]
 
 /-! ### Schwarz–Pick, distance form -/

@@ -41,7 +41,7 @@ theorem finite_deep_doubling (w : ℕ → ℝ) {N L j₀ : ℕ} {K B : ℝ} (hK 
     ∀ m, m + N * j₀ ≤ L → w m < K := by
   intro m hm
   by_contra hge
-  push_neg at hge
+  push Not at hge
   have key : ∀ i, i ≤ j₀ → ∃ n, n ≤ m + N * i ∧ 2 ^ i * w m ≤ w n ∧ K ≤ w n := by
     intro i
     induction i with
@@ -90,7 +90,7 @@ theorem finite_deep_doubling_bottom (w : ℕ → ℝ) {N L : ℕ} {K B₀ : ℝ}
       intro s hs hd
       by_cases hb : L < s + N
       · exact le_trans (hbot s hb hs) (le_max_right _ _)
-      · push_neg at hb
+      · push Not at hb
         by_cases hKs : K ≤ w s
         · obtain ⟨n, hn1, hn2, hn3⟩ := hdbl s hb hKs
           have hnL : n ≤ L := by omega

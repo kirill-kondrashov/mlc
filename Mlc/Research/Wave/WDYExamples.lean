@@ -52,7 +52,7 @@ theorem K_zero : K 0 = closedBall 0 1 := by
   constructor
   · rintro ⟨M, hM⟩
     by_contra hz
-    push_neg at hz
+    push Not at hz
     have hn : ∀ n, ‖z‖ ^ (2 ^ n) ≤ M := fun n => by
       have := hM n
       rwa [orbit_zero_param, norm_pow] at this

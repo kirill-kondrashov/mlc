@@ -87,16 +87,16 @@ theorem IsChain.trans {n m : ℕ} {z y w : ℂ} (h1 : IsChain E ε n z y) (h2 : 
     · simp [show ¬ (n + m ≤ n) by omega, hx'n]
   · by_cases hin : i ≤ n
     · simp [hin, hxE i hin]
-    · simp only [hin, if_false]; exact hx'E _ (by omega)
+    · simp only [hin, ite_false]; exact hx'E _ (by omega)
   · by_cases hin : i + 1 ≤ n
     · simp [hin, show i ≤ n by omega, hxs i (by omega)]
     · by_cases hin' : i = n
       · subst hin'
         have := hx's 0 (by omega)
-        simp only [le_refl, if_true, show ¬ (i + 1 ≤ i) by omega, if_false,
+        simp only [le_refl, ite_true, show ¬ (i + 1 ≤ i) by omega, ite_false,
           show i + 1 - i = 1 by omega, hxn, ← hx'0]
         simpa using this
-      · simp only [hin, show ¬ (i ≤ n) by omega, if_false]
+      · simp only [hin, show ¬ (i ≤ n) by omega, ite_false]
         have := hx's (i - n) (by omega)
         rwa [show i - n + 1 = i + 1 - n by omega] at this
 
@@ -125,17 +125,17 @@ theorem IsChain.shortcut {n : ℕ} {z w : ℂ} {x : ℕ → ℂ} (hx0 : x 0 = z)
   set δ := j - i - 1 with hδ
   refine ⟨fun k => if k ≤ i then x k else x (k + δ), by simp [hx0], ?_, fun k hk => ?_,
     fun k hk => ?_⟩
-  · simp only [show ¬ (n - δ ≤ i) by omega, if_false, show n - δ + δ = n by omega, hxn]
+  · simp only [show ¬ (n - δ ≤ i) by omega, ite_false, show n - δ + δ = n by omega, hxn]
   · by_cases hki : k ≤ i
     · simp [hki, hxE k (by omega)]
-    · simp only [hki, if_false]; exact hxE _ (by omega)
+    · simp only [hki, ite_false]; exact hxE _ (by omega)
   · by_cases hki : k + 1 ≤ i
     · simp [hki, show k ≤ i by omega, hxs k (by omega)]
     · by_cases hk' : k = i
       · subst hk'
-        simp only [le_refl, if_true, hki, if_false, show k + 1 + δ = j by omega]
+        simp only [le_refl, ite_true, hki, ite_false, show k + 1 + δ = j by omega]
         exact h
-      · simp only [hki, show ¬ (k ≤ i) by omega, if_false, show k + 1 + δ = k + δ + 1 by omega]
+      · simp only [hki, show ¬ (k ≤ i) by omega, ite_false, show k + 1 + δ = k + δ + 1 by omega]
         exact hxs _ (by omega)
 
 /-- **Hyperbolic length of a chain**: if every step of a chain of length `n` has hyperbolic length
@@ -172,7 +172,7 @@ theorem shortest_chain_bound (hε : 0 < ε) {D : ℝ} (hD : ∀ a ∈ E, ∀ b �
   have hsep : ∀ i j, i + 2 ≤ j → j ≤ n → ε ≤ ‖x j - x i‖ := by
     intro i j hij hjn
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hc := IsChain.shortcut hx0 hxn hxE hxs hij hjn hlt
     have := Nat.find_min' hex hc
     omega

@@ -97,7 +97,7 @@ theorem card_chords_le (d : ℕ) : ∀ (a : ℕ) (S : Finset (ℕ × ℕ)), Chor
           · right
             refine Finset.mem_filter.2 ⟨hc, ?_⟩
             by_contra h1
-            push_neg at h1
+            push Not at h1
             have hca := (hS c hc).1
             have hne : c.1 ≠ a := fun h => h2 (hmax c hc h)
             exact hnc (a, j) hc₀S c hc (Or.inl ⟨lt_of_le_of_ne hca (Ne.symm hne), h1, by omega⟩)
@@ -121,7 +121,7 @@ theorem card_chords_le (d : ℕ) : ∀ (a : ℕ) (S : Finset (ℕ × ℕ)), Chor
               Finset.card_union_le _ _
           _ ≤ d - 2 := by omega
       · -- no chord ends at `a`: all chords live in the polygon `a + 1, …, a + d`
-        push_neg at hT
+        push Not at hT
         have hS' : ChordsIn (a + 1) (a + 1 + (d - 1)) S := by
           intro c hc
           have := hS c hc

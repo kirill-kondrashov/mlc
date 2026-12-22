@@ -66,7 +66,7 @@ theorem infinite_setOf_le_of_unbounded {q : ℕ → ℕ} (hq : ∀ P : ℕ, ∃ 
   obtain ⟨n, hn⟩ := hq (max P ((Finset.range (a + 1)).sup q))
   refine ⟨n, (le_max_left _ _).trans hn.le, ?_⟩
   by_contra hle
-  push_neg at hle
+  push Not at hle
   have h1 := Finset.le_sup (f := q) (Finset.mem_range.mpr (by omega : n < a + 1))
   have h2 := le_max_right P ((Finset.range (a + 1)).sup q)
   omega
@@ -157,7 +157,7 @@ least a third of the diameter. -/
 theorem exists_far_point {A : Set X} (hdiam : 0 < diam A) (x : X) :
     ∃ b ∈ A, diam A / 3 ≤ dist x b := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have : diam A ≤ 2 * (diam A / 3) := by
     refine Metric.diam_le_of_forall_dist_le (by positivity) fun y hy z hz => ?_
     calc dist y z ≤ dist y x + dist x z := dist_triangle _ _ _

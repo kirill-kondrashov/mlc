@@ -55,7 +55,7 @@ private lemma exists_minimal_times {p : ℝ → ℂ} (hp : ContinuousOn p (Icc 0
   -- In a chain, the compact sets of witnesses for a fixed intermediate value are nested.
   have bounds : ∀ c ⊆ S, IsChain (· ⊆ ·) c → c.Nonempty → ∃ L ∈ S, ∀ A ∈ c, L ⊆ A := by
     intro c hc hchain hne
-    letI : Nonempty c := hne.to_subtype
+    let : Nonempty c := hne.to_subtype
     obtain ⟨C₀, hC₀⟩ := hne
     refine ⟨⋂₀ c, ⟨(sInter_subset_of_mem hC₀).trans (hc hC₀).1,
       isClosed_sInter fun C hC => (hc hC).2.1,
@@ -85,10 +85,10 @@ private lemma exists_minimal_times {p : ℝ → ℂ} (hp : ContinuousOn p (Icc 0
   obtain ⟨C, hCI, hm⟩ := zorn_superset_nonempty S bounds _ hI
   obtain ⟨_, hc, h0, h1, hret⟩ := hm.prop
   refine ⟨C, hCI, hc, h0, h1, hret, fun a ha b hb he => ?_⟩
-  have hcut : C \ Ioo a b ∈ S := ⟨diff_subset.trans hCI, hc.sdiff isOpen_Ioo,
+  have hcut : C \ Ioo a b ∈ S := ⟨sdiff_subset.trans hCI, hc.sdiff isOpen_Ioo,
     ⟨h0, fun h => (hCI ha).1.not_gt h.1⟩, ⟨h1, fun h => (hCI hb).2.not_gt h.2⟩,
     hret.erase ha hb he⟩
-  exact disjoint_left.mpr fun _ ht => (hm.le_of_le hcut diff_subset ht).2
+  exact disjoint_left.mpr fun _ ht => (hm.le_of_le hcut sdiff_subset ht).2
 
 /-- The retained trace visited up to time `t`. -/
 private def prefixTrace (p : ℝ → ℂ) (C : Set ℝ) (t : ℝ) := p '' (C ∩ Iic t)
@@ -96,7 +96,7 @@ private def prefixTrace (p : ℝ → ℂ) (C : Set ℝ) (t : ℝ) := p '' (C ∩
 private lemma continuous_prefix_length {p : ℝ → ℂ} {C : Set ℝ} (hC : IsCompact C)
     (hp : ContinuousOn p C) (hf : μH[1] (p '' C) ≠ ⊤) :
     Continuous fun t => (μH[1] (prefixTrace p C t)).toReal := by
-  haveI := Measure.noAtoms_hausdorff (X := ℂ) (d := 1) zero_lt_one
+  have := Measure.nullSingletonClass_hausdorff (X := ℂ) (d := 1) zero_lt_one
   have hsub (s : ℝ) : prefixTrace p C s ⊆ p '' C := image_mono inter_subset_left
   have hm (s : ℝ) : MeasurableSet (prefixTrace p C s) :=
     ((hC.inter_right isClosed_Iic).image_of_continuousOn (hp.mono inter_subset_left)).isClosed.measurableSet
@@ -131,7 +131,7 @@ private lemma dist_le_prefix_length_sub {p : ℝ → ℂ} {C : Set ℝ} (hC : Is
     (hgap : ∀ a ∈ C, ∀ b ∈ C, p a = p b → Disjoint C (Ioo a b))
     {a b : ℝ} (ha : a ∈ C) (hb : b ∈ C) (hab : a ≤ b) :
     dist (p a) (p b) ≤ (μH[1] (prefixTrace p C b)).toReal - (μH[1] (prefixTrace p C a)).toReal := by
-  haveI := Measure.noAtoms_hausdorff (X := ℂ) (d := 1) zero_lt_one
+  have := Measure.nullSingletonClass_hausdorff (X := ℂ) (d := 1) zero_lt_one
   let T := p '' (C ∩ Icc a b)
   let q := dist (p a)
   have hLip : LipschitzWith 1 q := LipschitzWith.of_dist_le_mul fun x y => by

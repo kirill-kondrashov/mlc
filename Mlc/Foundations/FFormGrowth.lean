@@ -75,7 +75,7 @@ theorem mcfQ_strictMono (D : MCF) (i : ℕ) :
     intro hl
     obtain ⟨h0, h1⟩ := ih (by omega)
     have hb : (2 : ℤ) ≤ D.b i (l + 1) := by exact_mod_cast D.two_le_b i (l + 1) (by omega) hl
-    have hε : -1 ≤ D.ε i l := by rcases D.ε_sign i l with h | h <;> rw [h] <;> norm_num
+    have hε : -1 ≤ D.ε i l := by rcases D.ε_sign i l with h | h <;> simp [h]
     refine ⟨by linarith, ?_⟩
     show mcfQ (D.b i) (D.ε i) (l + 1) <
       (D.b i (l + 1) : ℤ) * mcfQ (D.b i) (D.ε i) (l + 1) + D.ε i l * mcfQ (D.b i) (D.ε i) l

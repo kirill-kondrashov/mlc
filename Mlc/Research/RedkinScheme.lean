@@ -322,7 +322,7 @@ theorem exampleQ_product (l : ℕ) : l ^ 8 ≤ 256 * (exampleQ l * exampleQ (l +
     have e2 : (2 * k + 1) % 2 = 1 := by omega
     have e3 : (2 * k + 1 + 1) / 2 = k + 1 := by omega
     have e4 : (2 * k) / 2 = k := by omega
-    rw [if_neg (by omega), if_pos e2, e3, e4]
+    rw [ite_eq_right (by omega), ite_eq_left e2, e3, e4]
     have h1 : k ^ 3 ≤ k ^ 3 + 2 := by omega
     have h2 : (k + 1) ^ 5 ≤ (k + 1) ^ 5 + 2 := by omega
     have h3 : k ^ 3 * k ^ 5 ≤ (k ^ 3 + 2) * ((k + 1) ^ 5 + 2) :=
@@ -332,7 +332,7 @@ theorem exampleQ_product (l : ℕ) : l ^ 8 ≤ 256 * (exampleQ l * exampleQ (l +
   · subst hk
     have e1 : (2 * k + 1) % 2 = 1 := by omega
     have e3 : (2 * k + 1 + 1) / 2 = k + 1 := by omega
-    rw [if_pos e1, if_neg (by omega), e3]
+    rw [ite_eq_left e1, ite_eq_right (by omega), e3]
     have e5 : (2 * k + 1 + 1) / 2 = k + 1 := e3
     have h1 : (k + 1) ^ 3 ≤ (k + 1) ^ 3 + 2 := by omega
     have h2 : (k + 1) ^ 5 ≤ (k + 1) ^ 5 + 2 := by omega

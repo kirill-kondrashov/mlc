@@ -217,7 +217,7 @@ theorem exists_log_one_add_div_sq_outside {c : ℂ} (hc : c ∉ MandelbrotSet) :
   set X : Set ℂ := {z : ℂ | farRadius c < ‖z‖} with hX
   have hXU : X ⊆ Uc c := fun z hz => far_subset_Uc hz
   have hXd : ∀ z ∈ X, z ∈ bottcherDom c := fun z hz => far_subset_dom hz
-  haveI : PreconnectedSpace X :=
+  have : PreconnectedSpace X :=
     isPreconnected_iff_preconnectedSpace.mp (isConnected_norm_gt (farRadius_nonneg c)).isPreconnected
   have hslit : ∀ z ∈ X, 1 + c / z ^ 2 ∈ slitPlane := fun z hz =>
     one_add_div_sq_mem_slitPlane (hXd z hz)
@@ -226,7 +226,7 @@ theorem exists_log_one_add_div_sq_outside {c : ℂ} (hc : c ∉ MandelbrotSet) :
       (hslit z hz)).continuousAt.continuousWithinAt
   obtain ⟨n, hn⟩ := MLC.Foundations.Wind.continuous_log_unique
     (X := X) (L₁ := fun z => L z) (L₂ := fun z => Complex.log (1 + c / (z : ℂ) ^ 2))
-    ((hLd.continuousOn.mono hXU).restrict) hlogc.restrict
+    ((hLd.continuousOn.mono hXU).domRestrict) hlogc.domRestrict
     (fun z => by
       rw [hL z (hXU z.2), Complex.exp_log (one_add_div_sq_ne_zero (hXd z z.2))])
   refine ⟨fun z => L z - n * (2 * π * I), hLd.sub_const _, fun z hz => ?_, fun z hz => ?_⟩

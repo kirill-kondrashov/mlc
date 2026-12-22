@@ -36,7 +36,7 @@ variable {α : Type*} [DecidableEq α]
 theorem exists_fixed_iterate (Φ : Finset α → Finset α) (hΦ : ∀ A, Φ A ⊆ A) (A₀ : Finset α) :
     ∃ K ≤ A₀.card, Φ (Φ^[K] A₀) = Φ^[K] A₀ := by
   by_contra h
-  push_neg at h
+  push Not at h
   have key : ∀ k ≤ A₀.card + 1, (Φ^[k] A₀).card + k ≤ A₀.card := by
     intro k
     induction k with

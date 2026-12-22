@@ -154,7 +154,7 @@ theorem exists_delta_cDelta_gt {Δ : ℝ} (hΔ : 0 < Δ) :
 either the first part has width at least `K / 3` or the second at least `2 K / 3`. -/
 theorem third_or_two_thirds {K v u : ℝ} (h : K ≤ v + u) : K / 3 ≤ v ∨ 2 * K / 3 ≤ u := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   linarith [hcon.1, hcon.2]
 
 /-- **The univalent case of the Wave Lemma.** A wave `S'` of width `u ≥ 2K/3 − C` overflows two
@@ -234,7 +234,7 @@ theorem wave_lemma_of_process {ι : Type*} (width : ι → ℝ) (V : ℝ) (n : �
     (bdd : ∀ s, width s ≤ B) {s₀ : ι} (h0 : 3 * C < width s₀) :
     waveLoss n * width s₀ ≤ V := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hpos : 0 < width s₀ - 3 * C := by linarith
   have key : ∀ j : ℕ, ∃ s, (4 / 3 : ℝ) ^ j * (width s₀ - 3 * C) ≤ width s - 3 * C := by
     intro j

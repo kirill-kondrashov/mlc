@@ -98,31 +98,31 @@ lemma modelCls_of_mem_b {Cb Cn : Set ℂ} {c : ℂ} (h : c ∈ Cb) :
     modelCls Cb Cn c = .virtualBounded := by
   classical
   unfold modelCls
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 lemma modelCls_of_mem_n {Cb Cn : Set ℂ} {c : ℂ} (hb : c ∉ Cb) (hn : c ∈ Cn) :
     modelCls Cb Cn c = .virtualNearNeutral := by
   classical
   unfold modelCls
-  rw [if_neg hb, if_pos hn]
+  rw [ite_eq_right hb, ite_eq_left hn]
 
 lemma modelCls_of_not_mem {Cb Cn : Set ℂ} {c : ℂ} (hb : c ∉ Cb) (hn : c ∉ Cn) :
     modelCls Cb Cn c = .finite := by
   classical
   unfold modelCls
-  rw [if_neg hb, if_neg hn]
+  rw [ite_eq_right hb, ite_eq_right hn]
 
 lemma modelVtower_of_mem_b {Cb Cn : Set ℂ} {c : ℂ} (h : c ∈ Cb) :
     modelVtower Cb Cn c = some constTower := by
   classical
   unfold modelVtower
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 lemma modelVtower_of_mem_n {Cb Cn : Set ℂ} {c : ℂ} (hb : c ∉ Cb) (hn : c ∈ Cn) :
     modelVtower Cb Cn c = some growTower := by
   classical
   unfold modelVtower
-  rw [if_neg hb, if_pos hn]
+  rw [ite_eq_right hb, ite_eq_left hn]
 
 lemma mem_of_modelCls_virtualBounded {Cb Cn : Set ℂ} {c : ℂ}
     (h : modelCls Cb Cn c = .virtualBounded) : c ∈ Cb := by
@@ -185,7 +185,7 @@ lemma modelGeometry_width {Cb Cn : Set ℂ} {c : ℂ} {T : WidthTower}
       obtain rfl := Option.some.inj h
       rfl
     · unfold modelVtower at h
-      rw [if_neg hb, if_neg hn] at h
+      rw [ite_eq_right hb, ite_eq_right hn] at h
       cases h
 
 /-- **The five virtual lemmas hold for the model**, if `M` has a shrinking connected nest at every

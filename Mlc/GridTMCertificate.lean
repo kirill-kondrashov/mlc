@@ -303,7 +303,7 @@ lemma Sq.checkOut_sound {q : Sq} {n : ℕ} (h : q.checkOut n = true) :
   have h2 := escaped_sound hEncl hesc (Sq.set_subset_disk q hk hc)
   rw [MLC.Quadratic.mandelbrot_eq_inter] at hM
   have := Set.mem_iInter.mp hM n
-  simp only [Set.mem_setOf_eq] at this
+  simp only [Set.mem_ofPred_eq] at this
   linarith
 
 lemma closes_sound {ca cb : ℤ} {rc : ℕ} {t : TBall} {p e' : ℕ}
@@ -387,7 +387,7 @@ lemma Sq.checkIn_sound {q : Sq} {n p j : ℕ} (h : q.checkIn n p j = true) :
     exact_mod_cast Nat.le_add_right _ _
   have hz : orbit c 0 n ∈ {z : ℂ | ‖z - tmodel q.ca q.cb t c‖ ≤
       ((t.e + (q.rc / 4 + 1) * 2 ^ j : ℕ) : ℝ) / SN} := by
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact (hE c hcd).trans (div_le_div_of_nonneg_right hee SN_pos.le)
   exact mem_mandelbrot_of_invariant (J := n) (p := p + 1) (by omega)
     (fun z hz => (hB z hz).1) (fun z hz k hk => (hB z hz).2 k hk) hz
@@ -396,18 +396,18 @@ lemma Sq.certify_sound {q : Sq} {h : ℕ} :
     (q.certify h = 1 → q.set ∩ MandelbrotSet = ∅) ∧ (q.certify h = 2 → q.set ⊆ MandelbrotSet) := by
   unfold Sq.certify
   by_cases hmod : h % 2 = 0
-  · rw [if_pos hmod]
+  · rw [ite_eq_left hmod]
     by_cases hout : q.checkOut (h / 2 - 1) = true
-    · rw [if_pos hout]
+    · rw [ite_eq_left hout]
       exact ⟨fun _ => Sq.checkOut_sound hout, fun h2 => absurd h2 (by norm_num)⟩
-    · rw [if_neg hout]
+    · rw [ite_eq_right hout]
       exact ⟨fun h1 => absurd h1 (by norm_num), fun h2 => absurd h2 (by norm_num)⟩
-  · rw [if_neg hmod]
+  · rw [ite_eq_right hmod]
     by_cases hin : q.checkIn ((h / 2 - 1) / ladderLen / periodLen)
         ((h / 2 - 1) / ladderLen % periodLen) ((h / 2 - 1) % ladderLen) = true
-    · rw [if_pos hin]
+    · rw [ite_eq_left hin]
       exact ⟨fun h1 => absurd h1 (by norm_num), fun _ => Sq.checkIn_sound hin⟩
-    · rw [if_neg hin]
+    · rw [ite_eq_right hin]
       exact ⟨fun h1 => absurd h1 (by norm_num), fun h2 => absurd h2 (by norm_num)⟩
 
 lemma Sq.certify_cases (q : Sq) (h : ℕ) :
@@ -547,7 +547,7 @@ lemma coverWalk_sound : ∀ (f : ℕ) (r : Sq) (L L' : List Sq), coverWalk f r L
       | nil => simp [coverWalk] at h
       | cons s L0 =>
           by_cases hs : s = r
-          · simp only [coverWalk, hs, if_true, Option.some.injEq] at h
+          · simp only [coverWalk, hs, ite_true, Option.some.injEq] at h
             subst h; subst hs
             refine ⟨fun x hx => List.mem_cons_of_mem _ hx, ?_⟩
             intro c hc
@@ -560,13 +560,13 @@ lemma coverWalk_sound : ∀ (f : ℕ) (r : Sq) (L L' : List Sq), coverWalk f r L
       | nil => simp [coverWalk] at h
       | cons s L0 =>
           by_cases hs : s = r
-          · simp only [coverWalk, hs, if_true, Option.some.injEq] at h
+          · simp only [coverWalk, hs, ite_true, Option.some.injEq] at h
             subst h; subst hs
             refine ⟨fun x hx => List.mem_cons_of_mem _ hx, ?_⟩
             intro c hc
             simp only [Set.mem_iUnion, exists_prop]
             exact ⟨s, List.mem_cons_self, hc⟩
-          · simp only [coverWalk, hs, if_false] at h
+          · simp only [coverWalk, hs, ite_false] at h
             rcases h0 : coverWalk f r.c00 (s :: L0) with _ | L1
             · simp [h0] at h
             rcases h1 : coverWalk f r.c10 L1 with _ | L2
@@ -744,7 +744,7 @@ theorem unresolved_volume_le_symM (S f : ℕ) (ms : List TileModule)
         have : c ∈ conj ⁻¹' Unresolved := by rw [conj_preimage_unresolved]; exact hc
         exact this
       refine ⟨hc', hcover (unresolved_up_subset ⟨hc', ?_⟩)⟩
-      simp only [Set.mem_setOf_eq, Complex.conj_im]
+      simp only [Set.mem_ofPred_eq, Complex.conj_im]
       linarith [not_le.mp him]
   calc volume Unresolved ≤ volume (A ∪ conj ⁻¹' A) := measure_mono hsub
     _ ≤ volume A + volume (conj ⁻¹' A) := measure_union_le _ _

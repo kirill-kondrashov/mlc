@@ -78,7 +78,7 @@ theorem le_cara (P : PathHol X) {φ : X → ℂ} (hφ : IsHolDisc P φ) (x y : X
 
 theorem cara_le (P : PathHol X) {x y : X} {r : ℝ}
     (h : ∀ φ : X → ℂ, IsHolDisc P φ → ph (φ x) (φ y) ≤ r) : cara P x y ≤ r := by
-  haveI := nonempty_holDisc P
+  have := nonempty_holDisc P
   exact ciSup_le fun φ => h φ.1 φ.2
 
 theorem cara_nonneg (P : PathHol X) (x y : X) : 0 ≤ cara P x y :=
@@ -127,7 +127,7 @@ theorem cara_map_le {P : PathHol X} {Q : PathHol Y} {Φ : X → Y} (hΦ : PathHo
 theorem le_mul_of_forall_lt {X c r : ℝ} (hr : r < 1) (hc : 0 ≤ c)
     (h : ∀ s : ℝ, r < s → s < 1 → X ≤ s * c) : X ≤ r * c := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set δ : ℝ := X - r * c with hδ
   have hδpos : 0 < δ := by linarith
   set t : ℝ := min ((1 - r) / 2) (δ / (2 * (c + 1))) with ht
@@ -218,7 +218,7 @@ theorem cara_disc (x y : unitDisc) : cara (domainStructure unitDisc) x y = ph x 
   · classical
     set ι : ℂ → unitDisc := fun z => if h : z ∈ unitDisc then ⟨z, h⟩ else ⟨0, mem_ball_self one_pos⟩
       with hι
-    have hιeq : ∀ (z : ℂ) (hz : z ∈ unitDisc), ι z = ⟨z, hz⟩ := fun z hz => dif_pos hz
+    have hιeq : ∀ (z : ℂ) (hz : z ∈ unitDisc), ι z = ⟨z, hz⟩ := fun z hz => dite_eq_left hz
     have hιpath : ι ∈ (domainStructure unitDisc).paths := by
       show DifferentiableOn ℂ (fun z => (ι z : ℂ)) unitDisc
       refine differentiableOn_id.congr fun z hz => ?_

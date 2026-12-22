@@ -49,7 +49,7 @@ theorem continuous_bMap : Continuous bMap := by
 theorem hasDerivAt_bMap (u : ℂ) : HasDerivAt bMap (4 * u ^ 3 - 4 * u) u := by
   have h := ((hasDerivAt_pow 4 u).sub ((hasDerivAt_pow 2 u).const_mul 2))
   refine h.congr_deriv ?_
-  simp <;> ring
+  simp; ring
 
 theorem differentiable_bMap : Differentiable ℂ bMap := fun u => (hasDerivAt_bMap u).differentiableAt
 
@@ -73,19 +73,19 @@ theorem sq_norm_lt_half {z : ℂ} (h1 : ‖z‖ ≤ 1) (h2 : ‖bMap z‖ < 3 / 
   have h4 := le_norm_bMap z
   have ha : ‖z‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg z]
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [mul_nonneg (sub_nonneg.2 h) (by linarith : (0 : ℝ) ≤ 3 / 2 - ‖z‖ ^ 2)]
 
 theorem sq_norm_le_half {z : ℂ} (h1 : ‖z‖ ≤ 1) (h2 : ‖bMap z‖ ≤ 3 / 4) : ‖z‖ ^ 2 ≤ 1 / 2 := by
   have h4 := le_norm_bMap z
   have ha : ‖z‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg z]
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [mul_pos (sub_pos.2 h) (by linarith : (0 : ℝ) < 3 / 2 - ‖z‖ ^ 2)]
 
 theorem lt_three_quarters_of_sq_le {z : ℂ} (h : ‖z‖ ^ 2 ≤ 1 / 2) : ‖z‖ < 3 / 4 := by
   by_contra h'
-  push_neg at h'
+  push Not at h'
   nlinarith [norm_nonneg z]
 
 theorem bDom_subset_ball : bDom ⊆ ball 0 (3 / 4) := by
@@ -176,7 +176,7 @@ theorem proper_bMap {K : Set ℂ} (hK : K ⊆ ball 0 (3 / 4)) (hKc : IsCompact K
       have h3 := sq_norm_lt_half h1 h2
       refine ⟨⟨?_, h2⟩, hzK⟩
       by_contra hn
-      push_neg at hn
+      push Not at hn
       nlinarith [norm_nonneg z]
   rw [heq]
   exact (isCompact_closedBall 0 1).inter_right (hKc.isClosed.preimage continuous_bMap)
@@ -185,7 +185,7 @@ theorem proper_bMap {K : Set ℂ} (hK : K ⊆ ball 0 (3 / 4)) (hKc : IsCompact K
 theorem fiberMult_bMap_zero : fiberMult bMap bDom 0 = 2 := by
   have hset : {z | z ∈ bDom ∧ bMap z = 0} = {0} := by
     ext z
-    simp only [mem_setOf_eq, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_singleton_iff]
     constructor
     · rintro ⟨hz, h0⟩
       have hprod : z ^ 2 * (z ^ 2 - 2) = 0 := by
@@ -221,7 +221,7 @@ theorem exists_good_root (w : ℂ) : ∃ t : ℂ, t ^ 2 = 1 + w ∧ ‖1 - t‖ 
   by_cases h : ‖1 - t₀‖ ≤ ‖1 + t₀‖
   · exact ⟨t₀, ht₀, h⟩
   · refine ⟨-t₀, by rw [neg_sq]; exact ht₀, ?_⟩
-    push_neg at h
+    push Not at h
     have e1 : (1 : ℂ) - -t₀ = 1 + t₀ := by ring
     have e2 : (1 : ℂ) + -t₀ = 1 - t₀ := by ring
     rw [e1, e2]
@@ -288,7 +288,7 @@ theorem fiberMult_bMap_of_ne {w : ℂ} (hw : ‖w‖ < 3 / 4) (hw0 : w ≠ 0) :
     nlinarith [norm_nonneg z]
   have hset : {z | z ∈ bDom ∧ bMap z = w} = {u, -u} := by
     ext z
-    simp only [mem_setOf_eq, mem_insert_iff, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
     constructor
     · rintro ⟨hz, hzw⟩
       have hsq : (z ^ 2 - 1 - t) * (z ^ 2 - 1 + t) = 0 := by
@@ -335,10 +335,10 @@ def basilicaLevel : QuadraticLike where
   isOpen_dom := isOpen_bDom
   isOpen_cod := isOpen_ball
   simplyConnected_dom := by
-    haveI := starConvex_bDom.contractibleSpace ⟨0, zero_mem_bDom⟩
+    have := starConvex_bDom.contractibleSpace ⟨0, zero_mem_bDom⟩
     infer_instance
   simplyConnected_cod := by
-    haveI := (convex_ball (0 : ℂ) (3 / 4)).contractibleSpace ⟨0, mem_ball_self (by norm_num)⟩
+    have := (convex_ball (0 : ℂ) (3 / 4)).contractibleSpace ⟨0, mem_ball_self (by norm_num)⟩
     infer_instance
   isCompact_closure_dom := isCompact_closure_bDom
   closure_dom_subset := closure_bDom_subset

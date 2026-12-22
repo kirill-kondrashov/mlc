@@ -211,14 +211,14 @@ theorem wielandt (h : IsPrimitiveRel R) {n : ℕ} (hn : (Fintype.card V - 1) ^ 2
     intro t heq
     have closed : ∀ a b, R a b → b ∈ (T t : Set V) → a ∈ (T t : Set V) := by
       intro a b hab hb
-      simp only [hTdef, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hb
+      simp only [hTdef, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hb
       obtain ⟨u, hu, hbu⟩ := hb
       have : a ∈ T (t + 1) := by
         simp only [hTdef, Finset.mem_filter, Finset.mem_univ, true_and]
         exact ⟨u, hu, reach_succ'.2 ⟨b, hab, hbu⟩⟩
       rw [heq] at this; exact this
     have he0 : e 0 ∈ (T t : Set V) := by
-      simp only [hTdef, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq]
+      simp only [hTdef, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
       exact ⟨e (0 + t), mem_S _, reach_of_seq e he 0 t⟩
     exact Finset.eq_univ_of_forall fun a =>
       mem_of_reach_of_pred_closed closed (hk k le_rfl a (e 0)) he0

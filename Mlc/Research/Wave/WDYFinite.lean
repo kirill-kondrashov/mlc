@@ -130,11 +130,11 @@ theorem extWidth_loopFamily_le_of_outside_point {K V : Set ℂ} {a z e : ℂ} {T
       · refine le_trans (ENNReal.ofReal_le_ofReal ?_)
           (two_pi_le_rhoLength hγ hr hin hout (hcov a ha))
         linarith [Real.log_le_sub_one_of_pos (two_pos : (0 : ℝ) < 2), Real.two_le_pi]
-      · push_neg at hout
+      · push Not at hout
         obtain ⟨t₁, ht₁⟩ := hout
         exact log_two_le_rhoLength_sub hγ hr hrT le_rfl hne (a := s') (b := t₁)
           (by linarith) ht₁
-    · push_neg at hin
+    · push Not at hin
       obtain ⟨a₀, ha₀⟩ := hin
       exact log_two_le_rhoLength hγ hr h2r hne ha₀ hb
   have harea : rhoArea volume (ringMetric a (δ / 2) (2 * (T + δ))) ≤
@@ -286,9 +286,9 @@ theorem analyticOrderAt_le_fiberMult {f : ℂ → ℂ} {S : Set ℂ} {w z₀ : �
     have h1' : (Function.support (T.indicator o)).Finite := h1
     rwa [Set.support_indicator] at h1'
   have hsplit : ∑ᶠ z ∈ T, o z = o z₀ + ∑ᶠ z ∈ T \ {z₀}, o z := by
-    conv_lhs => rw [← Set.insert_diff_self_of_mem hz]
+    conv_lhs => rw [← Set.insert_sdiff_self_of_mem hz]
     exact finsum_mem_insert' o (by simp)
-      (hfin.subset (Set.inter_subset_inter_left _ Set.diff_subset))
+      (hfin.subset (Set.inter_subset_inter_left _ Set.sdiff_subset))
   rw [hsplit]
   exact le_self_add
 
@@ -330,7 +330,7 @@ theorem PolynomialLike.iterate_pred_zero_ne_zero {c : ℂ} {q : ℕ} (hq : 2 ≤
     calc (2 : ℕ∞) = 1 * 2 := by norm_num
       _ ≤ _ := by
         gcongr
-        exact ENat.one_le_iff_ne_zero.2 h1
+        exact Order.one_le_iff_ne_zero.2 h1
   have hord : 4 ≤ analyticOrderAt (fun x => g.toFun x - c) 0 := by
     have hcongr : analyticOrderAt (fun x => g.toFun x - c) 0 =
         analyticOrderAt ((fun x => (fc c)^[m + 1] x) ^ 2) 0 := by

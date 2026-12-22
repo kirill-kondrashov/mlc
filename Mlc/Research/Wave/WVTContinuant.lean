@@ -162,7 +162,7 @@ theorem cfDenom_bounded_iff {ι : Type*} (L : ι → List ℕ) (hpos : ∀ i, �
     obtain ⟨h1, h2⟩ := hHD i
     have h3 := cfDenom_le_prod (L i) (hpos i)
     have h4 : ((L i).map (· + 1)).prod ≤ (H + 1) ^ ((L i).map (· + 1)).length :=
-      List.prod_le_pow_card _ _ fun x hx => by
+      List.prod_le_pow_length _ _ fun x hx => by
         obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hx
         exact Nat.add_le_add_right (h1 a ha) 1
     rw [List.length_map] at h4

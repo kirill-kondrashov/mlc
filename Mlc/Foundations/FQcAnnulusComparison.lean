@@ -47,7 +47,7 @@ theorem closedAnnulus_eq_closure_diff_interior {r R : ℝ} (hr : 0 < r) (hrR : r
 /-- A joining trace meets both marked sets, independently of their order. -/
 theorem joinFamily_comm (G E F : Set ℂ) : joinFamily G E F = joinFamily G F E := by
   ext γ
-  simp only [joinFamily, mem_setOf_eq, and_comm (a := (trace γ ∩ E).Nonempty)]
+  simp only [joinFamily, mem_ofPred_eq, and_comm (a := (trace γ ∩ E).Nonempty)]
 
 /-- The extremal length of the full marked crossing family on the closed ring equals the
 extremal width of the actual separating C¹ loop family on its open ring. -/

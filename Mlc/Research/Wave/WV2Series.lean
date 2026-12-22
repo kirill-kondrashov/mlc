@@ -236,14 +236,14 @@ has at least half of the width. -/
 theorem exists_wide_part {W W₁ W₂ : ℝ} (h : W ≤ W₁ + W₂) :
     W / 2 ≤ W₁ ∨ W / 2 ≤ W₂ := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   linarith [hc.1, hc.2]
 
 /-- **One of `n` parts has a share `1/n` of the width.** -/
 theorem exists_wide_part_finset {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) {W : ℝ}
     (h : W ≤ ∑ i ∈ s, w i) : ∃ i ∈ s, W / s.card ≤ w i := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have hcard : (0 : ℝ) < s.card := by exact_mod_cast hs.card_pos
   have : ∑ i ∈ s, w i < ∑ i ∈ s, W / s.card := Finset.sum_lt_sum_of_nonempty hs hc
   rw [Finset.sum_const, nsmul_eq_mul] at this

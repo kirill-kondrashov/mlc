@@ -171,7 +171,7 @@ lemma IsExtCoord.joinedOff_graph_far (h : IsExtCoord G ψ) (h12 : a₁ < a₂) (
     rwa [hone] at h1
 
 /-- **A path off `Γ'` from the critical value to a point of the sector `(a₁, a₂)` stays off `Λ`.** -/
-lemma IsInvBottcher.path_not_mem_opposite (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet)
+lemma IsInvBottcher.path_not_mem_opposite (h : IsInvBottcher c ψ) (_hc : c ∈ MandelbrotSet)
     (h12 : a₁ < a₂) (h21 : a₂ < a₁ + 1) (hw₁ : Tendsto (extRay ψ a₁) (𝓝[>] 0) (𝓝 w'))
     (hw₂ : Tendsto (extRay ψ a₂) (𝓝[>] 0) (𝓝 w')) {b₁ b₂ β₁ β₂ : ℝ} {z : ℂ}
     (e₁ : extRay ψ b₁ = extRay ψ β₁) (e₂ : extRay ψ b₂ = extRay ψ β₂)

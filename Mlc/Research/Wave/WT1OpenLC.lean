@@ -372,7 +372,7 @@ theorem openLCAt_of_nested_fibre {K : Set ℂ} (hK : IsCompact K) {c : ℂ} (hcK
     exact hconn i
   · intro z hzK hzc
     by_contra hall
-    push_neg at hall
+    push Not at hall
     exact hzc (hfibre ⟨hzK, mem_iInter.2 fun n => hall _ (mem_range_self n)⟩)
 
 end Fibre

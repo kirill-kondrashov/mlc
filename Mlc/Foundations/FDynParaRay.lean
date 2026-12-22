@@ -54,8 +54,8 @@ theorem isPreconnected_iInter_antitone {S : ℕ → Set ℂ} (hanti : Antitone S
   have hF : ∀ n, IsClosed (S n \ (P ∪ Q)) := fun n => (hc n).isClosed.sdiff (hP.union hQ)
   have hdir : Directed (· ⊇ ·) (fun n => S n \ (P ∪ Q)) := by
     intro m n
-    exact ⟨max m n, diff_subset_diff_left (hanti (le_max_left _ _)),
-      diff_subset_diff_left (hanti (le_max_right _ _))⟩
+    exact ⟨max m n, sdiff_subset_sdiff_left (hanti (le_max_left _ _)),
+      sdiff_subset_sdiff_left (hanti (le_max_right _ _))⟩
   have hint : S 0 ∩ ⋂ n, (S n \ (P ∪ Q)) = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
     rintro x ⟨-, hx⟩
@@ -168,7 +168,7 @@ theorem rayAccum_subset_mandelbrot (θ : ℝ) : rayAccum θ ⊆ MandelbrotSet :=
   have h2 : Real.log (1 + 1 / ((n : ℝ) + 1)) ≤ 1 / ((n : ℝ) + 1) := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + 1 / ((n : ℝ) + 1))
     linarith
-  simp only [Set.mem_setOf_eq] at h1
+  simp only [Set.mem_ofPred_eq] at h1
   linarith
 
 /-- **The accumulation set of a parameter ray is compact.** -/

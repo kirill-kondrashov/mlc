@@ -84,7 +84,7 @@ theorem exists_delta_connected_of_lc {K : Set ℂ} (hK : IsCompact K) [LocallyCo
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ x ∈ K, ∃ C : Set ℂ, C ⊆ K ∧ IsConnected C ∧ K ∩ ball x δ ⊆ C ∧
       ∀ u ∈ C, dist u x < ε := by
-  haveI : CompactSpace K := isCompact_iff_compactSpace.1 hK
+  have : CompactSpace K := isCompact_iff_compactSpace.1 hK
   have hbasis : ∀ y : K, ∃ U : Set K, IsOpen U ∧ y ∈ U ∧ IsConnected U ∧ U ⊆ ball y (ε / 2) := by
     intro y
     obtain ⟨U, ⟨hU1, hU2, hU3⟩, hUsub⟩ := (LocallyConnectedSpace.open_connected_basis y).mem_iff.1

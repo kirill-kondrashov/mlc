@@ -71,9 +71,9 @@ theorem puzzle_shrinks_of_nonrecurrent {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBo
   have hdiv : ∑' j, B.ringMod j y = ⊤ := by
     refine top_unique ?_
     calc (⊤ : ℝ≥0∞) = ∑' k : ℕ, δ := (ENNReal.tsum_const_eq_top_of_ne_zero hδ.ne').symm
-      _ ≤ ∑' k : ℕ, B.ringMod (m + k + 1) y := ENNReal.tsum_le_tsum hlow
+      _ ≤ ∑' k : ℕ, B.ringMod (m + k + 1) y := tsum_le_tsum hlow
       _ ≤ ∑' j, B.ringMod j y :=
-          ENNReal.tsum_comp_le_tsum_of_injective (f := fun k => m + k + 1)
+          tsum_comp_le_tsum_of_injective (f := fun k => m + k + 1)
             (fun a b hab => by simpa using hab) (fun j => B.ringMod j y)
   exact puzzle_shrinks_of_divergent_moduli h d hρ hy (fun j => hint j) hdiv hE hEP
 

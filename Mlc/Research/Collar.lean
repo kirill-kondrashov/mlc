@@ -73,7 +73,7 @@ theorem IsCollar.ofReal_le_extWidth {E V : Set ℂ} {Kd r R : ℝ} (h : IsCollar
   have hqc := extWidth_loopFamily_le_map hψ hKd hψm (A := closedBall w₀ R \ closedBall w₀ r)
     (K := closedBall w₀ r) (O := ball w₀ R) (A' := V \ E) (K' := E) (O' := V) isOpen_ball
     (by rw [closure_ball w₀ hR.ne']; exact isCompact_closedBall _ _)
-    (by rw [closure_ball w₀ hR.ne']; exact hΩ) (diff_subset.trans hΩ)
+    (by rw [closure_ball w₀ hR.ne']; exact hΩ) (sdiff_subset.trans hΩ)
     (Or.inl (closedBall_subset_ball hrR))
     (by
       rintro _ ⟨x, ⟨hx1, hx2⟩, rfl⟩

@@ -68,7 +68,7 @@ theorem cara_ball_zero_le {ρ : ℝ} (hρ : 0 < ρ) (x : ball (0 : E) ρ) :
     if h : z ∈ unitDisc then ⟨((ρ : ℂ) * z) • v, mem_ball_zero_iff.mpr (hmem z h)⟩
     else ⟨0, mem_ball_self hρ⟩
   have hγeq : ∀ (z : ℂ) (hz : z ∈ unitDisc),
-      γ z = ⟨((ρ : ℂ) * z) • v, mem_ball_zero_iff.mpr (hmem z hz)⟩ := fun z hz => dif_pos hz
+      γ z = ⟨((ρ : ℂ) * z) • v, mem_ball_zero_iff.mpr (hmem z hz)⟩ := fun z hz => dite_eq_left hz
   have hγpath : γ ∈ (domainStructure (ball (0 : E) ρ)).paths := by
     show DifferentiableOn ℂ (fun z => (γ z : E)) unitDisc
     have h1 : DifferentiableOn ℂ (fun z : ℂ => ((ρ : ℂ) * z) • v) unitDisc :=

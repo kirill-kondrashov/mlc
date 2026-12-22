@@ -152,7 +152,7 @@ theorem tendsto_diam_zero_iff (hK : ∀ n, IsCompact (K n)) (hanti : Antitone K)
       ⟨⟨hanti (Nat.le_succ n) hp.1.1, hanti (Nat.le_succ n) hp.1.2⟩, hp.2⟩
     have hempty : ∃ N, F N = ∅ := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨p, hp⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed F hFa
         hcon (hFc 0) fun n => (hFc n).isClosed
       have h1 : p.1 ∈ ⋂ n, K n := mem_iInter.2 fun n => (mem_iInter.1 hp n).1.1
@@ -164,7 +164,7 @@ theorem tendsto_diam_zero_iff (hK : ∀ n, IsCompact (K n)) (hanti : Antitone K)
     have hdiam : diam (K N) ≤ ε / 2 := by
       refine diam_le_of_forall_dist_le (by linarith) fun x hx y hy => ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have : (x, y) ∈ F N := ⟨⟨hx, hy⟩, hlt.le⟩
       rw [hN] at this
       exact this
@@ -240,10 +240,10 @@ theorem copyChain_const_or_shrinks (hbdd : ∀ s ∈ 𝒞, Bornology.IsBounded s
     (hfin : ∀ ε > 0, {s ∈ 𝒞 | ε ≤ diam s}.Finite) {a : ℕ → Set X} (ha : CopyChain 𝒞 a) :
     (∃ N, ∀ n, N ≤ n → a n = a N) ∨ Tendsto (fun n => diam (a n)) atTop (𝓝 0) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hnc, hnt⟩ := hcon
   rw [Metric.tendsto_atTop] at hnt
-  push_neg at hnt
+  push Not at hnt
   obtain ⟨ε, hε, hfreq⟩ := hnt
   have hdiam_anti : ∀ {m n}, m ≤ n → diam (a n) ≤ diam (a m) := fun {m n} hmn =>
     diam_mono (ha.antitone hmn) (hbdd _ (ha.mem m))
@@ -269,7 +269,7 @@ theorem uniform_shrink_of_finite_large (depth : Set X → ℕ)
   obtain ⟨B, hB⟩ := ((hfin ε hε).image depth).bddAbove
   refine ⟨B + 1, fun s hs hN => ?_⟩
   by_contra hge
-  push_neg at hge
+  push Not at hge
   have : depth s ≤ B := hB ⟨s, ⟨hs, hge⟩, rfl⟩
   omega
 
@@ -290,7 +290,7 @@ theorem tendsto_diam_of_injective {copy : W → Set X}
   refine ⟨N + 1, fun n hn => ?_⟩
   rw [Real.dist_eq, sub_zero, abs_of_nonneg diam_nonneg]
   by_contra hge
-  push_neg at hge
+  push Not at hge
   have : n ≤ N := hN hge
   omega
 
@@ -305,7 +305,7 @@ theorem finite_large_iff_exists_period (copy : W → Set X) (period : W → ℕ)
     obtain ⟨B, hB⟩ := ((h ε hε).image period).bddAbove
     refine ⟨B + 1, fun w hw => ?_⟩
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have : period w ≤ B := hB ⟨w, hge, rfl⟩
     omega
   · intro h ε hε
@@ -313,7 +313,7 @@ theorem finite_large_iff_exists_period (copy : W → Set X) (period : W → ℕ)
     refine ((Set.finite_Iio N).biUnion fun p _ => hfin p).subset fun w hw => ?_
     have : period w < N := by
       by_contra hge
-      push_neg at hge
+      push Not at hge
       exact absurd (hN w hge) (not_lt.2 hw)
     exact mem_iUnion₂.2 ⟨period w, this, rfl⟩
 
@@ -330,7 +330,7 @@ theorem finite_of_disjoint_volume_ge {ι : Type*} {s : ι → Set ℂ}
     (hB : Bornology.IsBounded B) (hsub : ∀ i, s i ⊆ B) {c : ENNReal} (hc : c ≠ 0)
     (hvol : ∀ i, c ≤ volume (s i)) : Finite ι := by
   by_contra hinf
-  haveI : Infinite ι := not_finite_iff_infinite.1 hinf
+  have : Infinite ι := not_finite_iff_infinite.1 hinf
   let f := Infinite.natEmbedding ι
   have hd : Pairwise (Function.onFun Disjoint fun n => s (f n)) := fun m n hmn =>
     hdisj fun h => hmn (f.injective h)
@@ -342,7 +342,7 @@ theorem finite_of_disjoint_volume_ge {ι : Type*} {s : ι → Set ℂ}
     (measure_mono hsub').trans_lt measure_closedBall_lt_top
   rw [measure_iUnion hd fun n => hmeas _] at hfin
   have htop : ∑' _ : ℕ, c = ⊤ := ENNReal.tsum_const_eq_top_of_ne_zero hc
-  exact absurd (htop ▸ ENNReal.tsum_le_tsum fun n => hvol (f n)) (not_le.2 hfin)
+  exact absurd (htop ▸ tsum_le_tsum fun n => hvol (f n)) (not_le.2 hfin)
 
 /-- **Bounded geometry of the hyperbolic components gives finitely many large copies**
 (Dudko's Conjecture 1.2 with the area argument of his §1.2). Let every window have a copy and a
@@ -406,7 +406,7 @@ theorem finite_large_of_chains_shrink (hcpt : ∀ s ∈ 𝒞, IsCompact s)
   have hg_inj : Function.Injective g := fun m n h => f.injective (Subtype.ext h)
   have hg_mem : ∀ n, g n ∈ 𝒞 := fun n => (f n).2.1
   have hg_large : ∀ n, ε ≤ diam (g n) := fun n => (f n).2.2
-  haveI : IsTrans (Set ℂ) (· ⊇ ·) := ⟨fun a b c hab hbc => hbc.trans hab⟩
+  have : IsTrans (Set ℂ) (· ⊇ ·) := ⟨fun a b c hab hbc => hbc.trans hab⟩
   obtain ⟨φ, hφ⟩ := exists_increasing_or_nonincreasing_subseq (· ⊇ ·) g
   rcases hφ with hφ | hφ
   · -- an infinite decreasing chain of large copies
@@ -420,7 +420,7 @@ theorem finite_large_of_chains_shrink (hcpt : ∀ s ∈ 𝒞, IsCompact s)
     · have := ge_of_tendsto' hlim fun n => hg_large (φ n)
       linarith
   · -- no pair is nested downwards; look for an increasing chain or an antichain
-    haveI : IsTrans (Set ℂ) (· ⊆ ·) := ⟨fun a b c hab hbc => hab.trans hbc⟩
+    have : IsTrans (Set ℂ) (· ⊆ ·) := ⟨fun a b c hab hbc => hab.trans hbc⟩
     obtain ⟨ψ, hψ⟩ := exists_increasing_or_nonincreasing_subseq (· ⊆ ·) (fun n => g (φ n))
     have hnot_ge : ∀ m n, m < n → ¬ g (φ (ψ n)) ⊆ g (φ (ψ m)) := fun m n hmn =>
       hφ (ψ m) (ψ n) (ψ.strictMono hmn)
@@ -465,7 +465,7 @@ theorem finite_large_of_chains_shrink (hcpt : ∀ s ∈ 𝒞, IsCompact s)
       rw [measure_iUnion hdisj hmeas] at hfin
       have htop : ∑' _ : ℕ, ENNReal.ofReal (κ * ε ^ 2) = ⊤ :=
         ENNReal.tsum_const_eq_top_of_ne_zero hpos
-      exact absurd (htop ▸ ENNReal.tsum_le_tsum hvol) (not_le.2 hfin)
+      exact absurd (htop ▸ tsum_le_tsum hvol) (not_le.2 hfin)
 
 /-- **Finiteness of the large copies is equivalent to the shrinking of every chain**, for a laminar,
 uniformly fat, bounded family of compact sets of the plane in which every member has finitely many

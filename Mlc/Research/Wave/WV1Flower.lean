@@ -38,7 +38,7 @@ theorem rotation_first_return {p q : ℕ} (hpq : Nat.Coprime p q) :
 /-- **The `q` arms form one cycle.** Every arm `j` is reached from the arm `0` in `k < q` steps. -/
 theorem rotation_cycle {p q : ℕ} (hq : 0 < q) (hpq : Nat.Coprime p q) (j : ZMod q) :
     ∃ k : ℕ, k < q ∧ ((k * p : ℕ) : ZMod q) = j := by
-  haveI : NeZero q := ⟨hq.ne'⟩
+  have : NeZero q := ⟨hq.ne'⟩
   refine ⟨(j * (p : ZMod q)⁻¹).val, ZMod.val_lt _, ?_⟩
   have h1 : (p : ZMod q)⁻¹ * (p : ZMod q) = 1 := by
     rw [mul_comm]

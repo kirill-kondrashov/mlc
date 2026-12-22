@@ -178,7 +178,7 @@ lemma norm_deriv_phiM_sub_le {u : ℂ} (hu : 12 < ‖u‖) :
 /-- **Injectivity near infinity**: `Φ_M` is injective on `{24 < ‖c‖}`. -/
 theorem phiM_injOn : Set.InjOn PhiM {c : ℂ | 24 < ‖c‖} := by
   intro z hz w hw hzw
-  simp only [Set.mem_setOf_eq] at hz hw
+  simp only [Set.mem_ofPred_eq] at hz hw
   have hz4 : 4 < ‖z‖ := by linarith
   have hw4 : 4 < ‖w‖ := by linarith
   have hdist : ‖w - z‖ ≤ 6 := by

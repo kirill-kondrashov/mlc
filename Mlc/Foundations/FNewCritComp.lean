@@ -84,7 +84,7 @@ theorem ncard_critValues_iterate_le {g : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen
 /-- Non-vacuity: `z ↦ z²` has the single critical value `0` on `ℂ`. -/
 theorem critValues_sq : critValues (fun z : ℂ => z ^ 2) univ = {0} := by
   ext w
-  simp only [critValues, mem_image, mem_setOf_eq, mem_univ, true_and, mem_singleton_iff]
+  simp only [critValues, mem_image, mem_ofPred_eq, mem_univ, true_and, mem_singleton_iff]
   constructor
   · rintro ⟨z, hz, rfl⟩
     have : deriv (fun z : ℂ => z ^ 2) z = 2 * z := by simp

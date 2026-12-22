@@ -54,7 +54,7 @@ lemma potential_step_le (c w : ℂ) :
     unfold potC
     rw [abs_le]
     constructor <;> linarith
-  · push_neg at ha
+  · push Not at ha
     have hw1 : 1 ≤ ‖w‖ := by linarith
     have hw2 : 2 * ‖c‖ ≤ ‖w‖ ^ 2 := by nlinarith
     have hlow : ‖w‖ ^ 2 / 2 ≤ ‖fc c w‖ := by
@@ -251,7 +251,7 @@ lemma sq_norm_div_two_le_exp_greenM {c : ℂ} (hc : 50 < ‖c‖) :
 lemma norm_le_of_greenM_le {c : ℂ} {B : ℝ} (h : greenM c ≤ B) : ‖c‖ ≤ max 50 (2 * Real.exp B) := by
   by_cases hc : ‖c‖ ≤ 50
   · exact le_trans hc (le_max_left _ _)
-  · push_neg at hc
+  · push Not at hc
     refine le_trans ?_ (le_max_right _ _)
     have h1 := sq_norm_div_two_le_exp_greenM hc
     have h2 : Real.exp (2 * greenM c) ≤ Real.exp (2 * B) := Real.exp_le_exp.mpr (by linarith)

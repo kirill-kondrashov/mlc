@@ -304,7 +304,7 @@ theorem wandering_window_sharp (N : ℕ) :
       ρ {0} = ν (tailN (fun y : ZMod (N + 2) => y + 1) {0} N) +
         σ ((fun y : ZMod (N + 2) => y + 1)^[N + 1] '' {0}) ∧
       ¬ ρ {0} ≤ ν (tailN (fun y : ZMod (N + 2) => y + 1) {0} N) := by
-  haveI : Fact (1 < N + 2) := ⟨by omega⟩
+  have : Fact (1 < N + 2) := ⟨by omega⟩
   have hshift : (fun y : ZMod (N + 2) => y + 1) '' (Set.univ : Set (ZMod (N + 2))) = Set.univ := by
     ext y; simp only [mem_image, mem_univ, true_and, iff_true]
     exact ⟨y - 1, by simp⟩

@@ -86,7 +86,7 @@ theorem exists_koebeFamily_max (hU : IsOpen U) (hUc : IsPreconnected U) (hsq : H
     rw [mem_ball_zero_iff]
     refine lt_of_le_of_ne (hFle z hz) fun h1 => ?_
     have hmax : IsMaxOn (norm ∘ F) U z := fun y hy => by
-      simp only [mem_setOf_eq, Function.comp_apply, h1]; exact hFle y hy
+      simp only [mem_ofPred_eq, Function.comp_apply, h1]; exact hFle y hy
     have := Complex.norm_eqOn_of_isPreconnected_of_isMaxOn hUc hU hFd hz hmax ha
     simp [hFa, h1] at this
   refine ⟨F, ⟨hFd, hFinj, hFm, hFa⟩, hF'0, fun g hg => ?_⟩

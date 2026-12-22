@@ -52,7 +52,7 @@ theorem log_pos' : 0 < Real.log R := Real.log_pos hR
 theorem exp_mem_roundAnnulus_iff (ζ : ℂ) :
     Complex.exp ζ ∈ roundAnnulus R ↔ ζ ∈ strip (Real.log R) := by
   have hR0 : 0 < R := by linarith
-  simp only [roundAnnulus, strip, mem_setOf_eq, Complex.norm_exp]
+  simp only [roundAnnulus, strip, mem_ofPred_eq, Complex.norm_exp]
   rw [Real.one_lt_exp_iff, Real.lt_log_iff_exp_lt hR0]
 
 theorem preimage_exp_roundAnnulus :

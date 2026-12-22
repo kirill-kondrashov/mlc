@@ -121,7 +121,7 @@ theorem doubling_rotates_ranks (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ :
     obtain ⟨hwv, hOnv⟩ := (hmemL v).1 hv
     rw [hσlow u hu h1, hσhigh v hv h2]
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have heq : v = u + 1 / 2 := by linarith [hwu.1, hwu.2, hwv.1, hwv.2]
     obtain ⟨θ, hθ, k, hk⟩ := hOnu
     obtain ⟨θ', hθ', k', hk'⟩ := hOnv

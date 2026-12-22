@@ -75,7 +75,7 @@ theorem joinedIn_annulus {t : ℝ} (ht : 0 ≤ t) {u₁ u₂ : ℂ} (h₁ : t < 
       simp only [F, norm_mul, Complex.norm_real, Real.norm_eq_abs, Complex.norm_exp_ofReal_mul_I,
         mul_one]
       exact abs_of_pos (ht.trans_lt hq1)
-    simp only [mem_setOf_eq, this]
+    simp only [mem_ofPred_eq, this]
     exact ⟨hq1, hq2⟩
   exact (hpc.joinedIn _ (hmem _ h₁ h₁') _ (hmem _ h₂ h₂')).mono hsub
 
@@ -86,7 +86,7 @@ theorem separates_meets_of_joinedIn {γ : ℝ → ℂ} {K O : Set ℂ} (hsep : S
     {z : ℂ} (hz : z ∈ K) {a b : ℝ} {p : ℝ → ℂ} (hab : a ≤ b) (hp : ContinuousOn p (Icc a b))
     (hpa : p a = z) (hpb : p b = w) : ∃ t ∈ Icc a b, ∃ σ, p t = γ σ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set f : ℝ → ℂ := fun τ => p (a + τ * (b - a)) with hfdef
   have hmaps : MapsTo (fun τ : ℝ => a + τ * (b - a)) (Icc 0 1) (Icc a b) := by
     intro τ hτ
@@ -117,7 +117,7 @@ theorem continuousOn : ContinuousOn φ V := h.differentiableOn.continuousOn
 /-- `V` is a proper subset of `ℂ` (Liouville). -/
 theorem exists_not_mem : ∃ x, x ∉ V := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hd : Differentiable ℂ φ := fun z =>
     h.differentiableOn.differentiableAt (h.isOpen.mem_nhds (hcon z))
   have hb : Bornology.IsBounded (range φ) := (isBounded_ball (x := (0 : ℂ)) (r := 1)).subset
@@ -163,7 +163,7 @@ theorem exists_joinedIn_escape {t : ℝ} (ht0 : 0 ≤ t) (ht : t < 1) {y : ℂ} 
   have hy1 : ‖φ y‖ < 1 := mem_ball_zero_iff.1 (h.mapsTo hy)
   have hv1 : ‖φ v‖ < 1 := mem_ball_zero_iff.1 (h.mapsTo hvV)
   have hann := joinedIn_annulus ht0 hyt hy1 hvt hv1
-  have hannψ := hann.map_continuousOn (f := ψ)
+  have hannψ := hann.map (f := ψ)
     (h.continuousOn_inv.mono fun u hu => mem_ball_zero_iff.2 hu.2)
   rw [h.left_inv y hy, h.left_inv v hvV] at hannψ
   have hsub : ψ '' {u : ℂ | t < ‖u‖ ∧ ‖u‖ < 1} ⊆ Cᶜ := by
@@ -270,7 +270,7 @@ theorem norm_le_of_modulus_ge {E : Set ℂ} (hE : E ⊆ V) {z₀ : ℂ} (hz₀ :
     (hmod : ENNReal.ofReal m₀ ≤ extWidth volume (loopFamily (V \ E) E V)) :
     ∀ z ∈ E, ‖φ z‖ ≤ 1 - Real.exp (-(2 * π / m₀)) := by
   intro z hz
-  exact norm_le_of_extWidth_ge (A := ball 0 1 \ φ '' E) (K := φ '' E) diff_subset ⟨z₀, hz₀, hφz₀⟩
+  exact norm_le_of_extWidth_ge (A := ball 0 1 \ φ '' E) (K := φ '' E) sdiff_subset ⟨z₀, hz₀, hφz₀⟩
     (image_subset_iff.2 fun e he => h.mapsTo (hE he)) hm₀ (hmod.trans (h.extWidth_le_disc hE))
     (φ z) ⟨z, hz, rfl⟩
 

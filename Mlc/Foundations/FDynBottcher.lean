@@ -460,7 +460,7 @@ theorem bottcher_injOn (c : ℂ) :
   have hA1 : 1 ≤ A := by linarith [norm_nonneg c]
   have hRc : R c ≤ 2 * A := R_le_two_mul c
   intro z hz w hw hzw
-  simp only [Set.mem_setOf_eq] at hz hw
+  simp only [Set.mem_ofPred_eq] at hz hw
   have hzd : z ∈ bottcherDom c := by show R c < ‖z‖; linarith
   have hwd : w ∈ bottcherDom c := by show R c < ‖w‖; linarith
   have hz0 : 0 < ‖z‖ := by linarith

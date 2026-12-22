@@ -106,7 +106,7 @@ theorem abs_diskGreen_sub_log_le {a : ℂ} {ρ : ℝ} (hρ : 0 < ρ) {z : ℂ} (
 theorem setOf_diskGreen_le {a : ℂ} {ρ t : ℝ} (hρ : 0 < ρ) (ht : 0 ≤ t) :
     {z | diskGreen a ρ z ≤ t} = closedBall a (ρ * Real.exp t) := by
   ext z
-  simp only [mem_setOf_eq, mem_closedBall, dist_eq_norm, diskGreen_eq hρ]
+  simp only [mem_ofPred_eq, mem_closedBall, dist_eq_norm, diskGreen_eq hρ]
   rcases (norm_nonneg (z - a)).eq_or_lt with h | h
   · rw [← h, zero_div, Real.log_zero]
     exact ⟨fun _ => by positivity, fun _ => ht⟩
@@ -130,8 +130,8 @@ theorem discModulus_add_le {a : ℂ} {ρ t : ℝ} (hρ : 0 < ρ) (ht : 0 < t)
   unfold discModulus discLoops
   refine extWidth_loopFamily_add_le (measurableSet_ball.diff measurableSet_closedBall)
     (measurableSet_ball.diff measurableSet_closedBall) ?_
-    (diff_subset_diff_right (closedBall_subset_closedBall hlt.le))
-    (diff_subset_diff hsub (subset_refl _)) (closedBall_subset_closedBall hlt.le) subset_rfl
+    (sdiff_subset_sdiff_right (closedBall_subset_closedBall hlt.le))
+    (sdiff_subset_sdiff hsub (subset_refl _)) (closedBall_subset_closedBall hlt.le) subset_rfl
     subset_rfl hsub
   rw [Set.disjoint_left]
   rintro z ⟨-, hz⟩ ⟨hz', -⟩

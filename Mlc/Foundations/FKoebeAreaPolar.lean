@@ -90,7 +90,7 @@ theorem volume_starRegion_le (b : ℂ) {R D : ℝ} (hR : 0 < R) (hRB : ‖b‖ �
     rw [smul_eq_mul, polarCoord_symm_eq_circleMap]
     congr 1
     have hmem : circleMap 0 p.1 p.2 ∈ starRegion b R D ↔ p ∈ Q := by
-      simp only [starRegion, mem_setOf_eq, hQ, τ, α]
+      simp only [starRegion, mem_ofPred_eq, hQ, τ, α]
       rw [norm_circleMap_zero, abs_of_pos hp.1, angTerm_circleMap b hp.1, hK]
       constructor <;> intro h <;> linarith
     by_cases h : p ∈ Q

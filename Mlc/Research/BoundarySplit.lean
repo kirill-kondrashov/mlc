@@ -70,7 +70,7 @@ def wildPart {ι : Type*} (E : Set ℂ) (γ : ι → ℝ → ℂ) : Set ℂ :=
   E \ ⋃ i, range (γ i)
 
 lemma wildPart_subset {ι : Type*} (E : Set ℂ) (γ : ι → ℝ → ℂ) : wildPart E γ ⊆ E :=
-  diff_subset
+  sdiff_subset
 
 /-- **The extra dimension lies off the loops.** If `E` has Hausdorff dimension `d > 1`, the part of
 `E` outside countably many `C¹` loops has dimension `d`: the loops, of dimension at most `1`, carry
@@ -161,7 +161,7 @@ theorem exists_class_dimH_eq_two (G : Geometry) :
   have h2 : dimH (⋃ k : BoundaryClass,
       {c ∈ frontier MLC.Quadratic.MandelbrotSet | G.cls c = k}) = 2 := hU ▸ hS
   rw [dimH_iUnion] at h2
-  haveI : Nonempty BoundaryClass := ⟨BoundaryClass.finite⟩
+  have : Nonempty BoundaryClass := ⟨BoundaryClass.finite⟩
   obtain ⟨k, hk⟩ := exists_eq_ciSup_of_finite
     (f := fun k : BoundaryClass =>
       dimH {c ∈ frontier MLC.Quadratic.MandelbrotSet | G.cls c = k})

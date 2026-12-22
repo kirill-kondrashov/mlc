@@ -144,7 +144,7 @@ theorem hypDistOn_le_of_grotzsch (hG : GrotzschBound) {Ω Ω' : Set ℂ} (hΩ : 
   have hKconn : IsConnected K := (isConnected_range hj.somePath.continuous).image _ hφL
   have hmonoK : extWidth volume (loopFamily (ball 0 1 \ (φ : ℂ → ℂ) '' Ω') ((φ : ℂ → ℂ) '' Ω')
       (ball 0 1)) ≤ extWidth volume (loopFamily (ball 0 1 \ K) K (ball 0 1)) :=
-    extWidth_mono (loopFamily_mono (diff_subset_diff_right (image_mono hLsub)) (image_mono hLsub)
+    extWidth_mono (loopFamily_mono (sdiff_subset_sdiff_right (image_mono hLsub)) (image_mono hLsub)
       subset_rfl)
   have hw := ((hmod.trans (hcc.extWidth_le_disc hΩ')).trans hmonoK).trans
     (hG K hKsub hKc hKconn ⟨c, hcL, hφ0⟩ (φ c') ⟨c', hc'L, rfl⟩ h0)

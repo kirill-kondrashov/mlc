@@ -145,7 +145,7 @@ def paraSector (θ₁ θ₂ : ℝ) : Set ℂ :=
 lemma continuousOn_paraRay_joint :
     ContinuousOn (fun p : ℝ × ℝ => paraRay p.1 p.2) {p : ℝ × ℝ | 1 < p.2} :=
   continuousOn_psiM.comp continuous_paraRayPt_joint.continuousOn
-    (fun p hp => one_lt_norm_paraRayPt hp)
+    (fun _ hp => one_lt_norm_paraRayPt hp)
 
 lemma isPreconnected_paraSector (θ₁ θ₂ : ℝ) : IsPreconnected (paraSector θ₁ θ₂) := by
   refine ((convex_Ioo θ₁ θ₂).prod (convex_Ioi 1)).isPreconnected.image _ ?_

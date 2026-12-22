@@ -233,7 +233,7 @@ lemma exists_pos_green_of_piece_zero (h : IsInvBottcher c ψ) (d : RayData c ψ)
     ∃ y ∈ (d.toBase h hρ).piece 0 x, 0 < green_function c y := by
   set B := d.toBase h hρ with hB
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hUK : ∀ y ∈ B.piece 0 x, y ∈ K c := fun y hy =>
     (green_function_eq_zero_iff_mem_K c y).1 (le_antisymm (hno y hy) (green_function_nonneg c y))
   have hxU : x ∈ B.piece 0 x := B.mem_piece_self hx

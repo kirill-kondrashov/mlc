@@ -120,7 +120,7 @@ theorem shrinking_forall_or_dense_compl [TopologicalSpace S] [DiscreteTopology S
   have hIN : ∀ i ∈ I, i < N := fun i hi => Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)
   set c : ℕ → S := fun i => if i < N then a i else b (i - N) with hc
   refine ⟨c, hIU fun i hi => ?_, fun hcS => hb ?_⟩
-  · have : c i = a i := if_pos (hIN i hi)
+  · have : c i = a i := ite_eq_left (hIN i hi)
     rw [this]
     exact (hu i hi).2
   · have htail : (fun i => c (N + i)) = b := by
@@ -141,7 +141,7 @@ theorem measurableSet_reaches (k : ℕ) : MeasurableSet (Reaches (S := S) ι X k
         ((fun (a : ℕ → S) (i : Fin n) => a i) '' {a | diam
           (copyOf (X := X) (prefixProd (ι ∘ a) n)) < 1 / ((k : ℝ) + 1)}) := by
     ext a
-    simp only [Reaches, mem_setOf_eq, mem_iUnion, mem_preimage, mem_image]
+    simp only [Reaches, mem_ofPred_eq, mem_iUnion, mem_preimage, mem_image]
     refine exists_congr fun n => ⟨fun h => ⟨a, h, rfl⟩, ?_⟩
     rintro ⟨b, hb, hba⟩
     rwa [prefixProd_congr (a := ι ∘ a) (b := ι ∘ b) fun i hi => by
@@ -170,7 +170,7 @@ theorem shrinking_measure_zero_or_one
   rw [limsup_eq_iInf_iSup_of_nat, MeasurableSpace.measurableSet_iInf]
   intro n
   have hmeas : @Measurable _ _ (⨆ i ≥ n, s i) _ (fun (a : ℕ → S) i => a (n + i)) := by
-    refine @measurable_pi_lambda _ _ _ (⨆ i ≥ n, s i) _ _ fun i => ?_
+    refine @Measurable.of_eval _ _ _ (⨆ i ≥ n, s i) _ _ fun i => ?_
     refine Measurable.of_comap_le ?_
     exact le_iSup₂ (f := fun j (_ : j ≥ n) => s j) (n + i) (Nat.le_add_right n i)
   have heq : Shrinking (S := S) ι X =

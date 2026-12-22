@@ -73,7 +73,7 @@ theorem exists_isInvBottcher {c : ℂ} (hc : c ∈ MandelbrotSet) : ∃ ψ, IsIn
       have := Real.exp_pos C; have := Real.add_one_le_exp C; linarith
     have hzR : R c < ‖ψ w‖ := by
       by_contra hle
-      push_neg at hle
+      push Not at hle
       have hG := hC (ψ w) (by simpa using hle)
       rw [Real.norm_eq_abs, abs_of_nonneg (green_function_nonneg c _), hgreen w hw0] at hG
       have : Real.exp C < ‖w‖ := by linarith
@@ -177,7 +177,7 @@ theorem IsInvBottcher.oscillation_small (h : IsInvBottcher c ψ) (α : ℝ) {E :
       ‖ψ (Complex.exp ((α : ℂ) * I + ((v / N : ℝ) : ℂ))) -
         ψ (Complex.exp ((α : ℂ) * I + ((v' / N : ℝ) : ℂ)))‖ ≤ ε := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   choose N hN v hv v' hv' hlt using hcon
   set Ns : ℕ → ℝ := fun j => N ((j : ℝ) + 1) with hNs
   have hNs1 : ∀ j : ℕ, (j : ℝ) + 1 ≤ Ns j := fun j => hN _
@@ -531,7 +531,7 @@ theorem IsInvBottcher.extRay_lands_preperiodic (h : IsInvBottcher c ψ) (θ : �
 /-- Every rational is preperiodic under doubling modulo `1`. -/
 lemma exists_preperiodic_rat (q : ℚ) :
     ∃ k p : ℕ, 1 ≤ p ∧ ∃ m : ℤ, (2 : ℝ) ^ (k + p) * (q : ℝ) = 2 ^ k * q + m := by
-  haveI : NeZero q.den := ⟨q.den_nz⟩
+  have : NeZero q.den := ⟨q.den_nz⟩
   obtain ⟨a, b, hab, heq⟩ := Finite.exists_ne_map_eq_of_infinite
     (fun j : ℕ => (((2 : ℤ) ^ j * q.num : ℤ) : ZMod q.den))
   wlog hlt : a < b generalizing a b

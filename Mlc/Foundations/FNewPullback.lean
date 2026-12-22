@@ -43,7 +43,7 @@ theorem pullback_eqOn {f : X → X} {g ginv : Y → Y} {U Z : Set X} [DecidableP
   | zero => intro z _; rfl
   | succ n ih =>
     intro z hz
-    simp only [pullbackSeq, if_pos (hZU hz), ih (hZ z hz), hconj z hz, hinv z hz]
+    simp only [pullbackSeq, ite_eq_left (hZU hz), ih (hZ z hz), hconj z hz, hinv z hz]
 
 /-- Every pointwise limit of a subsequence of the pullback sequence (DLS extract it by compactness
 of qc maps of bounded dilatation) agrees with `h₀` on the central object. -/

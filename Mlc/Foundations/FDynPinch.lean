@@ -39,7 +39,7 @@ theorem fc_iterate_fibre_finite (c : ℂ) (m : ℕ) (a : ℂ) : {w : ℂ | (fc c
     have hsub : {w : ℂ | (fc c)^[m + 1] w = a} ⊆
         ⋃ v ∈ {v : ℂ | (fc c)^[m] v = a}, {w : ℂ | fc c w = v} := by
       intro w hw
-      simp only [mem_iUnion, mem_setOf_eq]
+      simp only [mem_iUnion, mem_ofPred_eq]
       exact ⟨fc c w, by simpa [Function.iterate_succ_apply] using hw, rfl⟩
     refine Set.Finite.subset ((ih a).biUnion fun v _ => ?_) hsub
     have := encard_fc_fibre_le c v
@@ -56,7 +56,7 @@ def pinchSet (m k : ℕ) : Set ℂ := closure (B.piece (m + k) 0) \ B.piece m 0
 
 lemma genuine_iff_pinchSet_empty (m k : ℕ) : B.Genuine m k ↔ B.pinchSet m k = ∅ := by
   unfold Genuine pinchSet
-  rw [Set.diff_eq_empty]
+  rw [Set.sdiff_eq_empty]
 
 /-- A point of the domain of depth `m` is not mapped by `f^m` into `Γ`. -/
 lemma iterate_not_mem_Γ_of_mem_piece {m : ℕ} {x z : ℂ} (hz : z ∈ B.piece m x) :

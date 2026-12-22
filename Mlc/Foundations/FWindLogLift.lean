@@ -66,11 +66,11 @@ theorem exists_log_of_loops {U : Set ℂ} (hU : IsOpen U) (hUc : IsConnected U) 
     (hloop : ∀ κ q : C(𝕀, ℂ), (∀ t, κ t ∈ U) → κ 0 = κ 1 → (∀ t, q t = h (κ t)) →
       windingNumber q 0 = 0) :
     ∃ L : ℂ → ℂ, ContinuousOn L U ∧ ∀ z ∈ U, exp (L z) = h z := by
-  haveI : PathConnectedSpace U :=
+  have : PathConnectedSpace U :=
     isPathConnected_iff_pathConnectedSpace.mp ((hU.isConnected_iff_isPathConnected).mp hUc)
-  haveI : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
+  have : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
   obtain ⟨a₀⟩ : Nonempty U := hUc.nonempty.to_subtype
-  let f : C(U, ℂ) := ⟨fun a => h a, hh.restrict⟩
+  let f : C(U, ℂ) := ⟨fun a => h a, hh.domRestrict⟩
   have hf : ∀ a, f a ≠ 0 := fun a => hh0 a a.2
   have hind : ∀ γ γ' : C(𝕀, U), γ 0 = a₀ → γ' 0 = a₀ → γ 1 = γ' 1 →
       logChange (f.comp γ) 0 = logChange (f.comp γ') 0 := by
@@ -110,12 +110,12 @@ theorem exists_log_of_loops {U : Set ℂ} (hU : IsOpen U) (hUc : IsConnected U) 
   obtain ⟨F, hF⟩ := exists_continuous_log_of_pathIndependent f hf a₀ hind
   classical
   refine ⟨fun z => if hz : z ∈ U then F ⟨z, hz⟩ else 0, ?_, fun z hz => ?_⟩
-  · rw [continuousOn_iff_continuous_restrict]
+  · rw [continuousOn_iff_continuous_domRestrict]
     convert F.continuous using 1
     funext z
     simp [z.2]
   · show cexp (if hz : z ∈ U then F ⟨z, hz⟩ else 0) = h z
-    rw [dif_pos hz]; exact hF ⟨z, hz⟩
+    rw [dite_eq_left hz]; exact hF ⟨z, hz⟩
 
 /-- **Holomorphic logarithms from winding numbers.** If moreover `h` is holomorphic on `U`, the
 logarithm is holomorphic. -/

@@ -240,7 +240,7 @@ theorem expGrowth_of_dilatation_chain {T : WidthTower} {D Wm : ℕ → ℝ} {Δ 
   have hP0 : 0 ≤ ∏ j ∈ range k, D j := Finset.prod_nonneg fun j _ => hD0 j
   have hWm0 : 0 ≤ Wm k := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have h1 := hdist k
     have h2 := T.width_pos k
     nlinarith [mul_nonneg hP0 (neg_nonneg.2 hneg.le)]

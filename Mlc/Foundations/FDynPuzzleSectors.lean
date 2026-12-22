@@ -218,12 +218,12 @@ theorem puzzle_depth0_ge_card (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : 
   have hmem : ∀ i : Fin d.Θ.card, (e i : ℚ) ∈ d.Θ := fun i => Finset.orderEmbOfFin_mem _ _ i
   refine puzzle_depth0_ge_sectors h d hρ hq t ?_ ?_ ?_
   · intro i hi
-    simp only [ht, dif_pos hi]
+    simp only [ht, dite_eq_left hi]
     by_cases hi1 : i + 1 < d.Θ.card
-    · rw [dif_pos hi1]
+    · rw [dite_eq_left hi1]
       exact_mod_cast e.strictMono (show (⟨i, hi⟩ : Fin d.Θ.card) < ⟨i + 1, hi1⟩ from by
         simp [Fin.lt_def])
-    · rw [dif_neg hi1]
+    · rw [dite_eq_right hi1]
       have h1 := (h01 _ (hmem ⟨i, hi⟩)).2
       have h2 := (h01 _ (hmem ⟨0, hq⟩)).1
       have h1' : ((e ⟨i, hi⟩ : ℚ) : ℝ) < 1 := by exact_mod_cast h1

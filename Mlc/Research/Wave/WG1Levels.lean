@@ -39,7 +39,7 @@ theorem width_le_of_filled_subset (T₁ T₂ : MLC.Research.LevelTower) (k : ℕ
   have hfam : loopFamily (T₁.target k \ T₁.filled k) (T₁.filled k) (T₁.target k) ⊆
       loopFamily (T₂.target k \ T₂.filled k) (T₂.filled k) (T₂.target k) := by
     rw [htarget]
-    exact loopFamily_mono (diff_subset_diff_right hsub) hsub subset_rfl
+    exact loopFamily_mono (sdiff_subset_sdiff_right hsub) hsub subset_rfl
   have hmod : T₁.modulus k ≤ T₂.modulus k := extWidth_mono hfam
   rw [T₁.modulus_eq k, T₂.modulus_eq k] at hmod
   have h2 : ENNReal.ofReal (T₂.width k) ≤ ENNReal.ofReal (T₁.width k) :=

@@ -62,7 +62,7 @@ theorem inv_ge_of_deriv_le {a a' : ℝ → ℝ} {μ t : ℝ} (hμ : 0 < μ) (ht 
         nlinarith [hineq s hs]
       linarith
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set ε : ℝ := (t * μ - (a t)⁻¹) / (2 * μ) with hε
   have hεpos : 0 < ε := div_pos (by linarith) (by positivity)
   set s : ℝ := min ε (t / 2) with hsdef
@@ -260,7 +260,7 @@ theorem widest_wave {S : Set ℝ} (hbdd : BddAbove S) (hne : S.Nonempty) {c₁ c
     (hdich : ∀ w ∈ S, w ≤ c₁ * V ∨ ∃ w' ∈ S, 4 / 3 * w - c₂ ≤ w') :
     ∀ w ∈ S, w ≤ max (3 * c₂) (c₁ * V) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨w₀, hw₀, hlt⟩ := hcon
   set M : ℝ := max (3 * c₂) (c₁ * V) with hM
   set s : ℝ := sSup S with hs

@@ -119,7 +119,7 @@ theorem dist_lt_of_scaling_const (R : ℕ → X → X) (P : ℕ → Set X) (hP :
     linarith
   have hpos : 0 < lam ^ n := pow_pos (by linarith) n
   by_contra hge
-  push_neg at hge
+  push Not at hge
   have : ε * lam ^ n ≤ lam ^ n * dist x y := by nlinarith
   nlinarith
 
@@ -175,10 +175,10 @@ theorem tendsto_prod_of_infinitely_many_two_le {lam : ℕ → ℝ} (h1 : ∀ k, 
     | succ n ih =>
       rw [Finset.prod_range_succ, Finset.range_add_one, Finset.filter_insert]
       by_cases h2 : 2 ≤ lam n
-      · rw [if_pos h2, Finset.card_insert_of_notMem (by simp), pow_succ]
+      · rw [ite_eq_left h2, Finset.card_insert_of_notMem (by simp), pow_succ]
         have := hprod_pos n
         nlinarith
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         have := hprod_pos n
         nlinarith [h1 n]
   refine tendsto_atTop_atTop_of_monotone hmono fun B => ?_
@@ -219,7 +219,7 @@ theorem dist_lt_of_scaling_infinitely_many (R : ℕ → X → X) (P : ℕ → Se
   have h3 := hN n hn
   have hpos : 0 < ∏ k ∈ range n, lam k := Finset.prod_pos fun k _ => lt_of_lt_of_le one_pos (h1 k)
   by_contra hge
-  push_neg at hge
+  push Not at hge
   have : (∏ k ∈ range n, lam k) * ε ≤ (∏ k ∈ range n, lam k) * dist x y := by nlinarith
   have h4 : D < (∏ k ∈ range n, lam k) * ε := (div_lt_iff₀ hε).mp h3
   linarith

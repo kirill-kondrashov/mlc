@@ -116,7 +116,7 @@ theorem total_le_pow {P : ℕ} (hP : ∀ s, s ≤ C.n → C.rel s ≤ P) : C.tot
 theorem long_or_large {N P : ℕ} (hbig : P ^ N < C.total) :
     N ≤ C.n ∨ ∃ s, s ≤ C.n ∧ P < C.rel s := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hN, hP⟩ := hcon
   have hP' : ∀ s, s ≤ C.n → C.rel s ≤ P := hP
   have hP1 : 1 ≤ P := by
@@ -243,7 +243,7 @@ theorem rel_unbounded_iff (B : Blocks T F) : (∀ P : ℕ, ∃ m, P < T.rel m) �
     exact absurd (hP m) (not_le.2 hm)
   · intro h P
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact h ⟨P, hcon⟩
 
 /-- **The period over a block is the total period of its chain.** -/

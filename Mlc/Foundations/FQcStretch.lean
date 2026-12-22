@@ -98,13 +98,13 @@ lemma stretch_image_eq {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (P : ℂ → Prop) 
   ext w
   constructor
   · rintro ⟨z, hz, rfl⟩
-    simpa [mem_setOf_eq, stretchCLM_comp hs.ne' ht.ne'] using hz
+    simpa [mem_ofPred_eq, stretchCLM_comp hs.ne' ht.ne'] using hz
   · intro hw
     refine ⟨stretchCLM s⁻¹ t⁻¹ w, hw, ?_⟩
     have := stretchCLM_comp (inv_ne_zero hs.ne') (inv_ne_zero ht.ne') w
     rwa [inv_inv, inv_inv] at this
 
-lemma inv_mul_mem_Icc {s a x : ℝ} (hs : 0 < s) (ha : 0 < a) :
+lemma inv_mul_mem_Icc {s a x : ℝ} (hs : 0 < s) (_ha : 0 < a) :
     s⁻¹ * x ∈ Icc 0 a ↔ x ∈ Icc 0 (s * a) := by
   simp only [mem_Icc]
   constructor
@@ -123,7 +123,7 @@ lemma stretch_image_closedRect {a b s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : 0
   have := stretch_image_eq hs ht (fun z => z.re ∈ Icc 0 a ∧ z.im ∈ Icc 0 b)
   rw [closedRect, this, closedRect]
   ext w
-  simp only [mem_setOf_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
+  simp only [mem_ofPred_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
     inv_mul_mem_Icc ht hb]
 
 lemma stretch_image_leftSide {a b s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : 0 < s) (ht : 0 < t) :
@@ -131,7 +131,7 @@ lemma stretch_image_leftSide {a b s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : 0 <
   have := stretch_image_eq hs ht (fun z => z ∈ closedRect 0 a 0 b ∧ z.re = 0)
   rw [leftSide, this, leftSide]
   ext w
-  simp only [closedRect, mem_setOf_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
+  simp only [closedRect, mem_ofPred_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
     inv_mul_mem_Icc ht hb, mul_eq_zero, inv_eq_zero, hs.ne', false_or]
 
 lemma stretch_image_rightSide {a b s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : 0 < s)
@@ -140,7 +140,7 @@ lemma stretch_image_rightSide {a b s t : ℝ} (ha : 0 < a) (hb : 0 < b) (hs : 0 
   have := stretch_image_eq hs ht (fun z => z ∈ closedRect 0 a 0 b ∧ z.re = a)
   rw [rightSide, this, rightSide]
   ext w
-  simp only [closedRect, mem_setOf_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
+  simp only [closedRect, mem_ofPred_eq, stretchCLM_re, stretchCLM_im, inv_mul_mem_Icc hs ha,
     inv_mul_mem_Icc ht hb]
   constructor
   · rintro ⟨h1, h2⟩

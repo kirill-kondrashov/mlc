@@ -142,12 +142,12 @@ theorem exists_first_record (T : MLC.Research.WidthTower) (M : ℝ) (hunb : ¬ T
     ∃ m, M < T.width m ∧ ∀ i < m, T.width i ≤ M := by
   have hunb' : ∃ k, M < T.width k := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hunb ⟨M, h⟩
   classical
   refine ⟨Nat.find hunb', Nat.find_spec hunb', fun i hi => ?_⟩
   have := Nat.find_min hunb' hi
-  push_neg at this
+  push Not at this
   exact this
 
 /-- **A priori bounds from the pull-off alternative and the exponential bound** (bounded type, the
@@ -162,7 +162,7 @@ theorem aPrioriBounds_of_pullOff_expGrowth (T : MLC.Research.WidthTower) {n : �
   obtain ⟨m, hm, hbelow⟩ := exists_first_record T M hunb
   have hmn : n ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -229,7 +229,7 @@ theorem aPrioriBounds_of_pullOffs_cap (T : MLC.Research.WidthTower) {P₀ : ℕ}
   obtain ⟨m, hm, hbelow⟩ := exists_first_record T M hunb
   have hmn : n ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -245,7 +245,7 @@ theorem aPrioriBounds_of_pullOffs_cap (T : MLC.Research.WidthTower) {P₀ : ℕ}
       have hjump := pullOff_jumps_at_record T h hn' (lt_of_le_of_lt hK₀M hM') hrec'
       refine ⟨?_, hjump⟩
       by_contra hbig
-      push_neg at hbig
+      push Not at hbig
       have hw := T.width_pos m'
       have hJ₀ : T.Jumps C₀ m' := by
         unfold MLC.Research.WidthTower.Jumps at hjump ⊢
@@ -286,7 +286,7 @@ theorem aPrioriBounds_of_pullOffs_tails (T : MLC.Research.WidthTower) {P₀ : �
   obtain ⟨m, hm, hbelow⟩ := exists_first_record T M hunb
   have hmn : n ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -302,7 +302,7 @@ theorem aPrioriBounds_of_pullOffs_tails (T : MLC.Research.WidthTower) {P₀ : �
   by_cases hsmall : T.rel m ≤ P₀
   · have h1 := hΔ m hsmall
     nlinarith
-  · push_neg at hsmall
+  · push Not at hsmall
     have hJ₀ : T.Jumps C₀ m := by
       unfold MLC.Research.WidthTower.Jumps
       have := mul_le_mul_of_nonneg_right hCC₀ hw.le

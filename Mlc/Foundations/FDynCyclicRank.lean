@@ -66,7 +66,7 @@ theorem rank_rotation (hmap : ∀ t ∈ L, σ t ∈ L)
       intro u hu; exact Finset.mem_coe.2 (Finset.mem_filter.1 (Finset.mem_coe.1 hu)).1))]
   rw [key (σ t)]
   by_cases hc : t ≤ cut
-  · rw [if_pos hc, add_zero]
+  · rw [ite_eq_left hc, add_zero]
     have hU : L.filter (fun u => σ u < σ t) = L.filter (· < t) ∪ L.filter (cut < ·) := by
       ext u
       simp only [Finset.mem_filter, Finset.mem_union]
@@ -82,7 +82,7 @@ theorem rank_rotation (hmap : ∀ t ∈ L, σ t ∈ L)
     · rfl
     · rw [Finset.disjoint_filter]
       intro u _ h1 h2; linarith
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     have hc' : cut < t := not_le.1 hc
     have hU : L.filter (fun u => σ u < σ t) = L.filter (fun u => cut < u ∧ u < t) := by
       ext u

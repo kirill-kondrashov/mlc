@@ -52,9 +52,9 @@ theorem ePt_ne_of_lt {x y : ℝ} (h₁ : y < x) (h₂ : x < y + 2 * π) : ePt x 
     have := congrArg Complex.im hn
     simpa using this
   have hpos : (0 : ℝ) < n := by
-    by_contra hc; push_neg at hc; nlinarith [Real.pi_pos]
+    by_contra hc; push Not at hc; nlinarith [Real.pi_pos]
   have hlt : (n : ℝ) < 1 := by
-    by_contra hc; push_neg at hc; nlinarith [Real.pi_pos]
+    by_contra hc; push Not at hc; nlinarith [Real.pi_pos]
   have h1 : (0 : ℤ) < n := by exact_mod_cast hpos
   have h2 : n < (1 : ℤ) := by exact_mod_cast hlt
   omega
@@ -157,7 +157,7 @@ theorem interleaved_paths_meet {α θc β θd : ℝ} (h₁ : α < θc) (h₂ : �
     (hγ₁ : ∀ t, γ₁ t ∈ closedBall (0 : ℂ) 1) (hγ₂ : ∀ t, γ₂ t ∈ closedBall (0 : ℂ) 1) :
     ∃ s t, γ₁ s = γ₂ t := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hn₁ : ∀ s, ‖γ₁ s‖ ≤ 1 := fun s => by simpa using hγ₁ s
   have hn₂ : ∀ t, ‖γ₂ t‖ ≤ 1 := fun t => by simpa using hγ₂ t
   -- the two outer paths from `b` to `a`
@@ -374,7 +374,7 @@ theorem interleaved_paths_meet_closedBall {z₀ : ℂ} {r : ℝ} (hr : 0 < r) {�
     (fun t => hmem _ (hγ₁ t)) (fun t => hmem _ (hγ₂ t))
   refine ⟨s, t, ?_⟩
   have h' : (γ₁ s - z₀) / r = (γ₂ t - z₀) / r := h
-  rw [div_left_inj' hr', sub_left_inj] at h'
+  rw [div_left_inj₀ hr', sub_left_inj] at h'
   exact h'
 
 end MLC.Foundations.Wind

@@ -150,7 +150,7 @@ lemma sideOn_cover_of_mem {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂) (h21 : θ₂
   · exact Or.inr (Or.inl ⟨hc₀, w, φ, s₀, T1, T2, hs₀, hφ.1, hφ.2, J⟩)
 
 /-- A parameter outside `M` off the two parameter rays is on one of the two sides. -/
-lemma sideOn_cover_of_not_mem {θ₁ θ₂ : ℝ} (h12 : θ₁ < θ₂) (h21 : θ₂ < θ₁ + 1) {c : ℂ}
+lemma sideOn_cover_of_not_mem {θ₁ θ₂ : ℝ} (_h12 : θ₁ < θ₂) (_h21 : θ₂ < θ₁ + 1) {c : ℂ}
     (hc : c ∉ MandelbrotSet)
     (hoff : ∀ ξ r : ℝ, 1 < r → paraRay ξ r = c → ∀ m : ℤ, ξ ≠ θ₁ + m ∧ ξ ≠ θ₂ + m) :
     SideOn θ₁ θ₂ θ₁ θ₂ c ∨ SideOn θ₁ θ₂ θ₂ (θ₁ + 1) c := by

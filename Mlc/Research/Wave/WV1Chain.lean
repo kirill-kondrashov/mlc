@@ -122,7 +122,7 @@ theorem cont_le_pow (H D : ℕ) (l : List ℕ) (h1 : ∀ x ∈ l, 1 ≤ x) (hH :
     (hD : l.length ≤ D) : cont l ≤ (H + 1) ^ D := by
   calc cont l ≤ (l.map (· + 1)).prod := cont_le_prod_succ l h1
     _ ≤ (H + 1) ^ (l.map (· + 1)).length :=
-        List.prod_le_pow_card _ _ (fun x hx => by
+        List.prod_le_pow_length _ _ (fun x hx => by
           obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
           exact Nat.succ_le_succ (hH y hy))
     _ = (H + 1) ^ l.length := by rw [List.length_map]
@@ -206,14 +206,14 @@ theorem two_pow_le_chainPeriod : ∀ qs : List ℕ, (∀ q ∈ qs, 2 ≤ q) →
 
 theorem chainPeriod_le_pow {Q : ℕ} {qs : List ℕ} (h : ∀ q ∈ qs, q ≤ Q) :
     chainPeriod qs ≤ Q ^ qs.length :=
-  List.prod_le_pow_card _ _ h
+  List.prod_le_pow_length _ _ h
 
 /-- A big period comes from a large step or from a long chain. -/
 theorem length_or_large_of_period_big {N Q : ℕ} {qs : List ℕ} (hN : N ≤ chainPeriod qs) :
     (∃ q ∈ qs, Q < q) ∨ N ≤ Q ^ qs.length := by
   by_cases h : ∃ q ∈ qs, Q < q
   · exact Or.inl h
-  · push_neg at h
+  · push Not at h
     exact Or.inr (hN.trans (chainPeriod_le_pow h))
 
 /-- A large step makes the period big. -/

@@ -114,7 +114,7 @@ theorem isCompact_exhaustion (U : Set ℂ) (n : ℕ) : IsCompact (exhaustion U n
   apply Metric.isCompact_of_isClosed_isBounded
   · have h1 : IsClosed {z : ℂ | ‖z‖ ≤ n} := isClosed_le continuous_norm continuous_const
     have h2 : IsClosed {z : ℂ | ∀ w ∉ U, ((n : ℝ) + 1)⁻¹ ≤ dist z w} := by
-      simp only [setOf_forall]
+      simp only [ofPred_forall]
       exact isClosed_iInter fun w => isClosed_iInter fun _ =>
         isClosed_le continuous_const (continuous_id.dist continuous_const)
     exact h1.inter h2
@@ -165,7 +165,7 @@ theorem montel {U : Set ℂ} (hU : IsOpen U) {f : ℕ → ℂ → ℂ}
     ∃ g : ℂ → ℂ, ∃ φ : ℕ → ℕ, StrictMono φ ∧
       TendstoLocallyUniformlyOn (fun n => f (φ n)) g atTop U ∧ DifferentiableOn ℂ g U := by
   set 𝔖 : Set (Set ℂ) := range (exhaustion U) with h𝔖
-  haveI : IsCountablyGenerated (uniformity (UniformOnFun ℂ ℂ 𝔖)) :=
+  have : IsCountablyGenerated (uniformity (UniformOnFun ℂ ℂ 𝔖)) :=
     UniformOnFun.isCountablyGenerated_uniformity 𝔖 (t := exhaustion U)
       (fun n => mem_range_self n) (exhaustion_mono U) (by rintro _ ⟨n, rfl⟩; exact ⟨n, le_rfl⟩)
   set s : Set (UniformOnFun ℂ ℂ 𝔖) := range (fun n => UniformOnFun.ofFun 𝔖 (f n)) with hs

@@ -120,10 +120,10 @@ theorem windingNumber_polyLoop {p : ℂ[X]} (hp : p ≠ 0) (c : ℂ) {R : ℝ}
       rw [Multiset.map_cons, Multiset.sum_cons, Multiset.filter_cons,
         ih (fun r hr => h r (Multiset.mem_cons_of_mem hr))]
       by_cases ha : ‖a - c‖ < |R|
-      · rw [if_pos ha, windingNumber_circleLoop_of_lt c 1 ha]; simp; ring
+      · rw [ite_eq_left ha, windingNumber_circleLoop_of_lt c 1 ha]; simp; ring
       · have ha' : |R| < ‖a - c‖ :=
           lt_of_le_of_ne (not_lt.mp ha) (Ne.symm (h a (Multiset.mem_cons_self a s)))
-        rw [if_neg ha, windingNumber_circleLoop_of_gt c 1 ha']; simp
+        rw [ite_eq_right ha, windingNumber_circleLoop_of_gt c 1 ha']; simp
   exact key _ hon
 
 /-- The number of roots in a set, counted with multiplicity, as a sum of root multiplicities. -/
@@ -210,7 +210,7 @@ theorem windingNumber_polyLoop_eq_natDegree (p : ℂ[X]) (hn : 1 ≤ p.natDegree
 degree `≥ 1` has a root. -/
 theorem exists_root_of_winding {p : ℂ[X]} (hn : 1 ≤ p.natDegree) : ∃ z, p.eval z = 0 := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   obtain ⟨R₀, hR₀, hwind⟩ := windingNumber_polyLoop_eq_natDegree p hn
   let H : C(𝕀 × 𝕀, ℂ) := ⟨fun x => p.eval ((x.2 : ℂ) * circleLoop 0 R₀ 1 x.1), by fun_prop⟩
   have := windingNumber_eq_of_homotopy H (z := 0) (fun x => hno _)

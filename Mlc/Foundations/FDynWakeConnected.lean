@@ -16,7 +16,7 @@ namespace MLC.Quadratic
 noncomputable section
 
 /-- A punctured disc is preconnected: it is the image of `(0, ε) × ℝ` under polar coordinates. -/
-lemma isPreconnected_ball_diff_center (a : ℂ) {ε : ℝ} (hε : 0 < ε) :
+lemma isPreconnected_ball_diff_center (a : ℂ) {ε : ℝ} (_hε : 0 < ε) :
     IsPreconnected (ball a ε \ {a}) := by
   have hc : IsPreconnected ((fun p : ℝ × ℝ => a + (p.1 : ℂ) * Complex.exp ((p.2 : ℂ) * I)) ''
       (Ioo 0 ε ×ˢ (univ : Set ℝ))) :=
@@ -230,13 +230,13 @@ lemma continuousOn_rayArc (h : RayToInfty g x) (a : ℂ) (hxa : x ≠ a) (ha : �
 
 /-- The arc from `∞` to the landing point, after the inversion. -/
 def arc (h : RayToInfty g x) (a : ℂ) (hxa : x ≠ a) (ha : ∀ r, 1 < r → g r ≠ a) : C(unitInterval, ℂ) :=
-  ⟨fun s => rayArc a g x s, (h.continuousOn_rayArc a hxa ha).restrict⟩
+  ⟨fun s => rayArc a g x s, (h.continuousOn_rayArc a hxa ha).domRestrict⟩
 
 lemma rayArc_ne_zero (a : ℂ) (hxa : x ≠ a) (ha : ∀ r, 1 < r → g r ≠ a) {s : ℝ} (hs : 0 < s)
     (hs1 : s ≤ 1) : rayArc a g x s ≠ 0 := by
   have hs0 : ¬ s ≤ 0 := not_le.mpr hs
   unfold rayArc
-  rw [if_neg hs0]
+  rw [ite_eq_right hs0]
   split_ifs with h1
   · exact inv_ne_zero (sub_ne_zero.mpr hxa)
   · exact inv_ne_zero (sub_ne_zero.mpr (ha _ ((one_lt_div hs).mpr (lt_of_le_of_ne hs1
@@ -261,18 +261,18 @@ lemma arc_injective (h : RayToInfty g x) (a : ℂ) (hxa : x ≠ a) (ha : ∀ r, 
       rw [hst']; simp [rayArc, ht0]
     · have hs1 := hs.2
       have ht1 := ht.2
-      simp only [rayArc, hs0, ht0, if_false] at hst'
+      simp only [rayArc, hs0, ht0, ite_false] at hst'
       by_cases h1 : 1 ≤ s <;> by_cases h2 : 1 ≤ t
       · exact le_antisymm hs1 h1 ▸ (le_antisymm ht1 h2).symm
       · exfalso
-        simp only [h1, h2, if_true, if_false] at hst'
+        simp only [h1, h2, ite_true, ite_false] at hst'
         exact h.ne _ ((one_lt_div (lt_of_not_ge ht0)).mpr (lt_of_le_of_ne ht1
           (fun e => h2 (e ▸ le_refl _)))) (invAt_injective a hst').symm
       · exfalso
-        simp only [h1, h2, if_true, if_false] at hst'
+        simp only [h1, h2, ite_true, ite_false] at hst'
         exact h.ne _ ((one_lt_div (lt_of_not_ge hs0)).mpr (lt_of_le_of_ne hs1
           (fun e => h1 (e ▸ le_refl _)))) (invAt_injective a hst')
-      · simp only [h1, h2, if_false] at hst'
+      · simp only [h1, h2, ite_false] at hst'
         have h3 := h.inj ((one_lt_div (lt_of_not_ge hs0)).mpr (lt_of_le_of_ne hs1
           (fun e => h1 (e ▸ le_refl _)))) ((one_lt_div (lt_of_not_ge ht0)).mpr
           (lt_of_le_of_ne ht1 (fun e => h2 (e ▸ le_refl _)))) (invAt_injective a hst')
@@ -355,7 +355,7 @@ theorem isPreconnected_diff_two_rays {Ω : Set ℂ} (hO : IsOpen Ω) (hc : IsPre
   set B₂ : Set ℂ := range (h₂.arc a hx₂ hg₂) with hB₂
   have hAcImg : Aᶜ = invAt a '' (Ω \ {a}) := by
     ext w
-    simp only [hA, mem_compl_iff, mem_setOf_eq, not_or, not_not, mem_image, Set.mem_sdiff,
+    simp only [hA, mem_compl_iff, mem_ofPred_eq, not_or, not_not, mem_image, Set.mem_sdiff,
       mem_singleton_iff]
     constructor
     · rintro ⟨hw0, hw⟩
@@ -485,7 +485,7 @@ lemma continuousOn_ext (h : RayToInfty g x) :
     filter_upwards [Ioi_mem_nhds h1] with t ht
     simp [not_le.mpr (mem_Ioi.mp ht)]
   · subst h1
-    rw [ContinuousWithinAt, if_pos le_rfl]
+    rw [ContinuousWithinAt, ite_eq_left le_rfl]
     have hI : Ici (1 : ℝ) = insert 1 (Ioi 1) := by
       ext t; simp [le_iff_lt_or_eq, eq_comm]
     rw [hI, nhdsWithin_insert]

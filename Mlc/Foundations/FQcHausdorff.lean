@@ -65,7 +65,7 @@ lemma hausdorffMeasure_image_le_lintegral_add {U : Set E} (hU : IsOpen U) {f : E
   choose r hr hrU hrosc using hball
   let B : E → Set E := fun x => if h : x ∈ U then ball x (r x h) else univ
   have hB : ∀ x ∈ U, B x ∈ 𝓝[U] x := fun x hx => by
-    simp only [B, dif_pos hx]
+    simp only [B, dite_eq_left hx]
     exact mem_nhdsWithin_of_mem_nhds (ball_mem_nhds x (hr x hx))
   obtain ⟨t, htU, htc, hcov⟩ := TopologicalSpace.countable_cover_nhdsWithin hB
   have htne : t.Nonempty := by
@@ -88,13 +88,13 @@ lemma hausdorffMeasure_image_le_lintegral_add {U : Set E} (hU : IsOpen U) {f : E
     have := hcov (hAU ha)
     simp only [mem_iUnion, mem_range] at this
     obtain ⟨x, ⟨n, rfl⟩, hx⟩ := this
-    simp only [B, dif_pos (hgU n)] at hx
+    simp only [B, dite_eq_left (hgU n)] at hx
     exact mem_iUnion.2 ⟨n, ha, hx⟩
   -- the Lipschitz constant on the `n`-th ball
   let C : ℕ → ℝ≥0 := fun n => ‖fderiv ℝ f (g n)‖₊ + ε
   have hLip : ∀ n, LipschitzOnWith (C n) f (D n) := by
     intro n
-    refine ((convex_ball (g n) (r (g n) (hgU n))).lipschitzOnWith_of_nnnorm_fderiv_le
+    refine ((convex_ball (g n) (r (g n) (hgU n))).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun y hy => hdiff y (hrU _ _ hy)) (fun y hy => ?_)).mono
       (fun y hy => (hDsub n hy).2)
     have h1 := hrosc _ _ y hy
@@ -128,7 +128,7 @@ lemma hausdorffMeasure_image_le_lintegral_add {U : Set E} (hU : IsOpen U) {f : E
   calc μH[1] (f '' A) = μH[1] (⋃ n, f '' D n) := by rw [← image_iUnion, hDU]
     _ ≤ ∑' n, μH[1] (f '' D n) := measure_iUnion_le _
     _ ≤ ∑' n, ∫⁻ x in D n, (ENNReal.ofReal ‖fderiv ℝ f x‖ + 2 * ε) ∂μH[1] :=
-        ENNReal.tsum_le_tsum hpiece
+        tsum_le_tsum hpiece
     _ = ∫⁻ x in A, (ENNReal.ofReal ‖fderiv ℝ f x‖ + 2 * ε) ∂μH[1] := by
         rw [← lintegral_iUnion hDm hDdisj, hDU]
     _ = ∫⁻ x in A, ENNReal.ofReal ‖fderiv ℝ f x‖ ∂μH[1] + 2 * ε * μH[1] A := by
@@ -200,7 +200,7 @@ private lemma exists_open_projected_length_bound {γ : ℝ → F} (hγ : ContDif
   refine ⟨ball x r, isOpen_ball, fun _ => mem_ball_self hr, fun D hD hDm => ?_⟩
   have hLip : LipschitzWith 1 p := by
     have hp' : ‖p‖₊ = 1 := NNReal.eq hp
-    simpa only [hp'] using p.lipschitz
+    simpa only [hp'] using p.lipschitzWith
   calc (∫⁻ t in D, ENNReal.ofReal (q * ‖deriv γ t‖))
       ≤ ∫⁻ t in D, ENNReal.ofReal (p (deriv γ t)) :=
         setLIntegral_mono' hDm fun t ht => ENNReal.ofReal_le_ofReal (hball (hD ht)).le
@@ -253,10 +253,10 @@ theorem lintegral_norm_deriv_le_hausdorffMeasure_image {γ : ℝ → F} (hγ : C
         simp only [f, ENNReal.ofReal_mul q.toReal_nonneg, ENNReal.ofReal_toReal hqfin,
           lintegral_const_mul' _ _ hqfin]
     _ = ∫⁻ t in ⋃ n, D n, f t := by
-        rw [hU, ← lintegral_inter_add_diff f A hUm, hzero, add_zero]
+        rw [hU, ← lintegral_inter_add_sdiff f A hUm, hzero, add_zero]
     _ = ∑' n, ∫⁻ t in D n, f t := lintegral_iUnion hDm hd _
     _ ≤ ∑' n, μH[1] (γ '' D n) :=
-        ENNReal.tsum_le_tsum fun n => hlocal (k n) _ ((hsub n).trans inter_subset_right) (hDm n)
+        tsum_le_tsum fun n => hlocal (k n) _ ((hsub n).trans inter_subset_right) (hDm n)
     _ = μH[1] (γ '' (⋃ n, D n)) := by rw [image_iUnion, measure_iUnion hdisj him]
     _ ≤ μH[1] (γ '' A) := measure_mono (image_mono (hU ▸ inter_subset_left))
 

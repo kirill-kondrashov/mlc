@@ -61,7 +61,7 @@ theorem isOpen_saturatedInterior {r : Setoid X} (hr : IsClosedRel r) {U : Set X}
     isClosedMap_fst_of_compactSpace _ (hr.inter (isClosed_univ.prod hU.isClosed_compl))
   have : {z | ∀ w, r z w → w ∈ U} = (Prod.fst '' ({p : X × X | r p.1 p.2} ∩ (univ ×ˢ Uᶜ)))ᶜ := by
     ext z
-    simp only [mem_setOf_eq, mem_compl_iff, mem_image, mem_inter_iff, mem_prod, mem_univ,
+    simp only [mem_ofPred_eq, mem_compl_iff, mem_image, mem_inter_iff, mem_prod, mem_univ,
       true_and, Prod.exists, exists_and_right, exists_eq_right, not_exists, not_and, not_not]
   rw [this]
   exact hclosed.isOpen_compl

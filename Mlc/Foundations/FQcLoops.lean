@@ -109,7 +109,7 @@ lemma norm_fderiv_arg_le {z : ℂ} (hz : z ∈ Complex.slitPlane) :
   have hlog : DifferentiableAt ℂ Complex.log z := (Complex.hasDerivAt_log hz).differentiableAt
   have hfun : (fun z : ℂ => Complex.arg z) = fun z => Complex.imCLM (Complex.log z) := by
     funext w; simp [Complex.log_im]
-  rw [hfun, fderiv_comp' z Complex.imCLM.differentiableAt (hlog.restrictScalars ℝ),
+  rw [hfun, fderiv_fun_comp z Complex.imCLM.differentiableAt (hlog.restrictScalars ℝ),
     ContinuousLinearMap.fderiv, fderiv_eq_mulCLM hlog, (Complex.hasStrictDerivAt_log hz).hasDerivAt.deriv]
   calc ‖Complex.imCLM.comp (mulCLM z⁻¹)‖ ≤ ‖Complex.imCLM‖ * ‖mulCLM z⁻¹‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
@@ -138,12 +138,12 @@ lemma rhoArea_closedAnnulusMetric {r R : ℝ} (hr : 0 < r) (hrR : r ≤ R) :
   have hnull : volume (sphere (0 : ℂ) r) = 0 := Measure.addHaar_sphere volume 0 r
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 hnull] with z hz
   rw [mem_sphere_zero_iff_norm] at hz
-  simp only [closedAnnulusMetric, annulusMetric, Set.indicator, closedAnnulus, mem_setOf_eq]
+  simp only [closedAnnulusMetric, annulusMetric, Set.indicator, closedAnnulus, mem_ofPred_eq]
   by_cases h : r < ‖z‖ ∧ ‖z‖ ≤ R
-  · rw [if_pos h, if_pos ⟨h.1.le, h.2⟩]
-  · rw [if_neg h, if_neg]
-    rintro ⟨h1, h2⟩
-    exact h ⟨lt_of_le_of_ne h1 (Ne.symm hz), h2⟩
+  · rw [ite_eq_left h]
+    exact congrArg (· ^ 2) (ite_eq_left ⟨h.1.le, h.2⟩)
+  · rw [ite_eq_right h]
+    exact congrArg (· ^ 2) (ite_eq_right fun h1 => h ⟨lt_of_le_of_ne h1.1 (Ne.symm hz), h1.2⟩)
 
 /-- **Every separating curve has `1/|z|`-length at least `2π`.** -/
 theorem two_pi_le_rhoLength {r R : ℝ} (hr : 0 < r) (hrR : r < R) {γ : ℝ → ℂ}
@@ -248,7 +248,7 @@ lemma curveMeasure_circleLoop'_le {s : ℝ} (hs : 0 < s) :
   have hae : AEMeasurable (fun θ : ℝ => pol (s, θ)) (volume.restrict (Ioo (-π) π)) :=
     (measurable_pol_right s).aemeasurable
   simp only [hdens, hausdorffMeasure_real, withDensity_const, Measure.map_smul _ hae] at hcore
-  haveI := Measure.noAtoms_hausdorff ℂ one_pos
+  have := Measure.nullSingletonClass_hausdorff ℂ one_pos
   calc curveMeasure (circleLoop' s) = μH[1].restrict (sphere 0 s) := by
         rw [curveMeasure, trace_circleLoop' hs]
     _ ≤ μH[1].restrict ((fun θ : ℝ => pol (s, θ)) '' Ioo (-π) π ∪ {pol (s, π)}) :=
@@ -295,7 +295,7 @@ lemma circleLoop'_mem {r R s : ℝ} (hr : 0 < r) (hs : s ∈ Ioc r R) :
       rw [curveMeasure, Measure.restrict_apply MeasurableSet.univ, univ_inter]
     rw [h1]
     refine ne_top_of_le_ne_top ?_ (Measure.le_iff'.1 h univ)
-    rw [circleCurve, Measure.smul_apply, Measure.map_apply (measurable_pol_right s)
+    rw [circleCurve, smul_apply, Measure.map_apply (measurable_pol_right s)
       MeasurableSet.univ, preimage_univ, Measure.restrict_apply MeasurableSet.univ, univ_inter,
       Real.volume_Ioo, smul_eq_mul]
     exact mul_ne_top ofReal_ne_top ofReal_ne_top

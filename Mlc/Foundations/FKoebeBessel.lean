@@ -39,7 +39,7 @@ theorem sum_sq_norm_circleCoeff_le {F : ℂ → ℂ} {ρ : ℝ}
   obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 2 * π)).exists_bound_of_continuousOn
     hF.continuousOn
   have hL2 : MemLp f 2 (volume.restrict (Ioc 0 (2 * π))) := by
-    haveI : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (2 * π))) := by
+    have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (2 * π))) := by
       refine ⟨?_⟩
       rw [Measure.restrict_apply_univ]
       exact measure_Ioc_lt_top
@@ -54,7 +54,7 @@ theorem sum_sq_norm_circleCoeff_le {F : ℂ → ℂ} {ρ : ℝ}
     refine intervalIntegral.integral_congr fun x _ => ?_
     simp only [f]
     congr 1
-    haveI : Fact (0 < 2 * π - 0) := ⟨by linarith⟩
+    have : Fact (0 < 2 * π - 0) := ⟨by linarith⟩
     rw [fourier_coe_apply]
     congr 1
     push_cast

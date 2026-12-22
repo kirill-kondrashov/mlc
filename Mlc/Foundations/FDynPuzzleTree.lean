@@ -148,7 +148,7 @@ theorem tsum_modulus_eq_top_of_binary_family {m : ℕ → ℝ≥0∞} {Child : �
       rfl
     calc ∑' q : T k, m q
         ≤ ∑' q : T k, (m (c₁ q) + m (c₂ q)) := by
-          refine ENNReal.tsum_le_tsum fun q => ?_
+          refine tsum_le_tsum fun q => ?_
           have a1 := hhalf _ _ (h₁ q (hTS k q q.2))
           have a2 := hhalf _ _ (h₂ q (hTS k q q.2))
           have : 2 * m q ≤ 2 * (m (c₁ q) + m (c₂ q)) := by
@@ -157,16 +157,16 @@ theorem tsum_modulus_eq_top_of_binary_family {m : ℕ → ℝ≥0∞} {Child : �
               _ = 2 * (m (c₁ q) + m (c₂ q)) := (mul_add _ _ _).symm
           exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by simp)).1 this
       _ = ∑' x : T k × Bool, m (φ x) := by
-          rw [ENNReal.tsum_prod' (f := fun x : T k × Bool => m (φ x))]
+          rw [tsum_prod' (f := fun x : T k × Bool => m (φ x))]
           refine tsum_congr fun q => ?_
           rw [tsum_fintype, Fintype.sum_bool]
           simp [φ]
       _ ≤ ∑' q : T (k + 1), m q :=
-          ENNReal.tsum_comp_le_tsum_of_injective hφ (fun q : T (k + 1) => m q)
+          tsum_comp_le_tsum_of_injective hφ (fun q : T (k + 1) => m q)
   have hbase : m e ≤ ∑' q : T 0, m q := by
     have : (⟨e, rfl⟩ : T 0) ∈ (Set.univ : Set (T 0)) := trivial
     calc m e = m (⟨e, rfl⟩ : T 0) := rfl
-      _ ≤ ∑' q : T 0, m q := ENNReal.le_tsum (f := fun q : T 0 => m q) _
+      _ ≤ ∑' q : T 0, m q := le_tsum (f := fun q : T 0 => m q) _
   have hge : ∀ k, m e ≤ ∑' q : T k, m q := by
     intro k
     induction k with
@@ -183,9 +183,9 @@ theorem tsum_modulus_eq_top_of_binary_family {m : ℕ → ℝ≥0∞} {Child : �
     rfl
   refine top_unique ?_
   calc (⊤ : ℝ≥0∞) = ∑' k : ℕ, m e := (ENNReal.tsum_const_eq_top_of_ne_zero hm).symm
-    _ ≤ ∑' k : ℕ, ∑' q : T k, m q := ENNReal.tsum_le_tsum hge
-    _ = ∑' x : (Σ k : ℕ, T k), m x.2 := (ENNReal.tsum_sigma' (fun x : (Σ k : ℕ, T k) => m x.2)).symm
-    _ ≤ ∑' d, m d := ENNReal.tsum_comp_le_tsum_of_injective hι m
+    _ ≤ ∑' k : ℕ, ∑' q : T k, m q := tsum_le_tsum hge
+    _ = ∑' x : (Σ k : ℕ, T k), m x.2 := (tsum_sigma' (fun x : (Σ k : ℕ, T k) => m x.2)).symm
+    _ ≤ ∑' d, m d := tsum_comp_le_tsum_of_injective hι m
 
 end
 

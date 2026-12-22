@@ -79,10 +79,10 @@ simply connected open set `U ⊆ ℂ` is `exp ∘ h` for a function `h` holomorp
 theorem exists_log_of_isSimplyConnected {U : Set ℂ} (hU : IsOpen U) (hsc : IsSimplyConnected U)
     {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g U) (hg0 : ∀ z ∈ U, g z ≠ 0) :
     ∃ h : ℂ → ℂ, DifferentiableOn ℂ h U ∧ ∀ z ∈ U, exp (h z) = g z := by
-  haveI : SimplyConnectedSpace U := hsc
-  haveI : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
+  have : SimplyConnectedSpace U := hsc
+  have : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
   obtain ⟨a₀⟩ : Nonempty U := inferInstance
-  let f : C(U, ℂ) := ⟨U.restrict g, hg.continuousOn.restrict⟩
+  let f : C(U, ℂ) := ⟨U.domRestrict g, hg.continuousOn.domRestrict⟩
   have he : exp (log (g a₀)) = f a₀ := Complex.exp_log (hg0 a₀ a₀.2)
   obtain ⟨F, ⟨-, hF⟩, -⟩ := Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts f he
     (fun a => hg0 a a.2)
@@ -94,7 +94,7 @@ theorem exists_log_of_isSimplyConnected {U : Set ℂ} (hU : IsOpen U) (hsc : IsS
     have e1 : h z = F ⟨z, hz⟩ := by simp [hh, hz]
     rw [e1]; exact this
   have hcont : ContinuousOn h U := by
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     convert F.continuous using 1
     funext z
     simp [hh, z.2]
@@ -128,7 +128,7 @@ theorem hasSqrtProperty_of_isSimplyConnected {U : Set ℂ} (hU : IsOpen U)
 /-- A nonempty convex set is simply connected (it is contractible). -/
 theorem isSimplyConnected_of_convex {U : Set ℂ} (hc : Convex ℝ U) (hne : U.Nonempty) :
     IsSimplyConnected U := by
-  haveI := hc.contractibleSpace hne
+  have := hc.contractibleSpace hne
   exact SimplyConnectedSpace.ofContractible U
 
 theorem hasSqrtProperty_empty : HasSqrtProperty ∅ :=

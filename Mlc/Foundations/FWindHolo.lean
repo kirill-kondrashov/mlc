@@ -155,7 +155,7 @@ theorem argument_principle_disc {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < 
     have hempty : (∅ : Set ℂ) ∈ codiscreteWithin U := by rw [hbot]; exact mem_bot
     rw [mem_codiscreteWithin_accPt] at hempty
     exact hempty c (mem_closedBall_self hR.le) (by
-      rw [diff_empty]; exact accPt_closedBall_center c hR)
+      rw [sdiff_empty]; exact accPt_closedBall_center c hR)
   -- the zeros lie in the open disc
   have hSin : ∀ u ∈ S, ‖u - c‖ < R := by
     intro u hu

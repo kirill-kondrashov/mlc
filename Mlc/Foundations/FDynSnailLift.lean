@@ -202,7 +202,7 @@ theorem tendsto_im_atBot_of_increment {P : ℝ → ℂ} {t0 : ℝ} (hP : Continu
   have h := tendsto_im_atTop_of_increment (P := fun t => -P t) (t0 := t0) hP.neg (Δ := -Δ)
     (by linarith) (by
       have := hinc.neg
-      refine this.congr' (Eventually.of_forall fun t => ?_) |>.trans_eq ?_ <;> simp <;> ring)
+      refine this.congr' (Eventually.of_forall fun t => ?_) |>.trans_eq ?_ <;> [(simp; ring); simp])
   simpa using tendsto_neg_atTop_iff.1 (by simpa using h)
 
 end

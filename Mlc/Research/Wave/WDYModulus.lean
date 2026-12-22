@@ -41,12 +41,12 @@ noncomputable section
 /-- **The modulus grows with the range domain.** -/
 theorem extWidth_loopFamily_mono_cod {K V V' : Set ℂ} (h : V ⊆ V') :
     extWidth volume (loopFamily (V \ K) K V) ≤ extWidth volume (loopFamily (V' \ K) K V') :=
-  extWidth_mono (loopFamily_mono (diff_subset_diff_left h) subset_rfl h)
+  extWidth_mono (loopFamily_mono (sdiff_subset_sdiff_left h) subset_rfl h)
 
 /-- **The modulus decreases with the filled set.** -/
 theorem extWidth_loopFamily_anti_filled {K K' V : Set ℂ} (h : K' ⊆ K) :
     extWidth volume (loopFamily (V \ K) K V) ≤ extWidth volume (loopFamily (V \ K') K' V) :=
-  extWidth_mono (loopFamily_mono (diff_subset_diff_right h) h subset_rfl)
+  extWidth_mono (loopFamily_mono (sdiff_subset_sdiff_right h) h subset_rfl)
 
 /-! ### Positivity from a round collar -/
 
@@ -60,7 +60,7 @@ theorem ofReal_le_extWidth_of_round {K V : Set ℂ} {w : ℂ} {r R : ℝ} (hr : 
     (fun z hz => mem_closedBall_iff_norm.1 (hK hz))
     (fun w' hw' => ?_) (fun s hs t => ?_)
   · by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hw' (hV (mem_closedBall_iff_norm.2 (by linarith)))
   · have hn : ‖circleLoop s t‖ = s := norm_pol (hr.trans hs.1).le _
     refine ⟨hV ?_, fun hmem => ?_⟩
@@ -157,11 +157,11 @@ contracted by `f` and stay in the domain: they lie in `K_f`. -/
 theorem QuadraticLike.exists_filled_ne_zero (f : QuadraticLike) (h0 : (0 : ℂ) ∈ f.filled) :
     ∃ a ∈ f.filled, a ≠ 0 := by
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hf0 : f.toFun 0 = 0 := hall _ (f.mapsTo_filled h0)
   have hfib : {z | z ∈ f.dom ∧ f.toFun z = 0} = {0} := by
     ext z
-    simp only [mem_setOf_eq, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_singleton_iff]
     constructor
     · rintro ⟨hz, hz0⟩
       exact hall z (f.mem_filled_of_map hz (hz0 ▸ h0))

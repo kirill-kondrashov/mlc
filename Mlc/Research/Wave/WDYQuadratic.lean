@@ -64,7 +64,7 @@ theorem qlDom_subset_ball (hR2 : 2 ≤ R) (hc : ‖c‖ < R) : qlDom c R ⊆ bal
     linarith
   have h2 : ‖z ^ 2 + c‖ < R := hz
   by_contra hzR
-  push_neg at hzR
+  push Not at hzR
   nlinarith [norm_nonneg c, norm_nonneg z]
 
 theorem norm_sq_le_of_mem_qlDom {z : ℂ} (hz : z ∈ qlDom c R) : ‖z‖ ^ 2 ≤ R + ‖c‖ := by
@@ -120,7 +120,7 @@ theorem closure_qlDom_subset (hR2 : 2 ≤ R) (hc : ‖c‖ < R) : closure (qlDom
     linarith
   rw [mem_ball_zero_iff]
   by_contra hzR
-  push_neg at hzR
+  push Not at hzR
   nlinarith [norm_nonneg c, norm_nonneg z]
 
 theorem isBounded_qlDom (hR2 : 2 ≤ R) (hc : ‖c‖ < R) : Bornology.IsBounded (qlDom c R) :=
@@ -153,7 +153,7 @@ theorem fiberMult_fc_critical_value (S : Set ℂ) (h0 : (0 : ℂ) ∈ S) :
     fiberMult (fc c) S c = 2 := by
   have hset : {z | z ∈ S ∧ fc c z = c} = {0} := by
     ext z
-    simp only [mem_setOf_eq, mem_singleton_iff, fc]
+    simp only [mem_ofPred_eq, mem_singleton_iff, fc]
     constructor
     · rintro ⟨-, hz⟩
       have : z ^ 2 = 0 := by linear_combination hz
@@ -195,7 +195,7 @@ theorem fiberMult_fc_of_ne (S : Set ℂ) {w : ℂ} (hw : w ≠ c) (hS : ∀ z, f
     exact (mul_eq_zero.1 this).resolve_left two_ne_zero
   have hset : {z | z ∈ S ∧ fc c z = w} = {s, -s} := by
     ext z
-    simp only [mem_setOf_eq, mem_insert_iff, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
     constructor
     · rintro ⟨-, hz⟩
       have h2 : z ^ 2 = s ^ 2 := by simp only [fc] at hz; linear_combination hz - hs
@@ -229,10 +229,10 @@ def quadraticLike (c : ℂ) (R : ℝ) (hR : MLC.Quadratic.R c < R) : QuadraticLi
     isOpen_dom := isOpen_qlDom c R
     isOpen_cod := isOpen_ball
     simplyConnected_dom := by
-      haveI := (starConvex_qlDom hc).contractibleSpace ⟨0, zero_mem_qlDom hc⟩
+      have := (starConvex_qlDom hc).contractibleSpace ⟨0, zero_mem_qlDom hc⟩
       infer_instance
     simplyConnected_cod := by
-      haveI := (convex_ball (0 : ℂ) R).contractibleSpace ⟨0, mem_ball_self (by linarith)⟩
+      have := (convex_ball (0 : ℂ) R).contractibleSpace ⟨0, mem_ball_self (by linarith)⟩
       infer_instance
     isCompact_closure_dom := isCompact_closure_qlDom c R hR2 hc
     closure_dom_subset := closure_qlDom_subset c R hR2 hc

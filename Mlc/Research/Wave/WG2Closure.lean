@@ -121,7 +121,7 @@ theorem width_le_of_mapClusterPt (hS : S.LscWidths) {K : ℝ} {x z : X} {y : ℕ
     exact (S.isClosed n x).mem_of_mapClusterPt hz hev
   refine ⟨hmem, fun k => ?_⟩
   by_contra hk
-  push_neg at hk
+  push Not at hk
   have h1 : ∀ᶠ w in 𝓝[S.cls k x] z, K < (S.tow w).width k := hS x k z (hmem k) K hk
   rw [eventually_nhdsWithin_iff] at h1
   have hfreq := mapClusterPt_iff_frequently.1 hz _ h1
@@ -216,7 +216,7 @@ theorem tendsto_all_selections_iff {Y : Type*} [MetricSpace Y] (P : ℕ → Set 
   constructor
   · intro h
     by_contra hne
-    push_neg at hne
+    push Not at hne
     obtain ⟨ε, hε, hne⟩ := hne
     have hex : ∀ n, ∃ z, z ∈ P n ∧ z ∉ Metric.ball x ε := fun n => by
       have := hne n

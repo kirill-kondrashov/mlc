@@ -249,7 +249,7 @@ theorem CandidateSystem.residualOuterArea_le_sixty_three_pi_over_sixteen
         volume (Metric.closedBall (0 : ℂ) 2 \
           Metric.ball (0 : ℂ) (1 / 4 : ℝ)) :=
     MeasureTheory.measure_mono (A.residualSubsetClosedBallMinusQuarter)
-  rw [MeasureTheory.measure_diff hball
+  rw [MeasureTheory.measure_sdiff hball
       Metric.isOpen_ball.measurableSet.nullMeasurableSet
       (by
         rw [Complex.volume_ball]

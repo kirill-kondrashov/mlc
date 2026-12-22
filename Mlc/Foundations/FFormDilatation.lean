@@ -181,7 +181,7 @@ theorem sq_opNorm_le_iff_beltrami {L : ℂ →L[ℝ] ℂ} (hdet : 0 < L.det) {K 
   set b := ‖wirtingerZbar L‖
   have hb : 0 ≤ b := norm_nonneg _
   have hab : b < a := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith [norm_nonneg (wirtingerZ L)]
   have ha : 0 < a := lt_of_le_of_lt hb hab
   have hK1 : 0 < K + 1 := by linarith

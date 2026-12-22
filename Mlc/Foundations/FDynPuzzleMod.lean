@@ -65,7 +65,7 @@ lemma encard_fc_fibre_le (c w : ℂ) : {z ∈ (univ : Set ℂ) | fc c z = w}.enc
     norm_num
   · have : {z ∈ (univ : Set ℂ) | fc c z = w} = ∅ := by
       ext z
-      simp only [mem_setOf_eq, mem_univ, true_and, mem_empty_iff_false, iff_false]
+      simp only [mem_ofPred_eq, mem_univ, true_and, mem_empty_iff_false, iff_false]
       exact fun hz => h ⟨z, hz⟩
     rw [this]
     simp

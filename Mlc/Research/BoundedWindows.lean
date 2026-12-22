@@ -159,11 +159,11 @@ theorem ae_frequently_bounded_window [IsProbabilityMeasure μ] (m : ℕ) {r : �
     show δ ^ m ≤ μ (⋂ i ∈ φ k, r i ⁻¹' A)
     rw [measure_biInter_preimage_of_iIndepFun hind]
     calc δ ^ m = ∏ _i ∈ φ k, δ := by simp [hφdef]
-      _ ≤ ∏ i ∈ φ k, μ (r i ⁻¹' A) := Finset.prod_le_prod' fun i _ => hδ i
+      _ ≤ ∏ i ∈ φ k, μ (r i ⁻¹' A) := Finset.prod_le_prod fun i _ => hδ i
   have hsum : ∑' k, μ (E k) = ⊤ := by
     refine eq_top_iff.2 ?_
     rw [← ENNReal.tsum_const_eq_top_of_ne_zero (α := ℕ) (pow_ne_zero m hδ0)]
-    exact ENNReal.tsum_le_tsum hμE
+    exact tsum_le_tsum hμE
   have hlim := measure_limsup_eq_one hEmeas (iIndepSet_blocks hm hind φ hφ A) hsum
   have hae : ∀ᵐ ω ∂μ, ω ∈ limsup E atTop := by
     rw [ae_iff]
@@ -187,7 +187,7 @@ theorem exists_uniform_lower_bound_of_identDistrib [IsProbabilityMeasure μ] {r 
     (hid : ∀ i, IdentDistrib (r i) (r 0) μ μ) :
     ∃ P : ℕ, ∃ δ : ENNReal, δ ≠ 0 ∧ ∀ i, δ ≤ μ (r i ⁻¹' {x | x ≤ P}) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hnull : ∀ P : ℕ, μ (r 0 ⁻¹' {x | x ≤ P}) = 0 := fun P => by
     by_contra hne
     obtain ⟨i, hi⟩ := hcon P _ hne
@@ -195,7 +195,7 @@ theorem exists_uniform_lower_bound_of_identDistrib [IsProbabilityMeasure μ] {r 
     exact lt_irrefl _ hi
   have hU : (⋃ P : ℕ, r 0 ⁻¹' {x | x ≤ P}) = univ := by
     ext ω
-    simp only [mem_iUnion, mem_preimage, mem_setOf_eq, mem_univ, iff_true]
+    simp only [mem_iUnion, mem_preimage, mem_ofPred_eq, mem_univ, iff_true]
     exact ⟨r 0 ω, le_rfl⟩
   have := measure_iUnion_null hnull
   rw [hU, measure_univ] at this
@@ -253,12 +253,12 @@ theorem dense_window_union (m : ℕ) {P : ℕ} (hP : ∃ s : S, ρ s ≤ P) (N :
     lt_of_lt_of_le (Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)) (le_max_right _ _)
   set b : ℕ → S := fun i => if i < M then a i else s₀ with hb
   refine ⟨b, hIU fun i hi => ?_, ?_⟩
-  · have : b i = a i := if_pos (hIM i hi)
+  · have : b i = a i := ite_eq_left (hIM i hi)
     rw [this]
     exact (hu i hi).2
-  · simp only [mem_iUnion, mem_setOf_eq, exists_prop]
+  · simp only [mem_iUnion, mem_ofPred_eq, exists_prop]
     refine ⟨M, le_max_left _ _, fun j _ => ?_⟩
-    have : b (M + j) = s₀ := if_neg (by omega)
+    have : b (M + j) = s₀ := ite_eq_right (by omega)
     rw [this]
     exact hs₀
 
@@ -268,7 +268,7 @@ theorem boundedWindows_mem_residual (m : ℕ) {P : ℕ} (hP : ∃ s : S, ρ s �
   have hEq : BoundedWindows ρ m P =
       ⋂ N : ℕ, ⋃ k ≥ N, {a : ℕ → S | ∀ j < m, ρ (a (k + j)) ≤ P} := by
     ext a
-    simp only [BoundedWindows, mem_setOf_eq, frequently_atTop, mem_iInter, mem_iUnion,
+    simp only [BoundedWindows, mem_ofPred_eq, frequently_atTop, mem_iInter, mem_iUnion,
       exists_prop, ge_iff_le]
   rw [hEq]
   exact countable_iInter_mem.2 fun N =>

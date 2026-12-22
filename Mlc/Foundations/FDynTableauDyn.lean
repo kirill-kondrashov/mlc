@@ -2,7 +2,7 @@ import Mlc.Foundations.FDynTableauComb
 import Mlc.Foundations.FDynPuzzleTableau
 import Mlc.Foundations.FDynPuzzleShrink
 import Mlc.Foundations.FDynPuzzleDepth0
-import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # The tableau of the critical orbit: the puzzle satisfies the rules
@@ -189,12 +189,12 @@ lemma fc_iterate_preimage_finite (c : ℂ) (n : ℕ) (p : ℂ) : {x : ℂ | (fc 
     have hsub : {x : ℂ | (fc c)^[n + 1] x = p} ⊆
         ⋃ w ∈ {w : ℂ | (fc c)^[n] w = p}, {x : ℂ | fc c x = w} := by
       intro x hx
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion] at hx ⊢
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion] at hx ⊢
       exact ⟨fc c x, by rwa [← Function.iterate_succ_apply], rfl⟩
     refine Set.Finite.subset ((ih p).biUnion fun w _ => ?_) hsub
-    obtain ⟨r, hr⟩ := IsAlgClosed.exists_eq_mul_self (w - c)
+    obtain ⟨r, hr⟩ := IsAlgClosed.isSquare (w - c)
     refine (Set.toFinite {r, -r}).subset fun x hx => ?_
-    simp only [Set.mem_setOf_eq, fc] at hx
+    simp only [Set.mem_ofPred_eq, fc] at hx
     have : x ^ 2 = r ^ 2 := by linear_combination hx + hr
     rcases sq_eq_sq_iff_eq_or_eq_neg.1 this with h1 | h1 <;> simp [h1]
 
@@ -214,7 +214,7 @@ theorem puzzle_shrinks_of_critical_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInv
     E.Subsingleton := by
   by_cases hrecur : ∀ n X, ∃ j, X ≤ j ∧ (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0
   · exact puzzle_shrinks_of_recurrent h hc d hρ hy hint hfin hrecur hE hEP
-  · push_neg at hrecur
+  · push Not at hrecur
     obtain ⟨n, X, hnX⟩ := hrecur
     set B := d.toBase h hρ with hB
     -- the orbit from the time `X` on never enters `P_{n+1}(0)`

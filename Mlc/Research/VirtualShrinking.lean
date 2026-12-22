@@ -102,7 +102,7 @@ theorem julia_eq_filledJulia_of_interior_eq_empty {c : ℂ}
     (hint : interior (MLC.Quadratic.K c) = ∅) :
     MLC.Quadratic.J c = MLC.Quadratic.K c := by
   unfold MLC.Quadratic.J
-  rw [(MLC.Quadratic.filled_julia_set_compact c).isClosed.frontier_eq, hint, diff_empty]
+  rw [(MLC.Quadratic.filled_julia_set_compact c).isClosed.frontier_eq, hint, sdiff_empty]
 
 /-- **The constant virtual Julia nest.** For a parameter `c ∈ M` whose filled Julia set has no
 interior and a Cantor set `S ⊆ K_c` (compact, totally disconnected, without isolated points), the

@@ -73,19 +73,19 @@ theorem dom_subset_cod : f.dom ⊆ f.cod :=
   subset_closure.trans f.closure_dom_subset
 
 theorem dom_nonempty : f.dom.Nonempty := by
-  haveI := f.simplyConnected_dom
-  haveI : PathConnectedSpace f.dom := inferInstance
+  have := f.simplyConnected_dom
+  have : PathConnectedSpace f.dom := inferInstance
   obtain ⟨x⟩ := (inferInstance : Nonempty f.dom)
   exact ⟨x.1, x.2⟩
 
 theorem isConnected_dom : IsConnected f.dom := by
-  haveI := f.simplyConnected_dom
-  haveI : PathConnectedSpace f.dom := inferInstance
+  have := f.simplyConnected_dom
+  have : PathConnectedSpace f.dom := inferInstance
   exact isConnected_iff_connectedSpace.mpr inferInstance
 
 theorem isConnected_cod : IsConnected f.cod := by
-  haveI := f.simplyConnected_cod
-  haveI : PathConnectedSpace f.cod := inferInstance
+  have := f.simplyConnected_cod
+  have : PathConnectedSpace f.cod := inferInstance
   exact isConnected_iff_connectedSpace.mpr inferInstance
 
 theorem isBounded_dom : Bornology.IsBounded f.dom :=
@@ -96,10 +96,10 @@ surjective. -/
 theorem exists_preimage {w : ℂ} (hw : w ∈ f.cod) : ∃ z ∈ f.dom, f.toFun z = w := by
   have h := f.degree w hw
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have hempty : {z | z ∈ f.dom ∧ f.toFun z = w} = ∅ := by
     ext z
-    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and]
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
     exact fun hz => hne z hz
   have h0 : fiberMult f.toFun f.dom w = 0 := by
     unfold fiberMult

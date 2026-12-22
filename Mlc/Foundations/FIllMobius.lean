@@ -154,7 +154,7 @@ lemma apolloDisc_subset_ball (hs : |s| < 1) (hr0 : 0 ≤ r) (hr : r < 1) :
     linarith
   rw [mem_ball_zero_iff]
   by_contra h
-  push_neg at h
+  push Not at h
   have h1 : 1 ≤ ‖z‖ ^ 2 := by nlinarith
   have hr2 : r ^ 2 < 1 := by nlinarith
   have h3 : ‖1 - (s : ℂ) * z‖ ^ 2 ≤ 0 := by nlinarith [sq_nonneg ‖1 - (s : ℂ) * z‖]
@@ -250,7 +250,7 @@ def discModulus (K : Set ℂ) : ℝ≥0∞ := extWidth volume (discLoops K)
 
 /-- A larger compact set has a smaller modulus. -/
 lemma discModulus_anti {K K' : Set ℂ} (h : K ⊆ K') : discModulus K' ≤ discModulus K :=
-  extWidth_mono (loopFamily_mono (diff_subset_diff_right h) h subset_rfl)
+  extWidth_mono (loopFamily_mono (sdiff_subset_sdiff_right h) h subset_rfl)
 
 /-- **The modulus of the unit disc minus the off-centre disc `E(s, r)` is `log (1/r) / 2π`.** -/
 theorem discModulus_apolloDisc {s r : ℝ} (hs : |s| < 1) (hr0 : 0 < r) (hr : r < 1) :

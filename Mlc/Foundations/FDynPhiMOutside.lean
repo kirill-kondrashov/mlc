@@ -175,7 +175,7 @@ theorem differentiableAt_of_pow_eq {F H : ℂ → ℂ} {c₀ : ℂ} {m : ℕ} (h
     have : {ζ : ℂ | ζ ^ m = 1} = ↑(Polynomial.nthRoots m (1 : ℂ)).toFinset := by
       ext ζ; simp [Polynomial.mem_nthRoots hm]
     rw [this]; exact Finset.finite_toSet _
-  have hclosed : IsClosed ({ζ : ℂ | ζ ^ m = 1} \ {u c₀}) := (hfin.diff).isClosed
+  have hclosed : IsClosed ({ζ : ℂ | ζ ^ m = 1} \ {u c₀}) := (hfin.sdiff).isClosed
   have hmem : ({ζ : ℂ | ζ ^ m = 1} \ {u c₀})ᶜ ∈ 𝓝 (u c₀) :=
     hclosed.isOpen_compl.mem_nhds (by simp)
   have hev_u : ∀ᶠ c in 𝓝 c₀, u c ∈ ({ζ : ℂ | ζ ^ m = 1} \ {u c₀})ᶜ := hu_c.eventually hmem

@@ -69,7 +69,7 @@ theorem free_arc_gap_cut (h : IsInvBottcher c ψ) (d : RayData c ψ) {ρ : ℝ} 
       simp only [lift]; have : (n : ℝ) ≤ ⌊a - (θ : ℝ)⌋ := by exact_mod_cast h1
       linarith
     linarith [hmax θ hθ, hmem.1]
-  · push_neg at hle
+  · push Not at hle
     exact ha θ hθ n ⟨hle, hmem.2⟩
 
 end

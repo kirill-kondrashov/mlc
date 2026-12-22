@@ -37,7 +37,7 @@ theorem isOpen_image_of_injOn (hU : IsOpen U) (hψ : DifferentiableOn ℂ ψ U) 
 theorem hasDerivAt_invFunOn (hU : IsOpen U) (hψ : DifferentiableOn ℂ ψ U) (hinj : InjOn ψ U)
     {z : ℂ} (hz : z ∈ U) : HasDerivAt (invFunOn ψ U) (deriv ψ z)⁻¹ (ψ z) := by
   have hne : U.Nonempty := ⟨z, hz⟩
-  haveI : Nonempty ℂ := ⟨z⟩
+  have : Nonempty ℂ := ⟨z⟩
   have hleft : ∀ x ∈ U, invFunOn ψ U (ψ x) = x := fun x hx => hinj.leftInvOn_invFunOn hx
   have hcont : ContinuousAt (invFunOn ψ U) (ψ z) := by
     rw [ContinuousAt, _root_.tendsto_nhds]
@@ -89,7 +89,7 @@ theorem norm_ge (hf : IsSchlicht f) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     nlinarith [sq_nonneg (1 - r)]
   by_cases hbig : 1 / 4 ≤ ‖f z‖
   · linarith
-  push_neg at hbig
+  push Not at hbig
   rcases eq_or_ne z 0 with h0 | hz0
   · simp [hr, h0]
   set m := ‖f z‖ with hm
@@ -97,7 +97,7 @@ theorem norm_ge (hf : IsSchlicht f) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
   have hw0 : w₀ ≠ 0 := hf.ne_zero hz hz0
   have hmpos : 0 < m := norm_pos_iff.2 hw0
   set g := invFunOn f (ball (0 : ℂ) 1) with hg
-  haveI : Nonempty ℂ := ⟨0⟩
+  have : Nonempty ℂ := ⟨0⟩
   have hleft : ∀ x ∈ ball (0 : ℂ) 1, g (f x) = x := fun x hx => hf.injOn.leftInvOn_invFunOn hx
   -- the segment `[0, w₀]` lies in `f(𝔻)`
   have hseg : ∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * w₀ ∈ f '' ball 0 1 := by
@@ -211,7 +211,7 @@ theorem norm_ge (hf : IsSchlicht f) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
 `d ≤ |ψ'(0)|`; together with Koebe's `B(ψ(0), |ψ'(0)|/4) ⊆ V`. -/
 theorem conformal_radius_ge (hψ : DifferentiableOn ℂ ψ (ball 0 1)) (hinj : InjOn ψ (ball 0 1))
     {d : ℝ} (hd : 0 < d) (hball : ball (ψ 0) d ⊆ ψ '' ball 0 1) : d ≤ ‖deriv ψ 0‖ := by
-  haveI : Nonempty ℂ := ⟨0⟩
+  have : Nonempty ℂ := ⟨0⟩
   set g := invFunOn ψ (ball (0 : ℂ) 1)
   have hleft : ∀ x ∈ ball (0 : ℂ) 1, g (ψ x) = x := fun x hx => hinj.leftInvOn_invFunOn hx
   have hg0 : g (ψ 0) = 0 := hleft 0 (mem_ball_self one_pos)

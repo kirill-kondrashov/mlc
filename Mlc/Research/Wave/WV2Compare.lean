@@ -65,7 +65,7 @@ theorem comparison_of_charts {c : ℂ} {L : LevelTower}
     L.modulus k ≤ ENNReal.ofReal K * extWidth volume (D.loops k) :=
   extWidth_loopFamily_le_map (h.qc k) hK (h.measurable k) (h.target_open k)
     (h.target_compact k) (h.target_subset k)
-    (diff_subset.trans (subset_closure.trans (h.target_subset k))) (Or.inr diff_subset)
+    (sdiff_subset.trans (subset_closure.trans (h.target_subset k))) (Or.inr sdiff_subset)
     (h.annulus_to_annulus k) (h.filled_covers k) (h.target_to_piece k)
 
 /-- **The virtual comparison from charts.** If at every boundary parameter of the virtual Molecule

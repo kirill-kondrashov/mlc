@@ -213,7 +213,7 @@ hypothesis of §4.3 "most of `W^tot` is within `G`". -/
 theorem vertical_or_horizontal {ε ver hor tot : ℝ} (htot : ver + hor = tot) :
     ε * tot ≤ ver ∨ (1 - ε) * tot < hor := by
   by_contra h
-  push_neg at h
+  push Not at h
   obtain ⟨h1, h2⟩ := h
   nlinarith
 

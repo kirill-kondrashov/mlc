@@ -81,7 +81,7 @@ theorem tsum_ringModAB_eq_top (hLL : D.toBudget.LinearLossControl) :
   have hfin : ∀ N, (∑ j ∈ Finset.range N, B.ringModulus ℓ j) ≤ T := by
     intro N
     have h1 : ∑ j ∈ Finset.range N, B.ringModAB (ℓ j) (ℓ (j + 1)) 0 ≤
-        ∑' j, B.ringModAB (ℓ j) (ℓ (j + 1)) 0 := ENNReal.sum_le_tsum _
+        ∑' j, B.ringModAB (ℓ j) (ℓ (j + 1)) 0 := sum_le_tsum _
     have h2 := ENNReal.toReal_mono hne h1
     rwa [ENNReal.toReal_sum (fun j _ => D.finite j)] at h2
   obtain ⟨n, hn⟩ := hun T

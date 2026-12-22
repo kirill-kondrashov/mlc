@@ -105,7 +105,7 @@ theorem linearDichotomy_of_recordTrichotomy (T : WidthTower)
   set L : ℝ := max (2 * A / c) (∑ j ∈ range n₀, T.width j) with hL
   have hunb : ∃ m, L < T.width m := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hb ⟨L, hcon⟩
   classical
   set ms : ℕ := Nat.find hunb with hms
@@ -114,7 +114,7 @@ theorem linearDichotomy_of_recordTrichotomy (T : WidthTower)
   have hrec0 : IsRecord T ms := fun j hj => (hbelow j hj).trans hmsL.le
   have hn₀ms : n₀ ≤ ms := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : T.width ms ≤ ∑ j ∈ range n₀, T.width j :=
       Finset.single_le_sum (f := fun j => T.width j) (fun j _ => (T.width_pos j).le)
         (Finset.mem_range.2 hlt)

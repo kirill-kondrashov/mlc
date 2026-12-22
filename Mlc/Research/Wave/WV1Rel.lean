@@ -72,7 +72,7 @@ theorem relExpGrowth (h : TeichComparison T P₀ Δ c₀ B) : RelExpGrowth T P�
   intro s s' hss hrel
   have hB : 0 < B := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have h1 := h.dist 0
     have h2 := T.width_pos 0
     nlinarith [mul_nonneg (h.nonneg 0) (neg_nonneg.2 hneg)]
@@ -134,7 +134,7 @@ theorem relExpAll_of_comparisons (T : WidthTower)
   have hrel := hc.relExpGrowth
   have hB : 0 < B := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have h1 := hc.dist 0
     have h2 := T.width_pos 0
     nlinarith [mul_nonneg (hc.nonneg 0) (neg_nonneg.2 hneg)]
@@ -143,7 +143,7 @@ theorem relExpAll_of_comparisons (T : WidthTower)
     have h2 := hc.nonneg 0
     have h3 : 0 < 1 + T.width 0 := by linarith [T.width_pos 0]
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     nlinarith [mul_nonneg (neg_nonneg.2 hneg.le) h3.le]
   refine ⟨max 1 (c₀ * B), max 1 Δ, le_max_left _ _, le_max_left _ _, ?_⟩
   exact hrel.mono (mul_nonneg hc₀ hB.le) (le_max_right _ _) hc.Δ_nonneg (le_max_right _ _)

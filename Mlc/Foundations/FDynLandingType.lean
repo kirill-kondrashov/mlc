@@ -32,7 +32,7 @@ lemma orbit_eq_iterate_fc_aux (c : ℂ) (w : ℂ) (n : ℕ) : orbit c w n = (fc 
 theorem not_attracting_of_mem_J {c z : ℂ} (hz : z ∈ J c) {p : ℕ} (hp : 1 ≤ p)
     (hfix : (fc c)^[p] z = z) : 1 ≤ ‖deriv ((fc c)^[p]) z‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set g : ℂ → ℂ := (fc c)^[p] with hg
   set lam : ℂ := deriv g z with hlam
   have hd : HasDerivAt g lam z := (differentiable_iterate_fc c p z).hasDerivAt

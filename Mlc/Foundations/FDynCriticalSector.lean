@@ -91,7 +91,7 @@ theorem critical_sector_half_circle (h : IsInvBottcher c ψ) (d : RayData c ψ) 
   set B := d.toBase h hρ with hB
   obtain ⟨φ, s, hs, hx0, hx1⟩ := critical_piece_both_sheets h d hρ h0
   by_contra hno
-  push_neg at hno
+  push Not at hno
   obtain ⟨θA, hθA, nA, hA⟩ := hno φ
   obtain ⟨θB, hθB, nB, hB'⟩ := hno (φ + 1 / 2)
   have hdom0 : (0 : ℂ) ∈ B.domain 0 := B.domain_succ_subset 0 h0

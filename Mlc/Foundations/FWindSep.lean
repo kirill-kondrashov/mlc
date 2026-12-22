@@ -104,14 +104,14 @@ theorem not_exists_log_of_isBounded {K : Set ℂ} (hK : IsCompact K) {x y : ℂ}
     · refine hg_cont.congr (fun z hz => ?_)
       by_cases h : z ∈ C
       · simp [Φ, h]
-      · simp only [Φ, if_neg h]
+      · simp only [Φ, ite_eq_right h]
         exact (hgK z ((hcl hz).resolve_left h)).symm
     · exact (continuousOn_const (c := (1 : ℂ))).congr (fun z hz => by
         show Φ z = 1
-        simp only [Φ, if_neg (show z ∉ C from hz)])
+        simp only [Φ, ite_eq_right (show z ∉ C from hz)])
   have hΦ0 : ∀ z, Φ z = 0 → z = x := fun z hz => by
     by_cases h : z ∈ C
-    · simp only [Φ, if_pos h, g, mul_eq_zero, exp_ne_zero, or_false, div_eq_zero_iff,
+    · simp only [Φ, ite_eq_left h, g, mul_eq_zero, exp_ne_zero, or_false, div_eq_zero_iff,
         sub_eq_zero] at hz
       rcases hz with hz | hz
       · exact hz
@@ -158,7 +158,7 @@ theorem not_exists_log_of_isBounded {K : Set ℂ} (hK : IsCompact K) {x y : ℂ}
         linarith
       show (1 : ℂ) = Φ (x + ((ρ 1 : ℝ) : ℂ) * circleLoop 0 1 1 t)
       rw [hρ1]
-      simp only [Φ, if_neg hnot])
+      simp only [Φ, ite_eq_right hnot])
   rw [windingNumber_const] at w
   -- the winding along the small circle is `1`
   have hsmall : ∀ z ∈ closedBall x r, z ∈ C := fun z hz =>
@@ -176,7 +176,7 @@ theorem not_exists_log_of_isBounded {K : Set ℂ} (hK : IsCompact K) {x y : ℂ}
     (fun t => by
       have hm : circleLoop x r 1 t ∈ C := hsmall _ (by
         rw [mem_closedBall, dist_eq_norm, norm_circleLoop_sub, abs_of_pos hrpos])
-      simp only [ContinuousMap.coe_mk, Φ, if_pos hm, g, Finset.prod_singleton, pow_one]
+      simp only [ContinuousMap.coe_mk, Φ, ite_eq_left hm, g, Finset.prod_singleton, pow_one]
       ring)
   rw [w] at h1
   simp at h1
@@ -269,10 +269,10 @@ theorem mem_connectedComponentIn_iff_exists_log {K : Set ℂ} (hK : IsCompact K)
     have hb' : Bornology.IsBounded (connectedComponentIn Kᶜ y) := by
       by_contra hb'
       obtain ⟨z, hz, hzM⟩ : ∃ z ∈ connectedComponentIn Kᶜ x, |M| < ‖z‖ := by
-        by_contra h; push_neg at h
+        by_contra h; push Not at h
         exact hb (isBounded_iff_forall_norm_le.mpr ⟨_, h⟩)
       obtain ⟨w, hw, hwM⟩ : ∃ w ∈ connectedComponentIn Kᶜ y, |M| < ‖w‖ := by
-        by_contra h; push_neg at h
+        by_contra h; push Not at h
         exact hb' (isBounded_iff_forall_norm_le.mpr ⟨_, h⟩)
       have hM' : K ⊆ closedBall 0 |M| := hM.trans (closedBall_subset_closedBall (le_abs_self M))
       have hzw := mem_connectedComponentIn_of_norm_gt (abs_nonneg M) hM' hzM hwM
@@ -295,7 +295,7 @@ theorem janiszewski {A B : Set ℂ} (hA : IsCompact A) (hB : IsCompact B)
   classical
   obtain ⟨LA, hLA⟩ := (mem_connectedComponentIn_iff_exists_log hA hxA hyA).mp hA'
   obtain ⟨LB, hLB⟩ := (mem_connectedComponentIn_iff_exists_log hB hxB hyB).mp hB'
-  haveI : PreconnectedSpace (A ∩ B : Set ℂ) := isPreconnected_iff_preconnectedSpace.mp hAB
+  have : PreconnectedSpace (A ∩ B : Set ℂ) := isPreconnected_iff_preconnectedSpace.mp hAB
   obtain ⟨n, hn⟩ := continuous_log_unique (X := (A ∩ B : Set ℂ))
     (L₁ := fun z => LA ⟨z, z.2.1⟩) (L₂ := fun z => LB ⟨z, z.2.2⟩) (by fun_prop) (by fun_prop)
     (fun z => by rw [hLA, hLB])
@@ -312,8 +312,8 @@ theorem janiszewski {A B : Set ℂ} (hA : IsCompact A) (hB : IsCompact B)
       funext z
       simp only [Set.domRestrict_apply, ℓ]
       by_cases h : (z : ℂ) ∈ A
-      · rw [dif_pos h]; exact hn ⟨z, h, z.2⟩
-      · rw [dif_neg h, dif_pos z.2]
+      · rw [dite_eq_left h]; exact hn ⟨z, h, z.2⟩
+      · rw [dite_eq_right h, dite_eq_left z.2]
     rw [this]; fun_prop
   have hℓ := hℓA.union_of_isClosed hℓB hA.isClosed hB.isClosed
   rw [continuousOn_iff_continuous_domRestrict] at hℓ
@@ -322,9 +322,9 @@ theorem janiszewski {A B : Set ℂ} (hA : IsCompact A) (hB : IsCompact B)
   refine ⟨⟨_, hℓ⟩, fun z => ?_⟩
   simp only [ContinuousMap.coe_mk, Set.domRestrict_apply, ℓ]
   by_cases h : (z : ℂ) ∈ A
-  · rw [dif_pos h]; exact hLA ⟨z, h⟩
+  · rw [dite_eq_left h]; exact hLA ⟨z, h⟩
   · have hzB : (z : ℂ) ∈ B := z.2.resolve_left h
-    rw [dif_neg h, dif_pos hzB, exp_add, exp_int_mul_two_pi_mul_I, mul_one]
+    rw [dite_eq_right h, dite_eq_left hzB, exp_add, exp_int_mul_two_pi_mul_I, mul_one]
     exact hLB ⟨z, hzB⟩
 
 /-- **Arcs do not separate the plane**: if `γ : [0,1] → ℂ` is continuous and injective, any two

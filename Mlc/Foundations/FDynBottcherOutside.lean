@@ -82,7 +82,7 @@ lemma LamF_eq (hℓ : ∀ z : ℂ, farRadius c < ‖z‖ → ℓ z = Complex.log
   classical
   have h : ∃ n, farRadius c < ‖orbit c z n‖ := ⟨n, hn⟩
   unfold LamF
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Epart_eq_of_le_far hℓ (Nat.find_spec h) (Nat.find_min' h hn)).symm
 
 lemma LamF_eq_bottcherExp (hℓ : ∀ z : ℂ, farRadius c < ‖z‖ → ℓ z = Complex.log (1 + c / z ^ 2))

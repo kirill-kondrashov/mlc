@@ -93,7 +93,7 @@ theorem period_unbounded (hrel : ∀ P : ℕ, ∃ k, P < T.rel k) {n₀ : ℕ} (
   obtain ⟨k, hk⟩ := hrel P
   refine ⟨k, lt_of_lt_of_le hk ?_⟩
   unfold WidthTower.period
-  have h := Finset.single_le_prod' (s := Finset.range n₀) (f := fun j => T.rel (k + j))
+  have h := Finset.single_le_prod (s := Finset.range n₀) (f := fun j => T.rel (k + j))
     (fun j _ => le_trans (by norm_num) (T.two_le (k + j))) (a := 0)
     (Finset.mem_range.2 (by omega))
   simpa using h
@@ -186,7 +186,7 @@ theorem width_le_or_amplifies {c : ℝ} (hc : 0 < c) {E : ℕ → ℝ} {k n : �
   by_cases hW : T.width (k + n) ≤ 2 * E (T.period k n) / (c * T.period k n)
   · exact Or.inl hW
   · right
-    push_neg at hW
+    push Not at hW
     have h1 : 2 * E (T.period k n) < c * T.period k n * T.width (k + n) := by
       have := (div_lt_iff₀ (by positivity : 0 < c * (T.period k n : ℝ))).1 hW
       linarith

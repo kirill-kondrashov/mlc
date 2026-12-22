@@ -61,7 +61,7 @@ lemma thresholdWidths_lt (r : ℝ) (N : ℕ) (Θ' : ℕ → ℝ) {m : ℕ} (hm :
     thresholdWidths r N Θ' m = r ^ m := by
   cases m with
   | zero => simp [thresholdWidths]
-  | succ m => rw [thresholdWidths_succ, if_pos hm]
+  | succ m => rw [thresholdWidths_succ, ite_eq_left hm]
 
 /-- **Divergent thresholds do not give a priori bounds.** Let `T₀` be a width tower, `n₀ ≥ 1`,
 `c > 0`, and let the threshold tend to infinity along the periods `p(k, n₀)` of `T₀`. Then there is a
@@ -125,13 +125,13 @@ theorem exists_unbounded_of_threshold_tendsto (T₀ : WidthTower) {n₀ : ℕ} (
       show w (k + n₀) ≤ Θ (T₀.period k n₀)
       obtain ⟨j, hj⟩ : ∃ j, k + n₀ = j + 1 := ⟨k + n₀ - 1, by omega⟩
       rw [hj, show w (j + 1) = thresholdWidths r N Θ' (j + 1) from rfl, thresholdWidths_succ,
-        if_neg (by omega)]
+        ite_eq_right (by omega)]
       refine (min_le_right _ _).trans (le_of_eq ?_)
       simp only [Θ']
       congr 2
       omega
     · right; left
-      push_neg at hk
+      push Not at hk
       show c * (T₀.period k n₀ : ℝ) * w (k + n₀) ≤ w k
       rw [hw, thresholdWidths_lt r N Θ' (by omega : k + n₀ < N),
         thresholdWidths_lt r N Θ' (by omega : k < N), pow_add]
@@ -157,7 +157,7 @@ theorem exists_unbounded_of_threshold_tendsto (T₀ : WidthTower) {n₀ : ℕ} (
       | zero => simp
       | succ j ih =>
         rw [← add_assoc, show w (m₀ + j + 1) = thresholdWidths r N Θ' (m₀ + j + 1) from rfl,
-          thresholdWidths_succ, if_neg (by omega)]
+          thresholdWidths_succ, ite_eq_right (by omega)]
         have hbig : 2 * B < Θ' (m₀ + j + 1) := hK₁ _ (by omega)
         have hle : 2 * thresholdWidths r N Θ' (m₀ + j) ≤ Θ' (m₀ + j + 1) := by
           have := hB (m₀ + j)

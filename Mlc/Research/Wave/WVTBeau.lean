@@ -46,7 +46,7 @@ theorem width_le_of_expGrowth_explicit (T : WidthTower) {P : ℕ} (hP : ∀ k, T
   set E' : ℝ := ∑ p ∈ range (P ^ n₀ + 1), |E p| with hE'
   set M : ℝ := max E' (∑ j ∈ range n₀, |T.width j|) with hM
   by_contra hnot
-  push_neg at hnot
+  push Not at hnot
   have hex : ∃ m, M < T.width m := ⟨k, hnot⟩
   classical
   set m := Nat.find hex with hmdef
@@ -54,11 +54,11 @@ theorem width_le_of_expGrowth_explicit (T : WidthTower) {P : ℕ} (hP : ∀ k, T
   have hbelow : ∀ i < m, T.width i ≤ M := by
     intro i hi
     have := Nat.find_min hex hi
-    push_neg at this
+    push Not at this
     exact this
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)

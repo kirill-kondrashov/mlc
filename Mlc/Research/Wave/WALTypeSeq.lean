@@ -118,7 +118,7 @@ theorem cfDen_le_pow {l : List ℕ} (h : ∀ x ∈ l, 1 ≤ x) {H D : ℕ} (hH :
     (hD : l.length ≤ D) : cfDen l ≤ (H + 1) ^ D := by
   refine (cfDen_le_prod h).trans ?_
   have h1 : (l.map (· + 1)).prod ≤ (H + 1) ^ (l.map (· + 1)).length :=
-    List.prod_le_pow_card _ _ fun y hy => by
+    List.prod_le_pow_length _ _ fun y hy => by
       obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy
       exact Nat.succ_le_succ (hH x hx)
   rw [List.length_map] at h1
@@ -174,7 +174,7 @@ theorem unbounded_rel_iff {T : WidthTower} {a : ℕ → List ℕ} (h : HasCFData
   constructor
   · intro hunb
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨H, hH⟩, ⟨D, hD⟩⟩ := hcon
     obtain ⟨k, hk⟩ := hunb ((H + 1) ^ D)
     have := cfDen_le_pow (hpos k) (fun x hx => hH k x hx) (hD k)

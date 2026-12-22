@@ -38,7 +38,7 @@ theorem windingNumber_eq_zero_of_not_isBounded (γ : C(𝕀, ℂ)) (hloop : γ 0
     (f := fun t => ‖γ t‖) (by fun_prop)
   have : ∃ w ∈ S, ‖γ t₀‖ < ‖w‖ := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hSb (isBounded_iff_forall_norm_le.mpr ⟨_, h⟩)
   obtain ⟨w, hw, hlt⟩ := this
   rw [windingNumber_eq_of_isPreconnected γ hloop hS hSγ hz hw]
@@ -51,7 +51,7 @@ theorem exists_mem_ray_of_windingNumber_ne_zero (γ : C(𝕀, ℂ)) (hloop : γ 
     (hz : ∀ t, γ t ≠ z) (hw : windingNumber γ z ≠ 0) (θ : ℝ) :
     ∃ t, ∃ r : ℝ, 0 < r ∧ γ t = z + r * ePt θ := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   let ray : ℝ → ℂ := fun r => z + r * ePt θ
   have hray : Continuous ray := by fun_prop
   have hS : IsPreconnected (ray '' Ici 0) := isPreconnected_Ici.image _ hray.continuousOn
@@ -92,10 +92,10 @@ theorem windingNumber_affine (γ : C(𝕀, ℂ)) (z m : ℂ) {h : ℂ} (hh : h �
       (L := fun t => log h + L t) (by fun_prop) (fun t => by
         rw [exp_add, exp_log hh, hL, hγ']; ring)]
     ring
-  · push_neg at hz
+  · push Not at hz
     obtain ⟨t, ht⟩ := hz
     simp only [windingNumber, logChange]
-    rw [dif_neg (fun H => H t (by rw [hγ', ht])), dif_neg (fun H => H t ht)]
+    rw [dite_eq_right (fun H => H t (by rw [hγ', ht])), dite_eq_right (fun H => H t ht)]
 
 /-! ## The normalized segment `[-1, 1]` -/
 

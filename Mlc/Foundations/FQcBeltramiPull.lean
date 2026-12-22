@@ -90,20 +90,20 @@ theorem neumann_step {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Com
   refine ⟨?_, ?_, fun h hh => ?_⟩
   · simpa using hs.hasSum.mapL (ContinuousLinearMap.apply ℂ E v)
   · have := congrArg (fun A : E →L[ℂ] E => A v) h1
-    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
-      ContinuousLinearMap.mul_apply] at this
+    simp only [sub_apply, one_apply_eq_self,
+      mul_apply_eq_comp] at this
     rw [hTdef, ContinuousLinearMap.comp_apply] at this
     rw [add_comm]
     exact eq_add_of_sub_eq' this
   · have hv : v = (1 - T) h := by
-      rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply, hTdef,
+      rw [sub_apply, one_apply_eq_self, hTdef,
         ContinuousLinearMap.comp_apply]
       conv_rhs => rw [hh]
       abel_nf
       rw [← hh]
       abel
     have := congrArg (fun A : E →L[ℂ] E => A h) h2
-    simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply] at this
+    simp only [mul_apply_eq_comp, one_apply_eq_self] at this
     rw [hv, this]
 
 end

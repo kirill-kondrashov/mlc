@@ -80,7 +80,7 @@ theorem locallyConnectedSpace_of_isQuotientMap {X Y : Type*} [TopologicalSpace X
 
 /-- The closed unit interval is locally connected (it is a manifold with boundary). -/
 instance : LocallyConnectedSpace unitInterval := by
-  haveI : LocallyPathConnectedSpace unitInterval :=
+  have : LocallyPathConnectedSpace unitInterval :=
     ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 1) unitInterval
   infer_instance
 
@@ -117,7 +117,7 @@ Thurston and Douady–Hubbard, which is not formalized. -/
 theorem IsPeanoObject.exists_regularEpi {X : CompHaus.{0}} (h : IsPeanoObject X) :
     ∃ f : intervalObject ⟶ X, Nonempty (RegularEpi f) := by
   obtain ⟨f, hf⟩ := h
-  haveI : EffectiveEpi f := ((CompHaus.effectiveEpi_tfae f).out 1 2).2 hf
+  have : EffectiveEpi f := ((CompHaus.effectiveEpi_tfae f).out 1 2).2 hf
   exact ⟨f, ⟨regularEpiOfEffectiveEpi f⟩⟩
 
 /-! ### The Mandelbrot set and its boundary -/
@@ -134,6 +134,7 @@ theorem categorical_mlc_of_peano (h : IsPeanoObject mandelbrotCompHaus) :
     Categorical.MLCConjecture :=
   h.locallyConnectedSpace
 
+set_option linter.concreteInstances false in
 /-- **The categorical form of the Carathéodory–Hahn–Mazurkiewicz characterization of MLC.** Given
 the connectedness of the Mandelbrot set (Douady–Hubbard) and the Hahn–Mazurkiewicz theorem, MLC
 holds exactly when the Mandelbrot object is an epimorphic image of the interval. -/
@@ -141,6 +142,7 @@ theorem mlc_iff_peano (hHM : HahnMazurkiewicz) [ConnectedSpace MLC.mandelbrotSet
     Categorical.MLCConjecture ↔ IsPeanoObject mandelbrotCompHaus :=
   ⟨fun h => hHM mandelbrotCompHaus h, categorical_mlc_of_peano⟩
 
+set_option linter.concreteInstances false in
 /-- **MLC as a quotient of the interval.** Given the connectedness of the Mandelbrot set and the
 Hahn–Mazurkiewicz theorem, MLC holds exactly when the Mandelbrot object is a regular quotient of
 the interval in `CompHaus`: the coequalizer of a closed equivalence relation on `[0, 1]`. This is
@@ -152,7 +154,7 @@ theorem mlc_iff_regularEpi (hHM : HahnMazurkiewicz) [ConnectedSpace MLC.mandelbr
   rw [mlc_iff_peano hHM]
   refine ⟨IsPeanoObject.exists_regularEpi, ?_⟩
   rintro ⟨f, ⟨hf⟩⟩
-  haveI : IsRegularEpi f := ⟨⟨hf⟩⟩
+  have : IsRegularEpi f := ⟨⟨hf⟩⟩
   exact ⟨f, inferInstance⟩
 
 instance : CompactSpace (frontier MLC.mandelbrotSet) :=

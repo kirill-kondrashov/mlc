@@ -123,13 +123,13 @@ theorem exists_first_above {T : WidthTower} (hunb : ¬ T.APrioriBounds) (M : ℝ
   have hunb' : ∀ B : ℝ, ∃ k, B < T.width k := by
     intro B
     by_contra hB
-    push_neg at hB
+    push Not at hB
     exact hunb ⟨B, hB⟩
   have hex : ∃ m, M < T.width m := hunb' M
   classical
   refine ⟨Nat.find hex, Nat.find_spec hex, fun i hi => ?_⟩
   have := Nat.find_min hex hi
-  push_neg at this
+  push Not at this
   exact this
 
 /-- **At a record above the error the halving alternative is impossible, so the level jumps.**
@@ -178,7 +178,7 @@ theorem exists_jump_chain (T : WidthTower) {C : ℝ} (hC : 2 ≤ C) (hH : Halvin
   obtain ⟨m, hm, hbelow⟩ := exists_first_above hunb M
   have hmn : n₀ ≤ m := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : |T.width m| ≤ ∑ j ∈ range n₀, |T.width j| :=
       Finset.single_le_sum (f := fun j => |T.width j|) (fun j _ => abs_nonneg _)
         (mem_range.mpr hlt)
@@ -284,7 +284,7 @@ theorem exists_small_period_chain {T : WidthTower} {P₀ : ℕ} {C₀ B₀ C : �
   refine ⟨m, fun k hk => ?_, fun j => (hm j).2.2⟩
   obtain ⟨j, rfl⟩ : ∃ j, k = m + j := ⟨k - m, by omega⟩
   by_contra hrel
-  push_neg at hrel
+  push Not at hrel
   obtain ⟨hrec, hM, hj⟩ := hm j
   have hwpos := T.width_pos (m + j)
   have hj₀ : T.Jumps C₀ (m + j) := by
@@ -425,7 +425,7 @@ theorem aPrioriBounds_of_tails_again {T : WidthTower} {P₀ : ℕ} {C₀ B₀ : 
   by_cases hS : ∃ k, T.rel k ≤ P₀
   · exact aPrioriBounds_of_recordCap_tailExp (largePeriodRecordCap_of_jumpCap hL) hD
       (Or.inr (tailExp_of_teichmuller hT P₀ hS))
-  · push_neg at hS
+  · push Not at hS
     exact aPrioriBounds_of_recordCap_unbounded (largePeriodRecordCap_of_jumpCap hL) hD
       (fun N => ⟨N, le_rfl, hS N⟩)
 
@@ -446,7 +446,7 @@ theorem alternatingTower_expGrowth : alternatingTower.ExpGrowth := by
   refine ⟨1, 2, by norm_num, fun k => ?_⟩
   show (if Even k then (1 : ℝ) else 2 ^ k) ≤ 1 * 2 ^ k
   by_cases h : Even k
-  · simp only [h, if_true, one_mul]
+  · simp only [h, ite_true, one_mul]
     exact one_le_pow₀ (by norm_num)
   · simp [h]
 

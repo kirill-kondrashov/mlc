@@ -120,7 +120,7 @@ theorem jordan_core (Jn Js : Path (-1 : ℂ) 1) (hn : EndsOnly Jn)
   obtain ⟨l, ⟨hlJ, hlre⟩, hlmin⟩ := (hJn_c.inter_right hax).exists_isMinOn
     ⟨k, ⟨tk, rfl⟩, hkre⟩ continuous_im.continuousOn
   obtain ⟨tl, rfl⟩ := hlJ
-  simp only [mem_setOf_eq] at hlre
+  simp only [mem_ofPred_eq] at hlre
   have hlmin' : ∀ t, (Jn t).re = 0 → (Jn tl).im ≤ (Jn t).im := fun t ht =>
     hlmin ⟨⟨t, rfl⟩, ht⟩
   -- the sub-arc of `Jn` from `l` to `k`
@@ -170,7 +170,7 @@ theorem jordan_core (Jn Js : Path (-1 : ℂ) 1) (hn : EndsOnly Jn)
   -- Step 1: the axis below `l` meets `Js`
   have step1 : ∃ z ∈ range Js, z.re = 0 ∧ z.im ≤ (Jn tl).im := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     let P₁ : Path (-((4 : ℝ) : ℂ) * I) (((4 : ℝ) : ℂ) * I) :=
       (segPath (-((4 : ℝ) : ℂ) * I) (Jn tl)).trans (A.trans Ktop)
     have hgood : ∀ t, ‖P₁ t‖ ≤ 4 ∧ OffExt (P₁ t) ∧ P₁ t ∉ range Js := by
@@ -202,7 +202,7 @@ theorem jordan_core (Jn Js : Path (-1 : ℂ) 1) (hn : EndsOnly Jn)
   obtain ⟨z₁, hz₁J, hz₁re, hz₁im⟩ := step1
   obtain ⟨p, ⟨⟨hpJ, hpre⟩, hpim⟩, hpmax⟩ := hZs.exists_isMaxOn ⟨z₁, ⟨hz₁J, hz₁re⟩, hz₁im⟩
     continuous_im.continuousOn
-  simp only [mem_setOf_eq] at hpim hpre
+  simp only [mem_ofPred_eq] at hpim hpre
   have hpmax' : ∀ z ∈ range Js, z.re = 0 → z.im ≤ (Jn tl).im → z.im ≤ p.im := fun z hz hre him =>
     hpmax ⟨⟨hz, hre⟩, him⟩
   have hplt : p.im < (Jn tl).im := by
@@ -248,7 +248,7 @@ theorem jordan_core (Jn Js : Path (-1 : ℂ) 1) (hn : EndsOnly Jn)
   obtain ⟨ts, hts, htsmin⟩ := hSc.exists_isMinOn ⟨1, hφ1⟩ continuous_subtype_val.continuousOn
   have hts' : 0 ≤ φ ts := hts
   have hbefore : ∀ t : 𝕀, (t : ℝ) < ts → φ t < 0 := fun t ht => by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     exact absurd ht (not_lt.mpr (htsmin (show t ∈ S from h)))
   have hts0 : φ ts = 0 := by
     let ψ : ℝ → ℝ := fun x => φ (Set.projIcc 0 1 zero_le_one x)
@@ -426,7 +426,7 @@ theorem jordan_normalized (J₁ J₂ : Path (-1 : ℂ) 1) (h₁ : EndsOnly J₁)
   -- `J₁` meets the imaginary axis
   have hax1 : ∃ t, (J₁ t).re = 0 := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     let P : Path (-((4 : ℝ) : ℂ) * I) (((4 : ℝ) : ℂ) * I) := segPath _ _
     have hre : ∀ u, (P u).re = 0 := fun u => by simp [P, segPath_re]
     exact not_avoid J₁ hL₁ P (fun u => norm_segPath_le (by simp) (by simp) u)
@@ -437,7 +437,7 @@ theorem jordan_normalized (J₁ J₂ : Path (-1 : ℂ) 1) (h₁ : EndsOnly J₁)
       (isClosed_eq continuous_re continuous_const)
   obtain ⟨k, ⟨hkJ, hkre⟩, hkmax⟩ := hc.exists_isMaxOn ⟨J₁ t₀, Or.inl ⟨t₀, rfl⟩, ht₀⟩
     continuous_im.continuousOn
-  simp only [mem_setOf_eq] at hkre
+  simp only [mem_ofPred_eq] at hkre
   rcases hkJ with ⟨tk, rfl⟩ | ⟨tk, rfl⟩
   · exact jordan_core J₁ J₂ h₁ hL₁ hL₂ hmeet hkre (fun z hz hzre => hkmax ⟨hz, hzre⟩)
   · rw [union_comm]

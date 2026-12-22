@@ -404,7 +404,7 @@ theorem tableau_two_children_or_excellent {h : ℕ → ℕ} (hT : RuleT h) (hA :
   · right
     have hw : ∃ w, 1 ≤ w ∧ (h w = p + k ∨ h w = p + k + 1) := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       exact hEx fun j hj => ⟨fun h' => (hno j hj).1 h', fun h' => (hno j hj).2 h'⟩
     exact tableau_second_child_of_witness hT hA hrec hp hS
       (fun i hi0 hik => by
@@ -439,7 +439,7 @@ theorem tableau_tsum_modulus_top_from {h : ℕ → ℕ} (hT : RuleT h) (hA : Rul
     · rintro p q ⟨hpL, hp, hEx⟩ ⟨_, _, N, hS, rfl⟩
       have := hS.1
       exact ⟨by omega, by omega, tableau_excellent_child hT hA hp hEx hS⟩
-  · push_neg at hE
+  · push Not at hE
     refine tsum_modulus_eq_top_of_binary_family
       (Child := fun p q => max L (h 1 + 1) ≤ p ∧ ∃ N, Strict h p N ∧ q = p + N)
       (S := fun q => max L (h 1 + 1) ≤ q) ?_ ?_ ?_ ?_ ?_ (le_refl (max L (h 1 + 1)))
@@ -495,7 +495,7 @@ theorem tableau_tsum_modulus_top_good {h : ℕ → ℕ} (hT : RuleT h) (hA : Rul
     · rintro p q ⟨hp, hGp, hEx⟩ ⟨_, _, N, hS, rfl⟩
       have := hS.1
       exact ⟨by omega, hG p N hp hGp hS, tableau_excellent_child hT hA hp hEx hS⟩
-  · push_neg at hE
+  · push Not at hE
     refine tsum_modulus_eq_top_of_binary_family
       (Child := fun p q => h 1 < p ∧ G p ∧ ∃ N, Strict h p N ∧ q = p + N)
       (S := fun q => h 1 < q ∧ G q) ?_ ?_ ?_ ?_ ?_ ⟨hq, hGq⟩ (hm q hGq)

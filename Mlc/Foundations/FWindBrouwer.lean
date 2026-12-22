@@ -41,7 +41,7 @@ theorem brouwer_closedBall_unit {f : ℂ → ℂ} (hf : ContinuousOn f (closedBa
     (hmaps : MapsTo f (closedBall 0 1) (closedBall 0 1)) :
     ∃ z ∈ closedBall (0 : ℂ) 1, f z = z := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   obtain ⟨e, he⟩ : ∃ e, e = circleLoop 0 1 1 := ⟨_, rfl⟩
   have he_mem : ∀ t, e t ∈ closedBall (0 : ℂ) 1 := fun t => by
     rw [mem_closedBall, dist_zero_right, he, norm_circleLoop_unit]
@@ -124,13 +124,13 @@ theorem brouwer_of_homeomorph {X : Type*} [TopologicalSpace X] (φ : X ≃ₜ cl
   let F : ℂ → ℂ := fun z =>
     if h : z ∈ closedBall (0 : ℂ) 1 then (φ (g (φ.symm ⟨z, h⟩)) : ℂ) else 0
   have hFr : (closedBall (0 : ℂ) 1).domRestrict F = fun z => (φ (g (φ.symm z)) : ℂ) := by
-    funext z; show F (z : ℂ) = _; simp only [F]; rw [dif_pos z.2]
+    funext z; show F (z : ℂ) = _; simp only [F]; rw [dite_eq_left z.2]
   have hF : ContinuousOn F (closedBall 0 1) := by
     rw [continuousOn_iff_continuous_domRestrict, hFr]; fun_prop
   obtain ⟨z, hz, hFz⟩ := brouwer_closedBall_unit hF (fun z hz => by
-    simp only [F]; rw [dif_pos hz]; exact (φ (g (φ.symm ⟨z, hz⟩))).2)
+    simp only [F]; rw [dite_eq_left hz]; exact (φ (g (φ.symm ⟨z, hz⟩))).2)
   refine ⟨φ.symm ⟨z, hz⟩, φ.injective (Subtype.ext ?_)⟩
-  simp only [F, dif_pos hz] at hFz; rw [Homeomorph.apply_symm_apply]; exact hFz
+  simp only [F, dite_eq_left hz] at hFz; rw [Homeomorph.apply_symm_apply]; exact hFz
 
 /-- **No-retraction theorem**: there is no continuous retraction of the closed unit disc onto
 its boundary circle. -/

@@ -121,7 +121,7 @@ theorem exists_subseq_constOrTop (a : ℕ → ℕ) :
   · obtain ⟨B, hB⟩ := hb
     have hfreq : ∃ N, ∃ᶠ n in atTop, a n = N := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hev : ∀ᶠ n in atTop, ∀ N ∈ Finset.range (B + 1), a n ≠ N := by
         rw [Filter.eventually_all_finset]
         intro N _
@@ -131,13 +131,13 @@ theorem exists_subseq_constOrTop (a : ℕ → ℕ) :
     obtain ⟨N, hN⟩ := hfreq
     obtain ⟨φ, hφ, hφN⟩ := Filter.extraction_of_frequently_atTop hN
     exact ⟨φ, hφ, Or.inl ⟨N, hφN⟩⟩
-  · push_neg at hb
+  · push Not at hb
     have hfreq : ∀ B : ℕ, ∃ᶠ n in atTop, B < a n := by
       intro B
       rw [Filter.frequently_atTop]
       intro M
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨n, hn⟩ := hb (max B (∑ i ∈ Finset.range M, a i))
       by_cases hnM : M ≤ n
       · have h1 := hcon n hnM
@@ -191,20 +191,20 @@ theorem chainShape_eq_mixed_iff {Q N : ℕ} {qs : List ℕ} :
     chainShape Q N qs = .mixed ↔ (∃ q ∈ qs, Q < q) ∧ qs.length ≠ 1 := by
   unfold chainShape
   by_cases h : ∀ q ∈ qs, q ≤ Q
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hno : ¬ ∃ q ∈ qs, Q < q := by
       rintro ⟨q, hq, hQ⟩
       exact absurd (h q hq) (not_le.2 hQ)
     by_cases hl : qs.length < N
-    · rw [if_pos hl]; simp [hno]
-    · rw [if_neg hl]; simp [hno]
-  · rw [if_neg h]
+    · rw [ite_eq_left hl]; simp [hno]
+    · rw [ite_eq_right hl]; simp [hno]
+  · rw [ite_eq_right h]
     have hex : ∃ q ∈ qs, Q < q := by
-      push_neg at h
+      push Not at h
       exact h
     by_cases hl : qs.length = 1
-    · rw [if_pos hl]; simp [hex, hl]
-    · rw [if_neg hl]; simp [hex, hl]
+    · rw [ite_eq_left hl]; simp [hex, hl]
+    · rw [ite_eq_right hl]; simp [hex, hl]
 
 /-- A chain with a step above `Q` and a length different from `1` is mixed: it is not in the first
 subcase (all steps at most `Q`) nor in the second (a single step). -/
@@ -253,7 +253,7 @@ theorem tower_bounded_or_unbounded (T : WidthTower) :
   by_cases h : ∃ P : ℕ, ∀ k, T.rel k ≤ P
   · exact Or.inl h
   · right
-    push_neg at h
+    push Not at h
     exact fun P N => T.exists_large_rel_ge (fun P' => h P') P N
 
 /-- **A priori bounds for every tower, with no class.** The exponential bound for the towers of

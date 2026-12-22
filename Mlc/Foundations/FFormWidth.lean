@@ -143,7 +143,7 @@ theorem extWidth_iUnion_le {ι : Type*} [Countable ι] (F : ι → Set (Measure 
   obtain ⟨ε', hε'pos, hε'sum⟩ := ENNReal.exists_pos_sum_of_countable (ε := ε)
     (by exact_mod_cast hε.ne') ι
   have hfin_i : ∀ i, modulus m (F i) ≠ ⊤ := fun i =>
-    ne_top_of_le_ne_top hfin.ne (ENNReal.le_tsum (f := fun i => modulus m (F i)) i)
+    ne_top_of_le_ne_top hfin.ne (le_tsum (f := fun i => modulus m (F i)) i)
   have hchoose : ∀ i, ∃ ρ : α → ℝ≥0∞, Measurable ρ ∧ 1 ≤ minLength ρ (F i) ∧
       rhoArea m ρ < modulus m (F i) + ε' i := by
     intro i
@@ -168,11 +168,11 @@ theorem extWidth_iUnion_le {ι : Type*} [Countable ι] (F : ι → Set (Measure 
     rw [← lintegral_tsum fun i => ((hρm i).pow_const 2).aemeasurable]
     refine lintegral_mono fun x => ?_
     rw [ENNReal.iSup_pow_of_ne_zero two_ne_zero]
-    exact iSup_le fun i => ENNReal.le_tsum (f := fun j => ρ j x ^ 2) i
+    exact iSup_le fun i => le_tsum (f := fun j => ρ j x ^ 2) i
   calc modulus m (⋃ i, F i) ≤ rhoArea m σ := modulus_le hσ hlen
     _ ≤ ∑' i, rhoArea m (ρ i) := harea
-    _ ≤ ∑' i, (modulus m (F i) + ε' i) := ENNReal.tsum_le_tsum fun i => (hA i).le
-    _ = ∑' i, modulus m (F i) + ∑' i, (ε' i : ℝ≥0∞) := ENNReal.tsum_add
+    _ ≤ ∑' i, (modulus m (F i) + ε' i) := tsum_le_tsum fun i => (hA i).le
+    _ = ∑' i, modulus m (F i) + ∑' i, (ε' i : ℝ≥0∞) := tsum_add
     _ ≤ ∑' i, modulus m (F i) + ε := by gcongr
 
 /-- Subadditivity for a finite union. -/
@@ -210,7 +210,7 @@ theorem exists_wide_arc {ι : Type*} (s : Finset ι) (F : ι → Set (Measure α
     (hW : ENNReal.ofReal (p * K * (1 / 4 - δ₁)) ≤ extWidth m (⋃ i ∈ s, F i)) :
     ∃ i ∈ s, ENNReal.ofReal (K / 14) ≤ extWidth m (F i) := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hs : s.Nonempty := by
     rw [Finset.nonempty_iff_ne_empty]
     rintro rfl
@@ -264,7 +264,7 @@ theorem extLength_series_finset {ι : Type*} (s : Finset ι) {Γ : Set (Measure 
         (fun hja => ha (hja ▸ hj))
     have hsupp₂ : ∀ μ ∈ Γ₂, μ (⋃ j ∈ s, Ω j)ᶜ = 0 := by
       rintro μ ⟨ν, hν, rfl⟩
-      rw [Measure.coe_finsetSum, Finset.sum_apply]
+      rw [FunLike.coe_sum, Finset.sum_apply]
       refine Finset.sum_eq_zero fun j hj => ?_
       exact measure_mono_null (Set.compl_subset_compl.2 (Set.subset_iUnion₂ j hj))
         (hsupp j (hs j hj) (ν j) (hν j hj))

@@ -19,7 +19,7 @@ circle of radius `s` about `p`. -/
 lemma exists_mem_sphere_of_preconnected {E : Set ℂ} (hE : IsPreconnected E) {p q : ℂ} (hp : p ∈ E)
     (hq : q ∈ E) {s : ℝ} (hs : 0 < s) (hqs : s < dist q p) : ∃ e ∈ E, dist e p = s := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hsub : E ⊆ ball p s ∪ (closedBall p s)ᶜ := fun e he => by
     rcases lt_or_gt_of_ne (h e he) with h1 | h1
     · exact Or.inl (mem_ball.2 h1)
@@ -101,7 +101,7 @@ lemma hausdorff_restrict_sphere_le (p : ℂ) {s : ℝ} (hs : 0 < s) :
     have := (measurable_pol_right s)
     fun_prop
   refine Measure.le_iff.2 fun T hT => ?_
-  rw [Measure.restrict_apply hT, Measure.smul_apply, Measure.map_apply hm hT,
+  rw [Measure.restrict_apply hT, smul_apply, Measure.map_apply hm hT,
     Measure.restrict_apply (hm hT), smul_eq_mul]
   have hsub : T ∩ sphere p s ⊆ (fun θ : ℝ => p + pol (s, θ)) '' ((fun θ : ℝ => p + pol (s, θ)) ⁻¹' T ∩ Ioc (-π) π) := by
     rintro z ⟨hzT, hz⟩
@@ -222,7 +222,7 @@ lemma circRayPath_zero (p : ℂ) (s θ α R : ℝ) : circRayPath p s θ α R 0 =
 
 lemma circRayPath_one (p : ℂ) (s θ α R : ℝ) : circRayPath p s θ α R 1 = p + pol (R, α) := by
   have : ¬ ((1 : ℝ) ≤ 1 / 2) := by norm_num
-  simp only [circRayPath, if_neg this]
+  simp only [circRayPath, ite_eq_right this]
   rw [show s + (2 * (1 : ℝ) - 1) * (R - s) = R by ring]
 
 lemma trace_circRayPath_subset (p : ℂ) {s R : ℝ} (hs : 0 < s) (hsR : s < R) (θ α : ℝ) :
@@ -248,7 +248,7 @@ lemma hausdorff_trace_circRayPath_ne_top (p : ℂ) {s R : ℝ} (hs : 0 < s) (hsR
       have := measurable_pol_right s
       fun_prop
     have h := Measure.le_iff'.1 (hausdorff_restrict_sphere_le p hs) univ
-    rw [Measure.restrict_apply_univ, Measure.smul_apply, Measure.map_apply hm MeasurableSet.univ,
+    rw [Measure.restrict_apply_univ, smul_apply, Measure.map_apply hm MeasurableSet.univ,
       preimage_univ, Measure.restrict_apply_univ, Real.volume_Ioc, smul_eq_mul] at h
     exact ne_top_of_le_ne_top (ENNReal.mul_ne_top ofReal_ne_top ofReal_ne_top) h
   · have h := Measure.ext_iff'.1 (hausdorff_restrict_ray p α (Ioc s R)) univ

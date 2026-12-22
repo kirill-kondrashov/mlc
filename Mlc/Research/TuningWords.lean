@@ -60,25 +60,26 @@ theorem subst_comp (a b c d : Word) :
   intro x
   cases x <;> simp
 
-theorem length_ne_zero_of_ne_one {x : Word} (h : x ≠ 1) : 1 ≤ x.length := by
+theorem length_ne_zero_of_ne_one {x : Word} (h : x ≠ 1) : 1 ≤ x.toList.length := by
   by_contra hlt
-  push_neg at hlt
-  exact h (FreeMonoid.length_eq_zero.1 (by omega))
+  push Not at hlt
+  have h0 : x.toList = [] := List.length_eq_zero_iff.1 (by omega)
+  exact h (FreeMonoid.ext (by simpa using h0))
 
 /-- A substitution that sends no letter to the empty word does not shorten a word. -/
 theorem length_le_length_map (f : Word →* Word) (hf : ∀ x : Bool, f (of x) ≠ 1) (y : Word) :
-    y.length ≤ (f y).length := by
+    y.toList.length ≤ (f y).toList.length := by
   induction y using FreeMonoid.inductionOn' with
   | one => simp
   | of_mul b a iha =>
-    rw [map_mul, FreeMonoid.length_mul, FreeMonoid.length_mul, FreeMonoid.length_of]
+    rw [map_mul, FreeMonoid.toList_mul, FreeMonoid.toList_mul, List.length_append, List.length_append,
+      FreeMonoid.toList_of, List.length_singleton]
     have := length_ne_zero_of_ne_one (hf b)
     omega
 
 /-- A word of length one is a letter. -/
-theorem exists_of_length_eq_one {x : Word} (h : x.length = 1) : ∃ y : Bool, x = of y := by
-  have h' : (FreeMonoid.toList x).length = 1 := h
-  obtain ⟨y, hy⟩ := List.length_eq_one_iff.1 h'
+theorem exists_of_length_eq_one {x : Word} (h : x.toList.length = 1) : ∃ y : Bool, x = of y := by
+  obtain ⟨y, hy⟩ := List.length_eq_one_iff.1 h
   exact ⟨y, FreeMonoid.ext (by simpa using hy)⟩
 
 /-- **The invertible substitutions of two letters are the identity and the exchange.** A monoid
@@ -93,18 +94,18 @@ theorem eq_id_or_swap_of_inverse (f g : Word →* Word) (hfg : f.comp g = Monoid
     intro x h
     have h1 := hgf' (of x)
     rw [h, map_one] at h1
-    have := congrArg FreeMonoid.length h1
-    simp [FreeMonoid.length] at this
+    have := congrArg (fun a => a.toList.length) h1
+    simp at this
   have hg_ne : ∀ x : Bool, g (of x) ≠ 1 := by
     intro x h
     have h1 := hfg' (of x)
     rw [h, map_one] at h1
-    have := congrArg FreeMonoid.length h1
-    simp [FreeMonoid.length] at this
-  have hlen : ∀ x : Bool, (g (of x)).length = 1 := by
+    have := congrArg (fun a => a.toList.length) h1
+    simp at this
+  have hlen : ∀ x : Bool, (g (of x)).toList.length = 1 := by
     intro x
     have h1 := length_le_length_map f hne (g (of x))
-    rw [hfg' (of x), FreeMonoid.length_of] at h1
+    rw [hfg' (of x), FreeMonoid.toList_of, List.length_singleton] at h1
     have := length_ne_zero_of_ne_one (hg_ne x)
     omega
   obtain ⟨y₀, hy₀⟩ := exists_of_length_eq_one (hlen false)

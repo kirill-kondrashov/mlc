@@ -56,9 +56,9 @@ theorem puzzle_shrinks_of_good_orbits {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBot
     calc (⊤ : ℝ≥0∞) = δ * ∑' N : G, ((2 : ℝ≥0∞) ^ (C N).card)⁻¹ := by
           rw [hdiv, ENNReal.mul_top hδ.ne']
       _ = ∑' N : G, δ * ((2 : ℝ≥0∞) ^ (C N).card)⁻¹ := ENNReal.tsum_mul_left.symm
-      _ ≤ ∑' N : G, B.ringMod (n + N + 1) y := ENNReal.tsum_le_tsum hlow
+      _ ≤ ∑' N : G, B.ringMod (n + N + 1) y := tsum_le_tsum hlow
       _ ≤ ∑' j, B.ringMod j y :=
-          ENNReal.tsum_comp_le_tsum_of_injective (f := fun N : G => n + N + 1)
+          tsum_comp_le_tsum_of_injective (f := fun N : G => n + N + 1)
             (fun a b hab => Subtype.ext (by simpa using hab)) (fun j => B.ringMod j y)
   exact puzzle_shrinks_of_divergent_moduli h d hρ hy (fun j => hint j) hdiv' hE hEP
 

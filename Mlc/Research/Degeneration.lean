@@ -198,7 +198,7 @@ theorem two_mul_le_of_amplifies {c A : ℝ} {n₀ k : ℕ} (hc : 2 ≤ c * 2 ^ n
   have h6 : 2 * T.width (k + n₀) ≤ T.width k + 2 * A / c := by
     have hc' : c * (2 * A / c) = 2 * A := by field_simp
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have h7 := mul_lt_mul_of_pos_left hneg hcpos
     nlinarith [hc', h3, h7]
   exact h6
@@ -268,7 +268,7 @@ theorem jumpCap_of_teichmuller {P₀ : ℕ} {C₀ B₀ : ℝ} (hC : 0 < C₀) (h
     have h2 : (Δ + 1) * T.width m ≤ T.width (m + 1) :=
       le_trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hw.le) hj
     nlinarith
-  · push_neg at hm
+  · push Not at hm
     refine hL m hm ?_
     unfold Jumps
     exact le_trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hw.le) hj

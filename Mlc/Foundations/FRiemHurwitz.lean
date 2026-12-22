@@ -93,7 +93,7 @@ theorem hurwitz_zero_free {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hf0 : ∀ n, ∀ z ∈ U, f n z ≠ 0) (hlim : TendstoLocallyUniformlyOn f g atTop U) :
     (∀ z ∈ U, g z ≠ 0) ∨ EqOn g 0 U := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨⟨a, ha, hga⟩, hne⟩ := hcon
   have hgd : DifferentiableOn ℂ g U := hlim.differentiableOn (Eventually.of_forall hf) hU
   have han := hgd.analyticOnNhd hU
@@ -113,7 +113,7 @@ theorem hurwitz_injOn {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hinj : ∀ n, InjOn (f n) U) (hlim : TendstoLocallyUniformlyOn f g atTop U) :
     InjOn g U ∨ ∃ c, ∀ z ∈ U, g z = c := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hni, hnc⟩ := hcon
   simp only [InjOn, not_forall] at hni
   obtain ⟨b, hb, c, hc, hbc, hne⟩ := hni

@@ -86,7 +86,7 @@ theorem one_le {U V : Set ℂ} {f g : ℂ → ℂ} {K : ℝ≥0} (h : IsQCOn U V
     exact (ENNReal.mul_le_mul_iff_left hpos.ne' hfin).1 h3'
   have h5 : (1 : ℝ≥0) ≤ K * K := by exact_mod_cast h4
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : K * K < 1 := by
     calc K * K ≤ K * 1 := by gcongr
       _ < 1 := by rw [mul_one]; exact hlt

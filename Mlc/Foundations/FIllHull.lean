@@ -176,7 +176,7 @@ theorem ofReal_log_le_rhoLength {r : ℝ} (hr : 0 < r) (_hr1 : r < 1) {μ : Meas
     _ = ∫⁻ t in Ioo a b, ((fun t => ENNReal.ofReal ‖deriv γ t‖) * fun t => annulusMetric r 1 (γ t)) t := by
         refine setLIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
         obtain ⟨h1, h2⟩ := hmid' t ht
-        simp only [Pi.mul_apply, annulusMetric, if_pos (And.intro h1 h2.le)]
+        simp only [Pi.mul_apply, annulusMetric, ite_eq_left (And.intro h1 h2.le)]
         rw [← ENNReal.ofReal_mul (norm_nonneg _), div_eq_mul_inv]
     _ ≤ ∫⁻ t in Ioc a b, ((fun t => ENNReal.ofReal ‖deriv γ t‖) * fun t => annulusMetric r 1 (γ t)) t :=
         lintegral_mono_set Ioo_subset_Ioc_self

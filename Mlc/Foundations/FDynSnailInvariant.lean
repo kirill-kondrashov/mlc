@@ -66,7 +66,7 @@ theorem snail_log {X0 c : ℝ} (hc : 0 < c) {F : ℂ → ℂ}
   set core2 : Set ℂ := {ζ | ζ.re < -R2 ∧ Y < ζ.im ∧ ζ.im < Ytop} with hcore2
   set c0 : ℂ := ⟨-R2 - 2, Y + 1⟩ with hc0
   have hc0core2 : c0 ∈ core2 := by
-    refine ⟨?_, ?_, ?_⟩ <;> simp [hc0, hYtop] <;> linarith
+    refine ⟨?_, ?_, ?_⟩ <;> [simp [hc0]; simp [hc0]; (simp [hc0, hYtop]; linarith)]
   have hcore2O : core2 ⊆ O := by
     rintro ζ ⟨h1, h2, h3⟩
     refine ⟨h2, ?_⟩

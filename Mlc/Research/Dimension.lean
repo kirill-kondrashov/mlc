@@ -53,7 +53,7 @@ noncomputable section
 /-- The image of a `C¹` loop has Hausdorff dimension at most `1`: it is a Lipschitz image of an
 interval. -/
 lemma IsLoop.dimH_range_le {γ : ℝ → ℂ} (h : IsLoop γ) : dimH (range γ) ≤ 1 := by
-  have := h.1.dimH_range_le
+  have := (h.1.differentiable one_ne_zero).dimH_range_le
   simpa using this
 
 /-- Countably many `C¹` loops cover no set of Hausdorff dimension larger than `1`. -/
@@ -211,7 +211,7 @@ theorem sum_extWidth_loops_bounded_of_dimH_kernel_pos (D : ConnectedNest S c)
     ∃ B : ℝ≥0∞, B ≠ ⊤ ∧ ∀ n, ∑ j ∈ Finset.range n, extWidth volume (D.loops j) ≤ B := by
   obtain ⟨z, hz, hzc⟩ : ∃ z ∈ D.kernel, z ≠ c := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : D.kernel.Subsingleton := fun x hx y hy => by rw [hcon x hx, hcon y hy]
     rw [dimH_subsingleton hsub] at hpos
     exact lt_irrefl _ hpos

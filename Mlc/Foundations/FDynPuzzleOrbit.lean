@@ -82,10 +82,10 @@ theorem puzzle_ring_modulus_orbit {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottche
       PuzzleBase.iterate_mem_domain (by rwa [show n + k + 1 + 2 + j = n + N + 2 by omega])
     by_cases hjC : j ∈ C
     · obtain ⟨hcr, hint⟩ := hO.1 j k hk hjC
-      rw [if_pos hjC]
+      rw [ite_eq_left hjC]
       exact puzzle_ring_modulus_critical h d hρ hx hcr hint
     · obtain ⟨hcr, hint₁, hint₂⟩ := hO.2 j k hk hjC
-      rw [if_neg hjC, one_mul]
+      rw [ite_eq_right hjC, one_mul]
       have hx' : (fc c)^[j] y ∈ (d.toBase h hρ).domain (n + k + 3) := hx
       exact puzzle_ring_modulus_univalent h hc d hρ hx' hcr hint₁ hint₂
   have hchain := chain_le hstep

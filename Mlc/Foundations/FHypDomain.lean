@@ -323,7 +323,7 @@ def hypDistOn (Ω : Set ℂ) (z w : ℂ) : ℝ :=
 theorem hypDistOn_eq {Ω : Set ℂ} (φ : DiscChart Ω) {z w : ℂ} (hz : z ∈ Ω) (hw : w ∈ Ω) :
     hypDistOn Ω z w = φ.dist z w := by
   have h : Nonempty (DiscChart Ω) := ⟨φ⟩
-  rw [hypDistOn, dif_pos h]
+  rw [hypDistOn, dite_eq_left h]
   exact φ.dist_eq_dist h.some hz hw
 
 open scoped Classical in
@@ -334,7 +334,7 @@ def hypDensityOn (Ω : Set ℂ) (z : ℂ) : ℝ :=
 theorem hypDensityOn_eq {Ω : Set ℂ} (φ : DiscChart Ω) {z : ℂ} (hz : z ∈ Ω) :
     hypDensityOn Ω z = φ.density z := by
   have h : Nonempty (DiscChart Ω) := ⟨φ⟩
-  rw [hypDensityOn, dif_pos h]
+  rw [hypDensityOn, dite_eq_left h]
   exact φ.density_eq_density h.some hz
 
 end

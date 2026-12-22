@@ -81,7 +81,7 @@ theorem criticalValues_iterate_fc (c : ℂ) (q : ℕ) :
     {w | ∃ z, deriv ((fc c)^[q]) z = 0 ∧ (fc c)^[q] z = w} =
       (fun i => (fc c)^[i] 0) '' Set.Icc 1 q := by
   ext w
-  simp only [Set.mem_setOf_eq, Set.mem_image, Set.mem_Icc, deriv_iterate_fc_eq_zero_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, Set.mem_Icc, deriv_iterate_fc_eq_zero_iff]
   constructor
   · rintro ⟨z, ⟨j, hj, h0⟩, rfl⟩
     exact ⟨q - j, ⟨by omega, by omega⟩, (iterate_eq_of_critical c z hj.le h0).symm⟩

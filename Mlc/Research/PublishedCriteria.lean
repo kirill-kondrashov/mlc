@@ -135,14 +135,14 @@ theorem lt_period_of_not_hasBoundedWindows {m : ℕ} (hm : 1 ≤ m) (h : ¬ T.Ha
         rw [hper, hper, show N + (s + 1) * m = (N + s * m) + m by ring, Finset.prod_range_add]
       obtain ⟨j, hj, hjP⟩ := hN (N + s * m) (Nat.le_add_right _ _)
       have hone : P ≤ ∏ x ∈ range m, T.rel (N + s * m + x) :=
-        le_trans hjP.le (Finset.single_le_prod' (f := fun x => T.rel (N + s * m + x))
+        le_trans hjP.le (Finset.single_le_prod (f := fun x => T.rel (N + s * m + x))
           (fun x _ => hrel1 _) (Finset.mem_range.2 hj))
       rw [hsplit, pow_succ]
       exact Nat.mul_le_mul ih hone
   have hmono : ∀ a b, a ≤ b → T.period 0 a ≤ T.period 0 b := by
     intro a b hab
     rw [hper, hper]
-    exact Finset.prod_le_prod_of_subset_of_one_le' (Finset.range_subset_range.2 hab)
+    exact Finset.prod_le_prod_of_subset_of_one_le (Finset.range_subset_range.2 hab)
       (fun j _ _ => hrel1 j)
   filter_upwards [eventually_ge_atTop (2 * N + 2 * m + 1)] with n hn
   set s := (n - N) / m with hs

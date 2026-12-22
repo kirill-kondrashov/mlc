@@ -28,17 +28,17 @@ noncomputable def homeomorphBallOfIsConformalOntoDisc {U : Set ℂ} (hU : IsOpen
   invFun w := ⟨invFunOn F U w, invFunOn_mem (show (w : ℂ) ∈ F '' U by rw [hF.2.2]; exact w.2)⟩
   left_inv z := Subtype.ext (hF.2.1.leftInvOn_invFunOn z.2)
   right_inv w := Subtype.ext (invFunOn_eq (show (w : ℂ) ∈ F '' U by rw [hF.2.2]; exact w.2))
-  continuous_toFun := (hF.1.continuousOn.restrict).subtype_mk _
+  continuous_toFun := (hF.1.continuousOn.domRestrict).subtype_mk _
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     have := (differentiableOn_invFunOn hU hF.1 hF.2.1).continuousOn
     rw [hF.2.2] at this
-    exact this.restrict
+    exact this.domRestrict
 
 /-- A domain conformally equivalent to the disc is simply connected. -/
 theorem isSimplyConnected_of_isConformalOntoDisc {U : Set ℂ} (hU : IsOpen U) {F : ℂ → ℂ}
     (hF : IsConformalOntoDisc U F) : IsSimplyConnected U := by
-  haveI : SimplyConnectedSpace (ball (0 : ℂ) 1) :=
+  have : SimplyConnectedSpace (ball (0 : ℂ) 1) :=
     isSimplyConnected_of_convex (convex_ball 0 1) ⟨0, mem_ball_self one_pos⟩
   exact (homeomorphBallOfIsConformalOntoDisc hU hF).toHomotopyEquiv.simplyConnectedSpace
 

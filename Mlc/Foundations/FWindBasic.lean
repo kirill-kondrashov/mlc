@@ -103,7 +103,7 @@ def logChange (γ : C(𝕀, ℂ)) (z : ℂ) : ℂ :=
 theorem logChange_eq_of_lift (γ : C(𝕀, ℂ)) (z : ℂ) {L : 𝕀 → ℂ} (hL : Continuous L)
     (h : ∀ t, exp (L t) = γ t - z) : logChange γ z = L 1 - L 0 := by
   have hz : ∀ t, γ t ≠ z := fun t ht => exp_ne_zero (L t) (by rw [h t, ht, sub_self])
-  rw [logChange, dif_pos hz]
+  rw [logChange, dite_eq_left hz]
   set L' := Classical.choose
     (exists_continuous_log (subConst γ z) (fun t => sub_ne_zero.mpr (hz t)))
   have hL' := Classical.choose_spec
@@ -174,7 +174,7 @@ theorem logChange_const (w z : ℂ) (h : w ≠ z) : logChange (ContinuousMap.con
 /-- A constant loop has winding number `0` (around every point). -/
 @[simp] theorem windingNumber_const (w z : ℂ) : windingNumber (ContinuousMap.const 𝕀 w) z = 0 := by
   by_cases h : w = z
-  · rw [windingNumber, logChange, dif_neg (by simp [h])]; simp
+  · rw [windingNumber, logChange, dite_eq_right (by simp [h])]; simp
   · exact windingNumber_eq_of_logChange _ _ 0 (by rw [logChange_const w z h]; simp)
 
 /-- The circle `t ↦ c + R e^{2πint}` traversed `n` times, as a loop parametrized by `[0,1]`. -/

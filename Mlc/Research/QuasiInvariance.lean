@@ -278,9 +278,9 @@ lemma Separates.image {γ : ℝ → ℂ} {K O : Set ℂ} {φ : ℂ → ℂ} (hse
   obtain ⟨y, hyT, hy⟩ := hpτ
   have hyO : y ∉ O := fun hyO => hτF.2 ⟨y, hyO, hy⟩
   let g : T → ℂ := fun x => φ x
-  have hgcont : Continuous g := hcont.restrict
+  have hgcont : Continuous g := hcont.domRestrict
   have hginj : Function.Injective g := fun x x' hxx => Subtype.ext (hinj x.2 x'.2 hxx)
-  haveI : CompactSpace T := isCompact_iff_compactSpace.1 hcpt
+  have : CompactSpace T := isCompact_iff_compactSpace.1 hcpt
   have hgemb : Topology.IsClosedEmbedding g := hgcont.isClosedEmbedding hginj
   let q' : Icc a τ → T := fun σ => ⟨Function.invFunOn φ T (p σ), Function.invFunOn_mem (hmem σ)⟩
   have hq'cont : Continuous q' := by
@@ -289,28 +289,28 @@ lemma Separates.image {γ : ℝ → ℂ} {K O : Set ℂ} {φ : ℂ → ℂ} (hse
       funext σ
       exact Function.invFunOn_eq (hmem σ)
     rw [this]
-    exact (hp.mono (Icc_subset_Icc_right hτb)).restrict
+    exact (hp.mono (Icc_subset_Icc_right hτb)).domRestrict
   let q : ℝ → ℂ := fun σ => if hσ : σ ∈ Icc a τ then ((q' ⟨σ, hσ⟩ : T) : ℂ) else z₀
   have hqcont : ContinuousOn q (Icc a τ) := by
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     have : (Icc a τ).domRestrict q = fun σ : Icc a τ => ((q' σ : T) : ℂ) := by
       funext σ
       show q σ = ((q' σ : T) : ℂ)
-      simp only [q, dif_pos σ.2]
+      simp only [q, dite_eq_left σ.2]
     rw [this]
     exact continuous_subtype_val.comp hq'cont
   have hqa : q a = z₀ := by
     have ha : a ∈ Icc a τ := ⟨le_rfl, haτ⟩
-    simp only [q, dif_pos ha, q']
+    simp only [q, dite_eq_left ha, q']
     rw [hpa]
     exact hinj.leftInvOn_invFunOn (subset_closure (hKO hz₀))
   have hqτ : q τ = y := by
     have hτ : τ ∈ Icc a τ := ⟨haτ, le_rfl⟩
-    simp only [q, dif_pos hτ, q']
+    simp only [q, dite_eq_left hτ, q']
     rw [← hy]
     exact hinj.leftInvOn_invFunOn hyT
   obtain ⟨σ, hσ, s, hs⟩ := hsep z₀ hz₀ y hyO a τ q haτ hqcont hqa hqτ
-  have hσq : q σ = Function.invFunOn φ T (p σ) := by simp only [q, dif_pos hσ, q']
+  have hσq : q σ = Function.invFunOn φ T (p σ) := by simp only [q, dite_eq_left hσ, q']
   have hpσ : φ (q σ) = p σ := by
     rw [hσq]
     exact Function.invFunOn_eq (hmem ⟨σ, hσ⟩)
@@ -402,8 +402,8 @@ theorem extWidth_loops_le_map (h : QcEmbedding Ω φ K) (hK : 0 < K) (hφm : Mea
     extWidth volume (D.loops j) ≤
       ENNReal.ofReal K * extWidth volume ((D.map h hΩ hS).loops j) :=
   extWidth_loopFamily_le_map h hK hφm (D.open_piece j) (D.compact_closure j)
-    (D.closure_piece_subset hΩ j) (diff_subset.trans (D.piece_subset hΩ j))
-    (Or.inr diff_subset) (D.map_annulus_subset h hΩ hS j)
+    (D.closure_piece_subset hΩ j) (sdiff_subset.trans (D.piece_subset hΩ j))
+    (Or.inr sdiff_subset) (D.map_annulus_subset h hΩ hS j)
     (D.closure_image_piece_subset h hΩ (j + 1)) subset_rfl
 
 /-- **Divergent moduli are preserved by `C¹` embeddings of bounded dilatation.** -/

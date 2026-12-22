@@ -186,7 +186,7 @@ theorem extWidth_loops_map_le (h : QcEmbedding Ω φ K) (hK : 0 < K) (hΩ : clos
   have hcl1' : φ '' closure (D.piece (j + 1)) ⊆ closure (φ '' D.piece (j + 1)) :=
     (h.contDiffOn.continuousOn.mono (D.closure_piece_subset hΩ (j + 1))).image_closure
   refine extWidth_loopFamily_le_map hψ hK hψm (h.isOpen_image (D.open_piece j) hPj) hcpt
-    (hcl.trans (image_mono (D.closure_piece_subset hΩ j))) ?_ (Or.inr diff_subset) ?_ ?_ ?_
+    (hcl.trans (image_mono (D.closure_piece_subset hΩ j))) ?_ (Or.inr sdiff_subset) ?_ ?_ ?_
   · exact fun y hy => image_mono hPj hy.1
   · rintro _ ⟨_, ⟨⟨x, hx, rfl⟩, hy2⟩, rfl⟩
     refine ⟨?_, ?_⟩

@@ -92,7 +92,7 @@ theorem eventually_width_gt {X : Type*} {F : Filter X} (A : X → Set ℂ) (A₀
     {a : ℝ} (ha : a < (m A₀)⁻¹) : ∀ᶠ y in F, a < (m (A y))⁻¹ := by
   by_cases ha0 : a ≤ 0
   · exact Eventually.of_forall fun y => lt_of_le_of_lt ha0 (inv_pos.2 (hpos _))
-  · push_neg at ha0
+  · push Not at ha0
     have h1 : m A₀ < a⁻¹ := by
       have := (lt_inv_comm₀ ha0 (hpos A₀)).1 ha
       exact this

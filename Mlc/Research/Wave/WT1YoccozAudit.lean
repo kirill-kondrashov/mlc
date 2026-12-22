@@ -65,7 +65,7 @@ theorem summable_modulus_puzzleAnnulus (c : ℂ) :
         rw [Finset.sum_range_succ]
         have hsplit : P 0 \ P (k + 1) = (P 0 \ P k) ∪ (P k \ P (k + 1)) := by
           ext z
-          simp only [mem_diff, mem_union]
+          simp only [mem_sdiff, mem_union]
           constructor
           · intro h
             by_cases hk : z ∈ P k

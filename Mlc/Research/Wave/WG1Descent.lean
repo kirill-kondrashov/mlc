@@ -146,7 +146,7 @@ theorem downward_induction {P : ℕ → Prop} (N : ℕ) (hbase : ∀ m, N ≤ m 
       intro m hm
       by_cases h : N - k ≤ m
       · exact ih m h
-      · push_neg at h
+      · push Not at h
         refine hstep m fun m' hm' => ih m' ?_
         omega
   exact fun m => key N m (by simp)
@@ -161,7 +161,7 @@ theorem wave_bound {S : Set ℝ} {δ E V : ℝ} (hδ : 0 < δ) (hV : 0 ≤ V)
     ∀ K ∈ S, K ≤ max (V / δ) ((2 + δ) * E / δ) := by
   intro K0 hK0
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set M : ℝ := max (V / δ) ((2 + δ) * E / δ) with hM
   have hM0 : 0 ≤ M := le_trans (div_nonneg hV hδ.le) (le_max_left _ _)
   have hsup : M < sSup S := lt_of_lt_of_le hlt (le_csSup hbdd hK0)
@@ -206,7 +206,7 @@ theorem wave_bound_dudko_lyubich {S : Set ℝ} {n : ℕ} {E V : ℝ} (hE : 0 ≤
       refine ⟨K', hK', le_trans ?_ hle⟩
       have hKnn : 0 ≤ K := by
         by_contra hneg
-        push_neg at hneg
+        push Not at hneg
         have : 1 / (3 * 2 ^ n : ℝ) * K < 0 := mul_neg_of_pos_of_neg hδ hneg
         linarith
       have h3 : 1 / (3 * 2 ^ n : ℝ) ≤ 1 / 3 := by

@@ -60,7 +60,7 @@ theorem pullOffs_of_small_delta (T : WidthTower) {δ₀ : ℝ} (hδ₀ : 0 < δ�
 
 /-- **Window counting**: a set `S ⊆ [0, N)` meeting every block `[i, i + k)` with `i + k ≤ N` has at
 least `⌊N / k⌋` elements. -/
-theorem card_ge_of_meets_blocks {N k : ℕ} (hk : 0 < k) (S : Finset ℕ) (hS : S ⊆ range N)
+theorem card_ge_of_meets_blocks {N k : ℕ} (_hk : 0 < k) (S : Finset ℕ) (_hS : S ⊆ range N)
     (hmeet : ∀ i, i + k ≤ N → ∃ x ∈ S, i ≤ x ∧ x < i + k) : N / k ≤ S.card := by
   have hchoose : ∀ j : Fin (N / k), ∃ x ∈ S, j * k ≤ x ∧ x < j * k + k := by
     intro j
@@ -93,7 +93,7 @@ theorem snakeLair_parallel {α : Type*} [MeasurableSpace α] {m : Measure α} {�
     (s : Finset ι) {Γ : ι → Set (Measure α)} {Ω : ι → Set α}
     (hΩ : ∀ i ∈ s, MeasurableSet (Ω i)) (hdisj : (s : Set ι).PairwiseDisjoint Ω)
     (hsupp : ∀ i ∈ s, ∀ μ ∈ Γ i, μ (Ω i)ᶜ = 0) {C K t lam k : ℝ} (hC : 0 < C) (hK : 0 ≤ K)
-    (hk : 0 < k) (ht : 0 ≤ t) (hlam : 22 * k * t / C ≤ lam) (hcard : lam / (22 * k) ≤ s.card)
+    (hk : 0 < k) (_ht : 0 ≤ t) (hlam : 22 * k * t / C ≤ lam) (hcard : lam / (22 * k) ≤ s.card)
     (hwide : ∀ i ∈ s, ENNReal.ofReal (C * K) ≤ extWidth m (Γ i)) :
     ENNReal.ofReal (t * K) ≤ extWidth m (⋃ i ∈ s, Γ i) := by
   refine le_trans ?_ (extWidth_parallel_finset s hΩ hdisj hsupp)
@@ -164,17 +164,17 @@ theorem proportional_split {A ι : Type*} (s : Finset ι) (T : ι → A → ℝ)
       field_simp
   · intro a
     by_cases h : X a + B a = 0
-    · simp only [h, if_true]
+    · simp only [h, ite_true]
       have h0 : ∑ i ∈ s, T i a ≤ 0 := (hsum a).trans h.le
       linarith [hX a]
-    · simp only [h, if_false]
+    · simp only [h, ite_false]
       have hpos : 0 < X a + B a := lt_of_le_of_ne (add_nonneg (hX a) (hB a)) (Ne.symm h)
       rw [← Finset.sum_div, ← Finset.sum_mul, div_le_iff₀ hpos]
       nlinarith [hsum a, hX a]
   · intro a
     by_cases h : X a + B a = 0
     · simp [h, hB a]
-    · simp only [h, if_false]
+    · simp only [h, ite_false]
       have hpos : 0 < X a + B a := lt_of_le_of_ne (add_nonneg (hX a) (hB a)) (Ne.symm h)
       rw [← Finset.sum_div, ← Finset.sum_mul, div_le_iff₀ hpos]
       nlinarith [hsum a, hB a]
@@ -216,7 +216,7 @@ theorem chart_fderiv_eq {F : ℂ × ℂ → ℂ} {ξ v : ℂ → ℂ} {t : ℂ}
     rw [this]; exact hv
   rw [← h1.unique h2]
   ext1 w
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
+  simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply, ContinuousLinearMap.prod_apply,
     ContinuousLinearMap.coe_id', id_eq]
   rw [← map_add]

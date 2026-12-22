@@ -99,7 +99,7 @@ lemma loopMeasure_circleLoop {s : ℝ} (hs : 0 < s) :
     have hm2 : Measurable fun t : ℝ => 2 * π * t := measurable_const.mul measurable_id
     rw [h, ← Measure.map_map hm1 hm2, Real.map_volume_mul_left (by positivity),
       Measure.map_smul, map_sub_right_eq_self, abs_of_pos (by positivity)]
-    all_goals exact hm1.aemeasurable
+    exact hm1.aemeasurable
   have hmap : (volume.restrict (Ioc (0 : ℝ) 1)).map (fun t : ℝ => 2 * π * t - π) =
       ENNReal.ofReal (2 * π)⁻¹ • volume.restrict (Ioo (-π) π) := by
     rw [← hpre, ← Measure.restrict_map hmeas measurableSet_Ioc, hvol, Measure.restrict_smul,

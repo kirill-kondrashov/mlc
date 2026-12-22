@@ -63,7 +63,7 @@ lemma norm_le_R_of_mem_K {c z : ℂ} (hz : z ∈ K c) : ‖z‖ ≤ R c := by
 /-- A point outside `K_c` has an orbit that eventually leaves any given ball. -/
 lemma exists_norm_orbit_gt {c z : ℂ} (hz : z ∉ K c) (B : ℝ) : ∃ n, B < ‖orbit c z n‖ := by
   by_contra h
-  push_neg at h
+  push Not at h
   exact hz ⟨B, h⟩
 
 /-- **The complement of the filled Julia set is connected** (no hypothesis on `c`). A bounded
@@ -100,7 +100,7 @@ theorem isConnected_compl_K (c : ℂ) : IsConnected (K c)ᶜ := by
           (subset_closure (mem_connectedComponentIn hz))
       exact hz ((mem_filled_julia_iff_orbit_le_escape_radius c z).mpr hz')
     obtain ⟨w, hwV, hwn⟩ : ∃ w ∈ V, R c < ‖w‖ := by
-      by_contra h; push_neg at h
+      by_contra h; push Not at h
       exact hunb (isBounded_iff_forall_norm_le.mpr ⟨R c, h⟩)
     have h1 := MLC.Foundations.Wind.mem_connectedComponentIn_of_norm_gt hR0 hKM hz₀n hwn
     have e1 := connectedComponentIn_eq h1
@@ -220,7 +220,7 @@ theorem exists_log_one_add_div_sq {c : ℂ} (hc : c ∈ MandelbrotSet) :
     (isConnected_compl_K c) hdiff (fun z hz => one_add_div_sq_ne_zero_of_not_mem_K hc hz)
     (fun κ q hκ hl hq => windingNumber_one_add_div_sq hc hκ hl hq)
   -- normalise `L` so that it is the principal logarithm near infinity
-  haveI : PreconnectedSpace (bottcherDom c) :=
+  have : PreconnectedSpace (bottcherDom c) :=
     isPreconnected_iff_preconnectedSpace.mp (isConnected_bottcherDom c).isPreconnected
   have hsub := bottcherDom_subset_compl_K c
   have hslit : ∀ z ∈ bottcherDom c, 1 + c / z ^ 2 ∈ slitPlane := fun z hz =>
@@ -230,7 +230,7 @@ theorem exists_log_one_add_div_sq {c : ℂ} (hc : c ∈ MandelbrotSet) :
       (hslit z hz)).continuousAt.continuousWithinAt
   obtain ⟨n, hn⟩ := MLC.Foundations.Wind.continuous_log_unique
     (X := bottcherDom c) (L₁ := fun z => L z) (L₂ := fun z => Complex.log (1 + c / (z : ℂ) ^ 2))
-    ((hLd.continuousOn.mono hsub).restrict) hlogc.restrict
+    ((hLd.continuousOn.mono hsub).domRestrict) hlogc.domRestrict
     (fun z => by
       rw [hL z (hsub z.2), Complex.exp_log (one_add_div_sq_ne_zero z.2)])
   refine ⟨fun z => L z - n * (2 * π * I), hLd.sub_const _, fun z hz => ?_, fun z hz => ?_⟩
@@ -300,7 +300,7 @@ lemma Lam_eq (hℓ : ∀ z ∈ bottcherDom c, ℓ z = Complex.log (1 + c / z ^ 2
   classical
   have h : ∃ n, orbit c z n ∈ bottcherDom c := ⟨n, hn⟩
   unfold Lam
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Epart_eq_of_le hℓ (Nat.find_spec h) (Nat.find_min' h hn)).symm
 
 lemma Lam_eq_bottcherExp (hℓ : ∀ z ∈ bottcherDom c, ℓ z = Complex.log (1 + c / z ^ 2)) {z : ℂ}
@@ -578,7 +578,7 @@ theorem bottcherGlobal_surjOn (hc : c ∈ MandelbrotSet) (h : IsBottcherLog c �
   refine (isConnected_norm_gt (r := 1) zero_le_one).isPreconnected.subset_of_closure_inter_subset
     hS hne ?_
   rintro w ⟨hwc, hw1⟩
-  simp only [mem_setOf_eq] at hw1
+  simp only [mem_ofPred_eq] at hw1
   -- a compact band of the Green function containing the preimages near `w`
   set a : ℝ := (1 + ‖w‖) / 2 with ha
   set b : ℝ := ‖w‖ + 1 with hb

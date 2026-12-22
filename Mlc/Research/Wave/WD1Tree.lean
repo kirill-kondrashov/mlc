@@ -53,8 +53,8 @@ theorem tree_edges_le {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V
   have hsum := G.sum_degrees_eq_twice_card_edges
   by_cases hn : Fintype.card V ≤ 1
   · omega
-  · push_neg at hn
-    haveI : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 hn
+  · push Not at hn
+    have : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 hn
     have hmin := hG.connected.preconnected.minDegree_pos_of_nontrivial
     have hdeg1 : ∀ v, 1 ≤ G.degree v := fun v => le_trans hmin (G.minDegree_le_degree v)
     have hA : V₁.card • 1 ≤ ∑ v ∈ V₁, G.degree v :=
@@ -100,7 +100,7 @@ translation region. -/
 theorem exists_le_avg {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) {S : ℝ}
     (hsum : ∑ i ∈ s, w i ≤ S) : ∃ i ∈ s, (s.card : ℝ) * w i ≤ S := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hcard : (0 : ℝ) < s.card := by exact_mod_cast hs.card_pos
   have h1 : ∑ _i ∈ s, S < ∑ i ∈ s, (s.card : ℝ) * w i :=
     Finset.sum_lt_sum_of_nonempty hs fun i hi => hcon i hi
@@ -124,7 +124,7 @@ weight `∑ w_i ≥ t`, one carries at least `t / |s|`. -/
 theorem heaviest_remaining {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) {t : ℝ}
     (ht : t ≤ ∑ i ∈ s, w i) : ∃ i ∈ s, t / s.card ≤ w i := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hcard : (0 : ℝ) < s.card := by exact_mod_cast hs.card_pos
   have : ∑ i ∈ s, w i < ∑ _i ∈ s, t / s.card :=
     Finset.sum_lt_sum_of_nonempty hs fun i hi => hcon i hi
@@ -140,7 +140,7 @@ depend on `q`: the planarity count is of order `b q` and each class has of order
 theorem translation_classes_le {k b L q : ℕ} (hq : (6 * b + 1) * (2 * b + 3 * L) < q)
     (h : k * (q - (2 * b + 3 * L)) ≤ 3 * b * q) : k ≤ 3 * b := by
   by_contra hk
-  push_neg at hk
+  push Not at hk
   set m := 2 * b + 3 * L with hm
   have hmq : m ≤ q := le_trans (Nat.le_mul_of_pos_left m (by omega)) hq.le
   obtain ⟨t, rfl⟩ : ∃ t, q = m + t := ⟨q - m, by omega⟩

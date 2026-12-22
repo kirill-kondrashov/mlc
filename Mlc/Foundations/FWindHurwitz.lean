@@ -42,7 +42,7 @@ theorem divisor_pos_of_eq_zero {f : ℂ → ℂ} {U : Set ℂ} (hf : AnalyticOnN
     rcases Nat.eq_zero_or_pos k with h | h
     · rw [h] at hm0; exact absurd rfl hm0
     · exact h
-  simp only [ENat.map_coe, WithTop.untop₀_coe]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
   exact_mod_cast hk0
 
 /-- **Hurwitz's theorem on a disc.** -/
@@ -86,7 +86,7 @@ theorem hurwitz_ne_zero {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     hconv.differentiableOn (Eventually.of_forall hF) hU
   have hfa : AnalyticOnNhd ℂ f U := hfd.analyticOnNhd hU
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨⟨z₁, hz₁, hfz₁⟩, ⟨z₀, hz₀, hfz₀⟩⟩ := hcon
   rcases (hfa z₀ hz₀).eventually_eq_zero_or_eventually_ne_zero with h | h
   · exact hfz₁ (hfa.eqOn_zero_of_preconnected_of_eventuallyEq_zero hUc hz₀ h hz₁)
@@ -133,7 +133,7 @@ theorem hurwitz_injOn {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
   have hfa : AnalyticOnNhd ℂ f U :=
     (hconv.differentiableOn (Eventually.of_forall hF) hU).analyticOnNhd hU
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hni, hnc⟩ := hcon
   obtain ⟨z₁, hz₁, z₂, hz₂, hf12, h12⟩ : ∃ z₁ ∈ U, ∃ z₂ ∈ U, f z₁ = f z₂ ∧ z₁ ≠ z₂ := by
     simp only [InjOn, not_forall] at hni

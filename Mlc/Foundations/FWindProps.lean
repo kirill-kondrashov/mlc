@@ -37,10 +37,10 @@ theorem logChange_congr {γ γ' : C(𝕀, ℂ)} {z z' : ℂ} (h : ∀ t, γ t - 
   · obtain ⟨L, hL⟩ := exists_lift γ hz
     rw [logChange_eq_of_lift γ z L.continuous hL,
       logChange_eq_of_lift γ' z' L.continuous (fun t => by rw [hL, h])]
-  · push_neg at hz
+  · push Not at hz
     obtain ⟨t, ht⟩ := hz
     have hz' : ¬ ∀ t, γ' t ≠ z' := fun h' => h' t (sub_eq_zero.mp (by rw [← h, ht, sub_self]))
-    rw [logChange, logChange, dif_neg (fun h' => h' t ht), dif_neg hz']
+    rw [logChange, logChange, dite_eq_right (fun h' => h' t ht), dite_eq_right hz']
 
 /-- The winding number only depends on `t ↦ γ t - z`. -/
 theorem windingNumber_congr {γ γ' : C(𝕀, ℂ)} {z z' : ℂ} (h : ∀ t, γ t - z = γ' t - z') :
