@@ -1,5 +1,6 @@
 import Mlc.Research.Dimension
 import Mlc.CategoricalRoot
+import Mlc.Foundations.FCaraMandelbrot
 import Mathlib.Topology.Category.CompHaus.EffectiveEpi
 import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 import Mathlib.Geometry.Manifold.Instances.Real
@@ -33,6 +34,10 @@ states the first form in the category of compact Hausdorff spaces, next to the c
   `Categorical.MLCConjecture` holds exactly when the Mandelbrot object `mandelbrotCompHaus` is a
   Peano object, exactly when it is a regular quotient of the interval. `categorical_mlc_of_peano`
   is the direction that needs no input.
+* **Theorem `mlc_iff_peano_boundary`** (no hypothesis): MLC holds exactly when the *boundary* object
+  `boundaryCompHaus` is a Peano object. The parametrization is the landing map of the parameter rays,
+  which Carathéodory's theorem provides (`Mlc/Foundations/FCaraMandelbrot.lean`, with the analytic
+  part from Tau Ceti), so the Hahn–Mazurkiewicz theorem is not used.
 * **Theorem `ShishikuraDimension.holder_exponent_le_half_of_epi`**: given Shishikura's theorem (the
   boundary of the Mandelbrot set has Hausdorff dimension `2`), no epimorphism from the interval onto
   the boundary object `boundaryCompHaus` is `α`-Hölder with `α > 1/2`, in particular none is
@@ -157,6 +162,26 @@ instance : CompactSpace (frontier MLC.mandelbrotSet) :=
 
 /-- The boundary of the Mandelbrot set as an object of `CompHaus`. -/
 abbrev boundaryCompHaus : CompHaus := CompHaus.of (frontier MLC.mandelbrotSet)
+
+/-- **MLC as a Peano parametrization of the boundary**, without the Hahn–Mazurkiewicz theorem: `M` is
+locally connected exactly when its boundary is an epimorphic image of the interval in `CompHaus`. If
+MLC holds, the landing map of the parameter rays is such an epimorphism. -/
+theorem mlc_iff_peano_boundary :
+    Categorical.MLCConjecture ↔ IsPeanoObject boundaryCompHaus := by
+  constructor
+  · intro h
+    obtain ⟨L, hL, -, hLim, -⟩ := MLC.Quadratic.exists_landing_map h
+    have hmem : ∀ t : unitInterval, L t ∈ frontier MLC.mandelbrotSet := fun t =>
+      hLim ▸ mem_image_of_mem L t.2
+    let g : C(unitInterval, frontier MLC.mandelbrotSet) :=
+      ⟨fun t => ⟨L t, hmem t⟩, (hL.comp continuous_subtype_val).subtype_mk _⟩
+    let f : intervalObject ⟶ boundaryCompHaus := CompHausLike.ofHom _ g
+    refine ⟨f, (CompHaus.epi_iff_surjective f).2 ?_⟩
+    rintro ⟨c, hc⟩
+    obtain ⟨t, ht, rfl⟩ := hLim.ge hc
+    exact ⟨⟨t, ht⟩, rfl⟩
+  · intro h
+    exact (MLC.Quadratic.mandelbrot_locallyConnected_tfae.out 1 2).2 h.locallyConnectedSpace
 
 /-- The unit interval has Hausdorff dimension `1`. -/
 lemma dimH_univ_unitInterval : dimH (Set.univ : Set unitInterval) = 1 := by

@@ -42,6 +42,9 @@ CHUNK_BYTES = 48 * 1024 * 1024  # GitHub rejects blobs above 100 MB
 CHECK_BATCH = 3000
 # Inputs that change the build outputs of the tiles besides the tile sources themselves.
 KEY_FILES = ("Mlc/GridDefs.lean", "lean-toolchain", "lake-manifest.json")
+# Dependencies that no tile imports: `Mlc.GridDefs` needs Mathlib only. Their entries in the
+# manifest stay out of the key, so an update of Tau Ceti does not rebuild the grid.
+UNUSED_BY_TILES = ("TauCeti",)
 
 
 def order(name: str) -> tuple[int, ...]:
@@ -65,6 +68,17 @@ def shard_modules(shard: int, shards: int, root: Path | None = None) -> list[str
     return [m for m in tile_modules(root) if shard_of(m, shards) == shard]
 
 
+def key_bytes(path: Path) -> bytes:
+    """The content of a key file; the manifest without the entries of `UNUSED_BY_TILES`."""
+    data = path.read_bytes()
+    if path.name != "lake-manifest.json":
+        return data
+    for package in UNUSED_BY_TILES:
+        name = re.escape(package.encode())
+        data = re.sub(rb'\{"url"[^{}]*"name": "' + name + rb'"[^{}]*\}(?:,\s*)?', b"", data)
+    return data
+
+
 def grid_key(root: Path | None = None) -> str:
     """A digest of everything that determines the build outputs of the tiles."""
     base = root or ROOT
@@ -75,7 +89,7 @@ def grid_key(root: Path | None = None) -> str:
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     for name in KEY_FILES:
         digest.update(name.encode() + b"\0")
-        digest.update(hashlib.sha256((base / name).read_bytes()).digest())
+        digest.update(hashlib.sha256(key_bytes(base / name)).digest())
     return digest.hexdigest()[:20]
 
 

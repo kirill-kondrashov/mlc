@@ -79,6 +79,21 @@ class Shards(unittest.TestCase):
             self.assertNotEqual(key, ci_grid.grid_key(self.root), name)
             path.write_text(path.read_text(encoding="utf-8")[:-1], encoding="utf-8")
 
+    def test_key_ignores_packages_that_no_tile_imports(self) -> None:
+        entry = '{"url": "u/%s",\n   "rev": "%s",\n   "name": "%s",\n   "configFile": "lakefile.toml"}'
+        mathlib = entry % ("mathlib4", "1", "mathlib")
+        path = self.root / "lake-manifest.json"
+
+        def key(*packages: str) -> str:
+            path.write_text('{"packages":\n [' + ",\n  ".join(packages) + "]}\n", encoding="utf-8")
+            return ci_grid.grid_key(self.root)
+
+        plain = key(mathlib)
+        self.assertEqual(plain, key(entry % ("TauCeti", "1", "TauCeti"), mathlib))
+        self.assertEqual(plain, key(entry % ("TauCeti", "2", "TauCeti"), mathlib))
+        self.assertNotEqual(plain, key(entry % ("mathlib4", "2", "mathlib")))
+        self.assertNotEqual(plain, key(entry % ("other", "1", "other"), mathlib))
+
 
 class Archives(unittest.TestCase):
     def setUp(self) -> None:

@@ -641,7 +641,11 @@ degeneration of (4.1); for the class of Problem 4.3 it is the pseudo-Siegel dege
   Hahn–Mazurkiewicz theorem (`HahnMazurkiewicz`, the converse for metrizable continua; published,
   not formalized) and the connectedness of `M` (Douady–Hubbard), `Categorical.MLCConjecture` holds
   exactly when `mandelbrotCompHaus` is a Peano object, exactly when it is a regular quotient of the
-  interval (`mlc_iff_peano`, `mlc_iff_regularEpi`). Given Shishikura's
+  interval (`mlc_iff_peano`, `mlc_iff_regularEpi`). For the boundary no hypothesis is needed
+  (`mlc_iff_peano_boundary`): `Categorical.MLCConjecture` holds exactly when `boundaryCompHaus` is a
+  Peano object, the parametrization being the landing map of the parameter rays, from
+  Carathéodory's theorem (`Mlc/Foundations/FCaraExtension.lean`, `FCaraMandelbrot.lean`:
+  `mandelbrot_locallyConnected_tfae`, `exists_landing_map`; analytic part from Tau Ceti). Given Shishikura's
   theorem, no epimorphism from the interval onto `boundaryCompHaus` is `α`-Hölder with `α > 1/2`
   (`ShishikuraDimension.holder_exponent_le_half_of_epi`): the parametrization of the boundary that
   MLC provides is wild.
@@ -1279,7 +1283,8 @@ precise description of the points that stay open.
    interval (Hahn–Mazurkiewicz, given that `M` is a continuum); the landing map of the rays then
    parametrizes the boundary. In `CompHaus` this is an
    epimorphism from the interval onto `M` (`Mlc/Research/PeanoObject.lean`, `mlc_iff_peano`, given
-   Hahn–Mazurkiewicz and the connectedness of `M`).
+   Hahn–Mazurkiewicz and the connectedness of `M`; `mlc_iff_peano_boundary` for `∂M`, with no
+   hypothesis).
 
 **The fractal against the smooth curves.** The boundary of `M` has Hausdorff dimension `2` and
 topological dimension `1` (Shishikura, 1998), and a `C¹` or Lipschitz curve has dimension at most

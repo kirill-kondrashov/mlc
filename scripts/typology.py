@@ -586,7 +586,8 @@ OBJECTS: tuple[Obj, ...] = (
         "peano",
         "Peano parametrization",
         "$M$ as a quotient of the interval: MLC holds exactly when $M$ is a regular epimorphic "
-        "image of $[0,1]$ in the category of compact Hausdorff spaces.",
+        "image of $[0,1]$ in the category of compact Hausdorff spaces, and exactly when $\\partial M$ is "
+        "a continuous image of $[0,1]$ (without the Hahn--Mazurkiewicz theorem).",
         ("Research/PeanoObject",),
     ),
     Obj(
@@ -701,6 +702,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("A fiber of positive Hausdorff dimension", "dimension"),
     ("The boundary parameters with no indifferent cycle", "dimension"),
     ("Peano objects of CompHaus", "peano"),
+    ("MLC as a Peano parametrization of the boundary", "peano"),
     ("The modulus of the round annulus", "extremal"),
     ("A Teichmüller-type estimate", "nest"),
     ("The Yoccoz criterion in modulus form", "criterion"),

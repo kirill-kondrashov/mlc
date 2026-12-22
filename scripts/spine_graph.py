@@ -1697,7 +1697,7 @@ def build_model(fq_index, edges, reachable, axioms, metrics, repo_root: Path) ->
         "Peano parametrization of M",
         "epimorphisms of CompHaus from the interval",
         "Checked in Lean (IsPeanoObject, IsPeanoObject.locallyConnectedSpace, "
-        "IsPeanoObject.exists_regularEpi, mlc_iff_regularEpi, "
+        "IsPeanoObject.exists_regularEpi, mlc_iff_regularEpi, mlc_iff_peano_boundary, "
         "ShishikuraDimension.holder_exponent_le_half_of_epi). An object of the category of "
         "compact Hausdorff spaces is a Peano object if it is an epimorphic image of the "
         "interval. Such an object is locally connected: an epimorphism is a surjection, "

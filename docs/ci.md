@@ -20,7 +20,8 @@ Lake confirm that they are up to date; the kernel runs on a tile only when its s
 ## The key
 
 `python3 scripts/ci_grid.py plan` prints the key of the grid: a digest of the tile sources,
-`Mlc/GridDefs.lean`, `lean-toolchain` and `lake-manifest.json`. Equal keys mean that the build
+`Mlc/GridDefs.lean`, `lean-toolchain` and `lake-manifest.json` (without the entry of Tau Ceti, which no
+tile imports: `UNUSED_BY_TILES`). Equal keys mean that the build
 outputs of the tiles are interchangeable between machines: Lake's traces depend on the hashes of
 the inputs, not on paths or times, and the build of `Mlc.GridDefs` is reproducible byte for byte.
 

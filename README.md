@@ -37,6 +37,14 @@ What the repository takes from elsewhere, and why.
 
 - [Mathlib](https://github.com/leanprover-community/mathlib4) `v4.36.0`, a Lake dependency: the library every
   file builds on.
+- [Tau Ceti](https://github.com/TauCetiProject/TauCeti) `v4.36.0` (Apache License 2.0), a Lake dependency: an
+  AI-written library downstream of Mathlib. The tag is the one of our toolchain and pins the same Mathlib
+  revision, so the two are updated together. Three files import it:
+  [`Mlc/Foundations/FCaraExtension.lean`](Mlc/Foundations/FCaraExtension.lean) (Carathéodory's continuity theorem
+  from the complement), [`Mlc/Foundations/FCaraMandelbrot.lean`](Mlc/Foundations/FCaraMandelbrot.lean) ($M$ is locally
+  connected exactly when $\partial M$ is, exactly when $\Phi_M^{-1}$ extends continuously to the unit circle) and
+  [`Mlc/Foundations/FWindJordanFull.lean`](Mlc/Foundations/FWindJordanFull.lean) (the full Jordan curve theorem). The
+  proof of `MLC.mlc_conjecture` does not depend on it.
 - [`girving/ray`](https://github.com/girving/ray) at commit `75d38a90` (Apache License 2.0,
   [`Ray/LICENSE`](Ray/LICENSE)), vendored in [`Ray/`](Ray): the Böttcher map of $z^d + c$, the Böttcher
   isomorphism of the exterior of the Multibrot set, the connectedness of the Multibrot set and of its

@@ -160,6 +160,7 @@ HALF_ROOT_THEOREM = re.compile(
 SECOND_WAKE_ROOT_THEOREM = re.compile(
     r"^\s*theorem\s+five_twelfths_lands_real\b", re.MULTILINE
 )
+PEANO_BOUNDARY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_peano_boundary\b", re.MULTILINE)
 SIDE_DATA_THEOREM = re.compile(r"^\s*theorem\s+sideData_of_sideIn\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
@@ -288,6 +289,8 @@ FOUNDATION_THEOREMS = {
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
         "paraRays_land_together", "exists_land_together_of_sideIn",
+        "exists_continuousOn_closedBall_of_compl_joined", "mandelbrot_locallyConnected_tfae",
+        "natCard_components_compl_jordan",
     )
 }
 WAVE_THEOREMS = {
@@ -1189,6 +1192,20 @@ PROGRESS_MILESTONES = (
      "1 − θ_{n−1}, then the rays θ_n, 1 − θ_n (θ_n = 1/2 − 1/(3·2^n)) land together at a point that is neither c nor "
      "precritical, with images of period 2 at the repelling point",
      SIDE_DATA_THEOREM, 1),
+    ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
+     "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
+     "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
+     FOUNDATION_THEOREMS["exists_continuousOn_closedBall_of_compl_joined"], 1),
+    ("Foundations · M is locally connected exactly when its boundary is, exactly when the inverse of Φ_M extends "
+     "continuously to the closed exterior of the unit disc; then every parameter ray lands, continuously in the angle, "
+     "and the landing map is onto the boundary of M",
+     FOUNDATION_THEOREMS["mandelbrot_locallyConnected_tfae"], 1),
+    ("Foundations · the Jordan curve theorem in full (from Tau Ceti): the complement of a Jordan curve has exactly two "
+     "components, each with the whole curve as its boundary",
+     FOUNDATION_THEOREMS["natCard_components_compl_jordan"], 1),
+    ("MLC as a Peano parametrization of the boundary, without the Hahn–Mazurkiewicz theorem: M is locally connected "
+     "exactly when its boundary is a continuous image of the interval",
+     PEANO_BOUNDARY_THEOREM, 1),
     ("Foundations · the entropy bound for Hubbard matrices is false: real centres with kneading "
      "L R^{p−2} C give primitive matrices of diameter p − 2 and Perron root above 3/2 (entry R36)",
      FOUNDATION_THEOREMS["not_R36"], 1),

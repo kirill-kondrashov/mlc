@@ -10,7 +10,8 @@ affine map `φ` with `φ a = -1`, `φ b = 1`; it maps `Γ` into the lens `{|z �
 splits into the arcs `Γ|[s₁, s₂]` and `Γ|[s₂, 1] · Γ|[0, s₁]`, which meet only at `a, b`; apply
 `jordan_normalized` (Maehara's argument with the interleaved chords lemma).
 
-The other half of the theorem (exactly two components, each with boundary `Γ`) is not proved.
+The other half of the theorem (exactly two components, each with boundary `Γ`) comes from Tau Ceti, in
+`FWindJordanFull.lean`.
 -/
 
 open Complex Set Topology Metric Function

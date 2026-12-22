@@ -254,6 +254,7 @@ DIMENSION_ROOTS = (
 # The results of Mlc/Research/PeanoObject.lean that no other result uses.
 PEANO_ROOTS = (
     "MLC.Research.mlc_iff_regularEpi",
+    "MLC.Research.mlc_iff_peano_boundary",
     "MLC.Research.ShishikuraDimension.holder_exponent_le_half_of_epi",
 )
 STRUCTURE = "structure Research.ProgrammeInput"

@@ -78,9 +78,10 @@
     "Lyubich, book, Theorem 47.13: M is homeomorphic to its combinatorial model"
    ],
    "lean": [
-    "Mlc/Research/PeanoObject.lean"
+    "Mlc/Research/PeanoObject.lean",
+    "Mlc/Foundations/FCaraMandelbrot.lean"
    ],
-   "lean_note": "mlc_iff_peano, given Hahn--Mazurkiewicz",
+   "lean_note": "mlc_iff_peano, given Hahn--Mazurkiewicz; mlc_iff_peano_boundary for the boundary, with no hypothesis",
    "children": []
   },
   {

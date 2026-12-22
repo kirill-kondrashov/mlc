@@ -1273,7 +1273,12 @@ at best \(\tfrac12\)-H\"older (\texttt{ShishikuraDimension.holder\_exponent\_le\
 \texttt{ShishikuraDimension.holder\_exponent\_le\_half\_of\_epi} in
 \texttt{Mlc/Research/PeanoObject.lean}, where \texttt{mlc\_iff\_peano} states, given the
 Hahn--Mazurkiewicz theorem and the connectedness of \(M\), that MLC holds exactly when \(M\) is a
-continuous image of the interval). 
+continuous image of the interval). For the boundary no hypothesis is needed
+(\texttt{mlc\_iff\_peano\_boundary}): \(M\) is locally connected exactly when \(\partial M\) is a
+continuous image of the interval, and exactly when \(\Phi_M^{-1}\) extends continuously to the closed
+exterior of the unit disc (\texttt{mandelbrot\_locallyConnected\_tfae} in
+\texttt{Mlc/Foundations/FCaraMandelbrot.lean}, by Carath\'eodory's theorem, with the length--area method of the
+library Tau Ceti and Janiszewski's theorem).
 \paragraph{What is open in the transfer.}
 What
 is open is the construction of the nest from an a priori bound, since the correspondence between
