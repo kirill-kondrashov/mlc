@@ -357,11 +357,17 @@ lands at a repelling fixed point \(z\). In the step, \(W_n\setminus Z_{n+1}\) ca
 \(Z_n\subseteq Z_{n+1}\); the ray \(\theta_{n+1}\) does not land at \(x_n\), because under \(n\) doublings the dynamical rays
 \(\theta_n,\theta_{n+1}\) of \(f_{x_n}\) would land at \(z\) and \(-z\), and \(z\ne 0\) (\texttt{landing\_succ\_ne}); so the new
 landing points are in \(W_n\) and coincide by the clopen argument. The sides of the parameters of \(Z_n\) are not needed.
-Missing:
-(i) the connectedness of \(M\) in the open wakes \(W_n\), which the open form of Lemma~T needs (a landing
-point with two rays cuts \(M\) into two pieces only); (ii) the shrinking \(M\cap\bigcap_n\overline{W_n}=\{-2\}\), by the
-sides of the critical value at all levels and the contraction of the inverse branch at the
-repelling fixed point \(\beta\).
+The wakes shrink, and \(M\) is locally connected at \(-2\) in the weak sense: every neighbourhood of \(-2\) in \(M\) contains a
+connected one (\texttt{TipShrink.lean}, \texttt{locallyConnectedAt\_neg\_two}). The set \(K=\bigcap_n M\cap\overline{W_n}\) is
+compact and connected, contains \(-2\) and lies in every \(W_n\). Let \(c\in K\setminus\bigcup_n Z_n\) and \(H=-f_c\). The map \(H\)
+sends the side \((\theta_{n+1},1-\theta_{n+1})\) into the side \((\theta_n,1-\theta_n)\), so \(H^k(c)\), \(k\ge 1\), stays on the
+side \(S\) of the angle \(1/2\) of the rays \(1/3,2/3\). The map \(H\) is a bijection of \(S\) onto the corresponding side \(U\)
+of the opposite rays \(1/6,5/6\), and \(\overline S\cap K_c\subset U\) (\texttt{FDynPointSide.lean}). The iterates of the inverse
+branch \(U\to S\) halve the potential, so they are locally bounded, equicontinuous by the Schwarz lemma, and converge to the
+repelling fixed point \(-\beta\) of \(H\), where \(\beta\) is the landing point of the ray \(0\) (\texttt{FDynInverseBranch.lean}).
+Hence \(f_c(c)=\beta\), \(c=-\beta\) and \(c=-2\). So \(K\) is countable and connected, that is, \(K=\{-2\}\).
+Missing: the open form of Lemma~T at \(-2\), for which \(M\cap W_n\) should be connected, or have finitely many
+components: the landing point \(x_n\) must not cut \(M\cap\overline{W_n}\) into infinitely many pieces.
 
 
 \section{Expected methods}\label{sec:methods}

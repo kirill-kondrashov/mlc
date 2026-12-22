@@ -4,10 +4,10 @@ For the next agent or contributor. The earlier session plans (kept outside the r
 Lemma T at c = −2 is the local connectivity of M at c, `realization_sandwich` (`Mlc/Research/TransferTight.lean`): it needs an
 open U ∋ c, U ⊆ ball c ε, with U ∩ M connected (`nonempty_parameterRealization_of_openBasis`). Lean/Mathlib v4.36.0.
 
-## State (update 164)
+## State (update 165)
 
 Series branch `lemma_t_tip_neg_two_series` (updates 155–161, merged into `main`); the series continues on the branch
-`lemma_t_tip_neg_two_g2` (update 164; 162–163 are on other subjects). All without `sorry`, on the three standard axioms:
+`lemma_t_tip_neg_two_g2` (updates 164–165; 162–163 are on other subjects). All without `sorry`, on the three standard axioms:
 
 * 155–156: the dynamical half of the Douady–Hubbard matching: `FDynLocalInverse`, `FDynRayExtension` (`exists_extended_pair`),
   `FDynCurveSep`, `FDynExtNorm`, `FDynSideStable` (`side_stable`), `FDynSectorJoin`, `FDynAngleMatch`
@@ -22,6 +22,11 @@ Series branch `lemma_t_tip_neg_two_series` (updates 155–161, merged into `main
   (`land₁`, `land₂`, `sub : W_n ⊆ W_2`, `side`: SideIn θ_n (1 − θ_n) at every c ∈ M ∩ W_n off Z_n; `conj_eq`: x_n real), W_{n+1} ⊆ W_n, and
   `∃ z, ThirdsAt c z` (rays 1/3, 2/3 at a repelling fixed point) for c ∈ M ∩ cl W_2. Reusable: `sideIn_of_wake`, `wake_subset_wake`,
   `landing_succ_ne`, `TipWake.mem_closure`, `exists_paraRay_not_mem_finite`.
+* 165 **`M` is locally connected at −2 in the weak sense**, `locallyConnectedAt_neg_two` (`Mlc/Research/TipShrink.lean`; also
+  `exists_tipWakes_shrink`: −2 ∈ W_n and M ∩ cl W_n shrinks to −2; `eq_neg_two_of_sideIn`: rigidity). Dynamical part:
+  `Mlc/Foundations/FDynPointSide.lean` (`PtSide`, `PtSide.neg_fc`, `image_neg_fc_thirds`, `eq_neg_beta_of_ptSide`) and
+  `FDynInverseBranch.lean` (`eq_fixed_of_orbit_mem`: an orbit that stays in an expanding domain is its fixed point; this replaced the
+  puzzle route and the Montel fallback, only the Schwarz lemma is used). D1–D3 are done.
 * Earlier: `HalfLimb`, `CuspRays`, `HalfRootRays`, `SecondWakeRoot` (`five_twelfths_lands_real`: W_2 = wake(5/12, 7/12, x_2),
   x_2 ≈ −1.5437), `ChebyshevJulia` (`dynRay_neg_two_lands`).
 
@@ -32,46 +37,25 @@ Series branch `lemma_t_tip_neg_two_series` (updates 155–161, merged into `main
 W_n = wake(θ_n, 1 − θ_n, x_n) ∋ −2. Z_n = `misiurewiczTail n` = {c : ∃ k ≤ n, f_c^{k+2}(c) = f_c^k(c)} (finite). The only parabolic
 parameters of period dividing 2 are 1/4 and −3/4, both outside cl W_n for n ≥ 2.
 
-## Remaining: Step D
+## Remaining: the open form (D4)
 
-The induction is closed; the points of Z_n were removed at every level (Z_n ⊆ Z_{n+1}) and their side is never needed.
-
-* **D1 (−2 ∈ W_n, K).** −2 ∈ cl W_n (`neg_two_mem_closure_wake`); M ∩ cl W_{n+1} ⊆ W_{n+1} ∪ {x_{n+1}} ⊆ W_n (`frontier_wake_subset`,
-  `mem_wake_of_tendsto` with x_{n+1} ≠ x_n: extract this from the proof of `TipWake.succ`). So K = ⋂ M ∩ cl W_n is compact, connected (nested,
-  `isPreconnected_mandelbrot_inter_closure_wake`), contains −2 and lies in every W_n.
-* **D2 (K ⊆ {−2} ∪ ⋃ Z_n), the main step.** Let c ∈ K ∖ ⋃ Z_n, z the fixed point of `ThirdsAt`, ψ = `psiU c`, w_n the landing point of the
-  rays θ_n, 1 − θ_n (from `SideIn` at level n ≥ 2), Γ_n = `rayGraph ψ θ_n (1 − θ_n) w_n`, h(w) = −f(w).
-  1. *Pointwise side.* Define `PtSide n p`: p is joined off Γ_n (`JoinedOff`) to a point of the sector (θ_n, 1 − θ_n); for p = c this is `SideIn`.
-     Show `PtSide (n+1) p → PtSide n (h p)`: f maps Γ_{n+1} to −Γ_n (f(w_{n+1}) = −w_n), so h∘q meets Γ_n only if q meets ±Γ_{n+1}; the path q
-     avoids Γ_{n+1} by hypothesis and −Γ_{n+1} by `IsInvBottcher.path_not_mem_opposite` (the angles θ_{n+1} + 1/2, 3/2 − θ_{n+1} are in the
-     opposite sector). The endpoint angle φ goes to 2φ + 1/2 mod 1. Level 1 is Γ_1 = the rays 1/3, 2/3 at z.
-  2. By induction h^k(c) = −f^k(c) has `PtSide 1` for every k ≥ 1 (from c at level k + 1 ≥ 2), so f^k(c) ∈ Q := −(side 1), the piece of the
-     ray 0 bounded by the rays 1/6, 5/6 at −z.
-  3. *Shrinking*, for y = f(c): `puzzle_shrinks_of_nonrecurrent` with the `RayData` α = z, Θ = {1/3, 2/3}; `h0` is `puzzle_depth0_finite`;
-     `hy`: f^j(y) ≠ z because c ∉ Z_n for all n; `hnr`: c is on the side of 1/2, not in Q; `hint`: the depth-1 piece around f^j(y) is Q cut by the
-     potential, whose closure meets the rays only at −z ∉ Γ (to be checked first, this is the risk of the route). It gives: a
-     connected E inside all pieces P_j(y) is a point. Take E = ⋂ (closure of P_j(β)) ∩ (filled Julia set), or the closed pieces themselves
-     (`isPreconnected_iInter_antitone`), β = landing point of the ray 0; P_j(y) = P_j(β) by induction on j, since f is injective on Q
-     (0 ∉ Q and Q ∩ −Q = ∅). Hence f(c) = β.
-  4. f(c) = β gives c = ±β; c = β makes c fixed (c ∈ Z_0), so c = −β, c² + c = −c, c = −2 (c = 0 ∉ cl W_2).
-  *Fallback for 3*: the inverse branch G : f(Q) → Q of f lowers the potential, so its iterates are bounded on a sublevel set;
-  `MLC.Foundations.Riem.montel_of_bounded` and the attracting fixed point β of G give G^k → β uniformly on cl Q ∩ K(f), which is compact in f(Q).
-* **D3.** K ∖ {−2} ⊆ ⋃ Z_n is countable, so K is countable and connected: a point (`Set.Countable.isTotallyDisconnected`). Connectedness of K:
-  `isPreconnected_iInter_antitone`. By compactness M ∩ cl W_n ⊆ ball (−2) ε for some n, and `locallyConnectedAt_of_shrinking_wakes` gives
-  **`LocallyConnectedAtSet` of M at −2**, the first complete result of the series.
 * **D4 (open form, for `nonempty_parameterRealization_of_openBasis`; open question).** With U = W_n ∩ ball (−2) ε and M ∩ W_n ⊆ ball (−2) ε,
   it remains that M ∩ W_n is connected. If M ∩ W_n = A ⊔ B with A, B relatively clopen, then A ∪ {x_n}, B ∪ {x_n} are compact and meet only in
   x_n, and an angle of (θ_n, 1 − θ_n) between them would give a third parameter ray accumulating at x_n; so one needs that only two rays
-  land at x_n (dynamically: only the rays 1/3, 2/3 land at z), for an angle that may be irrational. Do not start before D3 is done.
+  land at x_n (dynamically: only the rays 1/3, 2/3 land at z), for an angle that may be irrational.
+  *Weaker target:* it is enough that x_n cuts M ∩ cl W_n into finitely many pieces: if M ∩ W_n has finitely many components, the
+  component of −2 is relatively open, hence of the form U ∩ M with U ⊆ W_n open. So a bound of the number of angles in (θ_n, 1 − θ_n) whose
+  parameter ray accumulates only at x_n is enough (each splitting gives one more angle). Two inputs are missing:
+  1. topology: p pieces of M ∩ cl W_n at x_n give p − 1 such angles (planar separation, `FDynWakeConnected` and `wake_subset_wake` are close);
+  2. transfer: if the parameter ray φ lands at x_n, the ray φ of f_{x_n} lands at x_n (`dynRay_lands_at_paraRay_landing` is for preperiodic
+     φ only), and finitely many rays land at the repelling point z (rational or not).
 
 ## Next session
 
-1. `git switch lemma_t_tip_neg_two_g2`; read this file, `Mlc/Research/TipWakes.lean` and the header of `Mlc/Foundations/FDynSectorPullback.lean` only.
-2. Update 165: D1 in a new `Mlc/Research/TipShrink.lean` (short, topology of the wakes), and D2.1–D2.2 in a new
-   `Mlc/Foundations/FDynPointSide.lean`. Milestone: −f^k(c) is on the side of 1/2 for all k ≥ 1.
-3. Before proving D2.3, check `hint` on paper and in Lean; if it fails, take the fallback.
-4. Update 166: D2.3, D2.4 and D3 (M is locally connected at −2). Then decide about D4.
-5. The build has no warnings since commit 7ebdcf98: keep it so (`push Not`, not `push_neg`; `ite_eq_left`, not `if_pos`; `Set.mem_ofPred_eq`,
+1. The owner decides about D4 (above) or the merge of `lemma_t_tip_neg_two_g2` into `main`; the weak form is the first complete result of
+   the series. For D4 read `Mlc/Research/TipShrink.lean` and `Mlc/Foundations/FDynPreperiodicLanding.lean` only, and settle on paper
+   whether input 2 holds for irrational angles before writing Lean.
+2. The build has no warnings since commit 7ebdcf98: keep it so (`push Not`, not `push_neg`; `ite_eq_left`, not `if_pos`; `Set.mem_ofPred_eq`,
    not `Set.mem_setOf_eq`; `have`, not `haveI`, in proofs). Never edit `Mlc/GridDefs.lean` or `Mlc/GridTiles` (50 CPU hours).
 
 ## Rules

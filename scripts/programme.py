@@ -78,6 +78,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.finite_misiurewiczTail",
     "MLC.Quadratic.two_mul_thetaN_sub",
     "MLC.Quadratic.exists_tipWakes",
+    "MLC.Quadratic.locallyConnectedAt_neg_two",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

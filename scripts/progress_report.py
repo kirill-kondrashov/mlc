@@ -163,6 +163,7 @@ SECOND_WAKE_ROOT_THEOREM = re.compile(
 PEANO_BOUNDARY_THEOREM = re.compile(r"^\s*theorem\s+mlc_iff_peano_boundary\b", re.MULTILINE)
 SIDE_DATA_THEOREM = re.compile(r"^\s*theorem\s+sideData_of_sideIn\b", re.MULTILINE)
 TIP_WAKES_THEOREM = re.compile(r"^\s*theorem\s+exists_tipWakes\b", re.MULTILINE)
+TIP_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_neg_two\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1200,6 +1201,13 @@ PROGRESS_MILESTONES = (
      "landing of 5/12 and 7/12, the pull-back of ray pairs and the clopen argument in W_n; consecutive rays do not land "
      "at one point, because n doublings send them to opposite points z and −z",
      TIP_WAKES_THEOREM, 1),
+    ("The Mandelbrot set is locally connected at the tip −2, in the weak sense (every neighbourhood of −2 in M contains a "
+     "connected one): the closed limbs M ∩ closure W_n shrink to −2. For c in all of them, off the countable union of the "
+     "exceptional finite sets, the points −f^k(c), k ≥ 1, stay on the side of the angle 1/2 of the rays 1/3, 2/3; −f maps "
+     "this side bijectively onto a larger domain, the iterates of the inverse branch are equicontinuous by the Schwarz "
+     "lemma and converge to −β, so f(c) is the fixed point β and c = −2; the intersection of the limbs is then countable "
+     "and connected, that is, a point",
+     TIP_LC_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

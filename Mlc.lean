@@ -49,6 +49,7 @@ import Mlc.Research.SecondWakeRoot
 import Mlc.Research.ThirdRaysInWake
 import Mlc.Research.WakeInduction
 import Mlc.Research.TipWakes
+import Mlc.Research.TipShrink
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave
