@@ -359,7 +359,7 @@ public theorem nontrivialMAnalyticAt_of_order {f : ℂ → ℂ} {z : ℂ} (fa : 
     hasFPowerSeriesAt_const.congr (Filter.EventuallyEq.symm h)
   simp only [fp.orderAt_unique]; by_contra p0
   have b := FormalMultilinearSeries.apply_order_ne_zero' p0
-  simp only [constFormalMultilinearSeries_apply_of_nonzero p0, Ne, not_true] at b
+  simp only [constFormalMultilinearSeries_apply_of_ne_zero p0, Ne, not_true] at b
 
 /-- `NontrivialAnalyticOn → NontrivialMAnalyticOn` over `ℂ` -/
 theorem NontrivialAnalyticOn.nontrivialMAnalyticOn {f : ℂ → ℂ} {s : Set ℂ}

@@ -576,7 +576,7 @@ theorem HasFPowerSeriesAt.along0 {f : ℂ × ℂ → E} {c0 c1 : ℂ}
       simpa only [Prod.edist_eq, Metric.mem_eball, Prod.fst_zero, Prod.snd_zero, edist_self,
         max_zero] using w0r
     convert fpr.hasSum w01r
-    all_goals simp
+    simp
 
 /-- The map `p ↦ p.along0` is analytic -/
 theorem Along0.analyticAt (n : ℕ) : ∀ {p},
@@ -627,8 +627,8 @@ theorem unevenSeries_analytic [CompleteSpace E] (u : Uneven f c0 c1 r0 r1) (n : 
     have p1 : HasFPowerSeriesAt (fun z0 ↦ f (z0, w1)) (p.changeOrigin (g w1)).along0 c0 := by
       have wz : ↑‖((0 : ℂ), w1 - z1)‖₊ < r := by
         simp only [Metric.mem_eball, edist_dist, Complex.dist_eq, ofReal_norm,
-          enorm_eq_nnnorm] at w1s
-        simp only [Prod.nnnorm_mk, nnnorm_zero, zero_le, sup_of_le_right]
+          eNorm_eq_nnNorm] at w1s
+        simp only [Prod.nnNorm_mk, nnNorm_zero, zero_le, sup_of_le_right]
         exact lt_of_lt_of_le w1s sr
       convert (hp.changeOrigin wz).hasFPowerSeriesAt.along0
       · simp only [add_sub_cancel]

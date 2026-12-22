@@ -114,7 +114,7 @@ theorem sdiff_sdiff_disjoint (A B : Finset ℕ) : Disjoint (A \ B) (B \ A) :=
   Finset.disjoint_of_subset_right Finset.sdiff_subset Finset.sdiff_disjoint
 
 theorem symmDiff_union (A B : Finset ℕ) : A ∆ B = A \ B ∪ B \ A := by
-  rw [symmDiff_def, Finset.sup_eq_union]
+  rw [symmDiff_def]
 
 public theorem symmDiff_bound (A B : Finset ℕ) (f : ℕ → G) :
     dist (A.sum f) (B.sum f) ≤ (A ∆ B).sum (fun n ↦ ‖f n‖) := by
@@ -134,7 +134,7 @@ public theorem symmDiff_bound (A B : Finset ℕ) (f : ℕ → G) :
 public theorem symmDiff_late {A B : Finset ℕ} {m : ℕ} (ha : A ≥ Finset.range m)
     (hb : B ≥ Finset.range m) : Late (A ∆ B) m := by
   intro n ab
-  rw [symmDiff_def, Finset.sup_eq_union, Finset.mem_union] at ab
+  rw [symmDiff_def, Finset.mem_union] at ab
   by_contra h; simp at h
   cases' ab with a b
   · rw [Finset.mem_sdiff] at a

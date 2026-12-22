@@ -151,7 +151,7 @@ lemma green_function_eq_zero_iff_mem_K (c z : ℂ) :
   · intro h
     by_contra h_esc
     dsimp [K, boundedOrbit] at h_esc
-    push_neg at h_esc
+    push Not at h_esc
     obtain ⟨n, hn⟩ := h_esc (escape_bound c)
     have h_pos : 0 < green_function c (orbit c z n) := 
       green_function_pos_of_large_norm c (orbit c z n) hn
@@ -169,7 +169,7 @@ lemma green_function_eq_zero_iff_mem_K (c z : ℂ) :
 lemma green_function_pos_iff_not_mem_K (c z : ℂ) :
     0 < green_function c z ↔ z ∉ K c := by
   rw [← not_iff_not]
-  push_neg
+  push Not
   have : green_function c z ≤ 0 ↔ green_function c z = 0 := by
     constructor
     · intro h; exact le_antisymm h (green_function_nonneg c z)
@@ -271,7 +271,7 @@ lemma dist_potential_seq_green_function_le_of_escaping (c z : ℂ) (k : ℕ)
       ring
     rw [tsum_congr this]
     rw [tsum_mul_left]
-    rw [tsum_geometric_of_lt_one] <;> try norm_num
+    rw [tsum_geometric_of_lt_one] <;> norm_num
     simp [pow_succ]
     ring
   
@@ -362,12 +362,12 @@ lemma continuous_green_function (c : ℂ) : Continuous (green_function c) := by
                  · apply mul_le_mul_of_nonneg_right
                    · apply one_div_le_one_div_of_le
                      · apply pow_pos (by norm_num)
-                     · gcongr; try norm_num; try exact le_of_lt h_nk
+                     · gcongr; norm_num
                    · apply Real.log_nonneg h_B2_c_ge_1
                · apply mul_le_mul_of_nonneg_right
                  · apply one_div_le_one_div_of_le
                    · apply pow_pos (by norm_num)
-                   · gcongr; try norm_num; try exact le_of_lt h_nk
+                   · gcongr; norm_num
                  · apply div_nonneg (mul_nonneg zero_le_two (norm_nonneg c)) (pow_nonneg (le_trans zero_le_one h_B_ge_1) 2)
             _ = (1/2^n) * C := by dsimp [C]; ring
         
@@ -382,7 +382,7 @@ lemma continuous_green_function (c : ℂ) : Continuous (green_function c) := by
           · exact h_B_ge_1
           · exact h_B2_c_ge_1
 
-      · push_neg at h_esc
+      · push Not at h_esc
         have hK : z ∈ K c := by
           dsimp [K, boundedOrbit]
           exact ⟨B, h_esc⟩
@@ -406,7 +406,7 @@ lemma continuous_green_function (c : ℂ) : Continuous (green_function c) := by
       _ ≤ (1 / 2 ^ n) * C := h_bound
       _ ≤ (1 / 2 ^ N) * C := by 
          refine mul_le_mul_of_nonneg_right ?_ h_C_nonneg
-         gcongr; try norm_num; try exact hn
+         gcongr; norm_num
       _ < ε := by
         have h_pos : 0 < C + 1 := add_pos_of_nonneg_of_pos h_C_nonneg zero_lt_one
         rw [lt_div_iff₀ h_pos] at hN

@@ -70,7 +70,7 @@ theorem dynamical_puzzle_piece_empty_of_large_n (c : ℂ) (hc : c ∉ Mandelbrot
   intro h_mem
   have h_in_set : 0 ∈ {w | green_function c w < (1 / 2) ^ n} :=
     (connectedComponentIn_subset {w | green_function c w < (1 / 2) ^ n} 0) h_mem
-  rw [mem_setOf_eq] at h_in_set
+  rw [mem_ofPred_eq] at h_in_set
   have h_le : (1 / 2 : ℝ) ^ n ≤ (1 / 2 : ℝ) ^ N := by
     apply pow_le_pow_of_le_one
     · norm_num

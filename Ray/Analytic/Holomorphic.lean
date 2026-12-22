@@ -92,7 +92,7 @@ public lemma analyticOnNhd_ball_iff_hasFPowerSeriesOnBall {f : ℂ → E} {c : �
       simp only [Metric.mem_eball, edist_zero_right] at yr
       obtain ⟨t,yt,tr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp yr
       have t0 : 0 < t := by
-        simp only [enorm_eq_nnnorm, ENNReal.coe_lt_coe] at yt
+        simp only [eNorm_eq_nnNorm, ENNReal.coe_lt_coe] at yt
         exact pos_of_gt yt
       refine (grow t t0 tr).hasSum ?_
       simp only [Metric.eball_coe, Metric.mem_ball, dist_zero_right]

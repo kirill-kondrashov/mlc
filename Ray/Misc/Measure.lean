@@ -111,7 +111,7 @@ public lemma NiceVolume.real_nonneg {s : Set M} (sn : NiceVolume s) : volume.rea
 /-- Constants are integrable on NiceVolume sets -/
 public theorem NiceVolume.integrableOn_const {s : Set M} (sn : NiceVolume s) (c : ℝ) :
     IntegrableOn (fun _ : M ↦ c) s :=
-  MeasureTheory.integrableOn_const (ne_top sn) enorm_ne_top
+  MeasureTheory.integrableOn_const (ne_top sn) eNorm_ne_top
 
 /-- Uniform limits of continuous functions and integrals commute -/
 public theorem TendstoUniformlyOn.integral_tendsto {f : ℕ → X → G} {g : X → G} {s : Set X}

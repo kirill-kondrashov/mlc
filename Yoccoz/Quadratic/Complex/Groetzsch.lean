@@ -2,13 +2,24 @@ import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Data.Set.Basic
-import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.MeasureTheory.Measure.CompleteLattice
+import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.MeasureTheory.Measure.Filter
+import Mathlib.MeasureTheory.Measure.Interval
+import Mathlib.MeasureTheory.Measure.Module
+import Mathlib.MeasureTheory.Measure.OuterMeasure
+import Mathlib.MeasureTheory.Measure.Sum
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -48,7 +59,6 @@ lemma weight_integrable : Integrable weight := by
   have h_eq : weight ∘ Complex.measurableEquivRealProd.symm = fun p : ℝ × ℝ => Real.exp (- p.1 ^ 2) * Real.exp (- p.2 ^ 2) := by
     ext p
     simp [weight, Complex.normSq_apply]
-    try rw [neg_add]
     rw [Real.exp_add]
     ring_nf
   rw [h_eq]
@@ -174,7 +184,7 @@ theorem modulus_summable_of_nontrivial_intersection {P : ℕ → Set ℂ}
 
     apply le_trans h_sum_le
     apply modulus_mono
-    apply diff_subset_diff_right
+    apply sdiff_subset_sdiff_right
     apply sInter_subset_of_mem
     simp
     apply (h_meas 0).diff
@@ -209,7 +219,7 @@ theorem groetzsch_criterion {P : ℕ → Set ℂ}
     · intro hz
       by_cases h_z_eq : z = 0
       · rw [h_z_eq]; exact Set.mem_singleton 0
-      · push_neg at h_all_eq
+      · push Not at h_all_eq
         specialize h_all_eq z hz
         contradiction
     · intro hz

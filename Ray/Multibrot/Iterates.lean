@@ -105,7 +105,7 @@ lemma le_log_abs_z {z : ℂ} (z3 : 3 ≤ ‖z‖) : 1.0986 ≤ log (‖z‖) := 
 lemma f_error_inner_nonneg (d : ℕ) {z : ℂ} (z3 : 3 ≤ ‖z‖) :
     0 ≤ -log (1 - 1 / ‖z‖) / (d * log (‖z‖)) := by
   have z0 : 0 < ‖z‖ := lt_of_lt_of_le (by norm_num) z3
-  have z0' : z ≠ 0 := by exact nnnorm_pos.mp z0
+  have z0' : z ≠ 0 := by exact nnNorm_pos.mp z0
   have i1 : 1 / ‖z‖ ≤ 1 := by rw [one_div_le z0]; exact le_trans (by norm_num) z3; norm_num
   have s1 : 1 - 1 / ‖z‖ < 1 := by rw [tsub_lt_iff_tsub_lt]; norm_num; exact z0'; exact i1; rfl
   have l1 := le_log_abs_z z3

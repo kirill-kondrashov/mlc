@@ -70,7 +70,7 @@ lemma Base.ball (b : Base p s f) (x : closure s) :
   simp only [Filter.EventuallyEq, Filter.eventually_iff, mem_nhdsSet_iff_forall]
   intro z ⟨zs, zr⟩; simp only [← Filter.eventually_iff]
   have n : {z | p g z ∧ p f z} ∈ 𝓝ˢ (s ∩ Metric.ball x r) := by
-    rw [Set.setOf_and]; refine Filter.inter_mem ?_ ?_
+    rw [Set.ofPred_and]; refine Filter.inter_mem ?_ ?_
     · exact nhdsSet_mono inter_subset_right (Filter.mem_of_superset isOpen_ball.mem_nhdsSet_self pg)
     · exact nhdsSet_mono inter_subset_left b.start
   rcases local_preconnected_nhdsSet (b.convex.inter (convex_ball _ _)).isPreconnected n with

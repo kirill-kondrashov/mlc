@@ -1,7 +1,10 @@
 import Lake
 open Lake DSL
 
-package mlc
+package mlc where
+  -- The sources are ordinary (non-`module`) files; Mathlib and Tau Ceti use the module system, and Lake
+  -- would warn at every import of theirs. The option is not part of the build trace: it rebuilds nothing.
+  allowNonModules := true
 
 -- The aggregator `Mlc/GridCertified.lean` has thousands of generated commands, and
 -- elaborating them overflows the default thread stack of 8 MB. `weakLeanArgs` stay

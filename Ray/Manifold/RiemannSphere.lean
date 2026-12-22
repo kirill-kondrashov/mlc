@@ -343,7 +343,7 @@ instance : HasGroupoid 𝕊 (contDiffGroupoid ⊤ I) where
     refine ⟨AnalyticOnNhd.contDiffOn ?_ ?_, AnalyticOnNhd.contDiffOn ?_ ?_⟩
     all_goals cases' two_charts fa with fh fh
     all_goals cases' two_charts ga with gh gh
-    all_goals try simp [fh, gh, coeOpenPartialHomeomorph, invCoeOpenPartialHomeomorph,
+    all_goals simp [fh, gh, coeOpenPartialHomeomorph, invCoeOpenPartialHomeomorph,
       coePartialEquiv, coeOpenPartialHomeomorph, invHomeomorph, invEquiv, Function.comp_def,
       analyticOnNhd_id, e0, e1, a, uniqueDiffOn_univ]
     all_goals try exact isOpen_compl_singleton.uniqueDiffOn

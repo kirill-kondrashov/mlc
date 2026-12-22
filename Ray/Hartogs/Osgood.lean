@@ -391,7 +391,7 @@ theorem cauchy2_radius (h : Separate f c0 c1 r b s) : ENNReal.ofReal r ≤ (seri
   intro t tr
   rw [←ENNReal.toReal_lt_toReal (@ENNReal.coe_ne_top t) (@ENNReal.ofReal_ne_top r)] at tr
   rw [ENNReal.coe_toReal, ENNReal.toReal_ofReal h.rp.le] at tr
-  apply FormalMultilinearSeries.le_radius_of_summable_nnnorm
+  apply FormalMultilinearSeries.le_radius_of_summable_nnNorm
   simp_rw [← norm_toNNReal, ← NNReal.summable_coe]; simp
   have lo : ∀ n : ℕ, 0 ≤ ‖series2 h n‖ * (t:ℝ)^n := by intro; bound
   have hi : ∀ n : ℕ, ‖series2 h n‖ * (t:ℝ)^n ≤ (n + 1) * b * (t / r) ^ n := by

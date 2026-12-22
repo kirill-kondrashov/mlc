@@ -128,7 +128,7 @@ public theorem superNearF (d : ℕ) [Fact (2 ≤ d)] (c : ℂ) :
       fc := fc_f
       o := by
         simp only [← norm_pow, ← norm_mul, superNearT]
-        rw [Set.setOf_and]; apply IsOpen.inter
+        rw [Set.ofPred_and]; apply IsOpen.inter
         · exact isOpen_lt continuous_norm continuous_const
         · exact isOpen_lt (continuous_norm.comp (by continuity)) continuous_const
       t0 := by
@@ -163,7 +163,7 @@ public theorem superNearF (d : ℕ) [Fact (2 ≤ d)] (c : ℂ) :
           _ < 2 / 5 := by bound
       gs' := by
         intro z z0 m
-        simp only [fl_f, div_div_cancel_left' (pow_ne_zero d z0)]
+        simp only [fl_f, div_div_cancel_left₀ (pow_ne_zero d z0)]
         refine inv_sub_one_le ?_ (by norm_num)
         norm_num
         simpa using cz m }

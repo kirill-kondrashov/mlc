@@ -19,7 +19,7 @@ lemma abs_log_le_two_mul_abs_sub_one {x : ℝ} (hx : 0.5 ≤ x) : |Real.log x| �
   · rw [abs_of_nonneg (Real.log_nonneg h1), abs_of_nonneg (sub_nonneg.mpr h1)]
     apply le_trans (Real.log_le_sub_one_of_pos (lt_of_lt_of_le (by norm_num) h1))
     linarith
-  · push_neg at h1
+  · push Not at h1
     rw [abs_of_neg (Real.log_neg (by linarith) h1), abs_of_neg (sub_neg.mpr h1)]
     have h_pos : 0 < x := lt_of_lt_of_le (by norm_num) hx
     have h_log : Real.log x ≥ 1 - 1/x := log_ge_one_sub_inv h_pos
@@ -180,7 +180,7 @@ lemma escape_bound_sq_sub_norm_c_gt_escape_bound (c : ℂ) :
   · rw [max_eq_left h]
     have hc : ‖c‖ ≤ 1 := by linarith
     linarith
-  · push_neg at h
+  · push Not at h
     rw [max_eq_right (le_of_lt h)]
     have hc : ‖c‖ > 1 := by linarith
     nlinarith
@@ -197,7 +197,7 @@ lemma two_mul_norm_c_div_escape_bound_sq_le_half (c : ℂ) :
     rw [hR]
     field_simp
     linarith
-  · push_neg at h1
+  · push Not at h1
     have hR : R c = 1 + x := by
       rw [R, max_eq_right]
       linarith
@@ -299,7 +299,7 @@ lemma potential_seq_converges_of_mem_K (h : z ∈ K c) :
 lemma potential_seq_converges_of_escapes (h : z ∉ K c) :
     ∃ L, Tendsto (potential_seq c z) atTop (𝓝 L) := by
   dsimp [K, boundedOrbit] at h
-  push_neg at h
+  push Not at h
   
   let B := escape_bound c
   obtain ⟨n0, hn0⟩ := h B
