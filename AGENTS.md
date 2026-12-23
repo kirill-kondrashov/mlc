@@ -2,7 +2,9 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
-* **The last plan** (Lemma T at the parabolic parameters, question Q41: the cusp 1/4 is done in update 182, all satellite roots in update 184; the primitive roots, the first one is −7/4, are open and need another plan) is in
+* **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
+  Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there; the list below is the finished plans.
+* **The last plan** (Lemma T at the parabolic parameters, question Q41: the cusp 1/4 is done in update 182, all satellite roots in update 184; the primitive roots are the current plan) is in
   [`docs/plans/parabolic_parameters.md`](docs/plans/parabolic_parameters.md); read its section "Result" and the section on the primitive roots.
 * The plan before it (Lemma T at every parameter with an irrationally indifferent cycle: done in update 181, question Q40 is answered) is in
   [`docs/plans/hyperbolic_components.md`](docs/plans/hyperbolic_components.md); read its section "Result".
