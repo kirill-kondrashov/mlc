@@ -927,20 +927,26 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the parameter 1/4 only",
+   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters); the primitive roots are not included",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/parabolic_parameters.md. The theorem is classical: Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Sections 4 and 5), has trivial fibers at the roots of all hyperbolic components",
     "done: Lemma T at the cusp 1/4 (Mlc/Research/Cusp.lean, nonempty_parameterRealization_quarter). The inequality of Yoccoz with the trivial root of unity forces Re lambda > 1 (one_lt_re_exp_of_yoccoz), but Re(1 - sqrt(1 - 4c)) <= 1; so no limb is attached at 1/4 (cardioidMap_ne_one), and the preimages of small discs under the retraction of M onto the closed main cardioid are small and connected (exists_open_connected_quarter)",
     "done: the orbit of c enters every petal of a parabolic cycle (Mlc/Foundations/FDynPetal.lean, exists_iterate_mem_petal; Leau and Fatou). So two parabolic points for f^N are on one cycle (parabolic_same_cycle), and for the exact period n and a primitive q-th root of unity f^{nq}(z + u) - z - u has a zero of order q + 1 (parabolic_order)",
     "done: if the root of unity x of the rays at a repelling point of period n satisfies x^q = 1, a ray at this point is fixed by nq doublings (Mlc/Research/RayPeriod.lean, CycleRoot.exists_ray)",
-    "missing: the satellite roots. The cycle that comes out of the parabolic point and its root of unity, and that the rays at the parabolic cycle are one orbit of the doubling (steps S3-S6 of the plan)",
+    "done: the rays at an indifferent cycle that rotates are one orbit of the doubling, for any period (Mlc/Foundations/FDynOneOrbit.lean, Portrait.one_orbit; Mlc/Research/CyclePortrait.lean, rays_one_orbit; Milnor, arXiv:math/9905169, Lemma 2.7)",
+    "done: one new cycle of period nq comes out of the parabolic cycle, and its multiplier mu(c) is holomorphic at c_0 with mu(c_0) = 1 (Mlc/Research/SatelliteCycle.lean, exists_satellite)",
+    "done: Lemma T at every satellite root (Mlc/Research/SatelliteRoot.lean, nonempty_parameterRealization_of_satellite), in particular at the roots of the limbs of the main cardioid (nonempty_parameterRealization_cardioid_root). Near c_0 the two cycles are not both repelling with the limit roots of unity (Satellite.eventually_not_both), so c_0 is a one-point fibre of the pair of roots of unity. With Q40 this is every parameter with an indifferent cycle whose multiplier over the exact period is not 1 (nonempty_parameterRealization_of_multiplier_ne_one)",
     "missing: the primitive roots, the first one is -7/4. There M is on the outer side of the cusp too, and the method of the plan does not apply"
    ],
    "lean": [
+    "Mlc/Foundations/FDynOneOrbit.lean",
     "Mlc/Foundations/FDynPetal.lean",
     "Mlc/Research/Cusp.lean",
-    "Mlc/Research/RayPeriod.lean"
+    "Mlc/Research/CyclePortrait.lean",
+    "Mlc/Research/RayPeriod.lean",
+    "Mlc/Research/SatelliteCycle.lean",
+    "Mlc/Research/SatelliteRoot.lean"
    ],
    "children": []
   }

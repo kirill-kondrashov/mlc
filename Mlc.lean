@@ -89,6 +89,9 @@ import Mlc.Research.YoccozInequality
 import Mlc.Research.RayTurn
 import Mlc.Research.IndifferentCycle
 import Mlc.Research.RayPeriod
+import Mlc.Research.CyclePortrait
+import Mlc.Research.SatelliteCycle
+import Mlc.Research.SatelliteRoot
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

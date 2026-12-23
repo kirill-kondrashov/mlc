@@ -193,6 +193,9 @@ CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_ca
 CUSP_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter\b", re.MULTILINE)
 PETAL_THEOREM = re.compile(r"^\s*theorem\s+exists_iterate_mem_petal\b", re.MULTILINE)
 PARABOLIC_ORDER_THEOREM = re.compile(r"^\s*theorem\s+parabolic_order\b", re.MULTILINE)
+ONE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+one_orbit\b", re.MULTILINE)
+SATELLITE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+exists_satellite\b", re.MULTILINE)
+SATELLITE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_satellite\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1376,6 +1379,15 @@ PROGRESS_MILESTONES = (
     ("The period of the rays at a repelling cycle of period n is given by their root of unity: if its q-th power is 1, a ray at the "
      "cycle is fixed by nq doublings",
      RAY_PERIOD_THEOREM, 1),
+    ("Foundations · the rays at a cycle that rotates are one orbit of the doubling (Milnor, Lemma 2.7): the shortest gaps between "
+     "the angles come from gaps longer than 1/2",
+     ONE_ORBIT_THEOREM, 1),
+    ("One new cycle of period nq comes out of a parabolic cycle of period n whose multiplier is a primitive q-th root of unity, "
+     "q at least 2, and its multiplier is holomorphic in c",
+     SATELLITE_CYCLE_THEOREM, 1),
+    ("Lemma T holds at every satellite root: at every c with a cycle whose multiplier over the exact period is a primitive q-th "
+     "root of unity, q at least 2, for example at the roots of the limbs of the main cardioid",
+     SATELLITE_T_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

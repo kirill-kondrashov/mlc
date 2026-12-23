@@ -227,6 +227,73 @@ lemma mem_mandelbrot_of_norm_le {lam : ℂ → ℂ} {B : Set ℂ} (hB : IsOpen B
   rw [hx, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
   nlinarith [norm_nonneg (lam c)]
 
+/-- **A relatively clopen part `N \ u` of `N` without `c₀` does not meet `D`**, if an open map `lam` sends `D ∩ N` to the convex set
+`{|x| ≤ 1, |x - l| < δ}`, a point near `D ∩ N` with `|lam| ≤ 1` is in `D`, and `lam = l` only at `c₀`. -/
+lemma subset_of_openMap {lam : ℂ → ℂ} {l : ℂ} {c₀ : MandelbrotSet} {r δ : ℝ} {N u D : Set MandelbrotSet} (hu : IsOpen u) (hv : IsOpen (N \ u))
+    (hcu : c₀ ∈ u) (hl : ‖l‖ ≤ 1) (hδ : 0 < δ) (hopen : ∀ s ⊆ ball (c₀ : ℂ) r, IsOpen s → IsOpen (lam '' s)) (hD : IsClosed D)
+    (hDr : ∀ c ∈ D, (c : ℂ) ∈ ball (c₀ : ℂ) r) (hlD : ContinuousOn (fun c : MandelbrotSet => lam c) D) (hD1 : ∀ c ∈ D, ‖lam c‖ ≤ 1)
+    (hDN : ∀ c ∈ D, c ∈ N ↔ dist (lam c) l < δ) (hiso : ∀ c ∈ D, lam c = l → c = c₀)
+    (hDo : ∀ c ∈ D, c ∈ N → c ≠ c₀ → ∀ᶠ c' in 𝓝 (c : ℂ), ‖lam c'‖ ≤ 1 → ∃ h : c' ∈ MandelbrotSet, (⟨c', h⟩ : MandelbrotSet) ∈ D) :
+    ∀ b ∈ N, b ∈ D → b ∈ u := by
+  have : CompactSpace MandelbrotSet := isCompact_iff_compactSpace.1 isCompact_mandelbrot
+  intro b hbN hbD
+  by_contra hbu
+  set O : Set ℂ := {x | x ∈ ball (c₀ : ℂ) r ∧ ∀ᶠ c' in 𝓝 x, ‖lam c'‖ ≤ 1 → ∃ h : c' ∈ MandelbrotSet, (⟨c', h⟩ : MandelbrotSet) ∈ D ∩ (N \ u)} with hO
+  have hOo : IsOpen O := isOpen_ball.inter isOpen_setOfPred_eventually_nhds
+  have hEO : ∀ c ∈ D, c ∈ N → c ∉ u → (c : ℂ) ∈ O := fun c hc hcN hcu' => by
+    refine ⟨hDr c hc, ?_⟩
+    obtain ⟨V, hV, hVe⟩ := isOpen_induced_iff.1 hv
+    have hVmem : ∀ x : MandelbrotSet, (x : ℂ) ∈ V ↔ x ∈ N \ u := fun x => by rw [← hVe]; rfl
+    filter_upwards [hDo c hc hcN fun e => hcu' (e ▸ hcu), hV.mem_nhds ((hVmem c).2 ⟨hcN, hcu'⟩)] with c' h1 h2 h3
+    obtain ⟨h, h4⟩ := h1 h3
+    exact ⟨h, h4, (hVmem ⟨c', h⟩).1 h2⟩
+  set J := (fun c : MandelbrotSet => lam c) '' (D ∩ uᶜ) with hJ
+  have hJc : IsClosed J := ((hD.inter hu.isClosed_compl).isCompact.image_of_continuousOn (hlD.mono inter_subset_left)).isClosed
+  have hW : ∀ y ∈ ball l δ ∩ closedBall 0 1, y ∈ lam '' O → ∃ c ∈ D, c ∉ u ∧ lam c = y := by
+    rintro _ ⟨-, hy⟩ ⟨x, hx, rfl⟩
+    obtain ⟨h, h1⟩ := hx.2.self_of_nhds (by simpa using hy)
+    exact ⟨⟨x, h⟩, h1.1, h1.2.2, rfl⟩
+  have hV : IsPreconnected (ball l δ ∩ closedBall 0 1) := ((convex_ball _ _).inter (convex_closedBall _ _)).isPreconnected
+  have hlV : l ∈ ball l δ ∩ closedBall 0 1 := ⟨mem_ball_self hδ, by simpa using hl⟩
+  rcases isPreconnected_iff_subset_of_disjoint.1 hV (lam '' O) Jᶜ (hopen _ (fun x hx => hx.1) hOo) hJc.isOpen_compl (fun y hy => by
+      by_cases hyJ : y ∈ J
+      · obtain ⟨x, ⟨hxD, hxu⟩, rfl⟩ := hyJ
+        exact Or.inl ⟨x, hEO x hxD ((hDN x hxD).2 hy.1) hxu, rfl⟩
+      · exact Or.inr hyJ) (by
+      refine eq_empty_of_forall_notMem fun y ⟨hy, hyW, hyJ⟩ => hyJ ?_
+      obtain ⟨c, h1, h2, h3⟩ := hW y hy hyW
+      exact ⟨c, ⟨h1, h2⟩, h3⟩) with h | h
+  · obtain ⟨c, h1, h2, h3⟩ := hW l hlV (h hlV)
+    exact h2 (hiso c h1 h3 ▸ hcu)
+  · exact h ⟨(hDN b hbD).1 hbN, by simpa using hD1 b hbD⟩ ⟨b, ⟨hbD, hbu⟩, rfl⟩
+
+/-- **A neighbourhood `N` of `c₀` in `M` is connected** if a map `Φ` is continuous on a closed set `K ⊇ N`, its fibres through `N` are in `N`, and it is
+locally constant on every relatively clopen part of `N` without `c₀`: a fibre in such a part would be clopen in `M`. -/
+lemma isPreconnected_of_fibres {E : Type*} [TopologicalSpace E] [T1Space E] {Φ : MandelbrotSet → E} {N K : Set MandelbrotSet} {c₀ : MandelbrotSet}
+    (hNo : IsOpen N) (hK : IsClosed K) (hNK : N ⊆ K) (hc₀ : c₀ ∈ N) (hΦ : ContinuousOn Φ K) (hfib : ∀ x ∈ K, ∀ a ∈ N, Φ x = Φ a → x ∈ N)
+    (hloc : ∀ u : Set MandelbrotSet, IsOpen u → IsOpen (N \ u) → c₀ ∈ u → ∀ b ∈ N, b ∉ u → ∀ᶠ b' in 𝓝 b, Φ b' = Φ b) : IsPreconnected N := by
+  have : PreconnectedSpace MandelbrotSet := isPreconnected_iff_preconnectedSpace.1 isConnected_mandelbrot_set.isPreconnected
+  have key : ∀ u v : Set MandelbrotSet, IsOpen u → IsOpen v → N ⊆ u ∪ v → N ∩ (u ∩ v) = ∅ → c₀ ∈ u → N ⊆ u := by
+    intro u v hu hv huv hd hcu a haN
+    by_contra hau
+    have hNu : N \ u = N ∩ v := Set.ext fun x => ⟨fun h => ⟨h.1, (huv h.1).resolve_left h.2⟩, fun h => ⟨h.1, fun h2 =>
+      (hd ▸ (⟨h.1, h2, h.2⟩ : x ∈ N ∩ (u ∩ v)) : x ∈ (∅ : Set MandelbrotSet))⟩⟩
+    have hNuo : IsOpen (N \ u) := by rw [hNu]; exact hNo.inter hv
+    have hT : IsClopen {x | x ∈ K ∧ Φ x = Φ a ∧ x ∉ u} := by
+      refine ⟨?_, isOpen_iff_mem_nhds.2 fun x ⟨hxK, e, hxu⟩ => ?_⟩
+      · have h2 : {x | x ∈ K ∧ Φ x = Φ a ∧ x ∉ u} = K ∩ Φ ⁻¹' {Φ a} ∩ uᶜ := by
+          ext x; exact ⟨fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
+        rw [h2]; exact (hΦ.preimage_isClosed_of_isClosed hK isClosed_singleton).inter hu.isClosed_compl
+      · have hxN := hfib x hxK a haN e
+        filter_upwards [hloc u hu hNuo hcu x hxN hxu, hNuo.mem_nhds ⟨hxN, hxu⟩] with y h1 h2 using ⟨hNK h2.1, h1.trans e, h2.2⟩
+    rcases isClopen_iff.1 hT with h | h
+    · exact (h ▸ (⟨hNK haN, rfl, hau⟩ : a ∈ {x | x ∈ K ∧ Φ x = Φ a ∧ x ∉ u}) : a ∈ (∅ : Set MandelbrotSet))
+    · exact (h ▸ mem_univ c₀ : c₀ ∈ {x | x ∈ K ∧ Φ x = Φ a ∧ x ∉ u}).2.2 hcu
+  refine isPreconnected_iff_subset_of_disjoint.2 fun u v hu hv huv hd => ?_
+  rcases huv hc₀ with h | h
+  · exact Or.inl (key u v hu hv huv hd h)
+  · exact Or.inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v u]) h)
+
 /-- **The preimage of a small disc under `σ` is connected.** `λ` is an open map on a ball about `c₀`, `σ : M → ℂ` is continuous there, equal to `λ` where
 `|λ| ≤ 1`, and locally constant elsewhere; `λ ≠ λ(c₀)` off `c₀`. -/
 theorem isPreconnected_of_openMap {lam : ℂ → ℂ} {σ : MandelbrotSet → ℂ} {c₀ : MandelbrotSet} {r ρ δ : ℝ} (hρr : ρ < r) (hρ : 0 < ρ) (hδ : 0 < δ)
@@ -238,79 +305,27 @@ theorem isPreconnected_of_openMap {lam : ℂ → ℂ} {σ : MandelbrotSet → �
     (hsmall : ∀ c : MandelbrotSet, dist c c₀ ≤ ρ → dist (σ c) (lam c₀) < δ → dist c c₀ < ρ) :
     IsOpen {c : MandelbrotSet | dist c c₀ < ρ ∧ dist (σ c) (lam c₀) < δ} ∧
       IsPreconnected {c : MandelbrotSet | dist c c₀ < ρ ∧ dist (σ c) (lam c₀) < δ} := by
-  have : CompactSpace MandelbrotSet := isCompact_iff_compactSpace.1 isCompact_mandelbrot
-  have : PreconnectedSpace MandelbrotSet := isPreconnected_iff_preconnectedSpace.1 isConnected_mandelbrot_set.isPreconnected
   set N : Set MandelbrotSet := {c | dist c c₀ < ρ ∧ dist (σ c) (lam c₀) < δ} with hN
   set K : Set MandelbrotSet := {c | dist c c₀ ≤ ρ} with hK
   have hKcl : IsClosed K := isClosed_le (continuous_id.dist continuous_const) continuous_const
   have hKr : ∀ c ∈ K, (c : ℂ) ∈ ball (c₀ : ℂ) r := fun c hc => lt_of_le_of_lt hc hρr
   have hlK : ContinuousOn (fun c : MandelbrotSet => lam c) K := hlc.comp continuous_subtype_val.continuousOn hKr
-  have hσK : ContinuousOn σ K := fun c hc => (hσc c (hKr c hc)).continuousWithinAt
   have hNo : IsOpen N := isOpen_iff_mem_nhds.2 fun c hc => by
     have h1 : ContinuousAt (fun c' => dist (σ c') (lam c₀)) c := (hσc c (hKr c hc.1.le)).dist continuousAt_const
     exact (((continuous_id.dist continuous_const).continuousAt).eventually_lt (continuousAt_const (y := ρ)) hc.1).and
       (h1.eventually_lt continuousAt_const hc.2)
-  have hc₀K : c₀ ∈ K := by show dist c₀ c₀ ≤ ρ; rw [dist_self]; exact hρ.le
   have hc₀N : c₀ ∈ N := ⟨by rw [dist_self]; exact hρ, by rw [hσS c₀ h0, dist_self]; exact hδ⟩
-  refine ⟨hNo, isPreconnected_iff_subset_of_disjoint.2 ?_⟩
-  -- the part without `c₀` is empty
-  have key : ∀ u v : Set MandelbrotSet, IsOpen u → IsOpen v → N ⊆ u ∪ v → N ∩ (u ∩ v) = ∅ → c₀ ∈ u → N ⊆ u := by
-    intro u v hu hv huv hd hcu a haN
-    by_contra hau
-    have hcompl : ∀ x ∈ N, x ∈ v ↔ x ∉ u := fun x hx =>
-      ⟨fun h1 h2 => (hd ▸ (⟨hx, h2, h1⟩ : x ∈ N ∩ (u ∩ v)) : x ∈ (∅ : Set MandelbrotSet)), fun h => (huv hx).resolve_left h⟩
-    -- it does not meet `{|λ| ≤ 1}`
-    have hS : ∀ b ∈ N, b ∉ u → 1 < ‖lam b‖ := by
-      intro b hbN hbu
-      by_contra hb
-      push Not at hb
-      obtain ⟨O, hO, hOe⟩ := isOpen_induced_iff.1 (hNo.inter hv)
-      have hOmem : ∀ x : MandelbrotSet, (x : ℂ) ∈ O ↔ x ∈ N ∧ x ∈ v := fun x => by rw [← mem_inter_iff, ← hOe]; rfl
-      set W := lam '' (O ∩ ball (c₀ : ℂ) r) with hW
-      have hWo : IsOpen W := hopen _ inter_subset_right (hO.inter isOpen_ball)
-      set J := (fun c : MandelbrotSet => lam c) '' ({c ∈ K | ‖lam c‖ ≤ 1} ∩ uᶜ) with hJ
-      have hJc : IsClosed J := by
-        have h1 : IsClosed {c ∈ K | ‖lam c‖ ≤ 1} := hlK.norm.preimage_isClosed_of_isClosed hKcl isClosed_Iic
-        exact ((h1.inter hu.isClosed_compl).isCompact.image_of_continuousOn (hlK.mono fun x hx => hx.1.1)).isClosed
-      have hWV : ∀ y ∈ ball (lam c₀) δ ∩ closedBall 0 1, y ∈ W → ∃ x : MandelbrotSet, x ∈ N ∧ x ∈ v ∧ lam x = y := by
-        rintro _ ⟨-, hy⟩ ⟨x, ⟨hxO, hxB⟩, rfl⟩
-        have hxM := hM x hxB (by simpa using hy)
-        have := (hOmem ⟨x, hxM⟩).1 hxO
-        exact ⟨⟨x, hxM⟩, this.1, this.2, rfl⟩
-      have hV : IsPreconnected (ball (lam c₀) δ ∩ closedBall 0 1) := ((convex_ball _ _).inter (convex_closedBall _ _)).isPreconnected
-      have hbV : lam b ∈ ball (lam c₀) δ ∩ closedBall 0 1 := ⟨by rw [← hσS b hb]; exact hbN.2, by simpa using hb⟩
-      have hsub := isPreconnected_iff_subset_of_disjoint.1 hV W Jᶜ hWo hJc.isOpen_compl (fun y hy => by
-          by_cases hyJ : y ∈ J
-          · obtain ⟨x, ⟨⟨hxK, hx1⟩, hxu⟩, rfl⟩ := hyJ
-            have h1 : dist (σ x) (lam c₀) < δ := by rw [hσS x hx1]; exact hy.1
-            have hxN : x ∈ N := ⟨hsmall x hxK h1, h1⟩
-            exact Or.inl ⟨x, ⟨(hOmem x).2 ⟨hxN, (hcompl x hxN).2 hxu⟩, hKr x hxK⟩, rfl⟩
-          · exact Or.inr hyJ) (by
-          refine eq_empty_of_forall_notMem fun y ⟨hy, hyW, hyJ⟩ => hyJ ?_
-          obtain ⟨x, hxN, hxv, rfl⟩ := hWV y hy hyW
-          exact ⟨x, ⟨⟨hxN.1.le, by simpa using hy.2⟩, (hcompl x hxN).1 hxv⟩, rfl⟩)
-      rcases hsub with h | h
-      · obtain ⟨x, hxN, hxv, hx⟩ := hWV (lam c₀) ⟨mem_ball_self hδ, by simpa using h0⟩ (h ⟨mem_ball_self hδ, by simpa using h0⟩)
-        have : x = c₀ := Subtype.ext (hiso x (hKr x hxN.1.le) hx)
-        exact (hcompl x hxN).1 hxv (this ▸ hcu)
-      · exact h hbV ⟨b, ⟨⟨hbN.1.le, hb⟩, hbu⟩, rfl⟩
-    -- a fibre of `σ` in it is clopen in `M`
-    have hT : IsClopen {x ∈ K | σ x = σ a ∧ x ∉ u} := by
-      have hin : ∀ x ∈ K, σ x = σ a → x ∈ N := fun x hx e => ⟨hsmall x hx (by rw [e]; exact haN.2), by rw [e]; exact haN.2⟩
-      refine ⟨?_, isOpen_iff_mem_nhds.2 fun x ⟨hxK, e, hxu⟩ => ?_⟩
-      · have h1 : IsClosed (K ∩ σ ⁻¹' {σ a}) := hσK.preimage_isClosed_of_isClosed hKcl isClosed_singleton
-        have h2 : {x ∈ K | σ x = σ a ∧ x ∉ u} = K ∩ σ ⁻¹' {σ a} ∩ uᶜ := by ext x; exact ⟨fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
-        rw [h2]; exact h1.inter hu.isClosed_compl
-      · have hxN := hin x hxK e
-        filter_upwards [hσl x (hKr x hxK) (hS x hxN hxu), (hNo.inter hv).mem_nhds ⟨hxN, (hcompl x hxN).2 hxu⟩] with y h1 h2
-        exact ⟨h2.1.1.le, h1.trans e, (hcompl y h2.1).1 h2.2⟩
-    rcases isClopen_iff.1 hT with h | h
-    · exact (h ▸ (⟨haN.1.le, rfl, hau⟩ : a ∈ {x ∈ K | σ x = σ a ∧ x ∉ u}) : a ∈ (∅ : Set MandelbrotSet))
-    · exact (h ▸ mem_univ c₀ : c₀ ∈ {x ∈ K | σ x = σ a ∧ x ∉ u}).2.2 hcu
-  intro u v hu hv huv hd
-  rcases huv hc₀N with h | h
-  · exact Or.inl (key u v hu hv huv hd h)
-  · exact Or.inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v u]) h)
+  refine ⟨hNo, isPreconnected_of_fibres hNo hKcl (fun c hc => hc.1.le) hc₀N (fun c hc => (hσc c (hKr c hc)).continuousWithinAt)
+    (fun x hx a ha e => ⟨hsmall x hx (by rw [e]; exact ha.2), by rw [e]; exact ha.2⟩) fun u hu hv hcu b hbN hbu => ?_⟩
+  refine hσl b (hKr b hbN.1.le) ?_
+  by_contra hb
+  push Not at hb
+  refine hbu (subset_of_openMap (D := {c ∈ K | ‖lam c‖ ≤ 1}) hu hv hcu h0 hδ hopen (hlK.norm.preimage_isClosed_of_isClosed hKcl isClosed_Iic)
+    (fun c hc => hKr c hc.1) (hlK.mono fun c hc => hc.1) (fun c hc => hc.2)
+    (fun c hc => ⟨fun h => by rw [← hσS c hc.2]; exact h.2, fun h => by rw [← hσS c hc.2] at h; exact ⟨hsmall c hc.1 h, h⟩⟩)
+    (fun c hc e => Subtype.ext (hiso c (hKr c hc.1) e)) (fun c hc hcN _ => ?_) b hbN ⟨hbN.1.le, hb⟩)
+  filter_upwards [isOpen_ball.mem_nhds (show (c : ℂ) ∈ ball (c₀ : ℂ) ρ from hcN.1)] with c' h1 h2
+  exact ⟨hM c' (ball_subset_ball hρr.le h1) h2, (mem_ball.1 h1).le, h2⟩
 
 /-- A connected open neighbourhood in `M`, as a neighbourhood in the plane. -/
 lemma exists_open_of_nhds {N : Set MandelbrotSet} (hNo : IsOpen N) (hNc : IsPreconnected N) {c₀ : MandelbrotSet} (h0 : c₀ ∈ N) {ε : ℝ}

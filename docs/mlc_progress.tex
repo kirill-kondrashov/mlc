@@ -526,9 +526,9 @@ At the cusp \(c=\frac14\), the first parabolic parameter (question Q41), the fib
 multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Then a logarithm \(L\) of \(\lambda\) satisfies
 \(|L|^2\le2\log2\,\operatorname{Re}L\), and this implies \(\operatorname{Re}\lambda=\operatorname{Re}e^L>1\). But \(\operatorname{Re}\lambda\le1\).
 So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
-The other parabolic parameters, the roots of the satellite and of the primitive components, stay open here.
+Lemma~T also holds at the roots of the satellite components (below); the roots of the primitive components stay open here.
 
-Two tools for the satellite roots are in Lean. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
+Two tools are used at the satellite roots. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
 (\texttt{FDynPetal.lean}, \texttt{exists\_iterate\_mem\_petal}; Leau and Fatou). A petal is the image of a half plane \(\operatorname{Re}w>R\)
 under \(\psi(w)=z+vw^{-1/k}\), where \(f_c^N\) becomes \(g(w)=w+1+o(1)\). If the orbit of \(c\) misses the petal, all inverse branches of the
 iterates along it exist on the half plane and are bounded; by Cauchy's inequality their derivative at \(g^j(w_0)\) is \(O(1/j)\), but
@@ -536,6 +536,18 @@ iterates along it exist on the half plane and are bounded; by Cauchy's inequalit
 \(n\) with a primitive \(q\)-th root of unity as multiplier there are exactly \(q\) petals (\texttt{parabolic\_order}). Second, if the root of unity
 \(\sigma\) of the rays at a repelling point of period \(n\) satisfies \(\sigma^q=1\), a ray at this point is fixed by \(nq\) doublings
 (\texttt{RayPeriod.lean}).
+
+\textbf{Lemma~T holds at every satellite root}: at every \(c_0\) with a cycle of exact period \(n\) whose multiplier \(\lambda_0\) is a primitive
+\(q\)-th root of unity, \(q\ge2\) (\texttt{SatelliteRoot.lean}, \texttt{nonempty\_parameterRealization\_of\_satellite}). The local connectivity
+of \(M\) at these parameters is classical (Schleicher). For \(n=1\) they are the roots of the limbs of the main cardioid. For \(c\ne c_0\) near \(c_0\)
+exactly one more cycle is near the parabolic one; it has the period \(nq\), and its multiplier \(\mu(c)\) is holomorphic with \(\mu(c_0)=1\)
+(\texttt{SatelliteCycle.lean}). On the set where the old cycle is repelling with \(\sigma(c)=\lambda_0\), let \(\tau(c)\) be the root of unity of the rays at the
+new cycle, or \(\mu(c)\) where \(|\mu|\le1\); elsewhere let \(\tau=1\). The map \((\sigma,\tau)\) is continuous on \(M\) near \(c_0\), and it takes the value
+\((\lambda_0,1)\) only at \(c_0\). Otherwise there are \(c_k\to c_0\), a ray \(\theta\) at the old cycle and a ray \(\varphi\) at the new one, both fixed by \(nq\)
+doublings. At \(c_0\) both land on the parabolic cycle, and the rays there are one orbit of the doubling (Milnor; \texttt{FDynOneOrbit.lean}), so
+\(\varphi\equiv2^j\theta\). Then \(\varphi\) lands on the old cycle at \(c_k\) too, a contradiction. The connectedness of the preimages of small balls follows as
+before. Together with question Q40, Lemma~T holds at every parameter with an indifferent cycle whose multiplier over the exact period is not \(1\). At a
+primitive root the two cycles can both be repelling with the limit roots of unity, and the argument is not sufficient.
 
 
 \section{Expected methods}\label{sec:methods}

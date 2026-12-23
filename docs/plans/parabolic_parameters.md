@@ -1,18 +1,34 @@
 # Plan: Lemma T at the parabolic parameters: the cusp 1/4 and the satellite roots
 
-**Part A is done in update 182** (`Mlc/Research/Cusp.lean`: `cardioidMap_ne_one`, `exists_open_connected_quarter`, `nonempty_parameterRealization_quarter`), without changes against the plan.
-**S1 and S2 are done in update 183**; S3–S6 are open.
+**This plan is done.** Part A: update 182. S1, S2: update 183. S3–S6, for every period n: update 184. The primitive roots stay open.
 
-* S1: `Mlc/Research/RayPeriod.lean`, `CycleRoot.exists_ray`: if x^q = 1, *a* ray at z is fixed by nq doublings. This form does not say that the exact period is nq, and S4 does not need it.
-* S2: `Mlc/Foundations/FDynPetal.lean`, `parabolic_order` (i) and `parabolic_same_cycle` (ii). *Changed against the plan:* the petal is the image of a half plane Re w > R under w ↦ z₀ + v w^{−1/k}, not a sector,
-  and all estimates are on the half plane, where f^N is w ↦ w + 1 + u(w), |u| ≤ 1/8. Then Cauchy's inequality gives |(g^j)′(w₀)|² ≤ Re g^j(w₀) − R, so no asymptotic formula, no thinner sector and no injectivity of f^i on P are needed.
+## Result
 
-**Next: S3, then S5 for n = 1, S4, S6** (point 3 of the order of work). What S1 and S2 give there:
+* **Part A** (`Mlc/Research/Cusp.lean`): `cardioidMap_ne_one`, `exists_open_connected_quarter`, `nonempty_parameterRealization_quarter`; without changes against the plan.
+* **Part B** (`Mlc/Research/SatelliteRoot.lean`): `nonempty_parameterRealization_of_satellite` for every exact period n and every primitive q-th root of unity, q ≥ 2; the case n = 1 in the parameter,
+  `nonempty_parameterRealization_cardioid_root` (c = l/2 − l²/4); and, with question Q40, `nonempty_parameterRealization_of_multiplier_ne_one`: every parameter with an indifferent cycle whose multiplier over the
+  exact period is not 1.
 
-* S3: `parabolic_order` has the form f^{nq}(z₀ + u) = z₀ + u + u^{q+1}A(u), A(0) ≠ 0, on a neighbourhood of u = 0; this is the input of `rouche_disc` (number of zeros q + 1).
-* S4: take `CycleRoot.exists_ray` at z(c_k) with (n, q) and at y(c_k) with (nq, 1); both rays are fixed by nq doublings. `parabolic_same_cycle` with N = nq puts both landing points at c₀ on the cycle of z₀.
+| step | file | main statements |
+|---|---|---|
+| S1 | `Mlc/Research/RayPeriod.lean` | `CycleRoot.exists_ray`: if x^q = 1, *a* ray at z is fixed by nq doublings |
+| S2 | `Mlc/Foundations/FDynPetal.lean` | `parabolic_order`, `parabolic_same_cycle` |
+| S3 | `Mlc/Research/SatelliteCycle.lean` | `exists_satellite` (the structure `Satellite`) |
+| S4 | `Mlc/Research/SatelliteRoot.lean` | `Satellite.eventually_not_both` |
+| S5 | `Mlc/Foundations/FDynOneOrbit.lean`, `Mlc/Research/CyclePortrait.lean` | `Portrait.one_orbit` (combinatorics), `rays_one_orbit` |
+| S6 | `Mlc/Research/SatelliteRoot.lean`, `Mlc/Research/IndifferentCycle.lean` | `Satellite.tau`, `subset_of_openMap`, `isPreconnected_of_fibres` |
 
- Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+*Changed against the plan:*
+
+* S2: the petal is the image of a half plane Re w > R under w ↦ z₀ + v w^{−1/k}, not a sector. There f^N is w ↦ w + 1 + u(w), |u| ≤ 1/8, and Cauchy's inequality gives |(g^j)′(w₀)|² ≤ Re g^j(w₀) − R, so no asymptotic formula, no thinner
+  sector and no injectivity of f^i on P are needed.
+* S5 is proved for every n at once, without sectors in the plane. The input is that angles at different points of the cycle are not linked, also after a half turn. The shortest gaps of two orbits need not contain a common point c:
+  if none of them contains the angles at the other point, each of the two arcs opposite to the long gaps would be shorter than the other one (`Portrait.length_lt`).
+* S6: the root of unity of the new cycle does not depend on its point (`CycleRoot.iterate`). The old lemma `isPreconnected_of_openMap` of update 181 is now a case of the two general lemmas (point 6 of the order of work).
+
+**The rest of this file is the plan as it was written before the work.**
+
+Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Lemma T holds
 
