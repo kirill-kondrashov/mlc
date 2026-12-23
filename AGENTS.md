@@ -2,8 +2,9 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
-* **The last plan** (Lemma T at the branch point x_1: done in update 177) is in [`docs/plans/lemma_t_x1.md`](docs/plans/lemma_t_x1.md). Read it first. The next
-  step, every Misiurewicz parameter, has a paper proof that is not reviewed and not in Lean: [`docs/plans/misiurewicz_good.md`](docs/plans/misiurewicz_good.md).
+* **The next plan** (every Misiurewicz parameter; not started) is in [`docs/plans/lemma_t_all_misiurewicz.md`](docs/plans/lemma_t_all_misiurewicz.md). Read it first. A paper
+  proof by another way, not in Lean and not reviewed independently, is in [`docs/plans/misiurewicz_good.md`](docs/plans/misiurewicz_good.md).
+* **The last plan** (Lemma T at the branch point x_1: done in update 177) is in [`docs/plans/lemma_t_x1.md`](docs/plans/lemma_t_x1.md).
 * The plan before it (Lemma T at Misiurewicz parameters, question Q39, branch `lemma_t_misiurewicz`: closed in update 175 by its stop rule;
   update 176 adds any number of rays) is in [`docs/plans/lemma_t_misiurewicz.md`](docs/plans/lemma_t_misiurewicz.md). Read it before starting a related
   series; update it at the end of every session.

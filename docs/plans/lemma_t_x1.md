@@ -75,4 +75,4 @@ Lean traps met in update 176: `e ▸ h` on statements with `Lands` or `Tendsto` 
   `landing_eq_of_itinerary` (`ExteriorItinerary.lean`).
 * **The case where 10/63 lands at r₀** needed that α is the only parabolic point of period dividing 6 of f_{r₀}. Fatou's theorem is not in the repository; `eq_alpha_of_parabolic` (`RootThirdCycle.lean`) proves it by a computation modulo 31.
 
-**Next:** have the proof in `misiurewicz_good.md` checked, then decide on a formalization; it needs the local connectivity of J and the Hubbard tree of a Misiurewicz map, which are not in the repository.
+**Next:** [`lemma_t_all_misiurewicz.md`](lemma_t_all_misiurewicz.md).
