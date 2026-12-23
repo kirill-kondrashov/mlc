@@ -49,10 +49,10 @@ lemma unlinked_of_lands (hc : c ∈ MandelbrotSet) {a b s s' : ℝ} {w w' : ℂ}
 
 lemma Lands.add_half (hc : c ∈ MandelbrotSet) {t : ℝ} {w : ℂ} (h : Lands c t w) : Lands c (t + 1 / 2) (-w) := by simpa using h.neg hc 0
 
-theorem portrait_of_indifferent (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : ℕ} (hq : 1 ≤ q) (hz : (fc c)^[n] z = z)
-    (h1 : ‖deriv ((fc c)^[n]) z‖ = 1) (hl : deriv ((fc c)^[n]) z ≠ 1) :
-    Portrait (fc c) {w | ∃ i : ℕ, (fc c)^[i] z = w} (fun w => {t : ℝ | (∃ j : ℤ, (2 : ℝ) ^ (n * q) * t = t + j) ∧ Lands c t w}) n (n * q) := by
-  have hl0 : deriv ((fc c)^[n]) z ≠ 0 := norm_pos_iff.1 (by rw [h1]; exact one_pos)
+/-- The rays at a cycle that is not superattracting, fixed by `nq` doublings. -/
+theorem rayPortrait_of_cycle (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : ℕ} (hq : 1 ≤ q) (hz : (fc c)^[n] z = z)
+    (hl0 : deriv ((fc c)^[n]) z ≠ 0) :
+    RayPortrait (fc c) {w | ∃ i : ℕ, (fc c)^[i] z = w} (fun w => {t : ℝ | (∃ j : ℤ, (2 : ℝ) ^ (n * q) * t = t + j) ∧ Lands c t w}) n (n * q) := by
   have hit : ∀ w ∈ {w | ∃ i : ℕ, (fc c)^[i] z = w}, (fc c)^[n] w = w := by rintro _ ⟨i, rfl⟩; exact iterate_cycle hz i
   have hinj : ∀ w ∈ {w | ∃ i : ℕ, (fc c)^[i] z = w}, ∀ w' ∈ {w | ∃ i : ℕ, (fc c)^[i] z = w}, fc c w = fc c w' → w = w' := fun w hw w' hw' e => by
     obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
@@ -77,7 +77,6 @@ theorem portrait_of_indifferent (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : �
       double := ?_
       surj := ?_
       period := fun w t ht => ht.1
-      rotates := ?_
       disj := fun w _ w' _ hne t ht ht' => hne (tendsto_nhds_unique ht.2 ht'.2)
       anti := fun w hw w' hw' t ht ht' => hneg w' hw' w hw (tendsto_nhds_unique ht'.2 (ht.2.add_half hc))
       unlinked := fun w _ w' _ hne a ha b hb hba s hs g1 g2 s' hs' => unlinked_of_lands hc hne ha.2 hb.2 hs.2 hs'.2 hba g1 g2
@@ -99,10 +98,16 @@ theorem portrait_of_indifferent (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : �
     · have := hy.iterate hc k
       rwa [← Function.iterate_succ_apply, show k.succ = n * q from hk.symm, Function.iterate_mul, Function.iterate_fixed (hit w hw)] at this
     · rw [hk] at hj; push_cast; linear_combination -hj
-  · rintro _ ⟨i, rfl⟩ t ⟨-, ht⟩ j hj
-    refine hl ?_
-    rw [← deriv_iterate_cycle hn hz hl0 i]
-    exact dynRay_deriv_eq_one hc hn hj ht (iterate_cycle hz i) (by rw [deriv_iterate_cycle hn hz hl0, h1])
+
+theorem portrait_of_indifferent (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : ℕ} (hq : 1 ≤ q) (hz : (fc c)^[n] z = z)
+    (h1 : ‖deriv ((fc c)^[n]) z‖ = 1) (hl : deriv ((fc c)^[n]) z ≠ 1) :
+    Portrait (fc c) {w | ∃ i : ℕ, (fc c)^[i] z = w} (fun w => {t : ℝ | (∃ j : ℤ, (2 : ℝ) ^ (n * q) * t = t + j) ∧ Lands c t w}) n (n * q) := by
+  have hl0 : deriv ((fc c)^[n]) z ≠ 0 := norm_pos_iff.1 (by rw [h1]; exact one_pos)
+  refine ⟨rayPortrait_of_cycle hc hn hq hz hl0, ?_⟩
+  rintro _ ⟨i, rfl⟩ t ⟨-, ht⟩ j hj
+  refine hl ?_
+  rw [← deriv_iterate_cycle hn hz hl0 i]
+  exact dynRay_deriv_eq_one hc hn hj ht (iterate_cycle hz i) (by rw [deriv_iterate_cycle hn hz hl0, h1])
 
 /-- **The rays at an indifferent cycle that rotates are one orbit of the doubling.** -/
 theorem rays_one_orbit (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) {q : ℕ} (hq : 1 ≤ q) (hz : (fc c)^[n] z = z) (h1 : ‖deriv ((fc c)^[n]) z‖ = 1)

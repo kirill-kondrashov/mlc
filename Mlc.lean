@@ -99,6 +99,7 @@ import Mlc.Research.SatelliteRoot
 import Mlc.Research.PeriodThree
 import Mlc.Research.InnerCycle
 import Mlc.Research.Airplane
+import Mlc.Research.PrimitiveCycle
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

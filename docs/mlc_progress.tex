@@ -584,6 +584,15 @@ rays \(\frac j7\), \(1\le j\le6\), are the orbits of \(\frac37\) and \(\frac47\)
 neighbourhood in \(M\) of each of its points except the root of \(W_k\), which is a Misiurewicz parameter with small connected neighbourhoods. The other
 primitive roots are open.
 
+\textbf{Two facts for a primitive root of any period} (\texttt{PrimitiveCycle.lean}). Let \(z_0\) have the exact period \(n\) and the multiplier \(1\)
+for \(f_{c_0}\), and let two different rays \(\theta,\theta'\) of the exact period \(n\) land at \(z_0\). \emph{If \(\theta,\theta'\) land together for
+\(c\in M\) near \(c_0\), they land near the cycle of \(z_0\)} (\texttt{eventually\_near\_cycle}). Otherwise they land near a repelling point \(p\) of
+\(f_{c_0}^n\). A periodic ray \(\varphi\) lands at \(p\), and this is stable, so \(\theta,\theta',\varphi\) land together for \(c\) near \(c_0\). This is
+impossible by a lemma of Milnor: the rays at a cycle are at most two orbits of the doubling (\texttt{GapPortrait.two\_orbits}). Our proof of the lemma takes the
+shortest gaps between the angles of three orbits; at one point of the cycle two of the orbits then have gaps longer than \(\frac12\), so these orbits are
+equal. By the same lemma, \emph{a repelling cycle near the cycle of \(z_0\) on which \(\theta,\theta'\) do not land does not have the root of unity \(1\)}
+(\texttt{eventually\_not\_cycleRoot\_one}). At \(-\frac74\) both facts came from the list of the six angles \(\frac j7\).
+
 
 \section{Expected methods}\label{sec:methods}
 

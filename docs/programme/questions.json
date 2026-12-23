@@ -942,11 +942,14 @@
     "done: the outer part of M at -7/4 (Mlc/Research/OuterFibre.lean, airplane_outer_fibre). The sets of the c in M in the closure of W_k and not in the wake W of 3/7, 4/7 shrink to -7/4. If c in M is not in the closure of W and f_c^3 has no fixed point of multiplier 1, the rays 3/7, 4/7 do not land together (not_lands_together_off_wake, for any period n): the set of the other c is open and bounded with a finite frontier, so it is empty",
     "done: the inner part of M at -7/4 (Mlc/Research/InnerCycle.lean, airplane_inner_nhd). For c in M in the wake W of 3/7, 4/7 near -7/4 these rays land together at a point of exact period 3. The other cycle of period 3 is not repelling with the root of unity 1 (InnerPt.not_cycleRoot_one): a ray j/7 would land on it. So M in the closure of W has small connected neighbourhoods at -7/4. The two cycles are the two roots s of s^2 + s + c + 2 = 0, the sum of the points (Mlc/Research/PeriodThree.lean, exists_of_cycSum)",
     "done: Lemma T at -7/4, the root of the only primitive component of period 3 (Mlc/Research/Airplane.lean, nonempty_parameterRealization_neg_seven_quarters), from the outer and the inner part; the roots of the wakes W_k are good Misiurewicz parameters (airplane_root_good)",
-    "missing: all other primitive roots. The outer part is proved for any period from a nest of wakes; the nest and the inner part are proved at -7/4 only. The data that are necessary at another primitive root are in docs/plans/primitive_roots.md, part B"
+    "done: the rays at a cycle are at most two orbits of the doubling (Mlc/Foundations/FDynThreeOrbits.lean, GapPortrait.two_orbits), and at most two rays land at a point if all rays are fixed by the first return (RayPortrait.two_angles; Milnor, Lemma 2.7, with another proof)",
+    "done: two facts for the inner part at a primitive root c_0 of any period n (Mlc/Research/PrimitiveCycle.lean), if two different rays theta, theta' of exact period n land at one point of the parabolic cycle of c_0. If theta, theta' land together for c in M near c_0, they land near the parabolic cycle (eventually_near_cycle). A repelling cycle near the parabolic one on which they do not land does not have the root of unity 1 (eventually_not_cycleRoot_one)",
+    "missing: all other primitive roots. The outer part is proved for any period from a nest of wakes; the nest and the neighbourhoods in the inner part are proved at -7/4 only. The data that are necessary at another primitive root are in docs/plans/primitive_roots.md, part B"
    ],
    "lean": [
     "Mlc/Foundations/FDynOneOrbit.lean",
     "Mlc/Foundations/FDynPetal.lean",
+    "Mlc/Foundations/FDynThreeOrbits.lean",
     "Mlc/Foundations/FDynTwoLimits.lean",
     "Mlc/Research/Airplane.lean",
     "Mlc/Research/AirplanePairs.lean",
@@ -955,6 +958,7 @@
     "Mlc/Research/InnerCycle.lean",
     "Mlc/Research/OuterFibre.lean",
     "Mlc/Research/PeriodThree.lean",
+    "Mlc/Research/PrimitiveCycle.lean",
     "Mlc/Research/RayPeriod.lean",
     "Mlc/Research/SatelliteCycle.lean",
     "Mlc/Research/SatelliteRoot.lean",

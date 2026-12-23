@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B) is open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B) is open: its main question, the place of w(c), and point 2 of the data are answered in update 189 (`Mlc/Research/PrimitiveCycle.lean`). Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -68,19 +68,23 @@ As m′ = m + 1, the point f^{n−1}(w) is the landing point of one ray of each 
 Data at c₀, of the exact period n:
 
 1. angles θ < θ′ of period n whose parameter rays land at c₀;
-2. every angle of period dividing n that lands on the parabolic cycle at c₀ is in the orbit of θ or of θ′ (this replaces the list j/7 in (K′));
+2. the dynamical rays θ, θ′ land at the same point of the parabolic cycle of c₀. (That each of them lands on this cycle is known: `rayAccum_periodic_parabolic`, `parabolic_same_cycle`. For real c₀ and θ′ = 1 − θ the points are conjugate, so equal if the cycle is real.)
+   *Changed (update 189):* the old point 2, that all rays of period n at the parabolic cycle are in the orbits of θ and θ′, is now the theorem `parabolic_rays`;
 3. a pair θ_0 < θ < θ′ < θ′_0 that lands together at a Misiurewicz parameter, such that the pull-backs along the orbit of θ, θ′ give pairs θ_k ↗ θ, θ′_k ↘ θ′, and the angles of the steps 1, …, n − 1 are outside [θ_0, θ′_0].
 
-* P2–P4, P6 use only 1 and 3. For P5 it is not clear yet how to show in general that w(c) is near the parabolic cycle; for −7/4 there are only two cycles of period 3, so nothing had to be shown. This is the main question of part B.
-  *Idea, not checked:* if w(c_k) → p for some c_k → c₀ with p repelling at c₀, a periodic ray φ at p is stable, so θ, θ′, φ land together at w(c_k). For the exact period n of w(c_k) this contradicts the bound of two rays (point 2, at a repelling cycle), if φ is not θ or θ′.
+* P2–P4, P6 use only 1 and 3.
+* **The place of w(c): done** (`eventually_near_cycle`, for any n). If θ, θ′ land together at w(c), c ∈ M near c₀, then w(c) is near the parabolic cycle. Proof: otherwise w(c_k) → p off this cycle. The multiplier of p has modulus > 1: θ has the exact period n, so by the Yoccoz
+  inequality the multiplier of w(c) is near 1 if its modulus is near 1, and there is one parabolic cycle. A periodic ray φ lands at p and is stable, so θ, θ′, φ land together; φ has the period n too (`period_of_lands`). By `three_rays` φ is in the orbit of θ or equal to θ′, and this is false at c₀.
+* **Milnor's Lemma 2.7: done** (`GapPortrait.two_orbits`, `RayPortrait.two_angles`, `Mlc/Foundations/FDynThreeOrbits.lean`). Take the shortest gaps S₁, S₂, S₃ of three orbits, the images of the long gaps at v₁, v₂, v₃, and let the short arc at v₁ be the longest. Then S₂ and S₃ contain the angles at f(v₁),
+  so the gaps there that start at the orbits 2 and 3 contain the complements of S₂, S₃ and are longer than 1/2. So they are equal.
+* **(K′) for any n: done** (`eventually_not_cycleRoot_one`).
 * The two points near z₀ for general n: `parabolic_order` with q = 1 and Rouché, as in `exists_newPt`. `isPreconnected_of_localOpen` is already general.
-* Point 2 is Milnor's Lemma 2.7 for r = 1 (at most two rays at each point). A proof like the one of `Portrait.one_orbit` seems possible, with three orbits of gaps instead of two. *Not worked out in detail.*
 * Points 1 and 3 for *every* primitive root need the theorem that characteristic pairs are limits of Misiurewicz pairs (Schleicher, Lemma 5.1). There is no plan for it here.
 * First test after −7/4: the real primitive root of period 4 and its pair, where conjugation gives θ′ = 1 − θ.
 
 ## Feasibility (checked 2026-12-23)
 
-1. *In Lean:* (L) and P1–P6, updates 185–188. Nothing of part B, except that P1–P4 are for any n.
+1. *In Lean:* (L) and P1–P6, updates 185–188. Of part B: P1–P4 are for any n, the place of w(c), Milnor's lemma and (K′) (update 189).
 2. *Numerics* (floating point, [`primitive_check.py`](primitive_check.py)): the parameter rays θ_0, …, θ_5 end on the real axis within 10⁻⁷, at the distances 0.206, 0.052, 0.022, 0.012, 0.0075, 0.0052 from −7/4. For real c = −7/4 + 10⁻², + 10⁻³ the rays 3/7, 4/7 end at two conjugate
    repelling points, for c = −7/4 − 10⁻², − 10⁻³ at one. This agrees with (L) and P5. Non-real c were not tested.
 3. *Exact:* the angles of P1 and the factorization in P5.
@@ -112,4 +116,4 @@ theorem nonempty_parameterRealization_neg_seven_quarters (b : ReturnBudget) : No
 2. *Done.* P1, P2b (update 186), P3, P4 (update 187). Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
 3. *Done (update 188).* P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 has this parameter.
 4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; P1–P4 are already for general n.
-5. Decide about part B after that: point 2 (Milnor's lemma), then the place of w(c), then a second example. Do not add an axiom.
+5. *Done (update 189): part B is possible;* Milnor's lemma, the place of w(c), (K′). Next: the inner neighbourhood for any n, then P6 for any n, then a second example. Do not add an axiom.
