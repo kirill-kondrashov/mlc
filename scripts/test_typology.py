@@ -4,9 +4,11 @@ their milestones, the census of the components and the rendering."""
 
 from __future__ import annotations
 
+import os
 import re
 import struct
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -257,20 +259,34 @@ def test_every_declaration_of_the_libraries_stays_in_the_mlc_namespace() -> None
         assert not escape.search(path.read_text(encoding="utf-8")), path.name
 
 
+def library_text() -> str:
+    return "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted((ROOT / "Mlc").rglob("*.lean"))
+    )
+
+
+def match_counts(symbols: list[re.Pattern[str]]) -> list[int]:
+    text = library_text()
+    return [len(symbol.findall(text)) for symbol in symbols]
+
+
 def test_every_milestone_regex_matches_one_theorem() -> None:
     # a milestone that reads a theorem by a pattern counts once: a looser pattern would credit a
     # namesake, and a theorem that was renamed would drop the milestone from the debt
-    text = "\n".join(
-        path.read_text(encoding="utf-8") for path in sorted((ROOT / "Mlc").rglob("*.lean"))
-    )
     patterns = [
         (label, symbol)
         for label, symbol, _ in report.PROGRESS_MILESTONES
         if isinstance(symbol, re.Pattern)
     ]
     assert len(patterns) > 20
-    for label, symbol in patterns:
-        assert len(symbol.findall(text)) == 1, label
+    # the library is large: the patterns are shared out between the cores this process may use
+    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    parts = [patterns[i :: min(cores or 1, 8)] for i in range(min(cores or 1, 8))]
+    with ProcessPoolExecutor(len(parts)) as pool:
+        counts = list(pool.map(match_counts, [[symbol for _, symbol in part] for part in parts]))
+    for part, found in zip(parts, counts, strict=True):
+        for (label, _), count in zip(part, found, strict=True):
+            assert count == 1, label
     # the regexes of the virtual milestones read the checked theorems and no namesake
     for name in (
         "virtualTransfer_of_hullRoute",
