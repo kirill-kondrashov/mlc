@@ -190,6 +190,7 @@ RAY_TURN_THEOREM = re.compile(r"^\s*theorem\s+RayTurn\.mul_eq_mul\b", re.MULTILI
 ATTRACTING_MEM_THEOREM = re.compile(r"^\s*theorem\s+mem_mandelbrot_of_attracting\b", re.MULTILINE)
 INDIFFERENT_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent\b", re.MULTILINE)
 CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_cardioid_irrational\b", re.MULTILINE)
+CUSP_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1360,6 +1361,9 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at every parameter with an irrationally indifferent cycle (Yoccoz), of any period: near it the multiplier and the "
      "turns of the rays give a local retraction of M",
      INDIFFERENT_T_THEOREM, 1),
+    ("Lemma T holds at the cusp 1/4 of the main cardioid, the first parabolic parameter: by the inequality of Yoccoz no limb is "
+     "attached there, since the multiplier of the fixed point alpha has real part at most 1",
+     CUSP_T_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

@@ -1,6 +1,6 @@
 # Plan: Lemma T at the parabolic parameters: the cusp 1/4 and the satellite roots
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 181. Not started. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Part A is done in update 182** (`Mlc/Research/Cusp.lean`: `cardioidMap_ne_one`, `exists_open_connected_quarter`, `nonempty_parameterRealization_quarter`), without changes against the plan. Part B is open. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Lemma T holds
 

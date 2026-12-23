@@ -2,7 +2,7 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
-* **The next plan** (Lemma T at the parabolic parameters: the cusp 1/4 and the satellite roots; not started) is in
+* **The current plan** (Lemma T at the parabolic parameters, question Q41: the cusp 1/4 is done in update 182; the satellite roots are open) is in
   [`docs/plans/parabolic_parameters.md`](docs/plans/parabolic_parameters.md). Read it first.
 * **The last plan** (Lemma T at every parameter with an irrationally indifferent cycle: done in update 181, question Q40 is answered) is in
   [`docs/plans/hyperbolic_components.md`](docs/plans/hyperbolic_components.md); read its section "Result".

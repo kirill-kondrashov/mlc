@@ -519,7 +519,14 @@ moves uniformly. So \(\sigma=\lambda e^{-w/m}\) is a locally constant root of un
 \(\sigma=\lambda\). Near the parameter \(\sigma\) is continuous on \(M\). The multiplier is an open map, and \(|\lambda|\le1\) implies \(c\in M\)
 (\texttt{FDynCycleContinuation.lean}). Hence a part of the preimage of a small disc that is open and closed in it and does not contain the parameter
 would contain a fibre of \(\sigma\) that is open and closed in \(M\); this is impossible, since \(M\) is connected. At the parabolic parameters the
-argument gives nothing.
+fibre of \(\sigma\) can be larger than one point, and the argument is not sufficient.
+
+At the cusp \(c=\frac14\), the first parabolic parameter (question Q41), the fibre is still one point, and Lemma~T holds (\texttt{Cusp.lean},
+\texttt{nonempty\_parameterRealization\_quarter}; the local connectivity of \(M\) at \(\frac14\) is classical). Suppose that \(|\lambda|>1\) for the
+multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Then a logarithm \(L\) of \(\lambda\) satisfies
+\(|L|^2\le2\log2\,\operatorname{Re}L\), and this implies \(\operatorname{Re}\lambda=\operatorname{Re}e^L>1\). But \(\operatorname{Re}\lambda\le1\).
+So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
+The other parabolic parameters, the roots of the satellite and of the primitive components, stay open here.
 
 
 \section{Expected methods}\label{sec:methods}

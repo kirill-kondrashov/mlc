@@ -139,3 +139,6 @@ without the factor N. A short web search found no other formalization; <https://
 **Later (update 181).** The theorem is now derived from the case of a cycle of any period ([`hyperbolic_components.md`](hyperbolic_components.md)). `LimbPt`,
 `isPreconnected_preimage_of_retraction`, `exists_open_connected_cardioid` and `nonempty_parameterRealization_cardioid` were removed; the retraction
 (`continuous_cardioidMap`) is kept.
+
+**Later (update 182).** `isPreconnected_preimage_of_retraction` and `exists_open_connected_cardioid` are back, in `Mlc/Research/Cusp.lean`, for the cusp 1/4
+([`parabolic_parameters.md`](parabolic_parameters.md)).

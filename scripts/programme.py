@@ -102,6 +102,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.continuous_cardioidMap",
     "MLC.Quadratic.cardioidMap_eventually_eq",
     "MLC.Quadratic.norm_cardioidMap_le",
+    "MLC.Quadratic.nonempty_parameterRealization_quarter",
     "MLC.Quadratic.exists_landing_repelling_of_preperiodic",
     "MLC.Quadratic.isPreconnected_strip",
 )

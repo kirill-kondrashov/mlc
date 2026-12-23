@@ -616,7 +616,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/AngleItinerary", "Research/AngleSeparation", "Research/ItineraryLanding",
          "Research/ItineraryCell", "Research/MisiurewiczGood", "Research/RepellingRays",
          "Research/YoccozInequality", "Research/MainCardioid", "Research/CardioidRetraction",
-         "Research/RayTurn", "Research/IndifferentCycle"),
+         "Research/RayTurn", "Research/IndifferentCycle", "Research/Cusp"),
     ),
     Obj(
         "wave",
@@ -786,6 +786,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("All rays at a repelling periodic point turn", "copies"),
     ("A cycle with a multiplier of modulus less than 1", "copies"),
     ("Lemma T holds at every parameter with an irrationally", "copies"),
+    ("Lemma T holds at the cusp 1/4", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),
