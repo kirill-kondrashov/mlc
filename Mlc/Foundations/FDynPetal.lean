@@ -400,18 +400,21 @@ lemma exists_parabolic_expansion {z : ℂ} {N : ℕ} (hN : 1 ≤ N) (hz : (fc c)
   refine ⟨m - 1, A, by omega, hA, hA0, h.mono fun u hu => ?_⟩
   rw [show m - 1 + 1 = m by omega, ← hu]; simp only [hf]; ring
 
+/-- The orbit of the critical value converges along an arithmetic progression to every parabolic point. -/
+lemma tendsto_parabolic {y : ℂ} {N : ℕ} (hN : 1 ≤ N) (hy : (fc c)^[N] y = y) (hy1 : deriv ((fc c)^[N]) y = 1) :
+    ∃ i, Tendsto (fun j : ℕ => (fc c)^[i + N * j] c) atTop (𝓝 y) := by
+  obtain ⟨k, A, hk, hA, hA0, hG⟩ := exists_parabolic_expansion hN hy hy1
+  obtain ⟨v, hv⟩ := IsAlgClosed.exists_pow_nat_eq (-(k * A 0)⁻¹) (by omega : 0 < k)
+  obtain ⟨i, hi⟩ := exists_entersPetal (v := v) hk hA hG (by
+    have : (k : ℂ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
+    rw [hv]; field_simp)
+  exact ⟨i, hi.2⟩
+
 /-- **Two parabolic points are on one cycle.** -/
 theorem parabolic_same_cycle {z z' : ℂ} {N : ℕ} (hN : 1 ≤ N) (hz : (fc c)^[N] z = z) (h1 : deriv ((fc c)^[N]) z = 1)
     (hz' : (fc c)^[N] z' = z') (h1' : deriv ((fc c)^[N]) z' = 1) : ∃ e : ℕ, (fc c)^[e] z = z' := by
-  have key : ∀ {y : ℂ}, (fc c)^[N] y = y → deriv ((fc c)^[N]) y = 1 → ∃ i, Tendsto (fun j : ℕ => (fc c)^[i + N * j] c) atTop (𝓝 y) := fun {y} hy hy1 => by
-    obtain ⟨k, A, hk, hA, hA0, hG⟩ := exists_parabolic_expansion hN hy hy1
-    obtain ⟨v, hv⟩ := IsAlgClosed.exists_pow_nat_eq (-(k * A 0)⁻¹) (by omega : 0 < k)
-    obtain ⟨i, hi⟩ := exists_entersPetal (v := v) hk hA hG (by
-      have : (k : ℂ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
-      rw [hv]; field_simp)
-    exact ⟨i, hi.2⟩
-  obtain ⟨i, hi⟩ := key hz h1
-  obtain ⟨i', hi'⟩ := key hz' h1'
+  obtain ⟨i, hi⟩ := tendsto_parabolic hN hz h1
+  obtain ⟨i', hi'⟩ := tendsto_parabolic hN hz' h1'
   exact ⟨_, iterate_eq_of_tendsto hN hi hi'⟩
 
 /-- There are at most `q` petals at a point of period `n = N / q`. -/

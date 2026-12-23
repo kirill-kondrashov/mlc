@@ -526,7 +526,7 @@ At the cusp \(c=\frac14\), the first parabolic parameter (question Q41), the fib
 multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Then a logarithm \(L\) of \(\lambda\) satisfies
 \(|L|^2\le2\log2\,\operatorname{Re}L\), and this implies \(\operatorname{Re}\lambda=\operatorname{Re}e^L>1\). But \(\operatorname{Re}\lambda\le1\).
 So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
-Lemma~T also holds at the roots of the satellite components (below); the roots of the primitive components stay open here.
+Lemma~T also holds at the roots of the satellite components (below); the roots of the primitive components are studied below.
 
 Two tools are used at the satellite roots. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
 (\texttt{FDynPetal.lean}, \texttt{exists\_iterate\_mem\_petal}; Leau and Fatou). A petal is the image of a half plane \(\operatorname{Re}w>R\)
@@ -581,8 +581,7 @@ let \(\tau=\mu\) where \(|\mu|\le1\), elsewhere \(\tau\) is the root of unity of
 \(M\) near \(-\frac74\). \emph{On \(M\cap W\) near \(-\frac74\) one has \(\tau\ne1\)}: otherwise a ray \(\frac j7\) would land on the other cycle, but the
 rays \(\frac j7\), \(1\le j\le6\), are the orbits of \(\frac37\) and \(\frac47\), and the ray \(0\) lands at a fixed point. As before, the set
 \(\{|\tau-1|<\delta\}\) in \(M\cap\overline W\) is small and connected. Its union with \((M\cap\overline{W_k})\setminus W\) is a small connected set, and it is a
-neighbourhood in \(M\) of each of its points except the root of \(W_k\), which is a Misiurewicz parameter with small connected neighbourhoods. The other
-primitive roots are open.
+neighbourhood in \(M\) of each of its points except the root of \(W_k\), which is a Misiurewicz parameter with small connected neighbourhoods.
 
 \textbf{Two facts for a primitive root of any period} (\texttt{PrimitiveCycle.lean}). Let \(z_0\) have the exact period \(n\) and the multiplier \(1\)
 for \(f_{c_0}\), and let two different rays \(\theta,\theta'\) of the exact period \(n\) land at \(z_0\). \emph{If \(\theta,\theta'\) land together for
@@ -592,6 +591,28 @@ impossible by a lemma of Milnor: the rays at a cycle are at most two orbits of t
 shortest gaps between the angles of three orbits; at one point of the cycle two of the orbits then have gaps longer than \(\frac12\), so these orbits are
 equal. By the same lemma, \emph{a repelling cycle near the cycle of \(z_0\) on which \(\theta,\theta'\) do not land does not have the root of unity \(1\)}
 (\texttt{eventually\_not\_cycleRoot\_one}). At \(-\frac74\) both facts came from the list of the six angles \(\frac j7\).
+
+\textbf{Lemma~T holds at infinitely many primitive roots} (\texttt{RealPrimitive.lean}, \texttt{nonempty\_parameterRealization\_real\_primitive}):
+\emph{for every \(n\ge3\) at the real root of period \(n\) where the parameter rays \(\theta_n=\frac{2^{n-1}-1}{2^n-1}\) and \(1-\theta_n\) land.} For
+\(n=3\) this is \(-\frac74\). The local connectivity of \(M\) at these parameters is classical (Schleicher). The proof has a general part, for any period
+\(n\) and any pair of angles \((a_0,b_0)\) with its data over its wake. Let \((a_k,b_k)\) be the pull-backs of the pair by \(n\) doublings, with the
+limits \(\theta<\theta'\).
+
+First, \emph{the parameter rays \(\theta,\theta'\) land at one parameter \(c_0\)} (\texttt{PrimitivePair.lean}, \texttt{limitRays\_land\_together}).
+Otherwise the plane without the two rays, their landing points and the finite set of the parabolic parameters is connected. But it is the union of two
+disjoint open sets: the parameters of \(M\) where the dynamical rays \(\theta,\theta'\) land together, with the sector \((\theta,\theta')\) outside \(M\),
+and all the others. The second set is open, as a limit in \(M\) of points of the sector is in all the wakes \(W_k\), and there the rays land together.
+
+Second, \emph{for \(c\ne c_0\) near \(c_0\) the map \(f_c^n\) has exactly two fixed points near the parabolic point \(z_0\)}
+(\texttt{PrimitivePoints.lean}, \texttt{exists\_two\_fixed}). By the first fact above, one of them is on the cycle where \(\theta,\theta'\) land together.
+The other one takes the place of the other cycle of period \(3\) at \(-\frac74\), so \(M\cap\overline W\) has small connected neighbourhoods at \(c_0\)
+(\texttt{PrimitiveInner.lean}, \texttt{PrimRoot.inner\_nhd}), and Lemma~T holds at \(c_0\) (\texttt{PrimitiveNhd.lean}).
+
+This needs that the dynamical rays \(\theta,\theta'\) land at one point \(z_0\) for \(c_0\), and that \(z_0\) has the exact period \(n\). For
+\(\theta'=1-\theta\) the parameter \(c_0\) is real, so its parabolic cycle is real, and the two symmetric rays land at one point. The period is \(n\) if
+\(\theta,\theta'\) are not in one orbit of the doubling, because \emph{if one ray at a cycle is fixed by the first return, all are}
+(\texttt{FDynFixedRay.lean}, \texttt{RayPortrait.fixed\_of\_fixed}). All the angles \(\theta_n\) are limits of pull-backs of the one pair
+\((\frac5{12},\frac7{12})\). The other primitive roots are open here.
 
 
 \section{Expected methods}\label{sec:methods}

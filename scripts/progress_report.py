@@ -208,6 +208,11 @@ AIRPLANE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_ne
 TWO_ORBITS_THEOREM = re.compile(r"^\s*theorem\s+two_orbits\b", re.MULTILINE)
 NEAR_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+eventually_near_cycle\b", re.MULTILINE)
 NOT_ROOT_ONE_THEOREM = re.compile(r"^\s*theorem\s+eventually_not_cycleRoot_one\b", re.MULTILINE)
+FIXED_RAY_THEOREM = re.compile(r"^\s*theorem\s+RayPortrait\.fixed_of_fixed\b", re.MULTILINE)
+TWO_FIXED_THEOREM = re.compile(r"^\s*theorem\s+exists_two_fixed\b", re.MULTILINE)
+PRIM_INNER_THEOREM = re.compile(r"^\s*theorem\s+PrimRoot\.inner_nhd\b", re.MULTILINE)
+RAY_PAIR_THEOREM = re.compile(r"^\s*theorem\s+limitRays_land_together\b", re.MULTILINE)
+REAL_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_real_primitive\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1435,6 +1440,20 @@ PROGRESS_MILESTONES = (
     ("The other cycle at a primitive root of any period: a repelling cycle near the parabolic one on which the two rays of the root do not land "
      "does not have the root of unity 1",
      NOT_ROOT_ONE_THEOREM, 1),
+    ("If one ray at a cycle is fixed by the first return, all rays at the cycle are; so a point with two rays of period n in different orbits of "
+     "the doubling has the exact period n",
+     FIXED_RAY_THEOREM, 1),
+    ("The two fixed points near a primitive root of period n: for every other parameter near the root, the n-th iterate has exactly two fixed "
+     "points near the parabolic point",
+     TWO_FIXED_THEOREM, 1),
+    ("The inner part of M at a primitive root of any period: M in the closed wake of the two rays of the root has arbitrarily small connected "
+     "neighbourhoods at the root, if the two rays land together in the wake near the root",
+     PRIM_INNER_THEOREM, 1),
+    ("The parameter rays in a nest of wakes land together: the two limit angles of the pull-backs of one pair of angles by n doublings",
+     RAY_PAIR_THEOREM, 1),
+    ("Lemma T holds at infinitely many primitive roots: for every n >= 3 at the real root of period n where the parameter ray "
+     "(2^(n-1) - 1)/(2^n - 1) lands; n = 3 is -7/4",
+     REAL_PRIMITIVE_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

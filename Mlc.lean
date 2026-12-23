@@ -100,6 +100,11 @@ import Mlc.Research.PeriodThree
 import Mlc.Research.InnerCycle
 import Mlc.Research.Airplane
 import Mlc.Research.PrimitiveCycle
+import Mlc.Research.PrimitivePoints
+import Mlc.Research.PrimitiveInner
+import Mlc.Research.PrimitivePair
+import Mlc.Research.PrimitiveNhd
+import Mlc.Research.RealPrimitive
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

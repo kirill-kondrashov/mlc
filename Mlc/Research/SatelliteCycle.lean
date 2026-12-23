@@ -69,21 +69,13 @@ lemma eventually_unique_fixed {m : ℕ} (h1 : deriv ((fc c₀)^[m]) z₀ ≠ 1) 
   have h3 : ‖x - y‖ ≤ 0 := by by_contra h4; push Not at h4; nlinarith
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h3)
 
-/-! ## The new cycle -/
-
-/-- `y` is a point of the new cycle in the disc of radius `R`. -/
-def NewPt (z₀ : ℂ) (N : ℕ) (R : ℝ) (ζ : ℂ → ℂ) (c y : ℂ) : Prop := ‖y - z₀‖ < R ∧ (fc c)^[N] y = y ∧ y ≠ ζ c
-
-/-- The points of the new cycle, without the multiplier. -/
-lemma exists_newPt (hn : 1 ≤ n) (hq : 2 ≤ q) (hmin : Function.minimalPeriod (fc c₀) z₀ = n) (hroot : IsPrimitiveRoot (deriv ((fc c₀)^[n]) z₀) q)
-    {ζ : ℂ → ℂ} (hζ0 : ζ c₀ = z₀) (hζa : AnalyticAt ℂ ζ c₀) (hζf : ∀ᶠ c in 𝓝 c₀, (fc c)^[n] (ζ c) = ζ c) :
+/-- **The number of the fixed points of `f_c^{nq}` near a parabolic point**: in a small disc there are `q + 1`, with multiplicity, for `c` near `c₀`, and they
+are near `z₀`. -/
+theorem exists_disc_count (hn : 1 ≤ n) (hq : 1 ≤ q) (hmin : Function.minimalPeriod (fc c₀) z₀ = n) (hroot : IsPrimitiveRoot (deriv ((fc c₀)^[n]) z₀) q) :
     ∃ R > 0, (∀ ε > 0, ∀ᶠ c in 𝓝 c₀, ∀ y, ‖y - z₀‖ < R → (fc c)^[n * q] y = y → ‖y - z₀‖ < ε) ∧
-      ∀ᶠ c in 𝓝 c₀, c ≠ c₀ → (∃ y, NewPt z₀ (n * q) R ζ c y) ∧ ∀ y, NewPt z₀ (n * q) R ζ c y →
-        Function.minimalPeriod (fc c) y = n * q ∧ ∀ y', NewPt z₀ (n * q) R ζ c y' → ∃ i : ℕ, ((fc c)^[n])^[i] y = y' := by
-  classical
-  have hz : (fc c₀)^[n] z₀ = z₀ := by rw [← hmin]; exact Function.iterate_minimalPeriod
-  have hN : 1 ≤ n * q := Nat.mul_pos hn (by omega)
-  obtain ⟨A, hA, hA0, hG⟩ := parabolic_order hn (by omega) hmin hroot
+      ∀ᶠ c in 𝓝 c₀, (∀ x ∈ sphere z₀ R, (fc c)^[n * q] x - x ≠ 0) ∧
+        ∑ᶠ z, MeromorphicOn.divisor (fun x => (fc c)^[n * q] x - x) (closedBall z₀ R) z = ((q + 1 : ℕ) : ℤ) := by
+  obtain ⟨A, hA, hA0, hG⟩ := parabolic_order hn hq hmin hroot
   -- the disc
   obtain ⟨R, hR, hR1⟩ : ∃ R > 0, ∀ x ∈ closedBall z₀ R, (fc c₀)^[n * q] x - x = 0 → x = z₀ := by
     obtain ⟨r, hr, H⟩ := Metric.eventually_nhds_iff_ball.1 (hG.and (hA.continuousAt.eventually_ne hA0))
@@ -113,20 +105,35 @@ lemma exists_newPt (hn : 1 ≤ n) (hq : 2 ≤ q) (hmin : Function.minimalPeriod 
       rw [add_sub_cancel] at hx
       rw [hx, smul_eq_mul]; ring
   have hsum := divisor_eq_of_single (analyticOnNhd_iterate_sub c₀ (n * q) _) (mem_closedBall_self hR.le) hR1 hord
-  have hcount : ∀ᶠ c in 𝓝 c₀, (∀ x ∈ sphere z₀ R, (fc c)^[n * q] x - x ≠ 0) ∧
-      ∑ᶠ z, MeromorphicOn.divisor (fun x => (fc c)^[n * q] x - x) (closedBall z₀ R) z = ((q + 1 : ℕ) : ℤ) := by
-    have h1 := (isCompact_sphere z₀ R).eventually_forall_of_forall_eventually (x₀ := c₀)
-      (P := fun c x => ‖((fc c)^[n * q] x - x) - ((fc c₀)^[n * q] x - x)‖ < ‖(fc c₀)^[n * q] x - x‖) fun x hx => by
-        have h0 : (fc c₀)^[n * q] x - x ≠ 0 := fun h => by
-          have := hR1 x (sphere_subset_closedBall hx) h
-          rw [this, mem_sphere, dist_self] at hx; exact hR.ne hx
-        have h2 : Continuous fun p : ℂ × ℂ => (fc c₀)^[n * q] p.2 - p.2 := hjc.comp (continuous_const.prodMk continuous_snd)
-        exact ((hjc.sub h2).norm.continuousAt (x := (c₀, x))).eventually_lt h2.norm.continuousAt (by simpa using h0)
-    filter_upwards [h1] with c hc
-    refine ⟨fun x hx h => ?_, ?_⟩
-    · have := hc x hx; rw [h, zero_sub, norm_neg] at this; exact lt_irrefl _ this
-    · rw [← hsum]
-      exact MLC.Foundations.Wind.rouche_disc hR (analyticOnNhd_iterate_sub c _ _) (analyticOnNhd_iterate_sub c₀ _ _) hc
+  have h1 := (isCompact_sphere z₀ R).eventually_forall_of_forall_eventually (x₀ := c₀)
+    (P := fun c x => ‖((fc c)^[n * q] x - x) - ((fc c₀)^[n * q] x - x)‖ < ‖(fc c₀)^[n * q] x - x‖) fun x hx => by
+      have h0 : (fc c₀)^[n * q] x - x ≠ 0 := fun h => by
+        have := hR1 x (sphere_subset_closedBall hx) h
+        rw [this, mem_sphere, dist_self] at hx; exact hR.ne hx
+      have h2 : Continuous fun p : ℂ × ℂ => (fc c₀)^[n * q] p.2 - p.2 := hjc.comp (continuous_const.prodMk continuous_snd)
+      exact ((hjc.sub h2).norm.continuousAt (x := (c₀, x))).eventually_lt h2.norm.continuousAt (by simpa using h0)
+  filter_upwards [h1] with c hc
+  refine ⟨fun x hx h => ?_, ?_⟩
+  · have := hc x hx; rw [h, zero_sub, norm_neg] at this; exact lt_irrefl _ this
+  · rw [← hsum]
+    exact MLC.Foundations.Wind.rouche_disc hR (analyticOnNhd_iterate_sub c _ _) (analyticOnNhd_iterate_sub c₀ _ _) hc
+
+/-! ## The new cycle -/
+
+/-- `y` is a point of the new cycle in the disc of radius `R`. -/
+def NewPt (z₀ : ℂ) (N : ℕ) (R : ℝ) (ζ : ℂ → ℂ) (c y : ℂ) : Prop := ‖y - z₀‖ < R ∧ (fc c)^[N] y = y ∧ y ≠ ζ c
+
+/-- The points of the new cycle, without the multiplier. -/
+lemma exists_newPt (hn : 1 ≤ n) (hq : 2 ≤ q) (hmin : Function.minimalPeriod (fc c₀) z₀ = n) (hroot : IsPrimitiveRoot (deriv ((fc c₀)^[n]) z₀) q)
+    {ζ : ℂ → ℂ} (hζ0 : ζ c₀ = z₀) (hζa : AnalyticAt ℂ ζ c₀) (hζf : ∀ᶠ c in 𝓝 c₀, (fc c)^[n] (ζ c) = ζ c) :
+    ∃ R > 0, (∀ ε > 0, ∀ᶠ c in 𝓝 c₀, ∀ y, ‖y - z₀‖ < R → (fc c)^[n * q] y = y → ‖y - z₀‖ < ε) ∧
+      ∀ᶠ c in 𝓝 c₀, c ≠ c₀ → (∃ y, NewPt z₀ (n * q) R ζ c y) ∧ ∀ y, NewPt z₀ (n * q) R ζ c y →
+        Function.minimalPeriod (fc c) y = n * q ∧ ∀ y', NewPt z₀ (n * q) R ζ c y' → ∃ i : ℕ, ((fc c)^[n])^[i] y = y' := by
+  classical
+  have hz : (fc c₀)^[n] z₀ = z₀ := by rw [← hmin]; exact Function.iterate_minimalPeriod
+  have hN : 1 ≤ n * q := Nat.mul_pos hn (by omega)
+  obtain ⟨R, hR, hnear, hcount⟩ := exists_disc_count hn (by omega) hmin hroot
+  refine ⟨R, hR, hnear, ?_⟩
   -- the periods
   have hper : ∀ i ∈ Finset.Ico 1 (n * q), ∃ ρ > 0, ∀ᶠ c in 𝓝 c₀, ∀ y, ‖y - z₀‖ < ρ → (fc c)^[i] y = y → y = ζ c := fun i hi => by
     have hi := Finset.mem_Ico.1 hi

@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B) is open: its main question, the place of w(c), and point 2 of the data are answered in update 189 (`Mlc/Research/PrimitiveCycle.lean`). Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B): the place of w(c) in update 189 (`Mlc/Research/PrimitiveCycle.lean`); **the theorem for any n and infinitely many real primitive roots in update 190** (`Mlc/Research/PrimitiveNhd.lean`, `Mlc/Research/RealPrimitive.lean`). Open: the primitive roots that are not real, or whose pair is not known. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -67,7 +67,7 @@ As m′ = m + 1, the point f^{n−1}(w) is the landing point of one ray of each 
 
 Data at c₀, of the exact period n:
 
-1. angles θ < θ′ of period n whose parameter rays land at c₀;
+1. angles θ < θ′ of period n whose parameter rays land at c₀. *Changed (update 190):* this follows from 3 (`PullBase.limitRays_land_together`);
 2. the dynamical rays θ, θ′ land at the same point of the parabolic cycle of c₀. (That each of them lands on this cycle is known: `rayAccum_periodic_parabolic`, `parabolic_same_cycle`. For real c₀ and θ′ = 1 − θ the points are conjugate, so equal if the cycle is real.)
    *Changed (update 189):* the old point 2, that all rays of period n at the parabolic cycle are in the orbits of θ and θ′, is now the theorem `parabolic_rays`;
 3. a pair θ_0 < θ < θ′ < θ′_0 that lands together at a Misiurewicz parameter, such that the pull-backs along the orbit of θ, θ′ give pairs θ_k ↗ θ, θ′_k ↘ θ′, and the angles of the steps 1, …, n − 1 are outside [θ_0, θ′_0].
@@ -78,13 +78,23 @@ Data at c₀, of the exact period n:
 * **Milnor's Lemma 2.7: done** (`GapPortrait.two_orbits`, `RayPortrait.two_angles`, `Mlc/Foundations/FDynThreeOrbits.lean`). Take the shortest gaps S₁, S₂, S₃ of three orbits, the images of the long gaps at v₁, v₂, v₃, and let the short arc at v₁ be the longest. Then S₂ and S₃ contain the angles at f(v₁),
   so the gaps there that start at the orbits 2 and 3 contain the complements of S₂, S₃ and are longer than 1/2. So they are equal.
 * **(K′) for any n: done** (`eventually_not_cycleRoot_one`).
-* The two points near z₀ for general n: `parabolic_order` with q = 1 and Rouché, as in `exists_newPt`. `isPreconnected_of_localOpen` is already general.
+* **The two points near z₀: done** (`exists_two_fixed`): `exists_disc_count` (taken out of `exists_newPt`) with q = 1. The other point y(c) is `OtherFix`; it is unique, so no orbit argument is necessary.
+* **P5 for any n: done** (`PrimRoot.inner_nhd`). **P6 for any n: done** (`PrimRoot.nonempty_parameterRealization`), with the data `PullBase` (pair 0), `PairPull` (angles), `PullLimit` (θ, θ′), `PrimRoot` (c₀).
+* **The parameter rays θ, θ′ land together: done** (`PullBase.limitRays_land_together`). Let them land at y ≠ y′. Then ℂ without the two rays, y, y′ and the finite set F of parabolic parameters is connected (`isPreconnected_diff_two_paraRays`). It is the union of two disjoint open sets: the c ∈ M where
+  the dynamical rays θ, θ′ land together, with the sector (θ, θ′) of ℂ ∖ M; and the rest. The second one is open: a limit c ∈ M of points of the sector is in all W_k, and there the rays land together by (L).
+* **The exact period: done** (`minimalPeriod_of_two_rays`). If θ has the exact period n and θ′ is not in its orbit, the common landing point has the exact period n. Otherwise no ray at the cycle is fixed by the first return (`RayPortrait.fixed_of_fixed`), so all rays are one orbit.
+* **The family: done** (`nonempty_parameterRealization_real_primitive`). The pull-backs of the *one* pair (5/12, 7/12) by n doublings converge to θ_n = (2ⁿ⁻¹ − 1)/(2ⁿ − 1), 1 − θ_n, for every n ≥ 3. So the "second example" (period 4: 7/15, 8/15) needed no new pair.
 * Points 1 and 3 for *every* primitive root need the theorem that characteristic pairs are limits of Misiurewicz pairs (Schleicher, Lemma 5.1). There is no plan for it here.
-* First test after −7/4: the real primitive root of period 4 and its pair, where conjugation gives θ′ = 1 − θ.
+
+### The common landing point at c₀
+
+`PullBase.exists_primRoot` gives c₀ and the landing points z, z′ of θ, θ′ at c₀, both on the parabolic cycle. It remains to show z = z′ (for real c₀ this is done). Idea, not checked: the proof of (L) with the inverse branch g on A, at c₀ itself. c₀ is in all W_k (`WakeNest.mem_wake`), so `PairNest` and the
+condition on the critical values hold there; only the end of the proof uses that w, w′ are repelling. Points x ∈ A close to the ray θ must tend to w under gᵐ. At a parabolic point this is true if x is in the repelling petal that contains the end of the ray θ.
+**Check first:** what `PairNest.limits_land_together` uses of `hrep`, and if `FDynPetal.lean` (attracting petals only) gives the convergence for the inverse branch.
 
 ## Feasibility (checked 2026-12-23)
 
-1. *In Lean:* (L) and P1–P6, updates 185–188. Of part B: P1–P4 are for any n, the place of w(c), Milnor's lemma and (K′) (update 189).
+1. *In Lean:* (L) and P1–P6, updates 185–188. Of part B: P1–P6 for any n, the parameter rays, the exact period, and the real family (updates 189, 190).
 2. *Numerics* (floating point, [`primitive_check.py`](primitive_check.py)): the parameter rays θ_0, …, θ_5 end on the real axis within 10⁻⁷, at the distances 0.206, 0.052, 0.022, 0.012, 0.0075, 0.0052 from −7/4. For real c = −7/4 + 10⁻², + 10⁻³ the rays 3/7, 4/7 end at two conjugate
    repelling points, for c = −7/4 − 10⁻², − 10⁻³ at one. This agrees with (L) and P5. Non-real c were not tested.
 3. *Exact:* the angles of P1 and the factorization in P5.
@@ -115,5 +125,5 @@ theorem nonempty_parameterRealization_neg_seven_quarters (b : ReturnBudget) : No
 1. *Done (update 185).* **P2 first**, as a statement on one c ∈ M with the pairs as hypotheses, for any n and any angles. It is the new idea; if it is wrong, the plan is wrong. *Stop rule:* if the branch g is not in Lean after one session, or a gap in (L) is found, stop and write down where.
 2. *Done.* P1, P2b (update 186), P3, P4 (update 187). Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
 3. *Done (update 188).* P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 has this parameter.
-4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; P1–P4 are already for general n.
-5. *Done (update 189): part B is possible;* Milnor's lemma, the place of w(c), (K′). Next: the inner neighbourhood for any n, then P6 for any n, then a second example. Do not add an axiom.
+4. *Done (update 190).* P1–P6 with the data of part B as structures; −7/4 is the case n = 3 of the family.
+5. *Done (update 189): part B is possible;* Milnor's lemma, the place of w(c), (K′). *Done (update 190):* the inner neighbourhood and P6 for any n, and infinitely many examples. Next: the common landing point at c₀. Do not add an axiom.

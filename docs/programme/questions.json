@@ -927,7 +927,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and the primitive root -7/4 of period 3; the other primitive roots are not included",
+   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3); the other primitive roots are not included",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/parabolic_parameters.md. The theorem is classical: Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Sections 4 and 5), has trivial fibers at the roots of all hyperbolic components",
@@ -944,9 +944,13 @@
     "done: Lemma T at -7/4, the root of the only primitive component of period 3 (Mlc/Research/Airplane.lean, nonempty_parameterRealization_neg_seven_quarters), from the outer and the inner part; the roots of the wakes W_k are good Misiurewicz parameters (airplane_root_good)",
     "done: the rays at a cycle are at most two orbits of the doubling (Mlc/Foundations/FDynThreeOrbits.lean, GapPortrait.two_orbits), and at most two rays land at a point if all rays are fixed by the first return (RayPortrait.two_angles; Milnor, Lemma 2.7, with another proof)",
     "done: two facts for the inner part at a primitive root c_0 of any period n (Mlc/Research/PrimitiveCycle.lean), if two different rays theta, theta' of exact period n land at one point of the parabolic cycle of c_0. If theta, theta' land together for c in M near c_0, they land near the parabolic cycle (eventually_near_cycle). A repelling cycle near the parabolic one on which they do not land does not have the root of unity 1 (eventually_not_cycleRoot_one)",
-    "missing: all other primitive roots. The outer part is proved for any period from a nest of wakes; the nest and the neighbourhoods in the inner part are proved at -7/4 only. The data that are necessary at another primitive root are in docs/plans/primitive_roots.md, part B"
+    "done: the inner part at a primitive root of any period n (Mlc/Research/PrimitivePoints.lean, exists_two_fixed; Mlc/Research/PrimitiveInner.lean, PrimRoot.inner_nhd). For c near the root, f_c^n has exactly two fixed points near the parabolic point. One is on the cycle where theta, theta' land together, and the multiplier and the rays of the other one give small connected neighbourhoods, as at -7/4",
+    "done: Lemma T at a primitive root from the data of one pair of angles (Mlc/Research/PrimitiveNhd.lean, PrimRoot.nonempty_parameterRealization). Let theta, theta' be the limits of the pull-backs of the pair by n doublings. Then the parameter rays theta, theta' land at one parameter c_0 (Mlc/Research/PrimitivePair.lean, PullBase.limitRays_land_together): otherwise the plane without the two rays and a finite set is connected, but it is the union of two disjoint open sets",
+    "done: Lemma T at infinitely many primitive roots (Mlc/Research/RealPrimitive.lean, nonempty_parameterRealization_real_primitive, infinite_real_primitive): for every n >= 3 at the real root of period n where the parameter rays (2^(n-1) - 1)/(2^n - 1) and 2^(n-1)/(2^n - 1) land. All these pairs come from the one pair (5/12, 7/12). The exact period is n because the two rays are not in one orbit of the doubling: if one ray at a cycle is fixed by the first return, all are (Mlc/Foundations/FDynFixedRay.lean, RayPortrait.fixed_of_fixed)",
+    "missing: the other primitive roots. Two things are open: that the dynamical rays theta, theta' land at one point at c_0 (proved for real c_0, by symmetry), and that every primitive root is the limit of the pull-backs of such a pair. See docs/plans/primitive_roots.md, part B"
    ],
    "lean": [
+    "Mlc/Foundations/FDynFixedRay.lean",
     "Mlc/Foundations/FDynOneOrbit.lean",
     "Mlc/Foundations/FDynPetal.lean",
     "Mlc/Foundations/FDynThreeOrbits.lean",
@@ -959,7 +963,12 @@
     "Mlc/Research/OuterFibre.lean",
     "Mlc/Research/PeriodThree.lean",
     "Mlc/Research/PrimitiveCycle.lean",
+    "Mlc/Research/PrimitiveInner.lean",
+    "Mlc/Research/PrimitiveNhd.lean",
+    "Mlc/Research/PrimitivePair.lean",
+    "Mlc/Research/PrimitivePoints.lean",
     "Mlc/Research/RayPeriod.lean",
+    "Mlc/Research/RealPrimitive.lean",
     "Mlc/Research/SatelliteCycle.lean",
     "Mlc/Research/SatelliteRoot.lean",
     "Mlc/Research/StripBranch.lean",

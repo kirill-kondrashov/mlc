@@ -107,8 +107,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_of_multiplier_ne_one",
     "MLC.Quadratic.exists_landing_repelling_of_preperiodic",
     "MLC.Quadratic.nonempty_parameterRealization_neg_seven_quarters",
-    "MLC.Quadratic.eventually_near_cycle",
-    "MLC.Quadratic.eventually_not_cycleRoot_one",
+    "MLC.Quadratic.infinite_real_primitive",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (
