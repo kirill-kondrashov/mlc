@@ -562,8 +562,16 @@ The hypotheses hold in a nest of wakes around \(-\frac74\) (\texttt{AirplanePair
 \(-\frac74\); the parameter rays \(a_k,b_k\) land together, and their wakes \(W_k\) decrease and contain \(-\frac74\); for \(c\in M\cap\bigcap_kW_k\) the
 dynamical rays \(\frac37,\frac47\) land together if they land at repelling points.} The step from \(k\) to \(k+1\) is proved for any period \(n\)
 (\texttt{WakePullback.lean}, \texttt{PairPull.exists\_wakeNest}). It has no exceptional parameters: at such a \(c\) an image \(\varphi\) of the rays
-\(a_k,b_k\) would land at \(c\), so the parameter ray \(\varphi\) would land at \(c\in W_k\), but \(\varphi\notin(a_k,b_k)\). It is not proved yet that
-\(M\cap\bigcap_kW_k\) without the wake of \(\frac37,\frac47\) is only the point \(-\frac74\); Lemma~T at \(-\frac74\) is open.
+\(a_k,b_k\) would land at \(c\), so the parameter ray \(\varphi\) would land at \(c\in W_k\), but \(\varphi\notin(a_k,b_k)\). 
+
+So the outer part of \(M\) at \(-\frac74\) is known (\texttt{OuterFibre.lean}, \texttt{airplane\_outer\_fibre}). Let \(W\) be the wake of
+\(\frac37,\frac47\). \emph{The sets \((M\cap\overline{W_k})\setminus W\) shrink to the point \(-\frac74\).} Let \(A\) be the set of \(c\in M\setminus\overline W\),
+such that \(f_c^3\) has no fixed point of multiplier \(1\) and the rays \(\frac37,\frac47\) land together. For \(c\in A\) the critical value \(c\) is inside
+the pair: otherwise the two preimages of the pair would meet at the critical point \(0\), and \(0\) would be on a repelling cycle
+(\texttt{sideIn\_of\_lands\_together}). So \(A\) is open in the plane, as the parameter rays with angles in \((\frac37,\frac47)\) are in \(W\). The frontier of
+\(A\) is finite and \(A\) is bounded, so \(A\) is empty (\texttt{not\_lands\_together\_off\_wake}). The intersection of the sets above is thus finite, and it is
+connected, so it is one point. The two lemmas are proved for any period \(n\). The part of \(M\) in \(W\) near \(-\frac74\) is not studied yet; Lemma~T at
+\(-\frac74\) is open.
 
 
 \section{Expected methods}\label{sec:methods}

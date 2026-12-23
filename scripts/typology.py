@@ -619,7 +619,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RayTurn", "Research/IndifferentCycle", "Research/Cusp",
          "Research/RayPeriod", "Research/CyclePortrait", "Research/SatelliteCycle",
          "Research/SatelliteRoot", "Research/StripBranch",
-         "Research/WakePullback", "Research/AirplanePairs"),
+         "Research/WakePullback", "Research/AirplanePairs", "Research/OuterFibre"),
     ),
     Obj(
         "wave",
@@ -796,6 +796,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Two periodic rays that are limits", "copies"),
     ("The pull-backs of a wake", "copies"),
     ("The parameter rays 3/7 and 4/7 land at -7/4", "copies"),
+    ("Off the wake of a primitive pair", "copies"),
+    ("The outer fibre at -7/4", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

@@ -200,6 +200,8 @@ INVERSE_BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_inverse_branch\b", re
 PAIR_NEST_THEOREM = re.compile(r"^\s*theorem\s+limits_land_together\b", re.MULTILINE)
 WAKE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_wakeNest\b", re.MULTILINE)
 AIRPLANE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_airplane_nest\b", re.MULTILINE)
+OFF_WAKE_THEOREM = re.compile(r"^\s*theorem\s+not_lands_together_off_wake\b", re.MULTILINE)
+OUTER_FIBRE_THEOREM = re.compile(r"^\s*theorem\s+airplane_outer_fibre\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1404,6 +1406,11 @@ PROGRESS_MILESTONES = (
     ("The parameter rays 3/7 and 4/7 land at -7/4, the root of the primitive component of period 3, inside a nest of wakes; for c of M in "
      "all these wakes the dynamical rays 3/7 and 4/7 land together if they land at repelling points",
      AIRPLANE_NEST_THEOREM, 1),
+    ("Off the wake of a primitive pair of parameter rays the two periodic dynamical rays do not land together, for every c of M that is "
+     "not parabolic of the period of the rays",
+     OFF_WAKE_THEOREM, 1),
+    ("The outer fibre at -7/4 is one point: the closed limbs of M in the nest of wakes, without the wake of 3/7 and 4/7, shrink to -7/4",
+     OUTER_FIBRE_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: (L) is done in update 185** (`PairNest.limits_land_together` in `Mlc/Research/StripBranch.lean`), **P1 and P2b in update 186** (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean` for −7/4). P3–P6 are open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: (L) is done in update 185** (`PairNest.limits_land_together` in `Mlc/Research/StripBranch.lean`), **P1 and P2b in update 186** (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean` for −7/4), **P3 and P4 in update 187** (`Mlc/Research/OuterFibre.lean`). P5 and P6 are open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -44,12 +44,13 @@ the landing, x_{k+1} ≠ x_k, the nested wakes, and for every c ∈ M ∩ W_k: c
 * *Changed against the plan:* **there is no exceptional set E.** If an image of z_k were c, the ray of an angle φ = 2^jθ_k or 2^jθ′_k would land at c, and c falls on a repelling cycle, so the parameter ray φ would land at c (`lands_of_dynRay`). But φ ∉ (θ_k, θ′_k), so c ∉ W_k.
   This is `chain_of_wake_of_off`; its condition on the angles is `OffSector`.
 
-**P3. If θ, θ′ land together at a repelling point, c is inside the pair.** The pair (4θ, 4θ′) = (5/7, 9/7) mod 1 has length 4/7 > 1/2. By the symmetry z ↦ −z the point 0 is between this pair and its image under −1. This region is mapped onto the side (θ, θ′).
+**P3: done** (`sideIn_of_lands_together`, for any n). *If θ, θ′ land together at a repelling point w, c is inside the pair.* Otherwise the rays θ/2, θ′/2 land together at a point v (`exists_land_together_of_double`), and their opposite rays at −v.
+As m′ = m + 1, the point f^{n−1}(w) is the landing point of one ray of each pair, so it is v = −v = 0; but 0 is not on a repelling cycle.
 
-**P4. The outer part is one point:** I := ⋂_k (M ∩ cl W_k) ∖ W = {c₀}.
+**P4. The outer part is one point: done** (`WakeNest.outer_fibre` for any n, `airplane_outer_fibre` for −7/4): I := ⋂_k (M ∩ cl W_k) ∖ W = {c₀}. For P6: `WakeNest.outer_shrink`, for every ε some (M ∩ cl W_k) ∖ W is in the ball B(c₀, ε).
 
-* Let A₀ be the set of c ∈ M ∩ (W_0 ∖ cl W) where θ, θ′ land together at a repelling point and c is inside the pair. **A₀ is open in ℂ**: near such c, a point c′ ∉ M would be on a parameter ray with an angle in (θ, θ′) (`sideOn_eventually_of_mem`), and these rays are in W.
-  The boundary of A₀ is finite: it is contained in {c₀, x_0} and the finite set F of the parabolic parameters of period 3 (`finite_parabolic`). A non-empty bounded open set in ℂ has an infinite boundary, so A₀ = ∅.
+* *Changed against the plan:* W_0 is not necessary, so x_0 is not in the frontier. Let A₀ be the set of c ∈ M ∖ cl W, c ∉ F, where θ, θ′ land together (`not_lands_together_off_wake`). **A₀ is open in ℂ**: near such c, a point c′ ∉ M would be on a parameter ray with an angle in (θ, θ′) (`sideOn_eventually_of_mem`), and these rays are in W.
+  The boundary of A₀ is finite: it is contained in {c₀} and the finite set F of the parabolic parameters of period 3 (`finite_parabolic`). A non-empty bounded open set in ℂ has an infinite boundary, so A₀ = ∅.
 * By P2 and P3, I ⊂ {c₀} ∪ F, so I is finite (x_k ∉ I by `WakeNest.root_not_mem_closure`). I is a decreasing intersection of continua (`isPreconnected_diff_of_frontier`), so it is connected, hence one point.
 * *Do not use* `not_side_of_not_mem_wake` here: its hypothesis `SideData` already contains that the rays land together.
 
@@ -80,7 +81,7 @@ Data at c₀, of the exact period n:
 
 ## Feasibility (checked 2026-12-23)
 
-1. *In Lean:* (L), P1 and P2b, since updates 185 and 186. P3–P6 are not in Lean.
+1. *In Lean:* (L) and P1–P4, since updates 185–187. P5 and P6 are not in Lean.
 2. *Numerics* (floating point, [`primitive_check.py`](primitive_check.py)): the parameter rays θ_0, …, θ_5 end on the real axis within 10⁻⁷, at the distances 0.206, 0.052, 0.022, 0.012, 0.0075, 0.0052 from −7/4. For real c = −7/4 + 10⁻², + 10⁻³ the rays 3/7, 4/7 end at two conjugate
    repelling points, for c = −7/4 − 10⁻², − 10⁻³ at one. This agrees with (L) and P5. Non-real c were not tested.
 3. *Exact:* the angles of P1 and the factorization in P5.
@@ -95,7 +96,7 @@ Data at c₀, of the exact period n:
 | P2, `no_two_limits` and the inverse branch | `Mlc/Foundations/FDynTwoLimits.lean` | the probe | 135 lines | **done** |
 | P2, (L) | `Mlc/Research/StripBranch.lean` | `isPreconnected_strip`, `exists_repelling_branch` | 520 lines | **done** |
 | P2b, the data at c | with P1 | `chain_of_wake_of_off`, `ChainAngles.bij` | with P1 | **done** |
-| P3, P4 | `Mlc/Research/OuterFibre.lean` | `FDynSideClopen`, `PlaneRegions` | 300 lines | medium |
+| P3, P4 | `Mlc/Research/OuterFibre.lean` | `FDynSideClopen`, `PlaneRegions` | 220 lines | **done** |
 | P5, connectedness for Q | `Mlc/Research/IndifferentCycle.lean` | the two lemmas of update 184 | 50 lines | low |
 | P5 | `Mlc/Research/InnerCycle.lean` | `SatelliteCycle`, `SatelliteRoot` as models | 450 lines | **high** (y(c) and ρ at the branch point c₀) |
 | P6 | `Mlc/Research/Airplane.lean` | all of the above, `OpenBasis` | 120 lines | low |
@@ -109,14 +110,13 @@ theorem nonempty_parameterRealization_neg_seven_quarters (b : ReturnBudget) : No
 ## Order of work and stop rules
 
 1. *Done (update 185).* **P2 first**, as a statement on one c ∈ M with the pairs as hypotheses, for any n and any angles. It is the new idea; if it is wrong, the plan is wrong. *Stop rule:* if the branch g is not in Lean after one session, or a gap in (L) is found, stop and write down where.
-2. P1, P2b (*done, update 186*), P3, P4. Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
+2. *Done.* P1, P2b (update 186), P3, P4 (update 187). Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
 3. P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 gets this parameter. *Stop rule:* if P5 fails at the branch point c₀, use the parameter c = c₀ + s² near c₀, where the two cycles are holomorphic in s; then N′ is the image of a set in the s-plane.
-4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; but write P3 and P4 for general n from the start, as P1 and P2.
+4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; P1–P4 are already for general n.
 5. Decide about part B after that: point 2 (Milnor's lemma), then the place of w(c), then a second example. Do not add an axiom.
 
 ## Points to check while writing
 
-* P4: `finite_parabolic` for f³ contains c₀ itself; the boundary points of A₀ on the parameter rays of the graphs are not in M, and A₀ ⊂ M with M closed.
 * P5: z₀ is the point of the parabolic cycle that is chosen for y(c); w(c) itself may be near another point of the cycle, so compare *cycles*, not points.
 * P5: ρ ≠ 1 near c₀ by `finite_parabolic`; also the two points near z₀ are different for c ≠ c₀.
 * P6: c₀ must be in the interior of N relative to M: a point of M near c₀ is outside W, and then in W_k, or in W, and then in N′ by the continuity of τ.

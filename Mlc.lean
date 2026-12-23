@@ -92,6 +92,7 @@ import Mlc.Research.RayPeriod
 import Mlc.Research.StripBranch
 import Mlc.Research.WakePullback
 import Mlc.Research.AirplanePairs
+import Mlc.Research.OuterFibre
 import Mlc.Research.CyclePortrait
 import Mlc.Research.SatelliteCycle
 import Mlc.Research.SatelliteRoot

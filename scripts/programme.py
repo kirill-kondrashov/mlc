@@ -106,8 +106,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_cardioid_root",
     "MLC.Quadratic.nonempty_parameterRealization_of_multiplier_ne_one",
     "MLC.Quadratic.exists_landing_repelling_of_preperiodic",
-    "MLC.Quadratic.exists_airplane_nest",
-    "MLC.Quadratic.WakeNest.root_not_mem_closure",
+    "MLC.Quadratic.airplane_outer_fibre",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (
