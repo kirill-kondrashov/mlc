@@ -237,17 +237,16 @@ theorem paraRays_land_of_chain (A : ChainAngles u u' N r q) {y : ℂ} (T : Chain
 
 /-! ## The chain over a wake -/
 
-/-- **The chain over the wake of its first pair.** -/
-theorem chain_of_wake (A : ChainAngles u u' N r q) {y : ℂ} (h₁ : Tendsto (paraRay u) (𝓝[>] 1) (𝓝 y))
+/-- **The chain over the wake of its first pair**, off a finite set `Z` such that the pairs that land together at `c ∉ Z` have `SideData`. -/
+theorem chain_of_wake_of_sideData (A : ChainAngles u u' N r q) {y : ℂ} (h₁ : Tendsto (paraRay u) (𝓝[>] 1) (𝓝 y))
     (h₂ : Tendsto (paraRay u') (𝓝[>] 1) (𝓝 y)) (hT : ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → ChainTop c u u' N r q)
-    (hap : ∀ i, 1 ≤ i → i ≤ N → ∃ m : ℤ, 2 ^ i * u' ≤ u + m ∧ u' + m ≤ 2 ^ i * u + 1) :
-    ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → c ∉ tailP (N + r) q →
+    (hap : ∀ i, 1 ≤ i → i ≤ N → ∃ m : ℤ, 2 ^ i * u' ≤ u + m ∧ u' + m ≤ 2 ^ i * u + 1) {Z : Set ℂ} (hZf : Z.Finite)
+    (hS : ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → c ∉ Z → ∀ i ≤ N, ChainLand c u u' i → SideData (2 ^ i * u) (2 ^ i * u') c) :
+    ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → c ∉ Z →
       (∀ i ≤ N, ChainLand c u u' i) ∧ (∀ i, 1 ≤ i → i ≤ N → ChainOpp c u u' i) ∧ SideIn u u' u u' c ∧ SideData u u' c := by
   have h12 := A.lt
   have h21 : u' < u + 1 := by simpa using A.len_i (Nat.zero_le N)
   have hyM := mem_mandelbrot_of_tendsto h₁
-  set Z := tailP (N + r) q with hZ
-  have hZf : Z.Finite := finite_tailP _ A.hq
   have hV : IsPreconnected (wake u u' y \ Z) :=
     IsPreconnected.diff_finite_of_isOpen (isOpen_wake h₁ h₂) isPreconnected_wake hZf
   -- the outer sides, from the landing of the pair
@@ -277,7 +276,7 @@ theorem chain_of_wake (A : ChainAngles u u' N r q) {y : ℂ} (h₁ : Tendsto (pa
       paraSector_subset_wake h12 h21 hyM ⟨(_, t), ⟨⟨by show u < _; linarith, by show _ < u'; linarith⟩, ht⟩, rfl⟩
     have sB : SideOn (2 ^ i * u) (2 ^ i * u') (2 ^ i * u') (2 ^ i * u + 1) (paraRay ((u + u') / 2) t) :=
       Or.inr ⟨paraRay_mem ht, _, t, ht, rfl, m, by linarith, by linarith⟩
-    rcases side_clopen hl hl' hV (fun a ha haM => A.sideData haM (hT a haM ha.1) ha.2 hiN (hL a haM ha.1 ha.2)) hoff with h | h
+    rcases side_clopen hl hl' hV (fun a ha haM => hS a haM ha.1 ha.2 i hiN (hL a haM ha.1 ha.2)) hoff with h | h
     · exact (sideOn_disjoint hl hl' (h _ ⟨htW, htZ⟩) sB).elim
     · have := (h c ⟨hcW, hcZ⟩).resolve_right fun h => h.1 hcM
       obtain ⟨-, w, φ, s, hw₁, hw₂, hs, hφ1, hφ2, hJ⟩ := this
@@ -302,9 +301,17 @@ theorem chain_of_wake (A : ChainAngles u u' N r q) {y : ℂ} (h₁ : Tendsto (pa
     have := hland (N - i) (by omega)
     rwa [show N - (N - i) = i by omega] at this
   have hD : ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → c ∉ Z → SideData u u' c := fun c hcM hcW hcZ => by
-    simpa using A.sideData hcM (hT c hcM hcW) hcZ (Nat.zero_le N) (hland' 0 (Nat.zero_le N) c hcM hcW hcZ)
+    simpa using hS c hcM hcW hcZ 0 (Nat.zero_le N) (hland' 0 (Nat.zero_le N) c hcM hcW hcZ)
   exact fun c hcM hcW hcZ => ⟨fun i hi => hland' i hi c hcM hcW hcZ, fun i h1 hi => hopp i h1 hi (hland' i hi) c hcM hcW hcZ,
     sideIn_of_wake h₁ h₂ h12 le_rfl le_rfl h21 hZf hD c hcM hcW hcZ, hD c hcM hcW hcZ⟩
+
+/-- The chain over the wake of its first pair, off the finite tail. -/
+theorem chain_of_wake (A : ChainAngles u u' N r q) {y : ℂ} (h₁ : Tendsto (paraRay u) (𝓝[>] 1) (𝓝 y))
+    (h₂ : Tendsto (paraRay u') (𝓝[>] 1) (𝓝 y)) (hT : ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → ChainTop c u u' N r q)
+    (hap : ∀ i, 1 ≤ i → i ≤ N → ∃ m : ℤ, 2 ^ i * u' ≤ u + m ∧ u' + m ≤ 2 ^ i * u + 1) :
+    ∀ c ∈ MandelbrotSet, c ∈ wake u u' y → c ∉ tailP (N + r) q →
+      (∀ i ≤ N, ChainLand c u u' i) ∧ (∀ i, 1 ≤ i → i ≤ N → ChainOpp c u u' i) ∧ SideIn u u' u u' c ∧ SideData u u' c :=
+  chain_of_wake_of_sideData A h₁ h₂ hT hap (finite_tailP _ A.hq) fun c hcM hcW hcZ _ hi hL => A.sideData hcM (hT c hcM hcW) hcZ hi hL
 
 /-! ## The maps between the sides -/
 

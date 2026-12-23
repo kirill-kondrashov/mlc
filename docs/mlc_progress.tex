@@ -555,7 +555,15 @@ Let \(A\) be the union of the strips between the pair \(0\) and the pair \(k\), 
 \(\theta,\theta'\) land at repelling points \(w,w'\) of \(f_c^n\), then \(w=w'\).} The points outside a strip lie in connected unbounded sets, so
 \(f_c^n\) has an inverse branch \(g:A\to A\) (\texttt{FDynTwoLimits.lean}, \texttt{exists\_inverse\_branch}). Its iterates tend to \(w\) at points near the
 ray \(\theta\) and to \(w'\) at points near the ray \(\theta'\). They are locally bounded and \(w\notin A\), so by the theorems of Montel and Hurwitz a
-limit is the constant \(w\), and \(w'=w\). At no parameter near a primitive root are the hypotheses verified in Lean yet; Lemma~T at \(-\frac74\) is open.
+limit is the constant \(w\), and \(w'=w\).
+
+The hypotheses hold in a nest of wakes around \(-\frac74\) (\texttt{AirplanePairs.lean}, \texttt{exists\_airplane\_nest}). Put
+\(a_k=\frac37-\frac1{84\cdot8^k}\) and \(b_k=1-a_k\), so that \((a_0,b_0)=(\frac5{12},\frac7{12})\). \emph{The parameter rays \(\frac37,\frac47\) land at
+\(-\frac74\); the parameter rays \(a_k,b_k\) land together, and their wakes \(W_k\) decrease and contain \(-\frac74\); for \(c\in M\cap\bigcap_kW_k\) the
+dynamical rays \(\frac37,\frac47\) land together if they land at repelling points.} The step from \(k\) to \(k+1\) is proved for any period \(n\)
+(\texttt{WakePullback.lean}, \texttt{PairPull.exists\_wakeNest}). It has no exceptional parameters: at such a \(c\) an image \(\varphi\) of the rays
+\(a_k,b_k\) would land at \(c\), so the parameter ray \(\varphi\) would land at \(c\in W_k\), but \(\varphi\notin(a_k,b_k)\). It is not proved yet that
+\(M\cap\bigcap_kW_k\) without the wake of \(\frac37,\frac47\) is only the point \(-\frac74\); Lemma~T at \(-\frac74\) is open.
 
 
 \section{Expected methods}\label{sec:methods}

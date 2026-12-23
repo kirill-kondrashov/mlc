@@ -198,6 +198,8 @@ SATELLITE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+exists_satellite\b", re.MUL
 SATELLITE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_satellite\b", re.MULTILINE)
 INVERSE_BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_inverse_branch\b", re.MULTILINE)
 PAIR_NEST_THEOREM = re.compile(r"^\s*theorem\s+limits_land_together\b", re.MULTILINE)
+WAKE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_wakeNest\b", re.MULTILINE)
+AIRPLANE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_airplane_nest\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1396,6 +1398,12 @@ PROGRESS_MILESTONES = (
     ("Two periodic rays that are limits of nested pairs of rays land together: if both land at repelling points and the first n "
      "critical values are not between the pairs, the two landing points are equal",
      PAIR_NEST_THEOREM, 1),
+    ("The pull-backs of a wake along a pair of periodic angles: the pairs of parameter rays land together at every level, the wakes "
+     "decrease, and every c of M in a wake is inside its dynamical pair, without exceptional parameters",
+     WAKE_NEST_THEOREM, 1),
+    ("The parameter rays 3/7 and 4/7 land at -7/4, the root of the primitive component of period 3, inside a nest of wakes; for c of M in "
+     "all these wakes the dynamical rays 3/7 and 4/7 land together if they land at repelling points",
+     AIRPLANE_NEST_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
