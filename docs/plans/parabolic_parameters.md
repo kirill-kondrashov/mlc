@@ -1,6 +1,13 @@
 # Plan: Lemma T at the parabolic parameters: the cusp 1/4 and the satellite roots
 
-**Part A is done in update 182** (`Mlc/Research/Cusp.lean`: `cardioidMap_ne_one`, `exists_open_connected_quarter`, `nonempty_parameterRealization_quarter`), without changes against the plan. Part B is open. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Part A is done in update 182** (`Mlc/Research/Cusp.lean`: `cardioidMap_ne_one`, `exists_open_connected_quarter`, `nonempty_parameterRealization_quarter`), without changes against the plan.
+**S1 and S2 are done in update 183**; S3–S6 are open.
+
+* S1: `Mlc/Research/RayPeriod.lean`, `CycleRoot.exists_ray`: if x^q = 1, *a* ray at z is fixed by nq doublings. This form does not say that the exact period is nq, and S4 does not need it.
+* S2: `Mlc/Foundations/FDynPetal.lean`, `parabolic_order` (i) and `parabolic_same_cycle` (ii). *Changed against the plan:* the petal is the image of a half plane Re w > R under w ↦ z₀ + v w^{−1/k}, not a sector,
+  and all estimates are on the half plane, where f^N is w ↦ w + 1 + u(w), |u| ≤ 1/8. Then Cauchy's inequality gives |(g^j)′(w₀)|² ≤ Re g^j(w₀) − R, so no asymptotic formula, no thinner sector and no injectivity of f^i on P are needed.
+
+ Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Lemma T holds
 

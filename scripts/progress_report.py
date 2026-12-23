@@ -191,6 +191,9 @@ ATTRACTING_MEM_THEOREM = re.compile(r"^\s*theorem\s+mem_mandelbrot_of_attracting
 INDIFFERENT_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent\b", re.MULTILINE)
 CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_cardioid_irrational\b", re.MULTILINE)
 CUSP_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter\b", re.MULTILINE)
+PETAL_THEOREM = re.compile(r"^\s*theorem\s+exists_iterate_mem_petal\b", re.MULTILINE)
+PARABOLIC_ORDER_THEOREM = re.compile(r"^\s*theorem\s+parabolic_order\b", re.MULTILINE)
+RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1364,6 +1367,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at the cusp 1/4 of the main cardioid, the first parabolic parameter: by the inequality of Yoccoz no limb is "
      "attached there, since the multiplier of the fixed point alpha has real part at most 1",
      CUSP_T_THEOREM, 1),
+    ("Foundations · the orbit of c enters every attracting petal of a parabolic cycle (Leau and Fatou): otherwise bounded inverse "
+     "branches on a half plane contradict Cauchy's inequality",
+     PETAL_THEOREM, 1),
+    ("Foundations · at a parabolic point of period n whose multiplier is a primitive q-th root of unity there are exactly q petals: "
+     "the zero of the nq-th iterate minus the identity has the order q + 1",
+     PARABOLIC_ORDER_THEOREM, 1),
+    ("The period of the rays at a repelling cycle of period n is given by their root of unity: if its q-th power is 1, a ray at the "
+     "cycle is fixed by nq doublings",
+     RAY_PERIOD_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

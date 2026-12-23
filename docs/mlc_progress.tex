@@ -528,6 +528,15 @@ multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Th
 So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
 The other parabolic parameters, the roots of the satellite and of the primitive components, stay open here.
 
+Two tools for the satellite roots are in Lean. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
+(\texttt{FDynPetal.lean}, \texttt{exists\_iterate\_mem\_petal}; Leau and Fatou). A petal is the image of a half plane \(\operatorname{Re}w>R\)
+under \(\psi(w)=z+vw^{-1/k}\), where \(f_c^N\) becomes \(g(w)=w+1+o(1)\). If the orbit of \(c\) misses the petal, all inverse branches of the
+iterates along it exist on the half plane and are bounded; by Cauchy's inequality their derivative at \(g^j(w_0)\) is \(O(1/j)\), but
+\((g^j)'(w_0)=O(\sqrt j)\), and the product is the constant \(\psi'(w_0)\ne0\). Hence there is at most one parabolic cycle, and at a point of exact period
+\(n\) with a primitive \(q\)-th root of unity as multiplier there are exactly \(q\) petals (\texttt{parabolic\_order}). Second, if the root of unity
+\(\sigma\) of the rays at a repelling point of period \(n\) satisfies \(\sigma^q=1\), a ray at this point is fixed by \(nq\) doublings
+(\texttt{RayPeriod.lean}).
+
 
 \section{Expected methods}\label{sec:methods}
 
