@@ -2,8 +2,10 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
+* **The next plan** (Lemma T at the irrational points of the main cardioid by the Yoccoz inequality, question Q36; not started) is in
+  [`docs/plans/cardioid_limbs.md`](docs/plans/cardioid_limbs.md). Read it first.
 * **The last plan** (every repelling periodic point is the landing point of a periodic ray: done in update 179, question Q39 is answered) is in
-  [`docs/plans/repelling_rays.md`](docs/plans/repelling_rays.md); read its section "Result" first. There is no next plan yet.
+  [`docs/plans/repelling_rays.md`](docs/plans/repelling_rays.md); read its section "Result".
 * The plan before it (Lemma T at every Misiurewicz parameter with a rational ray: done in update 178) is in
   [`docs/plans/lemma_t_all_misiurewicz.md`](docs/plans/lemma_t_all_misiurewicz.md); the proof is in [`docs/plans/misiurewicz_itineraries.md`](docs/plans/misiurewicz_itineraries.md).
 * The plan before it (Lemma T at the branch point x_1: done in update 177) is in [`docs/plans/lemma_t_x1.md`](docs/plans/lemma_t_x1.md).
