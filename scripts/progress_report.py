@@ -186,6 +186,9 @@ REPELLING_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_ray_lands_of_repelling
 FALLS_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_falls_repelling\b", re.MULTILINE)
 YOCCOZ_INEQUALITY_THEOREM = re.compile(r"^\s*theorem\s+yoccoz_inequality\b", re.MULTILINE)
 CARDIOID_MEM_THEOREM = re.compile(r"^\s*theorem\s+paramOfMultiplier_mem\b", re.MULTILINE)
+RAY_TURN_THEOREM = re.compile(r"^\s*theorem\s+RayTurn\.mul_eq_mul\b", re.MULTILINE)
+ATTRACTING_MEM_THEOREM = re.compile(r"^\s*theorem\s+mem_mandelbrot_of_attracting\b", re.MULTILINE)
+INDIFFERENT_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent\b", re.MULTILINE)
 CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_cardioid_irrational\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1348,6 +1351,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at the irrational points of the main cardioid (Yoccoz): M retracts continuously onto the closed main cardioid, "
      "with every limb going to its root; an uncountable class, with Siegel discs and Cremer points",
      CARDIOID_T_THEOREM, 1),
+    ("All rays at a repelling periodic point turn about it at the same rate, and the turn is continuous in c in M: disjoint curves "
+     "that are invariant under the linear map turn by the same amount",
+     RAY_TURN_THEOREM, 1),
+    ("A cycle with a multiplier of modulus less than 1 forces c to be in M: outside M the inverse branches along the cycle would map "
+     "a bounded domain into itself with an expanding fixed point",
+     ATTRACTING_MEM_THEOREM, 1),
+    ("Lemma T holds at every parameter with an irrationally indifferent cycle (Yoccoz), of any period: near it the multiplier and the "
+     "turns of the rays give a local retraction of M",
+     INDIFFERENT_T_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

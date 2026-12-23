@@ -86,6 +86,8 @@ import Mlc.Research.ItineraryCell
 import Mlc.Research.MisiurewiczGood
 import Mlc.Research.RepellingRays
 import Mlc.Research.YoccozInequality
+import Mlc.Research.RayTurn
+import Mlc.Research.IndifferentCycle
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.ContractionModel

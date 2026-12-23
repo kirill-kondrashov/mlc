@@ -1,6 +1,6 @@
 # Plan: Lemma T at every parameter with an irrationally indifferent cycle
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 180. Not started. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Done in update 181**; see "Result" at the end. The text between is the plan as it was. Branch `lemma_t_misiurewicz`, after update 180. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Let f_{c₀}ⁿ(z₀) = z₀ with the multiplier λ₀, |λ₀| = 1, λ₀ not a root of unity. Then c₀ has arbitrarily small open neighbourhoods U with U ∩ M connected, so Lemma T holds at c₀.
 
@@ -115,3 +115,30 @@ theorem nonempty_parameterRealization_of_indifferent (hn : 1 ≤ n) (hz : (fc c)
 
 The parabolic parameters: at the roots of the limbs, of satellite and of primitive components, σ⁻¹(V) contains a whole limb or the cusp, and another argument is needed. The parameters with all cycles repelling, except those done before: finitely renormalizable ones need the
 parameter puzzle, and infinitely renormalizable ones are the open part of the conjecture. That a parameter of the theorem is on the boundary of exactly one hyperbolic component.
+
+## Result (update 181)
+
+All steps H1–H5 are in Lean, with the standard axioms only; the stop rule and the fallback were not used.
+
+| step | file | main statements |
+|---|---|---|
+| H3, turns | `Mlc/Foundations/FWindTurn.lean` | `turn_eq_of_disjoint` (from the probe) |
+| H3, turn of a ray | `Mlc/Research/YoccozInequality.lean` | `RayTurn`, `RayTurn.unique`, `RayTurn.of_log`, `exists_rayTurn` |
+| H3, H4 | `Mlc/Research/RayTurn.lean` | `RayTurn.mul_eq_mul`, `lands_eventually`, `RayTurn.eventually_near` |
+| H1, H2 | `Mlc/Foundations/FDynCycleContinuation.lean` | `exists_cycle_continuation`, `isOpen_image_multiplier`, `mem_mandelbrot_of_attracting` |
+| H4, H5 | `Mlc/Research/IndifferentCycle.lean` | `CycleRoot`, `continuousAt_cycleMap`, `isPreconnected_of_openMap`, `nonempty_parameterRealization_of_indifferent` |
+
+**Changes against the plan.**
+
+* Neither L nor p occurs. The turn is the number w = mL + 2πip itself, and σ(c) = λ e^{−w/m} off W. So no logarithm of λ on B is needed, and nothing depends on its choice.
+* H4: the turn is continuous in c, and σ(c) is an m-th root of unity with a fixed m; so σ is locally constant. The integer p is not followed.
+* H4: the bound f^Q(x) − f^Q(y) ≈ a(x − y), uniform in c, was inside the proof of `iterate_expansion`; it is now the lemma `iterate_sub_near`.
+* H1: `finite_multiplier` (any multiplier w ≠ 0, |w| ≠ 2ⁿ) replaces the special case w = 1, which is now a corollary (`finite_parabolic`).
+* Order of work, point 5: the irrational points of the main cardioid and `paramOfMultiplier_mem` are now cases of the general theorems. `CardioidRetraction.lean` keeps only the
+  retraction of M onto the main cardioid; its map is `cycleMap` for the fixed point α.
+
+**Source.** D. Schleicher, *On fibers and local connectivity of Mandelbrot and Multibrot sets*, <https://arxiv.org/abs/math/9902155>, Corollaries 4.2 and 5.3: the fibers are trivial at all boundary
+points of hyperbolic components, the roots included. This is stronger than the theorem here. Only the statements were read, not the proofs.
+
+**Limits.** The theorem is classical. It says nothing at the parabolic parameters. That the parameters of the theorem are the points of the boundaries of hyperbolic components with such a multiplier is not
+proved in Lean. No numerical test was made. The proof is checked by Lean; the text has no independent reader.

@@ -135,3 +135,7 @@ All steps P1–P7 are in Lean, with the standard axioms only; the stop rule was 
 without the factor N. A short web search found no other formalization; <https://github.com/girving/ray> has the connectedness of M in Lean.
 
 **Limits.** The theorem is classical. It says nothing at the roots of the limbs. p is not identified with the rotation number of α, and a limb is not identified with the part of M in a wake. The proof is checked by Lean; the text has no independent reader.
+
+**Later (update 181).** The theorem is now derived from the case of a cycle of any period ([`hyperbolic_components.md`](hyperbolic_components.md)). `LimbPt`,
+`isPreconnected_preimage_of_retraction`, `exists_open_connected_cardioid` and `nonempty_parameterRealization_cardioid` were removed; the retraction
+(`continuous_cardioidMap`) is kept.

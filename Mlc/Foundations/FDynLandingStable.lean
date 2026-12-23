@@ -10,7 +10,7 @@ Let `c₀ ∈ M` and let the dynamical ray of the periodic angle `ϑ` (`2^p ϑ �
 `z₀` with `|(f_{c₀}^p)'(z₀)| > 1`. For `c` near `c₀` the rays of `f_c` then stay almost `f_c^p`-invariant
 near the Julia set, uniformly in `c`:
 
-* `iterate_expansion`: `μ |x − y| ≤ |f_c^p x − f_c^p y|` on `B̄(z₀, ρ)` for `|c − c₀| < δ` (the mean value
+* `iterate_sub_near`, `iterate_expansion`: `μ |x − y| ≤ |f_c^p x − f_c^p y|` on `B̄(z₀, ρ)` for `|c − c₀| < δ` (the mean value
   inequality for `f_c^p(w) − a w`, `a = (f_{c₀}^p)'(z₀)`, with the derivative `∏ 2 f_c^j(w)` continuous
   in `(c, w)`);
 * `arc_contract`: if `F` expands by `μ` on a ball, `C` is connected, `F(C) ⊆ D`, any two points of `D`
@@ -52,23 +52,19 @@ lemma continuous_iterDeriv (p : ℕ) : Continuous (iterDeriv p) := by
   rw [h2]
   exact continuous_const.mul h
 
-/-- **Uniform expansion near a repelling point**: if `|(f_{c₀}^p)'(z₀)| > 1`, there are `μ > 1`,
-`ρ > 0`, `δ > 0` with `μ |x − y| ≤ |f_c^p x − f_c^p y|` for `|c − c₀| < δ`, `x, y ∈ B̄(z₀, ρ)`. -/
-theorem iterate_expansion {c0 z0 : ℂ} {p : ℕ} (h : 1 < ‖deriv ((fc c0)^[p]) z0‖) :
-    ∃ μ : ℝ, 1 < μ ∧ ∃ ρ : ℝ, 0 < ρ ∧ ∃ δ : ℝ, 0 < δ ∧ ∀ c : ℂ, ‖c - c0‖ < δ →
-      ∀ x y : ℂ, ‖x - z0‖ ≤ ρ → ‖y - z0‖ ≤ ρ → μ * ‖x - y‖ ≤ ‖(fc c)^[p] x - (fc c)^[p] y‖ := by
+/-- **`f_c^p` is close to the linear map with the slope `a = (f_{c₀}^p)'(z₀)`**, uniformly in `c` near `c₀`, on a ball about `z₀`. -/
+theorem iterate_sub_near (c0 z0 : ℂ) (p : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ ρ : ℝ, 0 < ρ ∧ ∃ δ : ℝ, 0 < δ ∧ ∀ c : ℂ, ‖c - c0‖ < δ →
+    ∀ x y : ℂ, ‖x - z0‖ ≤ ρ → ‖y - z0‖ ≤ ρ → ‖(fc c)^[p] x - (fc c)^[p] y - deriv ((fc c0)^[p]) z0 * (x - y)‖ ≤ ε * ‖x - y‖ := by
   set a : ℂ := deriv ((fc c0)^[p]) z0 with ha
   have haD : a = iterDeriv p (c0, z0) := by rw [ha, deriv_iterate_fc]; rfl
-  set ε0 : ℝ := (‖a‖ - 1) / 2 with hε0
-  have hε0pos : 0 < ε0 := by rw [hε0]; linarith
-  have hev : ∀ᶠ q in 𝓝 (c0, z0), dist (iterDeriv p q) a < ε0 := by
+  have hev : ∀ᶠ q in 𝓝 (c0, z0), dist (iterDeriv p q) a < ε := by
     have := (continuous_iterDeriv p).continuousAt (x := (c0, z0))
     rw [haD]
-    exact this.eventually (Metric.ball_mem_nhds _ hε0pos)
+    exact this.eventually (Metric.ball_mem_nhds _ hε)
   obtain ⟨ε', hε', hP⟩ := Metric.eventually_nhds_iff.1 hev
-  refine ⟨(‖a‖ + 1) / 2, by linarith, ε' / 2, by linarith, ε', hε', ?_⟩
+  refine ⟨ε' / 2, by linarith, ε', hε', ?_⟩
   intro c hc x y hx hy
-  have hbd : ∀ w ∈ closedBall z0 (ε' / 2), ‖iterDeriv p (c, w) - a‖ ≤ ε0 := by
+  have hbd : ∀ w ∈ closedBall z0 (ε' / 2), ‖iterDeriv p (c, w) - a‖ ≤ ε := by
     intro w hw
     have hw' : ‖w - z0‖ ≤ ε' / 2 := by simpa [dist_eq_norm] using hw
     have : dist (c, w) (c0, z0) < ε' := by
@@ -84,16 +80,19 @@ theorem iterate_expansion {c0 z0 : ℂ} {p : ℕ} (h : 1 < ‖deriv ((fc c0)^[p]
     exact (h1.sub h2).hasDerivWithinAt
   have key := (convex_closedBall z0 (ε' / 2)).norm_image_sub_le_of_norm_hasDerivWithin_le hG
     hbd (mem_closedBall_iff_norm.2 hy) (mem_closedBall_iff_norm.2 hx)
-  have hsplit : (fc c)^[p] x - (fc c)^[p] y =
-      a * (x - y) + (((fc c)^[p] x - a * x) - ((fc c)^[p] y - a * y)) := by ring
-  have h1 : ‖a * (x - y)‖ - ‖((fc c)^[p] x - a * x) - ((fc c)^[p] y - a * y)‖ ≤
-      ‖(fc c)^[p] x - (fc c)^[p] y‖ := by
-    rw [hsplit]
-    have := norm_sub_norm_le (a * (x - y)) (-(((fc c)^[p] x - a * x) - ((fc c)^[p] y - a * y)))
-    rw [norm_neg, sub_neg_eq_add] at this
-    exact this
-  rw [norm_mul] at h1
-  have hε : ε0 = ‖a‖ - (‖a‖ + 1) / 2 := by rw [hε0]; ring
+  rwa [show (fc c)^[p] x - (fc c)^[p] y - a * (x - y) = ((fc c)^[p] x - a * x) - ((fc c)^[p] y - a * y) by ring]
+
+/-- **Uniform expansion near a repelling point**: if `|(f_{c₀}^p)'(z₀)| > 1`, there are `μ > 1`,
+`ρ > 0`, `δ > 0` with `μ |x − y| ≤ |f_c^p x − f_c^p y|` for `|c − c₀| < δ`, `x, y ∈ B̄(z₀, ρ)`. -/
+theorem iterate_expansion {c0 z0 : ℂ} {p : ℕ} (h : 1 < ‖deriv ((fc c0)^[p]) z0‖) :
+    ∃ μ : ℝ, 1 < μ ∧ ∃ ρ : ℝ, 0 < ρ ∧ ∃ δ : ℝ, 0 < δ ∧ ∀ c : ℂ, ‖c - c0‖ < δ →
+      ∀ x y : ℂ, ‖x - z0‖ ≤ ρ → ‖y - z0‖ ≤ ρ → μ * ‖x - y‖ ≤ ‖(fc c)^[p] x - (fc c)^[p] y‖ := by
+  set a : ℂ := deriv ((fc c0)^[p]) z0 with ha
+  obtain ⟨ρ, hρ, δ, hδ, H⟩ := iterate_sub_near c0 z0 p (ε := (‖a‖ - 1) / 2) (by linarith)
+  refine ⟨(‖a‖ + 1) / 2, by linarith, ρ, hρ, δ, hδ, fun c hc x y hx hy => ?_⟩
+  have h1 := H c hc x y hx hy
+  have h2 := norm_sub_norm_le (a * (x - y)) ((fc c)^[p] x - (fc c)^[p] y)
+  rw [norm_mul, norm_sub_rev (a * (x - y))] at h2
   nlinarith [norm_nonneg (x - y)]
 
 end Expansion

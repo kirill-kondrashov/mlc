@@ -1,7 +1,7 @@
 import Mlc.Research.RepellingRays
 import Mlc.Foundations.FDynLinearize
 import Mlc.Foundations.FKoebeTorusArea
-import Mlc.Foundations.FRiemLog
+import Mlc.Foundations.FWindTurn
 
 /-!
 # The Pommerenke–Levin–Yoccoz inequality
@@ -14,6 +14,8 @@ Proof. Let `F(s) = ψ(e^{2πiθ + e^s})`; the ray is the real axis. On a half st
 (`exists_linearization`), and `ζ = log φ(F)` satisfies `ζ(s) - ζ(s - T) = mL - 2πip`, `T = qm log 2`. On a rectangle of width `T` the function `ζ` is
 injective modulo the lattice `2πi ℤ + L ℤ`, since the period is exact (`eq_of_sheet`). So the area of the image is at most `2π Re L`, and the length–area
 inequality gives the result for `h`; then `h → π/2`. No extremal length and no quotient torus are used.
+
+The number `w = mL - 2πip` is a property of the ray: it is the limit of the change of `log (F(s) - z)` over one period (`RayTurn`, `exists_rayTurn`).
 -/
 
 open Complex Filter Topology Set Metric MeasureTheory
@@ -148,6 +150,15 @@ theorem exists_halfstrip (hc : c ∈ MandelbrotSet) {θ : ℝ} (hl : Lands c θ 
 
 /-! ## The sheets -/
 
+/-- The multiples of a period of an angle are periods. -/
+lemma exists_period_mul {θ : ℝ} {Q : ℕ} (h : ∃ j : ℤ, (2 : ℝ) ^ Q * θ = θ + j) (k : ℕ) : ∃ l : ℤ, (2 : ℝ) ^ (Q * k) * θ = θ + l := by
+  obtain ⟨j, hj⟩ := h
+  induction k with
+  | zero => exact ⟨0, by simp⟩
+  | succ k ih =>
+    obtain ⟨l, hl⟩ := ih
+    exact ⟨j + 2 ^ Q * l, by rw [mul_add, mul_one, pow_add]; push_cast; linear_combination 2 ^ Q * hl + hj⟩
+
 /-- **The exact period separates the sheets.** If the doubling map to the power `n` takes the point `s'` of the half strip to the point `s`, modulo `2πi`,
 and `s, s'` are less than one period apart, then `s = s'`. -/
 lemma eq_of_sheet {θ : ℝ} {Q n : ℕ} (hQ : 1 ≤ Q) {j k : ℤ} (hθ : (2 : ℝ) ^ Q * θ = θ + j)
@@ -226,6 +237,124 @@ lemma eq_of_sheet {θ : ℝ} {Q n : ℕ} (hQ : 1 ≤ Q) {j k : ℤ} (hθ : (2 : 
   exact Complex.exp_inj_of_neg_pi_lt_of_le_pi (by linarith [(abs_lt.1 hs).1]) (by linarith [(abs_lt.1 hs).2])
     (by linarith [(abs_lt.1 hs').1]) (by linarith [(abs_lt.1 hs').2]) hexp
 
+/-! ## The turn of a ray about its landing point -/
+
+/-- The change of a continuous logarithm of `F(s) - z` along the ray `F` over one step `T` tends to `w` at the landing point. For a ray of period
+`qm`, `T = qm log 2` and a fixed point `z` of `f^q` with the multiplier `e^L` this is `w = mL + 2πip` with an integer `p`. -/
+def RayTurn (c z : ℂ) (θ T : ℝ) (w : ℂ) : Prop := ∃ Λ : ℝ → ℂ, Continuous Λ ∧ (∀ s : ℝ, exp (Λ s) = rayF c θ s - z) ∧
+  Tendsto (fun s => Λ s - Λ (s - T)) atBot (𝓝 w)
+
+lemma rayF_ofReal (c : ℂ) (θ s : ℝ) : rayF c θ s = dynRay c θ (Real.exp (Real.exp s)) := by
+  rw [rayF, dynRay, paraRayPt, Complex.exp_add]
+  congr 1
+  push_cast; ring
+
+lemma exp_ofReal_re_pos (s : ℝ) : 0 < (exp (s : ℂ)).re := by rw [← Complex.ofReal_exp, ofReal_re]; exact Real.exp_pos s
+
+lemma tendsto_rayF {θ : ℝ} (hl : Lands c θ z) : Tendsto (fun s : ℝ => rayF c θ s) atBot (𝓝 z) := by
+  simp only [rayF_ofReal]
+  refine hl.comp (tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun s => Real.one_lt_exp_iff.2 (Real.exp_pos s)⟩)
+  simpa [Function.comp_def] using (Real.continuous_exp.tendsto 0).comp Real.tendsto_exp_atBot
+
+lemma differentiableOn_rayF (hc : c ∈ MandelbrotSet) (θ : ℝ) : DifferentiableOn ℂ (rayF c θ) {s | 0 < (exp s).re} :=
+  (isInvBottcher_psiU hc).differentiableOn_exp.comp (g := fun u => psiU c (exp u)) (f := fun s => ((2 * π * θ : ℝ) : ℂ) * I + exp s)
+    (by fun_prop) fun s hs => by show 0 < (((2 * π * θ : ℝ) : ℂ) * I + exp s).re; rwa [ray_arg_re]
+
+lemma rayF_ne (hc : c ∈ MandelbrotSet) {θ : ℝ} (hl : Lands c θ z) {s : ℂ} (hs : 0 < (exp s).re) : rayF c θ s ≠ z := fun e =>
+  (isInvBottcher_psiU hc).not_mem (exp (((2 * π * θ : ℝ) : ℂ) * I + exp s))
+    (by rw [Complex.norm_exp, ray_arg_re]; exact Real.one_lt_exp_iff.2 hs) (e ▸ landing_mem_K hc hl : rayF c θ s ∈ K c)
+
+lemma continuous_rayF (hc : c ∈ MandelbrotSet) (θ : ℝ) : Continuous fun s : ℝ => rayF c θ s :=
+  (differentiableOn_rayF hc θ).continuousOn.comp_continuous Complex.continuous_ofReal exp_ofReal_re_pos
+
+/-- One period of the ray is `f^Q`. -/
+lemma iterate_rayF_sub (hc : c ∈ MandelbrotSet) {θ : ℝ} {Q : ℕ} (hper : ∃ j : ℤ, (2 : ℝ) ^ Q * θ = θ + j) {s : ℂ} (hs : 0 < (exp s).re) :
+    (fc c)^[Q] (rayF c θ (s - ((Q * Real.log 2 : ℝ) : ℂ))) = rayF c θ s := by
+  obtain ⟨j, hθ⟩ := hper
+  have hexpT : exp ((Q * Real.log 2 : ℝ) : ℂ) = 2 ^ Q := by
+    rw [Complex.ofReal_mul, Complex.ofReal_natCast, Complex.exp_nat_mul, ← Complex.ofReal_exp, Real.exp_log two_pos]; norm_num
+  have h1 : 0 < (exp (s - ((Q * Real.log 2 : ℝ) : ℂ))).re := by
+    have e : exp (s - ((Q * Real.log 2 : ℝ) : ℂ)) = exp s / ((2 ^ Q : ℝ) : ℂ) := by rw [Complex.exp_sub, hexpT]; push_cast; rfl
+    rw [e, Complex.div_ofReal_re]; positivity
+  rw [iterate_rayF hc h1, rayF, Complex.exp_sub, hexpT, mul_add, mul_div_cancel₀ _ (pow_ne_zero _ two_ne_zero)]
+  have e : (2 : ℂ) ^ Q * (((2 * π * θ : ℝ) : ℂ) * I) = ((2 * π * θ : ℝ) : ℂ) * I + j * (2 * π * I) := by
+    have : (2 : ℂ) ^ Q * θ = θ + j := by exact_mod_cast hθ
+    push_cast; linear_combination (2 * π * I) * this
+  rw [e, show ((2 * π * θ : ℝ) : ℂ) * I + j * (2 * π * I) + exp s = ((2 * π * θ : ℝ) : ℂ) * I + exp s + j * (2 * π * I) by ring,
+    Complex.exp_add _ (j * (2 * π * I)), Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+lemma exists_rayLog (hc : c ∈ MandelbrotSet) {θ : ℝ} (hl : Lands c θ z) :
+    ∃ Λ : ℝ → ℂ, Continuous Λ ∧ ∀ s : ℝ, exp (Λ s) = rayF c θ s - z := by
+  set S : Set ℂ := {s : ℂ | -(π / 2) < s.im} ∩ {s : ℂ | s.im < π / 2} with hS
+  have hSre : ∀ s ∈ S, 0 < (exp s).re := fun s hs => by
+    rw [Complex.exp_re]; exact mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo hs)
+  have hreal : ∀ s : ℝ, (s : ℂ) ∈ S := fun s => ⟨by show -(π / 2) < (s : ℂ).im; rw [ofReal_im]; linarith [Real.pi_pos],
+    by show (s : ℂ).im < π / 2; rw [ofReal_im]; linarith [Real.pi_pos]⟩
+  obtain ⟨Λ, hΛd, hΛ⟩ := MLC.Foundations.Riem.exists_log_of_isSimplyConnected
+    ((isOpen_lt continuous_const Complex.continuous_im).inter (isOpen_lt Complex.continuous_im continuous_const))
+    (MLC.Foundations.Riem.isSimplyConnected_of_convex ((convex_halfSpace_im_gt _).inter (convex_halfSpace_im_lt _)) ⟨_, hreal 0⟩)
+    (((differentiableOn_rayF hc θ).mono hSre).sub_const z) fun s hs => sub_ne_zero.2 (rayF_ne hc hl (hSre s hs))
+  exact ⟨fun s => Λ s, hΛd.continuousOn.comp_continuous Complex.continuous_ofReal hreal, fun s => hΛ s (hreal s)⟩
+
+/-- The turn is unique. -/
+lemma RayTurn.unique {θ T : ℝ} {w w' : ℂ} (h : RayTurn c z θ T w) (h' : RayTurn c z θ T w') : w = w' := by
+  obtain ⟨Λ, hc, he, hw⟩ := h
+  obtain ⟨Λ', hc', he', hw'⟩ := h'
+  have key : ∀ s t : ℝ, Λ s - Λ' s = Λ t - Λ' t := fun s t =>
+    MLC.Foundations.Wind.eq_of_exp_eq_const (w := 1) (f := fun s => Λ s - Λ' s) isPreconnected_univ (hc.sub hc').continuousOn
+      (fun s _ => by rw [Complex.exp_sub, he, he', div_self (he s ▸ Complex.exp_ne_zero _)]) (mem_univ s) (mem_univ t)
+  exact tendsto_nhds_unique hw (hw'.congr fun s => by linear_combination -key s (s - T))
+
+/-- An injective holomorphic function with a zero at `z` is `(x - z) e^{κ(x)}` near `z`. -/
+lemma exists_log_factor {φ : ℂ → ℂ} {r : ℝ} (hr : 0 < r) (hφd : DifferentiableOn ℂ φ (ball z r)) (hφi : InjOn φ (ball z r)) (hφz : φ z = 0) :
+    ∃ (κ : ℂ → ℂ) (r' : ℝ), 0 < r' ∧ r' ≤ r ∧ ContinuousOn κ (ball z r') ∧ ∀ x ∈ ball z r', φ x = (x - z) * exp (κ x) := by
+  have hz := mem_ball_self (x := z) hr
+  have h0 : deriv φ z ≠ 0 := MLC.Foundations.Riem.deriv_ne_zero_of_injOn isOpen_ball hφd hφi hz
+  have hd : ContinuousOn (dslope φ z) (ball z r) :=
+    (continuousOn_dslope (isOpen_ball.mem_nhds hz)).2 ⟨hφd.continuousOn, hφd.differentiableAt (isOpen_ball.mem_nhds hz)⟩
+  have hsl : ∀ᶠ x in 𝓝 z, dslope φ z x / deriv φ z ∈ slitPlane := by
+    have h1 : ContinuousAt (fun x => dslope φ z x / deriv φ z) z := (hd.continuousAt (isOpen_ball.mem_nhds hz)).div_const _
+    exact h1.eventually_mem (isOpen_slitPlane.mem_nhds (by rw [dslope_same, div_self h0]; exact one_mem_slitPlane))
+  obtain ⟨r₁, hr₁, H⟩ := Metric.eventually_nhds_iff_ball.1 hsl
+  refine ⟨fun x => log (dslope φ z x / deriv φ z) + log (deriv φ z), min r r₁, lt_min hr hr₁, min_le_left _ _, ?_, fun x hx => ?_⟩
+  · exact (((hd.mono (ball_subset_ball (min_le_left _ _))).div_const _).clog fun x hx => H x (ball_subset_ball (min_le_right _ _) hx)).add
+      continuousOn_const
+  · rw [Complex.exp_add, Complex.exp_log (slitPlane_ne_zero (H x (ball_subset_ball (min_le_right _ _) hx))), Complex.exp_log h0, div_mul_cancel₀ _ h0]
+    have := sub_smul_dslope φ z x
+    rwa [smul_eq_mul, hφz, sub_zero, eq_comm] at this
+
+/-- The turn in a coordinate `φ` at `z`. -/
+lemma RayTurn.of_log (hc : c ∈ MandelbrotSet) {θ : ℝ} (hl : Lands c θ z) {φ : ℂ → ℂ} {r : ℝ} (hr : 0 < r) (hφd : DifferentiableOn ℂ φ (ball z r))
+    (hφi : InjOn φ (ball z r)) (hφz : φ z = 0) {ζ : ℝ → ℂ} {X T : ℝ} {w : ℂ} (hT : 0 ≤ T) (hζ : ContinuousOn ζ (Iio X))
+    (he : ∀ s < X, exp (ζ s) = φ (rayF c θ s)) (hw : ∀ s < X, ζ s - ζ (s - T) = w) : RayTurn c z θ T w := by
+  obtain ⟨κ, r', hr', -, hκ, hφκ⟩ := exists_log_factor hr hφd hφi hφz
+  obtain ⟨Λ, hΛ, hΛe⟩ := exists_rayLog hc hl
+  have hF := tendsto_rayF hl
+  obtain ⟨X₁, hX₁⟩ := eventually_atBot.1 (hF.eventually (ball_mem_nhds z hr'))
+  set Y := min X₁ (X - 1) with hY
+  have hYX : ∀ s ≤ Y, s < X ∧ rayF c θ s ∈ ball z r' := fun s hs =>
+    ⟨by linarith [hs.trans (min_le_right _ _)], hX₁ s (hs.trans (min_le_left _ _))⟩
+  have hκF : ContinuousOn (fun s : ℝ => κ (rayF c θ s)) (Iic Y) :=
+    hκ.comp (continuous_rayF hc θ).continuousOn fun s hs => (hYX s hs).2
+  have key : ∀ s ≤ Y, ∀ t ≤ Y, Λ s + κ (rayF c θ s) - ζ s = Λ t + κ (rayF c θ t) - ζ t := fun s hs t ht =>
+    MLC.Foundations.Wind.eq_of_exp_eq_const (w := 1) (f := fun s => Λ s + κ (rayF c θ s) - ζ s) isPreconnected_Iic
+      ((hΛ.continuousOn.add hκF).sub (hζ.mono fun s hs => (hYX s hs).1))
+      (fun s hs => by
+        have h1 := hφκ _ (hYX s hs).2
+        rw [Complex.exp_sub, Complex.exp_add, hΛe, he s (hYX s hs).1, ← h1, div_self]
+        rw [← he s (hYX s hs).1]; exact Complex.exp_ne_zero _) hs ht
+  refine ⟨Λ, hΛ, hΛe, ?_⟩
+  have hκz : Tendsto (fun s : ℝ => κ (rayF c θ s)) atBot (𝓝 (κ z)) :=
+    ((hκ.continuousAt (isOpen_ball.mem_nhds (mem_ball_self hr'))).tendsto).comp hF
+  have h2 := (hκz.comp (tendsto_atBot_add_const_right _ (-T) tendsto_id)).sub hκz |>.const_add w
+  rw [sub_self, add_zero] at h2
+  refine h2.congr' ?_
+  filter_upwards [eventually_le_atBot Y] with s hs
+  have h3 := key s hs (s - T) (by linarith)
+  have h4 := hw s (hYX s hs).1
+  simp only [Function.comp_apply, id_eq, ← sub_eq_add_neg]
+  linear_combination -h3 - h4
+
 /-! ## The inequality -/
 
 lemma RepBranch.hasDerivAt {h g : ℂ → ℂ} {R κ : ℝ} (B : RepBranch h g z R κ) (hh : Differentiable ℂ h) {x : ℂ} (hx : x ∈ ball z R) :
@@ -238,8 +367,8 @@ lemma RepBranch.hasDerivAt {h g : ℂ → ℂ} {R κ : ℝ} (B : RepBranch h g z
 theorem yoccoz_inequality_strip (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 ≤ m) (hz : (fc c)^[q] z = z) (hrep : 1 < ‖deriv ((fc c)^[q]) z‖)
     {θ : ℝ} (hper : ∃ j : ℤ, (2 : ℝ) ^ (q * m) * θ = θ + j) (hmin : ∀ i : ℕ, (∃ l : ℤ, (2 : ℝ) ^ i * θ = θ + l) → q * m ∣ i)
     (hl : Lands c θ z) {L : ℂ} (hL : exp L = deriv ((fc c)^[q]) z) {h : ℝ} (h0 : 0 < h) (hh : h < π / 2) :
-    ∃ p : ℤ, h * ‖m * L - 2 * π * I * p‖ ^ 2 ≤ π * (m * q * Real.log 2 * L.re) := by
-  obtain ⟨j, hθ⟩ := hper
+    ∃ w : ℂ, RayTurn c z θ (((q * m : ℕ) : ℝ) * Real.log 2) w ∧ exp w = exp (m * L) ∧ h * ‖w‖ ^ 2 ≤ π * (m * q * Real.log 2 * L.re) := by
+  obtain ⟨j, hθ⟩ := id hper
   have hψ := isInvBottcher_psiU hc
   have hq := one_le_of_repelling hrep
   have hQ : 1 ≤ q * m := Nat.mul_pos hq hm
@@ -271,8 +400,6 @@ theorem yoccoz_inequality_strip (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 �
   set T := ((q * m : ℕ) : ℝ) * Real.log 2 with hT
   have hTpos : 0 < T := by have : (1 : ℝ) ≤ ((q * m : ℕ) : ℝ) := by exact_mod_cast hQ
                            positivity
-  have hexpT : exp (T : ℂ) = 2 ^ (q * m) := by
-    rw [hT, Complex.ofReal_mul, Complex.ofReal_natCast, Complex.exp_nat_mul, ← Complex.ofReal_exp, Real.exp_log two_pos]; norm_num
   set X := min X₁ (Real.log (Real.cos h / 2 ^ (q * m))) with hX
   have hXs : ∀ s : ℂ, s.re < X → 2 ^ (q * m) * Real.exp s.re ≤ Real.cos h := fun s hs => by
     have h1 : Real.exp s.re ≤ Real.cos h / 2 ^ (q * m) := by
@@ -297,24 +424,11 @@ theorem yoccoz_inequality_strip (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 �
     have h2 := B.left_iter m fun i hi => hrR' (hOF _ h1 i hi)
     rw [← h2]
     congr 1
-    rw [← Function.iterate_mul, iterate_rayF hc (hOre _ h1), rayF, Complex.exp_sub, hexpT, mul_add, mul_div_cancel₀ _ (pow_ne_zero _ two_ne_zero)]
-    have e : (2 : ℂ) ^ (q * m) * (((2 * π * θ : ℝ) : ℂ) * I) = ((2 * π * θ : ℝ) : ℂ) * I + j * (2 * π * I) := by
-      have : (2 : ℂ) ^ (q * m) * θ = θ + j := by exact_mod_cast hθ
-      push_cast; linear_combination (2 * π * I) * this
-    rw [e, show ((2 * π * θ : ℝ) : ℂ) * I + j * (2 * π * I) + exp s = ((2 * π * θ : ℝ) : ℂ) * I + exp s + j * (2 * π * I) by ring,
-      Complex.exp_add _ (j * (2 * π * I)), Complex.exp_int_mul_two_pi_mul_I, mul_one]
+    rw [← Function.iterate_mul]; exact (iterate_rayF_sub hc hper (hOre s hs)).symm
   -- the logarithm
-  have hzK : z ∈ K c := landing_mem_K hc hl
-  have hηd : DifferentiableOn ℂ (fun s => φ (rayF c θ s)) O := by
-    refine hφd.comp (hψ.differentiableOn_exp.comp (g := fun u => psiU c (exp u)) (f := fun s => ((2 * π * θ : ℝ) : ℂ) * I + exp s)
-      (by fun_prop) fun s hs => ?_) hOF0
-    show 0 < (((2 * π * θ : ℝ) : ℂ) * I + exp s).re
-    rw [ray_arg_re]; exact hOre s hs
-  have hη0 : ∀ s ∈ O, φ (rayF c θ s) ≠ 0 := fun s hs e => by
-    rw [← hφz] at e
-    have h1 := hφi (hOF0 s hs) (mem_ball_self hr) e
-    refine hψ.not_mem (exp (((2 * π * θ : ℝ) : ℂ) * I + exp s)) ?_ (h1 ▸ hzK : rayF c θ s ∈ K c)
-    rw [Complex.norm_exp, ray_arg_re]; exact Real.one_lt_exp_iff.2 (hOre s hs)
+  have hηd : DifferentiableOn ℂ (fun s => φ (rayF c θ s)) O := hφd.comp ((differentiableOn_rayF hc θ).mono hOre) hOF0
+  have hη0 : ∀ s ∈ O, φ (rayF c θ s) ≠ 0 := fun s hs e =>
+    rayF_ne hc hl (hOre s hs) (hφi (hOF0 s hs) (mem_ball_self hr) (e.trans hφz.symm))
   have hOne : O.Nonempty := ⟨((X - 1 : ℝ) : ℂ), by show ((X - 1 : ℝ) : ℂ).re < X; rw [ofReal_re]; linarith, by simpa using h0⟩
   obtain ⟨ζ, hζd, hζ⟩ := MLC.Foundations.Riem.exists_log_of_isSimplyConnected hOo
     (MLC.Foundations.Riem.isSimplyConnected_of_convex hOc hOne) hηd hη0
@@ -383,12 +497,37 @@ theorem yoccoz_inequality_strip (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 �
     have := hp ((a + T : ℝ) + t * I) ⟨by show (((a + T : ℝ) : ℂ) + t * I).re < X; simp; linarith, by simpa using ht⟩
     rw [← this]; congr 2; push_cast; ring
   have hfin := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 (hLA.trans hU)
-  refine ⟨-p, ?_⟩
-  rw [show (m * L - 2 * π * I * ((-p : ℤ) : ℂ) : ℂ) = m * L + p * (2 * π * I) by push_cast; ring]
+  have hOr : ∀ s : ℝ, s < X → (s : ℂ) ∈ O := fun s hs => ⟨by show (s : ℂ).re < X; rwa [ofReal_re], by simpa using h0⟩
+  refine ⟨m * L + p * (2 * π * I), ?_, by rw [Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one], ?_⟩
+  · exact RayTurn.of_log hc hl hr hφd hφi hφz (ζ := fun s : ℝ => ζ s) hTpos.le
+      (hζd.continuousOn.comp Complex.continuous_ofReal.continuousOn hOr) (fun s hs => hζ s (hOr s hs))
+      fun s hs => by have := hp s (hOr s hs); push_cast; exact this
   have h3 : 2 * h * ‖m * L + p * (2 * π * I)‖ ^ 2 ≤ 2 * π * L.re * T := by
     rwa [← mul_div_assoc, div_le_iff₀ hTpos] at hfin
   rw [hT] at h3; push_cast at h3
   linarith
+
+/-- **The Pommerenke–Levin–Yoccoz inequality for the turn of a ray.** Let `c ∈ M`, let `z` be a fixed point of `f_c^q` with the multiplier `λ`,
+`|λ| > 1`, and let a ray of exact period `qm` land at `z`. Then the ray has a turn `w` over one period, `e^w = λ^m` and
+`|w|² ≤ 2 m q log 2 · log |λ|`. -/
+theorem exists_rayTurn (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 ≤ m) (hz : (fc c)^[q] z = z) (hrep : 1 < ‖deriv ((fc c)^[q]) z‖)
+    {θ : ℝ} (hper : ∃ j : ℤ, (2 : ℝ) ^ (q * m) * θ = θ + j) (hmin : ∀ i : ℕ, (∃ l : ℤ, (2 : ℝ) ^ i * θ = θ + l) → q * m ∣ i)
+    (hl : Lands c θ z) : ∃ w : ℂ, RayTurn c z θ (((q * m : ℕ) : ℝ) * Real.log 2) w ∧ exp w = deriv ((fc c)^[q]) z ^ m ∧
+      ‖w‖ ^ 2 ≤ 2 * (m * q * Real.log 2 * Real.log ‖deriv ((fc c)^[q]) z‖) := by
+  have hpi := Real.pi_pos
+  set l := deriv ((fc c)^[q]) z with hlam
+  have hL : exp (log l) = l := Complex.exp_log (norm_pos_iff.1 (by linarith))
+  obtain ⟨w, hw, he, -⟩ := yoccoz_inequality_strip hc hm hz hrep hper hmin hl hL (h := 1) one_pos (by linarith [Real.pi_gt_three])
+  refine ⟨w, hw, by rw [he, Complex.exp_nat_mul, hL], ?_⟩
+  set A := m * q * Real.log 2 * Real.log ‖l‖ with hA
+  have hall : ∀ h, 0 < h → h < π / 2 → h * ‖w‖ ^ 2 ≤ π * A := fun h h0 hh => by
+    obtain ⟨w', hw', -, h1⟩ := yoccoz_inequality_strip hc hm hz hrep hper hmin hl hL h0 hh
+    rwa [hw'.unique hw, Complex.log_re] at h1
+  have hlim : Tendsto (fun h => h * ‖w‖ ^ 2) (𝓝[<] (π / 2)) (𝓝 (π / 2 * ‖w‖ ^ 2)) :=
+    ((continuous_id.mul continuous_const).tendsto (π / 2)).mono_left nhdsWithin_le_nhds
+  have := le_of_tendsto hlim (by
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (by positivity : 0 < π / 2))] with h h1 h2 using hall h h2 h1)
+  nlinarith
 
 /-- **The Pommerenke–Levin–Yoccoz inequality.** Let `c ∈ M`, let `z` be a fixed point of `f_c^q` with the multiplier `e^L`, `|e^L| > 1`, and let a ray
 of exact period `qm` land at `z`. Then `|mL - 2πip|² ≤ 2 m q log 2 · Re L` for an integer `p`. -/
@@ -396,28 +535,13 @@ theorem yoccoz_inequality (hc : c ∈ MandelbrotSet) {q m : ℕ} (hm : 1 ≤ m) 
     {θ : ℝ} (hper : ∃ j : ℤ, (2 : ℝ) ^ (q * m) * θ = θ + j) (hmin : ∀ i : ℕ, (∃ l : ℤ, (2 : ℝ) ^ i * θ = θ + l) → q * m ∣ i)
     (hl : Lands c θ z) {L : ℂ} (hL : exp L = deriv ((fc c)^[q]) z) :
     ∃ p : ℤ, ‖m * L - 2 * π * I * p‖ ^ 2 ≤ 2 * (m * q * Real.log 2 * L.re) := by
-  have hpi := Real.pi_pos
-  have hn : ∀ p : ℤ, ‖m * L - 2 * π * I * p‖ ^ 2 = (m * L.re) ^ 2 + (2 * π) ^ 2 * |m * L.im / (2 * π) - p| ^ 2 := fun p => by
-    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, sq_abs]
-    simp
-    field_simp
-  -- the nearest integer does it for every `h`
-  set p := round (m * L.im / (2 * π)) with hp
-  have hle : ∀ p' : ℤ, ‖m * L - 2 * π * I * p‖ ^ 2 ≤ ‖m * L - 2 * π * I * p'‖ ^ 2 := fun p' => by
-    rw [hn, hn]
-    have := round_le (m * L.im / (2 * π)) p'
-    gcongr
-  refine ⟨p, ?_⟩
-  set W := ‖m * L - 2 * π * I * p‖ ^ 2 with hW
-  set A := m * q * Real.log 2 * L.re with hA
-  have hall : ∀ h, 0 < h → h < π / 2 → h * W ≤ π * A := fun h h0 hh => by
-    obtain ⟨p', hp'⟩ := yoccoz_inequality_strip hc hm hz hrep hper hmin hl hL h0 hh
-    exact (mul_le_mul_of_nonneg_left (hle p') h0.le).trans hp'
-  have hlim : Tendsto (fun h => h * W) (𝓝[<] (π / 2)) (𝓝 (π / 2 * W)) :=
-    ((continuous_id.mul continuous_const).tendsto (π / 2)).mono_left nhdsWithin_le_nhds
-  have := le_of_tendsto hlim (by
-    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (by positivity : 0 < π / 2))] with h h1 h2 using hall h h2 h1)
-  nlinarith
+  obtain ⟨w, -, he, h⟩ := exists_rayTurn hc hm hz hrep hper hmin hl
+  rw [← hL, ← Complex.exp_nat_mul] at he
+  obtain ⟨p, rfl⟩ := Complex.exp_eq_exp_iff_exists_int.1 he
+  refine ⟨-p, ?_⟩
+  rw [← hL, Complex.norm_exp, Real.log_exp] at h
+  convert h using 4
+  push_cast; ring
 
 end
 

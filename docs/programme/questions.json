@@ -695,7 +695,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the points c = l/2 - l^2/4 with |l| <= 1, l not a root of unity: the irrational points of the boundary of the main cardioid (uncountably many, with Siegel discs and Cremer points) and interior points; the roots of the limbs are not included",
+   "subclass": "the points c = l/2 - l^2/4 with |l| = 1, l not a root of unity: the irrational points of the boundary of the main cardioid (uncountably many, with Siegel discs and Cremer points); the roots of the limbs are not included",
    "by": "proof",
    "evidence": [
     "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); the theorem is classical. The original papers of Hubbard and Petersen (1993) were not opened; the constant agrees with the form quoted in arXiv:2504.19081, with one cycle of rays",
@@ -703,7 +703,7 @@
     "done: Koenigs' linearization at an attracting fixed point (Mlc/Foundations/FDynLinearize.lean, exists_linearization) and the length-area estimate on a torus (Mlc/Foundations/FKoebeTorusArea.lean, length_area, volume_le_of_lattice)",
     "done: the Pommerenke-Levin-Yoccoz inequality for a repelling cycle of any period, c in M (Mlc/Research/YoccozInequality.lean, yoccoz_inequality). The integer p is not identified with a rotation number, and the number of cycles of rays is not used",
     "done: the closed main cardioid is in M (Mlc/Research/MainCardioid.lean, paramOfMultiplier_mem)",
-    "answer: yes (Mlc/Research/CardioidRetraction.lean, nonempty_parameterRealization_cardioid_irrational). M retracts continuously onto the closed main cardioid, and the map is locally constant off it (continuous_cardioidMap, cardioidMap_eventually_eq); the preimages of small convex sets are small and connected (exists_open_connected_cardioid). Lemma T stays open: at the roots of the limbs, and off the main cardioid except at the parameters done before"
+    "answer: yes (Mlc/Research/CardioidRetraction.lean, nonempty_parameterRealization_cardioid_irrational). M retracts continuously onto the closed main cardioid, and the map is locally constant off it (continuous_cardioidMap, cardioidMap_eventually_eq). Since update 181 the theorem is the case of a fixed point of the answer to Q40. Lemma T stays open at the roots of the limbs"
    ],
    "lean": [
     "Mlc/Foundations/FDynLinearize.lean",
@@ -712,7 +712,9 @@
     "Mlc/Research/MainCardioid.lean",
     "Mlc/Research/CardioidRetraction.lean"
    ],
-   "children": []
+   "children": [
+    "Q40"
+   ]
   },
   {
    "id": "Q37",
@@ -884,6 +886,33 @@
     "Mlc/Foundations/FDynTractCount.lean",
     "Mlc/Foundations/FDynRepelling.lean",
     "Mlc/Research/RepellingRays.lean"
+   ],
+   "children": []
+  },
+  {
+   "id": "Q40",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Does Lemma T hold at every parameter with an irrationally indifferent cycle, that is, at the points of the boundaries of all hyperbolic components whose multiplier is not a root of unity?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "subclass",
+   "subclass": "every c such that f_c has a cycle whose multiplier has modulus 1 and is not a root of unity (uncountably many parameters of the boundary of M); the parabolic parameters are not included",
+   "by": "proof",
+   "evidence": [
+    "the plan and its result are in docs/plans/hyperbolic_components.md. The theorem is classical (Yoccoz); a stronger statement, trivial fibers at all boundary points of hyperbolic components, the roots included, is in Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Corollaries 4.2 and 5.3). Hyperbolic components do not occur in the Lean statement; that these parameters are the points of their boundaries is not proved in Lean",
+    "done: disjoint curves that tend to 0 and are invariant under x -> ax turn by the same amount over one period (Mlc/Foundations/FWindTurn.lean, turn_eq_of_disjoint)",
+    "done: the turn of a ray at a repelling point and its inequality (Mlc/Research/YoccozInequality.lean, RayTurn, exists_rayTurn); all rays at one point turn at the same rate, and the turn is continuous in c in M (Mlc/Research/RayTurn.lean, RayTurn.mul_eq_mul, RayTurn.eventually_near). It is not proved that the periods of the rays are equal",
+    "done: the holomorphic continuation of a cycle, its multiplier is an open map, and c is in M if a cycle has a multiplier of modulus less than 1 (Mlc/Foundations/FDynCycleContinuation.lean, exists_cycle_continuation, isOpen_image_multiplier, mem_mandelbrot_of_attracting)",
+    "answer: yes (Mlc/Research/IndifferentCycle.lean, nonempty_parameterRealization_of_indifferent). Near c_0 the map cycleMap, the multiplier where its modulus is at most 1 and the root of unity of the rays elsewhere, is continuous on M; the preimages of small discs are small, open and connected (isPreconnected_of_openMap, exists_open_connected_of_indifferent). Lemma T stays open: at the parabolic parameters, and at the parameters with all cycles repelling except those done before"
+   ],
+   "lean": [
+    "Mlc/Foundations/FWindTurn.lean",
+    "Mlc/Foundations/FDynCycleContinuation.lean",
+    "Mlc/Research/YoccozInequality.lean",
+    "Mlc/Research/RayTurn.lean",
+    "Mlc/Research/IndifferentCycle.lean"
    ],
    "children": []
   }

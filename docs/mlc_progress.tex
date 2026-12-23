@@ -503,11 +503,23 @@ logarithmic coordinate the end of a half strip about the ray goes into a small d
 (\texttt{FDynLinearize.lean}) and a logarithm, a rectangle of the length of one period is mapped injectively modulo the lattice
 \(2\pi i\mathbb Z+L\mathbb Z\), since the period is exact; the length--area method compares the areas (\texttt{FKoebeTorusArea.lean}).
 For \(c\in M\) off the closed main cardioid \(W\) the inequality at \(\alpha\) gives a root of unity near the multiplier of \(\alpha\). It is unique and
-locally constant, because the rays at \(\alpha\) have a common period and land stably. So \(M\) has a continuous retraction onto \(W\) that is locally
-constant off \(W\) (\texttt{CardioidRetraction.lean}, \texttt{continuous\_cardioidMap}); that \(W\subset M\) is proved in \texttt{MainCardioid.lean}. Since \(M\) is
-connected, the preimages of convex sets are connected, and they are small near \(c\), because the fibre of \(c\) is one point. Neither the puzzle nor
+locally constant (see the next paragraph). So \(M\) has a continuous retraction onto \(W\) that is locally
+constant off \(W\) (\texttt{CardioidRetraction.lean}, \texttt{continuous\_cardioidMap}); that \(W\subset M\) is proved in \texttt{MainCardioid.lean}. Neither the puzzle nor
 parameter rays are used. So Lemma~T holds at these points (\texttt{nonempty\_parameterRealization\_cardioid\_irrational}). At the roots of the
 limbs the argument gives nothing, and Lemma~T stays open.
+
+The same holds for a cycle of any period (question Q40): if \(f_c\) has a cycle whose multiplier has modulus \(1\) and is not a root of unity,
+Lemma~T holds at \(c\) (\texttt{IndifferentCycle.lean}, \texttt{nonempty\_parameterRealization\_of\_indifferent}). This is again a theorem of
+Yoccoz; classically these are the points with such a multiplier on the boundaries of all hyperbolic components, which is not proved in Lean and not
+used. Let \(z\) be the continuation of a point of the cycle, \(n\) its period and \(\lambda\) its multiplier. For a ray of period \(nm\) that lands
+at \(z\) let \(w\) be the change of \(\log(\gamma-z)\) along the ray \(\gamma\) over one period, in the limit at \(z\); then \(e^w=\lambda^m\). The
+inequality alone does not determine \(w\) for \(n\ge5\). But \(w/m\) is the same for all rays at \(z\), because disjoint curves that are invariant under a
+linear map turn by the same amount (\texttt{FWindTurn.lean}, \texttt{RayTurn.lean}), and \(w\) is continuous in \(c\in M\), because the end of the ray
+moves uniformly. So \(\sigma=\lambda e^{-w/m}\) is a locally constant root of unity, near \(\lambda\) by the inequality; where \(|\lambda|\le1\) put
+\(\sigma=\lambda\). Near the parameter \(\sigma\) is continuous on \(M\). The multiplier is an open map, and \(|\lambda|\le1\) implies \(c\in M\)
+(\texttt{FDynCycleContinuation.lean}). Hence a part of the preimage of a small disc that is open and closed in it and does not contain the parameter
+would contain a fibre of \(\sigma\) that is open and closed in \(M\); this is impossible, since \(M\) is connected. At the parabolic parameters the
+argument gives nothing.
 
 
 \section{Expected methods}\label{sec:methods}
