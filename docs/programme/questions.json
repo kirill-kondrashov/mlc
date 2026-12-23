@@ -820,7 +820,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the landing points of the dyadic parameter rays in (9/56, 15/56) and in (5/12, 7/12), and of the rays in (9/56, 15/56) that fall on the angle 1/3: infinitely many parameters of the boundary of M; and the parameters inside the pair (9/56, 15/56) whose critical value falls on the fixed point of the rays 1/7, 2/7, 4/7, where three rays land; and the landing point of the rays 9/56, 11/56, 15/56; and, since update 178, every Misiurewicz parameter at which a rational dynamical ray lands at the critical value (classically all of them)",
+   "subclass": "the landing points of the dyadic parameter rays in (9/56, 15/56) and in (5/12, 7/12), and of the rays in (9/56, 15/56) that fall on the angle 1/3: infinitely many parameters of the boundary of M; and the parameters inside the pair (9/56, 15/56) whose critical value falls on the fixed point of the rays 1/7, 2/7, 4/7, where three rays land; and the landing point of the rays 9/56, 11/56, 15/56; and, since update 179, every Misiurewicz parameter, that is, every c whose critical value falls on a repelling cycle (countably many)",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/lemma_t_misiurewicz.md. These parameters are countable, so the question does not close Lemma T; mathematically the answer is classical (Douady-Hubbard, Schleicher)",
@@ -837,7 +837,8 @@
     "done: every Misiurewicz parameter with a rational ray at the critical value is good (Mlc/Research/MisiurewiczGood.lean, RayAtValue.goodParam, nonempty_parameterRealization_misiurewicz; nonempty_parameterRealization_of_paraRay for the landing point of a rational parameter ray that is not parabolic). The proof uses itineraries of angles, not the Hubbard tree: docs/plans/misiurewicz_itineraries.md",
     "done: separation of the critical orbit (Mlc/Research/AngleItinerary.lean, AngleSeparation.lean, exists_node_pairs, exists_sector_word). The inverse branches of doubling are increasing maps of the line. A word that returns to a pair of angles maps both arcs between them into themselves, so each arc has a periodic angle with the itinerary of the word; two different loops give one off the critical orbit. For three angles the middle arc gives one pair for all the angles of a sector",
     "done: itineraries and landing points at c (Mlc/Research/ItineraryLanding.lean, RayAtValue.landing_eq, RayAtValue.same_of_lands), by the exterior parameters of the ray that lands at c; and the domain of a cell, on which an iterate of f_c is a bijection (Mlc/Research/ItineraryCell.lean, SectorCell.bij_step, SectorCell.trivialFibre)",
-    "missing: that a rational ray lands at the critical value of every Misiurewicz parameter. This is the classical theorem that every repelling periodic point is the landing point of a periodic ray (Douady; Milnor, Dynamics in One Complex Variable, section 18); it is not in the repository"
+    "done: every repelling periodic point of f_c, c in M, is the landing point of a periodic ray (Mlc/Research/RepellingRays.lean, exists_ray_lands_of_repelling), a classical theorem of Douady and Yoccoz. For a component W of a disc minus K, G(x) is at most the share of W in the area of a disc about x times the maximum of G on W there (Mlc/Foundations/FDynTract.lean, tract_le, by the maximum principle). So two points of the orbit of a contracting inverse branch are in one component (FDynTractCount.lean, exists_same_component); the path between them lifts to the logarithmic coordinate, and Montel's theorem gives the landing point",
+    "answer: yes (nonempty_parameterRealization_of_falls_repelling). If the critical value falls on a repelling cycle, a rational ray lands at it and Lemma T holds at c, without a hypothesis on rays. These parameters are countable, so Lemma T stays open. The hypothesis that the cycle is repelling is in the question; it is not proved that every preperiodic c with 0 not periodic satisfies it"
    ],
    "lean": [
     "Mlc/Foundations/FDynConverseLanding.lean",
@@ -866,7 +867,11 @@
     "Mlc/Research/AngleSeparation.lean",
     "Mlc/Research/ItineraryLanding.lean",
     "Mlc/Research/ItineraryCell.lean",
-    "Mlc/Research/MisiurewiczGood.lean"
+    "Mlc/Research/MisiurewiczGood.lean",
+    "Mlc/Foundations/FDynTract.lean",
+    "Mlc/Foundations/FDynTractCount.lean",
+    "Mlc/Foundations/FDynRepelling.lean",
+    "Mlc/Research/RepellingRays.lean"
    ],
    "children": []
   }

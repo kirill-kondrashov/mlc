@@ -614,7 +614,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/OneCell", "Research/BranchPointX1", "Research/ExteriorItinerary",
          "Research/RootThirdCycle", "Research/RootNotTip",
          "Research/AngleItinerary", "Research/AngleSeparation", "Research/ItineraryLanding",
-         "Research/ItineraryCell", "Research/MisiurewiczGood"),
+         "Research/ItineraryCell", "Research/MisiurewiczGood", "Research/RepellingRays"),
     ),
     Obj(
         "wave",
@@ -775,6 +775,9 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Two points of the critical orbit of a Misiurewicz", "copies"),
     ("At a Misiurewicz parameter with a rational ray two", "copies"),
     ("Lemma T holds at every Misiurewicz parameter at which", "copies"),
+    ("Two components of a disc off", "copies"),
+    ("Every repelling periodic point of f_c", "copies"),
+    ("Lemma T holds at every Misiurewicz parameter without", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

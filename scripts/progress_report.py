@@ -181,6 +181,9 @@ X1_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_x1\b", re.
 NODE_PAIRS_THEOREM = re.compile(r"^\s*theorem\s+exists_node_pairs\b", re.MULTILINE)
 SAME_LANDING_THEOREM = re.compile(r"^\s*theorem\s+landing_eq_periodic\b", re.MULTILINE)
 MISIUREWICZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_misiurewicz\b", re.MULTILINE)
+RECURRENCE_THEOREM = re.compile(r"^\s*theorem\s+exists_same_component\b", re.MULTILINE)
+REPELLING_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_ray_lands_of_repelling\b", re.MULTILINE)
+FALLS_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_falls_repelling\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1324,6 +1327,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at every Misiurewicz parameter at which a rational dynamical ray lands at the critical value: there is one cell "
      "at each marked point, given by itineraries",
      MISIUREWICZ_THEOREM, 1),
+    ("Two components of a disc off the filled Julia set coincide along the orbit of a contracting inverse branch: the "
+     "maximum principle bounds Green's function by the share of the area at each scale, and disjoint components have shares of sum at most 4",
+     RECURRENCE_THEOREM, 1),
+    ("Every repelling periodic point of f_c, c in M, is the landing point of a periodic ray (Douady, Yoccoz): a recurrent path off "
+     "the filled Julia set is lifted to the logarithmic coordinate; no hyperbolic metric and no linearization",
+     REPELLING_RAY_THEOREM, 1),
+    ("Lemma T holds at every Misiurewicz parameter without a hypothesis on rays: it is enough that the critical value falls on a "
+     "repelling cycle",
+     FALLS_REPELLING_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

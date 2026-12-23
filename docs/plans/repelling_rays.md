@@ -1,6 +1,6 @@
 # Plan: every repelling periodic point is the landing point of a periodic ray (question Q39, last hypothesis)
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 178. Not started. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Done in update 179**; see "Result" at the end. The text between is the plan as it was. Branch `lemma_t_misiurewicz`, after update 178. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Let c ∈ M, f = f_c, f^q(z) = z, |(f^q)'(z)| > 1. Then there are θ and m ≥ 1 with 2^m θ ≡ θ (mod 1) such that the dynamical ray θ lands at z.
 
@@ -112,3 +112,28 @@ theorem nonempty_parameterRealization_of_falls_repelling (hq : 1 ≤ q) (hz : (f
 
 That a cycle on which the critical value falls is repelling. Q39 has "repelling" in its text, so it is not needed there. If c is only assumed preperiodic with 0 not periodic, one has to exclude attracting and indifferent cycles; the repository has only
 "no multiplier is 1" (`deriv_iterate_ne_one`). Then the hypothesis |(f^q)'(z)| > 1 stays in the statement.
+
+## Result (update 179)
+
+All steps R1–R6 are in Lean, with the standard axioms only; the stop rule was not used.
+
+| step | file | main statements |
+|---|---|---|
+| R2 | `Mlc/Foundations/FDynTract.lean` | `le_circleAverage` (from the probe), `lintegral_ball_mono_of_circles`, `tract_le` |
+| R3 | `Mlc/Foundations/FDynTractCount.lean` | `le_prod_share`, `exists_same_component` |
+| R1 | `Mlc/Foundations/FDynRepelling.lean` | `exists_repelling_branch`, `mem_closure_compl_K_of_repelling`, `exists_recurrent_path` |
+| R4, R5 | `Mlc/Research/RepellingRays.lean` | `RepBranch.lift_unique`, `RepBranch.exists_lands`, `exists_ray_lands_of_repelling` |
+| R6 | the same file | `exists_lands_of_iterate`, `nonempty_parameterRealization_of_falls_repelling` |
+
+**Changes against the plan.**
+
+* R1: the inverse branch is only Lipschitz, by the expansion; that it is holomorphic is not used.
+* R2: the integration over ρ compares two integrals over the disc, G(x) and 1_W G, circle by circle in polar coordinates; no value of an integral over the radius is computed.
+* R3: no choice of one n and no suprema. The bound G ≤ C ∏ a_n(j) is proved by induction on the scale, and the product over the N indices is compared with (4/N)^{NL}.
+* R4: injectivity of f^Q near a point is not needed. If p = g^m(s) at t₀ and h^m(p) = s, the points h^i(p(t)), i ≤ m, are in D for t near t₀, so p = g^m(s) near t₀. The critical point does not occur.
+* The hypothesis 1 ≤ q is dropped: it follows from |(f^q)'(z)| > 1.
+
+**Check.** c = i follows from `nonempty_parameterRealization_of_falls_repelling` with q = 2, k = 1 and no hypothesis on rays (scratch file, not in the repository).
+
+**Limits.** The theorem is classical. It is proved for c ∈ M only. The number of rays at z and their common period are not given. "The cycle is repelling" stays a hypothesis: it is not proved that a preperiodic c with 0 not
+periodic satisfies it. Q39 is answered, Lemma T is not closed, since the parameters are countable.

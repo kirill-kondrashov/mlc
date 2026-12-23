@@ -84,6 +84,7 @@ import Mlc.Research.AngleSeparation
 import Mlc.Research.ItineraryLanding
 import Mlc.Research.ItineraryCell
 import Mlc.Research.MisiurewiczGood
+import Mlc.Research.RepellingRays
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

@@ -486,8 +486,14 @@ argument with three angles gives one pair of rays in each sector of a marked poi
 (\texttt{exists\_sector\_word}). For this cell an iterate of \(f_c\) has the required inverse branch (\texttt{ItineraryCell.lean}).
 Without a hypothesis on dynamical rays, Lemma~T holds at the landing point of every rational parameter ray that is not a parabolic parameter
 (\texttt{nonempty\_parameterRealization\_of\_paraRay}).
-Missing: that a rational ray lands at the critical value of every Misiurewicz polynomial. This is the classical theorem that every repelling
-periodic point is the landing point of a periodic ray.
+The hypothesis on the ray holds at every Misiurewicz parameter, by the classical theorem of Douady and Yoccoz: every repelling periodic point \(z\)
+of \(f_c\), \(c\in M\), is the landing point of a periodic ray (\texttt{RepellingRays.lean}, \texttt{exists\_ray\_lands\_of\_repelling}). Let \(W\) be a
+component of \(D\setminus K_c\), \(D\) a disc about \(z\). By the maximum principle Green's function at \(x\in W\) is at most the share of \(W\) in the area of a
+disc about \(x\), times the maximum on \(W\) there (\texttt{FDynTract.lean}). Disjoint components have small shares, but along the inverse branch \(g\) at \(z\)
+Green's function decreases only by a constant factor; so \(w\) and \(g^m(w)\) are in one component for some \(w\) and \(m\ge1\)
+(\texttt{FDynTractCount.lean}). The path between them is lifted to the logarithmic coordinate, where \(g^m\) is an affine contraction. Its fixed point is
+the angle, and by Montel's theorem the ray lands at \(z\). So Lemma~T holds at every \(c\) whose critical value falls on a repelling cycle
+(\texttt{nonempty\_parameterRealization\_of\_falls\_repelling}). These parameters are countable: this answers the question, and Lemma~T stays open.
 
 
 \section{Expected methods}\label{sec:methods}

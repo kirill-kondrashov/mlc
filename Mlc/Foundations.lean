@@ -223,6 +223,9 @@ import Mlc.Foundations.FDynStar
 import Mlc.Foundations.FDynExteriorLanding
 import Mlc.Foundations.FDynExteriorLimit
 import Mlc.Foundations.FDynConverseLanding
+import Mlc.Foundations.FDynTract
+import Mlc.Foundations.FDynTractCount
+import Mlc.Foundations.FDynRepelling
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull
