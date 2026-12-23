@@ -2,8 +2,10 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
+* **The next plan** (Lemma T at the parabolic parameters: the cusp 1/4 and the satellite roots; not started) is in
+  [`docs/plans/parabolic_parameters.md`](docs/plans/parabolic_parameters.md). Read it first.
 * **The last plan** (Lemma T at every parameter with an irrationally indifferent cycle: done in update 181, question Q40 is answered) is in
-  [`docs/plans/hyperbolic_components.md`](docs/plans/hyperbolic_components.md); read its section "Result" first. There is no next plan yet.
+  [`docs/plans/hyperbolic_components.md`](docs/plans/hyperbolic_components.md); read its section "Result".
 * The plan before it (Lemma T at the irrational points of the main cardioid by the Yoccoz inequality: done in update 180, question Q36 is answered) is in
   [`docs/plans/cardioid_limbs.md`](docs/plans/cardioid_limbs.md); read its section "Result".
 * The plan before it (every repelling periodic point is the landing point of a periodic ray: done in update 179, question Q39 is answered) is in
