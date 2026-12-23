@@ -1,6 +1,9 @@
 # Plan: Lemma T at the branch point x_1, then at every Misiurewicz parameter (question Q39)
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 176. Rules (builds, registration, report): the **Rules** section of
+**Part 1 is done (update 177): Lemma T holds at x_1, `nonempty_parameterRealization_x1` (`Mlc/Research/RootNotTip.lean`), without hypotheses.** Part 2: B1 is in Lean, B2 is a paper
+proof (not reviewed), [`misiurewicz_good.md`](misiurewicz_good.md); it is not in Lean. What changed against the plan is in the section "Result" at the end; the text between is the plan as it was.
+
+Branch `lemma_t_misiurewicz`, after update 176. Rules (builds, registration, report): the **Rules** section of
 [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md). Nothing in the steps below is in Lean unless it is named as such.
 
 ## What update 176 gives
@@ -60,3 +63,16 @@ Now a statement on one map with a finite, not periodic critical orbit. All cycle
 3. B1 in Lean, B2 on paper. No Lean for B2 without a written proof.
 
 Lean traps met in update 176: `e ▸ h` on statements with `Lands` or `Tendsto` runs into a timeout, use `rw … at h`; `h.lp_eq` fails for `h : Tendsto …`, write `Lands.lp_eq h`; pipe the output of `lake env lean` through `head`, one failed field lookup prints hundreds of lines.
+
+## Result (update 177)
+
+* **B1 first.** `TrivialFibre.of_cell` (`OneCell.lean`): one cell with its region in the domain of an inverse branch of an iterate is enough. So the recursions over the levels in X2–X4 (D_3, D_4, T_2, …,
+  `StarData` with a gap e_0) are not needed.
+* **X2** (`BranchPointX1.lean`, `TipX1.cycle`). U = strip between D_1 and D_2, V = {x ∈ side(D_2) | f³(x) ∈ side(D_2)}, f³ : V → U bijective; q and q' = f³(q) are in V and fixed by f⁶, so q' = q (`eq_of_fixed_of_branch`).
+* **X3** (`trivialFibre_q`): the same U, one cell with the pairs T_0 and the opposite of T_1.
+* **X4** (`trivialFibre_alpha`): the pairs C_0, B_0, A_0 at the cycle of q; U is the domain of the old star (`StarData.star_domain`, `exists_star`), whose pair A_1 lands at 0.
+* **X1** (`RootNotTip.lean`, `x1_ne_root`). The rays 5/63, 40/63 instead of 10/63, 17/63: on the exterior side ξ < 10/63 they are on different sides of the critical rays, so no itinerary is needed there. "Same itinerary ⇒ same landing point" is
+  `landing_eq_of_itinerary` (`ExteriorItinerary.lean`).
+* **The case where 10/63 lands at r₀** needed that α is the only parabolic point of period dividing 6 of f_{r₀}. Fatou's theorem is not in the repository; `eq_alpha_of_parabolic` (`RootThirdCycle.lean`) proves it by a computation modulo 31.
+
+**Next:** have the proof in `misiurewicz_good.md` checked, then decide on a formalization; it needs the local connectivity of J and the Hubbard tree of a Misiurewicz map, which are not in the repository.

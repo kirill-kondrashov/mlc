@@ -131,16 +131,17 @@ lemma exists_sqrt_sub {R V : Set ℂ} (hR : IsPreconnected R) (hRb : ¬ Bornolog
 
 /-! ## The landing points -/
 
-/-- **Outside `M`, periodic rays on one side of the critical rays land at a fixed point.** Let `c = R_ξ(r)`, `r > 1`, and
-let `E_j` be continued rays of `f_c` of angles `θ_j ∈ (ξ/2, ξ/2 + 1/2)` that land at the points `z_j` of a cycle,
-`f(z_j) = z_{j+1}`, `z_p = z_0`, `z_{p+1} = z_1`, with `|(f^p)'(z_0)| > 1`. Then `f(z_0) = z_0`. -/
-theorem fc_eq_self_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {θ : ℕ → ℝ} {E : ℕ → ℝ → ℂ}
+/-- **The branch of the inverse of `f_c` given by one side of the critical rays.** Let `c = R_ξ(r)`, `r > 1`, and let `E_j` be continued
+rays of `f_c` of angles `θ_j ∈ (ξ/2, ξ/2 + 1/2)` that land at `z_j`. On the domain `{G < G(c)}` there is a branch `Q` of the inverse of
+`f_c`, which maps this domain into itself, with `Q(f(z_j)) = z_j` for all `j`. -/
+theorem exists_branch_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {θ : ℕ → ℝ} {E : ℕ → ℝ → ℂ}
     {z : ℕ → ℂ} (hθ : ∀ j, ξ / 2 < θ j ∧ θ j < ξ / 2 + 1 / 2) (hEc : ∀ j, ContinuousOn (E j) (Ioi 1))
     (hEl : ∀ j, Tendsto (E j) (𝓝[>] 1) (𝓝 (z j)))
     (hEr : ∀ j, ∀ s : ℝ, Real.exp (green_function c 0) < s → E j s = dynRay c (θ j) s)
-    (hEg : ∀ j, ∀ s : ℝ, 1 < s → green_function c (E j s) = Real.log s) (hz : ∀ j, fc c (z j) = z (j + 1))
-    {p : ℕ} (hp0 : z p = z 0) (hp1 : z (p + 1) = z 1) (hrep : 1 < ‖deriv ((fc c)^[p]) (z 0)‖) :
-    fc c (z 0) = z 0 := by
+    (hEg : ∀ j, ∀ s : ℝ, 1 < s → green_function c (E j s) = Real.log s) :
+    0 < green_function c 0 ∧ ∃ Q : ℂ → ℂ, DifferentiableOn ℂ Q {x | green_function c x < 2 * green_function c 0} ∧
+      MapsTo Q {x | green_function c x < 2 * green_function c 0} {x | green_function c x < 2 * green_function c 0} ∧
+      (∀ x, green_function c x < 2 * green_function c 0 → fc c (Q x) = x) ∧ ∀ j, Q (fc c (z j)) = z j := by
   -- the levels
   have hcM : c ∉ MandelbrotSet := hcξ ▸ paraRay_mem hr
   have hcray : dynRay c ξ r = c := by have := dynRay_paraRay (θ := ξ) hr; rwa [hcξ] at this
@@ -263,14 +264,16 @@ theorem fc_eq_self_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = 
   set D : Set ℂ := {x | green_function c x < 2 * green_function c 0} with hD
   have hDc : IsPreconnected D := isPreconnected_sublevel_green (by linarith)
   have hDo : IsOpen D := isOpen_lt (continuous_green_function c) continuous_const
-  have hzD : ∀ j, z j ∈ D := fun j => by show green_function c (z j) < 2 * green_function c 0; rw [hzG]; linarith
   have hDR : D ⊆ Rᶜ := fun x hx hxR => absurd (hRG x hxR) (not_le.2 hx)
-  set V := connectedComponentIn Rᶜ (z 1) with hV
-  have hz1 : z 1 ∈ Rᶜ := hDR (hzD 1)
-  have hDV : D ⊆ V := hDc.subset_connectedComponentIn (hzD 1) hDR
+  set V := connectedComponentIn Rᶜ (fc c (z 0)) with hV
+  have hfz : fc c (z 0) ∈ D := by
+    show green_function c (fc c (z 0)) < 2 * green_function c 0
+    rw [PuzzleBase.green_fc, hzG]; linarith
+  have hz1 : fc c (z 0) ∈ Rᶜ := hDR hfz
+  have hDV : D ⊆ V := hDc.subset_connectedComponentIn hfz hDR
   have hTV : ∀ x ∈ T, fc c x ∈ V := fun x hx =>
     (hTc.image _ (continuous_fc c).continuousOn).subset_connectedComponentIn
-      ⟨z 0, hFT 0 (hzF 0), hz 0⟩ (by rintro _ ⟨y, hy, rfl⟩; exact hTR y hy) (mem_image_of_mem _ hx)
+      ⟨z 0, hFT 0 (hzF 0), rfl⟩ (by rintro _ ⟨y, hy, rfl⟩; exact hTR y hy) (mem_image_of_mem _ hx)
   have hVo : IsOpen V := hRcl.isOpen_compl.connectedComponentIn
   obtain ⟨q, hqd, hq⟩ := exists_sqrt_sub hRc hRb hcR hVo (isConnected_connectedComponentIn_iff.2 hz1)
     (fun x hx => connectedComponentIn_subset _ _ hx)
@@ -297,13 +300,32 @@ theorem fc_eq_self_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = 
     have hx' : green_function c x < 2 * green_function c 0 := hx
     show green_function c (Q x) < 2 * green_function c 0
     linarith
-  have hQz : ∀ j, Q (z (j + 1)) = z j := fun j => by rw [← hz]; exact hQT _ (hFT j (hzF j))
+  exact ⟨hG0, Q, hQd.mono hDV, hQD, fun x hx => hfQ x (hDV hx), fun j => hQT _ (hFT j (hzF j))⟩
+
+/-- **Outside `M`, periodic rays on one side of the critical rays land at a fixed point.** Let `c = R_ξ(r)`, `r > 1`, and
+let `E_j` be continued rays of `f_c` of angles `θ_j ∈ (ξ/2, ξ/2 + 1/2)` that land at the points `z_j` of a cycle,
+`f(z_j) = z_{j+1}`, `z_p = z_0`, `z_{p+1} = z_1`, with `|(f^p)'(z_0)| > 1`. Then `f(z_0) = z_0`. -/
+theorem fc_eq_self_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {θ : ℕ → ℝ} {E : ℕ → ℝ → ℂ}
+    {z : ℕ → ℂ} (hθ : ∀ j, ξ / 2 < θ j ∧ θ j < ξ / 2 + 1 / 2) (hEc : ∀ j, ContinuousOn (E j) (Ioi 1))
+    (hEl : ∀ j, Tendsto (E j) (𝓝[>] 1) (𝓝 (z j)))
+    (hEr : ∀ j, ∀ s : ℝ, Real.exp (green_function c 0) < s → E j s = dynRay c (θ j) s)
+    (hEg : ∀ j, ∀ s : ℝ, 1 < s → green_function c (E j s) = Real.log s) (hz : ∀ j, fc c (z j) = z (j + 1))
+    {p : ℕ} (hp0 : z p = z 0) (hp1 : z (p + 1) = z 1) (hrep : 1 < ‖deriv ((fc c)^[p]) (z 0)‖) :
+    fc c (z 0) = z 0 := by
+  obtain ⟨hG0, Q, hQd, hQD, hfQ, hQT⟩ := exists_branch_of_exterior hr hcξ hθ hEc hEl hEr hEg
+  set D : Set ℂ := {x | green_function c x < 2 * green_function c 0} with hD
+  have hDc : IsPreconnected D := isPreconnected_sublevel_green (by linarith)
+  have hDo : IsOpen D := isOpen_lt (continuous_green_function c) continuous_const
+  have hzD : ∀ j, z j ∈ D := fun j => by
+    show green_function c (z j) < 2 * green_function c 0
+    rw [green_landing_zero (hEl j) (hEg j)]; linarith
+  have hQz : ∀ j, Q (z (j + 1)) = z j := fun j => by rw [← hz]; exact hQT j
   -- the iterate `Q^p`
   have hQk : ∀ k, DifferentiableOn ℂ Q^[k] D := by
     intro k
     induction k with
     | zero => exact differentiableOn_id
-    | succ k ih => rw [Function.iterate_succ']; exact (hQd.mono hDV).comp ih (hQD.iterate k)
+    | succ k ih => rw [Function.iterate_succ']; exact hQd.comp ih (hQD.iterate k)
   have hQkz : ∀ k j, Q^[k] (z (j + k)) = z j := by
     intro k
     induction k with
@@ -315,7 +337,7 @@ theorem fc_eq_self_of_exterior {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = 
     | zero => intro x _; rfl
     | succ k ih =>
       intro x hx
-      rw [Function.iterate_succ_apply, Function.iterate_succ_apply', hfQ _ (hDV (hQD.iterate k hx)), ih x hx]
+      rw [Function.iterate_succ_apply, Function.iterate_succ_apply', hfQ _ (hQD.iterate k hx), ih x hx]
   have h0 : Q^[p] (z 0) = z 0 := by have := hQkz p 0; rwa [zero_add, hp0] at this
   have h1 : Q^[p] (z 1) = z 1 := by have := hQkz p 1; rwa [add_comm, hp1] at this
   have hd : HasDerivAt Q^[p] (deriv Q^[p] (z 0)) (z 0) :=

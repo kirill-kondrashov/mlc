@@ -175,6 +175,9 @@ I_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_I\b", 
 CONVERSE_LANDING_THEOREM = re.compile(r"^\s*theorem\s+paraRay_lands_of_dynRay_lands\b", re.MULTILINE)
 RAY_NEST_THEOREM = re.compile(r"^\s*theorem\s+NestBase\.exists_nest\b", re.MULTILINE)
 GOOD_NHD_THEOREM = re.compile(r"^\s*theorem\s+GoodParam\.exists_nhd\b", re.MULTILINE)
+ONE_CELL_THEOREM = re.compile(r"^\s*theorem\s+TrivialFibre\.of_cell\b", re.MULTILINE)
+ONE_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+eq_alpha_of_parabolic\b", re.MULTILINE)
+X1_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_x1\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1300,6 +1303,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at branch points of M: near the landing point of every dyadic parameter ray in (9/56, 15/56) there are "
      "parameters where three parameter rays land and every return budget has a realization",
      BRANCH_THEOREM, 1),
+    ("One cell at a repelling periodic point is enough: if an iterate of f_c has an inverse branch on a connected domain that "
+     "contains the region of one cell, the pull-backs of the cell shrink to the point",
+     ONE_CELL_THEOREM, 1),
+    ("The root of the 1/3-limb has one parabolic cycle of period dividing 6, the fixed point α; the proof is a Bezout identity "
+     "between polynomials of degree 60 modulo 31, checked by the kernel, and does not use Fatou's theorem",
+     ONE_PARABOLIC_THEOREM, 1),
+    ("Lemma T holds at the landing point of the parameter rays 9/56, 11/56, 15/56, the tip of the satellite copy of period 3 "
+     "in the 1/3-limb: the point is not the root of the limb, and one cell at α and one at the cycle of the ray 10/63 are enough",
+     X1_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

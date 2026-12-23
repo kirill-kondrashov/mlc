@@ -27,7 +27,9 @@ Done in Lean, without `sorry` and with the standard axioms only:
   `exists_branch_point` (three rays). Here the certificate of the original plan is back, as a condition on one map (`TrivialFibre`), and it is enough for any
   number of rays. See [`lemma_t_x1.md`](lemma_t_x1.md).
 
-**Not done:** A6.4 (the branch point x_1 itself); all of Part B. B4 has no written proof, so the stop rule of the plan applies: the series ends with Theorem A
+* **Update 177, x_1** (A6.4): `RootNotTip.lean`, `nonempty_parameterRealization_x1`.
+
+**Not done:** Part B. At the time B4 had no written proof (now there is one, not reviewed: [`misiurewicz_good.md`](misiurewicz_good.md)), so the stop rule of the plan applies: the series ends with Theorem A
 (one ray) and the families.
 
 ## What changed against the plan
@@ -45,7 +47,7 @@ Consequence: for a new family one has to give only a pair around ϑ that lands t
 
 ## What is left
 
-* **Several rays at c₀**: done in update 176, except for x_1, whose plan is [`lemma_t_x1.md`](lemma_t_x1.md).
+* **Several rays at c₀**: done in update 176, and at x_1 in update 177, see [`lemma_t_x1.md`](lemma_t_x1.md).
 * **More dyadic angles.** The weak form holds on (1/7, 2/7). The open form needs inner pairs at α for c outside C_0 = (9/56, 15/56); the star `StarData` is special to C_0. A smaller first gap e_0
   would do for c in C_k; the shape of the pull-back A_{k+1} depends on the position of c.
 * **Part B** (every Misiurewicz parameter): rational pairs close to every ray that lands on a repelling cycle of f_{c₀}.

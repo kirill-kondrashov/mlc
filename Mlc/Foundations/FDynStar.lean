@@ -487,24 +487,23 @@ theorem isPreconnected_star (D : StarData c ψ u v w α) :
     · refine ⟨43 / 28, 23 / 14, 4 / 7 + 1, φ', rfl, by linarith, by linarith, by norm_num, by norm_num,
         tendsto_extRay_add_one D.l₄, fun ξ t h1 h2 ht => hin 1 1 ξ t ht ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> push_cast <;> linarith
 
-/-- **Rigidity at the star.** The only point of `K_c` that is not inside any of the pairs `A_k`, `B_k`, `C_k` is the repelling
-fixed point `α`. -/
-theorem eq_of_star (D : StarData c ψ u v w α) (hrep : 1 < ‖2 * α‖) (hx : Outer c ψ u v w x) : x = α := by
+/-- The domain `S = {x ∈ Out A_1 | f(x) ∈ Out A_0 ∩ Out B_0}` of the star. -/
+def starS (c : ℂ) (ψ : ℂ → ℂ) (u v : ℕ → ℂ) : Set ℂ := {x | OutA ψ u (0 + 1) x ∧ OutA ψ u 0 (fc c x) ∧ OutB ψ v 0 (fc c x)}
+
+/-- The domain `U = Out A_0 ∩ Out B_0 ∩ Out C_0` of the star. -/
+def starU (ψ : ℂ → ℂ) (u v w : ℕ → ℂ) : Set ℂ := {x | OutA ψ u 0 x ∧ OutB ψ v 0 x ∧ OutC ψ w 0 x}
+
+/-- **`f` maps `S ⊆ U` bijectively onto `U`, without critical point.** -/
+theorem star_domain (D : StarData c ψ u v w α) : IsOpen (starS c ψ u v) ∧ IsOpen (starU ψ u v w) ∧ starS c ψ u v ⊆ starU ψ u v w ∧
+    InjOn (fc c) (starS c ψ u v) ∧ fc c '' starS c ψ u v = starU ψ u v w ∧ ∀ y ∈ starS c ψ u v, deriv (fc c) y ≠ 0 := by
   have hz := starE_zero
   have h1 := starE_succ 0
   rw [zero_add, hz] at h1
-  have horb : ∀ k, Outer c ψ u v w ((fc c)^[k] x) := by
-    intro k
-    induction k with
-    | zero => exact hx
-    | succ k ih => rw [Function.iterate_succ_apply']; exact D.outer_fc ih
   have hfc : Continuous (fc c) := continuous_fc c
   have hd : ∀ x, deriv (fc c) x = 2 * x := fun x => by
     have h : HasDerivAt (fun x : ℂ => x ^ 2 + c) (2 * x) x := by simpa using (hasDerivAt_pow 2 x).add_const c
     exact h.deriv
-  set S := {x | OutA ψ u (0 + 1) x ∧ OutA ψ u 0 (fc c x) ∧ OutB ψ v 0 (fc c x)} with hS
-  set U := {x | OutA ψ u 0 x ∧ OutB ψ v 0 x ∧ OutC ψ w 0 x} with hU
-  have hSU : S ⊆ U := by
+  have hSU : starS c ψ u v ⊆ starU ψ u v w := by
     rintro y ⟨h1', h2, h3⟩
     refine ⟨?_, ?_, ?_⟩
     · exact PtSide.mono D.inv D.mem (by rw [zero_add]; linarith) (by rw [zero_add]; linarith) (by linarith)
@@ -529,7 +528,7 @@ theorem eq_of_star (D : StarData c ψ u v w α) (hrep : 1 < ‖2 * α‖) (hx : 
       · have := PtSide.map_fc D.inv D.mem (by linarith) (D.c₁ 0) (D.c₂ 0) hi
         rw [e1, e2, D.fc_w] at this
         exact D.not_bothB this h3
-  have himg : fc c '' S = U := by
+  have himg : fc c '' starS c ψ u v = starU ψ u v w := by
     refine Subset.antisymm ?_ ?_
     · rintro _ ⟨y, ⟨h1', h2, h3⟩, rfl⟩
       exact ⟨h2, h3, D.outC_fc h1'⟩
@@ -537,12 +536,7 @@ theorem eq_of_star (D : StarData c ψ u v w α) (hrep : 1 < ‖2 * α‖) (hx : 
       obtain ⟨y', hy', rfl⟩ : y ∈ fc c '' {x | OutA ψ u (0 + 1) x} := by rw [D.image_outA]; exact h3
       exact ⟨y', ⟨hy', h1', h2⟩, rfl⟩
   have hwid : 4 / 7 + 4 * starE (0 + 1) + 1 < 8 / 7 - 4 * starE (0 + 1) + 1 / 2 := by rw [zero_add]; linarith
-  refine eq_fixed_of_orbit_mem (g := green_function c) (h := fc c) (S := S) (U := U)
-    (L := K c ∩ ({x | InA ψ u 1 x}ᶜ ∩ ({x | InB ψ v 1 x}ᶜ ∩ {x | InC ψ w 1 x}ᶜ)))
-    (by unfold fc; fun_prop) ?_ ?_ D.isPreconnected_star hSU ?_ himg ?_ (continuous_green_function c)
-    (green_function_nonneg c) PuzzleBase.green_fc (fun B => ⟨_, fun x hx => norm_le_of_green_le c hx⟩)
-    ⟨D.alpha_outA _, by rw [D.fix]; exact D.alpha_outA 0, by rw [D.fix]; exact D.alpha_outB 0⟩ D.fix (by rwa [hd])
-    (fun k => ?_) ?_ ?_ (fun k => ⟨(horb k).1, ((horb k).2 1).1, ((horb k).2 1).2.1, ((horb k).2 1).2.2⟩)
+  refine ⟨?_, ?_, hSU, ?_, himg, ?_⟩
   · exact (D.isOpen_outA _).inter (((D.isOpen_outA 0).preimage hfc).inter ((D.isOpen_outB 0).preimage hfc))
   · exact (D.isOpen_outA 0).inter ((D.isOpen_outB 0).inter (D.isOpen_outC 0))
   · exact (injOn_fc_ptSide D.inv D.mem hwid (D.a₂ _) (tendsto_extRay_add_one (D.a₁ _))).mono fun y hy => hy.1
@@ -552,6 +546,28 @@ theorem eq_of_star (D : StarData c ψ u v w α) (hrep : 1 < ‖2 * α‖) (hx : 
     subst hy0
     exact PtSide.not_neg_of_lt D.inv D.mem hwid (D.a₂ _) (tendsto_extRay_add_one (D.a₁ _)) h1'
       (by rw [neg_zero]; exact h1')
+
+lemma alpha_starS (D : StarData c ψ u v w α) : α ∈ starS c ψ u v :=
+  ⟨D.alpha_outA _, by rw [D.fix]; exact D.alpha_outA 0, by rw [D.fix]; exact D.alpha_outB 0⟩
+
+/-- **Rigidity at the star.** The only point of `K_c` that is not inside any of the pairs `A_k`, `B_k`, `C_k` is the repelling
+fixed point `α`. -/
+theorem eq_of_star (D : StarData c ψ u v w α) (hrep : 1 < ‖2 * α‖) (hx : Outer c ψ u v w x) : x = α := by
+  have horb : ∀ k, Outer c ψ u v w ((fc c)^[k] x) := by
+    intro k
+    induction k with
+    | zero => exact hx
+    | succ k ih => rw [Function.iterate_succ_apply']; exact D.outer_fc ih
+  have hd : ∀ x, deriv (fc c) x = 2 * x := fun x => by
+    have h : HasDerivAt (fun x : ℂ => x ^ 2 + c) (2 * x) x := by simpa using (hasDerivAt_pow 2 x).add_const c
+    exact h.deriv
+  obtain ⟨hSo, hUo, hSU, hinj, himg, hcrit⟩ := D.star_domain
+  refine eq_fixed_of_orbit_mem (g := green_function c) (h := fc c) (S := starS c ψ u v) (U := starU ψ u v w)
+    (L := K c ∩ ({x | InA ψ u 1 x}ᶜ ∩ ({x | InB ψ v 1 x}ᶜ ∩ {x | InC ψ w 1 x}ᶜ)))
+    (by unfold fc; fun_prop) hSo hUo D.isPreconnected_star hSU hinj himg hcrit (continuous_green_function c)
+    (green_function_nonneg c) PuzzleBase.green_fc (fun B => ⟨_, fun x hx => norm_le_of_green_le c hx⟩)
+    D.alpha_starS D.fix (by rwa [hd])
+    (fun k => ?_) ?_ ?_ (fun k => ⟨(horb k).1, ((horb k).2 1).1, ((horb k).2 1).2.1, ((horb k).2 1).2.2⟩)
   · have hk := horb k
     have hk' := D.outer_fc hk
     exact ⟨D.outA_of hk.1 (hk.2 _).1, D.outA_of hk'.1 (hk'.2 _).1, D.outB_of hk'.1 (hk'.2 _).2.1⟩

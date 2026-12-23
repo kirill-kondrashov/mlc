@@ -467,8 +467,16 @@ inside the pair \((9/56,15/56)\) whose critical value falls on \(\alpha\): three
 the landing point of every dyadic ray in \((9/56,15/56)\) (\texttt{BranchPoints.lean}, \texttt{exists\_branch\_point}).
 Also, a Misiurewicz polynomial has no parabolic cycle, because its multipliers are even algebraic integers
 (\texttt{MisiurewiczRays.lean}).
-Missing: the landing point of the rays \(9/56,11/56,15/56\), where the pairs at \(\alpha\) are precritical, and the proof that every
-Misiurewicz parameter is good.
+The landing point \(x_1\) of the rays \(9/56,11/56,15/56\) is the tip of the satellite copy of period~3. There the pairs at \(\alpha\) are
+precritical, and one has to mark also the landing point \(q\) of the rays \(10/63,17/63\). One cell at \(\alpha\) and one at \(q\) are enough, because
+an iterate of \(f_{x_1}\) has an inverse branch near each of them whose iterates contract the region of the cell
+(\texttt{OneCell.lean}, \texttt{TrivialFibre.of\_cell}; \texttt{BranchPointX1.lean}). It remains to show that \(x_1\) is not the root \(r_0\) of
+the \(1/3\)-limb (\texttt{RootNotTip.lean}, \texttt{x1\_ne\_root}). If it were, the wake of the rays \(1/7,9/56\) would contain the ray \(10/63\). Off this ray the
+property ``the dynamical rays \(5/63,40/63\) land together'' is open and closed, but outside \(M\) the itineraries of the rays show
+that it is different on the two sides (\texttt{ExteriorItinerary.lean}). The ray \(10/63\) itself does not land at \(r_0\), since \(\alpha\) is the only
+parabolic point of period dividing~6 there; this is a B\'ezout identity between polynomials of degree~60 modulo~31, checked by the kernel
+(\texttt{RootThirdCycle.lean}). So Lemma~T holds at \(x_1\) (\texttt{nonempty\_parameterRealization\_x1}).
+Missing: the proof that every Misiurewicz parameter is good.
 
 
 \section{Expected methods}\label{sec:methods}

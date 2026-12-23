@@ -45,15 +45,17 @@ theorem eventually_exists_continued {c₀ z₀ : ℂ} (hc₀ : c₀ ∈ Mandelbr
     exact max_lt (hc'.trans_le (min_le_right _ _)) hw)
   exact ⟨E, w, hEc, hEl, hEr, hEg, by simpa using hfix, h1, h2⟩
 
-/-- **A cycle of landing points that is not a fixed point is not near the exterior sector.** Let the rays `ϑ_i`, `i < p`, of
-`f_{c₀}`, `c₀ ∈ M`, land at the points `Z_i` of a repelling cycle with `f(Z_0) ≠ Z_0`. For `c = R_ξ(r)` near `c₀`, the
-angles `ϑ_i` are not all in `(ξ/2, ξ/2 + 1/2)`. -/
-theorem eventually_not_exterior {c₀ : ℂ} (hc₀ : c₀ ∈ MandelbrotSet) {p : ℕ} (hp : 1 ≤ p) {ϑ : ℕ → ℝ} {Z : ℕ → ℂ}
+/-- **A repelling cycle of landing points continues for every `c` near `c₀`.** Let the rays `ϑ_i`, `i < p`, of `f_{c₀}`, `c₀ ∈ M`, land at the
+points `Z_i` of a repelling cycle, `f(Z_i) = Z_{i+1}`. For `c` near `c₀`, inside `M` or not, the continued rays land at points `w_i` with
+`f_c(w_i) = w_{i+1}`, and `w_i = w_j` if and only if `Z_i = Z_j`. -/
+theorem eventually_continued_cycle {c₀ : ℂ} (hc₀ : c₀ ∈ MandelbrotSet) {p : ℕ} (hp : 1 ≤ p) {ϑ : ℕ → ℝ} {Z : ℕ → ℂ}
     (hm : ∀ i < p, ∃ m : ℤ, (2 : ℝ) ^ p * ϑ i = ϑ i + m)
     (hl : ∀ i < p, Tendsto (fun s : ℝ => dynRay c₀ (ϑ i) s) (𝓝[>] 1) (𝓝 (Z i)))
-    (hrep : ∀ i < p, 1 < ‖deriv ((fc c₀)^[p]) (Z i)‖) (hZ : ∀ i < p, fc c₀ (Z i) = Z ((i + 1) % p))
-    (hne : fc c₀ (Z 0) ≠ Z 0) :
-    ∀ᶠ c in 𝓝 c₀, ∀ ξ r : ℝ, 1 < r → paraRay ξ r = c → ¬ ∀ i < p, ξ / 2 < ϑ i ∧ ϑ i < ξ / 2 + 1 / 2 := by
+    (hrep : ∀ i < p, 1 < ‖deriv ((fc c₀)^[p]) (Z i)‖) (hZ : ∀ i < p, fc c₀ (Z i) = Z ((i + 1) % p)) :
+    ∀ᶠ c in 𝓝 c₀, ∃ (E : ℕ → ℝ → ℂ) (w : ℕ → ℂ), (∀ i < p, ContinuousOn (E i) (Ioi 1) ∧ Tendsto (E i) (𝓝[>] 1) (𝓝 (w i)) ∧
+      (∀ s : ℝ, Real.exp (green_function c 0) < s → E i s = dynRay c (ϑ i) s) ∧
+      (∀ s : ℝ, 1 < s → green_function c (E i s) = Real.log s) ∧ (fc c)^[p] (w i) = w i ∧
+      1 < ‖deriv ((fc c)^[p]) (w i)‖ ∧ fc c (w i) = w ((i + 1) % p)) ∧ ∀ i < p, ∀ j < p, w i = w j ↔ Z i = Z j := by
   have hmod : ∀ j, j % p < p := fun j => Nat.mod_lt _ hp
   -- disks with at most one fixed point of `f^p`
   have hexp : ∀ i < p, ∃ ρ : ℝ, 0 < ρ ∧ ∀ᶠ c in 𝓝 c₀, ∀ x y : ℂ, ‖x - Z i‖ ≤ ρ → ‖y - Z i‖ ≤ ρ →
@@ -64,49 +66,73 @@ theorem eventually_not_exterior {c₀ : ℂ} (hc₀ : c₀ ∈ MandelbrotSet) {p
     filter_upwards [ball_mem_nhds c₀ hδ] with c hc x y hx hy hfx hfy
     exact eq_of_fixed_of_expand hμ (H c (by simpa [dist_eq_norm] using hc)) hx hy hfx hfy
   choose! ρ hρ huniq using hexp
+  -- one radius `t`, smaller than half of the distances of the points
+  obtain ⟨t, ht1, ht0⟩ : ∃ t : ℝ, (∀ i ∈ Finset.range p, ∀ j ∈ Finset.range p, t < ρ i ∧ (Z i ≠ Z j → t + t < ‖Z i - Z j‖)) ∧ 0 < t := by
+    have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i ∈ Finset.range p, ∀ j ∈ Finset.range p, t < ρ i ∧ (Z i ≠ Z j → t + t < ‖Z i - Z j‖) := by
+      refine nhdsWithin_le_nhds ((Finset.eventually_all _).2 fun i hi => (Finset.eventually_all _).2 fun j _ => ?_)
+      refine (gt_mem_nhds (hρ i (Finset.mem_range.1 hi))).and ?_
+      by_cases h : Z i = Z j
+      · exact Eventually.of_forall fun _ h' => absurd h h'
+      · have h2 : Tendsto (fun t : ℝ => t + t) (𝓝 0) (𝓝 (0 + 0)) := tendsto_id.add tendsto_id
+        rw [add_zero] at h2
+        filter_upwards [h2.eventually (gt_mem_nhds (norm_pos_iff.2 (sub_ne_zero.2 h)))] with t ht _ using ht
+    exact (h1.and self_mem_nhdsWithin).exists
   -- the continued rays
   have hcont : ∀ i < p, ∀ᶠ c in 𝓝 c₀, ∃ (E : ℝ → ℂ) (w : ℂ), ContinuousOn E (Ioi 1) ∧ Tendsto E (𝓝[>] 1) (𝓝 w) ∧
       (∀ s : ℝ, Real.exp (green_function c 0) < s → E s = dynRay c (ϑ i) s) ∧
       (∀ s : ℝ, 1 < s → green_function c (E s) = Real.log s) ∧ (fc c)^[p] w = w ∧
-      1 < ‖deriv ((fc c)^[p]) w‖ ∧ (‖w - Z i‖ ≤ ρ i ∧ ‖fc c w - Z ((i + 1) % p)‖ ≤ ρ ((i + 1) % p) ∧
-        (i = 0 → fc c w ≠ w)) := by
+      1 < ‖deriv ((fc c)^[p]) w‖ ∧ (‖w - Z i‖ < t ∧ ‖fc c w - Z ((i + 1) % p)‖ < t) := by
     intro i hi
     obtain ⟨m, hmi⟩ := hm i hi
-    refine eventually_exists_continued hc₀ hp hmi (hl i hi) (hrep i hi) (P := fun q => ‖q.2 - Z i‖ ≤ ρ i ∧
-      ‖fc q.1 q.2 - Z ((i + 1) % p)‖ ≤ ρ ((i + 1) % p) ∧ (i = 0 → fc q.1 q.2 ≠ q.2)) ?_
-    have h1 : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, Z i), ‖q.2 - Z i‖ < ρ i :=
-      (continuous_snd.sub continuous_const).norm.continuousAt.eventually (gt_mem_nhds (by simpa using hρ i hi))
-    have h2 : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, Z i), ‖fc q.1 q.2 - Z ((i + 1) % p)‖ < ρ ((i + 1) % p) :=
-      (continuous_fc_joint.sub continuous_const).norm.continuousAt.eventually
-        (gt_mem_nhds (by simpa [hZ i hi] using hρ _ (hmod (i + 1))))
-    have h3 : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, Z i), i = 0 → fc q.1 q.2 ≠ q.2 := by
-      by_cases h0 : i = 0
-      · subst h0
-        filter_upwards [(isOpen_ne_fun continuous_fc_joint continuous_snd).mem_nhds hne] with q hq _ using hq
-      · exact Eventually.of_forall fun q h => absurd h h0
-    filter_upwards [h1, h2, h3] with q a b d using ⟨a.le, b.le, d⟩
+    refine eventually_exists_continued hc₀ hp hmi (hl i hi) (hrep i hi) (P := fun q => ‖q.2 - Z i‖ < t ∧
+      ‖fc q.1 q.2 - Z ((i + 1) % p)‖ < t) ?_
+    exact ((continuous_snd.sub continuous_const).norm.continuousAt.eventually (gt_mem_nhds (by simpa using ht0))).and
+      ((continuous_fc_joint.sub continuous_const).norm.continuousAt.eventually (gt_mem_nhds (by simpa [hZ i hi] using ht0)))
   have hall : ∀ᶠ c in 𝓝 c₀, ∀ i ∈ Finset.range p, _ :=
     (Finset.eventually_all (Finset.range p)).2 fun i hi =>
       (hcont i (Finset.mem_range.1 hi)).and (huniq i (Finset.mem_range.1 hi))
-  filter_upwards [hall] with c hc ξ r hr hcξ hang
+  filter_upwards [hall] with c hc
   have hc' : ∀ i, i < p → _ := fun i hi => (hc i (Finset.mem_range.2 hi)).1
   have hu : ∀ i, i < p → _ := fun i hi => (hc i (Finset.mem_range.2 hi)).2
-  choose! E w hEc hEl hEr hEg hfix hd hw hfw hw0 using hc'
-  have h0 : 0 < p := hp
-  have hstep : ∀ j, fc c (w (j % p)) = w ((j + 1) % p) := by
-    intro j
-    have hi := hmod j
-    have hi' := hmod (j + 1)
-    have e : (j % p + 1) % p = (j + 1) % p := Nat.mod_add_mod j p 1
-    have h1 := hfw _ hi
-    rw [e] at h1
-    refine hu _ hi' _ _ h1 (hw _ hi') ?_ (hfix _ hi')
+  choose! E w hEc hEl hEr hEg hfix hd hw hfw using hc'
+  have htρ : ∀ i < p, t < ρ i := fun i hi => (ht1 i (Finset.mem_range.2 hi) i (Finset.mem_range.2 hi)).1
+  refine ⟨E, w, fun i hi => ⟨hEc i hi, hEl i hi, hEr i hi, hEg i hi, hfix i hi, hd i hi, ?_⟩, fun i hi j hj => ⟨fun e => ?_, fun e => ?_⟩⟩
+  · have hi' := hmod (i + 1)
+    refine hu _ hi' _ _ ((hfw i hi).trans (htρ _ hi')).le ((hw _ hi').trans (htρ _ hi')).le ?_ (hfix _ hi')
     rw [← Function.iterate_succ_apply, Function.iterate_succ_apply', hfix _ hi]
-  refine hw0 0 h0 rfl ?_
+  · by_contra hne
+    have h1 := (ht1 i (Finset.mem_range.2 hi) j (Finset.mem_range.2 hj)).2 hne
+    have h2 : ‖Z i - Z j‖ ≤ ‖w i - Z i‖ + ‖w j - Z j‖ := by
+      rw [e, show Z i - Z j = -(w j - Z i) + (w j - Z j) by ring]
+      exact (norm_add_le _ _).trans (by rw [norm_neg])
+    linarith [hw i hi, hw j hj]
+  · exact hu i hi _ _ ((hw i hi).trans (htρ i hi)).le (by rw [e]; exact ((hw j hj).trans (by rw [← sub_pos]; have := (ht1 i (Finset.mem_range.2 hi) j (Finset.mem_range.2 hj)).1; linarith)).le)
+      (hfix i hi) (hfix j hj)
+
+/-- **A cycle of landing points that is not a fixed point is not near the exterior sector.** Let the rays `ϑ_i`, `i < p`, of
+`f_{c₀}`, `c₀ ∈ M`, land at the points `Z_i` of a repelling cycle with `f(Z_0) ≠ Z_0`. For `c = R_ξ(r)` near `c₀`, the
+angles `ϑ_i` are not all in `(ξ/2, ξ/2 + 1/2)`. -/
+theorem eventually_not_exterior {c₀ : ℂ} (hc₀ : c₀ ∈ MandelbrotSet) {p : ℕ} (hp : 1 ≤ p) {ϑ : ℕ → ℝ} {Z : ℕ → ℂ}
+    (hm : ∀ i < p, ∃ m : ℤ, (2 : ℝ) ^ p * ϑ i = ϑ i + m)
+    (hl : ∀ i < p, Tendsto (fun s : ℝ => dynRay c₀ (ϑ i) s) (𝓝[>] 1) (𝓝 (Z i)))
+    (hrep : ∀ i < p, 1 < ‖deriv ((fc c₀)^[p]) (Z i)‖) (hZ : ∀ i < p, fc c₀ (Z i) = Z ((i + 1) % p))
+    (hne : fc c₀ (Z 0) ≠ Z 0) :
+    ∀ᶠ c in 𝓝 c₀, ∀ ξ r : ℝ, 1 < r → paraRay ξ r = c → ¬ ∀ i < p, ξ / 2 < ϑ i ∧ ϑ i < ξ / 2 + 1 / 2 := by
+  have hmod : ∀ j, j % p < p := fun j => Nat.mod_lt _ hp
+  filter_upwards [eventually_continued_cycle hc₀ hp hm hl hrep hZ] with c hc ξ r hr hcξ hang
+  obtain ⟨E, w, H, hiff⟩ := hc
+  have h0 : 0 < p := hp
+  have hstep : ∀ j, fc c (w (j % p)) = w ((j + 1) % p) := fun j => by
+    rw [(H _ (hmod j)).2.2.2.2.2.2, Nat.mod_add_mod]
   have := fc_eq_self_of_exterior hr hcξ (θ := fun j => ϑ (j % p)) (E := fun j => E (j % p)) (z := fun j => w (j % p))
-    (fun j => hang _ (hmod j)) (fun j => hEc _ (hmod j)) (fun j => hEl _ (hmod j)) (fun j => hEr _ (hmod j))
-    (fun j => hEg _ (hmod j)) hstep (p := p) (by simp) (by simp) (by simpa using hd 0 h0)
-  simpa using this
+    (fun j => hang _ (hmod j)) (fun j => (H _ (hmod j)).1) (fun j => (H _ (hmod j)).2.1) (fun j => (H _ (hmod j)).2.2.1)
+    (fun j => (H _ (hmod j)).2.2.2.1) hstep (p := p) (by simp) (by simp) (by simpa using (H 0 h0).2.2.2.2.2.1)
+  have e := hstep 0
+  simp only [Nat.zero_mod] at e this
+  rw [e] at this
+  refine hne ?_
+  rw [hZ 0 h0]
+  exact (hiff _ (hmod _) 0 h0).1 this
 
 end
 
