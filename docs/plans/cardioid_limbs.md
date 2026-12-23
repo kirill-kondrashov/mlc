@@ -1,6 +1,6 @@
 # Plan: Lemma T at the irrational points of the main cardioid (question Q36)
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 179. Not started. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Done in update 180**; see "Result" at the end. The text between is the plan as it was. Branch `lemma_t_misiurewicz`, after update 179. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Let θ be irrational, ω = e^{2πiθ}, c_θ = ω/2 − ω²/4. Then c_θ has arbitrarily small open neighbourhoods U with U ∩ M connected, so Lemma T holds at c_θ.
 
@@ -108,3 +108,30 @@ sheets is kept, so do not drop the word "exact".
 
 Local connectivity at the roots p/q of the limbs: there σ⁻¹(V) contains the whole limb. The other hyperbolic components: the same proof needs a repelling cycle in place of α and is a possible next plan. That a limb is the part of M in
 a wake, or that p/Q is the rotation number of α.
+
+## Result (update 180)
+
+All steps P1–P7 are in Lean, with the standard axioms only; the stop rule was not used.
+
+| step | file | main statements |
+|---|---|---|
+| P1 | `Mlc/Foundations/FDynLinearize.lean` | `exists_linearization` |
+| P3, abstract part | `Mlc/Foundations/FKoebeTorusArea.lean` | `length_area`, `volume_le_of_lattice` (from the probe) |
+| P2, P3 | `Mlc/Research/YoccozInequality.lean` | `exists_halfstrip`, `eq_of_sheet`, `yoccoz_inequality` |
+| P6 | `Mlc/Research/MainCardioid.lean` | `mult`, `continuousAt_mult`, `paramOfMultiplier_mem` |
+| P4, P5 | `Mlc/Research/CardioidRetraction.lean` | `LimbPt.unique`, `LimbPt.eventually`, `continuous_cardioidMap` |
+| P7 | the same file | `isPreconnected_preimage_of_retraction`, `exists_open_connected_cardioid`, `nonempty_parameterRealization_cardioid_irrational` |
+
+**Changes against the plan.**
+
+* P1: a general lemma for an attracting fixed point of a holomorphic map. Hurwitz' theorem is not used: φ has the derivative 1 at the point, so it is injective on a smaller disc.
+* P3: proved for a repelling cycle of any period q and a ray of exact period qm: |mL − 2πip|² ≤ 2mq log 2 · Re L. This is the form that the other hyperbolic components need.
+* P3: p depends on h at first; the integer nearest to m Im L/2π serves for every h.
+* P6: the file is in `Research`, since the map λ ↦ λ/2 − λ²/4 was there already (`paramOfMultiplier`).
+* P7: "Q → ∞" is not needed. The fibre of ω under σ is one point and M is compact, so small preimages are small. The connectedness is a lemma of general topology.
+* P7: the theorem holds for every |l| ≤ 1 that is not a root of unity (`nonempty_parameterRealization_cardioid`); for |l| < 1 this is not new.
+
+**Sources.** The papers of Hubbard and Petersen (1993) were not opened. The inequality is quoted with the constant 2 log d/(Nq), N the number of cycles of rays, in <https://arxiv.org/abs/2504.19081>; the one here is the case d = 2
+without the factor N. A short web search found no other formalization; <https://github.com/girving/ray> has the connectedness of M in Lean.
+
+**Limits.** The theorem is classical. It says nothing at the roots of the limbs. p is not identified with the rotation number of α, and a limb is not identified with the part of M in a wake. The proof is checked by Lean; the text has no independent reader.

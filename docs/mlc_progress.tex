@@ -495,6 +495,20 @@ Green's function decreases only by a constant factor; so \(w\) and \(g^m(w)\) ar
 the angle, and by Montel's theorem the ray lands at \(z\). So Lemma~T holds at every \(c\) whose critical value falls on a repelling cycle
 (\texttt{nonempty\_parameterRealization\_of\_falls\_repelling}). These parameters are countable: this answers the question, and Lemma~T stays open.
 
+The first uncountable class is the set of irrational points of the boundary of the main cardioid, \(c=\omega/2-\omega^2/4\),
+\(\omega=e^{2\pi i\theta}\), \(\theta\) irrational (question Q36; the theorem is due to Yoccoz). It contains parameters with Siegel discs and with Cremer
+points. Let a ray of exact period \(qm\) land at a repelling fixed point \(z\) of \(f_c^q\), \(c\in M\), with the multiplier \(e^L\). Then
+\(|mL-2\pi ip|^2\le 2mq\log2\,\operatorname{Re}L\) for an integer \(p\) (\texttt{YoccozInequality.lean}, \texttt{yoccoz\_inequality}). In the
+logarithmic coordinate the end of a half strip about the ray goes into a small disc about \(z\), by Montel's theorem. After the linearization of the inverse branch
+(\texttt{FDynLinearize.lean}) and a logarithm, a rectangle of the length of one period is mapped injectively modulo the lattice
+\(2\pi i\mathbb Z+L\mathbb Z\), since the period is exact; the length--area method compares the areas (\texttt{FKoebeTorusArea.lean}).
+For \(c\in M\) off the closed main cardioid \(W\) the inequality at \(\alpha\) gives a root of unity near the multiplier of \(\alpha\). It is unique and
+locally constant, because the rays at \(\alpha\) have a common period and land stably. So \(M\) has a continuous retraction onto \(W\) that is locally
+constant off \(W\) (\texttt{CardioidRetraction.lean}, \texttt{continuous\_cardioidMap}); that \(W\subset M\) is proved in \texttt{MainCardioid.lean}. Since \(M\) is
+connected, the preimages of convex sets are connected, and they are small near \(c\), because the fibre of \(c\) is one point. Neither the puzzle nor
+parameter rays are used. So Lemma~T holds at these points (\texttt{nonempty\_parameterRealization\_cardioid\_irrational}). At the roots of the
+limbs the argument gives nothing, and Lemma~T stays open.
+
 
 \section{Expected methods}\label{sec:methods}
 
@@ -1894,7 +1908,7 @@ conditional closure (Q27, given the roundness of the pieces, Q28). The first bou
 connectivity that could be formalized is question Q33. Its answer: every classical proof at a boundary point uses the landing of parameter
 rays or the Yoccoz inequality for the sizes of the limbs, and the repository has neither; the first step of the real-line subclass is checked,
 \(M\cap\mathbb R=[-2,1/4]\) (\texttt{mandelbrot\_real\_slice} in \texttt{Mlc/Research/RealSlice.lean}, Q34), and the infrastructure is
-questions Q35 (parameter rays) and Q36 (the Yoccoz inequality).
+questions Q35 (parameter rays) and Q36 (the Yoccoz inequality). Both tools are now in the repository; see the closures on \(\partial M\) above.
 
 \paragraph{Attempts to close one lemma.} Four routes that need no new analysis were checked (question Q30), and none closes a
 lemma. \emph{Redundancy:} the lemmas that act on one tower are pairwise independent, in Lean

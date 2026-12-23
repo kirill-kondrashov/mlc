@@ -184,6 +184,9 @@ MISIUREWICZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_m
 RECURRENCE_THEOREM = re.compile(r"^\s*theorem\s+exists_same_component\b", re.MULTILINE)
 REPELLING_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_ray_lands_of_repelling\b", re.MULTILINE)
 FALLS_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_falls_repelling\b", re.MULTILINE)
+YOCCOZ_INEQUALITY_THEOREM = re.compile(r"^\s*theorem\s+yoccoz_inequality\b", re.MULTILINE)
+CARDIOID_MEM_THEOREM = re.compile(r"^\s*theorem\s+paramOfMultiplier_mem\b", re.MULTILINE)
+CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_cardioid_irrational\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1336,6 +1339,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at every Misiurewicz parameter without a hypothesis on rays: it is enough that the critical value falls on a "
      "repelling cycle",
      FALLS_REPELLING_THEOREM, 1),
+    ("The Pommerenke–Levin–Yoccoz inequality: if a ray of exact period qm lands at a repelling point of period q with the multiplier "
+     "exp L, then |mL - 2 pi i p|^2 is at most 2 m q log 2 Re L for an integer p; by a linearization and the length–area method",
+     YOCCOZ_INEQUALITY_THEOREM, 1),
+    ("The closed main cardioid is in M: outside M a branch of the square root would map a bounded domain into itself with an "
+     "expanding fixed point",
+     CARDIOID_MEM_THEOREM, 1),
+    ("Lemma T holds at the irrational points of the main cardioid (Yoccoz): M retracts continuously onto the closed main cardioid, "
+     "with every limb going to its root; an uncountable class, with Siegel discs and Cremer points",
+     CARDIOID_T_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

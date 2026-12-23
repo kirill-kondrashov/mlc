@@ -694,12 +694,24 @@
    "bears_on": [
     "T"
    ],
-   "status": "posed",
-   "by": "none",
+   "status": "subclass",
+   "subclass": "the points c = l/2 - l^2/4 with |l| <= 1, l not a root of unity: the irrational points of the boundary of the main cardioid (uncountably many, with Siegel discs and Cremer points) and interior points; the roots of the limbs are not included",
+   "by": "proof",
    "evidence": [
-    "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); needs the Yoccoz puzzle with rays (Q35)"
+    "Hubbard, Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz (1993); the theorem is classical. The original papers of Hubbard and Petersen (1993) were not opened; the constant agrees with the form quoted in arXiv:2504.19081, with one cycle of rays",
+    "the plan and its result are in docs/plans/cardioid_limbs.md. The Yoccoz puzzle and the parameter rays (Q35) are not needed",
+    "done: Koenigs' linearization at an attracting fixed point (Mlc/Foundations/FDynLinearize.lean, exists_linearization) and the length-area estimate on a torus (Mlc/Foundations/FKoebeTorusArea.lean, length_area, volume_le_of_lattice)",
+    "done: the Pommerenke-Levin-Yoccoz inequality for a repelling cycle of any period, c in M (Mlc/Research/YoccozInequality.lean, yoccoz_inequality). The integer p is not identified with a rotation number, and the number of cycles of rays is not used",
+    "done: the closed main cardioid is in M (Mlc/Research/MainCardioid.lean, paramOfMultiplier_mem)",
+    "answer: yes (Mlc/Research/CardioidRetraction.lean, nonempty_parameterRealization_cardioid_irrational). M retracts continuously onto the closed main cardioid, and the map is locally constant off it (continuous_cardioidMap, cardioidMap_eventually_eq); the preimages of small convex sets are small and connected (exists_open_connected_cardioid). Lemma T stays open: at the roots of the limbs, and off the main cardioid except at the parameters done before"
    ],
-   "lean": [],
+   "lean": [
+    "Mlc/Foundations/FDynLinearize.lean",
+    "Mlc/Foundations/FKoebeTorusArea.lean",
+    "Mlc/Research/YoccozInequality.lean",
+    "Mlc/Research/MainCardioid.lean",
+    "Mlc/Research/CardioidRetraction.lean"
+   ],
    "children": []
   },
   {

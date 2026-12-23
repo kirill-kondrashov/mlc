@@ -85,6 +85,9 @@ import Mlc.Research.ItineraryLanding
 import Mlc.Research.ItineraryCell
 import Mlc.Research.MisiurewiczGood
 import Mlc.Research.RepellingRays
+import Mlc.Research.YoccozInequality
+import Mlc.Research.MainCardioid
+import Mlc.Research.CardioidRetraction
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

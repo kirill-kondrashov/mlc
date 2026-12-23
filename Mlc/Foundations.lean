@@ -124,6 +124,7 @@ import Mlc.Foundations.FKoebeConformal
 import Mlc.Foundations.FKoebeDisc
 import Mlc.Foundations.FKoebeBieberbachEq
 import Mlc.Foundations.FKoebeWidth
+import Mlc.Foundations.FKoebeTorusArea
 import Mlc.Foundations.FNewSlitBound
 import Mlc.Foundations.FNewCollar
 import Mlc.Foundations.FNewWalk
@@ -226,6 +227,7 @@ import Mlc.Foundations.FDynConverseLanding
 import Mlc.Foundations.FDynTract
 import Mlc.Foundations.FDynTractCount
 import Mlc.Foundations.FDynRepelling
+import Mlc.Foundations.FDynLinearize
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull
