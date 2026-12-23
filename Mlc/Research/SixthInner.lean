@@ -239,13 +239,10 @@ lemma star_land_BC {k : ℕ} {u : ℂ} (hu₁ : Tendsto (fun s : ℝ => dynRay c
 
 include hα
 
-/-- **The pairs of the star land together**, if `c` is on the side `(L_1, R_1) = (9/56, 11/56)`. -/
-theorem star_land (hS1 : SideIn (sixthL 1) (sixthR 1) (sixthL 1) (sixthR 1) c) :
+/-- **The pairs of the star land together**, if `c` is on the side `C_0 = (9/56, 15/56)`. -/
+theorem star_land_of_sideIn (hS1 : SideIn (9 / 56) (15 / 56) (9 / 56) (15 / 56) c) :
     ∃ u v w : ℕ → ℂ, StarData c (psiU c) u v w α := by
   have hψ := isInvBottcher_psiU hc
-  have eL : sixthL 1 = 9 / 56 := by unfold sixthL; norm_num
-  have eR : sixthR 1 = 11 / 56 := by unfold sixthR; norm_num
-  rw [eL, eR] at hS1
   have hA : ∀ k, ∃ u : ℂ, Tendsto (fun s : ℝ => dynRay c (4 / 7 + 4 * starE k) s) (𝓝[>] 1) (𝓝 u) ∧
       Tendsto (fun s : ℝ => dynRay c (8 / 7 - 4 * starE k) s) (𝓝[>] 1) (𝓝 u) := by
     intro k
@@ -266,15 +263,10 @@ theorem star_land (hS1 : SideIn (sixthL 1) (sixthR 1) (sixthL 1) (sixthR 1) c) :
       -- `c` is inside `C_k`
       have hC : SideIn (1 / 7 + starE k) (2 / 7 - starE k) (1 / 7 + starE k) (2 / 7 - starE k) c := by
         rcases h1.eq_or_lt with e0 | h1
-        · obtain ⟨w', hw₁', hw₂', hp⟩ := sideIn_iff_ptSide.1 hS1
-          have e1 : 1 / 7 + starE k = 9 / 56 := by rw [e0]; norm_num
+        · have e1 : 1 / 7 + starE k = 9 / 56 := by rw [e0]; norm_num
           have e2 : 2 / 7 - starE k = 15 / 56 := by rw [e0]; norm_num
-          rw [e1] at hw₁ ⊢
-          rw [e2] at hw₂ ⊢
-          have hww := tendsto_nhds_unique (tendsto_extRay_of_dynRay hw₁) hw₁'
-          subst hww
-          exact sideIn_iff_ptSide.2 ⟨w, hw₁', tendsto_extRay_of_dynRay hw₂, PtSide.mono_left hψ hc (by norm_num)
-            (by norm_num) (by norm_num) hw₁' hw₂' (tendsto_extRay_of_dynRay hw₂) hp⟩
+          rw [e1, e2]
+          exact hS1
         · exact hS1.mono hc (by linarith) (by linarith) (by linarith) hw₁ hw₂
       obtain ⟨f1, f2⟩ := falls_star (k + 1)
       have f2' : Falls 0 (3 * (k + 1) + 1) (8 / 7 - 4 * starE (k + 1) - 1) := by
@@ -302,6 +294,28 @@ theorem star_land (hS1 : SideIn (sixthL 1) (sixthR 1) (sixthL 1) (sixthR 1) c) :
   have := hα.repelling
   rw [e] at this
   norm_num at this
+
+/-- **The pairs of the star land together**, if `c` is on the side `(L_1, R_1) = (9/56, 11/56)`. -/
+theorem star_land (hS1 : SideIn (sixthL 1) (sixthR 1) (sixthL 1) (sixthR 1) c) :
+    ∃ u v w : ℕ → ℂ, StarData c (psiU c) u v w α := by
+  have hψ := isInvBottcher_psiU hc
+  have eL : sixthL 1 = 9 / 56 := by unfold sixthL; norm_num
+  have eR : sixthR 1 = 11 / 56 := by unfold sixthR; norm_num
+  rw [eL, eR] at hS1
+  have half : ∀ {φ : ℝ}, Tendsto (fun s : ℝ => dynRay c φ s) (𝓝[>] 1) (𝓝 α) →
+      Tendsto (fun s : ℝ => dynRay c (φ + 1 / 2) s) (𝓝[>] 1) (𝓝 (-α)) := fun h =>
+    tendsto_dynRay_of_extRay (hψ.tendsto_extRay_add_half hc (tendsto_extRay_of_dynRay h))
+  -- the pair `C_0` shares the ray `9/56` with `(L_1, R_1)`
+  obtain ⟨-, w, hw₁, hw₂⟩ := star_land_BC (k := 0) hc hS (u := -α)
+    (by rw [starE_zero]; exact tendsto_dynRay_add_int 0 (by norm_num) (half hα.land₁))
+    (by rw [starE_zero]; exact tendsto_dynRay_add_int 0 (by norm_num) (half hα.land₄))
+  rw [starE_zero, show (1 / 7 + 1 / 56 : ℝ) = 9 / 56 by norm_num] at hw₁
+  rw [starE_zero, show (2 / 7 - 1 / 56 : ℝ) = 15 / 56 by norm_num] at hw₂
+  obtain ⟨w', hw₁', hw₂', hp⟩ := sideIn_iff_ptSide.1 hS1
+  have hww := tendsto_nhds_unique (tendsto_extRay_of_dynRay hw₁) hw₁'
+  subst hww
+  exact star_land_of_sideIn hc hα hS (sideIn_iff_ptSide.2 ⟨w, hw₁', tendsto_extRay_of_dynRay hw₂,
+    PtSide.mono_left hψ hc (by norm_num) (by norm_num) (by norm_num) hw₁' hw₂' (tendsto_extRay_of_dynRay hw₂) hp⟩)
 
 /-- **The rays `L_{n,k}`, `R_{n,k}` land together**, for all `n`, `k`. -/
 theorem inner_pairs_land (hS1 : SideIn (sixthL 1) (sixthR 1) (sixthL 1) (sixthR 1) c) (n k : ℕ) :

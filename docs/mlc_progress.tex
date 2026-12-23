@@ -210,7 +210,8 @@ Four further gaps lie behind the table.
 
 \paragraph{Toward a boundary closure of Lemma~T: the tip \(c=-2\).}
 Lemma~T at one parameter is the local connectivity of \(M\) there (question Q31), so a closure on a
-subclass of \(\partial M\) is MLC on that subclass. The first case is the tip \(c=-2\) (question Q37), where Lemma~T is now proved; the second is \(c=\pm i\) (question Q38), also proved.
+subclass of \(\partial M\) is MLC on that subclass. The first case is the tip \(c=-2\) (question Q37), where Lemma~T is now proved; the second is \(c=\pm i\) (question Q38), also proved; the third is an
+infinite family of parameters (question Q39).
 Proved: \(\Phi_M\) and the parameter rays commute with complex conjugation, and an inverse
 B\"ottcher coordinate is unique (\texttt{FDynConj.lean}); the parameter rays of angles \(1/3\) and
 \(2/3\) land at the root \(-3/4\), the ray of angle \(1/2\) at \(-2\) and the ray of angle \(0\) at
@@ -385,7 +386,7 @@ side \((1/3,2/3)\) of the rays that land at \(z\), a contradiction. So the conne
 because it would meet all the small circles around each of its points. The sets \(W_n\) intersected with small discs are the
 open neighbourhoods that Lemma~T asks for. This closes Lemma~T at one parameter of \(\partial M\), not on all of \(\partial M\).
 
-The next parameter is \(c=i\) (question Q38), the simplest boundary parameter off the real line; Lemma~T is not proved there.
+The next parameter is \(c=i\) (question Q38), the simplest boundary parameter off the real line; the proof of Lemma~T there is in the following steps.
 Its pairs of rays are not symmetric, and the first step is done: the two lemmas on a pair \(\theta,1-\theta\) hold for every
 pair \(a<b<a+1/2\) of rays of \(f_c\), \(c\in M\). If the rays \(a,b\) land together, \(f_c\) maps the side \((a,b)\) bijectively
 onto the side \((2a,2b)\) of the image rays (\texttt{image\_fc\_ptSide}): the opposite rays \(a+1/2\), \(b+1/2\) are in the
@@ -435,6 +436,25 @@ Hence Lemma~T holds at \(i\) and at \(-i\) (\texttt{SixthOpen.lean}, \texttt{non
 \(n\). For such \(n\) the parameter rays \(L_{n,k},R_{n,k}\) land together inside \(W_n\), and, as at \(-2\), the closed limbs of
 their wakes are connected, contain the landing point of the ray \(1/6\) and cover \(M\cap W_n\) up to a countable set; so \(M\cap W_n\) is
 connected. This closes Lemma~T at two more parameters of \(\partial M\), not on all of \(\partial M\).
+
+The same scheme works at infinitely many parameters (question Q39). The new tool is the converse landing theorem
+(\texttt{FDynConverseLanding.lean}, \texttt{paraRay\_lands\_of\_dynRay\_lands}): if the dynamical ray \(\theta\) of \(f_{c_1}\) lands at
+\(c_1\), and \(c_1\) falls on a repelling cycle and never on the critical point, the parameter ray \(\theta\) lands at \(c_1\). Let
+\(E_c\) be the continued ray \(2^k\theta\) of \(f_c\). The equation \(f_c^{k+p}(c)-f_c^k(c)=f_c^p(E_c(s))-E_c(s)\) has a solution \(c\)
+near \(c_1\) for \(s\) near \(1\): the left side is a polynomial in \(c\) with an isolated zero at \(c_1\), the right side is continuous in \(c\) and
+tends to \(0\) uniformly. The expansion of \(f_c^p\) then gives \(f_c^k(c)=E_c(s)\), so \(c\) is on the parameter ray \(\theta\).
+Let now \(2^k\theta_0\) have period \(p\), and let a pair of rays \(2^k\theta_0-a\), \(2^k\theta_0+b\) land together for every
+\(c\in M\) in a wake that contains \(\theta_0\). Put \(u=\theta_0-a/2^n\), \(u'=\theta_0+b/2^n\), \(n=k+pj\)
+(\texttt{RayChain.lean}, \texttt{RayNest.lean}). If the parameter ray \(u\) lands at \(y\), then \(y\) is on its own ray in the plane of
+\(f_y\). If the sector \((u,u')\) is outside all the sectors \((2^iu,2^iu')\), \(1\le i\le n\), the pair can be pulled back \(n\) times, so
+the dynamical rays \(u,u'\) land together at \(y\), and by the converse theorem so do the parameter rays. The wakes shrink to the landing point
+\(c_0\) of \(\theta_0\) by the Schwarz argument for \(f_c^p\), and Lemma~T holds at \(c_0\) if the pair is approximated from inside by other
+pairs (\texttt{RayNestOpen.lean}). For a dyadic \(\theta_0\) the condition on the angles holds because \(2^i\theta_0\not\equiv\theta_0\).
+Hence Lemma~T holds at the landing points of all dyadic parameter rays in \((9/56,15/56)\) and in \((5/12,7/12)\), and of all
+rays in \((9/56,15/56)\) that fall on \(1/3\) (\texttt{DyadicTips.lean}, \texttt{TipFamily.lean}, \texttt{ThirdFamily.lean}); \(-2\) and
+\(\pm i\) are special cases. These are infinitely many points of \(\partial M\)
+(\texttt{infinite\_setOf\_parameterRealization}), still a countable set.
+Missing: parameters where several rays land, and, at a general Misiurewicz parameter, the existence of the pairs of rays.
 
 
 \section{Expected methods}\label{sec:methods}

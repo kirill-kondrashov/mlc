@@ -172,6 +172,9 @@ SIXTH_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_sixthNest\b", re.MULTILIN
 I_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_I\b", re.MULTILINE)
 STAR_THEOREM = re.compile(r"^\s*theorem\s+eq_of_star\b", re.MULTILINE)
 I_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_I\b", re.MULTILINE)
+CONVERSE_LANDING_THEOREM = re.compile(r"^\s*theorem\s+paraRay_lands_of_dynRay_lands\b", re.MULTILINE)
+RAY_NEST_THEOREM = re.compile(r"^\s*theorem\s+NestBase\.exists_nest\b", re.MULTILINE)
+DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -1273,6 +1276,17 @@ PROGRESS_MILESTONES = (
      "pairs inside (L_n, R_n), because a parameter outside all of them would send an iterate of the critical value to the fixed "
      "point α, which is on no side of its own rays",
      I_OPEN_THEOREM, 1),
+    ("The converse landing theorem (Douady–Hubbard): if the dynamical ray θ of f_c lands at the critical value c, on a "
+     "repelling cycle after finitely many steps and never at the critical point, the parameter ray θ lands at c. The proof "
+     "uses a Rouché theorem for continuous perturbations and only the continuity in c of the continued rays",
+     CONVERSE_LANDING_THEOREM, 1),
+    ("A nest of wakes around a preperiodic parameter ray θ₀: if a pair of rays around 2^k θ₀ lands together for all "
+     "parameters of a wake that contains θ₀, and its images are apart from θ₀ as angles, the pulled-back parameter rays land "
+     "together and the closed limbs of their wakes shrink to the landing point of θ₀, so M is locally connected there in the weak sense",
+     RAY_NEST_THEOREM, 1),
+    ("Lemma T holds at infinitely many parameters of ∂M: at the landing points of all dyadic parameter rays in (9/56, 15/56) "
+     "and in (5/12, 7/12), and of all rays in (9/56, 15/56) that fall on the angle 1/3. The points −2 and ±i are special cases",
+     DYADIC_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
