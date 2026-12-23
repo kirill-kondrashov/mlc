@@ -23,7 +23,11 @@ Done in Lean, without `sorry` and with the standard axioms only:
   * `TipFamily.lean`: `nonempty_parameterRealization_dyadic_half` (dyadic, (5/12, 7/12)), which contains −2;
   * `ThirdFamily.lean`: `nonempty_parameterRealization_third` (2^kθ₀ ≡ 1/3, (9/56, 15/56)), which contains ±i; here p = 2.
 
-**Not done:** A4–A5 for several rays and A6.4 (the branch point x_1); all of Part B. B4 has no written proof, so the stop rule of the plan applies: the series ends with Theorem A
+* **Update 176, several rays** (A4–A5 in general form): `GoodParameters.lean`, `GoodParam.nonempty_parameterRealization`; `BranchPoints.lean`,
+  `exists_branch_point` (three rays). Here the certificate of the original plan is back, as a condition on one map (`TrivialFibre`), and it is enough for any
+  number of rays. See [`lemma_t_x1.md`](lemma_t_x1.md).
+
+**Not done:** A6.4 (the branch point x_1 itself); all of Part B. B4 has no written proof, so the stop rule of the plan applies: the series ends with Theorem A
 (one ray) and the families.
 
 ## What changed against the plan
@@ -41,8 +45,7 @@ Consequence: for a new family one has to give only a pair around ϑ that lands t
 
 ## What is left
 
-* **Several rays at c₀** (v ≥ 2). `RayNest` uses one pair per level. For v rays one pair in each sector is needed, and U_n is the component of c₀ off v graphs; `chain_of_wake` and
-  `not_side_of_not_mem_wake` have to be stated for such regions. Test case: x_1 = −0.1010964 + 0.9562865i, the landing point of 9/56, 11/56, 15/56 (`exists_wake_C0` has two of the rays).
+* **Several rays at c₀**: done in update 176, except for x_1, whose plan is [`lemma_t_x1.md`](lemma_t_x1.md).
 * **More dyadic angles.** The weak form holds on (1/7, 2/7). The open form needs inner pairs at α for c outside C_0 = (9/56, 15/56); the star `StarData` is special to C_0. A smaller first gap e_0
   would do for c in C_k; the shape of the pull-back A_{k+1} depends on the position of c.
 * **Part B** (every Misiurewicz parameter): rational pairs close to every ray that lands on a repelling cycle of f_{c₀}.

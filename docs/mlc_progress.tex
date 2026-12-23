@@ -454,7 +454,21 @@ Hence Lemma~T holds at the landing points of all dyadic parameter rays in \((9/5
 rays in \((9/56,15/56)\) that fall on \(1/3\) (\texttt{DyadicTips.lean}, \texttt{TipFamily.lean}, \texttt{ThirdFamily.lean}); \(-2\) and
 \(\pm i\) are special cases. These are infinitely many points of \(\partial M\)
 (\texttt{infinite\_setOf\_parameterRealization}), still a countable set.
-Missing: parameters where several rays land, and, at a general Misiurewicz parameter, the existence of the pairs of rays.
+The restriction to one ray is not needed (\texttt{GoodParameters.lean}). Mark finitely many repelling periodic points of one map
+\(f_{c_1}\). A cell at a marked point \(\zeta\) consists of one pair of rays in each sector at \(\zeta\), such that every pair falls on a marked
+point. Call \(c_1\) good if every marked point has cells in every neighbourhood and the critical value falls on a marked point. Then
+Lemma~T holds at \(c_1\) (\texttt{GoodParam.nonempty\_parameterRealization}). Three points of the proof are new here. First, the part of
+\(K_c\) outside the pulled-back pairs is connected, and the image of the part outside the original pairs is open and closed in it, so
+it is all of it (\texttt{region\_subset\_image}); the sectors may be long and contain the critical point. Second, the pull-backs of all
+levels are controlled for all \(c\in M\) in one neighbourhood of \(c_1\), so the parameters outside all the wakes near \(c_1\) solve
+\(f_c^{k+p}(c)=f_c^k(c)\). Third, the parameters on the boundary of the neighbourhoods are good again; one attaches smaller
+neighbourhoods to them, and so on, and the union is open in \(M\) (\texttt{exists\_open\_connected\_of\_class}). An example are the parameters
+inside the pair \((9/56,15/56)\) whose critical value falls on \(\alpha\): three parameter rays land there, and such points exist near
+the landing point of every dyadic ray in \((9/56,15/56)\) (\texttt{BranchPoints.lean}, \texttt{exists\_branch\_point}).
+Also, a Misiurewicz polynomial has no parabolic cycle, because its multipliers are even algebraic integers
+(\texttt{MisiurewiczRays.lean}).
+Missing: the landing point of the rays \(9/56,11/56,15/56\), where the pairs at \(\alpha\) are precritical, and the proof that every
+Misiurewicz parameter is good.
 
 
 \section{Expected methods}\label{sec:methods}

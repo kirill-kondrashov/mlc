@@ -820,7 +820,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the landing points of the dyadic parameter rays in (9/56, 15/56) and in (5/12, 7/12), and of the rays in (9/56, 15/56) that fall on the angle 1/3: infinitely many parameters of the boundary of M",
+   "subclass": "the landing points of the dyadic parameter rays in (9/56, 15/56) and in (5/12, 7/12), and of the rays in (9/56, 15/56) that fall on the angle 1/3: infinitely many parameters of the boundary of M; and the parameters inside the pair (9/56, 15/56) whose critical value falls on the fixed point of the rays 1/7, 2/7, 4/7, where three rays land",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/lemma_t_misiurewicz.md. These parameters are countable, so the question does not close Lemma T; mathematically the answer is classical (Douady-Hubbard, Schleicher)",
@@ -828,8 +828,11 @@
     "done: chains of pairs (Mlc/Research/RayChain.lean). For angles u < u' the pairs 2^i u, 2^i u' are pulled back one by one from a pair that lands together; each step needs c outside the pair i. If the parameter ray u lands at y, then y is on its own ray in the plane of f_y, so its sides are read from the angles and the parameter ray u' lands at y too (paraRays_land_of_chain). On the wake of the pair the sides are constant (chain_of_wake). No perturbation from one parameter is used",
     "done: the nest for a parameter with one ray (Mlc/Research/RayNest.lean, Mlc/Research/RayNestOpen.lean). Hypotheses (NestBase, NestInner): a wake containing theta_0 on which a pair of rays around 2^k theta_0 lands together, pairs that approximate it from inside, and a condition on the angles. Conclusion: the wakes shrink to the landing point c_0 of the parameter ray theta_0 (RayNest.shrink), and Lemma T holds at c_0 (RayNest.nonempty_parameterRealization)",
     "done: infinite families (Mlc/Research/DyadicTips.lean, TipFamily.lean, ThirdFamily.lean). Lemma T holds at the landing points of all dyadic parameter rays in (9/56, 15/56) and in (5/12, 7/12) and of all rays in (9/56, 15/56) that fall on 1/3; -2 and i, -i are special cases. The set of parameters of the boundary of M at which Lemma T holds is infinite (infinite_setOf_parameterRealization). M is locally connected in the weak sense at the landing points of all dyadic rays in (1/7, 2/7) (locallyConnectedAt_dyadic)",
-    "missing: parameters with several rays, for example the landing point of 9/56, 11/56, 15/56, where the neighbourhoods are bounded by several pairs",
-    "missing: the hypotheses of the nest at a general Misiurewicz parameter, that is, rational pairs of rays close to every ray that lands on a repelling cycle of f_c; the usual proof needs the Hubbard tree or an equivalent argument"
+    "done: no parabolic cycles (Mlc/Research/MisiurewiczRays.lean, deriv_iterate_ne_one, exists_landing_repelling_of_preperiodic). If the critical value is preperiodic, c and all periodic points are algebraic integers; a multiplier is 2 times an algebraic integer, so it is not 1, and every periodic ray lands at a repelling point",
+    "done: Theorem A for any number of rays, from a condition on the single map f_c (Mlc/Research/GoodParameters.lean, GoodParam, GoodParam.nonempty_parameterRealization; the steps are in PlaneRegions, RegionPull, RayLift, Cells, CellStable, CellFamily, OpenBasis). A parameter is good if finitely many marked repelling periodic points have cells in every neighbourhood, bounded by one pair of rays in each sector that falls on marked points (TrivialFibre), and the critical value falls on a marked point. The pull-backs of a cell are controlled uniformly in the level for c in M near the parameter (Marked.family); the boundary parameters exist by a Rouche argument (exists_boundary_param) and are good again, so open neighbourhoods are glued from smaller and smaller pieces (exists_open_connected_of_class) and no inner approximation of the boundary pairs is needed",
+    "done: points with three rays (Mlc/Research/BranchPoints.lean, goodParam_of_falls, exists_three_rays, exists_branch_point). Every c in M inside the pair (9/56, 15/56) whose critical value falls on the fixed point alpha of the rays 1/7, 2/7, 4/7 is good; such c exist near the landing point of every dyadic ray in (9/56, 15/56)",
+    "missing: the landing point x_1 of the rays 9/56, 11/56, 15/56 itself. It is the tip of the satellite copy of period 3, so the pairs at alpha are precritical there; one has to mark also the cycle of the rays 10/63, 17/63, and to exclude that x_1 is the root of the 1/3-limb. The plan is in docs/plans/lemma_t_x1.md",
+    "missing: that every Misiurewicz parameter is good, a statement on the single map f_c; the usual proof needs the Hubbard tree or an equivalent argument"
    ],
    "lean": [
     "Mlc/Foundations/FDynConverseLanding.lean",
@@ -838,7 +841,17 @@
     "Mlc/Research/RayNestOpen.lean",
     "Mlc/Research/DyadicTips.lean",
     "Mlc/Research/TipFamily.lean",
-    "Mlc/Research/ThirdFamily.lean"
+    "Mlc/Research/ThirdFamily.lean",
+    "Mlc/Research/MisiurewiczRays.lean",
+    "Mlc/Research/PlaneRegions.lean",
+    "Mlc/Research/RegionPull.lean",
+    "Mlc/Research/RayLift.lean",
+    "Mlc/Research/Cells.lean",
+    "Mlc/Research/CellStable.lean",
+    "Mlc/Research/CellFamily.lean",
+    "Mlc/Research/OpenBasis.lean",
+    "Mlc/Research/GoodParameters.lean",
+    "Mlc/Research/BranchPoints.lean"
    ],
    "children": []
   }

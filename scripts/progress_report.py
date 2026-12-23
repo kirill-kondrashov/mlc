@@ -174,6 +174,9 @@ STAR_THEOREM = re.compile(r"^\s*theorem\s+eq_of_star\b", re.MULTILINE)
 I_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_I\b", re.MULTILINE)
 CONVERSE_LANDING_THEOREM = re.compile(r"^\s*theorem\s+paraRay_lands_of_dynRay_lands\b", re.MULTILINE)
 RAY_NEST_THEOREM = re.compile(r"^\s*theorem\s+NestBase\.exists_nest\b", re.MULTILINE)
+GOOD_NHD_THEOREM = re.compile(r"^\s*theorem\s+GoodParam\.exists_nhd\b", re.MULTILINE)
+BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
+NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
@@ -1287,6 +1290,16 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at infinitely many parameters of ∂M: at the landing points of all dyadic parameter rays in (9/56, 15/56) "
      "and in (5/12, 7/12), and of all rays in (9/56, 15/56) that fall on the angle 1/3. The points −2 and ±i are special cases",
      DYADIC_THEOREM, 1),
+    ("Every periodic ray of a Misiurewicz polynomial lands at a repelling point: the parameter and all periodic points are "
+     "algebraic integers, and a multiplier is an even one, so it is not 1 and there is no parabolic cycle",
+     NO_PARABOLIC_THEOREM, 1),
+    ("Lemma T from a condition on one map, for any number of rays: if finitely many repelling periodic points of f_c have "
+     "arbitrarily small neighbourhoods bounded by pairs of rays that fall on these points, and the critical value falls on one "
+     "of them, then c has arbitrarily small open neighbourhoods U with U ∩ M connected",
+     GOOD_NHD_THEOREM, 1),
+    ("Lemma T holds at branch points of M: near the landing point of every dyadic parameter ray in (9/56, 15/56) there are "
+     "parameters where three parameter rays land and every return budget has a realization",
+     BRANCH_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
