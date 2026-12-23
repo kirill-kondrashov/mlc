@@ -178,6 +178,9 @@ GOOD_NHD_THEOREM = re.compile(r"^\s*theorem\s+GoodParam\.exists_nhd\b", re.MULTI
 ONE_CELL_THEOREM = re.compile(r"^\s*theorem\s+TrivialFibre\.of_cell\b", re.MULTILINE)
 ONE_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+eq_alpha_of_parabolic\b", re.MULTILINE)
 X1_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_x1\b", re.MULTILINE)
+NODE_PAIRS_THEOREM = re.compile(r"^\s*theorem\s+exists_node_pairs\b", re.MULTILINE)
+SAME_LANDING_THEOREM = re.compile(r"^\s*theorem\s+landing_eq_periodic\b", re.MULTILINE)
+MISIUREWICZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_misiurewicz\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
 DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
@@ -1312,6 +1315,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at the landing point of the parameter rays 9/56, 11/56, 15/56, the tip of the satellite copy of period 3 "
      "in the 1/3-limb: the point is not the root of the limb, and one cell at α and one at the cycle of the ray 10/63 are enough",
      X1_THEOREM, 1),
+    ("Two points of the critical orbit of a Misiurewicz polynomial are separated by a pair of rays that falls on a cycle off this "
+     "orbit; the proof uses only angles and monotone inverse branches of doubling, without the Hubbard tree",
+     NODE_PAIRS_THEOREM, 1),
+    ("At a Misiurewicz parameter with a rational ray two periodic rays with the same itinerary land together, by the exterior "
+     "parameters of this ray",
+     SAME_LANDING_THEOREM, 1),
+    ("Lemma T holds at every Misiurewicz parameter at which a rational dynamical ray lands at the critical value: there is one cell "
+     "at each marked point, given by itineraries",
+     MISIUREWICZ_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

@@ -79,6 +79,11 @@ import Mlc.Research.BranchPointX1
 import Mlc.Research.ExteriorItinerary
 import Mlc.Research.RootThirdCycle
 import Mlc.Research.RootNotTip
+import Mlc.Research.AngleItinerary
+import Mlc.Research.AngleSeparation
+import Mlc.Research.ItineraryLanding
+import Mlc.Research.ItineraryCell
+import Mlc.Research.MisiurewiczGood
 import Mlc.Research.ContractionModel
 import Mlc.Research.HarmonicSums
 import Mlc.Research.Wave

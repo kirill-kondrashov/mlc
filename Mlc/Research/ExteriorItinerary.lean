@@ -10,8 +10,8 @@ domain `{G < G(c)}` the two branches `±Q` of the inverse of `f_c` belong to the
 
 * `exists_signed_branch`: for continued rays of angles `ϑ_i`, `ϑ_i + κ_i ∈ (ξ/2, ξ/2 + 1/2)` with `κ_i ∈ {0, 1/2, -1/2}`, the branch of the
   side of `ϑ_i` maps `f(z_i)` to the landing point `z_i`.
-* **`landing_eq_of_itinerary`**: two rays of one cycle of `2q` rays, `q` steps apart, with the same sides for all their images, land at one
-  point. This generalizes `fc_eq_self_of_exterior`, where all the sides are the same.
+* **`landing_eq_of_itineraries`**: two periodic rays with the same sides for all their images land at one point. This generalizes
+  `fc_eq_self_of_exterior`, where all the sides are the same. `landing_eq_of_itinerary` is the case of two rays of one cycle.
 * `landing_ne_of_sides`: two continued rays on different sides do not land together.
 -/
 
@@ -105,21 +105,39 @@ theorem landing_ne_of_sides {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) 
   rw [hz] at hg
   linarith
 
-/-- **One itinerary, one landing point.** Let the continued rays `ϑ_j` of `f_c`, `c = R_ξ(r)`, land at the points `z_j` of a cycle,
-`f(z_j) = z_{j+1}`, `z_{j+2q} = z_j`, repelling at `z_0`. If the rays `ϑ_j`, `ϑ_{j+q}` are on one side of the critical rays for every `j`,
-then `z_q = z_0`. -/
-theorem landing_eq_of_itinerary {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {ϑ κ : ℕ → ℝ} {E : ℕ → ℝ → ℂ} {z : ℕ → ℂ}
-    (hE : ∀ j, ContRay c (ϑ j) (E j) (z j)) (hκ : ∀ j, κ j = 0 ∨ κ j = 1 / 2 ∨ κ j = -(1 / 2))
-    (hside : ∀ j, ξ / 2 < ϑ j + κ j ∧ ϑ j + κ j < ξ / 2 + 1 / 2) (hz : ∀ j, fc c (z j) = z (j + 1)) {q : ℕ}
-    (hper : z (q + q) = z 0) (hsign : ∀ j, sideSign (κ (j + q)) = sideSign (κ j))
-    (hrep : 1 < ‖deriv ((fc c)^[q + q]) (z 0)‖) : z q = z 0 := by
-  obtain ⟨hG0, Q, hQd, hQD, hfQ, hQ⟩ := exists_signed_branch hr hcξ hE hκ hside
+/-- **One itinerary, one landing point.** Let the continued rays `ϑ_j`, `ϑ'_j` of `f_c`, `c = R_ξ(r)`, land at the points `z_j`, `z'_j` of two
+cycles, `f(z_j) = z_{j+1}`, `z_N = z_0`, the first one repelling. If the rays `ϑ_j`, `ϑ'_j` are on one side of the critical rays for every `j`,
+then `z'_0 = z_0`. -/
+theorem landing_eq_of_itineraries {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {ϑ κ ϑ' κ' : ℕ → ℝ} {E E' : ℕ → ℝ → ℂ} {z z' : ℕ → ℂ}
+    (hE : ∀ j, ContRay c (ϑ j) (E j) (z j)) (hE' : ∀ j, ContRay c (ϑ' j) (E' j) (z' j))
+    (hκ : ∀ j, κ j = 0 ∨ κ j = 1 / 2 ∨ κ j = -(1 / 2)) (hκ' : ∀ j, κ' j = 0 ∨ κ' j = 1 / 2 ∨ κ' j = -(1 / 2))
+    (hside : ∀ j, ξ / 2 < ϑ j + κ j ∧ ϑ j + κ j < ξ / 2 + 1 / 2) (hside' : ∀ j, ξ / 2 < ϑ' j + κ' j ∧ ϑ' j + κ' j < ξ / 2 + 1 / 2)
+    (hz : ∀ j, fc c (z j) = z (j + 1)) (hz' : ∀ j, fc c (z' j) = z' (j + 1)) {N : ℕ} (hper : z N = z 0) (hper' : z' N = z' 0)
+    (hsign : ∀ j, sideSign (κ' j) = sideSign (κ j)) (hrep : 1 < ‖deriv ((fc c)^[N]) (z 0)‖) : z' 0 = z 0 := by
+  obtain ⟨hG0, Q, hQd, hQD, hfQ, hQQ⟩ := exists_signed_branch hr hcξ (ϑ := fun j => if j % 2 = 0 then ϑ (j / 2) else ϑ' (j / 2))
+    (κ := fun j => if j % 2 = 0 then κ (j / 2) else κ' (j / 2)) (E := fun j => if j % 2 = 0 then E (j / 2) else E' (j / 2))
+    (z := fun j => if j % 2 = 0 then z (j / 2) else z' (j / 2))
+    (fun j => by by_cases h : j % 2 = 0 <;> simp only [h, ite_true, ite_false]; exacts [hE _, hE' _])
+    (fun j => by by_cases h : j % 2 = 0 <;> simp only [h, ite_true, ite_false]; exacts [hκ _, hκ' _])
+    (fun j => by by_cases h : j % 2 = 0 <;> simp only [h, ite_true, ite_false]; exacts [hside _, hside' _])
+  have hQ : ∀ j, sideSign (κ j) * Q (fc c (z j)) = z j := fun j => by
+    have := hQQ (2 * j)
+    simpa using this
+  have hQ' : ∀ j, sideSign (κ j) * Q (fc c (z' j)) = z' j := fun j => by
+    have := hQQ (2 * j + 1)
+    have e1 : (2 * j + 1) % 2 = 1 := by omega
+    have e2 : (2 * j + 1) / 2 = j := by omega
+    simp only [e1, e2, one_ne_zero, ite_false] at this
+    rw [← hsign]; exact this
   set D : Set ℂ := {x | green_function c x < 2 * green_function c 0} with hD
   have hDc : IsPreconnected D := isPreconnected_sublevel_green (by linarith)
   have hDo : IsOpen D := isOpen_lt (continuous_green_function c) continuous_const
   have hzD : ∀ j, z j ∈ D := fun j => by
     show green_function c (z j) < 2 * green_function c 0
     rw [green_landing_zero (hE j).lands (hE j).green]; linarith
+  have hzD' : ∀ j, z' j ∈ D := fun j => by
+    show green_function c (z' j) < 2 * green_function c 0
+    rw [green_landing_zero (hE' j).lands (hE' j).green]; linarith
   -- the branches `±Q`
   have hsD : ∀ κ : ℝ, MapsTo (fun x => sideSign κ * Q x) D D := by
     intro κ x hx
@@ -139,10 +157,10 @@ theorem landing_eq_of_itinerary {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r =
   -- the composition of the branches of the sides of `ϑ_0, …, ϑ_{k-1}`
   let B : ℕ → ℂ → ℂ := fun k => k.rec id fun k F x => F (sideSign (κ k) * Q x)
   have hB : ∀ k, DifferentiableOn ℂ (B k) D ∧ MapsTo (B k) D D ∧ (∀ x ∈ D, (fc c)^[k] (B k x) = x) ∧ B k (z k) = z 0 ∧
-      B k (z (k + q)) = z q := by
+      B k (z' k) = z' 0 := by
     intro k
     induction k with
-    | zero => exact ⟨differentiableOn_id, fun x hx => hx, fun x _ => rfl, rfl, by rw [zero_add]; rfl⟩
+    | zero => exact ⟨differentiableOn_id, fun x hx => hx, fun x _ => rfl, rfl, rfl⟩
     | succ k ih =>
       obtain ⟨i1, i2, i3, i4, i5⟩ := ih
       refine ⟨i1.comp (hQd.const_mul _) (hsD _), fun x hx => i2 (hsD _ hx), fun x hx => ?_, ?_, ?_⟩
@@ -150,24 +168,19 @@ theorem landing_eq_of_itinerary {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r =
         rw [Function.iterate_succ_apply', i3 _ (hsD _ hx), hsf _ x hx]
       · show B k (sideSign (κ k) * Q (z (k + 1))) = z 0
         rw [← hz, hQ k, i4]
-      · show B k (sideSign (κ k) * Q (z (k + 1 + q))) = z q
-        rw [show k + 1 + q = k + q + 1 by ring, ← hz, ← hsign k, hQ (k + q), i5]
-  obtain ⟨b1, b2, b3, b4, b5⟩ := hB q
-  rw [hper] at b5
-  -- `B_q ∘ B_q` fixes both points, and attracts at `z_0`
-  set P : ℂ → ℂ := fun x => B q (B q x) with hP
-  have hPd : DifferentiableOn ℂ P D := b1.comp b1 b2
-  have hPD : MapsTo P D D := fun x hx => b2 (b2 hx)
-  have p0 : P (z 0) = z 0 := by simp only [hP]; rw [b5, b4]
-  have pq : P (z q) = z q := by simp only [hP]; rw [b4, b5]
-  have hfP : ∀ x ∈ D, (fc c)^[q + q] (P x) = x := fun x hx => by
-    rw [Function.iterate_add_apply]; simp only [hP]; rw [b3 _ (b2 hx), b3 x hx]
+      · show B k (sideSign (κ k) * Q (z' (k + 1))) = z' 0
+        rw [← hz', hQ' k, i5]
+  -- `B_N` fixes both points, and attracts at `z_0`
+  obtain ⟨hPd, hPD, hfP, p0, pq⟩ := hB N
+  rw [hper] at p0
+  rw [hper'] at pq
+  set P : ℂ → ℂ := B N with hP
   have hd : HasDerivAt P (deriv P (z 0)) (z 0) := (hPd.differentiableAt (hDo.mem_nhds (hzD 0))).hasDerivAt
-  have hfd : HasDerivAt ((fc c)^[q + q]) (deriv ((fc c)^[q + q]) (z 0)) (P (z 0)) := by
+  have hfd : HasDerivAt ((fc c)^[N]) (deriv ((fc c)^[N]) (z 0)) (P (z 0)) := by
     rw [p0]
     have hf : Differentiable ℂ (fc c) := by unfold fc; fun_prop
-    exact (hf.iterate (q + q) (z 0)).hasDerivAt
-  have hmul : deriv ((fc c)^[q + q]) (z 0) * deriv P (z 0) = 1 := by
+    exact (hf.iterate N (z 0)).hasDerivAt
+  have hmul : deriv ((fc c)^[N]) (z 0) * deriv P (z 0) = 1 := by
     refine (hfd.comp (z 0) hd).unique ((hasDerivAt_id (z 0)).congr_of_eventuallyEq ?_)
     filter_upwards [hDo.mem_nhds (hzD 0)] with x hx using hfP x hx
   have hlt : ‖deriv P (z 0)‖ < 1 := by
@@ -177,8 +190,25 @@ theorem landing_eq_of_itinerary {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r =
   have hbas := tendsto_iterate_of_attracting hDo hDc hPd hPD (fun w hw => by
     obtain ⟨ρ, hρ, hsub⟩ := Metric.isOpen_iff.1 hDo w hw
     exact ⟨ρ, hρ, _, hsub, fun k v hv => norm_le_of_green_le c ((hPD.iterate k (hsub hv)).le)⟩)
-    (hzD 0) p0 hd hlt (z q) (hzD q)
+    (hzD 0) p0 hd hlt (z' 0) (hzD' 0)
   exact tendsto_nhds_unique (tendsto_const_nhds.congr fun k => (Function.iterate_fixed pq k).symm) hbas
+
+/-- **Two rays of one cycle** of `2q` rays, `q` steps apart: if the rays `ϑ_j`, `ϑ_{j+q}` are on one side of the critical rays for every `j`, then
+`z_q = z_0`. -/
+theorem landing_eq_of_itinerary {ξ r : ℝ} (hr : 1 < r) (hcξ : paraRay ξ r = c) {ϑ κ : ℕ → ℝ} {E : ℕ → ℝ → ℂ} {z : ℕ → ℂ}
+    (hE : ∀ j, ContRay c (ϑ j) (E j) (z j)) (hκ : ∀ j, κ j = 0 ∨ κ j = 1 / 2 ∨ κ j = -(1 / 2))
+    (hside : ∀ j, ξ / 2 < ϑ j + κ j ∧ ϑ j + κ j < ξ / 2 + 1 / 2) (hz : ∀ j, fc c (z j) = z (j + 1)) {q : ℕ}
+    (hper : z (q + q) = z 0) (hsign : ∀ j, sideSign (κ (j + q)) = sideSign (κ j))
+    (hrep : 1 < ‖deriv ((fc c)^[q + q]) (z 0)‖) : z q = z 0 := by
+  have hit : ∀ n j, (fc c)^[n] (z j) = z (j + n) := by
+    intro n
+    induction n with
+    | zero => intro j; rfl
+    | succ n ih => intro j; rw [Function.iterate_succ_apply, hz, ih]; congr 1; ring
+  have h := landing_eq_of_itineraries hr hcξ (ϑ' := fun j => ϑ (j + q)) (κ' := fun j => κ (j + q)) (E' := fun j => E (j + q))
+    (z' := fun j => z (j + q)) hE (fun j => hE _) hκ (fun j => hκ _) hside (fun j => hside _) hz
+    (fun j => by rw [hz]; congr 1; ring) hper (by rw [← hit q (q + q), hper, hit]) hsign hrep
+  simpa using h
 
 end
 

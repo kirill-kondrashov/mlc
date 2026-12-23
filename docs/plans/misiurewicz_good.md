@@ -1,6 +1,6 @@
 # Every Misiurewicz parameter is good: a paper proof (part B2 of `lemma_t_x1.md`)
 
-Written after update 177. **Not in Lean.** Checked once step by step by the same author (an AI agent), not independently: Step 4 had a gap, now closed by Step 1b, and Step 2 excluded the
+Written after update 177. **Superseded by [`misiurewicz_itineraries.md`](misiurewicz_itineraries.md), which is in Lean (update 178).** This proof is **not in Lean.** Checked once step by step by the same author (an AI agent), not independently: Step 4 had a gap, now closed by Step 1b, and Step 2 excluded the
 example c = i. With `GoodParam.nonempty_parameterRealization` it would give Lemma T at every Misiurewicz parameter.
 These parameters are countable and the result is classical (Douady–Hubbard, Schleicher), so it does not close Lemma T.
 

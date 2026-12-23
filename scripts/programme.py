@@ -93,6 +93,8 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_sixth",
     "MLC.Quadratic.exists_branch_point",
     "MLC.Quadratic.nonempty_parameterRealization_x1",
+    "MLC.Quadratic.nonempty_parameterRealization_misiurewicz",
+    "MLC.Quadratic.nonempty_parameterRealization_of_paraRay",
     "MLC.Quadratic.exists_landing_repelling_of_preperiodic",
     "MLC.Quadratic.isPreconnected_strip",
 )

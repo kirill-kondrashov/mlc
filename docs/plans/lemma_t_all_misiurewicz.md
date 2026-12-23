@@ -1,6 +1,6 @@
 # Plan: every Misiurewicz parameter is good (question Q39, last part)
 
-For the next session. Branch `lemma_t_misiurewicz`, after update 177. Not started. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Done in update 178**, with the ray θ₀ as a hypothesis; see "Result" at the end. The text between is the plan as it was. Branch `lemma_t_misiurewicz`, after update 177. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Let 0 not be periodic, f_c^{k+p}(c) = f_c^k(c), and let a dynamical ray θ₀ land at c. Then `GoodParam c`, so Lemma T holds at c by `GoodParam.nonempty_parameterRealization`.
 The set of these parameters is countable: this closes Q39, not Lemma T. The ray θ₀ is a hypothesis for now; that every repelling periodic point is the landing point of a ray is a separate classical fact (check whether the
@@ -61,3 +61,18 @@ points of P, and every two points of P are separated by an allowed class of rays
 * A lemma that nothing uses makes the dependency graph fail: build the graph before the commit, or add the lemma to `NEST_ROOTS`.
 * `test_typology.py` takes 150 s alone; run its 19 tests as separate processes on 10 cores.
 * Large finite checks: lists of natural numbers and `decide +kernel` (see `RootThirdCycle.lean`); no new axiom.
+
+## Result (update 178)
+
+The proof is in [`misiurewicz_itineraries.md`](misiurewicz_itineraries.md), the Lean sources are `AngleItinerary`, `AngleSeparation`, `ItineraryLanding`, `ItineraryCell`, `MisiurewiczGood` in `Mlc/Research`.
+
+* **Main results.** `nonempty_parameterRealization_misiurewicz` (hypotheses: c is preperiodic, 0 is not periodic, a rational dynamical ray lands at c) and `nonempty_parameterRealization_of_paraRay` (the landing point of a rational
+  parameter ray, if f_c^p has no fixed point of multiplier 1; no hypothesis on dynamical rays).
+* **Z1** as planned: `landing_eq_of_itineraries` (two cycles), `eventually_continued_points`, `RayAtValue.landing_eq`, and the converse `RayAtValue.same_of_lands`.
+* **Z2, the base**: a loop at a pair of angles maps *both* arcs between them into themselves by one monotone branch, so both contain a periodic angle with the same itinerary (`exists_periodic_of_loop`). No triod argument, no count of rays.
+* **Z3**: the "third pair" exists by the same lemma for three angles: if x never becomes separated from a and b, the arc between a and b contains a ray of x (`exists_sector_word`). The sides cover the plane two by two, so the domain U is
+  connected (`SectorCell.isPreconnected`); f^p is a bijection step by step (`SectorCell.bij_step`).
+* **Z4**: one marked ray for each pair (θ, 2^n θ), chosen before the cells (`RayAtValue.exists_family`).
+* **Checks**: −2 (ray 1/2), ±i (ray 1/6) and x₁ (ray 9/56) follow from the two main theorems (checked in a scratch file, not in the repository).
+
+**Left of Q39**: that a rational ray lands at c for every Misiurewicz c, that is, that every repelling periodic point is the landing point of a periodic ray. It is not in the repository.

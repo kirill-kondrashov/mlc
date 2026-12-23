@@ -476,7 +476,18 @@ property ``the dynamical rays \(5/63,40/63\) land together'' is open and closed,
 that it is different on the two sides (\texttt{ExteriorItinerary.lean}). The ray \(10/63\) itself does not land at \(r_0\), since \(\alpha\) is the only
 parabolic point of period dividing~6 there; this is a B\'ezout identity between polynomials of degree~60 modulo~31, checked by the kernel
 (\texttt{RootThirdCycle.lean}). So Lemma~T holds at \(x_1\) (\texttt{nonempty\_parameterRealization\_x1}).
-Missing: the proof that every Misiurewicz parameter is good.
+Every Misiurewicz parameter \(c\) is good, if a rational dynamical ray \(\theta\) lands at \(c\) (\texttt{MisiurewiczGood.lean},
+\texttt{nonempty\_parameterRealization\_misiurewicz}). The proof uses only angles. The rays \(\theta/2,\theta/2+1/2\) land at \(0\), and two rays with
+finite orbits land together at a point off the backward orbit of \(0\) if and only if they have the same itinerary with respect to them
+(\texttt{ItineraryLanding.lean}). The inverse branches of the doubling map are increasing maps of the line. If a branch returns to a pair of angles, it
+maps both arcs between them into themselves; so each arc contains a periodic angle with the itinerary of the branch, and these two rays land together and
+separate the pair. Two different loops give such a pair off the critical orbit (\texttt{AngleSeparation.lean}, \texttt{exists\_node\_pairs}). The same
+argument with three angles gives one pair of rays in each sector of a marked point that contains all angles \(2^n\theta\) of the sector
+(\texttt{exists\_sector\_word}). For this cell an iterate of \(f_c\) has the required inverse branch (\texttt{ItineraryCell.lean}).
+Without a hypothesis on dynamical rays, Lemma~T holds at the landing point of every rational parameter ray that is not a parabolic parameter
+(\texttt{nonempty\_parameterRealization\_of\_paraRay}).
+Missing: that a rational ray lands at the critical value of every Misiurewicz polynomial. This is the classical theorem that every repelling
+periodic point is the landing point of a periodic ray.
 
 
 \section{Expected methods}\label{sec:methods}
