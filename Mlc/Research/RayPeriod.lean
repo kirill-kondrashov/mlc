@@ -99,11 +99,11 @@ lemma iterate_rayF_add (hc : c ∈ MandelbrotSet) (θ s : ℝ) (Q : ℕ) :
   rw [iterate_rayF hc (exp_ofReal_re_pos s), rayF, Complex.ofReal_add, Complex.exp_add (s : ℂ), h]
   congr 2; push_cast; ring
 
-/-- **The period of a ray from its root of unity**: if `x^q = 1`, a ray at `z` is fixed by `nq` doublings. -/
-theorem CycleRoot.exists_ray (hc : c ∈ MandelbrotSet) (hz : (fc c)^[n] z = z) (hrep : 1 < ‖deriv ((fc c)^[n]) z‖) (hx : CycleRoot c z n x)
-    {q : ℕ} (hq : x ^ q = 1) : ∃ θ : ℝ, (∃ j : ℤ, (2 : ℝ) ^ (n * q) * θ = θ + j) ∧ Lands c θ z := by
-  obtain ⟨θ, m, w, hm, hper, hmin, hl, hw, rfl⟩ := hx
-  refine ⟨θ, ?_, hl⟩
+/-- The period of a ray from its root of unity, for a given ray `θ`: if `(λ e^{-w/m})^q = 1`, the ray is fixed by `nq` doublings. -/
+theorem ray_period_of_pow_eq_one (hc : c ∈ MandelbrotSet) (hz : (fc c)^[n] z = z) (hrep : 1 < ‖deriv ((fc c)^[n]) z‖) {θ : ℝ} {m : ℕ} {w : ℂ}
+    (hm : 1 ≤ m) (hper : ∃ j : ℤ, (2 : ℝ) ^ (n * m) * θ = θ + j) (hmin : ∀ i : ℕ, (∃ j : ℤ, (2 : ℝ) ^ i * θ = θ + j) → n * m ∣ i)
+    (hl : Lands c θ z) (hw : RayTurn c z θ (((n * m : ℕ) : ℝ) * Real.log 2) w) {q : ℕ}
+    (hq : (deriv ((fc c)^[n]) z * exp (-(w / m))) ^ q = 1) : ∃ j : ℤ, (2 : ℝ) ^ (n * q) * θ = θ + j := by
   have hr1 := (rayTurn_spec hc hz hrep hm hper hmin hl hw).1
   set lam := deriv ((fc c)^[n]) z with hlam
   have hl0 : lam ≠ 0 := norm_pos_iff.1 (by linarith)
@@ -155,6 +155,12 @@ theorem CycleRoot.exists_ray (hc : c ∈ MandelbrotSet) (hz : (fc c)^[n] z = z) 
   have h5 := hφi (hζb s hs) (h2 q (Finset.mem_range.2 (by omega))) h3
   rw [← Function.iterate_mul, iterate_rayF_add hc] at h5
   exact angle_eq_of_rayF_eq hc h5
+
+/-- **The period of a ray from its root of unity**: if `x^q = 1`, a ray at `z` is fixed by `nq` doublings. -/
+theorem CycleRoot.exists_ray (hc : c ∈ MandelbrotSet) (hz : (fc c)^[n] z = z) (hrep : 1 < ‖deriv ((fc c)^[n]) z‖) (hx : CycleRoot c z n x)
+    {q : ℕ} (hq : x ^ q = 1) : ∃ θ : ℝ, (∃ j : ℤ, (2 : ℝ) ^ (n * q) * θ = θ + j) ∧ Lands c θ z := by
+  obtain ⟨θ, m, w, hm, hper, hmin, hl, hw, rfl⟩ := hx
+  exact ⟨θ, ray_period_of_pow_eq_one hc hz hrep hm hper hmin hl hw hq, hl⟩
 
 end
 

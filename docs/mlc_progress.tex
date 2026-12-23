@@ -570,8 +570,19 @@ such that \(f_c^3\) has no fixed point of multiplier \(1\) and the rays \(\frac3
 the pair: otherwise the two preimages of the pair would meet at the critical point \(0\), and \(0\) would be on a repelling cycle
 (\texttt{sideIn\_of\_lands\_together}). So \(A\) is open in the plane, as the parameter rays with angles in \((\frac37,\frac47)\) are in \(W\). The frontier of
 \(A\) is finite and \(A\) is bounded, so \(A\) is empty (\texttt{not\_lands\_together\_off\_wake}). The intersection of the sets above is thus finite, and it is
-connected, so it is one point. The two lemmas are proved for any period \(n\). The part of \(M\) in \(W\) near \(-\frac74\) is not studied yet; Lemma~T at
-\(-\frac74\) is open.
+connected, so it is one point. The two lemmas are proved for any period \(n\). 
+
+\textbf{Lemma~T holds at \(-\frac74\)}, the root of the only primitive component of period \(3\) (\texttt{Airplane.lean},
+\texttt{nonempty\_parameterRealization\_neg\_seven\_quarters}). The local connectivity of \(M\) there is classical (Schleicher). It remains to study
+\(M\cap\overline W\) near \(-\frac74\) (\texttt{InnerCycle.lean}, \texttt{airplane\_inner\_nhd}). For \(c\in M\cap W\) near \(-\frac74\) the rays
+\(\frac37,\frac47\) land together at a repelling point of exact period \(3\). There is one other cycle of period \(3\): for a cycle with the sum \(s\) of its
+points one has \(s^2+s+c+2=0\), and the multiplier is \(8(1+c+cs)\) (\texttt{PeriodThree.lean}). Let \(\mu(c)\) be the multiplier of the other cycle, and
+let \(\tau=\mu\) where \(|\mu|\le1\), elsewhere \(\tau\) is the root of unity of the rays at this cycle, and \(\tau=1\) off \(W\). Then \(\tau\) is continuous on
+\(M\) near \(-\frac74\). \emph{On \(M\cap W\) near \(-\frac74\) one has \(\tau\ne1\)}: otherwise a ray \(\frac j7\) would land on the other cycle, but the
+rays \(\frac j7\), \(1\le j\le6\), are the orbits of \(\frac37\) and \(\frac47\), and the ray \(0\) lands at a fixed point. As before, the set
+\(\{|\tau-1|<\delta\}\) in \(M\cap\overline W\) is small and connected. Its union with \((M\cap\overline{W_k})\setminus W\) is a small connected set, and it is a
+neighbourhood in \(M\) of each of its points except the root of \(W_k\), which is a Misiurewicz parameter with small connected neighbourhoods. The other
+primitive roots are open.
 
 
 \section{Expected methods}\label{sec:methods}

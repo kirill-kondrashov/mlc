@@ -1,11 +1,11 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: (L) is done in update 185** (`PairNest.limits_land_together` in `Mlc/Research/StripBranch.lean`), **P1 and P2b in update 186** (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean` for −7/4), **P3 and P4 in update 187** (`Mlc/Research/OuterFibre.lean`). P5 and P6 are open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B) is open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
 
-* **(A)** Lemma T at c₀ = −7/4, the root of the only primitive component of period 3.
+* **(A)** Lemma T at c₀ = −7/4, the root of the only primitive component of period 3. **Done** (`nonempty_parameterRealization_neg_seven_quarters`, standard axioms).
 * **(B)** The same for every parabolic c₀ with multiplier 1 over the exact period n ≥ 2 that has a finite set of data on angles (section "Part B").
 
 **Not in the goal:** that every primitive root has these data. With (A) and (B) alone, "Lemma T at every parameter with an indifferent cycle" is not proved. The local connectivity of M at these parameters is classical (Schleicher).
@@ -54,17 +54,14 @@ As m′ = m + 1, the point f^{n−1}(w) is the landing point of one ray of each 
 * By P2 and P3, I ⊂ {c₀} ∪ F, so I is finite (x_k ∉ I by `WakeNest.root_not_mem_closure`). I is a decreasing intersection of continua (`isPreconnected_diff_of_frontier`), so it is connected, hence one point.
 * *Do not use* `not_side_of_not_mem_wake` here: its hypothesis `SideData` already contains that the rays land together.
 
-**P5. The inner part.** Q := M ∩ cl W is connected (`isPreconnected_mandelbrot_inter_closure_wake`), and Q ∖ {c₀} = M ∩ W is open in M. For c ∈ Q ∖ {c₀}:
+**P5. The inner part: done** (`airplane_inner_nhd`, `Mlc/Research/InnerCycle.lean`). Q := M ∩ cl W, and Q ∖ {c₀} = M ∩ W is open in M. For c ∈ M ∩ W near c₀:
 
-* *θ, θ′ land together at w(c)* by (L), as there is no exceptional set.
-* *w(c) has the exact period 3.* If it were fixed, all six rays j/7 would land there; the gap (6/7, 8/7) would be doubled to a gap (12/7, 16/7), which contains the ray 13/7.
-* *For c near c₀ the points of period 3 are near the parabolic cycle*, two near each of its points. The only other fixed points of f_{c₀}³ are α and β, both repelling: (f³ − z)/(f − z) is the square of a cubic, see the check script. The number two is `parabolic_order` with q = 1 and Rouché, as in `exists_newPt`.
-* So there is exactly one point y(c) near z₀ that is not on the cycle of w(c). It is locally holomorphic, and its multiplier ρ(c) is continuous at c₀ with ρ(c₀) = 1, and ρ ≠ 1 off c₀.
-* **(K′)** *y(c) is not repelling with the root of unity 1.* Otherwise a ray of period 3 lands at y(c) (`CycleRoot.exists_ray`), and its angle is j/7. These six angles are the orbits of θ and of θ′, so y(c) is on the cycle of w(c). No study of c₀ is needed here.
-* τ := ρ where |ρ| ≤ 1, and the root of unity of the rays at y(c) elsewhere, τ(c₀) = 1. Then N′ = {c ∈ Q : |τ − 1| < δ, |c − c₀| < ε} is connected for suitable δ. Two changes to update 184:
-  `isPreconnected_of_fibres` for a closed connected set Q instead of M; `subset_of_openMap` with the open map only near each point ≠ c₀, because ρ is not a function of c on a full neighbourhood of c₀ (it is of the type 1 + a√(c − c₀)).
+* θ, θ′ land together at w(c) (`exists_innerPt`), and w(c) has the exact period 3. *Changed against the plan:* the six rays are not used for this. A fixed point is the landing point of the ray 0 or of the rays 1/3, 2/3, and a ray of period 3 cannot land there too, by the root of unity of the rays (`ThirdsAt.not_sevenths_fixed`).
+* *Changed against the plan:* **no Rouché, no point z₀, no branch point.** There are only two cycles of period 3, one for each root s of s² + s + c + 2 = 0, where s is the sum of the points (`Mlc/Research/PeriodThree.lean`). The other cycle is the one with the other sum (`OtherPt`), and its multiplier is 8(1 + c + cs).
+* (K′): the other cycle is not repelling with the root of unity 1 (`InnerPt.not_cycleRoot_one`).
+* τ (`innerMap`) is defined on M, with τ = 1 off W, and it is continuous. Its set {|τ − 1| < δ} in Q is connected by `isPreconnected_of_localOpen`: the open map ρ is used only near each point ≠ c₀, and Q itself need not be connected. So the parameter s with c = c₀ + s² was not necessary.
 
-**P6. The neighbourhood.** N = ((M ∩ cl W_k) ∖ W) ∪ N′ is connected (both contain c₀), and small by P4. It is a neighbourhood in M of each of its points except x_k. The x_k are good parameters (`RayAtValue.goodParam`), so `exists_open_connected_of_class` with the class {c₀} ∪ {good} applies. ∎
+**P6. The neighbourhood: done** (`airplane_nhd`, `Mlc/Research/Airplane.lean`). N = ((M ∩ cl W_k) ∖ W) ∪ N′ is connected (both contain c₀), and small by P4. It is a neighbourhood in M of each of its points except x_k. The x_k are good parameters (`airplane_root_good`), so `exists_open_connected_of_class` with the class {c₀} ∪ {good} applies. ∎
 
 ## Part B: other primitive roots
 
@@ -74,14 +71,16 @@ Data at c₀, of the exact period n:
 2. every angle of period dividing n that lands on the parabolic cycle at c₀ is in the orbit of θ or of θ′ (this replaces the list j/7 in (K′));
 3. a pair θ_0 < θ < θ′ < θ′_0 that lands together at a Misiurewicz parameter, such that the pull-backs along the orbit of θ, θ′ give pairs θ_k ↗ θ, θ′_k ↘ θ′, and the angles of the steps 1, …, n − 1 are outside [θ_0, θ′_0].
 
-* P2–P4, P6 use only 1 and 3. For P5 it is not clear yet how to show in general that w(c) is near the parabolic cycle; for −7/4 this used the list of the fixed points of f³. This is the main question of part B.
+* P2–P4, P6 use only 1 and 3. For P5 it is not clear yet how to show in general that w(c) is near the parabolic cycle; for −7/4 there are only two cycles of period 3, so nothing had to be shown. This is the main question of part B.
+  *Idea, not checked:* if w(c_k) → p for some c_k → c₀ with p repelling at c₀, a periodic ray φ at p is stable, so θ, θ′, φ land together at w(c_k). For the exact period n of w(c_k) this contradicts the bound of two rays (point 2, at a repelling cycle), if φ is not θ or θ′.
+* The two points near z₀ for general n: `parabolic_order` with q = 1 and Rouché, as in `exists_newPt`. `isPreconnected_of_localOpen` is already general.
 * Point 2 is Milnor's Lemma 2.7 for r = 1 (at most two rays at each point). A proof like the one of `Portrait.one_orbit` seems possible, with three orbits of gaps instead of two. *Not worked out in detail.*
 * Points 1 and 3 for *every* primitive root need the theorem that characteristic pairs are limits of Misiurewicz pairs (Schleicher, Lemma 5.1). There is no plan for it here.
 * First test after −7/4: the real primitive root of period 4 and its pair, where conjugation gives θ′ = 1 − θ.
 
 ## Feasibility (checked 2026-12-23)
 
-1. *In Lean:* (L) and P1–P4, since updates 185–187. P5 and P6 are not in Lean.
+1. *In Lean:* (L) and P1–P6, updates 185–188. Nothing of part B, except that P1–P4 are for any n.
 2. *Numerics* (floating point, [`primitive_check.py`](primitive_check.py)): the parameter rays θ_0, …, θ_5 end on the real axis within 10⁻⁷, at the distances 0.206, 0.052, 0.022, 0.012, 0.0075, 0.0052 from −7/4. For real c = −7/4 + 10⁻², + 10⁻³ the rays 3/7, 4/7 end at two conjugate
    repelling points, for c = −7/4 − 10⁻², − 10⁻³ at one. This agrees with (L) and P5. Non-real c were not tested.
 3. *Exact:* the angles of P1 and the factorization in P5.
@@ -97,9 +96,9 @@ Data at c₀, of the exact period n:
 | P2, (L) | `Mlc/Research/StripBranch.lean` | `isPreconnected_strip`, `exists_repelling_branch` | 520 lines | **done** |
 | P2b, the data at c | with P1 | `chain_of_wake_of_off`, `ChainAngles.bij` | with P1 | **done** |
 | P3, P4 | `Mlc/Research/OuterFibre.lean` | `FDynSideClopen`, `PlaneRegions` | 220 lines | **done** |
-| P5, connectedness for Q | `Mlc/Research/IndifferentCycle.lean` | the two lemmas of update 184 | 50 lines | low |
-| P5 | `Mlc/Research/InnerCycle.lean` | `SatelliteCycle`, `SatelliteRoot` as models | 450 lines | **high** (y(c) and ρ at the branch point c₀) |
-| P6 | `Mlc/Research/Airplane.lean` | all of the above, `OpenBasis` | 120 lines | low |
+| P5, the cycles of period 3 | `Mlc/Research/PeriodThree.lean` | – | 137 lines | **done** |
+| P5 | `Mlc/Research/InnerCycle.lean` | `CycleRoot`, `cycleMap`, `ray_period_of_pow_eq_one` | 521 lines | **done** |
+| P6 | `Mlc/Research/Airplane.lean` | all of the above, `OpenBasis` | 111 lines | **done** |
 
 Main statement:
 
@@ -111,12 +110,6 @@ theorem nonempty_parameterRealization_neg_seven_quarters (b : ReturnBudget) : No
 
 1. *Done (update 185).* **P2 first**, as a statement on one c ∈ M with the pairs as hypotheses, for any n and any angles. It is the new idea; if it is wrong, the plan is wrong. *Stop rule:* if the branch g is not in Lean after one session, or a gap in (L) is found, stop and write down where.
 2. *Done.* P1, P2b (update 186), P3, P4 (update 187). Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
-3. P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 gets this parameter. *Stop rule:* if P5 fails at the branch point c₀, use the parameter c = c₀ + s² near c₀, where the two cycles are holomorphic in s; then N′ is the image of a set in the s-plane.
+3. *Done (update 188).* P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 has this parameter.
 4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; P1–P4 are already for general n.
 5. Decide about part B after that: point 2 (Milnor's lemma), then the place of w(c), then a second example. Do not add an axiom.
-
-## Points to check while writing
-
-* P5: z₀ is the point of the parabolic cycle that is chosen for y(c); w(c) itself may be near another point of the cycle, so compare *cycles*, not points.
-* P5: ρ ≠ 1 near c₀ by `finite_parabolic`; also the two points near z₀ are different for c ≠ c₀.
-* P6: c₀ must be in the interior of N relative to M: a point of M near c₀ is outside W, and then in W_k, or in W, and then in N′ by the continuity of τ.

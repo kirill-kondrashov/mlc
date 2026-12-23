@@ -202,6 +202,9 @@ WAKE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_wakeNest\b", re.MULTILINE)
 AIRPLANE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_airplane_nest\b", re.MULTILINE)
 OFF_WAKE_THEOREM = re.compile(r"^\s*theorem\s+not_lands_together_off_wake\b", re.MULTILINE)
 OUTER_FIBRE_THEOREM = re.compile(r"^\s*theorem\s+airplane_outer_fibre\b", re.MULTILINE)
+PERIOD_THREE_THEOREM = re.compile(r"^\s*theorem\s+exists_of_cycSum\b", re.MULTILINE)
+INNER_NHD_THEOREM = re.compile(r"^\s*theorem\s+airplane_inner_nhd\b", re.MULTILINE)
+AIRPLANE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_seven_quarters\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1411,6 +1414,15 @@ PROGRESS_MILESTONES = (
      OFF_WAKE_THEOREM, 1),
     ("The outer fibre at -7/4 is one point: the closed limbs of M in the nest of wakes, without the wake of 3/7 and 4/7, shrink to -7/4",
      OUTER_FIBRE_THEOREM, 1),
+    ("The two cycles of period 3 of f_c correspond to the two roots of s^2 + s + c + 2 = 0, where s is the sum of the points of the cycle; the "
+     "multiplier is 8(1 + c + cs)",
+     PERIOD_THREE_THEOREM, 1),
+    ("The inner part of M at -7/4: M in the closed wake of the parameter rays 3/7 and 4/7 has arbitrarily small connected neighbourhoods at "
+     "-7/4, by the multiplier and the rays of the cycle of period 3 on which 3/7 and 4/7 do not land",
+     INNER_NHD_THEOREM, 1),
+    ("Lemma T holds at -7/4, the root of the primitive component of period 3: M has arbitrarily small open connected neighbourhoods there; "
+     "it is the first primitive root after the cusp 1/4",
+     AIRPLANE_T_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
