@@ -232,6 +232,7 @@ import Mlc.Foundations.FDynLinearize
 import Mlc.Foundations.FDynCycleContinuation
 import Mlc.Foundations.FDynPetal
 import Mlc.Foundations.FDynOneOrbit
+import Mlc.Foundations.FDynTwoLimits
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull

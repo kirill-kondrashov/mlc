@@ -937,16 +937,19 @@
     "done: the rays at an indifferent cycle that rotates are one orbit of the doubling, for any period (Mlc/Foundations/FDynOneOrbit.lean, Portrait.one_orbit; Mlc/Research/CyclePortrait.lean, rays_one_orbit; Milnor, arXiv:math/9905169, Lemma 2.7)",
     "done: one new cycle of period nq comes out of the parabolic cycle, and its multiplier mu(c) is holomorphic at c_0 with mu(c_0) = 1 (Mlc/Research/SatelliteCycle.lean, exists_satellite)",
     "done: Lemma T at every satellite root (Mlc/Research/SatelliteRoot.lean, nonempty_parameterRealization_of_satellite), in particular at the roots of the limbs of the main cardioid (nonempty_parameterRealization_cardioid_root). Near c_0 the two cycles are not both repelling with the limit roots of unity (Satellite.eventually_not_both), so c_0 is a one-point fibre of the pair of roots of unity. With Q40 this is every parameter with an indifferent cycle whose multiplier over the exact period is not 1 (nonempty_parameterRealization_of_multiplier_ne_one)",
-    "missing: the primitive roots, the first one is -7/4. There M is on the outer side of the cusp too, and the method of the plan does not apply"
+    "done: the first tool for the primitive roots, at one c in M (Mlc/Research/StripBranch.lean, PairNest.limits_land_together). Let pairs of rays (a_k, b_k) land together, with a_k increasing to theta and b_k decreasing to theta', such that n doublings map the pair k + 1 to the pair k. If the first n critical values are not between the pair 0 and the limit, and theta, theta' land at repelling points of f^n, they land together. The proof uses an inverse branch of f^n between the pairs (Mlc/Foundations/FDynTwoLimits.lean, exists_inverse_branch) and the theorems of Montel and Hurwitz (no_two_limits)",
+    "missing: the primitive roots, the first one is -7/4. There M is on the outer side of the cusp too, and the method for the satellite roots does not apply. The plan is in docs/plans/primitive_roots.md; the pairs of rays at c near -7/4, the outer fibre and the inner part are open (P1, P3-P6)"
    ],
    "lean": [
     "Mlc/Foundations/FDynOneOrbit.lean",
     "Mlc/Foundations/FDynPetal.lean",
+    "Mlc/Foundations/FDynTwoLimits.lean",
     "Mlc/Research/Cusp.lean",
     "Mlc/Research/CyclePortrait.lean",
     "Mlc/Research/RayPeriod.lean",
     "Mlc/Research/SatelliteCycle.lean",
-    "Mlc/Research/SatelliteRoot.lean"
+    "Mlc/Research/SatelliteRoot.lean",
+    "Mlc/Research/StripBranch.lean"
    ],
    "children": []
   }

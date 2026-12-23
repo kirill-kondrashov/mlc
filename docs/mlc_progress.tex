@@ -549,6 +549,14 @@ doublings. At \(c_0\) both land on the parabolic cycle, and the rays there are o
 before. Together with question Q40, Lemma~T holds at every parameter with an indifferent cycle whose multiplier over the exact period is not \(1\). At a
 primitive root the two cycles can both be repelling with the limit roots of unity, and the argument is not sufficient.
 
+A first tool for the primitive roots is in Lean (\texttt{StripBranch.lean}, \texttt{PairNest.limits\_land\_together}). Fix \(c\in M\), and let pairs of rays
+\((a_k,b_k)\) land together, with \(a_k\nearrow\theta\) and \(b_k\searrow\theta'\), such that \(n\) doublings map the pair \(k+1\) to the pair \(k\).
+Let \(A\) be the union of the strips between the pair \(0\) and the pair \(k\), \(k\ge1\). \emph{If \(c,\dots,f_c^{n-1}(c)\) are not in \(A\) and
+\(\theta,\theta'\) land at repelling points \(w,w'\) of \(f_c^n\), then \(w=w'\).} The points outside a strip lie in connected unbounded sets, so
+\(f_c^n\) has an inverse branch \(g:A\to A\) (\texttt{FDynTwoLimits.lean}, \texttt{exists\_inverse\_branch}). Its iterates tend to \(w\) at points near the
+ray \(\theta\) and to \(w'\) at points near the ray \(\theta'\). They are locally bounded and \(w\notin A\), so by the theorems of Montel and Hurwitz a
+limit is the constant \(w\), and \(w'=w\). At no parameter near a primitive root are the hypotheses verified in Lean yet; Lemma~T at \(-\frac74\) is open.
+
 
 \section{Expected methods}\label{sec:methods}
 

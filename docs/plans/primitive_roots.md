@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: not started.** Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: (L) is done in update 185** (`PairNest.limits_land_together` in `Mlc/Research/StripBranch.lean`), for one c ∈ M, any n and any angles, with the pairs of rays as hypotheses. P1, the data for (L) at c near −7/4 (P2b), P3–P6 are open. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -26,7 +26,11 @@ This avoids the obstruction (K) of the last plan: on the outer part, where both 
 *Proof.* Let P_k be the side of the dynamical pair k that contains c, and A = ⋃_k (P_0 ∖ cl P_k), an increasing union of connected strips. f³ has an inverse branch g : A → A that maps the pair k to the pair k + 1. The iterates g^m are locally bounded, as the
 potential is divided by 8. Points of A close to the ray θ (at a fixed potential) tend to w under g^m, and points close to θ′ tend to w′. Both w and w′ are in all P_k, so they are not in A. A limit h of a subsequence (Montel) has h(x) = w ∉ A, so h ≡ w by Hurwitz, and w′ = w. ∎
 
-The analytic part is in Lean: `no_two_limits` in [`primitive_probe.lean`](primitive_probe.lean) (standard axioms, no `sorry`).
+(L) is in Lean, with standard axioms: `PairNest.limits_land_together`. *Changed against the plan:* the branch g is not glued from branches on the strips, and neither `ChainAngles.bij` nor a bound for the lengths of the pairs is used.
+`exists_inverse_branch` (`Mlc/Foundations/FDynTwoLimits.lean`) gives g on all of A as a chain of n square roots. The winding numbers vanish because f^j is open and the points outside a strip are in connected unbounded sets
+(`windingNumber_eq_zero_of_image`, `compl_sideSet`). g(A) ⊂ A as g(A) does not meet the pair 1. At the ray θ′ the branch is the expected one, because g is continuous at z_1 and g(z_1) = z_2.
+
+The hypotheses of (L), which P2b must supply: the structure `PairNest` (angles, landing of the pairs k at z_k, z_{k+1} ≠ z_0) and f^j(c) ∉ A for 0 ≤ j < n. For j = 0 this follows from c ∈ P_k for all k.
 
 ## Steps for −7/4
 
@@ -38,8 +42,8 @@ The analytic part is in Lean: `no_two_limits` in [`primitive_probe.lean`](primit
 
 **P2. (L).** For c ∈ M ∩ ⋂W_k the pairs k land together with c inside, except if c falls on the cycle of 1/3, 2/3 (`chain_of_wake`; its exceptional set `tailP` depends on k, so this is a *countable* set E).
 
-* g: three square roots. The strips and their first two pull-backs do not contain c, because their angles are outside [θ_0, θ′_0] in the steps 1 and 2, and c ∈ P_k in the step 0. `ChainAngles.bij` gives f² on the sides; for the last step use `exists_sqrt_sub` with R = cl P_k, or injectivity on the strip.
-* g^m x → w: near the ray θ, g is the local inverse branch at w (`exists_repelling_branch`), by continuity in the angle.
+* (L) itself is done, see above.
+* **P2b (open): `PairNest` for these c, with n = 3.** The landing of the pairs is `chain_of_wake`; z_{k+1} ≠ z_0, as z_0 falls on the cycle of 1/3, 2/3 and is not periodic. f(c), f²(c) ∉ P_0 ⊃ A: f^j maps P_1 onto the side of the pair (2^j θ_1, 2^j θ′_1), j = 1, 2 (`ChainAngles.bij`), and the angles of this pair are outside (θ_0, θ′_0).
 
 **P3. If θ, θ′ land together at a repelling point, c is inside the pair.** The pair (4θ, 4θ′) = (5/7, 9/7) mod 1 has length 4/7 > 1/2. By the symmetry z ↦ −z the point 0 is between this pair and its image under −1. This region is mapped onto the side (θ, θ′).
 
@@ -77,7 +81,7 @@ Data at c₀, of the exact period n:
 
 ## Feasibility (checked 2026-12-23)
 
-1. *In Lean:* `no_two_limits`. Nothing else of this plan is in Lean.
+1. *In Lean:* (L), since update 185. Nothing else of this plan is in Lean.
 2. *Numerics* (floating point, [`primitive_check.py`](primitive_check.py)): the parameter rays θ_0, …, θ_5 end on the real axis within 10⁻⁷, at the distances 0.206, 0.052, 0.022, 0.012, 0.0075, 0.0052 from −7/4. For real c = −7/4 + 10⁻², + 10⁻³ the rays 3/7, 4/7 end at two conjugate
    repelling points, for c = −7/4 − 10⁻², − 10⁻³ at one. This agrees with (L) and P5. Non-real c were not tested.
 3. *Exact:* the angles of P1 and the factorization in P5.
@@ -89,8 +93,9 @@ Data at c₀, of the exact period n:
 | step | new file (proposed) | uses | size (guess) | risk |
 |---|---|---|---|---|
 | P1 | `Mlc/Research/AirplanePairs.lean` | `RayChain`, `TipWakes`, `CuspRays` | 300 lines | medium |
-| P2, `no_two_limits` | `Mlc/Foundations/FDynTwoLimits.lean` | the probe | 60 lines | done in the probe |
-| P2, the strips and g | `Mlc/Research/StripBranch.lean` | `ChainAngles.bij`, `isPreconnected_strip`, `exists_repelling_branch` | 400 lines | **high** (the branch on the union of the strips) |
+| P2, `no_two_limits` and the inverse branch | `Mlc/Foundations/FDynTwoLimits.lean` | the probe | 135 lines | **done** |
+| P2, (L) | `Mlc/Research/StripBranch.lean` | `isPreconnected_strip`, `exists_repelling_branch` | 520 lines | **done** |
+| P2b, the data at c | with P1 | `chain_of_wake`, `ChainAngles.bij` | 150 lines | medium |
 | P3, P4 | `Mlc/Research/OuterFibre.lean` | `FDynSideClopen`, `PlaneRegions` | 300 lines | medium |
 | P5, connectedness for Q | `Mlc/Research/IndifferentCycle.lean` | the two lemmas of update 184 | 50 lines | low |
 | P5 | `Mlc/Research/InnerCycle.lean` | `SatelliteCycle`, `SatelliteRoot` as models | 450 lines | **high** (y(c) and ρ at the branch point c₀) |
@@ -104,8 +109,8 @@ theorem nonempty_parameterRealization_neg_seven_quarters (b : ReturnBudget) : No
 
 ## Order of work and stop rules
 
-1. **P2 first**, as a statement on one c ∈ M with the pairs as hypotheses, for any n and any angles. It is the new idea; if it is wrong, the plan is wrong. *Stop rule:* if the branch g is not in Lean after one session, or a gap in (L) is found, stop and write down where.
-2. P1, P3, P4. Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
+1. *Done (update 185).* **P2 first**, as a statement on one c ∈ M with the pairs as hypotheses, for any n and any angles. It is the new idea; if it is wrong, the plan is wrong. *Stop rule:* if the branch g is not in Lean after one session, or a gap in (L) is found, stop and write down where.
+2. P1, P2b, P3, P4. Registration: the outer fibre at −7/4 is one point (this is of interest by itself).
 3. P5, P6. Registration: Lemma T at −7/4; the subclass of Q41 gets this parameter. *Stop rule:* if P5 fails at the branch point c₀, use the parameter c = c₀ + s² near c₀, where the two cycles are holomorphic in s; then N′ is the image of a set in the s-plane.
 4. State P1–P6 with the data of part B as a structure, −7/4 as its first case. Do this only after step 3; but write P2–P4 for general n from the start.
 5. Decide about part B after that: point 2 (Milnor's lemma), then the place of w(c), then a second example. Do not add an axiom.

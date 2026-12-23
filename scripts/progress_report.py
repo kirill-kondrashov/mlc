@@ -196,6 +196,8 @@ PARABOLIC_ORDER_THEOREM = re.compile(r"^\s*theorem\s+parabolic_order\b", re.MULT
 ONE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+one_orbit\b", re.MULTILINE)
 SATELLITE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+exists_satellite\b", re.MULTILINE)
 SATELLITE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_satellite\b", re.MULTILINE)
+INVERSE_BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_inverse_branch\b", re.MULTILINE)
+PAIR_NEST_THEOREM = re.compile(r"^\s*theorem\s+limits_land_together\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1388,6 +1390,12 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at every satellite root: at every c with a cycle whose multiplier over the exact period is a primitive q-th "
      "root of unity, q at least 2, for example at the roots of the limbs of the main cardioid",
      SATELLITE_T_THEOREM, 1),
+    ("Foundations · an inverse branch of the n-th iterate of f_c exists on a connected open set if the first n critical values can be "
+     "joined to infinity off every loop in the set",
+     INVERSE_BRANCH_THEOREM, 1),
+    ("Two periodic rays that are limits of nested pairs of rays land together: if both land at repelling points and the first n "
+     "critical values are not between the pairs, the two landing points are equal",
+     PAIR_NEST_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",
