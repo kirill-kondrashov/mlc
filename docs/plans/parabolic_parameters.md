@@ -7,6 +7,11 @@
 * S2: `Mlc/Foundations/FDynPetal.lean`, `parabolic_order` (i) and `parabolic_same_cycle` (ii). *Changed against the plan:* the petal is the image of a half plane Re w > R under w ↦ z₀ + v w^{−1/k}, not a sector,
   and all estimates are on the half plane, where f^N is w ↦ w + 1 + u(w), |u| ≤ 1/8. Then Cauchy's inequality gives |(g^j)′(w₀)|² ≤ Re g^j(w₀) − R, so no asymptotic formula, no thinner sector and no injectivity of f^i on P are needed.
 
+**Next: S3, then S5 for n = 1, S4, S6** (point 3 of the order of work). What S1 and S2 give there:
+
+* S3: `parabolic_order` has the form f^{nq}(z₀ + u) = z₀ + u + u^{q+1}A(u), A(0) ≠ 0, on a neighbourhood of u = 0; this is the input of `rouche_disc` (number of zeros q + 1).
+* S4: take `CycleRoot.exists_ray` at z(c_k) with (n, q) and at y(c_k) with (nq, 1); both rays are fixed by nq doublings. `parabolic_same_cycle` with N = nq puts both landing points at c₀ on the cycle of z₀.
+
  Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 **Goal.** Lemma T holds
