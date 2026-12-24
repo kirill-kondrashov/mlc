@@ -1,6 +1,6 @@
 # Plan: the theorem of Yoccoz in the parameter plane
 
-**Status: Y0 is done on paper: [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) (no independent reader). Y1 is in Lean (update 197).** The proof replaces the sketch of section 3; read the proof, not the sketch. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
+**Status: Y0 is done on paper: [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) (no independent reader). Y1 is in Lean (update 197), Y2 and Y3 too (update 198).** The proof replaces the sketch of section 3; read the proof, not the sketch. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
 Milnor, *Local connectivity of Julia sets: expository lectures*, <https://arxiv.org/abs/math/9207220>, for the dynamical part). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The goal
@@ -51,17 +51,16 @@ The sections are those of [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md).
 |---|---|---|---|---|
 | Y0 | the proof on paper: **done** | all | – | – |
 | Y1 | the local estimate (`energy_box`) and the end (`subsingleton_of_small_energy`): **done, update 197** | 1, 6 | 570 lines | – |
-| Y2 | Γ_{c′} moves continuously over 𝒲; 𝒯_N is open; Q_n, 𝒫_n, condition (P); the inner pieces are open and closed in 𝒯_1 | 2, 5 | 500 lines | middle |
-| Y3 | the count outside K: the angles of 𝒫_n are angles of P_n(c), and the degree of f_c^{n−N} on P_n(c) | 3 | 600 lines | **high** |
+| Y2 | Γ_{c′} moves continuously over 𝒲; 𝒯_N is open; Q_n, 𝒫_n: **done, update 198**; the inner pieces are open and closed in 𝒯_1: moved to Y4 | 2, 5 | 1000 lines | – |
+| Y3 | the count outside K: the angles of 𝒫_n are angles of P_n(c), and the degree of f_c^{n−N} on P_n(c): **done, update 198** | 3 | 900 lines | – |
 | Y4 | the estimate over a compact set, the functions V_n | 4, 5 | 400 lines | middle |
 | Y5 | Σ 1/D_n = ∞ | 6 | 250 lines | low |
 | Y6 | E = {c}, Lemma T; an example is not planned in Lean | 6, 7 | 300 lines | low |
 
-**Order:** Y3 (a) decides the plan now, but it needs the openness of 𝒯_n from Y2. So Y2, then Y3, then Y5, Y4, Y6.
+**Order:** Y4, Y5, Y6.
 
 **Stop rules.**
 
-* If Y3 is not in Lean after two sessions, stop and register Y1, Y2 alone.
 * If a step of the proof fails, write down where in section 10 of the proof and ask the owner.
 * Do not add an axiom. Do not state (A) with a hypothesis on the parameter plane: with `ParaTransfer` such a theorem exists already.
 

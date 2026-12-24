@@ -693,13 +693,20 @@ that is not on the ray \(0\).
 
 \textbf{Parameters that are not renormalizable} (question Q42). Here Lemma~T is the theorem of Yoccoz in the parameter plane; it is classical, and it is not
 proved in Lean. The dynamical half is (\texttt{FDynPuzzleSingle.lean}). For the transfer to the parameter plane there is a proof on paper without holomorphic
-motions, and without an independent reader; its first and its last step are in Lean. \emph{The first step} (\texttt{FDynEnergyBox.lean},
+motions, and without an independent reader; its first step, the count outside \(K\) and its last step are in Lean. \emph{The first step} (\texttt{FDynEnergyBox.lean},
 \texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
 \(|x-c_0|=\varepsilon\). Then \(\int|F'|^2\) over a smaller box is at most \(C\,(1+\int_{|F-z_1|<\delta}|F'|^2)\), and \(C\) does not depend on \(V\) and \(F\).
 This follows by two integrations by parts, since \((R^2-|z-z_1|^2)_+^{m}\) is subharmonic off a small disc about \(z_1\) if \(m\) is large. It is meant for
 \(F(c)=f_c^k(c)\) on a parameter piece: the preimages of a value then have to be counted only for values outside \(K_c\), where they are given by angles.
 \emph{The last step} (\texttt{FDynEnergyPoint.lean}, \texttt{subsingleton\_of\_small\_energy}): a connected set is a point if there are \(C^1\) functions with arbitrarily
-small \(\int|\nabla u|^2\) that are \(1\) on it and \(0\) off a fixed disc. The parameter pieces, the count of the angles and the sum over the annuli are missing.
+small \(\int|\nabla u|^2\) that are \(1\) on it and \(0\) off a fixed disc.
+\emph{The parameter pieces and the count} (\texttt{YoccozStar.lean} to \texttt{YoccozCount.lean}). Let \(\Gamma_c\) be the union of the rays at the fixed point \(\alpha\)
+with \(\alpha\). Over the whole wake of the pair of angles next to the critical value the rays land together, also for \(c\notin M\), where they are continued below the
+critical level (\texttt{AlphaPair.exists\_star\_of\_mem\_wake}), and \(\Gamma_c\) moves continuously (\texttt{Star.stable}). Two points in different puzzle pieces of depth \(n\) stay in
+different pieces for nearby \(c\) (\texttt{Star.eventually\_not\_mem\_piece}). This is proved by induction on \(n\): if \(z\) and \(-z\) are in one piece of depth
+\(n+1\), this piece contains the critical point. No preimages of the rays are used. So the angles of a parameter piece are angles of the piece of the critical value, and
+\(\Phi_M(c)^{2^k}=w\) has in the parameter piece at most as many solutions as the degree of \(f^k\) on that piece (\texttt{encard\_paraPiece\_le\_critCount}). The energy
+estimate over a compact set and the sum over the annuli are missing.
 
 
 \section{Expected methods}\label{sec:methods}

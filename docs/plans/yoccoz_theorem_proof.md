@@ -1,6 +1,6 @@
 # The theorem of Yoccoz in the parameter plane: the proof on paper
 
-Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper, without an independent reader.** In Lean: section 1 and Lemma 7 (update 197). The names in code style exist in the repository; everything else does not.
+Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper, without an independent reader.** In Lean: section 1 and Lemma 7 (update 197), sections 2 and 3 (update 198). The names in code style exist in the repository; everything else does not.
 No literature search for this form of the transfer was made. The theorem itself is classical.
 
 **Theorem (A).** Let c ∈ M satisfy the conditions 1–4 of the plan (≥ 2 rays at the repelling fixed point α; the orbit of 0 does not meet α; no z_j, j ≥ 1, is in all P_n(0); the orbit is not trapped). Then Lemma T holds at c.
@@ -56,8 +56,9 @@ Let D_n = D_{n,N} = 2^v, where v is the number of i with 0 ≤ i < n − N and z
 *Proof.* (a) *If c′ ∈ 𝒫_n ∖ M and ζ = Φ_M(c′), then ψ_c(ζ) ∈ P_n(c).* Let s = log|ζ| and X = {x ∈ 𝒫_n : G_M(x) < 2s}. X is connected: Q_n ∖ M is invariant under moving along parameter rays towards M, so pushing the potentials ≥ s into [s, 2s) maps 𝒫_n continuously onto X.
 For x ∈ X the point ψ_x(ζ) is defined, as G_x(0) = G_M(x)/2 < s, and it is in the domain of depth n of f_x (its angle is not in 2^{−n}Θ). Let S = {x ∈ X : ψ_x(ζ) ∈ P_n^x(x)}.
 
-* S is open: a path from ψ_x(ζ) to x in the open set 𝒯_n stays there for nearby parameters.
-* X ∖ S is open: if two points of the domain are in different pieces, two rays with angles in 2^{−n}Θ that land at one point w, fⁿ(w) = α, separate them (finitely many disjoint stars; Janiszewski, `janiszewski`). For i < n, f^i(w) ≠ 0, since the points f^j(0), 1 ≤ j ≤ n + 1, are not in Γ. So w and its two rays move continuously, and they separate nearby.
+* S is open: a path from ψ_x(ζ) to x in the open set 𝒯_n stays there for nearby parameters (`Star.eventually_mem_piece`).
+* X ∖ S is open: points in different pieces stay in different pieces (`Star.eventually_not_mem_piece`), by induction on n. For n = 0 every piece contains a ray above the critical level, and two rays are in one sector or are separated by Γ for every parameter. Let y′, z′ be in one piece of depth n + 1 for parameters x′ → x. By induction f(y), f(z) are in one piece for x, so y is in the piece of z or of −z.
+  In the second case −z′ is in the piece of z′ for some x′, so this piece contains 0 (else √(· − x′) has a branch on the image piece), so x′ is in the piece of f(z′); by induction x is in the piece of f(z), so the pieces of z and −z contain 0 and are equal. ∎ The first version used finitely many stars of preimages of α; they are not needed.
 * c′ ∈ S, as ψ_{c′}(ζ) = c′. So c ∈ S.
 
 (b) By (a) and the injectivity of Φ_M and ψ_c the number is at most the number of y ∈ P_n(c) with f_c^{n−N}(y) = ψ_c(w). (c) f_c is injective on a piece that does not contain 0 and at most 2-to-1 on the others; the pieces along the orbit are P_{n−i}(z_{i+1}). ∎
@@ -135,6 +136,5 @@ There is a real c ∈ (−2, −3/2) with an infinite critical orbit that satisf
 
 ## 10. Where an error is most likely
 
-1. Lemma 3 (a), the openness of X ∖ S: the separation of two pieces by one pair of rays, also for parameters off M, and its stability.
-2. Section 5: the continuity of Γ_{c′} near α_{c′}, uniform in c′ (needed for "𝒯_N is open" and for Lemma 5).
-3. Section 6: the passage from the depths of the critical rings (q) to the depths of the rings about c (n = q − 1), and the count of the returns.
+1. (Lemma 3 (a) and the continuity of Γ_{c′} are in Lean.)
+2. Section 6: the passage from the depths of the critical rings (q) to the depths of the rings about c (n = q − 1), and the count of the returns.

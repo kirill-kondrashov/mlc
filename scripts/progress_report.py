@@ -236,6 +236,10 @@ FIXED_CODE_THEOREM = re.compile(r"^\s*theorem\s+exists_fixed_of_code\b", re.MULT
 CLASSES_EQ_THEOREM = re.compile(r"^\s*theorem\s+exists_classes_eq\b", re.MULTILINE)
 PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_primitive\b", re.MULTILINE)
 INDIFFERENT_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent_cycle\b", re.MULTILINE)
+STAR_STABLE_THEOREM = re.compile(r"^\s*theorem\s+Star\.stable\b", re.MULTILINE)
+STAR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+exists_star_of_mem_wake\b", re.MULTILINE)
+PIECES_DIFFERENT_THEOREM = re.compile(r"^\s*theorem\s+eventually_not_mem_piece\b", re.MULTILINE)
+PARA_COUNT_THEOREM = re.compile(r"^\s*theorem\s+AlphaPair\.encard_paraPiece_le_critCount\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1539,6 +1543,15 @@ PROGRESS_MILESTONES = (
      PRIMITIVE_THEOREM, 1),
     ("Lemma T at every parameter with an indifferent cycle",
      INDIFFERENT_CYCLE_THEOREM, 1),
+    ("The rays at the fixed point alpha move continuously with the parameter, inside M and outside, uniformly up to alpha",
+     STAR_STABLE_THEOREM, 1),
+    ("The rays at the fixed point alpha land together over the whole wake of the pair next to the critical value, inside M and outside",
+     STAR_WAKE_THEOREM, 1),
+    ("Different puzzle pieces stay different: two points in different pieces of depth n are in different pieces for all nearby parameters",
+     PIECES_DIFFERENT_THEOREM, 1),
+    ("The count outside K for the parameter pieces: the exterior equation has in a parameter piece at most as many solutions as the degree on "
+     "the piece of the critical value",
+     PARA_COUNT_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

@@ -122,6 +122,12 @@ import Mlc.Research.CycleRay
 import Mlc.Research.FixedCodes
 import Mlc.Research.ReturnCode
 import Mlc.Research.CycleSeparation
+import Mlc.Research.YoccozStar
+import Mlc.Research.YoccozStarOut
+import Mlc.Research.YoccozStarWake
+import Mlc.Research.YoccozDepth
+import Mlc.Research.YoccozJoint
+import Mlc.Research.YoccozCount
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

@@ -1023,11 +1023,19 @@
     "known here: under the hypotheses of the plan the critical nest in the dynamical plane shrinks to a point (Mlc/Foundations/FDynPuzzleSingle.lean, puzzle_shrinks_of_critical_orbit_single)",
     "done: the local estimate of the transfer (Mlc/Foundations/FDynEnergyBox.lean, energy_box). The energy of a holomorphic map F over a box is at most C (1 + its energy over the part where F is in one small disc), and C does not depend on F. So the preimages of a value under c -> f_c^k(c) have to be counted only outside K",
     "done: the end of the proof (Mlc/Foundations/FDynEnergyPoint.lean, subsingleton_of_small_energy). A connected set with functions of arbitrarily small energy is a point",
-    "missing: the parameter pieces, the count of the angles outside K (the step with the highest risk), and the sum over the descendants of a critical annulus"
+    "done: the star of the rays at the fixed point alpha moves continuously with the parameter, inside M and outside (Mlc/Research/YoccozStar.lean, Star.stable), and it exists over the whole wake (Mlc/Research/YoccozStarWake.lean, AlphaPair.exists_star_of_mem_wake)",
+    "done: the count outside K (Mlc/Research/YoccozJoint.lean, Star.eventually_not_mem_piece; Mlc/Research/YoccozCount.lean, AlphaPair.encard_paraPiece_le_critCount). Two points in different puzzle pieces stay in different pieces for nearby parameters; so the angles of a parameter piece are angles of the piece of the critical value, and the equation Phi_M(c)^(2^k) = w has in the parameter piece at most as many solutions as the degree of f^k on this piece",
+    "missing: the estimate of the energy over a compact set, and the sum over the descendants of a critical annulus"
    ],
    "lean": [
     "Mlc/Foundations/FDynEnergyBox.lean",
-    "Mlc/Foundations/FDynEnergyPoint.lean"
+    "Mlc/Foundations/FDynEnergyPoint.lean",
+    "Mlc/Research/YoccozStar.lean",
+    "Mlc/Research/YoccozStarOut.lean",
+    "Mlc/Research/YoccozStarWake.lean",
+    "Mlc/Research/YoccozDepth.lean",
+    "Mlc/Research/YoccozJoint.lean",
+    "Mlc/Research/YoccozCount.lean"
    ],
    "children": []
   }
