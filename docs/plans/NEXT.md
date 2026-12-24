@@ -12,6 +12,8 @@ This file names the one plan to work on. It is short on purpose: the mathematics
   3. the infinite orbit and the uncountability (pattern: the end of `YoccozExample.lean`).
 * **Doubt:** that every finitely renormalizable c has good rays is not proved, also not on paper (section 3 of the plan); the numerical test found them for 20 of 24 real parameters.
 * **Stop rule:** if R8 is not done after two sessions, stop and ask the owner. Sessions used for R8: 0 of 2. Do not add an axiom.
+* **For all the work (the owner's rule):** search Tau Ceti and Mathlib before you prove something general; see `AGENTS.md`. The study itself is in `ROADMAP.md`, section "Tau Ceti and Mathlib: use what exists". Its step 1, the inventory, is
+  not started; do it after R8, or earlier if the owner says so.
 * **Later, in this order (the owner's choice):** an independent reading of the proof of updates 199 and 204 with a literature search; the classical translation of the hypotheses of update 199, first that the parameters of update 200 have no indifferent cycle.
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
 * **Waiting for the owner:** nothing.

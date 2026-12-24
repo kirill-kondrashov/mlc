@@ -32,6 +32,8 @@ Each iteration follows the same cycle:
    missing theorem or construction.
 2. Search the current literature and isolate the closest published theorem,
    definition, and proof dependency.
+   Search Tau Ceti and Mathlib for the theorem and for every general lemma of its
+   proof before writing Lean (see "Tau Ceti and Mathlib: use what exists").
 3. Formalize the smallest reusable interface and prove every generic
    consequence from that interface.
 4. Restrict the unresolved parameter class with an independently checkable
@@ -1115,6 +1117,39 @@ diameter p − 2 and spectral radius tending to 2 against entry R36, evidence fo
 complex rotations without the loss k_i (R82) and for a level-independent gap at the limb root (R154);
 the register shows them as evidence, which proves nothing. Problems 4.3 and 4.4 stay open: the
 library removes obstacles of foundations, and the irreducible statements of the register remain.
+
+### Tau Ceti and Mathlib: use what exists
+
+A standing part of the programme, for all the work (the owner's rule of 2026-12-24): study the two libraries, so that the
+repository proves only what they do not have. Tau Ceti is large (more than 30 000 files) and grows, so much of
+`Mlc/Foundations/` may be there by now. Three files import it today (see `README.md`).
+
+**The rule.** Before a general lemma or a new file of foundations: search both libraries by name and by statement. If the
+theorem is there, import it. If only a part is there, prove the difference. Write the result of the search in the plan of the
+series, also when nothing was found.
+
+**First look (2026-12-24, by a text search in the pinned versions `v4.36.0`; the statements were compared only where this is said):**
+
+| Topic | In Tau Ceti (`TauCeti/Analysis/Complex/…`) or Mathlib | Here |
+| --- | --- | --- |
+| Janiszewski's theorem | `PlaneSeparation/Basic.lean`, `janiszewski`: the same statement (compared) | `FWindSep.lean`, `janiszewski` |
+| Jordan curve theorem | `PlaneSeparation/JordanCurve.lean`, `Inside.lean` | used in `FWindJordanFull.lean`; own parts in `FWind*` |
+| Montel, Vitali, normal families | `Conformal/Montel/`, `Vitali.lean`, `NormalFamilies.lean` | `FRiemMontel.lean` |
+| Riemann mapping | `Conformal/RiemannMapping/`; Mathlib has `Analysis/Complex/RiemannMapping.lean` | `FRiemMap.lean`, `FRiemKoebe.lean` |
+| Rouché, argument principle, Hurwitz | `Conformal/Rouche.lean`, `ArgumentPrinciple.lean`, `Hurwitz.lean` | `FWindHolo.lean` |
+| Hyperbolic metric, Schwarz–Pick | `Conformal/Hyperbolic/`, `Poincare/`, `SchwarzPick/` | `FHyp*` |
+| Length–area, crosscuts, prime ends | `Conformal/LengthArea.lean`, `Crosscut/`, `PrimeEnd/` | `FCaraExtension.lean` uses a part |
+| Beltrami equation, Beurling transform | `Beltrami/`, `Wirtinger/Beurling/` | hypotheses on quasiconformal maps only: a possible new tool |
+| Extremal length, modulus of an annulus, the Mandelbrot and Julia sets | no file found | own development |
+
+**Steps.**
+
+1. *Inventory.* For every area of `Mlc/Foundations/` list the theorems that Tau Ceti or Mathlib also has, with the two statements side by side. Result: the table above, complete and compared.
+2. *Replace or keep.* Where the statements agree, derive ours from the library and delete our proof, one area at a time, with all the checks. Keep ours if the replacement costs more than it saves (an import that slows the
+   build, a different definition), and write why. Start with Janiszewski's theorem, because it is short and the statements agree.
+3. *New tools.* Look for what the open statements need and the repository lacks: the Beltrami equation first (straightening, quasiconformal surgery), then prime ends and length–area. Write for each what is proved there and what is
+   missing, and correct the claims "absent from Mathlib" of this roadmap that Tau Ceti makes obsolete.
+4. *Repeat* at every update of the two pinned versions.
 
 ### Attack plans
 

@@ -2,6 +2,9 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
+* **Do not reinvent the wheel (the owner's rule of 2026-12-24, for all the work).** Before you prove a general lemma or start a file in `Mlc/Foundations/`, search Tau Ceti (`.lake/packages/TauCeti/TauCeti`) and
+  Mathlib (`.lake/packages/mathlib/Mathlib`), by name and by statement, and use what is there. Write in the plan of the series what you searched for and what you found. The study of the two libraries and the known overlaps are in
+  [`ROADMAP.md`](ROADMAP.md), section "Tau Ceti and Mathlib: use what exists".
 * **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
   Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there; the list below is the finished plans.
 * **The last plan** (parameters that satisfy the hypotheses of the theorem of Yoccoz: c = −2 and uncountably many real c, done in update 200) is in
