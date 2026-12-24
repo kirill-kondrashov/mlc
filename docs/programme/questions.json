@@ -1007,6 +1007,29 @@
     "Mlc/Research/WakePullback.lean"
    ],
    "children": []
+  },
+  {
+   "id": "Q42",
+   "area": "R",
+   "kind": "generalization",
+   "text": "Does Lemma T hold at the parameters that are not renormalizable, with all cycles repelling (the theorem of Yoccoz in the parameter plane)?",
+   "bears_on": [
+    "T"
+   ],
+   "status": "posed",
+   "by": "none",
+   "evidence": [
+    "the plan is in docs/plans/yoccoz_theorem.md, the proof on paper in docs/plans/yoccoz_theorem_proof.md; the proof has no independent reader. The theorem is classical (Yoccoz; Hubbard; for the dynamical part Milnor, arXiv:math/9207220)",
+    "known here: under the hypotheses of the plan the critical nest in the dynamical plane shrinks to a point (Mlc/Foundations/FDynPuzzleSingle.lean, puzzle_shrinks_of_critical_orbit_single)",
+    "done: the local estimate of the transfer (Mlc/Foundations/FDynEnergyBox.lean, energy_box). The energy of a holomorphic map F over a box is at most C (1 + its energy over the part where F is in one small disc), and C does not depend on F. So the preimages of a value under c -> f_c^k(c) have to be counted only outside K",
+    "done: the end of the proof (Mlc/Foundations/FDynEnergyPoint.lean, subsingleton_of_small_energy). A connected set with functions of arbitrarily small energy is a point",
+    "missing: the parameter pieces, the count of the angles outside K (the step with the highest risk), and the sum over the descendants of a critical annulus"
+   ],
+   "lean": [
+    "Mlc/Foundations/FDynEnergyBox.lean",
+    "Mlc/Foundations/FDynEnergyPoint.lean"
+   ],
+   "children": []
   }
  ]
 }

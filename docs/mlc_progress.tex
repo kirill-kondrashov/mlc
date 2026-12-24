@@ -691,6 +691,16 @@ are not fixed by \(2^d\). There is a ray \(f_0\) at \(p\) such that \(\zeta\) is
 maps to \(f_0\): then \(f^d(\zeta)\), and with it \(\zeta\), is in the sector from \(f_0\) to \(2^df_0\), a contradiction. For \(d=1\) the point \(p\) is the fixed point of \(f\)
 that is not on the ray \(0\).
 
+\textbf{Parameters that are not renormalizable} (question Q42). Here Lemma~T is the theorem of Yoccoz in the parameter plane; it is classical, and it is not
+proved in Lean. The dynamical half is (\texttt{FDynPuzzleSingle.lean}). For the transfer to the parameter plane there is a proof on paper without holomorphic
+motions, and without an independent reader; its first and its last step are in Lean. \emph{The first step} (\texttt{FDynEnergyBox.lean},
+\texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
+\(|x-c_0|=\varepsilon\). Then \(\int|F'|^2\) over a smaller box is at most \(C\,(1+\int_{|F-z_1|<\delta}|F'|^2)\), and \(C\) does not depend on \(V\) and \(F\).
+This follows by two integrations by parts, since \((R^2-|z-z_1|^2)_+^{m}\) is subharmonic off a small disc about \(z_1\) if \(m\) is large. It is meant for
+\(F(c)=f_c^k(c)\) on a parameter piece: the preimages of a value then have to be counted only for values outside \(K_c\), where they are given by angles.
+\emph{The last step} (\texttt{FDynEnergyPoint.lean}, \texttt{subsingleton\_of\_small\_energy}): a connected set is a point if there are \(C^1\) functions with arbitrarily
+small \(\int|\nabla u|^2\) that are \(1\) on it and \(0\) off a fixed disc. The parameter pieces, the count of the angles and the sum over the annuli are missing.
+
 
 \section{Expected methods}\label{sec:methods}
 

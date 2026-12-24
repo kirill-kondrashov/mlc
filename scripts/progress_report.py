@@ -236,6 +236,8 @@ FIXED_CODE_THEOREM = re.compile(r"^\s*theorem\s+exists_fixed_of_code\b", re.MULT
 CLASSES_EQ_THEOREM = re.compile(r"^\s*theorem\s+exists_classes_eq\b", re.MULTILINE)
 PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_primitive\b", re.MULTILINE)
 INDIFFERENT_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent_cycle\b", re.MULTILINE)
+ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
+SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1537,6 +1539,11 @@ PROGRESS_MILESTONES = (
      PRIMITIVE_THEOREM, 1),
     ("Lemma T at every parameter with an indifferent cycle",
      INDIFFERENT_CYCLE_THEOREM, 1),
+    ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
+     "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
+     ENERGY_BOX_THEOREM, 1),
+    ("Foundations · a connected plane set is a point if there are C¹ functions of arbitrarily small energy that are 1 on it and 0 off a fixed disc",
+     SMALL_ENERGY_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

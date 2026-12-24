@@ -1,6 +1,6 @@
 # Plan: the theorem of Yoccoz in the parameter plane
 
-**Status: a plan, written 2026-12-24; nothing of it is in Lean yet.** The idea for the transfer (section 3) is a sketch without an independent reader. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
+**Status: Y0 is done on paper: [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) (no independent reader). Y1 is in Lean (update 197).** The proof replaces the sketch of section 3; read the proof, not the sketch. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
 Milnor, *Local connectivity of Julia sets: expository lectures*, <https://arxiv.org/abs/math/9207220>, for the dynamical part). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The goal
@@ -20,13 +20,15 @@ Classically these are the parameters that are not renormalizable, with all cycle
 
 * **The package `Yoccoz/` does not have the theorem.** Its `yoccoz_theorem` is vacuous: its `modulus` is a weighted area of finite total mass, so `NonRenormalizable c` is false for every c (`WT1.not_nonRenormalizable`). Use only its definitions (`fc`, `K`, `green_function`, `MandelbrotSet`).
 * **The dynamical part is done** for the critical nest: `puzzle_shrinks_of_critical_orbit_single` (`Mlc/Foundations/FDynPuzzleSingle.lean`): under 1–4 a connected subset of ⋂ P_n(0) is a point. It uses the tableau (`FDynTableauComb.lean`) and extremal length of the curves that join the two boundaries (`ringMod`).
-* The count of the descendants is abstract in the moduli: `tsum_modulus_eq_top_of_binary_family` (`FDynPuzzleTree.lean`) and `Tableau.tableau_tsum_modulus_top_good` need m p ≤ 2 · m q for a child q of p. *To check:* that they apply to numbers m p that are not moduli.
-* The ray datum at a fixed point: `exists_rayData` (`FDynRayDatum.lean`). *To check:* that it gives α with all its rays, not only the ray 0 at β.
+* The count of the descendants is abstract in the moduli: `tsum_modulus_eq_top_of_binary_family` (`FDynPuzzleTree.lean`) and `Tableau.tableau_tsum_modulus_top_good` need m p ≤ 2 · m q for a child q of p. They apply to any numbers m p, not only to moduli (checked).
+* The ray datum at a fixed point: `exists_rayData` (`FDynRayDatum.lean`). It gives only the ray 0 at β (checked); for α use `exists_rayData_of_periodic_landing`.
 * **The parameter plane:** Φ_M is conformal off M; rational parameter rays land; a pair of rational rays of one f_c on a repelling cycle gives a wake with its data over the whole wake (`exists_wake_of_landing_pair`, `PairAngles.data_of_mem_wake`, `Mlc/Research/PairTransfer.lean`); parts of M cut by wakes are connected (`isPreconnected_diff_of_frontier`);
   the interface is `nonempty_parameterRealization_of_openBasis`.
 * **Missing:** the parameter pieces, and the transfer of moduli. `ParaTransfer` (`FDynParaTransfer.lean`) is only a hypothesis, and nothing constructs it.
 
-## 3. The idea for the transfer: energy, no holomorphic motions
+## 3. The first idea for the transfer (replaced by the proof)
+
+**The doubt at the end of this section is removed, not answered:** the number of the preimages is needed only for values outside K (section 0 of the proof).
 
 The usual proof moves the annuli A_n(c) holomorphically and uses quasiconformal maps (the λ-lemma, not in the repository). **Proposal: only one annulus moves, and only a cut-off function of it is needed.**
 
@@ -43,24 +45,26 @@ meeting the boundary values. This is needed only for values between the inner an
 
 ## 4. Steps
 
-| step | content | size (guess) | risk |
-|---|---|---|---|
-| Y0 | on paper: section 3 in full, above all the bound D_n; the two points "to check" in section 2; one c with an infinite critical orbit that satisfies 1–4, so that (A) is not vacuous | – | **high** |
-| Y1 | the energy estimate: F holomorphic with at most D preimages, u as above, gives extremal length ≥ 1/(C(1 + D)); a statement without puzzles | 250 lines | low |
-| Y2 | the parameter pieces 𝒫_n: cut by the finitely many wakes of the pairs that fall on α; they are nested, 𝒫_n ∩ M is connected, and c ∈ 𝒫_n is an inner point | 700 lines | middle |
-| Y3 | the pieces of a fixed depth N are stable over O; the function u | 400 lines | middle |
-| Y4 | F_n takes each value at most D_n times | 500 lines | **high** |
-| Y5 | Σ 1/D_n = ∞ from the tableau (recurrent), or D_n bounded for infinitely many n (not recurrent) | 300 lines | middle |
-| Y6 | E = {c}, small connected neighbourhoods, Lemma T; registration | 300 lines | low |
+The sections are those of [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md).
 
-**Order:** Y0 first and completely. Then Y1 and Y4, as they decide the plan; then Y2, Y3, Y5, Y6.
+| step | content | section | size (guess) | risk |
+|---|---|---|---|---|
+| Y0 | the proof on paper: **done** | all | – | – |
+| Y1 | the local estimate (`energy_box`) and the end (`subsingleton_of_small_energy`): **done, update 197** | 1, 6 | 570 lines | – |
+| Y2 | Γ_{c′} moves continuously over 𝒲; 𝒯_N is open; Q_n, 𝒫_n, condition (P); the inner pieces are open and closed in 𝒯_1 | 2, 5 | 500 lines | middle |
+| Y3 | the count outside K: the angles of 𝒫_n are angles of P_n(c), and the degree of f_c^{n−N} on P_n(c) | 3 | 600 lines | **high** |
+| Y4 | the estimate over a compact set, the functions V_n | 4, 5 | 400 lines | middle |
+| Y5 | Σ 1/D_n = ∞ | 6 | 250 lines | low |
+| Y6 | E = {c}, Lemma T; an example is not planned in Lean | 6, 7 | 300 lines | low |
+
+**Order:** Y3 (a) decides the plan now, but it needs the openness of 𝒯_n from Y2. So Y2, then Y3, then Y5, Y4, Y6.
 
 **Stop rules.**
 
-* If the bound D_n fails on paper in Y0, write down where. The alternative is the usual proof with holomorphic motions; this is a much larger plan, and the owner decides.
-* If Y4 is not in Lean after two sessions, stop and register Y1 and Y2 alone.
+* If Y3 is not in Lean after two sessions, stop and register Y1, Y2 alone.
+* If a step of the proof fails, write down where in section 10 of the proof and ask the owner.
 * Do not add an axiom. Do not state (A) with a hypothesis on the parameter plane: with `ParaTransfer` such a theorem exists already.
 
 ## 5. Not checked
 
-No literature search for the idea of section 3 was made; it may be known. The sizes are guesses. The statements of section 2 were read in the sources (file headers and the statements that are named), but no new Lean code was tried.
+No literature search for the proof was made; it may be known. The sizes are guesses. The admissibility of the example in section 8 of the proof is cited from the theory of Milnor and Thurston.

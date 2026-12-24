@@ -237,6 +237,8 @@ import Mlc.Foundations.FDynFixedRay
 import Mlc.Foundations.FDynRayLimit
 import Mlc.Foundations.FDynRayParam
 import Mlc.Foundations.FDynTwoLimits
+import Mlc.Foundations.FDynEnergyBox
+import Mlc.Foundations.FDynEnergyPoint
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot
 import Mlc.Foundations.FWindJordanFull
