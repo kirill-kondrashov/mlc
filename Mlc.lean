@@ -136,6 +136,8 @@ import Mlc.Research.YoccozCut
 import Mlc.Research.YoccozPoint
 import Mlc.Research.YoccozSum
 import Mlc.Research.YoccozTheorem
+import Mlc.Research.YoccozReal
+import Mlc.Research.YoccozExample
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

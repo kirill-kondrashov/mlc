@@ -2,11 +2,11 @@
 
 This file names the one plan to work on. It is short on purpose: the mathematics is in the plan. Rewrite it at the end of every session; do not append a history.
 
-* **Plan:** [`yoccoz_example.md`](yoccoz_example.md): parameters that satisfy the hypotheses of `nonempty_parameterRealization_of_yoccoz` (update 199). Chosen by the owner on 2026-12-24. Goal (G1): c = −2, so the theorem is not vacuous. Goal (G2): real c with an infinite critical orbit.
-* **Done in Lean:** nothing yet. The proof is a sketch on paper; it does not use the theory of Milnor and Thurston.
-* **Next step:** X0 (read the sketch critically, write out the start of section 3), then X1 (the rays 1/3, 2/3 at α for real c near −2) and X2 (real points in different parts A, B, C are in different pieces of depth 1; from the letters to the hypotheses). Then X3, c = −2, and register.
-* **Stop rule:** if (G2) is not in Lean after two sessions, register (G1) alone. If a step of the sketch fails, write it in the plan and ask the owner. Do not add an axiom.
-* **Later, the owner's choice:** the parameters that are finitely many times renormalizable; an independent reading of the proof of update 199 with a literature search.
+* **Plan:** none. The last plan, [`yoccoz_example.md`](yoccoz_example.md), is finished in update 200: c = −2 and uncountably many real c with an infinite critical orbit satisfy the hypotheses of
+  `nonempty_parameterRealization_of_yoccoz` (`yoccozParam_neg_two`, `not_countable_real_parameterRealization`; standard axioms). So the theorem of update 199 is not vacuous.
+* **Waiting for the owner:** the next plan. If the owner only says "continue", ask which one. Proposals:
+  1. Part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md): the parameters that are finitely many times renormalizable. It needs the straightening, or a puzzle adapted to the last level of renormalization. After it Lemma T would be open only at infinitely renormalizable parameters, as in the literature. This is the largest step.
+  2. An independent reading of the proof of update 199, and a literature search for this form of the transfer (energy instead of holomorphic motions).
+  3. The classical translation: the hypotheses of the theorem hold exactly at the parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on α. A first part: the parameters of update 200 have no indifferent cycle.
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
-* **Waiting for the owner:** nothing.
-* **State:** the next update is 200. The branch `lemma_t_misiurewicz` is not merged; the owner opens the pull request.
+* **State:** the next update is 201. The branch `lemma_t_misiurewicz` is not merged; the owner opens the pull request.

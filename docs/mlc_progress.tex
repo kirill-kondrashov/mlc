@@ -694,8 +694,8 @@ that is not on the ray \(0\).
 \textbf{Parameters that are not renormalizable} (question Q42; \texttt{YoccozTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_yoccoz}). \emph{Let at least
 two rays of one cycle land at a repelling fixed point \(\alpha\) of \(f_c\), \(c\in M\). In the puzzle of these rays let the critical orbit not meet \(\alpha\), let no
 \(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\), and let infinitely many critical rings be genuine annuli. Then Lemma~T holds at \(c\).} Classically these are the
-parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on \(\alpha\); this translation is not proved in Lean, and that there are such \(c\) is argued
-only on paper. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
+parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on \(\alpha\); this translation is not proved in Lean. There are such \(c\),
+see the end of this paragraph. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
 independent reader, and we made no literature search for this form of the transfer. \emph{The first step} (\texttt{FDynEnergyBox.lean},
 \texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
 \(|x-c_0|=\varepsilon\). Then \(\int|F'|^2\) over a smaller box is at most \(C\,(1+\int_{|F-z_1|<\delta}|F'|^2)\), and \(C\) does not depend on \(V\) and \(F\).
@@ -718,6 +718,14 @@ depend on \(k\). \emph{The rings} (\texttt{YoccozInner.lean}, \texttt{YoccozCut.
 (\texttt{YoccozSum.lean}): \(\sum1/D_k=\infty\) over the genuine rings, by the tableau. The means of the \(V_k\) with the weights \(1/D_k\), times a logarithmic cut-off at the
 root of the wake, have arbitrarily small energy; so the parameter pieces shrink to \(c\) (\texttt{YoccozPoint.lean}). \emph{Lemma~T}: the points of \(M\) on the frontier of a
 parameter piece are Misiurewicz parameters, finitely many, so the component of \(c\) in \(M\) in a small closed piece is a neighbourhood of \(c\) in \(M\).
+
+\emph{Examples} (\texttt{YoccozReal.lean}, \texttt{YoccozExample.lean}). The parameter \(-2\) satisfies the hypotheses (\texttt{yoccozParam\_neg\_two}), and so do uncountably many
+real \(c\in[-2,-1.92]\) with an infinite critical orbit; Lemma~T holds at them (\texttt{not\_countable\_real\_parameterRealization}). For real \(c\in[-2,-3/4)\) the rays \(1/3\),
+\(2/3\) land at \(\alpha<0\) and separate the real points on the two sides of \(\alpha\) (\texttt{real\_separation}). So a real point has one of three letters, \(A\) (below \(\alpha\)),
+\(C\) (between \(\alpha\) and \(-\alpha\)), \(B\) (above \(-\alpha\)); points of one piece of depth \(1\) have one letter, and the closure of the piece of a point of \(B\) does not
+meet the rays. The hypotheses hold if the letters of \(c,f_c(c),\dots\) are \(ABB\) and then blocks \(CA\) and \(CAB\), with infinitely many \(CAB\). Every sequence of
+blocks occurs: this follows by the intermediate value theorem on nested intervals of parameters, and the parameter determines the sequence. If there are also arbitrarily long runs of
+\(CA\), the critical orbit is infinite. That these \(c\) have no indifferent cycle is not proved in Lean.
 
 
 \section{Expected methods}\label{sec:methods}

@@ -1,6 +1,6 @@
 # Plan: parameters that satisfy the hypotheses of the theorem of Yoccoz
 
-**Status: active, nothing is in Lean. The proof below is a sketch on paper, written 2026-12-24, without an independent reader.** Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: finished in update 200, (G1) and (G2); read section 6, "Result". Sections 2–5 are the plan as it was written before the Lean proof.** Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The goal
 
@@ -72,3 +72,22 @@ A point c of the intersection has the letters in the **closed** parts. *The ends
 ## 5. Not checked
 
 The tools of section 4 were found by their names and statements; they were not tried on this problem. The sizes are guesses.
+
+## 6. Result
+
+Standard axioms; `Mlc/Research/YoccozReal.lean` (X1–X3) and `Mlc/Research/YoccozExample.lean` (X4, X5).
+
+* `YoccozParam c`: c satisfies the hypotheses of `nonempty_parameterRealization_of_yoccoz`, for some datum.
+* **(G1)** `yoccozParam_neg_two`: c = −2 satisfies them.
+* **(G2)** `not_countable_yoccozParam`: uncountably many real c ∈ [−2, −1.92] with an infinite critical orbit satisfy them. `not_countable_real_parameterRealization`: Lemma T holds at them.
+* `real_separation` (R1), `closure_piece_disjoint` (R2) and `yoccozParam_of_letters` hold for every real c ∈ [−2, −3/4), not only near −2.
+
+**Changes to the sketch.** No step failed.
+
+* The datum exists on all of [−2, −3/4): `third_rays_land_at_fixed_point_real`. No wake is needed.
+* The start of section 3 is explicit: k = 2 and the interval [−2, −1.92], where F_1 < α, F_2, F_3 > −α, F_4(−2) = 2 and F_4(−1.92) < 0.
+* The state is stronger: F_n goes from 0 to −α **and stays in [0, −α]**. Without a bound of this kind the letters at the time n and n + 1 are not controlled; the sketch did not say this.
+* The case z_j = 0 needs no separate argument. If z_j = α, then all later points are α < 0, but z_n ≥ 0 at the start of every block.
+* The infinite orbit: infinitely many blocks ABC, and arbitrarily long runs of AC. The letters determine the sequence of the blocks (`Itin.unique`), so the set is uncountable.
+
+**Not in Lean:** that these c have no indifferent cycle, and that they are not renormalizable in the usual sense.

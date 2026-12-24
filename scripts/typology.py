@@ -636,7 +636,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/YoccozEnergy", "Research/YoccozInner",
          "Research/YoccozTools", "Research/YoccozMean",
          "Research/YoccozCut", "Research/YoccozPoint",
-         "Research/YoccozSum", "Research/YoccozTheorem"),
+         "Research/YoccozSum", "Research/YoccozTheorem",
+         "Research/YoccozReal", "Research/YoccozExample"),
     ),
     Obj(
         "wave",
@@ -858,6 +859,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The sum of the inverse degrees over the genuine critical rings", "copies"),
     ("The parameter pieces shrink to the parameter", "copies"),
     ("Lemma T at the parameters that are not renormalizable", "copies"),
+    ("The tip -2 satisfies the hypotheses", "copies"),
+    ("Lemma T holds at uncountably many real parameters", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

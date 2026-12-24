@@ -75,7 +75,8 @@ No literature search for the proof was made; it may be known. The sizes are gues
 **Not in Lean:**
 
 * that these are the parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on α (the classical translation);
-* that some c satisfies the hypotheses. Section 8 of the proof has an argument on paper, with the admissibility of the kneading sequence cited; the plan for a proof in Lean is [`yoccoz_example.md`](yoccoz_example.md);
 * **(B)**, the parameters that are finitely many times renormalizable.
+
+That some c satisfies the hypotheses is in Lean since update 200: c = −2, and uncountably many real c with an infinite critical orbit ([`yoccoz_example.md`](yoccoz_example.md)).
 
 The proof has no independent reader. The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`.

@@ -1029,7 +1029,8 @@
     "done: the energy of F_k(c) = f_c^k(c) over a parameter piece is at most C D_k over a compact set of pairs (parameter, value), where D_k is the degree of f^k on the piece of the critical value, and C does not depend on k (Mlc/Research/YoccozEnergy.lean, AlphaPair.exists_energy_bound_compact)",
     "done: inner pieces of depth 1 stay inner over a parameter piece (Mlc/Research/YoccozInner.lean, AlphaPair.not_touch_of_inner), by Janiszewski's theorem: in a sector of the rays at most one piece of depth 1 touches them (Star.touch_unique)",
     "done: the sum of the inverse degrees over the genuine critical rings is infinite (Mlc/Research/YoccozSum.lean, exists_divergent_count), by the rules of the tableau",
-    "answer: yes for the parameters described in the subclass (Mlc/Research/YoccozTheorem.lean, nonempty_parameterRealization_of_yoccoz). The parameter pieces shrink to the parameter (Mlc/Research/YoccozPoint.lean, AlphaPair.iInter_closure_eq), and the component of c in M in a small closed piece is a neighbourhood of c, because its points on the frontier are Misiurewicz parameters (AlphaPair.exists_nhd). No holomorphic motion and no quasiconformal map is used in the parameter plane. The proof has no independent reader, and no literature search for this form of the transfer was made. That the hypotheses hold for some c is argued on paper only (docs/plans/yoccoz_theorem_proof.md, section 8). Lemma T stays open at the renormalizable parameters with all cycles repelling, except those done before"
+    "answer: yes for the parameters described in the subclass (Mlc/Research/YoccozTheorem.lean, nonempty_parameterRealization_of_yoccoz). The parameter pieces shrink to the parameter (Mlc/Research/YoccozPoint.lean, AlphaPair.iInter_closure_eq), and the component of c in M in a small closed piece is a neighbourhood of c, because its points on the frontier are Misiurewicz parameters (AlphaPair.exists_nhd). No holomorphic motion and no quasiconformal map is used in the parameter plane. The proof has no independent reader, and no literature search for this form of the transfer was made. Lemma T stays open at the renormalizable parameters with all cycles repelling, except those done before",
+    "done: the hypotheses are satisfied (docs/plans/yoccoz_example.md). c = -2 satisfies them (Mlc/Research/YoccozReal.lean, yoccozParam_neg_two), and so do uncountably many real parameters in [-2, -1.92] with an infinite critical orbit (Mlc/Research/YoccozExample.lean, not_countable_yoccozParam). For real c in [-2, -3/4) the rays 1/3, 2/3 at alpha separate the real points on the two sides of alpha, so the hypotheses follow from the letters of the critical orbit (yoccozParam_of_letters); parameters with the given letters are found by nested intervals, without the theory of Milnor and Thurston. That these parameters have no indifferent cycle is not proved in Lean"
    ],
    "lean": [
     "Mlc/Foundations/FDynEnergyBox.lean",
@@ -1047,7 +1048,9 @@
     "Mlc/Research/YoccozCut.lean",
     "Mlc/Research/YoccozPoint.lean",
     "Mlc/Research/YoccozSum.lean",
-    "Mlc/Research/YoccozTheorem.lean"
+    "Mlc/Research/YoccozTheorem.lean",
+    "Mlc/Research/YoccozReal.lean",
+    "Mlc/Research/YoccozExample.lean"
    ],
    "children": []
   }
