@@ -147,6 +147,8 @@ import Mlc.Research.RaySystemWake
 import Mlc.Research.RaySystemFamily
 import Mlc.Research.RaySystemInner
 import Mlc.Research.RaySystemTheorem
+import Mlc.Research.RealRaySystem
+import Mlc.Research.RealThreeCycle
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

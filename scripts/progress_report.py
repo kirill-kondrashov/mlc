@@ -254,6 +254,8 @@ GRAPH_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+energy_bound_compact\b", re.MU
 RAY_SYSTEM_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+raySystemFamily\b", re.MULTILINE)
 RAY_SYSTEM_INNER_THEOREM = re.compile(r"^\s*theorem\s+raySystemInner\b", re.MULTILINE)
 RAYS_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_rays\b", re.MULTILINE)
+THREE_CYCLE_RAYS_THEOREM = re.compile(r"^\s*theorem\s+realSystem\b", re.MULTILINE)
+THREE_TIP_THEOREM = re.compile(r"^\s*theorem\s+exists_threeTip_parameterRealization\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1605,6 +1607,11 @@ PROGRESS_MILESTONES = (
     ("Lemma T for the puzzle of the rays at finitely many repelling cycles, without straightening: no point of the critical orbit in all the critical "
      "pieces, and infinitely many genuine critical rings",
      RAYS_REALIZATION_THEOREM, 1),
+    ("At a real repelling cycle of period 3 with one negative point the rays k/9 land in pairs: the signs of the cycle determine the angles",
+     THREE_CYCLE_RAYS_THEOREM, 1),
+    ("A renormalizable real parameter satisfies the hypotheses of the theorem for the rays at repelling cycles, and not those of the theorem of Yoccoz "
+     "for the rays at a fixed point: the tip of the copy of period 3, near -1.7903",
+     THREE_TIP_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

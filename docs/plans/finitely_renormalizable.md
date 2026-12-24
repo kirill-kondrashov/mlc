@@ -1,6 +1,6 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: active, chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`). The example R7 is open: no renormalizable parameter with the hypotheses is known in Lean. The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: active, chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`), and so is a first renormalizable example (R7, update 205, `Mlc/Research/RealThreeCycle.lean`). Open: an example with an infinite critical orbit (R8). The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
@@ -61,7 +61,7 @@ touches Γ is the piece of a ray next to Γ. Only `near` needs a separation theo
 `InnerFamily.nonempty_parameterRealization` are now for every `InnerFamily` over a W that finitely many points bound in M (`exists_log_cutoff_finite` is the cut-off about finitely many points). The rules of the tableau
 are now for every `PuzzleBase` in which f is injective on the pieces off the critical value (`PuzzleBase.tableau_rules`). (A) follows from the general theorem.
 
-## 3c. The first example for R7 (a sketch; the numbers are floating point, nothing here is in Lean)
+## 3c. The first example for R7 (done in update 205; this was the sketch, with floating-point numbers)
 
 **The parameter:** c = −1.7903274920…, the tip of the period-3 copy, the real root near −1.79 of f⁹(0) = f⁶(0) with f⁶(0) ≠ f³(0). So c is renormalizable with the period 3, and f⁶(0) = −0.21174 has the period 3.
 The orbit of 0: −1.79033, 1.41495, 0.21174, then the cycle −0.21174, −1.74549, 1.25642.
@@ -86,6 +86,15 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 
 **After it:** real c in the period-3 window with an infinite critical orbit, with the same rays. Then the rays k/9 must land in the same pattern on an interval of c, and the letters are the intervals above.
 
+## 3d. What R7 changed against the sketch (update 205)
+
+* **The landing is easier than expected.** Every repelling point has a periodic ray (update 179). If the ray φ lands at a real q ≠ 0, then f keeps the side of ℝ on which the ray is for q > 0 and changes it for q < 0
+  (`Lands.im_sign`). For a cycle q₁ < 0 < q₂, q₃ this gives: if u ∈ (0, 1/2) is an angle at q₃, then 2 − 8u ∈ (0, 1/2) is one too. This map expands, so u is its fixed point 2/9 (`ThreeCycle.lands`). No numerical ray is used,
+  and the parameter is not used: **the rays k/9 land in this pattern at every real x ∈ M that has a repelling cycle with these signs** (`ThreeCycle.realSystem`).
+* **The order on the line suffices** (`RealSystem.nonempty_parameterRealization`): for every system with real landing points the three hypotheses follow from the places of the z_n between the points ±a_i.
+* **(B) says more than (A):** at this x the point f³(0) is in all the critical pieces of every puzzle at a fixed point (`ThreeTip.not_yoccozParam`).
+* "Renormalizable" is proved on the real line only: three disjoint intervals that f permutes (`ThreeTip.renormalization`). The quadratic-like map is not constructed.
+
 ## 4. Steps
 
 | step | content | from | size (guess) | risk |
@@ -96,14 +105,17 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 | R4 | pieces stay equal or different; the count; the energy: **done, update 203** (`GraphFamily.lean`, `RaySystemFamily.lean`; section 3b) | `YoccozJoint`, `YoccozCount`, `YoccozEnergy` | 450 new lines | – |
 | R5 | inner stays inner, with one star at a time: **done, update 204** (`GraphFamilyInner.lean`, `RaySystemInner.lean`) | `YoccozInner` | 640 lines | – |
 | R6 | the cut-offs, E = {c}, Lemma T: (B): **done, update 204** (`RaySystemTheorem.lean`) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 110 new lines | – |
-| R7 | an example: a real c that is renormalizable once and satisfies the hypotheses | `YoccozReal`, `YoccozExample` | 700 lines | middle |
+| R7 | an example: a real c that is renormalizable and satisfies the hypotheses: **done, update 205** (`RealRaySystem.lean`, `RealThreeCycle.lean`) | `YoccozReal`, `YoccozExample` | 750 lines | – |
+| R8 | uncountably many renormalizable real c with an infinite critical orbit and the hypotheses | `YoccozExample`, `RealThreeCycle` | 350 lines | small |
 
-**Next:** R7; all the other steps are done. R7 is needed: without it (B) can be vacuous beyond (A).
+**Next:** R8. The rays and the reduction to the order on the line are done, so only the itineraries are left. For x in the window let a = q₃, b = q₂. The map f³ on the small interval about 0 has its own letters: z_{3k} < −a, in
+(−a, a), or > a, as `A`, `C`, `B` in `YoccozExample.lean`, with the orientation of f³ reversed or not (check this first: at the tip z₃ > a and z₆ < −a). The pattern is the crossing lemma `exists_stage_step`
+for z_{3k} in place of z_k.
 
 **Stop rules.**
 
 * Do not add an axiom. Do not state (B) with a hypothesis on the parameter plane.
-* (B) is in Lean after three sessions of four, so this rule is met. For R7: if there is no example after two sessions, stop and ask the owner.
+* (B) is in Lean after three sessions of four, so this rule is met; so is the rule for R7 (one session of two). For R8: if it is not done after two sessions, stop and ask the owner.
 
 ## 5. Not checked
 

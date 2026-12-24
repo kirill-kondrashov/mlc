@@ -642,7 +642,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RaySystemOut", "Research/RaySystemWake",
          "Research/GraphFamily", "Research/RaySystemFamily",
          "Research/GraphFamilyInner", "Research/RaySystemInner",
-         "Research/RaySystemTheorem"),
+         "Research/RaySystemTheorem", "Research/RealRaySystem",
+         "Research/RealThreeCycle"),
     ),
     Obj(
         "wave",
@@ -873,6 +874,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The rays at finitely many repelling cycles are a family", "copies"),
     ("For the rays at finitely many repelling cycles at most one", "copies"),
     ("Lemma T for the puzzle of the rays at finitely many", "copies"),
+    ("At a real repelling cycle of period 3", "copies"),
+    ("A renormalizable real parameter satisfies", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),
