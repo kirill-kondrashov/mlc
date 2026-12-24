@@ -4,7 +4,9 @@
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
 * **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
   Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there; the list below is the finished plans.
-* **The last plan** (Lemma T at every primitive root, so at every parameter with an indifferent cycle: done in update 196, question Q41 is answered) is in
+* **The last plan** (Lemma T at the parameters that are not renormalizable, the theorem of Yoccoz in the parameter plane: done in update 199, question Q42 is answered for the puzzle at α) is in
+  [`docs/plans/yoccoz_theorem.md`](docs/plans/yoccoz_theorem.md); read its section "Result". The proof is in [`docs/plans/yoccoz_theorem_proof.md`](docs/plans/yoccoz_theorem_proof.md).
+* The plan before it (Lemma T at every primitive root, so at every parameter with an indifferent cycle: done in update 196, question Q41 is answered) is in
   [`docs/plans/primitive_roots.md`](docs/plans/primitive_roots.md); the proof is in [`docs/plans/primitive_roots_proof.md`](docs/plans/primitive_roots_proof.md).
 * The plan before it (Lemma T at the cusp 1/4 and all satellite roots: done in updates 182 and 184) is in
   [`docs/plans/parabolic_parameters.md`](docs/plans/parabolic_parameters.md); read its section "Result".

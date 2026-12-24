@@ -1016,8 +1016,9 @@
    "bears_on": [
     "T"
    ],
-   "status": "posed",
-   "by": "none",
+   "status": "subclass",
+   "subclass": "every c in M such that at least two rays of one cycle land at a repelling fixed point alpha of f_c, and in the puzzle of these rays the critical point is in all the domains, no f^j(0), j >= 1, is in all the pieces P_n(0), and infinitely many critical rings are genuine annuli (the critical orbit is not trapped). Classically these are the parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on alpha; this translation is not proved in Lean",
+   "by": "proof",
    "evidence": [
     "the plan is in docs/plans/yoccoz_theorem.md, the proof on paper in docs/plans/yoccoz_theorem_proof.md; the proof has no independent reader. The theorem is classical (Yoccoz; Hubbard; for the dynamical part Milnor, arXiv:math/9207220)",
     "known here: under the hypotheses of the plan the critical nest in the dynamical plane shrinks to a point (Mlc/Foundations/FDynPuzzleSingle.lean, puzzle_shrinks_of_critical_orbit_single)",
@@ -1025,7 +1026,10 @@
     "done: the end of the proof (Mlc/Foundations/FDynEnergyPoint.lean, subsingleton_of_small_energy). A connected set with functions of arbitrarily small energy is a point",
     "done: the star of the rays at the fixed point alpha moves continuously with the parameter, inside M and outside (Mlc/Research/YoccozStar.lean, Star.stable), and it exists over the whole wake (Mlc/Research/YoccozStarWake.lean, AlphaPair.exists_star_of_mem_wake)",
     "done: the count outside K (Mlc/Research/YoccozJoint.lean, Star.eventually_not_mem_piece; Mlc/Research/YoccozCount.lean, AlphaPair.encard_paraPiece_le_critCount). Two points in different puzzle pieces stay in different pieces for nearby parameters; so the angles of a parameter piece are angles of the piece of the critical value, and the equation Phi_M(c)^(2^k) = w has in the parameter piece at most as many solutions as the degree of f^k on this piece",
-    "missing: the estimate of the energy over a compact set, and the sum over the descendants of a critical annulus"
+    "done: the energy of F_k(c) = f_c^k(c) over a parameter piece is at most C D_k over a compact set of pairs (parameter, value), where D_k is the degree of f^k on the piece of the critical value, and C does not depend on k (Mlc/Research/YoccozEnergy.lean, AlphaPair.exists_energy_bound_compact)",
+    "done: inner pieces of depth 1 stay inner over a parameter piece (Mlc/Research/YoccozInner.lean, AlphaPair.not_touch_of_inner), by Janiszewski's theorem: in a sector of the rays at most one piece of depth 1 touches them (Star.touch_unique)",
+    "done: the sum of the inverse degrees over the genuine critical rings is infinite (Mlc/Research/YoccozSum.lean, exists_divergent_count), by the rules of the tableau",
+    "answer: yes for the parameters described in the subclass (Mlc/Research/YoccozTheorem.lean, nonempty_parameterRealization_of_yoccoz). The parameter pieces shrink to the parameter (Mlc/Research/YoccozPoint.lean, AlphaPair.iInter_closure_eq), and the component of c in M in a small closed piece is a neighbourhood of c, because its points on the frontier are Misiurewicz parameters (AlphaPair.exists_nhd). No holomorphic motion and no quasiconformal map is used in the parameter plane. The proof has no independent reader, and no literature search for this form of the transfer was made. That the hypotheses hold for some c is argued on paper only (docs/plans/yoccoz_theorem_proof.md, section 8). Lemma T stays open at the renormalizable parameters with all cycles repelling, except those done before"
    ],
    "lean": [
     "Mlc/Foundations/FDynEnergyBox.lean",
@@ -1035,7 +1039,15 @@
     "Mlc/Research/YoccozStarWake.lean",
     "Mlc/Research/YoccozDepth.lean",
     "Mlc/Research/YoccozJoint.lean",
-    "Mlc/Research/YoccozCount.lean"
+    "Mlc/Research/YoccozCount.lean",
+    "Mlc/Research/YoccozEnergy.lean",
+    "Mlc/Research/YoccozInner.lean",
+    "Mlc/Research/YoccozTools.lean",
+    "Mlc/Research/YoccozMean.lean",
+    "Mlc/Research/YoccozCut.lean",
+    "Mlc/Research/YoccozPoint.lean",
+    "Mlc/Research/YoccozSum.lean",
+    "Mlc/Research/YoccozTheorem.lean"
    ],
    "children": []
   }

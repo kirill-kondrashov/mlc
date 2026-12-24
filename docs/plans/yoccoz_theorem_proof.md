@@ -1,6 +1,6 @@
 # The theorem of Yoccoz in the parameter plane: the proof on paper
 
-Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper, without an independent reader.** In Lean: section 1 and Lemma 7 (update 197), sections 2 and 3 (update 198). The names in code style exist in the repository; everything else does not.
+Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper, without an independent reader.** In Lean: section 1 and Lemma 7 (update 197), sections 2 and 3 (update 198), and all the rest except the example of section 8 (update 199: `nonempty_parameterRealization_of_yoccoz`, `Mlc/Research/YoccozTheorem.lean`). The names in code style exist in the repository; everything else does not.
 No literature search for this form of the transfer was made. The theorem itself is classical.
 
 **Theorem (A).** Let c ∈ M satisfy the conditions 1–4 of the plan (≥ 2 rays at the repelling fixed point α; the orbit of 0 does not meet α; no z_j, j ≥ 1, is in all P_n(0); the orbit is not trapped). Then Lemma T holds at c.
@@ -136,5 +136,6 @@ There is a real c ∈ (−2, −3/2) with an infinite critical orbit that satisf
 
 ## 10. Where an error is most likely
 
-1. (Lemma 3 (a) and the continuity of Γ_{c′} are in Lean.)
-2. Section 6: the passage from the depths of the critical rings (q) to the depths of the rings about c (n = q − 1), and the count of the returns.
+The proof is in Lean, so this list is history. Two places of the text were not complete: Lemma 5 used without a proof that "inner" is a closed condition in the parameter (now `AlphaPair.not_touch_of_inner`, by Janiszewski's theorem), and the limit u may have the potential ρ/2 exactly (now `Star.eventually_touch`). Lemma 6 is simpler in Lean: with N = e − 1 the count of a strict child is at most the count of the parent plus one, and no generations are needed.
+
+The doubt before the Lean proof: section 6: the passage from the depths of the critical rings (q) to the depths of the rings about c (n = q − 1), and the count of the returns.

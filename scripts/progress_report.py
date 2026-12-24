@@ -240,6 +240,11 @@ STAR_STABLE_THEOREM = re.compile(r"^\s*theorem\s+Star\.stable\b", re.MULTILINE)
 STAR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+exists_star_of_mem_wake\b", re.MULTILINE)
 PIECES_DIFFERENT_THEOREM = re.compile(r"^\s*theorem\s+eventually_not_mem_piece\b", re.MULTILINE)
 PARA_COUNT_THEOREM = re.compile(r"^\s*theorem\s+AlphaPair\.encard_paraPiece_le_critCount\b", re.MULTILINE)
+ORBIT_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+exists_energy_bound_compact\b", re.MULTILINE)
+INNER_STAYS_THEOREM = re.compile(r"^\s*theorem\s+AlphaPair\.not_touch_of_inner\b", re.MULTILINE)
+DIVERGENT_COUNT_THEOREM = re.compile(r"^\s*theorem\s+exists_divergent_count\b", re.MULTILINE)
+PARA_SHRINK_THEOREM = re.compile(r"^\s*theorem\s+iInter_closure_eq\b", re.MULTILINE)
+YOCCOZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_yoccoz\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1552,6 +1557,19 @@ PROGRESS_MILESTONES = (
     ("The count outside K for the parameter pieces: the exterior equation has in a parameter piece at most as many solutions as the degree on "
      "the piece of the critical value",
      PARA_COUNT_THEOREM, 1),
+    ("The energy of the critical orbit over a parameter piece is at most a constant times the degree on the piece of the critical value, over a "
+     "compact set of parameters and values",
+     ORBIT_ENERGY_THEOREM, 1),
+    ("Inner puzzle pieces stay inner: if the piece of depth 1 of a point of the critical orbit does not touch the rays at alpha, the same holds over "
+     "the parameter piece",
+     INNER_STAYS_THEOREM, 1),
+    ("The sum of the inverse degrees over the genuine critical rings is infinite",
+     DIVERGENT_COUNT_THEOREM, 1),
+    ("The parameter pieces shrink to the parameter, if the sum of the inverse degrees is infinite",
+     PARA_SHRINK_THEOREM, 1),
+    ("Lemma T at the parameters that are not renormalizable (the theorem of Yoccoz in the parameter plane), in terms of the puzzle at the fixed "
+     "point alpha: no point of the critical orbit in all the critical pieces, and infinitely many genuine critical rings",
+     YOCCOZ_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

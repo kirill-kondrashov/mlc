@@ -1,0 +1,289 @@
+import Mlc.Research.YoccozPoint
+import Mlc.Research.YoccozSum
+import Mlc.Research.RepellingRays
+
+/-!
+# Lemma T at the parameters that are not renormalizable (the theorem of Yoccoz in the parameter plane)
+
+Let `c ∈ M`, let `α` be a repelling fixed point of `f_c` at which the rays of one cycle of doubling land, at least two, and consider the puzzle of these rays.
+
+**`nonempty_parameterRealization_of_yoccoz`**: Lemma T holds at `c` if
+
+1. the critical point is in all the domains (the critical orbit does not fall on `α`),
+2. no `z_j = f^j(0)`, `j ≥ 1`, is in all the pieces `P_n(0)`,
+3. the critical orbit is not trapped (`CriticalTrapped`): infinitely many critical rings are genuine annuli.
+
+Classically these are the parameters that are not renormalizable, with all cycles repelling, whose critical orbit does not fall on `α`; this is not
+proved here.
+
+* `AlphaPair.exists_nhd`: if `⋂ closure 𝒫_n = {c₀}`, the component of `c₀` in `M ∩ closure 𝒫_n` is a neighbourhood of `c₀` in `M`, and its other points are
+  inner points or parameters whose critical orbit falls on the repelling point `α` (good parameters, `RayAtValue.goodParam`).
+
+This is section 7 of `docs/plans/yoccoz_theorem_proof.md`, the last step of `docs/plans/yoccoz_theorem.md`. The theorem is classical (Yoccoz; Hubbard,
+*Local connectivity of Julia sets and bifurcation loci*). The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane.
+-/
+
+open Complex Filter Topology Set Metric
+open scoped Real ENNReal
+
+namespace MLC.Quadratic
+
+noncomputable section
+
+variable {c c₀ y : ℂ} {a b ρ : ℝ} {p : ℕ}
+
+lemma isClosed_component {S : Set ℂ} (hS : IsClosed S) (x : ℂ) : IsClosed (connectedComponentIn S x) := by
+  by_cases hx : x ∈ S
+  · rw [← closure_subset_iff_isClosed]
+    exact isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn (subset_closure (mem_connectedComponentIn hx))
+      (closure_minimal (connectedComponentIn_subset _ _) hS)
+  · rw [connectedComponentIn_eq_empty hx]; exact isClosed_empty
+
+namespace AlphaPair
+
+variable (H : AlphaPair a b p y)
+include H
+
+/-- A parameter of `M` on the frontier of a parameter piece, in the wake, is good: its critical orbit falls on `α`. -/
+lemma falls_of_frontier (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {n : ℕ} (hcM : c ∈ MandelbrotSet) (hcW : c ∈ wake a b y)
+    (hf : c ∈ frontier (paraPiece a p ρ (wake a b y) n c₀)) : c ∈ tailP n 1 ∧ GoodParam c := by
+  obtain ⟨E, α, h⟩ := hstar c hcW
+  have hG0 : ∀ z ∈ K c, green_function c z = 0 := fun z hz => (green_function_eq_zero_iff_mem_K c z).2 hz
+  have hz : green_function c ((fc c)^[n] c) = 0 := by rw [PuzzleBase.green_iterate, hG0 c (critical_value_mem_K hcM), mul_zero]
+  have hΓ : (fc c)^[n] c ∈ alphaGraph a p c := by
+    by_contra hΓ
+    rw [(H.isOpen_paraPiece (ρ := ρ) (c₀ := c₀) hstar n).frontier_eq] at hf
+    refine hf.2 (H.mem_paraPiece_of_closure hstar hf.1 ⟨hcW, ?_, hΓ⟩)
+    show green_function c ((fc c)^[n] c) < ρ
+    rw [hz]; exact hρ
+  have hα : (fc c)^[n] c = α := by
+    rw [h.graph_eq] at hΓ
+    rcases hΓ with e | ⟨i, s, hs, e⟩
+    · exact e
+    · rw [e, h.green i hs] at hz
+      exact absurd hz (Real.log_pos hs).ne'
+  have hfix : (fc c)^[1] α = α := h.fixed
+  obtain ⟨θ, k, HR⟩ := exists_rayAtValue_of_falls_repelling hfix (rep_iterate_fixed le_rfl h.fixed h.rep) hα
+  exact ⟨mem_tailP hfix hα, HR.goodParam⟩
+
+/-- **Small neighbourhoods in `M`.** -/
+theorem exists_nhd (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ wake a b y)
+    (hcn : ∀ n, (c₀, c₀) ∈ jointDom a p ρ n) (hI : ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀) = {c₀}) {ε : ℝ} (hε : 0 < ε) :
+    ∃ X ⊆ MandelbrotSet, c₀ ∈ X ∧ IsPreconnected X ∧ X ⊆ ball c₀ ε ∧ (∃ O, IsOpen O ∧ c₀ ∈ O ∧ O ∩ MandelbrotSet ⊆ X) ∧
+      ∀ x ∈ X, GoodParam x ∨ ∃ O, IsOpen O ∧ x ∈ O ∧ O ∩ MandelbrotSet ⊆ X := by
+  have hWo := isOpen_wake H.land₁ H.land₂
+  have hyM : y ∈ MandelbrotSet := mem_mandelbrot_of_tendsto H.land₁
+  have hyW : y ∉ wake a b y := fun h => wake_subset_compl h (Or.inl rfl)
+  -- a small piece
+  obtain ⟨n, hn⟩ : ∃ n, closure (paraPiece a p ρ (wake a b y) n c₀) ⊆ ball c₀ ε ∩ wake a b y := by
+    refine exists_subset_nhds_of_isCompact (V := fun n => closure (paraPiece a p ρ (wake a b y) n c₀))
+      (Antitone.directed_ge fun m n hmn => closure_mono (H.paraPiece_anti hstar hρ hmn)) (H.isCompact_closure_paraPiece hstar hρ)
+      ((isOpen_ball.inter hWo).mem_nhdsSet.2 ?_)
+    rw [hI]; exact singleton_subset_iff.2 ⟨mem_ball_self hε, hcW⟩
+  set P := paraPiece a p ρ (wake a b y) n c₀ with hP
+  have hPo : IsOpen P := H.isOpen_paraPiece hstar n
+  have hcP : c₀ ∈ P := mem_connectedComponentIn ⟨hcW, hcn n⟩
+  set L := MandelbrotSet ∩ closure P with hL
+  have hLc : IsClosed L := isClosed_mandelbrot.inter isClosed_closure
+  set X := connectedComponentIn L c₀ with hX
+  have hcL : c₀ ∈ L := ⟨hc₀, subset_closure hcP⟩
+  have hXL : X ⊆ L := connectedComponentIn_subset _ _
+  -- finitely many points on the frontier
+  set T : Set ℂ := L ∩ frontier P with hT
+  have hTf : T.Finite := (finite_tailP n le_rfl).subset fun x hx => (H.falls_of_frontier hstar hρ hx.1.1 (hn hx.1.2).2 hx.2).1
+  -- every component meets the frontier
+  have hmeet : ∀ z ∈ L, ∃ t ∈ T, t ∈ connectedComponentIn L z := fun z hz => by
+    by_contra hno
+    push Not at hno
+    have h1 := subset_of_component_disjoint_frontier isCompact_mandelbrot isConnected_mandelbrot_set.isPreconnected hPo hz
+      (disjoint_left.2 fun w hw hwf => hno w ⟨connectedComponentIn_subset _ _ hw, hwf⟩ hw)
+    exact hyW (hn (subset_closure (h1 hyM))).2
+  -- the inner points
+  have hint : ∀ x ∈ X, x ∉ frontier P → ∃ O, IsOpen O ∧ x ∈ O ∧ O ∩ MandelbrotSet ⊆ X := fun x hx hxf => by
+    set R : Set ℂ := ⋃ t ∈ T \ X, connectedComponentIn L t with hR
+    have hRc : IsClosed R := (hTf.sdiff).isClosed_biUnion fun t _ => isClosed_component hLc t
+    have hxP : x ∈ P := by
+      by_contra h
+      exact hxf (by rw [hPo.frontier_eq]; exact ⟨(hXL hx).2, h⟩)
+    refine ⟨P ∩ Rᶜ, hPo.inter hRc.isOpen_compl, ⟨hxP, fun hxR => ?_⟩, ?_⟩
+    · simp only [hR, mem_iUnion] at hxR
+      obtain ⟨t, ⟨ht, htX⟩, hxt⟩ := hxR
+      refine htX ?_
+      rw [hX, connectedComponentIn_eq hx, ← connectedComponentIn_eq hxt]
+      exact mem_connectedComponentIn ht.1
+    · rintro z ⟨⟨hzP, hzR⟩, hzM⟩
+      have hzL : z ∈ L := ⟨hzM, subset_closure hzP⟩
+      obtain ⟨t, ht, htz⟩ := hmeet z hzL
+      by_cases htX : t ∈ X
+      · rw [hX, connectedComponentIn_eq htX, ← connectedComponentIn_eq htz]
+        exact mem_connectedComponentIn hzL
+      · refine (hzR (mem_biUnion (show t ∈ T \ X from ⟨ht, htX⟩) ?_)).elim
+        rw [← connectedComponentIn_eq htz]
+        exact mem_connectedComponentIn hzL
+  have hcf : c₀ ∉ frontier P := fun h => by rw [hPo.frontier_eq] at h; exact h.2 hcP
+  refine ⟨X, fun x hx => (hXL hx).1, mem_connectedComponentIn hcL, isPreconnected_connectedComponentIn, fun x hx => (hn (hXL hx).2).1,
+    hint c₀ (mem_connectedComponentIn hcL) hcf, fun x hx => ?_⟩
+  by_cases hxf : x ∈ frontier P
+  · exact Or.inl (H.falls_of_frontier hstar hρ (hXL hx).1 (hn (hXL hx).2).2 hxf).2
+  · exact Or.inr (hint x hx hxf)
+
+/-- **Open connected neighbourhoods.** -/
+theorem exists_open_connected (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ wake a b y)
+    (hcn : ∀ n, (c₀, c₀) ∈ jointDom a p ρ n) (hI : ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀) = {c₀}) (ε : ℝ) (hε : 0 < ε) :
+    ∃ U : Set ℂ, IsOpen U ∧ c₀ ∈ U ∧ IsConnected (U ∩ MandelbrotSet) ∧ U ⊆ ball c₀ ε := by
+  refine exists_open_connected_of_class (𝒞 := {c | c = c₀ ∨ GoodParam c}) (fun x hx δ hδ => ?_) (Or.inl rfl) ε hε
+  rcases hx with rfl | hx
+  · obtain ⟨X, h1, h2, h3, h4, h5, h6⟩ := H.exists_nhd hstar hρ hc₀ hcW hcn hI hδ
+    exact ⟨X, h1, h2, h3, h4, h5, fun z hz => (h6 z hz).imp Or.inr id⟩
+  · obtain ⟨X, h1, h2, h3, h4, h5, h6⟩ := GoodParam.exists_nhd hx hδ
+    exact ⟨X, h1, h2, h3, h4, h5, fun z hz => (h6 z hz).imp Or.inr id⟩
+
+end AlphaPair
+
+/-! ## The puzzle of a ray datum -/
+
+lemma puzzleBase_ext {B B' : PuzzleBase c} (h1 : B.Γ = B'.Γ) (h2 : B.ρ = B'.ρ) : B = B' := by
+  cases B; cases B'; simp only at h1 h2; subst h1; subst h2; rfl
+
+/-- The angles of the cycle of `q` are the angles of the star of an image `a` of `q`. -/
+lemma starAngle_iff {q : ℚ} {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℚ) ^ p * q = q + m) {i : ℕ} {l : ℤ} (ha : a = 2 ^ i * (q : ℝ) + l) (φ : ℝ) :
+    StarAngle a φ ↔ ∃ θ ∈ cycleAngles q p, ∃ n : ℤ, φ = (θ : ℝ) + n := by
+  have hm' : (2 : ℝ) ^ p * (q : ℝ) = q + m := by exact_mod_cast hm
+  have hpk : ∀ k : ℕ, ∃ n : ℤ, (2 : ℝ) ^ (p * k) * (q : ℝ) = q + n := fun k => by
+    induction k with
+    | zero => exact ⟨0, by simp⟩
+    | succ k ih =>
+      obtain ⟨n, hn⟩ := ih
+      exact ⟨n + 2 ^ (p * k) * m, by rw [Nat.mul_succ, pow_add, mul_assoc, hm']; push_cast; linear_combination hn⟩
+  have hfr : ∀ k : ℕ, ((Int.fract ((2 : ℚ) ^ k * q) : ℚ) : ℝ) = 2 ^ k * (q : ℝ) - ⌊(2 : ℚ) ^ k * q⌋ := fun k => by
+    simp only [Int.fract]; push_cast; ring
+  constructor
+  · rintro ⟨j, k, rfl⟩
+    obtain ⟨n, hn⟩ := hpk ((j + i) / p)
+    have e : (2 : ℝ) ^ (j + i) * (q : ℝ) = 2 ^ ((j + i) % p) * q + 2 ^ ((j + i) % p) * n := by
+      conv_lhs => rw [← Nat.mod_add_div (j + i) p, pow_add, mul_assoc, hn]
+      ring
+    refine ⟨_, mem_cycleAngles.2 ⟨(j + i) % p, Nat.mod_lt _ hp, rfl⟩, ⌊(2 : ℚ) ^ ((j + i) % p) * q⌋ + 2 ^ ((j + i) % p) * n + 2 ^ j * l + k, ?_⟩
+    rw [hfr, ha]; push_cast
+    rw [pow_add] at e
+    linear_combination e
+  · rintro ⟨θ, hθ, n, rfl⟩
+    obtain ⟨k, -, rfl⟩ := mem_cycleAngles.1 hθ
+    obtain ⟨n', hn'⟩ := hpk i
+    have hle : i ≤ k + p * i := by nlinarith
+    refine ⟨k + p * i - i, n - ⌊(2 : ℚ) ^ k * q⌋ - 2 ^ k * n' - 2 ^ (k + p * i - i) * l, ?_⟩
+    have e : (2 : ℝ) ^ (k + p * i - i) * (2 ^ i * (q : ℝ)) = 2 ^ k * q + 2 ^ k * n' := by
+      rw [← mul_assoc, ← pow_add, Nat.sub_add_cancel hle, pow_add, mul_assoc, hn']; ring
+    rw [hfr, ha]; push_cast; linear_combination -e
+
+/-- The graph of the ray datum is the graph of the star. -/
+lemma rayData_graph_eq (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : ℚ} {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℚ) ^ p * q = q + m)
+    (hΘ : d.Θ = cycleAngles q p) {i : ℕ} {l : ℤ} (ha : a = 2 ^ i * (q : ℝ) + l) {E : ℕ → ℝ → ℂ} (h : Star c a p E d.α) : d.Γ = alphaGraph a p c := by
+  have hG : eG c = 1 := by unfold eG; rw [(green_function_eq_zero_iff_mem_K c 0).2 (zero_mem_K hc), Real.exp_zero]
+  have hs : ∀ {s : ℝ}, 0 < s → eG c < Real.exp s := fun hs => by rw [hG]; exact Real.one_lt_exp_iff.2 hs
+  ext z
+  constructor
+  · intro hz
+    rcases d.mem_Γ_cases hz with rfl | ⟨θ, hθ, s, hs0, rfl⟩
+    · rw [h.graph_eq]; exact Or.inl rfl
+    · rw [extRay_eq_dynRay, h.dynRay_mem_graph (hs hs0), starAngle_iff hp hm ha]
+      exact ⟨θ, hΘ ▸ hθ, 0, by simp⟩
+  · intro hz
+    rw [h.graph_eq] at hz
+    rcases hz with rfl | ⟨j, s, hs1, rfl⟩
+    · exact d.α_mem_Γ
+    · have hs1' : eG c < s := by rwa [hG]
+      obtain ⟨θ, hθ, n, hn⟩ := (starAngle_iff hp hm ha _).1 (⟨j, 0, by simp⟩ : StarAngle a (2 ^ j * a))
+      rw [h.eq j s hs1', hn, dynRay_add_int c _ _ (by linarith)]
+      have := d.extRay_mem_Γ (hΘ ▸ hθ) (Real.log_pos hs1)
+      rwa [extRay_eq_dynRay, Real.exp_log (by linarith)] at this
+
+/-- **Lemma T for the puzzle of a star**, from the rules of the tableau. -/
+theorem AlphaPair.nonempty_parameterRealization (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ)
+    (hc : c ∈ MandelbrotSet) (hcW : c ∈ wake a b y) {E : ℕ → ℝ → ℂ} {α : ℂ} (S : Star c a p E α) (hy : ∀ N, (0 : ℂ) ∈ (S.base H.pair.hp hρ).domain N)
+    {sd : ℕ → ℕ} (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ (S.base H.pair.hp hρ).piece n 0 ↔ n < sd j) (hT : Tableau.RuleT sd) (hA : Tableau.RuleA sd)
+    (hnest : ∀ X, ∃ n, X ≤ n ∧ (S.base H.pair.hp hρ).NestedAt n 0) (bud : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+  classical
+  set B := S.base H.pair.hp hρ with hBdef
+  have hcn : ∀ n, (c, c) ∈ jointDom a p ρ n := fun n => by
+    have h1 := hy (n + 1)
+    rw [B.domain_succ, mem_preimage, fc_zero_eq] at h1
+    exact h1
+  obtain ⟨N, hN⟩ := exists_divergent_count B hy hsd hT hA hnest
+  set D : ℕ → ℕ := fun k => 2 ^ critCount B N k c with hD
+  have hdiv : ∑' k : ℕ, (if ¬ Touch a p ρ c (critF (N + k) c) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤ := by
+    refine top_unique (hN ▸ tsum_le_tsum fun k => ?_)
+    by_cases h1 : B.NestedAt (N + k + 1) 0
+    · have h3 : ¬ Touch a p ρ c (critF (N + k) c) := by
+        rintro ⟨g, hg1, hg2, -⟩
+        have h4 := (B.nestedAt_iff_interior hy (N + k + 1)).1 h1
+        have e : (fc c)^[N + k + 1] 0 = critF (N + k) c := by unfold critF; rw [Function.iterate_succ_apply, fc_zero_eq]
+        rw [e] at h4
+        exact (eq_empty_iff_forall_notMem.1 h4 g) ⟨hg1, hg2⟩
+      simp only [h1, h3, ite_true, not_false_eq_true, hD]
+      push_cast; exact le_rfl
+    · simp only [h1, ite_false]; exact zero_le
+  have hI := H.iInter_closure_eq hstar hρ hc hcW hcn N (D := D) (fun k => Nat.one_le_two_pow)
+    (fun k w => H.encard_paraPiece_le_critCount hstar hρ hc S hcn N k w) hdiv
+  exact MLC.Research.nonempty_parameterRealization_of_openBasis (H.exists_open_connected hstar hρ hc hcW hcn hI) bud
+
+/-- **Lemma T at the parameters that are not renormalizable** (the theorem of Yoccoz in the parameter plane). Let the rays of the cycle of `q`, at least
+two, land at the repelling fixed point `α` of `f_c`, `c ∈ M`. In the puzzle of these rays let the critical point be in all the domains, let no `f^j(0)`,
+`j ≥ 1`, be in all the pieces `P_n(0)`, and let the critical orbit be not trapped. -/
+theorem nonempty_parameterRealization_of_yoccoz (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : ℚ} {m : ℤ} (hp : 1 ≤ p)
+    (hm : (2 : ℚ) ^ p * q = q + m) (hΘ : d.Θ = cycleAngles q p) (h2 : 1 < d.Θ.card) (hrep : 1 < ‖2 * d.α‖) (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase (isInvBottcher_psiU hc) hρ).domain N)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase (isInvBottcher_psiU hc) hρ).piece n 0)
+    (hgood : ¬ CriticalTrapped (d.toBase (isInvBottcher_psiU hc) hρ)) (bud : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+  have hψ := isInvBottcher_psiU hc
+  have hm' : (2 : ℝ) ^ p * (q : ℝ) = q + m := by exact_mod_cast hm
+  -- the ray `q` lands at `α`
+  have hl : Lands c (q : ℝ) d.α := by
+    have h1 := tendsto_dynRay_of_extRay (d.land (Int.fract ((2 : ℚ) ^ 0 * q)) (hΘ ▸ mem_cycleAngles.2 ⟨0, hp, rfl⟩))
+    have h3 := Lands.add_int h1 ⌊q⌋
+    have e : ((Int.fract ((2 : ℚ) ^ 0 * q) : ℚ) : ℝ) + (⌊q⌋ : ℝ) = q := by
+      rw [pow_zero, one_mul, Int.fract]; push_cast; ring
+    rwa [e] at h3
+  -- two rays
+  obtain ⟨j, hj⟩ : ∃ j : ℕ, ∀ l : ℤ, (2 : ℝ) ^ j * (q : ℝ) ≠ q + l := by
+    by_contra hno
+    push Not at hno
+    have hsub : cycleAngles q p ⊆ {Int.fract q} := fun θ hθ => by
+      obtain ⟨k, -, rfl⟩ := mem_cycleAngles.1 hθ
+      obtain ⟨l, hl⟩ := hno k
+      have hl' : (2 : ℚ) ^ k * q = q + l := by exact_mod_cast hl
+      rw [Finset.mem_singleton, hl', Int.fract_add_intCast]
+    have := Finset.card_le_card hsub
+    rw [← hΘ, Finset.card_singleton] at this
+    omega
+  have hcα : c ≠ d.α := fun e => by
+    have h1 : (fc c)^[1] 0 ∉ d.Γ := (hy 1).2
+    have h3 : (fc c)^[1] 0 = d.α := (fc_zero_eq c).trans e
+    rw [h3] at h1
+    exact h1 d.α_mem_Γ
+  obtain ⟨a, b, y, H, ⟨i, l, ha⟩, hcW⟩ := exists_alphaPair hc hp hm' d.fixed hrep hl hj hcα
+  have hit : ∀ n, (fc c)^[n] d.α = d.α := fun n => Function.iterate_fixed d.fixed n
+  have hla : Lands c a d.α := by rw [ha]; have := (hl.iterate hc i).add_int l; rwa [hit] at this
+  have hall : ∀ n : ℕ, Lands c (2 ^ n * a) d.α := fun n => by have := hla.iterate hc n; rwa [hit] at this
+  have hstar : ∀ x ∈ wake a b y, ∃ E α, Star x a p E α := fun x hx => H.exists_star_of_mem_wake hcW hall hx
+  have hG : eG c = 1 := by unfold eG; rw [(green_function_eq_zero_iff_mem_K c 0).2 (zero_mem_K hc), Real.exp_zero]
+  obtain ⟨E, α, S₀⟩ := hstar c hcW
+  have hαe : α = d.α := by
+    refine tendsto_nhds_unique (S₀.lands 0) ((hall 0).congr' ?_)
+    filter_upwards [self_mem_nhdsWithin] with s hs using (S₀.eq 0 s (by rw [hG]; exact hs)).symm
+  have S : Star c a p E d.α := hαe ▸ S₀
+  -- the two puzzles are the same
+  have hB : d.toBase hψ hρ = S.base hp hρ := puzzleBase_ext (rayData_graph_eq hc d hp hm hΘ ha S) rfl
+  obtain ⟨sd, hsd⟩ := exists_semiCritDepth hψ d hρ hy hfin
+  obtain ⟨hT, hA⟩ := tableau_rules_of_puzzle hψ hc d hρ hsd
+  have hnest : ∀ X, ∃ n, X ≤ n ∧ (d.toBase hψ hρ).NestedAt n 0 := fun X => by
+    obtain ⟨n, hn, hn'⟩ := (not_criticalTrapped_iff _).1 hgood X
+    exact ⟨n, hn, ((d.toBase hψ hρ).nestedAt_iff_interior hy n).2 hn'⟩
+  rw [hB] at hy hsd hnest
+  exact H.nonempty_parameterRealization hstar hρ hc hcW S hy hsd hT hA hnest bud
+
+end
+
+end MLC.Quadratic

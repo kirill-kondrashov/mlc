@@ -128,6 +128,14 @@ import Mlc.Research.YoccozStarWake
 import Mlc.Research.YoccozDepth
 import Mlc.Research.YoccozJoint
 import Mlc.Research.YoccozCount
+import Mlc.Research.YoccozEnergy
+import Mlc.Research.YoccozInner
+import Mlc.Research.YoccozTools
+import Mlc.Research.YoccozMean
+import Mlc.Research.YoccozCut
+import Mlc.Research.YoccozPoint
+import Mlc.Research.YoccozSum
+import Mlc.Research.YoccozTheorem
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

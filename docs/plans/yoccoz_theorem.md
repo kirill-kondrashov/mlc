@@ -1,6 +1,6 @@
 # Plan: the theorem of Yoccoz in the parameter plane
 
-**Status: Y0 is done on paper: [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) (no independent reader). Y1 is in Lean (update 197), Y2 and Y3 too (update 198).** The proof replaces the sketch of section 3; read the proof, not the sketch. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
+**Status: Y0 is done on paper: [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) (no independent reader). Y1 is in Lean (update 197), Y2 and Y3 too (update 198), Y4, Y5 and Y6 as well (update 199). THE PLAN IS FINISHED; read section 6, "Result".** The proof replaces the sketch of section 3; read the proof, not the sketch. The theorem is classical (Yoccoz; Hubbard, *Local connectivity of Julia sets and bifurcation loci*;
 Milnor, *Local connectivity of Julia sets: expository lectures*, <https://arxiv.org/abs/math/9207220>, for the dynamical part). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The goal
@@ -53,11 +53,11 @@ The sections are those of [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md).
 | Y1 | the local estimate (`energy_box`) and the end (`subsingleton_of_small_energy`): **done, update 197** | 1, 6 | 570 lines | – |
 | Y2 | Γ_{c′} moves continuously over 𝒲; 𝒯_N is open; Q_n, 𝒫_n: **done, update 198**; the inner pieces are open and closed in 𝒯_1: moved to Y4 | 2, 5 | 1000 lines | – |
 | Y3 | the count outside K: the angles of 𝒫_n are angles of P_n(c), and the degree of f_c^{n−N} on P_n(c): **done, update 198** | 3 | 900 lines | – |
-| Y4 | the estimate over a compact set, the functions V_n | 4, 5 | 400 lines | middle |
-| Y5 | Σ 1/D_n = ∞ | 6 | 250 lines | low |
-| Y6 | E = {c}, Lemma T; an example is not planned in Lean | 6, 7 | 300 lines | low |
+| Y4 | the estimate over a compact set, the inner pieces, the functions V_n: **done, update 199** | 4, 5 | 1150 lines | – |
+| Y5 | Σ 1/D_n = ∞: **done, update 199** | 6 | 135 lines | – |
+| Y6 | E = {c}, Lemma T: **done, update 199**; an example is not in Lean | 6, 7 | 850 lines | – |
 
-**Order:** Y4, Y5, Y6.
+**Order:** finished.
 
 **Stop rules.**
 
@@ -67,3 +67,15 @@ The sections are those of [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md).
 ## 5. Not checked
 
 No literature search for the proof was made; it may be known. The sizes are guesses. The admissibility of the example in section 8 of the proof is cited from the theory of Milnor and Thurston.
+
+## 6. Result
+
+`nonempty_parameterRealization_of_yoccoz` (`Mlc/Research/YoccozTheorem.lean`, update 199, standard axioms): Lemma T at every c ∈ M such that at least two rays of one cycle land at a repelling fixed point α, and in the puzzle of these rays the conditions 2–4 of section 1 hold. The statement has no hypothesis on the parameter plane.
+
+**Not in Lean:**
+
+* that these are the parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on α (the classical translation);
+* that some c satisfies the hypotheses. Section 8 of the proof has an argument on paper, with the admissibility of the kneading sequence cited;
+* **(B)**, the parameters that are finitely many times renormalizable.
+
+The proof has no independent reader. The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`.

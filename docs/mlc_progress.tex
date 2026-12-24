@@ -691,9 +691,12 @@ are not fixed by \(2^d\). There is a ray \(f_0\) at \(p\) such that \(\zeta\) is
 maps to \(f_0\): then \(f^d(\zeta)\), and with it \(\zeta\), is in the sector from \(f_0\) to \(2^df_0\), a contradiction. For \(d=1\) the point \(p\) is the fixed point of \(f\)
 that is not on the ray \(0\).
 
-\textbf{Parameters that are not renormalizable} (question Q42). Here Lemma~T is the theorem of Yoccoz in the parameter plane; it is classical, and it is not
-proved in Lean. The dynamical half is (\texttt{FDynPuzzleSingle.lean}). For the transfer to the parameter plane there is a proof on paper without holomorphic
-motions, and without an independent reader; its first step, the count outside \(K\) and its last step are in Lean. \emph{The first step} (\texttt{FDynEnergyBox.lean},
+\textbf{Parameters that are not renormalizable} (question Q42; \texttt{YoccozTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_yoccoz}). \emph{Let at least
+two rays of one cycle land at a repelling fixed point \(\alpha\) of \(f_c\), \(c\in M\). In the puzzle of these rays let the critical orbit not meet \(\alpha\), let no
+\(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\), and let infinitely many critical rings be genuine annuli. Then Lemma~T holds at \(c\).} Classically these are the
+parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on \(\alpha\); this translation is not proved in Lean, and that there are such \(c\) is argued
+only on paper. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
+independent reader, and we made no literature search for this form of the transfer. \emph{The first step} (\texttt{FDynEnergyBox.lean},
 \texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
 \(|x-c_0|=\varepsilon\). Then \(\int|F'|^2\) over a smaller box is at most \(C\,(1+\int_{|F-z_1|<\delta}|F'|^2)\), and \(C\) does not depend on \(V\) and \(F\).
 This follows by two integrations by parts, since \((R^2-|z-z_1|^2)_+^{m}\) is subharmonic off a small disc about \(z_1\) if \(m\) is large. It is meant for
@@ -705,8 +708,16 @@ with \(\alpha\). Over the whole wake of the pair of angles next to the critical 
 critical level (\texttt{AlphaPair.exists\_star\_of\_mem\_wake}), and \(\Gamma_c\) moves continuously (\texttt{Star.stable}). Two points in different puzzle pieces of depth \(n\) stay in
 different pieces for nearby \(c\) (\texttt{Star.eventually\_not\_mem\_piece}). This is proved by induction on \(n\): if \(z\) and \(-z\) are in one piece of depth
 \(n+1\), this piece contains the critical point. No preimages of the rays are used. So the angles of a parameter piece are angles of the piece of the critical value, and
-\(\Phi_M(c)^{2^k}=w\) has in the parameter piece at most as many solutions as the degree of \(f^k\) on that piece (\texttt{encard\_paraPiece\_le\_critCount}). The energy
-estimate over a compact set and the sum over the annuli are missing.
+\(\Phi_M(c)^{2^k}=w\) has in the parameter piece at most as many solutions as the degree of \(f^k\) on that piece (\texttt{encard\_paraPiece\_le\_critCount}). 
+\emph{The estimate} (\texttt{YoccozEnergy.lean}). Let \(D_k\) be the degree of \(f_c^k\) on the piece of \(c\) of depth \(N+k\). Near a value off \(K\), \(F_k\) is a function of
+\(\Phi_M^{2^k}\) and of the parameter, Lipschitz in both; so its energy is at most a constant times \(D_k\) there, and by the first step near every value, with constants that do not
+depend on \(k\). \emph{The rings} (\texttt{YoccozInner.lean}, \texttt{YoccozCut.lean}). If the critical ring of depth \(N+k+1\) is genuine, the piece of depth \(1\) of
+\(f^{N+k}_x(x)\) does not touch \(\Gamma_x\) for all \(x\) in the next parameter piece. Indeed in one sector of \(\Gamma\) at most one piece of depth \(1\) touches \(\Gamma\): neither
+\(\Gamma\) nor \(-\Gamma\) separates two such pieces, and so their union does not (Janiszewski). So one cut-off function \(\varphi\) of (parameter, value) gives functions
+\(V_k(x)=\varphi(x,F_k(x))\) that are \(1\) on the parameter piece of depth \(N+k+1\) and \(0\) off that of depth \(N+k\), with energy at most \(CD_k\). \emph{The sum}
+(\texttt{YoccozSum.lean}): \(\sum1/D_k=\infty\) over the genuine rings, by the tableau. The means of the \(V_k\) with the weights \(1/D_k\), times a logarithmic cut-off at the
+root of the wake, have arbitrarily small energy; so the parameter pieces shrink to \(c\) (\texttt{YoccozPoint.lean}). \emph{Lemma~T}: the points of \(M\) on the frontier of a
+parameter piece are Misiurewicz parameters, finitely many, so the component of \(c\) in \(M\) in a small closed piece is a neighbourhood of \(c\) in \(M\).
 
 
 \section{Expected methods}\label{sec:methods}
