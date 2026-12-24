@@ -112,6 +112,10 @@ import Mlc.Research.OddPull
 import Mlc.Research.IterateSide
 import Mlc.Research.OddNest
 import Mlc.Research.OddExample
+import Mlc.Research.RepPairs
+import Mlc.Research.OuterPair
+import Mlc.Research.CyclePullback
+import Mlc.Research.SeparatedCycle
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

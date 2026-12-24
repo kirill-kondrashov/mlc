@@ -225,6 +225,10 @@ ODD_PULL_THEOREM = re.compile(r"^\s*theorem\s+pairAngles\b", re.MULTILINE)
 ODD_ITERATE_THEOREM = re.compile(r"^\s*theorem\s+iterate_not_side\b", re.MULTILINE)
 ODD_NEST_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_angles\b", re.MULTILINE)
 THIRTEEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_thirteen\b", re.MULTILINE)
+CONNECTED_VALUE_THEOREM = re.compile(r"^\s*theorem\s+exists_connected_value\b", re.MULTILINE)
+OUTER_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_outer_charPair\b", re.MULTILINE)
+RETURN_THEOREM = re.compile(r"^\s*theorem\s+exists_return\b", re.MULTILINE)
+SEPARATED_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_separated\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1499,6 +1503,17 @@ PROGRESS_MILESTONES = (
      ODD_NEST_THEOREM, 1),
     ("Lemma T at the primitive root with the parameter rays 13/31, 18/31, of period 5 and winding 5",
      THIRTEEN_THEOREM, 1),
+    ("The critical value is joined to the parabolic cycle: c and a point of the cycle are in one connected set of points whose orbits "
+     "converge to the cycle",
+     CONNECTED_VALUE_THEOREM, 1),
+    ("An outer characteristic pair of a parabolic cycle: if rational pairs separate the points of the cycle modulo d >= 2, a characteristic "
+     "pair has the class of the point at c alone on its side",
+     OUTER_PAIR_THEOREM, 1),
+    ("The return of a characteristic pair along a parabolic cycle: its pull-back under d steps is inside it, and the images of the two arcs "
+     "under 1, ..., d - 1 doublings do not meet it",
+     RETURN_THEOREM, 1),
+    ("Lemma T at a primitive root whose cycle is separated by rational pairs, if a ray fixed by n doublings lands at the cycle",
+     SEPARATED_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

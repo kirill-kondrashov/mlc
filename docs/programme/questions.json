@@ -927,7 +927,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3), and for every n >= 4 one primitive root of period n that is not real (the landing point of the parameter ray (2^(n-2) - 1)/(2^n - 1)), and the landing point of the parameter rays 13/31, 18/31, and every primitive root whose two angles satisfy the conditions of OddPull for some outer pair; the other primitive roots are not included",
+   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3), and for every n >= 4 one primitive root of period n that is not real (the landing point of the parameter ray (2^(n-2) - 1)/(2^n - 1)), and the landing point of the parameter rays 13/31, 18/31, and every primitive root whose two angles satisfy the conditions of OddPull for some outer pair, and every primitive root of period n such that rational pairs that fall on repelling cycles separate the points of its parabolic cycle and a ray fixed by n doublings lands at the cycle; the other primitive roots are not included",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/parabolic_parameters.md. The theorem is classical: Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Sections 4 and 5), has trivial fibers at the roots of all hyperbolic components",
@@ -955,7 +955,8 @@
     "done: the pull-backs of a pair for any winding (Mlc/Research/OddPull.lean, OddPull.pairAngles, OddPull.exists_roots; Mlc/Research/OuterFibre.lean, sideIn_of_lands_together_odd). For 2^n theta = theta + m, 2^n theta' = theta' + m' the number m' - m is odd, and c is inside the pair if theta, theta' land together at a repelling point. The pull-backs are characteristic pairs by a proof on angles only",
     "done: Lemma T at a primitive root from angles alone, for any winding (Mlc/Research/OddNest.lean, OddPull.nonempty_parameterRealization_of_angles). Let (theta, theta') be a characteristic pair of angles of the exact period n, not in one orbit of the doubling, inside a characteristic pair (a_0, b_0), and let the images of [a_1, theta], [theta', b_1] under 1, ..., n - 1 doublings not meet (a_0, b_0). Then the parameter rays theta, theta' land at one parameter, a primitive root of period n, and Lemma T holds there. New steps: the points f_c^j(c), 1 <= j < n, are not inside the pair 0 for c in M in the wake W_1 off the wake of theta, theta' (OddPull.iterate_not_side; the set of the other c is open with a finite frontier; Mlc/Research/IterateSide.lean), and the roots of the wakes are Misiurewicz parameters from some number on (OddPull.exists_shift)",
     "done: the first example with a winding that is not 1 (Mlc/Research/OddExample.lean, nonempty_parameterRealization_thirteen): the parameter rays 13/31, 18/31, of period 5 and winding 5, with the pair (5/12, 7/12)",
-    "missing: the other primitive roots. It is open that every primitive root is the limit of the pull-backs of a pair of angles that satisfies OddPull. See docs/plans/primitive_roots_proof.md, section 4"
+    "done: Lemma T at a primitive root whose cycle is separated (Mlc/Research/SeparatedCycle.lean, nonempty_parameterRealization_of_separated). Let f_c have a point of the exact period n >= 2 with the multiplier 1, let pairs of rational rays that fall on repelling cycles separate any two points of its cycle, and let a ray fixed by n doublings land at it. Then Lemma T holds at c. The critical value and a point of the cycle are in one connected part of the basin (exists_connected_value), so no such pair separates them; a pair with the fewest points on its side, lifted back to this point, gives a characteristic pair with this point alone inside (Mlc/Research/OuterPair.lean, exists_outer_charPair); its pull-back along the cycle is inside it (Mlc/Research/CyclePullback.lean, exists_return), and this gives the data of OddPull",
+    "missing: the other primitive roots. Two statements on one map f_c are open in Lean: rational pairs separate the points of a parabolic cycle with the multiplier 1 over its exact period n >= 2, and a ray fixed by n doublings lands at it (the landing theorem of Douady for parabolic points; for repelling points it is exists_ray_lands_of_repelling). See docs/plans/primitive_roots_proof.md, section 4"
    ],
    "lean": [
     "Mlc/Foundations/FDynFixedRay.lean",
@@ -972,6 +973,10 @@
     "Mlc/Research/OddExample.lean",
     "Mlc/Research/OddNest.lean",
     "Mlc/Research/OddPull.lean",
+    "Mlc/Research/RepPairs.lean",
+    "Mlc/Research/OuterPair.lean",
+    "Mlc/Research/CyclePullback.lean",
+    "Mlc/Research/SeparatedCycle.lean",
     "Mlc/Research/PairTransfer.lean",
     "Mlc/Research/ComplexPrimitive.lean",
     "Mlc/Research/Cusp.lean",

@@ -281,11 +281,11 @@ lemma ShortPair.step (hc : c ∈ MandelbrotSet) (h0 : ∀ i, (fc c)^[i] w ≠ 0)
 
 /-- **Characteristic pairs.** Let the rays of the preperiodic angles `u`, `u'` with different values modulo `1` land together at `w`, and let the orbit of
 `w` not contain `0` and `c`. Then there is a pair of angles of the two orbits that lands together, has `c` on its short side, and whose sector contains no
-image of its ends. -/
-theorem exists_charPair (hc : c ∈ MandelbrotSet) {k p : ℕ} (hp : 1 ≤ p) {m m' : ℤ} (hm : (2 : ℝ) ^ p * (2 ^ k * u) = 2 ^ k * u + m)
+image of its ends. It is the shortest pair with `c` on its short side. -/
+theorem exists_charPair_min (hc : c ∈ MandelbrotSet) {k p : ℕ} (hp : 1 ≤ p) {m m' : ℤ} (hm : (2 : ℝ) ^ p * (2 ^ k * u) = 2 ^ k * u + m)
     (hm' : (2 : ℝ) ^ p * (2 ^ k * u') = 2 ^ k * u' + m') (hne : ∀ l : ℤ, u' ≠ u + l) (hu : Lands c u w) (hu' : Lands c u' w)
     (h0 : ∀ i, (fc c)^[i] w ≠ 0) (h1 : ∀ i, (fc c)^[i] w ≠ c) :
-    ∃ a b v, ShortPair c u u' w a b v ∧ PtSide (psiU c) a b v c ∧ OffSector a b := by
+    ∃ a b v, ShortPair c u u' w a b v ∧ PtSide (psiU c) a b v c ∧ OffSector a b ∧ ∀ e, CritLen c u u' w e → b - a ≤ e := by
   -- finitely many lengths
   have hfin : {d | CritLen c u u' w d}.Finite := by
     have hF := (finite_fract_orbit hp hm).union (finite_fract_orbit hp hm')
@@ -385,7 +385,7 @@ theorem exists_charPair (hc : c ∈ MandelbrotSet) {k p : ℕ} (hp : 1 ≤ p) {m
     induction j with
     | zero => simpa using h
     | succ j ih => rw [pow_succ', mul_assoc]; exact ih.double
-  refine ⟨a, b, v, S, hs, fun j l => ?_⟩
+  refine ⟨a, b, v, S, hs, fun j l => ?_, hmin⟩
   obtain ⟨x, y, S', hd, hxy⟩ := himg j
   have la := (S.land₁.iterate hc j).add_int l
   have lb := (S.land₂.iterate hc j).add_int l
@@ -401,6 +401,16 @@ theorem exists_charPair (hc : c ∈ MandelbrotSet) {k p : ℕ} (hp : 1 ≤ p) {m
     rcases hxy with ⟨k, k', e1, e2⟩ | ⟨k, k', e1, e2⟩
     · exact ⟨k' - k, Or.inr (by push_cast; constructor <;> linarith)⟩
     · exact ⟨k' - k, Or.inl (by push_cast; constructor <;> linarith)⟩
+
+/-- **Characteristic pairs.** Let the rays of the preperiodic angles `u`, `u'` with different values modulo `1` land together at `w`, and let the orbit of
+`w` not contain `0` and `c`. Then there is a pair of angles of the two orbits that lands together, has `c` on its short side, and whose sector contains no
+image of its ends. -/
+theorem exists_charPair (hc : c ∈ MandelbrotSet) {k p : ℕ} (hp : 1 ≤ p) {m m' : ℤ} (hm : (2 : ℝ) ^ p * (2 ^ k * u) = 2 ^ k * u + m)
+    (hm' : (2 : ℝ) ^ p * (2 ^ k * u') = 2 ^ k * u' + m') (hne : ∀ l : ℤ, u' ≠ u + l) (hu : Lands c u w) (hu' : Lands c u' w)
+    (h0 : ∀ i, (fc c)^[i] w ≠ 0) (h1 : ∀ i, (fc c)^[i] w ≠ c) :
+    ∃ a b v, ShortPair c u u' w a b v ∧ PtSide (psiU c) a b v c ∧ OffSector a b := by
+  obtain ⟨a, b, v, S, hs, O, -⟩ := exists_charPair_min hc hp hm hm' hne hu hu' h0 h1
+  exact ⟨a, b, v, S, hs, O⟩
 
 /-! ## No parabolic landing point over the wake -/
 

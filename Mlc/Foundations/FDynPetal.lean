@@ -11,6 +11,7 @@ with `k v^k A(0) = -1`.
 * **`exists_iterate_mem_petal`: the orbit of `c` enters every petal** (Leau and Fatou). Otherwise the inverse branches of all `f_c^m` along the petal
   exist and are bounded, and Cauchy's inequality in the half plane contradicts the slow growth of the derivative of `w ↦ w + 1 + o(1)`. The Fatou coordinate,
   the theorem of Koebe and Montel's theorem are not used.
+* **`exists_connected_value`**: `c` is joined to a point of the cycle by a connected set of points whose orbits converge to the cycle.
 * **`parabolic_same_cycle`**: two parabolic points are on one cycle.
 * **`parabolic_order`**: if `z` has the exact period `n` and the multiplier is a primitive `q`-th root of unity, there are exactly `q` petals at `z`:
   `f_c^{nq}(z + u) - z - u` has a zero of order `q + 1`.
@@ -40,18 +41,26 @@ lemma le_norm_iterate {B : ℝ} (hB : 1 + ‖c‖ ≤ B) (m : ℕ) {x : ℂ} (hx
       rw [add_sub_cancel_right, norm_pow] at this; linarith
     nlinarith [norm_nonneg c]
 
-/-- If `P = ψ(H)` is the image of a half plane and `f^i(c) ∉ P` for all `i`, every point of the backward orbit of `P` is on a holomorphic inverse branch. -/
+/-- `h` is a holomorphic branch of `f^{-m} ∘ ψ` on the half plane `Re w > R`, and its image meets the image of `f^k ∘ ψ`. -/
+structure PetalBranch (c : ℂ) (ψ : ℂ → ℂ) (R : ℝ) (m k : ℕ) (h : ℂ → ℂ) : Prop where
+  diff : DifferentiableOn ℂ h {w | R < w.re}
+  eq : ∀ w : ℂ, R < w.re → (fc c)^[m] (h w) = ψ w
+  meet : ∃ x w₀ : ℂ, R < x.re ∧ R < w₀.re ∧ h x = (fc c)^[k] (ψ w₀)
+
+/-- If no branch along the orbit of `ψ(w₀)` takes the value `c`, every point of this orbit is on a holomorphic inverse branch. -/
 lemma exists_branch_of_forall_not_mem {ψ : ℂ → ℂ} {R : ℝ} (hψ : DifferentiableOn ℂ ψ {w | R < w.re})
-    (hno : ∀ (i : ℕ) (w : ℂ), R < w.re → (fc c)^[i] c ≠ ψ w) (m : ℕ) {x y : ℂ} (hx : R < x.re) (hy : (fc c)^[m] y = ψ x) :
+    (hno : ∀ (m k : ℕ) (h : ℂ → ℂ), PetalBranch c ψ R m k h → ∀ w : ℂ, R < w.re → h w ≠ c) (m k : ℕ) {x y w₀ : ℂ} (hx : R < x.re)
+    (hw₀ : R < w₀.re) (hyk : y = (fc c)^[k] (ψ w₀)) (hy : (fc c)^[m] y = ψ x) :
     ∃ h : ℂ → ℂ, DifferentiableOn ℂ h {w | R < w.re} ∧ h x = y ∧ ∀ w : ℂ, R < w.re → (fc c)^[m] (h w) = ψ w := by
-  induction m generalizing y with
+  induction m generalizing y k with
   | zero => exact ⟨ψ, hψ, hy.symm, fun w _ => rfl⟩
   | succ m ih =>
     rw [Function.iterate_succ_apply] at hy
-    obtain ⟨h, hd, hhx, hh⟩ := ih hy
+    obtain ⟨h, hd, hhx, hh⟩ := ih (k + 1) (by rw [hyk, Function.iterate_succ_apply']) hy
     have hsc : IsSimplyConnected {w : ℂ | R < w.re} := MLC.Foundations.Riem.isSimplyConnected_of_convex (convex_halfSpace_re_gt R) ⟨x, hx⟩
     obtain ⟨Q, hQd, hQ⟩ := MLC.Foundations.Riem.exists_sqrt_of_isSimplyConnected (isOpen_halfPlane R) hsc (hd.sub_const c)
-      fun w hw e => hno m w hw (by rw [← hh w hw, sub_eq_zero.1 e])
+      fun w hw e =>
+        hno m (k + 1) h ⟨hd, hh, x, w₀, hx, hw₀, by rw [hhx, hyk, Function.iterate_succ_apply']⟩ w hw (sub_eq_zero.1 e)
     have h1 : ∀ w : ℂ, R < w.re → Q w ^ 2 = h w - c := fun w hw => hQ w hw
     have h2 : (Q x - y) * (Q x + y) = 0 := by
       have := h1 x hx
@@ -63,14 +72,15 @@ lemma exists_branch_of_forall_not_mem {ψ : ℂ → ℂ} {R : ℝ} (hψ : Differ
     · exact ⟨fun w => -Q w, hQd.neg, by linear_combination -e, fun w hw => by
         rw [Function.iterate_succ_apply, fc_eq, neg_sq, h1 w hw, sub_add_cancel, hh w hw]⟩
 
-/-- **The orbit of `c` enters a petal.** `ψ` is a bounded holomorphic map of the half plane `Re w > R` that conjugates `f^N` to a map
+/-- **A branch along the petal takes the value `c`.** `ψ` is a bounded holomorphic map of the half plane `Re w > R` that conjugates `f^N` to a map
 `g(w) = w + 1 + u(w)`, `|u| ≤ 1/8`. -/
-theorem exists_iterate_mem_petal {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ : DifferentiableOn ℂ ψ {w | R < w.re}) (hψ' : ∀ w : ℂ, R < w.re → deriv ψ w ≠ 0)
+theorem exists_petalBranch_eq {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ : DifferentiableOn ℂ ψ {w | R < w.re}) (hψ' : ∀ w : ℂ, R < w.re → deriv ψ w ≠ 0)
     (hB : ∀ w : ℂ, R < w.re → ‖ψ w‖ ≤ B) (hg : DifferentiableOn ℂ g {w | R < w.re}) (hg1 : ∀ w : ℂ, R < w.re → ‖g w - w - 1‖ ≤ 1 / 8)
-    (hconj : ∀ w : ℂ, R < w.re → (fc c)^[N] (ψ w) = ψ (g w)) : ∃ (i : ℕ) (w : ℂ), R < w.re ∧ (fc c)^[i] c = ψ w := by
+    (hconj : ∀ w : ℂ, R < w.re → (fc c)^[N] (ψ w) = ψ (g w)) :
+    ∃ (m k : ℕ) (h : ℂ → ℂ) (w : ℂ), PetalBranch c ψ R m k h ∧ R < w.re ∧ h w = c := by
   by_contra hcon
-  push Not at hcon
-  have hno : ∀ (i : ℕ) (w : ℂ), R < w.re → (fc c)^[i] c ≠ ψ w := hcon
+  have hno : ∀ (m k : ℕ) (h : ℂ → ℂ), PetalBranch c ψ R m k h → ∀ w : ℂ, R < w.re → h w ≠ c := fun m k h H w hw e =>
+    hcon ⟨m, k, h, w, H, hw, e⟩
   have hHo := isOpen_halfPlane R
   have hre : ∀ w : ℂ, R < w.re → w.re + 3 / 4 ≤ (g w).re := fun w hw => by
     have h1 := (abs_le.1 ((Complex.abs_re_le_norm _).trans (hg1 w hw))).1
@@ -140,7 +150,7 @@ theorem exists_iterate_mem_petal {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ
   have hbound : ∀ j : ℕ, ‖deriv ψ w₀‖ ^ 2 * ((g^[j] w₀).re - R) ≤ (2 * B') ^ 2 := fun j => by
     obtain ⟨p, hp, hp2⟩ := hgj j
     set x := g^[j] w₀ with hx
-    obtain ⟨h, hhd, hhx, hh⟩ := exists_branch_of_forall_not_mem hψ hno (N * j) (hin j) (hit j w₀ hw₀R).2
+    obtain ⟨h, hhd, hhx, hh⟩ := exists_branch_of_forall_not_mem hψ hno (N * j) 0 (hin j) hw₀R rfl (hit j w₀ hw₀R).2
     have hhB : ∀ w : ℂ, R < w.re → ‖h w‖ ≤ B' := fun w hw => by
       by_contra h1
       have h2 := le_norm_iterate (le_max_right B (1 + ‖c‖)) (N * j) (not_le.1 h1)
@@ -152,7 +162,7 @@ theorem exists_iterate_mem_petal {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ
     have hf : HasDerivAt ((fc c)^[N * j]) (deriv ((fc c)^[N * j]) (ψ w₀)) (ψ w₀) := (differentiable_iterate_fc c _ _).hasDerivAt
     have e1 : deriv ((fc c)^[N * j]) (ψ w₀) * deriv h x = deriv ψ x := by
       have h2 : HasDerivAt h (deriv h x) x := (hhd.differentiableAt (hHo.mem_nhds (hin j))).hasDerivAt
-      rw [← hhx] at hf ⊢
+      rw [show ψ w₀ = h x from hhx.symm] at hf ⊢
       exact (hf.comp x h2).unique (hψx.congr_of_eventuallyEq (by filter_upwards [hHo.mem_nhds (hin j)] with w hw using hh w hw))
     have e2 : deriv ((fc c)^[N * j]) (ψ w₀) * deriv ψ w₀ = deriv ψ x * p :=
       (hf.comp w₀ hψ0).unique ((HasDerivAt.comp w₀ hψx hp).congr_of_eventuallyEq
@@ -171,6 +181,13 @@ theorem exists_iterate_mem_petal {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ
   have h2 := horb j
   have h3 : (0 : ℝ) ≤ j := j.cast_nonneg
   linarith
+
+/-- **The orbit of `c` enters a petal** (Leau and Fatou). -/
+theorem exists_iterate_mem_petal {N : ℕ} {ψ g : ℂ → ℂ} {R B : ℝ} (hψ : DifferentiableOn ℂ ψ {w | R < w.re}) (hψ' : ∀ w : ℂ, R < w.re → deriv ψ w ≠ 0)
+    (hB : ∀ w : ℂ, R < w.re → ‖ψ w‖ ≤ B) (hg : DifferentiableOn ℂ g {w | R < w.re}) (hg1 : ∀ w : ℂ, R < w.re → ‖g w - w - 1‖ ≤ 1 / 8)
+    (hconj : ∀ w : ℂ, R < w.re → (fc c)^[N] (ψ w) = ψ (g w)) : ∃ (i : ℕ) (w : ℂ), R < w.re ∧ (fc c)^[i] c = ψ w := by
+  obtain ⟨m, k, h, w, H, hw, e⟩ := exists_petalBranch_eq hψ hψ' hB hg hg1 hconj
+  exact ⟨m, w, hw, by rw [← H.eq w hw, e]⟩
 
 /-! ## Petals -/
 
@@ -312,16 +329,21 @@ theorem exists_petal {G A : ℂ → ℂ} {z₀ v : ℂ} {k : ℕ} (hk : 1 ≤ k)
 def EntersPetal (c z v : ℂ) (k N i : ℕ) : Prop := (∀ j : ℕ, ∃ w : ℂ, 0 < w.re ∧ (fc c)^[i + N * j] c = petal z v k w) ∧
   Tendsto (fun j : ℕ => (fc c)^[i + N * j] c) atTop (𝓝 z)
 
-theorem exists_entersPetal {z v : ℂ} {N k : ℕ} {A : ℂ → ℂ} (hk : 1 ≤ k) (hA : AnalyticAt ℂ A 0)
-    (hG : ∀ᶠ u in 𝓝 0, (fc c)^[N] (z + u) = z + u + u ^ (k + 1) * A u) (hv : k * v ^ k * A 0 = -1) : ∃ i, EntersPetal c z v k N i := by
+/-- The data of `exists_petalBranch_eq` for the petal of the direction `v`, and the orbits in the petal tend to `z`. -/
+lemma exists_petal_data {z v : ℂ} {N k : ℕ} {A : ℂ → ℂ} (hk : 1 ≤ k) (hA : AnalyticAt ℂ A 0)
+    (hG : ∀ᶠ u in 𝓝 0, (fc c)^[N] (z + u) = z + u + u ^ (k + 1) * A u) (hv : k * v ^ k * A 0 = -1) :
+    ∃ R : ℝ, 1 ≤ R ∧ DifferentiableOn ℂ (petal z v k) {w | R < w.re} ∧
+      (∀ w : ℂ, R < w.re → (∀ j : ℕ, ∃ w' : ℂ, 0 < w'.re ∧ (fc c)^[N * j] (petal z v k w) = petal z v k w') ∧
+        Tendsto (fun j : ℕ => (fc c)^[N * j] (petal z v k w)) atTop (𝓝 z)) ∧
+      ∃ (m l : ℕ) (h : ℂ → ℂ) (w : ℂ), PetalBranch c (petal z v k) R m l h ∧ R < w.re ∧ h w = c := by
   have hv0 : v ≠ 0 := by rintro rfl; rw [zero_pow (by omega)] at hv; simp at hv
   obtain ⟨g, R₀, hR₀, hgd, hg⟩ := exists_petal hk hA hG hv (ε := 1 / 8) (by norm_num)
   set R := max R₀ 1 with hR
   have hle : ∀ w : ℂ, R < w.re → R₀ < w.re := fun w hw => (le_max_left _ _).trans_lt hw
   have h1w : ∀ w : ℂ, R < w.re → 1 < w.re := fun w hw => (le_max_right _ _).trans_lt hw
   have hdiff : ∀ w : ℂ, R < w.re → ∃ d ≠ 0, HasDerivAt (petal z v k) d w := fun w hw => hasDerivAt_petal z hv0 hk (hR₀.trans (hle w hw))
-  obtain ⟨i, w, hw, hi⟩ := exists_iterate_mem_petal (c := c) (N := N) (ψ := petal z v k) (g := g) (R := R) (B := ‖z‖ + ‖v‖)
-    (fun w hw => (hdiff w hw).choose_spec.2.differentiableAt.differentiableWithinAt)
+  have hψd : DifferentiableOn ℂ (petal z v k) {w | R < w.re} := fun w hw => (hdiff w hw).choose_spec.2.differentiableAt.differentiableWithinAt
+  refine ⟨R, le_max_right _ _, hψd, fun w hw => ?_, exists_petalBranch_eq (c := c) (N := N) (ψ := petal z v k) (g := g) (R := R) (B := ‖z‖ + ‖v‖) hψd
     (fun w hw => by obtain ⟨d, h0, hd⟩ := hdiff w hw; rwa [hd.deriv])
     (fun w hw => by
       refine (norm_add_le _ _).trans (add_le_add le_rfl ?_)
@@ -332,24 +354,31 @@ theorem exists_entersPetal {z v : ℂ} {N k : ℕ} {A : ℂ → ℂ} (hk : 1 ≤
         linarith [Complex.re_le_norm w, h1w w hw]
       rw [norm_mul, norm_inv]
       exact mul_le_of_le_one_right (norm_nonneg _) (inv_le_one_of_one_le₀ h1))
-    (hgd.mono fun w hw => hle w hw) (fun w hw => (hg w (hle w hw)).1) (fun w hw => (hg w (hle w hw)).2)
-  have key : ∀ j : ℕ, w.re + 3 / 4 * j ≤ (g^[j] w).re ∧ (fc c)^[i + N * j] c = petal z v k (g^[j] w) := fun j => by
+    (hgd.mono fun w hw => hle w hw) (fun w hw => (hg w (hle w hw)).1) (fun w hw => (hg w (hle w hw)).2)⟩
+  have key : ∀ j : ℕ, w.re + 3 / 4 * j ≤ (g^[j] w).re ∧ (fc c)^[N * j] (petal z v k w) = petal z v k (g^[j] w) := fun j => by
     induction j with
-    | zero => exact ⟨by simp, hi⟩
+    | zero => exact ⟨by simp, rfl⟩
     | succ j ih =>
       have hj : (0 : ℝ) ≤ j := j.cast_nonneg
       have h2 := hg _ (hle (g^[j] w) (by linarith [ih.1]))
       have h3 := (abs_le.1 ((Complex.abs_re_le_norm _).trans h2.1)).1
       simp only [sub_re, one_re] at h3
-      rw [Function.iterate_succ_apply', show i + N * (j + 1) = N + (i + N * j) by ring, Function.iterate_add_apply, ih.2, h2.2]
+      rw [Function.iterate_succ_apply', show N * (j + 1) = N + N * j by ring, Function.iterate_add_apply, ih.2, h2.2]
       exact ⟨by push_cast; linarith [ih.1], rfl⟩
-  refine ⟨i, fun j => ⟨_, ?_, (key j).2⟩, ?_⟩
+  refine ⟨fun j => ⟨_, ?_, (key j).2⟩, ?_⟩
   · have hj : (0 : ℝ) ≤ j := j.cast_nonneg
     linarith [(key j).1, h1w w hw]
   · have h1 : Tendsto (fun j : ℕ => g^[j] w) atTop (comap Complex.re atTop) := by
       refine tendsto_comap_iff.2 (tendsto_atTop_mono (fun j => (key j).1) ?_)
       exact tendsto_atTop_add_const_left _ _ (tendsto_natCast_atTop_atTop.const_mul_atTop (by norm_num))
     exact ((tendsto_petal z v hk).comp h1).congr fun j => ((key j).2).symm
+
+theorem exists_entersPetal {z v : ℂ} {N k : ℕ} {A : ℂ → ℂ} (hk : 1 ≤ k) (hA : AnalyticAt ℂ A 0)
+    (hG : ∀ᶠ u in 𝓝 0, (fc c)^[N] (z + u) = z + u + u ^ (k + 1) * A u) (hv : k * v ^ k * A 0 = -1) : ∃ i, EntersPetal c z v k N i := by
+  obtain ⟨R, -, -, H, m, l, h, w, B, hw, e⟩ := exists_petal_data hk hA hG hv
+  have e1 : ∀ j, (fc c)^[m + N * j] c = (fc c)^[N * j] (petal z v k w) := fun j => by
+    rw [add_comm, Function.iterate_add_apply]; congr 1; rw [← B.eq w hw, e]
+  exact ⟨m, fun j => by rw [e1]; exact (H w hw).1 j, by simp only [e1]; exact (H w hw).2⟩
 
 /-- Two parts of the orbit of `c` with the limits `z`, `z'`. -/
 lemma iterate_eq_of_tendsto {z z' : ℂ} {N i i' : ℕ} (hN : 1 ≤ N) (h : Tendsto (fun j : ℕ => (fc c)^[i + N * j] c) atTop (𝓝 z))
@@ -409,6 +438,34 @@ lemma tendsto_parabolic {y : ℂ} {N : ℕ} (hN : 1 ≤ N) (hy : (fc c)^[N] y = 
     have : (k : ℂ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
     rw [hv]; field_simp)
   exact ⟨i, hi.2⟩
+
+/-- **The critical value and the cycle.** Let `f^N(y) = y` with the multiplier `1`. There is a connected set that contains `c` and has a point of the cycle
+of `y` in its closure, such that the orbit of each of its points converges to the cycle along an arithmetic progression. -/
+theorem exists_connected_value {y : ℂ} {N : ℕ} (hN : 1 ≤ N) (hy : (fc c)^[N] y = y) (hy1 : deriv ((fc c)^[N]) y = 1) :
+    ∃ (H : Set ℂ) (i : ℕ), IsPreconnected H ∧ c ∈ H ∧ (fc c)^[i] y ∈ closure H ∧
+      ∀ x ∈ H, ∃ j e : ℕ, Tendsto (fun t : ℕ => (fc c)^[j + N * t] x) atTop (𝓝 ((fc c)^[e] y)) := by
+  obtain ⟨k, A, hk, hA, hA0, hG⟩ := exists_parabolic_expansion hN hy hy1
+  obtain ⟨v, hv⟩ := IsAlgClosed.exists_pow_nat_eq (-(k * A 0)⁻¹) (by omega : 0 < k)
+  obtain ⟨R, -, hψ, H, m, l, h, w, B, hw, e⟩ := exists_petal_data (c := c) (v := v) hk hA hG (by
+    have : (k : ℂ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
+    rw [hv]; field_simp)
+  obtain ⟨x, w₀, hx, hw₀, hxw⟩ := B.meet
+  have hP : IsPreconnected {w : ℂ | R < w.re} := (convex_halfSpace_re_gt R).isPreconnected
+  have hψ' : ContinuousOn (fun w => (fc c)^[l] (petal y v k w)) {w | R < w.re} := (continuous_iterate_fc c l).comp_continuousOn hψ.continuousOn
+  refine ⟨h '' {w | R < w.re} ∪ (fun w => (fc c)^[l] (petal y v k w)) '' {w | R < w.re}, l,
+    IsPreconnected.union (h x) ⟨x, hx, rfl⟩ ⟨w₀, hw₀, hxw.symm⟩ (hP.image _ B.diff.continuousOn) (hP.image _ hψ'), Or.inl ⟨w, hw, e⟩, ?_, ?_⟩
+  · have h1 : Tendsto (fun j : ℕ => ((j : ℝ) : ℂ)) atTop (comap Complex.re atTop) :=
+      tendsto_comap_iff.2 (by simpa [Function.comp_def] using tendsto_natCast_atTop_atTop (R := ℝ))
+    have h2 := (((continuous_iterate_fc c l).tendsto y).comp (tendsto_petal y v hk)).comp h1
+    refine mem_closure_of_tendsto h2 ?_
+    filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually_gt_atTop R] with j hj
+    exact Or.inr ⟨((j : ℝ) : ℂ), by simpa using hj, rfl⟩
+  · rintro _ (⟨u, hu, rfl⟩ | ⟨u, hu, rfl⟩)
+    · refine ⟨m, 0, (H u hu).2.congr fun t => ?_⟩
+      rw [add_comm, Function.iterate_add_apply, B.eq u hu]
+    · refine ⟨0, l, (((continuous_iterate_fc c l).tendsto y).comp (H u hu).2).congr fun t => ?_⟩
+      simp only [Function.comp_apply]
+      rw [← Function.iterate_add_apply, ← Function.iterate_add_apply]; congr 1; omega
 
 /-- **Two parabolic points are on one cycle.** -/
 theorem parabolic_same_cycle {z z' : ℂ} {N : ℕ} (hN : 1 ≤ N) (hz : (fc c)^[N] z = z) (h1 : deriv ((fc c)^[N]) z = 1)
