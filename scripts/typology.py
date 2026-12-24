@@ -623,7 +623,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/PeriodThree", "Research/InnerCycle", "Research/Airplane",
          "Research/PrimitiveCycle", "Research/PrimitivePoints", "Research/PrimitiveInner",
          "Research/PrimitivePair", "Research/PrimitiveNhd", "Research/RealPrimitive",
-         "Research/ComplexPrimitive"),
+         "Research/ComplexPrimitive", "Research/CharacteristicPair"),
     ),
     Obj(
         "wave",
@@ -816,6 +816,9 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Points near a landing ray tend to its landing point", "copies"),
     ("The limit parameter rays of a nest of wakes land at a primitive root", "copies"),
     ("Lemma T at primitive roots that are not real", "copies"),
+    ("A parabolic landing point gives a parameter ray", "copies"),
+    ("Characteristic pairs of angles", "copies"),
+    ("The ends of a characteristic pair have one itinerary", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

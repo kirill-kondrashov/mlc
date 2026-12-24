@@ -949,6 +949,8 @@
     "done: Lemma T at infinitely many primitive roots (Mlc/Research/RealPrimitive.lean, nonempty_parameterRealization_real_primitive, infinite_real_primitive): for every n >= 3 at the real root of period n where the parameter rays (2^(n-1) - 1)/(2^n - 1) and 2^(n-1)/(2^n - 1) land. All these pairs come from the one pair (5/12, 7/12). The exact period is n because the two rays are not in one orbit of the doubling: if one ray at a cycle is fixed by the first return, all are (Mlc/Foundations/FDynFixedRay.lean, RayPortrait.fixed_of_fixed)",
     "done: the dynamical rays theta, theta' land at one point at c_0, real or not (Mlc/Research/RealPrimitive.lean, PullBase.exists_primRoot). The point c_0 is in all the wakes, so the inverse branch between the pairs exists there; its iterates tend to the parabolic point at every point near the ray, because points near a landing ray tend to its landing point when the angle and the potential are scaled together (Mlc/Foundations/FDynRayLimit.lean, tendsto_extRay_scaled; Montel and the identity theorem, no petals). So Lemma T holds at c_0 from the data of the pair 0 and arithmetic conditions on the angles (PullBase.nonempty_parameterRealization)",
     "done: Lemma T at infinitely many primitive roots that are not real (Mlc/Research/ComplexPrimitive.lean, nonempty_parameterRealization_quarter_primitive, infinite_complex_primitive): for every n >= 4 at the root of period n where the parameter rays (2^(n-2) - 1)/(2^n - 1) and 2^(n-2)/(2^n - 1) land. All these pairs come from the one pair (11/56, 15/56) at the branch point x_1; n = 4 has the angles 1/5, 4/15",
+    "done: a parabolic landing point gives a parameter ray (Mlc/Foundations/FDynRayParam.lean, exists_paraRay_lands_of_parabolic). If the ray theta of f_c, 2^d theta = theta, lands at a point with the multiplier 1 for f^d, a parameter ray 2^j theta lands at c. Otherwise the points of the ray are holomorphic in the parameter over a disc at every potential (exists_ray_family, a chain of square roots), and a limit is a fixed point of f^d whose multiplier has modulus >= 1 and is 1 at c, so it is constant, against finite_parabolic. So over a wake whose sector contains no image of its two angles no periodic image of them lands at such a point (Mlc/Research/CharacteristicPair.lean, not_mem_wake_of_parabolic)",
+    "done: characteristic pairs (Mlc/Research/CharacteristicPair.lean, exists_charPair, sameHalf_of_side). If two rational rays of f_c land together at a point whose orbit does not contain 0 and c, there is a pair of their images with c on its short side and no image of its ends inside, and its ends have one itinerary for every angle inside the pair",
     "missing: the other primitive roots. It is open that every primitive root is the limit of the pull-backs of a pair of angles with the data of PullBase. See docs/plans/primitive_roots.md, part B"
    ],
    "lean": [
@@ -956,10 +958,12 @@
     "Mlc/Foundations/FDynOneOrbit.lean",
     "Mlc/Foundations/FDynPetal.lean",
     "Mlc/Foundations/FDynRayLimit.lean",
+    "Mlc/Foundations/FDynRayParam.lean",
     "Mlc/Foundations/FDynThreeOrbits.lean",
     "Mlc/Foundations/FDynTwoLimits.lean",
     "Mlc/Research/Airplane.lean",
     "Mlc/Research/AirplanePairs.lean",
+    "Mlc/Research/CharacteristicPair.lean",
     "Mlc/Research/ComplexPrimitive.lean",
     "Mlc/Research/Cusp.lean",
     "Mlc/Research/CyclePortrait.lean",

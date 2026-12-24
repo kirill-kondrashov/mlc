@@ -106,6 +106,7 @@ import Mlc.Research.PrimitivePair
 import Mlc.Research.PrimitiveNhd
 import Mlc.Research.RealPrimitive
 import Mlc.Research.ComplexPrimitive
+import Mlc.Research.CharacteristicPair
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

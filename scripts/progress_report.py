@@ -216,6 +216,9 @@ REAL_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealizatio
 RAY_LIMIT_THEOREM = re.compile(r"^\s*theorem\s+tendsto_extRay_scaled\b", re.MULTILINE)
 NEST_ROOT_THEOREM = re.compile(r"^\s*theorem\s+PullBase\.exists_primRoot\b", re.MULTILINE)
 COMPLEX_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter_primitive\b", re.MULTILINE)
+PARABOLIC_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_paraRay_lands_of_parabolic\b", re.MULTILINE)
+CHAR_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_charPair\b", re.MULTILINE)
+SAME_HALF_THEOREM = re.compile(r"^\s*theorem\s+sameHalf_of_side\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1466,6 +1469,14 @@ PROGRESS_MILESTONES = (
     ("Lemma T at primitive roots that are not real: for every n >= 4 at the root of period n where the parameter rays "
      "(2^(n-2) - 1)/(2^n - 1) and 2^(n-2)/(2^n - 1) land; n = 4 has the angles 1/5 and 4/15",
      COMPLEX_PRIMITIVE_THEOREM, 1),
+    ("A parabolic landing point gives a parameter ray: if a periodic ray of f_c lands at a point with the multiplier 1, a parameter ray of its "
+     "orbit lands at c (a holomorphic family of rays over a disc, no count of components)",
+     PARABOLIC_RAY_THEOREM, 1),
+    ("Characteristic pairs of angles: two rational rays that land together have a pair of images with c on its short side and no image of its "
+     "ends inside",
+     CHAR_PAIR_THEOREM, 1),
+    ("The ends of a characteristic pair have one itinerary for every angle inside the pair",
+     SAME_HALF_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

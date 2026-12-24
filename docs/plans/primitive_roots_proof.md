@@ -1,6 +1,6 @@
 # Every primitive root: the proof on paper
 
-Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader; nothing of it is in Lean yet.**
+Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 are in Lean (update 192); the rest is not.**
 The names in code style exist in the repository; the statements marked **new** do not.
 
 **Theorem.** Let z₁ have the exact period n ≥ 2 for f = f_{c₀}, with the multiplier 1 over n. Then M has arbitrarily small connected neighbourhoods at c₀, so Lemma T holds at c₀.
@@ -16,7 +16,7 @@ Of the 11 primitive pairs of period 5, 9 have the winding 1, one has 3 and one h
 * m′ = m + 1 is really used in `PairPull.chainTop` and in P3 (`sideIn_of_lands_together`). Both get another proof here (sections 1 and 5).
 * In `PrimRoot` and P5 only the period of θ′ is used, not m′.
 
-## 1. The shorter arc
+## 1. The shorter arc: done in Lean (`Mlc/Research/CharacteristicPair.lean`)
 
 A *pair* is p = (a, b), a < b < a + 1, of rational angles whose rays land together at a point v; f^i(p) is the pair of 2^i a, 2^i b. Assume that no f^i(v) is 0 or c. Let s_i be the length of the arc of f^i(p) whose sector does **not** contain 0.
 
@@ -24,26 +24,29 @@ A *pair* is p = (a, b), a < b < a + 1, of rational angles whose rays land togeth
 * So f^{i+1}(p) separates 0 from c if and only if 2s_i > 1/2, and then s_{i+1} = 1 − 2s_i. Otherwise s_{i+1} = 2s_i. This depends on the angles only.
 * As s_i cannot double for ever, some image of p separates 0 from c.
 
-**Lemma 1 (characteristic pairs; new).** Let p₀ = (a, b) be the shortest among the pairs f^i(p), i ≥ 0, that separate 0 from c, with c in the sector (a, b). Then all s_i of the orbit of p₀ are ≥ b − a, and no image of a, b is in (a, b) (`OffSector`).
+**Lemma 1 (characteristic pairs; `exists_charPair`).** Let Θ be the set of all images of the two angles of p. Let p₀ = (a, b) be the shortest among **all** pairs of angles of Θ that land together and separate 0 from c, with c in the sector (a, b). Then all s_i of the orbit of p₀ are ≥ b − a, and no image of a, b is in (a, b) (`OffSector`).
 
-*Proof.* s₀ = b − a. By induction s_{i+1} = 2s_i ≥ s₀, or f^{i+1}(p) separates 0 from c, and then s_{i+1} ≥ s₀ by the choice of p₀. If an end of f^j(p₀) is in (a, b), both are, as pairs do not cross. The sector (a, b) does not contain 0,
-so the arc of f^j(p₀) inside (a, b) is the one without 0, and s_j < s₀, a contradiction. ∎
+*Proof.* s₀ = b − a. By induction s_{i+1} = 2s_i ≥ s₀, or f^{i+1}(p₀) separates 0 from c, and then s_{i+1} ≥ s₀ by the choice of p₀. Let an end t of f^j(p₀) be in (a, b).
+If it lands at the same point as a and b, c is in the sector (a, t) or (t, b) (`side_split`), and this pair is shorter. Otherwise both ends of f^j(p₀) are in (a, b), as pairs at different points do not cross, so s_j < b − a, a contradiction. ∎
 
-**Lemma 2 (one itinerary; new).** Let p₀ be as in Lemma 1 and φ ∈ (a, b). Then for every i the angles 2^i a, 2^i b are in one open half of the circle cut by φ/2, φ/2 + 1/2.
+*Corrected (update 192).* The first version took the shortest among the images of p only. This is false: for the rays k/31 at a fixed point with the rotation number 1/5 and p = (1/31, 4/31), the shortest image that separates 0 from c is p itself, and 2/31 is in (1/31, 4/31), while the other end 8/31 is not.
+Two pairs at the *same* point can cross. So "characteristic" below means the conclusion of Lemma 1 (c inside, `OffSector`), not "shortest image"; where a pair is not taken from Lemma 1 (4c), `OffSector` needs its own proof.
+
+**Lemma 2 (one itinerary; `sameHalf_of_side`).** Let p₀ be as in Lemma 1 and φ ∈ (a, b). Then for every i the angles 2^i a, 2^i b are in one open half of the circle cut by φ/2, φ/2 + 1/2.
 
 *Proof.* No 2^i a is φ/2 or φ/2 + 1/2, since 2^{i+1}a is not in (a, b); the same for b. If they are in different halves, the shorter arc of f^i(p₀) contains φ/2 or φ/2 + 1/2, and its double, an arc between the ends of f^{i+1}(p₀), contains φ. By `OffSector` it contains (a, b), so its sector contains c. But it is the image of the sector without 0. ∎
 
-## 2. Parabolic points and parameter rays
+## 2. Parabolic points and parameter rays: done in Lean (`Mlc/Foundations/FDynRayParam.lean`)
 
-**Lemma 3 (new).** Let the ray θ, 2^dθ ≡ θ, land for f_{c₁}, c₁ ∈ M, at a point z with (f^d)′(z) = 1. Then the parameter ray 2^jθ lands at c₁ for some j < d.
+**Lemma 3 (`exists_paraRay_lands_of_parabolic`).** Let the ray θ, 2^dθ ≡ θ, land for f_{c₁}, c₁ ∈ M, at a point z with (f^d)′(z) = 1. Then the parameter ray 2^jθ lands at c₁ for some j < d.
 
 *Proof.* Otherwise a disc D about c₁ does not meet the closures of these d parameter rays. Then the point R(c, t) of the ray θ of f_c at the potential t is defined and holomorphic in c ∈ D for every t ∈ (0, 1] (a chain of square roots: the ray 2^{j}θ does not run into c).
-The family is bounded. At c ∈ D ∩ M the ray lands, so by Vitali R(·, t) converges on D, as t → 0, to a holomorphic w with f_c^d(w(c)) = w(c) and w(c₁) = z. Let λ(c) be the multiplier of w(c). Then |λ| ≥ 1 on D: on M as w is a landing point (`dynRay_lands_periodic`),
-and off M as there is no cycle with |λ| ≤ 1 (`mem_mandelbrot_of_norm_le`). But λ(c₁) = 1, so λ ≡ 1 by the minimum principle, against `finite_parabolic`. ∎
+The family is bounded, so by Montel a sequence R(·, t_k), t_k → 0, converges on D to a holomorphic w. At c ∈ D ∩ M w(c) is the landing point of the ray, so f_c^d(w(c)) = w(c) there and, as c₁ is a limit point of M, on D; w(c₁) = z. Let λ(c) be the multiplier of w(c). Then |λ| ≥ 1 on D: on M as w is a landing point (`dynRay_lands_periodic`),
+and off M as there is no attracting cycle (`mem_mandelbrot_of_attracting`). But λ(c₁) = 1, so λ ≡ 1 by the minimum principle, against `finite_parabolic`. ∎
 
 This needs no transversality and no count of the hyperbolic components.
 
-**Corollary.** If the parameter rays a < b land together at y, `OffSector a b` holds, and c ∈ M is in `wake a b y`, then the periodic images of a and b land at *repelling* points of f_c. Otherwise a parameter ray 2^j a or 2^j b lands at c, against `not_mem_wake_of_not_sector`.
+**Corollary (`not_mem_wake_of_parabolic`).** If the parameter rays a < b land together at y, `OffSector a b` holds, and c ∈ M is in `wake a b y`, then the periodic images of a and b land at *repelling* points of f_c. Otherwise a parameter ray 2^j a or 2^j b lands at c, against `not_mem_wake_of_not_sector`.
 
 ## 3. Transfer to the parameter plane (step 3 of the plan)
 
@@ -117,7 +120,6 @@ Let the *strip* be f⁻¹(sector (θ, θ′)): it contains 0, and is bounded by 
 
 * **4e is the hardest part**: it says that a primitive parabolic f is separated by rational pairs. The usual proof uses Hubbard trees or renormalization. The existence of y for c ∉ M and the connectedness argument were not compared with a source.
 * 4a–4c use facts on arcs that are said in one line each: the nested arcs, "kept by f", the injective map of the gaps, and the side of c₀ in the pull-back.
-* Lemma 3 needs the holomorphic dependence R(c, t) for c ∉ M. The repository continues rays only near a repelling point (`eventually_exists_continued`).
 * The parabolic point z₁ must be the landing point of a ray, and x_i in a Fatou component at z_i. It was not checked which part of this is in Lean.
 * The exact check covers the statements on angles in sections 1 and 5.2 (all 487 pairs of the periods 2–9), not the topology.
 
@@ -125,8 +127,8 @@ Let the *strip* be f⁻¹(sector (θ, θ′)): it contains 0, and is bounded by 
 
 | step | content | size (guess) | risk |
 |---|---|---|---|
-| E1 | Lemmas 1, 2 (angles) | 200 lines | low |
-| E2 | Lemma 3 | 250 lines | R(c, t) off M |
+| E1 | Lemmas 1, 2 (angles) | 420 lines | **done** (update 192) |
+| E2 | Lemma 3 | 480 lines | **done** (update 192) |
 | E3 | Lemmas 4, 4′; P3 for any winding; remove m′ = m + 1 | 400 lines | middle |
 | E4 | section 5 with p₀, (C) as hypotheses: **the theorem from the data at c₀ alone** | 300 lines | low |
 | E5 | 4a–4d, 4f | 500 lines | many facts on arcs |

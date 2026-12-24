@@ -624,6 +624,17 @@ the real points \(\zeta\), so by the theorem of Montel and the identity theorem 
 pair \((\frac{11}{56},\frac{15}{56})\), whose parameter rays land at the branch point \(x_1\). In its wake the rays \(\frac17,\frac27,\frac47\) land together at a
 repelling fixed point. If \(c_0\) were real, the ray \(1-\theta\) would land there too, but it is not in this wake. The other primitive roots are open here.
 
+Two tools for them are in Lean. First, \emph{a parabolic landing point gives a parameter ray} (\texttt{FDynRayParam.lean},
+\texttt{exists\_paraRay\_lands\_of\_parabolic}): \emph{if the ray \(\theta\) of \(f_c\), \(c\in M\), \(2^d\theta\equiv\theta\), lands at a point with
+\((f_c^d)'=1\), a parameter ray \(2^j\theta\) lands at \(c\).} Otherwise a disc \(D\) about \(c\) does not meet these parameter rays. Then the points of the
+dynamical ray \(\theta\) continue to every potential \(t>0\), holomorphically in the parameter in \(D\), by a chain of square roots. A limit \(w\) as
+\(t\to0\) is a fixed point of \(f^d\) with a multiplier \(\lambda\), and \(|\lambda|\ge1\) on \(D\): on \(M\) as \(w\) is a landing point, and off \(M\) as there is
+no attracting cycle. As \(\lambda(c)=1\), \(\lambda\) is constant, but only finitely many parameters have a fixed point of \(f^d\) with the multiplier
+\(1\). Second, \emph{characteristic pairs} (\texttt{CharacteristicPair.lean}, \texttt{exists\_charPair}, \texttt{sameHalf\_of\_side}): \emph{if two
+rational rays land together at a point whose orbit does not contain \(0\) and \(c\), there is a pair \(a<b\) of their images with \(c\) on its short side
+and no image of \(a,b\) in \((a,b)\); for \(a<\varphi<b\) the angles \(2^ia,2^ib\) are always in one half of the circle cut by \(\frac\varphi2\) and
+\(\frac\varphi2+\frac12\).} Both are classical.
+
 
 \section{Expected methods}\label{sec:methods}
 
