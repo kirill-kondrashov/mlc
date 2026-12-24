@@ -1,7 +1,7 @@
 # Every primitive root: the proof on paper
 
-Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 are in Lean (update 192); the rest is not.**
-The names in code style exist in the repository; the statements marked **new** do not.
+Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 (update 192) and 3 (update 193) are in Lean; the rest is not.**
+The names in code style exist in the repository; the statements marked **new** did not when this was written.
 
 **Theorem.** Let z₁ have the exact period n ≥ 2 for f = f_{c₀}, with the multiplier 1 over n. Then M has arbitrarily small connected neighbourhoods at c₀, so Lemma T holds at c₀.
 
@@ -48,7 +48,15 @@ This needs no transversality and no count of the hyperbolic components.
 
 **Corollary (`not_mem_wake_of_parabolic`).** If the parameter rays a < b land together at y, `OffSector a b` holds, and c ∈ M is in `wake a b y`, then the periodic images of a and b land at *repelling* points of f_c. Otherwise a parameter ray 2^j a or 2^j b lands at c, against `not_mem_wake_of_not_sector`.
 
-## 3. Transfer to the parameter plane (step 3 of the plan)
+## 3. Transfer to the parameter plane: done in Lean (`Mlc/Research/PairTransfer.lean`)
+
+*What changed in Lean (update 193).* No gap was found; the proof is shorter than the one below.
+
+* The hypothesis is on angles only (`PairAngles`): `OffSector` and the property of Lemma 2. So Lemmas 4 and 4′ are one theorem, and section 5 is not used for the openness of S.
+* The exceptional set: if the ray θ of f_c, c ∈ M, does not fall on a repelling cycle, or its landing point falls on c, a parameter ray 2^jθ lands at c (`exists_paraRay_of_not_goodRay`). So E is finite and does not meet W, by `not_mem_wake_of_not_sector`.
+* The preperiodic part needs no pull-back: at the last step where the images land at different points w, −w, the rays 2^ja and 2^jb + 1/2 land together, also for c′ near c, so 2^ja and 2^jb are in different halves (`not_sameHalf_of_opposite`).
+* c₀ ∈ W: the good parameters off cl W are an open bounded set with a finite frontier, so there are none (`PairAngles.mem_wake_of_sideIn`).
+* "Pairs do not cross" is not used in this section.
 
 **Lemma 4 (new).** Let c₀ ∈ M, and let p₀ = (a, b) be a characteristic pair of f_{c₀} that falls on a repelling cycle. Then the parameter rays a, b land together at a point y, c₀ ∈ W := `wake a b y`, and **for every c ∈ M ∩ W the rays a, b of f_c land together, on a repelling cycle in the end, with c inside**
 (`TailLands`, `SideIn`, `SideData`).
@@ -108,6 +116,10 @@ Let the *strip* be f⁻¹(sector (θ, θ′)): it contains 0, and is bounded by 
 
 ## 5. The theorem
 
+*In Lean (update 193):* P3 for any winding is `sideIn_of_lands_together_odd`: c is inside if and only if m′ − m is odd (Lean has "if"), and it is odd for a characteristic pair (`PairAngles.odd`).
+The pull-backs (a_k, b_k) are characteristic pairs by a proof on angles only (`OddPull.pairAngles`), from (C) and the two pairs (a₀, b₀), (θ, θ′); no ray of f_{c₀} is used. `OddPull.exists_roots` is step 1.
+The hypotheses of `OddPull` were checked on a computer for 13/31, 18/31 with the pair 5/12, 7/12 (exact arithmetic, 199 values of φ), not in Lean.
+
 1. By 4b–4d, 4f and Lemma 4 there are the wakes W_k of (a_k, b_k), with W_{k+1} ⊂ W_k ∋ c₀ and all data of `WakeNest`. By Lemma 4′ θ, θ′ land at one parameter c₁, with the wake W.
 2. **P3 for any winding.** If θ, θ′ land together for f_c at a repelling point, c is inside: this means 2s_{n−1} > 1/2 (section 1), which depends on the angles only and is true for c₀.
 3. **(L) off cl W.** Let c ∈ M ∩ ⋂W_k, c ∉ cl W. Then f_c^j(c) is not inside the pair 0, for 1 ≤ j < n. Let S₂ be the set of the c ∈ (M ∩ W₁) ∖ cl W with f_c^j(c) inside the pair 0. It is open in ℂ: a point c′ ∉ M near c has an angle φ in (a₁, θ] ∪ [θ′, b₁), and 2^jφ would be in (a₀, b₀), against (C).
@@ -129,7 +141,7 @@ Let the *strip* be f⁻¹(sector (θ, θ′)): it contains 0, and is bounded by 
 |---|---|---|---|
 | E1 | Lemmas 1, 2 (angles) | 420 lines | **done** (update 192) |
 | E2 | Lemma 3 | 480 lines | **done** (update 192) |
-| E3 | Lemmas 4, 4′; P3 for any winding; remove m′ = m + 1 | 400 lines | middle |
+| E3 | Lemmas 4, 4′; P3 for any winding; remove m′ = m + 1 | 680 lines | **done** (update 193) |
 | E4 | section 5 with p₀, (C) as hypotheses: **the theorem from the data at c₀ alone** | 300 lines | low |
 | E5 | 4a–4d, 4f | 500 lines | many facts on arcs |
 | E6 | 4e | 500 lines | **high** |

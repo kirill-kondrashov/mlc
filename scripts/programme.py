@@ -112,6 +112,8 @@ NEST_ROOTS = (
     "MLC.Quadratic.exists_charPair",
     "MLC.Quadratic.sameHalf_of_side",
     "MLC.Quadratic.not_mem_wake_of_parabolic",
+    "MLC.Quadratic.exists_wake_of_landing_pair",
+    "MLC.Quadratic.OddPull.exists_roots",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

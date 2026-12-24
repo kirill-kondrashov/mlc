@@ -635,6 +635,18 @@ rational rays land together at a point whose orbit does not contain \(0\) and \(
 and no image of \(a,b\) in \((a,b)\); for \(a<\varphi<b\) the angles \(2^ia,2^ib\) are always in one half of the circle cut by \(\frac\varphi2\) and
 \(\frac\varphi2+\frac12\).} Both are classical.
 
+\emph{A characteristic pair gives a wake with its data} (\texttt{PairTransfer.lean}, \texttt{PairAngles.data\_of\_mem\_wake},
+\texttt{exists\_wake\_of\_landing\_pair}). \emph{Let \(a<b\) be such a pair. Then the parameter rays \(a,b\) land at one point, and for every \(c\in M\) in their
+wake the rays \(a,b\) of \(f_c\) land together, on a repelling cycle in the end, with \(c\) inside.} Call \(c\) good if this holds, or if \(c\notin M\) is in the
+sector \((a,b)\). This property is locally constant, except at the finitely many landing points of the parameter rays \(2^ja,2^jb\). The main case is a \(c\in M\)
+where \(a,b\) land at different points: for \(c'\notin M\) near \(c\) the continued rays land at different points too, so their itineraries differ, but in the sector
+\((a,b)\) they agree. No image of \(a,b\) is in \((a,b)\), so the wake has no exceptional points. Hence two rational rays of one map \(f_{c_0}\) that land together on a
+repelling cycle bound, after some doublings, a wake that contains \(c_0\), with the data over the whole wake.
+
+\emph{Any winding} (\texttt{OddPull.lean}). Let \(2^n\theta=\theta+m\), \(2^n\theta'=\theta'+m'\). The earlier results ask for \(m'=m+1\), which is false for
+\(\frac{13}{31},\frac{18}{31}\), where \(m'=m+5\). For a characteristic pair \(m'-m\) is odd, and this is enough: the pull-backs of a pair around \((\theta,\theta')\) are
+characteristic pairs, by a proof on angles only, so each of them has its wake with its data.
+
 
 \section{Expected methods}\label{sec:methods}
 

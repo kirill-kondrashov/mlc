@@ -96,13 +96,14 @@ Data at c₀, of the exact period n:
 * **Roots that are not real: done** (`Mlc/Research/ComplexPrimitive.lean`). The pair (11/56, 15/56) at the branch point x₁ is a `PullBase` with r = q = 3 (`x1_pullBase`). For n ≥ 4 it gives the angles (2ⁿ⁻² − 1)/(2ⁿ − 1), 2ⁿ⁻²/(2ⁿ − 1);
   n = 4 is 1/5, 4/15.
 
-### Every primitive root: proof on paper; its sections 1 and 2 are in Lean (update 192)
+### Every primitive root: proof on paper; its sections 1–3 are in Lean (updates 192, 193)
 
 The proof is in [`primitive_roots_proof.md`](primitive_roots_proof.md) (2026-12-24). It has no independent reader. In Lean: characteristic pairs (`Mlc/Research/CharacteristicPair.lean`; Lemma 1 was wrong on paper and is corrected) and "a parabolic landing point gives a parameter ray" (`Mlc/Foundations/FDynRayParam.lean`). Result of the session on paper:
 
 * **Step 3 (`PullBase` over the wake) has a proof without an induction over the wakes.** The set of the parameters where a pair of rays lands together with c inside is clopen off finitely many points; outside M this is `landing_eq_of_itineraries`. So a pair of f_{c₀} alone gives the data over its whole wake (Lemma 4).
 * **Step 1 is a consequence of step 2**: two periodic rays appear as the limits of the pull-backs.
 * **Step 2** is a statement on f_{c₀} only: rational pairs separate the Fatou components of the parabolic cycle (section 4). It is the hardest part.
+* **Done (update 193):** Lemma 4 (`Mlc/Research/PairTransfer.lean`) and the pull-backs for any winding (`Mlc/Research/OddPull.lean`).
 * **Correction:** `PairPull` and `PullLimit` are too narrow. The condition m′ = m + 1 is false for many primitive roots, for example 13/31, 18/31. The general case needs any m′ > m.
 * Schleicher's Lemma 5.1 is proved there with Hubbard trees; this proof does not use them.
 

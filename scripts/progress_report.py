@@ -219,6 +219,9 @@ COMPLEX_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealiza
 PARABOLIC_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_paraRay_lands_of_parabolic\b", re.MULTILINE)
 CHAR_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_charPair\b", re.MULTILINE)
 SAME_HALF_THEOREM = re.compile(r"^\s*theorem\s+sameHalf_of_side\b", re.MULTILINE)
+PAIR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+data_of_mem_wake\b", re.MULTILINE)
+LANDING_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_wake_of_landing_pair\b", re.MULTILINE)
+ODD_PULL_THEOREM = re.compile(r"^\s*theorem\s+pairAngles\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1477,6 +1480,14 @@ PROGRESS_MILESTONES = (
      CHAR_PAIR_THEOREM, 1),
     ("The ends of a characteristic pair have one itinerary for every angle inside the pair",
      SAME_HALF_THEOREM, 1),
+    ("A characteristic pair gives a wake with its data: its two parameter rays land together, and for every c in M in the wake the two rays "
+     "of f_c land together on a repelling cycle in the end, with c inside",
+     PAIR_WAKE_THEOREM, 1),
+    ("A pair of rational rays of one map gives a wake: if two rational rays of f_c0 land together and fall on a repelling cycle, a pair of "
+     "their images bounds a wake that contains c0",
+     LANDING_PAIR_THEOREM, 1),
+    ("The pull-backs of a characteristic pair along a pair of periodic angles of any winding are characteristic pairs (a statement on angles)",
+     ODD_PULL_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

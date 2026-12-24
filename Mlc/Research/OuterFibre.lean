@@ -5,7 +5,7 @@ import Mlc.Research.AirplanePairs
 
 Let `θ < θ' < θ + 1`, `2ⁿθ = θ + m`, `2ⁿθ' = θ' + m + 1`, and let the parameter rays `θ`, `θ'` land at `c₀`, with the wake `W`.
 
-* `sideIn_of_lands_together`: if the dynamical rays `θ`, `θ'` of `f_c` land together at a repelling point, `c` is inside the pair `(θ, θ')`.
+* `sideIn_of_lands_together` (`sideIn_of_lands_together_odd` for `2ⁿθ' = θ' + m'` with `m' - m` odd): if the dynamical rays `θ`, `θ'` of `f_c` land together at a repelling point, `c` is inside the pair `(θ, θ')`.
   Otherwise the rays `θ/2`, `θ'/2` land together at a point `v`, and `θ/2 + 1/2`, `θ'/2 + 1/2` at `-v`. The point `f^{n-1}(w)` of the cycle is
   the landing point of one ray of each pair, so it is `v = -v = 0`; but `0` is not on a repelling cycle.
 * `eq_empty_of_finite_frontier`: a bounded open set of the plane with a finite frontier is empty.
@@ -28,10 +28,11 @@ variable {c c₀ : ℂ} {n : ℕ} {θ θ' : ℝ} {m : ℤ}
 
 /-! ## The critical value is inside the pair -/
 
-/-- **If the periodic rays `θ`, `θ'` land together at a repelling point, `c` is inside the pair.** -/
-theorem sideIn_of_lands_together (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
-    (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) {w : ℂ} (hw : Lands c θ w) (hw' : Lands c θ' w) (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) :
-    SideIn θ θ' θ θ' c ∧ SideData θ θ' c := by
+/-- **If the periodic rays `θ`, `θ'` land together at a repelling point and the winding `m' - m` is odd, `c` is inside the pair.** If the winding is even,
+`c` is outside (`not_side_double` for the rays `2^{n-1} θ`, `2^{n-1} θ'`). -/
+theorem sideIn_of_lands_together_odd (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
+    {m' : ℤ} (hθ' : (2 : ℝ) ^ n * θ' = θ' + m') (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) {w : ℂ} (hw : Lands c θ w) (hw' : Lands c θ' w)
+    (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) : SideIn θ θ' θ θ' c ∧ SideData θ θ' c := by
   have hfix : (fc c)^[n] w = w := iterate_fixed_of_landing hc hθ hw
   have hcw : c ≠ w := by
     rintro rfl
@@ -40,7 +41,7 @@ theorem sideIn_of_lands_together (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 
       rw [← Function.iterate_succ_apply' (fc c), Nat.succ_eq_add_one, Nat.sub_add_cancel hn, hfix]
     rw [fc_eq] at h
     exact pow_eq_zero_iff (two_ne_zero) |>.1 (by linear_combination h)
-  have hD : SideData θ θ' c := ⟨w, w, 0, n, m, m + 1, hn, by simpa using hθ, by simpa using hθ', by simpa using hw, by simpa using hw', hrep, hw, hw',
+  have hD : SideData θ θ' c := ⟨w, w, 0, n, m, m', hn, by simpa using hθ, by simpa using hθ', by simpa using hw, by simpa using hw', hrep, hw, hw',
     by simp, hcw⟩
   refine ⟨?_, hD⟩
   have hoff : c ∉ rayGraph (psiU c) θ θ' w := fun h => hcw (rayGraph_inter_K hc h (by
@@ -49,27 +50,34 @@ theorem sideIn_of_lands_together (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 
   rcases side_or_opposite hc h12 h21 hw hw' hoff with h | h
   · exact sideIn_iff_ptSide.2 ⟨w, tendsto_extRay_of_dynRay hw, tendsto_extRay_of_dynRay hw', h⟩
   exfalso
-  obtain ⟨v, hv, hv'⟩ := exists_land_together_of_double hc (a := θ / 2) (b := θ' / 2) (k := 1) (by linarith) hn (m₁ := m) (m₂ := m + 1)
+  obtain ⟨v, hv, hv'⟩ := exists_land_together_of_double hc (a := θ / 2) (b := θ' / 2) (k := 1) (by linarith) hn (m₁ := m) (m₂ := m')
     (by rw [show (2 : ℝ) ^ 1 * (θ / 2) = θ by ring]; exact hθ) (by rw [show (2 : ℝ) ^ 1 * (θ' / 2) = θ' by ring]; exact hθ') (by
       rw [show 2 * (θ' / 2) = θ' by ring, show 2 * (θ / 2) = θ by ring]
       exact sideIn_iff_ptSide.2 ⟨w, tendsto_extRay_of_dynRay hw', tendsto_extRay_of_dynRay hw.add_one, h⟩)
   have e2 : (2 : ℝ) * 2 ^ (n - 1) = 2 ^ n := by rw [← pow_succ']; congr 1; omega
   have e : (2 : ℝ) ^ (n - 1) * θ = (θ + m) / 2 := by linear_combination (1 / 2 : ℝ) * hθ + (θ / 2) * e2
-  have e' : (2 : ℝ) ^ (n - 1) * θ' = (θ' + m + 1) / 2 := by push_cast at hθ'; linear_combination (1 / 2 : ℝ) * hθ' + (θ' / 2) * e2
+  have e' : (2 : ℝ) ^ (n - 1) * θ' = (θ' + m') / 2 := by linear_combination (1 / 2 : ℝ) * hθ' + (θ' / 2) * e2
   have l := hw.iterate hc (n - 1)
   have l' := hw'.iterate hc (n - 1)
   rw [e] at l
   rw [e'] at l'
   have h0 : (fc c)^[n - 1] w = 0 := by
+    obtain ⟨s, hs⟩ := hodd
     rcases Int.even_or_odd' m with ⟨t, ht | ht⟩
     · have g := tendsto_nhds_unique l (tendsto_dynRay_add_int t (by rw [ht]; push_cast; ring) hv)
-      have g' := tendsto_nhds_unique l' (tendsto_dynRay_add_int t (by rw [ht]; push_cast; ring) (Lands.neg hc hv' 0))
+      have g' := tendsto_nhds_unique l' (tendsto_dynRay_add_int (t + s) (by rw [hs, ht]; push_cast; ring) (Lands.neg hc hv' 0))
       exact self_eq_neg.1 (g'.trans (congrArg Neg.neg g.symm))
     · have g := tendsto_nhds_unique l (tendsto_dynRay_add_int t (by rw [ht]; push_cast; ring) (Lands.neg hc hv 0))
-      have g' := tendsto_nhds_unique l' (tendsto_dynRay_add_int (t + 1) (by rw [ht]; push_cast; ring) hv')
+      have g' := tendsto_nhds_unique l' (tendsto_dynRay_add_int (t + s + 1) (by rw [hs, ht]; push_cast; ring) hv')
       exact self_eq_neg.1 (g.trans (congrArg Neg.neg g'.symm))
   rw [(MLC.Foundations.Form.deriv_iterate_fc_eq_zero_iff c w n).2 ⟨n - 1, by omega, h0⟩, norm_zero] at hrep
   linarith
+
+/-- The case of the winding `1`. -/
+theorem sideIn_of_lands_together (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
+    (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) {w : ℂ} (hw : Lands c θ w) (hw' : Lands c θ' w) (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) :
+    SideIn θ θ' θ θ' c ∧ SideData θ θ' c :=
+  sideIn_of_lands_together_odd hc hn h12 h21 hθ hθ' ⟨0, by ring⟩ hw hw' hrep
 
 /-! ## The rays do not land together off the wake -/
 
