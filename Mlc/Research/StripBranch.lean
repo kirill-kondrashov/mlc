@@ -1,4 +1,5 @@
 import Mlc.Foundations.FDynTwoLimits
+import Mlc.Foundations.FDynRayLimit
 import Mlc.Foundations.FDynRepelling
 import Mlc.Research.PlaneRegions
 
@@ -9,14 +10,14 @@ Let `c ∈ M`, `n ≥ 1`, and let `θ ≤ θ'` be fixed by `n` doublings. Let `(
 `a_k ↗ θ`, `b_k ↘ θ'`, such that `n` doublings map the pair `k + 1` to the pair `k` (`PairNest`). Let `P_k` be the side `(a_k, b_k)`, and
 `A = P_0 ∖ ⋂ cl P_k` (`PairNest.region`), an increasing union of the strips between the pair `0` and the pair `k`.
 
-**`PairNest.limits_land_together`: if `c, f(c), …, f^{n-1}(c)` are not in `A` and `θ`, `θ'` land at repelling points `w`, `w'` of `f^n`, then
-`w = w'`.**
+**`PairNest.limits_land_together`: if `c, f(c), …, f^{n-1}(c)` are not in `A` and `θ`, `θ'` land at `w`, `w'`, then `w = w'`.** The points may be
+parabolic.
 
 Proof. The points outside a strip are in two closed connected unbounded sets, so `f^n` has an inverse branch `g` on `A`
 (`exists_inverse_branch`), chosen such that it maps the ray `φ ∈ (a_0, a_1)` into the strip between the pairs `1` and `2`. Then
 `g(A) ⊆ A`, as `g(A)` does not meet the pair `1`, and `g` of the strip `(0, k)` does not meet the pair `k + 1`. The branch maps the rays
 between `a_0` and `θ` to each other (`g_left`); by continuity at `z_1` it maps `z_1` to `z_2`, so it does the same between `θ'` and `b_0`
-(`g_right`). So `g^m` tends to `w` at a point near the ray `θ` and to `w'` at a point near the ray `θ'` (`exists_tendsto_rays`), and
+(`g_right`). So `g^m` tends to `w` at a point near the ray `θ` and to `w'` at a point near the ray `θ'` (`tendsto_rays`), and
 `w ∉ A`. By `no_two_limits`, `w = w'`.
 
 Nothing is assumed about the lengths of the pairs, and `f^n` need not be injective on `P_1`.
@@ -47,52 +48,13 @@ lemma iterate_ray_ne_zero (hc : c ∈ MandelbrotSet) (φ : ℝ) {s : ℝ} (hs : 
   rw [(isInvBottcher_psiU hc).iterate_extRay φ hs j (2 ^ j * φ) 0 (by simp)]
   exact fun e => (isInvBottcher_psiU hc).extRay_not_mem _ (mul_pos h2 hs) (e ▸ zero_mem_K hc)
 
-/-- **The pull-backs of a ray point near a repelling ray tend to its landing point.** -/
-theorem exists_tendsto_rays (hc : c ∈ MandelbrotSet) {n : ℕ} {θ : ℝ} {m : ℤ} {w : ℂ} (hθ : (2 : ℝ) ^ n * θ = θ + m)
-    (hw : Lands c θ w) (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) :
-    ∃ δ > 0, ∃ s > 0, ∀ φ, |φ - θ| ≤ δ →
-      Tendsto (fun j : ℕ => extRay (psiU c) (θ + (φ - θ) / (2 ^ n) ^ j) (s / (2 ^ n) ^ j)) atTop (𝓝 w) := by
-  have hψ := isInvBottcher_psiU hc
-  have h2 : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
-  have h2' : (0 : ℝ) < 2 ^ n := by linarith
-  obtain ⟨G, R, κ, B⟩ := exists_repelling_branch (iterate_fixed_of_landing hc hθ hw) hrep
-  have hev := (tendsto_extRay_of_dynRay hw).eventually (ball_mem_nhds w B.hR)
-  obtain ⟨s₁, hs₁, hball⟩ := (nhdsGT_basis (0 : ℝ)).eventually_iff.1 hev
-  have hs₁ : 0 < s₁ := hs₁
-  have hs : 0 < s₁ / 2 := half_pos hs₁
-  have hsj : ∀ j : ℕ, 0 < s₁ / 2 / (2 ^ n) ^ j := fun j => by positivity
-  have hθj : ∀ j : ℕ, extRay (psiU c) θ (s₁ / 2 / (2 ^ n) ^ j) ∈ ball w R := fun j =>
-    hball ⟨hsj j, (div_le_self hs.le (one_le_pow₀ h2)).trans_lt (half_lt_self hs₁)⟩
-  have hcont := hψ.toExt.continuous_extRay_angle hs
-  obtain ⟨δ, hδ, hδb⟩ := Metric.nhds_basis_closedBall.mem_iff.1
-    (hcont.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds (by simpa using hθj 0)))
-  refine ⟨δ, hδ, _, hs, ?_⟩
-  have hbφ : ∀ φ ∈ closedBall θ δ, extRay (psiU c) φ (s₁ / 2) ∈ ball w R := fun φ hφ => hδb hφ
-  have key : ∀ j : ℕ, EqOn (fun φ => G^[j] (extRay (psiU c) φ (s₁ / 2)))
-      (fun φ => extRay (psiU c) (θ + (φ - θ) / (2 ^ n) ^ j) (s₁ / 2 / (2 ^ n) ^ j)) (closedBall θ δ) := by
-    intro j
-    induction j with
-    | zero => intro φ _; simp
-    | succ j ih =>
-      refine eqOn_of_iterate_eq (c := c) (convex_closedBall θ δ).isPreconnected n
-        ((B.continuousOn_iter _).comp hcont.continuousOn hbφ)
-        ((hψ.toExt.continuous_extRay_angle (hsj (j + 1))).comp (by fun_prop)).continuousOn (fun φ hφ => ?_)
-        (fun φ _ i _ => iterate_ray_ne_zero hc _ (hsj (j + 1)) i) (mem_closedBall_self hδ.le) ?_
-      · have e : (2 : ℝ) ^ n * (θ + (φ - θ) / (2 ^ n) ^ (j + 1)) = θ + (φ - θ) / (2 ^ n) ^ j + m := by
-          rw [mul_add, hθ, pow_succ]; field_simp; ring
-        have h1 := iterate_ray_div hc e (hsj j)
-        rw [div_div, ← pow_succ] at h1
-        rw [h1, Function.iterate_succ_apply', B.right _ (B.maps_iter (hbφ φ hφ) j)]
-        exact ih hφ
-      · have e0 := ih (mem_closedBall_self hδ.le)
-        simp only [sub_self, zero_div, add_zero] at e0 ⊢
-        have h1 := iterate_ray_div hc hθ (hsj j)
-        rw [div_div, ← pow_succ] at h1
-        rw [Function.iterate_succ_apply', e0, ← h1]
-        exact B.left (hθj (j + 1)) (h1 ▸ hθj j)
-  intro φ hφ
-  have hφ' : φ ∈ closedBall θ δ := by rwa [mem_closedBall, Real.dist_eq]
-  exact (B.tendsto_iter (hbφ φ hφ')).congr fun j => key j hφ'
+/-- **The pull-backs of a ray point tend to the landing point** of the periodic ray, repelling or parabolic. -/
+theorem tendsto_rays (hc : c ∈ MandelbrotSet) {n : ℕ} (hn : 1 ≤ n) {θ : ℝ} {w : ℂ} (hw : Lands c θ w) (φ : ℝ) {s : ℝ} (hs : 0 < s) :
+    Tendsto (fun j : ℕ => extRay (psiU c) (θ + (φ - θ) / (2 ^ n) ^ j) (s / (2 ^ n) ^ j)) atTop (𝓝 w) := by
+  have h2 : (2 : ℝ) ≤ 2 ^ n := by simpa using pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hn
+  have h := tendsto_extRay_scaled (isInvBottcher_psiU hc) (tendsto_extRay_of_dynRay hw) (τ := fun j : ℕ => ((2 ^ n) ^ j)⁻¹)
+    (fun j => by positivity) (tendsto_pow_atTop_atTop_of_one_lt (by linarith)).inv_tendsto_atTop φ hs
+  simpa only [div_eq_mul_inv] using h
 
 /-! ## The complement of a side -/
 
@@ -434,7 +396,7 @@ theorem exists_branch (D : PairNest c n a b z θ θ' m m') (hcrit : ∀ j < n, (
 
 /-- **Two periodic rays that are limits of pairs of rays land together.** -/
 theorem limits_land_together (D : PairNest c n a b z θ θ' m m') (hcrit : ∀ j < n, (fc c)^[j] c ∉ region c a b z) {w w' : ℂ}
-    (hw : Lands c θ w) (hw' : Lands c θ' w') (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) (hrep' : 1 < ‖deriv ((fc c)^[n]) w'‖) : w = w' := by
+    (hw : Lands c θ w) (hw' : Lands c θ' w') : w = w' := by
   have hψ := isInvBottcher_psiU D.hc
   have h2 := D.two_le
   have hp : (0 : ℝ) < 2 ^ n := by positivity
@@ -455,26 +417,21 @@ theorem limits_land_together (D : PairNest c n a b z θ θ' m m') (hcrit : ∀ j
       linear_combination (-(2 ^ n) ^ j : ℝ) * hϑ
   have hdiv : ∀ x : ℝ, 0 < x → ∀ j : ℕ, 0 < x / (2 ^ n) ^ j ∧ x / (2 ^ n) ^ j ≤ x := fun x hx j =>
     ⟨by positivity, div_le_self hx.le (one_le_pow₀ (by linarith))⟩
-  obtain ⟨δ, hδ, s, hs, hlim⟩ := exists_tendsto_rays D.hc D.fix_left hw hrep
-  obtain ⟨δ', hδ', s', hs', hlim'⟩ := exists_tendsto_rays D.hc D.fix_right hw' hrep'
-  obtain ⟨ε, hε, hεδ, hεa⟩ : ∃ ε > 0, ε ≤ δ ∧ ε < θ - a 0 :=
-    ⟨min δ ((θ - a 0) / 2), lt_min hδ (by linarith [D.lt_left]), min_le_left _ _,
-      (min_le_right _ _).trans_lt (by linarith [D.lt_left])⟩
-  obtain ⟨ε', hε', hεδ', hεb⟩ : ∃ ε > 0, ε ≤ δ' ∧ ε < b 0 - θ' :=
-    ⟨min δ' ((b 0 - θ') / 2), lt_min hδ' (by linarith [D.lt_right]), min_le_left _ _,
-      (min_le_right _ _).trans_lt (by linarith [D.lt_right])⟩
-  have l1 := hlim (θ - ε) (by rw [show θ - ε - θ = -ε by ring, abs_neg, abs_of_pos hε]; exact hεδ)
-  have l2 := hlim' (θ' + ε') (by rw [show θ' + ε' - θ' = ε' by ring, abs_of_pos hε']; exact hεδ')
-  have i1 := hiter θ m D.fix_left (θ - ε) s hs fun j s hs => by
+  obtain ⟨ε, hε, hεa⟩ : ∃ ε > 0, ε < θ - a 0 := ⟨(θ - a 0) / 2, by linarith [D.lt_left], by linarith [D.lt_left]⟩
+  obtain ⟨ε', hε', hεb⟩ : ∃ ε > 0, ε < b 0 - θ' := ⟨(b 0 - θ') / 2, by linarith [D.lt_right], by linarith [D.lt_right]⟩
+  have hs : (0 : ℝ) < 1 := one_pos
+  have l1 := tendsto_rays D.hc D.hn hw (θ - ε) hs
+  have l2 := tendsto_rays D.hc D.hn hw' (θ' + ε') hs
+  have i1 := hiter θ m D.fix_left (θ - ε) 1 hs fun j s hs => by
     have h := hdiv ε hε j
     have e : (θ - ε - θ) / (2 ^ n) ^ j = -(ε / (2 ^ n) ^ j) := by rw [show θ - ε - θ = -ε by ring, neg_div]
     exact hl _ _ (by rw [e]; linarith) (by rw [e]; linarith) hs
-  have i2 := hiter θ' m' D.fix_right (θ' + ε') s' hs' fun j s hs => by
+  have i2 := hiter θ' m' D.fix_right (θ' + ε') 1 hs fun j s hs => by
     have h := hdiv ε' hε' j
     rw [show θ' + ε' - θ' = ε' by ring]
     exact hr _ _ (by linarith) (by linarith) hs
   refine no_two_limits D.isOpen_region D.isPreconnected_region hgd hmaps ?_ (D.ray_left (φ := θ - ε) (by linarith) (by linarith) hs)
-    (D.ray_right (φ := θ' + ε') (by linarith) (by linarith) hs') ?_ (l1.congr fun j => (i1 j).symm) (l2.congr fun j => (i2 j).symm)
+    (D.ray_right (φ := θ' + ε') (by linarith) (by linarith) hs) ?_ (l1.congr fun j => (i1 j).symm) (l2.congr fun j => (i2 j).symm)
   · -- the potential does not grow
     intro K hK hKc
     obtain ⟨M, hM⟩ := hKc.bddAbove_image (continuous_green_function c).continuousOn

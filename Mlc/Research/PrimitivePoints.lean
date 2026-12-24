@@ -194,7 +194,7 @@ structure PrimLocal (c₀ z₀ : ℂ) (n : ℕ) (θ θ' R r : ℝ) : Prop extend
 
 /-- **The dynamics near a primitive root**, if `θ`, `θ'` land together in the wake near `c₀`. -/
 theorem PrimRoot.exists_local (D : PrimRoot c₀ z₀ n θ θ' m) (H : ∀ᶠ c in 𝓝 c₀, c ∈ MandelbrotSet → c ∈ wake θ θ' c₀ → ∀ w w', Lands c θ w →
-    Lands c θ' w' → 1 < ‖deriv ((fc c)^[n]) w‖ → 1 < ‖deriv ((fc c)^[n]) w'‖ → w = w') : ∃ R r, PrimLocal c₀ z₀ n θ θ' R r := by
+    Lands c θ' w' → w = w') : ∃ R r, PrimLocal c₀ z₀ n θ θ' R r := by
   have hn := D.hn
   obtain ⟨R, hR, r₀, T, hnear⟩ := exists_twoPts hn D.hmin D.mult
   have hθ : ∃ j : ℤ, (2 : ℝ) ^ n * θ = θ + j := ⟨m, D.per⟩
@@ -223,7 +223,7 @@ theorem PrimRoot.exists_local (D : PrimRoot c₀ z₀ n θ θ' m) (H : ∀ᶠ c 
     have hpar : c ∉ {c : ℂ | ∃ z, (fc c)^[n] z = z ∧ deriv ((fc c)^[n]) z = 1} := fun h => h2 ⟨h, fun e => PrimRoot.not_mem_wake (e ▸ hcW)⟩
     obtain ⟨w, hw, hfix, hrep⟩ := landing_repelling_of_not_parabolic hcM hn D.per hpar
     obtain ⟨w', hw', -, hrep'⟩ := landing_repelling_of_not_parabolic hcM hn D.per' hpar
-    obtain rfl := h1 hcM hcW w w' hw hw' hrep hrep'
+    obtain rfl := h1 hcM hcW w w' hw hw'
     exact ⟨w, hcM, hcW, hw, hw', hrep, hfix⟩
   · obtain ⟨-, -, h3, h4, -⟩ := K c (hs hc)
     obtain ⟨i, hi⟩ := h3 W.mem w W.land W.land'

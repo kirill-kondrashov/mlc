@@ -4,7 +4,7 @@
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
 * **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
   Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there; the list below is the finished plans.
-* **The last plan** (Lemma T at the parabolic parameters, question Q41: the cusp 1/4 is done in update 182, all satellite roots in update 184; the primitive roots are the current plan, −7/4 is done in update 188, infinitely many real ones in update 190) is in
+* **The last plan** (Lemma T at the parabolic parameters, question Q41: the cusp 1/4 is done in update 182, all satellite roots in update 184; the primitive roots are the current plan, −7/4 is done in update 188, infinitely many real ones in update 190, infinitely many that are not real in update 191) is in
   [`docs/plans/parabolic_parameters.md`](docs/plans/parabolic_parameters.md); read its section "Result" and the section on the primitive roots.
 * The plan before it (Lemma T at every parameter with an irrationally indifferent cycle: done in update 181, question Q40 is answered) is in
   [`docs/plans/hyperbolic_components.md`](docs/plans/hyperbolic_components.md); read its section "Result".

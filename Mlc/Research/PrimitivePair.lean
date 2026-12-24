@@ -76,10 +76,10 @@ lemma exists_nest : ∃ x : ℕ → ℂ, x 0 = x₀ ∧ WakeNest n a b x := P.ex
 
 include T
 
-/-- In the intersection of the wakes `θ`, `θ'` land together, if they land at repelling points. -/
+/-- In the intersection of the wakes `θ`, `θ'` land together. -/
 lemma land_together {x : ℕ → ℂ} (h0 : x 0 = x₀) (W : WakeNest n a b x) (hc : c ∈ MandelbrotSet) (hcW : ∀ k, c ∈ wake (a k) (b k) (x k)) :
-    ∀ w w', Lands c θ w → Lands c θ' w' → 1 < ‖deriv ((fc c)^[n]) w‖ → 1 < ‖deriv ((fc c)^[n]) w'‖ → w = w' := fun _ _ hw hw' hrep hrep' =>
-  W.periodic_land_together P T.per T.per' T.left T.lt.le T.right hc hcW (B.nonper c hc (h0 ▸ hcW 0)) hw hw' hrep hrep'
+    ∀ w w', Lands c θ w → Lands c θ' w' → w = w' := fun _ _ hw hw' =>
+  W.periodic_land_together P T.per T.per' T.left T.lt.le T.right hc hcW (B.nonper c hc (h0 ▸ hcW 0)) hw hw'
 
 /-- **The parameter rays `θ`, `θ'` land at one point.** -/
 theorem limitRays_land_together : ∃ c₀, Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀) ∧ Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀) := by
@@ -142,7 +142,7 @@ theorem limitRays_land_together : ∃ c₀, Tendsto (paraRay θ) (𝓝[>] 1) (�
       obtain ⟨k, hk⟩ : ∃ k, d ∉ closure (wake (a k) (b k) (x k)) := by
         by_contra h
         push Not at h
-        exact hzz (B.land_together P T h0 W hdM (W.mem_of_mem_closure hdM h) z z' hz hz' hr hr')
+        exact hzz (B.land_together P T h0 W hdM (W.mem_of_mem_closure hdM h) z z' hz hz')
       filter_upwards [hVo.mem_nhds hdV, isClosed_closure.isOpen_compl.mem_nhds hk, ball_mem_nhds d hδ] with e h1 h2 h3
       by_cases heM : e ∈ MandelbrotSet
       · refine ⟨h1, Or.inl ⟨heM, fun ⟨w, hw, hw'⟩ => hzz ?_⟩⟩

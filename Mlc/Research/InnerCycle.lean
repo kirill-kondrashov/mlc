@@ -179,8 +179,8 @@ theorem exists_innerPt : ∃ r > 0, ∀ c ∈ ball (-7 / 4 : ℂ) r, c ∈ Mande
   obtain ⟨h1, h2, h3⟩ := h c hc
   have hpar : c ∉ {c : ℂ | ∃ z, (fc c)^[3] z = z ∧ deriv ((fc c)^[3]) z = 1} := fun h5 => h1 ⟨h5, fun e => not_mem_airWake (e ▸ hcW)⟩
   obtain ⟨w, hw, hfix, hrep⟩ := landing_repelling_of_not_parabolic hcM (ϑ := 3 / 7) (p := 3) (by norm_num) (m := 3) (by norm_num) hpar
-  obtain ⟨w', hw', -, hrep'⟩ := landing_repelling_of_not_parabolic hcM (ϑ := 4 / 7) (p := 3) (by norm_num) (m := 4) (by norm_num) hpar
-  obtain rfl := H c hcM (fun k => hsub k hcW) w w' hw hw' hrep hrep'
+  obtain ⟨w', hw', -, -⟩ := landing_repelling_of_not_parabolic hcM (ϑ := 4 / 7) (p := 3) (by norm_num) (m := 4) (by norm_num) hpar
+  obtain rfl := H c hcM (fun k => hsub k hcW) w w' hw hw'
   refine ⟨w, hcM, hcW, h2, hw, hw', hrep, hfix, fun e => ?_⟩
   obtain ⟨z, hz⟩ := HT c hcM (subset_closure (hsub0 hcW))
   refine hz.not_sevenths_fixed hcM h3 e ?_ hw

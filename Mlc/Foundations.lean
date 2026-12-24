@@ -234,6 +234,7 @@ import Mlc.Foundations.FDynPetal
 import Mlc.Foundations.FDynOneOrbit
 import Mlc.Foundations.FDynThreeOrbits
 import Mlc.Foundations.FDynFixedRay
+import Mlc.Foundations.FDynRayLimit
 import Mlc.Foundations.FDynTwoLimits
 import Mlc.Foundations.FCaraExtension
 import Mlc.Foundations.FCaraMandelbrot

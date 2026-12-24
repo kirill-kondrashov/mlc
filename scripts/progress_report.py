@@ -213,6 +213,9 @@ TWO_FIXED_THEOREM = re.compile(r"^\s*theorem\s+exists_two_fixed\b", re.MULTILINE
 PRIM_INNER_THEOREM = re.compile(r"^\s*theorem\s+PrimRoot\.inner_nhd\b", re.MULTILINE)
 RAY_PAIR_THEOREM = re.compile(r"^\s*theorem\s+limitRays_land_together\b", re.MULTILINE)
 REAL_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_real_primitive\b", re.MULTILINE)
+RAY_LIMIT_THEOREM = re.compile(r"^\s*theorem\s+tendsto_extRay_scaled\b", re.MULTILINE)
+NEST_ROOT_THEOREM = re.compile(r"^\s*theorem\s+PullBase\.exists_primRoot\b", re.MULTILINE)
+COMPLEX_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter_primitive\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1454,6 +1457,15 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at infinitely many primitive roots: for every n >= 3 at the real root of period n where the parameter ray "
      "(2^(n-1) - 1)/(2^n - 1) lands; n = 3 is -7/4",
      REAL_PRIMITIVE_THEOREM, 1),
+    ("Points near a landing ray tend to its landing point, if the angle and the potential are scaled together; the landing point may be "
+     "parabolic (Montel and the identity theorem, no petals)",
+     RAY_LIMIT_THEOREM, 1),
+    ("The limit parameter rays of a nest of wakes land at a primitive root, real or not: the two dynamical rays land at one point there, also "
+     "when this point is parabolic",
+     NEST_ROOT_THEOREM, 1),
+    ("Lemma T at primitive roots that are not real: for every n >= 4 at the root of period n where the parameter rays "
+     "(2^(n-2) - 1)/(2^n - 1) and 2^(n-2)/(2^n - 1) land; n = 4 has the angles 1/5 and 4/15",
+     COMPLEX_PRIMITIVE_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

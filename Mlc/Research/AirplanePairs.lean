@@ -9,8 +9,7 @@ Put `a_k = 3/7 - 1/(84 · 8^k)` and `b_k = 4/7 + 1/(84 · 8^k)` (`airA`, `airB`)
 
 * `airplane_rays`: **the parameter rays `3/7`, `4/7` land at `-7/4`.**
 * `exists_airplane_nest`: **the parameter rays `a_k`, `b_k` land together at `x_k`**, for all `k`; the wakes `W_k` decrease, they contain `-7/4`
-  and the wake of `3/7`, `4/7`; and for every `c ∈ M` in all the wakes `W_k` the dynamical rays `3/7`, `4/7` land together, if they land at
-  repelling points.
+  and the wake of `3/7`, `4/7`; and for every `c ∈ M` in all the wakes `W_k` the dynamical rays `3/7`, `4/7` land together.
 
 The pull-backs are `PairPull.exists_wakeNest` and `WakeNest.periodic_land_together`; the base is the wake of `5/12`, `7/12`, where the rays
 `1/3`, `2/3` land together at a repelling fixed point (`exists_tipWake_two`). The points `x_k` are algebraic integers, so they are not `-7/4`.
@@ -185,11 +184,10 @@ theorem airplane_rays : Tendsto (paraRay (3 / 7)) (𝓝[>] 1) (𝓝 (-7 / 4)) �
   rwa [Complex.conj_eq_iff_im.2 (by norm_num : (-7 / 4 : ℂ).im = 0)] at this
 
 /-- **The nest of wakes around `-7/4`.** The parameter rays `a_k`, `b_k` land together at `x_k`; the wakes `W_k` contain `-7/4` and the wake of
-`3/7`, `4/7`; for `c ∈ M` in all the wakes `W_k` the rays `3/7`, `4/7` of `f_c` land together, if they land at repelling points. -/
+`3/7`, `4/7`; for `c ∈ M` in all the wakes `W_k` the rays `3/7`, `4/7` of `f_c` land together. -/
 theorem exists_airplane_nest : ∃ x : ℕ → ℂ, WakeNest 3 airA airB x ∧ (∀ k, (-7 / 4 : ℂ) ∈ wake (airA k) (airB k) (x k)) ∧
     (∀ k, wake (3 / 7) (4 / 7) (-7 / 4) ⊆ wake (airA k) (airB k) (x k)) ∧
-    ∀ c ∈ MandelbrotSet, (∀ k, c ∈ wake (airA k) (airB k) (x k)) → ∀ w w', Lands c (3 / 7) w → Lands c (4 / 7) w' →
-      1 < ‖deriv ((fc c)^[3]) w‖ → 1 < ‖deriv ((fc c)^[3]) w'‖ → w = w' := by
+    ∀ c ∈ MandelbrotSet, (∀ k, c ∈ wake (airA k) (airB k) (x k)) → ∀ w w', Lands c (3 / 7) w → Lands c (4 / 7) w' → w = w' := by
   have P := airplane_pull
   obtain ⟨h₁, h₂⟩ := airplane_rays
   obtain ⟨x₀, T, H⟩ := exists_tipWake_two
@@ -208,14 +206,14 @@ theorem exists_airplane_nest : ∃ x : ℕ → ℂ, WakeNest 3 airA airB x ∧ (
     | zero => exact Subset.rfl
     | succ k ih => exact (W.sub k).trans ih
   refine ⟨x, W, fun k => ?_, fun k => wake_subset_wake (W.land_left k) (W.land_right k) h₁ h₂ (by norm_num) (airA_lt k) (lt_airB k) (P.len_k k),
-    fun c hc hcW w w' hw hw' hrep hrep' => ?_⟩
+    fun c hc hcW w w' hw hw' => ?_⟩
   · refine mem_wake_of_tendsto (W.land_left k) (W.land_right k) (P.lt_k k) (P.len_k k) ⟨airA_lt k, by linarith [lt_airB k]⟩ h₁ (Ne.symm ?_)
     obtain ⟨z, hz⟩ := H (x k) (mem_mandelbrot_of_tendsto (W.land_left k))
       (closure_mono (hsub k) (root_mem_closure_wake (W.land_left k) (P.lt_k k) (P.len_k k)))
     exact airplane_root_ne (W.land_left k) hz.tailLands
   · obtain ⟨z, hz⟩ := H c hc (subset_closure (hcW 0))
     exact W.periodic_land_together P (θ := 3 / 7) (θ' := 4 / 7) (by norm_num) (by norm_num) (airA_lt 0) (by norm_num) (lt_airB 0) hc hcW
-      (fun w hw p hp => hz.not_periodic hc hw hp) hw hw' hrep hrep'
+      (fun w hw p hp => hz.not_periodic hc hw hp) hw hw'
 
 end
 

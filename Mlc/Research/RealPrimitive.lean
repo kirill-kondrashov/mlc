@@ -9,10 +9,9 @@ For `n ≥ 3` put `θ_n = (2^{n-1} - 1)/(2^n - 1)`. The pairs `(θ_n, 1 - θ_n)`
 
 * `minimalPeriod_of_two_rays`: if two rays of the period `n` land at one point of an indifferent cycle, one of them has the exact period `n`, and they are
   not in one orbit of the doubling, then the exact period of the point is `n`.
-* `PullBase.exists_primRoot`: the parameter rays `θ`, `θ'` of a nest land at one parameter `c₀`, and `c₀` is a primitive root (`PrimRoot`) if the dynamical
-  rays land at one point.
-* **`exists_real_primRoot`**: the parameter rays `θ_n`, `1 - θ_n` land at one real parameter, the root of a primitive component of period `n`. On the real
-  axis the parabolic cycle is real, as the critical orbit is real, so the two dynamical rays, which are symmetric, land at one point.
+* **`PullBase.exists_primRoot`**: the parameter rays `θ`, `θ'` of a nest land at one parameter `c₀`, and `c₀` is a primitive root (`PrimRoot`), real or not.
+* **`PullBase.nonempty_parameterRealization`**: Lemma T holds there.
+* **`exists_real_primRoot`**: the parameter rays `θ_n`, `1 - θ_n` land at one real parameter, the root of a primitive component of period `n`.
 * **`nonempty_parameterRealization_real_primitive`**: Lemma T holds there. The case `n = 3` is `-7/4`. `infinite_real_primitive`: these are infinitely many
   parameters.
 -/
@@ -49,37 +48,28 @@ theorem minimalPeriod_of_two_rays (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (hz 
 
 /-! ## The primitive root of a nest -/
 
-/-- **The parameter rays `θ`, `θ'` of a nest land at one parameter `c₀`**, and `c₀` is a primitive root of period `n` if the dynamical rays land at one
-point. -/
+/-- **The parameter rays `θ`, `θ'` of a nest land at one parameter `c₀`, a primitive root of period `n`**, if `θ` has the exact period `n` and `θ'` is
+not in its orbit. The dynamical rays land at one point, as `c₀` is in all the wakes. -/
 theorem PullBase.exists_primRoot (B : PullBase r q a b x₀) (P : PairPull n r q a b m) (T : PullLimit n a b θ θ' m)
     (hex : ∀ i : ℕ, (∃ j : ℤ, (2 : ℝ) ^ i * θ = θ + j) → n ∣ i) (horb : ∀ (j : ℕ) (l : ℤ), θ' ≠ 2 ^ j * θ + l) :
-    ∃ c₀, Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀) ∧ Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀) ∧ ∃ z z', Lands c₀ θ z ∧ Lands c₀ θ' z' ∧
-      (fc c₀)^[n] z = z ∧ deriv ((fc c₀)^[n]) z = 1 ∧ (z = z' → PrimRoot c₀ z n θ θ' m) := by
+    ∃ c₀ z₀, PrimRoot c₀ z₀ n θ θ' m := by
   obtain ⟨c₀, h₁, h₂⟩ := B.limitRays_land_together P T
+  have hM := mem_mandelbrot_of_tendsto h₁
   obtain ⟨z, hz, hfix, hd⟩ := rayAccum_periodic_parabolic P.hn T.per (mem_rayAccum_of_tendsto h₁)
   obtain ⟨z', hz', -, -⟩ := rayAccum_periodic_parabolic P.hn T.per' (mem_rayAccum_of_tendsto h₂)
-  refine ⟨c₀, h₁, h₂, z, z', hz, hz', hfix, hd, fun e => ?_⟩
-  subst e
-  exact ⟨P.hn, minimalPeriod_of_two_rays (mem_mandelbrot_of_tendsto h₁) P.hn hfix (by rw [hd]; exact one_ne_zero) ⟨m, T.per⟩ hex ⟨m + 1, T.per'⟩ horb hz hz',
+  obtain ⟨x, hx, W⟩ := B.exists_nest P
+  obtain rfl := B.land_together P T hx W hM (W.mem_wake P T h₁) z z' hz hz'
+  exact ⟨c₀, z, P.hn, minimalPeriod_of_two_rays hM P.hn hfix (by rw [hd]; exact one_ne_zero) ⟨m, T.per⟩ hex ⟨m + 1, T.per'⟩ horb hz hz',
     hd, T.lt, T.len P, T.per, T.per', hex, hz, hz', h₁, h₂⟩
 
-/-! ## Real parameters -/
-
-/-- The parabolic points of a real parameter are real. -/
-lemma conj_parabolic (hc : conj c = c) (hn : 1 ≤ n) (hz : (fc c)^[n] z = z) (hd : deriv ((fc c)^[n]) z = 1) : conj z = z := by
-  obtain ⟨i, hi⟩ := tendsto_parabolic hn hz hd
-  have h1 : ∀ k : ℕ, conj ((fc c)^[k] c) = (fc c)^[k] c := fun k => by
-    induction k with
-    | zero => exact hc
-    | succ k ih => rw [Function.iterate_succ_apply', fc_eq, map_add, map_pow, ih, hc]
-  exact tendsto_nhds_unique (((Complex.continuous_conj.tendsto z).comp hi).congr fun j => h1 _) hi
-
-/-- For a real parameter the rays `θ` and `1 - θ` land at conjugate points. -/
-lemma Lands.one_sub (hc : conj c = c) (hM : c ∈ MandelbrotSet) (h : Lands c θ z) : Lands c (1 - θ) (conj z) := by
-  have h1 : Lands c (-θ) (conj z) := by
-    refine ((Complex.continuous_conj.tendsto z).comp h).congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with s hs using (dynRay_neg hc hM θ hs).symm
-  exact tendsto_dynRay_add_int 1 (by push_cast; ring) h1
+/-- **Lemma T at the primitive root of a pair of angles.** The data are the pair `0` over its wake and arithmetic conditions on the angles. -/
+theorem PullBase.nonempty_parameterRealization (B : PullBase r q a b x₀) (P : PairPull n r q a b m) (T : PullLimit n a b θ θ' m)
+    (hex : ∀ i : ℕ, (∃ j : ℤ, (2 : ℝ) ^ i * θ = θ + j) → n ∣ i) (horb : ∀ (j : ℕ) (l : ℤ), θ' ≠ 2 ^ j * θ + l) :
+    ∃ c₀, Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀) ∧ Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀) ∧
+      (∃ z₀, Function.minimalPeriod (fc c₀) z₀ = n ∧ deriv ((fc c₀)^[n]) z₀ = 1) ∧
+      ∀ β : MLC.Research.ReturnBudget, Nonempty (MLC.Research.ParameterRealization MandelbrotSet c₀ β) := by
+  obtain ⟨c₀, z₀, D⟩ := B.exists_primRoot P T hex horb
+  exact ⟨c₀, D.para, D.para', ⟨z₀, D.hmin, D.mult⟩, fun β => D.nonempty_parameterRealization B P T β⟩
 
 /-! ## The pair `(5/12, 7/12)` -/
 
@@ -250,10 +240,8 @@ theorem exists_real_primRoot : ∃ c₀ z₀, conj c₀ = c₀ ∧ PrimRoot c₀
   obtain ⟨x₀, B⟩ := airplane_pullBase
   have B' : PullBase 2 2 (realPull n) (fun k => 1 - realPull n k) x₀ :=
     B.congr (by rw [realPull_zero, airA_zero]) (by rw [realPull_zero, airB_zero]; norm_num)
-  obtain ⟨c₀, h₁, h₂, z, z', hz, hz', hfix, hd, H⟩ := B'.exists_primRoot (realPull_pull hn) (realPull_limit hn) (realAngle_exact hn) (realAngle_not_orbit hn)
-  have hc : conj c₀ = c₀ := tendsto_nhds_unique (paraRay_one_sub_tendsto h₁) h₂
-  refine ⟨c₀, z, hc, H ?_⟩
-  rw [tendsto_nhds_unique hz' (hz.one_sub hc (mem_mandelbrot_of_tendsto h₁)), conj_parabolic hc (by omega) hfix hd]
+  obtain ⟨c₀, z, D⟩ := B'.exists_primRoot (realPull_pull hn) (realPull_limit hn) (realAngle_exact hn) (realAngle_not_orbit hn)
+  exact ⟨c₀, z, tendsto_nhds_unique (paraRay_one_sub_tendsto D.para) D.para', D⟩
 
 /-- **Lemma T at the real primitive root of period `n` where the parameter ray `θ_n = (2^{n-1} - 1)/(2^n - 1)` lands**, for every `n ≥ 3`. -/
 theorem nonempty_parameterRealization_real_primitive : ∃ c₀ : ℂ, Tendsto (paraRay ((2 ^ (n - 1) - 1) / (2 ^ n - 1))) (𝓝[>] 1) (𝓝 c₀) ∧ conj c₀ = c₀ ∧

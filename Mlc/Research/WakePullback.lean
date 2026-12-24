@@ -15,7 +15,7 @@ is in the sector `(a_0, b_0)` (`PairPull`).
   **the parameter rays `a_k`, `b_k` land together at `x_k`, for all `k`**, the points `x_k` are different, the wakes decrease, and every
   `c ∈ M ∩ W_k` is inside the dynamical pair `k`, which lands together (`WakeNest`).
 * **`WakeNest.pairNest`**, `WakeNest.periodic_land_together`: for `c ∈ M` in all the wakes, the periodic rays `θ = lim a_k`, `θ' = lim b_k` land
-  together, if they land at repelling points.
+  together (the landing points may be parabolic).
 -/
 
 open Complex Filter Topology Set Metric
@@ -431,13 +431,13 @@ theorem pairNest (W : WakeNest n a b x) (P : PairPull n r q a b m) {θ θ' : ℝ
       have hwj := hw j (by omega)
       exact ptSide_disjoint hc (A.lt_i j) (A.len_i (by omega)) e1 e2 (l₁ 0) (l₂ 0) hwj.1 hwj.2 hin hcj
 
-/-- **In the intersection of the wakes the periodic rays `θ`, `θ'` land together**, if they land at repelling points. -/
+/-- **In the intersection of the wakes the periodic rays `θ`, `θ'` land together** (the landing points may be parabolic). -/
 theorem periodic_land_together (W : WakeNest n a b x) (P : PairPull n r q a b m) {θ θ' : ℝ} (hθ : (2 : ℝ) ^ n * θ = θ + m)
     (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) (h1 : a 0 < θ) (h2 : θ ≤ θ') (h3 : θ' < b 0) (hc : c ∈ MandelbrotSet)
     (hcW : ∀ k, c ∈ wake (a k) (b k) (x k)) (hne : ∀ w, Lands c (a 0) w → ∀ p, 1 ≤ p → (fc c)^[p] w ≠ w) {w w' : ℂ}
-    (hw : Lands c θ w) (hw' : Lands c θ' w') (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) (hrep' : 1 < ‖deriv ((fc c)^[n]) w'‖) : w = w' := by
+    (hw : Lands c θ w) (hw' : Lands c θ' w') : w = w' := by
   obtain ⟨z, D, hcrit⟩ := W.pairNest P hθ hθ' h1 h2 h3 hc hcW hne
-  exact D.limits_land_together hcrit hw hw' hrep hrep'
+  exact D.limits_land_together hcrit hw hw'
 
 end WakeNest
 

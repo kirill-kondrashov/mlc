@@ -199,7 +199,7 @@ end PrimLocal
 /-- **The inner part of `M` at a primitive root**: `M ∩ cl W` has arbitrarily small connected neighbourhoods `N` at `c₀`, and `N` is a neighbourhood in `M`
 of each of its other points. The hypothesis `H`: the rays `θ`, `θ'` land together for `c ∈ M ∩ W` near `c₀`, if they land at repelling points. -/
 theorem PrimRoot.inner_nhd (D : PrimRoot c₀ z₀ n θ θ' m) (H : ∀ᶠ c in 𝓝 c₀, c ∈ MandelbrotSet → c ∈ wake θ θ' c₀ → ∀ w w', Lands c θ w →
-    Lands c θ' w' → 1 < ‖deriv ((fc c)^[n]) w‖ → 1 < ‖deriv ((fc c)^[n]) w'‖ → w = w') {ε : ℝ} (hε : 0 < ε) :
+    Lands c θ' w' → w = w') {ε : ℝ} (hε : 0 < ε) :
     ∃ N ⊆ MandelbrotSet ∩ closure (wake θ θ' c₀), c₀ ∈ N ∧ IsPreconnected N ∧ N ⊆ ball c₀ ε ∧
     (∃ O, IsOpen O ∧ c₀ ∈ O ∧ O ∩ (MandelbrotSet ∩ closure (wake θ θ' c₀)) ⊆ N) ∧
     ∀ x ∈ N, x ≠ c₀ → ∃ O, IsOpen O ∧ x ∈ O ∧ O ∩ MandelbrotSet ⊆ N := by

@@ -162,8 +162,7 @@ lemma mem_of_mem_closure (W : WakeNest n a b x) (hc : c ∈ MandelbrotSet) (h : 
 theorem outer_fibre (W : WakeNest n a b x) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
     (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
     (h0 : ∀ k, c₀ ∈ wake (a k) (b k) (x k))
-    (H : ∀ c ∈ MandelbrotSet, (∀ k, c ∈ wake (a k) (b k) (x k)) → ∀ w w', Lands c θ w → Lands c θ' w' →
-      1 < ‖deriv ((fc c)^[n]) w‖ → 1 < ‖deriv ((fc c)^[n]) w'‖ → w = w') :
+    (H : ∀ c ∈ MandelbrotSet, (∀ k, c ∈ wake (a k) (b k) (x k)) → ∀ w w', Lands c θ w → Lands c θ' w' → w = w') :
     ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ = {c₀} := by
   have hc₀ := mem_mandelbrot_of_tendsto h₁
   have hWo := isOpen_wake h₁ h₂
@@ -181,9 +180,9 @@ theorem outer_fibre (W : WakeNest n a b x) (hn : 1 ≤ n) (h12 : θ < θ') (h21 
     have hcM := (hc 0).1.1
     by_contra hcon
     rw [mem_insert_iff, not_or] at hcon
-    obtain ⟨z, hz, -, hr⟩ := landing_repelling_of_not_parabolic hcM hn hθ hcon.2
-    obtain ⟨z', hz', -, hr'⟩ := landing_repelling_of_not_parabolic hcM hn hθ' hcon.2
-    have e := H c hcM (W.mem_of_mem_closure hcM fun k => (hc k).1.2) z z' hz hz' hr hr'
+    obtain ⟨z, hz, -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ hcon.2
+    obtain ⟨z', hz', -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ' hcon.2
+    have e := H c hcM (W.mem_of_mem_closure hcM fun k => (hc k).1.2) z z' hz hz'
     refine not_lands_together_off_wake hn h12 h21 hθ hθ' h₁ h₂ hcM (fun h => hcon.1 ?_) hcon.2 hz (e ▸ hz')
     exact frontier_wake_inter_mandelbrot h₁ h₂ ⟨⟨h, by rw [hWo.interior_eq]; exact (hc 0).2⟩, hcM⟩
   exact (subsingleton_of_finite_preconnected hconn hfin).eq_singleton_of_mem hmem

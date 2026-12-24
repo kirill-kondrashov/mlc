@@ -552,15 +552,15 @@ primitive root the two cycles can both be repelling with the limit roots of unit
 A first tool for the primitive roots is in Lean (\texttt{StripBranch.lean}, \texttt{PairNest.limits\_land\_together}). Fix \(c\in M\), and let pairs of rays
 \((a_k,b_k)\) land together, with \(a_k\nearrow\theta\) and \(b_k\searrow\theta'\), such that \(n\) doublings map the pair \(k+1\) to the pair \(k\).
 Let \(A\) be the union of the strips between the pair \(0\) and the pair \(k\), \(k\ge1\). \emph{If \(c,\dots,f_c^{n-1}(c)\) are not in \(A\) and
-\(\theta,\theta'\) land at repelling points \(w,w'\) of \(f_c^n\), then \(w=w'\).} The points outside a strip lie in connected unbounded sets, so
+\(\theta,\theta'\) land at \(w,w'\), then \(w=w'\).} The points outside a strip lie in connected unbounded sets, so
 \(f_c^n\) has an inverse branch \(g:A\to A\) (\texttt{FDynTwoLimits.lean}, \texttt{exists\_inverse\_branch}). Its iterates tend to \(w\) at points near the
-ray \(\theta\) and to \(w'\) at points near the ray \(\theta'\). They are locally bounded and \(w\notin A\), so by the theorems of Montel and Hurwitz a
+ray \(\theta\) and to \(w'\) at points near the ray \(\theta'\), also if \(w,w'\) are parabolic (see below). They are locally bounded and \(w\notin A\), so by the theorems of Montel and Hurwitz a
 limit is the constant \(w\), and \(w'=w\).
 
 The hypotheses hold in a nest of wakes around \(-\frac74\) (\texttt{AirplanePairs.lean}, \texttt{exists\_airplane\_nest}). Put
 \(a_k=\frac37-\frac1{84\cdot8^k}\) and \(b_k=1-a_k\), so that \((a_0,b_0)=(\frac5{12},\frac7{12})\). \emph{The parameter rays \(\frac37,\frac47\) land at
 \(-\frac74\); the parameter rays \(a_k,b_k\) land together, and their wakes \(W_k\) decrease and contain \(-\frac74\); for \(c\in M\cap\bigcap_kW_k\) the
-dynamical rays \(\frac37,\frac47\) land together if they land at repelling points.} The step from \(k\) to \(k+1\) is proved for any period \(n\)
+dynamical rays \(\frac37,\frac47\) land together.} The step from \(k\) to \(k+1\) is proved for any period \(n\)
 (\texttt{WakePullback.lean}, \texttt{PairPull.exists\_wakeNest}). It has no exceptional parameters: at such a \(c\) an image \(\varphi\) of the rays
 \(a_k,b_k\) would land at \(c\), so the parameter ray \(\varphi\) would land at \(c\in W_k\), but \(\varphi\notin(a_k,b_k)\). 
 
@@ -608,11 +608,21 @@ Second, \emph{for \(c\ne c_0\) near \(c_0\) the map \(f_c^n\) has exactly two fi
 The other one takes the place of the other cycle of period \(3\) at \(-\frac74\), so \(M\cap\overline W\) has small connected neighbourhoods at \(c_0\)
 (\texttt{PrimitiveInner.lean}, \texttt{PrimRoot.inner\_nhd}), and Lemma~T holds at \(c_0\) (\texttt{PrimitiveNhd.lean}).
 
-This needs that the dynamical rays \(\theta,\theta'\) land at one point \(z_0\) for \(c_0\), and that \(z_0\) has the exact period \(n\). For
-\(\theta'=1-\theta\) the parameter \(c_0\) is real, so its parabolic cycle is real, and the two symmetric rays land at one point. The period is \(n\) if
+This needs that the dynamical rays \(\theta,\theta'\) land at one point \(z_0\) for \(c_0\), and that \(z_0\) has the exact period \(n\). The first
+claim is the tool above for \(c=c_0\), as \(c_0\) is in all the wakes \(W_k\) (\texttt{PullBase.exists\_primRoot}). Here the landing points are parabolic, and
+the convergence of \(g^m\) near the rays needs a proof without a local inverse branch (\texttt{FDynRayLimit.lean}, \texttt{tendsto\_extRay\_scaled}):
+\emph{if the ray \(\theta\) lands at \(w\) and \(\tau_j\searrow0\), the points of the angle \(\theta+(\varphi-\theta)\tau_j\) and the potential \(s\tau_j\) tend to
+\(w\).} The functions \(F_j(\zeta)=\psi(e^{\tau_j\zeta+2\pi i\theta})\) are holomorphic and locally bounded for \(\operatorname{Re}\zeta>0\), and they tend to \(w\) at
+the real points \(\zeta\), so by the theorem of Montel and the identity theorem every limit is the constant \(w\). The period is \(n\) if
 \(\theta,\theta'\) are not in one orbit of the doubling, because \emph{if one ray at a cycle is fixed by the first return, all are}
 (\texttt{FDynFixedRay.lean}, \texttt{RayPortrait.fixed\_of\_fixed}). All the angles \(\theta_n\) are limits of pull-backs of the one pair
-\((\frac5{12},\frac7{12})\). The other primitive roots are open here.
+\((\frac5{12},\frac7{12})\).
+
+\textbf{Lemma~T also holds at infinitely many primitive roots that are not real} (\texttt{ComplexPrimitive.lean},
+\texttt{nonempty\_parameterRealization\_quarter\_primitive}): \emph{for every \(n\ge4\) at the root of period \(n\) where the parameter rays
+\(\frac{2^{n-2}-1}{2^n-1}\) and \(\frac{2^{n-2}}{2^n-1}\) land.} For \(n=4\) the angles are \(\frac15,\frac4{15}\). They are limits of pull-backs of the one
+pair \((\frac{11}{56},\frac{15}{56})\), whose parameter rays land at the branch point \(x_1\). In its wake the rays \(\frac17,\frac27,\frac47\) land together at a
+repelling fixed point. If \(c_0\) were real, the ray \(1-\theta\) would land there too, but it is not in this wake. The other primitive roots are open here.
 
 
 \section{Expected methods}\label{sec:methods}
