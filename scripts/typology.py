@@ -638,7 +638,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/YoccozCut", "Research/YoccozPoint",
          "Research/YoccozSum", "Research/YoccozTheorem",
          "Research/YoccozReal", "Research/YoccozExample",
-         "Research/RaySystem"),
+         "Research/RaySystem", "Research/RaySystemDepth",
+         "Research/RaySystemOut", "Research/RaySystemWake"),
     ),
     Obj(
         "wave",
@@ -863,6 +864,8 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The tip -2 satisfies the hypotheses", "copies"),
     ("Lemma T holds at uncountably many real parameters", "copies"),
     ("The rays at finitely many repelling cycles move continuously", "copies"),
+    ("The pieces of depth 0 of the rays at finitely many", "copies"),
+    ("The rays at finitely many repelling cycles, at least two", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

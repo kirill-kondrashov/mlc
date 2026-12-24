@@ -248,6 +248,8 @@ YOCCOZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_yoc
 YOCCOZ_TIP_THEOREM = re.compile(r"^\s*theorem\s+yoccozParam_neg_two\b", re.MULTILINE)
 YOCCOZ_REAL_THEOREM = re.compile(r"^\s*theorem\s+not_countable_real_parameterRealization\b", re.MULTILINE)
 RAY_SYSTEM_THEOREM = re.compile(r"^\s*theorem\s+RaySystem\.stable_pattern\b", re.MULTILINE)
+RAY_SYSTEM_PIECE_THEOREM = re.compile(r"^\s*theorem\s+mem_piece_of_not_cut\b", re.MULTILINE)
+RAY_SYSTEM_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_domain_of_raySystem\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1581,6 +1583,12 @@ PROGRESS_MILESTONES = (
     ("The rays at finitely many repelling cycles move continuously with the parameter, uniformly up to the landing points, and the same rays land "
      "together for nearby parameters",
      RAY_SYSTEM_THEOREM, 1),
+    ("The pieces of depth 0 of the rays at finitely many repelling cycles: two rays are in one piece exactly when no two rays that land together "
+     "separate them",
+     RAY_SYSTEM_PIECE_THEOREM, 1),
+    ("The rays at finitely many repelling cycles, at least two at every point, stay landed in one pattern over an open connected set of parameters, "
+     "inside M and outside, that finitely many points bound in M",
+     RAY_SYSTEM_DOMAIN_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

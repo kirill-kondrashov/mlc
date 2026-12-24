@@ -732,6 +732,12 @@ finitely many repelling cycles, and not to use the straightening. The first part
 continuously with the parameter, uniformly up to the landing points, and the same rays land together for nearby parameters. One step of \(f\) need not expand at a point of a cycle; it
 does in the metric of the weights \(w(x)=\sum_{j<p}1/|(f^j)'(x)|\).
 
+The graph of these rays is not connected. Two rays are in one piece of depth \(0\) exactly when no two rays of the graph that land together separate them
+(\texttt{RaySystem.mem\_piece\_iff}); the proof is by Janiszewski's theorem. If at least two rays land at every point, and the critical value is not one of the points, the rays land in
+the same pattern for all parameters of an open connected set \(\mathcal W\ni c\), inside \(M\) and outside, and finitely many points bound \(\mathcal W\) in \(M\)
+(\texttt{exists\_domain\_of\_raySystem}). Outside \(M\) the landing follows from a contraction: a composition of \(n\) branches of \(f^{-1}\) on \(\{G<G(c)\}\) has a derivative of at
+most \(Bq^n\), \(q<1\), by the estimate of Cauchy. The rest of the plan is not proved.
+
 
 \section{Expected methods}\label{sec:methods}
 

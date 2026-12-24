@@ -1031,7 +1031,7 @@
     "done: the sum of the inverse degrees over the genuine critical rings is infinite (Mlc/Research/YoccozSum.lean, exists_divergent_count), by the rules of the tableau",
     "answer: yes for the parameters described in the subclass (Mlc/Research/YoccozTheorem.lean, nonempty_parameterRealization_of_yoccoz). The parameter pieces shrink to the parameter (Mlc/Research/YoccozPoint.lean, AlphaPair.iInter_closure_eq), and the component of c in M in a small closed piece is a neighbourhood of c, because its points on the frontier are Misiurewicz parameters (AlphaPair.exists_nhd). No holomorphic motion and no quasiconformal map is used in the parameter plane. The proof has no independent reader, and no literature search for this form of the transfer was made. Lemma T stays open at the renormalizable parameters with all cycles repelling, except those done before",
     "done: the hypotheses are satisfied (docs/plans/yoccoz_example.md). c = -2 satisfies them (Mlc/Research/YoccozReal.lean, yoccozParam_neg_two), and so do uncountably many real parameters in [-2, -1.92] with an infinite critical orbit (Mlc/Research/YoccozExample.lean, not_countable_yoccozParam). For real c in [-2, -3/4) the rays 1/3, 2/3 at alpha separate the real points on the two sides of alpha, so the hypotheses follow from the letters of the critical orbit (yoccozParam_of_letters); parameters with the given letters are found by nested intervals, without the theory of Milnor and Thurston. That these parameters have no indifferent cycle is not proved in Lean",
-    "next: the parameters that are finitely many times renormalizable (docs/plans/finitely_renormalizable.md), with the puzzle of the rays at finitely many repelling cycles in place of the straightening. Done: these rays move continuously with the parameter, and the same rays land together for nearby parameters (Mlc/Research/RaySystem.lean, RaySystem.stable_pattern). The rest is a sketch"
+    "next: the parameters that are finitely many times renormalizable (docs/plans/finitely_renormalizable.md), with the puzzle of the rays at finitely many repelling cycles in place of the straightening. Done: these rays move continuously with the parameter, and the same rays land together for nearby parameters (Mlc/Research/RaySystem.lean, RaySystem.stable_pattern); two rays are in one piece of depth 0 exactly when no two rays that land together separate them (Mlc/Research/RaySystemDepth.lean, RaySystem.mem_piece_iff), by Janiszewski's theorem; the rays exist in the same pattern over an open connected set of parameters, inside M and outside, that finitely many points bound in M (Mlc/Research/RaySystemWake.lean, exists_domain_of_raySystem). The rest is a sketch"
    ],
    "lean": [
     "Mlc/Foundations/FDynEnergyBox.lean",
@@ -1052,7 +1052,10 @@
     "Mlc/Research/YoccozTheorem.lean",
     "Mlc/Research/YoccozReal.lean",
     "Mlc/Research/YoccozExample.lean",
-    "Mlc/Research/RaySystem.lean"
+    "Mlc/Research/RaySystem.lean",
+    "Mlc/Research/RaySystemDepth.lean",
+    "Mlc/Research/RaySystemOut.lean",
+    "Mlc/Research/RaySystemWake.lean"
    ],
    "children": []
   }

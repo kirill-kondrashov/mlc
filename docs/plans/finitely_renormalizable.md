@@ -1,6 +1,6 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: active, chosen by the owner on 2026-12-24. R1 is in Lean (update 201). The rest is a sketch on paper, without an independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: active, chosen by the owner on 2026-12-24. R1 is in Lean (update 201), R2 and R3 too (update 202). The rest is a sketch on paper, without an independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
@@ -21,12 +21,12 @@ This has the same form as (A). **That every finitely renormalizable c (all cycle
 
 * **The rays (`YoccozStar`):** the index of a ray is in a finite set I with a map σ; the points A_i are not fixed. One step of f need not expand at A_i; with the weights w(x) = Σ_{j<p} 1/|(f^j)′(x)| every step expands. **Done: `RaySystem.stable`.**
 * **The pattern:** which A_i are equal must not change with the parameter. Different points stay different by stability. Equal points stay equal, because near a repelling point f^p has one fixed point. **Done: `RaySystem.stable_pattern`.**
-* **The wake (`YoccozStarOut`, `YoccozStarWake`):** every cycle of Γ has a wake of its characteristic pair that contains c (`exists_wake_of_landing_pair`). Two such wakes are nested, as both contain c; so the smallest one is the domain 𝒲 of the parameters, and it has one root. Outside M the present proof uses one branch of the inverse of f; now the branch depends on i, by the itinerary.
-* **The pieces of depth 0 (`YoccozDepth`, `YoccozJoint`):** Γ is not connected. Two points are in one piece exactly when no single star separates them (Janiszewski's theorem, for disjoint stars together with the ring of potentials). So a piece is given by several intervals of angles, not by one sector.
+* **The wake (`YoccozStarOut`, `YoccozStarWake`):** every cycle of Γ has a wake that contains c. The domain 𝒲 of the parameters is a component of their intersection. Outside M the branch of the inverse of f depends on i. **Done: `exists_domain_of_raySystem`.**
+* **The pieces of depth 0 (`YoccozDepth`, `YoccozJoint`):** Γ is not connected. Two points are in one piece exactly when no single star separates them. So a piece is given by several intervals of angles, not by one sector. **Done: `RaySystem.mem_piece_iff`.**
 * **The count and the energy (`YoccozCount`, `YoccozEnergy`):** they use only the pieces and the angles. No change of the idea.
 * **"Inner stays inner" (`YoccozInner`):** `Star.touch_unique` needs that Γ is connected. Replace Γ by one star S and −Γ by f^{−1}(Γ) ∖ S: in one component of ℂ ∖ S at most one piece of depth 1 touches S. The proof is the same.
 * **The sum (`YoccozSum`):** it is for every `PuzzleBase`, nothing changes.
-* **The end (`YoccozCut`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`):** the root of 𝒲 is one point, as before; on the frontier of a parameter piece the critical orbit falls on a repelling cycle, so the parameter is good.
+* **The end (`YoccozCut`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`):** 𝒲 has finitely many roots, not one (section 3a); on the frontier of a parameter piece the critical orbit falls on a repelling cycle, so the parameter is good.
 
 ## 3. The doubt: condition 3
 
@@ -39,26 +39,37 @@ For one cycle condition 3 is not automatic. A point z behind −α_p (α_p the f
 
 So the hypotheses of (B) seem to hold widely, also in the satellite case. A tableau for the renormalized map f^p on a thickened piece is the alternative, if (B) turns out to be too weak.
 
+**This doubt is not touched by R2 and R3**: they prove that the puzzle exists and moves with the parameter, not that condition 3 holds.
+
+## 3a. What R2 and R3 changed against the sketch (update 202)
+
+* **Depth 0.** `RaySystem.mem_piece_iff`: two rays off the graph are in one piece exactly when no `Cut` by two rays with A_i = A_j. The stars are added one after the other; each one is taken together with the level curve {G = ρ},
+  so that the intersection in Janiszewski's theorem is this curve, which is connected. `RaySystem.mem_piece_congr`: so the pieces depend only on the angles and the pattern. This is the statement that replaces `sector_dichotomy` in R4.
+* **No smallest wake.** Nested wakes are not needed. 𝒲 is a component of the intersection of the wakes, one for every ray (`exists_domain_of_raySystem`). So 𝒲 has **finitely many roots** Y, not one: M ∩ cl 𝒲 ⊆ 𝒲 ∪ Y. In R6 the cut-off
+  near the root must be made for every point of Y (a finite product); c₀ ∉ Y, because c₀ ∈ 𝒲 and 𝒲 is open and in the wakes.
+* **A gap in the old tools, closed:** `exists_charPair` says only that the images of the two ends are off the sector. At a primitive cycle the angles at hand can be other orbits. `exists_charPair_off` has it for them too.
+* **Outside M** no fixed point of a branch is used. A composition of n branches of the inverse on {G < G(c)} has a derivative ≤ B qⁿ (`Comp.deriv_bound`: make each map steeper by 1 + ε along the orbit, then use the estimate of Cauchy). So all the
+  itineraries are treated at once.
+
 ## 4. Steps
 
 | step | content | from | size (guess) | risk |
 |---|---|---|---|---|
 | R1 | systems of rays: uniqueness, stability, existence for c ∈ M: **done, update 201** (`Mlc/Research/RaySystem.lean`) | `YoccozStar` | 550 lines | – |
-| R2 | the pattern A_i = A_j is locally constant: **done, update 201**; the graph is closed and invariant; the pieces of depth 0 | `YoccozDepth` | 500 lines | **middle** (not connected) |
-| R3 | the smallest wake; the system over the whole wake, inside M and outside | `YoccozStarOut`, `YoccozStarWake` | 600 lines | **middle** |
+| R2 | the pattern A_i = A_j is locally constant: **done, update 201**; the graph is closed and invariant; the pieces of depth 0: **done, update 202** (`RaySystemDepth.lean`) | `YoccozDepth` | 470 lines | – |
+| R3 | the domain 𝒲 of the parameters; the system over it, inside M and outside: **done, update 202** (`RaySystemOut.lean`, `RaySystemWake.lean`) | `YoccozStarOut`, `YoccozStarWake` | 800 lines | – |
 | R4 | pieces stay equal or different; the count; the energy | `YoccozJoint`, `YoccozCount`, `YoccozEnergy` | 1100 lines | low |
 | R5 | inner stays inner, with one star at a time | `YoccozInner` | 550 lines | middle |
 | R6 | the cut-offs, E = {c}, Lemma T: (B) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 750 lines | low |
 | R7 | an example: a real c that is renormalizable once and satisfies the hypotheses | `YoccozReal`, `YoccozExample` | 700 lines | middle |
 
-**Order:** R2, R3 (the two places where the idea can fail), then the rest. R7 is needed: without it (B) can be vacuous beyond (A).
+**Order:** R4, R5, R6 (R2 and R3, the two places where the idea could fail, are done), then R7. R7 is needed: without it (B) can be vacuous beyond (A).
 
 **Stop rules.**
 
-* If the proof of R2 or R3 fails, write it here and ask the owner.
 * Do not add an axiom. Do not state (B) with a hypothesis on the parameter plane.
 * If (B) is not in Lean after four sessions, stop and ask the owner.
 
 ## 5. Not checked
 
-That two wakes with a common point are nested is not looked up in the repository (tools to look at: `wake_subset_wake`, `Mlc/Research/TipWakes.lean`). The sizes are guesses. No literature search for a proof without straightening was made.
+The sizes are guesses. No literature search for a proof without straightening was made.
