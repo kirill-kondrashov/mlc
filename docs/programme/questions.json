@@ -927,7 +927,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3), and for every n >= 4 one primitive root of period n that is not real (the landing point of the parameter ray (2^(n-2) - 1)/(2^n - 1)); the other primitive roots are not included",
+   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3), and for every n >= 4 one primitive root of period n that is not real (the landing point of the parameter ray (2^(n-2) - 1)/(2^n - 1)), and the landing point of the parameter rays 13/31, 18/31, and every primitive root whose two angles satisfy the conditions of OddPull for some outer pair; the other primitive roots are not included",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/parabolic_parameters.md. The theorem is classical: Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Sections 4 and 5), has trivial fibers at the roots of all hyperbolic components",
@@ -953,7 +953,9 @@
     "done: characteristic pairs (Mlc/Research/CharacteristicPair.lean, exists_charPair, sameHalf_of_side). If two rational rays of f_c land together at a point whose orbit does not contain 0 and c, there is a pair of their images with c on its short side and no image of its ends inside, and its ends have one itinerary for every angle inside the pair",
     "done: a characteristic pair of angles gives a wake with its data (Mlc/Research/PairTransfer.lean, PairAngles.land_together, PairAngles.data_of_mem_wake, PairAngles.mem_wake_of_sideIn, exists_wake_of_landing_pair). The parameter rays a, b land together, and for every c in M in the wake the rays a, b of f_c land together, on a repelling cycle in the end, with c inside. The property is locally constant in c off finitely many landing points of parameter rays 2^j a, 2^j b: outside M rays that land at different points have different itineraries. So a pair of f_{c_0} that lands together gives the data over its whole wake, and c_0 is in this wake",
     "done: the pull-backs of a pair for any winding (Mlc/Research/OddPull.lean, OddPull.pairAngles, OddPull.exists_roots; Mlc/Research/OuterFibre.lean, sideIn_of_lands_together_odd). For 2^n theta = theta + m, 2^n theta' = theta' + m' the number m' - m is odd, and c is inside the pair if theta, theta' land together at a repelling point. The pull-backs are characteristic pairs by a proof on angles only",
-    "missing: the other primitive roots. It is open that every primitive root is the limit of the pull-backs of a pair of angles with the data of PullBase. See docs/plans/primitive_roots.md, part B"
+    "done: Lemma T at a primitive root from angles alone, for any winding (Mlc/Research/OddNest.lean, OddPull.nonempty_parameterRealization_of_angles). Let (theta, theta') be a characteristic pair of angles of the exact period n, not in one orbit of the doubling, inside a characteristic pair (a_0, b_0), and let the images of [a_1, theta], [theta', b_1] under 1, ..., n - 1 doublings not meet (a_0, b_0). Then the parameter rays theta, theta' land at one parameter, a primitive root of period n, and Lemma T holds there. New steps: the points f_c^j(c), 1 <= j < n, are not inside the pair 0 for c in M in the wake W_1 off the wake of theta, theta' (OddPull.iterate_not_side; the set of the other c is open with a finite frontier; Mlc/Research/IterateSide.lean), and the roots of the wakes are Misiurewicz parameters from some number on (OddPull.exists_shift)",
+    "done: the first example with a winding that is not 1 (Mlc/Research/OddExample.lean, nonempty_parameterRealization_thirteen): the parameter rays 13/31, 18/31, of period 5 and winding 5, with the pair (5/12, 7/12)",
+    "missing: the other primitive roots. It is open that every primitive root is the limit of the pull-backs of a pair of angles that satisfies OddPull. See docs/plans/primitive_roots_proof.md, section 4"
    ],
    "lean": [
     "Mlc/Foundations/FDynFixedRay.lean",
@@ -966,6 +968,9 @@
     "Mlc/Research/Airplane.lean",
     "Mlc/Research/AirplanePairs.lean",
     "Mlc/Research/CharacteristicPair.lean",
+    "Mlc/Research/IterateSide.lean",
+    "Mlc/Research/OddExample.lean",
+    "Mlc/Research/OddNest.lean",
     "Mlc/Research/OddPull.lean",
     "Mlc/Research/PairTransfer.lean",
     "Mlc/Research/ComplexPrimitive.lean",

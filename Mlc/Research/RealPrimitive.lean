@@ -60,7 +60,7 @@ theorem PullBase.exists_primRoot (B : PullBase r q a b x₀) (P : PairPull n r q
   obtain ⟨x, hx, W⟩ := B.exists_nest P
   obtain rfl := B.land_together P T hx W hM (W.mem_wake P T h₁) z z' hz hz'
   exact ⟨c₀, z, P.hn, minimalPeriod_of_two_rays hM P.hn hfix (by rw [hd]; exact one_ne_zero) ⟨m, T.per⟩ hex ⟨m + 1, T.per'⟩ horb hz hz',
-    hd, T.lt, T.len P, T.per, T.per', hex, hz, hz', h₁, h₂⟩
+    hd, T.lt, T.len P, T.per, ⟨m + 1, T.per'⟩, hex, hz, hz', h₁, h₂⟩
 
 /-- **Lemma T at the primitive root of a pair of angles.** The data are the pair `0` over its wake and arithmetic conditions on the angles. -/
 theorem PullBase.nonempty_parameterRealization (B : PullBase r q a b x₀) (P : PairPull n r q a b m) (T : PullLimit n a b θ θ' m)

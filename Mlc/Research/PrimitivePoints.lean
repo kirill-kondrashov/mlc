@@ -141,7 +141,7 @@ structure PrimRoot (c₀ z₀ : ℂ) (n : ℕ) (θ θ' : ℝ) (m : ℤ) : Prop w
   lt : θ < θ'
   len : θ' < θ + 1
   per : (2 : ℝ) ^ n * θ = θ + m
-  per' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)
+  per' : ∃ m' : ℤ, (2 : ℝ) ^ n * θ' = θ' + m'
   exact : ∀ i : ℕ, (∃ j : ℤ, (2 : ℝ) ^ i * θ = θ + j) → n ∣ i
   land : Lands c₀ θ z₀
   land' : Lands c₀ θ' z₀
@@ -198,7 +198,8 @@ theorem PrimRoot.exists_local (D : PrimRoot c₀ z₀ n θ θ' m) (H : ∀ᶠ c 
   have hn := D.hn
   obtain ⟨R, hR, r₀, T, hnear⟩ := exists_twoPts hn D.hmin D.mult
   have hθ : ∃ j : ℤ, (2 : ℝ) ^ n * θ = θ + j := ⟨m, D.per⟩
-  have hθ' : ∃ j : ℤ, (2 : ℝ) ^ n * θ' = θ' + j := ⟨m + 1, D.per'⟩
+  have hθ' : ∃ j : ℤ, (2 : ℝ) ^ n * θ' = θ' + j := D.per'
+  obtain ⟨m', hm'⟩ := D.per'
   -- the point `f^{n-i}(w)` is in the disc
   have hret : ∀ i ∈ Finset.range n, ∃ δ > 0, ∀ᶠ c in 𝓝 c₀, ∀ w, ‖w - (fc c₀)^[i] z₀‖ < δ → ‖(fc c)^[n - i] w - z₀‖ < R := fun i hi => by
     have h1 : ∀ᶠ p : ℂ × ℂ in 𝓝 (c₀, (fc c₀)^[i] z₀), ‖(fc p.1)^[n - i] p.2 - z₀‖ < R := by
@@ -222,7 +223,7 @@ theorem PrimRoot.exists_local (D : PrimRoot c₀ z₀ n θ θ' m) (H : ∀ᶠ c 
   · obtain ⟨h1, h2, -⟩ := K c (hs hc)
     have hpar : c ∉ {c : ℂ | ∃ z, (fc c)^[n] z = z ∧ deriv ((fc c)^[n]) z = 1} := fun h => h2 ⟨h, fun e => PrimRoot.not_mem_wake (e ▸ hcW)⟩
     obtain ⟨w, hw, hfix, hrep⟩ := landing_repelling_of_not_parabolic hcM hn D.per hpar
-    obtain ⟨w', hw', -, hrep'⟩ := landing_repelling_of_not_parabolic hcM hn D.per' hpar
+    obtain ⟨w', hw', -, hrep'⟩ := landing_repelling_of_not_parabolic hcM hn hm' hpar
     obtain rfl := h1 hcM hcW w w' hw hw'
     exact ⟨w, hcM, hcW, hw, hw', hrep, hfix⟩
   · obtain ⟨-, -, h3, h4, -⟩ := K c (hs hc)

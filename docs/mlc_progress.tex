@@ -622,7 +622,7 @@ the real points \(\zeta\), so by the theorem of Montel and the identity theorem 
 \texttt{nonempty\_parameterRealization\_quarter\_primitive}): \emph{for every \(n\ge4\) at the root of period \(n\) where the parameter rays
 \(\frac{2^{n-2}-1}{2^n-1}\) and \(\frac{2^{n-2}}{2^n-1}\) land.} For \(n=4\) the angles are \(\frac15,\frac4{15}\). They are limits of pull-backs of the one
 pair \((\frac{11}{56},\frac{15}{56})\), whose parameter rays land at the branch point \(x_1\). In its wake the rays \(\frac17,\frac27,\frac47\) land together at a
-repelling fixed point. If \(c_0\) were real, the ray \(1-\theta\) would land there too, but it is not in this wake. The other primitive roots are open here.
+repelling fixed point. If \(c_0\) were real, the ray \(1-\theta\) would land there too, but it is not in this wake. The other primitive roots are treated below.
 
 Two tools for them are in Lean. First, \emph{a parabolic landing point gives a parameter ray} (\texttt{FDynRayParam.lean},
 \texttt{exists\_paraRay\_lands\_of\_parabolic}): \emph{if the ray \(\theta\) of \(f_c\), \(c\in M\), \(2^d\theta\equiv\theta\), lands at a point with
@@ -646,6 +646,18 @@ repelling cycle bound, after some doublings, a wake that contains \(c_0\), with 
 \emph{Any winding} (\texttt{OddPull.lean}). Let \(2^n\theta=\theta+m\), \(2^n\theta'=\theta'+m'\). The earlier results ask for \(m'=m+1\), which is false for
 \(\frac{13}{31},\frac{18}{31}\), where \(m'=m+5\). For a characteristic pair \(m'-m\) is odd, and this is enough: the pull-backs of a pair around \((\theta,\theta')\) are
 characteristic pairs, by a proof on angles only, so each of them has its wake with its data.
+
+\textbf{Lemma~T from angles alone} (\texttt{OddNest.lean}, \texttt{OddPull.nonempty\_parameterRealization\_of\_angles}). \emph{Let \((\theta,\theta')\) be a
+characteristic pair of angles of the exact period \(n\), not in one orbit of the doubling, inside a characteristic pair \((a_0,b_0)\), with the pull-backs
+\((a_k,b_k)\). Let the images of \([a_1,\theta]\), \([\theta',b_1]\) under \(1,\dots,n-1\) doublings not meet \((a_0,b_0)\). Then the parameter rays
+\(\theta,\theta'\) land at one parameter \(c_0\), a primitive root of period \(n\), and Lemma~T holds at \(c_0\).} The winding is any number. Two steps
+are new. First, the tool for the outer part needs that \(f_c^j(c)\), \(1\le j<n\), is not inside the pair \(0\). For \(c\in M\) in the wake \(W_1\) of \((a_1,b_1)\),
+off the wake of \((\theta,\theta')\), this holds: the set of the other \(c\) is open, because a \(c'\notin M\) near it has an angle in
+\((a_1,\theta]\cup[\theta',b_1)\), and its frontier is finite, because there \(f_c^j(c)\) is the landing point of the ray \(a_0\). So it is empty. Second, the
+roots \(x_k\) of the wakes must be Misiurewicz parameters. The rays \(a_k,\theta,\theta'\) do not land at one parameter, since all rays at the parabolic cycle are
+in the orbits of \(\theta\) and \(\theta'\); it follows that \(x_k\ne x_0\) for some \(k\), and from there on the \(x_k\) are in \(W_0\) and fall on a repelling cycle.
+The first example is \(\frac{13}{31},\frac{18}{31}\) with the pair \((\frac5{12},\frac7{12})\) (\texttt{OddExample.lean}). It is open that every primitive root has such
+a pair \((a_0,b_0)\).
 
 
 \section{Expected methods}\label{sec:methods}

@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B): the place of w(c) in update 189 (`Mlc/Research/PrimitiveCycle.lean`); **the theorem for any n and infinitely many real primitive roots in update 190** (`Mlc/Research/PrimitiveNhd.lean`, `Mlc/Research/RealPrimitive.lean`); **the common landing point at c₀ and infinitely many roots that are not real in update 191** (`Mlc/Research/ComplexPrimitive.lean`). Open: the primitive roots whose pair of angles is not known; a proof on paper for all of them is in [`primitive_roots_proof.md`](primitive_roots_proof.md). Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B): the place of w(c) in update 189 (`Mlc/Research/PrimitiveCycle.lean`); **the theorem for any n and infinitely many real primitive roots in update 190** (`Mlc/Research/PrimitiveNhd.lean`, `Mlc/Research/RealPrimitive.lean`); **the common landing point at c₀ and infinitely many roots that are not real in update 191** (`Mlc/Research/ComplexPrimitive.lean`). **Lemma T from angles alone, for any winding, in update 194** (`Mlc/Research/OddNest.lean`). Open: the primitive roots whose pair of angles is not known; a proof on paper for all of them is in [`primitive_roots_proof.md`](primitive_roots_proof.md). Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -96,7 +96,7 @@ Data at c₀, of the exact period n:
 * **Roots that are not real: done** (`Mlc/Research/ComplexPrimitive.lean`). The pair (11/56, 15/56) at the branch point x₁ is a `PullBase` with r = q = 3 (`x1_pullBase`). For n ≥ 4 it gives the angles (2ⁿ⁻² − 1)/(2ⁿ − 1), 2ⁿ⁻²/(2ⁿ − 1);
   n = 4 is 1/5, 4/15.
 
-### Every primitive root: proof on paper; its sections 1–3 are in Lean (updates 192, 193)
+### Every primitive root: proof on paper; its sections 1–3 and 5 are in Lean (updates 192–194)
 
 The proof is in [`primitive_roots_proof.md`](primitive_roots_proof.md) (2026-12-24). It has no independent reader. In Lean: characteristic pairs (`Mlc/Research/CharacteristicPair.lean`; Lemma 1 was wrong on paper and is corrected) and "a parabolic landing point gives a parameter ray" (`Mlc/Foundations/FDynRayParam.lean`). Result of the session on paper:
 
@@ -104,6 +104,7 @@ The proof is in [`primitive_roots_proof.md`](primitive_roots_proof.md) (2026-12-
 * **Step 1 is a consequence of step 2**: two periodic rays appear as the limits of the pull-backs.
 * **Step 2** is a statement on f_{c₀} only: rational pairs separate the Fatou components of the parabolic cycle (section 4). It is the hardest part.
 * **Done (update 193):** Lemma 4 (`Mlc/Research/PairTransfer.lean`) and the pull-backs for any winding (`Mlc/Research/OddPull.lean`).
+* **Done (update 194):** Lemma T from angles alone, for any winding (`OddPull.nonempty_parameterRealization_of_angles`, `Mlc/Research/OddNest.lean`); the first example with the winding 5 is 13/31, 18/31. Open: section 4 of the proof, that every primitive root has such an outer pair.
 * **Correction:** `PairPull` and `PullLimit` are too narrow. The condition m′ = m + 1 is false for many primitive roots, for example 13/31, 18/31. The general case needs any m′ > m.
 * Schleicher's Lemma 5.1 is proved there with Hubbard trees; this proof does not use them.
 

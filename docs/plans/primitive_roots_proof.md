@@ -1,6 +1,6 @@
 # Every primitive root: the proof on paper
 
-Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 (update 192) and 3 (update 193) are in Lean; the rest is not.**
+Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 (update 192), 3 (update 193) and 5 (update 194) are in Lean; section 4 is not.**
 The names in code style exist in the repository; the statements marked **new** did not when this was written.
 
 **Theorem.** Let z₁ have the exact period n ≥ 2 for f = f_{c₀}, with the multiplier 1 over n. Then M has arbitrarily small connected neighbourhoods at c₀, so Lemma T holds at c₀.
@@ -118,7 +118,16 @@ Let the *strip* be f⁻¹(sector (θ, θ′)): it contains 0, and is bounded by 
 
 *In Lean (update 193):* P3 for any winding is `sideIn_of_lands_together_odd`: c is inside if and only if m′ − m is odd (Lean has "if"), and it is odd for a characteristic pair (`PairAngles.odd`).
 The pull-backs (a_k, b_k) are characteristic pairs by a proof on angles only (`OddPull.pairAngles`), from (C) and the two pairs (a₀, b₀), (θ, θ′); no ray of f_{c₀} is used. `OddPull.exists_roots` is step 1.
-The hypotheses of `OddPull` were checked on a computer for 13/31, 18/31 with the pair 5/12, 7/12 (exact arithmetic, 199 values of φ), not in Lean.
+
+*In Lean (update 194):* steps 1–6 from the data in `OddPull` (`Mlc/Research/OddNest.lean`, `OddPull.nonempty_parameterRealization_of_angles`); the hypotheses are on angles only: `OddPull`, the exact period of θ, and θ′ not in the orbit of θ.
+The example 13/31, 18/31 with the pair 5/12, 7/12 is `nonempty_parameterRealization_thirteen` (`Mlc/Research/OddExample.lean`). Changes against the text below:
+
+* **A gap in steps 1 and 6: the root x_0 of W_0 may be parabolic.** `WakeNest` needs x_{k+1} ≠ x_k, and P6 needs that the x_k are Misiurewicz parameters; the pull-back gives the data on W_k, not at x_k.
+  *Repair:* the parameter rays a_k, θ, θ′ do not land at one point (`false_of_common_root`: a_k would fall on the parabolic cycle, whose rays are in the orbits of θ, θ′, against `OffSector`). So c₁ ∈ W_k for all k. If x_k = x_0 for all k, step 4 with the exceptional set {x_0} gives x_0 = c₁, a contradiction.
+  So some x_K ≠ x_0, and then x_k ∈ W_0 for all k ≥ K: there a_0 falls on a repelling cycle. The nest starts at K (`exists_shift`).
+* Step 3 holds for every c ∈ M ∩ W₁ off W, c₁ included: near c₁ ∈ S₂ there would be points of the parameter ray θ, against (C) (`iterate_not_side`). The frontier of S₂ is finite, as f_c^{j+r+q}(c) = f_c^{j+r}(c) there. The openness of S₂ is a new lemma on the point f_c^j(c) (`Mlc/Research/IterateSide.lean`).
+* The pairs of (L) start at k = 1, as a_1 is not periodic (`not_per_one`), while a_0 may be.
+* Step 5 (c₀ = c₁) is about a given f_{c₀}. It is not in Lean yet; it belongs to E5.
 
 1. By 4b–4d, 4f and Lemma 4 there are the wakes W_k of (a_k, b_k), with W_{k+1} ⊂ W_k ∋ c₀ and all data of `WakeNest`. By Lemma 4′ θ, θ′ land at one parameter c₁, with the wake W.
 2. **P3 for any winding.** If θ, θ′ land together for f_c at a repelling point, c is inside: this means 2s_{n−1} > 1/2 (section 1), which depends on the angles only and is true for c₀.
@@ -142,8 +151,8 @@ The hypotheses of `OddPull` were checked on a computer for 13/31, 18/31 with the
 | E1 | Lemmas 1, 2 (angles) | 420 lines | **done** (update 192) |
 | E2 | Lemma 3 | 480 lines | **done** (update 192) |
 | E3 | Lemmas 4, 4′; P3 for any winding; remove m′ = m + 1 | 680 lines | **done** (update 193) |
-| E4 | section 5 with p₀, (C) as hypotheses: **the theorem from the data at c₀ alone** | 300 lines | low |
-| E5 | 4a–4d, 4f | 500 lines | many facts on arcs |
+| E4 | section 5 with p₀, (C) as hypotheses: **the theorem from angles alone** | 560 lines | **done** (update 194) |
+| E5 | 4a–4d, 4f, step 5 of section 5 | 500 lines | many facts on arcs |
 | E6 | 4e | 500 lines | **high** |
 
-After E4 a primitive root needs only a pair for the one map f_{c₀}, for example 13/31, 18/31. This is a registered result by itself. *Stop rule:* if E2 or the open set X ∖ S of Lemma 4 is not in Lean after one session each, write down where it stops. If E6 fails, close with E4 and E5 under the hypothesis d = n.
+After E4 a primitive root needs only a pair for the one map f_{c₀}. This is a registered result by itself. *Stop rule:* if E2 or the open set X ∖ S of Lemma 4 is not in Lean after one session each, write down where it stops. If E6 fails, close with E4 and E5 under the hypothesis d = n.

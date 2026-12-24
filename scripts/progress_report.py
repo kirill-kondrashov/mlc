@@ -222,6 +222,9 @@ SAME_HALF_THEOREM = re.compile(r"^\s*theorem\s+sameHalf_of_side\b", re.MULTILINE
 PAIR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+data_of_mem_wake\b", re.MULTILINE)
 LANDING_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_wake_of_landing_pair\b", re.MULTILINE)
 ODD_PULL_THEOREM = re.compile(r"^\s*theorem\s+pairAngles\b", re.MULTILINE)
+ODD_ITERATE_THEOREM = re.compile(r"^\s*theorem\s+iterate_not_side\b", re.MULTILINE)
+ODD_NEST_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_angles\b", re.MULTILINE)
+THIRTEEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_thirteen\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1488,6 +1491,14 @@ PROGRESS_MILESTONES = (
      LANDING_PAIR_THEOREM, 1),
     ("The pull-backs of a characteristic pair along a pair of periodic angles of any winding are characteristic pairs (a statement on angles)",
      ODD_PULL_THEOREM, 1),
+    ("The images of c are not inside the outer pair: for c in M in the wake W_1 of the pull-backs and off the wake W of theta, theta', the "
+     "points f_c^j(c), 1 <= j < n, are not inside the pair 0",
+     ODD_ITERATE_THEOREM, 1),
+    ("Lemma T at a primitive root from angles alone: the pull-backs of a characteristic pair along two periodic angles, with any winding, "
+     "give a parameter with a cycle of the exact period n and the multiplier 1, and Lemma T holds there",
+     ODD_NEST_THEOREM, 1),
+    ("Lemma T at the primitive root with the parameter rays 13/31, 18/31, of period 5 and winding 5",
+     THIRTEEN_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

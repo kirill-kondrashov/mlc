@@ -14,6 +14,7 @@ Let `θ < θ' < θ + 1`, `2ⁿθ = θ + m`, `2ⁿθ' = θ' + m + 1`, and let the
   rays are in `W`; and its frontier is finite.
 * **`WakeNest.outer_fibre`**: if the wakes `W_k ⊃ W` of a nest contain `c₀`, and `θ`, `θ'` land together for `c ∈ M ∩ ⋂ W_k` (at repelling
   points), then `⋂ (M ∩ cl W_k) ∖ W = {c₀}`. So the sets `(M ∩ cl W_k) ∖ W` shrink to `c₀` (`WakeNest.outer_shrink`).
+  `outer_fibre_of_finite` is the same for any sequence of wakes, with a finite exceptional set.
 * **`airplane_outer_fibre`**: this holds at `c₀ = -7/4`, for the pairs `3/7 - 1/(84 · 8^k)`, `4/7 + 1/(84 · 8^k)`.
 -/
 
@@ -24,14 +25,14 @@ namespace MLC.Quadratic
 
 noncomputable section
 
-variable {c c₀ : ℂ} {n : ℕ} {θ θ' : ℝ} {m : ℤ}
+variable {c c₀ : ℂ} {n : ℕ} {θ θ' : ℝ} {m m' : ℤ}
 
 /-! ## The critical value is inside the pair -/
 
 /-- **If the periodic rays `θ`, `θ'` land together at a repelling point and the winding `m' - m` is odd, `c` is inside the pair.** If the winding is even,
 `c` is outside (`not_side_double` for the rays `2^{n-1} θ`, `2^{n-1} θ'`). -/
 theorem sideIn_of_lands_together_odd (hc : c ∈ MandelbrotSet) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
-    {m' : ℤ} (hθ' : (2 : ℝ) ^ n * θ' = θ' + m') (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) {w : ℂ} (hw : Lands c θ w) (hw' : Lands c θ' w)
+    (hθ' : (2 : ℝ) ^ n * θ' = θ' + m') (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) {w : ℂ} (hw : Lands c θ w) (hw' : Lands c θ' w)
     (hrep : 1 < ‖deriv ((fc c)^[n]) w‖) : SideIn θ θ' θ θ' c ∧ SideData θ θ' c := by
   have hfix : (fc c)^[n] w = w := iterate_fixed_of_landing hc hθ hw
   have hcw : c ≠ w := by
@@ -100,7 +101,7 @@ theorem eq_empty_of_finite_frontier {U : Set ℂ} (hU : IsOpen U) (hb : Bornolog
 
 /-- **For `c ∈ M` off the closure of the wake the rays `θ`, `θ'` do not land together**, if `f_c^n` has no fixed point of multiplier `1`. -/
 theorem not_lands_together_off_wake (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
-    (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
+    (hθ' : (2 : ℝ) ^ n * θ' = θ' + m') (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
     (hc : c ∈ MandelbrotSet) (hcW : c ∉ closure (wake θ θ' c₀)) (hpar : ¬ ∃ z, (fc c)^[n] z = z ∧ deriv ((fc c)^[n]) z = 1) {w : ℂ}
     (hw : Lands c θ w) : ¬ Lands c θ' w := by
   intro hw'
@@ -119,7 +120,7 @@ theorem not_lands_together_off_wake (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' <
     rintro d ⟨hd, hdW, hdF, v, hv, hv'⟩
     obtain ⟨z, z', hz, -, hr, -⟩ := rep hd hdF
     rw [tendsto_nhds_unique hz hv] at hr
-    obtain ⟨hS, hD⟩ := sideIn_of_lands_together hd hn h12 h21 hθ hθ' hv hv' hr
+    obtain ⟨hS, hD⟩ := sideIn_of_lands_together_odd hd hn h12 h21 hθ hθ' hodd hv hv' hr
     filter_upwards [sideOn_eventually_of_mem h12 h21 (Or.inl ⟨rfl, rfl⟩) hd hD (Or.inl ⟨hd, hS⟩), isClosed_closure.isOpen_compl.mem_nhds hdW,
       hFf.isClosed.isOpen_compl.mem_nhds hdF] with e h1 h2 h3
     rcases h1 with ⟨heM, u, φ, s, hu, hu', -⟩ | ⟨heM, ξ, r, hr, rfl, l, hl1, hl2⟩
@@ -151,6 +152,38 @@ theorem not_lands_together_off_wake (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' <
 
 /-! ## The outer fibre -/
 
+/-- **The outer fibre is one point**, for any sequence of wakes: `H` says that `θ`, `θ'` land together for the `c ∈ M` in the closures of all the wakes,
+off a finite set `E`. -/
+theorem outer_fibre_of_finite {a b : ℕ → ℝ} {x : ℕ → ℂ} (hl : ∀ k, Tendsto (paraRay (a k)) (𝓝[>] 1) (𝓝 (x k)))
+    (hr : ∀ k, Tendsto (paraRay (b k)) (𝓝[>] 1) (𝓝 (x k))) (hanti : Antitone fun k => MandelbrotSet ∩ closure (wake (a k) (b k) (x k)))
+    (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m) (hθ' : (2 : ℝ) ^ n * θ' = θ' + m')
+    (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
+    (h0 : ∀ k, c₀ ∈ closure (wake (a k) (b k) (x k))) {E : Set ℂ} (hE : E.Finite)
+    (H : ∀ c ∈ MandelbrotSet, (∀ k, c ∈ closure (wake (a k) (b k) (x k))) → c ∉ E → ∀ w w', Lands c θ w → Lands c θ' w' → w = w') :
+    ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ = {c₀} := by
+  have hc₀ := mem_mandelbrot_of_tendsto h₁
+  have hWo := isOpen_wake h₁ h₂
+  have hc₀W : c₀ ∉ wake θ θ' c₀ := fun h => wake_subset_compl h (Or.inl rfl)
+  have hmem : c₀ ∈ ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ := mem_iInter.2 fun k => ⟨⟨hc₀, h0 k⟩, hc₀W⟩
+  have hK : ∀ k, IsCompact (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) := fun k => isCompact_mandelbrot.inter_right isClosed_closure
+  have hconn : IsPreconnected (⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀) :=
+    isPreconnected_iInter_antitone (fun i j hij => sdiff_subset_sdiff_left (hanti hij)) (fun k => (hK k).diff hWo) fun k =>
+      isPreconnected_diff_of_frontier (hK k).isClosed (isPreconnected_mandelbrot_inter_closure_wake (hl k) (hr k)) hWo
+        (fun y hy => frontier_wake_inter_mandelbrot h₁ h₂ ⟨hy.1, hy.2.1⟩) ⟨hc₀, h0 k⟩ hc₀W
+  have hfin : (⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀).Finite := by
+    refine (((finite_parabolic hn).insert c₀).union hE).subset fun c hc => ?_
+    rw [mem_iInter] at hc
+    have hcM := (hc 0).1.1
+    by_contra hcon
+    rw [mem_union, mem_insert_iff, not_or, not_or] at hcon
+    obtain ⟨⟨hcc, hcF⟩, hcE⟩ := hcon
+    obtain ⟨z, hz, -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ hcF
+    obtain ⟨z', hz', -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ' hcF
+    have e := H c hcM (fun k => (hc k).1.2) hcE z z' hz hz'
+    refine not_lands_together_off_wake hn h12 h21 hθ hθ' hodd h₁ h₂ hcM (fun h => hcc ?_) hcF hz (e ▸ hz')
+    exact frontier_wake_inter_mandelbrot h₁ h₂ ⟨⟨h, by rw [hWo.interior_eq]; exact (hc 0).2⟩, hcM⟩
+  exact (subsingleton_of_finite_preconnected hconn hfin).eq_singleton_of_mem hmem
+
 namespace WakeNest
 
 variable {a b : ℕ → ℝ} {x : ℕ → ℂ}
@@ -168,32 +201,12 @@ lemma mem_of_mem_closure (W : WakeNest n a b x) (hc : c ∈ MandelbrotSet) (h : 
 
 /-- **The outer fibre is one point.** -/
 theorem outer_fibre (W : WakeNest n a b x) (hn : 1 ≤ n) (h12 : θ < θ') (h21 : θ' < θ + 1) (hθ : (2 : ℝ) ^ n * θ = θ + m)
-    (hθ' : (2 : ℝ) ^ n * θ' = θ' + (m + 1 : ℤ)) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
-    (h0 : ∀ k, c₀ ∈ wake (a k) (b k) (x k))
+    (hθ' : (2 : ℝ) ^ n * θ' = θ' + m') (hodd : ∃ s : ℤ, m' = m + 2 * s + 1) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀))
+    (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀)) (h0 : ∀ k, c₀ ∈ wake (a k) (b k) (x k))
     (H : ∀ c ∈ MandelbrotSet, (∀ k, c ∈ wake (a k) (b k) (x k)) → ∀ w w', Lands c θ w → Lands c θ' w' → w = w') :
-    ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ = {c₀} := by
-  have hc₀ := mem_mandelbrot_of_tendsto h₁
-  have hWo := isOpen_wake h₁ h₂
-  have hc₀W : c₀ ∉ wake θ θ' c₀ := fun h => wake_subset_compl h (Or.inl rfl)
-  have hmem : c₀ ∈ ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ :=
-    mem_iInter.2 fun k => ⟨⟨hc₀, subset_closure (h0 k)⟩, hc₀W⟩
-  have hK : ∀ k, IsCompact (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) := fun k => isCompact_mandelbrot.inter_right isClosed_closure
-  have hconn : IsPreconnected (⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀) :=
-    isPreconnected_iInter_antitone (fun i j hij => sdiff_subset_sdiff_left (W.closure_anti hij)) (fun k => (hK k).diff hWo) fun k =>
-      isPreconnected_diff_of_frontier (hK k).isClosed (isPreconnected_mandelbrot_inter_closure_wake (W.land_left k) (W.land_right k)) hWo
-        (fun y hy => frontier_wake_inter_mandelbrot h₁ h₂ ⟨hy.1, hy.2.1⟩) ⟨hc₀, subset_closure (h0 k)⟩ hc₀W
-  have hfin : (⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀).Finite := by
-    refine ((finite_parabolic hn).insert c₀).subset fun c hc => ?_
-    rw [mem_iInter] at hc
-    have hcM := (hc 0).1.1
-    by_contra hcon
-    rw [mem_insert_iff, not_or] at hcon
-    obtain ⟨z, hz, -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ hcon.2
-    obtain ⟨z', hz', -, -⟩ := landing_repelling_of_not_parabolic hcM hn hθ' hcon.2
-    have e := H c hcM (W.mem_of_mem_closure hcM fun k => (hc k).1.2) z z' hz hz'
-    refine not_lands_together_off_wake hn h12 h21 hθ hθ' h₁ h₂ hcM (fun h => hcon.1 ?_) hcon.2 hz (e ▸ hz')
-    exact frontier_wake_inter_mandelbrot h₁ h₂ ⟨⟨h, by rw [hWo.interior_eq]; exact (hc 0).2⟩, hcM⟩
-  exact (subsingleton_of_finite_preconnected hconn hfin).eq_singleton_of_mem hmem
+    ⋂ k, (MandelbrotSet ∩ closure (wake (a k) (b k) (x k))) \ wake θ θ' c₀ = {c₀} :=
+  outer_fibre_of_finite W.land_left W.land_right W.closure_anti hn h12 h21 hθ hθ' hodd h₁ h₂ (fun k => subset_closure (h0 k)) finite_empty
+    fun c hc hcl _ => H c hc (W.mem_of_mem_closure hc hcl)
 
 /-- **The outer parts `(M ∩ cl W_k) ∖ W` shrink to `c₀`.** -/
 theorem outer_shrink (W : WakeNest n a b x) (h₁ : Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 c₀)) (h₂ : Tendsto (paraRay θ') (𝓝[>] 1) (𝓝 c₀))
@@ -216,7 +229,7 @@ theorem airplane_outer_fibre : ∃ x : ℕ → ℂ, WakeNest 3 airA airB x ∧ (
     ∀ ε > 0, ∃ k, (MandelbrotSet ∩ closure (wake (airA k) (airB k) (x k))) \ wake (3 / 7) (4 / 7) (-7 / 4) ⊆ ball (-7 / 4) ε := by
   obtain ⟨x, W, h0, hsub, H⟩ := exists_airplane_nest
   obtain ⟨h₁, h₂⟩ := airplane_rays
-  have hI := W.outer_fibre (m := 3) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) h₁ h₂ h0 H
+  have hI := W.outer_fibre (m := 3) (m' := 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨0, by norm_num⟩ h₁ h₂ h0 H
   exact ⟨x, W, h0, hsub, hI, fun ε hε => W.outer_shrink h₁ h₂ hI hε⟩
 
 end
