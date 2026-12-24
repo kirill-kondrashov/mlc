@@ -1,6 +1,6 @@
 # Plan: Lemma T at the primitive roots, first at c = −7/4
 
-**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B): the place of w(c) in update 189 (`Mlc/Research/PrimitiveCycle.lean`); **the theorem for any n and infinitely many real primitive roots in update 190** (`Mlc/Research/PrimitiveNhd.lean`, `Mlc/Research/RealPrimitive.lean`); **the common landing point at c₀ and infinitely many roots that are not real in update 191** (`Mlc/Research/ComplexPrimitive.lean`). Open: the primitive roots whose pair of angles is not known. Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: part (A) is done.** (L) in update 185 (`Mlc/Research/StripBranch.lean`), P1 and P2b in update 186 (`Mlc/Research/WakePullback.lean` for any n, `Mlc/Research/AirplanePairs.lean`), P3 and P4 in update 187 (`Mlc/Research/OuterFibre.lean`), **P5 and P6 in update 188** (`Mlc/Research/InnerCycle.lean`, `Mlc/Research/Airplane.lean`). Part (B): the place of w(c) in update 189 (`Mlc/Research/PrimitiveCycle.lean`); **the theorem for any n and infinitely many real primitive roots in update 190** (`Mlc/Research/PrimitiveNhd.lean`, `Mlc/Research/RealPrimitive.lean`); **the common landing point at c₀ and infinitely many roots that are not real in update 191** (`Mlc/Research/ComplexPrimitive.lean`). Open: the primitive roots whose pair of angles is not known; a proof on paper for all of them is in [`primitive_roots_proof.md`](primitive_roots_proof.md). Question Q41, the part that is left. Branch `lemma_t_misiurewicz`. Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 The plan before it is [`parabolic_parameters.md`](parabolic_parameters.md) (the cusp and the satellite roots, done).
 
 **Goal.**
@@ -84,7 +84,7 @@ Data at c₀, of the exact period n:
   the dynamical rays θ, θ′ land together, with the sector (θ, θ′) of ℂ ∖ M; and the rest. The second one is open: a limit c ∈ M of points of the sector is in all W_k, and there the rays land together by (L).
 * **The exact period: done** (`minimalPeriod_of_two_rays`). If θ has the exact period n and θ′ is not in its orbit, the common landing point has the exact period n. Otherwise no ray at the cycle is fixed by the first return (`RayPortrait.fixed_of_fixed`), so all rays are one orbit.
 * **The family: done** (`nonempty_parameterRealization_real_primitive`). The pull-backs of the *one* pair (5/12, 7/12) by n doublings converge to θ_n = (2ⁿ⁻¹ − 1)/(2ⁿ − 1), 1 − θ_n, for every n ≥ 3. So the "second example" (period 4: 7/15, 8/15) needed no new pair.
-* Points 1 and 3 for *every* primitive root need the theorem that characteristic pairs are limits of Misiurewicz pairs (Schleicher, Lemma 5.1). There is no plan for it here.
+* Points 1 and 3 for *every* primitive root need the theorem that characteristic pairs are limits of Misiurewicz pairs (Schleicher, Lemma 5.1). A proof on paper is in [`primitive_roots_proof.md`](primitive_roots_proof.md).
 
 ### The common landing point at c₀: done (update 191)
 
@@ -96,16 +96,15 @@ Data at c₀, of the exact period n:
 * **Roots that are not real: done** (`Mlc/Research/ComplexPrimitive.lean`). The pair (11/56, 15/56) at the branch point x₁ is a `PullBase` with r = q = 3 (`x1_pullBase`). For n ≥ 4 it gives the angles (2ⁿ⁻² − 1)/(2ⁿ − 1), 2ⁿ⁻²/(2ⁿ − 1);
   n = 4 is 1/5, 4/15.
 
-### Every primitive root: open
+### Every primitive root: proof on paper, not in Lean
 
-To show: for every primitive root c₀ of period n there is a pair with `PullBase`, `PairPull`, `PullLimit`. No proof is written; the split into steps is:
+The proof is in [`primitive_roots_proof.md`](primitive_roots_proof.md) (2026-12-24). It has no independent reader. Result of the session:
 
-1. *At c₀:* exactly two rays θ < θ′ of period n land at one point z₀ of the parabolic cycle, c₀ is in their sector, and the parameter rays θ, θ′ land at c₀. (`parabolic_rays` gives at most two orbits of rays. That there are two, for multiplier 1 and n ≥ 2, is not in Lean.)
-2. *A pair of preperiodic angles* a_0 < θ < θ′ < b_0 that lands together for c₀, with the pull-backs a_k ↗ θ, b_k ↘ θ′ and the conditions `out`, `OffSector`.
-3. *`PullBase`:* the parameter rays a_0, b_0 land together, and the tail of the pair lands together at a repelling point for **every** c in M in the closed wake.
-
-**Check first: step 3.** In the two examples the tail is a cycle of rays at the fixed point α, and the wake is inside a limb, where these rays are known. In general the tail is on a cycle of a higher period, and its rays must be stable over the whole wake.
-If this needs an induction over the wakes, look for a smaller wake first: only the pairs k ≥ k₀ are used, so it is enough to have the data near c₀. Source: Schleicher, Lemma 5.1, <https://arxiv.org/abs/math/9902155>.
+* **Step 3 (`PullBase` over the wake) has a proof without an induction over the wakes.** The set of the parameters where a pair of rays lands together with c inside is clopen off finitely many points; outside M this is `landing_eq_of_itineraries`. So a pair of f_{c₀} alone gives the data over its whole wake (Lemma 4).
+* **Step 1 is a consequence of step 2**: two periodic rays appear as the limits of the pull-backs.
+* **Step 2** is a statement on f_{c₀} only: rational pairs separate the Fatou components of the parabolic cycle (section 4). It is the hardest part.
+* **Correction:** `PairPull` and `PullLimit` are too narrow. The condition m′ = m + 1 is false for many primitive roots, for example 13/31, 18/31. The general case needs any m′ > m.
+* Schleicher's Lemma 5.1 is proved there with Hubbard trees; this proof does not use them.
 
 ## Feasibility (checked 2026-12-23)
 
