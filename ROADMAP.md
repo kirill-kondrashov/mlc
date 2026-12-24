@@ -1151,6 +1151,9 @@ series, also when nothing was found.
    missing, and correct the claims "absent from Mathlib" of this roadmap that Tau Ceti makes obsolete.
 4. *Repeat* at every update of the two pinned versions.
 
+Other Lean repositories (among them one with the measurable Riemann mapping theorem), the conditions for including them and the
+steps are in [`docs/plans/external_libraries.md`](docs/plans/external_libraries.md).
+
 ### Attack plans
 
 Each lemma is attacked separately; its proof lowers the uncertainty of every class that
