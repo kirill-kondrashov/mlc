@@ -247,6 +247,7 @@ PARA_SHRINK_THEOREM = re.compile(r"^\s*theorem\s+iInter_closure_eq\b", re.MULTIL
 YOCCOZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_yoccoz\b", re.MULTILINE)
 YOCCOZ_TIP_THEOREM = re.compile(r"^\s*theorem\s+yoccozParam_neg_two\b", re.MULTILINE)
 YOCCOZ_REAL_THEOREM = re.compile(r"^\s*theorem\s+not_countable_real_parameterRealization\b", re.MULTILINE)
+RAY_SYSTEM_THEOREM = re.compile(r"^\s*theorem\s+RaySystem\.stable_pattern\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1577,6 +1578,9 @@ PROGRESS_MILESTONES = (
     ("Lemma T holds at uncountably many real parameters with an infinite critical orbit: they satisfy the hypotheses of the theorem of Yoccoz, and "
      "are found by nested intervals",
      YOCCOZ_REAL_THEOREM, 1),
+    ("The rays at finitely many repelling cycles move continuously with the parameter, uniformly up to the landing points, and the same rays land "
+     "together for nearby parameters",
+     RAY_SYSTEM_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

@@ -727,6 +727,11 @@ meet the rays. The hypotheses hold if the letters of \(c,f_c(c),\dots\) are \(AB
 blocks occurs: this follows by the intermediate value theorem on nested intervals of parameters, and the parameter determines the sequence. If there are also arbitrarily long runs of
 \(CA\), the critical orbit is infinite. That these \(c\) have no indifferent cycle is not proved in Lean.
 
+\emph{The next step} is the parameters that are finitely many times renormalizable; Lemma~T is not proved for them. The plan is to replace the rays at \(\alpha\) by the rays at
+finitely many repelling cycles, and not to use the straightening. The first part is in Lean (\texttt{RaySystem.lean}, \texttt{RaySystem.stable\_pattern}): these rays move
+continuously with the parameter, uniformly up to the landing points, and the same rays land together for nearby parameters. One step of \(f\) need not expand at a point of a cycle; it
+does in the metric of the weights \(w(x)=\sum_{j<p}1/|(f^j)'(x)|\).
+
 
 \section{Expected methods}\label{sec:methods}
 
