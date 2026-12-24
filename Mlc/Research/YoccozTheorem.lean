@@ -225,7 +225,7 @@ theorem AlphaPair.nonempty_parameterRealization (H : AlphaPair a b p y) (hstar :
       push_cast; exact le_rfl
     · simp only [h1, ite_false]; exact zero_le
   have hI := H.iInter_closure_eq hstar hρ hc hcW hcn N (D := D) (fun k => Nat.one_le_two_pow)
-    (fun k w => H.encard_paraPiece_le_critCount hstar hρ hc S hcn N k w) hdiv
+    (fun k w => H.encard_paraPiece_le_critCount hstar hρ hc hcW S hcn N k w) hdiv
   exact MLC.Research.nonempty_parameterRealization_of_openBasis (H.exists_open_connected hstar hρ hc hcW hcn hI) bud
 
 /-- **Lemma T at the parameters that are not renormalizable** (the theorem of Yoccoz in the parameter plane). Let the rays of the cycle of `q`, at least

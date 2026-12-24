@@ -1,6 +1,6 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: active, chosen by the owner on 2026-12-24. R1 is in Lean (update 201), R2 and R3 too (update 202). The rest is a sketch on paper, without an independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: active, chosen by the owner on 2026-12-24. R1 is in Lean (update 201), R2 and R3 (update 202) and R4 (update 203) too. The rest is a sketch on paper, without an independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
@@ -51,6 +51,12 @@ So the hypotheses of (B) seem to hold widely, also in the satellite case. A tabl
 * **Outside M** no fixed point of a branch is used. A composition of n branches of the inverse on {G < G(c)} has a derivative ≤ B qⁿ (`Comp.deriv_bound`: make each map steeper by 1 + ε along the orbit, then use the estimate of Cauchy). So all the
   itineraries are treated at once.
 
+## 3b. No second copy (update 203)
+
+`GraphFamily W Γ Θ` has the properties of the graphs that the proofs of `YoccozJoint`, `YoccozCount` and `YoccozEnergy` use. The proofs are now stated for it, and both the star at α (`starFamily`) and the rays at
+finitely many cycles (`raySystemFamily`, `exists_raySystemFamily`) are examples. The count also needs that W is a union of whole parameter rays off M (`RayClosed`). Use the same way for R5 and R6: what is stated for
+`AlphaPair` in `YoccozCut` and `YoccozPoint` uses the wake only by its roots.
+
 ## 4. Steps
 
 | step | content | from | size (guess) | risk |
@@ -58,12 +64,12 @@ So the hypotheses of (B) seem to hold widely, also in the satellite case. A tabl
 | R1 | systems of rays: uniqueness, stability, existence for c ∈ M: **done, update 201** (`Mlc/Research/RaySystem.lean`) | `YoccozStar` | 550 lines | – |
 | R2 | the pattern A_i = A_j is locally constant: **done, update 201**; the graph is closed and invariant; the pieces of depth 0: **done, update 202** (`RaySystemDepth.lean`) | `YoccozDepth` | 470 lines | – |
 | R3 | the domain 𝒲 of the parameters; the system over it, inside M and outside: **done, update 202** (`RaySystemOut.lean`, `RaySystemWake.lean`) | `YoccozStarOut`, `YoccozStarWake` | 800 lines | – |
-| R4 | pieces stay equal or different; the count; the energy | `YoccozJoint`, `YoccozCount`, `YoccozEnergy` | 1100 lines | low |
+| R4 | pieces stay equal or different; the count; the energy: **done, update 203** (`GraphFamily.lean`, `RaySystemFamily.lean`; section 3b) | `YoccozJoint`, `YoccozCount`, `YoccozEnergy` | 450 new lines | – |
 | R5 | inner stays inner, with one star at a time | `YoccozInner` | 550 lines | middle |
 | R6 | the cut-offs, E = {c}, Lemma T: (B) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 750 lines | low |
 | R7 | an example: a real c that is renormalizable once and satisfies the hypotheses | `YoccozReal`, `YoccozExample` | 700 lines | middle |
 
-**Order:** R4, R5, R6 (R2 and R3, the two places where the idea could fail, are done), then R7. R7 is needed: without it (B) can be vacuous beyond (A).
+**Order:** R5, R6 (R2 and R3, the two places where the idea could fail, are done, and R4), then R7. R7 is needed: without it (B) can be vacuous beyond (A).
 
 **Stop rules.**
 

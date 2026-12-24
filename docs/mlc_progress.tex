@@ -736,7 +736,12 @@ The graph of these rays is not connected. Two rays are in one piece of depth \(0
 (\texttt{RaySystem.mem\_piece\_iff}); the proof is by Janiszewski's theorem. If at least two rays land at every point, and the critical value is not one of the points, the rays land in
 the same pattern for all parameters of an open connected set \(\mathcal W\ni c\), inside \(M\) and outside, and finitely many points bound \(\mathcal W\) in \(M\)
 (\texttt{exists\_domain\_of\_raySystem}). Outside \(M\) the landing follows from a contraction: a composition of \(n\) branches of \(f^{-1}\) on \(\{G<G(c)\}\) has a derivative of at
-most \(Bq^n\), \(q<1\), by the estimate of Cauchy. The rest of the plan is not proved.
+most \(Bq^n\), \(q<1\), by the estimate of Cauchy.
+
+The count outside \(K\) and the estimate of the energy use few properties of the graph: it is closed, also jointly in \(c\) and the point, it is invariant, it consists of rays, and the
+pieces of depth \(0\) of the rays do not depend on the parameter. They are now proved for every family of graphs with these properties (\texttt{GraphFamily.lean},
+\texttt{YoccozCount.lean}, \texttt{YoccozEnergy.lean}), and the rays at finitely many repelling cycles are such a family over \(\mathcal W\)
+(\texttt{exists\_raySystemFamily}). The rest of the plan is not proved.
 
 
 \section{Expected methods}\label{sec:methods}

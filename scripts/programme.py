@@ -126,6 +126,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.RaySystem.exists_ray_point",
     "MLC.Quadratic.RaySystem.mem_piece_congr",
     "MLC.Quadratic.exists_domain_of_raySystem",
+    "MLC.Quadratic.exists_raySystemFamily",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

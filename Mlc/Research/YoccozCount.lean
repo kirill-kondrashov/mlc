@@ -3,15 +3,17 @@ import Mlc.Research.YoccozJoint
 /-!
 # The parameter pieces and the count outside `K`
 
-Over the wake of an `AlphaPair` let `Q_n` be the set of the `c` with the critical value `c` in the domain of depth `n` of `f_c`. The *parameter piece*
+Over the wake of an `AlphaPair`, or for any `GraphFamily` over `W`, let `Q_n` be the set of the `c` with the critical value `c` in the domain of depth `n` of `f_c`. The *parameter piece*
 `𝒫_n` is the component of `Q_n` that contains `c₀`.
 
-* `AlphaPair.isOpen_paraPiece`, `AlphaPair.mem_paraDom_of_closure`: `𝒫_n` is open, and closed in `Q_n`.
-* **`AlphaPair.ray_mem_piece`**: if the point of `𝒫_n` with the exterior coordinate `ζ` is off `M`, the point of `f_{c₀}` with the coordinate `ζ` is in the
-  piece `P_n(c₀)` of the critical value.
-* **`AlphaPair.encard_paraPiece_le`** (the count): `Φ_M(c)^(2^k) = w` has in `𝒫_n ∖ M` at most as many solutions as `f_{c₀}^k(y) = v` has in `P_n(c₀)`.
+* `GraphFamily.isOpen_famParaPiece`, `GraphFamily.mem_famParaPiece_of_closure`: `𝒫_n` is open, and closed in `Q_n`.
+* **`GraphFamily.ray_mem_famPiece`**: if the point of `𝒫_n` with the exterior coordinate `ζ` is off `M`, the point of `f_{c₀}` with the coordinate `ζ` is
+  in the piece `P_n(c₀)` of the critical value.
+* **`GraphFamily.encard_famParaPiece_le`** (the count): `Φ_M(c)^(2^k) = w` has in `𝒫_n ∖ M` at most as many solutions as `f_{c₀}^k(y) = v` has in
+  `P_n(c₀)`.
 * `encard_iterate_fibre_le`: this number is at most `2^v`, where `v` is the number of the pieces on the orbit that contain the critical point
   (`critCount`).
+* `AlphaPair.encard_paraPiece_le_critCount`: the count for the star at `α`.
 
 This is Lemma 3 of `docs/plans/yoccoz_theorem_proof.md`, step Y3 of `docs/plans/yoccoz_theorem.md`.
 -/
@@ -32,6 +34,15 @@ def paraDom (a : ℝ) (p : ℕ) (ρ : ℝ) (W : Set ℂ) (n : ℕ) : Set ℂ := 
 
 /-- **The parameter piece `𝒫_n`** of `c₀`. -/
 def paraPiece (a : ℝ) (p : ℕ) (ρ : ℝ) (W : Set ℂ) (n : ℕ) (c₀ : ℂ) : Set ℂ := connectedComponentIn (paraDom a p ρ W n) c₀
+
+/-- The parameter domain `Q_n` of a family of graphs. -/
+def famParaDom (Γ : ℂ → Set ℂ) (ρ : ℝ) (W : Set ℂ) (n : ℕ) : Set ℂ := {c | c ∈ W ∧ (c, c) ∈ famDom Γ ρ n}
+
+/-- The parameter piece `𝒫_n` of `c₀` for a family of graphs. -/
+def famParaPiece (Γ : ℂ → Set ℂ) (ρ : ℝ) (W : Set ℂ) (n : ℕ) (c₀ : ℂ) : Set ℂ := connectedComponentIn (famParaDom Γ ρ W n) c₀
+
+/-- `W` contains whole parameter rays. -/
+def RayClosed (W : Set ℂ) : Prop := ∀ ξ r r' : ℝ, 1 < r → 1 < r' → paraRay ξ r ∈ W → paraRay ξ r' ∈ W
 
 /-! ## The push along the parameter rays -/
 
@@ -98,116 +109,108 @@ lemma continuous_paraPush {r : ℝ} (hr : 1 < r) : Continuous (paraPush r) := by
     have h1 := one_lt_norm_phiMExt hM
     refine max_lt ?_ ?_ <;> nlinarith
 
-namespace AlphaPair
-
-variable (H : AlphaPair a b p y)
-include H
-
-omit H in
 lemma eG_lt_of_ray {ξ r : ℝ} (hr : 1 < r) : eG (paraRay ξ r) < r := (exterior_levels hr rfl).2.2.1
 
-omit H in
+namespace GraphFamily
+
+variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop}
+
 /-- The points of `𝒯_n` on a dynamical ray. -/
-lemma dynRay_mem_jointDom_iff (hS : ∃ E α, Star c a p E α) {n : ℕ} {φ s : ℝ} (hs : eG c < s) :
-    (c, dynRay c φ s) ∈ jointDom a p ρ n ↔ 2 ^ n * Real.log s < ρ ∧ ¬ StarAngle a (2 ^ n * φ) := by
-  obtain ⟨E, α, h⟩ := hS
+lemma dynRay_mem_famDom_iff (F : GraphFamily W Γ Θ) (hc : c ∈ W) {n : ℕ} {φ s : ℝ} (hs : eG c < s) :
+    (c, dynRay c φ s) ∈ famDom Γ ρ n ↔ 2 ^ n * Real.log s < ρ ∧ ¬ Θ (2 ^ n * φ) := by
   have h1 : eG c < s ^ 2 ^ n := hs.trans_le (le_self_pow₀ ((one_le_eG c).trans hs.le) (by positivity))
-  unfold jointDom
+  unfold famDom
   simp only [mem_ofPred_eq]
-  rw [iterate_dynRay c n _ _ hs, green_dynRay h1, h.dynRay_mem_graph h1, Real.log_pow]
+  rw [iterate_dynRay c n _ _ hs, green_dynRay h1, F.ray c hc _ _ h1, Real.log_pow]
   push_cast
   rfl
 
 /-- The parameters of the exterior of `M` in `Q_n`. -/
-lemma paraRay_mem_paraDom_iff (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {n : ℕ} {ξ r : ℝ} (h1 : a < ξ) (h2 : ξ < b) (hr : 1 < r) :
-    paraRay ξ r ∈ paraDom a p ρ (wake a b y) n ↔ 2 ^ n * Real.log r < ρ ∧ ¬ StarAngle a (2 ^ n * ξ) := by
-  have hW : paraRay ξ r ∈ wake a b y := paraSector_subset_wake H.pair.lt H.pair.len (mem_mandelbrot_of_tendsto H.land₁) ⟨(ξ, r), ⟨⟨h1, h2⟩, hr⟩, rfl⟩
-  have := dynRay_mem_jointDom_iff (ρ := ρ) (n := n) (hstar _ hW) (φ := ξ) (eG_lt_of_ray (ξ := ξ) hr)
+lemma paraRay_mem_famParaDom_iff (F : GraphFamily W Γ Θ) {n : ℕ} {ξ r : ℝ} (hr : 1 < r) (hW : paraRay ξ r ∈ W) :
+    paraRay ξ r ∈ famParaDom Γ ρ W n ↔ 2 ^ n * Real.log r < ρ ∧ ¬ Θ (2 ^ n * ξ) := by
+  have := F.dynRay_mem_famDom_iff (ρ := ρ) (n := n) hW (φ := ξ) (eG_lt_of_ray (ξ := ξ) hr)
   rw [dynRay_paraRay hr] at this
   exact ⟨fun h => this.1 h.2, fun h => ⟨hW, this.2 h⟩⟩
 
-lemma isOpen_paraDom (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (n : ℕ) : IsOpen (paraDom a p ρ (wake a b y) n) := by
+lemma isOpen_famParaDom (F : GraphFamily W Γ Θ) (n : ℕ) : IsOpen (famParaDom Γ ρ W n) := by
   rw [isOpen_iff_mem_nhds]
   rintro c ⟨hcW, hc⟩
-  obtain ⟨E, α, h⟩ := hstar c hcW
-  have h1 := ((continuous_id.prodMk continuous_id).tendsto c).eventually (h.eventually_mem_jointDom H.pair.hp hc)
-  filter_upwards [(isOpen_wake H.land₁ H.land₂).mem_nhds hcW, h1] with d d1 d2 using ⟨d1, d2⟩
+  have h1 := ((continuous_id.prodMk continuous_id).tendsto c).eventually (F.mem_famDom_eventually hcW hc)
+  filter_upwards [F.isOpen.mem_nhds hcW, h1] with d d1 d2 using ⟨d1, d2⟩
 
-lemma isOpen_paraPiece (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (n : ℕ) : IsOpen (paraPiece a p ρ (wake a b y) n c₀) :=
-  (H.isOpen_paraDom hstar n).connectedComponentIn
+lemma isOpen_famParaPiece (F : GraphFamily W Γ Θ) (n : ℕ) : IsOpen (famParaPiece Γ ρ W n c₀) :=
+  (F.isOpen_famParaDom n).connectedComponentIn
 
 /-- `𝒫_n` is closed in `Q_n`. -/
-lemma mem_paraPiece_of_closure (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {n : ℕ} (hx : c ∈ closure (paraPiece a p ρ (wake a b y) n c₀))
-    (hc : c ∈ paraDom a p ρ (wake a b y) n) : c ∈ paraPiece a p ρ (wake a b y) n c₀ := by
+lemma mem_famParaPiece_of_closure (F : GraphFamily W Γ Θ) {n : ℕ} (hx : c ∈ closure (famParaPiece Γ ρ W n c₀))
+    (hc : c ∈ famParaDom Γ ρ W n) : c ∈ famParaPiece Γ ρ W n c₀ := by
   by_contra h
-  refine frontier_component_disjoint (H.isOpen_paraDom (ρ := ρ) hstar n) (x := c) (y := c₀) ?_ hc
-  rw [(H.isOpen_paraDom (ρ := ρ) hstar n).connectedComponentIn.frontier_eq]
+  refine frontier_component_disjoint (F.isOpen_famParaDom (ρ := ρ) n) (x := c) (y := c₀) ?_ hc
+  rw [(F.isOpen_famParaDom (ρ := ρ) n).connectedComponentIn.frontier_eq]
   exact ⟨hx, h⟩
 
 /-- The push stays in `Q_n`. -/
-lemma paraPush_mem (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {n : ℕ} {r : ℝ} (hr : 1 < r) (hc : c ∈ paraDom a p ρ (wake a b y) n) :
-    paraPush r c ∈ paraDom a p ρ (wake a b y) n := by
+lemma paraPush_mem (F : GraphFamily W Γ Θ) (hW : RayClosed W) {n : ℕ} {r : ℝ} (hr : 1 < r) (hc : c ∈ famParaDom Γ ρ W n) :
+    paraPush r c ∈ famParaDom Γ ρ W n := by
   by_cases hM : c ∈ MandelbrotSet
   · unfold paraPush; rwa [ite_eq_left hM]
-  · obtain ⟨ξ, t, h1, h2, ht, rfl⟩ := H.exists_paraRay hc.1 hM
+  · obtain ⟨ξ, t, ht, rfl⟩ := exists_eq_paraRay hM
+    have hW' := hW ξ t _ ht (lt_min ht hr) hc.1
     rw [paraPush_paraRay hr ht]
-    rw [H.paraRay_mem_paraDom_iff hstar h1 h2 ht] at hc
-    rw [H.paraRay_mem_paraDom_iff hstar h1 h2 (lt_min ht hr)]
+    rw [F.paraRay_mem_famParaDom_iff ht hc.1] at hc
+    rw [F.paraRay_mem_famParaDom_iff (lt_min ht hr) hW']
     refine ⟨lt_of_le_of_lt ?_ hc.1, hc.2⟩
     have := Real.log_le_log (by linarith [lt_min ht hr]) (min_le_left t r)
     gcongr
 
 /-- **The angles of the parameter piece are angles of the piece of the critical value.** -/
-theorem ray_mem_piece (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) {n : ℕ} {ξ r : ℝ}
-    (h1 : a < ξ) (h2 : ξ < b) (hr : 1 < r) (hx : paraRay ξ r ∈ paraPiece a p ρ (wake a b y) n c₀) :
-    dynRay c₀ ξ r ∈ jointPiece a p ρ n c₀ c₀ := by
-  set Q := paraDom a p ρ (wake a b y) n with hQ
-  have hp := H.pair.hp
+theorem ray_mem_famPiece (F : GraphFamily W Γ Θ) (hW : RayClosed W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) {n : ℕ} {ξ r : ℝ}
+    (hr : 1 < r) (hx : paraRay ξ r ∈ famParaPiece Γ ρ W n c₀) :
+    dynRay c₀ ξ r ∈ famPiece Γ ρ n c₀ c₀ := by
+  set Q := famParaDom Γ ρ W n with hQ
   have hxQ : paraRay ξ r ∈ Q := connectedComponentIn_subset _ _ hx
   have hc₀Q : c₀ ∈ Q := connectedComponentIn_nonempty_iff.1 ⟨_, hx⟩
-  have hang := (H.paraRay_mem_paraDom_iff hstar h1 h2 hr).1 hxQ
+  have hang := (F.paraRay_mem_famParaDom_iff hr hxQ.1).1 hxQ
   -- a path from the parameter to `c₀`, pushed below the potential `log r`
   have hpc : IsPathConnected (connectedComponentIn Q c₀) :=
-    (H.isOpen_paraPiece (ρ := ρ) (c₀ := c₀) hstar n).isConnected_iff_isPathConnected.1 ⟨⟨_, hx⟩, isPreconnected_connectedComponentIn⟩
+    (F.isOpen_famParaPiece (ρ := ρ) (c₀ := c₀) n).isConnected_iff_isPathConnected.1 ⟨⟨_, hx⟩, isPreconnected_connectedComponentIn⟩
   obtain ⟨γ, hγ⟩ := hpc.joinedIn _ hx _ (mem_connectedComponentIn hc₀Q)
   set σ : 𝕀 → ℂ := fun t => paraPush r (γ t) with hσ
   have hσc : Continuous σ := (continuous_paraPush hr).comp γ.continuous
-  have hσQ : ∀ t, σ t ∈ Q := fun t => H.paraPush_mem hstar hr (connectedComponentIn_subset _ _ (hγ t))
+  have hσQ : ∀ t, σ t ∈ Q := fun t => F.paraPush_mem hW hr (connectedComponentIn_subset _ _ (hγ t))
   have hσG : ∀ t, eG (σ t) < r := fun t => by
     have h3 := greenM_paraPush_le hr (γ t)
     rw [greenM_eq_two_mul] at h3
     have h4 := Real.log_pos hr
     exact (Real.lt_log_iff_exp_lt (by linarith)).1 (by show green_function (paraPush r (γ t)) 0 < Real.log r; linarith)
-  have hdom : ∀ t, (σ t, dynRay (σ t) ξ r) ∈ jointDom a p ρ n := fun t => (dynRay_mem_jointDom_iff (hstar _ (hσQ t).1) (hσG t)).2 hang
+  have hdom : ∀ t, (σ t, dynRay (σ t) ξ r) ∈ famDom Γ ρ n := fun t => (F.dynRay_mem_famDom_iff (hσQ t).1 (hσG t)).2 hang
   have hrayc : Continuous fun t => dynRay (σ t) ξ r :=
     continuousOn_dynRay.comp_continuous (f := fun t => (σ t, ξ, r)) (by fun_prop) fun t => hσG t
   have hmap : Continuous fun t => (σ t, σ t, dynRay (σ t) ξ r) := hσc.prodMk (hσc.prodMk hrayc)
   -- the relation is locally constant on the path
-  set T : Set 𝕀 := {t | dynRay (σ t) ξ r ∈ jointPiece a p ρ n (σ t) (σ t)} with hT
+  set T : Set 𝕀 := {t | dynRay (σ t) ξ r ∈ famPiece Γ ρ n (σ t) (σ t)} with hT
   have hTo : IsOpen T := isOpen_iff_mem_nhds.2 fun t ht => by
-    obtain ⟨E, α, h⟩ := hstar _ (hσQ t).1
-    exact (hmap.tendsto t).eventually (h.eventually_mem_piece hp hρ ht)
+    exact (hmap.tendsto t).eventually (F.mem_piece_eventually (hσQ t).1 hρ ht)
   have hTc : IsClosed T := ⟨isOpen_iff_mem_nhds.2 fun t ht => by
-    obtain ⟨E, α, h⟩ := hstar _ (hσQ t).1
-    exact (hmap.tendsto t).eventually (h.eventually_not_mem_piece hp hρ (hσQ t).2 (hσQ t).2 (hdom t) ht)⟩
+    exact (hmap.tendsto t).eventually (F.not_mem_piece_eventually (hσQ t).1 hρ (hσQ t).2 (hσQ t).2 (hdom t) ht)⟩
   have h0 : (0 : 𝕀) ∈ T := by
     have e : σ 0 = paraRay ξ r := by
       show paraPush r (γ 0) = _
       rw [γ.source]; exact paraPush_of_greenM_le hr (greenM_paraRay hr).le
-    show dynRay (σ 0) ξ r ∈ jointPiece a p ρ n (σ 0) (σ 0)
+    show dynRay (σ 0) ξ r ∈ famPiece Γ ρ n (σ 0) (σ 0)
     rw [e, dynRay_paraRay hr]
     exact mem_connectedComponentIn hxQ.2
   have h1T : (1 : 𝕀) ∈ T := by rw [IsClopen.eq_univ ⟨hTc, hTo⟩ ⟨0, h0⟩]; exact mem_univ _
   have e : σ 1 = c₀ := by
     show paraPush r (γ 1) = _
     rw [γ.target]; exact paraPush_of_greenM_le hr (by rw [greenM_eq_zero_iff.2 hc₀]; exact (Real.log_pos hr).le)
-  have h1T : dynRay (σ 1) ξ r ∈ jointPiece a p ρ n (σ 1) (σ 1) := h1T
+  have h1T : dynRay (σ 1) ξ r ∈ famPiece Γ ρ n (σ 1) (σ 1) := h1T
   rwa [e] at h1T
 
 /-- **The count outside `K`.** -/
-theorem encard_paraPiece_le (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) {n k : ℕ} {D : ℕ∞}
-    (hD : ∀ v, {z ∈ jointPiece a p ρ n c₀ c₀ | (fc c₀)^[k] z = v}.encard ≤ D) (w : ℂ) :
-    {c ∈ paraPiece a p ρ (wake a b y) n c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D := by
+theorem encard_famParaPiece_le (F : GraphFamily W Γ Θ) (hW : RayClosed W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) {n k : ℕ} {D : ℕ∞}
+    (hD : ∀ v, {z ∈ famPiece Γ ρ n c₀ c₀ | (fc c₀)^[k] z = v}.encard ≤ D) (w : ℂ) :
+    {c ∈ famParaPiece Γ ρ W n c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D := by
   have hG : eG c₀ = 1 := by
     unfold eG; rw [(green_function_eq_zero_iff_mem_K c₀ 0).2 (zero_mem_K hc₀), Real.exp_zero]
   have hOm : ∀ {x}, x ∉ MandelbrotSet → PhiMExt x ∈ Omc c₀ := fun {x} hx => by
@@ -216,12 +219,12 @@ theorem encard_paraPiece_le (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
   refine encard_le_encard_of_injOn (f := fun x => psiU c₀ (PhiMExt x)) ?_ ?_
   · rintro x ⟨hx, hxM, rfl⟩
     have hxQ := connectedComponentIn_subset _ _ hx
-    obtain ⟨ξ, r, h1, h2, hr, rfl⟩ := H.exists_paraRay hxQ.1 hxM
+    obtain ⟨ξ, r, hr, rfl⟩ := exists_eq_paraRay hxM
     have hr' : eG c₀ < r := by rwa [hG]
     refine ⟨?_, ?_⟩
     · show psiU c₀ (PhiMExt (paraRay ξ r)) ∈ _
       rw [phiMExt_paraRay hr]
-      exact H.ray_mem_piece hstar hρ hc₀ h1 h2 hr hx
+      exact F.ray_mem_famPiece hW hρ hc₀ hr hx
     · show (fc c₀)^[k] (psiU c₀ (PhiMExt (paraRay ξ r))) = psiU c₀ (PhiMExt (paraRay ξ r) ^ 2 ^ k)
       rw [phiMExt_paraRay hr]
       refine (iterate_dynRay c₀ k ξ r hr').trans ?_
@@ -234,7 +237,7 @@ theorem encard_paraPiece_le (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
   · rintro x ⟨hx, hxM, -⟩ x' ⟨hx', hxM', -⟩ e
     exact phiMExt_injOn hxM hxM' (psiU_injOn (hOm hxM) (hOm hxM') e)
 
-end AlphaPair
+end GraphFamily
 
 /-! ## The degree of an iterate on a piece -/
 
@@ -289,10 +292,6 @@ theorem encard_iterate_fibre_le (B : PuzzleBase c)
     · rw [add_zero]
       exact (encard_le_encard_of_injOn hmaps ((hinj (N + k) x hx' h0).mono fun z hz => hz.1)).trans hih
 
-namespace Star
-
-variable {α : ℂ} {E : ℕ → ℝ → ℂ}
-
 /-- The piece over the piece of the critical value contains the critical point. -/
 lemma zero_mem_piece (B : PuzzleBase c) {n : ℕ} {z : ℂ} (hz : z ∈ B.domain (n + 1)) (h : c ∈ B.piece n (fc c z)) :
     (0 : ℂ) ∈ B.piece (n + 1) z := by
@@ -303,28 +302,75 @@ lemma zero_mem_piece (B : PuzzleBase c) {n : ℕ} {z : ℂ} (hz : z ∈ B.domain
     exact pow_eq_zero_iff two_ne_zero |>.1 (by linear_combination e)
   exact this ▸ hx
 
+namespace GraphFamily
+
+variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop}
+
 /-- **`f_c` is injective on a piece without the critical point.** -/
-theorem injOn_piece (h : Star c a p E α) (hp : 1 ≤ p) (hρ : 0 < ρ) {n : ℕ} (hcn : (c, c) ∈ jointDom a p ρ n) {x : ℂ}
-    (h0 : (0 : ℂ) ∉ (h.base hp hρ).piece (n + 1) x) : InjOn (fc c) ((h.base hp hρ).piece (n + 1) x) := by
-  set B := h.base hp hρ
+theorem injOn_piece (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hρ : 0 < ρ) {n : ℕ} (hcn : (c, c) ∈ famDom Γ ρ n) {x : ℂ}
+    (h0 : (0 : ℂ) ∉ (F.base hc hρ).piece (n + 1) x) : InjOn (fc c) ((F.base hc hρ).piece (n + 1) x) := by
+  set B := F.base hc hρ
   intro z hz z' hz' e
   rcases fc_eq_fc_iff.1 e with rfl | rfl
   · rfl
   exfalso
   have hzD := B.piece_subset_domain _ _ hz'
   rw [← B.piece_eq_of_mem hz'] at h0 hz
-  exact h0 (zero_mem_piece B hzD (h.value_mem_piece hp hρ hcn hz))
+  exact h0 (zero_mem_piece B hzD (F.value_mem_piece hc hρ hcn hz))
 
-end Star
+/-- **The count outside `K`, with the degree.** If the critical value is in all the domains, `Φ_M(c)^(2^k) = w` has at most `2^v` solutions in
+`𝒫_{N+k} ∖ M`, where `v` is the number of the pieces on the orbit of `P_{N+k}(c₀)`, down to the depth `N + 1`, that contain the critical point. -/
+theorem encard_famParaPiece_le_critCount (F : GraphFamily W Γ Θ) (hW : RayClosed W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
+    (hcn : ∀ n, (c₀, c₀) ∈ famDom Γ ρ n) (N k : ℕ) (w : ℂ) :
+    {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ ((2 ^ critCount (F.base hcW hρ) N k c₀ : ℕ) : ℕ∞) :=
+  F.encard_famParaPiece_le hW hρ hc₀ (encard_iterate_fibre_le (F.base hcW hρ) (fun n _ _ h0 => F.injOn_piece hcW hρ (hcn n) h0) N k c₀ (hcn (N + k))) w
+
+end GraphFamily
+
+/-! ## The star over a wake -/
+
+namespace AlphaPair
+
+/-- **The stars over the wake of a pair are a family of graphs.** -/
+theorem family (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) :
+    GraphFamily (wake a b y) (alphaGraph a p) (StarAngle a) := (starFamily a H.pair.hp).mono (isOpen_wake H.land₁ H.land₂) hstar
+
+lemma rayClosed (H : AlphaPair a b p y) : RayClosed (wake a b y) := fun ξ r r' hr hr' h => by
+  obtain ⟨ξ', t, h1, h2, ht, e⟩ := H.exists_paraRay h (paraRay_mem hr)
+  obtain ⟨-, n, hn⟩ := (paraRay_eq_iff' ht hr).1 e
+  rw [← (paraRay_eq_iff' hr' hr').2 ⟨rfl, n, hn⟩]
+  exact paraSector_subset_wake H.pair.lt H.pair.len (mem_mandelbrot_of_tendsto H.land₁) ⟨(ξ', r'), ⟨⟨h1, h2⟩, hr'⟩, rfl⟩
+
+/-- The points of `𝒯_n` on a dynamical ray. -/
+lemma dynRay_mem_jointDom_iff (hS : ∃ E α, Star c a p E α) {n : ℕ} {φ s : ℝ} (hs : eG c < s) :
+    (c, dynRay c φ s) ∈ jointDom a p ρ n ↔ 2 ^ n * Real.log s < ρ ∧ ¬ StarAngle a (2 ^ n * φ) := by
+  obtain ⟨E, α, h⟩ := hS
+  have h1 : eG c < s ^ 2 ^ n := hs.trans_le (le_self_pow₀ ((one_le_eG c).trans hs.le) (by positivity))
+  unfold jointDom
+  simp only [mem_ofPred_eq]
+  rw [iterate_dynRay c n _ _ hs, green_dynRay h1, h.dynRay_mem_graph h1, Real.log_pow]
+  push_cast
+  rfl
+
+variable (H : AlphaPair a b p y)
+include H
+
+lemma isOpen_paraPiece (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (n : ℕ) : IsOpen (paraPiece a p ρ (wake a b y) n c₀) :=
+  (H.family hstar).isOpen_famParaPiece n
+
+/-- `𝒫_n` is closed in `Q_n`. -/
+lemma mem_paraPiece_of_closure (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {n : ℕ} (hx : c ∈ closure (paraPiece a p ρ (wake a b y) n c₀))
+    (hc : c ∈ paraDom a p ρ (wake a b y) n) : c ∈ paraPiece a p ρ (wake a b y) n c₀ := (H.family hstar).mem_famParaPiece_of_closure hx hc
+
+end AlphaPair
 
 /-- **The count outside `K`, with the degree.** If the critical value is in all the domains, `Φ_M(c)^(2^k) = w` has at most `2^v` solutions in
 `𝒫_{N+k} ∖ M`, where `v` is the number of the pieces on the orbit of `P_{N+k}(c₀)`, down to the depth `N + 1`, that contain the critical point. -/
 theorem AlphaPair.encard_paraPiece_le_critCount (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ)
-    (hc₀ : c₀ ∈ MandelbrotSet) {E : ℕ → ℝ → ℂ} {α : ℂ} (h : Star c₀ a p E α) (hcn : ∀ n, (c₀, c₀) ∈ jointDom a p ρ n) (N k : ℕ) (w : ℂ) :
+    (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ wake a b y) {E : ℕ → ℝ → ℂ} {α : ℂ} (h : Star c₀ a p E α) (hcn : ∀ n, (c₀, c₀) ∈ jointDom a p ρ n) (N k : ℕ) (w : ℂ) :
     {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤
       ((2 ^ critCount (h.base H.pair.hp hρ) N k c₀ : ℕ) : ℕ∞) :=
-  H.encard_paraPiece_le hstar hρ hc₀ (encard_iterate_fibre_le (h.base H.pair.hp hρ)
-    (fun n _ _ h0 => h.injOn_piece H.pair.hp hρ (hcn n) h0) N k c₀ (hcn (N + k))) w
+  (H.family hstar).encard_famParaPiece_le_critCount H.rayClosed hρ hc₀ hcW hcn N k w
 
 end
 

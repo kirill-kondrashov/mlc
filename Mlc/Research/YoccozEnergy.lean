@@ -9,9 +9,9 @@ Let `F_k(x) = f_x^k(x)` on the parameter piece `𝒫_{N+k}`, and let `D_k` bound
 
 * `differentiableAt_dynRay_param'`: the points of a dynamical ray are holomorphic in the parameter above the critical level.
 * `exists_deriv_bound`: near a point `z₁` off `K_{c₁}`, `c₁ ∈ M`, `|F_k'| ≤ L (1 + |H_k'|)` with `H_k = Φ_M^(2^k)`, and `L` does not depend on `k`.
-* **`AlphaPair.exists_energy_bound`**: every point `(c₁, z₀)` of `𝒯_N` over `M` has a neighbourhood `B × Q` with
+* **`GraphFamily.energy_bound`**: every point `(c₁, z₀)` of `𝒯_N` over `M` has a neighbourhood `B × Q` with
   `∫ |F_k'|² ≤ C D_k` over the `x ∈ 𝒫_{N+k} ∩ B` with `F_k(x) ∈ Q`, and `C` does not depend on `k`.
-* **`AlphaPair.exists_energy_bound_compact`**: the same for a compact subset of `𝒯_N`.
+* **`GraphFamily.energy_bound_compact`**: the same for a compact subset of `𝒯_N`; `AlphaPair.exists_energy_bound_compact` for the star at `α`.
 
 This is section 4 of `docs/plans/yoccoz_theorem_proof.md`, step Y4 of `docs/plans/yoccoz_theorem.md`.
 -/
@@ -157,7 +157,7 @@ theorem exists_psiU_lipschitz (hc₁ : c₁ ∈ MandelbrotSet) {r₁ r₂ : ℝ}
 /-- The critical orbit in the exterior coordinate. -/
 lemma critF_eq_psiU {x : ℂ} (hx : x ∉ MandelbrotSet) (k : ℕ) : critF k x = psiU x (PhiMExt x ^ 2 ^ k) := by
   obtain ⟨ξ, r, hr, rfl⟩ := exists_eq_paraRay hx
-  have her := AlphaPair.eG_lt_of_ray (ξ := ξ) hr
+  have her := eG_lt_of_ray (ξ := ξ) hr
   unfold critF
   conv_lhs => rw [show (fc (paraRay ξ r))^[k] (paraRay ξ r) = (fc (paraRay ξ r))^[k] (dynRay (paraRay ξ r) ξ r) by rw [dynRay_paraRay hr]]
   rw [iterate_dynRay _ k ξ r her, phiMExt_paraRay hr]
@@ -222,29 +222,28 @@ lemma lintegral_deriv_sq_le {U T : Set ℂ} (hU : IsOpen U) {f : ℂ → ℂ} (h
   refine lintegral_congr fun x => ?_
   rw [ENNReal.ofReal_pow (norm_nonneg _)]
 
-namespace AlphaPair
+namespace GraphFamily
 
-variable (H : AlphaPair a b p y)
-include H
+variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop}
 
-lemma isOpen_region (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (n k : ℕ) (x z : ℂ) (ε R : ℝ) :
-    IsOpen (paraPiece a p ρ (wake a b y) n c₀ ∩ (ball x ε ∩ critF k ⁻¹' ball z R)) :=
-  (H.isOpen_paraPiece hstar n).inter (isOpen_ball.inter (isOpen_ball.preimage (differentiable_critF k).continuous))
+lemma isOpen_region (F : GraphFamily W Γ Θ) (n k : ℕ) (x z : ℂ) (ε R : ℝ) :
+    IsOpen (famParaPiece Γ ρ W n c₀ ∩ (ball x ε ∩ critF k ⁻¹' ball z R)) :=
+  (F.isOpen_famParaPiece n).inter (isOpen_ball.inter (isOpen_ball.preimage (differentiable_critF k).continuous))
 
 /-- **The energy near a point off `K`.** -/
-theorem exists_energy_bound_exterior (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+theorem energy_bound_exterior (F : GraphFamily W Γ Θ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
     (hc₁ : c₁ ∈ MandelbrotSet) {z₁ : ℂ} (hz₁ : 0 < green_function c₁ z₁) :
-    ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in paraPiece a p ρ (wake a b y) (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₁ R),
+    ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in famParaPiece Γ ρ W (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₁ R),
       ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k := by
   obtain ⟨ε, hε, R, hR, L, hL, T, HB⟩ := exists_deriv_bound hc₁ hz₁
   refine ⟨ε, hε, R, hR, ENNReal.ofReal (2 * L ^ 2) * (volume (ball c₁ ε) + volume (closedBall (0 : ℂ) T)), ?_, fun k => ?_⟩
   · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.add_ne_top.2 ⟨measure_ball_lt_top.ne, measure_closedBall_lt_top.ne⟩)
-  set U := paraPiece a p ρ (wake a b y) (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₁ R) with hU
-  have hUo : IsOpen U := H.isOpen_region hstar _ _ _ _ _ _
+  set U := famParaPiece Γ ρ W (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₁ R) with hU
+  have hUo : IsOpen U := F.isOpen_region _ _ _ _ _ _
   set Hk : ℂ → ℂ := fun x => PhiMExt x ^ 2 ^ k with hHk
   have hHd : DifferentiableOn ℂ Hk U := fun x hx => ((phiMExt_differentiableAt (HB k x hx.2.1 hx.2.2).1).pow _).differentiableWithinAt
-  have hsub : ∀ w, {x | x ∈ U ∧ Hk x = w} ⊆ {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w} :=
+  have hsub : ∀ w, {x | x ∈ U ∧ Hk x = w} ⊆ {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w} :=
     fun w x hx => ⟨hx.1.1, (HB k x hx.1.2.1 hx.1.2.2).1, hx.2⟩
   have harea := lintegral_deriv_sq_le hUo hHd (d := D k) (fun w => (encard_le_encard (hsub w)).trans (hD k w)) (T := closedBall 0 T)
     measurableSet_closedBall (fun x hx => by rw [mem_closedBall, dist_zero_right]; exact (HB k x hx.2.1 hx.2.2).2.1)
@@ -266,30 +265,28 @@ theorem exists_energy_bound_exterior (hstar : ∀ c ∈ wake a b y, ∃ E α, St
     _ = ENNReal.ofReal (2 * L ^ 2) * (volume (ball c₁ ε) + volume (closedBall (0 : ℂ) T)) * D k := by ring
 
 /-- **Condition (P)** for a closed box in `𝒯_N`. -/
-theorem boxProper (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {N k : ℕ} {z : ℂ} {ε R : ℝ}
-    (hbox : ∀ x ∈ closedBall c₁ ε, x ∈ wake a b y ∧ ∀ w ∈ closedBall z R, (x, w) ∈ jointDom a p ρ N) :
-    BoxProper (paraPiece a p ρ (wake a b y) (N + k) c₀) (critF k) c₁ z ε R := by
+theorem boxProper (F : GraphFamily W Γ Θ) {N k : ℕ} {z : ℂ} {ε R : ℝ}
+    (hbox : ∀ x ∈ closedBall c₁ ε, x ∈ W ∧ ∀ w ∈ closedBall z R, (x, w) ∈ famDom Γ ρ N) :
+    BoxProper (famParaPiece Γ ρ W (N + k) c₀) (critF k) c₁ z ε R := by
   intro x hx hcl
   have h1 : critF k x ∈ closedBall z R := by
-    have := closure_mono (inter_subset_right (s := paraPiece a p ρ (wake a b y) (N + k) c₀)) hcl
+    have := closure_mono (inter_subset_right (s := famParaPiece Γ ρ W (N + k) c₀)) hcl
     rwa [(isClosed_closedBall.preimage (differentiable_critF k).continuous).closure_eq] at this
-  refine H.mem_paraPiece_of_closure hstar (closure_mono inter_subset_left hcl) ⟨(hbox x hx).1, ?_⟩
+  refine F.mem_famParaPiece_of_closure (closure_mono inter_subset_left hcl) ⟨(hbox x hx).1, ?_⟩
   have h2 := (hbox x hx).2 _ h1
-  unfold jointDom critF at h2
-  unfold jointDom
+  unfold famDom critF at h2
+  unfold famDom
   simp only [mem_ofPred_eq] at h2 ⊢
   rwa [Function.iterate_add_apply]
 
 /-- **The energy near any point of `𝒯_N` over `M`.** -/
-theorem exists_energy_bound (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
-    (hc₁ : c₁ ∈ MandelbrotSet) (hcW : c₁ ∈ wake a b y) {z₀ : ℂ} (hz₀ : (c₁, z₀) ∈ jointDom a p ρ N) :
-    ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in paraPiece a p ρ (wake a b y) (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₀ R),
+theorem energy_bound (F : GraphFamily W Γ Θ) (hρ : 0 < ρ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    (hc₁ : c₁ ∈ MandelbrotSet) (hcW : c₁ ∈ W) {z₀ : ℂ} (hz₀ : (c₁, z₀) ∈ famDom Γ ρ N) :
+    ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in famParaPiece Γ ρ W (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z₀ R),
       ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k := by
-  have hp := H.pair.hp
-  obtain ⟨E, α, h⟩ := hstar c₁ hcW
-  set B := h.base hp hρ with hB
-  set G : Set ℂ := {z | ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in paraPiece a p ρ (wake a b y) (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z R),
+  set B := F.base hcW hρ with hB
+  set G : Set ℂ := {z | ∃ ε > 0, ∃ R > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in famParaPiece Γ ρ W (N + k) c₀ ∩ (ball c₁ ε ∩ critF k ⁻¹' ball z R),
       ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k} with hG
   have hGo : IsOpen G := by
     rw [Metric.isOpen_iff]
@@ -304,7 +301,8 @@ theorem exists_energy_bound (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
   obtain ⟨z₁, hz₁P, hz₁G⟩ : ∃ z₁ ∈ B.piece N z₀, 0 < green_function c₁ z₁ := by
     have hz₀D : z₀ ∈ B.domain N := hz₀
     have hG0 : green_function c₁ 0 = 0 := (green_function_eq_zero_iff_mem_K c₁ 0).2 (zero_mem_K hc₁)
-    obtain ⟨φ, s, hs, -, -, hmem⟩ := h.exists_ray_point hp hρ (by rw [hG0]; exact hρ) (y := (fc c₁)^[N] z₀) (by rw [B.domain_zero]; exact hz₀D)
+    obtain ⟨φ, s, hs, -, -, hmem⟩ := F.point c₁ hcW ρ hρ (by rw [hG0]; exact hρ) ((fc c₁)^[N] z₀) hz₀D
+    have hmem : dynRay c₁ φ s ∈ B.piece 0 ((fc c₁)^[N] z₀) := hmem
     rw [← B.image_piece_iterate hz₀D] at hmem
     obtain ⟨x, hx, e⟩ := hmem
     refine ⟨x, hx, ?_⟩
@@ -315,17 +313,17 @@ theorem exists_energy_bound (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
     exact (mul_pos_iff_of_pos_left (by positivity)).1 h2
   have hsub : B.piece N z₀ ⊆ G := by
     refine isPreconnected_connectedComponentIn.subset_of_closure_inter_subset hGo
-      ⟨z₁, hz₁P, H.exists_energy_bound_exterior hstar hD1 hD hc₁ hz₁G⟩ ?_
+      ⟨z₁, hz₁P, F.energy_bound_exterior hD1 hD hc₁ hz₁G⟩ ?_
     rintro z ⟨hzcl, hzP⟩
-    have hzD : (c₁, z) ∈ jointDom a p ρ N := B.piece_subset_domain N z₀ hzP
+    have hzD : (c₁, z) ∈ famDom Γ ρ N := B.piece_subset_domain N z₀ hzP
     -- a box in `𝒯_N`
-    have hev : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₁, z), q.1 ∈ wake a b y ∧ q ∈ jointDom a p ρ N :=
-      ((continuous_fst.tendsto (c₁, z)).eventually ((isOpen_wake H.land₁ H.land₂).mem_nhds hcW)).and (h.eventually_mem_jointDom hp hzD)
+    have hev : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₁, z), q.1 ∈ W ∧ q ∈ famDom Γ ρ N :=
+      ((continuous_fst.tendsto (c₁, z)).eventually (F.isOpen.mem_nhds hcW)).and (F.mem_famDom_eventually hcW hzD)
     obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 hev
     obtain ⟨z', ⟨ε, hε, R, hR, C, hC, hb⟩, hz'⟩ := Metric.mem_closure_iff.1 hzcl (δ / 8) (by linarith)
     set ε₁ := min (δ / 2) (ε / 2) with hε₁
     have hε₁0 : 0 < ε₁ := lt_min (by linarith) (by linarith)
-    have hbox : ∀ x ∈ closedBall c₁ ε₁, x ∈ wake a b y ∧ ∀ w ∈ closedBall z' (δ / 2), (x, w) ∈ jointDom a p ρ N := by
+    have hbox : ∀ x ∈ closedBall c₁ ε₁, x ∈ W ∧ ∀ w ∈ closedBall z' (δ / 2), (x, w) ∈ famDom Γ ρ N := by
       intro x hx
       have hx' : dist x c₁ < δ := (mem_closedBall.1 hx).trans_lt ((min_le_left _ _).trans_lt (by linarith))
       refine ⟨(hball (x, z) (by rw [mem_ball, Prod.dist_eq]; exact max_lt hx' (by simpa using hδ))).1, fun w hw => ?_⟩
@@ -341,10 +339,10 @@ theorem exists_energy_bound (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
       (by linarith) hR
     refine ⟨ε₁ / 2, by linarith, δ / 8, by linarith, ENNReal.ofReal C' * (1 + C), ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, hC⟩), fun k => ?_⟩
-    have h1 := HE (paraPiece a p ρ (wake a b y) (N + k) c₀) (critF k) (H.isOpen_paraPiece hstar _) (differentiable_critF k).differentiableOn
-      (H.boxProper hstar hbox)
+    have h1 := HE (famParaPiece Γ ρ W (N + k) c₀) (critF k) (F.isOpen_famParaPiece _) (differentiable_critF k).differentiableOn
+      (F.boxProper hbox)
     have hD1' : (1 : ℝ≥0∞) ≤ D k := by exact_mod_cast hD1 k
-    calc _ ≤ ∫⁻ x in paraPiece a p ρ (wake a b y) (N + k) c₀ ∩ (ball c₁ (ε₁ / 2) ∩ critF k ⁻¹' ball z' (δ / 4)), ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) := by
+    calc _ ≤ ∫⁻ x in famParaPiece Γ ρ W (N + k) c₀ ∩ (ball c₁ (ε₁ / 2) ∩ critF k ⁻¹' ball z' (δ / 4)), ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) := by
           refine lintegral_mono_set ?_
           rintro x ⟨q1, q2, q3⟩
           refine ⟨q1, q2, ?_⟩
@@ -361,28 +359,43 @@ theorem exists_energy_bound (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
   exact hsub (B.mem_piece_self hz₀)
 
 /-- **The energy over a neighbourhood of a compact subset of `𝒯_N`.** -/
-theorem exists_energy_bound_compact (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
-    {A : Set (ℂ × ℂ)} (hA : IsCompact A) (hAD : ∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ wake a b y ∧ q ∈ jointDom a p ρ N) :
-    ∃ O : Set (ℂ × ℂ), IsOpen O ∧ A ⊆ O ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O},
+theorem energy_bound_compact (F : GraphFamily W Γ Θ) (hρ : 0 < ρ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    {A : Set (ℂ × ℂ)} (hA : IsCompact A) (hAD : ∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ W ∧ q ∈ famDom Γ ρ N) :
+    ∃ O : Set (ℂ × ℂ), IsOpen O ∧ A ⊆ O ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in {x | x ∈ famParaPiece Γ ρ W (N + k) c₀ ∧ (x, critF k x) ∈ O},
       ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k := by
   refine hA.induction_on (p := fun A => ∃ O : Set (ℂ × ℂ), IsOpen O ∧ A ⊆ O ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
-    ∀ k, ∫⁻ x in {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O}, ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k)
+    ∀ k, ∫⁻ x in {x | x ∈ famParaPiece Γ ρ W (N + k) c₀ ∧ (x, critF k x) ∈ O}, ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k)
     ⟨∅, isOpen_empty, subset_rfl, 0, ENNReal.zero_ne_top, fun k => by simp⟩ ?_ ?_ ?_
   · rintro s t hst ⟨O, hO, htO, hC⟩
     exact ⟨O, hO, hst.trans htO, hC⟩
   · rintro s t ⟨O, hO, hsO, C, hC, h1⟩ ⟨O', hO', htO, C', hC', h2⟩
     refine ⟨O ∪ O', hO.union hO', union_subset_union hsO htO, C + C', ENNReal.add_ne_top.2 ⟨hC, hC'⟩, fun k => ?_⟩
-    have e : {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O ∪ O'} =
-        {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O} ∪ {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O'} := by
+    have e : {x | x ∈ famParaPiece Γ ρ W (N + k) c₀ ∧ (x, critF k x) ∈ O ∪ O'} =
+        {x | x ∈ famParaPiece Γ ρ W (N + k) c₀ ∧ (x, critF k x) ∈ O} ∪ {x | x ∈ famParaPiece Γ ρ W (N + k) c₀ ∧ (x, critF k x) ∈ O'} := by
       ext x; simp only [mem_ofPred_eq, mem_union]; tauto
     rw [e, add_mul]
     exact (lintegral_union_le _ _ _).trans (add_le_add (h1 k) (h2 k))
   · rintro ⟨c₁, z₀⟩ hq
     obtain ⟨q1, q2, q3⟩ := hAD _ hq
-    obtain ⟨ε, hε, R, hR, C, hC, hb⟩ := H.exists_energy_bound hstar hρ hD1 hD q1 q2 q3
+    obtain ⟨ε, hε, R, hR, C, hC, hb⟩ := F.energy_bound hρ hD1 hD q1 q2 q3
     refine ⟨ball c₁ ε ×ˢ ball z₀ R, mem_nhdsWithin_of_mem_nhds ((isOpen_ball.prod isOpen_ball).mem_nhds ⟨mem_ball_self hε, mem_ball_self hR⟩),
       _, isOpen_ball.prod isOpen_ball, subset_rfl, C, hC, hb⟩
+
+end GraphFamily
+
+namespace AlphaPair
+
+variable (H : AlphaPair a b p y)
+include H
+
+/-- **The energy over a neighbourhood of a compact subset of `𝒯_N`.** -/
+theorem exists_energy_bound_compact (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {N : ℕ} {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
+    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    {A : Set (ℂ × ℂ)} (hA : IsCompact A) (hAD : ∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ wake a b y ∧ q ∈ jointDom a p ρ N) :
+    ∃ O : Set (ℂ × ℂ), IsOpen O ∧ A ⊆ O ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ k, ∫⁻ x in {x | x ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ ∧ (x, critF k x) ∈ O},
+      ENNReal.ofReal (‖deriv (critF k) x‖ ^ 2) ≤ C * D k :=
+  (H.family hstar).energy_bound_compact hρ hD1 hD hA hAD
 
 end AlphaPair
 
