@@ -61,6 +61,31 @@ touches Γ is the piece of a ray next to Γ. Only `near` needs a separation theo
 `InnerFamily.nonempty_parameterRealization` are now for every `InnerFamily` over a W that finitely many points bound in M (`exists_log_cutoff_finite` is the cut-off about finitely many points). The rules of the tableau
 are now for every `PuzzleBase` in which f is injective on the pieces off the critical value (`PuzzleBase.tableau_rules`). (A) follows from the general theorem.
 
+## 3c. The first example for R7 (a sketch; the numbers are floating point, nothing here is in Lean)
+
+**The parameter:** c = −1.7903274920…, the tip of the period-3 copy, the real root near −1.79 of f⁹(0) = f⁶(0) with f⁶(0) ≠ f³(0). So c is renormalizable with the period 3, and f⁶(0) = −0.21174 has the period 3.
+The orbit of 0: −1.79033, 1.41495, 0.21174, then the cycle −0.21174, −1.74549, 1.25642.
+
+**The rays:** I has 6 elements, θ = k/9 for k = 1, 2, 4, 8, 7, 5, σ is doubling, p = 6. They land in pairs at one repelling cycle of period 3 (the α-fixed point of the renormalization), at real points:
+
+| rays | 4/9, 5/9 | 1/9, 8/9 | 2/9, 7/9 |
+|---|---|---|---|
+| landing point | q₁ = −1.77951 | q₂ = 1.37634 | q₃ = 0.10399 |
+
+The angles come from tuning on paper; the landing was checked by tracing the rays numerically. In Lean, a proof of the landing at this c is needed. A start: the angles of a pair are conjugate, and 8 · 4/9 = 5/9 mod 1, so f³ exchanges the two rays of a pair.
+
+**Why the hypotheses should hold.** The points of Γ and −Γ on ℝ are, in order, q₁, −q₂, −q₃, q₃, q₂, −q₁.
+
+1. The critical orbit does not meet Γ: none of its points is q₁, q₂, q₃.
+2. No f^j(0), j ≥ 1, is in (−q₃, q₃). So, if two real points on two sides of a point of Γ ∪ −Γ are in different pieces of depth 1, no f^j(0) is in P₁(0). The depth 1 is enough.
+3. −0.21174 is in (−q₂, −q₃), and both ends are in −Γ. So the closure of its piece of depth 1 should miss Γ, as for the letter B in `YoccozReal.lean`. The orbit is at this point at the times 6, 9, 12, …, so infinitely many rings are genuine.
+
+**Tools:** the pattern of `YoccozReal.lean`: `real_separation`, `piece_one_component`, `closure_piece_disjoint`, `yoccozParam_of_letters`. They are for the rays 1/3, 2/3; each conjugate pair here separates ℝ in the same way.
+
+**Do not start with the satellite copy of period 2.** At its tip c = −1.5436890127 the critical orbit falls on α itself, and the numerical test found no good cycle, and no good pair of cycles, of periods ≤ 9.
+
+**After it:** real c in the period-3 window with an infinite critical orbit, with the same rays. Then the rays k/9 must land in the same pattern on an interval of c, and the letters are the intervals above.
+
 ## 4. Steps
 
 | step | content | from | size (guess) | risk |
