@@ -208,6 +208,41 @@ theorem exists_log_cutoff (x₀ : ℂ) {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < �
   · simp only [hsub]; exact hint.comp_sub_right x₀
   · simp only [hsub]; rw [integral_sub_right_eq_self (fun z => ‖fderiv ℝ g z‖ ^ 2) x₀]; exact htot
 
+/-- **A logarithmic cut-off about finitely many points.** -/
+theorem exists_log_cutoff_finite {Y : Set ℂ} (hY : Y.Finite) {δ : ℝ} (hδ : 0 < δ) : ∀ {ε : ℝ}, 0 < ε → ∃ η : ℂ → ℝ, ContDiff ℝ 1 η ∧
+    (∀ z, 0 ≤ η z ∧ η z ≤ 1) ∧ (∀ y ∈ Y, ∀ᶠ z in 𝓝 y, η z = 0) ∧ (∀ z, (∀ y ∈ Y, δ ≤ ‖z - y‖) → η z = 1) ∧
+    Integrable (fun z => ‖fderiv ℝ η z‖ ^ 2) ∧ ∫ z, ‖fderiv ℝ η z‖ ^ 2 ≤ ε := by
+  induction Y, hY using Set.Finite.induction_on with
+  | empty => exact fun {ε} hε => ⟨fun _ => 1, contDiff_const, fun _ => ⟨zero_le_one, le_rfl⟩, fun _ h => h.elim, fun _ _ => rfl, by simp, by simpa using hε.le⟩
+  | @insert x Y _ _ ih =>
+    intro ε hε
+    obtain ⟨u, hu, hu01, hu0, hu1, hui, huε⟩ := ih (show 0 < ε / 4 by linarith)
+    obtain ⟨v, hv, hv01, hv0, hv1, hvi, hvε⟩ := exists_log_cutoff x hδ (show 0 < ε / 4 by linarith)
+    have hc : ContDiff ℝ 1 fun z => u z * v z := hu.mul hv
+    have hb : ∀ z, ‖fderiv ℝ (fun z => u z * v z) z‖ ^ 2 ≤ 2 * ‖fderiv ℝ u z‖ ^ 2 + 2 * ‖fderiv ℝ v z‖ ^ 2 := fun z => by
+      have e : fderiv ℝ (fun z => u z * v z) z = u z • fderiv ℝ v z + v z • fderiv ℝ u z :=
+        ((hu.differentiable one_ne_zero z).hasFDerivAt.mul (hv.differentiable one_ne_zero z).hasFDerivAt).fderiv
+      have h1 : ‖u z • fderiv ℝ v z‖ ≤ ‖fderiv ℝ v z‖ := by
+        rw [norm_smul, Real.norm_of_nonneg (hu01 z).1]; exact mul_le_of_le_one_left (norm_nonneg _) (hu01 z).2
+      have h2 : ‖v z • fderiv ℝ u z‖ ≤ ‖fderiv ℝ u z‖ := by
+        rw [norm_smul, Real.norm_of_nonneg (hv01 z).1]; exact mul_le_of_le_one_left (norm_nonneg _) (hv01 z).2
+      rw [e]
+      have h3 := pow_le_pow_left₀ (norm_nonneg _) ((norm_add_le (u z • fderiv ℝ v z) (v z • fderiv ℝ u z)).trans (add_le_add h1 h2)) 2
+      nlinarith [sq_nonneg (‖fderiv ℝ v z‖ - ‖fderiv ℝ u z‖)]
+    have hg : Integrable fun z => 2 * ‖fderiv ℝ u z‖ ^ 2 + 2 * ‖fderiv ℝ v z‖ ^ 2 := (hui.const_mul 2).add (hvi.const_mul 2)
+    have hi : Integrable fun z => ‖fderiv ℝ (fun z => u z * v z) z‖ ^ 2 :=
+      hg.mono' (((hc.continuous_fderiv one_ne_zero).norm.pow 2).aestronglyMeasurable)
+        (Eventually.of_forall fun z => by rw [Real.norm_of_nonneg (by positivity)]; exact hb z)
+    refine ⟨fun z => u z * v z, hc, fun z => ⟨mul_nonneg (hu01 z).1 (hv01 z).1, (mul_le_of_le_one_left (hv01 z).1 (hu01 z).2).trans (hv01 z).2⟩, ?_, fun z hz => ?_, hi, ?_⟩
+    · rintro y (rfl | hy)
+      · filter_upwards [hv0] with z hz; rw [hz, mul_zero]
+      · filter_upwards [hu0 y hy] with z hz; rw [hz, zero_mul]
+    · show u z * v z = 1
+      rw [hu1 z fun y hy => hz y (Or.inr hy), hv1 z (hz x (Or.inl rfl)), one_mul]
+    · refine (integral_mono hi hg hb).trans ?_
+      rw [integral_add (hui.const_mul 2) (hvi.const_mul 2), integral_const_mul, integral_const_mul]
+      linarith
+
 end
 
 end MLC.Quadratic

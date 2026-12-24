@@ -5,7 +5,7 @@ import Mlc.Research.GraphFamily
 
 * `Star.eventually_not_mem_graph`: the star is closed jointly in the parameter and the point.
 * **`starFamily`**: over the parameters with a star the graphs `Γ_c` are a `GraphFamily`. So the pieces move locally constantly with the parameter:
-* `Star.eventually_mem_jointDom`, `Star.eventually_mem_piece`, `Star.value_mem_piece`, **`Star.eventually_not_mem_piece`**, all from `GraphFamily.lean`.
+* **`Star.eventually_not_mem_piece`**: two points of different pieces stay in different pieces, from `GraphFamily.lean`.
 
 Part of `docs/plans/yoccoz_theorem.md`, step Y3.
 -/
@@ -77,17 +77,6 @@ theorem starFamily (a : ℝ) (hp : 1 ≤ p) : GraphFamily {c | ∃ E α, Star c 
     · exact (H c _ _ h hp ρ hρ s s' hs hs' hm).elim
 
 namespace Star
-
-/-- **`𝒯_n` is open** at the parameters with a star. -/
-theorem eventually_mem_jointDom (h : Star c₀ a p E α) (hp : 1 ≤ p) {n : ℕ} {z₀ : ℂ} (hz : (c₀, z₀) ∈ jointDom a p ρ n) :
-    ∀ᶠ q in 𝓝 (c₀, z₀), q ∈ jointDom a p ρ n := (starFamily a hp).mem_famDom_eventually ⟨E, α, h⟩ hz
-
-/-- **Two points of one piece stay in one piece.** -/
-theorem eventually_mem_piece (h : Star c₀ a p E α) (hp : 1 ≤ p) (hρ : 0 < ρ) {n : ℕ} {y z : ℂ} (hz : z ∈ jointPiece a p ρ n c₀ y) :
-    ∀ᶠ q : ℂ × ℂ × ℂ in 𝓝 (c₀, y, z), q.2.2 ∈ jointPiece a p ρ n q.1 q.2.1 := (starFamily a hp).mem_piece_eventually ⟨E, α, h⟩ hρ hz
-
-lemma mem_of_succ (h : Star c a p E α) (hp : 1 ≤ p) (hρ : 0 < ρ) {n : ℕ} {z : ℂ} (hz : (c, z) ∈ jointDom a p ρ (n + 1)) :
-    (c, z) ∈ jointDom a p ρ n := (h.base hp hρ).domain_succ_subset n hz
 
 /-- **Two points of different pieces stay in different pieces.** -/
 theorem eventually_not_mem_piece {E : ℕ → ℝ → ℂ} (h : Star c₀ a p E α) (hp : 1 ≤ p) (hρ : 0 < ρ) {n : ℕ} (hcn : (c₀, c₀) ∈ jointDom a p ρ n) {y z : ℂ}

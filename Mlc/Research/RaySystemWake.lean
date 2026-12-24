@@ -177,7 +177,7 @@ theorem exists_domain_of_raySystem [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ
     (hper : ∀ i, σ^[p] i = i) (hl : ∀ i, Lands c₀ (θ i) (A i)) (hrep : ∀ i, 1 < ‖deriv ((fc c₀)^[p]) (A i)‖) (hcA : ∀ i, A i ≠ c₀)
     (htwo : ∀ i, ∃ j, A j = A i ∧ ∀ l : ℤ, θ j ≠ θ i + l) :
     ∃ (W Y : Set ℂ), IsOpen W ∧ IsPreconnected W ∧ c₀ ∈ W ∧ Y.Finite ∧ closure W ∩ MandelbrotSet ⊆ W ∪ Y ∧
-      (∀ ξ r r' : ℝ, 1 < r → 1 < r' → paraRay ξ r ∈ W → paraRay ξ r' ∈ W) ∧
+      (∀ y ∈ Y, y ∈ MandelbrotSet ∧ y ∉ W) ∧ (Nonempty I → Y.Nonempty) ∧ (∀ ξ r r' : ℝ, 1 < r → 1 < r' → paraRay ξ r ∈ W → paraRay ξ r' ∈ W) ∧
       ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j := by
   have h₀ := exists_raySystem hc hθ hl hp hrep
   -- the angles are periodic
@@ -254,7 +254,7 @@ theorem exists_domain_of_raySystem [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ
     · rintro ⟨E, A', H, hP⟩
       obtain ⟨rfl, -⟩ := H.unique H₁
       exact ⟨E₂, A₂, H₂, fun i j => (hp₂ i j).trans (hP i j)⟩
-  refine ⟨W, range y, hVo.connectedComponentIn, isPreconnected_connectedComponentIn, hcW', finite_range y, ?_, ?_, hpat⟩
+  refine ⟨W, range y, hVo.connectedComponentIn, isPreconnected_connectedComponentIn, hcW', finite_range y, ?_, ?_, fun ⟨i⟩ => ⟨_, i, rfl⟩, ?_, hpat⟩
   · rintro x ⟨hx, hxM⟩
     by_contra hcon
     rw [mem_union, not_or] at hcon
@@ -264,6 +264,8 @@ theorem exists_domain_of_raySystem [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ
       have hcl : x ∈ closure (wake (a i) (b i) (y i)) := closure_mono (hWV.trans (iInter_subset _ i)) hx
       exact hcon.2 ⟨i, (frontier_wake_inter_mandelbrot (h₁ i) (h₂ i) ⟨⟨hcl, by rwa [hWo.interior_eq]⟩, hxM⟩).symm⟩
     exact frontier_component_disjoint hVo ⟨hx, by rw [hVo.connectedComponentIn.interior_eq]; exact hcon.1⟩ hxV
+  · rintro _ ⟨i, rfl⟩
+    exact ⟨mem_mandelbrot_of_tendsto (h₁ i), fun h => wake_subset_compl (mem_iInter.1 (hWV h) i) (Or.inl rfl)⟩
   · intro ξ r r' hr hr' hmem
     have hray : IsPreconnected (paraRay ξ '' Ioi 1) := isPreconnected_Ioi.image _
       (continuousOn_paraRay_joint.comp (f := fun s : ℝ => (ξ, s)) (by fun_prop) fun s hs => hs)

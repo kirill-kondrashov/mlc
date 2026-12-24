@@ -1,6 +1,6 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: active, chosen by the owner on 2026-12-24. R1 is in Lean (update 201), R2 and R3 (update 202) and R4 (update 203) too. The rest is a sketch on paper, without an independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: active, chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`). The example R7 is open: no renormalizable parameter with the hypotheses is known in Lean. The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
@@ -54,8 +54,12 @@ So the hypotheses of (B) seem to hold widely, also in the satellite case. A tabl
 ## 3b. No second copy (update 203)
 
 `GraphFamily W Γ Θ` has the properties of the graphs that the proofs of `YoccozJoint`, `YoccozCount` and `YoccozEnergy` use. The proofs are now stated for it, and both the star at α (`starFamily`) and the rays at
-finitely many cycles (`raySystemFamily`, `exists_raySystemFamily`) are examples. The count also needs that W is a union of whole parameter rays off M (`RayClosed`). Use the same way for R5 and R6: what is stated for
-`AlphaPair` in `YoccozCut` and `YoccozPoint` uses the wake only by its roots.
+finitely many cycles (`raySystemFamily`) are examples. The count also needs that W is a union of whole parameter rays off M (`RayClosed`).
+
+**Update 204, the same way for R5 and R6.** `InnerFamily` (`GraphFamilyInner.lean`) has four more properties: f^{−1}(Γ) ⊆ Γ ∪ −Γ, Γ ∩ −Γ = ∅, Γ moves with the parameter, and `near`: a piece of depth 1 of a ray that
+touches Γ is the piece of a ray next to Γ. Only `near` needs a separation theorem; for a system it is proved with one star at a time (`RaySystem.near`, `component_unique_of_touch`). `YoccozCut`, `YoccozPoint` and
+`InnerFamily.nonempty_parameterRealization` are now for every `InnerFamily` over a W that finitely many points bound in M (`exists_log_cutoff_finite` is the cut-off about finitely many points). The rules of the tableau
+are now for every `PuzzleBase` in which f is injective on the pieces off the critical value (`PuzzleBase.tableau_rules`). (A) follows from the general theorem.
 
 ## 4. Steps
 
@@ -65,16 +69,16 @@ finitely many cycles (`raySystemFamily`, `exists_raySystemFamily`) are examples.
 | R2 | the pattern A_i = A_j is locally constant: **done, update 201**; the graph is closed and invariant; the pieces of depth 0: **done, update 202** (`RaySystemDepth.lean`) | `YoccozDepth` | 470 lines | – |
 | R3 | the domain 𝒲 of the parameters; the system over it, inside M and outside: **done, update 202** (`RaySystemOut.lean`, `RaySystemWake.lean`) | `YoccozStarOut`, `YoccozStarWake` | 800 lines | – |
 | R4 | pieces stay equal or different; the count; the energy: **done, update 203** (`GraphFamily.lean`, `RaySystemFamily.lean`; section 3b) | `YoccozJoint`, `YoccozCount`, `YoccozEnergy` | 450 new lines | – |
-| R5 | inner stays inner, with one star at a time | `YoccozInner` | 550 lines | middle |
-| R6 | the cut-offs, E = {c}, Lemma T: (B) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 750 lines | low |
+| R5 | inner stays inner, with one star at a time: **done, update 204** (`GraphFamilyInner.lean`, `RaySystemInner.lean`) | `YoccozInner` | 640 lines | – |
+| R6 | the cut-offs, E = {c}, Lemma T: (B): **done, update 204** (`RaySystemTheorem.lean`) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 110 new lines | – |
 | R7 | an example: a real c that is renormalizable once and satisfies the hypotheses | `YoccozReal`, `YoccozExample` | 700 lines | middle |
 
-**Order:** R5, R6 (R2 and R3, the two places where the idea could fail, are done, and R4), then R7. R7 is needed: without it (B) can be vacuous beyond (A).
+**Next:** R7; all the other steps are done. R7 is needed: without it (B) can be vacuous beyond (A).
 
 **Stop rules.**
 
 * Do not add an axiom. Do not state (B) with a hypothesis on the parameter plane.
-* If (B) is not in Lean after four sessions, stop and ask the owner.
+* (B) is in Lean after three sessions of four, so this rule is met. For R7: if there is no example after two sessions, stop and ask the owner.
 
 ## 5. Not checked
 

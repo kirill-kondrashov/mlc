@@ -251,7 +251,9 @@ RAY_SYSTEM_THEOREM = re.compile(r"^\s*theorem\s+RaySystem\.stable_pattern\b", re
 RAY_SYSTEM_PIECE_THEOREM = re.compile(r"^\s*theorem\s+mem_piece_of_not_cut\b", re.MULTILINE)
 RAY_SYSTEM_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_domain_of_raySystem\b", re.MULTILINE)
 GRAPH_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+energy_bound_compact\b", re.MULTILINE)
-RAY_SYSTEM_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+exists_raySystemFamily\b", re.MULTILINE)
+RAY_SYSTEM_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+raySystemFamily\b", re.MULTILINE)
+RAY_SYSTEM_INNER_THEOREM = re.compile(r"^\s*theorem\s+raySystemInner\b", re.MULTILINE)
+RAYS_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_rays\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1597,6 +1599,12 @@ PROGRESS_MILESTONES = (
     ("The rays at finitely many repelling cycles are a family of graphs over a domain of parameters, so the pieces of all depths, the count and the "
      "energy are controlled for them",
      RAY_SYSTEM_FAMILY_THEOREM, 1),
+    ("For the rays at finitely many repelling cycles at most one piece of depth 1 in a component touches a given star, so the inner pieces stay inner "
+     "over a parameter piece",
+     RAY_SYSTEM_INNER_THEOREM, 1),
+    ("Lemma T for the puzzle of the rays at finitely many repelling cycles, without straightening: no point of the critical orbit in all the critical "
+     "pieces, and infinitely many genuine critical rings",
+     RAYS_REALIZATION_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),

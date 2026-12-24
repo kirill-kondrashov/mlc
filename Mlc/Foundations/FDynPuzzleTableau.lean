@@ -72,21 +72,14 @@ theorem puzzle_tableau_rule {c : ℂ} (B : PuzzleBase c) {i t s : ℕ} (hts : t 
     rw [← e1]
     exact himg
 
-/-- **The preimage property of a child: the unramified double cover** (stage S5, conditional route).
-Over a ray datum `d`: let the critical orbit be back in `P_{p+1}(0)` at time `M + 1`, and let it
-stay out of `P_{p+M+1-i}(0)` at the times `0 < i ≤ M` in between (the diagonal of the child
-`A_{p+M+1}(0)` of `A_p(0)` meets no critical or semi-critical annulus). Then a point `w` of
-`P_{p+M+1}(0)` that `f^{M+1}` carries into `P_{p+1}(0)` already lies in `P_{p+M+2}(0)`: the whole
-preimage of `P_{p+1}(0)` in `P_{p+M+1}(0)` is the critical piece `P_{p+M+2}(0)`. Hence a semi-critical
-column at depth `p+M+1` is carried to a semi-critical column at depth `p` (the third tableau rule). -/
-theorem puzzle_child_preimage {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
-    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {p M : ℕ}
-    (hret : (fc c)^[M + 1] 0 ∈ (d.toBase h hρ).piece (p + 1) 0)
-    (huni : ∀ i, 0 < i → i ≤ M → (fc c)^[i] 0 ∉ (d.toBase h hρ).piece (p + M + 1 - i) 0)
-    {w : ℂ} (hw : w ∈ (d.toBase h hρ).piece (p + M + 1) 0)
-    (hwN : (fc c)^[M + 1] w ∈ (d.toBase h hρ).piece (p + 1) 0) :
-    w ∈ (d.toBase h hρ).piece (p + M + 2) 0 := by
-  set B := d.toBase h hρ with hB
+/-- **The preimage property of a child, for any puzzle** in which `f` is injective on the pieces that do not lie over the critical value. See
+`puzzle_child_preimage`. -/
+theorem PuzzleBase.child_preimage {c : ℂ} (B : PuzzleBase c)
+    (hB : ∀ n x, x ∈ B.domain (n + 1) → c ∉ B.piece n (fc c x) → Set.InjOn (fc c) (B.piece (n + 1) x)) {p M : ℕ}
+    (hret : (fc c)^[M + 1] 0 ∈ B.piece (p + 1) 0)
+    (huni : ∀ i, 0 < i → i ≤ M → (fc c)^[i] 0 ∉ B.piece (p + M + 1 - i) 0)
+    {w : ℂ} (hw : w ∈ B.piece (p + M + 1) 0) (hwN : (fc c)^[M + 1] w ∈ B.piece (p + 1) 0) :
+    w ∈ B.piece (p + M + 2) 0 := by
   have hf0 : fc c 0 = c := by simp [fc]
   have hz : ∀ a, (fc c)^[a] c = (fc c)^[a + 1] 0 := fun a => by
     rw [Function.iterate_succ_apply, hf0]
@@ -124,7 +117,7 @@ theorem puzzle_child_preimage {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c 
         have := (B.critical_value_mem_piece_iff).1 hcr
         rw [show p + M - a - 1 + 1 = p + M + 1 - (a + 1) by omega, hz a] at this
         exact huni (a + 1) (by omega) ha this
-      have hstep := puzzle_piece_injOn h hc d hρ (p + M - a - 1) hxdom hcrit
+      have hstep := hB (p + M - a - 1) _ hxdom hcrit
       rw [show p + M - a - 1 + 1 = p + M - a by omega] at hstep
       rw [Function.iterate_succ']
       refine Set.InjOn.comp (t := B.piece (p + M - a) ((fc c)^[a] c)) hstep (ih (by omega)) ?_
@@ -154,6 +147,22 @@ theorem puzzle_child_preimage {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c 
   have hfw : fc c w ∈ B.piece (p + M + 1) c := huv ▸ hu
   have hcw : c ∈ B.piece (p + M + 1) (fc c w) := B.mem_piece_comm.1 hfw
   exact B.critical_value_mem_piece_iff.1 hcw
+
+/-- **The preimage property of a child: the unramified double cover** (stage S5, conditional route).
+Over a ray datum `d`: let the critical orbit be back in `P_{p+1}(0)` at time `M + 1`, and let it
+stay out of `P_{p+M+1-i}(0)` at the times `0 < i ≤ M` in between (the diagonal of the child
+`A_{p+M+1}(0)` of `A_p(0)` meets no critical or semi-critical annulus). Then a point `w` of
+`P_{p+M+1}(0)` that `f^{M+1}` carries into `P_{p+1}(0)` already lies in `P_{p+M+2}(0)`: the whole
+preimage of `P_{p+1}(0)` in `P_{p+M+1}(0)` is the critical piece `P_{p+M+2}(0)`. Hence a semi-critical
+column at depth `p+M+1` is carried to a semi-critical column at depth `p` (the third tableau rule). -/
+theorem puzzle_child_preimage {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
+    (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {p M : ℕ}
+    (hret : (fc c)^[M + 1] 0 ∈ (d.toBase h hρ).piece (p + 1) 0)
+    (huni : ∀ i, 0 < i → i ≤ M → (fc c)^[i] 0 ∉ (d.toBase h hρ).piece (p + M + 1 - i) 0)
+    {w : ℂ} (hw : w ∈ (d.toBase h hρ).piece (p + M + 1) 0)
+    (hwN : (fc c)^[M + 1] w ∈ (d.toBase h hρ).piece (p + 1) 0) :
+    w ∈ (d.toBase h hρ).piece (p + M + 2) 0 :=
+  (d.toBase h hρ).child_preimage (fun n _ hx hcr => puzzle_piece_injOn h hc d hρ n hx hcr) hret huni hw hwN
 
 end
 

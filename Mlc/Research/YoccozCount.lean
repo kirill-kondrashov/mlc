@@ -341,27 +341,6 @@ lemma rayClosed (H : AlphaPair a b p y) : RayClosed (wake a b y) := fun ξ r r' 
   rw [← (paraRay_eq_iff' hr' hr').2 ⟨rfl, n, hn⟩]
   exact paraSector_subset_wake H.pair.lt H.pair.len (mem_mandelbrot_of_tendsto H.land₁) ⟨(ξ', r'), ⟨⟨h1, h2⟩, hr'⟩, rfl⟩
 
-/-- The points of `𝒯_n` on a dynamical ray. -/
-lemma dynRay_mem_jointDom_iff (hS : ∃ E α, Star c a p E α) {n : ℕ} {φ s : ℝ} (hs : eG c < s) :
-    (c, dynRay c φ s) ∈ jointDom a p ρ n ↔ 2 ^ n * Real.log s < ρ ∧ ¬ StarAngle a (2 ^ n * φ) := by
-  obtain ⟨E, α, h⟩ := hS
-  have h1 : eG c < s ^ 2 ^ n := hs.trans_le (le_self_pow₀ ((one_le_eG c).trans hs.le) (by positivity))
-  unfold jointDom
-  simp only [mem_ofPred_eq]
-  rw [iterate_dynRay c n _ _ hs, green_dynRay h1, h.dynRay_mem_graph h1, Real.log_pow]
-  push_cast
-  rfl
-
-variable (H : AlphaPair a b p y)
-include H
-
-lemma isOpen_paraPiece (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (n : ℕ) : IsOpen (paraPiece a p ρ (wake a b y) n c₀) :=
-  (H.family hstar).isOpen_famParaPiece n
-
-/-- `𝒫_n` is closed in `Q_n`. -/
-lemma mem_paraPiece_of_closure (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) {n : ℕ} (hx : c ∈ closure (paraPiece a p ρ (wake a b y) n c₀))
-    (hc : c ∈ paraDom a p ρ (wake a b y) n) : c ∈ paraPiece a p ρ (wake a b y) n c₀ := (H.family hstar).mem_famParaPiece_of_closure hx hc
-
 end AlphaPair
 
 /-- **The count outside `K`, with the degree.** If the critical value is in all the domains, `Φ_M(c)^(2^k) = w` has at most `2^v` solutions in

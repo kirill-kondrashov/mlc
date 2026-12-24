@@ -7,8 +7,6 @@ import Mlc.Research.YoccozEnergy
 * `RaySystem.eventually_not_mem_sysGraph`: the graph of a system of rays is closed jointly in the parameter and the point.
 * **`raySystemFamily`**: over an open set of parameters with a system of rays of one pattern the graphs are a `GraphFamily`. That the relation "in one
   piece of depth `0`" does not depend on the parameter is `RaySystem.mem_piece_congr`.
-* **`exists_raySystemFamily`**: a domain `𝒲` with such a family, for `c₀ ∈ M` and finitely many periodic rays at repelling points, at least two at every
-  point.
 
 So the results of `GraphFamily.lean`, `YoccozCount.lean` and `YoccozEnergy.lean` hold for these graphs: the pieces of all depths move locally constantly,
 the count outside `K`, and the energy of the critical orbit.
@@ -65,15 +63,6 @@ theorem raySystemFamily [Finite I] {W : Set ℂ} (hW : IsOpen W) (h : ∀ c ∈ 
     obtain ⟨_, _, h₁, p₁⟩ := h c hc
     obtain ⟨_, _, h₂, p₂⟩ := h c' hc'
     exact (h₁.mem_piece_congr h₂ (fun i j => (p₁ i j).trans (p₂ i j).symm) hρ hρ hφ hφ' hs hsρ hs' hsρ' ht hsρ ht' hsρ').1 hm
-
-/-- **A domain of parameters with a family of graphs.** -/
-theorem exists_raySystemFamily [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ : ∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) {p : ℕ} (hp : 1 ≤ p)
-    (hper : ∀ i, σ^[p] i = i) (hl : ∀ i, Lands c₀ (θ i) (A i)) (hrep : ∀ i, 1 < ‖deriv ((fc c₀)^[p]) (A i)‖) (hcA : ∀ i, A i ≠ c₀)
-    (htwo : ∀ i, ∃ j, A j = A i ∧ ∀ l : ℤ, θ j ≠ θ i + l) :
-    ∃ (W Y : Set ℂ), IsPreconnected W ∧ c₀ ∈ W ∧ Y.Finite ∧ closure W ∩ MandelbrotSet ⊆ W ∪ Y ∧ RayClosed W ∧
-      GraphFamily W (sysGraph σ θ) (SysAngle θ) ∧ ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j := by
-  obtain ⟨W, Y, h1, h2, h3, h4, h5, h6, h7⟩ := exists_domain_of_raySystem hc hθ hp hper hl hrep hcA htwo
-  exact ⟨W, Y, h2, h3, h4, h5, h6, raySystemFamily h1 h7, h7⟩
 
 end
 

@@ -727,7 +727,7 @@ meet the rays. The hypotheses hold if the letters of \(c,f_c(c),\dots\) are \(AB
 blocks occurs: this follows by the intermediate value theorem on nested intervals of parameters, and the parameter determines the sequence. If there are also arbitrarily long runs of
 \(CA\), the critical orbit is infinite. That these \(c\) have no indifferent cycle is not proved in Lean.
 
-\emph{The next step} is the parameters that are finitely many times renormalizable; Lemma~T is not proved for them. The plan is to replace the rays at \(\alpha\) by the rays at
+\emph{The next step} is the parameters that are finitely many times renormalizable; no such parameter is treated in Lean by the puzzle. The plan is to replace the rays at \(\alpha\) by the rays at
 finitely many repelling cycles, and not to use the straightening. The first part is in Lean (\texttt{RaySystem.lean}, \texttt{RaySystem.stable\_pattern}): these rays move
 continuously with the parameter, uniformly up to the landing points, and the same rays land together for nearby parameters. One step of \(f\) need not expand at a point of a cycle; it
 does in the metric of the weights \(w(x)=\sum_{j<p}1/|(f^j)'(x)|\).
@@ -741,7 +741,14 @@ most \(Bq^n\), \(q<1\), by the estimate of Cauchy.
 The count outside \(K\) and the estimate of the energy use few properties of the graph: it is closed, also jointly in \(c\) and the point, it is invariant, it consists of rays, and the
 pieces of depth \(0\) of the rays do not depend on the parameter. They are now proved for every family of graphs with these properties (\texttt{GraphFamily.lean},
 \texttt{YoccozCount.lean}, \texttt{YoccozEnergy.lean}), and the rays at finitely many repelling cycles are such a family over \(\mathcal W\)
-(\texttt{exists\_raySystemFamily}). The rest of the plan is not proved.
+(\texttt{raySystemFamily}).
+
+\emph{Lemma~T for this puzzle} is proved (\texttt{RaySystemTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_rays}). Let finitely many periodic rays of \(f_c\), \(c\in M\),
+permuted by doubling, land at repelling points, at least two at every point. If in their puzzle \(0\) is in all the domains, no \(f_c^j(0)\), \(j\ge1\), is in all the pieces
+\(P_n(0)\), and infinitely many critical rings are genuine, then Lemma~T holds at \(c\). As the graph is not connected, several pieces of depth \(1\) in one piece of depth \(0\) can
+touch it. But in one component of the complement of a single star at most one of them touches this star (\texttt{RaySystem.near}); the proof is again by Janiszewski's theorem, for the
+star and the rest of \(f^{-1}(\Gamma)\). \emph{Not proved}: that a renormalizable parameter satisfies the hypotheses. No example is in Lean, so it is open here whether this theorem
+says more than that for the rays at \(\alpha\). The proof has no independent reader.
 
 
 \section{Expected methods}\label{sec:methods}

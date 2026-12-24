@@ -1,4 +1,4 @@
-import Mlc.Research.YoccozInner
+import Mlc.Research.GraphFamilyInner
 import Mlc.Research.YoccozTools
 import Mlc.Research.YoccozMean
 import Mlc.Foundations.FDynEnergyPoint
@@ -6,12 +6,12 @@ import Mlc.Foundations.FDynEnergyPoint
 /-!
 # The functions `V_k` over the parameter pieces
 
-* `AlphaPair.exists_limit_compact`: over a compact set `Y` of the wake the points `(x, f_x^k(x))`, `x ∈ 𝒫_{N+k+1}`, for the `k` with an inner piece, approach
+* `InnerFamily.exists_limit_compact`: over a compact set `Y` of `W` the points `(x, f_x^k(x))`, `x ∈ 𝒫_{N+k+1}`, for the `k` with an inner piece, approach
   a compact subset of `𝒯_N` over `M`.
 * `contDiff_cutV`: for a cut-off `φ` with a compact support in `𝒯_N` the function `V_k(x) = φ(x, f_x^k(x))` on `𝒫_{N+k}`, `0` off it, is `C¹` on the plane.
 * `lintegral_cutV_le`: its energy is at most `C D_k`, with `C` independent of `k`.
 
-This is the second half of section 5 of `docs/plans/yoccoz_theorem_proof.md`, step Y4 of `docs/plans/yoccoz_theorem.md`.
+Everything is for an `InnerFamily` of graphs over `W`. This is the second half of section 5 of `docs/plans/yoccoz_theorem_proof.md`, step Y4 of `docs/plans/yoccoz_theorem.md`.
 -/
 
 open Complex Filter Topology Set Metric MeasureTheory
@@ -21,46 +21,44 @@ namespace MLC.Quadratic
 
 noncomputable section
 
-variable {c c₀ y : ℂ} {a b ρ : ℝ} {p : ℕ}
+variable {c c₀ : ℂ} {ρ : ℝ}
 
-namespace AlphaPair
+namespace InnerFamily
 
-variable (H : AlphaPair a b p y)
+variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop} (H : InnerFamily W Γ Θ)
 include H
 
-lemma paraDom_anti (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {m n : ℕ} (hmn : m ≤ n) :
-    paraDom a p ρ (wake a b y) n ⊆ paraDom a p ρ (wake a b y) m := by
+lemma famParaDom_anti (hρ : 0 < ρ) {m n : ℕ} (hmn : m ≤ n) :
+    famParaDom Γ ρ W n ⊆ famParaDom Γ ρ W m := by
   induction n, hmn using Nat.le_induction with
   | base => exact subset_rfl
   | succ n _ ih =>
     rintro x ⟨hxW, hx⟩
-    obtain ⟨E, α, h⟩ := hstar x hxW
-    exact ih ⟨hxW, h.mem_of_succ H.pair.hp hρ hx⟩
+    exact ih ⟨hxW, (H.base hxW hρ).domain_succ_subset n hx⟩
 
-lemma paraPiece_anti (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) {m n : ℕ} (hmn : m ≤ n) :
-    paraPiece a p ρ (wake a b y) n c₀ ⊆ paraPiece a p ρ (wake a b y) m c₀ := connectedComponentIn_mono _ (H.paraDom_anti hstar hρ hmn)
+lemma famParaPiece_anti (hρ : 0 < ρ) {m n : ℕ} (hmn : m ≤ n) :
+    famParaPiece Γ ρ W n c₀ ⊆ famParaPiece Γ ρ W m c₀ := connectedComponentIn_mono _ (H.famParaDom_anti hρ hmn)
 
 omit H in
-lemma greenM_lt_of_mem (hx : c ∈ paraPiece a p ρ (wake a b y) n c₀) : greenM c < ρ / 2 ^ n := by
+lemma greenM_lt_of_mem (hx : c ∈ famParaPiece Γ ρ W n c₀) : greenM c < ρ / 2 ^ n := by
   have h1 : green_function c ((fc c)^[n] c) < ρ := (connectedComponentIn_subset _ _ hx).2.1
   rw [PuzzleBase.green_iterate] at h1
   rw [lt_div_iff₀ (by positivity), mul_comm]; exact h1
 
 /-- **The limits of the critical values of the inner pieces are in `𝒯_N`.** -/
-theorem exists_limit_compact (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N : ℕ) {Y : Set ℂ}
-    (hY : IsCompact Y) (hYW : Y ⊆ wake a b y) : ∃ A : Set (ℂ × ℂ), IsCompact A ∧
-      (∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ wake a b y ∧ q ∈ jointDom a p ρ N) ∧
-      ∀ O, IsOpen O → A ⊆ O → ∃ k₀, ∀ k ≥ k₀, ¬ Touch a p ρ c₀ (critF (N + k) c₀) → ∀ x ∈ paraPiece a p ρ (wake a b y) (N + k + 1) c₀, x ∈ Y →
+theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N : ℕ) {Y : Set ℂ}
+    (hY : IsCompact Y) (hYW : Y ⊆ W) : ∃ A : Set (ℂ × ℂ), IsCompact A ∧
+      (∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ W ∧ q ∈ famDom Γ ρ N) ∧
+      ∀ O, IsOpen O → A ⊆ O → ∃ k₀, ∀ k ≥ k₀, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) → ∀ x ∈ famParaPiece Γ ρ W (N + k + 1) c₀, x ∈ Y →
         (x, critF k x) ∈ O := by
-  have hp := H.pair.hp
-  set S : ℕ → Set (ℂ × ℂ) := fun m => {q | ∃ k ≥ m, ¬ Touch a p ρ c₀ (critF (N + k) c₀) ∧ ∃ x ∈ paraPiece a p ρ (wake a b y) (N + k + 1) c₀, x ∈ Y ∧
+  set S : ℕ → Set (ℂ × ℂ) := fun m => {q | ∃ k ≥ m, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) ∧ ∃ x ∈ famParaPiece Γ ρ W (N + k + 1) c₀, x ∈ Y ∧
     q = (x, critF k x)} with hS
   obtain ⟨B, hB⟩ := hY.isBounded.exists_norm_le
   have hbd : ∀ m, S m ⊆ Y ×ˢ closedBall (0 : ℂ) (max (48 * (1 + B)) (Real.exp ρ + 1)) := by
     rintro m _ ⟨k, -, -, x, hx, hxY, rfl⟩
     refine ⟨hxY, ?_⟩
-    have h1 : (x, critF k x) ∈ jointDom a p ρ N :=
-      critF_mem_jointDom.2 (connectedComponentIn_subset _ _ (H.paraPiece_anti hstar hρ (Nat.le_succ _) hx)).2
+    have h1 : (x, critF k x) ∈ famDom Γ ρ N :=
+      critF_mem_famDom.2 (connectedComponentIn_subset _ _ (H.famParaPiece_anti hρ (Nat.le_succ _) hx)).2
     have h2 : green_function x ((fc x)^[N] (critF k x)) < ρ := h1.1
     rw [PuzzleBase.green_iterate] at h2
     have h3 : green_function x (critF k x) ≤ ρ :=
@@ -73,7 +71,7 @@ theorem exists_limit_compact (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p
   have hanti : Antitone fun m => closure (S m) := fun m n hmn => closure_mono fun q ⟨k, hk, hq⟩ => ⟨k, hmn.trans hk, hq⟩
   refine ⟨⋂ m, closure (S m), (hSc 0).of_isClosed_subset (isClosed_iInter fun _ => isClosed_closure) (iInter_subset _ 0), ?_, fun O hO hAO => ?_⟩
   · rintro ⟨x, z⟩ hq
-    have hq' : ∀ m, ∀ U ∈ 𝓝 (x, z), ∃ k ≥ m, ¬ Touch a p ρ c₀ (critF (N + k) c₀) ∧ ∃ x' ∈ paraPiece a p ρ (wake a b y) (N + k + 1) c₀, (x', critF k x') ∈ U := by
+    have hq' : ∀ m, ∀ U ∈ 𝓝 (x, z), ∃ k ≥ m, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) ∧ ∃ x' ∈ famParaPiece Γ ρ W (N + k + 1) c₀, (x', critF k x') ∈ U := by
       intro m U hU
       obtain ⟨_, h1, k, hk, hT, x', hx', -, rfl⟩ := mem_closure_iff_nhds.1 (mem_iInter.1 hq m) U hU
       exact ⟨k, hk, hT, x', hx', h1⟩
@@ -96,32 +94,30 @@ theorem exists_limit_compact (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p
       linarith
     have hxW := hYW hxY
     refine ⟨hxM, hxW, ?_⟩
-    obtain ⟨E, α, h⟩ := hstar x hxW
     set u := (fc x)^[N] z with hu
     have hc := continuous_iterate_joint N
     have hmap : Tendsto (fun q : ℂ × ℂ => (q.1, (fc q.1)^[N] q.2)) (𝓝 (x, z)) (𝓝 (x, u)) := (continuous_fst.prodMk hc).tendsto (x, z)
     -- the image points are in `𝒯_1`
-    have hD1 : ∀ k x', x' ∈ paraPiece a p ρ (wake a b y) (N + k + 1) c₀ → (x', (fc x')^[N] (critF k x')) ∈ jointDom a p ρ 1 ∧
+    have hD1 : ∀ k x', x' ∈ famParaPiece Γ ρ W (N + k + 1) c₀ → (x', (fc x')^[N] (critF k x')) ∈ famDom Γ ρ 1 ∧
         (fc x')^[N] (critF k x') = critF (N + k) x' := fun k x' hx' => by
       have e : (fc x')^[N] (critF k x') = critF (N + k) x' := by unfold critF; rw [← Function.iterate_add_apply]
       refine ⟨?_, e⟩
-      rw [e]; exact critF_mem_jointDom.2 (by rw [add_comm]; exact (connectedComponentIn_subset _ _ hx').2)
+      rw [e]; exact critF_mem_famDom.2 (by rw [add_comm]; exact (connectedComponentIn_subset _ _ hx').2)
     have hGu : green_function x u ≤ ρ / 2 := by
       by_contra hcon
       push Not at hcon
       obtain ⟨k, -, -, x', hx', h1⟩ := hq' 0 _ (hmap.eventually ((continuous_green_joint.tendsto (x, u)).eventually (lt_mem_nhds hcon)))
       have h1 : ρ / 2 < green_function x' ((fc x')^[N] (critF k x')) := h1
-      obtain ⟨E', α', h'⟩ := hstar x' (connectedComponentIn_subset _ _ hx').1
-      linarith [((h'.mem_domain_one_iff hp).1 (hD1 k x' hx').1).1]
+      linarith [((H.mem_domain_one_iff (connectedComponentIn_subset _ _ hx').1).1 (hD1 k x' hx').1).1]
     refine ⟨by show green_function x u < ρ; linarith, fun hΓ => ?_⟩
-    obtain ⟨k, -, hT, x', hx', h1⟩ := hq' 0 _ (hmap.eventually (h.eventually_touch hp hρ hxM hΓ hGu))
-    have h2 : Touch a p ρ x' ((fc x')^[N] (critF k x')) := h1 (hD1 k x' hx').1
+    obtain ⟨k, -, hT, x', hx', h1⟩ := hq' 0 _ (hmap.eventually (H.touch_eventually hxW hρ hxM hΓ hGu))
+    have h2 : FamTouch Γ ρ x' ((fc x')^[N] (critF k x')) := h1 (hD1 k x' hx').1
     rw [(hD1 k x' hx').2] at h2
-    exact H.not_touch_of_inner hstar hρ hc₀ hT hx' h2
+    exact H.not_touch_of_not_touch hρ hc₀ hT hx' h2
   · obtain ⟨m, hm⟩ := exists_subset_nhds_of_isCompact hanti.directed_ge hSc (U := O) (hO.mem_nhdsSet.2 hAO)
     exact ⟨m, fun k hk hT x hx hxY => hm (subset_closure ⟨k, hk, hT, x, hx, hxY, rfl⟩)⟩
 
-end AlphaPair
+end InnerFamily
 
 /-! ## The functions -/
 

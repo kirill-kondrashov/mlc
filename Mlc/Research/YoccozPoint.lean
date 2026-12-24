@@ -4,10 +4,12 @@ import Mlc.Research.PlaneRegions
 /-!
 # The parameter pieces shrink to the parameter
 
-**`AlphaPair.iInter_closure_eq`**: if the sum of `2^{-critCount}` over the `k` with an inner piece of depth `1` is infinite, `⋂ closure 𝒫_n = {c₀}`.
+`W` is the open set of an `InnerFamily`, and finitely many points `Y` bound it in `M`.
+
+**`InnerFamily.iInter_closure_eq`**: if the sum of `2^{-critCount}` over the `k` with an inner piece of depth `1` is infinite, `⋂ closure 𝒫_n = {c₀}`.
 
 Proof. Otherwise the component `E'` of `c₀` in the part of the intersection in a small closed disc is not a point. The weighted means of the functions
-`V_k` (`meanFn`), times a logarithmic cut-off about the root of the wake, are `1` on `E'`, `0` off a fixed disc, and have arbitrarily small energy; so
+`V_k` (`meanFn`), times a logarithmic cut-off about the points of `Y`, are `1` on `E'`, `0` off a fixed disc, and have arbitrarily small energy; so
 `E'` is a point (`subsingleton_of_small_energy`).
 
 This is section 6 of `docs/plans/yoccoz_theorem_proof.md`, step Y6 of `docs/plans/yoccoz_theorem.md`.
@@ -54,22 +56,22 @@ lemma exists_finset_sum_gt {Q : ℕ → Prop} [DecidablePred Q] {D : ℕ → ℕ
   rw [e] at hJ
   exact (ENNReal.ofReal_lt_ofReal_iff').1 hJ |>.1
 
-variable {c c₀ y : ℂ} {a b ρ : ℝ} {p : ℕ}
+variable {c c₀ : ℂ} {ρ : ℝ}
 
-namespace AlphaPair
+namespace InnerFamily
 
-variable (H : AlphaPair a b p y)
+variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop} (H : InnerFamily W Γ Θ)
 include H
 
-lemma isCompact_closure_paraPiece (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (n : ℕ) :
-    IsCompact (closure (paraPiece a p ρ (wake a b y) n c₀)) := by
+lemma isCompact_closure_famParaPiece (hρ : 0 < ρ) (n : ℕ) :
+    IsCompact (closure (famParaPiece Γ ρ W n c₀)) := by
   refine (isCompact_sublevel_greenM ρ).of_isClosed_subset isClosed_closure (closure_minimal (fun x hx => ?_) (isClosed_le continuous_greenM continuous_const))
-  have h1 := greenM_lt_of_mem (H.paraPiece_anti hstar hρ (Nat.zero_le n) hx)
+  have h1 := greenM_lt_of_mem (H.famParaPiece_anti hρ (Nat.zero_le n) hx)
   rw [pow_zero, div_one] at h1
   exact h1.le
 
 omit H in
-lemma iInter_subset_mandelbrot : ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀) ⊆ MandelbrotSet := by
+lemma iInter_subset_mandelbrot : ⋂ n, closure (famParaPiece Γ ρ W n c₀) ⊆ MandelbrotSet := by
   intro x hx
   rw [← greenM_eq_zero_iff]
   refine le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (green_function_nonneg x x)
@@ -82,41 +84,37 @@ lemma iInter_subset_mandelbrot : ⋂ n, closure (paraPiece a p ρ (wake a b y) n
   rw [div_lt_iff₀ hε] at hm
   linarith
 
-/-- **The functions `V_k`** over a closed set `F` that does not contain the root of the wake: they are `1` near the points of `𝒫_{N+k+1} ∩ F`, for the large
+/-- **The functions `V_k`** over a closed set `F` that contains no point of `Y`: they are `1` near the points of `𝒫_{N+k+1} ∩ F`, for the large
 `k` with an inner piece, `0` off `𝒫_{N+k}`, and their energy is at most `C D_k`. -/
-theorem exists_cut_functions (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet)
+theorem exists_cut_functions {Y : Set ℂ} (hcl : closure W ∩ MandelbrotSet ⊆ W ∪ Y) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet)
     (N : ℕ) {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
-    {F : Set ℂ} (hF : IsClosed F) (hyF : y ∉ F) : ∃ (V : ℕ → ℂ → ℝ) (C : ℝ) (k₁ : ℕ), 0 ≤ C ∧ (∀ k, ContDiff ℝ 1 (V k)) ∧
-      (∀ k z, 0 ≤ V k z ∧ V k z ≤ 1) ∧ (∀ k z, z ∉ paraPiece a p ρ (wake a b y) (N + k) c₀ → V k z = 0 ∧ fderiv ℝ (V k) z = 0) ∧
-      (∀ k ≥ k₁, ¬ Touch a p ρ c₀ (critF (N + k) c₀) → ∀ x ∈ paraPiece a p ρ (wake a b y) (N + k + 1) c₀, x ∈ F → V k =ᶠ[𝓝 x] fun _ => 1) ∧
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    {F : Set ℂ} (hF : IsClosed F) (hyF : ∀ y ∈ Y, y ∉ F) : ∃ (V : ℕ → ℂ → ℝ) (C : ℝ) (k₁ : ℕ), 0 ≤ C ∧ (∀ k, ContDiff ℝ 1 (V k)) ∧
+      (∀ k z, 0 ≤ V k z ∧ V k z ≤ 1) ∧ (∀ k z, z ∉ famParaPiece Γ ρ W (N + k) c₀ → V k z = 0 ∧ fderiv ℝ (V k) z = 0) ∧
+      (∀ k ≥ k₁, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) → ∀ x ∈ famParaPiece Γ ρ W (N + k + 1) c₀, x ∈ F → V k =ᶠ[𝓝 x] fun _ => 1) ∧
       (∀ k, Integrable fun x => ‖fderiv ℝ (V k) x‖ ^ 2) ∧ ∀ k, ∫ x, ‖fderiv ℝ (V k) x‖ ^ 2 ≤ C * D k := by
-  have hp := H.pair.hp
-  set P : ℕ → Set ℂ := fun n => paraPiece a p ρ (wake a b y) n c₀ with hP
-  have hPo : ∀ n, IsOpen (P n) := fun n => H.isOpen_paraPiece hstar n
-  have hPa : ∀ {m n}, m ≤ n → P n ⊆ P m := fun hmn => H.paraPiece_anti hstar hρ hmn
-  have hPc : ∀ n, IsCompact (closure (P n)) := H.isCompact_closure_paraPiece hstar hρ
-  have hWo := isOpen_wake H.land₁ H.land₂
+  set P : ℕ → Set ℂ := fun n => famParaPiece Γ ρ W n c₀ with hP
+  have hPo : ∀ n, IsOpen (P n) := fun n => H.isOpen_famParaPiece n
+  have hPa : ∀ {m n}, m ≤ n → P n ⊆ P m := fun hmn => H.famParaPiece_anti hρ hmn
+  have hPc : ∀ n, IsCompact (closure (P n)) := H.isCompact_closure_famParaPiece hρ
+  have hWo := H.isOpen
   -- the part of a piece off the root is in the wake
-  obtain ⟨n₀, hn₀⟩ : ∃ n₀, closure (P n₀) ∩ F ⊆ wake a b y := by
+  obtain ⟨n₀, hn₀⟩ : ∃ n₀, closure (P n₀) ∩ F ⊆ W := by
     refine exists_subset_nhds_of_isCompact (V := fun n => closure (P n) ∩ F)
       (Antitone.directed_ge fun m n hmn => inter_subset_inter_left _ (closure_mono (hPa hmn))) (fun n => (hPc n).inter_right (hF))
       (hWo.mem_nhdsSet.2 fun x hx => ?_)
     rw [mem_iInter] at hx
-    have hxM : x ∈ MandelbrotSet := iInter_subset_mandelbrot (a := a) (b := b) (y := y) (p := p) (ρ := ρ) (c₀ := c₀) (mem_iInter.2 fun n => (hx n).1)
-    have hxW : x ∈ closure (wake a b y) := closure_mono (fun z (hz : z ∈ P 0) => (connectedComponentIn_subset (paraDom a p ρ (wake a b y) 0) _ hz).1) (hx 0).1
-    by_contra h
-    have : x = y := frontier_wake_inter_mandelbrot H.land₁ H.land₂ ⟨⟨hxW, by rwa [hWo.interior_eq]⟩, hxM⟩
-    exact hyF (this ▸ (hx 0).2)
-  set Y := closure (P n₀) ∩ F with hY
-  have hYc : IsCompact Y := (hPc n₀).inter_right (hF)
-  obtain ⟨A, hA, hAD, hAlim⟩ := H.exists_limit_compact hstar hρ hc₀ N hYc hn₀
-  obtain ⟨O, hO, hAO, C, hC, hCb⟩ := H.exists_energy_bound_compact hstar hρ hD1 hD hA hAD
+    have hxM : x ∈ MandelbrotSet := iInter_subset_mandelbrot (W := W) (Γ := Γ) (ρ := ρ) (c₀ := c₀) (mem_iInter.2 fun n => (hx n).1)
+    have hxW : x ∈ closure (W) := closure_mono (fun z (hz : z ∈ P 0) => (connectedComponentIn_subset (famParaDom Γ ρ W 0) _ hz).1) (hx 0).1
+    exact (hcl ⟨hxW, hxM⟩).resolve_right fun h => hyF x h (hx 0).2
+  set Y' := closure (P n₀) ∩ F with hY'
+  have hYc : IsCompact Y' := (hPc n₀).inter_right (hF)
+  obtain ⟨A, hA, hAD, hAlim⟩ := H.exists_limit_compact hρ hc₀ N hYc hn₀
+  obtain ⟨O, hO, hAO, C, hC, hCb⟩ := H.energy_bound_compact hρ hD1 hD hA hAD
   -- the cut-off in `𝒯_N`
-  set Ω : Set (ℂ × ℂ) := {q | q.1 ∈ wake a b y ∧ q ∈ jointDom a p ρ N} with hΩ
+  set Ω : Set (ℂ × ℂ) := {q | q.1 ∈ W ∧ q ∈ famDom Γ ρ N} with hΩ
   have hΩo : IsOpen Ω := isOpen_iff_mem_nhds.2 fun q hq => by
-    obtain ⟨E, α, h⟩ := hstar q.1 hq.1
-    exact ((continuous_fst.tendsto q).eventually (hWo.mem_nhds hq.1)).and (h.eventually_mem_jointDom hp (z₀ := q.2) hq.2)
+    exact ((continuous_fst.tendsto q).eventually (hWo.mem_nhds hq.1)).and (H.mem_famDom_eventually hq.1 (z₀ := q.2) hq.2)
   obtain ⟨K₁, hK₁, hAK₁, hK₁O⟩ := exists_compact_between hA (hO.inter hΩo) fun q hq => ⟨hAO hq, (hAD q hq).2⟩
   obtain ⟨K₂, hK₂, hK₁₂, hK₂O⟩ := exists_compact_between hK₁ (hO.inter hΩo) hK₁O
   obtain ⟨φ, hφ, hφr, hφs, hφ1⟩ := exists_contDiff_support_eq_eq_one_iff (n := 1) isOpen_interior hK₁.isClosed hK₁₂
@@ -129,7 +127,7 @@ theorem exists_cut_functions (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p
   set V : ℕ → ℂ → ℝ := fun k => cutV φ (P (N + k)) k with hV
   have hbd : ∀ k, ∀ x ∈ closure (P (N + k)), (x, critF k x) ∈ tsupport φ → x ∈ P (N + k) := fun k x hx h => by
     have h1 := (hK₂O (hφt h)).2
-    exact H.mem_paraPiece_of_closure hstar hx ⟨h1.1, critF_mem_jointDom.1 h1.2⟩
+    exact H.mem_famParaPiece_of_closure hx ⟨h1.1, critF_mem_famDom.1 h1.2⟩
   have hVc : ∀ k, ContDiff ℝ 1 (V k) := fun k => contDiff_cutV (hPo _) hφ (hbd k)
   set T := volume (closure (P 0)) with hT
   have hTt : T ≠ ⊤ := (hPc 0).measure_lt_top.ne
@@ -150,24 +148,24 @@ theorem exists_cut_functions (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p
   refine ⟨V, C'.toReal, max k₀ n₀, ENNReal.toReal_nonneg, hVc, fun k z => cutV_mem_Icc hφ01 z,
     fun k z hz => ⟨cutV_of_not_mem hz, fderiv_cutV_eq_zero (hbd k) (Or.inl hz)⟩, fun k h1 h2 x hx hxF => ?_, hVi, hVC⟩
   have hxP : x ∈ P (N + k) := hPa (Nat.le_succ _) hx
-  have hxY : x ∈ Y := ⟨subset_closure (hPa (by have := le_max_right k₀ n₀; omega) hx), hxF⟩
+  have hxY : x ∈ Y' := ⟨subset_closure (hPa (by have := le_max_right k₀ n₀; omega) hx), hxF⟩
   have h3 := hk₀ k ((le_max_left _ _).trans h1) h2 x hx hxY
   filter_upwards [(hPo _).mem_nhds hxP, (continuous_graph k).continuousAt.eventually (isOpen_interior.mem_nhds h3)] with z hz1 hz2
   show cutV φ (P (N + k)) k z = 1
   rw [cutV_of_mem hz1]; exact (hφ1 _).1 (interior_subset hz2)
 
-/-- **Functions of small energy.** They are `1` on the points of `⋂ closure 𝒫_n` at a distance `> δ` from the root of the wake. -/
-theorem exists_small_energy (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet)
+/-- **Functions of small energy.** They are `1` on the points of `⋂ closure 𝒫_n` at a distance `> δ` from `Y`. -/
+theorem exists_small_energy {Y : Set ℂ} (hcl : closure W ∩ MandelbrotSet ⊆ W ∪ Y) (hY : Y.Finite) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet)
     (N : ℕ) {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
-    (hdiv : ∑' k : ℕ, (open scoped Classical in if ¬ Touch a p ρ c₀ (critF (N + k) c₀) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤)
-    {δ : ℝ} (hδ : 0 < δ) {ε : ℝ} (hε : 0 < ε) : ∃ u : ℂ → ℝ, ContDiff ℝ 1 u ∧ (∀ z, z ∉ paraPiece a p ρ (wake a b y) 0 c₀ → u z = 0) ∧
-      (∀ z ∈ ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀), δ < ‖z - y‖ → u z = 1) ∧ ∫ z, ‖fderiv ℝ u z‖ ^ 2 ≤ ε := by
-  set P : ℕ → Set ℂ := fun n => paraPiece a p ρ (wake a b y) n c₀ with hP
-  have hPa : ∀ {m n}, m ≤ n → P n ⊆ P m := fun hmn => H.paraPiece_anti hstar hρ hmn
-  obtain ⟨η, hη, hη01, hη0, hη1, hηi, hηε⟩ := exists_log_cutoff y hδ (show 0 < ε / 4 by linarith)
-  obtain ⟨V, C, k₁, hC0, hVc, hV01, hV0, hV1, hVi, hVC⟩ := H.exists_cut_functions hstar hρ hc₀ N hD1 hD (isClosed_tsupport η)
-    (notMem_tsupport_iff_eventuallyEq.2 hη0)
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    (hdiv : ∑' k : ℕ, (open scoped Classical in if ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤)
+    {δ : ℝ} (hδ : 0 < δ) {ε : ℝ} (hε : 0 < ε) : ∃ u : ℂ → ℝ, ContDiff ℝ 1 u ∧ (∀ z, z ∉ famParaPiece Γ ρ W 0 c₀ → u z = 0) ∧
+      (∀ z ∈ ⋂ n, closure (famParaPiece Γ ρ W n c₀), (∀ y ∈ Y, δ < ‖z - y‖) → u z = 1) ∧ ∫ z, ‖fderiv ℝ u z‖ ^ 2 ≤ ε := by
+  set P : ℕ → Set ℂ := fun n => famParaPiece Γ ρ W n c₀ with hP
+  have hPa : ∀ {m n}, m ≤ n → P n ⊆ P m := fun hmn => H.famParaPiece_anti hρ hmn
+  obtain ⟨η, hη, hη01, hη0, hη1, hηi, hηε⟩ := exists_log_cutoff_finite hY hδ (show 0 < ε / 4 by linarith)
+  obtain ⟨V, C, k₁, hC0, hVc, hV01, hV0, hV1, hVi, hVC⟩ := H.exists_cut_functions hcl hρ hc₀ N hD1 hD (isClosed_tsupport η)
+    fun y hy => notMem_tsupport_iff_eventuallyEq.2 (hη0 y hy)
   -- a finite set of large weight
   classical
   obtain ⟨J, hJ, hJS⟩ := exists_finset_sum_gt hD1 hdiv k₁ (4 * C / ε)
@@ -183,14 +181,14 @@ theorem exists_small_energy (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
     unfold meanFn; rw [Finset.sum_eq_zero h1, mul_zero, mul_zero]
   · have h1 : ∀ k ∈ J, V k z = 1 := fun k hk => by
       have hcl : IsClosed {x | V k x = 1} := isClosed_eq (hVc k).continuous continuous_const
-      have hU : IsOpen {x : ℂ | δ < ‖x - y‖} := isOpen_lt continuous_const (by fun_prop)
-      have h2 : z ∈ closure ({x : ℂ | δ < ‖x - y‖} ∩ P (N + k + 1)) := hU.inter_closure ⟨hzy, mem_iInter.1 hz _⟩
+      have hU : IsOpen (⋂ y ∈ Y, {x : ℂ | δ < ‖x - y‖}) := hY.isOpen_biInter fun y _ => isOpen_lt continuous_const (by fun_prop)
+      have h2 : z ∈ closure ((⋂ y ∈ Y, {x : ℂ | δ < ‖x - y‖}) ∩ P (N + k + 1)) := hU.inter_closure ⟨mem_iInter₂.2 hzy, mem_iInter.1 hz _⟩
       refine closure_minimal (fun x hx => ?_) hcl h2
       refine (hV1 k (hJ k hk).1 (hJ k hk).2 x hx.2 (subset_tsupport _ ?_)).self_of_nhds
       show η x ≠ 0
-      rw [hη1 x (le_of_lt hx.1)]; exact one_ne_zero
+      rw [hη1 x fun y hy => le_of_lt (mem_iInter₂.1 hx.1 y hy)]; exact one_ne_zero
     have h2 : ∑ k ∈ J, ((D k : ℕ) : ℝ)⁻¹ * V k z = ∑ k ∈ J, ((D k : ℕ) : ℝ)⁻¹ := Finset.sum_congr rfl fun k hk => by rw [h1 k hk, mul_one]
-    unfold meanFn; rw [h2, hη1 z hzy.le, inv_mul_cancel₀ hS0.ne', one_mul]
+    unfold meanFn; rw [h2, hη1 z fun y hy => (hzy y hy).le, inv_mul_cancel₀ hS0.ne', one_mul]
   · refine (energy_mean (C := C) (fun k _ => by exact_mod_cast hD1 k) hη hη01 hηi hηε (fun k _ => hVc k)
       (fun k _ z => hV01 k z) (fun k _ => hVi k) (fun k _ => hVC k) (fun z hz k hk l hl hkl => ?_) hS0).trans ?_
     · rcases lt_or_gt_of_ne hkl with h | h
@@ -203,23 +201,21 @@ theorem exists_small_energy (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p 
       linarith
 
 /-- **The parameter pieces shrink to `c₀`.** -/
-theorem iInter_closure_eq (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ wake a b y)
-    (hcn : ∀ n, (c₀, c₀) ∈ jointDom a p ρ n) (N : ℕ) {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
-    (hD : ∀ k w, {c ∈ paraPiece a p ρ (wake a b y) (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
-    (hdiv : ∑' k : ℕ, (open scoped Classical in if ¬ Touch a p ρ c₀ (critF (N + k) c₀) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤) :
-    ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀) = {c₀} := by
-  set E := ⋂ n, closure (paraPiece a p ρ (wake a b y) n c₀) with hE
-  have hanti : Antitone fun n => closure (paraPiece a p ρ (wake a b y) n c₀) := fun m n hmn => closure_mono (H.paraPiece_anti hstar hρ hmn)
-  have hPc := H.isCompact_closure_paraPiece (c₀ := c₀) hstar hρ
+theorem iInter_closure_eq {Y : Set ℂ} (hclY : closure W ∩ MandelbrotSet ⊆ W ∪ Y) (hY : Y.Finite) (hcY : c₀ ∉ Y) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
+    (hcn : ∀ n, (c₀, c₀) ∈ famDom Γ ρ n) (N : ℕ) {D : ℕ → ℕ} (hD1 : ∀ k, 1 ≤ D k)
+    (hD : ∀ k w, {c ∈ famParaPiece Γ ρ W (N + k) c₀ | c ∉ MandelbrotSet ∧ PhiMExt c ^ 2 ^ k = w}.encard ≤ D k)
+    (hdiv : ∑' k : ℕ, (open scoped Classical in if ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤) :
+    ⋂ n, closure (famParaPiece Γ ρ W n c₀) = {c₀} := by
+  set E := ⋂ n, closure (famParaPiece Γ ρ W n c₀) with hE
+  have hanti : Antitone fun n => closure (famParaPiece Γ ρ W n c₀) := fun m n hmn => closure_mono (H.famParaPiece_anti hρ hmn)
+  have hPc := H.isCompact_closure_famParaPiece (c₀ := c₀) hρ
   have hEp : IsPreconnected E := isPreconnected_iInter_antitone hanti hPc fun n => isPreconnected_connectedComponentIn.closure
   have hEc : IsCompact E := (hPc 0).of_isClosed_subset (isClosed_iInter fun _ => isClosed_closure) (iInter_subset _ 0)
   have hcE : c₀ ∈ E := mem_iInter.2 fun n => subset_closure (mem_connectedComponentIn ⟨hcW, hcn n⟩)
-  have hcy : c₀ ≠ y := fun e => wake_subset_compl (e ▸ hcW : y ∈ wake a b y) (Or.inl rfl)
   refine Subset.antisymm (fun x hx => ?_) (singleton_subset_iff.2 hcE)
   by_contra hxc
   have hxc : x ≠ c₀ := hxc
-  set d := ‖c₀ - y‖ with hd
-  have hd0 : 0 < d := norm_pos_iff.2 (sub_ne_zero.2 hcy)
+  obtain ⟨d, hd0, hdb⟩ := Metric.isOpen_iff.1 hY.isClosed.isOpen_compl c₀ hcY
   set s := min (d / 4) (dist x c₀) with hs
   have hs0 : 0 < s := lt_min (by linarith) (dist_pos.2 hxc)
   have hcl : closure (ball c₀ s) = closedBall c₀ s := closure_ball c₀ hs0.ne'
@@ -228,14 +224,17 @@ theorem iInter_closure_eq (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E 
   obtain ⟨R, hR⟩ := (hPc 0).isBounded.exists_norm_le
   have hsub : E'.Subsingleton := by
     refine subsingleton_of_small_energy (r := max R 1) (lt_max_of_lt_right one_pos) isPreconnected_connectedComponentIn fun ε hε => ?_
-    obtain ⟨u, hu, hu0, hu1, huε⟩ := H.exists_small_energy hstar hρ hc₀ N hD1 hD hdiv (show 0 < d / 2 by linarith) hε
+    obtain ⟨u, hu, hu0, hu1, huε⟩ := H.exists_small_energy hclY hY hρ hc₀ N hD1 hD hdiv (show 0 < d / 2 by linarith) hε
     refine ⟨u, hu, fun z hz => hu0 z fun h => ?_, fun z hz => ?_, huε⟩
     · exact absurd ((hR z (subset_closure h)).trans (le_max_left R 1)) (not_le.2 hz)
     · have h1 := connectedComponentIn_subset _ _ hz
-      refine hu1 z h1.1 ?_
+      refine hu1 z h1.1 fun y hy => ?_
       have h2 : ‖z - c₀‖ ≤ s := by rw [← dist_eq_norm]; exact mem_closedBall.1 (hcl ▸ h1.2)
       have h3 : d ≤ ‖z - c₀‖ + ‖z - y‖ := by
-        rw [hd, show c₀ - y = -(z - c₀) + (z - y) by ring]
+        refine (show d ≤ ‖c₀ - y‖ by
+          by_contra hlt
+          exact hdb (by rw [mem_ball, dist_eq_norm, norm_sub_rev]; exact not_le.1 hlt) hy).trans ?_
+        rw [show c₀ - y = -(z - c₀) + (z - y) by ring]
         exact (norm_add_le _ _).trans (by rw [norm_neg])
       have h4 : s ≤ d / 4 := min_le_left _ _
       linarith
@@ -244,7 +243,7 @@ theorem iInter_closure_eq (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E 
     exact hzf.2 (mem_ball_self hs0))
   exact absurd (mem_ball.1 (hball hx)) (not_lt.2 (min_le_right _ _))
 
-end AlphaPair
+end InnerFamily
 
 end
 

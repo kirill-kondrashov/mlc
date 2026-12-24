@@ -75,8 +75,8 @@ No literature search for the proof was made; it may be known. The sizes are gues
 **Not in Lean:**
 
 * that these are the parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on α (the classical translation);
-* **(B)**, the parameters that are finitely many times renormalizable; the plan is [`finitely_renormalizable.md`](finitely_renormalizable.md).
+* **(B)**, the parameters that are finitely many times renormalizable: the theorem for the rays at finitely many cycles is in Lean (update 204), an example is not; the plan is [`finitely_renormalizable.md`](finitely_renormalizable.md).
 
 That some c satisfies the hypotheses is in Lean since update 200: c = −2, and uncountably many real c with an infinite critical orbit ([`yoccoz_example.md`](yoccoz_example.md)).
 
-The proof has no independent reader. The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`.
+The proof has no independent reader. The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`. Since updates 203 and 204 most proofs are stated for a family of graphs (`GraphFamily`, `GraphFamilyInner`); the star at α is an example.
