@@ -905,7 +905,7 @@
     "done: disjoint curves that tend to 0 and are invariant under x -> ax turn by the same amount over one period (Mlc/Foundations/FWindTurn.lean, turn_eq_of_disjoint)",
     "done: the turn of a ray at a repelling point and its inequality (Mlc/Research/YoccozInequality.lean, RayTurn, exists_rayTurn); all rays at one point turn at the same rate, and the turn is continuous in c in M (Mlc/Research/RayTurn.lean, RayTurn.mul_eq_mul, RayTurn.eventually_near). It is not proved that the periods of the rays are equal",
     "done: the holomorphic continuation of a cycle, its multiplier is an open map, and c is in M if a cycle has a multiplier of modulus less than 1 (Mlc/Foundations/FDynCycleContinuation.lean, exists_cycle_continuation, isOpen_image_multiplier, mem_mandelbrot_of_attracting)",
-    "answer: yes (Mlc/Research/IndifferentCycle.lean, nonempty_parameterRealization_of_indifferent). Near c_0 the map cycleMap, the multiplier where its modulus is at most 1 and the root of unity of the rays elsewhere, is continuous on M; the preimages of small discs are small, open and connected (isPreconnected_of_openMap, exists_open_connected_of_indifferent). Lemma T stays open: at the parabolic parameters, and at the parameters with all cycles repelling except those done before"
+    "answer: yes (Mlc/Research/IndifferentCycle.lean, nonempty_parameterRealization_of_indifferent). Near c_0 the map cycleMap, the multiplier where its modulus is at most 1 and the root of unity of the rays elsewhere, is continuous on M; the preimages of small discs are small, open and connected (isPreconnected_of_openMap, exists_open_connected_of_indifferent). At the parabolic parameters it is question Q41. Lemma T stays open at the parameters with all cycles repelling except those done before"
    ],
    "lean": [
     "Mlc/Foundations/FWindTurn.lean",
@@ -927,7 +927,7 @@
     "T"
    ],
    "status": "subclass",
-   "subclass": "the parameter 1/4, and every c with a cycle whose multiplier over its exact period is a primitive q-th root of unity, q >= 2 (the satellite roots, countably many parameters), and for every n >= 3 one real primitive root of period n (the landing point of the parameter ray (2^(n-1) - 1)/(2^n - 1); -7/4 for n = 3), and for every n >= 4 one primitive root of period n that is not real (the landing point of the parameter ray (2^(n-2) - 1)/(2^n - 1)), and the landing point of the parameter rays 13/31, 18/31, and every primitive root whose two angles satisfy the conditions of OddPull for some outer pair, and every primitive root of period n such that rational pairs that fall on repelling cycles separate the points of its parabolic cycle and a ray fixed by n doublings lands at the cycle; the other primitive roots are not included",
+   "subclass": "every parabolic parameter: every c such that f_c has a cycle whose multiplier over its exact period is a root of unity (the cusp 1/4, the satellite roots and the primitive roots; countably many parameters). With Q40 this is every c with an indifferent cycle",
    "by": "proof",
    "evidence": [
     "the plan is in docs/plans/parabolic_parameters.md. The theorem is classical: Schleicher, On fibers and local connectivity of Mandelbrot and Multibrot sets (arXiv:math/9902155, Sections 4 and 5), has trivial fibers at the roots of all hyperbolic components",
@@ -956,7 +956,11 @@
     "done: Lemma T at a primitive root from angles alone, for any winding (Mlc/Research/OddNest.lean, OddPull.nonempty_parameterRealization_of_angles). Let (theta, theta') be a characteristic pair of angles of the exact period n, not in one orbit of the doubling, inside a characteristic pair (a_0, b_0), and let the images of [a_1, theta], [theta', b_1] under 1, ..., n - 1 doublings not meet (a_0, b_0). Then the parameter rays theta, theta' land at one parameter, a primitive root of period n, and Lemma T holds there. New steps: the points f_c^j(c), 1 <= j < n, are not inside the pair 0 for c in M in the wake W_1 off the wake of theta, theta' (OddPull.iterate_not_side; the set of the other c is open with a finite frontier; Mlc/Research/IterateSide.lean), and the roots of the wakes are Misiurewicz parameters from some number on (OddPull.exists_shift)",
     "done: the first example with a winding that is not 1 (Mlc/Research/OddExample.lean, nonempty_parameterRealization_thirteen): the parameter rays 13/31, 18/31, of period 5 and winding 5, with the pair (5/12, 7/12)",
     "done: Lemma T at a primitive root whose cycle is separated (Mlc/Research/SeparatedCycle.lean, nonempty_parameterRealization_of_separated). Let f_c have a point of the exact period n >= 2 with the multiplier 1, let pairs of rational rays that fall on repelling cycles separate any two points of its cycle, and let a ray fixed by n doublings land at it. Then Lemma T holds at c. The critical value and a point of the cycle are in one connected part of the basin (exists_connected_value), so no such pair separates them; a pair with the fewest points on its side, lifted back to this point, gives a characteristic pair with this point alone inside (Mlc/Research/OuterPair.lean, exists_outer_charPair); its pull-back along the cycle is inside it (Mlc/Research/CyclePullback.lean, exists_return), and this gives the data of OddPull",
-    "missing: the other primitive roots. Two statements on one map f_c are open in Lean: rational pairs separate the points of a parabolic cycle with the multiplier 1 over its exact period n >= 2, and a ray fixed by n doublings lands at it (the landing theorem of Douady for parabolic points; for repelling points it is exists_ray_lands_of_repelling). See docs/plans/primitive_roots_proof.md, section 4"
+    "done: at most one cycle is not repelling (Mlc/Research/PostCritical.lean, repelling_of_inBasin, inBasin_of_attracting; a case of a theorem of Fatou). If the critical orbit converges to a cycle, some segment from another periodic point p to a point off K does not meet the closure of the critical orbit, which is countable. The inverse branches that fix p on a convex neighbourhood of the segment are bounded; if p is not repelling, a limit of them is an open map with values in K, but points off K have images off K",
+    "done: parameters near a primitive root c_0 of period n (Mlc/Research/ParabolicNear.lean). There are c in M near c_0 where all fixed points of f_c^n are repelling (exists_all_repelling), and c_0 is a limit of c off M (mem_closure_compl_of_parabolic)",
+    "done: a ray fixed by n doublings lands at the parabolic cycle, if rational pairs separate its points (Mlc/Research/CycleRay.lean, CycleClasses.exists_ray_lands). Otherwise for some c near c_0 two repelling fixed points of f_c^n near the parabolic point have all their rays in the two arcs of the return, and none is fixed; this is impossible by the order of the angles (ArcMap.false_of_two_orbits)",
+    "done: rational pairs separate the points of every cycle of the exact period n >= 2 with the multiplier 1 (Mlc/Research/CycleSeparation.lean, exists_classes_eq). The classes are those modulo some d <= n (exists_classes). If d < n, all fixed points of f^d are repelling, and for parameters off M near c_0 their rays have all 2^d codes (Mlc/Research/FixedCodes.lean, exists_fixed_of_code). So there is a fixed point of f^d inside the return whose rays are not fixed by d doublings, and the sectors at it separate points of one class (Mlc/Research/ReturnCode.lean, ArcCode.sect; false_of_rotation)",
+    "answer: yes (Mlc/Research/CycleSeparation.lean, nonempty_parameterRealization_of_primitive, nonempty_parameterRealization_of_indifferent_cycle). Lemma T holds at every primitive root, and so at every parameter with an indifferent cycle. The proof has no independent reader; it was not taken from a source and does not use Hubbard trees. Lemma T stays open at the parameters with all cycles repelling except those done before"
    ],
    "lean": [
     "Mlc/Foundations/FDynFixedRay.lean",
@@ -977,6 +981,12 @@
     "Mlc/Research/OuterPair.lean",
     "Mlc/Research/CyclePullback.lean",
     "Mlc/Research/SeparatedCycle.lean",
+    "Mlc/Research/PostCritical.lean",
+    "Mlc/Research/ParabolicNear.lean",
+    "Mlc/Research/CycleRay.lean",
+    "Mlc/Research/FixedCodes.lean",
+    "Mlc/Research/ReturnCode.lean",
+    "Mlc/Research/CycleSeparation.lean",
     "Mlc/Research/PairTransfer.lean",
     "Mlc/Research/ComplexPrimitive.lean",
     "Mlc/Research/Cusp.lean",

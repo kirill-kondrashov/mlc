@@ -116,6 +116,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.OddPull.exists_roots",
     "MLC.Quadratic.nonempty_parameterRealization_thirteen",
     "MLC.Quadratic.nonempty_parameterRealization_of_separated",
+    "MLC.Quadratic.nonempty_parameterRealization_of_indifferent_cycle",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

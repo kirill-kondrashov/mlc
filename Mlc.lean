@@ -116,6 +116,12 @@ import Mlc.Research.RepPairs
 import Mlc.Research.OuterPair
 import Mlc.Research.CyclePullback
 import Mlc.Research.SeparatedCycle
+import Mlc.Research.PostCritical
+import Mlc.Research.ParabolicNear
+import Mlc.Research.CycleRay
+import Mlc.Research.FixedCodes
+import Mlc.Research.ReturnCode
+import Mlc.Research.CycleSeparation
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

@@ -526,7 +526,7 @@ At the cusp \(c=\frac14\), the first parabolic parameter (question Q41), the fib
 multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Then a logarithm \(L\) of \(\lambda\) satisfies
 \(|L|^2\le2\log2\,\operatorname{Re}L\), and this implies \(\operatorname{Re}\lambda=\operatorname{Re}e^L>1\). But \(\operatorname{Re}\lambda\le1\).
 So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
-Lemma~T also holds at the roots of the satellite components (below); the roots of the primitive components are studied below.
+Lemma~T also holds at the roots of the satellite components and at the primitive roots (below).
 
 Two tools are used at the satellite roots. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
 (\texttt{FDynPetal.lean}, \texttt{exists\_iterate\_mem\_petal}; Leau and Fatou). A petal is the image of a half plane \(\operatorname{Re}w>R\)
@@ -656,8 +656,8 @@ off the wake of \((\theta,\theta')\), this holds: the set of the other \(c\) is 
 \((a_1,\theta]\cup[\theta',b_1)\), and its frontier is finite, because there \(f_c^j(c)\) is the landing point of the ray \(a_0\). So it is empty. Second, the
 roots \(x_k\) of the wakes must be Misiurewicz parameters. The rays \(a_k,\theta,\theta'\) do not land at one parameter, since all rays at the parabolic cycle are
 in the orbits of \(\theta\) and \(\theta'\); it follows that \(x_k\ne x_0\) for some \(k\), and from there on the \(x_k\) are in \(W_0\) and fall on a repelling cycle.
-The first example is \(\frac{13}{31},\frac{18}{31}\) with the pair \((\frac5{12},\frac7{12})\) (\texttt{OddExample.lean}). It is open that every primitive root has such
-a pair \((a_0,b_0)\).
+The first example is \(\frac{13}{31},\frac{18}{31}\) with the pair \((\frac5{12},\frac7{12})\) (\texttt{OddExample.lean}). Every primitive root has such
+a pair \((a_0,b_0)\); see the end of this section.
 
 \textbf{From one map} (\texttt{SeparatedCycle.lean}, \texttt{nonempty\_parameterRealization\_of\_separated}). \emph{Let \(f_c\), \(c\in M\), have a cycle of the
 exact period \(n\ge2\) with the multiplier \(1\). Let pairs of rational rays that fall on repelling cycles separate any two points of the cycle, and let a ray
@@ -668,7 +668,28 @@ side has one point there. If this point is not \(\zeta\), \(c\) is not on this s
 \(a\le x<y<x'<y'\le b\), and their images under \(1,\dots,n-1\) doublings do not meet \((a,b)\) (\texttt{exists\_return}). The angles
 \(\theta\in[x,y)\), \(\theta'\in(x',y']\) fixed by \(n\) doublings satisfy the conditions above. Last, \(c\) is in the wake of \((a,b)\), a parameter ray in the orbit of
 \(\theta\) or \(\theta'\) lands at \(c\), and only \(\theta\), \(\theta'\) of these orbits are in \((a,b)\); so \(c\) is their common landing point. The two hypotheses on
-\(f_c\) are classical, but they are open here in Lean.
+\(f_c\) always hold, as follows.
+
+\textbf{Every primitive root} (\texttt{CycleSeparation.lean}, \texttt{nonempty\_parameterRealization\_of\_primitive}). \emph{Lemma~T holds at every \(c_0\) with a
+cycle of the exact period \(n\ge2\) and the multiplier \(1\). So it holds at every parameter with an indifferent cycle}
+(\texttt{nonempty\_parameterRealization\_of\_indifferent\_cycle}). The local connectivity of \(M\) at these parameters is classical; the proof here is another one, it
+does not use Hubbard trees, and it has no independent reader. Three facts prepare it. All cycles but the parabolic one are repelling (\texttt{PostCritical.lean}):
+the inverse branches that fix another periodic point \(p\) exist near a segment from \(p\) to a point off \(K_c\) that does not meet the critical orbit, and a limit of them would
+have an open image in \(K_c\) if \(p\) were not repelling. Near \(c_0\) there are \(c\in M\) where all fixed points of \(f_c^n\) are repelling, and there are
+\(c\notin M\) (\texttt{ParabolicNear.lean}).
+
+\emph{The ray} (\texttt{CycleRay.lean}). Let rational pairs separate the points of the cycle. Suppose that no ray fixed by \(n\) doublings lands at it. For some \(c\in M\)
+near \(c_0\) two repelling fixed points of \(f_c^n\) are near \(\zeta\), all their rays are in the arcs \((x,y)\), \((x',y')\), and none is \(\theta\) or \(\theta'\).
+For each point let \(u\) be its largest ray in \((x,y)\). Then \(u>\theta\), and the image of \(u\) under \(2^n\) is in \((x',y')\). If \(u<u'\) for the two points, the
+image of \(u'\) is larger than the image of \(u\), but the rays of the second point are between these two rays of the first one, a contradiction.
+
+\emph{The separation} (\texttt{FixedCodes.lean}, \texttt{ReturnCode.lean}, \texttt{CycleSeparation.lean}). Rational pairs separate \(f^i(\zeta)\) from \(f^j(\zeta)\) if and only if
+\(i\not\equiv j\) modulo some \(d\le n\). Suppose \(d<n\). Then all \(2^d\) fixed points of \(f^d\) are repelling and have rays. For \(c'\notin M\) near \(c_0\), on the parameter
+ray \(\varphi\), rays that land at different points have different codes with respect to \(\varphi/2\), \(\varphi/2+1/2\); so all \(2^d\) words of the length \(d\) occur. The pull-backs of the
+pair \((a,b)\) lead to a pair \((\theta,\theta')\) of fixed angles with \(\zeta\) inside, and one of the words belongs to a fixed point \(p\) of \(f^d\) inside the return of this pair, whose rays
+are not fixed by \(2^d\). There is a ray \(f_0\) at \(p\) such that \(\zeta\) is in the sector from each other ray to \(f_0\). Apply this to the ray that \(2^d\)
+maps to \(f_0\): then \(f^d(\zeta)\), and with it \(\zeta\), is in the sector from \(f_0\) to \(2^df_0\), a contradiction. For \(d=1\) the point \(p\) is the fixed point of \(f\)
+that is not on the ray \(0\).
 
 
 \section{Expected methods}\label{sec:methods}

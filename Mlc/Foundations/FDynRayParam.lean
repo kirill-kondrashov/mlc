@@ -356,40 +356,10 @@ lemma exists_ball_disjoint_paraRay {θ : ℝ} {x c₁ : ℂ} (h : Tendsto (paraR
   filter_upwards [Ioo_mem_nhdsGT hε] with ρ hρ r hr hmem
   exact hsub (ball_subset_ball hρ.2.le hmem) (Or.inl ⟨r, hr, rfl⟩)
 
-/-- **A parabolic landing point gives a parameter ray.** Let the ray `θ`, `2^d θ ≡ θ`, of `f_{c₁}`, `c₁ ∈ M`, land at `z` with the multiplier `1` for
-`f^d`. Then a parameter ray `2^j θ`, `j < d`, lands at `c₁`. -/
-theorem exists_paraRay_lands_of_parabolic {c₁ z : ℂ} (hc₁ : c₁ ∈ MandelbrotSet) {θ : ℝ} {d : ℕ} (hd : 1 ≤ d) {m : ℤ}
-    (hm : (2 : ℝ) ^ d * θ = θ + m) (hz : Tendsto (fun s : ℝ => dynRay c₁ θ s) (𝓝[>] 1) (𝓝 z)) (hmul : deriv ((fc c₁)^[d]) z = 1) :
-    ∃ j < d, Tendsto (paraRay (2 ^ j * θ)) (𝓝[>] 1) (𝓝 c₁) := by
-  by_contra hno
-  push Not at hno
-  have hper : ∀ j : ℕ, (2 : ℝ) ^ (0 + d) * (2 ^ j * θ) = 2 ^ 0 * (2 ^ j * θ) + ((2 ^ j * m : ℤ) : ℝ) := fun j => by
-    push_cast
-    linear_combination (2 : ℝ) ^ j * hm
-  have hland : ∀ j : ℕ, ∃ x, Tendsto (paraRay (2 ^ j * θ)) (𝓝[>] 1) (𝓝 x) := fun j => by
-    obtain ⟨x, hx⟩ := (isConnected_rayAccum (2 ^ j * θ)).nonempty
-    exact ⟨x, paraRay_tendsto_of_subsingleton hx (rayAccum_subsingleton_preperiodic hd (hper j))⟩
-  choose x hx using hland
-  -- the disc
-  have hev : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ j ∈ Finset.range d, ∀ r, 1 < r → paraRay (2 ^ j * θ) r ∉ ball c₁ ρ :=
-    (Finset.eventually_all _).2 fun j hj => exists_ball_disjoint_paraRay (hx j) hc₁ fun h =>
-      hno j (Finset.mem_range.1 hj) (h ▸ hx j)
-  obtain ⟨ρ, hρoff, hρ⟩ := (hev.and self_mem_nhdsWithin).exists
-  have hρ : 0 < ρ := hρ
-  have hoff : ∀ (j : ℕ) (r : ℝ), 1 < r → paraRay (2 ^ j * θ) r ∉ ball c₁ ρ := by
-    intro j
-    induction j using Nat.strong_induction_on with
-    | _ j ih =>
-      intro r hr
-      rcases lt_or_ge j d with hj | hj
-      · exact hρoff j (Finset.mem_range.2 hj) r hr
-      · have e : (2 : ℝ) ^ j * θ = 2 ^ (j - d) * θ + ((2 ^ (j - d) * m : ℤ) : ℝ) := by
-          have : (2 : ℝ) ^ j = 2 ^ (j - d) * 2 ^ d := by rw [← pow_add]; congr 1; omega
-          push_cast
-          rw [this]
-          linear_combination (2 : ℝ) ^ (j - d) * hm
-        rw [e, paraRay_add_int _ _ hr]
-        exact ih (j - d) (by omega) r hr
+/-- **The landing point of a ray, as a holomorphic function of the parameter**, on a disc that does not meet the parameter rays `2^j θ`. -/
+theorem exists_landing_family {c₁ : ℂ} {ρ θ : ℝ} (hρ : 0 < ρ) (hoff : ∀ (j : ℕ) (r : ℝ), 1 < r → paraRay (2 ^ j * θ) r ∉ ball c₁ ρ) :
+    ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (ball c₁ ρ) ∧
+      ∀ c ∈ ball c₁ ρ, c ∈ MandelbrotSet → ∀ w, Tendsto (fun s : ℝ => dynRay c θ s) (𝓝[>] 1) (𝓝 w) → g c = w := by
   obtain ⟨T, hT, hTB⟩ := exists_far_potential (isCompact_closedBall c₁ ρ)
   have hfam := exists_ray_family (θ := θ) hρ hT (fun c hc => (hTB c (ball_subset_closedBall hc)).1) (fun c hc φ t ht => by
     have hG := (hTB c (ball_subset_closedBall hc)).1.trans ht
@@ -431,7 +401,66 @@ theorem exists_paraRay_lands_of_parabolic {c₁ z : ℂ} (hc₁ : c₁ ∈ Mande
     have := (hE (ψ k)).2.2.1 c hc _ (htk _) (by rw [h0]; exact ht0 _)
     rw [pow_zero, one_mul] at this
     exact this.symm
-  have hgA : AnalyticOnNhd ℂ g (ball c₁ ρ) := hgd.analyticOnNhd isOpen_ball
+  exact ⟨g, hgd.analyticOnNhd isOpen_ball, hgM⟩
+
+/-- **A family of fixed points with the multiplier `1` at the centre of a disc is not repelling or indifferent on the disc.** -/
+theorem false_of_one_le_multiplier {c₁ : ℂ} {ρ : ℝ} (hρ : 0 < ρ) {d : ℕ} (hd : 1 ≤ d) {g : ℂ → ℂ} (hgA : AnalyticOnNhd ℂ g (ball c₁ ρ))
+    (hfix : ∀ c ∈ ball c₁ ρ, (fc c)^[d] (g c) = g c) (hge : ∀ c ∈ ball c₁ ρ, 1 ≤ ‖deriv ((fc c)^[d]) (g c)‖)
+    (h1 : deriv ((fc c₁)^[d]) (g c₁) = 1) : False := by
+  set lam : ℂ → ℂ := fun c => deriv ((fc c)^[d]) (g c) with hlam
+  have hlamd : ∀ c ∈ ball c₁ ρ, DifferentiableAt ℂ lam c := fun c hc => (analyticAt_multiplier d (hgA c hc)).differentiableAt
+  have hge : ∀ c ∈ ball c₁ ρ, 1 ≤ ‖lam c‖ := hge
+  have h1 : lam c₁ = 1 := h1
+  have hconst : EqOn (fun c => (lam c)⁻¹) (fun _ => (lam c₁)⁻¹) (ball c₁ ρ) := by
+    refine Complex.eqOn_of_isPreconnected_of_isMaxOn_norm (convex_ball _ _).isPreconnected isOpen_ball (fun c hc => ?_) (mem_ball_self hρ) ?_
+    · refine ((hlamd c hc).inv fun h0 => ?_).differentiableWithinAt
+      have := hge c hc
+      rw [h0, norm_zero] at this; linarith
+    · intro c hc
+      show ‖(lam c)⁻¹‖ ≤ ‖(lam c₁)⁻¹‖
+      rw [h1, norm_inv, inv_one, norm_one]
+      exact inv_le_one_of_one_le₀ (hge c hc)
+  have hinf : (ball c₁ ρ).Infinite := infinite_of_mem_nhds c₁ (ball_mem_nhds c₁ hρ)
+  refine hinf ((finite_parabolic hd).subset fun c hc => ⟨g c, hfix c hc, ?_⟩)
+  have h2 : (lam c)⁻¹ = (lam c₁)⁻¹ := hconst hc
+  rw [h1, inv_inj] at h2
+  exact h2
+
+/-- **A parabolic landing point gives a parameter ray.** Let the ray `θ`, `2^d θ ≡ θ`, of `f_{c₁}`, `c₁ ∈ M`, land at `z` with the multiplier `1` for
+`f^d`. Then a parameter ray `2^j θ`, `j < d`, lands at `c₁`. -/
+theorem exists_paraRay_lands_of_parabolic {c₁ z : ℂ} (hc₁ : c₁ ∈ MandelbrotSet) {θ : ℝ} {d : ℕ} (hd : 1 ≤ d) {m : ℤ}
+    (hm : (2 : ℝ) ^ d * θ = θ + m) (hz : Tendsto (fun s : ℝ => dynRay c₁ θ s) (𝓝[>] 1) (𝓝 z)) (hmul : deriv ((fc c₁)^[d]) z = 1) :
+    ∃ j < d, Tendsto (paraRay (2 ^ j * θ)) (𝓝[>] 1) (𝓝 c₁) := by
+  by_contra hno
+  push Not at hno
+  have hper : ∀ j : ℕ, (2 : ℝ) ^ (0 + d) * (2 ^ j * θ) = 2 ^ 0 * (2 ^ j * θ) + ((2 ^ j * m : ℤ) : ℝ) := fun j => by
+    push_cast
+    linear_combination (2 : ℝ) ^ j * hm
+  have hland : ∀ j : ℕ, ∃ x, Tendsto (paraRay (2 ^ j * θ)) (𝓝[>] 1) (𝓝 x) := fun j => by
+    obtain ⟨x, hx⟩ := (isConnected_rayAccum (2 ^ j * θ)).nonempty
+    exact ⟨x, paraRay_tendsto_of_subsingleton hx (rayAccum_subsingleton_preperiodic hd (hper j))⟩
+  choose x hx using hland
+  -- the disc
+  have hev : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ j ∈ Finset.range d, ∀ r, 1 < r → paraRay (2 ^ j * θ) r ∉ ball c₁ ρ :=
+    (Finset.eventually_all _).2 fun j hj => exists_ball_disjoint_paraRay (hx j) hc₁ fun h =>
+      hno j (Finset.mem_range.1 hj) (h ▸ hx j)
+  obtain ⟨ρ, hρoff, hρ⟩ := (hev.and self_mem_nhdsWithin).exists
+  have hρ : 0 < ρ := hρ
+  have hoff : ∀ (j : ℕ) (r : ℝ), 1 < r → paraRay (2 ^ j * θ) r ∉ ball c₁ ρ := by
+    intro j
+    induction j using Nat.strong_induction_on with
+    | _ j ih =>
+      intro r hr
+      rcases lt_or_ge j d with hj | hj
+      · exact hρoff j (Finset.mem_range.2 hj) r hr
+      · have e : (2 : ℝ) ^ j * θ = 2 ^ (j - d) * θ + ((2 ^ (j - d) * m : ℤ) : ℝ) := by
+          have : (2 : ℝ) ^ j = 2 ^ (j - d) * 2 ^ d := by rw [← pow_add]; congr 1; omega
+          push_cast
+          rw [this]
+          linear_combination (2 : ℝ) ^ (j - d) * hm
+        rw [e, paraRay_add_int _ _ hr]
+        exact ih (j - d) (by omega) r hr
+  obtain ⟨g, hgA, hgM⟩ := exists_landing_family hρ hoff
   have hfix : ∀ c ∈ ball c₁ ρ, (fc c)^[d] (g c) = g c := by
     have hA : AnalyticOnNhd ℂ (fun c => (fc c)^[d] (g c)) (ball c₁ ρ) := by
       have : ∀ n : ℕ, AnalyticOnNhd ℂ (fun c => (fc c)^[n] (g c)) (ball c₁ ρ) := fun n => by
@@ -448,30 +477,11 @@ theorem exists_paraRay_lands_of_parabolic {c₁ z : ℂ} (hc₁ : c₁ ∈ Mande
     obtain ⟨w, hw, hw1, -⟩ := dynRay_lands_periodic hc.1 hd hm
     show (fc c)^[d] (g c) = g c
     rw [hgM c hc.2 hc.1 w hw, hw1]
-  -- the multiplier
-  set lam : ℂ → ℂ := fun c => deriv ((fc c)^[d]) (g c) with hlam
-  have hlamd : ∀ c ∈ ball c₁ ρ, DifferentiableAt ℂ lam c := fun c hc => (analyticAt_multiplier d (hgA c hc)).differentiableAt
-  have hge : ∀ c ∈ ball c₁ ρ, 1 ≤ ‖lam c‖ := by
-    intro c hc
-    by_contra h
-    have hcM := mem_mandelbrot_of_attracting hd (hfix c hc) (not_le.1 h)
-    obtain ⟨w, hw, -, hw1⟩ := dynRay_lands_periodic hcM hd hm
-    exact h (by simp only [hlam]; rwa [hgM c hc hcM w hw])
-  have h1 : lam c₁ = 1 := by simp only [hlam]; rw [hgM c₁ (mem_ball_self hρ) hc₁ z hz, hmul]
-  have hconst : EqOn (fun c => (lam c)⁻¹) (fun _ => (lam c₁)⁻¹) (ball c₁ ρ) := by
-    refine Complex.eqOn_of_isPreconnected_of_isMaxOn_norm (convex_ball _ _).isPreconnected isOpen_ball (fun c hc => ?_) (mem_ball_self hρ) ?_
-    · refine ((hlamd c hc).inv fun h0 => ?_).differentiableWithinAt
-      have := hge c hc
-      rw [h0, norm_zero] at this; linarith
-    · intro c hc
-      show ‖(lam c)⁻¹‖ ≤ ‖(lam c₁)⁻¹‖
-      rw [h1, norm_inv, inv_one, norm_one]
-      exact inv_le_one_of_one_le₀ (hge c hc)
-  have hinf : (ball c₁ ρ).Infinite := infinite_of_mem_nhds c₁ (ball_mem_nhds c₁ hρ)
-  refine hinf ((finite_parabolic hd).subset fun c hc => ⟨g c, hfix c hc, ?_⟩)
-  have h2 : (lam c)⁻¹ = (lam c₁)⁻¹ := hconst hc
-  rw [h1, inv_inj] at h2
-  exact h2
+  refine false_of_one_le_multiplier hρ hd hgA hfix (fun c hc => ?_) (by rw [hgM c₁ (mem_ball_self hρ) hc₁ z hz, hmul])
+  by_contra h
+  have hcM := mem_mandelbrot_of_attracting hd (hfix c hc) (not_le.1 h)
+  obtain ⟨w, hw, -, hw1⟩ := dynRay_lands_periodic hcM hd hm
+  exact h (by rwa [hgM c hc hcM w hw])
 
 end
 

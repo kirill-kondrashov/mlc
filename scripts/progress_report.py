@@ -229,6 +229,13 @@ CONNECTED_VALUE_THEOREM = re.compile(r"^\s*theorem\s+exists_connected_value\b", 
 OUTER_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_outer_charPair\b", re.MULTILINE)
 RETURN_THEOREM = re.compile(r"^\s*theorem\s+exists_return\b", re.MULTILINE)
 SEPARATED_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_separated\b", re.MULTILINE)
+ONE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+repelling_of_inBasin\b", re.MULTILINE)
+ROOT_LIMIT_THEOREM = re.compile(r"^\s*theorem\s+mem_closure_compl_of_parabolic\b", re.MULTILINE)
+CYCLE_RAY_THEOREM = re.compile(r"^\s*theorem\s+CycleClasses\.exists_ray_lands\b", re.MULTILINE)
+FIXED_CODE_THEOREM = re.compile(r"^\s*theorem\s+exists_fixed_of_code\b", re.MULTILINE)
+CLASSES_EQ_THEOREM = re.compile(r"^\s*theorem\s+exists_classes_eq\b", re.MULTILINE)
+PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_primitive\b", re.MULTILINE)
+INDIFFERENT_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent_cycle\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
 BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
 NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
@@ -1514,6 +1521,22 @@ PROGRESS_MILESTONES = (
      RETURN_THEOREM, 1),
     ("Lemma T at a primitive root whose cycle is separated by rational pairs, if a ray fixed by n doublings lands at the cycle",
      SEPARATED_THEOREM, 1),
+    ("At most one cycle is not repelling: if the critical orbit converges to a cycle, all periodic points off this cycle are repelling",
+     ONE_CYCLE_THEOREM, 1),
+    ("A primitive root is a limit of parameters off M, and of parameters of M where all fixed points of the n-th iterate are repelling",
+     ROOT_LIMIT_THEOREM, 1),
+    ("A ray lands at a separated parabolic cycle: a ray fixed by n doublings lands at a cycle of the exact period n >= 2 with the "
+     "multiplier 1, if rational pairs separate its points",
+     CYCLE_RAY_THEOREM, 1),
+    ("Each word is the code of a fixed point: if all fixed points of the d-th iterate are repelling, their rays have all 2^d codes for the "
+     "parameters off M near c",
+     FIXED_CODE_THEOREM, 1),
+    ("Rational rays separate the points of a parabolic cycle of the exact period n >= 2 with the multiplier 1",
+     CLASSES_EQ_THEOREM, 1),
+    ("Lemma T at every primitive root: every parameter with a cycle of the exact period n >= 2 and the multiplier 1",
+     PRIMITIVE_THEOREM, 1),
+    ("Lemma T at every parameter with an indifferent cycle",
+     INDIFFERENT_CYCLE_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

@@ -248,12 +248,17 @@ lemma step_core (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepP
       push_cast at this
       rwa [show 2 ^ j * (2 * t - 1) + ((l : ℝ) + 2 ^ j) = 2 ^ (j + 1) * t + l by rw [pow_succ]; ring] at this
 
-/-- **The pull-back step.** -/
+/-- **The pull-back step.** A property `Φ` of the arcs is carried along: `hΦ` is the step for the case that `c` is in the first cut side. -/
 theorem step (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepPair c a b v) (hS : Single c ζ d 0 a b v) (O : OffSector a b)
-    (h1 : 1 ≤ i) (hi : i < d) (T : Quad c ζ N d a b v i x y x' y' w w') : ∃ x y x' y' w w', Quad c ζ N d a b v (i + 1) x y x' y' w w' := by
+    {Φ Ψ : ℝ → ℝ → ℝ → ℝ → Prop} (hsw : ∀ x y x' y', Φ x y x' y' → Φ x' y' (x + 1) (y + 1))
+    (hΦ : ∀ x y x' y' w w' W, Quad c ζ N d a b v i x y x' y' w w' → PtSide (psiU c) y x' w c → RepPair c (x' / 2) ((y + 1) / 2) W →
+      PtSide (psiU c) (x' / 2) ((y + 1) / 2) W ((fc c)^[d - (i + 1)] ζ) → Φ x y x' y' → Ψ (x' / 2) (y' / 2) ((x + 1) / 2) ((y + 1) / 2))
+    (h1 : 1 ≤ i) (hi : i < d) (T : Quad c ζ N d a b v i x y x' y' w w') (hT : Φ x y x' y') :
+    ∃ x y x' y' w w', Quad c ζ N d a b v (i + 1) x y x' y' w w' ∧ Ψ x y x' y' := by
   -- the case that `c` is in the first cut side
-  have main : ∀ {x y x' y' w w'}, Quad c ζ N d a b v i x y x' y' w w' → PtSide (psiU c) y x' w c → ∃ x y x' y' w w', Quad c ζ N d a b v (i + 1) x y x' y' w w' := by
-    intro x y x' y' w w' T hcs
+  have main : ∀ {x y x' y' w w'}, Quad c ζ N d a b v i x y x' y' w w' → Φ x y x' y' → PtSide (psiU c) y x' w c →
+      ∃ x y x' y' w w', Quad c ζ N d a b v (i + 1) x y x' y' w w' ∧ Ψ x y x' y' := by
+    intro x y x' y' w w' T hT hcs
     have g1 := T.lt
     have g2 := T.p₁.lt
     have g3 := T.lt'
@@ -266,16 +271,18 @@ theorem step (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepPair
     rw [← hfz, RepPair.side_half_iff hc L hW (by linarith)] at hz
     have hn : ∀ z, fc c (-z) = fc c z := fun z => by rw [fc_eq, fc_eq, neg_sq]
     rcases hz with hz | hz
-    · exact ⟨_, _, _, _, _, _, step_core C hc R hS O T h1 hi L hW L' hW' hz⟩
+    · exact ⟨_, _, _, _, _, _, step_core C hc R hS O T h1 hi L hW L' hW' hz, hΦ _ _ _ _ _ _ _ T hcs L hz hT⟩
     · have M := L.neg hc
       have M' := L'.neg hc
       have e1 : ∀ s : ℝ, s / 2 + 1 / 2 = (s + 1) / 2 := fun s => by ring
       simp only [e1] at M M' hz
-      exact ⟨_, _, _, _, _, _, step_core C hc R hS O T.shift h1 hi M ((hn W).trans hW) M' ((hn W').trans hW') hz⟩
+      have hcs' : PtSide (psiU c) (y + 1) (x' + 1) w c := by simpa using hcs.add_int 1
+      exact ⟨_, _, _, _, _, _, step_core C hc R hS O T.shift h1 hi M ((hn W).trans hW) M' ((hn W').trans hW') hz,
+        hΦ _ _ _ _ _ _ _ T.shift hcs' M hz (hsw _ _ _ _ (hsw _ _ _ _ hT))⟩
   by_cases h2 : PtSide (psiU c) y x' w c
-  · exact main T h2
+  · exact main T hT h2
   by_cases h3 : PtSide (psiU c) y' (x + 1) w' c
-  · exact main T.swap h3
+  · exact main T.swap (hsw _ _ _ _ hT) h3
   exfalso
   have h4 := T.map ζ (C.para.inBasin 0) (fun h => h2 ((C.val _ _ _ T.p₁).2 h)) fun h => h3 ((C.val _ _ _ T.p₂).2 h)
   have := hS.2 _ h4
@@ -301,19 +308,27 @@ structure Return (c ζ : ℂ) (d : ℕ) (a b x y x' y' : ℝ) (w w' : ℂ) (m m'
   ey' : (2 : ℝ) ^ d * y' = b + m'
   gap : ∀ j, 1 ≤ j → j < d → ∀ t, (x ≤ t ∧ t ≤ y) ∨ (x' ≤ t ∧ t ≤ y') → ∀ l : ℤ, ¬ (a < 2 ^ j * t + l ∧ 2 ^ j * t + l < b)
 
-/-- **The return to the first side.** -/
-theorem exists_return (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepPair c a b v) (hS : Single c ζ d 0 a b v) (O : OffSector a b) :
-    ∃ x y x' y' w w' m m', Return c ζ d a b x y x' y' w w' m m' := by
+/-- **The return to the first side**, with a property `Φ` of the arcs that is carried along the steps. -/
+theorem exists_return_ind (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepPair c a b v) (hS : Single c ζ d 0 a b v) (O : OffSector a b)
+    {Φ : ℕ → ℝ → ℝ → ℝ → ℝ → Prop} (h₁ : Φ 1 (a / 2) (b / 2) (a / 2 + 1 / 2) (b / 2 + 1 / 2))
+    (hsw : ∀ i x y x' y', Φ i x y x' y' → Φ i x' y' (x + 1) (y + 1))
+    (hΦ : ∀ i x y x' y' w w' W, 1 ≤ i → i < d → Quad c ζ N d a b v i x y x' y' w w' → PtSide (psiU c) y x' w c →
+      RepPair c (x' / 2) ((y + 1) / 2) W → PtSide (psiU c) (x' / 2) ((y + 1) / 2) W ((fc c)^[d - (i + 1)] ζ) → Φ i x y x' y' →
+      Φ (i + 1) (x' / 2) (y' / 2) ((x + 1) / 2) ((y + 1) / 2)) :
+    ∃ x y x' y' w w' m m', Return c ζ d a b x y x' y' w w' m m' ∧ ∃ k : ℤ, Φ d (x - k) (y - k) (x' - k) (y' - k) := by
   have hd := C.two
-  have hT : ∀ i, 1 ≤ i → i ≤ d → ∃ x y x' y' w w', Quad c ζ N d a b v i x y x' y' w w' := by
+  have hT : ∀ i, 1 ≤ i → i ≤ d → ∃ x y x' y' w w', Quad c ζ N d a b v i x y x' y' w w' ∧ Φ i x y x' y' := by
     intro i h1
     induction i, h1 using Nat.le_induction with
-    | base => exact fun _ => by obtain ⟨w, T⟩ := Quad.one C hc R hS; exact ⟨_, _, _, _, _, _, T⟩
-    | succ i h1 ih => exact fun h => by obtain ⟨x, y, x', y', w, w', T⟩ := ih (by omega); exact T.step C hc R hS O h1 (by omega)
-  obtain ⟨x, y, x', y', w, w', T⟩ := hT d (by omega) le_rfl
-  have main : ∀ {x y x' y' w w'} {k : ℤ}, Quad c ζ N d a b v d x y x' y' w w' → y' ≤ b + k - 1 → a + k ≤ x + 1 →
-      ∃ x y x' y' w w' m m', Return c ζ d a b x y x' y' w w' m m' := by
-    intro x y x' y' w w' k T g1 g2
+    | base => exact fun _ => by obtain ⟨w, T⟩ := Quad.one C hc R hS; exact ⟨_, _, _, _, _, _, T, h₁⟩
+    | succ i h1 ih =>
+      exact fun h => by
+        obtain ⟨x, y, x', y', w, w', T, hT⟩ := ih (by omega)
+        exact T.step C hc R hS O (hsw i) (fun _ _ _ _ _ _ _ => hΦ i _ _ _ _ _ _ _ h1 (by omega)) h1 (by omega) hT
+  obtain ⟨x, y, x', y', w, w', T, hT⟩ := hT d (by omega) le_rfl
+  have main : ∀ {x y x' y' w w'} {k : ℤ}, Quad c ζ N d a b v d x y x' y' w w' → Φ d x y x' y' → y' ≤ b + k - 1 → a + k ≤ x + 1 →
+      ∃ x y x' y' w w' m m', Return c ζ d a b x y x' y' w w' m m' ∧ ∃ k : ℤ, Φ d (x - k) (y - k) (x' - k) (y' - k) := by
+    intro x y x' y' w w' k T hT g1 g2
     obtain ⟨m, e1, e2⟩ := T.ang
     obtain ⟨m', e1', e2'⟩ := T.ang'
     have h1 := T.out₁
@@ -325,9 +340,9 @@ theorem exists_return (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R 
     have f2 : y' + 1 + ((-k : ℤ) : ℝ) = y' + ((1 - k : ℤ) : ℝ) := by push_cast; ring
     rw [f1, f2] at P h3
     refine ⟨x + ((1 - k : ℤ) : ℝ), y + ((1 - k : ℤ) : ℝ), x' + ((1 - k : ℤ) : ℝ), y' + ((1 - k : ℤ) : ℝ), w, w', m + 2 ^ d * (1 - k), m' + 2 ^ d * (1 - k),
-      by push_cast; linarith, by linarith [T.lt], by linarith [T.lt'], by push_cast; linarith, T.p₁.add_int _, P, fun h => h1 ?_, h3,
+      ⟨by push_cast; linarith, by linarith [T.lt], by linarith [T.lt'], by push_cast; linarith, T.p₁.add_int _, P, fun h => h1 ?_, h3,
       by push_cast; linear_combination e1, by push_cast; linear_combination e2, by push_cast; linear_combination e1', by push_cast; linear_combination e2',
-      fun j hj hjd t ht l => ?_⟩
+      fun j hj hjd t ht l => ?_⟩, 1 - k, by simpa only [add_sub_cancel_right] using hT⟩
     · have h5 := h.add_int (-(1 - k))
       push_cast at h5
       rwa [show y + (1 - (k : ℝ)) + -(1 - (k : ℝ)) = y by ring, show x' + (1 - (k : ℝ)) + -(1 - (k : ℝ)) = x' by ring] at h5
@@ -340,9 +355,16 @@ theorem exists_return (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R 
   rw [Nat.sub_self, Function.iterate_zero, id] at o₁ o₂
   obtain ⟨k, ⟨g1, g2⟩ | ⟨g1, g2⟩ | ⟨g1, g2⟩ | ⟨g1, g2⟩⟩ := T.position hc R O
   · exact (o₁ ((R.add_int k).mono hc T.p₁ g1 g2 (hS.1.add_int k))).elim
-  · exact main (k := k + 1) T.swap (by push_cast; linarith) (by push_cast; linarith)
+  · exact main (k := k + 1) T.swap (hsw _ _ _ _ _ hT) (by push_cast; linarith) (by push_cast; linarith)
   · exact (o₂ ((R.add_int k).mono hc T.p₂ g1 g2 (hS.1.add_int k))).elim
-  · exact main T g1 g2
+  · exact main T hT g1 g2
+
+/-- **The return to the first side.** -/
+theorem exists_return (C : CycleClasses c ζ N d) (hc : c ∈ MandelbrotSet) (R : RepPair c a b v) (hS : Single c ζ d 0 a b v) (O : OffSector a b) :
+    ∃ x y x' y' w w' m m', Return c ζ d a b x y x' y' w w' m m' := by
+  obtain ⟨x, y, x', y', w, w', m, m', T, -⟩ := exists_return_ind C hc R hS O (Φ := fun _ _ _ _ _ => True) trivial (fun _ _ _ _ _ _ => trivial)
+    fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => trivial
+  exact ⟨x, y, x', y', w, w', m, m', T⟩
 
 end
 

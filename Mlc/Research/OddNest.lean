@@ -354,11 +354,12 @@ theorem exists_primRoot : ∃ z₀, PrimRoot c₀ z₀ n θ θ' m := by
   exact ⟨z, hn, minimalPeriod_of_two_rays hM hn hfix (by rw [hd]; exact one_ne_zero) ⟨m, D.per⟩ hex ⟨m', D.per'⟩ horb hz hz', hd, D.lim.lt, D.lim.len,
     D.per, ⟨m', D.per'⟩, hex, hz, hz', X.lim, X.lim'⟩
 
-/-- **Small connected neighbourhoods at `c₀`.** -/
-theorem exists_open_connected {ε : ℝ} (hε : 0 < ε) : ∃ U : Set ℂ, IsOpen U ∧ c₀ ∈ U ∧ IsConnected (U ∩ MandelbrotSet) ∧ U ⊆ ball c₀ ε := by
-  obtain ⟨z₀, R⟩ := D.exists_primRoot X hex horb
+omit hex in
+/-- The nest of the wakes from a certain index on. -/
+theorem exists_shift_wakeNest : ∃ K, (∀ k, x (K + k) ∈ wake (a 0) (b 0) (x 0)) ∧
+    WakeNest n (fun k => a (K + k)) (fun k => b (K + k)) (fun k => x (K + k)) := by
   obtain ⟨K, hK⟩ := D.exists_shift X horb
-  have W : WakeNest n (fun k => a (K + k)) (fun k => b (K + k)) (fun k => x (K + k)) :=
+  exact ⟨K, hK,
     { land_left := fun k => X.left _
       land_right := fun k => X.right _
       ne := fun k => D.root_ne_succ X (hK k)
@@ -367,10 +368,29 @@ theorem exists_open_connected {ε : ℝ} (hε : 0 < ε) : ∃ U : Set ℂ, IsOpe
       data := fun k c hc hcW => (D.data X _ hc hcW).2.1
       chain := fun k c hc hcW i _ => by
         obtain ⟨w, w₁, w₂, -⟩ := sideIn_iff_ptSide.1 (D.data X _ hc hcW).1
-        exact ⟨_, Lands.iterate hc (tendsto_dynRay_of_extRay w₁) i, Lands.iterate hc (tendsto_dynRay_of_extRay w₂) i⟩ }
+        exact ⟨_, Lands.iterate hc (tendsto_dynRay_of_extRay w₁) i, Lands.iterate hc (tendsto_dynRay_of_extRay w₂) i⟩ }⟩
+
+omit hex in
+/-- **The only parameter in all the wakes off `W` is `c₀`.** -/
+theorem root_fibre {K : ℕ} (W : WakeNest n (fun k => a (K + k)) (fun k => b (K + k)) (fun k => x (K + k))) :
+    ⋂ k, (MandelbrotSet ∩ closure (wake (a (K + k)) (b (K + k)) (x (K + k)))) \ wake θ θ' c₀ = {c₀} :=
+  W.outer_fibre D.lim.hp D.lim.lt D.lim.len D.per D.per' (D.lim.odd D.per D.per') X.lim X.lim' (fun _ => D.mem_wake_root X horb _)
+    fun _ hc hcW _ _ hw hw' => D.land_together X hc (fun k => D.wake_anti X (Nat.le_add_left k K) (hcW k)) hw hw'
+
+omit hex in
+/-- A parameter in all the wakes is `c₀` or in `W`. -/
+theorem eq_root_or_mem_wake (hc : c ∈ MandelbrotSet) (hcW : ∀ k, c ∈ wake (a k) (b k) (x k)) : c = c₀ ∨ c ∈ wake θ θ' c₀ := by
+  obtain ⟨K, -, W⟩ := D.exists_shift_wakeNest X horb
+  by_cases h : c ∈ wake θ θ' c₀
+  · exact Or.inr h
+  · exact Or.inl ((D.root_fibre X horb W).subset (mem_iInter.2 fun k => ⟨⟨hc, subset_closure (hcW _)⟩, h⟩))
+
+/-- **Small connected neighbourhoods at `c₀`.** -/
+theorem exists_open_connected {ε : ℝ} (hε : 0 < ε) : ∃ U : Set ℂ, IsOpen U ∧ c₀ ∈ U ∧ IsConnected (U ∩ MandelbrotSet) ∧ U ⊆ ball c₀ ε := by
+  obtain ⟨z₀, R⟩ := D.exists_primRoot X hex horb
+  obtain ⟨K, hK, W⟩ := D.exists_shift_wakeNest X horb
   have h0 : ∀ k, c₀ ∈ wake (a (K + k)) (b (K + k)) (x (K + k)) := fun k => D.mem_wake_root X horb _
-  have hI := W.outer_fibre D.lim.hp D.lim.lt D.lim.len D.per D.per' (D.lim.odd D.per D.per') X.lim X.lim' h0 fun c hc hcW w w' hw hw' =>
-    D.land_together X hc (fun k => D.wake_anti X (Nat.le_add_left k K) (hcW k)) hw hw'
+  have hI := D.root_fibre X horb W
   refine R.exists_open_connected_of_nest W.land_left W.land_right h0 (fun ε hε => W.outer_shrink X.lim X.lim' hI hε)
     (fun c hc hcW w w' hw hw' => D.land_together X hc (fun k => D.wake_lim X k hcW) hw hw') (fun k => ?_) hε
   obtain ⟨α, hα, hrep⟩ := D.tail_root X (hK k) (K + k)

@@ -2,13 +2,9 @@
 
 This file names the one plan to work on. It is short on purpose: the mathematics is in the plan. Rewrite it at the end of every session; do not append a history.
 
-* **Plan:** [`primitive_roots.md`](primitive_roots.md), part B (Lemma T at every primitive root, question Q41). The proof on paper is in [`primitive_roots_proof.md`](primitive_roots_proof.md); it has no independent reader. Done in Lean: −7/4 (update 188), one real root for every period n ≥ 3 (update 190), one root that is not real for every period n ≥ 4 (update 191), E1–E4 (updates 192–194), E5 (update 195: `nonempty_parameterRealization_of_separated`, Lemma T at c₀ from two hypotheses on f_{c₀}).
-* **What is left:** the two hypotheses for every parabolic f_{c₀} with the multiplier 1 over the exact period n ≥ 2: **(R)** a ray fixed by n doublings lands at the cycle; **(S)** pairs of rational rays that fall on repelling cycles separate the points of the cycle.
-* **Next step:** E6, first (R). The sketch is in section 4 of the proof, "What is left": for c ∉ M near c₀ at most two fixed points of f_c^n have the itinerary of the cycle.
-  1. First write the sketch out in full, on paper. The critical point: the half of a point that is joined to a ray by a path off the cut, for c near c₀.
-  2. c₀ is a limit of c ∉ M. Look at `FDynRootParabolic.lean` (`c₀ ∉ interior M` at a landing point of a parameter ray) and at `finite_parabolic` for the tools.
-  3. The itinerary for points: `exists_signed_branch`, `landing_eq_of_itineraries` (`Mlc/Research/ExteriorItinerary.lean`); two fixed points at ζ: `exists_two_fixed`; the arcs: `exists_return`, `Quad` (`Mlc/Research/CyclePullback.lean`, for any d ≥ 2).
-* **Then:** (S), by the second fixed point y and "The contradiction" in 4e; the case d = 1 is separate (`CycleClasses` asks for d ≥ 2).
-* **Stop rule:** if (R) or (S) is not in Lean after one session each, write down where it stops; if it fails, close the plan with update 195 and its two hypotheses. Do not add an axiom.
-* **State:** the next update is 196.
-* **Waiting for the owner:** nothing.
+* **Plan:** none. The last plan, [`primitive_roots.md`](primitive_roots.md) (question Q41), is finished in update 196: Lemma T holds at every primitive root, and with updates 181, 182 and 184 at **every parameter with an indifferent cycle**
+  (`nonempty_parameterRealization_of_indifferent_cycle`, `Mlc/Research/CycleSeparation.lean`, standard axioms).
+* **Waiting for the owner:** the next plan. If the owner only says "continue", ask which one. Lemma T is now open only at parameters with all cycles repelling that are not covered by the Misiurewicz results. Proposals:
+  1. *(recommended)* The theorem of Yoccoz at the parameters that are not infinitely renormalizable (class `finite` of the case tree in `ROADMAP.md`). It is classical. First compare what `Mlc/Foundations/FDynPuzzle*.lean` has with what is missing in the parameter plane, and write a plan with a stop rule.
+  2. An independent reading of [`primitive_roots_proof.md`](primitive_roots_proof.md) against Schleicher's text (<https://arxiv.org/abs/math/9902155>, Section 5), and a shorter Lean proof: updates 185–191 are special cases now.
+* **State:** the next update is 197. The branch `lemma_t_misiurewicz` is not merged; the owner opens the pull request.

@@ -1,6 +1,6 @@
 # Every primitive root: the proof on paper
 
-Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: a proof on paper without an independent reader. Sections 1 and 2 (update 192), 3 (update 193), 5 (update 194) and, by another proof, 4a–4d and 4f under two hypotheses (update 195) are in Lean; (S) and (R) of section 4 are not.**
+Part of [`primitive_roots.md`](primitive_roots.md), section "Every primitive root". Written 2026-12-24, before any Lean. **Status: done in Lean (update 196), with standard axioms: `nonempty_parameterRealization_of_primitive`, `nonempty_parameterRealization_of_indifferent_cycle`.** Sections 1 and 2 are in update 192, 3 in update 193, 5 in update 194; 4a–4d and 4f are replaced by the proof of update 195; (R) and (S) of section 4 are in update 196, by the proof in "(R) and (S)" below. The text has no independent reader.
 The names in code style exist in the repository; the statements marked **new** did not when this was written.
 
 **Theorem.** Let z₁ have the exact period n ≥ 2 for f = f_{c₀}, with the multiplier 1 over n. Then M has arbitrarily small connected neighbourhoods at c₀, so Lemma T holds at c₀.
@@ -77,7 +77,7 @@ This replaces `PullBase.limitRays_land_together` and does not use (L).
 
 ## 4. Pairs near z₁ (steps 1 and 2)
 
-### What is in Lean (update 195)
+### Lemma T from (S) and (R) (update 195)
 
 `nonempty_parameterRealization_of_separated` (`Mlc/Research/SeparatedCycle.lean`): Lemma T at c₀ from two hypotheses on f_{c₀}:
 
@@ -99,16 +99,24 @@ The proof is shorter than 4a–4d below, and it does not use the gaps G_i(j), Fa
 6. *a < θ, θ′ < b* (`Return.ray_eq`): the ray of (R) at ζ is θ or θ′, say θ, and x < θ as the ray x lands at a repelling preperiodic point. If θ′ = b, the rays b and x land together; b is fixed by 2^d, so x is too (`RayPortrait.fixed_of_fixed`), but 2^d x ≡ a.
 7. *c₀ = c₁* (step 5 of section 5) without the outer fibre: c₀ is in the wake of (a, b), and a parameter ray 2^jt, j < n, lands at c₀ (Lemma 3), t the ray of (R). By (C) 2^jt ∉ (a, b) for j ≥ 1, so j = 0.
 
-### What is left
+### (R) and (S): done in Lean (update 196)
 
-(S) and (R). Both should follow from one count for c ∉ M near c₀ (**on paper, a sketch, not checked in detail**):
+*Changed against the sketch.* The sketch counted points for c ∉ M by their itineraries. This is used only in step 5, and there for rays, so "the half of a point" is not needed. (R) uses parameters **in** M instead.
 
-* Let c = R_φ(r) ∉ M be near c₀, so φ ∈ (a, b). f_c^{-1} of {G_c < G_c(c)} has two components, cut by the rays φ/2, φ/2 + 1/2. A point of K_c with a periodic orbit is given by the components of its orbit (the argument of `landing_eq_of_itineraries`).
-* Let y be fixed by F = f_c^d with its orbit in the components of step 4. For i ≢ 0 the component at the i-th point is inside a short side that the cut does not meet, so this part of the itinerary is known. **So F has at most two such points y**, one for each half at the critical point; the landing points of θ and θ′ are two such points or one.
-* *(R):* d = n. Near c₀ two fixed points come out of ζ (`exists_two_fixed`). If θ landed at c₀ at a repelling point, its continuation would be a third one. So θ lands at ζ.
-* *(S):* let d < n. For c ∉ M there is a second point y(c) besides the landing point w(c) of θ, θ′. As c → c₀ it tends to a fixed point y of F for f_{c₀}, and y ≠ w as w is a simple fixed point. Then continue with "The contradiction" in 4e.
-* *Needed:* c₀ is a limit of c ∉ M (for a parabolic c₀; `FDynRootParabolic.lean` has this for a landing point of a parameter ray, so in (S) and (R) it needs its own proof); the itinerary for points instead of rays; the half of a point that is joined to a ray by a path off the cut, for c near c₀
-  (compare `iterate_side_eventually`); 4e for d = 1.
+1. *One cycle that is not repelling* (`repelling_of_inBasin`, `Mlc/Research/PostCritical.lean`). Let the orbit of 0 converge to a cycle, and let p be another periodic point, f^Q(p) = p. The closure of the orbit of 0 is countable, so some segment from p to a point w ∉ K does not meet it.
+   The branches g_k of f^{-Qk} with g_k(p) = p exist on a convex neighbourhood and are bounded. If p is not repelling, |g_k′(p)| ≥ 1, so a limit g is open; its values are in K. But g_k(w) → g(w) and g_k(w) ∉ K, a contradiction.
+2. *Parameters near c₀* (`Mlc/Research/ParabolicNear.lean`). The c with a fixed point of f_c^n of the multiplier w are the zeros of a polynomial that is continuous in w. So near c₀ there are c with a multiplier e^{2πi/q}, q large, and next to them c ∈ M with an attracting cycle of the period nq. By 1 all fixed points of f_c^n are repelling there (`exists_all_repelling`).
+   Also c₀ is a limit of c ∉ M (`mem_closure_compl_of_parabolic`): otherwise the landing point of a ray near z₀ is holomorphic on a disc, with a multiplier of modulus ≥ 1 that is 1 at c₀.
+3. ***(R)*** (`CycleClasses.exists_ray_lands`, `Mlc/Research/CycleRay.lean`). Take c ∈ M of step 2 and the two fixed points near ζ. If (R) is false, θ and θ′ do not land at them, and all rays at them are in (x, y) ∪ (x′, y′). Let u be the largest ray of a point in (x, y). Then u > θ and 2ⁿu ∈ (x′, y′).
+   For u < u′ (the other point) 2ⁿu′ > 2ⁿu, but all rays of the other point are between u and 2ⁿu.
+4. *The classes* (`exists_classes`): the points f^i(ζ), f^j(ζ) are separated if and only if i ≢ j modulo some d ≤ n. Let d < n. By 1 all fixed points of f^d are repelling.
+5. *The count* (`exists_fixed_of_code`, `Mlc/Research/FixedCodes.lean`). f^d has 2^d fixed points, each with a periodic ray. For c′ = R_φ(r) ∉ M near c₀ the rays continue; rays at different points have different codes with respect to φ/2, φ/2 + 1/2. So each word of the length d is the code of one of the points.
+6. *No rotation* (`false_of_rotation`). Let f^d(p) = p, and let 2^d fix no ray at p. There is a ray f₀ at p such that ζ is in the sector from e to f₀ for every other ray e. For 2^d e = f₀ the point f^d(ζ) is in the sector from f₀ to 2^d f₀, so ζ is too, against e = 2^d f₀. This replaces the end of 4e; the cyclic order is not used.
+   It needs that f^d maps the sectors with ζ to the sectors of the images (`ArcCode.sect`, `Mlc/Research/ReturnCode.lean`): off the critical point by injectivity on a short side, and at the critical point because no pair separates f^d(ζ) from c.
+7. *Fixed ends* (`false_of_equal`). If 2^d fixes a and b, take in 5 the word of the arcs with the last digit of the inner cut. The rays at the point p with this word are in the two arcs, and only a and b are fixed there, so 6 applies.
+8. *The other pairs* (`GoodPair.exists_fixed_pair`). Otherwise take the return again and again. The ends converge to fixed angles θ, θ′, and the integers m, m′ are constant in the end, so the data of `OddPull` hold and c₀ is in all the wakes. So c₀ is the common root of θ, θ′ or in their wake (`OddPull.eq_root_or_mem_wake`).
+   A root has a parabolic point of the period d, which is not possible. In the wake (θ, θ′) is again a pair as in 7, strictly inside. There are finitely many fixed angles, so this ends.
+9. *d = 1* (`false_of_one`): of the two fixed points of f one is not on the ray 0; apply 6.
 
 ### The first version (sections 4a–4f on paper)
 
@@ -174,9 +182,9 @@ The example 13/31, 18/31 with the pair 5/12, 7/12 is `nonempty_parameterRealizat
 
 ## What is weak
 
-* **4e is the hardest part**: it says that a primitive parabolic f is separated by rational pairs. The usual proof uses Hubbard trees or renormalization. The existence of y for c ∉ M and the connectedness argument were not compared with a source.
+* 4e of the first version is replaced by steps 4–9 of "(R) and (S)". The set of c with "y on the correct side of all the pairs of the orbit of w" in 4e is not sufficient as it stands: these pairs do not always separate the critical point from the other points of the cycle.
 * 4a–4d of the first version are replaced by the proof that is in Lean (update 195).
-* (R): the parabolic point z₁ must be the landing point of a ray. This is not in Lean, and the first version used it without saying so.
+* The proof in Lean was not compared with the literature in detail; no source was used.
 * The exact check covers the statements on angles in sections 1 and 5.2 (all 487 pairs of the periods 2–9), not the topology.
 
 ## Order in Lean
@@ -188,6 +196,6 @@ The example 13/31, 18/31 with the pair 5/12, 7/12 is `nonempty_parameterRealizat
 | E3 | Lemmas 4, 4′; P3 for any winding; remove m′ = m + 1 | 680 lines | **done** (update 193) |
 | E4 | section 5 with p₀, (C) as hypotheses: **the theorem from angles alone** | 560 lines | **done** (update 194) |
 | E5 | 4a–4d, 4f, step 5 of section 5 | 1100 lines | **done** under (S), (R) (update 195) |
-| E6 | the count for c ∉ M near c₀, (R), then (S) (4e) | 800 lines | **high** |
+| E6 | (R), then (S) | 2050 lines | **done** (update 196) |
 
-After E4 a primitive root needs only a pair for the one map f_{c₀}. This is a registered result by itself. *Stop rule:* if E2 or the open set X ∖ S of Lemma 4 is not in Lean after one session each, write down where it stops. If E6 fails, close with E4 and E5 under the hypotheses (S), (R).
+After E4 a primitive root needs only a pair for the one map f_{c₀}. This is a registered result by itself. *Stop rule:* if E2 or the open set X ∖ S of Lemma 4 is not in Lean after one session each, write down where it stops. (E6 did not fail.)
