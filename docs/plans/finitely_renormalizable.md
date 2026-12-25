@@ -30,7 +30,7 @@ This has the same form as (A). **That every finitely renormalizable c (all cycle
 
 ## 3. The doubt: condition 3
 
-For one cycle condition 3 is not automatic. A point z behind −α_p (α_p the fixed point of the last renormalization) can have a piece of depth 1 that touches the rays at **another** point of the cycle. Then the ring degenerates, although the renormalized map is not renormalizable. Remedies: other cycles, or several cycles; or Hubbard's graph with preperiodic rays, which (B) does not allow yet ([`yoccoz_reading.md`](yoccoz_reading.md), section 5).
+For one cycle condition 3 is not automatic. A point z behind −α_p (α_p the fixed point of the last renormalization) can have a piece of depth 1 that touches the rays at **another** point of the cycle. Then the ring degenerates, although the renormalized map is not renormalizable. Remedies: other cycles, or several cycles; or a graph with preperiodic rays, which (B) does not allow yet. **On paper since 2026-12-25:** [`preperiodic_rays.md`](preperiodic_rays.md) has the theorem for such graphs and a graph for every finitely renormalizable c.
 
 **Numerical test** ([`renormalizable_gap_check.py`](renormalizable_gap_check.py); floating point, real c only; it proves nothing). For random c in the period-3 window (primitive) and in the period-2 copy (satellite), 12 of each, all unions of one or two short real cycles were tried:
 

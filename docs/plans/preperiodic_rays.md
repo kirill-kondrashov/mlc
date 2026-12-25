@@ -1,0 +1,154 @@
+# Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
+
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; nothing of it is in Lean.** Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
+
+## 1. The result
+
+**Theorem (C).** Let c ∈ M. Let Γ be the union of finitely many closed rays of f_c, periodic or preperiodic, with f(Γ) ⊆ Γ, such that
+
+* (a) every ray ends, after some iterates, on a ray that lands on a **repelling** cycle, and at least two rays of Γ land at every **periodic** landing point;
+* (b) Γ is **saturated**: if a is a landing point of Γ, and a ray of Γ lands at f(a), then its preimage that lands at a is in Γ.
+
+In the puzzle of Γ let 1. 0 be in all the domains, and 2. no z_j = f^j(0), j ≥ 1, be in all P_n(0). For m ≥ 1 let 𝒩_m be the set of the n for which **the closure of P_m(z_n) does not meet Γ**. Let
+
+* 3*. for some m and N: Σ 1/D_{n,N} over n ∈ 𝒩_m is infinite, where D_{n,N} is the degree of f^{n−N} on the piece of c of depth n (`critCount`).
+
+Then Lemma T holds at c. Moreover 3* follows from each of
+
+* 3. 𝒩_1 is infinite (this is the old hypothesis; `exists_divergent_count`);
+* 3′. 𝒩_m is infinite for some m, and the critical point is **not recurrent**: for some N no z_n with a large n is in P_N(0). Then D_{n,N} is bounded, so the sum is infinite.
+
+**The answer to the question of the last plan:** "inner stays inner" has a proof for such graphs. `disj` (Γ ∩ −Γ = ∅) and `hper` are not needed. What replaces them is (b), and it is automatic for periodic rays.
+
+**Proposition (D), Part II.** Let c be finitely renormalizable (or not at all) with all cycles repelling, and let the critical orbit not fall on a repelling cycle (else c is known, update 178). Then c has a graph as in (C) with 3 or 3′. With R = f^p the last renormalization, β and α its fixed points, and p ≥ 2:
+
+* **Γ = (all rays at the cycle of β) ∪ f^{−p}(all rays at the cycle of α)** gives 3, if 𝒩_1 is infinite; this holds always when 0 is recurrent;
+* else Γ = (all rays at the cycle of β) ∪ (all rays at the cycle of α) gives 3′.
+
+The number of the earlier renormalizations does not matter; no graph of an earlier level is used.
+
+## 2. Two corrections to the earlier texts
+
+1. **"Classically the hypotheses 1 to 3 say: not renormalizable, …" is not right.** Condition 3 can fail at a c that is not renormalizable, if 0 is not recurrent. Test 2: c ≈ −1.9906759305 with z_4 on the repelling cycle {0.6139, −1.6139}. The tail stays below −α, where every piece of depth 1 touches α.
+   So 1 and 2 hold and 3 fails. Such c need 3′ (there m = 3 suffices). This does not touch any theorem in Lean; only the comments are wrong.
+2. **The preimages belong to the inner cycle, not to the outer one.** Section 5 of [`yoccoz_reading.md`](yoccoz_reading.md) reads Hubbard's graph as (rays at α_Q) ∪ f^{−l}(rays at α_P). In the test the depth-1 condition fails for this kind of graph with l = p (0 of 60 parameters), and holds for the graph of (D) (60 of 60; for 30 of them the list of periods has two or
+   more entries). *This says nothing against Hubbard's sketch:* his argument may use other depths, and only l = p was tried. If all rays at α_P stay in the graph, a point z behind −α_Q is in a piece that touches α_P = β for every l, since the preimages of β do not cut the small Julia set.
+
+## 3. Part I: the proof of (C)
+
+**Systems.** `RaySystem c σ θ E A` allows every map σ of a finite set I. So Γ is `sysGraph σ θ c`, now without σ^[p] = id. Let l be such that σ^l(i) is periodic for all i, and q a common period.
+
+**3.1 Existence and stability at one parameter.** `exists_raySystem` needs |(f^P)′(A_i)| > 1 with one P for all i. For a preperiodic i the derivative is a fixed number ≠ 0 (the orbit of A_i misses 0, by 1.) times a high power of the multiplier; take P large. `RaySystem.stable`, `unique`, `exists_weights` and `exists_raySystem_of_exterior` do not use periodicity.
+
+**3.2 The pattern** (`stable_pattern`). The proof shows for A⁰_i = A⁰_j, A_i ≠ A_j that |A_{σⁿi} − A_{σⁿj}| / w(σⁿi) is strictly increasing in n. It then uses σ^p = id. **Instead:** I × I is finite, so (σⁿi, σⁿj) takes one value at two times n < n′, and there the number is the same: a contradiction. ∎
+
+**3.3 The domain 𝒲.** Let Γ⁰ ⊆ Γ be the periodic rays, and 𝒲⁰, Y⁰ the domain and the finite set of `exists_domain_of_raySystem` for Γ⁰ (here (a) is used). Let 𝒲 be the component of c in
+
+V = {x ∈ 𝒲⁰ : f_x^j(x) ∉ Γ⁰_x for 0 ≤ j ≤ l}.
+
+* c ∈ V by 1. V is open, because the graph is closed jointly in (x, z) (`joint`).
+* *The rays exist over V.* For x ∈ M: the ray θ_i of f_x lands at a point a with f^k(a) = A⁰_{σ^k i}(x), k ≤ l, by pulling back the landing of the periodic ray. If f^j(a) = 0 for some j < k, then f_x^{k−j−1}(x) ∈ Γ⁰_x, which is excluded. So (f^P)′(a) ≠ 0, and 3.1 applies.
+  For x ∉ M with the external angle ξ: `exists_raySystem_of_exterior` needs θ_i ≠ ξ mod 1 for all i ∈ I. If θ_i = ξ, then 2^kξ ∈ Θ⁰ for some k ≤ l, so f_x^k(x) ∈ Γ⁰_x, which is excluded (its potential is above the critical level, so `ray` applies).
+* *The pattern is constant on 𝒲*, by 3.2 and connectedness. So (b) holds over all of 𝒲, as it is a property of σ, θ mod 1 and the pattern.
+* *Finitely many points bound 𝒲 in M:* a point of M ∩ cl 𝒲 off 𝒲 is in Y⁰, or f_x^j(x) = A⁰_i(x) for some j ≤ l; the second set is in `tailP l q`, which is finite. Let Y be the union.
+* *Off M, V is a union of whole parameter rays*, because f_x^j(x) ∈ Γ⁰_x says 2^jξ ∈ Θ⁰, and 𝒲⁰ has this property.
+
+So `raySystemFamily` gives a `GraphFamily` over 𝒲. The count outside K, the energy, `injOn_piece` and the rules of the tableau are proved for every `GraphFamily` or `PuzzleBase`: nothing to do.
+
+**3.4 The local lemma that replaces `odd` and `disj`.** Let S_a be the star of a landing point a: all rays of Γ at a, with a.
+
+* *(i) S_a ∩ −S_a = ∅.* If g and −g are in S_a, they have the same potential. If it is 0, then a = −a, so a = 0, against 1. Else g = E_i(s), −g = E_j(s), A_i = A_j = a. The rays E_i and −E_j have the image E_{σi} near s, and they agree at one point, so they agree; so a = −a. ∎
+* *(ii)* **For x ∈ 𝒲 and g ∈ Γ_x: for all (x′, w) near (x, g), f_{x′}(w) ∈ Γ_{x′} implies w ∈ Γ_{x′}.** Let g ∈ S_a, a = A_i(x). Near f(g) and for x′ near x, Γ_{x′} is only the star of A_{σi}(x′). So f_{x′}(w) is on a ray j with A_j = A_{σi} (or is this point). By (b) there is i′ with A_{i′} = A_i and σi′ = j modulo equal angles.
+  So a point w′ of the ray i′, or its end, has f(w′) = f(w), and w = w′ or w = −w′. In the first case w ∈ Γ_{x′}. In the second case −w ∈ the star of A_i(x′); for (x′, w) → (x, g) this gives −g ∈ S_a, against (i). ∎
+* *(iii)* By induction the same holds for f^m in place of f.
+* *(iv) Periodic rays are saturated:* i′ = σ^{p−1}(j) has σi′ = j and A_{i′} = f^{p−1}(A_{σi}) = A_i.
+* (b) is necessary: if a ray at a is in f^{−1}(Γ) but not in Γ, it cuts a sector of S_a, and a piece in the new sector can touch Γ only at a. Then `near` is false. Saturating Γ makes it only larger; f^{−l}(Γ⁰) and its parts "all preimages of some of the stars" are saturated.
+
+**3.5 `near` at the depth m.** Let Q be a piece of depth m of f_x that touches Γ at a point g with G(g) < ρ/2^m. *Then Q contains the points of a ray η next to Γ*: Θ(θ₀), θ₀ < η, and no angle 2^m u with θ₀ < u ≤ η is in Θ.
+*Proof.* Let S be the star with g ∈ S, and R = f^{−m}(Γ) ∖ S. R is closed: by (iii) f^{−m}(Γ) is Γ near S, and Γ ∖ S is a finite union of stars that miss S. The domain of depth m is {G < ρ/2^m} ∖ (S ∪ R).
+Now the proof of `RaySystem.near` applies word for word, with `component_unique_of_touch` for the level ρ′ = ρ/2^{m−1} in place of ρ (it uses only ρ′/2 and a ring above it). It takes for θ₀ the angle of S next to the angle of Q. ∎
+
+**3.6 Pieces near Γ touch Γ** (`touch_eventually`). For (x′, w) near (x, g), g ∈ Γ_x, G(g) ≤ ρ/2^m, w in the domain of depth m: the piece of w touches Γ_{x′}. The proof goes along a segment from w to a point of Γ_{x′} (`lower`) and stops at the first point on Γ_{x′}; before it the segment is off f^{−m}(Γ_{x′}) by (iii). ∎ This is the only place where `disj` was used.
+
+**3.7 Inner stays inner.** *If the closure of P_m(z_{n+1}) misses Γ for c, it does so for f_x^n(x), x ∈ 𝒫_{n+m}.* As `not_touch_of_not_touch`: the relations "in one piece of depth m" between f_x^n(x) and rays of a fixed level s = e^{ρ/(3·2^{m−1})} do not depend on x ∈ 𝒫_{n+m} (`mem_piece_eventually`, `not_mem_piece_eventually`; they hold at every depth, and need (x, x) in the
+domain of depth m). If the piece touches for some x, it is that of a ray η next to Γ by 3.5; so it is that of η also for c, and it touches. ∎ Over 𝒫_{n+m}: G_x(0) < ρ/2^m, as needed in 3.5.
+
+**3.8 The end.** V_n = φ(x, F_n(x)) on 𝒫_n is 1 on 𝒫_{n+m} for large n ∈ 𝒩_m, by 3.6 and 3.7. Its gradient lives in 𝒫_n ∖ 𝒫_{n+m}. For m > 1 these sets are not disjoint. **So keep in the mean only the n of one residue class modulo m**: the sum of 3* is infinite over one of the m classes, and for it the sets are disjoint. The rest of the proof of ⋂ cl 𝒫_n = {c} does not change.
+On the frontier of 𝒫_n in M the point f_x^n(x) is a landing point of Γ, so f_x^{n+l}(x) is on a repelling cycle: finitely many x (`tailP (n+l) q`), all good (`exists_rayAtValue_of_falls_repelling` allows every number of steps). ∎
+
+**3 ⟹ 3*:** `exists_divergent_count`, for every `PuzzleBase`. **3′ ⟹ 3*:** if z_j ∉ P_N(0) for j ≥ X, then `critCount N k` ≤ X for all k; this is the second case of the same proof. ∎
+
+## 4. Part II: the graph of (D)
+
+**Classical facts that are used and are not in the repository** (Douady–Hubbard; Milnor; McMullen, *Complex dynamics and renormalization*, chapters 7 and 8; quoted from memory, to be checked before use):
+
+* (R1) R = f^p : U → U′ quadratic-like about 0 with the connected small Julia set K₀; K_j = f^j(K₀), 0 ≤ j < p; β_j, α_j ∈ K_j the images of the fixed points; K₀ is a component of f^{−p}(K₀); two K_j meet at most in points β_j.
+* (R2) For p ≥ 2 at least two rays land at β_j. The characteristic sector U_1 at β_1 contains K_1 ∖ {β_1} and no point of the cycle of β. Its preimage U_0 ∋ 0 is bounded by rays at β = β_0 and at −β, contains K_0 ∖ {±β}, and all K_j, j ≠ 0, are off it.
+* (R3) α_0 is repelling, at least two rays land there, and −β is in the sector of the critical value of R, β is behind −α_0 (in a sector at −α_0 that does not contain α_0).
+* (R4) If R is not renormalizable: no z_{ip}, i ≥ 1, is in all the pieces P_n(0) of the graph; and R^i(0) is behind −α_0 for some i ≥ 1.
+
+Let x_t = R^t(0), V ⊂ U_0 the part of U_0 behind −α_0 (at −α_0 there are q′ − 1 such sectors), T the part of V whose closure contains β, and Γ = Γ_β ∪ f^{−p}(Γ_α).
+
+**4.1 The conditions (a), (b), 1, 2.** (a) and (b) are clear. 1 holds, since the critical orbit does not fall on a repelling cycle. 2: if z_j is in all P_n(0), then p | j by (R2), and (R4) is contradicted.
+
+**4.2 A point where the piece of depth 1 is inner.** *Let y = x_t with R(y) ∈ V, and not (R(y) ∈ T and y in the component T₂ of f^{−p}(T) next to β). Then the closure of P_1(y) misses Γ.*
+
+*Proof.* Let V′ be the component of V ∖ (the rays at −α_0, ±β) with R(y), and D the component of f^{−p}(V′) with y.
+* The closure of V′ meets no ray of Γ_α: the star of α_0 is on the other side of −α_0, the stars of α_j, j ≠ 0, are off cl U_0. So **cl D misses f^{−p}(Γ_α)**.
+* The critical values of f^p are z_1, …, z_p; z_j ∈ K_j is off U_0 for j < p, and z_p = R(0) is in the sector of −β at α_0. So V′ has none, and D → V′ is one-to-one.
+* If V′ ≠ T, then β ∉ cl V′, so cl D misses Γ_β = f^p(Γ_β), and ∂D ⊂ f^{−p}(−S_{α_0}) ⊂ f^{−(p+1)}(Γ_α).
+* If V′ = T, exactly one star of ∂D lies over the star of β; let δ be its landing point. The part of K_0 in T, with β, is connected; its lift that begins at y is in K_0, as K_0 is a component of f^{−p}(K_0). So δ ∈ K_0, R(δ) = β, δ = ±β. The case δ = β is y ∈ T₂ and is excluded, so δ = −β.
+  So cl D meets no ray at β, and by f^p(Γ_β ∩ cl D) ⊂ S_β no ray of Γ_β.
+* In both cases ∂D ⊂ f^{−1}(Γ) (this contains −S_β and f^{−(p+1)}(Γ_α)). So P_1(y) ⊂ D, and cl D ∩ Γ = ∅. ∎
+
+**4.3 If x_t ∈ V for infinitely many t, there are infinitely many such y.** Else for all t ≥ t₀: x_{t+1} ∈ V implies x_{t+1} ∈ T and x_t ∈ T₂ ⊂ T. Go down from the infinitely many t with x_t ∈ V: x_t ∈ T₂ for all t ≥ t₀. But R : T₂ → T is one-to-one and fixes β; near β it expands, and the iterates of the inverse branch T → T₂ shrink to β. So x_{t₀} = β,
+against 1. ∎ So 3 holds. *(The shrinking: the argument of 4.5 at β.)*
+
+**4.4 If 0 is recurrent, x_t ∈ V infinitely often.** By (R4) x_i ∈ V for some i. Infinitely many z_n are in P_N(0), N large; then p | n by (R2), and x_{n/p + i} ∈ V, as −S_{α_0} ⊂ f^{−1}(Γ_α) does not cut f^{ip}(P_N(0)). ∎
+
+**4.5 If x_t ∉ V for all t ≥ t₀** (so 0 is not recurrent). Take Γ = Γ_β ∪ Γ_α. *Sketch:* let Z be the part of U_0 between α_0 and −α_0, and g = R^{q′}, where q′ is the number of the sectors at α_0 that R permutes. An x_t ∈ Z goes once around α_0 and is in Z or in V after q′ steps, so g^i(x_t) ∈ Z for all i.
+Let Z^{(j)} = {z ∈ Z : g^i(z) ∈ Z for i ≤ j}. By (R4) 0 ∉ Z^{(j)} for j ≥ j₀. So no component of Z^{(j₀)} touches both stars S_{α_0} and −S_{α_0}: only one touches the first (Janiszewski, as in 3.5), so one that touches both is symmetric and contains 0. Let C^{(j)} be the component that touches S_{α_0}.
+* If x_t ∈ C^{(j₀)} for all large t with x_t ∈ Z, then x_t ∈ C^{(j)} for all j, since the preimages of α_0 under g in cl Z are ±α_0. *The C^{(j)} shrink to α_0:* the pieces of a depth n around α_0 with the star form an open disc N_n on which the inverse branch of g at α_0 is defined and maps N_n to N_{n+pq′}; the
+  closure of N_{n′} is in N_n for a large n′, else pieces of all depths touch α_0 and another preimage of α_0, and an iterate gives pieces of all depths that touch α_0 and −α_0. So x_t = α_0, against 1.
+* So infinitely many x_t ∈ Z are not in C^{(j₀)}. The component of such an x_t in Z^{(j₀)} is off a neighbourhood of S_{α_0}, and cl Z meets no other star of Γ. It contains P_m(x_t) for m = p(q′j₀ + 1). So 𝒩_m is infinite, and 3′ holds. ∎
+
+**4.6 No renormalization (p = 1).** Γ = Γ_α alone (the ray 0 at β is single, and it is not needed). If z_t ∈ V infinitely often, 𝒩_1 is infinite; if not, 4.5.
+
+**Where an error is most likely:** 4.2 for the q′ > 2 sectors and for a satellite R, where several K_j meet at β; 4.5, which is a sketch. The numerical test sees neither the stars off the real line nor q′ > 2.
+
+## 5. The numerical test
+
+`python3 docs/plans/preperiodic_graph_check.py` (6 s, floating point, real c only). 60 random real c with a chaotic critical orbit, 1450 steps, last renormalization of a period ≤ 16. The number of the good n:
+
+| graph | c with at least one good n |
+|---|---|
+| cycle(α) | 17 of 60: the 16 with the only period 3, and one with the periods 2, 6 (the last renormalization is primitive) |
+| cycle(β) ∪ cycle(α) | 0 of 60 |
+| cycle(α) ∪ f^{−p}(cycle β) | 0 of 60 |
+| **cycle(β) ∪ f^{−p}(cycle α)** | **60 of 60**, from 6 to 199 times |
+
+Parameters at which R is renormalizable again with the period 2 are skipped (R²(0) is not behind −α); without this filter 3 of 24 had no good n, and all three were of this kind.
+
+## 6. Steps for Lean (Part I only)
+
+| step | content | where | size (guess) | risk |
+|---|---|---|---|---|
+| P1 | `stable_pattern` without `hper` (3.2); `RaySystem.repelling` for σ^l(i) | `RaySystem.lean`, `RaySystemTheorem.lean` | 40 lines changed | low |
+| P2 | `InnerFamily`: replace `odd` and `disj` by `sat`: ∀ c ∈ W, ∀ g ∈ Γ c, ∀ᶠ q in 𝓝 (c, g), fc q.1 q.2 ∈ Γ q.1 → q.2 ∈ Γ q.1 (3.4 (ii)); repair `touch_eventually_of_lt`; `mem_domain_one_iff` is then only "fc c v ∉ Γ" | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozInner.lean` | 80 lines changed | low |
+| P3 | `RaySystem.Saturated` (on σ, θ, A); (i), (ii), (iv); `near` with R = f^{−1}(Γ) ∖ S; `raySystemInner` for saturated systems | `RaySystemInner.lean` | 200 lines | medium: (ii) |
+| P4 | the domain 𝒲 of 3.3 | new `RaySystemPreperiodic.lean` | 300 lines | **the largest**: landing of the preperiodic rays over M |
+| P5 | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
+| P6 | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new file | 80 lines | low |
+| P7 | the depth m (3.5 to 3.8) and 3′ | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozPoint.lean`, `YoccozSum.lean` | 250 lines changed | medium: many places say "depth 1" |
+| P8 | an example that (B) does not reach: a real c in the satellite copy of the period 2, with cycle(β) = {α_f} and f^{−2}(cycle α) | `RealRaySystem.lean` for preperiodic real points | 500 lines | medium |
+
+P1 to P3 and P5 keep the old theorems as special cases, by (iv). One update per step or per pair of steps (P1+P2, P3, P4, P5+P6, P7).
+
+**Start from:** in P2 `sat` follows from the old `odd`, `disj`, `joint` in three lines, so that the star at α (`YoccozInner.lean`) needs no new proof. In P3 write (ii) with sequences or with `RaySystem.stable`: the star of A_i moves uniformly.
+In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`, `MisiurewiczRays.lean`, `GoodRay` has a preperiod k already: `exists_paraRay_of_not_goodRay`).
+
+**Libraries searched (2026-12-25):** Mathlib `Finite.exists_ne_map_eq_of_infinite` (`Mathlib/Data/Fintype/Pigeonhole.lean`) for 3.2; `Function.mem_periodicPts`, `Function.isPeriodicPt_factorial_card_of_mem_periodicPts` (`Mathlib/Dynamics/PeriodicPts/`) for the common period of the periodic indices.
+Tau Ceti: nothing on eventually periodic points of a finite map was found by name, so l comes from the pigeonhole lemma. For Part II neither was searched for quadratic-like maps; do it before any step of Part II.
+
+**Stop rules.** P4: two sessions; if the landing over M needs more than `GoodRay` and the pull-back, write what is missing here and ask the owner. No axiom; no hypothesis on the parameter plane. **Part II is not to be formalized without a decision of the owner**: it needs quadratic-like renormalization.

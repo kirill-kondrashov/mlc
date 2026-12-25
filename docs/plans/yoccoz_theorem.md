@@ -12,7 +12,7 @@ Milnor, *Local connectivity of Julia sets: expository lectures*, <https://arxiv.
 3. no z_j = f^j(0), j ≥ 1, is in all the pieces P_n(0);
 4. the orbit of 0 is not trapped (`¬ CriticalTrapped`): infinitely many critical rings are genuine annuli.
 
-Classically these are the parameters that are not renormalizable, with all cycles repelling. **This is not proved, and it is not needed for (A):** if 3 or 4 fails, c is renormalizable, by the usual theory.
+Classically these are the parameters that are not renormalizable, with all cycles repelling. **This is not proved, and it is not needed for (A).** *Corrected 2026-12-25:* if 3 fails, c is renormalizable, by the usual theory; but 4 can fail at a c that is not renormalizable and whose critical point is not recurrent ([`preperiodic_rays.md`](preperiodic_rays.md), section 2).
 
 **(B)** later, not in this plan: the parameters that are finitely many times renormalizable. This needs the straightening or a puzzle adapted to the last level. After (B) Lemma T would be open only at infinitely renormalizable parameters, as in the literature.
 

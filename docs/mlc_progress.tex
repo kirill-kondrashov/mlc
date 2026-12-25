@@ -693,9 +693,9 @@ that is not on the ray \(0\).
 
 \textbf{Parameters that are not renormalizable} (question Q42; \texttt{YoccozTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_yoccoz}). \emph{Let at least
 two rays of one cycle land at a repelling fixed point \(\alpha\) of \(f_c\), \(c\in M\). In the puzzle of these rays let the critical orbit not meet \(\alpha\), let no
-\(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\), and let infinitely many critical rings be genuine annuli. Then Lemma~T holds at \(c\).} Classically these are the
-parameters that are not renormalizable, with all cycles repelling, and whose critical orbit does not fall on \(\alpha\); of this translation only
-``all cycles repelling'' is proved in Lean, see below. There are such \(c\), see the end of this paragraph. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
+\(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\), and let infinitely many critical rings be genuine annuli. Then Lemma~T holds at \(c\).} Classically the first
+two hypotheses say that \(c\) is not renormalizable, that all cycles are repelling, and that the critical orbit does not fall on \(\alpha\); of this only ``all cycles repelling'' is
+proved in Lean, see below. The third one is an extra condition: it can fail if the critical point is not recurrent. There are such \(c\), see the end of this paragraph. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
 independent reader. The strategy is known: Hubbard (\emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, 1993, sections~13 and~14.3) also
 works without holomorphic motions, with length and area; we did not find the estimate of the area used here in the literature. \emph{The first step} (\texttt{FDynEnergyBox.lean},
 \texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
@@ -756,7 +756,9 @@ permuted by doubling, land at repelling points, at least two at every point. If 
 \(P_n(0)\), and infinitely many critical rings are genuine, then Lemma~T holds at \(c\). As the graph is not connected, several pieces of depth \(1\) in one piece of depth \(0\) can
 touch it. But in one component of the complement of a single star at most one of them touches this star (\texttt{RaySystem.near}); the proof is again by Janiszewski's theorem, for the
 star and the rest of \(f^{-1}(\Gamma)\). \emph{Not proved}: that every finitely
-renormalizable parameter has such rays. The proof has no independent reader.
+renormalizable parameter has such rays. The proof has no independent reader. \emph{Next}, on paper only (\texttt{docs/plans/preperiodic\_rays.md}): preperiodic rays in the graph. The transfer needs
+only that the graph is saturated: if it has a ray at \(f(a)\), it has the preimage of this ray at every landing point \(a\). For the last renormalization \(f^p\) the proposed graph
+is the rays at the cycle of its \(\beta\) fixed point with \(f^{-p}\) of the rays at the cycle of its \(\alpha\) fixed point.
 
 \emph{Renormalizable examples} (\texttt{RealThreeCycle.lean}). Let \(x\approx-1.7903\) be real with \(f_x^6(0)=-f_x^3(0)\), the tip of the copy of \(M\) of period \(3\). With
 \(w=f_x^3(0)\) the interval \([-w,w]\) is mapped into itself by \(f_x^3\) and is disjoint from its first two images. The six rays \(k/9\) land in pairs at a real repelling cycle of
