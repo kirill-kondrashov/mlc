@@ -129,6 +129,8 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_of_rays",
     "MLC.Quadratic.exists_domain_of_preperiodic",
     "MLC.Quadratic.RaySystem.repelling_tail",
+    "MLC.Quadratic.nonempty_parameterRealization_of_preperiodic_rays",
+    "MLC.Quadratic.allCyclesRepelling_of_preperiodic_rays",
     "MLC.Quadratic.Star.eventually_not_mem_piece",
     "MLC.Quadratic.AlphaPair.encard_paraPiece_le_critCount",
     "MLC.Quadratic.AlphaPair.exists_energy_bound_compact",

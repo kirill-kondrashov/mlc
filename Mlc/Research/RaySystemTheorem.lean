@@ -80,7 +80,7 @@ theorem nonempty_parameterRealization_of_rays [Finite I] [Nonempty I] (hc : c �
   obtain ⟨W, Y, hWo, -, hcW, hY, hcl, hYM, hYn, hWr, hsys⟩ := exists_domain_of_raySystem hc hθ hp hper hl hrep hcA htwo
   have F := raySystemInner hWo hsys (h₀.saturated_of_periodic hp hper)
   obtain ⟨y, hyY⟩ := hYn inferInstance
-  refine F.nonempty_parameterRealization hcl hY (fun h => (hYM c h).2 hcW) hWr hp (fun x hx _ z hz hG0 => ?_) ⟨y, hYM y hyY⟩ hρ hc hcW hy hfin hgood bud
+  refine F.nonempty_parameterRealization hcl hY (fun h => (hYM c h).2 hcW) hWr (l := 0) hp (fun x hx _ z hz hG0 => ?_) ⟨y, hYM y hyY⟩ hρ hc hcW hy hfin hgood bud
   obtain ⟨E, A', h, -⟩ := hsys x hx
   rw [h.graph_eq] at hz
   obtain ⟨i, rfl | ⟨s, hs, rfl⟩⟩ := hz

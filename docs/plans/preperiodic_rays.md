@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209) and P4 (update 210), nothing else.** Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5 and P6 (update 211), nothing else.** So Theorem (C) with the condition 3 is in Lean; with 3* or 3′ it is not. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -138,8 +138,8 @@ Parameters at which R is renormalizable again with the period 2 are skipped (R²
 | P2, **done** (208) | `InnerFamily`: replace `odd` and `disj` by `sat`: ∀ c ∈ W, ∀ g ∈ Γ c, ∀ᶠ q in 𝓝 (c, g), fc q.1 q.2 ∈ Γ q.1 → q.2 ∈ Γ q.1 (3.4 (ii)); repair `touch_eventually_of_lt`; `mem_domain_one_iff` is then only "fc c v ∉ Γ" | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozInner.lean` | 80 lines changed | low |
 | P3, **done** (209) | `Saturated` (on σ, θ, A); (i), (ii), (iv); `near` with R = f^{−1}(Γ) ∖ S; `raySystemInner` for saturated systems | `RaySystemInner.lean` | 200 lines | medium: (ii) |
 | P4, **done** (210) | the domain 𝒲 of 3.3 | new `RaySystemPreperiodic.lean` | 300 lines | was the largest; the landing over M is `exists_lands_of_per` |
-| P5 | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
-| P6 | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new file | 80 lines | low |
+| P5, **done** (211) | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
+| P6, **done** (211) | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new `PreperiodicTheorem.lean` | 80 lines | low |
 | P7 | the depth m (3.5 to 3.8) and 3′ | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozPoint.lean`, `YoccozSum.lean` | 250 lines changed | medium: many places say "depth 1" |
 | P8 | an example that (B) does not reach: a real c in the satellite copy of the period 2, with cycle(β) = {α_f} and f^{−2}(cycle α) | `RealRaySystem.lean` for preperiodic real points | 500 lines | medium |
 
@@ -156,6 +156,10 @@ The two theorems that use it (`nonempty_parameterRealization_of_rays`, `allCycle
 The conclusion has the form of `exists_domain_of_raySystem`, so P5 and P6 can use it in its place. The finite set is Y = Y⁰ ∪ (`tailP l p` ∩ M ∖ 𝒲). `exists_raySystem_of_orbit` is the system at one parameter, in M or not;
 `exists_pow_repelling_of_lands` gives the one power P for `exists_raySystem`; `RaySystem.pattern_of_isPreconnected` (`RaySystemWake.lean`) is the constant pattern, taken out of the old proof.
 Searched and used from the repository: `exists_lands_of_per` (a preperiodic ray lands; no pull-back is needed), `Lands.iterate`, `finite_tailP`, `iterate_dynRay`, `exists_paraRay_of_not_mem`; from Mathlib `HasDerivAt.iterate`. Tau Ceti and Mathlib: nothing on preperiodic points of a finite map by name.
+
+**Update 211.** P5: `hrep` says "f^l of a graph point of potential 0 is on a repelling cycle"; the old uses give `l := 0`. The finite set of the frontier is `tailP (n + l) q`. P6: `nonempty_parameterRealization_of_preperiodic_rays` and
+`allCyclesRepelling_of_preperiodic_rays` (`PreperiodicTheorem.lean`). Besides (a), (b) and 1 to 3 they have the hypothesis A_i ≠ 0: it is needed to write the puzzle (`exists_raySystem_of_preperiodic`), and it follows from 1 by hand.
+Nothing new was needed from the libraries: the two steps only join P1 to P4.
 
 **Start from:** in P2 `sat` follows from the old `odd`, `disj`, `joint` in three lines, so that the star at α (`YoccozInner.lean`) needs no new proof. In P3 write (ii) with sequences or with `RaySystem.stable`: the star of A_i moves uniformly.
 In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`, `MisiurewiczRays.lean`, `GoodRay` has a preperiod k already: `exists_paraRay_of_not_goodRay`).

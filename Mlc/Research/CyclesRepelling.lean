@@ -9,7 +9,8 @@ import Mlc.Research.YoccozReal
 /-!
 # The hypotheses of the theorem of Yoccoz exclude the cycles that are not repelling
 
-Consider the puzzle of an `InnerFamily`, or only of a `GraphFamily`, at `c`, and let the points of the graph in `K_c` be on repelling cycles.
+Consider the puzzle of an `InnerFamily`, or only of a `GraphFamily`, at `c`, and let the points of the graph in `K_c` be on repelling cycles, at once or after
+`l` steps.
 
 * **`GraphFamily.allCyclesRepelling`**: if the critical point is in all the domains and no `f^j(0)`, `j ≥ 1`, is in all the pieces `P_n(0)`, then **every
   cycle of `f_c` is repelling**.
@@ -103,10 +104,10 @@ lemma exists_green_pos (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hρ : 0 < ρ) (
   rw [h1] at h2
   exact pos_of_mul_pos_right h2 (by positivity)
 
-/-- **Every cycle is repelling.** Let the points of the graph in `K_c` be on repelling cycles, let the critical point be in all the domains, and let no
-`f^j(0)`, `j ≥ 1`, be in all the pieces `P_n(0)`. -/
-theorem allCyclesRepelling (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hρ : 0 < ρ) {q : ℕ}
-    (hrep : ∀ z ∈ Γ c, green_function c z = 0 → (fc c)^[q] z = z ∧ 1 < ‖deriv ((fc c)^[q]) z‖)
+/-- **Every cycle is repelling.** Let the points of the graph in `K_c` be on repelling cycles after `l` steps, let the critical point be in all the
+domains, and let no `f^j(0)`, `j ≥ 1`, be in all the pieces `P_n(0)`. -/
+theorem allCyclesRepelling (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hρ : 0 < ρ) {q l : ℕ}
+    (hrep : ∀ z ∈ Γ c, green_function c z = 0 → (fc c)^[q] ((fc c)^[l] z) = (fc c)^[l] z ∧ 1 < ‖deriv ((fc c)^[q]) ((fc c)^[l] z)‖)
     (hy : ∀ n, (0 : ℂ) ∈ (F.base hc hρ).domain n) (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (F.base hc hρ).piece n 0) : AllCyclesRepelling c := by
   intro N hN z hz
   set B := F.base hc hρ with hB
@@ -115,6 +116,7 @@ theorem allCyclesRepelling (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hρ : 0 < �
   by_cases hmeet : ∃ i, (fc c)^[i] z ∈ Γ c
   · obtain ⟨i, hi⟩ := hmeet
     obtain ⟨h1, h2⟩ := hrep _ hi (hG i)
+    rw [← Function.iterate_add_apply (fc c) l i z] at h1 h2
     exact one_lt_norm_deriv_of_iterate hN hz h1 h2
   push Not at hmeet
   have hper : ∀ i, (fc c)^[N] ((fc c)^[i] z) = (fc c)^[i] z := fun i => by
@@ -190,7 +192,7 @@ theorem YoccozParam.allCyclesRepelling (h : YoccozParam c) : AllCyclesRepelling 
   obtain ⟨hc, d, q, m, p, ρ, hρ, hp, hm, hΘ, h2, hrep, hy, hfin, -⟩ := h
   obtain ⟨a, b, y, H, hstar, hcW, hB⟩ := exists_alphaPair_base_eq hc d hp hm hΘ h2 hrep hρ hy
   rw [hB] at hy hfin
-  refine (H.innerFamily hstar).toGraphFamily.allCyclesRepelling hcW hρ (q := 1) (fun z hz hG0 => ?_) hy hfin
+  refine (H.innerFamily hstar).toGraphFamily.allCyclesRepelling hcW hρ (q := 1) (l := 0) (fun z hz hG0 => ?_) hy hfin
   obtain ⟨E, α, S⟩ := hstar c hcW
   rw [S.graph_eq] at hz
   rcases hz with rfl | ⟨i, s, hs, rfl⟩
@@ -212,7 +214,7 @@ theorem allCyclesRepelling_of_rays {I : Type*} [Finite I] {σ : I → I} {θ : I
     exact ⟨i, Or.inl ((fc_zero_eq c).trans e.symm)⟩
   obtain ⟨W, Y, hWo, -, hcW, -, -, -, -, -, hsys⟩ := exists_domain_of_raySystem hc hθ hp hper hl hrep hcA htwo
   have F := raySystemInner hWo hsys (h₀.saturated_of_periodic hp hper)
-  refine F.toGraphFamily.allCyclesRepelling hcW hρ (q := p) (fun z hz hG0 => ?_) hy hfin
+  refine F.toGraphFamily.allCyclesRepelling hcW hρ (q := p) (l := 0) (fun z hz hG0 => ?_) hy hfin
   rw [h₀.graph_eq] at hz
   obtain ⟨i, rfl | ⟨s, hs, rfl⟩⟩ := hz
   · exact h₀.repelling hp hper i

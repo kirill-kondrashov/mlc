@@ -49,9 +49,12 @@ namespace InnerFamily
 variable {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop} (H : InnerFamily W Γ Θ)
 include H
 
-/-- A parameter of `M` on the frontier of a parameter piece, in `W`, is good: its critical orbit falls on a repelling cycle of the graph. -/
-lemma falls_of_frontier {q : ℕ} (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] z = z ∧ 1 < ‖deriv ((fc x)^[q]) z‖) (hρ : 0 < ρ) {n : ℕ} (hcM : c ∈ MandelbrotSet) (hcW : c ∈ W)
-    (hf : c ∈ frontier (famParaPiece Γ ρ W n c₀)) : c ∈ tailP n q ∧ GoodParam c := by
+/-- A parameter of `M` on the frontier of a parameter piece, in `W`, is good: its critical orbit falls on a repelling cycle, if the points of the graph in
+`K` do so after `l` steps. -/
+lemma falls_of_frontier {q l : ℕ}
+    (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] ((fc x)^[l] z) = (fc x)^[l] z ∧ 1 < ‖deriv ((fc x)^[q]) ((fc x)^[l] z)‖)
+    (hρ : 0 < ρ) {n : ℕ} (hcM : c ∈ MandelbrotSet) (hcW : c ∈ W)
+    (hf : c ∈ frontier (famParaPiece Γ ρ W n c₀)) : c ∈ tailP (n + l) q ∧ GoodParam c := by
   have hG0 : ∀ z ∈ K c, green_function c z = 0 := fun z hz => (green_function_eq_zero_iff_mem_K c z).2 hz
   have hz : green_function c ((fc c)^[n] c) = 0 := by rw [PuzzleBase.green_iterate, hG0 c (critical_value_mem_K hcM), mul_zero]
   have hΓ : (fc c)^[n] c ∈ Γ c := by
@@ -61,11 +64,14 @@ lemma falls_of_frontier {q : ℕ} (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → �
     show green_function c ((fc c)^[n] c) < ρ
     rw [hz]; exact hρ
   obtain ⟨hfix, hr⟩ := hrep c hcW hcM _ hΓ hz
-  obtain ⟨θ, k, HR⟩ := exists_rayAtValue_of_falls_repelling hfix hr rfl
-  exact ⟨mem_tailP hfix rfl, HR.goodParam⟩
+  have e : (fc c)^[n + l] c = (fc c)^[l] ((fc c)^[n] c) := by rw [add_comm, Function.iterate_add_apply]
+  obtain ⟨θ, k, HR⟩ := exists_rayAtValue_of_falls_repelling hfix hr e
+  exact ⟨mem_tailP hfix e, HR.goodParam⟩
 
 /-- **Small neighbourhoods in `M`.** -/
-theorem exists_nhd {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] z = z ∧ 1 < ‖deriv ((fc x)^[q]) z‖) (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
+theorem exists_nhd {q l : ℕ} (hq : 1 ≤ q)
+    (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] ((fc x)^[l] z) = (fc x)^[l] z ∧ 1 < ‖deriv ((fc x)^[q]) ((fc x)^[l] z)‖)
+    (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
     (hcn : ∀ n, (c₀, c₀) ∈ famDom Γ ρ n) (hI : ⋂ n, closure (famParaPiece Γ ρ W n c₀) = {c₀}) {ε : ℝ} (hε : 0 < ε) :
     ∃ X ⊆ MandelbrotSet, c₀ ∈ X ∧ IsPreconnected X ∧ X ⊆ ball c₀ ε ∧ (∃ O, IsOpen O ∧ c₀ ∈ O ∧ O ∩ MandelbrotSet ⊆ X) ∧
       ∀ x ∈ X, GoodParam x ∨ ∃ O, IsOpen O ∧ x ∈ O ∧ O ∩ MandelbrotSet ⊆ X := by
@@ -87,7 +93,7 @@ theorem exists_nhd {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x ∈ Mandelbro
   have hXL : X ⊆ L := connectedComponentIn_subset _ _
   -- finitely many points on the frontier
   set T : Set ℂ := L ∩ frontier P with hT
-  have hTf : T.Finite := (finite_tailP n hq).subset fun x hx => (H.falls_of_frontier hrep hρ hx.1.1 (hn hx.1.2).2 hx.2).1
+  have hTf : T.Finite := (finite_tailP (n + l) hq).subset fun x hx => (H.falls_of_frontier hrep hρ hx.1.1 (hn hx.1.2).2 hx.2).1
   -- every component meets the frontier
   have hmeet : ∀ z ∈ L, ∃ t ∈ T, t ∈ connectedComponentIn L z := fun z hz => by
     by_contra hno
@@ -125,7 +131,9 @@ theorem exists_nhd {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x ∈ Mandelbro
   · exact Or.inr (hint x hx hxf)
 
 /-- **Open connected neighbourhoods.** -/
-theorem exists_open_connected {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] z = z ∧ 1 < ‖deriv ((fc x)^[q]) z‖) (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
+theorem exists_open_connected {q l : ℕ} (hq : 1 ≤ q)
+    (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] ((fc x)^[l] z) = (fc x)^[l] z ∧ 1 < ‖deriv ((fc x)^[q]) ((fc x)^[l] z)‖)
+    (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (hcW : c₀ ∈ W)
     (hcn : ∀ n, (c₀, c₀) ∈ famDom Γ ρ n) (hI : ⋂ n, closure (famParaPiece Γ ρ W n c₀) = {c₀}) (ε : ℝ) (hε : 0 < ε) :
     ∃ U : Set ℂ, IsOpen U ∧ c₀ ∈ U ∧ IsConnected (U ∩ MandelbrotSet) ∧ U ⊆ ball c₀ ε := by
   refine exists_open_connected_of_class (𝒞 := {c | c = c₀ ∨ GoodParam c}) (fun x hx δ hδ => ?_) (Or.inl rfl) ε hε
@@ -136,9 +144,11 @@ theorem exists_open_connected {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x �
     exact ⟨X, h1, h2, h3, h4, h5, fun z hz => (h6 z hz).imp Or.inr id⟩
 
 /-- **Lemma T for the puzzle of a family of graphs.** Let the critical point be in all the domains, let no `f^j(0)`, `j ≥ 1`, be in all the pieces
-`P_n(0)`, and let the critical orbit be not trapped. Finitely many points `Y` bound `W` in `M`, and the points of the graph in `K` are on repelling cycles. -/
+`P_n(0)`, and let the critical orbit be not trapped. Finitely many points `Y` bound `W` in `M`, and the points of the graph in `K` are on repelling cycles
+after `l` steps (`l = 0` for periodic rays). -/
 theorem nonempty_parameterRealization {Y : Set ℂ} (hcl : closure W ∩ MandelbrotSet ⊆ W ∪ Y) (hY : Y.Finite) (hcY : c ∉ Y) (hW : RayClosed W)
-    {q : ℕ} (hq : 1 ≤ q) (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] z = z ∧ 1 < ‖deriv ((fc x)^[q]) z‖) 
+    {q l : ℕ} (hq : 1 ≤ q)
+    (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] ((fc x)^[l] z) = (fc x)^[l] z ∧ 1 < ‖deriv ((fc x)^[q]) ((fc x)^[l] z)‖)
     (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc : c ∈ MandelbrotSet) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N)
     (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (H.base hcW hρ).piece n 0) (hgood : ¬ CriticalTrapped (H.base hcW hρ)) (bud : MLC.Research.ReturnBudget) :
     Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
@@ -297,7 +307,7 @@ theorem nonempty_parameterRealization_of_yoccoz (hc : c ∈ MandelbrotSet) (d : 
   have hyc : c ≠ y := fun e => hyw (e ▸ hcW : y ∈ wake a b y)
   have hWo := isOpen_wake H.land₁ H.land₂
   refine F.nonempty_parameterRealization (Y := {y}) (fun x hx => ?_) (finite_singleton y) (fun e => hyc (mem_singleton_iff.1 e)) H.rayClosed
-    (q := 1) le_rfl (fun x hx hxM z hz hG0 => ?_) ⟨y, mem_mandelbrot_of_tendsto H.land₁, hyw⟩ hρ hc hcW hy hfin hgood bud
+    (q := 1) (l := 0) le_rfl (fun x hx hxM z hz hG0 => ?_) ⟨y, mem_mandelbrot_of_tendsto H.land₁, hyw⟩ hρ hc hcW hy hfin hgood bud
   · by_cases hxW : x ∈ wake a b y
     · exact Or.inl hxW
     · exact Or.inr (frontier_wake_inter_mandelbrot H.land₁ H.land₂ ⟨⟨hx.1, by rwa [hWo.interior_eq]⟩, hx.2⟩)
