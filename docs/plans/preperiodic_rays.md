@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211) and P7 (update 212).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′; no example with preperiodic rays is. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -141,7 +141,7 @@ Parameters at which R is renormalizable again with the period 2 are skipped (R²
 | P5, **done** (211) | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
 | P6, **done** (211) | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new `PreperiodicTheorem.lean` | 80 lines | low |
 | P7, **done** (212) | the depth m (3.5 to 3.8) and 3′ | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozPoint.lean`, `YoccozSum.lean` | 250 lines changed | medium: many places say "depth 1" |
-| P8 | an example that (B) does not reach: a real c in the satellite copy of the period 2, with cycle(β) = {α_f} and f^{−2}(cycle α) | `RealRaySystem.lean` for preperiodic real points | 500 lines | medium |
+| P8, **done** (213) | an example: real c in the satellite copy of the period 2, with 8 rays of f^{−2}(cycle α). *That (B) does not reach it was wrong*, see section 7 | new `RealPreperiodicSystem.lean`, `RealTwoOrbit.lean` | 800 lines | medium |
 
 P1 to P3 and P5 keep the old theorems as special cases, by (iv). One update per step or per pair of steps (P1+P2, P3, P4, P5+P6, P7).
 
@@ -168,6 +168,9 @@ Nothing new was needed from the libraries: the two steps only join P1 to P4.
 *A small gain:* with 3* or 3′ the hypothesis 2 is not used. The theorems are `nonempty_parameterRealization_of_divergent_preperiodic_rays` and `nonempty_parameterRealization_of_not_recurrent_preperiodic_rays`.
 Searched: Mathlib `Nat.sumByResidueClasses` (it needs a group, so not for `ℝ≥0∞`), `Nat.modEq_iff_dvd'` (used).
 
+**Update 213.** P8: `not_countable_two_parameterRealization`; the proof on paper is in section 7. The general part is `PreSystem` with `PreSystem.IsCut` (a real point b with rays ±φ whose image is in Γ): it does not use −Γ, and a cut need not be in ±Γ.
+Used from the repository: `exists_lands_of_per` with `Lands.im_sign` for the preimage of a ray (`Lands.half_real`), `IsExtCoord.isClosed_rayGraph`, `PuzzleBase.image_piece_iterate_le`, `BlockFamily`. The combinatorics of the 8 rays is by `decide`. Nothing new was needed from Mathlib or Tau Ceti; no general lemma was added.
+
 **Start from:** in P2 `sat` follows from the old `odd`, `disj`, `joint` in three lines, so that the star at α (`YoccozInner.lean`) needs no new proof. In P3 write (ii) with sequences or with `RaySystem.stable`: the star of A_i moves uniformly.
 In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`, `MisiurewiczRays.lean`, `GoodRay` has a preperiod k already: `exists_paraRay_of_not_goodRay`).
 
@@ -175,3 +178,18 @@ In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`,
 Tau Ceti: nothing on eventually periodic points of a finite map was found by name, so l comes from the pigeonhole lemma. For Part II neither was searched for quadratic-like maps; do it before any step of Part II.
 
 **Stop rules.** P4: two sessions; if the landing over M needs more than `GoodRay` and the pull-back, write what is missing here and ask the owner. No axiom; no hypothesis on the parameter plane. **Part II is not to be formalized without a decision of the owner**: it needs quadratic-like renormalization.
+
+## 7. The example of P8
+
+c real in [−1.5436, −1.5], R = f². Let b > 0 > b₁ be the cycle of period 2 (b² + b + c + 1 = 0, b ≈ 0.38), −d < 0 with f(−d) = −b, e > 0 with f(e) = −d; so b < 0.6 < e.
+
+**Γ:** the rays 1/5, 4/5 at b; 2/5, 3/5 at b₁; 3/10, 7/10 at −b; 7/20, 13/20 at −d. This is a part of f^{−2}(cycle α) of (D); it is saturated, because it has both rays at every point. The rays at β = α_f and the other preimages are not needed here.
+
+* *Condition 3.* e is not in ±Γ, but the rays ±7/40 at e are in f^{−1}(Γ), and all four landing points are on the left of e. So for a point t = f^n(0) > e the closure of P_1(t) misses Γ. If t = R^k(0) > b and R(t) < −b, then f(t)² < d², so f(t) > −d, so t > e.
+* *Condition 2.* The points R^k(0) have letters with respect to ±b, and some letter differs after k steps; the points of an odd time are on the left of −b.
+* *Condition 1.* The critical orbit misses ±b (`BlockFamily.Itin.ne_neg`, `ne_pos`), and so b₁ and −d.
+* The parameters: y_k = −R^k(0) is a `BlockFamily` (`BlockItinerary.lean`) with the blocks C A and C A B; the letter A in C A B gives the t above.
+
+**(B) reaches these c too, numerically.** `test3` of [`preperiodic_graph_check.py`](preperiodic_graph_check.py): 14 random c with a chaotic critical orbit in the copy. The number of the good n is 0 for cycle(α), at least 42 for the 8 rays, and also at least 42 for the **periodic** graph cycle(α) ∪ (the cycle of R of period 2).
+So the table of section 5 says only that the cycles of α and β do not suffice; it does not say that preperiodic rays are needed.
+**Question:** can every finitely renormalizable c be treated by periodic rays at more cycles? Then Theorem (B) is enough, and Part II needs another graph. For real c a sufficient condition is that two neighbours on the line in Γ ∪ −Γ are both in Γ, with a point of −(critical orbit) between them infinitely often. Not studied on paper.

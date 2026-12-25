@@ -4,6 +4,7 @@ Real points only: a star at a real point cuts the line there; stars at points of
 Test 1. c renormalizable, R = f^p the last renormalization found (p <= PMAX), b the beta and a the alpha fixed point of R.
   Gamma = cycle(b) + f^{-l}(cycle(a)). Count the n for which the interval of z_n cut out by f^{-1}(Gamma) has no end in Gamma.
 Test 2. a c that is not renormalizable, with the critical orbit ending on the cycle of period 2: all pieces of depth 1 touch alpha.
+Test 3. c in the copy of period 2: the good n for cycle(a), for the 8 rays of RealTwoOrbit.lean, and for the periodic graph cycle(a) + the cycle of f of period 4.
 """
 import bisect, math, random
 
@@ -137,6 +138,26 @@ def test2():
         print("  good points of the tail (of 2) for the graph at alpha, depth m = 1..4:", [good(c, [al], t, m) for m in range(1, 5)])
 
 
+def test3(num=14, seed=5):
+    rng, rows = random.Random(seed), []
+    while len(rows) < num:
+        c = rng.uniform(-1.5436, -1.4304)
+        r = renorm(c, 2)
+        if not r or it(c, 0, 4) >= -abs(r[1]):
+            continue
+        orbit = [c]
+        for _ in range(ITER):
+            orbit.append(orbit[-1] ** 2 + c)
+        if len(set(round(x, 7) for x in orbit[-300:])) < 100:
+            continue
+        A, al = cycle(c, r[1], 2), (1 - math.sqrt(1 - 4 * c)) / 2
+        a, o = max(A), orbit[50:]
+        four = [x for x in roots(lambda x: it(c, x, 4) - x, al * (1 - 1e-6), -al * (1 - 1e-6)) if abs(it(c, x, 2) - x) > 1e-6]
+        P = cycle(c, four[0], 4) if four else []
+        rows.append((c, good(c, A, o), good(c, A + [-a, -math.sqrt(-a - c)], o), good(c, A + P, o) if P else 0))
+    return rows
+
+
 if __name__ == "__main__":
     print("c, periods, good times of: cycle(a) | cycle(b)+cycle(a) | cycle(a)+f^-p cycle(b) | cycle(b)+f^-p cycle(a)")
     rows = test1(60)
@@ -144,3 +165,6 @@ if __name__ == "__main__":
         print("%.9f %-14s %5d %5d %5d %5d" % (r[0], r[1], *r[2:]))
     print("no good time for the last graph:", sum(r[-1] == 0 for r in rows), "of", len(rows))
     test2()
+    print("test 3: c, good times of: cycle(a) | the 8 rays | cycle(a) + cycle of period 4")
+    for r in test3():
+        print("%.7f %5d %5d %5d" % r)

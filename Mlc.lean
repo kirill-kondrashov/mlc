@@ -154,6 +154,8 @@ import Mlc.Research.PreperiodicTheorem
 import Mlc.Research.RealRaySystem
 import Mlc.Research.RealThreeCycle
 import Mlc.Research.RealThreeOrbit
+import Mlc.Research.RealPreperiodicSystem
+import Mlc.Research.RealTwoOrbit
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

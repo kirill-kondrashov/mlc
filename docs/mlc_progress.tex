@@ -761,8 +761,8 @@ only that the graph is saturated: if it has a ray at \(f(a)\), it has the preima
 parameters (\texttt{RaySystem.stable\_pattern}); inner pieces stay inner if \(f^{-1}(\Gamma)\) is only \(\Gamma\) near \(\Gamma\) (\texttt{InnerFamily.sat}); every saturated system has this property
 (\texttt{RaySystem.sat}, \texttt{raySystemInner}), because a star does not meet its negative; and the preperiodic rays exist, with one pattern, over a domain of parameters that finitely many points
 bound in \(M\) (\texttt{exists\_domain\_of\_preperiodic}). So Lemma~T holds also for the puzzle of finitely many periodic and preperiodic rays, if the system is saturated, under the same three
-hypotheses, and the first two again imply that all cycles are repelling (\texttt{PreperiodicTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_preperiodic\_rays}). No
-parameter with preperiodic rays that satisfies the hypotheses is proved in Lean yet. In place of the last two hypotheses it is enough that for some
+hypotheses, and the first two again imply that all cycles are repelling (\texttt{PreperiodicTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_preperiodic\_rays}). An
+example with preperiodic rays is given below. In place of the last two hypotheses it is enough that for some
 \(m\ge1\) the sum of the inverse degrees over the \(n\) such that the closure of the piece of depth \(m\) at \(f_c^n(0)\) misses the rays is infinite. This holds if there are infinitely many such
 \(n\) and \(0\) is not recurrent (\texttt{nonempty\_parameterRealization\_of\_not\_recurrent\_preperiodic\_rays}); then infinitely many critical rings need not be genuine. For the last renormalization \(f^p\) the proposed graph
 is the rays at the cycle of its \(\beta\) fixed point with \(f^{-p}\) of the rays at the cycle of its \(\alpha\) fixed point.
@@ -779,6 +779,13 @@ There are also uncountably many renormalizable \(x\in[-1.7899,-1.7880]\) with an
 \(a(x)\approx0.1\), which is continuous in \(x\), and \(f_x^3\) looks like a quadratic map near the parameter \(-2\), turned over. So the points \(-f_x^{3n}(0)\) have the letters
 \(A\), \(C\), \(B\) with respect to \(\pm a(x)\), and the nested intervals of parameters are the same as for the rays at \(\alpha\) (\texttt{BlockItinerary.lean}). ``Renormalizable'' means here
 that \(f_x\) permutes three disjoint real intervals, the first one about \(0\); the quadratic-like map is not constructed. All cycles of these \(x\) are repelling.
+
+\emph{An example with preperiodic rays} (\texttt{RealTwoOrbit.lean}, \texttt{not\_countable\_two\_parameterRealization}). Uncountably many \(x\in[-1.5436,-1.5]\), near the tip of the satellite
+copy of period \(2\), with an infinite critical orbit, satisfy the hypotheses of the theorem for preperiodic rays; so Lemma~T holds at them, and all their cycles are repelling. Let \(b\approx0.38\)
+be the point \(>0\) of the cycle of period \(2\), \(b_1\) the other one, and \(f_x(-d)=-b\). The graph has eight rays: \(k/5\) at \(b\) and \(b_1\), \(3/10\) and \(7/10\) at \(-b\), \(7/20\) and
+\(13/20\) at \(-d\). The point \(e>0\) with \(f_x(e)=-d\) is not in the graph, but its rays cut the pieces of depth \(1\), and all landing points are on the left of \(e\). So the piece of depth \(1\) at
+\(f_x^n(0)>e\) is genuine, and this occurs infinitely often (\texttt{PreSystem.closure\_piece\_disjoint}, \texttt{RealPreperiodicSystem.lean}). These \(x\) do not satisfy the hypotheses for the rays at a fixed point
+(\texttt{TwoIntervals.not\_yoccozParam}). That periodic rays do not suffice is \emph{not} claimed: by a numerical test they do, with one more cycle.
 
 
 \section{Expected methods}\label{sec:methods}

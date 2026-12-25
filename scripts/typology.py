@@ -645,7 +645,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RaySystemTheorem", "Research/RaySystemPreperiodic",
          "Research/CyclesRepelling", "Research/PreperiodicTheorem",
          "Research/RealRaySystem",
-         "Research/RealThreeCycle", "Research/RealThreeOrbit"),
+         "Research/RealThreeCycle", "Research/RealThreeOrbit",
+         "Research/RealPreperiodicSystem", "Research/RealTwoOrbit"),
     ),
     Obj(
         "wave",
@@ -879,6 +880,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("At a real repelling cycle of period 3", "copies"),
     ("A renormalizable real parameter satisfies", "copies"),
     ("Uncountably many renormalizable real parameters", "copies"),
+    ("Uncountably many real parameters in the satellite copy of period 2", "copies"),
     ("The hypotheses of the theorem of Yoccoz imply", "copies"),
     ("Inner pieces stay inner over a parameter piece also", "copies"),
     ("The preimage of a saturated graph of periodic or preperiodic rays", "copies"),
