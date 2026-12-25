@@ -64,4 +64,13 @@ critical value from the other stars of Θ′. This is the remedy for the doubt o
 ## 6. What follows
 
 * The next mathematical step for (B): preperiodic rays in the graph. What must be replaced: `disj`, `hper`, and the use of −Γ in "inner stays inner". The weights of `exists_weights` do not need that σ is periodic.
-* The docstring of `Mlc/Research/YoccozTheorem.lean` and `RaySystemTheorem.lean`, and Q42 in `docs/programme/questions.json`, should cite sections 13 and 14.3 of Hubbard. Do it with the next commit that has Lean sources.
+* The docstrings of `Mlc/Research/YoccozTheorem.lean` and `RaySystemTheorem.lean`, and Q42 in `docs/programme/questions.json`, cite sections 13 and 14.3 of Hubbard since update 207.
+
+## 7. The classical translation of the hypotheses (update 207, 2026-12-25)
+
+Classically the hypotheses of update 199 say: every cycle is repelling, c is not renormalizable, and the critical orbit does not fall on α.
+
+* **Done:** hypotheses 1 and 2 imply that every cycle is repelling (`GraphFamily.allCyclesRepelling` in `Mlc/Research/CyclesRepelling.lean`), for the puzzle at α and for the rays at finitely many repelling cycles. Hypothesis 3 is not used.
+  The case of equality in the lemma of Schwarz is not needed, nor that the pieces are simply connected: some iterates of the inverse branch converge to the identity (`exists_iterates_tendsto_id` in `Mlc/Foundations/FDynSelfMap.lean`).
+* **Searched:** Tau Ceti has `TauCeti.montel` (used) and the equality case in the disc (`SchwarzPick/Rigidity.lean`, not needed); Cartan's uniqueness theorem was not found in Tau Ceti or Mathlib.
+* **Not done:** (a) if some f^j(0), j ≥ 1, is in all P_n(0), then c is renormalizable, and the converse; there is no definition of a quadratic-like restriction for this puzzle in Lean. (b) That hypothesis 3 follows from the others, or an example where it fails; compare section 5.

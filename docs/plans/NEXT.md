@@ -12,20 +12,12 @@ This file names the one plan to work on. It is short on purpose: the mathematics
   (`not_countable_renormalizable_parameterRealization` in `Mlc/Research/RealThreeOrbit.lean`). So R1 to R8 are done, and that plan is finished; its section 3e has what R8 found.
 * **Done:** the second reading of updates 199 and 204 with a literature search (2026-12-25): [`yoccoz_reading.md`](yoccoz_reading.md). No error found; the reader was an AI agent, not a human.
   The strategy is known (Hubbard 1993, sections 13 and 14.3: length and area, no holomorphic motion, a larger graph in place of the straightening); our estimate of the area was not found in the literature.
-* **Next step (the owner's order):** the classical translation of the hypotheses of update 199, first that the parameters of updates 200 and 206 have no indifferent cycle. No Lean yet.
-  **Proposed statement:** for an `InnerFamily` at c ∈ M with "0 in all the domains" and "no f^j(0), j ≥ 1, in all P_n(0)", every cycle of f_c is repelling. It would cover both updates at once; condition 3 is not used.
-  **Sketch (by hand, 2026-12-25, not checked further).** Let f^q(z) = z.
-  1. If the orbit of z meets Γ, it is one of the repelling cycles of Γ. Otherwise z is in all the domains.
-  2. If 0 ∈ P_n(z_i) for all n, for one point z_i of the cycle, then f^q(0) ∈ P_n(z_i) = P_n(0) for all n: this contradicts the second hypothesis. So for large n no P_n(z_i) contains 0.
-  3. Then f^q maps P_{n+q}(z) one-to-one onto P_n(z) ⊇ P_{n+q}(z). The inverse g maps P_n(z) into itself and fixes z, so |g′(z)| ≤ 1 by Schwarz.
-  4. If |g′(z)| = 1, g is onto, so P_{n+q}(z) = P_n(z) = f^q(P_{n+q}(z)). Then sup G = 2^q sup G on this piece, so it is in K; but every piece has points off K.
-
-  **Start from:** `injOn_piece` (used in `InnerFamily.nonempty_parameterRealization`, `Mlc/Research/YoccozTheorem.lean`), `PuzzleBase.image_piece_succ`, `GraphFamily.point`. Search Mathlib and Tau Ceti first for step 4 (Schwarz on a simply connected or bounded domain, the case of equality).
-  **Stop rule:** two sessions; if step 4 has no library lemma and needs the Riemann map, write that here and ask the owner.
-* **After it (a proposal, the owner decides):** preperiodic rays in the graph of (B), so that every finitely renormalizable c can be treated (section 5 of `yoccoz_reading.md`).
+* **Done:** update 207 (2026-12-25): under "0 in all the domains" and "no f^j(0), j ≥ 1, in all P_n(0)" every cycle of f_c is repelling (`GraphFamily.allCyclesRepelling` in `Mlc/Research/CyclesRepelling.lean`).
+  So the parameters of updates 200 and 206 have no indifferent cycle. What is left of the classical translation is in section 7 of [`yoccoz_reading.md`](yoccoz_reading.md).
+* **Next step (a proposal, the owner decides):** preperiodic rays in the graph of (B), so that every finitely renormalizable c can be treated (section 5 of `yoccoz_reading.md`). First on paper, no Lean: a statement and a proof that replace `disj`, `hper` and the use of −Γ in "inner stays inner".
+  **Stop rule:** one session on paper; if "inner stays inner" has no proof for a graph with preperiodic rays, write where it fails and ask the owner.
 * **Later:** L2 and L3 of the plan above (the other repositories; the inventory of `Mlc/Foundations/` against Tau Ceti and Mathlib).
 * **For all the work:** look into the libraries before you prove something from scratch; see `AGENTS.md`.
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
 * **Waiting for the owner:** whether to tell the author of `no-wandering-domains` about the port (section 6, point 6). It blocks nothing.
-* **With the next Lean commit:** cite Hubbard's sections 13 and 14.3 in the two docstrings and in Q42 (section 6 of `yoccoz_reading.md`).
-* **State:** the next update is 207. The branch `lemma_t_renormalizable` (called `lemma_t_misiurewicz` before 2026-12-25; the finished plans use the old name) is not merged; the owner opens the pull request.
+* **State:** the next update is 208. The branch `lemma_t_renormalizable` (called `lemma_t_misiurewicz` before 2026-12-25; the finished plans use the old name) is not merged; the owner opens the pull request.

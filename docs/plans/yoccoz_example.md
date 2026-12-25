@@ -90,4 +90,4 @@ Standard axioms; `Mlc/Research/YoccozReal.lean` (X1–X3) and `Mlc/Research/Yocc
 * The case z_j = 0 needs no separate argument. If z_j = α, then all later points are α < 0, but z_n ≥ 0 at the start of every block.
 * The infinite orbit: infinitely many blocks ABC, and arbitrarily long runs of AC. The letters determine the sequence of the blocks (`BlockFamily.Itin.unique` since update 206), so the set is uncountable.
 
-**Not in Lean:** that these c have no indifferent cycle, and that they are not renormalizable in the usual sense.
+**In Lean since update 207:** all cycles of these c are repelling (`YoccozParam.allCyclesRepelling`). **Not in Lean:** that they are not renormalizable in the usual sense.

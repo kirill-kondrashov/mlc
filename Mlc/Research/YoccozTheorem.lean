@@ -14,15 +14,17 @@ Let `c ∈ M`, let `α` be a repelling fixed point of `f_c` at which the rays of
 2. no `z_j = f^j(0)`, `j ≥ 1`, is in all the pieces `P_n(0)`,
 3. the critical orbit is not trapped (`CriticalTrapped`): infinitely many critical rings are genuine annuli.
 
-Classically these are the parameters that are not renormalizable, with all cycles repelling, whose critical orbit does not fall on `α`; this is not
-proved here.
+Classically these are the parameters that are not renormalizable, with all cycles repelling, whose critical orbit does not fall on `α`. That 1 and 2 imply
+that all cycles are repelling is proved in `CyclesRepelling.lean`; the rest of this translation is not proved.
 
 * **`InnerFamily.nonempty_parameterRealization`**: the same for the puzzle of any `InnerFamily` of graphs.
 * `InnerFamily.exists_nhd`: if `⋂ closure 𝒫_n = {c₀}`, the component of `c₀` in `M ∩ closure 𝒫_n` is a neighbourhood of `c₀` in `M`, and its other points are
   inner points or parameters whose critical orbit falls on a repelling cycle of the graph (good parameters, `RayAtValue.goodParam`).
 
 This is section 7 of `docs/plans/yoccoz_theorem_proof.md`, the last step of `docs/plans/yoccoz_theorem.md`. The theorem is classical (Yoccoz; Hubbard,
-*Local connectivity of Julia sets and bifurcation loci*). The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane.
+*Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz* (1993), sections 13 and 14.3,
+<https://pi.math.cornell.edu/~hubbard/Yoccoz.pdf>). The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; nor does
+that of Hubbard, who estimates lengths and areas.
 -/
 
 open Complex Filter Topology Set Metric
@@ -232,15 +234,12 @@ lemma rayData_graph_eq (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : 
       have := d.extRay_mem_Γ (hΘ ▸ hθ) (Real.log_pos hs1)
       rwa [extRay_eq_dynRay, Real.exp_log (by linarith)] at this
 
-/-- **Lemma T at the parameters that are not renormalizable** (the theorem of Yoccoz in the parameter plane). Let the rays of the cycle of `q`, at least
-two, land at the repelling fixed point `α` of `f_c`, `c ∈ M`. In the puzzle of these rays let the critical point be in all the domains, let no `f^j(0)`,
-`j ≥ 1`, be in all the pieces `P_n(0)`, and let the critical orbit be not trapped. -/
-theorem nonempty_parameterRealization_of_yoccoz (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : ℚ} {m : ℤ} (hp : 1 ≤ p)
+/-- **The puzzle of a ray datum is the puzzle of a family of graphs** over a wake that contains `c`. -/
+theorem exists_alphaPair_base_eq (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : ℚ} {m : ℤ} (hp : 1 ≤ p)
     (hm : (2 : ℚ) ^ p * q = q + m) (hΘ : d.Θ = cycleAngles q p) (h2 : 1 < d.Θ.card) (hrep : 1 < ‖2 * d.α‖) (hρ : 0 < ρ)
-    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase (isInvBottcher_psiU hc) hρ).domain N)
-    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase (isInvBottcher_psiU hc) hρ).piece n 0)
-    (hgood : ¬ CriticalTrapped (d.toBase (isInvBottcher_psiU hc) hρ)) (bud : MLC.Research.ReturnBudget) :
-    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase (isInvBottcher_psiU hc) hρ).domain N) :
+    ∃ (a b : ℝ) (y : ℂ) (H : AlphaPair a b p y) (hstar : ∀ x ∈ wake a b y, ∃ E α, Star x a p E α) (hcW : c ∈ wake a b y),
+      d.toBase (isInvBottcher_psiU hc) hρ = (H.innerFamily hstar).base hcW hρ := by
   have hψ := isInvBottcher_psiU hc
   have hm' : (2 : ℝ) ^ p * (q : ℝ) = q + m := by exact_mod_cast hm
   -- the ray `q` lands at `α`
@@ -279,8 +278,19 @@ theorem nonempty_parameterRealization_of_yoccoz (hc : c ∈ MandelbrotSet) (d : 
     filter_upwards [self_mem_nhdsWithin] with s hs using (S₀.eq 0 s (by rw [hG]; exact hs)).symm
   have S : Star c a p E d.α := hαe ▸ S₀
   -- the two puzzles are the same
+  exact ⟨a, b, y, H, hstar, hcW, puzzleBase_ext (rayData_graph_eq hc d hp hm hΘ ha S) rfl⟩
+
+/-- **Lemma T at the parameters that are not renormalizable** (the theorem of Yoccoz in the parameter plane). Let the rays of the cycle of `q`, at least
+two, land at the repelling fixed point `α` of `f_c`, `c ∈ M`. In the puzzle of these rays let the critical point be in all the domains, let no `f^j(0)`,
+`j ≥ 1`, be in all the pieces `P_n(0)`, and let the critical orbit be not trapped. -/
+theorem nonempty_parameterRealization_of_yoccoz (hc : c ∈ MandelbrotSet) (d : RayData c (psiU c)) {q : ℚ} {m : ℤ} (hp : 1 ≤ p)
+    (hm : (2 : ℚ) ^ p * q = q + m) (hΘ : d.Θ = cycleAngles q p) (h2 : 1 < d.Θ.card) (hrep : 1 < ‖2 * d.α‖) (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ (d.toBase (isInvBottcher_psiU hc) hρ).domain N)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase (isInvBottcher_psiU hc) hρ).piece n 0)
+    (hgood : ¬ CriticalTrapped (d.toBase (isInvBottcher_psiU hc) hρ)) (bud : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+  obtain ⟨a, b, y, H, hstar, hcW, hB⟩ := exists_alphaPair_base_eq hc d hp hm hΘ h2 hrep hρ hy
   have F := H.innerFamily hstar
-  have hB : d.toBase hψ hρ = F.base hcW hρ := puzzleBase_ext (rayData_graph_eq hc d hp hm hΘ ha S) rfl
   rw [hB] at hy hfin hgood
   have hyw : y ∉ wake a b y := fun h => wake_subset_compl h (Or.inl rfl)
   have hyc : c ≠ y := fun e => hyw (e ▸ hcW : y ∈ wake a b y)

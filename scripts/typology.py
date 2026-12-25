@@ -642,7 +642,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RaySystemOut", "Research/RaySystemWake",
          "Research/GraphFamily", "Research/RaySystemFamily",
          "Research/GraphFamilyInner", "Research/RaySystemInner",
-         "Research/RaySystemTheorem", "Research/RealRaySystem",
+         "Research/RaySystemTheorem", "Research/CyclesRepelling",
+         "Research/RealRaySystem",
          "Research/RealThreeCycle", "Research/RealThreeOrbit"),
     ),
     Obj(
@@ -877,6 +878,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("At a real repelling cycle of period 3", "copies"),
     ("A renormalizable real parameter satisfies", "copies"),
     ("Uncountably many renormalizable real parameters", "copies"),
+    ("The hypotheses of the theorem of Yoccoz imply", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

@@ -1,4 +1,5 @@
 import Mlc.Research.RaySystemTheorem
+import Mlc.Research.CyclesRepelling
 import Mlc.Research.YoccozReal
 import Mlc.Research.RepellingRays
 
@@ -13,7 +14,7 @@ critical orbit and the landing points on the line.
   `q < 0`. So the signs of a real cycle determine the angles of its rays.
 * **`real_pair_separation`**: the rays `±φ` separate the real points on the two sides of the landing point.
 * `RealSystem`: a system with real landing points, symmetric for the conjugation.
-* **`RealSystem.nonempty_parameterRealization`**: Lemma T from the order of the points on the line.
+* **`RealSystem.parameterRealization_and_repelling`**: Lemma T from the order of the points on the line, and every cycle is repelling.
 
 Step R7 of `docs/plans/finitely_renormalizable.md`. By hand: classical.
 -/
@@ -286,19 +287,19 @@ theorem closure_piece_disjoint (h : RealSystem x σ θ a p) (hρ : 0 < ρ) {t : 
   obtain ⟨j, hj⟩ := ht i
   exact h.not_mem_component hj (by push_cast at h1 ⊢; exact h1)
 
-/-- **Lemma T from the order on the line.** Let the critical orbit of the real `x` miss the landing points; for `j ≥ 1` let a point of `Γ ∪ -Γ` be between
+/-- **Lemma T from the order on the line**, and every cycle is repelling. Let the critical orbit of the real `x` miss the landing points; for `j ≥ 1` let a point of `Γ ∪ -Γ` be between
 some `z_n` and `z_{n+j}`; and infinitely often let `z_j` be a point as in `closure_piece_disjoint`. -/
-theorem nonempty_parameterRealization [Nonempty I] (h : RealSystem x σ θ a p) (h0 : ∀ n i, rorb x n ≠ a i)
+theorem parameterRealization_and_repelling [Nonempty I] (h : RealSystem x σ θ a p) (h0 : ∀ n i, rorb x n ≠ a i)
     (hf : ∀ j, 1 ≤ j → ∃ n i, Btw (a i) (rorb x n) (rorb x (n + j)) ∨ Btw (-a i) (rorb x n) (rorb x (n + j)))
-    (hB : ∀ X, ∃ n, X ≤ n ∧ ∀ i, ∃ j, Btw (a j) (-rorb x n) (-a i)) (bud : MLC.Research.ReturnBudget) :
-    Nonempty (MLC.Research.ParameterRealization MandelbrotSet (x : ℂ) bud) := by
+    (hB : ∀ X, ∃ n, X ≤ n ∧ ∀ i, ∃ j, Btw (a j) (-rorb x n) (-a i)) :
+    (∀ bud : MLC.Research.ReturnBudget, Nonempty (MLC.Research.ParameterRealization MandelbrotSet (x : ℂ) bud)) ∧ AllCyclesRepelling (x : ℂ) := by
   have hy : ∀ N, (0 : ℂ) ∈ (h.system.base one_pos).domain N := fun N => by
     refine PuzzleBase.mem_domain_of_mem_K _ (zero_mem_K h.mem) fun hm => ?_
     rw [iterate_eq_rorb] at hm
     obtain ⟨i, hi⟩ := h.real_mem_graph hm
     exact h0 N i hi
-  refine nonempty_parameterRealization_of_rays h.mem h.angle h.one_le h.per h.lands h.rep (fun i => ?_) one_pos hy (fun j hj => ?_) ?_ bud
-  · -- the other ray of the pair
+  have htwo : ∀ i, ∃ j, (a j : ℂ) = a i ∧ ∀ l : ℤ, θ j ≠ θ i + l := fun i => by
+    -- the other ray of the pair
     obtain ⟨φ, p0, p1, ⟨j, k, e, hj⟩, ⟨j', k', e', hj'⟩, m, hm | hm⟩ := h.half i
     · refine ⟨j', by rw [hj'], fun l hl => ?_⟩
       have : (2 : ℝ) * φ = ((-(k' + l + m) : ℤ) : ℝ) := by push_cast; linarith
@@ -314,7 +315,8 @@ theorem nonempty_parameterRealization [Nonempty I] (h : RealSystem x σ θ a p) 
       have h5 : (0 : ℤ) < k + l + m := by exact_mod_cast h3
       have h6 := Int.cast_lt.1 h4
       omega
-  · by_contra hcon
+  have hfin : ∀ j, 1 ≤ j → ∃ n, (fc (x : ℂ))^[j] 0 ∉ (h.system.base one_pos).piece n 0 := fun j hj => by
+    by_contra hcon
     push Not at hcon
     obtain ⟨n, i, hi⟩ := hf j hj
     refine h.not_mem_piece_one one_pos hi ?_
@@ -332,10 +334,13 @@ theorem nonempty_parameterRealization [Nonempty I] (h : RealSystem x σ θ a p) 
         · rw [← B.image_piece_succ (n := n + i) hz]; exact ⟨w, hw, rfl⟩
     have := key n 1 0 _ (hy _) (hcon (1 + n))
     rwa [← Function.iterate_add_apply, iterate_eq_rorb, iterate_eq_rorb] at this
-  · rw [not_criticalTrapped_iff]
+  have hgood : ¬ CriticalTrapped (h.system.base one_pos) := by
+    rw [not_criticalTrapped_iff]
     intro X
     obtain ⟨n, hn, hb⟩ := hB X
     exact ⟨n, hn, by rw [iterate_eq_rorb]; exact h.closure_piece_disjoint one_pos hb⟩
+  exact ⟨nonempty_parameterRealization_of_rays h.mem h.angle h.one_le h.per h.lands h.rep htwo one_pos hy hfin hgood,
+    allCyclesRepelling_of_rays h.mem h.angle h.one_le h.per h.lands h.rep htwo one_pos hy hfin⟩
 
 end RealSystem
 

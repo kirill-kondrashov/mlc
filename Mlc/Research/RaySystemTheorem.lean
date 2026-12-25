@@ -19,8 +19,9 @@ is renormalizable.
 
 * `RaySystem.repelling`: the landing points of a system are repelling.
 
-Step R6 of `docs/plans/finitely_renormalizable.md`. By hand: the theorem at finitely renormalizable parameters is classical (Yoccoz; Hubbard); the proof here
-has no independent reader.
+Step R6 of `docs/plans/finitely_renormalizable.md`. The theorem at finitely renormalizable parameters is classical (Yoccoz; Hubbard,
+*Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C. Yoccoz* (1993), sections 13 and 14.3,
+<https://pi.math.cornell.edu/~hubbard/Yoccoz.pdf>, who also enlarges the graph and does not straighten). The proof here has no independent reader.
 -/
 
 open Complex Filter Topology Set Metric

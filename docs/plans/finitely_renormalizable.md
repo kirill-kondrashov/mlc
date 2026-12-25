@@ -91,7 +91,7 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 * **The landing is easier than expected.** Every repelling point has a periodic ray (update 179). If the ray φ lands at a real q ≠ 0, then f keeps the side of ℝ on which the ray is for q > 0 and changes it for q < 0
   (`Lands.im_sign`). For a cycle q₁ < 0 < q₂, q₃ this gives: if u ∈ (0, 1/2) is an angle at q₃, then 2 − 8u ∈ (0, 1/2) is one too. This map expands, so u is its fixed point 2/9 (`ThreeCycle.lands`). No numerical ray is used,
   and the parameter is not used: **the rays k/9 land in this pattern at every real x ∈ M that has a repelling cycle with these signs** (`ThreeCycle.realSystem`).
-* **The order on the line suffices** (`RealSystem.nonempty_parameterRealization`): for every system with real landing points the three hypotheses follow from the places of the z_n between the points ±a_i.
+* **The order on the line suffices** (`RealSystem.parameterRealization_and_repelling`): for every system with real landing points the three hypotheses follow from the places of the z_n between the points ±a_i.
 * **(B) says more than (A):** at this x the point f³(0) is in all the critical pieces of every puzzle at a fixed point (`ThreeTip.not_yoccozParam`).
 * "Renormalizable" is proved on the real line only: three disjoint intervals that f permutes (`ThreeTip.renormalization`). The quadratic-like map is not constructed.
 
@@ -104,7 +104,7 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 * **The letter of z₉** is not B on the whole interval: the parameters of the family are those where it is (`Vx`), up to the first point where z₉ = −a(x). At this point z₁₂ = a(x), and the block C starts there.
 * **Libraries searched:** Mathlib and Tau Ceti have no lemma that the zero of a function that is monotone in t and continuous in the parameter is continuous in the parameter (search by name: "continuous … root / zero / implicit / closed graph").
   Mathlib has `continuous_of_isClosed_graph` for a compact target; the direct proof from the order (`continuousOn_tripFix`) is as short.
-* **Not proved:** that these x have no indifferent cycle (as in update 200); that f³ has a quadratic-like restriction.
+* **Proved in update 207:** all cycles of these x are repelling (`Mlc/Research/CyclesRepelling.lean`). **Not proved:** that f³ has a quadratic-like restriction.
 
 ## 4. Steps
 

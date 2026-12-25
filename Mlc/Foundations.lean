@@ -228,6 +228,7 @@ import Mlc.Foundations.FDynConverseLanding
 import Mlc.Foundations.FDynTract
 import Mlc.Foundations.FDynTractCount
 import Mlc.Foundations.FDynRepelling
+import Mlc.Foundations.FDynSelfMap
 import Mlc.Foundations.FDynLinearize
 import Mlc.Foundations.FDynCycleContinuation
 import Mlc.Foundations.FDynPetal

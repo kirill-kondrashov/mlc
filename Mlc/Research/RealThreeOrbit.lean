@@ -11,7 +11,7 @@ respect to `±tripFix x`, and `BlockItinerary.lean` gives a parameter for every 
 * `trip_anti`, `tripFix`, `continuousOn_tripFix`: the fixed point of `f³`, and its continuity in `x`.
 * `threeIntervals_of_mem`: these parameters are renormalizable with the period `3`.
 * `threeFamily`, `exists_threeStage`: the hypotheses of `BlockItinerary.lean`.
-* `parameterRealization_of_threeItin`: Lemma T, by the puzzle of the rays `k/9` at the cycle of `tripFix x`.
+* `parameterRealization_of_threeItin`: Lemma T, and every cycle is repelling, by the puzzle of the rays `k/9` at the cycle of `tripFix x`.
 * **`not_countable_renormalizable_parameterRealization`**: there are uncountably many renormalizable real parameters with an infinite critical orbit
   that satisfy the hypotheses of the theorem for the rays at repelling cycles; they do not satisfy those of the theorem of Yoccoz for the rays at a fixed point.
 
@@ -258,9 +258,9 @@ lemma ThreeItin.small (h : ThreeItin s x) (k : ℕ) : -0.3 ≤ rorb x (3 * k) �
         · have := trip_anti hx le_rfl (neg_pos.2 h1) (by linarith [(hC n).1])
           linarith
 
-/-- **Lemma T**, if the block `C A B` occurs infinitely often. -/
-theorem parameterRealization_of_threeItin (h : ThreeItin s x) (hs : ∀ X, ∃ n, X ≤ n ∧ s n = true) (bud : MLC.Research.ReturnBudget) :
-    Nonempty (MLC.Research.ParameterRealization MandelbrotSet (x : ℂ) bud) := by
+/-- **Lemma T**, and every cycle is repelling, if the block `C A B` occurs infinitely often. -/
+theorem parameterRealization_of_threeItin (h : ThreeItin s x) (hs : ∀ X, ∃ n, X ≤ n ∧ s n = true) :
+    (∀ bud : MLC.Research.ReturnBudget, Nonempty (MLC.Research.ParameterRealization MandelbrotSet (x : ℂ) bud)) ∧ AllCyclesRepelling (x : ℂ) := by
   have hx := h.mem.1
   obtain ⟨x1, x2⟩ := id hx
   obtain ⟨c1, c2, hfix⟩ := tripFix_spec hx
@@ -287,7 +287,7 @@ theorem parameterRealization_of_threeItin (h : ThreeItin s x) (hs : ∀ X, ∃ n
   have hmod : ∀ n, ∃ k, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2 := fun n => ⟨n / 3, by omega⟩
   have r1 : ∀ k, rorb x (3 * k + 1) ≤ -1.698 := fun k => (hstep k).1.2
   have r2 : ∀ k, 1.09 ≤ rorb x (3 * k + 2) := fun k => (hstep k).2.1
-  refine hq.realSystem.nonempty_parameterRealization (fun n i => ?_) (fun j hj => ?_) (fun X => ?_) bud
+  refine hq.realSystem.parameterRealization_and_repelling (fun n i => ?_) (fun j hj => ?_) (fun X => ?_)
   · have key : ∀ a : ℝ, (a = q₁ ∨ a = q₂ ∨ a = q₃) → rorb x n ≠ a := by
       intro a ha e
       obtain ⟨k, rfl | rfl | rfl⟩ := hmod n
@@ -356,13 +356,14 @@ theorem parameterRealization_of_threeItin (h : ThreeItin s x) (hs : ∀ X, ∃ n
     · exact ⟨0, k1⟩
 
 /-- **Uncountably many renormalizable real parameters with an infinite critical orbit satisfy the hypotheses of the theorem for the rays at repelling
-cycles**, so Lemma T holds at them. They do not satisfy the hypotheses of the theorem of Yoccoz for the rays at a fixed point. -/
+cycles**, so Lemma T holds at them. All their cycles are repelling. They do not satisfy the hypotheses of the theorem of Yoccoz for the rays at a fixed point. -/
 theorem not_countable_renormalizable_parameterRealization :
-    ¬ {x : ℝ | ThreeIntervals x ∧ ¬ YoccozParam (x : ℂ) ∧ (range fun n => (fc (x : ℂ))^[n] 0).Infinite ∧
+    ¬ {x : ℝ | ThreeIntervals x ∧ ¬ YoccozParam (x : ℂ) ∧ (range fun n => (fc (x : ℂ))^[n] 0).Infinite ∧ AllCyclesRepelling (x : ℂ) ∧
       ∀ bud : MLC.Research.ReturnBudget, Nonempty (MLC.Research.ParameterRealization MandelbrotSet (x : ℂ) bud)}.Countable := by
   refine threeFamily.not_countable exists_threeStage fun s x hs hrun h => ?_
   have h3 := threeIntervals_of_mem h.mem.1
-  refine ⟨h3, h3.not_yoccozParam, ?_, parameterRealization_of_threeItin h hs⟩
+  obtain ⟨h4, h5⟩ := parameterRealization_of_threeItin h hs
+  refine ⟨h3, h3.not_yoccozParam, ?_, h5, h4⟩
   refine infinite_of_injective_forall_mem (f := fun n => (fc (x : ℂ))^[3 * n] 0) (fun m n e => ?_) fun n => ⟨3 * n, rfl⟩
   have e' : (fc (x : ℂ))^[3 * m] 0 = (fc (x : ℂ))^[3 * n] 0 := e
   rw [iterate_eq_rorb, iterate_eq_rorb] at e'

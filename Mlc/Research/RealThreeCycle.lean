@@ -439,7 +439,7 @@ theorem parameterRealization (h : ThreeTip x) (bud : MLC.Research.ReturnBudget) 
   obtain ⟨q₁, q₂, q₃, hq, ⟨a1, a2⟩, ⟨b1, b2⟩, d1, d2⟩ := h.exists_cycle
   obtain ⟨-, ⟨z2, z2'⟩, ⟨z3, z3'⟩, ⟨z4, z4'⟩, z5, z5'⟩ := h.bounds
   obtain ⟨x1, x2⟩ := h.mem
-  refine hq.realSystem.nonempty_parameterRealization (fun n i => ?_) (fun j hj => ⟨0, 1, ?_⟩) (fun X => ⟨3 * X + 6, by omega, fun i => ?_⟩) bud
+  refine (hq.realSystem.parameterRealization_and_repelling (fun n i => ?_) (fun j hj => ⟨0, 1, ?_⟩) (fun X => ⟨3 * X + 6, by omega, fun i => ?_⟩)).1 bud
   · have key : ∀ a : ℝ, (a = q₁ ∨ a = q₂ ∨ a = q₃) → rorb x n ≠ a := by
       rintro a (rfl | rfl | rfl) e <;> rcases h.cases n with ⟨e', -⟩ | e' | e' | e' | e' | e' | e' <;> rw [e'] at e <;> linarith
     fin_cases i

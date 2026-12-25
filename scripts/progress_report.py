@@ -257,6 +257,8 @@ RAYS_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealizat
 THREE_CYCLE_RAYS_THEOREM = re.compile(r"^\s*theorem\s+realSystem\b", re.MULTILINE)
 THREE_TIP_THEOREM = re.compile(r"^\s*theorem\s+exists_threeTip_parameterRealization\b", re.MULTILINE)
 THREE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_renormalizable_parameterRealization\b", re.MULTILINE)
+CYCLES_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+allCyclesRepelling\b", re.MULTILINE)
+SELF_MAP_THEOREM = re.compile(r"^\s*theorem\s+exists_iterates_tendsto_id\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
 RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
@@ -1616,6 +1618,12 @@ PROGRESS_MILESTONES = (
     ("Uncountably many renormalizable real parameters with an infinite critical orbit satisfy the hypotheses of the theorem for the rays at repelling "
      "cycles, and not those of the theorem of Yoccoz for the rays at a fixed point: near the tip of the copy of period 3, by nested intervals",
      THREE_ORBIT_THEOREM, 1),
+    ("The hypotheses of the theorem of Yoccoz imply that every cycle is repelling: the critical point in all the domains and no point of its orbit in "
+     "all the critical pieces suffice, for every puzzle over a family of graphs",
+     CYCLES_REPELLING_THEOREM, 1),
+    ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
+     "(H. Cartan), by the theorem of Montel",
+     SELF_MAP_THEOREM, 1),
     ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
      "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
      ENERGY_BOX_THEOREM, 1),
