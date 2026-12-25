@@ -1,6 +1,6 @@
 # Plan: use what other Lean repositories have
 
-**Status: chosen by the owner on 2026-12-24. L1a and L1b are done (2026-12-25, section 3a): the measurable Riemann mapping theorem compiles with our Lean and Mathlib. Nothing is included in this repository yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
+**Status: chosen by the owner on 2026-12-24. L1a and L1b are done (2026-12-25, section 3a): the measurable Riemann mapping theorem compiles with our Lean and Mathlib. L1c: the port has its own repository, its CI and tag are missing (section 6). Nothing is included in this repository yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
 [`ROADMAP.md`](../../ROADMAP.md), section "Tau Ceti and Mathlib: use what exists".
 
 ## 1. Conditions for including a repository
@@ -42,7 +42,7 @@ with rays at repelling cycles (`finitely_renormalizable.md`) avoids the straight
 * **Result.** All 158 files and one new file compile with Lean and Mathlib `v4.36.0`, also from nothing: 159 of 159, 5 min 10 s with `J=9` (1081 s if the times of the files are added; the slowest file takes 48 s), 236 MB of `.olean`.
 * **Axioms.** `mrmt_exists`, `mrmt_unique_normalized` and `mrmt_holomorphic_dependence_principal` depend only on `propext`, `Classical.choice`, `Quot.sound`. The same holds for all 5836 constants of the two libraries that are loaded. The `sorry` in the
   files of Carleson are all inside comments (a control file with a real `sorry` is found by the check, also across the module system).
-* **Where.** `/home/kir/pers/mlc-external`, only on this disk: branch `port-v4.36.0` in `nwd` (`5fea8f3`, from `0a6497b0`) and in `carleson` (`f4f119d`, from `3f6b9fe8`). The diffs are 91 files (+1074, −745) and 10 files (+35, −31).
+* **Where.** the result is in [`kirill-kondrashov/measurable-riemann-mapping`](https://github.com/kirill-kondrashov/measurable-riemann-mapping) (section 6). The history of the port is in `/home/kir/pers/mlc-external`, only on this disk: branch `port-v4.36.0` in `nwd` (`5fea8f3`, from `0a6497b0`) and in `carleson` (`f4f119d`, from `3f6b9fe8`). The diffs are 91 files (+1074, −745) and 10 files (+35, −31).
 * **What was changed.** Proofs only, with these exceptions: `noncomputable` at 6 definitions; a measurability hypothesis in 5 auxiliary lemmas (`eLpNorm_fpow_comp`, `eLpNorm_fpow_comp_le_one`, `eLpNorm_truncCompl_le`, `eLpNorm_trunc_le`,
   `cutoff_partial_l1_le`), because `eLpNorm f` is now `⊤` when `f` is not measurable; one lemma that Mathlib now has is deleted. The definitions and the three theorems have the text of the authors.
   The new file `Analysis/Helpers/PortCompat.lean` has the old form of `MemLp` and `UnifIntegrable` and a tactic `port_meas` for the new measurability goals.
@@ -78,7 +78,10 @@ The messages are in `$W/logs/<module>`. Keep the port as a git branch in `$W`, o
 
 ## 6. L1c: the repository of the port
 
-The owner chose a repository of its own on 2026-12-25 and creates it on GitHub (proposed name: `measurable-riemann-mapping`, public, empty).
+The owner chose a repository of its own and created it on 2026-12-25: [`kirill-kondrashov/measurable-riemann-mapping`](https://github.com/kirill-kondrashov/measurable-riemann-mapping).
+
+**Points 1 to 3 are done (`fcf193f`, 2026-12-25), 4 to 6 are open.** `lake build` compiles the 159 files from nothing in 5 min 13 s with 14 threads (Mathlib ready); about 1900 warnings, no `sorry`. There is no `NOTICE` file at the top of the originals.
+The file for point 4 is there: `AxiomCheck.lean`, a default target of `lake build`; it fails on a control with a `sorry`. In a clone on this computer the remote is `git@github-kir-kondr:...`, as here.
 
 1. **Assemble it locally**, in a new folder next to `$W/nwd`: only the 158 files that are needed and `PortCompat.lean`, with the module names of the authors (`NoWanderingDomains.*`, `Carleson.*`), so that a later comparison with the originals stays easy.
    The list of the files is `$W/mods.txt`; `PortCompat.lean` is not in it if the list is older than the port, so make the list again.
