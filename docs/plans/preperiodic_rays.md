@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1 and P2 (update 208), nothing else.** Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208) and P3 (update 209), nothing else.** Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -136,7 +136,7 @@ Parameters at which R is renormalizable again with the period 2 are skipped (R²
 |---|---|---|---|---|
 | P1, **done** (208) | `stable_pattern` without `hper` (3.2); `RaySystem.repelling` for σ^l(i) | `RaySystem.lean`, `RaySystemTheorem.lean` | 40 lines changed | low |
 | P2, **done** (208) | `InnerFamily`: replace `odd` and `disj` by `sat`: ∀ c ∈ W, ∀ g ∈ Γ c, ∀ᶠ q in 𝓝 (c, g), fc q.1 q.2 ∈ Γ q.1 → q.2 ∈ Γ q.1 (3.4 (ii)); repair `touch_eventually_of_lt`; `mem_domain_one_iff` is then only "fc c v ∉ Γ" | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozInner.lean` | 80 lines changed | low |
-| P3 | `RaySystem.Saturated` (on σ, θ, A); (i), (ii), (iv); `near` with R = f^{−1}(Γ) ∖ S; `raySystemInner` for saturated systems | `RaySystemInner.lean` | 200 lines | medium: (ii) |
+| P3, **done** (209) | `Saturated` (on σ, θ, A); (i), (ii), (iv); `near` with R = f^{−1}(Γ) ∖ S; `raySystemInner` for saturated systems | `RaySystemInner.lean` | 200 lines | medium: (ii) |
 | P4 | the domain 𝒲 of 3.3 | new `RaySystemPreperiodic.lean` | 300 lines | **the largest**: landing of the preperiodic rays over M |
 | P5 | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
 | P6 | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new file | 80 lines | low |
@@ -147,6 +147,10 @@ P1 to P3 and P5 keep the old theorems as special cases, by (iv). One update per 
 
 **Update 208.** P1: `RaySystem.stable_pattern` has no `hp`, `hper`. P2: `InnerFamily.sat`; `GraphFamily.sat_of_odd` gives it from `odd` and `disj` for the two old families; `mem_famDom_one` (the domain of depth 1 is {G < ρ/2} without f^{−1}(Γ)) replaces `mem_domain_one_iff`.
 Not done of P1: `RaySystem.repelling` for σ^l(i) (`RaySystemTheorem.lean`); it is needed first in P5.
+
+**Update 209.** P3: `Saturated σ θ A` with `Saturated.congr` (it depends only on the pattern); (i) `RaySystem.neg_not_mem_star`; the preimage of a star `mem_star_or_neg`; (ii) `RaySystem.sat`; (iv) `saturated_of_periodic`.
+`RaySystem.near` needs `sat` at the one parameter and no periodicity; `raySystemInner` takes `Saturated σ θ A₀` in place of `hp`, `hper`. `RaySystem.eventually_not_mem_sub` (`RaySystemFamily.lean`): every part of the graph (the rays of the indices in a set P) is closed jointly in (x, z); this gives (ii) without sequences.
+The two theorems that use it (`nonempty_parameterRealization_of_rays`, `allCyclesRepelling_of_rays`) have the same statements as before.
 
 **Start from:** in P2 `sat` follows from the old `odd`, `disj`, `joint` in three lines, so that the star at α (`YoccozInner.lean`) needs no new proof. In P3 write (ii) with sequences or with `RaySystem.stable`: the star of A_i moves uniformly.
 In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`, `MisiurewiczRays.lean`, `GoodRay` has a preperiod k already: `exists_paraRay_of_not_goodRay`).

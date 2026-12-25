@@ -211,7 +211,7 @@ theorem allCyclesRepelling_of_rays {I : Type*} [Finite I] {σ : I → I} {θ : I
     rw [h₀.graph_eq]
     exact ⟨i, Or.inl ((fc_zero_eq c).trans e.symm)⟩
   obtain ⟨W, Y, hWo, -, hcW, -, -, -, -, -, hsys⟩ := exists_domain_of_raySystem hc hθ hp hper hl hrep hcA htwo
-  have F := raySystemInner hWo hsys hp hper
+  have F := raySystemInner hWo hsys (h₀.saturated_of_periodic hp hper)
   refine F.toGraphFamily.allCyclesRepelling hcW hρ (q := p) (fun z hz hG0 => ?_) hy hfin
   rw [h₀.graph_eq] at hz
   obtain ⟨i, rfl | ⟨s, hs, rfl⟩⟩ := hz

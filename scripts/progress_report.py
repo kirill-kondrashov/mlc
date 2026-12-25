@@ -259,6 +259,7 @@ THREE_TIP_THEOREM = re.compile(r"^\s*theorem\s+exists_threeTip_parameterRealizat
 THREE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_renormalizable_parameterRealization\b", re.MULTILINE)
 CYCLES_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+allCyclesRepelling\b", re.MULTILINE)
 SATURATED_THEOREM = re.compile(r"^\s*theorem\s+GraphFamily\.sat_of_odd\b", re.MULTILINE)
+RAY_SYSTEM_SAT_THEOREM = re.compile(r"^\s*theorem\s+sat\b", re.MULTILINE)
 SELF_MAP_THEOREM = re.compile(r"^\s*theorem\s+exists_iterates_tendsto_id\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
@@ -1625,6 +1626,9 @@ PROGRESS_MILESTONES = (
     ("Inner pieces stay inner over a parameter piece also if the graph meets its negative: only the preimage of the graph near the graph is used, and for "
      "periodic rays it is the graph",
      SATURATED_THEOREM, 1),
+    ("The preimage of a saturated graph of periodic or preperiodic rays is near the graph only the graph, also for nearby parameters, so its inner pieces "
+     "stay inner over a parameter piece",
+     RAY_SYSTEM_SAT_THEOREM, 1),
     ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
      "(H. Cartan), by the theorem of Montel",
      SELF_MAP_THEOREM, 1),

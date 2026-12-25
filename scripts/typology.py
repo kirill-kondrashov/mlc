@@ -880,6 +880,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Uncountably many renormalizable real parameters", "copies"),
     ("The hypotheses of the theorem of Yoccoz imply", "copies"),
     ("Inner pieces stay inner over a parameter piece also", "copies"),
+    ("The preimage of a saturated graph of periodic or preperiodic rays", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

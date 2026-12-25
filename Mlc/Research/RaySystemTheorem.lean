@@ -78,7 +78,7 @@ theorem nonempty_parameterRealization_of_rays [Finite I] [Nonempty I] (hc : c �
     rw [h₀.graph_eq]
     exact ⟨i, Or.inl ((fc_zero_eq c).trans e.symm)⟩
   obtain ⟨W, Y, hWo, -, hcW, hY, hcl, hYM, hYn, hWr, hsys⟩ := exists_domain_of_raySystem hc hθ hp hper hl hrep hcA htwo
-  have F := raySystemInner hWo hsys hp hper
+  have F := raySystemInner hWo hsys (h₀.saturated_of_periodic hp hper)
   obtain ⟨y, hyY⟩ := hYn inferInstance
   refine F.nonempty_parameterRealization hcl hY (fun h => (hYM c h).2 hcW) hWr hp (fun x hx _ z hz hG0 => ?_) ⟨y, hYM y hyY⟩ hρ hc hcW hy hfin hgood bud
   obtain ⟨E, A', h, -⟩ := hsys x hx
