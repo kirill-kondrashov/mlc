@@ -245,7 +245,7 @@ theorem exists_domain_of_raySystem [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ
     refine PairAngles.forall_of_locally_constant isPreconnected_connectedComponentIn
       (S := fun c => ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j) (fun x hx => ?_) hcW' ⟨_, A, h₀, fun _ _ => Iff.rfl⟩
     obtain ⟨E₁, A₁, H₁⟩ := hex x (hWV hx)
-    filter_upwards [H₁.stable_pattern hp hper one_pos 1] with z hz
+    filter_upwards [H₁.stable_pattern one_pos 1] with z hz
     obtain ⟨E₂, A₂, H₂, -, -, hp₂⟩ := hz
     constructor
     · rintro ⟨E, A', H, hP⟩

@@ -12,7 +12,7 @@ puzzle must use other periodic points. Here a finite index set `I` with a map `�
 * `exists_weights`: the weights exist if the points `A i` are on repelling cycles.
 * `RaySystem.unique`: a system is unique.
 * **`RaySystem.stable`**: for `c` near `c₀` there is a system of `f_c`, uniformly close to the system of `f_{c₀}`.
-* **`RaySystem.stable_pattern`**: near `c₀` the same rays land together.
+* **`RaySystem.stable_pattern`**: near `c₀` the same rays land together. The rays can be preperiodic.
 * **`exists_raySystem`**: rays of `f_c`, `c ∈ M`, that land on repelling cycles are a system.
 
 Step R1 of `docs/plans/finitely_renormalizable.md`. By hand: classical.
@@ -561,8 +561,10 @@ theorem RaySystem.stable [Finite I] (h : RaySystem c₀ σ θ E₀ A₀) {ε : �
   · linarith [hAα i, min_le_right (τ / 4) (ε / 4)]
   · exact (hestW i s h1 (h2.trans (hTS.trans (hTT.trans hTT4).le))).trans_lt (by linarith)
 
-/-- **The pattern of the landing points is stable**: for `c` near `c₀` the rays `i`, `j` land at one point exactly when they do for `c₀`. -/
-theorem RaySystem.stable_pattern [Finite I] (h : RaySystem c₀ σ θ E₀ A₀) {p : ℕ} (hp : 1 ≤ p) (hper : ∀ i, σ^[p] i = i) {ε : ℝ} (hε : 0 < ε) (S : ℝ) :
+/-- **The pattern of the landing points is stable**: for `c` near `c₀` the rays `i`, `j` land at one point exactly when they do for `c₀`.
+The map `σ` need not be periodic: if two points that agree for `c₀` were different for `c`, their weighted distance would grow for ever along the orbit of
+`(i, j)`, which is finite. -/
+theorem RaySystem.stable_pattern [Finite I] (h : RaySystem c₀ σ θ E₀ A₀) {ε : ℝ} (hε : 0 < ε) (S : ℝ) :
     ∀ᶠ c in 𝓝 c₀, ∃ (E : I → ℝ → ℂ) (A : I → ℂ), RaySystem c σ θ E A ∧ (∀ i, ‖A i - A₀ i‖ < ε) ∧ (∀ i s, 1 < s → s ≤ S → ‖E i s - E₀ i s‖ < ε) ∧
       ∀ i j, A i = A j ↔ A₀ i = A₀ j := by
   obtain ⟨w, hw0, hw⟩ := h.rep
@@ -602,23 +604,24 @@ theorem RaySystem.stable_pattern [Finite I] (h : RaySystem c₀ σ θ E₀ A₀)
       rw [h1, norm_mul]
       calc ‖A x - A y‖ * w (σ x) < ‖A x - A y‖ * (‖A x + A y‖ * w x) := mul_lt_mul_of_pos_left h3 (norm_pos_iff.2 (sub_ne_zero.2 hxy))
         _ = _ := by ring
-    have hall : ∀ n, A (σ^[n] i) ≠ A (σ^[n] j) ∧ (1 ≤ n → ‖A i - A j‖ / w i < ‖A (σ^[n] i) - A (σ^[n] j)‖ / w (σ^[n] i)) := fun n => by
+    have hlt : ∀ n, A (σ^[n] i) ≠ A (σ^[n] j) →
+        ‖A (σ^[n] i) - A (σ^[n] j)‖ / w (σ^[n] i) < ‖A (σ^[n + 1] i) - A (σ^[n + 1] j)‖ / w (σ^[n + 1] i) := fun n h1 => by
+      have h2 := hgrow _ _ (he n) h1
+      rw [← Function.iterate_succ_apply' σ n i, ← Function.iterate_succ_apply' σ n j] at h2
+      rw [div_lt_div_iff₀ (hw0 _) (hw0 _)]; exact h2
+    have hall : ∀ n, A (σ^[n] i) ≠ A (σ^[n] j) := fun n => by
       induction n with
-      | zero => exact ⟨hne, fun h => absurd h (by norm_num)⟩
+      | zero => exact hne
       | succ n ih =>
-        have h1 := hgrow _ _ (he n) ih.1
-        rw [← Function.iterate_succ_apply' σ n i, ← Function.iterate_succ_apply' σ n j] at h1
-        have h2 : ‖A (σ^[n] i) - A (σ^[n] j)‖ / w (σ^[n] i) < ‖A (σ^[n + 1] i) - A (σ^[n + 1] j)‖ / w (σ^[n + 1] i) := by
-          rw [div_lt_div_iff₀ (hw0 _) (hw0 _)]; exact h1
-        refine ⟨fun h3 => ?_, fun _ => ?_⟩
-        · rw [h3, sub_self, norm_zero, zero_div] at h2
-          exact absurd h2 (not_lt.2 (div_nonneg (norm_nonneg _) (hw0 _).le))
-        · rcases Nat.eq_zero_or_pos n with rfl | hn
-          · exact h2
-          · exact (ih.2 hn).trans h2
-    have := (hall p).2 hp
-    rw [hper, hper] at this
-    exact lt_irrefl _ this
+        intro h3
+        have h2 := hlt n ih
+        rw [h3, sub_self, norm_zero, zero_div] at h2
+        exact absurd h2 (not_lt.2 (div_nonneg (norm_nonneg _) (hw0 _).le))
+    have hmono : StrictMono fun n => ‖A (σ^[n] i) - A (σ^[n] j)‖ / w (σ^[n] i) := strictMono_nat_of_lt_succ fun n => hlt n (hall n)
+    -- but the pair of the indices takes one value twice
+    obtain ⟨m, n, hmn, e2⟩ := Finite.exists_ne_map_eq_of_infinite fun n : ℕ => (σ^[n] i, σ^[n] j)
+    rw [Prod.mk.injEq] at e2
+    exact hmn (hmono.injective (by simp only [e2.1, e2.2]))
 
 /-- **Rays of a parameter of `M` that land on repelling cycles are a system.** -/
 theorem exists_raySystem (hc : c ∈ MandelbrotSet) (hθ : ∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) (hl : ∀ i, Lands c (θ i) (A i)) {p : ℕ} (hp : 1 ≤ p)

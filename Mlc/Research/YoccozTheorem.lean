@@ -14,8 +14,9 @@ Let `c ∈ M`, let `α` be a repelling fixed point of `f_c` at which the rays of
 2. no `z_j = f^j(0)`, `j ≥ 1`, is in all the pieces `P_n(0)`,
 3. the critical orbit is not trapped (`CriticalTrapped`): infinitely many critical rings are genuine annuli.
 
-Classically these are the parameters that are not renormalizable, with all cycles repelling, whose critical orbit does not fall on `α`. That 1 and 2 imply
-that all cycles are repelling is proved in `CyclesRepelling.lean`; the rest of this translation is not proved.
+Classically 1 and 2 say that `c` is not renormalizable, that all cycles are repelling, and that the critical orbit does not fall on `α`. That 1 and 2 imply
+that all cycles are repelling is proved in `CyclesRepelling.lean`; the rest of this translation is not proved. The third hypothesis is an extra condition: it
+can fail at a parameter that is not renormalizable, if the critical point is not recurrent (`docs/plans/preperiodic_rays.md`, section 2).
 
 * **`InnerFamily.nonempty_parameterRealization`**: the same for the puzzle of any `InnerFamily` of graphs.
 * `InnerFamily.exists_nhd`: if `⋂ closure 𝒫_n = {c₀}`, the component of `c₀` in `M ∩ closure 𝒫_n` is a neighbourhood of `c₀` in `M`, and its other points are

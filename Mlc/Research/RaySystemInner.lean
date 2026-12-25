@@ -227,8 +227,8 @@ end RaySystem
 theorem raySystemInner [Finite I] {W : Set ℂ} (hW : IsOpen W) (h : ∀ c ∈ W, ∃ E A, RaySystem c σ θ E A ∧ ∀ i j, A i = A j ↔ A₀ i = A₀ j)
     (hp : 1 ≤ p) (hper : ∀ i, σ^[p] i = i) : InnerFamily W (sysGraph σ θ) (SysAngle θ) where
   toGraphFamily := raySystemFamily hW h
-  odd := fun c hc _ hv => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.odd hp hper hv
-  disj := fun c hc _ hv => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.neg_not_mem hp hper hv
+  sat := fun _ hc _ hg => (raySystemFamily hW h).sat_of_odd (fun c hc _ hv => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.odd hp hper hv)
+    (fun c hc _ hv => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.neg_not_mem hp hper hv) hc hg
   lower := fun c hc _ hg _ hδ => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.lower hg hδ
   near := fun c hc _ hρ hG _ _ hx hs hsρ ht => by
     obtain ⟨_, _, h', -⟩ := h c hc

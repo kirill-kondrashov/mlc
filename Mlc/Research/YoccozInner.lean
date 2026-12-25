@@ -191,8 +191,8 @@ lemma exists_near_angle {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m
 theorem starInner {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m) :
     InnerFamily {c | ∃ E α, Star c a p E α} (alphaGraph a p) (StarAngle a) where
   toGraphFamily := starFamily a hp
-  odd := fun _ ⟨_, _, h⟩ _ hv => h.mem_or_neg_mem hp hv
-  disj := fun _ ⟨_, _, h⟩ _ hv => h.neg_not_mem hp hv
+  sat := fun _ hc _ hg => (starFamily a hp).sat_of_odd (fun _ ⟨_, _, h⟩ _ hv => h.mem_or_neg_mem hp hv)
+    (fun _ ⟨_, _, h⟩ _ hv => h.neg_not_mem hp hv) hc hg
   lower := fun c ⟨_, _, h⟩ g hg δ hδ => by
     rw [h.graph_eq] at hg
     rcases hg with rfl | ⟨i, s, hs, rfl⟩

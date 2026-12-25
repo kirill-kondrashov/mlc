@@ -5,9 +5,12 @@ import Mlc.Research.YoccozEnergy
 
 A piece of depth `1` *touches* the graph `Γ` if its closure contains a point of `Γ` of a potential `< ρ/2` (`FamTouch`).
 
-`InnerFamily W Γ Θ` is a `GraphFamily` with four more properties: `f^{-1}(Γ) ⊆ Γ ∪ -Γ` (`odd`), `Γ ∩ -Γ = ∅` (`disj`), the points of `Γ` move with the
-parameter (`lower`), and a piece of depth `1` of a ray that touches `Γ` is the piece of a ray next to `Γ` (`near`). The last property is the only one that
-needs a separation theorem.
+`InnerFamily W Γ Θ` is a `GraphFamily` with three more properties: near `Γ` the preimage `f^{-1}(Γ)` is only `Γ`, also for nearby parameters (`sat`), the
+points of `Γ` move with the parameter (`lower`), and a piece of depth `1` of a ray that touches `Γ` is the piece of a ray next to `Γ` (`near`). The last
+property is the only one that needs a separation theorem.
+
+* `GraphFamily.sat_of_odd`: `sat` holds if `f^{-1}(Γ) ⊆ Γ ∪ -Γ` and `Γ ∩ -Γ = ∅`, so for periodic rays. A graph with preperiodic rays can meet its
+  negative; then `sat` is the condition that the graph is saturated (`docs/plans/preperiodic_rays.md`, section 3.4).
 
 * `InnerFamily.touch_eventually`: near a point of `Γ` of a potential `≤ ρ/2` all the pieces of depth `1` touch `Γ`, also for nearby parameters.
 * **`InnerFamily.not_touch_of_not_touch`**: if the piece of depth `1` of `f_{c₀}^n(c₀)` does not touch `Γ`, the same holds for `f_x^n(x)` for all `x` in
@@ -32,11 +35,19 @@ def FamTouch (Γ : ℂ → Set ℂ) (ρ : ℝ) (c v : ℂ) : Prop := ∃ g ∈ c
 
 /-- **A family of graphs with control of the pieces of depth `1` next to the graph.** -/
 structure InnerFamily (W : Set ℂ) (Γ : ℂ → Set ℂ) (Θ : ℝ → Prop) : Prop extends GraphFamily W Γ Θ where
-  odd : ∀ c ∈ W, ∀ v, fc c v ∈ Γ c → v ∈ Γ c ∨ -v ∈ Γ c
-  disj : ∀ c ∈ W, ∀ v ∈ Γ c, -v ∉ Γ c
+  sat : ∀ c ∈ W, ∀ g ∈ Γ c, ∀ᶠ q : ℂ × ℂ in 𝓝 (c, g), fc q.1 q.2 ∈ Γ q.1 → q.2 ∈ Γ q.1
   lower : ∀ c ∈ W, ∀ g ∈ Γ c, ∀ δ > 0, ∀ᶠ x in 𝓝 c, ∃ g' ∈ Γ x, dist g' g < δ
   near : ∀ c ∈ W, ∀ ρ, 0 < ρ → green_function c 0 < ρ / 2 → ∀ θ s, ¬ Θ (2 * θ) → eG c < s → s < Real.exp (ρ / 2) → FamTouch Γ ρ c (dynRay c θ s) →
     ∃ θ₀ η, Θ θ₀ ∧ θ₀ < η ∧ (∀ x, θ₀ < x → x ≤ η → ¬ Θ (2 * x)) ∧ dynRay c η s ∈ famPiece Γ ρ 1 c (dynRay c θ s)
+
+/-- **The preimage of the graph near the graph.** If `f^{-1}(Γ) ⊆ Γ ∪ -Γ` and `Γ` does not meet `-Γ`, then `f^{-1}(Γ)` is only `Γ` near a point of `Γ`, also
+for nearby parameters. -/
+theorem GraphFamily.sat_of_odd (F : GraphFamily W Γ Θ) (hodd : ∀ c ∈ W, ∀ v, fc c v ∈ Γ c → v ∈ Γ c ∨ -v ∈ Γ c) (hdisj : ∀ c ∈ W, ∀ v ∈ Γ c, -v ∉ Γ c)
+    (hc : c ∈ W) {g : ℂ} (hg : g ∈ Γ c) : ∀ᶠ q : ℂ × ℂ in 𝓝 (c, g), fc q.1 q.2 ∈ Γ q.1 → q.2 ∈ Γ q.1 := by
+  have ht : Tendsto (fun q : ℂ × ℂ => (q.1, -q.2)) (𝓝 (c, g)) (𝓝 (c, -g)) :=
+    (by fun_prop : Continuous fun q : ℂ × ℂ => (q.1, -q.2)).tendsto (c, g)
+  filter_upwards [ht.eventually (F.joint c hc _ (hdisj c hc g hg)), (continuous_fst.tendsto (c, g)).eventually (F.isOpen.mem_nhds hc)] with q h1 h2 h3
+  exact (hodd q.1 h2 q.2 h3).resolve_right h1
 
 lemma mul_paraRayPt (κ φ s : ℝ) : (κ : ℂ) * paraRayPt φ s = paraRayPt φ (κ * s) := by unfold paraRayPt; push_cast; ring
 
@@ -103,6 +114,11 @@ lemma GraphFamily.touch_of_near (F : GraphFamily W Γ Θ) (hc : c ∈ W) {θ₀ 
     rw [green_dynRay hs]; exact (Real.log_lt_iff_lt_exp ((eG_pos c).trans hs)).2 hsρ⟩
 
 /-! ## One touching piece -/
+
+/-- The domain of depth `1` is `{G < ρ/2}` without `f^{-1}(Γ)`. -/
+lemma mem_famDom_one {v : ℂ} : (c, v) ∈ famDom Γ ρ 1 ↔ green_function c v < ρ / 2 ∧ fc c v ∉ Γ c := by
+  have h1 : (c, v) ∈ famDom Γ ρ 1 ↔ green_function c (fc c v) < ρ ∧ fc c v ∉ Γ c := Iff.rfl
+  rw [h1, PuzzleBase.green_fc, lt_div_iff₀ two_pos, mul_comm]
 
 /-- The domain of depth `1` is `{G < ρ/2}` without `Γ` and `-Γ`. -/
 lemma mem_famDom_one_iff (hinv : ∀ w ∈ Γ c, fc c w ∈ Γ c) (hodd : ∀ v, fc c v ∈ Γ c → v ∈ Γ c ∨ -v ∈ Γ c) {v : ℂ} :
@@ -221,28 +237,21 @@ namespace InnerFamily
 
 /-- An inner family over a smaller open set. -/
 lemma mono (F : InnerFamily W Γ Θ) {U : Set ℂ} (hU : IsOpen U) (h : U ⊆ W) : InnerFamily U Γ Θ :=
-  ⟨F.toGraphFamily.mono hU h, fun c hc => F.odd c (h hc), fun c hc => F.disj c (h hc), fun c hc => F.lower c (h hc), fun c hc => F.near c (h hc)⟩
+  ⟨F.toGraphFamily.mono hU h, fun c hc => F.sat c (h hc), fun c hc => F.lower c (h hc), fun c hc => F.near c (h hc)⟩
 
 /-! ## Near the graph all pieces touch it -/
-
-lemma mem_domain_one_iff (F : InnerFamily W Γ Θ) (hc : c ∈ W) {v : ℂ} :
-    (c, v) ∈ famDom Γ ρ 1 ↔ green_function c v < ρ / 2 ∧ v ∉ Γ c ∧ -v ∉ Γ c := mem_famDom_one_iff (F.inv c hc) (F.odd c hc)
 
 /-- Near a point of the graph of a potential `< ρ/2` all the pieces of depth `1` touch the graph. -/
 theorem touch_eventually_of_lt (F : InnerFamily W Γ Θ) (hc₀W : c₀ ∈ W) {g : ℂ} (hg : g ∈ Γ c₀) (hgρ : green_function c₀ g < ρ / 2) :
     ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, g), q ∈ famDom Γ ρ 1 → FamTouch Γ ρ q.1 q.2 := by
   have e1 : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, g), green_function q.1 q.2 < ρ / 2 := (continuous_green_joint.tendsto (c₀, g)).eventually (gt_mem_nhds hgρ)
-  have e2 : ∀ᶠ q : ℂ × ℂ in 𝓝 (c₀, g), -q.2 ∉ Γ q.1 := by
-    have ht : Tendsto (fun q : ℂ × ℂ => (q.1, -q.2)) (𝓝 (c₀, g)) (𝓝 (c₀, -g)) :=
-      (by fun_prop : Continuous fun q : ℂ × ℂ => (q.1, -q.2)).tendsto (c₀, g)
-    exact ht.eventually (F.joint c₀ hc₀W _ (F.disj c₀ hc₀W g hg))
-  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 (e1.and e2)
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 (e1.and (F.sat c₀ hc₀W g hg))
   -- the graph of a nearby parameter meets the ball
   have e3 : ∀ᶠ x in 𝓝 c₀, x ∈ W ∧ ∃ g' ∈ Γ x, dist g' g < δ := by
     filter_upwards [F.isOpen.mem_nhds hc₀W, F.lower c₀ hc₀W g hg δ hδ] with x h1 h2 using ⟨h1, h2⟩
   filter_upwards [ball_mem_nhds (c₀, g) hδ, (continuous_fst.tendsto (c₀, g)).eventually e3] with ⟨x, v⟩ hq ⟨hx, g', hg', hgd⟩ hv
   rw [mem_ball, Prod.dist_eq, max_lt_iff] at hq
-  have hb : ∀ w, dist w g < δ → green_function x w < ρ / 2 ∧ -w ∉ Γ x := fun w hw =>
+  have hb : ∀ w, dist w g < δ → green_function x w < ρ / 2 ∧ (fc x w ∈ Γ x → w ∈ Γ x) := fun w hw =>
     hball (x, w) (by rw [mem_ball, Prod.dist_eq]; exact max_lt hq.1 hw)
   set γ : ℝ → ℂ := fun t => AffineMap.lineMap v g' t with hγ
   have hγc : Continuous γ := AffineMap.lineMap_continuous
@@ -254,16 +263,16 @@ theorem touch_eventually_of_lt (F : InnerFamily W Γ Θ) (hc₀W : c₀ ∈ W) {
   have hZc : IsCompact Z := isCompact_Icc.inter_right (hcl.preimage hγc)
   have hZn : Z.Nonempty := ⟨1, ⟨zero_le_one, le_rfl⟩, by show γ 1 ∈ Γ x; simpa [hγ] using hg'⟩
   obtain ⟨t₀, ⟨ht₀, ht₀Γ⟩, hmin⟩ := hZc.exists_isLeast hZn
-  have hvΓ : v ∉ Γ x := ((F.mem_domain_one_iff hx).1 hv).2.1
-  have ht₀0 : 0 < t₀ := lt_of_le_of_ne ht₀.1 fun e => hvΓ (by
+  have hvΓ : fc x v ∉ Γ x := (mem_famDom_one.1 hv).2
+  have ht₀0 : 0 < t₀ := lt_of_le_of_ne ht₀.1 fun e => hvΓ (F.inv x hx _ (by
     have : γ t₀ ∈ Γ x := ht₀Γ
-    rw [← e] at this; simpa [hγ] using this)
+    rw [← e] at this; simpa [hγ] using this))
   have hsub : γ '' Ico 0 t₀ ⊆ famPiece Γ ρ 1 x v := by
     refine (isPreconnected_Ico.image _ hγc.continuousOn).subset_connectedComponentIn ⟨0, ⟨le_rfl, ht₀0⟩, by simp [hγ]⟩ ?_
     rintro _ ⟨t, ht, rfl⟩
     have ht' : t ∈ Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.le.trans ht₀.2⟩
     obtain ⟨q1, q2⟩ := hb _ (hγb t ht')
-    exact (F.mem_domain_one_iff hx).2 ⟨q1, fun h1 => absurd (hmin ⟨ht', h1⟩) (not_le.2 ht.2), q2⟩
+    exact mem_famDom_one.2 ⟨q1, fun h1 => absurd (hmin ⟨ht', q2 h1⟩) (not_le.2 ht.2)⟩
   refine ⟨γ t₀, closure_mono hsub ?_, ht₀Γ, (hb _ (hγb t₀ ht₀)).1⟩
   have h1 : t₀ ∈ closure (Ico 0 t₀) := by rw [closure_Ico ht₀0.ne]; exact ⟨ht₀0.le, le_rfl⟩
   exact image_closure_subset_closure_image hγc ⟨t₀, h1, rfl⟩

@@ -756,8 +756,9 @@ permuted by doubling, land at repelling points, at least two at every point. If 
 \(P_n(0)\), and infinitely many critical rings are genuine, then Lemma~T holds at \(c\). As the graph is not connected, several pieces of depth \(1\) in one piece of depth \(0\) can
 touch it. But in one component of the complement of a single star at most one of them touches this star (\texttt{RaySystem.near}); the proof is again by Janiszewski's theorem, for the
 star and the rest of \(f^{-1}(\Gamma)\). \emph{Not proved}: that every finitely
-renormalizable parameter has such rays. The proof has no independent reader. \emph{Next}, on paper only (\texttt{docs/plans/preperiodic\_rays.md}): preperiodic rays in the graph. The transfer needs
-only that the graph is saturated: if it has a ray at \(f(a)\), it has the preimage of this ray at every landing point \(a\). For the last renormalization \(f^p\) the proposed graph
+renormalizable parameter has such rays. The proof has no independent reader. \emph{Next} (\texttt{docs/plans/preperiodic\_rays.md}): preperiodic rays in the graph. The transfer needs
+only that the graph is saturated: if it has a ray at \(f(a)\), it has the preimage of this ray at every landing point \(a\). Two steps are in Lean: the same preperiodic rays land together for nearby
+parameters (\texttt{RaySystem.stable\_pattern}), and inner pieces stay inner if \(f^{-1}(\Gamma)\) is only \(\Gamma\) near \(\Gamma\) (\texttt{InnerFamily.sat}); the rest is on paper only. For the last renormalization \(f^p\) the proposed graph
 is the rays at the cycle of its \(\beta\) fixed point with \(f^{-p}\) of the rays at the cycle of its \(\alpha\) fixed point.
 
 \emph{Renormalizable examples} (\texttt{RealThreeCycle.lean}). Let \(x\approx-1.7903\) be real with \(f_x^6(0)=-f_x^3(0)\), the tip of the copy of \(M\) of period \(3\). With

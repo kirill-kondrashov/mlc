@@ -108,7 +108,7 @@ theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N 
       push Not at hcon
       obtain ⟨k, -, -, x', hx', h1⟩ := hq' 0 _ (hmap.eventually ((continuous_green_joint.tendsto (x, u)).eventually (lt_mem_nhds hcon)))
       have h1 : ρ / 2 < green_function x' ((fc x')^[N] (critF k x')) := h1
-      linarith [((H.mem_domain_one_iff (connectedComponentIn_subset _ _ hx').1).1 (hD1 k x' hx').1).1]
+      linarith [(mem_famDom_one.1 (hD1 k x' hx').1).1]
     refine ⟨by show green_function x u < ρ; linarith, fun hΓ => ?_⟩
     obtain ⟨k, -, hT, x', hx', h1⟩ := hq' 0 _ (hmap.eventually (H.touch_eventually hxW hρ hxM hΓ hGu))
     have h2 : FamTouch Γ ρ x' ((fc x')^[N] (critF k x')) := h1 (hD1 k x' hx').1
