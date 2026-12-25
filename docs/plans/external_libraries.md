@@ -1,6 +1,6 @@
 # Plan: use what other Lean repositories have
 
-**Status: chosen by the owner on 2026-12-24. The search and a first trial are done; nothing is included yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
+**Status: chosen by the owner on 2026-12-24. L1a and L1b are done (2026-12-25, section 3a): the measurable Riemann mapping theorem compiles with our Lean and Mathlib. Nothing is included in this repository yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
 [`ROADMAP.md`](../../ROADMAP.md), section "Tau Ceti and Mathlib: use what exists".
 
 ## 1. Conditions for including a repository
@@ -37,26 +37,55 @@ with rays at repelling cycles (`finitely_renormalizable.md`) avoids the straight
 46 of Carleson and 112 others), **without any port, in a run stopped at 80 s per file: 34 files compile, 14 fail, 110 wait for them.** The failing files have 1 to 13 errors each. The causes seen in Carleson: `enorm_*` is now `eNorm_*` in the classes
 (13 errors in `ToMathlib/ENorm.lean`), `instSupSetPFun` is gone, `WithTop` needs an import. How many errors the 110 waiting files have is not known.
 
+## 3a. The port (2026-12-25): L1a and L1b are done
+
+* **Result.** All 158 files and one new file compile with Lean and Mathlib `v4.36.0`, also from nothing: 159 of 159, 5 min 10 s with `J=9` (1081 s if the times of the files are added; the slowest file takes 48 s), 236 MB of `.olean`.
+* **Axioms.** `mrmt_exists`, `mrmt_unique_normalized` and `mrmt_holomorphic_dependence_principal` depend only on `propext`, `Classical.choice`, `Quot.sound`. The same holds for all 5836 constants of the two libraries that are loaded. The `sorry` in the
+  files of Carleson are all inside comments (a control file with a real `sorry` is found by the check, also across the module system).
+* **Where.** `/home/kir/pers/mlc-external`, only on this disk: branch `port-v4.36.0` in `nwd` (`5fea8f3`, from `0a6497b0`) and in `carleson` (`f4f119d`, from `3f6b9fe8`). The diffs are 91 files (+1074, −745) and 10 files (+35, −31).
+* **What was changed.** Proofs only, with these exceptions: `noncomputable` at 6 definitions; a measurability hypothesis in 5 auxiliary lemmas (`eLpNorm_fpow_comp`, `eLpNorm_fpow_comp_le_one`, `eLpNorm_truncCompl_le`, `eLpNorm_trunc_le`,
+  `cutoff_partial_l1_le`), because `eLpNorm f` is now `⊤` when `f` is not measurable; one lemma that Mathlib now has is deleted. The definitions and the three theorems have the text of the authors.
+  The new file `Analysis/Helpers/PortCompat.lean` has the old form of `MemLp` and `UnifIntegrable` and a tactic `port_meas` for the new measurability goals.
+* **Options.** The build needs `maxHeartbeats=1000000` (in `external_build.py`; the 400000 written in the sources are now 1600000). About 1300 warnings stay, most of them deprecated names.
+* **Causes of the errors**, for the next port: `enorm` is `eNorm`; `MemLp` is no longer a pair; `MemLp.smul`, `MemLp.mul` and `eLpNorm_smul_le_mul_eLpNorm` take the factors in the other order; `{x | p x ∧ q x}` no longer unifies with `s ∩ t` (`Set.ofPred_and`);
+  `DifferentiableAt.div` is about `f / g` (use `fun_div`); a predicate that Lean must guess in `QuasiMeasurePreserving.ae _` can run into the limit (give it).
+* **The statement.** `mrmt_unique_normalized`: for every measurable `μ` with `‖μ‖∞ < 1` there is exactly one homeomorphism `f` in `W^{1,2}_loc` with positive Jacobian and `∂̄f = μ ∂f` almost everywhere, `f 0 = 0`, `f 1 = 1`. It is not empty.
+* **The bridge is not short.** Our `QcEmbedding` (`Mlc/Research/QuasiInvariance.lean`) is `C¹` with a pointwise bound of the dilatation; the solution `f` is only in `W^{1,2}_loc`. The theorem gives a `QcEmbedding` only where `f` is `C¹`
+  (smooth `μ`: `QC/MRMT/SmoothCase`), or `QcEmbedding` must be weakened.
+
 ## 4. Steps
 
 | step | content | risk |
 | --- | --- | --- |
-| L1a | port the 46 files of Carleson; `#print axioms` of the theorems that are used | small |
-| L1b | port the other files for `mrmt_exists`, `mrmt_unique_normalized`, `mrmt_holomorphic_dependence_principal`; `#print axioms` | middle: the number of errors is unknown |
-| L1c | read the statements and definitions; vendor the part (as `Ray/`: own `lean_lib`, licences, commits, a line in `README.md`); a bridge to `QcEmbedding`; the CI time | middle: about 120 000 lines; measure the build before the commit |
+| L1a (**done**) | port the 46 files of Carleson; `#print axioms` of the theorems that are used | small |
+| L1b (**done**) | port the other files for `mrmt_exists`, `mrmt_unique_normalized`, `mrmt_holomorphic_dependence_principal`; `#print axioms` | middle: the number of errors is unknown |
+| L1c | the port as a repository of its own (section 6), required here in `lakefile.lean` when a theorem uses it; a bridge to `QcEmbedding` | middle: 123 000 lines; about 5 min on 9 threads here, more on GitHub (not measured) |
 | L2 | read `LR-UK/Bounded-orbit-wandering-domains` (uniformization) and repeat the queries that failed | small |
 | L3 | the inventory of `Mlc/Foundations/` against Tau Ceti and Mathlib (steps 1 and 2 in `ROADMAP.md`) | small |
 
-**Stop rule.** If L1a and L1b do not compile after two sessions, stop and write down which files are left. If the vendored part makes the CI too slow, ask the owner whether it should be a repository of its own with a tag for our Mathlib.
+**Stop rule.** If the vendored part makes the CI too slow, ask the owner whether it should be a repository of its own with a tag for our Mathlib.
 
-## 5. How to start L1
+## 5. How the port is built
 
 ```bash
-W=<an empty folder outside the repository>
-git clone https://github.com/will1491/no-wandering-domains $W/nwd && git -C $W/nwd checkout 0a6497b0
-git clone -b v4.36.0-rc1 https://github.com/fpvandoorn/carleson $W/carleson
+W=/home/kir/pers/mlc-external
+# the two checkouts with the branch port-v4.36.0: $W/nwd and $W/carleson (section 3a)
 J=9 T=600 taskset -c 1-19 python3 docs/plans/external_build.py $W NoWanderingDomains=nwd,Carleson=carleson \
   NoWanderingDomains.QC.MRMT.Uniqueness NoWanderingDomains.QC.MRMT.AnalyticDependence
 ```
 
 The messages are in `$W/logs/<module>`. Keep the port as a git branch in `$W`, on the disk and not in `/tmp`.
+
+## 6. L1c: the repository of the port
+
+The owner chose a repository of its own on 2026-12-25 and creates it on GitHub (proposed name: `measurable-riemann-mapping`, public, empty).
+
+1. **Assemble it locally**, in a new folder next to `$W/nwd`: only the 158 files that are needed and `PortCompat.lean`, with the module names of the authors (`NoWanderingDomains.*`, `Carleson.*`), so that a later comparison with the originals stays easy.
+   The list of the files is `$W/mods.txt`; `PortCompat.lean` is not in it if the list is older than the port, so make the list again.
+2. **`lakefile.lean`**: two `lean_lib`, `NoWanderingDomains` and `Carleson`, with roots at the modules that are needed; `maxHeartbeats=1000000`, `maxSynthPendingDepth=3`, `relaxedAutoImplicit=false`; Mathlib `v4.36.0`; `lean-toolchain` `v4.36.0`.
+   `lake build` was not tried: the port was built by `external_build.py`. Do this first, it is the only technical doubt.
+3. **Licences.** Apache 2.0 for both: keep the two licence files, the headers of the files and the authors. `README.md` names the two repositories with their commits (`0a6497b0`, `3f6b9fe8`), says that this is a changed copy and what was changed (section 3a), and cites arXiv:2609.16027.
+   Look for a `NOTICE` file in the originals.
+4. **CI**: `lake exe cache get`, `lake build`, and a file with `#print axioms` of the three theorems that fails on any other axiom. Measure the time.
+5. **Tag** `v4.36.0`. Require it in `lakefile.lean` here only when a theorem uses it: before that it would only make the CI slower.
+6. Consider telling the author of `no-wandering-domains` about the port; the owner decides.

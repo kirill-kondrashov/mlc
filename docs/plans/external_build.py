@@ -6,7 +6,7 @@ Nothing in the project is written: the .olean files go to WORK/out, the messages
     J=9 (jobs) and T=600 (seconds per file) are read from the environment.
 
 `Name` is the first part of the module names, `dir` the checkout (absolute, or relative to WORK). A second run
-continues: files that are built are kept; delete WORK/out after a change of a source. After the build check the axioms:
+continues: a file is built again only if its source or a file that it imports is newer than its .olean. After the build check the axioms:
 LEAN_PATH as printed, a file with `import Module` and `#print axioms theorem`, run with `lean`. The answer must be only
 propext, Classical.choice, Quot.sound (sorryAx or Lean.ofReduceBool: refuse).
 """
@@ -22,7 +22,7 @@ ROOTS = {k: os.path.join(WORK, v) for k, v in (a.split("=") for a in sys.argv[2]
 PACKAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.lake/packages")
 JOBS, LIMIT = int(os.environ.get("J", "9")), int(os.environ.get("T", "600"))
 OUT, LOGS = os.path.join(WORK, "out"), os.path.join(WORK, "logs")
-OPTIONS = ["-DmaxSynthPendingDepth=3", "-DrelaxedAutoImplicit=false", "-Dpp.unicode.fun=true"]
+OPTIONS = ["-DmaxHeartbeats=1000000", "-DmaxSynthPendingDepth=3", "-DrelaxedAutoImplicit=false", "-Dpp.unicode.fun=true"]
 
 
 def source(module):
@@ -46,11 +46,23 @@ def olean(module):
     return os.path.join(OUT, module.replace(".", "/") + ".olean")
 
 
+def up_to_date(needs):
+    """The modules whose .olean is newer than the source and than the .olean of every import."""
+    time_of, known = lambda f: os.path.getmtime(f) if os.path.exists(f) else 0, {}
+
+    def fresh(m):
+        if m not in known:
+            t = time_of(olean(m))
+            known[m] = t > time_of(source(m)) and all(fresh(d) and time_of(olean(d)) <= t for d in needs[m])
+        return known[m]
+    return {m for m in needs if fresh(m)}
+
+
 def compile_one(module, env):
     o, start = olean(module), time.time()
     os.makedirs(os.path.dirname(o), exist_ok=True)
     try:
-        r = subprocess.run(["nice", "lean", *OPTIONS, "-o", o, "-i", o[:-5] + "ilean", source(module)], env=env, capture_output=True, text=True,
+        r = subprocess.run(["nice", "lean", "-R", ROOTS[module.split(".")[0]], *OPTIONS, "-o", o, "-i", o[:-5] + "ilean", source(module)], env=env, capture_output=True, text=True,
                            timeout=LIMIT)
         ok, text = r.returncode == 0, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
@@ -69,7 +81,7 @@ def main():
     env = dict(os.environ, LEAN_PATH=":".join([OUT] + [os.path.realpath(p) for p in libs if os.path.isdir(p)]), LEAN_NUM_THREADS="2")
     print("LEAN_PATH=" + env["LEAN_PATH"])
     needs = closure(sys.argv[3:])
-    done, bad, run = {m for m in needs if os.path.exists(olean(m))}, {}, {}
+    done, bad, run = up_to_date(needs), {}, {}
     with ThreadPoolExecutor(JOBS) as pool:
         while True:
             for m in needs:
