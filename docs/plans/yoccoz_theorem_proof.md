@@ -1,7 +1,7 @@
 # The theorem of Yoccoz in the parameter plane: the proof on paper
 
-Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper, without an independent reader.** In Lean: section 1 and Lemma 7 (update 197), sections 2 and 3 (update 198), and all the rest except section 8 (update 199: `nonempty_parameterRealization_of_yoccoz`, `Mlc/Research/YoccozTheorem.lean`). The names in code style exist in the repository; everything else does not.
-No literature search for this form of the transfer was made. The theorem itself is classical.
+Part of [`yoccoz_theorem.md`](yoccoz_theorem.md), step Y0. Written 2026-12-24. **Status: complete on paper; read again on 2026-12-25 by an AI agent, without a human reader ([`yoccoz_reading.md`](yoccoz_reading.md)).** In Lean: section 1 and Lemma 7 (update 197), sections 2 and 3 (update 198), and all the rest except section 8 (update 199: `nonempty_parameterRealization_of_yoccoz`, `Mlc/Research/YoccozTheorem.lean`). The names in code style exist in the repository; everything else does not.
+The theorem is classical, and a transfer by length and area, without holomorphic motions, is in Hubbard's text of 1993 (section 13); the comparison is in [`yoccoz_reading.md`](yoccoz_reading.md), section 4.
 
 **Theorem (A).** Let c ∈ M satisfy the conditions 1–4 of the plan (≥ 2 rays at the repelling fixed point α; the orbit of 0 does not meet α; no z_j, j ≥ 1, is in all P_n(0); the orbit is not trapped). Then Lemma T holds at c.
 
@@ -106,7 +106,7 @@ The rings of the descendants are genuine (`PuzzleBase.NestedAt.of_iterate`), and
 
 *Proof.* Let r be the common landing point of the two parameter rays that bound 𝒲. E ⊂ M ∩ cl 𝒲 ⊂ 𝒲 ∪ {r}, and c ≠ r. If E ≠ {c}, the component E′ of c in E ∩ {|x − c| ≤ s}, with a small s < |c − r|/2, is not a point.
 Given ε > 0, a point has capacity 0: take a C^∞ function η, 0 ≤ η ≤ 1, that is 0 near r and 1 off the disc of the radius |c − r|/2 about r, with ∫|∇η|² ≤ ε. Use section 5 with Y a closed subset of 𝒲 that contains cl 𝒫_n ∩ supp η for all n ≥ n₀ (it exists: E ∩ supp η is compact in 𝒲).
-For a finite J ⊂ 𝒩′ ∩ [n₀, ∞) let S = Σ_{n∈J} 1/D_n and u = η · S^{−1} Σ_{n∈J} V_n/D_n. Then u is C¹, u = 1 on E′, u = 0 off 𝒫_{n₀}, and since the gradients of the V_n have disjoint supports
+For a finite J ⊂ 𝒩′ ∩ [n₀, ∞) let S = Σ_{n∈J} 1/D_n and u = η · S^{−1} Σ_{n∈J} V_n/D_n. Then u is C¹, u = 1 on E′ (a point x of E ∩ supp η is a limit of points of 𝒫_{n+1}, so for large n ∈ 𝒩 the point (x, F_n(x)) is where φ = 1, by Lemma 5; so x ∈ 𝒫_n, by Lemma 2, and V_n(x) = 1), u = 0 off 𝒫_{n₀}, and since the gradients of the V_n have disjoint supports
 
 ∫|∇u|² ≤ 2ε + 2 S^{−2} Σ_J D_n^{−2} · 2C D_n = 2ε + 4C/S.
 

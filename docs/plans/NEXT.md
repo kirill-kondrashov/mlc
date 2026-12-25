@@ -10,11 +10,13 @@ This file names the one plan to work on. It is short on purpose: the mathematics
 * **Doubt:** the theorem alone is not the straightening: the surgery is missing, and our `QcEmbedding` is `C¹` while the solution is only in `W^{1,2}_loc`.
 * **Done:** R8 of [`finitely_renormalizable.md`](finitely_renormalizable.md) (update 206, 2026-12-25): uncountably many renormalizable real c with an infinite critical orbit that satisfy the hypotheses of (B)
   (`not_countable_renormalizable_parameterRealization` in `Mlc/Research/RealThreeOrbit.lean`). So R1 to R8 are done, and that plan is finished; its section 3e has what R8 found.
-* **Next step (the owner's order):** an independent reading of the proof of updates 199 and 204, with a literature search: is this transfer to the parameter plane (cut-offs and energy, no holomorphic motion) known, and does each step hold on paper?
-  Start from [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) and sections 2 to 3b of `finitely_renormalizable.md`. The axioms are checked, so the point is the statements (do they say what the report says?) and the literature.
-* **After it:** the classical translation of the hypotheses of update 199, first that the parameters of updates 200 and 206 have no indifferent cycle.
+* **Done:** the second reading of updates 199 and 204 with a literature search (2026-12-25): [`yoccoz_reading.md`](yoccoz_reading.md). No error found; the reader was an AI agent, not a human.
+  The strategy is known (Hubbard 1993, sections 13 and 14.3: length and area, no holomorphic motion, a larger graph in place of the straightening); our estimate of the area was not found in the literature.
+* **Next step (the owner's order):** the classical translation of the hypotheses of update 199, first that the parameters of updates 200 and 206 have no indifferent cycle.
+* **After it (a proposal, the owner decides):** preperiodic rays in the graph of (B), so that every finitely renormalizable c can be treated (section 5 of `yoccoz_reading.md`).
   Also: L2 and L3 of the plan (the other repositories; the inventory of `Mlc/Foundations/` against Tau Ceti and Mathlib).
 * **For all the work:** look into the libraries before you prove something from scratch; see `AGENTS.md`.
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
 * **Waiting for the owner:** whether to tell the author of `no-wandering-domains` about the port (section 6, point 6). It blocks nothing.
+* **With the next Lean commit:** cite Hubbard's sections 13 and 14.3 in the two docstrings and in Q42 (section 6 of `yoccoz_reading.md`).
 * **State:** the next update is 207. The branch `lemma_t_renormalizable` (called `lemma_t_misiurewicz` before 2026-12-25; the finished plans use the old name) is not merged; the owner opens the pull request.

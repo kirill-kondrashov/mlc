@@ -1,10 +1,10 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: done in update 206 (2026-12-25); chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`), and so is a first renormalizable example (R7, update 205, `Mlc/Research/RealThreeCycle.lean`). So are uncountably many renormalizable examples with an infinite critical orbit (R8, update 206, `Mlc/Research/RealThreeOrbit.lean`). Not proved: that every finitely renormalizable c has good rays (section 3). The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: done in update 206 (2026-12-25); chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`), and so is a first renormalizable example (R7, update 205, `Mlc/Research/RealThreeCycle.lean`). So are uncountably many renormalizable examples with an infinite critical orbit (R8, update 206, `Mlc/Research/RealThreeOrbit.lean`). Not proved: that every finitely renormalizable c has good rays (section 3). The proof has no human reader; a second reading by an AI agent is in [`yoccoz_reading.md`](yoccoz_reading.md).** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
-The usual proof straightens the last renormalization and moves the result to the parameter plane by the tuning map. Both tools are missing here. **Proposal: keep f, and change the graph.** In update 199 the graph Γ is the star of the rays at the fixed point α.
+The usual proof straightens the last renormalization and moves the result to the parameter plane by the tuning map. Both tools are missing here. *Corrected 2026-12-25:* Hubbard (1993, sections 11 and 14.3) sketches a proof that also keeps f and changes the graph. **Proposal: keep f, and change the graph.** In update 199 the graph Γ is the star of the rays at the fixed point α.
 Its proof uses that α is fixed in few places. So let Γ be the union of the rays at **finitely many repelling cycles**, with at least two rays at every point. If c is renormalizable, take for example the cycle of the α-fixed point of the last renormalization.
 
 **Theorem (B), the goal.** Let c ∈ M, and let Γ be such a graph. In the puzzle of Γ let
@@ -30,7 +30,7 @@ This has the same form as (A). **That every finitely renormalizable c (all cycle
 
 ## 3. The doubt: condition 3
 
-For one cycle condition 3 is not automatic. A point z behind −α_p (α_p the fixed point of the last renormalization) can have a piece of depth 1 that touches the rays at **another** point of the cycle. Then the ring degenerates, although the renormalized map is not renormalizable. Remedies: other cycles, or several cycles.
+For one cycle condition 3 is not automatic. A point z behind −α_p (α_p the fixed point of the last renormalization) can have a piece of depth 1 that touches the rays at **another** point of the cycle. Then the ring degenerates, although the renormalized map is not renormalizable. Remedies: other cycles, or several cycles; or Hubbard's graph with preperiodic rays, which (B) does not allow yet ([`yoccoz_reading.md`](yoccoz_reading.md), section 5).
 
 **Numerical test** ([`renormalizable_gap_check.py`](renormalizable_gap_check.py); floating point, real c only; it proves nothing). For random c in the period-3 window (primitive) and in the period-2 copy (satellite), 12 of each, all unions of one or two short real cycles were tried:
 
@@ -128,4 +128,4 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 
 ## 5. Not checked
 
-The sizes are guesses. No literature search for a proof without straightening was made.
+The sizes are guesses. The literature search was made on 2026-12-25: [`yoccoz_reading.md`](yoccoz_reading.md).

@@ -30,7 +30,7 @@ Classically these are the parameters that are not renormalizable, with all cycle
 
 **The doubt at the end of this section is removed, not answered:** the number of the preimages is needed only for values outside K (section 0 of the proof).
 
-The usual proof moves the annuli A_n(c) holomorphically and uses quasiconformal maps (the λ-lemma, not in the repository). **Proposal: only one annulus moves, and only a cut-off function of it is needed.**
+One usual proof (Shishikura; Roesch) moves the annuli A_n(c) holomorphically and uses quasiconformal maps (the λ-lemma, not in the repository). *Corrected 2026-12-25:* Hubbard's proof of 1993 does not; it uses length and area ([`yoccoz_reading.md`](yoccoz_reading.md)). **Proposal: only one annulus moves, and only a cut-off function of it is needed.**
 
 Let 𝒫_n be the parameter piece of depth n with c ∈ 𝒫_n: the c′ for which the critical value c′ is in the piece of f_{c′} with the angles of P_n(c). Let n be a depth such that f^k maps the ring P_n(c) ∖ P_{n+1}(c) onto a genuine ring P_N(x) ∖ P_{N+1}(x) of a fixed depth N, with the degree D_n.
 There are finitely many rings of the depth N, so fix one. Put F_n(c′) = f_{c′}^k(c′).
@@ -66,7 +66,7 @@ The sections are those of [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md).
 
 ## 5. Not checked
 
-No literature search for the proof was made; it may be known. The sizes are guesses. The admissibility of the example in section 8 of the proof is cited from the theory of Milnor and Thurston.
+The literature search was made on 2026-12-25: [`yoccoz_reading.md`](yoccoz_reading.md). The sizes are guesses. The admissibility of the example in section 8 of the proof is cited from the theory of Milnor and Thurston.
 
 ## 6. Result
 
@@ -79,4 +79,4 @@ No literature search for the proof was made; it may be known. The sizes are gues
 
 That some c satisfies the hypotheses is in Lean since update 200: c = −2, and uncountably many real c with an infinite critical orbit ([`yoccoz_example.md`](yoccoz_example.md)).
 
-The proof has no independent reader. The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`. Since updates 203 and 204 most proofs are stated for a family of graphs (`GraphFamily`, `GraphFamilyInner`); the star at α is an example.
+The proof has no human reader; a second reading by an AI agent is in [`yoccoz_reading.md`](yoccoz_reading.md). The files, in order: `YoccozStar`, `YoccozStarOut`, `YoccozStarWake`, `YoccozDepth`, `YoccozJoint`, `YoccozCount`, `YoccozEnergy`, `YoccozInner`, `YoccozCut`, `YoccozSum`, `YoccozTools`, `YoccozMean`, `YoccozPoint`, `YoccozTheorem`. Since updates 203 and 204 most proofs are stated for a family of graphs (`GraphFamily`, `GraphFamilyInner`); the star at α is an example.
