@@ -167,6 +167,23 @@ theorem exists_wake_off (hc : c₀ ∈ MandelbrotSet) {p : ℕ} (hp : 1 ≤ p) {
 
 variable {I : Type*} {σ : I → I} {θ : I → ℝ} {A : I → ℂ}
 
+/-- **The pattern is constant on a connected set.** If `f_c` has a system of the rays `θ i` for every `c` of a connected set, the same rays land together
+for all these `c`. The rays can be preperiodic. -/
+theorem RaySystem.pattern_of_isPreconnected [Finite I] {W : Set ℂ} (hW : IsPreconnected W) (hex : ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A') (hcW : c₀ ∈ W)
+    {E : I → ℝ → ℂ} (h₀ : RaySystem c₀ σ θ E A) : ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j := by
+  refine PairAngles.forall_of_locally_constant hW
+    (S := fun c => ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j) (fun x hx => ?_) hcW ⟨E, A, h₀, fun _ _ => Iff.rfl⟩
+  obtain ⟨E₁, A₁, H₁⟩ := hex x hx
+  filter_upwards [H₁.stable_pattern one_pos 1] with z hz
+  obtain ⟨E₂, A₂, H₂, -, -, hp₂⟩ := hz
+  constructor
+  · rintro ⟨E, A', H, hP⟩
+    obtain ⟨rfl, -⟩ := H.unique H₂
+    exact ⟨E₁, A₁, H₁, fun i j => (hp₂ i j).symm.trans (hP i j)⟩
+  · rintro ⟨E, A', H, hP⟩
+    obtain ⟨rfl, -⟩ := H.unique H₁
+    exact ⟨E₂, A₂, H₂, fun i j => (hp₂ i j).trans (hP i j)⟩
+
 /-- **The system of rays over a domain of parameters.** Let `c₀ ∈ M`, let the rays `θ i` of `f_{c₀}` be periodic, let them land at the repelling points
 `A i ≠ c₀`, and let at least two rays land at every one of these points. Then there are an open connected set `𝒲 ∋ c₀` and a finite set `Y` with:
 
@@ -240,20 +257,8 @@ theorem exists_domain_of_raySystem [Finite I] (hc : c₀ ∈ MandelbrotSet) (hθ
       refine hoff i 0 (n - k) ?_
       have e2 : (2 : ℝ) ^ 0 * θ i + ((n - k : ℤ) : ℝ) = ξ' := by push_cast; linarith
       rw [e2]; exact hξ'
-  -- the pattern is locally constant
-  have hpat : ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j := by
-    refine PairAngles.forall_of_locally_constant isPreconnected_connectedComponentIn
-      (S := fun c => ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j) (fun x hx => ?_) hcW' ⟨_, A, h₀, fun _ _ => Iff.rfl⟩
-    obtain ⟨E₁, A₁, H₁⟩ := hex x (hWV hx)
-    filter_upwards [H₁.stable_pattern one_pos 1] with z hz
-    obtain ⟨E₂, A₂, H₂, -, -, hp₂⟩ := hz
-    constructor
-    · rintro ⟨E, A', H, hP⟩
-      obtain ⟨rfl, -⟩ := H.unique H₂
-      exact ⟨E₁, A₁, H₁, fun i j => (hp₂ i j).symm.trans (hP i j)⟩
-    · rintro ⟨E, A', H, hP⟩
-      obtain ⟨rfl, -⟩ := H.unique H₁
-      exact ⟨E₂, A₂, H₂, fun i j => (hp₂ i j).trans (hP i j)⟩
+  have hpat : ∀ c ∈ W, ∃ E A', RaySystem c σ θ E A' ∧ ∀ i j, A' i = A' j ↔ A i = A j :=
+    RaySystem.pattern_of_isPreconnected isPreconnected_connectedComponentIn (fun c hc => hex c (hWV hc)) hcW' h₀
   refine ⟨W, range y, hVo.connectedComponentIn, isPreconnected_connectedComponentIn, hcW', finite_range y, ?_, ?_, fun ⟨i⟩ => ⟨_, i, rfl⟩, ?_, hpat⟩
   · rintro x ⟨hx, hxM⟩
     by_contra hcon
