@@ -2,10 +2,10 @@ import Mlc.Research.RaySystemFamily
 import Mlc.Research.GraphFamilyInner
 
 /-!
-# Inner pieces of depth `1` stay inner, for the rays at finitely many repelling cycles
+# Inner pieces stay inner, for the rays at finitely many repelling cycles
 
 The graph `Γ` of a system of rays is not connected, so in a piece of depth `0` several pieces of depth `1` can touch it. But at most one of them touches a
-given star `S` of `Γ`: this is `component_unique_of_touch` for `S` and the rest of `f^{-1}(Γ)`.
+given star of `Γ`, the rays at one point: this is `InnerFamily.near`, for every depth `m`.
 
 The rays can be preperiodic. Then `Γ` can meet `-Γ`, and what is needed is that the system is *saturated*: with a ray at `f(a)` it has the preimage of this
 ray at every landing point `a`.
@@ -14,13 +14,12 @@ ray at every landing point `a`.
 * `RaySystem.neg_not_mem_star`: a star does not meet its negative. `RaySystem.mem_star_or_neg`: the preimage of the star at `f(a)` is in the star at `a` and
   its negative, if the system is saturated.
 * **`RaySystem.sat`**: near a point of the graph of a saturated system the preimage of the graph is only the graph, also for nearby parameters.
-* **`RaySystem.near`**: a piece of depth `1` of a ray that touches `Γ` is the piece of a ray next to `Γ`. Take the star that it touches, and the ray of this
-  star next to the given ray.
-* **`raySystemInner`**: the saturated systems of one pattern over an open set are an `InnerFamily`. So inner pieces of depth `1` stay inner over a parameter
+* **`RaySystem.star`**: the star of a point of the graph is closed, also its rest in the graph, and it is connected below every level.
+* **`raySystemInner`**: the saturated systems of one pattern over an open set are an `InnerFamily`. So inner pieces stay inner over a parameter
   piece (`InnerFamily.not_touch_of_not_touch`).
 * `RaySystem.neg_not_mem`: for a periodic system `Γ ∩ -Γ = ∅`.
 
-Step R5 of `docs/plans/finitely_renormalizable.md`; step P3 of `docs/plans/preperiodic_rays.md`.
+Step R5 of `docs/plans/finitely_renormalizable.md`; steps P3 and P7 of `docs/plans/preperiodic_rays.md`.
 -/
 
 open Complex Filter Topology Set Metric
@@ -217,141 +216,76 @@ lemma lower [Finite I] (h : RaySystem c σ θ E A) {g : ℂ} (hg : g ∈ sysGrap
     obtain ⟨E', A', h', -, q2⟩ := hx
     exact ⟨E' i s, by rw [h'.graph_eq]; exact ⟨i, Or.inr ⟨s, hs, rfl⟩⟩, by rw [dist_eq_norm]; exact q2 i s hs le_rfl⟩
 
-/-- Below the level `ρ` the graph is the union of a part and the other part. -/
-lemma mem_graph_iff_part (h : RaySystem c σ θ E A) (P : Set I) (hρ : 0 < ρ) {z : ℂ} (hz : green_function c z < ρ) :
-    z ∈ sysGraph σ θ c ↔ z ∈ sysPart E A (Real.exp ρ) P ∨ z ∈ sysPart E A (Real.exp ρ) Pᶜ := by
-  have h1ρ : 1 ≤ Real.exp ρ := Real.one_le_exp hρ.le
-  have key : ∀ i, (z = A i ∨ ∃ s, 1 < s ∧ z = E i s) ↔ z ∈ closeAt (E i) (A i) '' Icc 1 (Real.exp ρ) := fun i => by
-    constructor
-    · rintro (rfl | ⟨s, hs, rfl⟩)
-      · exact ⟨1, ⟨le_rfl, h1ρ⟩, by simp [closeAt]⟩
-      · rw [h.green i hs] at hz
-        exact ⟨s, ⟨hs.le, ((Real.log_lt_iff_lt_exp (by linarith)).1 (by linarith : Real.log s < ρ)).le⟩, closeAt_of_ne hs.ne'⟩
-    · rintro ⟨s, hs, rfl⟩
-      rcases hs.1.eq_or_lt with rfl | hs1
-      · exact Or.inl (by simp [closeAt])
-      · exact Or.inr ⟨s, hs1, closeAt_of_ne hs1.ne'⟩
-  rw [h.graph_eq]
-  simp only [sysPart, mem_iUnion]
-  constructor
-  · rintro ⟨i, hi⟩
-    by_cases hP : i ∈ P
-    · exact Or.inl ⟨i, hP, (key i).1 hi⟩
-    · exact Or.inr ⟨i, hP, (key i).1 hi⟩
-  · rintro (⟨i, -, hi⟩ | ⟨i, -, hi⟩) <;> exact ⟨i, (key i).2 hi⟩
+/-- A part of the graph is closed. -/
+lemma isClosed_sub [Finite I] (h : RaySystem c σ θ E A) (P : Set I) : IsClosed (sysSub E A P) := by
+  refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun z hz => ?_)
+  have ht : Tendsto (fun w : ℂ => (c, w)) (𝓝 z) (𝓝 (c, z)) := (by fun_prop : Continuous fun w : ℂ => (c, w)).tendsto z
+  filter_upwards [ht.eventually (h.eventually_not_mem_sub P hz)] with w hw using hw E A h
 
-/-- **One star at a time.** A piece of depth `1` of a ray that touches the graph is the piece of a ray next to the graph. -/
-theorem near [Finite I] {W : Set ℂ} (F : GraphFamily W (sysGraph σ θ) (SysAngle θ)) (hcW : c ∈ W) (h : RaySystem c σ θ E A)
-    (hsat : ∀ g ∈ sysGraph σ θ c, ∀ᶠ z in 𝓝 g, fc c z ∈ sysGraph σ θ c → z ∈ sysGraph σ θ c) (hρ : 0 < ρ) (hG : green_function c 0 < ρ / 2) {x s : ℝ} (hx : ¬ SysAngle θ (2 * x)) (hs : eG c < s)
-    (hsρ : s < Real.exp (ρ / 2)) (ht : FamTouch (sysGraph σ θ) ρ c (dynRay c x s)) :
-    ∃ θ₀ η, SysAngle θ θ₀ ∧ θ₀ < η ∧ (∀ u, θ₀ < u → u ≤ η → ¬ SysAngle θ (2 * u)) ∧ dynRay c η s ∈ famPiece (sysGraph σ θ) ρ 1 c (dynRay c x s) := by
-  obtain ⟨g, hg, hgΓ, hgρ⟩ := ht
-  -- the star that the piece touches
-  obtain ⟨i, hi⟩ : ∃ i, g ∈ closeAt (E i) (A i) '' Icc 1 (Real.exp ρ) := by
-    rcases (h.mem_graph_iff_part univ hρ (by linarith)).1 hgΓ with h1 | h1 <;> simp only [sysPart, mem_iUnion] at h1 <;> obtain ⟨i, -, hi⟩ := h1 <;> exact ⟨i, hi⟩
-  set P : Set I := {j | A j = A i} with hP
-  set S := sysPart E A (Real.exp ρ) P with hS
-  set R := {z | green_function c z ≤ ρ / 2 ∧ fc c z ∈ sysGraph σ θ c} \ S with hR
-  have hiP : i ∈ P := rfl
-  have hgS : g ∈ S := mem_biUnion hiP hi
-  have h1ρ : 1 ≤ Real.exp ρ := Real.one_le_exp hρ.le
-  have hSc : IsClosed S := (h.isCompact_part _ P).isClosed
-  have hΓS : ∀ z ∈ S, z ∈ sysGraph σ θ c := fun z hz => by
-    simp only [hS, sysPart, mem_iUnion] at hz
-    obtain ⟨j, -, t, ht, rfl⟩ := hz
-    rw [h.graph_eq]
-    rcases ht.1.eq_or_lt with rfl | ht1
-    · exact ⟨j, Or.inl (by simp [closeAt])⟩
-    · exact ⟨j, Or.inr ⟨t, ht1, closeAt_of_ne ht1.ne'⟩⟩
-  have hSR : ∀ z ∈ S, z ∉ R := fun z hz h1 => h1.2 hz
-  -- near the star the preimage of the graph is the star, so the rest is closed
-  have hRc : IsClosed R := by
-    have hT : IsClosed {z | green_function c z ≤ ρ / 2 ∧ fc c z ∈ sysGraph σ θ c} :=
-      (isClosed_le (continuous_green_function c) continuous_const).inter ((F.closed c hcW).preimage (continuous_fc c))
-    refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun z hz => ?_)
-    by_cases hzS : z ∈ S
-    · have h1 : z ∉ sysPart E A (Real.exp ρ) Pᶜ := fun h1 => by
-        simp only [hS, sysPart, mem_iUnion] at hzS h1
-        obtain ⟨j, hj, t, ht, rfl⟩ := hzS
-        obtain ⟨k, hk, t', ht', e⟩ := h1
-        exact h.closeAt_ne (i := k) (j := j) (fun e' => hk (e'.trans hj)) ht'.1 ht.1 e
-      filter_upwards [hsat z (hΓS z hzS), (h.isCompact_part _ Pᶜ).isClosed.isOpen_compl.mem_nhds h1] with w h2 h3 h4
-      exact ((h.mem_graph_iff_part P hρ (by linarith [h4.1.1])).1 (h2 h4.1.2)).elim h4.2 h3
-    · filter_upwards [hT.isOpen_compl.mem_nhds fun h1 => hz ⟨h1, hzS⟩] with w h2 h3 using h2 h3.1
-  -- the domain of depth `1`
-  have hdom : {z | (c, z) ∈ famDom (sysGraph σ θ) ρ 1} = {z | green_function c z < ρ / 2 ∧ z ∉ S ∧ z ∉ R} := by
+/-- **The star of a point of the graph**: all the rays with one landing point. -/
+theorem star [Finite I] (h : RaySystem c σ θ E A) {g : ℂ} (hg : g ∈ sysGraph σ θ c) : ∃ (S : Set ℂ) (Ψ : ℝ → Prop), g ∈ S ∧ S ⊆ sysGraph σ θ c ∧
+    IsClosed S ∧ IsClosed (sysGraph σ θ c \ S) ∧ (∀ t, IsPreconnected (S ∩ {z | green_function c z < t})) ∧ (∃ φ, Ψ φ) ∧
+    (∀ φ, Ψ φ → ∀ k : ℤ, Ψ (φ + k)) ∧ ∀ φ s, eG c < s → (dynRay c φ s ∈ S ↔ Ψ φ) := by
+  rw [h.graph_eq] at hg ⊢
+  obtain ⟨i, hi⟩ := hg
+  refine ⟨sysSub E A {j | A j = A i}, fun φ => ∃ j, A j = A i ∧ ∃ k : ℤ, φ = θ j + k, ⟨i, rfl, hi⟩, fun z ⟨j, _, hj⟩ => ⟨j, hj⟩, h.isClosed_sub _, ?_,
+    fun t => ?_, ⟨θ i, i, rfl, 0, by simp⟩, fun φ ⟨j, hj, k, e⟩ l => ⟨j, hj, k + l, by rw [e]; push_cast; ring⟩, fun φ s hs => ⟨?_, ?_⟩⟩
+  · convert h.isClosed_sub {j | A j = A i}ᶜ using 1
     ext z
-    refine mem_famDom_one.trans (and_congr_right fun hz => ⟨fun h1 => ⟨fun h2 => h1 (F.inv c hcW z (hΓS z h2)), fun h2 => h1 h2.1.2⟩, fun h1 h2 => ?_⟩)
-    exact h1.2 ⟨⟨hz.le, h2⟩, h1.1⟩
-  -- the star is connected below the level
-  have hAS : A i ∈ S ∩ {z | green_function c z < ρ / 2} := ⟨mem_biUnion hiP ⟨1, ⟨le_rfl, h1ρ⟩, by simp [closeAt]⟩, by
-    show green_function c (A i) < ρ / 2; rw [h.green_alpha]; linarith⟩
-  have hconn : IsPreconnected (S ∩ {z | green_function c z < ρ / 2}) := by
-    refine isPreconnected_of_forall (A i) fun z hz => ?_
-    obtain ⟨hzS, hzG⟩ := hz
-    simp only [hS, sysPart, mem_iUnion] at hzS
-    obtain ⟨j, hj, t, ht, rfl⟩ := hzS
+    refine ⟨fun ⟨⟨j, hj⟩, h2⟩ => ⟨j, fun e => h2 ⟨j, e, hj⟩, hj⟩, fun ⟨j, hj, h1⟩ => ⟨⟨j, h1⟩, fun h2 => ?_⟩⟩
+    obtain ⟨k, hk, e⟩ := h.sub_eq_of_mem h2 (P := {j | A j = A i}ᶜ) ⟨j, hj, h1⟩
+    exact hk e
+  · refine isPreconnected_of_forall (A i) fun z hz => ?_
+    obtain ⟨⟨j, hj, hjz⟩, hzG⟩ := hz
     have hjA : A j = A i := hj
-    refine ⟨closeAt (E j) (A j) '' Icc 1 t, ?_, ⟨1, ⟨le_rfl, ht.1⟩, by simp [closeAt, hjA]⟩, ⟨t, ⟨ht.1, le_rfl⟩, rfl⟩,
+    have ht : 0 < t := (green_function_nonneg c z).trans_lt hzG
+    have hAG : green_function c (A i) < t := by rw [h.green_alpha]; exact ht
+    rcases hjz with rfl | ⟨s, hs, rfl⟩
+    · exact ⟨{A j}, singleton_subset_iff.2 ⟨⟨j, hj, Or.inl rfl⟩, hzG⟩, hjA.symm, rfl, isPreconnected_singleton⟩
+    refine ⟨closeAt (E j) (A j) '' Icc 1 s, ?_, ⟨1, ⟨le_rfl, hs.le⟩, by simp [closeAt, hjA]⟩, ⟨s, ⟨hs.le, le_rfl⟩, closeAt_of_ne hs.ne'⟩,
       isPreconnected_Icc.image _ ((continuousOn_closeAt (h.cont j) (h.lands j)).mono Icc_subset_Ici_self)⟩
     rintro _ ⟨u, hu, rfl⟩
-    refine ⟨mem_biUnion hj ⟨u, ⟨hu.1, hu.2.trans ht.2⟩, rfl⟩, ?_⟩
-    show green_function c (closeAt (E j) (A j) u) < ρ / 2
     rcases hu.1.eq_or_lt with rfl | hu1
-    · rw [show closeAt (E j) (A j) 1 = A j by simp [closeAt], h.green_alpha]; linarith
-    · have ht1 := hu1.trans_le hu.2
-      have hzG : green_function c (closeAt (E j) (A j) t) < ρ / 2 := hzG
-      rw [closeAt_of_ne ht1.ne', h.green j ht1] at hzG
-      rw [closeAt_of_ne hu1.ne', h.green j hu1]
+    · rw [show closeAt (E j) (A j) 1 = A j by simp [closeAt]]
+      exact ⟨⟨j, hj, Or.inl rfl⟩, by rw [hjA]; exact hAG⟩
+    · rw [closeAt_of_ne hu1.ne']
+      refine ⟨⟨j, hj, Or.inr ⟨u, hu1, rfl⟩⟩, ?_⟩
+      have hzG : green_function c (E j s) < t := hzG
+      show green_function c (E j u) < t
+      rw [h.green j hs] at hzG
+      rw [h.green j hu1]
       exact (Real.log_le_log (by linarith) hu.2).trans_lt hzG
-  -- the angle of the star next to `x`
-  set Ψ : ℝ → Prop := fun φ => ∃ j ∈ P, ∃ k : ℤ, φ = θ j + k with hΨ
-  have hxΨ : ¬ Ψ x := by
-    rintro ⟨j, -, k, rfl⟩
-    obtain ⟨l, hl⟩ := h.angle j
-    exact hx ⟨σ j, 2 * k - l, by rw [hl]; push_cast; ring⟩
-  obtain ⟨θ₀, η, a0, a1, a2, a3, a4⟩ := exists_near_angle_of_finite (Ψ := Ψ) (Θ := SysAngle θ) (finite_sysAngle P)
-    (fun x z => (finite_sysAngle univ x z).subset fun φ ⟨⟨j, k, e⟩, h1⟩ => ⟨⟨j, mem_univ _, k, e⟩, h1⟩)
-    (fun φ ⟨j, hj, k, e⟩ l => ⟨j, hj, k + l, by rw [e]; push_cast; ring⟩) ⟨θ i, i, hiP, 0, by simp⟩ hxΨ
-  have a0' : SysAngle θ θ₀ := by obtain ⟨j, -, k, e⟩ := a0; exact ⟨j, k, e⟩
-  refine ⟨θ₀, η, a0', a1, a4, ?_⟩
-  have hs1 := (one_le_eG c).trans_lt hs
-  have hlog : Real.log s < ρ / 2 := (Real.log_lt_iff_lt_exp (by linarith)).2 hsρ
-  have hcl := F.mem_closure_of_near (ρ := ρ) hcW a1 a4 hs hsρ
-  -- the ray `θ₀` is in the star
-  have hθS : dynRay c θ₀ s ∈ S := by
-    obtain ⟨j, hj, k, e⟩ := a0
-    refine mem_biUnion hj ⟨s, ⟨hs1.le, hsρ.le.trans (Real.exp_le_exp.2 (by linarith))⟩, ?_⟩
-    rw [closeAt_of_ne hs1.ne', h.eq j s hs, e, dynRay_add_int c _ _ (by linarith)]
-  unfold famPiece at hg hcl ⊢
-  rw [hdom] at hg hcl ⊢
-  refine component_unique_of_touch hρ hG hSc hRc hSR hconn ⟨g, hg, hgS, hgρ⟩ ⟨_, hcl, hθS, by rw [green_dynRay hs]; exact hlog⟩ ?_
-  have hcont : Continuous fun φ : ℝ => dynRay c φ s :=
-    (continuousOn_dynRay_snd c).comp_continuous (f := fun φ : ℝ => (φ, s)) (by fun_prop) fun φ => ⟨mem_univ _, hs⟩
-  refine (isPreconnected_Icc.image _ hcont.continuousOn).subset_connectedComponentIn ⟨x, ⟨a2, le_rfl⟩, rfl⟩ ?_ ⟨η, ⟨le_rfl, a2⟩, rfl⟩
-  rintro _ ⟨u, hu, rfl⟩
-  exact ⟨by show green_function c (dynRay c u s) < ρ / 2; rw [green_dynRay hs]; exact hlog,
-    h.dynRay_not_mem_part hs fun j hj l e => a3 u (a1.trans_le hu.1) hu.2 ⟨j, hj, l, e⟩⟩
+  · rintro ⟨j, hj, e | ⟨t, ht, e⟩⟩
+    · have h1 := green_dynRay (ξ := φ) hs
+      rw [e, h.green_alpha] at h1
+      exact absurd h1 (Real.log_pos ((one_le_eG c).trans_lt hs)).ne
+    · have h1 := green_dynRay (ξ := φ) hs
+      have hs1 := (one_le_eG c).trans_lt hs
+      rw [e, h.green j ht] at h1
+      have h2 := Real.log_injOn_pos (mem_Ioi.2 (by linarith)) (mem_Ioi.2 (by linarith)) h1
+      subst h2
+      rw [h.eq j t hs] at e
+      obtain ⟨k, hk⟩ := (dynRay_eq hs hs e).2
+      exact ⟨j, hj, k, hk⟩
+  · rintro ⟨j, hj, k, rfl⟩
+    have hs1 := (one_le_eG c).trans_lt hs
+    exact ⟨j, hj, Or.inr ⟨s, hs1, by rw [h.eq j s hs, dynRay_add_int c _ _ (by linarith)]⟩⟩
 
 end RaySystem
 
 /-- **The saturated systems of rays of one pattern are an inner family.** The rays can be preperiodic. -/
 theorem raySystemInner [Finite I] {W : Set ℂ} (hW : IsOpen W) (h : ∀ c ∈ W, ∃ E A, RaySystem c σ θ E A ∧ ∀ i j, A i = A j ↔ A₀ i = A₀ j)
     (hsat : Saturated σ θ A₀) : InnerFamily W (sysGraph σ θ) (SysAngle θ) := by
-  have hs : ∀ c ∈ W, ∀ g ∈ sysGraph σ θ c, ∀ᶠ q : ℂ × ℂ in 𝓝 (c, g), fc q.1 q.2 ∈ sysGraph σ θ q.1 → q.2 ∈ sysGraph σ θ q.1 := fun c hc g hg => by
-    obtain ⟨E, A, h', hA⟩ := h c hc
-    refine h'.sat (hsat.congr hA) (hW.mem_nhds hc) (fun x hx => ?_) hg
-    obtain ⟨E₁, A₁, h₁, hA₁⟩ := h x hx
-    exact ⟨E₁, A₁, h₁, fun i j => (hA₁ i j).trans (hA i j).symm⟩
   exact
   { toGraphFamily := raySystemFamily hW h
-    sat := hs
+    sat := fun c hc g hg => by
+      obtain ⟨E, A, h', hA⟩ := h c hc
+      refine h'.sat (hsat.congr hA) (hW.mem_nhds hc) (fun x hx => ?_) hg
+      obtain ⟨E₁, A₁, h₁, hA₁⟩ := h x hx
+      exact ⟨E₁, A₁, h₁, fun i j => (hA₁ i j).trans (hA i j).symm⟩
     lower := fun c hc _ hg _ hδ => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.lower hg hδ
-    near := fun c hc _ hρ hG _ _ hx hs' hsρ ht => by
-      obtain ⟨_, _, h', -⟩ := h c hc
-      refine h'.near (raySystemFamily hW h) hc (fun g hg => ?_) hρ hG hx hs' hsρ ht
-      have : Tendsto (fun z : ℂ => (c, z)) (𝓝 g) (𝓝 (c, g)) := (by fun_prop : Continuous fun z : ℂ => (c, z)).tendsto g
-      exact this.eventually (hs c hc g hg) }
+    finite := fun x z => (finite_sysAngle univ x z).subset fun φ ⟨⟨j, k, e⟩, h1⟩ => ⟨⟨j, mem_univ _, k, e⟩, h1⟩
+    star := fun c hc _ hg => by obtain ⟨_, _, h, -⟩ := h c hc; exact h.star hg }
 
 end
 

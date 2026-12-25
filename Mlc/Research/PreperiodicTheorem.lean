@@ -14,6 +14,10 @@ preimage of this ray at every landing point `a`. Consider the puzzle of these ra
   2. no `z_j = f^j(0)`, `j ≥ 1`, is in all the pieces `P_n(0)`,
   3. the critical orbit is not trapped (`CriticalTrapped`): infinitely many critical rings are genuine annuli.
 
+* **`nonempty_parameterRealization_of_divergent_preperiodic_rays`**: in place of 2 and 3 it is enough that for some `m ≥ 1` and `N` the sum of the inverse
+  degrees over the `n` such that the closure of `P_m(z_n)` misses the rays is infinite (`critCount`).
+* **`nonempty_parameterRealization_of_not_recurrent_preperiodic_rays`**: this holds if the critical point is not recurrent (no `z_n` with a large `n` is in
+  `P_N(0)`), and for infinitely many `n` the closure of `P_m(z_n)` misses the rays. For such parameters 3 can fail.
 * **`allCyclesRepelling_of_preperiodic_rays`**: 1 and 2 imply that every cycle of `f_c` is repelling.
 * `exists_raySystem_of_preperiodic`: the rays are a system, if no landing point is critical. This gives the puzzle in the two theorems.
 * `RaySystem.exists_innerFamily`: a saturated system belongs to an `InnerFamily` over a domain of parameters that finitely many points bound in `M`.
@@ -21,11 +25,11 @@ preimage of this ray at every landing point `a`. Consider the puzzle of these ra
 For periodic rays (`l = 0`) a system is always saturated (`RaySystem.saturated_of_periodic`), and the first theorem is
 `nonempty_parameterRealization_of_rays`. That a given parameter has such preperiodic rays is a separate question; no example is proved here.
 
-Steps P5 and P6 of `docs/plans/preperiodic_rays.md` (Theorem (C) with the condition 3). The proof here has no independent reader.
+Steps P5 to P7 of `docs/plans/preperiodic_rays.md`: Theorem (C) with each of the conditions 3, 3* and 3′. The proof here has no independent reader.
 -/
 
 open Complex Filter Topology Set Metric
-open scoped Real
+open scoped Real ENNReal
 
 namespace MLC.Quadratic
 
@@ -85,6 +89,40 @@ theorem nonempty_parameterRealization_of_preperiodic_rays [Finite I] [Nonempty I
     hgood bud
   obtain ⟨E, A', h⟩ := hsys x hx
   exact h.repelling_of_mem_graph hp hpre hz hG0
+
+/-- **The same by a divergent sum.** In place of the last two hypotheses let the sum of the inverse degrees over the `k` such that the closure of the piece of
+depth `m` at `f^{N+k+1}(0)` misses the rays be infinite, for some `m ≥ 1` and `N`. -/
+theorem nonempty_parameterRealization_of_divergent_preperiodic_rays [Finite I] [Nonempty I] (hc : c ∈ MandelbrotSet)
+    (hθ : ∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) (hp : 1 ≤ p) (hpre : ∀ i, σ^[p] (σ^[l] i) = σ^[l] i) (hl : ∀ i, Lands c (θ i) (A i))
+    (hrep : ∀ i, σ^[p] i = i → 1 < ‖deriv ((fc c)^[p]) (A i)‖) (h0 : ∀ i, A i ≠ 0)
+    (htwo : ∀ i, σ^[p] i = i → ∃ j, σ^[p] j = j ∧ A j = A i ∧ ∀ k : ℤ, θ j ≠ θ i + k) (hsat : Saturated σ θ A) (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).domain N)
+    {m : ℕ} (hm : 1 ≤ m) {N : ℕ}
+    (hdiv : ∑' k : ℕ, (open scoped Classical in
+      if closure (((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).piece m ((fc c)^[N + k + 1] 0)) ∩ ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).Γ = ∅ then
+        ((2 : ℝ≥0∞) ^ critCount ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ) N k c)⁻¹ else 0) = ⊤)
+    (bud : MLC.Research.ReturnBudget) : Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+  obtain ⟨W, Y, F, hcW, hY, hcl, hYM, hYn, hWr, hsys⟩ :=
+    (exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).exists_innerFamily hc hθ hp hpre hl hrep htwo hsat hρ hy
+  obtain ⟨y, hyY⟩ := hYn inferInstance
+  refine F.nonempty_parameterRealization_of_divergent hcl hY (fun h => (hYM c h).2 hcW) hWr (l := l) hp (fun x hx _ z hz hG0 => ?_)
+    ⟨y, hYM y hyY⟩ hρ hc hcW hy hm hdiv bud
+  obtain ⟨E, A', h⟩ := hsys x hx
+  exact h.repelling_of_mem_graph hp hpre hz hG0
+
+/-- **The same if the critical point is not recurrent.** In place of the last two hypotheses let no `f^j(0)` with a large `j` be in `P_N(0)`, and let the
+closures of infinitely many of the pieces of depth `m` at the points `f^j(0)` miss the rays, for some `m ≥ 1` and `N`. -/
+theorem nonempty_parameterRealization_of_not_recurrent_preperiodic_rays [Finite I] [Nonempty I] (hc : c ∈ MandelbrotSet)
+    (hθ : ∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) (hp : 1 ≤ p) (hpre : ∀ i, σ^[p] (σ^[l] i) = σ^[l] i) (hl : ∀ i, Lands c (θ i) (A i))
+    (hrep : ∀ i, σ^[p] i = i → 1 < ‖deriv ((fc c)^[p]) (A i)‖) (h0 : ∀ i, A i ≠ 0)
+    (htwo : ∀ i, σ^[p] i = i → ∃ j, σ^[p] j = j ∧ A j = A i ∧ ∀ k : ℤ, θ j ≠ θ i + k) (hsat : Saturated σ θ A) (hρ : 0 < ρ)
+    (hy : ∀ N, (0 : ℂ) ∈ ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).domain N)
+    {N X : ℕ} (hX : ∀ j, X ≤ j → (fc c)^[j] 0 ∉ ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).piece N 0) {m : ℕ} (hm : 1 ≤ m)
+    (hgood : ∀ X, ∃ j, X ≤ j ∧ closure (((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).piece m ((fc c)^[j] 0)) ∩
+      ((exists_raySystem_of_preperiodic hc hθ hpre hl hrep h0).base hρ).Γ = ∅) (bud : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) :=
+  nonempty_parameterRealization_of_divergent_preperiodic_rays hc hθ hp hpre hl hrep h0 htwo hsat hρ hy hm
+    (exists_divergent_of_not_recurrent _ hy hX hgood) bud
 
 /-- **The hypotheses 1 and 2 of the theorem for preperiodic rays** imply that every cycle is repelling. -/
 theorem allCyclesRepelling_of_preperiodic_rays [Finite I] (hc : c ∈ MandelbrotSet) (hθ : ∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) (hp : 1 ≤ p)

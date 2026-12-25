@@ -262,6 +262,8 @@ SATURATED_THEOREM = re.compile(r"^\s*theorem\s+GraphFamily\.sat_of_odd\b", re.MU
 RAY_SYSTEM_SAT_THEOREM = re.compile(r"^\s*theorem\s+sat\b", re.MULTILINE)
 PREPERIODIC_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_domain_of_preperiodic\b", re.MULTILINE)
 PREPERIODIC_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_preperiodic_rays\b", re.MULTILINE)
+NOT_RECURRENT_REALIZATION_THEOREM = re.compile(
+    r"^\s*theorem\s+nonempty_parameterRealization_of_not_recurrent_preperiodic_rays\b", re.MULTILINE)
 SELF_MAP_THEOREM = re.compile(r"^\s*theorem\s+exists_iterates_tendsto_id\b", re.MULTILINE)
 ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
 SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
@@ -1637,6 +1639,9 @@ PROGRESS_MILESTONES = (
     ("Lemma T for the puzzle of finitely many periodic and preperiodic rays, if the system of the rays is saturated, under the same three hypotheses as for "
      "periodic rays",
      PREPERIODIC_REALIZATION_THEOREM, 1),
+    ("Lemma T for a saturated puzzle of periodic and preperiodic rays, if the critical point is not recurrent and infinitely many pieces of one depth m along "
+     "its orbit miss the rays with their closures",
+     NOT_RECURRENT_REALIZATION_THEOREM, 1),
     ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
      "(H. Cartan), by the theorem of Montel",
      SELF_MAP_THEOREM, 1),

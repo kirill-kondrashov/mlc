@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5 and P6 (update 211), nothing else.** So Theorem (C) with the condition 3 is in Lean; with 3* or 3′ it is not. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211) and P7 (update 212).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′; no example with preperiodic rays is. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -140,7 +140,7 @@ Parameters at which R is renormalizable again with the period 2 are skipped (R²
 | P4, **done** (210) | the domain 𝒲 of 3.3 | new `RaySystemPreperiodic.lean` | 300 lines | was the largest; the landing over M is `exists_lands_of_per` |
 | P5, **done** (211) | the frontier: `hrep` with "after l steps" in `falls_of_frontier`, `exists_nhd`, `InnerFamily.nonempty_parameterRealization`, and in `GraphFamily.allCyclesRepelling` | `YoccozTheorem.lean`, `CyclesRepelling.lean` | 60 lines changed | low |
 | P6, **done** (211) | **(C) with the old condition 3** (m = 1): `nonempty_parameterRealization_of_preperiodic_rays`, and that all cycles are repelling | new `PreperiodicTheorem.lean` | 80 lines | low |
-| P7 | the depth m (3.5 to 3.8) and 3′ | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozPoint.lean`, `YoccozSum.lean` | 250 lines changed | medium: many places say "depth 1" |
+| P7, **done** (212) | the depth m (3.5 to 3.8) and 3′ | `GraphFamilyInner.lean`, `YoccozCut.lean`, `YoccozPoint.lean`, `YoccozSum.lean` | 250 lines changed | medium: many places say "depth 1" |
 | P8 | an example that (B) does not reach: a real c in the satellite copy of the period 2, with cycle(β) = {α_f} and f^{−2}(cycle α) | `RealRaySystem.lean` for preperiodic real points | 500 lines | medium |
 
 P1 to P3 and P5 keep the old theorems as special cases, by (iv). One update per step or per pair of steps (P1+P2, P3, P4, P5+P6, P7).
@@ -160,6 +160,13 @@ Searched and used from the repository: `exists_lands_of_per` (a preperiodic ray 
 **Update 211.** P5: `hrep` says "f^l of a graph point of potential 0 is on a repelling cycle"; the old uses give `l := 0`. The finite set of the frontier is `tailP (n + l) q`. P6: `nonempty_parameterRealization_of_preperiodic_rays` and
 `allCyclesRepelling_of_preperiodic_rays` (`PreperiodicTheorem.lean`). Besides (a), (b) and 1 to 3 they have the hypothesis A_i ≠ 0: it is needed to write the puzzle (`exists_raySystem_of_preperiodic`), and it follows from 1 by hand.
 Nothing new was needed from the libraries: the two steps only join P1 to P4.
+
+**Update 212.** P7. *Where the depth 1 was used:* `FamTouch`, the field `near`, `mem_closure_of_near`, `touch_eventually`, `ray_piece_one`, `not_touch_of_not_touch` (`GraphFamilyInner.lean`); 𝒯_1 and 𝒫_{N+k+1} in `exists_limit_compact` (`YoccozCut.lean`);
+`exists_cut_functions` and the disjoint gradients in `exists_small_energy` (`YoccozPoint.lean`); the genuine rings (`YoccozSum.lean`, `YoccozTheorem.lean`). All of them now have the depth m as an argument; the old theorems are m = 1, with the same statements.
+*A change to the plan:* the field `near` of `InnerFamily` is replaced by the fields `star` and `finite` (every point of Γ is in a star: closed, with a closed rest in Γ, connected below every level). Then `InnerFamily.near` is one proof for every m and for both families, with `sat_iterate` (3.4 (iii));
+`RaySystem.near` and `Star.touch_unique` are gone. The level of 3.7 is s = e^{2ρ/(3·2^m)}. In 3.8 the residue class is `exists_class_tsum_eq_top`. 3′ ⟹ 3* is `exists_divergent_of_not_recurrent`.
+*A small gain:* with 3* or 3′ the hypothesis 2 is not used. The theorems are `nonempty_parameterRealization_of_divergent_preperiodic_rays` and `nonempty_parameterRealization_of_not_recurrent_preperiodic_rays`.
+Searched: Mathlib `Nat.sumByResidueClasses` (it needs a group, so not for `ℝ≥0∞`), `Nat.modEq_iff_dvd'` (used).
 
 **Start from:** in P2 `sat` follows from the old `odd`, `disj`, `joint` in three lines, so that the star at α (`YoccozInner.lean`) needs no new proof. In P3 write (ii) with sequences or with `RaySystem.stable`: the star of A_i moves uniformly.
 In P4 look first for a lemma that the pull-back of a landing ray lands (`Lands`, `MisiurewiczRays.lean`, `GoodRay` has a preperiod k already: `exists_paraRay_of_not_goodRay`).

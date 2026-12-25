@@ -19,6 +19,8 @@ that all cycles are repelling is proved in `CyclesRepelling.lean`; the rest of t
 can fail at a parameter that is not renormalizable, if the critical point is not recurrent (`docs/plans/preperiodic_rays.md`, section 2).
 
 * **`InnerFamily.nonempty_parameterRealization`**: the same for the puzzle of any `InnerFamily` of graphs.
+* **`InnerFamily.nonempty_parameterRealization_of_divergent`**: in place of 2 and 3 it is enough that the sum of the inverse degrees over the `n` with an
+  inner piece of depth `m` at `f^n(0)` is infinite, for some `m`.
 * `InnerFamily.exists_nhd`: if `⋂ closure 𝒫_n = {c₀}`, the component of `c₀` in `M ∩ closure 𝒫_n` is a neighbourhood of `c₀` in `M`, and its other points are
   inner points or parameters whose critical orbit falls on a repelling cycle of the graph (good parameters, `RayAtValue.goodParam`).
 
@@ -143,6 +145,41 @@ theorem exists_open_connected {q l : ℕ} (hq : 1 ≤ q)
   · obtain ⟨X, h1, h2, h3, h4, h5, h6⟩ := GoodParam.exists_nhd hx hδ
     exact ⟨X, h1, h2, h3, h4, h5, fun z hz => (h6 z hz).imp Or.inr id⟩
 
+lemma mem_famDom_of_zero (hρ : 0 < ρ) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N) (n : ℕ) : (c, c) ∈ famDom Γ ρ n := by
+  have h1 := hy (n + 1)
+  rw [PuzzleBase.domain_succ, mem_preimage, fc_zero_eq] at h1
+  exact h1
+
+/-- **Lemma T for the puzzle of a family of graphs, by a divergent sum.** Let the critical point be in all the domains, and let the sum of the inverse degrees
+over the `k` such that the closure of the piece of depth `m` at `f^{N+k+1}(0)` misses the graph be infinite. Finitely many points `Y` bound `W` in `M`, and
+the points of the graph in `K` are on repelling cycles after `l` steps (`l = 0` for periodic rays). -/
+theorem nonempty_parameterRealization_of_divergent {Y : Set ℂ} (hcl : closure W ∩ MandelbrotSet ⊆ W ∪ Y) (hY : Y.Finite) (hcY : c ∉ Y) (hW : RayClosed W)
+    {q l : ℕ} (hq : 1 ≤ q)
+    (hrep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[q] ((fc x)^[l] z) = (fc x)^[l] z ∧ 1 < ‖deriv ((fc x)^[q]) ((fc x)^[l] z)‖)
+    (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc : c ∈ MandelbrotSet) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N)
+    {m : ℕ} (hm : 1 ≤ m) {N : ℕ}
+    (hdiv : ∑' k : ℕ, (open scoped Classical in if closure ((H.base hcW hρ).piece m ((fc c)^[N + k + 1] 0)) ∩ (H.base hcW hρ).Γ = ∅ then
+      ((2 : ℝ≥0∞) ^ critCount (H.base hcW hρ) N k c)⁻¹ else 0) = ⊤) (bud : MLC.Research.ReturnBudget) :
+    Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
+  classical
+  set B := H.base hcW hρ with hBdef
+  have hcn := H.mem_famDom_of_zero hρ hcW hy
+  set D : ℕ → ℕ := fun k => 2 ^ critCount B N k c with hD
+  have hdiv' : ∑' k : ℕ, (if ¬ FamTouch Γ ρ m c (critF (N + k) c) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤ := by
+    refine top_unique (hdiv ▸ tsum_le_tsum fun k => ?_)
+    by_cases h1 : closure (B.piece m ((fc c)^[N + k + 1] 0)) ∩ B.Γ = ∅
+    · have h3 : ¬ FamTouch Γ ρ m c (critF (N + k) c) := by
+        rintro ⟨g, hg1, hg2, -⟩
+        have e : (fc c)^[N + k + 1] 0 = critF (N + k) c := by unfold critF; rw [Function.iterate_succ_apply, fc_zero_eq]
+        rw [e] at h1
+        exact (eq_empty_iff_forall_notMem.1 h1 g) ⟨hg1, hg2⟩
+      simp only [h1, h3, ite_true, not_false_eq_true, hD]
+      push_cast; exact le_rfl
+    · simp only [h1, ite_false]; exact zero_le
+  have hI := H.iInter_closure_eq hcl hY hcY hρ hc hcW hcn hm N (D := D) (fun k => Nat.one_le_two_pow)
+    (fun k w => H.encard_famParaPiece_le_critCount hW hρ hc hcW hcn N k w) hdiv'
+  exact MLC.Research.nonempty_parameterRealization_of_openBasis (H.exists_open_connected hq hrep hout hρ hc hcW hcn hI) bud
+
 /-- **Lemma T for the puzzle of a family of graphs.** Let the critical point be in all the domains, let no `f^j(0)`, `j ≥ 1`, be in all the pieces
 `P_n(0)`, and let the critical orbit be not trapped. Finitely many points `Y` bound `W` in `M`, and the points of the graph in `K` are on repelling cycles
 after `l` steps (`l = 0` for periodic rays). -/
@@ -152,38 +189,18 @@ theorem nonempty_parameterRealization {Y : Set ℂ} (hcl : closure W ∩ Mandelb
     (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc : c ∈ MandelbrotSet) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N)
     (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (H.base hcW hρ).piece n 0) (hgood : ¬ CriticalTrapped (H.base hcW hρ)) (bud : MLC.Research.ReturnBudget) :
     Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
-  classical
   set B := H.base hcW hρ with hBdef
-  have hcn : ∀ n, (c, c) ∈ famDom Γ ρ n := fun n => by
-    have h1 := hy (n + 1)
-    rw [B.domain_succ, mem_preimage, fc_zero_eq] at h1
-    exact h1
   have hB : ∀ n x, x ∈ B.domain (n + 1) → c ∉ B.piece n (fc c x) → InjOn (fc c) (B.piece (n + 1) x) := fun n x hx hcx =>
-    H.injOn_piece hcW hρ (hcn n) fun h0 => hcx (by
+    H.injOn_piece hcW hρ (H.mem_famDom_of_zero hρ hcW hy n) fun h0 => hcx (by
       have := mem_image_of_mem (fc c) h0
       rwa [B.image_piece_succ hx, fc_zero_eq] at this)
   obtain ⟨sd, hsd⟩ := B.exists_semiCritDepth hy hfin
   obtain ⟨hT, hA⟩ := B.tableau_rules hB hsd
-  have hnest : ∀ X, ∃ n, X ≤ n ∧ B.NestedAt n 0 := fun X => by
+  obtain ⟨N, hN⟩ := exists_divergent_count B hy hsd hT hA fun X => by
     obtain ⟨n, hn, hn'⟩ := (not_criticalTrapped_iff _).1 hgood X
     exact ⟨n, hn, (B.nestedAt_iff_interior hy n).2 hn'⟩
-  obtain ⟨N, hN⟩ := exists_divergent_count B hy hsd hT hA hnest
-  set D : ℕ → ℕ := fun k => 2 ^ critCount B N k c with hD
-  have hdiv : ∑' k : ℕ, (if ¬ FamTouch Γ ρ c (critF (N + k) c) then ((D k : ℕ) : ℝ≥0∞)⁻¹ else 0) = ⊤ := by
-    refine top_unique (hN ▸ tsum_le_tsum fun k => ?_)
-    by_cases h1 : B.NestedAt (N + k + 1) 0
-    · have h3 : ¬ FamTouch Γ ρ c (critF (N + k) c) := by
-        rintro ⟨g, hg1, hg2, -⟩
-        have h4 := (B.nestedAt_iff_interior hy (N + k + 1)).1 h1
-        have e : (fc c)^[N + k + 1] 0 = critF (N + k) c := by unfold critF; rw [Function.iterate_succ_apply, fc_zero_eq]
-        rw [e] at h4
-        exact (eq_empty_iff_forall_notMem.1 h4 g) ⟨hg1, hg2⟩
-      simp only [h1, h3, ite_true, not_false_eq_true, hD]
-      push_cast; exact le_rfl
-    · simp only [h1, ite_false]; exact zero_le
-  have hI := H.iInter_closure_eq hcl hY hcY hρ hc hcW hcn N (D := D) (fun k => Nat.one_le_two_pow)
-    (fun k w => H.encard_famParaPiece_le_critCount hW hρ hc hcW hcn N k w) hdiv
-  exact MLC.Research.nonempty_parameterRealization_of_openBasis (H.exists_open_connected hq hrep hout hρ hc hcW hcn hI) bud
+  simp only [B.nestedAt_iff_interior hy] at hN
+  exact H.nonempty_parameterRealization_of_divergent hcl hY hcY hW hq hrep hout hρ hc hcW hy le_rfl hN bud
 
 end InnerFamily
 

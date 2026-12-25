@@ -6,12 +6,13 @@ import Mlc.Foundations.FDynEnergyPoint
 /-!
 # The functions `V_k` over the parameter pieces
 
-* `InnerFamily.exists_limit_compact`: over a compact set `Y` of `W` the points `(x, f_x^k(x))`, `x ∈ 𝒫_{N+k+1}`, for the `k` with an inner piece, approach
-  a compact subset of `𝒯_N` over `M`.
+* `InnerFamily.exists_limit_compact`: over a compact set `Y` of `W` the points `(x, f_x^k(x))`, `x ∈ 𝒫_{N+k+m}`, for the `k` with an inner piece of
+  depth `m`, approach a compact subset of `𝒯_N` over `M`.
 * `contDiff_cutV`: for a cut-off `φ` with a compact support in `𝒯_N` the function `V_k(x) = φ(x, f_x^k(x))` on `𝒫_{N+k}`, `0` off it, is `C¹` on the plane.
 * `lintegral_cutV_le`: its energy is at most `C D_k`, with `C` independent of `k`.
 
-Everything is for an `InnerFamily` of graphs over `W`. This is the second half of section 5 of `docs/plans/yoccoz_theorem_proof.md`, step Y4 of `docs/plans/yoccoz_theorem.md`.
+Everything is for an `InnerFamily` of graphs over `W`. This is the second half of section 5 of `docs/plans/yoccoz_theorem_proof.md`, step Y4 of `docs/plans/yoccoz_theorem.md`;
+for `m > 1` step P7 of `docs/plans/preperiodic_rays.md`.
 -/
 
 open Complex Filter Topology Set Metric MeasureTheory
@@ -46,19 +47,19 @@ lemma greenM_lt_of_mem (hx : c ∈ famParaPiece Γ ρ W n c₀) : greenM c < ρ 
   rw [lt_div_iff₀ (by positivity), mul_comm]; exact h1
 
 /-- **The limits of the critical values of the inner pieces are in `𝒯_N`.** -/
-theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N : ℕ) {Y : Set ℂ}
+theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) {m : ℕ} (hm : 1 ≤ m) (N : ℕ) {Y : Set ℂ}
     (hY : IsCompact Y) (hYW : Y ⊆ W) : ∃ A : Set (ℂ × ℂ), IsCompact A ∧
       (∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q.1 ∈ W ∧ q ∈ famDom Γ ρ N) ∧
-      ∀ O, IsOpen O → A ⊆ O → ∃ k₀, ∀ k ≥ k₀, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) → ∀ x ∈ famParaPiece Γ ρ W (N + k + 1) c₀, x ∈ Y →
+      ∀ O, IsOpen O → A ⊆ O → ∃ k₀, ∀ k ≥ k₀, ¬ FamTouch Γ ρ m c₀ (critF (N + k) c₀) → ∀ x ∈ famParaPiece Γ ρ W (N + k + m) c₀, x ∈ Y →
         (x, critF k x) ∈ O := by
-  set S : ℕ → Set (ℂ × ℂ) := fun m => {q | ∃ k ≥ m, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) ∧ ∃ x ∈ famParaPiece Γ ρ W (N + k + 1) c₀, x ∈ Y ∧
+  set S : ℕ → Set (ℂ × ℂ) := fun i => {q | ∃ k ≥ i, ¬ FamTouch Γ ρ m c₀ (critF (N + k) c₀) ∧ ∃ x ∈ famParaPiece Γ ρ W (N + k + m) c₀, x ∈ Y ∧
     q = (x, critF k x)} with hS
   obtain ⟨B, hB⟩ := hY.isBounded.exists_norm_le
-  have hbd : ∀ m, S m ⊆ Y ×ˢ closedBall (0 : ℂ) (max (48 * (1 + B)) (Real.exp ρ + 1)) := by
-    rintro m _ ⟨k, -, -, x, hx, hxY, rfl⟩
+  have hbd : ∀ i, S i ⊆ Y ×ˢ closedBall (0 : ℂ) (max (48 * (1 + B)) (Real.exp ρ + 1)) := by
+    rintro i _ ⟨k, -, -, x, hx, hxY, rfl⟩
     refine ⟨hxY, ?_⟩
     have h1 : (x, critF k x) ∈ famDom Γ ρ N :=
-      critF_mem_famDom.2 (connectedComponentIn_subset _ _ (H.famParaPiece_anti hρ (Nat.le_succ _) hx)).2
+      critF_mem_famDom.2 (connectedComponentIn_subset _ _ (H.famParaPiece_anti hρ (Nat.le_add_right _ _) hx)).2
     have h2 : green_function x ((fc x)^[N] (critF k x)) < ρ := h1.1
     rw [PuzzleBase.green_iterate] at h2
     have h3 : green_function x (critF k x) ≤ ρ :=
@@ -67,13 +68,13 @@ theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N 
     refine (norm_le_of_green_le x h3).trans (max_le_max ?_ le_rfl)
     linarith [hB x hxY]
   have hbc : IsCompact (Y ×ˢ closedBall (0 : ℂ) (max (48 * (1 + B)) (Real.exp ρ + 1))) := hY.prod (isCompact_closedBall _ _)
-  have hSc : ∀ m, IsCompact (closure (S m)) := fun m => hbc.of_isClosed_subset isClosed_closure (closure_minimal (hbd m) hbc.isClosed)
-  have hanti : Antitone fun m => closure (S m) := fun m n hmn => closure_mono fun q ⟨k, hk, hq⟩ => ⟨k, hmn.trans hk, hq⟩
-  refine ⟨⋂ m, closure (S m), (hSc 0).of_isClosed_subset (isClosed_iInter fun _ => isClosed_closure) (iInter_subset _ 0), ?_, fun O hO hAO => ?_⟩
+  have hSc : ∀ i, IsCompact (closure (S i)) := fun i => hbc.of_isClosed_subset isClosed_closure (closure_minimal (hbd i) hbc.isClosed)
+  have hanti : Antitone fun i => closure (S i) := fun i n hmn => closure_mono fun q ⟨k, hk, hq⟩ => ⟨k, hmn.trans hk, hq⟩
+  refine ⟨⋂ i, closure (S i), (hSc 0).of_isClosed_subset (isClosed_iInter fun _ => isClosed_closure) (iInter_subset _ 0), ?_, fun O hO hAO => ?_⟩
   · rintro ⟨x, z⟩ hq
-    have hq' : ∀ m, ∀ U ∈ 𝓝 (x, z), ∃ k ≥ m, ¬ FamTouch Γ ρ c₀ (critF (N + k) c₀) ∧ ∃ x' ∈ famParaPiece Γ ρ W (N + k + 1) c₀, (x', critF k x') ∈ U := by
-      intro m U hU
-      obtain ⟨_, h1, k, hk, hT, x', hx', -, rfl⟩ := mem_closure_iff_nhds.1 (mem_iInter.1 hq m) U hU
+    have hq' : ∀ i, ∀ U ∈ 𝓝 (x, z), ∃ k ≥ i, ¬ FamTouch Γ ρ m c₀ (critF (N + k) c₀) ∧ ∃ x' ∈ famParaPiece Γ ρ W (N + k + m) c₀, (x', critF k x') ∈ U := by
+      intro i U hU
+      obtain ⟨_, h1, k, hk, hT, x', hx', -, rfl⟩ := mem_closure_iff_nhds.1 (mem_iInter.1 hq i) U hU
       exact ⟨k, hk, hT, x', hx', h1⟩
     have hxY : x ∈ Y := (closure_minimal (hbd 0) hbc.isClosed (mem_iInter.1 hq 0)).1
     have hxM : x ∈ MandelbrotSet := by
@@ -82,14 +83,14 @@ theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N 
       rw [zero_add]
       by_contra hcon
       push Not at hcon
-      obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (ρ / ε) (one_lt_two (α := ℝ))
-      obtain ⟨k, hk, -, x', hx', h1⟩ := hq' m _ (((continuous_greenM.comp continuous_fst).tendsto (x, z)).eventually (lt_mem_nhds hcon))
+      obtain ⟨i, hi⟩ := pow_unbounded_of_one_lt (ρ / ε) (one_lt_two (α := ℝ))
+      obtain ⟨k, hk, -, x', hx', h1⟩ := hq' i _ (((continuous_greenM.comp continuous_fst).tendsto (x, z)).eventually (lt_mem_nhds hcon))
       have h1 : ε < greenM x' := h1
       have h2 := greenM_lt_of_mem hx'
-      have h3 : ρ / 2 ^ (N + k + 1) ≤ ε := by
+      have h3 : ρ / 2 ^ (N + k + m) ≤ ε := by
         rw [div_le_iff₀ (by positivity)]
-        rw [div_lt_iff₀ hε] at hm
-        have : (2 : ℝ) ^ m ≤ 2 ^ (N + k + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
+        rw [div_lt_iff₀ hε] at hi
+        have : (2 : ℝ) ^ i ≤ 2 ^ (N + k + m) := pow_le_pow_right₀ (by norm_num) (by omega)
         nlinarith
       linarith
     have hxW := hYW hxY
@@ -97,25 +98,25 @@ theorem exists_limit_compact (hρ : 0 < ρ) (hc₀ : c₀ ∈ MandelbrotSet) (N 
     set u := (fc x)^[N] z with hu
     have hc := continuous_iterate_joint N
     have hmap : Tendsto (fun q : ℂ × ℂ => (q.1, (fc q.1)^[N] q.2)) (𝓝 (x, z)) (𝓝 (x, u)) := (continuous_fst.prodMk hc).tendsto (x, z)
-    -- the image points are in `𝒯_1`
-    have hD1 : ∀ k x', x' ∈ famParaPiece Γ ρ W (N + k + 1) c₀ → (x', (fc x')^[N] (critF k x')) ∈ famDom Γ ρ 1 ∧
+    -- the image points are in `𝒯_m`
+    have hD1 : ∀ k x', x' ∈ famParaPiece Γ ρ W (N + k + m) c₀ → (x', (fc x')^[N] (critF k x')) ∈ famDom Γ ρ m ∧
         (fc x')^[N] (critF k x') = critF (N + k) x' := fun k x' hx' => by
       have e : (fc x')^[N] (critF k x') = critF (N + k) x' := by unfold critF; rw [← Function.iterate_add_apply]
       refine ⟨?_, e⟩
       rw [e]; exact critF_mem_famDom.2 (by rw [add_comm]; exact (connectedComponentIn_subset _ _ hx').2)
-    have hGu : green_function x u ≤ ρ / 2 := by
+    have hGu : green_function x u ≤ ρ / 2 ^ m := by
       by_contra hcon
       push Not at hcon
       obtain ⟨k, -, -, x', hx', h1⟩ := hq' 0 _ (hmap.eventually ((continuous_green_joint.tendsto (x, u)).eventually (lt_mem_nhds hcon)))
-      have h1 : ρ / 2 < green_function x' ((fc x')^[N] (critF k x')) := h1
-      linarith [(mem_famDom_one.1 (hD1 k x' hx').1).1]
-    refine ⟨by show green_function x u < ρ; linarith, fun hΓ => ?_⟩
+      have h1 : ρ / 2 ^ m < green_function x' ((fc x')^[N] (critF k x')) := h1
+      linarith [(mem_famDom_iff.1 (hD1 k x' hx').1).1]
+    refine ⟨hGu.trans_lt (div_lt_self hρ (one_lt_pow₀ one_lt_two (by omega))), fun hΓ => ?_⟩
     obtain ⟨k, -, hT, x', hx', h1⟩ := hq' 0 _ (hmap.eventually (H.touch_eventually hxW hρ hxM hΓ hGu))
-    have h2 : FamTouch Γ ρ x' ((fc x')^[N] (critF k x')) := h1 (hD1 k x' hx').1
+    have h2 : FamTouch Γ ρ m x' ((fc x')^[N] (critF k x')) := h1 (hD1 k x' hx').1
     rw [(hD1 k x' hx').2] at h2
     exact H.not_touch_of_not_touch hρ hc₀ hT hx' h2
-  · obtain ⟨m, hm⟩ := exists_subset_nhds_of_isCompact hanti.directed_ge hSc (U := O) (hO.mem_nhdsSet.2 hAO)
-    exact ⟨m, fun k hk hT x hx hxY => hm (subset_closure ⟨k, hk, hT, x, hx, hxY, rfl⟩)⟩
+  · obtain ⟨i, hi⟩ := exists_subset_nhds_of_isCompact hanti.directed_ge hSc (U := O) (hO.mem_nhdsSet.2 hAO)
+    exact ⟨i, fun k hk hT x hx hxY => hi (subset_closure ⟨k, hk, hT, x, hx, hxY, rfl⟩)⟩
 
 end InnerFamily
 

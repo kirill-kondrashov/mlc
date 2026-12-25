@@ -884,6 +884,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("The preimage of a saturated graph of periodic or preperiodic rays", "copies"),
     ("Finitely many preperiodic rays over a domain of parameters", "copies"),
     ("Lemma T for the puzzle of finitely many periodic and preperiodic rays", "copies"),
+    ("Lemma T for a saturated puzzle of periodic and preperiodic rays", "copies"),
     ("Lemma T is tight", "nest"),
     ("The open lemmas are pairwise independent", "tower"),
     ("No Teichmüller contraction is needed", "tower"),

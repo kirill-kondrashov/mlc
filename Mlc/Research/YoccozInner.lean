@@ -4,8 +4,7 @@ import Mlc.Research.GraphFamilyInner
 # Inner pieces of depth `1` stay inner, for the star at `α`
 
 * `Star.mem_or_neg_mem`, `Star.neg_not_mem`: `f^{-1}(Γ) = Γ ∪ -Γ`, and `Γ ∩ -Γ = ∅`.
-* **`Star.touch_unique`**: in one sector of `Γ` at most one piece of depth `1` touches `Γ` (`component_unique_of_touch`).
-* `exists_near_angle`: the angle of the star next to a given angle.
+* `Star.isPreconnected_below`: the graph is one star, connected below every level.
 * **`starInner`**: so the stars are an `InnerFamily`.
 * **`AlphaPair.not_touch_of_inner`**: if the piece of depth `1` of `f_{c₀}^n(c₀)` does not touch `Γ`, the same holds for `f_x^n(x)` for all `x` in the
   parameter piece `𝒫_{n+1}`.
@@ -115,44 +114,28 @@ lemma neg_not_mem (h : Star c a p E α) (hp : 1 ≤ p) {v : ℂ} (hv : v ∈ alp
     rw [← h8] at e'
     exact h.ne i s hs (self_eq_neg.1 e'.symm)
 
-/-- The domain of depth `1` is `{G < ρ/2}` without `Γ` and `-Γ`. -/
-lemma domain_one_eq (h : Star c a p E α) (hp : 1 ≤ p) :
-    {z | (c, z) ∈ jointDom a p ρ 1} = {z | green_function c z < ρ / 2 ∧ z ∉ alphaGraph a p c ∧ z ∉ {z | -z ∈ alphaGraph a p c}} := by
-  ext v
-  exact mem_famDom_one_iff (Γ := alphaGraph a p) (by rw [h.graph_eq]; exact h.inv_starSet) fun v => h.mem_or_neg_mem hp
-
-/-! ## One touching piece in each sector -/
-
-/-- **At most one piece of depth `1` in a sector touches the graph.** -/
-theorem touch_unique (h : Star c a p E α) (hp : 1 ≤ p) (hρ : 0 < ρ) (hG : green_function c 0 < ρ / 2) {v q : ℂ} (hv : Touch a p ρ c v)
-    (hq : Touch a p ρ c q) (hs : q ∈ (h.base hp (half_pos hρ)).piece 0 v) : q ∈ jointPiece a p ρ 1 c v := by
-  have hcl : IsClosed (alphaGraph a p c) := by rw [h.graph_eq]; exact h.isClosed_starSet hp
-  have hΓc : IsPreconnected (alphaGraph a p c ∩ {z | green_function c z < ρ / 2}) := by
-    refine isPreconnected_of_forall α fun z hz => ?_
-    have hαG : α ∈ alphaGraph a p c ∩ {z | green_function c z < ρ / 2} := ⟨by rw [h.graph_eq]; exact Or.inl rfl, by
-      show green_function c α < ρ / 2; rw [h.green_alpha]; linarith⟩
-    have hz1 := hz.1
-    rw [h.graph_eq] at hz1
-    rcases hz1 with rfl | ⟨i, s, hs, rfl⟩
-    · exact ⟨{z}, singleton_subset_iff.2 hαG, rfl, rfl, isPreconnected_singleton⟩
-    refine ⟨closeAt (E i) α '' Icc 1 s, ?_, ⟨1, ⟨le_rfl, hs.le⟩, by simp [closeAt]⟩, ⟨s, ⟨hs.le, le_rfl⟩, closeAt_of_ne hs.ne'⟩,
-      isPreconnected_Icc.image _ ((continuousOn_closeAt (h.cont i) (h.lands i)).mono Icc_subset_Ici_self)⟩
-    rintro _ ⟨t, ht, rfl⟩
-    rcases ht.1.eq_or_lt with e | ht1
-    · rw [← e, show closeAt (E i) α 1 = α by simp [closeAt]]; exact hαG
-    · rw [closeAt_of_ne ht1.ne', h.graph_eq]
-      refine ⟨Or.inr ⟨i, t, ht1, rfl⟩, ?_⟩
-      have h1 : green_function c (E i s) < ρ / 2 := hz.2
-      show green_function c (E i t) < ρ / 2
-      rw [h.green i hs] at h1
-      rw [h.green i ht1]
-      exact (Real.log_le_log (by linarith) ht.2).trans_lt h1
-  unfold Touch jointPiece at hv hq
-  unfold jointPiece
-  rw [h.domain_one_eq hp] at hv hq ⊢
-  refine component_unique_of_touch hρ hG hcl (hcl.preimage continuous_neg) (fun z hz => h.neg_not_mem hp hz) hΓc hv hq ?_
-  have hs : q ∈ connectedComponentIn ((h.base hp (half_pos hρ)).domain 0) v := hs
-  rwa [PuzzleBase.domain_zero] at hs
+/-- The star is connected below every level. -/
+lemma isPreconnected_below (h : Star c a p E α) (t : ℝ) : IsPreconnected (alphaGraph a p c ∩ {z | green_function c z < t}) := by
+  refine isPreconnected_of_forall α fun z hz => ?_
+  have ht0 : 0 < t := (green_function_nonneg c z).trans_lt hz.2
+  have hαG : α ∈ alphaGraph a p c ∩ {z | green_function c z < t} := ⟨by rw [h.graph_eq]; exact Or.inl rfl, by
+    show green_function c α < t; rw [h.green_alpha]; exact ht0⟩
+  have hz1 := hz.1
+  rw [h.graph_eq] at hz1
+  rcases hz1 with rfl | ⟨i, s, hs, rfl⟩
+  · exact ⟨{z}, singleton_subset_iff.2 hαG, rfl, rfl, isPreconnected_singleton⟩
+  refine ⟨closeAt (E i) α '' Icc 1 s, ?_, ⟨1, ⟨le_rfl, hs.le⟩, by simp [closeAt]⟩, ⟨s, ⟨hs.le, le_rfl⟩, closeAt_of_ne hs.ne'⟩,
+    isPreconnected_Icc.image _ ((continuousOn_closeAt (h.cont i) (h.lands i)).mono Icc_subset_Ici_self)⟩
+  rintro _ ⟨u, hu, rfl⟩
+  rcases hu.1.eq_or_lt with e | hu1
+  · rw [← e, show closeAt (E i) α 1 = α by simp [closeAt]]; exact hαG
+  · rw [closeAt_of_ne hu1.ne', h.graph_eq]
+    refine ⟨Or.inr ⟨i, u, hu1, rfl⟩, ?_⟩
+    have h1 : green_function c (E i s) < t := hz.2
+    show green_function c (E i u) < t
+    rw [h.green i hs] at h1
+    rw [h.green i hu1]
+    exact (Real.log_le_log (by linarith) hu.2).trans_lt h1
 
 end Star
 
@@ -182,11 +165,6 @@ lemma finite_starAngle {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m)
   · push_cast; linarith
   · push_cast; linarith
 
-/-- An angle next to the star, in the sector of `θ`. -/
-lemma exists_near_angle {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m) {θ : ℝ} (hθ : ¬ StarAngle a θ) :
-    ∃ θ₀ η, StarAngle a θ₀ ∧ θ₀ < η ∧ η ≤ θ ∧ (∀ x, θ₀ < x → x ≤ θ → ¬ StarAngle a x) ∧ ∀ x, θ₀ < x → x ≤ η → ¬ StarAngle a (2 * x) :=
-  exists_near_angle_of_finite (finite_starAngle hp hm) (finite_starAngle hp hm) (fun _ h k => h.add_int k) ⟨a, 0, 0, by simp⟩ hθ
-
 /-- **The stars are an inner family.** -/
 theorem starInner {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m) :
     InnerFamily {c | ∃ E α, Star c a p E α} (alphaGraph a p) (StarAngle a) where
@@ -202,18 +180,9 @@ theorem starInner {m : ℤ} (hp : 1 ≤ p) (hm : (2 : ℝ) ^ p * a = a + m) :
     · filter_upwards [h.stable hp hδ s] with x hx
       obtain ⟨E', α', h', -, q2⟩ := hx
       exact ⟨E' i s, by rw [h'.graph_eq]; exact Or.inr ⟨i, s, hs, rfl⟩, by rw [dist_eq_norm]; exact q2 i s hs le_rfl⟩
-  near := fun c hc ρ hρ hG θ s hθ hs hsρ ht => by
-    obtain ⟨_, _, h⟩ := hc
-    have hθ' : ¬ StarAngle a θ := by
-      rintro ⟨i, k, rfl⟩
-      exact hθ ⟨i + 1, 2 * k, by push_cast; ring⟩
-    obtain ⟨θ₀, η, a0, a1, a2, a3, a4⟩ := exists_near_angle hp hm hθ'
-    have ht' : Touch a p ρ c (dynRay c η s) := by
-      exact (starFamily a hp).touch_of_near ⟨_, _, h⟩ a0 a1 a4 hs hsρ
-    refine ⟨θ₀, η, a0, a1, a4, h.touch_unique hp hρ hG ht ht' ?_⟩
-    refine h.sector_piece hp (half_pos hρ) (fun z hz => ?_) hs hsρ hs hsρ
-    rw [uIcc_of_ge a2] at hz
-    exact a3 z (a1.trans_le hz.1) hz.2
+  finite := finite_starAngle hp hm
+  star := fun c ⟨_, _, h⟩ g hg => ⟨alphaGraph a p c, StarAngle a, hg, Subset.rfl, (starFamily a hp).closed c ⟨_, _, h⟩, by
+    rw [sdiff_self]; exact isClosed_empty, h.isPreconnected_below, ⟨a, 0, 0, by simp⟩, fun _ h k => h.add_int k, (starFamily a hp).ray c ⟨_, _, h⟩⟩
 
 /-- **The stars over the wake of a pair are an inner family.** -/
 theorem AlphaPair.innerFamily (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) :
@@ -224,7 +193,10 @@ theorem AlphaPair.innerFamily (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a 
 /-- **An inner piece stays inner over the parameter piece.** -/
 theorem AlphaPair.not_touch_of_inner (H : AlphaPair a b p y) (hstar : ∀ c ∈ wake a b y, ∃ E α, Star c a p E α) (hρ : 0 < ρ)
     (hc₀ : c₀ ∈ MandelbrotSet) {n : ℕ} (h0 : ¬ Touch a p ρ c₀ (critF n c₀)) {x : ℂ} (hx : x ∈ paraPiece a p ρ (wake a b y) (n + 1) c₀) :
-    ¬ Touch a p ρ x (critF n x) := (H.innerFamily hstar).not_touch_of_not_touch hρ hc₀ h0 hx
+    ¬ Touch a p ρ x (critF n x) := by
+  have e : ∀ c v, Touch a p ρ c v ↔ FamTouch (alphaGraph a p) ρ 1 c v := fun c v => by unfold Touch FamTouch; rw [pow_one]; exact Iff.rfl
+  rw [e] at h0 ⊢
+  exact (H.innerFamily hstar).not_touch_of_not_touch hρ hc₀ h0 hx
 
 end
 

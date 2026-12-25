@@ -10,7 +10,9 @@ genuine. Then for some depth `N` the sum of `2^{-critCount B N k c}` over the `k
 
 * Recurrent case: the count of a strict child is at most the count of the parent plus one (`countS_child`), so the sum over the tree of the
   descendants is infinite by `Tableau.tableau_tsum_modulus_top_good`. No generation of the tree is used, unlike in the proof on paper.
-* The other case: the counts are bounded.
+* The other case: the counts are bounded (`critCount_le_of_not_recurrent`). Then the sum over any infinite set of the `k` is infinite
+  (`exists_divergent_of_not_recurrent`); no ring has to be genuine. This gives the case of the inner pieces of a depth `m > 1` in
+  `docs/plans/preperiodic_rays.md` (3′ implies 3*).
 
 This is Lemma 6 of `docs/plans/yoccoz_theorem_proof.md`, step Y5 of `docs/plans/yoccoz_theorem.md`.
 -/
@@ -64,6 +66,47 @@ lemma critCount_eq_card (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N
     exact ⟨fun h => piece_symm h hd, fun h => piece_symm h (hy _)⟩
   simp only [this]
 
+/-- **If the critical point is not recurrent, the counts are bounded.** -/
+lemma critCount_le_of_not_recurrent (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N) {N X : ℕ} (hX : ∀ j, X ≤ j → (fc c)^[j] 0 ∉ B.piece N 0) (k : ℕ) :
+    critCount B N k c ≤ X := by
+  classical
+  have hanti : ∀ a, B.piece (N + a) 0 ⊆ B.piece N 0 := fun a => by
+    induction a with
+    | zero => exact Subset.rfl
+    | succ a ih => exact (B.piece_succ_subset (hy _)).trans ih
+  unfold critCount
+  rw [← Finset.card_filter]
+  refine (Finset.card_le_card (t := Finset.range X) fun i hi => ?_).trans (Finset.card_range X).le
+  rw [Finset.mem_filter, Finset.mem_range] at hi
+  rw [Finset.mem_range]
+  by_contra h
+  have e : (fc c)^[i] c = (fc c)^[i + 1] 0 := by rw [Function.iterate_succ_apply, fc_zero_eq]
+  have h1 := hi.2
+  rw [e] at h1
+  have h2 := piece_symm h1 (PuzzleBase.iterate_mem_domain (hy _))
+  rw [show N + k - i = N + (k - i) by omega] at h2
+  exact hX (i + 1) (by omega) (hanti _ h2)
+
+/-- **The sum of the inverse degrees over any infinite set is infinite**, if the critical point is not recurrent. -/
+theorem exists_divergent_of_not_recurrent (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N) {N X : ℕ}
+    (hX : ∀ j, X ≤ j → (fc c)^[j] 0 ∉ B.piece N 0) {Q : ℕ → Prop} (hQ : ∀ X, ∃ n, X ≤ n ∧ Q n) :
+    ∑' k : ℕ, (open scoped Classical in if Q (N + k + 1) then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0) = ⊤ := by
+  classical
+  set J : Set ℕ := {k | Q (N + k + 1)} with hJ
+  have hJinf : J.Infinite := Set.infinite_of_forall_exists_gt fun Y => by
+    obtain ⟨n, hn, hnn⟩ := hQ (N + Y + 2)
+    exact ⟨n - N - 1, by show Q (N + (n - N - 1) + 1); rwa [show N + (n - N - 1) + 1 = n by omega], by omega⟩
+  have : Infinite J := hJinf.to_subtype
+  refine top_unique ?_
+  calc (⊤ : ℝ≥0∞) = ∑' _ : J, ((2 : ℝ≥0∞) ^ X)⁻¹ := (ENNReal.tsum_const_eq_top_of_ne_zero (ENNReal.inv_ne_zero.2 (by finiteness))).symm
+    _ ≤ ∑' k : J, (if Q (N + (k : ℕ) + 1) then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0) := tsum_le_tsum fun k => by
+        rw [ite_eq_left (show Q (N + (k : ℕ) + 1) from k.2)]
+        gcongr
+        · norm_num
+        · exact critCount_le_of_not_recurrent B hy hX k
+    _ ≤ _ := tsum_comp_le_tsum_of_injective (f := fun k : J => (k : ℕ)) Subtype.val_injective
+        (fun k : ℕ => if Q (N + k + 1) then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0)
+
 /-- **The sum of the inverse degrees over the genuine rings is infinite** for some depth `N`. -/
 theorem exists_divergent_count (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N) {sd : ℕ → ℕ}
     (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < sd j) (hT : Tableau.RuleT sd) (hA : Tableau.RuleA sd)
@@ -106,29 +149,8 @@ theorem exists_divergent_count (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.d
   · -- not recurrent
     push Not at hrec
     obtain ⟨N, X, hX⟩ := hrec
-    refine ⟨N, ?_⟩
-    have hcount : ∀ k, critCount B N k c ≤ X := fun k => by
-      rw [critCount_eq_card B hy hsd]
-      refine (Finset.card_le_card (t := Finset.range X) fun i hi => ?_).trans (Finset.card_range X).le
-      rw [Finset.mem_filter, Finset.mem_range] at hi
-      rw [Finset.mem_range]
-      by_contra h
-      have := hX (i + 1) (by omega)
-      omega
-    set J : Set ℕ := {k | B.NestedAt (N + k + 1) 0} with hJ
-    have hJinf : J.Infinite := Set.infinite_of_forall_exists_gt fun Y => by
-      obtain ⟨n, hn, hnn⟩ := hgood (N + Y + 2)
-      exact ⟨n - N - 1, by show B.NestedAt (N + (n - N - 1) + 1) 0; rwa [show N + (n - N - 1) + 1 = n by omega], by omega⟩
-    have : Infinite J := hJinf.to_subtype
-    refine top_unique ?_
-    calc (⊤ : ℝ≥0∞) = ∑' _ : J, ((2 : ℝ≥0∞) ^ X)⁻¹ := (ENNReal.tsum_const_eq_top_of_ne_zero (ENNReal.inv_ne_zero.2 (by finiteness))).symm
-      _ ≤ ∑' k : J, (if B.NestedAt (N + (k : ℕ) + 1) 0 then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0) := tsum_le_tsum fun k => by
-          rw [ite_eq_left (show B.NestedAt (N + (k : ℕ) + 1) 0 from k.2)]
-          gcongr
-          · norm_num
-          · exact hcount k
-      _ ≤ _ := tsum_comp_le_tsum_of_injective (f := fun k : J => (k : ℕ)) Subtype.val_injective
-          (fun k : ℕ => if B.NestedAt (N + k + 1) 0 then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0)
+    exact ⟨N, exists_divergent_of_not_recurrent B hy (X := X + 1)
+      (fun j hj h => absurd ((hsd j (by omega) N).1 h) (not_lt.2 (hX j (by omega)).le)) hgood⟩
 
 end
 
