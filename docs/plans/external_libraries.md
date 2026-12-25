@@ -1,6 +1,6 @@
 # Plan: use what other Lean repositories have
 
-**Status: chosen by the owner on 2026-12-24. L1a and L1b are done (2026-12-25, section 3a): the measurable Riemann mapping theorem compiles with our Lean and Mathlib. L1c: the port has its own repository, its CI and tag are missing (section 6). Nothing is included in this repository yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
+**Status: chosen by the owner on 2026-12-24. L1a and L1b are done (2026-12-25, section 3a): the measurable Riemann mapping theorem compiles with our Lean and Mathlib. L1c: the port has its own repository with CI and the tag `v4.36.0` (section 6); the bridge to `QcEmbedding` is open. Nothing is included in this repository yet.** The rule for all the work is in [`AGENTS.md`](../../AGENTS.md); the overlaps with Tau Ceti and Mathlib are in
 [`ROADMAP.md`](../../ROADMAP.md), section "Tau Ceti and Mathlib: use what exists".
 
 ## 1. Conditions for including a repository
@@ -59,7 +59,7 @@ with rays at repelling cycles (`finitely_renormalizable.md`) avoids the straight
 | --- | --- | --- |
 | L1a (**done**) | port the 46 files of Carleson; `#print axioms` of the theorems that are used | small |
 | L1b (**done**) | port the other files for `mrmt_exists`, `mrmt_unique_normalized`, `mrmt_holomorphic_dependence_principal`; `#print axioms` | middle: the number of errors is unknown |
-| L1c | the port as a repository of its own (section 6), required here in `lakefile.lean` when a theorem uses it; a bridge to `QcEmbedding` | middle: 123 000 lines; about 5 min on 9 threads here, more on GitHub (not measured) |
+| L1c | the port as a repository of its own (section 6), required here in `lakefile.lean` when a theorem uses it; a bridge to `QcEmbedding` | middle: 123 000 lines; about 5 min on 9 threads here, 13 min on GitHub |
 | L2 | read `LR-UK/Bounded-orbit-wandering-domains` (uniformization) and repeat the queries that failed | small |
 | L3 | the inventory of `Mlc/Foundations/` against Tau Ceti and Mathlib (steps 1 and 2 in `ROADMAP.md`) | small |
 
@@ -80,7 +80,7 @@ The messages are in `$W/logs/<module>`. Keep the port as a git branch in `$W`, o
 
 The owner chose a repository of its own and created it on 2026-12-25: [`kirill-kondrashov/measurable-riemann-mapping`](https://github.com/kirill-kondrashov/measurable-riemann-mapping).
 
-**Points 1 to 3 are done (`fcf193f`, 2026-12-25), 4 to 6 are open.** `lake build` compiles the 159 files from nothing in 5 min 13 s with 14 threads (Mathlib ready); about 1900 warnings, no `sorry`. There is no `NOTICE` file at the top of the originals.
+**Points 1 to 5 are done (2026-12-25; tag `v4.36.0`, commit `14c8d9a`), 6 waits for the owner.** CI takes 14 min 11 s from a fresh clone: `lake exe cache get` 1 min 30 s, `lake build` 12 min 37 s. Here `lake build` compiles the 159 files from nothing in 5 min 13 s with 14 threads (Mathlib ready); about 1900 warnings, no `sorry`. There is no `NOTICE` file at the top of the originals.
 The file for point 4 is there: `AxiomCheck.lean`, a default target of `lake build`; it fails on a control with a `sorry`. In a clone on this computer the remote is `git@github-kir-kondr:...`, as here.
 
 1. **Assemble it locally**, in a new folder next to `$W/nwd`: only the 158 files that are needed and `PortCompat.lean`, with the module names of the authors (`NoWanderingDomains.*`, `Carleson.*`), so that a later comparison with the originals stays easy.
