@@ -132,6 +132,7 @@ NEST_ROOTS = (
     "MLC.Quadratic.AlphaPair.exists_energy_bound_compact",
     "MLC.Quadratic.AlphaPair.not_touch_of_inner",
     "MLC.Quadratic.exists_threeTip_parameterRealization",
+    "MLC.Quadratic.not_countable_renormalizable_parameterRealization",
 )
 # The results of Mlc/Research/AreaMultiplicity.lean that no other result uses.
 MULTIPLICITY_ROOTS = (

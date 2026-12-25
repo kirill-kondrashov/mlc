@@ -139,6 +139,7 @@ import Mlc.Research.YoccozPoint
 import Mlc.Research.YoccozSum
 import Mlc.Research.YoccozTheorem
 import Mlc.Research.YoccozReal
+import Mlc.Research.BlockItinerary
 import Mlc.Research.YoccozExample
 import Mlc.Research.RaySystem
 import Mlc.Research.RaySystemDepth
@@ -149,6 +150,7 @@ import Mlc.Research.RaySystemInner
 import Mlc.Research.RaySystemTheorem
 import Mlc.Research.RealRaySystem
 import Mlc.Research.RealThreeCycle
+import Mlc.Research.RealThreeOrbit
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp

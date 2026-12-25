@@ -1,6 +1,6 @@
 # Plan: Lemma T at parameters that are finitely many times renormalizable
 
-**Status: active, chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`), and so is a first renormalizable example (R7, update 205, `Mlc/Research/RealThreeCycle.lean`). Open: an example with an infinite critical orbit (R8). The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
+**Status: done in update 206 (2026-12-25); chosen by the owner on 2026-12-24. The theorem (B) is in Lean (update 204, `nonempty_parameterRealization_of_rays` in `Mlc/Research/RaySystemTheorem.lean`), and so is a first renormalizable example (R7, update 205, `Mlc/Research/RealThreeCycle.lean`). So are uncountably many renormalizable examples with an infinite critical orbit (R8, update 206, `Mlc/Research/RealThreeOrbit.lean`). Not proved: that every finitely renormalizable c has good rays (section 3). The proof has no independent reader.** This is part (B) of [`yoccoz_theorem.md`](yoccoz_theorem.md). The theorem is classical (Yoccoz; Hubbard). Rules (builds, registration, report): the **Rules** section of [`lemma_t_tip_neg_two.md`](lemma_t_tip_neg_two.md).
 
 ## 1. The idea: no straightening, another puzzle
 
@@ -95,6 +95,17 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 * **(B) says more than (A):** at this x the point f³(0) is in all the critical pieces of every puzzle at a fixed point (`ThreeTip.not_yoccozParam`).
 * "Renormalizable" is proved on the real line only: three disjoint intervals that f permutes (`ThreeTip.renormalization`). The quadratic-like map is not constructed.
 
+## 3e. What R8 found (update 206)
+
+* **The parameters:** x ∈ [−1.7899, −1.7880], just inside the tip −1.79033. At −1.7899 the margin of the renormalization, f³(0) + f⁶(0) ≥ 0, is about 0.005 (`three_bounds`, with bounds that are linear in x).
+* **The orientation:** f³ near 0 is turned over (0 is a maximum). So the letters are those of −z_{3k}, with respect to ±a(x), a(x) = q₃. With this sign they are A B B, then the blocks C A and C A B, exactly as in update 200.
+* **No second copy:** the nested intervals, the infinite orbit and the uncountability are now for every `BlockFamily` (`Mlc/Research/BlockItinerary.lean`); `YoccozExample.lean` uses it for f, `RealThreeOrbit.lean` for f³.
+  The proof that the rays at a fixed point do not suffice is now for every x with three permuted intervals (`ThreeIntervals.not_yoccozParam`).
+* **The letter of z₉** is not B on the whole interval: the parameters of the family are those where it is (`Vx`), up to the first point where z₉ = −a(x). At this point z₁₂ = a(x), and the block C starts there.
+* **Libraries searched:** Mathlib and Tau Ceti have no lemma that the zero of a function that is monotone in t and continuous in the parameter is continuous in the parameter (search by name: "continuous … root / zero / implicit / closed graph").
+  Mathlib has `continuous_of_isClosed_graph` for a compact target; the direct proof from the order (`continuousOn_tripFix`) is as short.
+* **Not proved:** that these x have no indifferent cycle (as in update 200); that f³ has a quadratic-like restriction.
+
 ## 4. Steps
 
 | step | content | from | size (guess) | risk |
@@ -106,16 +117,14 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 | R5 | inner stays inner, with one star at a time: **done, update 204** (`GraphFamilyInner.lean`, `RaySystemInner.lean`) | `YoccozInner` | 640 lines | – |
 | R6 | the cut-offs, E = {c}, Lemma T: (B): **done, update 204** (`RaySystemTheorem.lean`) | `YoccozCut`, `YoccozPoint`, `YoccozTheorem` | 110 new lines | – |
 | R7 | an example: a real c that is renormalizable and satisfies the hypotheses: **done, update 205** (`RealRaySystem.lean`, `RealThreeCycle.lean`) | `YoccozReal`, `YoccozExample` | 750 lines | – |
-| R8 | uncountably many renormalizable real c with an infinite critical orbit and the hypotheses | `YoccozExample`, `RealThreeCycle` | 350 lines | small |
+| R8 | uncountably many renormalizable real c with an infinite critical orbit and the hypotheses: **done, update 206** (`BlockItinerary.lean`, `RealThreeOrbit.lean`; section 3e) | `YoccozExample`, `RealThreeCycle` | 380 new lines | – |
 
-**Next:** R8. The rays and the reduction to the order on the line are done, so only the itineraries are left. For x in the window let a = q₃, b = q₂. The map f³ on the small interval about 0 has its own letters: z_{3k} < −a, in
-(−a, a), or > a, as `A`, `C`, `B` in `YoccozExample.lean`, with the orientation of f³ reversed or not (check this first: at the tip z₃ > a and z₆ < −a). The pattern is the crossing lemma `exists_stage_step`
-for z_{3k} in place of z_k.
+**Next:** nothing here; the next step of the work is in [`NEXT.md`](NEXT.md).
 
 **Stop rules.**
 
 * Do not add an axiom. Do not state (B) with a hypothesis on the parameter plane.
-* (B) is in Lean after three sessions of four, so this rule is met; so is the rule for R7 (one session of two). For R8: if it is not done after two sessions, stop and ask the owner.
+* (B) is in Lean after three sessions of four, so this rule is met; so is the rule for R7 (one session of two). R8 took one session of two.
 
 ## 5. Not checked
 

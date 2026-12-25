@@ -324,6 +324,11 @@ def rorb (x : ℝ) : ℕ → ℝ
   | 0 => 0
   | n + 1 => rorb x n ^ 2 + x
 
+lemma continuous_rorb (n : ℕ) : Continuous fun x : ℝ => rorb x n := by
+  induction n with
+  | zero => exact continuous_const
+  | succ n ih => exact (ih.pow 2).add continuous_id
+
 lemma iterate_eq_rorb (x : ℝ) (n : ℕ) : (fc (x : ℂ))^[n] 0 = (rorb x n : ℂ) := by
   induction n with
   | zero => simp [rorb]

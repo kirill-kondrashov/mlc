@@ -727,7 +727,7 @@ meet the rays. The hypotheses hold if the letters of \(c,f_c(c),\dots\) are \(AB
 blocks occurs: this follows by the intermediate value theorem on nested intervals of parameters, and the parameter determines the sequence. If there are also arbitrarily long runs of
 \(CA\), the critical orbit is infinite. That these \(c\) have no indifferent cycle is not proved in Lean.
 
-\emph{The next step} is the parameters that are finitely many times renormalizable; one example is in Lean, see below. The plan is to replace the rays at \(\alpha\) by the rays at
+\emph{The next step} is the parameters that are finitely many times renormalizable; examples are in Lean, see below. The plan is to replace the rays at \(\alpha\) by the rays at
 finitely many repelling cycles, and not to use the straightening. The first part is in Lean (\texttt{RaySystem.lean}, \texttt{RaySystem.stable\_pattern}): these rays move
 continuously with the parameter, uniformly up to the landing points, and the same rays land together for nearby parameters. One step of \(f\) need not expand at a point of a cycle; it
 does in the metric of the weights \(w(x)=\sum_{j<p}1/|(f^j)'(x)|\).
@@ -750,12 +750,18 @@ touch it. But in one component of the complement of a single star at most one of
 star and the rest of \(f^{-1}(\Gamma)\). \emph{Not proved}: that every finitely
 renormalizable parameter has such rays. The proof has no independent reader.
 
-\emph{A renormalizable example} (\texttt{RealThreeCycle.lean}). Let \(x\approx-1.7903\) be real with \(f_x^6(0)=-f_x^3(0)\), the tip of the copy of \(M\) of period \(3\). With
+\emph{Renormalizable examples} (\texttt{RealThreeCycle.lean}). Let \(x\approx-1.7903\) be real with \(f_x^6(0)=-f_x^3(0)\), the tip of the copy of \(M\) of period \(3\). With
 \(w=f_x^3(0)\) the interval \([-w,w]\) is mapped into itself by \(f_x^3\) and is disjoint from its first two images. The six rays \(k/9\) land in pairs at a real repelling cycle of
 period \(3\): if \(u\in(0,1/2)\) is an angle at the smallest positive point of the cycle, the signs of the cycle give the angle \(2-8u\in(0,1/2)\) at the same point, so
 \(u=2/9\). For real landing points the hypotheses follow from the order of the points on the line (\texttt{RealRaySystem.lean}). The parameter \(x\) does not satisfy the hypotheses
-for the rays at a fixed point, because \(f_x^3(0)\) is in all the critical pieces (\texttt{ThreeTip.not\_yoccozParam}); so the new theorem says more. Lemma~T at this \(x\) was known
-before, because it is a Misiurewicz parameter. A renormalizable example with an infinite critical orbit is not in Lean.
+for the rays at a fixed point, because \(f_x^3(0)\) is in all the critical pieces (\texttt{ThreeIntervals.not\_yoccozParam}); so the new theorem says more. Lemma~T at this \(x\) was known
+before, because it is a Misiurewicz parameter.
+
+There are also uncountably many renormalizable \(x\in[-1.7899,-1.7880]\) with an infinite critical orbit that satisfy the hypotheses, with the same rays
+(\texttt{RealThreeOrbit.lean}, \texttt{not\_countable\_renormalizable\_parameterRealization}); so Lemma~T holds at them. Near \(0\) the map \(f_x^3\) has a repelling fixed point
+\(a(x)\approx0.1\), which is continuous in \(x\), and \(f_x^3\) looks like a quadratic map near the parameter \(-2\), turned over. So the points \(-f_x^{3n}(0)\) have the letters
+\(A\), \(C\), \(B\) with respect to \(\pm a(x)\), and the nested intervals of parameters are the same as for the rays at \(\alpha\) (\texttt{BlockItinerary.lean}). ``Renormalizable'' means here
+that \(f_x\) permutes three disjoint real intervals, the first one about \(0\); the quadratic-like map is not constructed. That these \(x\) have no indifferent cycle is not proved in Lean.
 
 
 \section{Expected methods}\label{sec:methods}

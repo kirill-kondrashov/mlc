@@ -4,13 +4,13 @@ import Mlc.Research.RealRaySystem
 # A renormalizable parameter that satisfies the hypotheses of the theorem for rays at repelling cycles
 
 Let `x` be the real parameter near `-1.7903` with `f⁶(0) = -f³(0)`: the tip of the copy of `M` of period `3`. The interval `[-w, w]`, `w = f³(0)`, is
-mapped into itself by `f³`, and it is disjoint from its first two images (`ThreeTip.renormalization`); so `x` is renormalizable with the period `3`.
+mapped into itself by `f³`, and it is disjoint from its first two images (`ThreeIntervals`, `ThreeTip.renormalization`); so `x` is renormalizable with the period `3`.
 
 * **`ThreeCycle.lands`**: at a real repelling cycle `q₁ < 0 < q₂, q₃` of period `3` the rays `±4/9`, `±1/9`, `±2/9` land. If `u ∈ (0, 1/2)` is an angle at
   `q₃`, the signs of the cycle give the angle `2 - 8u ∈ (0, 1/2)` at `q₃`; so `u = 2/9`, since the map `u ↦ 2 - 8u` expands.
 * `ThreeCycle.realSystem`: the system of the six rays `k/9`.
 * `ThreeTip`, `exists_threeTip`, **`ThreeTip.parameterRealization`**: Lemma T at `x` from the puzzle of these rays, without straightening.
-* **`ThreeTip.not_yoccozParam`**: `x` does not satisfy the hypotheses of the theorem of Yoccoz for the rays at a fixed point: `f³(0)` is in all the
+* **`ThreeIntervals.not_yoccozParam`**: such an `x` does not satisfy the hypotheses of the theorem of Yoccoz for the rays at a fixed point: `f³(0)` is in all the
   critical pieces. So the theorem for rays at repelling cycles says more.
 
 Step R7 of `docs/plans/finitely_renormalizable.md`. That Lemma T holds at this `x` was known: it is a Misiurewicz parameter.
@@ -243,6 +243,96 @@ lemma exists_zero {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : Continuous
   · obtain ⟨t, ht, e⟩ := intermediate_value_Icc' hab hf.continuousOn h
     exact ⟨t, ht.1, ht.2, e⟩
 
+/-! ## Three intervals that are permuted -/
+
+/-- **`x` is renormalizable with the period `3`** on the real line: with `w = f³(0)`, `f` maps `[-w, w]` into `[z₁, z₄]`, this into `[z₅, z₂]`, and this into
+`[-w, w]`; the three intervals are disjoint. The quadratic-like map is not constructed. -/
+structure ThreeIntervals (x : ℝ) : Prop where
+  low : -2 ≤ x
+  neg : x ≤ 0
+  m₁ : MapsTo (fun t => t ^ 2 + x) (Icc (-rorb x 3) (rorb x 3)) (Icc x (rorb x 4))
+  m₂ : MapsTo (fun t => t ^ 2 + x) (Icc x (rorb x 4)) (Icc (rorb x 5) (rorb x 2))
+  m₃ : MapsTo (fun t => t ^ 2 + x) (Icc (rorb x 5) (rorb x 2)) (Icc (-rorb x 3) (rorb x 3))
+  o₁ : rorb x 4 < -rorb x 3
+  o₂ : 0 < rorb x 3
+  o₃ : rorb x 3 < rorb x 5
+
+namespace ThreeIntervals
+
+/-- The order of the first points of the critical orbit suffices. -/
+theorem of_rorb (low : -2 ≤ x) (neg : x ≤ 0) (h6 : -rorb x 3 ≤ rorb x 6) (o₁ : rorb x 4 < -rorb x 3) (o₂ : 0 < rorb x 3) (o₃ : rorb x 3 < rorb x 5) :
+    ThreeIntervals x := by
+  have e2 : rorb x 2 = x ^ 2 + x := by simp [rorb]
+  have e3 : rorb x 3 = rorb x 2 ^ 2 + x := rfl
+  have e4 : rorb x 4 = rorb x 3 ^ 2 + x := rfl
+  have e5 : rorb x 5 = rorb x 4 ^ 2 + x := rfl
+  have e6 : rorb x 6 = rorb x 5 ^ 2 + x := rfl
+  refine ⟨low, neg, fun t ht => ⟨?_, ?_⟩, fun t ht => ?_, fun t ht => ?_, o₁, o₂, o₃⟩
+  · exact le_add_of_nonneg_left (sq_nonneg t)
+  · show t ^ 2 + x ≤ _
+    rw [e4]; exact add_le_add_left (sq_le_sq' ht.1 ht.2) x
+  · have := sq_bounds_neg (a := -rorb x 4) (b := -x) (t := t) (by linarith) (by linarith [ht.1]) (by linarith [ht.2])
+    rw [neg_sq, neg_sq] at this
+    show t ^ 2 + x ∈ _
+    rw [e2, e5]; exact ⟨add_le_add_left this.1 x, add_le_add_left this.2 x⟩
+  · have := sq_bounds (by linarith) ht.1 ht.2
+    exact ⟨h6.trans (by rw [e6]; exact add_le_add_left this.1 x), by rw [e3]; exact add_le_add_left this.2 x⟩
+
+/-- The orbit of a point of `[-w, w]` stays in the three intervals. -/
+lemma orbit_mem (h : ThreeIntervals x) {t : ℝ} (ht : t ∈ Icc (-rorb x 3) (rorb x 3)) (n : ℕ) : ∃ r : ℝ, (fc (x : ℂ))^[n] (t : ℂ) = r ∧
+    (r ∈ Icc (-rorb x 3) (rorb x 3) ∨ r ∈ Icc x (rorb x 4) ∨ r ∈ Icc (rorb x 5) (rorb x 2)) := by
+  induction n with
+  | zero => exact ⟨t, rfl, Or.inl ht⟩
+  | succ n ih =>
+    obtain ⟨r, e, hr⟩ := ih
+    refine ⟨r ^ 2 + x, by rw [Function.iterate_succ_apply', e, fc_eq]; push_cast; ring, ?_⟩
+    rcases hr with hr | hr | hr
+    · exact Or.inr (Or.inl (h.m₁ hr))
+    · exact Or.inr (Or.inr (h.m₂ hr))
+    · exact Or.inl (h.m₃ hr)
+
+/-- **The rays at a fixed point do not suffice**: `x` does not satisfy the hypotheses of the theorem of Yoccoz, since `f³(0)` is in all the critical pieces
+of every puzzle of rays at a fixed point. -/
+theorem not_yoccozParam (h : ThreeIntervals x) : ¬ YoccozParam (x : ℂ) := by
+  rintro ⟨hc, d, q, m, p, ρ, hρ, -, -, -, -, -, -, hfin, -⟩
+  obtain ⟨n, hn⟩ := hfin 3 (by norm_num)
+  refine hn ?_
+  obtain ⟨x1, x2, m1, m2, m3, o1, o2, o3⟩ := id h
+  have z2 : rorb x 2 ≤ 2 := by
+    have : rorb x 2 = x ^ 2 + x := by simp [rorb]
+    nlinarith
+  have z4 : x ≤ rorb x 4 := le_add_of_nonneg_left (sq_nonneg (rorb x 3))
+  have z5 : rorb x 5 ≤ rorb x 2 := (m2 ⟨le_rfl, z4⟩).1.trans (m2 ⟨le_rfl, z4⟩).2
+  rw [iterate_eq_rorb]
+  refine (isPreconnected_Icc.image (fun t : ℝ => (t : ℂ)) Complex.continuous_ofReal.continuousOn).subset_connectedComponentIn
+    (s := (fun t : ℝ => (t : ℂ)) '' Icc (-rorb x 3) (rorb x 3)) ⟨0, ⟨by linarith, o2.le⟩, Complex.ofReal_zero⟩ ?_ ⟨rorb x 3, ⟨by linarith, le_rfl⟩, rfl⟩
+  rintro _ ⟨t, ht, rfl⟩
+  have hK : ∀ k, (fc (x : ℂ))^[k] (t : ℂ) ∈ K (x : ℂ) := fun k => by
+    refine iterate_mem_K (show (t : ℂ) ∈ K (x : ℂ) from ⟨2, fun n => ?_⟩)
+    obtain ⟨r, e, hr⟩ := h.orbit_mem ht n
+    show ‖(fc (x : ℂ))^[n] (t : ℂ)‖ ≤ 2
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_le]
+    rcases hr with hr | hr | hr <;> constructor <;> linarith [hr.1, hr.2]
+  refine PuzzleBase.mem_domain_of_mem_K _ (hK 0) fun hΓ => ?_
+  have hα := d.Γ_inter_K (isInvBottcher_psiU hc) hΓ (hK n)
+  obtain ⟨r, e, hr⟩ := h.orbit_mem ht n
+  have hfix : r ^ 2 + x = r := by
+    have := d.fixed
+    rw [← hα, e, fc_eq] at this
+    exact_mod_cast this
+  rcases hr with hr | hr | hr
+  · have := (m1 hr).2
+    simp only [hfix] at this
+    linarith [hr.1]
+  · have := (m2 hr).1
+    simp only [hfix] at this
+    linarith [hr.2]
+  · have := (m3 hr).2
+    simp only [hfix] at this
+    linarith [hr.1]
+
+end ThreeIntervals
+
 /-- The conditions on the parameter: the tip of the copy of period `3`. -/
 structure ThreeTip (x : ℝ) : Prop where
   mem : x ∈ Icc (-1.7904 : ℝ) (-1.7902)
@@ -383,81 +473,13 @@ theorem parameterRealization (h : ThreeTip x) (bud : MLC.Research.ReturnBudget) 
 
 /-! ## The renormalization -/
 
-/-- **`x` is renormalizable with the period `3`** on the real line: with `w = f³(0)`, `f` maps `[-w, w]` into `[z₁, z₄]`, this into `[z₅, z₂]`, and this into
-`[-w, w]`; the three intervals are disjoint. -/
-theorem renormalization (h : ThreeTip x) :
-    MapsTo (fun t => t ^ 2 + x) (Icc (-rorb x 3) (rorb x 3)) (Icc x (rorb x 4)) ∧
-    MapsTo (fun t => t ^ 2 + x) (Icc x (rorb x 4)) (Icc (rorb x 5) (rorb x 2)) ∧
-    MapsTo (fun t => t ^ 2 + x) (Icc (rorb x 5) (rorb x 2)) (Icc (-rorb x 3) (rorb x 3)) ∧
-    rorb x 4 < -rorb x 3 ∧ 0 < rorb x 3 ∧ rorb x 3 < rorb x 5 := by
-  obtain ⟨e1, ⟨z2, z2'⟩, ⟨z3, z3'⟩, ⟨z4, z4'⟩, z5, z5'⟩ := h.bounds
-  have e2 : rorb x 2 = x ^ 2 + x := by simp [rorb]
-  have e3 : rorb x 3 = rorb x 2 ^ 2 + x := rfl
-  have e4 : rorb x 4 = rorb x 3 ^ 2 + x := rfl
-  have e5 : rorb x 5 = rorb x 4 ^ 2 + x := rfl
-  have e6 : -rorb x 3 = rorb x 5 ^ 2 + x := h.tip.symm
-  refine ⟨fun t ht => ⟨?_, ?_⟩, fun t ht => ?_, fun t ht => ?_, by linarith, by linarith, by linarith⟩
-  · exact le_add_of_nonneg_left (sq_nonneg t)
-  · show t ^ 2 + x ≤ _
-    rw [e4]; exact add_le_add_left (sq_le_sq' ht.1 ht.2) x
-  · have := sq_bounds_neg (a := -rorb x 4) (b := -x) (t := t) (by linarith) (by linarith [ht.1]) (by linarith [ht.2])
-    rw [neg_sq, neg_sq] at this
-    show t ^ 2 + x ∈ _
-    rw [e2, e5]; exact ⟨add_le_add_left this.1 x, add_le_add_left this.2 x⟩
-  · have := sq_bounds (by linarith) ht.1 ht.2
-    show t ^ 2 + x ∈ _
-    rw [e6, e3]; exact ⟨add_le_add_left this.1 x, add_le_add_left this.2 x⟩
+/-- **`x` is renormalizable with the period `3`.** -/
+theorem renormalization (h : ThreeTip x) : ThreeIntervals x := by
+  obtain ⟨-, -, ⟨z3, z3'⟩, ⟨-, z4'⟩, z5, -⟩ := h.bounds
+  exact .of_rorb (by linarith [h.mem.1]) (by linarith [h.mem.2]) h.tip.ge (by linarith) (by linarith) (by linarith)
 
-/-- The orbit of a point of `[-w, w]` stays in the three intervals. -/
-lemma orbit_mem (h : ThreeTip x) {t : ℝ} (ht : t ∈ Icc (-rorb x 3) (rorb x 3)) (n : ℕ) : ∃ r : ℝ, (fc (x : ℂ))^[n] (t : ℂ) = r ∧
-    (r ∈ Icc (-rorb x 3) (rorb x 3) ∨ r ∈ Icc x (rorb x 4) ∨ r ∈ Icc (rorb x 5) (rorb x 2)) := by
-  obtain ⟨m1, m2, m3, -⟩ := h.renormalization
-  induction n with
-  | zero => exact ⟨t, rfl, Or.inl ht⟩
-  | succ n ih =>
-    obtain ⟨r, e, hr⟩ := ih
-    refine ⟨r ^ 2 + x, by rw [Function.iterate_succ_apply', e, fc_eq]; push_cast; ring, ?_⟩
-    rcases hr with hr | hr | hr
-    · exact Or.inr (Or.inl (m1 hr))
-    · exact Or.inr (Or.inr (m2 hr))
-    · exact Or.inl (m3 hr)
-
-/-- **The rays at a fixed point do not suffice**: `x` does not satisfy the hypotheses of the theorem of Yoccoz, since `f³(0)` is in all the critical pieces
-of every puzzle of rays at a fixed point. -/
-theorem not_yoccozParam (h : ThreeTip x) : ¬ YoccozParam (x : ℂ) := by
-  rintro ⟨hc, d, q, m, p, ρ, hρ, -, -, -, -, -, -, hfin, -⟩
-  obtain ⟨n, hn⟩ := hfin 3 (by norm_num)
-  refine hn ?_
-  obtain ⟨m1, m2, m3, o1, o2, o3⟩ := h.renormalization
-  obtain ⟨e1, ⟨z2, z2'⟩, ⟨z3, z3'⟩, ⟨z4, z4'⟩, z5, z5'⟩ := h.bounds
-  obtain ⟨x1, x2⟩ := h.mem
-  rw [iterate_eq_rorb]
-  refine (isPreconnected_Icc.image (fun t : ℝ => (t : ℂ)) Complex.continuous_ofReal.continuousOn).subset_connectedComponentIn
-    (s := (fun t : ℝ => (t : ℂ)) '' Icc (-rorb x 3) (rorb x 3)) ⟨0, ⟨by linarith, o2.le⟩, Complex.ofReal_zero⟩ ?_ ⟨rorb x 3, ⟨by linarith, le_rfl⟩, rfl⟩
-  rintro _ ⟨t, ht, rfl⟩
-  have hK : ∀ k, (fc (x : ℂ))^[k] (t : ℂ) ∈ K (x : ℂ) := fun k => by
-    refine iterate_mem_K (show (t : ℂ) ∈ K (x : ℂ) from ⟨2, fun n => ?_⟩)
-    obtain ⟨r, e, hr⟩ := h.orbit_mem ht n
-    show ‖(fc (x : ℂ))^[n] (t : ℂ)‖ ≤ 2
-    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_le]
-    rcases hr with hr | hr | hr <;> constructor <;> linarith [hr.1, hr.2]
-  refine PuzzleBase.mem_domain_of_mem_K _ (hK 0) fun hΓ => ?_
-  have hα := d.Γ_inter_K (isInvBottcher_psiU hc) hΓ (hK n)
-  obtain ⟨r, e, hr⟩ := h.orbit_mem ht n
-  have hfix : r ^ 2 + x = r := by
-    have := d.fixed
-    rw [← hα, e, fc_eq] at this
-    exact_mod_cast this
-  rcases hr with hr | hr | hr
-  · have := (m1 hr).2
-    simp only [hfix] at this
-    linarith [hr.1]
-  · have := (m2 hr).1
-    simp only [hfix] at this
-    linarith [hr.2]
-  · have := (m3 hr).2
-    simp only [hfix] at this
-    linarith [hr.1]
+/-- **The rays at a fixed point do not suffice**: `x` does not satisfy the hypotheses of the theorem of Yoccoz. -/
+theorem not_yoccozParam (h : ThreeTip x) : ¬ YoccozParam (x : ℂ) := h.renormalization.not_yoccozParam
 
 end ThreeTip
 

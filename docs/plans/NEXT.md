@@ -8,16 +8,13 @@ This file names the one plan to work on. It is short on purpose: the mathematics
   `lake build` works there (5 min 13 s with 14 threads, Mathlib ready), and `AxiomCheck.lean` checks the axioms of the three theorems at every build. Nothing of it is required in `lakefile.lean` here.
   L1c is done but for the bridge to `QcEmbedding`: CI on GitHub is green from a fresh clone, 14 min 11 s (`lake exe cache get` 1 min 30 s, `lake build` 12 min 37 s).
 * **Doubt:** the theorem alone is not the straightening: the surgery is missing, and our `QcEmbedding` is `C¹` while the solution is only in `W^{1,2}_loc`.
-* **Next step:** R8 of [`finitely_renormalizable.md`](finitely_renormalizable.md): uncountably many renormalizable real c with an **infinite critical orbit** that satisfy the hypotheses of (B). It does not need the port, and it is ready to start:
-  R1 to R7 are done (updates 201 to 205), the first renormalizable example is `exists_threeTip_parameterRealization` in `Mlc/Research/RealThreeCycle.lean`. Ready tools: `ThreeCycle.realSystem`, `RealSystem.nonempty_parameterRealization`. Missing:
-  1. the cycle q₁, q₂, q₃ on an interval of x, continuous in x (at one x: `ThreeTip.exists_cycle`);
-  2. the itineraries of z_{3k} by nested intervals (pattern: `exists_stage_step` in `YoccozExample.lean`);
-  3. the infinite orbit and the uncountability (pattern: the end of `YoccozExample.lean`).
-
-  Stop rule for R8: two sessions, 0 used.
-* **Later, in this order (the owner's choice):** an independent reading of the proof of updates 199 and 204 with a literature search; the classical translation of the hypotheses of update 199, first that the parameters of update 200 have no indifferent cycle.
+* **Done:** R8 of [`finitely_renormalizable.md`](finitely_renormalizable.md) (update 206, 2026-12-25): uncountably many renormalizable real c with an infinite critical orbit that satisfy the hypotheses of (B)
+  (`not_countable_renormalizable_parameterRealization` in `Mlc/Research/RealThreeOrbit.lean`). So R1 to R8 are done, and that plan is finished; its section 3e has what R8 found.
+* **Next step (the owner's order):** an independent reading of the proof of updates 199 and 204, with a literature search: is this transfer to the parameter plane (cut-offs and energy, no holomorphic motion) known, and does each step hold on paper?
+  Start from [`yoccoz_theorem_proof.md`](yoccoz_theorem_proof.md) and sections 2 to 3b of `finitely_renormalizable.md`. The axioms are checked, so the point is the statements (do they say what the report says?) and the literature.
+* **After it:** the classical translation of the hypotheses of update 199, first that the parameters of updates 200 and 206 have no indifferent cycle.
   Also: L2 and L3 of the plan (the other repositories; the inventory of `Mlc/Foundations/` against Tau Ceti and Mathlib).
 * **For all the work:** look into the libraries before you prove something from scratch; see `AGENTS.md`.
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
 * **Waiting for the owner:** whether to tell the author of `no-wandering-domains` about the port (section 6, point 6). It blocks nothing.
-* **State:** the next update is 206. The branch `lemma_t_renormalizable` (called `lemma_t_misiurewicz` before 2026-12-25; the finished plans use the old name) is not merged; the owner opens the pull request.
+* **State:** the next update is 207. The branch `lemma_t_renormalizable` (called `lemma_t_misiurewicz` before 2026-12-25; the finished plans use the old name) is not merged; the owner opens the pull request.

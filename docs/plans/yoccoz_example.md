@@ -88,6 +88,6 @@ Standard axioms; `Mlc/Research/YoccozReal.lean` (X1–X3) and `Mlc/Research/Yocc
 * The start of section 3 is explicit: k = 2 and the interval [−2, −1.92], where F_1 < α, F_2, F_3 > −α, F_4(−2) = 2 and F_4(−1.92) < 0.
 * The state is stronger: F_n goes from 0 to −α **and stays in [0, −α]**. Without a bound of this kind the letters at the time n and n + 1 are not controlled; the sketch did not say this.
 * The case z_j = 0 needs no separate argument. If z_j = α, then all later points are α < 0, but z_n ≥ 0 at the start of every block.
-* The infinite orbit: infinitely many blocks ABC, and arbitrarily long runs of AC. The letters determine the sequence of the blocks (`Itin.unique`), so the set is uncountable.
+* The infinite orbit: infinitely many blocks ABC, and arbitrarily long runs of AC. The letters determine the sequence of the blocks (`BlockFamily.Itin.unique` since update 206), so the set is uncountable.
 
 **Not in Lean:** that these c have no indifferent cycle, and that they are not renormalizable in the usual sense.
