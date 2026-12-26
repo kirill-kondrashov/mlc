@@ -287,6 +287,26 @@ theorem closure_piece_disjoint (h : RealSystem x σ θ a p) (hρ : 0 < ρ) {t : 
   obtain ⟨j, hj⟩ := ht i
   exact h.not_mem_component hj (by push_cast at h1 ⊢; exact h1)
 
+omit [Finite I] in
+/-- At least two rays land at every landing point. -/
+lemma two (h : RealSystem x σ θ a p) (i : I) : ∃ j, (a j : ℂ) = a i ∧ ∀ l : ℤ, θ j ≠ θ i + l := by
+  -- the other ray of the pair
+  obtain ⟨φ, p0, p1, ⟨j, k, e, hj⟩, ⟨j', k', e', hj'⟩, m, hm | hm⟩ := h.half i
+  · refine ⟨j', by rw [hj'], fun l hl => ?_⟩
+    have : (2 : ℝ) * φ = ((-(k' + l + m) : ℤ) : ℝ) := by push_cast; linarith
+    have h3 : (0 : ℝ) < ((-(k' + l + m) : ℤ) : ℝ) := by rw [← this]; linarith
+    have h4 : ((-(k' + l + m) : ℤ) : ℝ) < ((1 : ℤ) : ℝ) := by rw [← this]; push_cast; linarith
+    have h5 : (0 : ℤ) < -(k' + l + m) := by exact_mod_cast h3
+    have h6 := Int.cast_lt.1 h4
+    omega
+  · refine ⟨j, by rw [hj], fun l hl => ?_⟩
+    have : (2 : ℝ) * φ = ((k + l + m : ℤ) : ℝ) := by push_cast; linarith
+    have h3 : (0 : ℝ) < ((k + l + m : ℤ) : ℝ) := by rw [← this]; linarith
+    have h4 : ((k + l + m : ℤ) : ℝ) < ((1 : ℤ) : ℝ) := by rw [← this]; push_cast; linarith
+    have h5 : (0 : ℤ) < k + l + m := by exact_mod_cast h3
+    have h6 := Int.cast_lt.1 h4
+    omega
+
 /-- **Lemma T from the order on the line**, and every cycle is repelling. Let the critical orbit of the real `x` miss the landing points; for `j ≥ 1` let a point of `Γ ∪ -Γ` be between
 some `z_n` and `z_{n+j}`; and infinitely often let `z_j` be a point as in `closure_piece_disjoint`. -/
 theorem parameterRealization_and_repelling [Nonempty I] (h : RealSystem x σ θ a p) (h0 : ∀ n i, rorb x n ≠ a i)
@@ -298,23 +318,7 @@ theorem parameterRealization_and_repelling [Nonempty I] (h : RealSystem x σ θ 
     rw [iterate_eq_rorb] at hm
     obtain ⟨i, hi⟩ := h.real_mem_graph hm
     exact h0 N i hi
-  have htwo : ∀ i, ∃ j, (a j : ℂ) = a i ∧ ∀ l : ℤ, θ j ≠ θ i + l := fun i => by
-    -- the other ray of the pair
-    obtain ⟨φ, p0, p1, ⟨j, k, e, hj⟩, ⟨j', k', e', hj'⟩, m, hm | hm⟩ := h.half i
-    · refine ⟨j', by rw [hj'], fun l hl => ?_⟩
-      have : (2 : ℝ) * φ = ((-(k' + l + m) : ℤ) : ℝ) := by push_cast; linarith
-      have h3 : (0 : ℝ) < ((-(k' + l + m) : ℤ) : ℝ) := by rw [← this]; linarith
-      have h4 : ((-(k' + l + m) : ℤ) : ℝ) < ((1 : ℤ) : ℝ) := by rw [← this]; push_cast; linarith
-      have h5 : (0 : ℤ) < -(k' + l + m) := by exact_mod_cast h3
-      have h6 := Int.cast_lt.1 h4
-      omega
-    · refine ⟨j, by rw [hj], fun l hl => ?_⟩
-      have : (2 : ℝ) * φ = ((k + l + m : ℤ) : ℝ) := by push_cast; linarith
-      have h3 : (0 : ℝ) < ((k + l + m : ℤ) : ℝ) := by rw [← this]; linarith
-      have h4 : ((k + l + m : ℤ) : ℝ) < ((1 : ℤ) : ℝ) := by rw [← this]; push_cast; linarith
-      have h5 : (0 : ℤ) < k + l + m := by exact_mod_cast h3
-      have h6 := Int.cast_lt.1 h4
-      omega
+  have htwo := h.two
   have hfin : ∀ j, 1 ≤ j → ∃ n, (fc (x : ℂ))^[j] 0 ∉ (h.system.base one_pos).piece n 0 := fun j hj => by
     by_contra hcon
     push Not at hcon

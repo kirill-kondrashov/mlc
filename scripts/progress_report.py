@@ -258,6 +258,7 @@ THREE_CYCLE_RAYS_THEOREM = re.compile(r"^\s*theorem\s+realSystem\b", re.MULTILIN
 THREE_TIP_THEOREM = re.compile(r"^\s*theorem\s+exists_threeTip_parameterRealization\b", re.MULTILINE)
 THREE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_renormalizable_parameterRealization\b", re.MULTILINE)
 TWO_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_two_parameterRealization\b", re.MULTILINE)
+REAL_NOT_RENORMALIZABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_not_realRenormalizable\b", re.MULTILINE)
 CYCLES_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+allCyclesRepelling\b", re.MULTILINE)
 SATURATED_THEOREM = re.compile(r"^\s*theorem\s+GraphFamily\.sat_of_odd\b", re.MULTILINE)
 RAY_SYSTEM_SAT_THEOREM = re.compile(r"^\s*theorem\s+sat\b", re.MULTILINE)
@@ -1646,6 +1647,9 @@ PROGRESS_MILESTONES = (
     ("Uncountably many real parameters in the satellite copy of period 2, with an infinite critical orbit, satisfy the hypotheses of the theorem for "
      "preperiodic rays, with eight rays, and not those of the theorem of Yoccoz for the rays at a fixed point",
      TWO_ORBIT_THEOREM, 1),
+    ("Lemma T at every real parameter of M that is not renormalizable on the intervals of the real line, by the rays at the fixed point α and at one or two more "
+     "real cycles",
+     REAL_NOT_RENORMALIZABLE_THEOREM, 1),
     ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
      "(H. Cartan), by the theorem of Montel",
      SELF_MAP_THEOREM, 1),

@@ -787,6 +787,15 @@ be the point \(>0\) of the cycle of period \(2\), \(b_1\) the other one, and \(f
 \(f_x^n(0)>e\) is genuine, and this occurs infinitely often (\texttt{PreSystem.closure\_piece\_disjoint}, \texttt{RealPreperiodicSystem.lean}). These \(x\) do not satisfy the hypotheses for the rays at a fixed point
 (\texttt{TwoIntervals.not\_yoccozParam}). That periodic rays do not suffice is \emph{not} claimed: by a numerical test they do, with one more cycle.
 
+\emph{Every real parameter that is not renormalizable} (\texttt{RealNotRenormalizable.lean}, \texttt{nonempty\_parameterRealization\_of\_not\_realRenormalizable}). Lemma~T holds at every real \(x\in M\)
+that is not renormalizable. ``Renormalizable'' means here that for some \(i\ge2\) the map \(f_x^i\) sends an interval \([-b,b]\) into itself and its ends to one of its ends, and that the images of the open
+interval under \(f_x^0,\dots,f_x^{i-1}\) are disjoint; that this agrees with the definition by quadratic-like maps is classical and is not proved. The main case is that all cycles are repelling and the
+critical orbit does not fall on a cycle. Then the graph is all rays at the fixed point \(\alpha\) and at one or two more real cycles. Let \(\psi\) be the inverse branch of \(f_x^2\) that fixes \(\alpha\).
+If \(f_x^k(r)=\alpha\), the intermediate value theorem gives points \(t\) near \(r\) with \(f_x^k(t)=\psi^m(t)\); their cycles go to \(\alpha\) and come back along \(\psi\). For a suitable limit point \(y\) of
+the critical orbit such cycles separate \(-y\) from \(-\Gamma\) (\texttt{CoreData.good}), so infinitely many critical rings are genuine. The angles of the rays are not needed
+(\texttt{exists\_realSystem}, \texttt{RealCycleGraph.lean}). The other cases follow from earlier results: a critical orbit that falls on a repelling cycle, an indifferent cycle, and an attracting cycle, where \(x\) is
+in the interior of \(M\). This is a part of the theorem of Yoccoz. The finitely renormalizable real \(x\) are not done.
+
 
 \section{Expected methods}\label{sec:methods}
 

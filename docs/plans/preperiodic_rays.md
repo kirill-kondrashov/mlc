@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Of section 8 (real c) the case p = 1 is in Lean (update 214, section 9).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -198,7 +198,7 @@ So the table of section 5 says only that the cycles of α and β do not suffice;
 
 ## 8. Real c: periodic rays suffice
 
-*Written 2026-12-26 by an AI agent (Claude); no human reader; not in Lean. Re-read line by line on the same day, also by an AI agent: no error found; 8.6 had left out two steps, which are now written out.*
+*Written 2026-12-26 by an AI agent (Claude); no human reader; the case p = 1 is in Lean (section 9). Re-read line by line on the same day, also by an AI agent: no error found; 8.6 had left out two steps, which are now written out.*
 
 **Proposition (E).** Let c ∈ M be real and at most finitely renormalizable, with all cycles repelling, and let 0 not fall on a repelling cycle. Then the hypotheses 1 to 3 of Theorem (B) hold for a graph of all rays at finitely many real **periodic** cycles. So for real c Part II needs no preperiodic rays, no 3′, and not the sketch 4.5.
 
@@ -268,3 +268,31 @@ A first test would be c in the 1/3-limb (q = 3), with the pieces found from exte
 * `hB`: infinitely often −z_n is cut off from every point of −Γ by a point of Γ. This is (∗): −z_n ∈ (u, v), and −Γ has no point in [u, v].
 
 So what is left for Lean is 8.1 and 8.3 to 8.6 on the line, and a `RealSystem` for given real repelling cycles (update 179 gives the rays; that they come in conjugate pairs is to be checked).
+
+## 9. Section 8 in Lean
+
+Decided by the owner on 2026-12-26: first p = 1, then every finitely renormalizable real c.
+
+| step | content | where |
+|---|---|---|
+| E1, **done** (214) | the system of all rays at finitely many real cycles, without their angles; cuts at every depth; Lemma T from the order on the line | new `RealCycleGraph.lean`: `exists_realSystem`, `RealSystem.not_mem_piece`, `parameterRealization_of_real_cycles` |
+| E2, **done** (214) | 8.1 for p = 1: f(t) = t² − a − a², the branch ψ, ψ^m → −a | new `RealNotRenormalizable.lean`: `CoreData`, `psiR`, `tendsto_iter` |
+| E3, **done** (214) | 8.3 to 8.5: a limit point in (−a, a), the cycles, the two cases | `exists_clust`, `exists_cyc`, `good_inner`, `good_outer`, `good_center`, `good` |
+| E4, **done** (214) | 8.6 | `RealRenormalizable`, `exists_cut_of_not_renormalizable` |
+| E5, **done** (214) | the theorem for p = 1, and without the hypothesis on the cycles | `nonempty_parameterRealization_of_real_not_renormalizable`, `nonempty_parameterRealization_of_not_realRenormalizable` |
+| E6 | every finitely renormalizable real c: E2 to E4 for Q = f^p on the last interval | not started |
+
+**Changes to the proof on paper.**
+
+* *`hf` of `RealSystem.parameterRealization_and_repelling` is stronger than the condition 2* and does not follow directly from 8.6: it asks for a separation by ±Γ at depth 1, but a point s between 0 and z_j can fall on Γ after n steps while z_n and z_{n+j} are on one side of ±Γ (f^n folds the segment).
+  So E1 has the cuts at every depth: the pair of rays at s, from `exists_lands_of_iterate`. The remark at the end of 8.9 is corrected by this.
+* 8.5 (ii) uses the intermediate value theorem for f^k − ψ^m on each side of −y, in place of the inverse branch h and its fixed point. It needs only one point w near −y with f^k(w) > −a. The same lemma gives the cycles O_m of 8.3 (r = a, k = 2).
+* In Case 1 the neighbours are not needed: u < v in Γ with no point of Γ in (−v, −u) suffice. In 8.5 (i) it is not needed that ω(0) is infinite.
+* 8.6: Q^i(b) = ±b for the end b follows from f(Γ) ⊆ Γ alone; no accumulation argument.
+* (F1) and (F3) are identities for a quadratic polynomial at p = 1. For E6 they need that the cycles are repelling, as in 8.1.
+
+**Libraries searched (2026-12-26).** Mathlib: `Function.IsPeriodicPt`, `isFixedPt_of_tendsto_iterate`, `tendsto_atTop_ciInf`, `IsCompact.exists_mapClusterPt_of_frequently`, `intermediate_value_uIcc`, `Set.Finite.preimage'` (all used). Nothing on unimodal maps, kneading sequences or renormalization of
+interval maps in Mathlib or Tau Ceti by name. From the repository: `exists_ray_lands_of_repelling`, `exists_lands_of_iterate`, `RealSystem`, `mandelbrot_real_slice`, `exists_cycle_continuation`, `mem_mandelbrot_of_attracting`, `nonempty_parameterRealization_of_falls_repelling`, `nonempty_parameterRealization_of_indifferent_cycle`.
+
+**For E6.** E1 stays as it is. `exists_cut_of_not_renormalizable` is for f and has to be done for f^p, with the return times that are not multiples of p. In E2 and E3 the formulas of `CoreData` are used only in the first lemmas (`rq_lt`, `lt_neg_a`, `gt_neg_a`, `lt_sq`, `sq_lt_sq`, `mem_core` and the bounds of ψ);
+the rest uses only these. So the first step is to make these lemmas the fields of a structure for an even unimodal map Q on [−B, B], and to prove them for f^p from "all cycles are repelling".

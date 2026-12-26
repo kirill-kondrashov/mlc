@@ -139,6 +139,8 @@ NEST_ROOTS = (
     "MLC.Quadratic.exists_threeTip_parameterRealization",
     "MLC.Quadratic.not_countable_renormalizable_parameterRealization",
     "MLC.Quadratic.not_countable_two_parameterRealization",
+    "MLC.Quadratic.nonempty_parameterRealization_of_not_realRenormalizable",
+    "MLC.Quadratic.not_realRenormalizable_neg_two",
     "MLC.Quadratic.YoccozParam.allCyclesRepelling",
     "MLC.Quadratic.AllCyclesRepelling.not_hasIndifferentCycle",
 )

@@ -156,6 +156,8 @@ import Mlc.Research.RealThreeCycle
 import Mlc.Research.RealThreeOrbit
 import Mlc.Research.RealPreperiodicSystem
 import Mlc.Research.RealTwoOrbit
+import Mlc.Research.RealCycleGraph
+import Mlc.Research.RealNotRenormalizable
 import Mlc.Research.MainCardioid
 import Mlc.Research.CardioidRetraction
 import Mlc.Research.Cusp
