@@ -77,12 +77,6 @@ structure RealCycles (x : ℝ) (P : Set ℝ) : Prop where
   per : ∀ t ∈ P, ∃ n, 1 ≤ n ∧ (rq x)^[n] t = t
   beta : ∀ t ∈ P, rq x t = t → t < 0
 
-lemma RealCycles.union {P Q : Set ℝ} (hP : RealCycles x P) (hQ : RealCycles x Q) : RealCycles x (P ∪ Q) where
-  fin := hP.fin.union hQ.fin
-  maps t ht := ht.imp (hP.maps t) (hQ.maps t)
-  per t ht := ht.elim (hP.per t) (hQ.per t)
-  beta t ht := ht.elim (hP.beta t) (hQ.beta t)
-
 /-- `P` and `-P` are disjoint, if `0 ∉ P`. -/
 lemma RealCycles.neg_not_mem {P : Set ℝ} (hP : RealCycles x P) (h0 : (0 : ℝ) ∉ P) {t : ℝ} (ht : t ∈ P) : -t ∉ P := by
   intro ht'

@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Of section 8 (real c) the case p = 1 is in Lean (update 214, section 9).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Section 8 (real c) is in Lean too (updates 214 and 215, section 9).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -198,7 +198,7 @@ So the table of section 5 says only that the cycles of α and β do not suffice;
 
 ## 8. Real c: periodic rays suffice
 
-*Written 2026-12-26 by an AI agent (Claude); no human reader; the case p = 1 is in Lean (section 9). Re-read line by line on the same day, also by an AI agent: no error found; 8.6 had left out two steps, which are now written out.*
+*Written 2026-12-26 by an AI agent (Claude); no human reader; it is in Lean (section 9). Re-read line by line on the same day, also by an AI agent: no error found; 8.6 had left out two steps, which are now written out.*
 
 **Proposition (E).** Let c ∈ M be real and at most finitely renormalizable, with all cycles repelling, and let 0 not fall on a repelling cycle. Then the hypotheses 1 to 3 of Theorem (B) hold for a graph of all rays at finitely many real **periodic** cycles. So for real c Part II needs no preperiodic rays, no 3′, and not the sketch 4.5.
 
@@ -280,7 +280,7 @@ Decided by the owner on 2026-12-26: first p = 1, then every finitely renormaliza
 | E3, **done** (214) | 8.3 to 8.5: a limit point in (−a, a), the cycles, the two cases | `exists_clust`, `exists_cyc`, `good_inner`, `good_outer`, `good_center`, `good` |
 | E4, **done** (214) | 8.6 | `RealRenormalizable`, `exists_cut_of_not_renormalizable` |
 | E5, **done** (214) | the theorem for p = 1, and without the hypothesis on the cycles | `nonempty_parameterRealization_of_real_not_renormalizable`, `nonempty_parameterRealization_of_not_realRenormalizable` |
-| E6 | every finitely renormalizable real c: E2 to E4 for Q = f^p on the last interval | not started |
+| E6, **done** (215) | every finitely renormalizable real c: E2 to E4 for Q = ±f^p on the last interval | new `RealCoreMap.lean` (`CoreMap`, `CoreMap.good`: E2 and E3 for an abstract map) and `RealFinitelyRenormalizable.lean` (`RestrictiveInterval`, `exists_coreMap`, `exists_cut`, `nonempty_parameterRealization_of_realFinitelyRenormalizable`); `RealNotRenormalizable.lean` is now the corollary p = 1 |
 
 **Changes to the proof on paper.**
 
@@ -294,5 +294,15 @@ Decided by the owner on 2026-12-26: first p = 1, then every finitely renormaliza
 **Libraries searched (2026-12-26).** Mathlib: `Function.IsPeriodicPt`, `isFixedPt_of_tendsto_iterate`, `tendsto_atTop_ciInf`, `IsCompact.exists_mapClusterPt_of_frequently`, `intermediate_value_uIcc`, `Set.Finite.preimage'` (all used). Nothing on unimodal maps, kneading sequences or renormalization of
 interval maps in Mathlib or Tau Ceti by name. From the repository: `exists_ray_lands_of_repelling`, `exists_lands_of_iterate`, `RealSystem`, `mandelbrot_real_slice`, `exists_cycle_continuation`, `mem_mandelbrot_of_attracting`, `nonempty_parameterRealization_of_falls_repelling`, `nonempty_parameterRealization_of_indifferent_cycle`.
 
-**For E6.** E1 stays as it is. `exists_cut_of_not_renormalizable` is for f and has to be done for f^p, with the return times that are not multiples of p. In E2 and E3 the formulas of `CoreData` are used only in the first lemmas (`rq_lt`, `lt_neg_a`, `gt_neg_a`, `lt_sq`, `sq_lt_sq`, `mem_core` and the bounds of ψ);
-the rest uses only these. So the first step is to make these lemmas the fields of a structure for an even unimodal map Q on [−B, B], and to prove them for f^p from "all cycles are repelling".
+**E6 (update 215).** `CoreData` of update 214 is replaced by the structure `CoreMap g ψ a B`, so the names `CoreData`, `psiR` and `exists_cut_of_not_renormalizable` in the rows E2 to E4 are now `CoreMap`, its argument ψ, and `exists_cut`.
+The hypothesis is on the line only: the periods of the restrictive intervals are bounded (`RealFinitelyRenormalizable`). Changes to the proof on paper:
+
+* *The return times that are not multiples of p* (8.6) need no argument of their own. `exists_cut` works with f and not with f^p: if 0 is not cut off, it gives a restrictive interval of the period i, the first return time. As f^i(0) ∈ (−a, a), i is not in
+  1, …, p − 1 (the images of the interval are disjoint) and not p (|Q(0)| > a). So i > p, against the choice of p. That p divides i is not needed.
+* (F1) and (F3) are one lemma (`lt_of_monotoneOn`): an increasing map with a fixed right end and only repelling fixed points on [s, r] satisfies h(s) < s.
+* (F2): if x_2 ≤ a, then [−a, a] is restrictive of the period 2p. That the images are disjoint uses that f^k, k < p, is one-to-one on each half of the last interval (`RestrictiveInterval.abs_eq`).
+* ψ is defined on the line as the inverse of an extension of Q² (`exists_inverse`), so its iterates need no domain.
+
+Libraries searched: Mathlib has `StrictMono.orderIsoOfSurjective`, `hasDerivAt_iff_tendsto_slope`, `HasDerivAt.comp_ofReal`, `Nat.findGreatest` (all used); nothing on unimodal or renormalizable interval maps by name (as in update 214).
+
+**What is left on the real line:** the infinitely renormalizable real c. There no finite set of rays suffices for the puzzle to separate the critical orbit from 0, so nothing here applies; the known proofs use complex bounds.

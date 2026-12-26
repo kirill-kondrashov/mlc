@@ -792,9 +792,16 @@ that is not renormalizable. ``Renormalizable'' means here that for some \(i\ge2\
 interval under \(f_x^0,\dots,f_x^{i-1}\) are disjoint; that this agrees with the definition by quadratic-like maps is classical and is not proved. The main case is that all cycles are repelling and the
 critical orbit does not fall on a cycle. Then the graph is all rays at the fixed point \(\alpha\) and at one or two more real cycles. Let \(\psi\) be the inverse branch of \(f_x^2\) that fixes \(\alpha\).
 If \(f_x^k(r)=\alpha\), the intermediate value theorem gives points \(t\) near \(r\) with \(f_x^k(t)=\psi^m(t)\); their cycles go to \(\alpha\) and come back along \(\psi\). For a suitable limit point \(y\) of
-the critical orbit such cycles separate \(-y\) from \(-\Gamma\) (\texttt{CoreData.good}), so infinitely many critical rings are genuine. The angles of the rays are not needed
+the critical orbit such cycles separate \(-y\) from \(-\Gamma\) (\texttt{CoreMap.good}), so infinitely many critical rings are genuine. The angles of the rays are not needed
 (\texttt{exists\_realSystem}, \texttt{RealCycleGraph.lean}). The other cases follow from earlier results: a critical orbit that falls on a repelling cycle, an indifferent cycle, and an attracting cycle, where \(x\) is
-in the interior of \(M\). This is a part of the theorem of Yoccoz. The finitely renormalizable real \(x\) are not done.
+in the interior of \(M\). This is a part of the theorem of Yoccoz.
+
+\emph{Every finitely renormalizable real parameter} (\texttt{RealFinitelyRenormalizable.lean}, \texttt{nonempty\_parameterRealization\_of\_realFinitelyRenormalizable}). Lemma~T holds at every real \(x\in M\)
+for which the periods \(i\) of the intervals \([-b,b]\) as above are bounded; the last result is the case that only \(i=1\) occurs. Let \(p\) be the largest period. On its interval the map \(g=f_x^p\) or
+\(g=-f_x^p\) is even and increases on \([0,b]\). If all cycles are repelling, then \(g\) has one fixed point \(-a\) inside, \(g(t)<t\) for \(-a<t<b\), and \(g^2(t)>t\) for \(-a<t\le0\); as \(p\) is the
+largest period, \(g^2(0)>a\) (\texttt{exists\_coreMap}). The proof of the last result uses only these properties (\texttt{CoreMap}, \texttt{RealCoreMap.lean}), so it gives cycles of \(g\); the graph is all rays at the
+cycles of \(f_x\) through them. If the critical orbit were not separated from \(0\), there would be an interval of a period larger than \(p\) (\texttt{exists\_cut}). No quadratic-like map is used. That the definition
+on intervals agrees with the one by quadratic-like maps is classical and is not proved. The infinitely renormalizable real \(x\) are not done.
 
 
 \section{Expected methods}\label{sec:methods}
