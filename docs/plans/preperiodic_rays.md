@@ -433,6 +433,65 @@ the rays at α exist, because the ray 0 lands at the other fixed point β, and e
 * The parameters of section 2, point 1 (3 fails and 0 is not recurrent) are now covered in the form 1 and 2; that a given one has 2 is not in Lean.
 * Not proved: that `AlphaRenormalizable` is the same as "renormalizable" (classical, for parameters with repelling cycles).
 
+**8.14 Every p, without renormalization theory** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+
+**Theorem (K).** Let c ∈ M, and let Γ be finitely many periodic rays that land at repelling points, at least two at every point, with the conditions 1 and 2 of Theorem (C). Then Lemma T holds at c.
+
+So 3, 3* and 3′ are not needed for any graph, and neither is (G): no good satellite, no cycle O_i, no quadratic-like map. The same proof works for saturated preperiodic rays. What is left of "finitely renormalizable" is only 2: *some* finite graph of rays separates every z_j, j ≥ 1, from 0.
+
+*Proof.* By (H) there is m ≥ 1 with 𝒩_m infinite. If 0 is not recurrent for Γ: 3′. Let 0 be recurrent: every P_n(0) contains z_j with j as large as we like. We show 3* for this m: Σ w(q) over q ∈ 𝒩_m is infinite, where w(q) = 2^{−#{1 ≤ j ≤ q−e : z_j ∈ P_{q−j}(0)}} with a fixed e (this is `countS`).
+Then Theorem (C) with 3* applies. This is the counting of Branner, Hubbard and Yoccoz for the rings P_p(0) ∖ P_{p+m}(0) in place of P_p(0) ∖ P_{p+1}(0).
+
+*Notation.* V = P_p(0), V′ = P_{p+m}(0). N ≥ 1 is a **child time** of p, and q = p + N a **child**, if z_N ∈ V′ and z_j ∉ P_{q−j}(0) for 0 < j < N. p is **excellent** if no z_j, j ≥ 1, is in V ∖ V′. *Shadow rule* (`RuleT`): z_i ∈ P_s(0), t ≤ s implies P_{s−t}(z_{i+t}) = P_{s−t}(z_t).
+By 2 there is p₀ ≥ 1 with **z_r ∉ P_{p₀}(0) for 0 < r < m**. This is the only new point against m = 1. Let p ≥ p₀.
+
+*(A) Preimages.* Let z_j ∉ P_{q−j}(0) for 0 < j < N, q = p + N; z_N ∈ P_e(0), e ≥ p; w = z_i ∈ P_q(0), and z_{i+N} ∈ P_e(0). Then w ∈ P_{e+N}(0). *(f^{N−1} is one-to-one on P_{q−1}(c), so f(w) and c are in one piece of depth e+N−1; its preimage is P_{e+N}(0).)* From `RuleA`, by induction on e.
+
+*(B) The first return N₁ to V′ is a child time.* Let 0 < j < N₁ and z_j ∈ P_{p+N₁−j}(0). If N₁ − j ≥ m, then z_j ∈ V′, against the choice of N₁. If r = N₁ − j < m, then by the shadow rule z_r ∈ P_p(z_{N₁}) = P_p(0), against p ≥ p₀.
+
+*(C) Children.*
+* w(q) ≥ w(p)/2: for j < N nothing is counted, j = N counts one, and for j > N the shadow rule gives the count of p.
+* A child has one parent: if p + N = p′ + N′ and N < N′, then z_N ∈ P_p(0) = P_{q−N}(0), against the condition for N′.
+* If p ∈ 𝒩_m, then q ∈ 𝒩_m: z_N ∈ P_{p+m}(0) gives P_m(z_{N+p}) = P_m(z_p).
+* If p is excellent, so is q: let z_i ∈ P_q(0). Then z_{i+N} ∈ P_p(z_N) = V, so it is in V′, and (A) with e = p + m gives z_i ∈ P_{q+m}(0).
+
+*(D) If the child q = p + N, N = N₁, is not excellent, p has a second child.* Let j ≥ 1 be least with z_j ∈ P_q(0) ∖ P_{q+m}(0). By the shadow rule z_{j+N} ∈ V, and by (A) z_{j+N} ∉ V′. Let t > j be the first time after j with z_t ∈ V′.
+* *t > j + N.* Let 0 < i < N and z_{j+i} ∈ V′. If N − i ≥ m, then z_i ∈ V′ by the shadow rule, against the choice of N. If r = N − i < m, then z_i ∈ P_{p+r}(0), so z_N ∈ P_p(z_r), so z_r ∈ V, against p ≥ p₀.
+* *(∗) t − j − N is not in (0, m), if z_{j+N} ∈ P_{p+r}(0) with r = t − j − N:* else z_t ∈ P_p(z_r), so z_r ∈ V.
+* Let i < t be the largest i ≥ 0 with z_i ∈ P_{p+t−i}(0) (i = 0 is allowed), and s = t − i. Then z_l ∉ P_{p+s−l}(0) for 0 < l < s, by the shadow rule and the choice of i.
+* *i ≤ j:* let j < i < t. If t − i ≥ m, then z_i ∈ V′, against the choice of t; if r = t − i < m, then z_r ∈ P_p(z_t) = V. Contradiction.
+* *i ≠ j:* else z_j ∈ P_{p+t−j}(0). If t − j ≥ N + m, then z_j ∈ P_{q+m}(0), a contradiction. If t − j = N + r, 0 < r < m, then z_{j+N} ∈ P_{p+r}(z_N) = P_{p+r}(0), against (∗).
+* *i = 0:* suppose 0 < i < j, and let j′ = j − i. Then z_j ∈ P_{p+t−j}(z_{j′}), and t − j > N, so z_{j′} ∈ P_q(0). As j′ < j, z_{j′} ∈ P_{q+m}(0). If t − j ≥ N + m, then z_j ∈ P_{q+m}(0), a contradiction. If t − j = N + r, 0 < r < m, then z_j ∈ P_{q+r}(0), so z_{j+N} ∈ P_{p+r}(0), against (∗).
+
+So i = 0 and s = t: t is a child time, and t > N.
+
+*(E) If p is excellent, it has two children.* All visits to V are in V′, so t is a child time if t is a return to V and no return t′ < t has z_{t′} ∈ P_{p+t−t′}(0). Let N be the first return, and suppose that it is the only child time. *Claim: for all k ≥ 1 the first k returns are N, 2N, …, kN, and z_N ∈ P_{p+(k−1)N}(0).* Then z_N is in all P_n(0), against 2.
+* k = 1 is clear. Let the claim hold for k, and let t be the next return. As t is no child time, there is 1 ≤ i ≤ k with z_{iN} ∈ P_{p+s}(0), s = t − iN. So up to the time s the returns of z_{iN} are those of 0. Those of z_{iN} are N, …, (k−i)N, s; those of 0 are the multiples of N up to kN ≥ (k−i+1)N. So s = (k−i+1)N and t = (k+1)N.
+* Let V_a = P_{p+aN}(0). z_{iN} ∈ V_{k−i+1}. By the claim and the shadow rule z_{aN} ∈ V_{k−a} ⊆ V_1 for a ≤ k − 1. So (A) with w = z_{(i−1)N}, e = p + (k−i+1)N gives z_{(i−1)N} ∈ V_{k−i+2} for i ≥ 2 (z_N ∈ V_{k−1} ⊆ P_e(0)). After i − 1 steps z_N ∈ V_k. ∎(E)
+
+*The end.* Take p ∈ 𝒩_m, p ≥ p₀. If some p ∈ 𝒩_m, p ≥ p₀, is excellent, all its descendants are excellent and in 𝒩_m, and each has two children by (E). If none is, each has two children by (D), as its first child is in 𝒩_m and not excellent.
+The children are different and have one parent, and the weight of a generation does not go down by (C). So the sum over 𝒩_m is infinite (`tsum_modulus_eq_top_of_binary_family`). ∎
+
+**What follows.** Call c *ray-separable* if some finite graph Γ as in (K) satisfies 2. Then **Lemma T holds at every ray-separable c ∈ M**: if a cycle is not repelling, or 0 falls on a repelling cycle, this is known; else 1 holds, and (K) applies.
+* This contains 8.13 (one cycle of rays at α), Proposition (I), and for real c update 215 up to the translation of "renormalizable".
+* Classically every finitely renormalizable c with repelling cycles, whose 0 does not fall on a cycle, is ray-separable: cycle(α) ∪ cycle(β) of the last renormalization, by (R1), (R2), (R4) and 4.1. **This is now the only place where the theory of renormalization enters**, and it is only a translation of the hypothesis.
+* c that is not ray-separable (infinitely renormalizable, classically) is out of reach of this method.
+
+*Where an error is most likely:* (D), the cases with r < m. They are the only difference from the proof for m = 1, which is in Lean (`tableau_second_child_of_witness`).
+
+*The test.* [`tableau_depth_check.py`](tableau_depth_check.py)` 40 3 <copy>`, the six kinds of copies side by side (39 s): Γ = cycle(α) ∪ cycle(β), m the least depth of 8.12, all depths below 240. Of 3840 parameters 33 are renormalizable again and 217 reached the cut-off (some z_j in P_240(0)); **3590 were tested, 899 of them with m ≥ 2, and no statement failed**:
+
+| statement | cases |
+|---|---|
+| (B) the first return is a child time | 81859 |
+| (C) weight, and one parent | 268208 each |
+| (C) a child of an excellent p is excellent | 220723 |
+| (C) a child of p ∈ 𝒩_m is in 𝒩_m | 17915 |
+| (D) a second child not later than t | 3447 |
+| (E) a second child not later than the return number ⌊h/N⌋ + 2, h the number of n with z_N ∈ P_n(0) | 48231 |
+
+The divergence of the sum is not tested: only finitely many depths are seen.
+
 ## 9. Section 8 in Lean
 
 Decided by the owner on 2026-12-26: first p = 1, then every finitely renormalizable real c.
