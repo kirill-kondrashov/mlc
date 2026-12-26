@@ -1464,8 +1464,8 @@ stages are polygons, with the symmetry group `G = ℤ/2`.
   for i.i.d. rotation numbers with a law `ν` of unbounded support, is the value `1`? Bounded
   support gives `1` by the published bounded-type theory, a heavy enough tail makes the words
   fast; a law between the two puts the mass on slow words, where Problem 4.3 starts.
-* *Note of 27 December 2026.* The next item is the reason why we left this route on 12 December, and it was wrong as a guide: the size of the primitive copies was proved directly
-  (Jaswal), without Conjecture 3.6 and Problem 4.3, and the necklace statement is now a theorem for `M` (`MLC.Necklace.necklace`, `MlcUnconditional/Necklace.lean`).
+* *Note of 27 December 2026.* The words "no shortcut" above (30 November) and the next item are the reason why we left this route, and they were wrong as a guide: the size of the primitive copies was proved
+  directly (Jaswal, [hexagon:2612.06496](https://hexagonmath.org/pdf/2612.06496v1), Theorem 1.1), without Conjecture 3.6 and Problem 4.3, and the necklace statement is now a theorem for `M` (`MLC.Necklace.necklace`, `MlcUnconditional/Necklace.lean`).
 * *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
   is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
   need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem

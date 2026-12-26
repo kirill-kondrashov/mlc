@@ -52,9 +52,9 @@
 \noindent
 \textbf{The conjecture is proved, and this project is closed (26 December 2026).} A Lean~4 proof of MLC without hypotheses, by Kaarel Kurik after preprints of Manvir Jaswal, is
 \href{https://github.com/KaarelKurik/mandelbrot-mlc}{KaarelKurik/mandelbrot-mlc}, registered as
-\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}. The priority is theirs, and this project did not prove the conjecture. What it lacked is the local connectivity of
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}. The proof on paper is Jaswal's \href{https://doi.org/10.5281/zenodo.25542974}{\emph{The Mandelbrot set is locally connected}} (first version 20~December 2026). The priority is theirs, and this project did not prove the conjecture. What it lacked is the local connectivity of
 \(M\) at the parameters with an infinite tower of renormalizations; MLC is equivalent to this part (\texttt{MissingPart.lean}, \texttt{locallyConnectedSpace\_iff\_missingPart}). The conjecture was closed by a statement of the necklace kind, that is by estimates of the size of the small copies of \(M\), and not by a solution of Problems~4.3 and~4.4;
-this project had the necklace statement on 30~November and left it on 12~December for the two problems (Section~\ref{sec:wrong-turn}).
+this project had the necklace statement on 30~November, judged on the same day that it was no shortcut, and turned to the two problems on 12~December (Section~\ref{sec:wrong-turn}).
 The repository uses their proof as a dependency: \texttt{MlcUnconditional.lean} closes the missing part with it and derives \texttt{LocallyConnectedSpace MLC.mandelbrotSet}, without the two open inputs of the reduction below. The file \texttt{README.md} compares the two proofs and says what was checked and
 which steps this project missed. The rest of the report describes the project as it was when it was closed.
 
@@ -1263,12 +1263,16 @@ parameter plane, and not through Problems~4.3 and~4.4. This project had the form
 \end{enumerate}
 
 \emph{How this project left it.} The statement, its equivalence with MLC and the area argument are from 30~November 2026 (update~51); the satellite chains are from 9 and 10~December
-(updates~56, 57 and 60 to~62). On 12~December the roadmap records a switch to Problems~4.3 and~4.4 (commit \texttt{9b690771}). Updates~96 to~118 are steps towards these problems, and none of them
+(updates~56, 57 and 60 to~62). The decision against it was made on the first day: the roadmap of 30~November says that the finiteness of the large copies is equivalent to
+MLC ``and no shortcut''. On 12~December the roadmap records a switch to Problems~4.3 and~4.4 (commit \texttt{9b690771}). Updates~96 to~118 are steps towards these problems, and none of them
 gave a bound of the kind that the problems ask for. On 19 and 20~December the necklace came back only as numerical evidence and heuristics for the two problems; after that the work was on local
-connectivity at the parameters without an infinite tower. The preprints appeared on 21 to 23~December.
+connectivity at the parameters without an infinite tower. The first versions of the preprints appeared on Zenodo on 18 to 20~December; our last literature search, on 19~December, covered only arXiv
+and missed them.
 
 \emph{Why.} The roadmap called the necklace statement ``MLC in another form'', and it took over the expectation of the survey that the size estimate (Conjecture~1.2) needs the hyperbolicity of the
-Molecule renormalization, and so Problem~4.3. We did not look for a direct estimate of the size of the copies. For the primitive copies the preprints prove one.
+Molecule renormalization, and so Problem~4.3. The equivalence is right; the conclusion that this is not a way to a proof was wrong. We did not look for a direct estimate of the size of the copies. For the primitive copies Jaswal proves one
+(\href{https://hexagonmath.org/pdf/2612.06496v1}{hexagon:2612.06496}, Theorem~1.1), and Corollary~1.2 there is the necklace statement for the chains with infinitely many primitive copies. The preprint notes that Conjecture~1.2 implies MLC by a
+comparison of areas: this is the argument of the survey that \texttt{finite\_large\_of\_fat\_cores} formalizes.
 
 \emph{What this does not say.} The estimates are the hard part. This project did not have them, and it is not known whether it would have found them. Bounds on widths in the dynamical plane
 were still needed, in the first and the third case. Problems~4.3 and~4.4 stay open as they were stated.

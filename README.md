@@ -1,17 +1,18 @@
 # A belated attempt to prove MLC, with its complete formalization in Lean 4
 
 MLC is the conjecture that the Mandelbrot set M is locally connected. **It is proved, and the complete, unconditional proof is
-[KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc)**, by Kaarel Kurik after preprints of Manvir Jaswal, registered on
+[KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc)**, by Kaarel Kurik, registered on
 25 December 2026 as [PALOMAR-2026-12-25-000167](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1).
+It formalizes and adapts preprints of Manvir Jaswal, who announced the proof on paper: [*The Mandelbrot set is locally connected*](https://doi.org/10.5281/zenodo.25542974) (first version 20 December 2026).
 
 > [!IMPORTANT]
-> **The priority is theirs.** Their proof came first and uses nothing of this repository. Our own attempt was late and did not reach the conjecture without theirs.
+> **The priority is theirs:** Jaswal's for the proof on paper, Kurik's for the proof in Lean. Both came first, and the Lean proof uses nothing of this repository. Our own attempt was late and did not reach the conjecture without theirs.
 >
 > **Where we were.** We had local connectivity at every c ∈ M without an infinite tower of renormalizations, and the
 > [necklace statement](#the-necklace-statement): every nest of small copies of M shrinks to a point. It is equivalent to MLC, and we could not prove it.
 >
 > **Where they overtook us.** They proved the estimates that make the nests shrink. So the conjecture was closed by a statement of the necklace kind, about the
-> small copies of M, and not by a solution of Dudko's Problems 4.3 and 4.4. We had the statement on 30 November and [left it on 12 December](#the-wrong-turn) for these two problems.
+> small copies of M, and not by a solution of Dudko's Problems 4.3 and 4.4. We had the statement on 30 November, [judged on the same day that it was no shortcut](#the-wrong-turn), and turned to these two problems on 12 December.
 >
 > **What this repository is still good for.** It is a further check of Kurik's result (rebuilt from source, two independent kernels, our own definition of M), and an
 > independent proof for the finitely renormalizable parameters.
@@ -44,7 +45,8 @@ It is a Lake dependency here, pinned to the registered commit `1927e00d`. [`MlcU
 | `MLC.external_iff_missingPart` | their theorem is equivalent to `MissingPart`, the part that we did not prove: local connectivity at the c ∈ M with an infinite tower of renormalizations. The proof is ours and does not use theirs |
 | `MLC.Necklace.necklace` | the necklace statement for M ([`MlcUnconditional/Necklace.lean`](MlcUnconditional/Necklace.lean)) |
 
-The proof adapts three preprints of Manvir Jaswal, published on Zenodo on 21 to 23 December 2026: [the size of primitive copies](https://doi.org/10.5281/zenodo.25506930),
+The proof on paper is Manvir Jaswal's [*The Mandelbrot set is locally connected*](https://doi.org/10.5281/zenodo.25542974), which puts the cases together and also proves that ∂M has zero area. We have read only its abstract.
+The Lean proof adapts three other preprints of Jaswal (Zenodo, first versions 18 and 19 December 2026): [the size of primitive copies](https://doi.org/10.5281/zenodo.25506930) (also on [Hexagon](https://hexagonmath.org/pdf/2612.06496v1)),
 [satellite parameters with unbounded denominators](https://doi.org/10.5281/zenodo.25506943), and [nearly neutral cycles](https://doi.org/10.5281/zenodo.25506946), which the second one uses.
 For satellite copies of bounded type the preprints cite [Dudko and Lyubich](https://arxiv.org/abs/2309.02107); the Lean proof has an argument of its own there.
 
@@ -73,18 +75,23 @@ pseudo-Siegel disk and no Molecule. The reduction behind it is due to Yoccoz (eq
 
 The estimates are the hard part, and they are theirs. We had the frame and the two conditional theorems, not the estimates, and we do not know whether we would have found them.
 
+*The closest match* is the preprint on [the size of primitive copies](https://hexagonmath.org/pdf/2612.06496v1). Its Corollary 1.2 is the necklace statement for the chains with infinitely many primitive copies. Its Theorem 1.1 is the part of
+Dudko's Conjecture 1.2 that says that the diameter of a primitive copy is comparable to the diameter of its main component, and it notes that this conjecture implies MLC by a comparison of areas. That comparison is the
+argument that we formalized on 30 November, with the conjecture as a hypothesis. The argument is from Dudko's survey, not ours; the estimate, about 70 pages, is Jaswal's.
+
 ## The wrong turn
 
 | date (2026) | what we did |
 |---|---|
-| 30 November | the necklace statement, its equivalence with MLC and the area argument (update 51) |
+| **30 November** | the necklace statement, its equivalence with MLC and the area argument (update 51). **On the same day the roadmap judged it:** equivalent to MLC "and no shortcut" |
 | 9 and 10 December | satellite chains: fast words shrink, a zero–one law, bounded windows (updates 56, 57, 60 to 62) |
-| **12 December** | **the switch to Problems 4.3 and 4.4**, recorded in [`ROADMAP.md`](ROADMAP.md) (commit `9b690771`). Updates 96 to 118, two days, are steps towards these two problems; none of them gave a bound of the kind that the problems ask for |
+| **12 December** | **the turn to Problems 4.3 and 4.4**, recorded in [`ROADMAP.md`](ROADMAP.md) (commit `9b690771`). Updates 96 to 118, two days, are steps towards these two problems; none of them gave a bound of the kind that the problems ask for |
 | 13 to 22 December | the parameter plane: rays, wakes, single parameters. On 19 and 20 December the necklace came back, but only as numerical evidence and heuristics *for* Problems 4.3 and 4.4 |
-| 21 to 23 December | the preprints appear. Our last literature search was on 19 December and covered only arXiv |
+| 18 to 23 December | Jaswal's preprints appear on Zenodo; the first one on 18 December, with the title *A diameter bound in the quadratic family*. Our last literature search was on 19 December and covered only arXiv, so it missed them |
 | 22 to 26 December | local connectivity at single parameters, then at all parameters without an infinite tower |
 
-*Why we left it.* We wrote in the roadmap that the necklace statement is "MLC in another form", and that the size estimate of the area argument (Conjecture 1.2 of the survey) was expected to need Problem 4.3 first.
+*Why we left it.* On 30 November we wrote in the roadmap that the necklace statement is "MLC in another form" and "no shortcut", and that the size estimate of the area argument (Conjecture 1.2 of the survey) was expected to need Problem 4.3 first.
+The equivalence is right; the conclusion that this is not a way to a proof was wrong.
 We took this expectation as a fact and did not look for a direct estimate of the size of the copies. The preprints give such an estimate for the primitive copies.
 
 *What this shows.* The strength was in closing a statement of the necklace kind, not in more work on Problems 4.3 and 4.4. The external sources do not mention these problems, pseudo-Siegel disks or the Molecule.
