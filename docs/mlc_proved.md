@@ -43,10 +43,10 @@ All of this was done on 26 December 2026, on the registered commit.
 | Build of the whole proof from source (22,333 jobs, about 1,200 modules of the project; 19 minutes on 12 threads) | passed, no errors |
 | `#print axioms` of `mandelbrot_locallyConnected` and of its second form | `propext`, `Classical.choice`, `Quot.sound` only |
 | Together with our code: `lake build MlcUnconditional` | passed; `MLC.mandelbrotSet_locallyConnected` has the same three axioms |
-| Two checkers that do not use Lean's kernel, `nanoda` and `con-ron` | accepted the proof, according to the registry |
+| Two checkers that do not use Lean's kernel, run here on `MLC.mandelbrotSet_locallyConnected` with everything it depends on | both accepted it: `nanoda` 152,129 declarations, `con-ron --verified` 147,179 (they count differently). According to the registry, they also accepted the original theorem |
 
 What we did **not** do: we did not read the proof itself, and we did not compare the inner statements with the preprints. An error in an inner definition cannot make the final theorem false; it could only mean that an inner lemma does not say what its name says.
-Trusted are Lean and the compiled Mathlib.
+Trusted are Lean, its exporter and the compiled Mathlib.
 
 ## How much we lacked
 
