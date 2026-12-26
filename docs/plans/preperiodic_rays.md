@@ -194,7 +194,7 @@ c real in [−1.5436, −1.5], R = f². Let b > 0 > b₁ be the cycle of period 
 
 **(B) reaches these c too, numerically.** `test3` of [`preperiodic_graph_check.py`](preperiodic_graph_check.py): 14 random c with a chaotic critical orbit in the copy. The number of the good n is 0 for cycle(α), at least 42 for the 8 rays, and also at least 42 for the **periodic** graph cycle(α) ∪ (the cycle of R of period 2).
 So the table of section 5 says only that the cycles of α and β do not suffice; it does not say that preperiodic rays are needed.
-**Question:** can every finitely renormalizable c be treated by periodic rays at more cycles? Then Theorem (B) is enough, and Part II needs another graph. For real c a sufficient condition is that two neighbours on the line in Γ ∪ −Γ are both in Γ, with a point of −(critical orbit) between them infinitely often. **Answer for real c: yes, section 8.** For complex c it is open.
+**Question:** can every finitely renormalizable c be treated by periodic rays at more cycles? Then Theorem (B) is enough, and Part II needs another graph. For real c a sufficient condition is that two neighbours on the line in Γ ∪ −Γ are both in Γ, with a point of −(critical orbit) between them infinitely often. **Answer for real c: yes, section 8.** For complex c it is open; numerically also yes (8.10).
 
 ## 8. Real c: periodic rays suffice
 
@@ -257,7 +257,7 @@ For m = 1, 2, 4 the map h is not defined for 73, 28, 2 of them (I is too short);
    Then the cycles must surround t and miss a neighbourhood of the whole reflected branch at −t; whether such cycles exist was not decided.
 2. *Periodic cut points on an arc.* A return map that is monotone on an arc and covers it has a fixed point there, with at least two rays. On the line every interval is such an arc. In a tree the image can leave the arc at a branch point; it has to be shown that suitable return maps cover the arc one-to-one.
 
-A first test would be c in the 1/3-limb (q = 3), with the pieces found from external angles, since real intervals are not enough there.
+The first test, with the pieces found from external angles, is in 8.10: periodic rays never failed.
 
 **8.9 If it is to be formalized** (a decision of the owner). For real c (E) uses only one-dimensional facts on Q: monotone branches, the intermediate value theorem, and that all cycles are repelling. No quadratic-like map and no straightening is needed; "renormalizable" can be the statement on intervals. Not checked in the repository or the libraries: which of these facts exist already.
 
@@ -268,6 +268,37 @@ A first test would be c in the 1/3-limb (q = 3), with the pieces found from exte
 * `hB`: infinitely often −z_n is cut off from every point of −Γ by a point of Γ. This is (∗): −z_n ∈ (u, v), and −Γ has no point in [u, v].
 
 So what is left for Lean is 8.1 and 8.3 to 8.6 on the line, and a `RealSystem` for given real repelling cycles (update 179 gives the rays; that they come in conjugate pairs is to be checked).
+
+**8.10 The first test for complex c** (2026-12-26, by an AI agent; no human reader). `python3 docs/plans/complex_rays_check.py 150 20 11` (one minute on 20 cores).
+
+*Method.* c is given by an external angle θ of the critical value; no c and no Julia set is computed. Two periodic rays land together if and only if they have the same itinerary for the partition by θ/2, θ/2 + 1/2 (classical if all cycles are repelling; quoted, not proved here).
+A piece of depth 1 is a gap of the stars of ±Γ, and n is good if the gap of z_n has no edge in Γ. Γ = cycle(α) of the last renormalization, alone or with **one** more cycle; at least 3 good n in the second half of an orbit of 4000 steps (40000 in the long search) are asked for.
+The parameters: the limbs 1/3, 1/4, 2/5, 1/2, not renormalized and in five copies (periods 2, 3 satellite, 3 primitive, 4, 6), with random, Sturmian and Thue–Morse words in random letters, so that also small and minimal sets ω(0) occur.
+
+| 14400 parameters | number |
+|---|---|
+| cycle(α) alone suffices | 11388 |
+| one more periodic cycle suffices, rays of the inner period ≤ 11 | 2890 |
+| one cycle suffices after the long search (periods ≤ 130) | 71 |
+| not tested: renormalizable again inside the copy, so the α of the test is the wrong one | 51 |
+| **periodic rays fail** | **0** |
+
+*Checks of the test.* A second definition (no other star separates z_n from a star of Γ) agrees in 702 of 702 cases. In the limb 1/2 cycle(α) alone always failed in the satellite copy of the period 2, as in section 7. *What the test does not say:* infinitely many good n are not proved by a finite orbit, and random words do not look for a counterexample.
+
+**What is really open is smaller than 8.8 says.** Let V be the part behind −α_0, as in section 4.
+
+* *p = 1.* If z_n ∈ V infinitely often, Γ = cycle(α) has the condition 3: the piece of depth 1 is a sector at −α, and it touches no other star. If not, 4.5 gives 3′ with the same Γ. So no other rays are needed (this is 4.6).
+* *p ≥ 2 and x_t ∈ V only finitely often:* 4.5 gives 3′ with cycle(α) ∪ cycle(β), which are periodic rays. Both uses of 4.5 rest on a sketch.
+* **Open: p ≥ 2 and x_t ∈ V infinitely often** (in particular 0 recurrent). There 4.2 uses the preimages f^{−p}(cycle α).
+
+**A sufficient condition in the open case, if 0 is recurrent.** Then x_1 ∈ ω(0), so y = x_1 may be taken in 8.8. It suffices to have a repelling cycle O with at least two rays at each point and a point s ∈ O such that, for Γ = cycle(α) ∪ O:
+
+(∗∗) −x_1 is behind s, that is, s separates it from −s and α_0, and no star of Γ is behind −s.
+
+*Proof.* A star of −Γ behind s would be the negative of a star of Γ behind −s. So the gap of −x_1 in the stars of ±Γ is behind s and has only edges in Γ. By the symmetry the gap of x_1 has only edges in −Γ, and it contains x_t for infinitely many t. ∎
+
+So the critical value x_1 has to be cut off by −s from the whole of Γ. Such an O must avoid a fixed neighbourhood of 0, but have a point near the place where −x_1 branches off from T. On the line the cycles O_m of 8.3 and those of 8.5 do the corresponding work; whether such an O always exists in a tree was **not decided**: the two steps of 8.8 are not proved.
+(∗∗) was not tested by itself.
 
 ## 9. Section 8 in Lean
 
