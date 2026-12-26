@@ -562,7 +562,8 @@ theorem exists_extended_pair {c0 z0 w0 : ℂ} (hc0 : c0 ∈ MandelbrotSet) {θ1 
         (∀ s : ℝ, Real.exp (green_function c 0) < s → E2 s = dynRay c θ2 s) ∧
         (∀ s : ℝ, 1 < s → green_function c (E1 s) = Real.log s) ∧
         (∀ s : ℝ, 1 < s → green_function c (E2 s) = Real.log s) ∧
-        (∀ s ∈ Ioc 1 s1, ‖E1 s - w0‖ < ε) ∧ (∀ s ∈ Ioc 1 s1, ‖E2 s - w0‖ < ε) ∧ ‖w - w0‖ < ε := by
+        (∀ s ∈ Ioc 1 s1, ‖E1 s - w0‖ < ε) ∧ (∀ s ∈ Ioc 1 s1, ‖E2 s - w0‖ < ε) ∧ ‖w - w0‖ < ε ∧
+        (fc c)^[p] ((fc c)^[k] w) = (fc c)^[k] w := by
   have hz0 : (fc c0)^[k] w0 = z0 := iterate_landing hc0 k hw1 hz1
   obtain ⟨μh, hμh, ρh, hρh, δh, hδh, rh, hrh, hinjh, hinvh, hconth⟩ := iterate_local_inverse hd
   rw [hz0] at hinvh hconth
@@ -734,7 +735,10 @@ theorem exists_extended_pair {c0 z0 w0 : ℂ} (hc0 : c0 ∈ MandelbrotSet) {θ1 
   obtain ⟨c2, l2, e2, g2, n2⟩ := key D2 (fun s hs hs1 => Q2 c hcq2 s hs
     (hs1.trans ((min_le_left _ _).trans (min_le_right _ _))))
   exact ⟨lt_trans hGc hsθs, _, _, hc' z, c1, c2, l1, l2, e1, e2, g1, g2, n1, n2,
-    (hhmem z hz).1⟩
+    (hhmem z hz).1, by
+      have h1 := (D1.inv z hz).2
+      rw [hgz] at h1
+      rw [(hhmem z hz).2.2, h1]⟩
 end
 
 end MLC.Quadratic

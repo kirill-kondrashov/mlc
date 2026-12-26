@@ -12,7 +12,8 @@ compact subset of `U`, then `y = β`** (`eq_fixed_of_orbit_mem`).
 Proof. Let `G : U → S` be the inverse branch. It halves `g`, so the iterates `G^k` are bounded near every point of `U`,
 uniformly in `k`, and by the Schwarz lemma they are equicontinuous there. The set of the `w ∈ U` with `G^k w → β` is open
 (`β` attracts for `G`) and, by equicontinuity, closed in `U`; hence it is `U`. If `h^{k_j} y → p ∈ U`, then
-`y = G^{k_j} (h^{k_j} y)` is close to `G^{k_j} p`, which tends to `β`.
+`y = G^{k_j} (h^{k_j} y)` is close to `G^{k_j} p`, which tends to `β`. The part on `G` alone is
+`tendsto_iterate_of_attracting`.
 
 No Montel theorem and no Riemann map are used.
 -/
@@ -55,69 +56,50 @@ lemma exists_differentiable_inverse (hh : Differentiable ℂ h) (hSo : IsOpen S)
   exact (hd.of_local_left_inverse (hcont.continuousAt (hUo.mem_nhds hw)) (hcrit _ (hGS w hw))
     (by filter_upwards [hUo.mem_nhds hw] with v hv using hG v hv)).differentiableAt.differentiableWithinAt
 
-/-- **An orbit that stays in the expanding domain is the fixed point.** -/
-theorem eq_fixed_of_orbit_mem (hh : Differentiable ℂ h) (hSo : IsOpen S) (hUo : IsOpen U)
-    (hUc : IsPreconnected U) (hSU : S ⊆ U) (hinj : InjOn h S) (himg : h '' S = U)
-    (hcrit : ∀ w ∈ S, deriv h w ≠ 0) (hgc : Continuous g) (hg0 : ∀ w, 0 ≤ g w)
-    (hgh : ∀ w, g (h w) = 2 * g w) (hgb : ∀ B : ℝ, ∃ R : ℝ, ∀ w, g w ≤ B → ‖w‖ ≤ R)
-    (hβ : β ∈ S) (hfix : h β = β) (hrep : 1 < ‖deriv h β‖) {y : ℂ} (hy : ∀ k, h^[k] y ∈ S)
-    {L : Set ℂ} (hL : IsCompact L) (hLU : L ⊆ U) (hyL : ∀ k, h^[k] y ∈ L) : y = β := by
-  obtain ⟨G, hGd, hG, hleft⟩ := exists_differentiable_inverse hh hSo hUo hinj himg hcrit
-  have hGU : MapsTo G U U := fun w hw => hSU (hG w hw).1
-  have hkU : ∀ k, MapsTo G^[k] U U := fun k => hGU.iterate k
+/-- The iterates of a holomorphic map of an open set into itself that are locally uniformly bounded are equicontinuous,
+by the Schwarz lemma. -/
+lemma equicontinuous_iterate (hGd : DifferentiableOn ℂ G U) (hGU : MapsTo G U U)
+    (hb : ∀ w ∈ U, ∃ r > 0, ∃ R : ℝ, ball w r ⊆ U ∧ ∀ k, ∀ v ∈ ball w r, ‖G^[k] v‖ ≤ R) {w : ℂ} (hw : w ∈ U) :
+    ∃ r > 0, ∃ C : ℝ, 0 < C ∧ ball w r ⊆ U ∧ ∀ k, ∀ v ∈ ball w r, dist (G^[k] v) (G^[k] w) ≤ C * dist v w := by
   have hkd : ∀ k, DifferentiableOn ℂ G^[k] U := by
     intro k
     induction k with
     | zero => exact differentiableOn_id
-    | succ k ih => rw [Function.iterate_succ']; exact hGd.comp ih (hkU k)
-  have hkg : ∀ k, ∀ w ∈ U, g (G^[k] w) ≤ g w := by
-    intro k w hw
+    | succ k ih => rw [Function.iterate_succ']; exact hGd.comp ih (hGU.iterate k)
+  obtain ⟨r, hr, R, hsub, hRk⟩ := hb w hw
+  have hR0 : 0 ≤ R := (norm_nonneg _).trans (hRk 0 w (mem_ball_self hr))
+  refine ⟨_, hr, (2 * R + 1) / r, by positivity, hsub, fun k v hv => ?_⟩
+  refine Complex.dist_le_div_mul_dist_of_mapsTo_ball ((hkd k).mono hsub) (fun u hu => ?_) hv
+  have h1 := hRk k u hu
+  have h2 := hRk k w (mem_ball_self hr)
+  simp only [mem_closedBall, dist_eq_norm]
+  linarith [norm_sub_le (G^[k] u) (G^[k] w)]
+
+/-- **The basin of an attracting fixed point is everything**: if a holomorphic map `G` of a connected open set `U` into
+itself has locally uniformly bounded iterates and a fixed point `β` with `|G'(β)| < 1`, then `G^k w → β` for all `w ∈ U`. -/
+theorem tendsto_iterate_of_attracting (hUo : IsOpen U) (hUc : IsPreconnected U) (hGd : DifferentiableOn ℂ G U)
+    (hGU : MapsTo G U U)
+    (hb : ∀ w ∈ U, ∃ r > 0, ∃ R : ℝ, ball w r ⊆ U ∧ ∀ k, ∀ v ∈ ball w r, ‖G^[k] v‖ ≤ R)
+    (hβU : β ∈ U) (hGβ : G β = β) {m : ℂ} (hdG : HasDerivAt G m β) (hm : ‖m‖ < 1) :
+    ∀ w ∈ U, Tendsto (fun k => G^[k] w) atTop (𝓝 β) := by
+  have hkd : ∀ k, DifferentiableOn ℂ G^[k] U := by
+    intro k
     induction k with
-    | zero => exact le_rfl
-    | succ k ih =>
-      rw [Function.iterate_succ_apply']
-      have := hgh (G (G^[k] w))
-      rw [(hG _ (hkU k hw)).2] at this
-      linarith [hg0 (G (G^[k] w))]
-  have hβU := hSU hβ
-  have hGβ : G β = β := by have := hleft β hβ; rwa [hfix] at this
-  -- equicontinuity
-  have hequi : ∀ w ∈ U, ∃ r > 0, ∃ C : ℝ, 0 < C ∧ ball w r ⊆ U ∧
-      ∀ k, ∀ v ∈ ball w r, dist (G^[k] v) (G^[k] w) ≤ C * dist v w := by
-    intro w hw
-    obtain ⟨r₁, hr₁, h₁⟩ := Metric.isOpen_iff.1 hUo w hw
-    obtain ⟨r₂, hr₂, h₂⟩ := Metric.isOpen_iff.1 (isOpen_lt hgc (continuous_const (y := g w + 1))) w
-      (by show g w < g w + 1; linarith)
-    obtain ⟨R, hR⟩ := hgb (g w + 1)
-    have hr : 0 < min r₁ r₂ := lt_min hr₁ hr₂
-    have hRk : ∀ k, ∀ v ∈ ball w (min r₁ r₂), ‖G^[k] v‖ ≤ R := fun k v hv =>
-      hR _ ((hkg k v (h₁ (ball_subset_ball (min_le_left _ _) hv))).trans
-        (le_of_lt (h₂ (ball_subset_ball (min_le_right _ _) hv))))
-    have hR0 : 0 ≤ R := (norm_nonneg _).trans (hRk 0 w (mem_ball_self hr))
-    have hsub : ball w (min r₁ r₂) ⊆ U := (ball_subset_ball (min_le_left _ _)).trans h₁
-    refine ⟨_, hr, (2 * R + 1) / min r₁ r₂, by positivity, hsub, fun k v hv => ?_⟩
-    refine Complex.dist_le_div_mul_dist_of_mapsTo_ball ((hkd k).mono hsub) (fun u hu => ?_) hv
-    have h1 := hRk k u hu
-    have h2 := hRk k w (mem_ball_self hr)
-    simp only [mem_closedBall, dist_eq_norm]
-    linarith [norm_sub_le (G^[k] u) (G^[k] w)]
+    | zero => exact differentiableOn_id
+    | succ k ih => rw [Function.iterate_succ']; exact hGd.comp ih (hGU.iterate k)
   -- the fixed point attracts for `G`
   obtain ⟨δ, hδ, hδU, hatt⟩ : ∃ δ > 0, ball β δ ⊆ U ∧
       ∀ w ∈ ball β δ, Tendsto (fun k => G^[k] w) atTop (𝓝 β) := by
-    have hdG : HasDerivAt G (deriv h β)⁻¹ β := by
-      have hd : HasDerivAt h (deriv h β) (G β) := by rw [hGβ]; exact (hh β).hasDerivAt
-      exact hd.of_local_left_inverse (hGd.continuousOn.continuousAt (hUo.mem_nhds hβU)) (hcrit β hβ)
-        (by filter_upwards [hUo.mem_nhds hβU] with v hv using (hG v hv).2)
-    obtain ⟨q, hq1, hq2⟩ := exists_between (inv_lt_one_of_one_lt₀ hrep)
-    have hq0 : 0 ≤ q := (inv_nonneg.2 (norm_nonneg _)).trans hq1.le
+    obtain ⟨q, hq1, hq2⟩ := exists_between hm
+    have hq0 : 0 ≤ q := (norm_nonneg _).trans hq1.le
     have hev : ∀ᶠ w in 𝓝 β, ‖G w - β‖ ≤ q * ‖w - β‖ := by
       have := hdG.isLittleO.def (sub_pos.2 hq1)
       filter_upwards [this] with w hw
       rw [hGβ, smul_eq_mul] at hw
-      calc ‖G w - β‖ = ‖(G w - β - (w - β) * (deriv h β)⁻¹) + (w - β) * (deriv h β)⁻¹‖ := by ring_nf
+      calc ‖G w - β‖ = ‖(G w - β - (w - β) * m) + (w - β) * m‖ := by ring_nf
         _ ≤ _ := norm_add_le _ _
-        _ ≤ (q - ‖deriv h β‖⁻¹) * ‖w - β‖ + ‖w - β‖ * ‖deriv h β‖⁻¹ := by
-            rw [norm_mul, norm_inv]; gcongr
+        _ ≤ (q - ‖m‖) * ‖w - β‖ + ‖w - β‖ * ‖m‖ := by
+            rw [norm_mul]; gcongr
         _ = q * ‖w - β‖ := by ring
     obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.1 (hev.and (hUo.eventually_mem hβU))
     refine ⟨δ, hδ, fun w hw => (hball w hw).2, fun w hw => ?_⟩
@@ -154,7 +136,7 @@ theorem eq_fixed_of_orbit_mem (hh : Differentiable ℂ h) (hSo : IsOpen S) (hUo 
     refine hUc.subset_of_closure_inter_subset hAo ⟨β, hβU, hβU, hatt β (mem_ball_self hδ)⟩ ?_
     rintro w ⟨hwA, hw⟩
     refine ⟨hw, ?_⟩
-    obtain ⟨r, hr, C, hC, hrU, heq⟩ := hequi w hw
+    obtain ⟨r, hr, C, hC, hrU, heq⟩ := equicontinuous_iterate hGd hGU hb hw
     rw [Metric.tendsto_atTop]
     intro ε hε
     obtain ⟨a, haA, ha⟩ := Metric.mem_closure_iff.1 hwA (min r (ε / (2 * C))) (by positivity)
@@ -168,6 +150,44 @@ theorem eq_fixed_of_orbit_mem (hh : Differentiable ℂ h) (hSo : IsOpen S) (hUo 
       linarith
     have h3 := dist_triangle_left (G^[k] w) β (G^[k] a)
     linarith [hN k hk]
+  exact fun w hw => (hUA hw).2
+
+/-- **An orbit that stays in the expanding domain is the fixed point.** -/
+theorem eq_fixed_of_orbit_mem (hh : Differentiable ℂ h) (hSo : IsOpen S) (hUo : IsOpen U)
+    (hUc : IsPreconnected U) (hSU : S ⊆ U) (hinj : InjOn h S) (himg : h '' S = U)
+    (hcrit : ∀ w ∈ S, deriv h w ≠ 0) (hgc : Continuous g) (hg0 : ∀ w, 0 ≤ g w)
+    (hgh : ∀ w, g (h w) = 2 * g w) (hgb : ∀ B : ℝ, ∃ R : ℝ, ∀ w, g w ≤ B → ‖w‖ ≤ R)
+    (hβ : β ∈ S) (hfix : h β = β) (hrep : 1 < ‖deriv h β‖) {y : ℂ} (hy : ∀ k, h^[k] y ∈ S)
+    {L : Set ℂ} (hL : IsCompact L) (hLU : L ⊆ U) (hyL : ∀ k, h^[k] y ∈ L) : y = β := by
+  obtain ⟨G, hGd, hG, hleft⟩ := exists_differentiable_inverse hh hSo hUo hinj himg hcrit
+  have hGU : MapsTo G U U := fun w hw => hSU (hG w hw).1
+  have hkU : ∀ k, MapsTo G^[k] U U := fun k => hGU.iterate k
+  have hkg : ∀ k, ∀ w ∈ U, g (G^[k] w) ≤ g w := by
+    intro k w hw
+    induction k with
+    | zero => exact le_rfl
+    | succ k ih =>
+      rw [Function.iterate_succ_apply']
+      have := hgh (G (G^[k] w))
+      rw [(hG _ (hkU k hw)).2] at this
+      linarith [hg0 (G (G^[k] w))]
+  have hβU := hSU hβ
+  have hGβ : G β = β := by have := hleft β hβ; rwa [hfix] at this
+  have hb : ∀ w ∈ U, ∃ r > 0, ∃ R : ℝ, ball w r ⊆ U ∧ ∀ k, ∀ v ∈ ball w r, ‖G^[k] v‖ ≤ R := by
+    intro w hw
+    obtain ⟨r₁, hr₁, h₁⟩ := Metric.isOpen_iff.1 hUo w hw
+    obtain ⟨r₂, hr₂, h₂⟩ := Metric.isOpen_iff.1 (isOpen_lt hgc (continuous_const (y := g w + 1))) w
+      (by show g w < g w + 1; linarith)
+    obtain ⟨R, hR⟩ := hgb (g w + 1)
+    exact ⟨min r₁ r₂, lt_min hr₁ hr₂, R, (ball_subset_ball (min_le_left _ _)).trans h₁, fun k v hv =>
+      hR _ ((hkg k v (h₁ (ball_subset_ball (min_le_left _ _) hv))).trans
+        (le_of_lt (h₂ (ball_subset_ball (min_le_right _ _) hv))))⟩
+  have hdG : HasDerivAt G (deriv h β)⁻¹ β := by
+    have hd : HasDerivAt h (deriv h β) (G β) := by rw [hGβ]; exact (hh β).hasDerivAt
+    exact hd.of_local_left_inverse (hGd.continuousOn.continuousAt (hUo.mem_nhds hβU)) (hcrit β hβ)
+      (by filter_upwards [hUo.mem_nhds hβU] with v hv using (hG v hv).2)
+  have hUA := tendsto_iterate_of_attracting hUo hUc hGd hGU hb hβU hGβ hdG
+    (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hrep)
   -- the orbit
   have hback : ∀ k, G^[k] (h^[k] y) = y := by
     intro k
@@ -176,8 +196,8 @@ theorem eq_fixed_of_orbit_mem (hh : Differentiable ℂ h) (hSo : IsOpen S) (hUo 
     | succ k ih =>
       rw [Function.iterate_succ_apply, Function.iterate_succ_apply', hleft _ (hy k), ih]
   obtain ⟨p, hpL, φ, hφ, hp⟩ := hL.tendsto_subseq hyL
-  obtain ⟨r, hr, C, hC, -, heq⟩ := hequi p (hLU hpL)
-  have h1 : Tendsto (fun j => G^[φ j] p) atTop (𝓝 β) := (hUA (hLU hpL)).2.comp hφ.tendsto_atTop
+  obtain ⟨r, hr, C, hC, -, heq⟩ := equicontinuous_iterate hGd hGU hb (hLU hpL)
+  have h1 : Tendsto (fun j => G^[φ j] p) atTop (𝓝 β) := (hUA p (hLU hpL)).comp hφ.tendsto_atTop
   have h2 : Tendsto (fun j => G^[φ j] p) atTop (𝓝 y) := by
     rw [tendsto_iff_dist_tendsto_zero]
     have h0 : Tendsto (fun j => C * dist (h^[φ j] y) p) atTop (𝓝 0) := by

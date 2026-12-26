@@ -50,12 +50,20 @@
 
 \begin{abstract}
 \noindent
+\textbf{The conjecture is proved, and this project is closed (26 December 2026).} A Lean~4 proof of MLC without hypotheses, by Kaarel Kurik after preprints of Manvir Jaswal, is
+\href{https://github.com/KaarelKurik/mandelbrot-mlc}{KaarelKurik/mandelbrot-mlc}, registered as
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}. The priority is theirs, and this project did not prove the conjecture. What it lacked is the local connectivity of
+\(M\) at the parameters with an infinite tower of renormalizations; MLC is equivalent to this part (\texttt{MissingPart.lean}, \texttt{locallyConnectedSpace\_iff\_missingPart}). In their proof about 97\% of the declarations are needed for it.
+The repository uses their proof as a dependency: \texttt{MlcUnconditional.lean} closes the missing part with it and derives \texttt{LocallyConnectedSpace MLC.mandelbrotSet}, without the two open inputs of the reduction below. The file \texttt{docs/mlc\_proved.md} says what was checked and
+which steps this project missed. The rest of the report describes the project as it was when it was closed.
+
+\medskip\noindent
 This report documents a Lean~4 formalization that reduces the local connectivity of the Mandelbrot
 set (MLC) to operational forms of the two open problems that Dudko states at the end of
 \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}, Problems~4.3 and~4.4. The reduction is
 checked by the kernel and uses only the three ground axioms of Lean (\texttt{propext},
 \texttt{Quot.sound}, \texttt{Classical.choice}); no \texttt{sorry} or \texttt{admit} occurs. Both
-problems remain open, and nothing in this report claims MLC. The repository adds a decomposition of
+problems remain open as stated, and no result of this report proves MLC. The repository adds a decomposition of
 the two inputs into fourteen lemmas, a register of the open statements, a library of the classical
 theory that Mathlib lacks, a certified area bound for the non-interior part of the Mandelbrot set, and
 the \emph{necklace statement}, which is equivalent to MLC and whose towers of centers have a
@@ -210,7 +218,8 @@ Four further gaps lie behind the table.
 
 \paragraph{Toward a boundary closure of Lemma~T: the tip \(c=-2\).}
 Lemma~T at one parameter is the local connectivity of \(M\) there (question Q31), so a closure on a
-subclass of \(\partial M\) is MLC on that subclass. The first case is the tip \(c=-2\) (question Q37), where Lemma~T is now proved.
+subclass of \(\partial M\) is MLC on that subclass. The first case is the tip \(c=-2\) (question Q37), where Lemma~T is now proved; the second is \(c=\pm i\) (question Q38), also proved; the third is an
+infinite family of parameters (question Q39).
 Proved: \(\Phi_M\) and the parameter rays commute with complex conjugation, and an inverse
 B\"ottcher coordinate is unique (\texttt{FDynConj.lean}); the parameter rays of angles \(1/3\) and
 \(2/3\) land at the root \(-3/4\), the ray of angle \(1/2\) at \(-2\) and the ray of angle \(0\) at
@@ -384,6 +393,473 @@ side \((1/3,2/3)\) of the rays that land at \(z\), a contradiction. So the conne
 \(M\cap W_n\) up to a countable set; a relatively open countable piece of the connected set \(M\cap\overline{W_n}\) is empty,
 because it would meet all the small circles around each of its points. The sets \(W_n\) intersected with small discs are the
 open neighbourhoods that Lemma~T asks for. This closes Lemma~T at one parameter of \(\partial M\), not on all of \(\partial M\).
+
+The next parameter is \(c=i\) (question Q38), the simplest boundary parameter off the real line; the proof of Lemma~T there is in the following steps.
+Its pairs of rays are not symmetric, and the first step is done: the two lemmas on a pair \(\theta,1-\theta\) hold for every
+pair \(a<b<a+1/2\) of rays of \(f_c\), \(c\in M\). If the rays \(a,b\) land together, \(f_c\) maps the side \((a,b)\) bijectively
+onto the side \((2a,2b)\) of the image rays (\texttt{image\_fc\_ptSide}): the opposite rays \(a+1/2\), \(b+1/2\) are in the
+other sector \((b,a+1)\), so the side is disjoint from its opposite. If the rays \(2a,2b\) land together with \(c\) on the side
+\((2b,2a+1)\), and \(a,b\) are preperiodic, then the rays \(a,b\) land together (\texttt{exists\_land\_together\_of\_double}).
+The second step is done for parameters outside \(M\) (\texttt{FDynExteriorLanding.lean},
+\texttt{fc\_eq\_self\_of\_exterior}). Let \(c=R_\xi(r)\notin M\), and let continued rays of \(f_c\) with angles in
+\((\xi/2,\xi/2+1/2)\) land at the points of a cycle that is repelling at \(z\); then \(f_c(z)=z\). Off the dynamical ray \(\xi\)
+from \(c\) to infinity, \(\sqrt{z-c}\) has holomorphic branches; the rays and the sector between them form a connected set, so one
+branch \(Q\) inverts \(f_c\) on all of it. \(Q\) maps the connected domain \(\{G_c<G_c(c)\}\) into itself, and by the Schwarz lemma
+the basin of the fixed point \(z\) of \(Q^p\) is the whole domain, so \(f_c(z)\), another fixed point of \(Q^p\), is \(z\). For
+\(\xi\in(1/7,2/7)\) this applies to the rays \(1/7\), \(2/7\), \(4/7\).
+The passage to \(M\) completes this step (\texttt{FDynExteriorLimit.lean}, \texttt{SeventhsInWake.lean},
+\texttt{sevenths\_land\_at\_fixed\_point}): for every \(c\in M\) in the wake \(W\) of the parameter rays \(1/7\), \(2/7\), the
+rays \(1/7\), \(2/7\), \(4/7\) of \(f_c\) land at one repelling fixed point. No parameter of \(W\) is parabolic of period
+dividing \(3\), so the landing points move continuously. The set of \(c\in M\cap W\) at which the landing point is not
+fixed is closed in \(W\). It is also open: near such a \(c\) the rays continue to all parameters, still land at a cycle that is
+not a fixed point, and by the result above no parameter near \(c\) is in \(W\setminus M\). Since \(W\) is connected and not inside \(M\),
+the set is empty.
+The pairs of rays around \(1/6\) follow (\texttt{SixthPairs.lean}, \texttt{SixthWakes.lean}, \texttt{exists\_sixthNest}). Put
+\(L_n=\frac16-\frac1{42\cdot4^n}\), \(R_n=\frac16+\frac5{42\cdot4^n}\), so that \((L_0,R_0)=(1/7,2/7)\) and the images of
+\(L_{n+1},R_{n+1}\) under two doublings are \(L_n+\frac12,R_n+\frac12\). For \(c\in M\cap W\) the critical value is on the side
+\((1/7,2/7)\), hence on the side needed in each pull-back, and the rays \(L_n,R_n\) of \(f_c\) land together for every \(n\); no
+induction on wakes is needed. The parameter rays \(L_n,R_n\) land together too. If both landing points are in \(W\), the two
+sides of the pair are open and closed there. If exactly one of them is the root \(r\) of \(W\), say that of \(L_n\), the wake
+of the rays \(L_n,2/7\) contains \(R_n\) and not \(L_n\); it stays connected after the removal of \(R_n\), and it meets both
+sides of the pair, a contradiction. The case of two rays landing at \(r\) needs no exclusion. The wakes \(W_n\) of the pairs decrease, and
+each of them contains the landing point \(\pm i\) of the ray \(1/6\).
+The wakes shrink (\texttt{SixthShrink.lean}), so \(M\) is locally connected at \(i\) and at \(-i\) in the weak sense
+(\texttt{locallyConnectedAt\_I}, \texttt{locallyConnectedAt\_neg\_I}). Let \(c\) be in all the wakes \(W_n\), off the finite
+exceptional sets. Then \(f_c(c)\) is on the side \((2L_n,2R_n)\) for every \(n\), and \(f_c^2\) maps the side of level \(n+1\)
+bijectively onto the side of level \(n\). So the orbit of \(f_c(c)\) under \(f_c^2\) stays on the side of level \(1\), whose closure in
+\(K_c\) is inside the side of level \(0\); by the Schwarz lemma \(f_c(c)\) is the landing point of the ray \(1/3\), a repelling
+fixed point of \(f_c^2\). Hence \(f_c^3(c)=f_c(c)\), and \(c\) is in a finite set. The intersection of the closed limbs
+\(M\cap\overline{W_n}\) is thus countable, the roots of the wakes included; it is compact and connected, so it is the landing point of the
+ray \(1/6\). This point is \(i\) or \(-i\); the other one follows by complex conjugation.
+For the open form, put \(e_k=1/(56\cdot8^k)\) and approximate the three sectors at \(\alpha\) from inside by the pairs
+\(C_k=(\frac17+e_k,\frac27-e_k)\), \(B_k=2C_k\), \(A_k=2B_k\), with \(2A_{k+1}\equiv C_k\). If \(c\) is on the side \((L_1,R_1)\), all of them
+land together: the pull-back from \(C_k\) to \(A_{k+1}\) goes through the critical value and needs \(c\) inside \(C_k\). The only point
+of \(K_c\) inside none of these pairs is \(\alpha\) (\texttt{FDynStar.lean}, \texttt{eq\_of\_star}): this set is invariant, and \(f_c\) maps
+a neighbourhood of \(\alpha\) bijectively onto a larger connected one, bounded by \(A_0,B_0,C_0\), so the Schwarz argument applies.
+Pulling \(C_k\) back gives pairs \((L_{n,k},R_{n,k})\) that converge to \((L_n,R_n)\) from inside (\texttt{SixthInner.lean}). A parameter
+\(c\) on the side \((L_n,R_n)\) is on the side of one of them; otherwise \((-f_c^2)^n(c)\) would be \(\alpha\), which is on no side of
+the rays that land at it.
+Hence Lemma~T holds at \(i\) and at \(-i\) (\texttt{SixthOpen.lean}, \texttt{nonempty\_parameterRealization\_I},
+\texttt{nonempty\_parameterRealization\_neg\_I}). Since the wakes shrink to \(\pm i\ne r\), the root \(x_n\) of \(W_n\) is not \(r\) for large
+\(n\). For such \(n\) the parameter rays \(L_{n,k},R_{n,k}\) land together inside \(W_n\), and, as at \(-2\), the closed limbs of
+their wakes are connected, contain the landing point of the ray \(1/6\) and cover \(M\cap W_n\) up to a countable set; so \(M\cap W_n\) is
+connected. This closes Lemma~T at two more parameters of \(\partial M\), not on all of \(\partial M\).
+
+The same scheme works at infinitely many parameters (question Q39). The new tool is the converse landing theorem
+(\texttt{FDynConverseLanding.lean}, \texttt{paraRay\_lands\_of\_dynRay\_lands}): if the dynamical ray \(\theta\) of \(f_{c_1}\) lands at
+\(c_1\), and \(c_1\) falls on a repelling cycle and never on the critical point, the parameter ray \(\theta\) lands at \(c_1\). Let
+\(E_c\) be the continued ray \(2^k\theta\) of \(f_c\). The equation \(f_c^{k+p}(c)-f_c^k(c)=f_c^p(E_c(s))-E_c(s)\) has a solution \(c\)
+near \(c_1\) for \(s\) near \(1\): the left side is a polynomial in \(c\) with an isolated zero at \(c_1\), the right side is continuous in \(c\) and
+tends to \(0\) uniformly. The expansion of \(f_c^p\) then gives \(f_c^k(c)=E_c(s)\), so \(c\) is on the parameter ray \(\theta\).
+Let now \(2^k\theta_0\) have period \(p\), and let a pair of rays \(2^k\theta_0-a\), \(2^k\theta_0+b\) land together for every
+\(c\in M\) in a wake that contains \(\theta_0\). Put \(u=\theta_0-a/2^n\), \(u'=\theta_0+b/2^n\), \(n=k+pj\)
+(\texttt{RayChain.lean}, \texttt{RayNest.lean}). If the parameter ray \(u\) lands at \(y\), then \(y\) is on its own ray in the plane of
+\(f_y\). If the sector \((u,u')\) is outside all the sectors \((2^iu,2^iu')\), \(1\le i\le n\), the pair can be pulled back \(n\) times, so
+the dynamical rays \(u,u'\) land together at \(y\), and by the converse theorem so do the parameter rays. The wakes shrink to the landing point
+\(c_0\) of \(\theta_0\) by the Schwarz argument for \(f_c^p\), and Lemma~T holds at \(c_0\) if the pair is approximated from inside by other
+pairs (\texttt{RayNestOpen.lean}). For a dyadic \(\theta_0\) the condition on the angles holds because \(2^i\theta_0\not\equiv\theta_0\).
+Hence Lemma~T holds at the landing points of all dyadic parameter rays in \((9/56,15/56)\) and in \((5/12,7/12)\), and of all
+rays in \((9/56,15/56)\) that fall on \(1/3\) (\texttt{DyadicTips.lean}, \texttt{TipFamily.lean}, \texttt{ThirdFamily.lean}); \(-2\) and
+\(\pm i\) are special cases. These are infinitely many points of \(\partial M\)
+(\texttt{infinite\_setOf\_parameterRealization}), still a countable set.
+The restriction to one ray is not needed (\texttt{GoodParameters.lean}). Mark finitely many repelling periodic points of one map
+\(f_{c_1}\). A cell at a marked point \(\zeta\) consists of one pair of rays in each sector at \(\zeta\), such that every pair falls on a marked
+point. Call \(c_1\) good if every marked point has cells in every neighbourhood and the critical value falls on a marked point. Then
+Lemma~T holds at \(c_1\) (\texttt{GoodParam.nonempty\_parameterRealization}). Three points of the proof are new here. First, the part of
+\(K_c\) outside the pulled-back pairs is connected, and the image of the part outside the original pairs is open and closed in it, so
+it is all of it (\texttt{region\_subset\_image}); the sectors may be long and contain the critical point. Second, the pull-backs of all
+levels are controlled for all \(c\in M\) in one neighbourhood of \(c_1\), so the parameters outside all the wakes near \(c_1\) solve
+\(f_c^{k+p}(c)=f_c^k(c)\). Third, the parameters on the boundary of the neighbourhoods are good again; one attaches smaller
+neighbourhoods to them, and so on, and the union is open in \(M\) (\texttt{exists\_open\_connected\_of\_class}). An example are the parameters
+inside the pair \((9/56,15/56)\) whose critical value falls on \(\alpha\): three parameter rays land there, and such points exist near
+the landing point of every dyadic ray in \((9/56,15/56)\) (\texttt{BranchPoints.lean}, \texttt{exists\_branch\_point}).
+Also, a Misiurewicz polynomial has no parabolic cycle, because its multipliers are even algebraic integers
+(\texttt{MisiurewiczRays.lean}).
+The landing point \(x_1\) of the rays \(9/56,11/56,15/56\) is the tip of the satellite copy of period~3. There the pairs at \(\alpha\) are
+precritical, and one has to mark also the landing point \(q\) of the rays \(10/63,17/63\). One cell at \(\alpha\) and one at \(q\) are enough, because
+an iterate of \(f_{x_1}\) has an inverse branch near each of them whose iterates contract the region of the cell
+(\texttt{OneCell.lean}, \texttt{TrivialFibre.of\_cell}; \texttt{BranchPointX1.lean}). It remains to show that \(x_1\) is not the root \(r_0\) of
+the \(1/3\)-limb (\texttt{RootNotTip.lean}, \texttt{x1\_ne\_root}). If it were, the wake of the rays \(1/7,9/56\) would contain the ray \(10/63\). Off this ray the
+property ``the dynamical rays \(5/63,40/63\) land together'' is open and closed, but outside \(M\) the itineraries of the rays show
+that it is different on the two sides (\texttt{ExteriorItinerary.lean}). The ray \(10/63\) itself does not land at \(r_0\), since \(\alpha\) is the only
+parabolic point of period dividing~6 there; this is a B\'ezout identity between polynomials of degree~60 modulo~31, checked by the kernel
+(\texttt{RootThirdCycle.lean}). So Lemma~T holds at \(x_1\) (\texttt{nonempty\_parameterRealization\_x1}).
+Every Misiurewicz parameter \(c\) is good, if a rational dynamical ray \(\theta\) lands at \(c\) (\texttt{MisiurewiczGood.lean},
+\texttt{nonempty\_parameterRealization\_misiurewicz}). The proof uses only angles. The rays \(\theta/2,\theta/2+1/2\) land at \(0\), and two rays with
+finite orbits land together at a point off the backward orbit of \(0\) if and only if they have the same itinerary with respect to them
+(\texttt{ItineraryLanding.lean}). The inverse branches of the doubling map are increasing maps of the line. If a branch returns to a pair of angles, it
+maps both arcs between them into themselves; so each arc contains a periodic angle with the itinerary of the branch, and these two rays land together and
+separate the pair. Two different loops give such a pair off the critical orbit (\texttt{AngleSeparation.lean}, \texttt{exists\_node\_pairs}). The same
+argument with three angles gives one pair of rays in each sector of a marked point that contains all angles \(2^n\theta\) of the sector
+(\texttt{exists\_sector\_word}). For this cell an iterate of \(f_c\) has the required inverse branch (\texttt{ItineraryCell.lean}).
+Without a hypothesis on dynamical rays, Lemma~T holds at the landing point of every rational parameter ray that is not a parabolic parameter
+(\texttt{nonempty\_parameterRealization\_of\_paraRay}).
+The hypothesis on the ray holds at every Misiurewicz parameter, by the classical theorem of Douady and Yoccoz: every repelling periodic point \(z\)
+of \(f_c\), \(c\in M\), is the landing point of a periodic ray (\texttt{RepellingRays.lean}, \texttt{exists\_ray\_lands\_of\_repelling}). Let \(W\) be a
+component of \(D\setminus K_c\), \(D\) a disc about \(z\). By the maximum principle Green's function at \(x\in W\) is at most the share of \(W\) in the area of a
+disc about \(x\), times the maximum on \(W\) there (\texttt{FDynTract.lean}). Disjoint components have small shares, but along the inverse branch \(g\) at \(z\)
+Green's function decreases only by a constant factor; so \(w\) and \(g^m(w)\) are in one component for some \(w\) and \(m\ge1\)
+(\texttt{FDynTractCount.lean}). The path between them is lifted to the logarithmic coordinate, where \(g^m\) is an affine contraction. Its fixed point is
+the angle, and by Montel's theorem the ray lands at \(z\). So Lemma~T holds at every \(c\) whose critical value falls on a repelling cycle
+(\texttt{nonempty\_parameterRealization\_of\_falls\_repelling}). These parameters are countable: this answers the question, and Lemma~T stays open.
+
+The first uncountable class is the set of irrational points of the boundary of the main cardioid, \(c=\omega/2-\omega^2/4\),
+\(\omega=e^{2\pi i\theta}\), \(\theta\) irrational (question Q36; the theorem is due to Yoccoz). It contains parameters with Siegel discs and with Cremer
+points. Let a ray of exact period \(qm\) land at a repelling fixed point \(z\) of \(f_c^q\), \(c\in M\), with the multiplier \(e^L\). Then
+\(|mL-2\pi ip|^2\le 2mq\log2\,\operatorname{Re}L\) for an integer \(p\) (\texttt{YoccozInequality.lean}, \texttt{yoccoz\_inequality}). In the
+logarithmic coordinate the end of a half strip about the ray goes into a small disc about \(z\), by Montel's theorem. After the linearization of the inverse branch
+(\texttt{FDynLinearize.lean}) and a logarithm, a rectangle of the length of one period is mapped injectively modulo the lattice
+\(2\pi i\mathbb Z+L\mathbb Z\), since the period is exact; the length--area method compares the areas (\texttt{FKoebeTorusArea.lean}).
+For \(c\in M\) off the closed main cardioid \(W\) the inequality at \(\alpha\) gives a root of unity near the multiplier of \(\alpha\). It is unique and
+locally constant (see the next paragraph). So \(M\) has a continuous retraction onto \(W\) that is locally
+constant off \(W\) (\texttt{CardioidRetraction.lean}, \texttt{continuous\_cardioidMap}); that \(W\subset M\) is proved in \texttt{MainCardioid.lean}. Neither the puzzle nor
+parameter rays are used. So Lemma~T holds at these points (\texttt{nonempty\_parameterRealization\_cardioid\_irrational}). At the roots of the
+limbs the argument gives nothing, and Lemma~T stays open.
+
+The same holds for a cycle of any period (question Q40): if \(f_c\) has a cycle whose multiplier has modulus \(1\) and is not a root of unity,
+Lemma~T holds at \(c\) (\texttt{IndifferentCycle.lean}, \texttt{nonempty\_parameterRealization\_of\_indifferent}). This is again a theorem of
+Yoccoz; classically these are the points with such a multiplier on the boundaries of all hyperbolic components, which is not proved in Lean and not
+used. Let \(z\) be the continuation of a point of the cycle, \(n\) its period and \(\lambda\) its multiplier. For a ray of period \(nm\) that lands
+at \(z\) let \(w\) be the change of \(\log(\gamma-z)\) along the ray \(\gamma\) over one period, in the limit at \(z\); then \(e^w=\lambda^m\). The
+inequality alone does not determine \(w\) for \(n\ge5\). But \(w/m\) is the same for all rays at \(z\), because disjoint curves that are invariant under a
+linear map turn by the same amount (\texttt{FWindTurn.lean}, \texttt{RayTurn.lean}), and \(w\) is continuous in \(c\in M\), because the end of the ray
+moves uniformly. So \(\sigma=\lambda e^{-w/m}\) is a locally constant root of unity, near \(\lambda\) by the inequality; where \(|\lambda|\le1\) put
+\(\sigma=\lambda\). Near the parameter \(\sigma\) is continuous on \(M\). The multiplier is an open map, and \(|\lambda|\le1\) implies \(c\in M\)
+(\texttt{FDynCycleContinuation.lean}). Hence a part of the preimage of a small disc that is open and closed in it and does not contain the parameter
+would contain a fibre of \(\sigma\) that is open and closed in \(M\); this is impossible, since \(M\) is connected. At the parabolic parameters the
+fibre of \(\sigma\) can be larger than one point, and the argument is not sufficient.
+
+At the cusp \(c=\frac14\), the first parabolic parameter (question Q41), the fibre is still one point, and Lemma~T holds (\texttt{Cusp.lean},
+\texttt{nonempty\_parameterRealization\_quarter}; the local connectivity of \(M\) at \(\frac14\) is classical). Suppose that \(|\lambda|>1\) for the
+multiplier \(\lambda=1-\sqrt{1-4c}\) of \(\alpha\), and that \(\sigma(c)=1\). Then a logarithm \(L\) of \(\lambda\) satisfies
+\(|L|^2\le2\log2\,\operatorname{Re}L\), and this implies \(\operatorname{Re}\lambda=\operatorname{Re}e^L>1\). But \(\operatorname{Re}\lambda\le1\).
+So no limb is attached at \(\frac14\), and the preimages of small discs about \(1\) under the retraction of \(M\) onto \(W\) are small and connected.
+Lemma~T also holds at the roots of the satellite components and at the primitive roots (below).
+
+Two tools are used at the satellite roots. First, the orbit of \(c\) enters every attracting petal of a parabolic cycle
+(\texttt{FDynPetal.lean}, \texttt{exists\_iterate\_mem\_petal}; Leau and Fatou). A petal is the image of a half plane \(\operatorname{Re}w>R\)
+under \(\psi(w)=z+vw^{-1/k}\), where \(f_c^N\) becomes \(g(w)=w+1+o(1)\). If the orbit of \(c\) misses the petal, all inverse branches of the
+iterates along it exist on the half plane and are bounded; by Cauchy's inequality their derivative at \(g^j(w_0)\) is \(O(1/j)\), but
+\((g^j)'(w_0)=O(\sqrt j)\), and the product is the constant \(\psi'(w_0)\ne0\). Hence there is at most one parabolic cycle, and at a point of exact period
+\(n\) with a primitive \(q\)-th root of unity as multiplier there are exactly \(q\) petals (\texttt{parabolic\_order}). Second, if the root of unity
+\(\sigma\) of the rays at a repelling point of period \(n\) satisfies \(\sigma^q=1\), a ray at this point is fixed by \(nq\) doublings
+(\texttt{RayPeriod.lean}).
+
+\textbf{Lemma~T holds at every satellite root}: at every \(c_0\) with a cycle of exact period \(n\) whose multiplier \(\lambda_0\) is a primitive
+\(q\)-th root of unity, \(q\ge2\) (\texttt{SatelliteRoot.lean}, \texttt{nonempty\_parameterRealization\_of\_satellite}). The local connectivity
+of \(M\) at these parameters is classical (Schleicher). For \(n=1\) they are the roots of the limbs of the main cardioid. For \(c\ne c_0\) near \(c_0\)
+exactly one more cycle is near the parabolic one; it has the period \(nq\), and its multiplier \(\mu(c)\) is holomorphic with \(\mu(c_0)=1\)
+(\texttt{SatelliteCycle.lean}). On the set where the old cycle is repelling with \(\sigma(c)=\lambda_0\), let \(\tau(c)\) be the root of unity of the rays at the
+new cycle, or \(\mu(c)\) where \(|\mu|\le1\); elsewhere let \(\tau=1\). The map \((\sigma,\tau)\) is continuous on \(M\) near \(c_0\), and it takes the value
+\((\lambda_0,1)\) only at \(c_0\). Otherwise there are \(c_k\to c_0\), a ray \(\theta\) at the old cycle and a ray \(\varphi\) at the new one, both fixed by \(nq\)
+doublings. At \(c_0\) both land on the parabolic cycle, and the rays there are one orbit of the doubling (Milnor; \texttt{FDynOneOrbit.lean}), so
+\(\varphi\equiv2^j\theta\). Then \(\varphi\) lands on the old cycle at \(c_k\) too, a contradiction. The connectedness of the preimages of small balls follows as
+before. Together with question Q40, Lemma~T holds at every parameter with an indifferent cycle whose multiplier over the exact period is not \(1\). At a
+primitive root the two cycles can both be repelling with the limit roots of unity, and the argument is not sufficient.
+
+A first tool for the primitive roots is in Lean (\texttt{StripBranch.lean}, \texttt{PairNest.limits\_land\_together}). Fix \(c\in M\), and let pairs of rays
+\((a_k,b_k)\) land together, with \(a_k\nearrow\theta\) and \(b_k\searrow\theta'\), such that \(n\) doublings map the pair \(k+1\) to the pair \(k\).
+Let \(A\) be the union of the strips between the pair \(0\) and the pair \(k\), \(k\ge1\). \emph{If \(c,\dots,f_c^{n-1}(c)\) are not in \(A\) and
+\(\theta,\theta'\) land at \(w,w'\), then \(w=w'\).} The points outside a strip lie in connected unbounded sets, so
+\(f_c^n\) has an inverse branch \(g:A\to A\) (\texttt{FDynTwoLimits.lean}, \texttt{exists\_inverse\_branch}). Its iterates tend to \(w\) at points near the
+ray \(\theta\) and to \(w'\) at points near the ray \(\theta'\), also if \(w,w'\) are parabolic (see below). They are locally bounded and \(w\notin A\), so by the theorems of Montel and Hurwitz a
+limit is the constant \(w\), and \(w'=w\).
+
+The hypotheses hold in a nest of wakes around \(-\frac74\) (\texttt{AirplanePairs.lean}, \texttt{exists\_airplane\_nest}). Put
+\(a_k=\frac37-\frac1{84\cdot8^k}\) and \(b_k=1-a_k\), so that \((a_0,b_0)=(\frac5{12},\frac7{12})\). \emph{The parameter rays \(\frac37,\frac47\) land at
+\(-\frac74\); the parameter rays \(a_k,b_k\) land together, and their wakes \(W_k\) decrease and contain \(-\frac74\); for \(c\in M\cap\bigcap_kW_k\) the
+dynamical rays \(\frac37,\frac47\) land together.} The step from \(k\) to \(k+1\) is proved for any period \(n\)
+(\texttt{WakePullback.lean}, \texttt{PairPull.exists\_wakeNest}). It has no exceptional parameters: at such a \(c\) an image \(\varphi\) of the rays
+\(a_k,b_k\) would land at \(c\), so the parameter ray \(\varphi\) would land at \(c\in W_k\), but \(\varphi\notin(a_k,b_k)\). 
+
+So the outer part of \(M\) at \(-\frac74\) is known (\texttt{OuterFibre.lean}, \texttt{airplane\_outer\_fibre}). Let \(W\) be the wake of
+\(\frac37,\frac47\). \emph{The sets \((M\cap\overline{W_k})\setminus W\) shrink to the point \(-\frac74\).} Let \(A\) be the set of \(c\in M\setminus\overline W\),
+such that \(f_c^3\) has no fixed point of multiplier \(1\) and the rays \(\frac37,\frac47\) land together. For \(c\in A\) the critical value \(c\) is inside
+the pair: otherwise the two preimages of the pair would meet at the critical point \(0\), and \(0\) would be on a repelling cycle
+(\texttt{sideIn\_of\_lands\_together}). So \(A\) is open in the plane, as the parameter rays with angles in \((\frac37,\frac47)\) are in \(W\). The frontier of
+\(A\) is finite and \(A\) is bounded, so \(A\) is empty (\texttt{not\_lands\_together\_off\_wake}). The intersection of the sets above is thus finite, and it is
+connected, so it is one point. The two lemmas are proved for any period \(n\). 
+
+\textbf{Lemma~T holds at \(-\frac74\)}, the root of the only primitive component of period \(3\) (\texttt{Airplane.lean},
+\texttt{nonempty\_parameterRealization\_neg\_seven\_quarters}). The local connectivity of \(M\) there is classical (Schleicher). It remains to study
+\(M\cap\overline W\) near \(-\frac74\) (\texttt{InnerCycle.lean}, \texttt{airplane\_inner\_nhd}). For \(c\in M\cap W\) near \(-\frac74\) the rays
+\(\frac37,\frac47\) land together at a repelling point of exact period \(3\). There is one other cycle of period \(3\): for a cycle with the sum \(s\) of its
+points one has \(s^2+s+c+2=0\), and the multiplier is \(8(1+c+cs)\) (\texttt{PeriodThree.lean}). Let \(\mu(c)\) be the multiplier of the other cycle, and
+let \(\tau=\mu\) where \(|\mu|\le1\), elsewhere \(\tau\) is the root of unity of the rays at this cycle, and \(\tau=1\) off \(W\). Then \(\tau\) is continuous on
+\(M\) near \(-\frac74\). \emph{On \(M\cap W\) near \(-\frac74\) one has \(\tau\ne1\)}: otherwise a ray \(\frac j7\) would land on the other cycle, but the
+rays \(\frac j7\), \(1\le j\le6\), are the orbits of \(\frac37\) and \(\frac47\), and the ray \(0\) lands at a fixed point. As before, the set
+\(\{|\tau-1|<\delta\}\) in \(M\cap\overline W\) is small and connected. Its union with \((M\cap\overline{W_k})\setminus W\) is a small connected set, and it is a
+neighbourhood in \(M\) of each of its points except the root of \(W_k\), which is a Misiurewicz parameter with small connected neighbourhoods.
+
+\textbf{Two facts for a primitive root of any period} (\texttt{PrimitiveCycle.lean}). Let \(z_0\) have the exact period \(n\) and the multiplier \(1\)
+for \(f_{c_0}\), and let two different rays \(\theta,\theta'\) of the exact period \(n\) land at \(z_0\). \emph{If \(\theta,\theta'\) land together for
+\(c\in M\) near \(c_0\), they land near the cycle of \(z_0\)} (\texttt{eventually\_near\_cycle}). Otherwise they land near a repelling point \(p\) of
+\(f_{c_0}^n\). A periodic ray \(\varphi\) lands at \(p\), and this is stable, so \(\theta,\theta',\varphi\) land together for \(c\) near \(c_0\). This is
+impossible by a lemma of Milnor: the rays at a cycle are at most two orbits of the doubling (\texttt{GapPortrait.two\_orbits}). Our proof of the lemma takes the
+shortest gaps between the angles of three orbits; at one point of the cycle two of the orbits then have gaps longer than \(\frac12\), so these orbits are
+equal. By the same lemma, \emph{a repelling cycle near the cycle of \(z_0\) on which \(\theta,\theta'\) do not land does not have the root of unity \(1\)}
+(\texttt{eventually\_not\_cycleRoot\_one}). At \(-\frac74\) both facts came from the list of the six angles \(\frac j7\).
+
+\textbf{Lemma~T holds at infinitely many primitive roots} (\texttt{RealPrimitive.lean}, \texttt{nonempty\_parameterRealization\_real\_primitive}):
+\emph{for every \(n\ge3\) at the real root of period \(n\) where the parameter rays \(\theta_n=\frac{2^{n-1}-1}{2^n-1}\) and \(1-\theta_n\) land.} For
+\(n=3\) this is \(-\frac74\). The local connectivity of \(M\) at these parameters is classical (Schleicher). The proof has a general part, for any period
+\(n\) and any pair of angles \((a_0,b_0)\) with its data over its wake. Let \((a_k,b_k)\) be the pull-backs of the pair by \(n\) doublings, with the
+limits \(\theta<\theta'\).
+
+First, \emph{the parameter rays \(\theta,\theta'\) land at one parameter \(c_0\)} (\texttt{PrimitivePair.lean}, \texttt{limitRays\_land\_together}).
+Otherwise the plane without the two rays, their landing points and the finite set of the parabolic parameters is connected. But it is the union of two
+disjoint open sets: the parameters of \(M\) where the dynamical rays \(\theta,\theta'\) land together, with the sector \((\theta,\theta')\) outside \(M\),
+and all the others. The second set is open, as a limit in \(M\) of points of the sector is in all the wakes \(W_k\), and there the rays land together.
+
+Second, \emph{for \(c\ne c_0\) near \(c_0\) the map \(f_c^n\) has exactly two fixed points near the parabolic point \(z_0\)}
+(\texttt{PrimitivePoints.lean}, \texttt{exists\_two\_fixed}). By the first fact above, one of them is on the cycle where \(\theta,\theta'\) land together.
+The other one takes the place of the other cycle of period \(3\) at \(-\frac74\), so \(M\cap\overline W\) has small connected neighbourhoods at \(c_0\)
+(\texttt{PrimitiveInner.lean}, \texttt{PrimRoot.inner\_nhd}), and Lemma~T holds at \(c_0\) (\texttt{PrimitiveNhd.lean}).
+
+This needs that the dynamical rays \(\theta,\theta'\) land at one point \(z_0\) for \(c_0\), and that \(z_0\) has the exact period \(n\). The first
+claim is the tool above for \(c=c_0\), as \(c_0\) is in all the wakes \(W_k\) (\texttt{PullBase.exists\_primRoot}). Here the landing points are parabolic, and
+the convergence of \(g^m\) near the rays needs a proof without a local inverse branch (\texttt{FDynRayLimit.lean}, \texttt{tendsto\_extRay\_scaled}):
+\emph{if the ray \(\theta\) lands at \(w\) and \(\tau_j\searrow0\), the points of the angle \(\theta+(\varphi-\theta)\tau_j\) and the potential \(s\tau_j\) tend to
+\(w\).} The functions \(F_j(\zeta)=\psi(e^{\tau_j\zeta+2\pi i\theta})\) are holomorphic and locally bounded for \(\operatorname{Re}\zeta>0\), and they tend to \(w\) at
+the real points \(\zeta\), so by the theorem of Montel and the identity theorem every limit is the constant \(w\). The period is \(n\) if
+\(\theta,\theta'\) are not in one orbit of the doubling, because \emph{if one ray at a cycle is fixed by the first return, all are}
+(\texttt{FDynFixedRay.lean}, \texttt{RayPortrait.fixed\_of\_fixed}). All the angles \(\theta_n\) are limits of pull-backs of the one pair
+\((\frac5{12},\frac7{12})\).
+
+\textbf{Lemma~T also holds at infinitely many primitive roots that are not real} (\texttt{ComplexPrimitive.lean},
+\texttt{nonempty\_parameterRealization\_quarter\_primitive}): \emph{for every \(n\ge4\) at the root of period \(n\) where the parameter rays
+\(\frac{2^{n-2}-1}{2^n-1}\) and \(\frac{2^{n-2}}{2^n-1}\) land.} For \(n=4\) the angles are \(\frac15,\frac4{15}\). They are limits of pull-backs of the one
+pair \((\frac{11}{56},\frac{15}{56})\), whose parameter rays land at the branch point \(x_1\). In its wake the rays \(\frac17,\frac27,\frac47\) land together at a
+repelling fixed point. If \(c_0\) were real, the ray \(1-\theta\) would land there too, but it is not in this wake. The other primitive roots are treated below.
+
+Two tools for them are in Lean. First, \emph{a parabolic landing point gives a parameter ray} (\texttt{FDynRayParam.lean},
+\texttt{exists\_paraRay\_lands\_of\_parabolic}): \emph{if the ray \(\theta\) of \(f_c\), \(c\in M\), \(2^d\theta\equiv\theta\), lands at a point with
+\((f_c^d)'=1\), a parameter ray \(2^j\theta\) lands at \(c\).} Otherwise a disc \(D\) about \(c\) does not meet these parameter rays. Then the points of the
+dynamical ray \(\theta\) continue to every potential \(t>0\), holomorphically in the parameter in \(D\), by a chain of square roots. A limit \(w\) as
+\(t\to0\) is a fixed point of \(f^d\) with a multiplier \(\lambda\), and \(|\lambda|\ge1\) on \(D\): on \(M\) as \(w\) is a landing point, and off \(M\) as there is
+no attracting cycle. As \(\lambda(c)=1\), \(\lambda\) is constant, but only finitely many parameters have a fixed point of \(f^d\) with the multiplier
+\(1\). Second, \emph{characteristic pairs} (\texttt{CharacteristicPair.lean}, \texttt{exists\_charPair}, \texttt{sameHalf\_of\_side}): \emph{if two
+rational rays land together at a point whose orbit does not contain \(0\) and \(c\), there is a pair \(a<b\) of their images with \(c\) on its short side
+and no image of \(a,b\) in \((a,b)\); for \(a<\varphi<b\) the angles \(2^ia,2^ib\) are always in one half of the circle cut by \(\frac\varphi2\) and
+\(\frac\varphi2+\frac12\).} Both are classical.
+
+\emph{A characteristic pair gives a wake with its data} (\texttt{PairTransfer.lean}, \texttt{PairAngles.data\_of\_mem\_wake},
+\texttt{exists\_wake\_of\_landing\_pair}). \emph{Let \(a<b\) be such a pair. Then the parameter rays \(a,b\) land at one point, and for every \(c\in M\) in their
+wake the rays \(a,b\) of \(f_c\) land together, on a repelling cycle in the end, with \(c\) inside.} Call \(c\) good if this holds, or if \(c\notin M\) is in the
+sector \((a,b)\). This property is locally constant, except at the finitely many landing points of the parameter rays \(2^ja,2^jb\). The main case is a \(c\in M\)
+where \(a,b\) land at different points: for \(c'\notin M\) near \(c\) the continued rays land at different points too, so their itineraries differ, but in the sector
+\((a,b)\) they agree. No image of \(a,b\) is in \((a,b)\), so the wake has no exceptional points. Hence two rational rays of one map \(f_{c_0}\) that land together on a
+repelling cycle bound, after some doublings, a wake that contains \(c_0\), with the data over the whole wake.
+
+\emph{Any winding} (\texttt{OddPull.lean}). Let \(2^n\theta=\theta+m\), \(2^n\theta'=\theta'+m'\). The earlier results ask for \(m'=m+1\), which is false for
+\(\frac{13}{31},\frac{18}{31}\), where \(m'=m+5\). For a characteristic pair \(m'-m\) is odd, and this is enough: the pull-backs of a pair around \((\theta,\theta')\) are
+characteristic pairs, by a proof on angles only, so each of them has its wake with its data.
+
+\textbf{Lemma~T from angles alone} (\texttt{OddNest.lean}, \texttt{OddPull.nonempty\_parameterRealization\_of\_angles}). \emph{Let \((\theta,\theta')\) be a
+characteristic pair of angles of the exact period \(n\), not in one orbit of the doubling, inside a characteristic pair \((a_0,b_0)\), with the pull-backs
+\((a_k,b_k)\). Let the images of \([a_1,\theta]\), \([\theta',b_1]\) under \(1,\dots,n-1\) doublings not meet \((a_0,b_0)\). Then the parameter rays
+\(\theta,\theta'\) land at one parameter \(c_0\), a primitive root of period \(n\), and Lemma~T holds at \(c_0\).} The winding is any number. Two steps
+are new. First, the tool for the outer part needs that \(f_c^j(c)\), \(1\le j<n\), is not inside the pair \(0\). For \(c\in M\) in the wake \(W_1\) of \((a_1,b_1)\),
+off the wake of \((\theta,\theta')\), this holds: the set of the other \(c\) is open, because a \(c'\notin M\) near it has an angle in
+\((a_1,\theta]\cup[\theta',b_1)\), and its frontier is finite, because there \(f_c^j(c)\) is the landing point of the ray \(a_0\). So it is empty. Second, the
+roots \(x_k\) of the wakes must be Misiurewicz parameters. The rays \(a_k,\theta,\theta'\) do not land at one parameter, since all rays at the parabolic cycle are
+in the orbits of \(\theta\) and \(\theta'\); it follows that \(x_k\ne x_0\) for some \(k\), and from there on the \(x_k\) are in \(W_0\) and fall on a repelling cycle.
+The first example is \(\frac{13}{31},\frac{18}{31}\) with the pair \((\frac5{12},\frac7{12})\) (\texttt{OddExample.lean}). Every primitive root has such
+a pair \((a_0,b_0)\); see the end of this section.
+
+\textbf{From one map} (\texttt{SeparatedCycle.lean}, \texttt{nonempty\_parameterRealization\_of\_separated}). \emph{Let \(f_c\), \(c\in M\), have a cycle of the
+exact period \(n\ge2\) with the multiplier \(1\). Let pairs of rational rays that fall on repelling cycles separate any two points of the cycle, and let a ray
+fixed by \(n\) doublings land at a point of the cycle. Then Lemma~T holds at \(c\).} First, \(c\) and one point \(\zeta\) of the cycle are in one connected set of
+points whose orbits converge to the cycle (\texttt{exists\_connected\_value}), so no such pair separates them. A pair with the fewest points of the cycle on its
+side has one point there. If this point is not \(\zeta\), \(c\) is not on this side and the pair lifts to the point before it; so there is a characteristic pair
+\((a,b)\) with \(\zeta\) alone inside (\texttt{exists\_outer\_charPair}). Its pull-back along the cycle has two arcs of angles \((x,y)\), \((x',y')\) with
+\(a\le x<y<x'<y'\le b\), and their images under \(1,\dots,n-1\) doublings do not meet \((a,b)\) (\texttt{exists\_return}). The angles
+\(\theta\in[x,y)\), \(\theta'\in(x',y']\) fixed by \(n\) doublings satisfy the conditions above. Last, \(c\) is in the wake of \((a,b)\), a parameter ray in the orbit of
+\(\theta\) or \(\theta'\) lands at \(c\), and only \(\theta\), \(\theta'\) of these orbits are in \((a,b)\); so \(c\) is their common landing point. The two hypotheses on
+\(f_c\) always hold, as follows.
+
+\textbf{Every primitive root} (\texttt{CycleSeparation.lean}, \texttt{nonempty\_parameterRealization\_of\_primitive}). \emph{Lemma~T holds at every \(c_0\) with a
+cycle of the exact period \(n\ge2\) and the multiplier \(1\). So it holds at every parameter with an indifferent cycle}
+(\texttt{nonempty\_parameterRealization\_of\_indifferent\_cycle}). The local connectivity of \(M\) at these parameters is classical; the proof here is another one, it
+does not use Hubbard trees, and it has no independent reader. Three facts prepare it. All cycles but the parabolic one are repelling (\texttt{PostCritical.lean}):
+the inverse branches that fix another periodic point \(p\) exist near a segment from \(p\) to a point off \(K_c\) that does not meet the critical orbit, and a limit of them would
+have an open image in \(K_c\) if \(p\) were not repelling. Near \(c_0\) there are \(c\in M\) where all fixed points of \(f_c^n\) are repelling, and there are
+\(c\notin M\) (\texttt{ParabolicNear.lean}).
+
+\emph{The ray} (\texttt{CycleRay.lean}). Let rational pairs separate the points of the cycle. Suppose that no ray fixed by \(n\) doublings lands at it. For some \(c\in M\)
+near \(c_0\) two repelling fixed points of \(f_c^n\) are near \(\zeta\), all their rays are in the arcs \((x,y)\), \((x',y')\), and none is \(\theta\) or \(\theta'\).
+For each point let \(u\) be its largest ray in \((x,y)\). Then \(u>\theta\), and the image of \(u\) under \(2^n\) is in \((x',y')\). If \(u<u'\) for the two points, the
+image of \(u'\) is larger than the image of \(u\), but the rays of the second point are between these two rays of the first one, a contradiction.
+
+\emph{The separation} (\texttt{FixedCodes.lean}, \texttt{ReturnCode.lean}, \texttt{CycleSeparation.lean}). Rational pairs separate \(f^i(\zeta)\) from \(f^j(\zeta)\) if and only if
+\(i\not\equiv j\) modulo some \(d\le n\). Suppose \(d<n\). Then all \(2^d\) fixed points of \(f^d\) are repelling and have rays. For \(c'\notin M\) near \(c_0\), on the parameter
+ray \(\varphi\), rays that land at different points have different codes with respect to \(\varphi/2\), \(\varphi/2+1/2\); so all \(2^d\) words of the length \(d\) occur. The pull-backs of the
+pair \((a,b)\) lead to a pair \((\theta,\theta')\) of fixed angles with \(\zeta\) inside, and one of the words belongs to a fixed point \(p\) of \(f^d\) inside the return of this pair, whose rays
+are not fixed by \(2^d\). There is a ray \(f_0\) at \(p\) such that \(\zeta\) is in the sector from each other ray to \(f_0\). Apply this to the ray that \(2^d\)
+maps to \(f_0\): then \(f^d(\zeta)\), and with it \(\zeta\), is in the sector from \(f_0\) to \(2^df_0\), a contradiction. For \(d=1\) the point \(p\) is the fixed point of \(f\)
+that is not on the ray \(0\).
+
+\textbf{Parameters that are not renormalizable} (question Q42; \texttt{YoccozTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_yoccoz}). \emph{Let at least
+two rays of one cycle land at a repelling fixed point \(\alpha\) of \(f_c\), \(c\in M\). In the puzzle of these rays let the critical orbit not meet \(\alpha\), let no
+\(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\), and let infinitely many critical rings be genuine annuli. Then Lemma~T holds at \(c\).} Classically the first
+two hypotheses say that \(c\) is not renormalizable, that all cycles are repelling, and that the critical orbit does not fall on \(\alpha\); of this only ``all cycles repelling'' is
+proved in Lean, see below. The third one is an extra condition: it can fail if the critical point is not recurrent. There are such \(c\), see the end of this paragraph. The theorem is that of Yoccoz in the parameter plane. The proof here uses no holomorphic motion and no quasiconformal map in the parameter plane; it has no
+independent reader. The strategy is known: Hubbard (\emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, 1993, sections~13 and~14.3) also
+works without holomorphic motions, with length and area; we did not find the estimate of the area used here in the literature. \emph{The first step} (\texttt{FDynEnergyBox.lean},
+\texttt{energy\_box}): let \(F\) be holomorphic on an open set \(V\), and let its graph leave the box \(|x-c_0|\le\varepsilon\), \(|z-z_1|\le R\) only through the sides
+\(|x-c_0|=\varepsilon\). Then \(\int|F'|^2\) over a smaller box is at most \(C\,(1+\int_{|F-z_1|<\delta}|F'|^2)\), and \(C\) does not depend on \(V\) and \(F\).
+This follows by two integrations by parts, since \((R^2-|z-z_1|^2)_+^{m}\) is subharmonic off a small disc about \(z_1\) if \(m\) is large. It is meant for
+\(F(c)=f_c^k(c)\) on a parameter piece: the preimages of a value then have to be counted only for values outside \(K_c\), where they are given by angles.
+\emph{The last step} (\texttt{FDynEnergyPoint.lean}, \texttt{subsingleton\_of\_small\_energy}): a connected set is a point if there are \(C^1\) functions with arbitrarily
+small \(\int|\nabla u|^2\) that are \(1\) on it and \(0\) off a fixed disc.
+\emph{The parameter pieces and the count} (\texttt{YoccozStar.lean} to \texttt{YoccozCount.lean}). Let \(\Gamma_c\) be the union of the rays at the fixed point \(\alpha\)
+with \(\alpha\). Over the whole wake of the pair of angles next to the critical value the rays land together, also for \(c\notin M\), where they are continued below the
+critical level (\texttt{AlphaPair.exists\_star\_of\_mem\_wake}), and \(\Gamma_c\) moves continuously (\texttt{Star.stable}). Two points in different puzzle pieces of depth \(n\) stay in
+different pieces for nearby \(c\) (\texttt{Star.eventually\_not\_mem\_piece}). This is proved by induction on \(n\): if \(z\) and \(-z\) are in one piece of depth
+\(n+1\), this piece contains the critical point. No preimages of the rays are used. So the angles of a parameter piece are angles of the piece of the critical value, and
+\(\Phi_M(c)^{2^k}=w\) has in the parameter piece at most as many solutions as the degree of \(f^k\) on that piece (\texttt{encard\_paraPiece\_le\_critCount}). 
+\emph{The estimate} (\texttt{YoccozEnergy.lean}). Let \(D_k\) be the degree of \(f_c^k\) on the piece of \(c\) of depth \(N+k\). Near a value off \(K\), \(F_k\) is a function of
+\(\Phi_M^{2^k}\) and of the parameter, Lipschitz in both; so its energy is at most a constant times \(D_k\) there, and by the first step near every value, with constants that do not
+depend on \(k\). \emph{The rings} (\texttt{YoccozInner.lean}, \texttt{YoccozCut.lean}). If the critical ring of depth \(N+k+1\) is genuine, the piece of depth \(1\) of
+\(f^{N+k}_x(x)\) does not touch \(\Gamma_x\) for all \(x\) in the next parameter piece. Indeed in one sector of \(\Gamma\) at most one piece of depth \(1\) touches \(\Gamma\): neither
+\(\Gamma\) nor \(-\Gamma\) separates two such pieces, and so their union does not (Janiszewski). So one cut-off function \(\varphi\) of (parameter, value) gives functions
+\(V_k(x)=\varphi(x,F_k(x))\) that are \(1\) on the parameter piece of depth \(N+k+1\) and \(0\) off that of depth \(N+k\), with energy at most \(CD_k\). \emph{The sum}
+(\texttt{YoccozSum.lean}): \(\sum1/D_k=\infty\) over the genuine rings, by the tableau. The means of the \(V_k\) with the weights \(1/D_k\), times a logarithmic cut-off at the
+root of the wake, have arbitrarily small energy; so the parameter pieces shrink to \(c\) (\texttt{YoccozPoint.lean}). \emph{Lemma~T}: the points of \(M\) on the frontier of a
+parameter piece are Misiurewicz parameters, finitely many, so the component of \(c\) in \(M\) in a small closed piece is a neighbourhood of \(c\) in \(M\).
+
+\emph{Examples} (\texttt{YoccozReal.lean}, \texttt{YoccozExample.lean}). The parameter \(-2\) satisfies the hypotheses (\texttt{yoccozParam\_neg\_two}), and so do uncountably many
+real \(c\in[-2,-1.92]\) with an infinite critical orbit; Lemma~T holds at them (\texttt{not\_countable\_real\_parameterRealization}). For real \(c\in[-2,-3/4)\) the rays \(1/3\),
+\(2/3\) land at \(\alpha<0\) and separate the real points on the two sides of \(\alpha\) (\texttt{real\_separation}). So a real point has one of three letters, \(A\) (below \(\alpha\)),
+\(C\) (between \(\alpha\) and \(-\alpha\)), \(B\) (above \(-\alpha\)); points of one piece of depth \(1\) have one letter, and the closure of the piece of a point of \(B\) does not
+meet the rays. The hypotheses hold if the letters of \(c,f_c(c),\dots\) are \(ABB\) and then blocks \(CA\) and \(CAB\), with infinitely many \(CAB\). Every sequence of
+blocks occurs: this follows by the intermediate value theorem on nested intervals of parameters, and the parameter determines the sequence. If there are also arbitrarily long runs of
+\(CA\), the critical orbit is infinite.
+
+\emph{All cycles are repelling} (\texttt{CyclesRepelling.lean}, \texttt{GraphFamily.allCyclesRepelling}) if \(0\) is in all the domains and no \(f_c^j(0)\), \(j\ge1\), is in all the pieces
+\(P_n(0)\); the third hypothesis is not used. So the examples have no indifferent cycle. \emph{Proof}: a cycle that meets the graph is repelling. Otherwise let \(f_c^N(z)=z\). If
+\(0\in P_n(z)\) for all \(n\), then \(f_c^N(0)\in P_n(z)=P_n(0)\) for all \(n\), a contradiction. So \(f_c^N\) maps some \(P_{n+N}(z)\) one-to-one onto \(D=P_n(z)\supseteq P_{n+N}(z)\). If the
+cycle is not repelling, the inverse \(g\colon D\to D\) has \(|g'(z)|\ge1\), and some iterates \(g^{m}\), \(m\ge1\), converge to the identity on \(D\) (H.~Cartan;
+\texttt{FDynSelfMap.lean}, by Montel's theorem). But \(G(g(w))\le G(w)/2\), so \(G=0\) on \(D\), and every piece has points off \(K_c\). The same holds for the rays at finitely many
+repelling cycles below (\texttt{allCyclesRepelling\_of\_rays}).
+
+\emph{The next step} is the parameters that are finitely many times renormalizable; examples are in Lean, see below. The plan is to replace the rays at \(\alpha\) by the rays at
+finitely many repelling cycles, and not to use the straightening. The first part is in Lean (\texttt{RaySystem.lean}, \texttt{RaySystem.stable\_pattern}): these rays move
+continuously with the parameter, uniformly up to the landing points, and the same rays land together for nearby parameters. One step of \(f\) need not expand at a point of a cycle; it
+does in the metric of the weights \(w(x)=\sum_{j<p}1/|(f^j)'(x)|\).
+
+The graph of these rays is not connected. Two rays are in one piece of depth \(0\) exactly when no two rays of the graph that land together separate them
+(\texttt{RaySystem.mem\_piece\_iff}); the proof is by Janiszewski's theorem. If at least two rays land at every point, and the critical value is not one of the points, the rays land in
+the same pattern for all parameters of an open connected set \(\mathcal W\ni c\), inside \(M\) and outside, and finitely many points bound \(\mathcal W\) in \(M\)
+(\texttt{exists\_domain\_of\_raySystem}). Outside \(M\) the landing follows from a contraction: a composition of \(n\) branches of \(f^{-1}\) on \(\{G<G(c)\}\) has a derivative of at
+most \(Bq^n\), \(q<1\), by the estimate of Cauchy.
+
+The count outside \(K\) and the estimate of the energy use few properties of the graph: it is closed, also jointly in \(c\) and the point, it is invariant, it consists of rays, and the
+pieces of depth \(0\) of the rays do not depend on the parameter. They are now proved for every family of graphs with these properties (\texttt{GraphFamily.lean},
+\texttt{YoccozCount.lean}, \texttt{YoccozEnergy.lean}), and the rays at finitely many repelling cycles are such a family over \(\mathcal W\)
+(\texttt{raySystemFamily}).
+
+\emph{Lemma~T for this puzzle} is proved (\texttt{RaySystemTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_rays}). Let finitely many periodic rays of \(f_c\), \(c\in M\),
+permuted by doubling, land at repelling points, at least two at every point. If in their puzzle \(0\) is in all the domains, no \(f_c^j(0)\), \(j\ge1\), is in all the pieces
+\(P_n(0)\), and infinitely many critical rings are genuine, then Lemma~T holds at \(c\). As the graph is not connected, several pieces of depth \(1\) in one piece of depth \(0\) can
+touch it. But in one component of the complement of a single star at most one of them touches this star (\texttt{InnerFamily.near}); the proof is again by Janiszewski's theorem, for the
+star and the rest of \(f^{-1}(\Gamma)\). \emph{Not proved}: that every finitely
+renormalizable parameter has such rays. The proof has no independent reader. \emph{Next} (\texttt{docs/plans/preperiodic\_rays.md}): preperiodic rays in the graph. The transfer needs
+only that the graph is saturated: if it has a ray at \(f(a)\), it has the preimage of this ray at every landing point \(a\). These steps are in Lean: the same preperiodic rays land together for nearby
+parameters (\texttt{RaySystem.stable\_pattern}); inner pieces stay inner if \(f^{-1}(\Gamma)\) is only \(\Gamma\) near \(\Gamma\) (\texttt{InnerFamily.sat}); every saturated system has this property
+(\texttt{RaySystem.sat}, \texttt{raySystemInner}), because a star does not meet its negative; and the preperiodic rays exist, with one pattern, over a domain of parameters that finitely many points
+bound in \(M\) (\texttt{exists\_domain\_of\_preperiodic}). So Lemma~T holds also for the puzzle of finitely many periodic and preperiodic rays, if the system is saturated, under the same three
+hypotheses, and the first two again imply that all cycles are repelling (\texttt{PreperiodicTheorem.lean}, \texttt{nonempty\_parameterRealization\_of\_preperiodic\_rays}). An
+example with preperiodic rays is given below. In place of the last two hypotheses it is enough that for some
+\(m\ge1\) the sum of the inverse degrees over the \(n\) such that the closure of the piece of depth \(m\) at \(f_c^n(0)\) misses the rays is infinite. This holds if there are infinitely many such
+\(n\) and \(0\) is not recurrent (\texttt{nonempty\_parameterRealization\_of\_not\_recurrent\_preperiodic\_rays}); then infinitely many critical rings need not be genuine. For the last renormalization \(f^p\) the proposed graph
+is the rays at the cycle of its \(\beta\) fixed point with \(f^{-p}\) of the rays at the cycle of its \(\alpha\) fixed point.
+
+\emph{Renormalizable examples} (\texttt{RealThreeCycle.lean}). Let \(x\approx-1.7903\) be real with \(f_x^6(0)=-f_x^3(0)\), the tip of the copy of \(M\) of period \(3\). With
+\(w=f_x^3(0)\) the interval \([-w,w]\) is mapped into itself by \(f_x^3\) and is disjoint from its first two images. The six rays \(k/9\) land in pairs at a real repelling cycle of
+period \(3\): if \(u\in(0,1/2)\) is an angle at the smallest positive point of the cycle, the signs of the cycle give the angle \(2-8u\in(0,1/2)\) at the same point, so
+\(u=2/9\). For real landing points the hypotheses follow from the order of the points on the line (\texttt{RealRaySystem.lean}). The parameter \(x\) does not satisfy the hypotheses
+for the rays at a fixed point, because \(f_x^3(0)\) is in all the critical pieces (\texttt{ThreeIntervals.not\_yoccozParam}); so the new theorem says more. Lemma~T at this \(x\) was known
+before, because it is a Misiurewicz parameter.
+
+There are also uncountably many renormalizable \(x\in[-1.7899,-1.7880]\) with an infinite critical orbit that satisfy the hypotheses, with the same rays
+(\texttt{RealThreeOrbit.lean}, \texttt{not\_countable\_renormalizable\_parameterRealization}); so Lemma~T holds at them. Near \(0\) the map \(f_x^3\) has a repelling fixed point
+\(a(x)\approx0.1\), which is continuous in \(x\), and \(f_x^3\) looks like a quadratic map near the parameter \(-2\), turned over. So the points \(-f_x^{3n}(0)\) have the letters
+\(A\), \(C\), \(B\) with respect to \(\pm a(x)\), and the nested intervals of parameters are the same as for the rays at \(\alpha\) (\texttt{BlockItinerary.lean}). ``Renormalizable'' means here
+that \(f_x\) permutes three disjoint real intervals, the first one about \(0\); the quadratic-like map is not constructed. All cycles of these \(x\) are repelling.
+
+\emph{An example with preperiodic rays} (\texttt{RealTwoOrbit.lean}, \texttt{not\_countable\_two\_parameterRealization}). Uncountably many \(x\in[-1.5436,-1.5]\), near the tip of the satellite
+copy of period \(2\), with an infinite critical orbit, satisfy the hypotheses of the theorem for preperiodic rays; so Lemma~T holds at them, and all their cycles are repelling. Let \(b\approx0.38\)
+be the point \(>0\) of the cycle of period \(2\), \(b_1\) the other one, and \(f_x(-d)=-b\). The graph has eight rays: \(k/5\) at \(b\) and \(b_1\), \(3/10\) and \(7/10\) at \(-b\), \(7/20\) and
+\(13/20\) at \(-d\). The point \(e>0\) with \(f_x(e)=-d\) is not in the graph, but its rays cut the pieces of depth \(1\), and all landing points are on the left of \(e\). So the piece of depth \(1\) at
+\(f_x^n(0)>e\) is genuine, and this occurs infinitely often (\texttt{PreSystem.closure\_piece\_disjoint}, \texttt{RealPreperiodicSystem.lean}). These \(x\) do not satisfy the hypotheses for the rays at a fixed point
+(\texttt{TwoIntervals.not\_yoccozParam}). That periodic rays do not suffice is \emph{not} claimed: by a numerical test they do, with one more cycle.
+
+\emph{Every real parameter that is not renormalizable} (\texttt{RealNotRenormalizable.lean}, \texttt{nonempty\_parameterRealization\_of\_not\_realRenormalizable}). Lemma~T holds at every real \(x\in M\)
+that is not renormalizable. ``Renormalizable'' means here that for some \(i\ge2\) the map \(f_x^i\) sends an interval \([-b,b]\) into itself and its ends to one of its ends, and that the images of the open
+interval under \(f_x^0,\dots,f_x^{i-1}\) are disjoint; that this agrees with the definition by quadratic-like maps is classical and is not proved. The main case is that all cycles are repelling and the
+critical orbit does not fall on a cycle. Then the graph is all rays at the fixed point \(\alpha\) and at one or two more real cycles. Let \(\psi\) be the inverse branch of \(f_x^2\) that fixes \(\alpha\).
+If \(f_x^k(r)=\alpha\), the intermediate value theorem gives points \(t\) near \(r\) with \(f_x^k(t)=\psi^m(t)\); their cycles go to \(\alpha\) and come back along \(\psi\). For a suitable limit point \(y\) of
+the critical orbit such cycles separate \(-y\) from \(-\Gamma\) (\texttt{CoreMap.good}), so infinitely many critical rings are genuine. The angles of the rays are not needed
+(\texttt{exists\_realSystem}, \texttt{RealCycleGraph.lean}). The other cases follow from earlier results: a critical orbit that falls on a repelling cycle, an indifferent cycle, and an attracting cycle, where \(x\) is
+in the interior of \(M\). This is a part of the theorem of Yoccoz.
+
+\emph{Every finitely renormalizable real parameter} (\texttt{RealFinitelyRenormalizable.lean}, \texttt{nonempty\_parameterRealization\_of\_realFinitelyRenormalizable}). Lemma~T holds at every real \(x\in M\)
+for which the periods \(i\) of the intervals \([-b,b]\) as above are bounded; the last result is the case that only \(i=1\) occurs. Let \(p\) be the largest period. On its interval the map \(g=f_x^p\) or
+\(g=-f_x^p\) is even and increases on \([0,b]\). If all cycles are repelling, then \(g\) has one fixed point \(-a\) inside, \(g(t)<t\) for \(-a<t<b\), and \(g^2(t)>t\) for \(-a<t\le0\); as \(p\) is the
+largest period, \(g^2(0)>a\) (\texttt{exists\_coreMap}). The proof of the last result uses only these properties (\texttt{CoreMap}, \texttt{RealCoreMap.lean}), so it gives cycles of \(g\); the graph is all rays at the
+cycles of \(f_x\) through them. If the critical orbit were not separated from \(0\), there would be an interval of a period larger than \(p\) (\texttt{exists\_cut}). No quadratic-like map is used. That the definition
+on intervals agrees with the one by quadratic-like maps is classical and is not proved. The infinitely renormalizable real \(x\) are not done.
+
+\emph{If the critical point is not recurrent} (\texttt{CornerPieces.lean}, \texttt{nonempty\_parameterRealization\_of\_rays\_not\_recurrent}). For the puzzle of finitely many periodic or preperiodic rays, let
+\(0\) be in all the domains, and let no \(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\). Then for some depth \(m\) the closures of infinitely many of the pieces \(P_m(f_c^j(0))\) do not meet the rays
+(\texttt{InnerFamily.exists\_depth\_inner}). So the condition on inner pieces can be left out, and Lemma~T holds at \(c\) if also no \(f_c^j(0)\) with a large \(j\) is in one of the pieces \(P_N(0)\).
+\emph{Proof.} If not, some \(f_c^N(0)\) is in the pieces of all depths next to one periodic ray, which lands at \(a\). On such a piece of a large depth \(f_c\) is one-to-one along the cycle, and the backward
+branches tend to \(a\). So the points \(f_c^{N+pk}(0)\) accumulate in this piece only if \(f_c^N(0)=a\); else they accumulate only on preimages of the landing points, and the orbit falls on a landing point. Both
+are excluded. No theory of renormalization is used. That a given complex \(c\) has such rays is a separate question, so no new parameter is claimed.
+
+\emph{The puzzle at \(\alpha\) without the condition on the critical rings} (\texttt{AlphaPuzzle.lean}, \texttt{nonempty\_parameterRealization\_of\_not\_alphaRenormalizable}). Lemma~T holds at every \(c\in M\)
+for which no \(f_c^n(0)\), \(n\ge1\), is in all the pieces \(P_N(0)\) of the puzzle of a cycle of at least two rays at a repelling fixed point \(\alpha\). There is no other hypothesis: if a fixed point is not
+repelling, or the critical orbit falls on \(\alpha\), the earlier results are used, and else such rays exist. The new step (\texttt{InnerFamily.exists\_inner\_one}): the closure of some \(P_1(f_c^j(0))\), \(j\ge1\),
+does not meet the rays. If not, the critical orbit goes around \(\alpha\) as the rays do, and by induction on the depth \(f_c^p(0)\), where \(p\) is the number of the rays, is in all the pieces \(P_n(0)\). If the critical
+point is recurrent, this inner piece comes back infinitely often; if not, the last result applies. The hypothesis holds at \(c=-2\). That it is the same as ``not renormalizable'' with quadratic-like maps, for
+parameters with repelling cycles, is classical and is not proved.
+
+\emph{Every finite graph of rays that separates the critical orbit from \(0\)} (\texttt{RaySeparable.lean}, \texttt{nonempty\_parameterRealization\_of\_raySeparable}). Call \(c\) \emph{ray-separable} if there are
+finitely many periodic rays, at least two at every landing point, such that no \(f_c^j(0)\), \(j\ge1\), is in all the pieces \(P_n(0)\) of their puzzle. Lemma~T holds at every ray-separable \(c\in M\). There is no
+condition on the critical rings, on the recurrence of \(0\) or on the number of the landing points. \emph{Proof.} By the result on corners above there is a depth \(m\) such that the closures of infinitely many of the
+\(P_m(f_c^n(0))\) do not meet the rays. If \(0\) is recurrent, the counting of Branner, Hubbard and Yoccoz is done with the rings \(P_p(0)\setminus P_{p+m}(0)\) in place of \(P_p(0)\setminus P_{p+1}(0)\)
+(\texttt{FDynTableauDepth.lean}, \texttt{tableau\_depth\_tsum\_top}): if \(p\) is so large that no \(f_c^r(0)\), \(0<r<m\), is in \(P_p(0)\), then \(p\) has two children, or its only child is a depth whose ring has no
+point of the critical orbit, and all the descendants of such a depth have two children. The hypothesis holds at \(c=-2\), and at every parameter of the last paragraph with repelling fixed points. Classically every
+finitely renormalizable \(c\) with repelling cycles, whose critical orbit does not fall on a cycle, is ray-separable; this is not proved. The infinitely renormalizable parameters are not reached by finite graphs of rays.
+
+\emph{Bounded puzzle periods} (\texttt{FinitePuzzlePeriods.lean}, \texttt{nonempty\_parameterRealization\_of\_puzzlePeriods\_le}). Call \(q\ge1\) a \emph{puzzle period} of \(c\) if, for some finite graph of periodic rays
+at repelling points, at least two at every point, \(q\) is the least time such that \(f_c^q(0)\) is in all the pieces \(P_n(0)\). Lemma~T holds at every \(c\in M\) whose puzzle periods are bounded, with no other
+hypothesis. The new step (\texttt{CriticalSeparation.lean}, \texttt{exists\_pair\_of\_critical}): if \(c\in\partial M\), all cycles are repelling, and the critical orbit does not fall on a cycle, then for \emph{every}
+\(d\ge1\) two rational rays that land together separate \(0\) from \(f_c^d(0)\). \emph{Proof.} If not, let \(d\) be least. Then the points of the critical orbit fall into \(d\) classes that rational rays separate, as the points
+of a parabolic cycle would, and the proof for parabolic cycles (\texttt{CycleSeparation.lean}) applies with \(c\) in place of the point of the cycle: a fixed point of \(f_c^d\) whose rays are permuted separates \(c\) from
+\(f_c^d(c)\), a contradiction. If the periods are at most \(D\), take such rays for \(d\le D+1\); their periodic images are a finite graph without a period \(\le D\), so without any period, and \(c\) is ray-separable.
+No quadratic-like map and no straightening is used.
+
+\emph{Quadratic-like restrictions} (\texttt{RenormalizationPeriod.lean}, \texttt{exists\_quadraticLike}). Let \(V\) be a bounded simply connected domain with \(f_c^p(0)\in V\) and \(f_c^j(0)\notin V\) for \(0<j<p\), and let
+\(U\) be the component of \(f_c^{-p}(V)\) that contains \(0\). If \(\overline U\subset V\), then \(f_c^p:U\to V\) is quadratic-like. \emph{Proof.} The inverse of \(h=f_c^{p-1}\) with the value \(c\) at \(f_c^p(0)\) is a
+holomorphic map \(g\) on \(V\), built by square roots, and \(U=f_c^{-1}(g(V))\). So the degree is that of \(f_c\). If \(\psi\) maps \(g(V)\) conformally onto the unit disc, \(\psi(c)=0\), and \(s^2=\psi(w)/(w-c)\), then
+\(z\mapsto z\,s(z^2+c)\) maps \(U\) conformally onto the unit disc, so \(U\) is simply connected. 
+\emph{Every finitely renormalizable parameter} (\texttt{PuzzleThickening.lean}, \texttt{nonempty\_parameterRealization\_of\_renormPeriods\_le}). Call \(q\) a \emph{renormalization period} of \(c\) if a
+quadratic-like map is a restriction of \(f_c^q\) and has \(0\) in its filled Julia set. Lemma~T holds at every \(c\in M\) whose renormalization periods are bounded, with no other hypothesis. This is the theorem of
+Yoccoz in the parameter plane for the finitely renormalizable parameters, with this definition. \emph{Proof.} It is enough that every puzzle period \(q\) is a renormalization period (\texttt{PuzzlePeriod.renormPeriod}). Let
+\(Q=\overline{P_n(0)}\) and \(E=\overline{P_{n+q}(0)}\) for a large \(n\). By Janiszewski's theorem a piece comes to a point of its boundary from one side only, so \(E\) is open in \(f_c^{-q}(Q)\)
+(\texttt{PieceClosure.lean}). There is a continuous \(\nu>0\) with \(\nu(f_c^q(x))<|(f_c^q)'(x)|\,\nu(x)\) at the common boundary points of \(Q\) and \(E\): on the rays \(\nu=C\,e^{-K\max(0,G-s_0)}\), where \(C\) is constant
+on each star and \(G\) is the potential, which \(f_c\) doubles (\texttt{GraphWeight.lean}). Let \(V\) be the union of the discs of radius \(\varepsilon\,\nu(y)\) around the points \(y\in Q\), with its holes filled. As
+\(f_c^q\) expands \(\nu\), the closure of the component of \(f_c^{-q}(V)\) at \(0\) is in \(V\) for small \(\varepsilon\) (\texttt{FThickening.lean}, \texttt{exists\_thick\_domain}), and the last result applies. That this
+definition agrees with the others in the literature is not proved, and the infinitely renormalizable parameters are not reached.
+
+\emph{Towers} (\texttt{RenormalizationTower.lean}, \texttt{nonempty\_parameterRealization\_of\_isEmpty\_tower}). A \emph{tower of renormalizations} of \(c\) is an infinite sequence of quadratic-like maps
+\(g_0=f_c,g_1,g_2,\dots\) with \(0\) in all the filled Julia sets, each a restriction of an iterate \(g_k^{r_k}\), \(r_k\ge2\), of the one before. Lemma~T holds at every \(c\in M\) without a tower. \emph{Proof.} If \(c\) is not
+ray-separable, add to the graph of a level with the period \(q\) rays that separate \(0\) from \(f_c^j(0)\), \(j\le q\). The new graph has a period \(q'>q\), \(q\) divides \(q'\), and the thickening of a deep new critical piece
+is the next level. A tower has renormalization periods \(\ge2^k\), so this contains the last result. An infinite chain of \emph{first} renormalizations is a tower; the converse is not proved. The renormalization periods are bounded
+if the critical orbit is finite (\texttt{RenormalizationExample.lean}, \texttt{renormPeriod\_le\_of\_falls}): if \(0\) falls on a cycle that does not contain \(0\), then \(f_c^q(0)\) has the double preimage \(0\) and one more
+on the cycle, but the degree is \(2\). At \(c=-2\) the only period is \(1\).
 
 
 \section{Expected methods}\label{sec:methods}
@@ -1784,7 +2260,7 @@ conditional closure (Q27, given the roundness of the pieces, Q28). The first bou
 connectivity that could be formalized is question Q33. Its answer: every classical proof at a boundary point uses the landing of parameter
 rays or the Yoccoz inequality for the sizes of the limbs, and the repository has neither; the first step of the real-line subclass is checked,
 \(M\cap\mathbb R=[-2,1/4]\) (\texttt{mandelbrot\_real\_slice} in \texttt{Mlc/Research/RealSlice.lean}, Q34), and the infrastructure is
-questions Q35 (parameter rays) and Q36 (the Yoccoz inequality).
+questions Q35 (parameter rays) and Q36 (the Yoccoz inequality). Both tools are now in the repository; see the closures on \(\partial M\) above.
 
 \paragraph{Attempts to close one lemma.} Four routes that need no new analysis were checked (question Q30), and none closes a
 lemma. \emph{Redundancy:} the lemmas that act on one tower are pairwise independent, in Lean

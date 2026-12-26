@@ -23,7 +23,9 @@ path `R` off `Λ` from `f(p₁) = R_{1/2}(2)` to `c`. Lifting `R` by `z ↦ z² 
 `p₂ = -p₁` gives two paths to `0` off `Γ_a` (their images avoid `Λ ⊇ f(Γ_a)`): `p₁` is joined to `p₂` off `Γ_a`,
 which the separation forbids.
 
-The second half of this proof only uses the pair `1 - 2θ`, `2θ` and `1/4 < θ`: it is `rays_land_together_of_sector`.
+The second half of this proof only uses the pair `1 - 2θ`, `2θ` and `1/4 < θ` (`rays_land_together_of_sector`), and it does
+not use the symmetry of the pair `θ`, `1 - θ`: it is **`rays_land_together_of_double`**, for every pair `a < b < a + 1/2`. If
+the rays `2a`, `2b` land together and `c` is on the side `(2b, 2a + 1)`, the rays `a`, `b`, if they land, land together.
 -/
 
 open Complex Filter Topology Set Metric
@@ -193,24 +195,30 @@ end Opposite
 
 /-! ## The pull-back -/
 
-/-- **The inner pull-back.** Let `1/4 < θ < 1/2`, let the rays `1 - 2θ`, `2θ` land together at `v`, and let the critical
-value be joined off their graph to a point of the sector `(1 - 2θ, 2θ)`, which contains `1/2`. Then the rays `θ`, `1 - θ`,
-if they land, land together. -/
-theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ}
-    (_h14 : 1 / 4 < θ) (h12 : θ < 1 / 2) {v u₁ u₂ : ℂ}
-    (hv₁ : Tendsto (extRay ψ (1 - 2 * θ)) (𝓝[>] 0) (𝓝 v))
-    (hv₂ : Tendsto (extRay ψ (2 * θ)) (𝓝[>] 0) (𝓝 v)) {φ s₀ : ℝ} (hs₀ : 0 < s₀)
-    (hφ : 1 - 2 * θ < φ ∧ φ < 2 * θ)
-    (hJ : JoinedOff (rayGraph ψ (1 - 2 * θ) (2 * θ) v) c (extRay ψ φ s₀))
-    (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u₁))
-    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u₂)) : u₁ = u₂ := by
+lemma rayGraph_add_int (ψ : ℂ → ℂ) (a b : ℝ) (w : ℂ) (k : ℤ) :
+    rayGraph ψ (a + k) (b + k) w = rayGraph ψ a b w := by
+  unfold rayGraph
+  simp only [extRay_add_int]
+
+/-- **The pull-back of a pair of landing rays.** Let `a < b`, let the rays `2b`, `2a + 1` land together at `v`, and let the
+critical value be joined off their graph to a point of the sector `(2b, 2a + 1)` (so `b < a + 1/2`). Then the rays `a`, `b`, if they
+land, land together. -/
+theorem rays_land_together_of_double (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {a b : ℝ}
+    (hab : a < b) {v u₁ u₂ : ℂ}
+    (hv₁ : Tendsto (extRay ψ (2 * b)) (𝓝[>] 0) (𝓝 v))
+    (hv₂ : Tendsto (extRay ψ (2 * a + 1)) (𝓝[>] 0) (𝓝 v)) {φ s₀ : ℝ} (hs₀ : 0 < s₀)
+    (hφ : 2 * b < φ ∧ φ < 2 * a + 1)
+    (hJ : JoinedOff (rayGraph ψ (2 * b) (2 * a + 1) v) c (extRay ψ φ s₀))
+    (hu₁ : Tendsto (extRay ψ a) (𝓝[>] 0) (𝓝 u₁))
+    (hu₂ : Tendsto (extRay ψ b) (𝓝[>] 0) (𝓝 u₂)) : u₁ = u₂ := by
   by_contra hne
+  have hba : b < a + 1 / 2 := by linarith [hφ.1.trans hφ.2]
   -- the images of the two rays land at `v`
-  have m₂ : Tendsto (extRay ψ (2 * (1 - θ))) (𝓝[>] 0) (𝓝 v) := by
-    have := tendsto_extRay_add_int 1 hv₁
-    rwa [show 1 - 2 * θ + ((1 : ℤ) : ℝ) = 2 * (1 - θ) by push_cast; ring] at this
-  have e₁ : fc c u₁ = v := tendsto_nhds_unique (h.tendsto_extRay_double hu₁) hv₂
-  have e₂ : fc c u₂ = v := tendsto_nhds_unique (h.tendsto_extRay_double hu₂) m₂
+  have m₁ : Tendsto (extRay ψ (2 * a)) (𝓝[>] 0) (𝓝 v) := by
+    have := tendsto_extRay_add_int (-1) hv₂
+    rwa [show 2 * a + 1 + ((-1 : ℤ) : ℝ) = 2 * a by push_cast; ring] at this
+  have e₁ : fc c u₁ = v := tendsto_nhds_unique (h.tendsto_extRay_double hu₁) m₁
+  have e₂ : fc c u₂ = v := tendsto_nhds_unique (h.tendsto_extRay_double hu₂) hv₁
   have hsq : u₁ ^ 2 = u₂ ^ 2 := by
     have := e₁.trans e₂.symm
     rw [fc_eq, fc_eq] at this
@@ -219,32 +227,33 @@ theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ Mandel
     rcases sq_eq_sq_iff_eq_or_eq_neg.1 hsq with e | e
     · exact absurd e hne
     · exact e
-  have hua : Tendsto (extRay ψ (3 / 2 - θ)) (𝓝[>] 0) (𝓝 u₁) := by
+  have hua : Tendsto (extRay ψ (b + 1 / 2)) (𝓝[>] 0) (𝓝 u₁) := by
     have := h.tendsto_extRay_add_half hc hu₂
-    rwa [show 1 - θ + 1 / 2 = 3 / 2 - θ by ring, ← hu] at this
+    rwa [← hu] at this
+  -- the middle `m` of `(b, a + 1/2)`
+  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (a + b) / 2 + 1 / 4 := ⟨_, rfl⟩
   -- the graph `Γ_a` and its separation
-  have hsep := h.noPathAvoiding_rayGraph (θ₁ := θ) (θ₂ := 3 / 2 - θ) (by linarith) (by linarith) hu₁
-    hua (φ₁ := 3 / 4) (φ₂ := 5 / 4) (s₁ := 1) (s₂ := 1) ⟨by linarith, by linarith⟩
+  have hsep := h.noPathAvoiding_rayGraph (θ₁ := a) (θ₂ := b + 1 / 2) (by linarith) (by linarith) hu₁
+    hua (φ₁ := m) (φ₂ := m + 1 / 2) (s₁ := 1) (s₂ := 1) ⟨by linarith, by linarith⟩
     ⟨by linarith, by linarith⟩ one_pos one_pos
   -- `Λ`, the image of `Γ_a`
-  set Λ : Set ℂ := rayGraph ψ (1 - 2 * θ) (2 * θ) v with hΛ
-  have hmap : ∀ z ∈ rayGraph ψ θ (3 / 2 - θ) u₁, fc c z ∈ Λ := by
+  set Λ : Set ℂ := rayGraph ψ (2 * b) (2 * a + 1) v with hΛ
+  have hmap : ∀ z ∈ rayGraph ψ a (b + 1 / 2) u₁, fc c z ∈ Λ := by
     rintro z (rfl | ⟨s, hs, rfl | rfl⟩)
     · exact Or.inl e₁
-    · exact Or.inr ⟨2 * s, by linarith, Or.inr (fc_extRay h θ hs)⟩
+    · refine Or.inr ⟨2 * s, by linarith, Or.inr ?_⟩
+      rw [fc_extRay h _ hs, extRay_add_one]
     · refine Or.inr ⟨2 * s, by linarith, Or.inl ?_⟩
-      rw [fc_extRay h _ hs]
-      have := extRay_add_int ψ (1 - 2 * θ) 2 (2 * s)
-      rw [← this]; congr 1; push_cast; ring
+      rw [fc_extRay h _ hs, show 2 * (b + 1 / 2) = 2 * b + 1 by ring, extRay_add_one]
   have hGΛ : green_function c v = 0 := h.toExt.landing_green hv₂
-  have hab : ∀ ξ ∈ Ioo (1 - 2 * θ) (2 * θ), ∀ m : ℤ,
-      ξ ≠ (1 - 2 * θ) + m ∧ ξ ≠ 2 * θ + m := fun ξ hξ m =>
-    ⟨(not_exists_int_add_eq_of_lt (by linarith) hξ).1 m,
-      (not_exists_int_add_eq_of_lt (by linarith) hξ).2 m⟩
-  have hJΛ₁ : JoinedOff Λ (extRay ψ (1 / 2) 2) (extRay ψ φ s₀) :=
-    h.toExt.joinedOff_sector (θ₁ := 1 - 2 * θ) (θ₂ := 2 * θ) hGΛ hab
-      (show (1 / 2 : ℝ) ∈ Ioo (1 - 2 * θ) (2 * θ) from ⟨by linarith, by linarith⟩)
-      (show φ ∈ Ioo (1 - 2 * θ) (2 * θ) from hφ)
+  have hsec : ∀ ξ ∈ Ioo (2 * b) (2 * a + 1), ∀ k : ℤ,
+      ξ ≠ 2 * b + k ∧ ξ ≠ 2 * a + 1 + k := fun ξ hξ k =>
+    ⟨(not_exists_int_add_eq_of_lt (by linarith) hξ).1 k,
+      (not_exists_int_add_eq_of_lt (by linarith) hξ).2 k⟩
+  have hJΛ₁ : JoinedOff Λ (extRay ψ (2 * m) 2) (extRay ψ φ s₀) :=
+    h.toExt.joinedOff_sector (θ₁ := 2 * b) (θ₂ := 2 * a + 1) hGΛ hsec
+      (show 2 * m ∈ Ioo (2 * b) (2 * a + 1) from ⟨by linarith, by linarith⟩)
+      (show φ ∈ Ioo (2 * b) (2 * a + 1) from hφ)
       (by norm_num) hs₀
   have hJΛ₂ : JoinedOff Λ (extRay ψ φ s₀) c := hJ.symm
   obtain ⟨r, hr0, hr1, hr⟩ := hJΛ₁.trans hJΛ₂
@@ -260,18 +269,15 @@ theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ Mandel
       have h0 : t₁ = 0 := Subtype.ext e.symm
       have : r 0 = c := h0 ▸ ht₁
       rw [hr0] at this
-      exact h.extRay_not_mem (1 / 2) (by norm_num : (0 : ℝ) < 2) (this ▸ hcK)
+      exact h.extRay_not_mem (2 * m) (by norm_num : (0 : ℝ) < 2) (this ▸ hcK)
     · exact e
   set R : ℝ → ℂ := fun t => r (Set.projIcc 0 1 zero_le_one t) with hR
   have hRc : Continuous R := r.continuous.comp continuous_projIcc
   have hRt : ∀ t : 𝕀, R t = r t := fun t => by simp [hR]
-  have hp₁ : fc c (extRay ψ (5 / 4) 1) = R 0 := by
-    rw [fc_extRay h _ one_pos]
+  have hp₁ : fc c (extRay ψ (m + 1 / 2) 1) = R 0 := by
     have h0 : R 0 = r 0 := hRt 0
-    rw [h0, hr0]
-    have := extRay_add_int ψ (1 / 2) 2 2
-    rw [← this]; norm_num
-  obtain ⟨Z, hZc, hZ0, hZT, hZsq⟩ := exists_sqrt_lift (R := R) (c := c) (z₀ := extRay ψ (5 / 4) 1)
+    rw [fc_extRay h _ one_pos, h0, hr0, show 2 * (m + 1 / 2) = 2 * m + 1 by ring, extRay_add_one, mul_one]
+  obtain ⟨Z, hZc, hZ0, hZT, hZsq⟩ := exists_sqrt_lift (R := R) (c := c) (z₀ := extRay ψ (m + 1 / 2) 1)
     (T := t₁) ht₁0 hRc.continuousOn
     (fun t ht => by
       intro hRt'
@@ -282,7 +288,7 @@ theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ Mandel
       exact absurd ht.2 (not_lt.2 hh))
     (by rw [hRt t₁]; exact ht₁) (by rw [← hp₁, fc_eq])
   -- the two lifts avoid `Γ_a`
-  have havoid : ∀ t ∈ Icc (0 : ℝ) t₁, ∀ ε : ℂ, ε ^ 2 = 1 → ε * Z t ∉ rayGraph ψ θ (3 / 2 - θ) u₁ := by
+  have havoid : ∀ t ∈ Icc (0 : ℝ) t₁, ∀ ε : ℂ, ε ^ 2 = 1 → ε * Z t ∉ rayGraph ψ a (b + 1 / 2) u₁ := by
     intro t ht ε hε hmem
     have hΛm := hmap _ hmem
     have : fc c (ε * Z t) = r ⟨t, ht.1, ht.2.trans t₁.2.2⟩ := by
@@ -291,7 +297,7 @@ theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ Mandel
     rw [this] at hΛm
     exact hr _ hΛm
   have hlift : ∀ ε : ℂ, ε ^ 2 = 1 →
-      JoinedOff (rayGraph ψ θ (3 / 2 - θ) u₁) (ε * extRay ψ (5 / 4) 1) 0 := by
+      JoinedOff (rayGraph ψ a (b + 1 / 2) u₁) (ε * extRay ψ (m + 1 / 2) 1) 0 := by
     intro ε hε
     have hmem : ∀ u : 𝕀, (t₁ : ℝ) * u ∈ Icc (0 : ℝ) t₁ := fun u =>
       ⟨mul_nonneg ht₁0.le u.2.1, mul_le_of_le_one_right ht₁0.le u.2.2⟩
@@ -299,14 +305,36 @@ theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ Mandel
     · exact continuous_const.mul (hZc.comp_continuous (by fun_prop) hmem)
     · simp [hZ0]
     · simp [hZT]
-  have hp₂ : -extRay ψ (5 / 4) 1 = extRay ψ (3 / 4) 1 := by
-    have : extRay ψ (5 / 4) 1 = -extRay ψ (3 / 4) 1 := by
-      rw [← h.extRay_add_half hc (3 / 4) one_pos]; norm_num
+  have hp₂ : -extRay ψ (m + 1 / 2) 1 = extRay ψ m 1 := by
+    have : extRay ψ (m + 1 / 2) 1 = -extRay ψ m 1 := by
+      exact h.extRay_add_half hc m one_pos
     rw [this, neg_neg]
   have h1 := hlift 1 (by norm_num)
   have h2 := hlift (-1) (by norm_num)
   simp only [neg_mul, one_mul, hp₂] at h1 h2
   exact hsep ((h2.trans h1.symm))
+
+/-- **The inner pull-back**, the pair `θ`, `1 - θ`. Let `1/4 < θ < 1/2`, let the rays `1 - 2θ`, `2θ` land together at `v`,
+and let the critical value be joined off their graph to a point of the sector `(1 - 2θ, 2θ)`, which contains `1/2`. Then
+the rays `θ`, `1 - θ`, if they land, land together. -/
+theorem rays_land_together_of_sector (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ}
+    (_h14 : 1 / 4 < θ) (h12 : θ < 1 / 2) {v u₁ u₂ : ℂ}
+    (hv₁ : Tendsto (extRay ψ (1 - 2 * θ)) (𝓝[>] 0) (𝓝 v))
+    (hv₂ : Tendsto (extRay ψ (2 * θ)) (𝓝[>] 0) (𝓝 v)) {φ s₀ : ℝ} (hs₀ : 0 < s₀)
+    (hφ : 1 - 2 * θ < φ ∧ φ < 2 * θ)
+    (hJ : JoinedOff (rayGraph ψ (1 - 2 * θ) (2 * θ) v) c (extRay ψ φ s₀))
+    (hu₁ : Tendsto (extRay ψ θ) (𝓝[>] 0) (𝓝 u₁))
+    (hu₂ : Tendsto (extRay ψ (1 - θ)) (𝓝[>] 0) (𝓝 u₂)) : u₁ = u₂ := by
+  have e₁ : extRay ψ (2 * (1 - θ)) = extRay ψ (1 - 2 * θ) := by
+    funext s
+    rw [show 2 * (1 - θ) = 1 - 2 * θ + 1 by ring, extRay_add_one]
+  have e₂ : extRay ψ (2 * θ + 1) = extRay ψ (2 * θ) := funext fun s => extRay_add_one ψ (2 * θ) s
+  have eΓ : rayGraph ψ (2 * (1 - θ)) (2 * θ + 1) v = rayGraph ψ (1 - 2 * θ) (2 * θ) v := by
+    unfold rayGraph; rw [e₁, e₂]
+  rw [← e₁] at hv₁
+  rw [← e₂] at hv₂
+  rw [← eΓ, ← extRay_add_one] at hJ
+  exact rays_land_together_of_double h hc (by linarith) hv₁ hv₂ hs₀ ⟨by linarith [hφ.1], by linarith [hφ.2]⟩ hJ hu₁ hu₂
 
 /-- **Rays that are pulled back from a pair of landing rays land together (F8, core).** -/
 theorem rays_land_together_of_side (h : IsInvBottcher c ψ) (hc : c ∈ MandelbrotSet) {θ : ℝ}
@@ -354,6 +382,25 @@ theorem exists_land_together_of_sideIn (hc : c ∈ MandelbrotSet) {θ : ℝ} (h3
     (show (2 : ℝ) ^ (k + p) * (1 - θ) = 2 ^ k * (1 - θ) + m₂ by rw [← hm₂]; ring)
   have := rays_land_together_of_side hψ hc h38 h12 (tendsto_extRay_of_dynRay hw₁)
     (tendsto_extRay_of_dynRay hw₂) hs₀ ⟨hφ₁, hφ₂⟩ hJ hu₁ hu₂
+  subst this
+  exact ⟨u₁, tendsto_dynRay_of_extRay hu₁, tendsto_dynRay_of_extRay hu₂⟩
+
+/-- **The pull-back step for a general pair.** Let `a < b` be preperiodic angles, and let `c ∈ M` be on the side
+`(2b, 2a + 1)` (so `b < a + 1/2`) of a landing pair of rays `2b`, `2a + 1`. Then the dynamical rays `a`, `b` land together. -/
+theorem exists_land_together_of_double (hc : c ∈ MandelbrotSet) {a b : ℝ} (hab : a < b)
+    {k p : ℕ} (hp : 1 ≤ p) {m₁ m₂ : ℤ}
+    (hm₁ : (2 : ℝ) ^ p * (2 ^ k * a) = 2 ^ k * a + m₁) (hm₂ : (2 : ℝ) ^ p * (2 ^ k * b) = 2 ^ k * b + m₂)
+    (hS : SideIn (2 * b) (2 * a + 1) (2 * b) (2 * a + 1) c) :
+    ∃ w : ℂ, Tendsto (fun s : ℝ => dynRay c a s) (𝓝[>] 1) (𝓝 w) ∧
+      Tendsto (fun s : ℝ => dynRay c b s) (𝓝[>] 1) (𝓝 w) := by
+  have hψ := isInvBottcher_psiU hc
+  obtain ⟨v, φ, s₀, hv₁, hv₂, hs₀, hφ₁, hφ₂, hJ⟩ := hS
+  obtain ⟨u₁, -, hu₁, -⟩ := hψ.extRay_lands_preperiodic a k hp
+    (show (2 : ℝ) ^ (k + p) * a = 2 ^ k * a + m₁ by rw [← hm₁]; ring)
+  obtain ⟨u₂, -, hu₂, -⟩ := hψ.extRay_lands_preperiodic b k hp
+    (show (2 : ℝ) ^ (k + p) * b = 2 ^ k * b + m₂ by rw [← hm₂]; ring)
+  have := rays_land_together_of_double hψ hc hab (tendsto_extRay_of_dynRay hv₁)
+    (tendsto_extRay_of_dynRay hv₂) hs₀ ⟨hφ₁, hφ₂⟩ hJ hu₁ hu₂
   subst this
   exact ⟨u₁, tendsto_dynRay_of_extRay hu₁, tendsto_dynRay_of_extRay hu₂⟩
 

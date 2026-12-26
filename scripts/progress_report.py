@@ -167,6 +167,125 @@ TIP_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_neg_two\b", re.MU
 TIP_APPROX_THEOREM = re.compile(r"^\s*theorem\s+exists_tipApprox\b", re.MULTILINE)
 TIP_STRIP_THEOREM = re.compile(r"^\s*theorem\s+eq_of_strip\b", re.MULTILINE)
 TIP_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_two\b", re.MULTILINE)
+SEVENTHS_THEOREM = re.compile(r"^\s*theorem\s+sevenths_land_at_fixed_point\b", re.MULTILINE)
+SIXTH_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_sixthNest\b", re.MULTILINE)
+I_LC_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedAt_I\b", re.MULTILINE)
+STAR_THEOREM = re.compile(r"^\s*theorem\s+eq_of_star\b", re.MULTILINE)
+I_OPEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_I\b", re.MULTILINE)
+CONVERSE_LANDING_THEOREM = re.compile(r"^\s*theorem\s+paraRay_lands_of_dynRay_lands\b", re.MULTILINE)
+RAY_NEST_THEOREM = re.compile(r"^\s*theorem\s+NestBase\.exists_nest\b", re.MULTILINE)
+GOOD_NHD_THEOREM = re.compile(r"^\s*theorem\s+GoodParam\.exists_nhd\b", re.MULTILINE)
+ONE_CELL_THEOREM = re.compile(r"^\s*theorem\s+TrivialFibre\.of_cell\b", re.MULTILINE)
+ONE_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+eq_alpha_of_parabolic\b", re.MULTILINE)
+X1_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_x1\b", re.MULTILINE)
+NODE_PAIRS_THEOREM = re.compile(r"^\s*theorem\s+exists_node_pairs\b", re.MULTILINE)
+SAME_LANDING_THEOREM = re.compile(r"^\s*theorem\s+landing_eq_periodic\b", re.MULTILINE)
+MISIUREWICZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_misiurewicz\b", re.MULTILINE)
+RECURRENCE_THEOREM = re.compile(r"^\s*theorem\s+exists_same_component\b", re.MULTILINE)
+REPELLING_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_ray_lands_of_repelling\b", re.MULTILINE)
+FALLS_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_falls_repelling\b", re.MULTILINE)
+YOCCOZ_INEQUALITY_THEOREM = re.compile(r"^\s*theorem\s+yoccoz_inequality\b", re.MULTILINE)
+CARDIOID_MEM_THEOREM = re.compile(r"^\s*theorem\s+paramOfMultiplier_mem\b", re.MULTILINE)
+RAY_TURN_THEOREM = re.compile(r"^\s*theorem\s+RayTurn\.mul_eq_mul\b", re.MULTILINE)
+ATTRACTING_MEM_THEOREM = re.compile(r"^\s*theorem\s+mem_mandelbrot_of_attracting\b", re.MULTILINE)
+INDIFFERENT_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent\b", re.MULTILINE)
+CARDIOID_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_cardioid_irrational\b", re.MULTILINE)
+CUSP_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter\b", re.MULTILINE)
+PETAL_THEOREM = re.compile(r"^\s*theorem\s+exists_iterate_mem_petal\b", re.MULTILINE)
+PARABOLIC_ORDER_THEOREM = re.compile(r"^\s*theorem\s+parabolic_order\b", re.MULTILINE)
+ONE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+one_orbit\b", re.MULTILINE)
+SATELLITE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+exists_satellite\b", re.MULTILINE)
+SATELLITE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_satellite\b", re.MULTILINE)
+INVERSE_BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_inverse_branch\b", re.MULTILINE)
+PAIR_NEST_THEOREM = re.compile(r"^\s*theorem\s+limits_land_together\b", re.MULTILINE)
+WAKE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_wakeNest\b", re.MULTILINE)
+AIRPLANE_NEST_THEOREM = re.compile(r"^\s*theorem\s+exists_airplane_nest\b", re.MULTILINE)
+OFF_WAKE_THEOREM = re.compile(r"^\s*theorem\s+not_lands_together_off_wake\b", re.MULTILINE)
+OUTER_FIBRE_THEOREM = re.compile(r"^\s*theorem\s+airplane_outer_fibre\b", re.MULTILINE)
+PERIOD_THREE_THEOREM = re.compile(r"^\s*theorem\s+exists_of_cycSum\b", re.MULTILINE)
+INNER_NHD_THEOREM = re.compile(r"^\s*theorem\s+airplane_inner_nhd\b", re.MULTILINE)
+AIRPLANE_T_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_neg_seven_quarters\b", re.MULTILINE)
+TWO_ORBITS_THEOREM = re.compile(r"^\s*theorem\s+two_orbits\b", re.MULTILINE)
+NEAR_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+eventually_near_cycle\b", re.MULTILINE)
+NOT_ROOT_ONE_THEOREM = re.compile(r"^\s*theorem\s+eventually_not_cycleRoot_one\b", re.MULTILINE)
+FIXED_RAY_THEOREM = re.compile(r"^\s*theorem\s+RayPortrait\.fixed_of_fixed\b", re.MULTILINE)
+TWO_FIXED_THEOREM = re.compile(r"^\s*theorem\s+exists_two_fixed\b", re.MULTILINE)
+PRIM_INNER_THEOREM = re.compile(r"^\s*theorem\s+PrimRoot\.inner_nhd\b", re.MULTILINE)
+RAY_PAIR_THEOREM = re.compile(r"^\s*theorem\s+limitRays_land_together\b", re.MULTILINE)
+REAL_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_real_primitive\b", re.MULTILINE)
+RAY_LIMIT_THEOREM = re.compile(r"^\s*theorem\s+tendsto_extRay_scaled\b", re.MULTILINE)
+NEST_ROOT_THEOREM = re.compile(r"^\s*theorem\s+PullBase\.exists_primRoot\b", re.MULTILINE)
+COMPLEX_PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_quarter_primitive\b", re.MULTILINE)
+PARABOLIC_RAY_THEOREM = re.compile(r"^\s*theorem\s+exists_paraRay_lands_of_parabolic\b", re.MULTILINE)
+CHAR_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_charPair\b", re.MULTILINE)
+SAME_HALF_THEOREM = re.compile(r"^\s*theorem\s+sameHalf_of_side\b", re.MULTILINE)
+PAIR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+data_of_mem_wake\b", re.MULTILINE)
+LANDING_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_wake_of_landing_pair\b", re.MULTILINE)
+ODD_PULL_THEOREM = re.compile(r"^\s*theorem\s+pairAngles\b", re.MULTILINE)
+ODD_ITERATE_THEOREM = re.compile(r"^\s*theorem\s+iterate_not_side\b", re.MULTILINE)
+ODD_NEST_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_angles\b", re.MULTILINE)
+THIRTEEN_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_thirteen\b", re.MULTILINE)
+CONNECTED_VALUE_THEOREM = re.compile(r"^\s*theorem\s+exists_connected_value\b", re.MULTILINE)
+OUTER_PAIR_THEOREM = re.compile(r"^\s*theorem\s+exists_outer_charPair\b", re.MULTILINE)
+RETURN_THEOREM = re.compile(r"^\s*theorem\s+exists_return\b", re.MULTILINE)
+SEPARATED_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_separated\b", re.MULTILINE)
+ONE_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+repelling_of_inBasin\b", re.MULTILINE)
+ROOT_LIMIT_THEOREM = re.compile(r"^\s*theorem\s+mem_closure_compl_of_parabolic\b", re.MULTILINE)
+CYCLE_RAY_THEOREM = re.compile(r"^\s*theorem\s+CycleClasses\.exists_ray_lands\b", re.MULTILINE)
+FIXED_CODE_THEOREM = re.compile(r"^\s*theorem\s+exists_fixed_of_code\b", re.MULTILINE)
+CLASSES_EQ_THEOREM = re.compile(r"^\s*theorem\s+exists_classes_eq\b", re.MULTILINE)
+PRIMITIVE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_primitive\b", re.MULTILINE)
+INDIFFERENT_CYCLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_indifferent_cycle\b", re.MULTILINE)
+STAR_STABLE_THEOREM = re.compile(r"^\s*theorem\s+Star\.stable\b", re.MULTILINE)
+STAR_WAKE_THEOREM = re.compile(r"^\s*theorem\s+exists_star_of_mem_wake\b", re.MULTILINE)
+PIECES_DIFFERENT_THEOREM = re.compile(r"^\s*theorem\s+eventually_not_mem_piece\b", re.MULTILINE)
+PARA_COUNT_THEOREM = re.compile(r"^\s*theorem\s+AlphaPair\.encard_paraPiece_le_critCount\b", re.MULTILINE)
+ORBIT_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+exists_energy_bound_compact\b", re.MULTILINE)
+INNER_STAYS_THEOREM = re.compile(r"^\s*theorem\s+AlphaPair\.not_touch_of_inner\b", re.MULTILINE)
+DIVERGENT_COUNT_THEOREM = re.compile(r"^\s*theorem\s+exists_divergent_count\b", re.MULTILINE)
+PARA_SHRINK_THEOREM = re.compile(r"^\s*theorem\s+iInter_closure_eq\b", re.MULTILINE)
+YOCCOZ_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_yoccoz\b", re.MULTILINE)
+YOCCOZ_TIP_THEOREM = re.compile(r"^\s*theorem\s+yoccozParam_neg_two\b", re.MULTILINE)
+YOCCOZ_REAL_THEOREM = re.compile(r"^\s*theorem\s+not_countable_real_parameterRealization\b", re.MULTILINE)
+RAY_SYSTEM_THEOREM = re.compile(r"^\s*theorem\s+RaySystem\.stable_pattern\b", re.MULTILINE)
+RAY_SYSTEM_PIECE_THEOREM = re.compile(r"^\s*theorem\s+mem_piece_of_not_cut\b", re.MULTILINE)
+RAY_SYSTEM_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_domain_of_raySystem\b", re.MULTILINE)
+GRAPH_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+energy_bound_compact\b", re.MULTILINE)
+RAY_SYSTEM_FAMILY_THEOREM = re.compile(r"^\s*theorem\s+raySystemFamily\b", re.MULTILINE)
+RAY_SYSTEM_INNER_THEOREM = re.compile(r"^\s*theorem\s+raySystemInner\b", re.MULTILINE)
+RAYS_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_rays\b", re.MULTILINE)
+THREE_CYCLE_RAYS_THEOREM = re.compile(r"^\s*theorem\s+realSystem\b", re.MULTILINE)
+THREE_TIP_THEOREM = re.compile(r"^\s*theorem\s+exists_threeTip_parameterRealization\b", re.MULTILINE)
+THREE_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_renormalizable_parameterRealization\b", re.MULTILINE)
+TWO_ORBIT_THEOREM = re.compile(r"^\s*theorem\s+not_countable_two_parameterRealization\b", re.MULTILINE)
+REAL_NOT_RENORMALIZABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_not_realRenormalizable\b", re.MULTILINE)
+REAL_FINITELY_RENORMALIZABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_realFinitelyRenormalizable\b", re.MULTILINE)
+NOT_RECURRENT_RAYS_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_rays_not_recurrent\b", re.MULTILINE)
+ALPHA_PUZZLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_not_alphaRenormalizable\b", re.MULTILINE)
+RAY_SEPARABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_raySeparable\b", re.MULTILINE)
+MISSING_PART_THEOREM = re.compile(r"^\s*theorem\s+locallyConnectedSpace_iff_missingPart\b", re.MULTILINE)
+TOWER_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_isEmpty_tower\b", re.MULTILINE)
+BOUNDED_PERIODS_THEOREM = re.compile(r"^\s*theorem\s+renormPeriod_le_of_falls\b", re.MULTILINE)
+RENORM_PERIODS_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_renormPeriods_le\b", re.MULTILINE)
+THICK_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_thick_domain\b", re.MULTILINE)
+QUADRATIC_LIKE_RESTRICTION_THEOREM = re.compile(r"^\s*theorem\s+exists_quadraticLike\b", re.MULTILINE)
+PUZZLE_PERIODS_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_puzzlePeriods_le\b", re.MULTILINE)
+CRITICAL_SEPARATION_THEOREM = re.compile(r"^\s*theorem\s+exists_pair_of_critical\b", re.MULTILINE)
+TABLEAU_DEPTH_THEOREM = re.compile(r"^\s*theorem\s+tableau_depth_tsum_top\b", re.MULTILINE)
+CYCLES_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+allCyclesRepelling\b", re.MULTILINE)
+SATURATED_THEOREM = re.compile(r"^\s*theorem\s+GraphFamily\.sat_of_odd\b", re.MULTILINE)
+RAY_SYSTEM_SAT_THEOREM = re.compile(r"^\s*theorem\s+sat\b", re.MULTILINE)
+PREPERIODIC_DOMAIN_THEOREM = re.compile(r"^\s*theorem\s+exists_domain_of_preperiodic\b", re.MULTILINE)
+PREPERIODIC_REALIZATION_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_preperiodic_rays\b", re.MULTILINE)
+NOT_RECURRENT_REALIZATION_THEOREM = re.compile(
+    r"^\s*theorem\s+nonempty_parameterRealization_of_not_recurrent_preperiodic_rays\b", re.MULTILINE)
+SELF_MAP_THEOREM = re.compile(r"^\s*theorem\s+exists_iterates_tendsto_id\b", re.MULTILINE)
+ENERGY_BOX_THEOREM = re.compile(r"^\s*theorem\s+energy_box\b", re.MULTILINE)
+SMALL_ENERGY_THEOREM = re.compile(r"^\s*theorem\s+subsingleton_of_small_energy\b", re.MULTILINE)
+RAY_PERIOD_THEOREM = re.compile(r"^\s*theorem\s+CycleRoot\.exists_ray\b", re.MULTILINE)
+BRANCH_THEOREM = re.compile(r"^\s*theorem\s+exists_branch_point\b", re.MULTILINE)
+NO_PARABOLIC_THEOREM = re.compile(r"^\s*theorem\s+exists_landing_repelling_of_preperiodic\b", re.MULTILINE)
+DYADIC_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_dyadic\b", re.MULTILINE)
 HALF_LIMB_THEOREM = re.compile(r"^\s*theorem\s+isConnected_halfLimb\b", re.MULTILINE)
 RAY_BRIDGE_THEOREM = re.compile(
     r"^\s*theorem\s+multibrot_two_eq\b", re.MULTILINE
@@ -293,7 +412,8 @@ FOUNDATION_THEOREMS = {
         "dynRay_lands_at_paraRay_landing", "landing_together_dichotomy_preperiodic",
         "exists_extended_pair", "side_stable", "exists_joinedOff_not_mem", "side_locally_constant", "side_clopen",
         "diff_finite_of_isOpen", "isPreconnected_diff_two_rays", "isPreconnected_diff_two_paraRays",
-        "paraRays_land_together", "exists_land_together_of_sideIn",
+        "paraRays_land_together", "exists_land_together_of_sideIn", "exists_land_together_of_double",
+        "fc_eq_self_of_exterior",
         "exists_continuousOn_closedBall_of_compl_joined", "mandelbrot_locallyConnected_tfae",
         "natCard_components_compl_jordan",
     )
@@ -1228,6 +1348,365 @@ PROGRESS_MILESTONES = (
      "would send the critical value into the strip around z for ever, so to z itself, which is on the wrong side; and a "
      "relatively open countable piece of a connected set is empty",
      TIP_OPEN_THEOREM, 1),
+    ("Foundations · pairs of rays that are not symmetric: for a < b < a + 1/2 and rays a, b of f_c, c in M, that land "
+     "together, f maps the side (a, b) of the two rays bijectively onto the side (2a, 2b) of the image rays, because the "
+     "opposite rays a + 1/2, b + 1/2 are in the other sector; and preperiodic rays a, b land together if the rays 2a, 2b "
+     "do and the critical value is on their side (2b, 2a + 1). At the tip −2 this was known only for the pairs θ, 1 − θ",
+     FOUNDATION_THEOREMS["exists_land_together_of_double"], 1),
+    ("Foundations · outside M, periodic rays on one side of the critical rays land at a fixed point: let c = R_ξ(r) be "
+     "outside M, and let continued rays of f_c with angles in (ξ/2, ξ/2 + 1/2) land at the points of a cycle, repelling at "
+     "z. Then f(z) = z. One branch of the square root of z − c off the ray ξ from c to infinity inverts f on all these "
+     "rays, and it maps the connected domain {G < G(c)} into itself, so its iterate has only one fixed point there. For "
+     "ξ in (1/7, 2/7) this applies to the rays 1/7, 2/7, 4/7",
+     FOUNDATION_THEOREMS["fc_eq_self_of_exterior"], 1),
+    ("The rays 1/7, 2/7, 4/7 of f_c land at one repelling fixed point for every c in M in the wake W of the parameter rays "
+     "1/7, 2/7: the base of the pull-backs of rays for c = i. The parameters of M ∩ W for which the landing point is not "
+     "fixed form a set that is closed in W, and open, because near such a parameter the rays continue to every c outside "
+     "M, where the exterior theorem forbids it; W is connected and not inside M, so the set is empty",
+     SEVENTHS_THEOREM, 1),
+    ("The parameter rays around 1/6 land together in pairs: L_n = 1/6 − 1/(42·4^n) and R_n = 1/6 + 5/(42·4^n), for every n, "
+     "and their wakes decrease and contain the landing point ±i of the ray 1/6. For c in M in the wake of the rays 1/7, 2/7 "
+     "the dynamical rays L_n, R_n land together by pull-back, since the critical value is on the side (1/7, 2/7). If only "
+     "one of the two parameter rays landed at the root of the 1/3-limb, a smaller wake would contain the other ray alone "
+     "and the two sides of the pair would be joined in it",
+     SIXTH_NEST_THEOREM, 1),
+    ("The Mandelbrot set is locally connected at i and at −i, in the weak sense (every neighbourhood in M contains a connected "
+     "one): the closed limbs M ∩ closure W_n of the parameter rays L_n, R_n shrink to the landing point of the ray 1/6. For c "
+     "in all the wakes W_n, off the countable union of the exceptional finite sets, the orbit of f(c) under f² stays on one "
+     "side of a pair of rays around 1/3, on which f² expands, so f(c) is the landing point of the ray 1/3 and f³(c) = f(c); "
+     "the intersection of the limbs is then countable and connected, that is, a point",
+     I_LC_THEOREM, 1),
+    ("The orbits that stay near a fixed point with three rays: let the rays 1/7, 2/7, 4/7 land at a repelling fixed point α and "
+     "let three families of rational pairs, converging to the sides of the three sectors at α, land together. The only point of "
+     "the filled Julia set that is not inside any of these pairs is α: f maps a neighbourhood of α bijectively onto a larger "
+     "connected one, bounded by three pairs of rays, and the expansion is the Schwarz lemma for the inverse branch",
+     STAR_THEOREM, 1),
+    ("Lemma T holds at c = i and at c = −i: these points have arbitrarily small open neighbourhoods U with U ∩ M connected, so "
+     "every return budget has a realization there. For large n the root of the wake W_n of the rays L_n, R_n is not the root of "
+     "the 1/3-limb, and M ∩ W_n is connected: it is covered, up to a countable set, by the closed limbs of the wakes of rational "
+     "pairs inside (L_n, R_n), because a parameter outside all of them would send an iterate of the critical value to the fixed "
+     "point α, which is on no side of its own rays",
+     I_OPEN_THEOREM, 1),
+    ("The converse landing theorem (Douady–Hubbard): if the dynamical ray θ of f_c lands at the critical value c, on a "
+     "repelling cycle after finitely many steps and never at the critical point, the parameter ray θ lands at c. The proof "
+     "uses a Rouché theorem for continuous perturbations and only the continuity in c of the continued rays",
+     CONVERSE_LANDING_THEOREM, 1),
+    ("A nest of wakes around a preperiodic parameter ray θ₀: if a pair of rays around 2^k θ₀ lands together for all "
+     "parameters of a wake that contains θ₀, and its images are apart from θ₀ as angles, the pulled-back parameter rays land "
+     "together and the closed limbs of their wakes shrink to the landing point of θ₀, so M is locally connected there in the weak sense",
+     RAY_NEST_THEOREM, 1),
+    ("Lemma T holds at infinitely many parameters of ∂M: at the landing points of all dyadic parameter rays in (9/56, 15/56) "
+     "and in (5/12, 7/12), and of all rays in (9/56, 15/56) that fall on the angle 1/3. The points −2 and ±i are special cases",
+     DYADIC_THEOREM, 1),
+    ("Every periodic ray of a Misiurewicz polynomial lands at a repelling point: the parameter and all periodic points are "
+     "algebraic integers, and a multiplier is an even one, so it is not 1 and there is no parabolic cycle",
+     NO_PARABOLIC_THEOREM, 1),
+    ("Lemma T from a condition on one map, for any number of rays: if finitely many repelling periodic points of f_c have "
+     "arbitrarily small neighbourhoods bounded by pairs of rays that fall on these points, and the critical value falls on one "
+     "of them, then c has arbitrarily small open neighbourhoods U with U ∩ M connected",
+     GOOD_NHD_THEOREM, 1),
+    ("Lemma T holds at branch points of M: near the landing point of every dyadic parameter ray in (9/56, 15/56) there are "
+     "parameters where three parameter rays land and every return budget has a realization",
+     BRANCH_THEOREM, 1),
+    ("One cell at a repelling periodic point is enough: if an iterate of f_c has an inverse branch on a connected domain that "
+     "contains the region of one cell, the pull-backs of the cell shrink to the point",
+     ONE_CELL_THEOREM, 1),
+    ("The root of the 1/3-limb has one parabolic cycle of period dividing 6, the fixed point α; the proof is a Bezout identity "
+     "between polynomials of degree 60 modulo 31, checked by the kernel, and does not use Fatou's theorem",
+     ONE_PARABOLIC_THEOREM, 1),
+    ("Lemma T holds at the landing point of the parameter rays 9/56, 11/56, 15/56, the tip of the satellite copy of period 3 "
+     "in the 1/3-limb: the point is not the root of the limb, and one cell at α and one at the cycle of the ray 10/63 are enough",
+     X1_THEOREM, 1),
+    ("Two points of the critical orbit of a Misiurewicz polynomial are separated by a pair of rays that falls on a cycle off this "
+     "orbit; the proof uses only angles and monotone inverse branches of doubling, without the Hubbard tree",
+     NODE_PAIRS_THEOREM, 1),
+    ("At a Misiurewicz parameter with a rational ray two periodic rays with the same itinerary land together, by the exterior "
+     "parameters of this ray",
+     SAME_LANDING_THEOREM, 1),
+    ("Lemma T holds at every Misiurewicz parameter at which a rational dynamical ray lands at the critical value: there is one cell "
+     "at each marked point, given by itineraries",
+     MISIUREWICZ_THEOREM, 1),
+    ("Two components of a disc off the filled Julia set coincide along the orbit of a contracting inverse branch: the "
+     "maximum principle bounds Green's function by the share of the area at each scale, and disjoint components have shares of sum at most 4",
+     RECURRENCE_THEOREM, 1),
+    ("Every repelling periodic point of f_c, c in M, is the landing point of a periodic ray (Douady, Yoccoz): a recurrent path off "
+     "the filled Julia set is lifted to the logarithmic coordinate; no hyperbolic metric and no linearization",
+     REPELLING_RAY_THEOREM, 1),
+    ("Lemma T holds at every Misiurewicz parameter without a hypothesis on rays: it is enough that the critical value falls on a "
+     "repelling cycle",
+     FALLS_REPELLING_THEOREM, 1),
+    ("The Pommerenke–Levin–Yoccoz inequality: if a ray of exact period qm lands at a repelling point of period q with the multiplier "
+     "exp L, then |mL - 2 pi i p|^2 is at most 2 m q log 2 Re L for an integer p; by a linearization and the length–area method",
+     YOCCOZ_INEQUALITY_THEOREM, 1),
+    ("The closed main cardioid is in M: outside M a branch of the square root would map a bounded domain into itself with an "
+     "expanding fixed point",
+     CARDIOID_MEM_THEOREM, 1),
+    ("Lemma T holds at the irrational points of the main cardioid (Yoccoz): M retracts continuously onto the closed main cardioid, "
+     "with every limb going to its root; an uncountable class, with Siegel discs and Cremer points",
+     CARDIOID_T_THEOREM, 1),
+    ("All rays at a repelling periodic point turn about it at the same rate, and the turn is continuous in c in M: disjoint curves "
+     "that are invariant under the linear map turn by the same amount",
+     RAY_TURN_THEOREM, 1),
+    ("A cycle with a multiplier of modulus less than 1 forces c to be in M: outside M the inverse branches along the cycle would map "
+     "a bounded domain into itself with an expanding fixed point",
+     ATTRACTING_MEM_THEOREM, 1),
+    ("Lemma T holds at every parameter with an irrationally indifferent cycle (Yoccoz), of any period: near it the multiplier and the "
+     "turns of the rays give a local retraction of M",
+     INDIFFERENT_T_THEOREM, 1),
+    ("Lemma T holds at the cusp 1/4 of the main cardioid, the first parabolic parameter: by the inequality of Yoccoz no limb is "
+     "attached there, since the multiplier of the fixed point alpha has real part at most 1",
+     CUSP_T_THEOREM, 1),
+    ("Foundations · the orbit of c enters every attracting petal of a parabolic cycle (Leau and Fatou): otherwise bounded inverse "
+     "branches on a half plane contradict Cauchy's inequality",
+     PETAL_THEOREM, 1),
+    ("Foundations · at a parabolic point of period n whose multiplier is a primitive q-th root of unity there are exactly q petals: "
+     "the zero of the nq-th iterate minus the identity has the order q + 1",
+     PARABOLIC_ORDER_THEOREM, 1),
+    ("The period of the rays at a repelling cycle of period n is given by their root of unity: if its q-th power is 1, a ray at the "
+     "cycle is fixed by nq doublings",
+     RAY_PERIOD_THEOREM, 1),
+    ("Foundations · the rays at a cycle that rotates are one orbit of the doubling (Milnor, Lemma 2.7): the shortest gaps between "
+     "the angles come from gaps longer than 1/2",
+     ONE_ORBIT_THEOREM, 1),
+    ("One new cycle of period nq comes out of a parabolic cycle of period n whose multiplier is a primitive q-th root of unity, "
+     "q at least 2, and its multiplier is holomorphic in c",
+     SATELLITE_CYCLE_THEOREM, 1),
+    ("Lemma T holds at every satellite root: at every c with a cycle whose multiplier over the exact period is a primitive q-th "
+     "root of unity, q at least 2, for example at the roots of the limbs of the main cardioid",
+     SATELLITE_T_THEOREM, 1),
+    ("Foundations · an inverse branch of the n-th iterate of f_c exists on a connected open set if the first n critical values can be "
+     "joined to infinity off every loop in the set",
+     INVERSE_BRANCH_THEOREM, 1),
+    ("Two periodic rays that are limits of nested pairs of rays land together: if both land at repelling points and the first n "
+     "critical values are not between the pairs, the two landing points are equal",
+     PAIR_NEST_THEOREM, 1),
+    ("The pull-backs of a wake along a pair of periodic angles: the pairs of parameter rays land together at every level, the wakes "
+     "decrease, and every c of M in a wake is inside its dynamical pair, without exceptional parameters",
+     WAKE_NEST_THEOREM, 1),
+    ("The parameter rays 3/7 and 4/7 land at -7/4, the root of the primitive component of period 3, inside a nest of wakes; for c of M in "
+     "all these wakes the dynamical rays 3/7 and 4/7 land together if they land at repelling points",
+     AIRPLANE_NEST_THEOREM, 1),
+    ("Off the wake of a primitive pair of parameter rays the two periodic dynamical rays do not land together, for every c of M that is "
+     "not parabolic of the period of the rays",
+     OFF_WAKE_THEOREM, 1),
+    ("The outer fibre at -7/4 is one point: the closed limbs of M in the nest of wakes, without the wake of 3/7 and 4/7, shrink to -7/4",
+     OUTER_FIBRE_THEOREM, 1),
+    ("The two cycles of period 3 of f_c correspond to the two roots of s^2 + s + c + 2 = 0, where s is the sum of the points of the cycle; the "
+     "multiplier is 8(1 + c + cs)",
+     PERIOD_THREE_THEOREM, 1),
+    ("The inner part of M at -7/4: M in the closed wake of the parameter rays 3/7 and 4/7 has arbitrarily small connected neighbourhoods at "
+     "-7/4, by the multiplier and the rays of the cycle of period 3 on which 3/7 and 4/7 do not land",
+     INNER_NHD_THEOREM, 1),
+    ("Lemma T holds at -7/4, the root of the primitive component of period 3: M has arbitrarily small open connected neighbourhoods there; "
+     "it is the first primitive root after the cusp 1/4",
+     AIRPLANE_T_THEOREM, 1),
+    ("The rays at a cycle are at most two orbits of the doubling, and at most two rays land at a point if all rays are fixed by the first "
+     "return (Milnor's Lemma 2.7, with another proof)",
+     TWO_ORBITS_THEOREM, 1),
+    ("The place of the common landing point at a primitive root of any period: if the two rays of the root land together for c in M near the "
+     "root, they land near the parabolic cycle",
+     NEAR_CYCLE_THEOREM, 1),
+    ("The other cycle at a primitive root of any period: a repelling cycle near the parabolic one on which the two rays of the root do not land "
+     "does not have the root of unity 1",
+     NOT_ROOT_ONE_THEOREM, 1),
+    ("If one ray at a cycle is fixed by the first return, all rays at the cycle are; so a point with two rays of period n in different orbits of "
+     "the doubling has the exact period n",
+     FIXED_RAY_THEOREM, 1),
+    ("The two fixed points near a primitive root of period n: for every other parameter near the root, the n-th iterate has exactly two fixed "
+     "points near the parabolic point",
+     TWO_FIXED_THEOREM, 1),
+    ("The inner part of M at a primitive root of any period: M in the closed wake of the two rays of the root has arbitrarily small connected "
+     "neighbourhoods at the root, if the two rays land together in the wake near the root",
+     PRIM_INNER_THEOREM, 1),
+    ("The parameter rays in a nest of wakes land together: the two limit angles of the pull-backs of one pair of angles by n doublings",
+     RAY_PAIR_THEOREM, 1),
+    ("Lemma T holds at infinitely many primitive roots: for every n >= 3 at the real root of period n where the parameter ray "
+     "(2^(n-1) - 1)/(2^n - 1) lands; n = 3 is -7/4",
+     REAL_PRIMITIVE_THEOREM, 1),
+    ("Points near a landing ray tend to its landing point, if the angle and the potential are scaled together; the landing point may be "
+     "parabolic (Montel and the identity theorem, no petals)",
+     RAY_LIMIT_THEOREM, 1),
+    ("The limit parameter rays of a nest of wakes land at a primitive root, real or not: the two dynamical rays land at one point there, also "
+     "when this point is parabolic",
+     NEST_ROOT_THEOREM, 1),
+    ("Lemma T at primitive roots that are not real: for every n >= 4 at the root of period n where the parameter rays "
+     "(2^(n-2) - 1)/(2^n - 1) and 2^(n-2)/(2^n - 1) land; n = 4 has the angles 1/5 and 4/15",
+     COMPLEX_PRIMITIVE_THEOREM, 1),
+    ("A parabolic landing point gives a parameter ray: if a periodic ray of f_c lands at a point with the multiplier 1, a parameter ray of its "
+     "orbit lands at c (a holomorphic family of rays over a disc, no count of components)",
+     PARABOLIC_RAY_THEOREM, 1),
+    ("Characteristic pairs of angles: two rational rays that land together have a pair of images with c on its short side and no image of its "
+     "ends inside",
+     CHAR_PAIR_THEOREM, 1),
+    ("The ends of a characteristic pair have one itinerary for every angle inside the pair",
+     SAME_HALF_THEOREM, 1),
+    ("A characteristic pair gives a wake with its data: its two parameter rays land together, and for every c in M in the wake the two rays "
+     "of f_c land together on a repelling cycle in the end, with c inside",
+     PAIR_WAKE_THEOREM, 1),
+    ("A pair of rational rays of one map gives a wake: if two rational rays of f_c0 land together and fall on a repelling cycle, a pair of "
+     "their images bounds a wake that contains c0",
+     LANDING_PAIR_THEOREM, 1),
+    ("The pull-backs of a characteristic pair along a pair of periodic angles of any winding are characteristic pairs (a statement on angles)",
+     ODD_PULL_THEOREM, 1),
+    ("The images of c are not inside the outer pair: for c in M in the wake W_1 of the pull-backs and off the wake W of theta, theta', the "
+     "points f_c^j(c), 1 <= j < n, are not inside the pair 0",
+     ODD_ITERATE_THEOREM, 1),
+    ("Lemma T at a primitive root from angles alone: the pull-backs of a characteristic pair along two periodic angles, with any winding, "
+     "give a parameter with a cycle of the exact period n and the multiplier 1, and Lemma T holds there",
+     ODD_NEST_THEOREM, 1),
+    ("Lemma T at the primitive root with the parameter rays 13/31, 18/31, of period 5 and winding 5",
+     THIRTEEN_THEOREM, 1),
+    ("The critical value is joined to the parabolic cycle: c and a point of the cycle are in one connected set of points whose orbits "
+     "converge to the cycle",
+     CONNECTED_VALUE_THEOREM, 1),
+    ("An outer characteristic pair of a parabolic cycle: if rational pairs separate the points of the cycle modulo d >= 2, a characteristic "
+     "pair has the class of the point at c alone on its side",
+     OUTER_PAIR_THEOREM, 1),
+    ("The return of a characteristic pair along a parabolic cycle: its pull-back under d steps is inside it, and the images of the two arcs "
+     "under 1, ..., d - 1 doublings do not meet it",
+     RETURN_THEOREM, 1),
+    ("Lemma T at a primitive root whose cycle is separated by rational pairs, if a ray fixed by n doublings lands at the cycle",
+     SEPARATED_THEOREM, 1),
+    ("At most one cycle is not repelling: if the critical orbit converges to a cycle, all periodic points off this cycle are repelling",
+     ONE_CYCLE_THEOREM, 1),
+    ("A primitive root is a limit of parameters off M, and of parameters of M where all fixed points of the n-th iterate are repelling",
+     ROOT_LIMIT_THEOREM, 1),
+    ("A ray lands at a separated parabolic cycle: a ray fixed by n doublings lands at a cycle of the exact period n >= 2 with the "
+     "multiplier 1, if rational pairs separate its points",
+     CYCLE_RAY_THEOREM, 1),
+    ("Each word is the code of a fixed point: if all fixed points of the d-th iterate are repelling, their rays have all 2^d codes for the "
+     "parameters off M near c",
+     FIXED_CODE_THEOREM, 1),
+    ("Rational rays separate the points of a parabolic cycle of the exact period n >= 2 with the multiplier 1",
+     CLASSES_EQ_THEOREM, 1),
+    ("Lemma T at every primitive root: every parameter with a cycle of the exact period n >= 2 and the multiplier 1",
+     PRIMITIVE_THEOREM, 1),
+    ("Lemma T at every parameter with an indifferent cycle",
+     INDIFFERENT_CYCLE_THEOREM, 1),
+    ("The rays at the fixed point alpha move continuously with the parameter, inside M and outside, uniformly up to alpha",
+     STAR_STABLE_THEOREM, 1),
+    ("The rays at the fixed point alpha land together over the whole wake of the pair next to the critical value, inside M and outside",
+     STAR_WAKE_THEOREM, 1),
+    ("Different puzzle pieces stay different: two points in different pieces of depth n are in different pieces for all nearby parameters",
+     PIECES_DIFFERENT_THEOREM, 1),
+    ("The count outside K for the parameter pieces: the exterior equation has in a parameter piece at most as many solutions as the degree on "
+     "the piece of the critical value",
+     PARA_COUNT_THEOREM, 1),
+    ("The energy of the critical orbit over a parameter piece is at most a constant times the degree on the piece of the critical value, over a "
+     "compact set of parameters and values",
+     ORBIT_ENERGY_THEOREM, 1),
+    ("Inner puzzle pieces stay inner: if the piece of depth 1 of a point of the critical orbit does not touch the rays at alpha, the same holds over "
+     "the parameter piece",
+     INNER_STAYS_THEOREM, 1),
+    ("The sum of the inverse degrees over the genuine critical rings is infinite",
+     DIVERGENT_COUNT_THEOREM, 1),
+    ("The parameter pieces shrink to the parameter, if the sum of the inverse degrees is infinite",
+     PARA_SHRINK_THEOREM, 1),
+    ("Lemma T at the parameters that are not renormalizable (the theorem of Yoccoz in the parameter plane), in terms of the puzzle at the fixed "
+     "point alpha: no point of the critical orbit in all the critical pieces, and infinitely many genuine critical rings",
+     YOCCOZ_THEOREM, 1),
+    ("The tip -2 satisfies the hypotheses of the theorem of Yoccoz, so the theorem is not vacuous",
+     YOCCOZ_TIP_THEOREM, 1),
+    ("Lemma T holds at uncountably many real parameters with an infinite critical orbit: they satisfy the hypotheses of the theorem of Yoccoz, and "
+     "are found by nested intervals",
+     YOCCOZ_REAL_THEOREM, 1),
+    ("The rays at finitely many repelling cycles move continuously with the parameter, uniformly up to the landing points, and the same rays land "
+     "together for nearby parameters",
+     RAY_SYSTEM_THEOREM, 1),
+    ("The pieces of depth 0 of the rays at finitely many repelling cycles: two rays are in one piece exactly when no two rays that land together "
+     "separate them",
+     RAY_SYSTEM_PIECE_THEOREM, 1),
+    ("The rays at finitely many repelling cycles, at least two at every point, stay landed in one pattern over an open connected set of parameters, "
+     "inside M and outside, that finitely many points bound in M",
+     RAY_SYSTEM_DOMAIN_THEOREM, 1),
+    ("The count outside K and the energy of the critical orbit over a parameter piece hold for every puzzle over a family of graphs: closed, invariant, "
+     "made of rays, and with pieces of depth 0 that do not depend on the parameter",
+     GRAPH_FAMILY_THEOREM, 1),
+    ("The rays at finitely many repelling cycles are a family of graphs over a domain of parameters, so the pieces of all depths, the count and the "
+     "energy are controlled for them",
+     RAY_SYSTEM_FAMILY_THEOREM, 1),
+    ("For the rays at finitely many repelling cycles at most one piece of depth 1 in a component touches a given star, so the inner pieces stay inner "
+     "over a parameter piece",
+     RAY_SYSTEM_INNER_THEOREM, 1),
+    ("Lemma T for the puzzle of the rays at finitely many repelling cycles, without straightening: no point of the critical orbit in all the critical "
+     "pieces, and infinitely many genuine critical rings",
+     RAYS_REALIZATION_THEOREM, 1),
+    ("At a real repelling cycle of period 3 with one negative point the rays k/9 land in pairs: the signs of the cycle determine the angles",
+     THREE_CYCLE_RAYS_THEOREM, 1),
+    ("A renormalizable real parameter satisfies the hypotheses of the theorem for the rays at repelling cycles, and not those of the theorem of Yoccoz "
+     "for the rays at a fixed point: the tip of the copy of period 3, near -1.7903",
+     THREE_TIP_THEOREM, 1),
+    ("Uncountably many renormalizable real parameters with an infinite critical orbit satisfy the hypotheses of the theorem for the rays at repelling "
+     "cycles, and not those of the theorem of Yoccoz for the rays at a fixed point: near the tip of the copy of period 3, by nested intervals",
+     THREE_ORBIT_THEOREM, 1),
+    ("The hypotheses of the theorem of Yoccoz imply that every cycle is repelling: the critical point in all the domains and no point of its orbit in "
+     "all the critical pieces suffice, for every puzzle over a family of graphs",
+     CYCLES_REPELLING_THEOREM, 1),
+    ("Inner pieces stay inner over a parameter piece also if the graph meets its negative: only the preimage of the graph near the graph is used, and for "
+     "periodic rays it is the graph",
+     SATURATED_THEOREM, 1),
+    ("The preimage of a saturated graph of periodic or preperiodic rays is near the graph only the graph, also for nearby parameters, so its inner pieces "
+     "stay inner over a parameter piece",
+     RAY_SYSTEM_SAT_THEOREM, 1),
+    ("Finitely many preperiodic rays over a domain of parameters: they exist and land together in the same way in M and outside, and in M finitely many "
+     "points bound the domain",
+     PREPERIODIC_DOMAIN_THEOREM, 1),
+    ("Lemma T for the puzzle of finitely many periodic and preperiodic rays, if the system of the rays is saturated, under the same three hypotheses as for "
+     "periodic rays",
+     PREPERIODIC_REALIZATION_THEOREM, 1),
+    ("Lemma T for a saturated puzzle of periodic and preperiodic rays, if the critical point is not recurrent and infinitely many pieces of one depth m along "
+     "its orbit miss the rays with their closures",
+     NOT_RECURRENT_REALIZATION_THEOREM, 1),
+    ("Uncountably many real parameters in the satellite copy of period 2, with an infinite critical orbit, satisfy the hypotheses of the theorem for "
+     "preperiodic rays, with eight rays, and not those of the theorem of Yoccoz for the rays at a fixed point",
+     TWO_ORBIT_THEOREM, 1),
+    ("Lemma T at every real parameter of M that is not renormalizable on the intervals of the real line, by the rays at the fixed point α and at one or two more "
+     "real cycles",
+     REAL_NOT_RENORMALIZABLE_THEOREM, 1),
+    ("Lemma T at every finitely renormalizable real parameter of M, on the intervals of the real line, by the rays at the cycle of the fixed point α of the last "
+     "renormalization and at one or two more real cycles",
+     REAL_FINITELY_RENORMALIZABLE_THEOREM, 1),
+    ("Lemma T for the puzzle of finitely many periodic or preperiodic rays if the critical point is not recurrent, with no condition on inner pieces: the "
+     "critical orbit leaves the pieces next to the rays infinitely often at some depth",
+     NOT_RECURRENT_RAYS_THEOREM, 1),
+    ("Lemma T at every parameter of M whose puzzle at the fixed point α is not renormalizable, with no other hypothesis: the theorem of Yoccoz in the "
+     "parameter plane without the condition on the critical rings",
+     ALPHA_PUZZLE_THEOREM, 1),
+    ("Lemma T at every parameter of M for which some finite graph of periodic rays, at least two at every landing point, separates the critical orbit from "
+     "the critical point, with no condition on the critical rings, on recurrence or on the number of the landing points",
+     RAY_SEPARABLE_THEOREM, 1),
+    ("Rational rays separate the critical point from every point of its orbit, if all cycles are repelling, the critical orbit does not fall on a cycle, and c "
+     "is on the boundary of M",
+     CRITICAL_SEPARATION_THEOREM, 1),
+    ("Lemma T at every parameter of M whose puzzle periods are bounded, with no other hypothesis: the return times of the critical pieces of all depths, over "
+     "all finite graphs of periodic rays; no quadratic-like map is used",
+     PUZZLE_PERIODS_THEOREM, 1),
+    ("A restriction of an iterate of f_c is quadratic-like as soon as the closure of the component of the preimage is in the domain V: the degree is 2 and "
+     "the component is simply connected, by square roots, without coverings and without the formula of Riemann and Hurwitz",
+     QUADRATIC_LIKE_RESTRICTION_THEOREM, 1),
+    ("Lemma T at every parameter of M that is only finitely often renormalizable: the periods of the quadratic-like restrictions of the iterates of f_c with "
+     "the critical point in the filled Julia set are bounded; there is no other hypothesis",
+     RENORM_PERIODS_THEOREM, 1),
+    ("The periods of the quadratic-like restrictions are bounded if the critical orbit is finite; at c = -2 the only one is 1",
+     BOUNDED_PERIODS_THEOREM, 1),
+    ("Lemma T at every parameter of M without an infinite tower of renormalizations, that is a sequence of quadratic-like maps, each one a restriction of an "
+     "iterate of the one before, with the critical point in all the filled Julia sets",
+     TOWER_THEOREM, 1),
+    ("MLC is equivalent to the local connectivity of M at the parameters with an infinite tower of renormalizations: the part that this project did not prove",
+     MISSING_PART_THEOREM, 1),
+    ("Foundations · a compact set that a map expands at its boundary has simply connected neighbourhoods V such that a component of the preimage of V has its "
+     "closure in V",
+     THICK_DOMAIN_THEOREM, 1),
+    ("Foundations · the sum over the tableau of the critical orbit diverges for the critical rings between the depths p and p + m, for every m",
+     TABLEAU_DEPTH_THEOREM, 1),
+    ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
+     "(H. Cartan), by the theorem of Montel",
+     SELF_MAP_THEOREM, 1),
+    ("Foundations · the energy of a holomorphic map over a box is bounded by its energy over the part where the values are in one small disc, "
+     "with a constant that does not depend on the map (in the manner of Chern, Levine and Nirenberg)",
+     ENERGY_BOX_THEOREM, 1),
+    ("Foundations · a connected plane set is a point if there are C¹ functions of arbitrarily small energy that are 1 on it and 0 off a fixed disc",
+     SMALL_ENERGY_THEOREM, 1),
     ("Foundations · Carathéodory's continuity theorem from the complement: a conformal map of a disc onto a bounded "
      "domain extends continuously to the closed disc if near boundary points are joined by small connected subsets of "
      "the complement of the domain (the length–area method of Tau Ceti and Janiszewski's theorem)",

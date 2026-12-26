@@ -44,7 +44,7 @@ CHECK_BATCH = 3000
 KEY_FILES = ("Mlc/GridDefs.lean", "lean-toolchain", "lake-manifest.json")
 # Dependencies that no tile imports: `Mlc.GridDefs` needs Mathlib only. Their entries in the
 # manifest stay out of the key, so an update of Tau Ceti does not rebuild the grid.
-UNUSED_BY_TILES = ("TauCeti",)
+UNUSED_BY_TILES = ("TauCeti", "MLC")
 
 
 def order(name: str) -> tuple[int, ...]:

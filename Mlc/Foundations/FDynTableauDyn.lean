@@ -40,6 +40,49 @@ lemma piece_anti {m n : ℕ} (hmn : m ≤ n) {x : ℂ} (hx : x ∈ B.domain n) :
 
 end PuzzleBase
 
+/-- **The semi-critical depth of the orbit of the critical point**, for any puzzle with `0` in every domain. -/
+theorem PuzzleBase.exists_semiCritDepth {c : ℂ} (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ B.piece n 0) :
+    ∃ sd : ℕ → ℕ, ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < sd j := by
+  classical
+  have : ∀ j, 1 ≤ j → ∃ s : ℕ, ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < s := by
+    intro j hj
+    have hex := hfin j hj
+    refine ⟨Nat.find hex, fun n => ⟨fun hn => ?_, fun hlt => ?_⟩⟩
+    · by_contra hlt
+      exact Nat.find_spec hex (B.piece_anti (not_lt.1 hlt) (hy n) hn)
+    · by_contra hnot
+      exact Nat.find_min hex hlt hnot
+  choose! sd hsd using this
+  exact ⟨sd, hsd⟩
+
+/-- **The two rules of the tableau**, for any puzzle in which `f` is injective on the pieces that do not lie over the critical value. -/
+theorem PuzzleBase.tableau_rules {c : ℂ} (B : PuzzleBase c)
+    (hB : ∀ n x, x ∈ B.domain (n + 1) → c ∉ B.piece n (fc c x) → Set.InjOn (fc c) (B.piece (n + 1) x)) {sd : ℕ → ℕ}
+    (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < sd j) : Tableau.RuleT sd ∧ Tableau.RuleA sd := by
+  refine ⟨fun i t s hi ht hts hs => ?_, fun q N m hN hm hqN hdiag hm1 hm2 => ?_⟩
+  · have hmem := (hsd i hi s).2 hs
+    have key := puzzle_tableau_rule B hts hmem
+    rw [← hsd (i + t) (by omega) (s - t), ← hsd t ht (s - t)]
+    exact key
+  · obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+    have hret : (fc c)^[M + 1] 0 ∈ B.piece (q + 1) 0 :=
+      (hsd (M + 1) hN (q + 1)).2 (by omega)
+    have huni : ∀ i, 0 < i → i ≤ M → (fc c)^[i] 0 ∉ B.piece (q + M + 1 - i) 0 := by
+      intro i hi0 hiM hmem
+      have h1 := (hsd i hi0 _).1 hmem
+      have h2 := hdiag i hi0 (by omega)
+      omega
+    have hw : (fc c)^[m] 0 ∈ B.piece (q + M + 1) 0 :=
+      (hsd m hm _).2 (by omega)
+    have hwN : (fc c)^[M + 1] ((fc c)^[m] 0) ∈ B.piece (q + 1) 0 := by
+      rw [← Function.iterate_add_apply]
+      have : m + (M + 1) = M + 1 + m := by omega
+      rw [this] at hm2
+      exact (hsd (M + 1 + m) (by omega) (q + 1)).2 (by omega)
+    have := (hsd m hm (q + M + 2)).1 (B.child_preimage hB hret huni hw hwN)
+    omega
+
 /-- **The semi-critical depth of the orbit of the critical point.** Over a ray datum with `0` in
 every domain: if no orbit point `z_j`, `j ≥ 1`, lies in all the pieces `P_n(0)`, there is a function
 `sd` with `z_j ∈ P_n(0) ⟺ n < sd j` for `j ≥ 1`. -/
@@ -47,46 +90,15 @@ theorem exists_semiCritDepth {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c �
     {ρ : ℝ} (hρ : 0 < ρ) (hy : ∀ N, (0 : ℂ) ∈ (d.toBase h hρ).domain N)
     (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (d.toBase h hρ).piece n 0) :
     ∃ sd : ℕ → ℕ, ∀ j, 1 ≤ j → ∀ n,
-      (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0 ↔ n < sd j := by
-  classical
-  have : ∀ j, 1 ≤ j → ∃ s : ℕ, ∀ n, (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0 ↔ n < s := by
-    intro j hj
-    have hex := hfin j hj
-    refine ⟨Nat.find hex, fun n => ⟨fun hn => ?_, fun hlt => ?_⟩⟩
-    · by_contra hlt
-      exact Nat.find_spec hex ((d.toBase h hρ).piece_anti (not_lt.1 hlt) (hy n) hn)
-    · by_contra hnot
-      exact Nat.find_min hex hlt hnot
-  choose! sd hsd using this
-  exact ⟨sd, hsd⟩
+      (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0 ↔ n < sd j :=
+  (d.toBase h hρ).exists_semiCritDepth hy hfin
 
 /-- **The two rules of the tableau hold for the critical orbit of the puzzle.** -/
 theorem tableau_rules_of_puzzle {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)
     (hc : c ∈ MandelbrotSet) (d : RayData c ψ) {ρ : ℝ} (hρ : 0 < ρ) {sd : ℕ → ℕ}
     (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ (d.toBase h hρ).piece n 0 ↔ n < sd j) :
-    Tableau.RuleT sd ∧ Tableau.RuleA sd := by
-  refine ⟨fun i t s hi ht hts hs => ?_, fun q N m hN hm hqN hdiag hm1 hm2 => ?_⟩
-  · have hmem := (hsd i hi s).2 hs
-    have key := puzzle_tableau_rule (d.toBase h hρ) hts hmem
-    rw [← hsd (i + t) (by omega) (s - t), ← hsd t ht (s - t)]
-    exact key
-  · obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
-    have hret : (fc c)^[M + 1] 0 ∈ (d.toBase h hρ).piece (q + 1) 0 :=
-      (hsd (M + 1) hN (q + 1)).2 (by omega)
-    have huni : ∀ i, 0 < i → i ≤ M → (fc c)^[i] 0 ∉ (d.toBase h hρ).piece (q + M + 1 - i) 0 := by
-      intro i hi0 hiM hmem
-      have h1 := (hsd i hi0 _).1 hmem
-      have h2 := hdiag i hi0 (by omega)
-      omega
-    have hw : (fc c)^[m] 0 ∈ (d.toBase h hρ).piece (q + M + 1) 0 :=
-      (hsd m hm _).2 (by omega)
-    have hwN : (fc c)^[M + 1] ((fc c)^[m] 0) ∈ (d.toBase h hρ).piece (q + 1) 0 := by
-      rw [← Function.iterate_add_apply]
-      have : m + (M + 1) = M + 1 + m := by omega
-      rw [this] at hm2
-      exact (hsd (M + 1 + m) (by omega) (q + 1)).2 (by omega)
-    have := (hsd m hm (q + M + 2)).1 (puzzle_child_preimage h hc d hρ hret huni hw hwN)
-    omega
+    Tableau.RuleT sd ∧ Tableau.RuleA sd :=
+  (d.toBase h hρ).tableau_rules (fun n _ hx hcr => puzzle_piece_injOn h hc d hρ n hx hcr) hsd
 
 /-- **A strict child has at least half the modulus of its parent.** -/
 theorem puzzle_ring_modulus_strict_child {c : ℂ} {ψ : ℂ → ℂ} (h : IsInvBottcher c ψ)

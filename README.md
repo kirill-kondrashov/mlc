@@ -1,5 +1,29 @@
 # Mandelbrot Local Connectivity in Lean 4
 
+> [!IMPORTANT]
+> ## Conclusion: the conjecture is proved, by others and first
+>
+> **[KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) is the first Lean 4 proof that the Mandelbrot set is locally connected**: by Kaarel
+> Kurik, after preprints of Manvir Jaswal, without hypotheses, registered on 25 December 2026 as
+> [PALOMAR-2026-12-25-000167](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1). The priority is theirs. This repository did not prove the
+> conjecture, and their proof uses nothing of it.
+>
+> **Where we were.** We had local connectivity at every parameter c ∈ M *without* an infinite tower of renormalizations, and a reduction of the whole conjecture to
+> two open problems of Dudko.
+>
+> **Where they overtook us.** At the parameters *with* an infinite tower. This is nearly the whole problem: about 97% of the declarations of their proof are needed for it.
+> We looked for bounds in the dynamical plane; they estimate the size of the small copies of M in the parameter plane, and do not need the two open problems.
+> We proved, without their code, that [this part is equivalent to the conjecture](Mlc/Research/MissingPart.lean): our proof closed by it is a proof of the same theorem.
+>
+> **What this repository is still good for.**
+> - *A further check of Kurik's result.* We rebuilt the proof from source and checked its axioms; [`MlcUnconditional.lean`](MlcUnconditional.lean) derives the theorem
+>   for our own, separately written definition of M; and for the parameters without an infinite tower our proof confirms the result independently.
+> - *Results that stand on their own:* an independent proof for the finitely renormalizable parameters, rational rays that separate the critical point from every point
+>   of its orbit, the classical theory of the quadratic family, and a certified area bound for the non-interior part of M.
+>
+> The details, the checks and their limits: [`docs/mlc_proved.md`](docs/mlc_proved.md). **This project was closed on 26 December 2026, and the repository will be
+> archived.** Everything below describes it as it was when it was closed.
+
 [![build](https://github.com/kirill-kondrashov/mlc/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/kirill-kondrashov/mlc/actions/workflows/lean_action_ci.yml)
 [![pages](https://github.com/kirill-kondrashov/mlc/actions/workflows/graph_pages.yml/badge.svg)](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/)
 [![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
@@ -18,7 +42,8 @@ MLC.Problem44VirtualMoleculeData p43 →
 LocallyConnectedSpace MLC.mandelbrotSet
 ```
 
-These two inputs are the only open ones, and the proof uses only the axioms listed below. The
+These two inputs were the only open ones in this reduction (the theorem above does not need them), and the
+proof uses only the axioms listed below. The
 survey states that Problems 4.3 and 4.4, together with the arguments of §4.1–§4.4, should imply MLC,
 and it does not state the problems in this form; that a solution of the problems provides the two
 inputs is the reading proposed here (see [`Mlc/Dudko.lean`](Mlc/Dudko.lean)).
@@ -78,6 +103,13 @@ make check
 make graphs       # the proof spine and the progress page, in site/
 make report-pdf   # docs/mlc_progress.pdf
 scripts/report/build_pdf.sh   # the same without make, xelatex, inkscape or root: in Docker
+```
+
+The unconditional theorem is not a part of `make build` or of the continuous integration, because it builds about 1200 more
+modules (about 20 minutes on 12 threads, 3 GB of memory for each):
+
+```bash
+lake build MlcUnconditional   # prints the axioms of MLC.mandelbrotSet_locallyConnected
 ```
 
 Expected `make check` output:

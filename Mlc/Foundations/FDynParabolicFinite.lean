@@ -7,10 +7,10 @@ import Mlc.Foundations.FDynMisiurewicz
 
 `G_p(Y) = f_c^p(Y) − Y` is a monic polynomial of degree `2^p` in `Y` with coefficients in `ℂ[c]`
 (`parIter`). A fixed point `z` of `f_c^p` has multiplier `1` iff it is a multiple root of `G_p`.
-The resultant of `G_p` and `G_p'` is a polynomial in `c` (`paraR`) which vanishes exactly at the
-parameters where `f_c^p` has a fixed point of multiplier `1`, and is not identically zero (it does
-not vanish at `c = 0`, where `G_0 = Y^{2^p} − Y` is coprime to its derivative). Hence the set of
-parameters with a fixed point of multiplier `1` of `f_c^p` is finite (`finite_parabolic`).
+The resultant of `G_p` and `(f_c^p)' − w` is a polynomial in `c` (`paraR`) which vanishes exactly at the
+parameters where `f_c^p` has a fixed point of multiplier `w`, and is not identically zero if `w ≠ 0` and
+`|w| ≠ 2^p` (at `c = 0` the multipliers are `0` or have the modulus `2^p`). Hence the set of parameters with a
+fixed point of multiplier `w` of `f_c^p` is finite (`finite_multiplier`; `finite_parabolic` for `w = 1`).
 
 Combined with `iterate_eq_or_parabolic` (Misiurewicz or parabolic landing) and the finiteness of
 Misiurewicz parameters, the accumulation set of a preperiodic parameter ray is a connected subset of
@@ -64,8 +64,8 @@ lemma parG_monic {p : ℕ} (hp : 1 ≤ p) : (parG p).Monic ∧ (parG p).natDegre
   rw [hd, natDegree_X]
   exact Nat.one_lt_two_pow (by omega)
 
-/-- Resultant in `Y` of `G_p` and `G_p'`: a polynomial in `c`. -/
-def paraR (p : ℕ) : ℂ[X] := resultant (parG p) (derivative (parG p)) (2 ^ p) (2 ^ p - 1)
+/-- Resultant in `Y` of `G_p` and `G_p' + 1 - w = (f_c^p)' - w`: a polynomial in `c`. -/
+def paraR (p : ℕ) (w : ℂ) : ℂ[X] := resultant (parG p) (derivative (parG p) + C (C (1 - w))) (2 ^ p) (2 ^ p - 1)
 
 /-- The specialisation of `G_p` at the parameter `c`. -/
 def parGc (p : ℕ) (c : ℂ) : ℂ[X] := (parG p).map (evalRingHom c)
@@ -103,31 +103,28 @@ lemma parGc_monic {p : ℕ} (hp : 1 ≤ p) (c : ℂ) : (parGc p c).Monic ∧ (pa
   obtain ⟨hm, hd⟩ := parG_monic hp
   exact ⟨hm.map _, by rw [parGc, hm.natDegree_map, hd]⟩
 
-lemma eval_paraR (p : ℕ) (c : ℂ) :
-    (paraR p).eval c =
-      resultant (parGc p c) (derivative (parGc p c)) (2 ^ p) (2 ^ p - 1) := by
-  have := resultant_map_map (parG p) (derivative (parG p)) (2 ^ p) (2 ^ p - 1) (evalRingHom c)
-  rw [← Polynomial.derivative_map] at this
-  rw [parGc, this, paraR]
-  simp
+lemma eval_paraR (p : ℕ) (w c : ℂ) :
+    (paraR p w).eval c =
+      resultant (parGc p c) (derivative (parGc p c) + C (1 - w)) (2 ^ p) (2 ^ p - 1) := by
+  have := resultant_map_map (parG p) (derivative (parG p) + C (C (1 - w))) (2 ^ p) (2 ^ p - 1) (evalRingHom c)
+  rw [Polynomial.map_add, ← Polynomial.derivative_map, Polynomial.map_C, show evalRingHom c (C (1 - w)) = 1 - w from eval_C] at this
+  rw [parGc, paraR]
+  simpa using this.symm
 
-lemma eval_paraR_eq_zero_iff {p : ℕ} (hp : 1 ≤ p) (c : ℂ) :
-    (paraR p).eval c = 0 ↔ ∃ z, (fc c)^[p] z = z ∧ deriv ((fc c)^[p]) z = 1 := by
+lemma eval_paraR_eq_zero_iff {p : ℕ} (hp : 1 ≤ p) (w c : ℂ) :
+    (paraR p w).eval c = 0 ↔ ∃ z, (fc c)^[p] z = z ∧ deriv ((fc c)^[p]) z = w := by
   obtain ⟨hm, hd⟩ := parGc_monic hp c
-  have hd' := natDegree_derivative_monic hm hd (Nat.one_le_two_pow)
-  have hdef : resultant (parGc p c) (derivative (parGc p c)) (2 ^ p) (2 ^ p - 1)
-      = resultant (parGc p c) (derivative (parGc p c)) := by
+  have hd' : (derivative (parGc p c) + C (1 - w)).natDegree = 2 ^ p - 1 := by
+    rw [natDegree_add_C]; exact natDegree_derivative_monic hm hd (Nat.one_le_two_pow)
+  have hdef : resultant (parGc p c) (derivative (parGc p c) + C (1 - w)) (2 ^ p) (2 ^ p - 1)
+      = resultant (parGc p c) (derivative (parGc p c) + C (1 - w)) := by
     rw [hd, hd']
   rw [eval_paraR, hdef, resultant_eq_zero_iff]
   have hne : parGc p c ≠ 0 := hm.ne_zero
   rw [Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed (k := ℂ) ℂ]
+  have e : ∀ x y : ℂ, x - 1 + (1 - y) = x - y := fun x y => by ring
   simp only [ne_eq, hne, not_false_eq_true, true_or, true_and, not_forall, not_or, not_not,
-    Polynomial.coe_aeval_eq_eval, eval_parGc, eval_derivative_parGc]
-  constructor
-  · rintro ⟨a, h1, h2⟩
-    exact ⟨a, sub_eq_zero.1 h1, sub_eq_zero.1 h2⟩
-  · rintro ⟨a, h1, h2⟩
-    exact ⟨a, sub_eq_zero.2 h1, sub_eq_zero.2 h2⟩
+    Polynomial.coe_aeval_eq_eval, eval_add, eval_C, eval_parGc, eval_derivative_parGc, e, sub_eq_zero]
 
 lemma iterate_fc_zero (n : ℕ) (y : ℂ) : (fc 0)^[n] y = y ^ (2 ^ n) := by
   induction n generalizing y with
@@ -137,10 +134,10 @@ lemma iterate_fc_zero (n : ℕ) (y : ℂ) : (fc 0)^[n] y = y ^ (2 ^ n) := by
     have : fc 0 y = y ^ 2 := by simp [fc]
     rw [this, ← pow_mul, pow_succ, mul_comm]
 
-lemma paraR_ne_zero {p : ℕ} (hp : 1 ≤ p) : paraR p ≠ 0 := by
+lemma paraR_ne_zero {p : ℕ} (hp : 1 ≤ p) {w : ℂ} (hw0 : w ≠ 0) (hw : ‖w‖ ≠ 2 ^ p) : paraR p w ≠ 0 := by
   intro h
-  have h0 : (paraR p).eval 0 = 0 := by rw [h]; simp
-  obtain ⟨z, hz, hd⟩ := (eval_paraR_eq_zero_iff hp 0).1 h0
+  have h0 : (paraR p w).eval 0 = 0 := by rw [h]; simp
+  obtain ⟨z, hz, hd⟩ := (eval_paraR_eq_zero_iff hp w 0).1 h0
   rw [iterate_fc_zero] at hz
   have hfun : (fc 0)^[p] = fun y => y ^ (2 ^ p) := funext (iterate_fc_zero p)
   rw [hfun] at hd
@@ -152,29 +149,24 @@ lemma paraR_ne_zero {p : ℕ} (hp : 1 ≤ p) : paraR p ≠ 0 := by
     have : (2 ^ p - 1 : ℕ) ≠ 0 := by
       have := Nat.one_lt_two_pow (n := p) (by omega)
       omega
-    simp [zero_pow this] at hd
-  have h3 : z * ((2 ^ p : ℕ) * z ^ (2 ^ p - 1)) = z := by rw [hd, mul_one]
+    exact hw0 (by simpa [zero_pow this] using hd.symm)
   have h4 : z * z ^ (2 ^ p - 1) = z ^ (2 ^ p) := by
     rw [← pow_succ']; congr 1; have := Nat.one_le_two_pow (n := p); omega
-  have h5 : ((2 ^ p : ℕ) : ℂ) * z = z := by
-    calc ((2 ^ p : ℕ) : ℂ) * z = ((2 ^ p : ℕ) : ℂ) * (z * z ^ (2 ^ p - 1)) := by rw [h4, hz]
-      _ = z * (((2 ^ p : ℕ) : ℂ) * z ^ (2 ^ p - 1)) := by ring
-      _ = z := h3
-  have h6 : (((2 ^ p : ℕ) : ℂ) - 1) * z = 0 := by linear_combination h5
-  rcases mul_eq_zero.1 h6 with h7 | h7
-  · have : ((2 ^ p : ℕ) : ℂ) = 1 := sub_eq_zero.1 h7
-    have h8 : (2 ^ p : ℕ) = 1 := by exact_mod_cast this
-    have := Nat.one_lt_two_pow (n := p) (by omega)
-    omega
-  · exact h2 h7
+  have h5 : z ^ (2 ^ p - 1) = 1 := mul_left_cancel₀ h2 (by rw [h4, hz, mul_one])
+  exact hw (by rw [← hd, h5]; simp)
+
+/-- **The parameters for which `f_c^p` has a fixed point of multiplier `w` form a finite set**, if `w ≠ 0` and `|w| ≠ 2^p`. -/
+theorem finite_multiplier {p : ℕ} (hp : 1 ≤ p) {w : ℂ} (hw0 : w ≠ 0) (hw : ‖w‖ ≠ 2 ^ p) :
+    {c : ℂ | ∃ z, (fc c)^[p] z = z ∧ deriv ((fc c)^[p]) z = w}.Finite := by
+  refine (finite_setOfPred_isRoot (paraR_ne_zero hp hw0 hw)).subset ?_
+  intro c hc
+  simp only [mem_ofPred_eq, IsRoot]
+  exact (eval_paraR_eq_zero_iff hp w c).2 hc
 
 /-- **The parameters for which `f_c^p` has a fixed point of multiplier `1` form a finite set.** -/
 theorem finite_parabolic {p : ℕ} (hp : 1 ≤ p) :
-    {c : ℂ | ∃ z, (fc c)^[p] z = z ∧ deriv ((fc c)^[p]) z = 1}.Finite := by
-  refine (finite_setOfPred_isRoot (paraR_ne_zero hp)).subset ?_
-  intro c hc
-  simp only [mem_ofPred_eq, IsRoot]
-  exact (eval_paraR_eq_zero_iff hp c).2 hc
+    {c : ℂ | ∃ z, (fc c)^[p] z = z ∧ deriv ((fc c)^[p]) z = 1}.Finite :=
+  finite_multiplier hp one_ne_zero (by rw [norm_one]; exact (one_lt_pow₀ (by norm_num) (by omega)).ne)
 
 /-- **Preperiodic parameter rays accumulate at a single point.** For `2^{k+p}θ ≡ 2^kθ`, `p ≥ 1`, the
 accumulation set of the parameter ray `R_θ` is a point: each accumulation parameter is a Misiurewicz
