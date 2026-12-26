@@ -53,8 +53,9 @@
 \textbf{The conjecture is proved, and this project is closed (26 December 2026).} A Lean~4 proof of MLC without hypotheses, by Kaarel Kurik after preprints of Manvir Jaswal, is
 \href{https://github.com/KaarelKurik/mandelbrot-mlc}{KaarelKurik/mandelbrot-mlc}, registered as
 \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}. The priority is theirs, and this project did not prove the conjecture. What it lacked is the local connectivity of
-\(M\) at the parameters with an infinite tower of renormalizations; MLC is equivalent to this part (\texttt{MissingPart.lean}, \texttt{locallyConnectedSpace\_iff\_missingPart}). In their proof about 97\% of the declarations are needed for it.
-The repository uses their proof as a dependency: \texttt{MlcUnconditional.lean} closes the missing part with it and derives \texttt{LocallyConnectedSpace MLC.mandelbrotSet}, without the two open inputs of the reduction below. The file \texttt{docs/mlc\_proved.md} says what was checked and
+\(M\) at the parameters with an infinite tower of renormalizations; MLC is equivalent to this part (\texttt{MissingPart.lean}, \texttt{locallyConnectedSpace\_iff\_missingPart}). The conjecture was closed by a statement of the necklace kind, that is by estimates of the size of the small copies of \(M\), and not by a solution of Problems~4.3 and~4.4;
+this project had the necklace statement on 30~November and left it on 12~December for the two problems (Section~\ref{sec:wrong-turn}).
+The repository uses their proof as a dependency: \texttt{MlcUnconditional.lean} closes the missing part with it and derives \texttt{LocallyConnectedSpace MLC.mandelbrotSet}, without the two open inputs of the reduction below. The file \texttt{README.md} compares the two proofs and says what was checked and
 which steps this project missed. The rest of the report describes the project as it was when it was closed.
 
 \medskip\noindent
@@ -1244,6 +1245,33 @@ bounded \(q\) is the first branch of Problem~4.4 (long virtual chains of bounded
 \(|Z_{1/q}-r_{1/q}|\asymp q^{-4}\). The details, the data and the scripts are in
 \texttt{docs/necklace/structure.md}, \texttt{docs/necklace/tower\_data.json} and
 \texttt{docs/necklace/mixed\_chains.json}; the conjectures are labelled Q1--Q4 there.
+
+\subsection{The necklace statement is proved, and where this project left it}\label{sec:wrong-turn}
+
+\textbf{Conclusion (27 December 2026).} The necklace statement is now a theorem for \(M\). The estimates are those of Jaswal's preprints and of Kurik's Lean proof; the last step
+uses the theorems of \texttt{CopyChains.lean} (\texttt{MLC.Necklace.necklace} in \texttt{MlcUnconditional/Necklace.lean}). MLC was closed in this form, by the size of the copies in the
+parameter plane, and not through Problems~4.3 and~4.4. This project had the form and left it.
+
+\emph{How the proof closes it.} A chain of copies has one of three types.
+\begin{enumerate}
+  \item \emph{Infinitely many primitive copies.} A primitive copy lies in a disc about its center, of radius at most a constant times the conformal radius of its main component (Jaswal).
+        This gives the hypothesis of our area argument \texttt{finite\_large\_of\_fat\_cores} for the primitive copies, so only finitely many of them have diameter at least \(\varepsilon\)
+        (\texttt{finite\_large\_primitive}), and the chain shrinks (\texttt{tendsto\_diam\_of\_frequently\_primitive}).
+  \item \emph{From some level on satellite copies with unbounded periods.} At a record, a period larger than all earlier ones, the next copy is small compared with the main component before it
+        (Jaswal). Our \texttt{tendsto\_diam\_of\_frequently\_fast} has the same form, with a threshold that was not explicit.
+  \item \emph{From some level on satellite copies with bounded periods.} Bounded widths and rigidity (the Lean proof of Kurik; the preprints cite Dudko and Lyubich).
+\end{enumerate}
+
+\emph{How this project left it.} The statement, its equivalence with MLC and the area argument are from 30~November 2026 (update~51); the satellite chains are from 9 and 10~December
+(updates~56, 57 and 60 to~62). On 12~December the roadmap records a switch to Problems~4.3 and~4.4 (commit \texttt{9b690771}). Updates~96 to~118 are steps towards these problems, and none of them
+gave a bound of the kind that the problems ask for. On 19 and 20~December the necklace came back only as numerical evidence and heuristics for the two problems; after that the work was on local
+connectivity at the parameters without an infinite tower. The preprints appeared on 21 to 23~December.
+
+\emph{Why.} The roadmap called the necklace statement ``MLC in another form'', and it took over the expectation of the survey that the size estimate (Conjecture~1.2) needs the hyperbolicity of the
+Molecule renormalization, and so Problem~4.3. We did not look for a direct estimate of the size of the copies. For the primitive copies the preprints prove one.
+
+\emph{What this does not say.} The estimates are the hard part. This project did not have them, and it is not known whether it would have found them. Bounds on widths in the dynamical plane
+were still needed, in the first and the third case. Problems~4.3 and~4.4 stay open as they were stated.
 
 \section{Related mathematics}\label{sec:related}
 

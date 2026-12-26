@@ -1,6 +1,6 @@
 # Notes for agents and contributors
 
-* **The project is closed (2026-12-26), and the repository will be archived.** MLC is proved in Lean by [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc), which is a dependency here (`MlcUnconditional.lean`, `docs/mlc_proved.md`).
+* **The project is closed (2026-12-26), and the repository will be archived.** MLC is proved in Lean by [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc), which is a dependency here (`MlcUnconditional.lean`, `README.md`).
   Do not start new work unless the owner asks for it. The notes below are kept as they were.
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`

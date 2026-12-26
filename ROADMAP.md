@@ -1,6 +1,6 @@
 # MLC research roadmap
 
-> **Closed on 26 December 2026.** MLC is proved in Lean by another project, [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc); see [`docs/mlc_proved.md`](docs/mlc_proved.md).
+> **Closed on 26 December 2026.** MLC is proved in Lean by another project, [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc); see [`README.md`](README.md).
 > This roadmap is kept as it was and is not continued.
 
 ## Goal and current invariant
@@ -1464,6 +1464,8 @@ stages are polygons, with the symmetry group `G = ℤ/2`.
   for i.i.d. rotation numbers with a law `ν` of unbounded support, is the value `1`? Bounded
   support gives `1` by the published bounded-type theory, a heavy enough tail makes the words
   fast; a law between the two puts the mass on slow words, where Problem 4.3 starts.
+* *Note of 27 December 2026.* The next item is the reason why we left this route on 12 December, and it was wrong as a guide: the size of the primitive copies was proved directly
+  (Jaswal), without Conjecture 3.6 and Problem 4.3, and the necklace statement is now a theorem for `M` (`MLC.Necklace.necklace`, `MlcUnconditional/Necklace.lean`).
 * *What it does not give.* The status of Problems 4.3 and 4.4 is unchanged: the necklace statement
   is MLC in another form, and the area argument takes Conjecture 1.2, which the survey expects to
   need the hyperbolicity of the Molecule renormalization (Conjecture 3.6, which needs Problem
@@ -2730,6 +2732,9 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * `landing_together_locally_constant`: near a parameter where two periodic rays land repelling, "the two rays land at the same point" is locally constant in `c ∈ M` (two fixed points of `f_c^p` in the expansion ball coincide, `eq_of_fixed_of_expand`; distinct landing points stay distinct).
 * `landing_together_dichotomy`: on a preconnected `T ⊆ M` free of parabolic parameters, the two rays land together at every `c ∈ T` or at no `c ∈ T`.
 * This is the local half of the wake lemma. What is still missing: (a) a seed, a parameter of the wake at which the rays do land together; (b) connectedness of `M ∩ wake` (or a way around it): the clopen argument lives on `M ∖ F` and `M ∩ wake` may in principle have several components. The classical proof avoids (b) by working on the whole simply connected wake, including its exterior part, which needs external rays of `f_c` for `c ∉ M` below the critical level (continuation of `ψ_c` along rays that do not crash). Not yet an improvement on the literature.
+
+**Note of 27 December 2026: this switch was the wrong turn.** With it we left the necklace statement and the size of the copies. The conjecture was then proved by estimates of
+the size of the copies, that is by a statement of the necklace kind, and without Problems 4.3 and 4.4; see [`README.md`](README.md#the-wrong-turn).
 
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard

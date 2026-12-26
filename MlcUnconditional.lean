@@ -1,6 +1,7 @@
 import Mlc.Core
 import Mlc.Research.MissingPart
 import MLC.Main
+import MlcUnconditional.Necklace
 
 /-!
 # The Mandelbrot set is locally connected, without hypotheses
@@ -11,7 +12,8 @@ The proof is not ours. It is the theorem `MLC.mlc_unconditional` of
 uses as a dependency at the registered commit. It adapts preprints of Manvir Jaswal (December 2026).
 
 Here it is stated for the set `MLC.mandelbrotSet` of this repository, whose own root theorem `MLC.mlc_conjecture` has two open
-inputs. This file is not imported by `Mlc`: `lake build MlcUnconditional`. See `docs/mlc_proved.md`.
+inputs. This file is not imported by `Mlc`: `lake build MlcUnconditional`. See `README.md`.
+`MlcUnconditional/Necklace.lean` proves the necklace statement of this repository for the copies of `M`.
 -/
 
 namespace MLC
@@ -49,3 +51,7 @@ end MLC
 
 #print axioms MLC.mandelbrotSet_locallyConnected
 #print axioms MLC.external_iff_missingPart
+#print axioms MLC.Necklace.necklace
+#print axioms MLC.Necklace.locallyConnected_of_necklace
+#print axioms MLC.Necklace.finite_large_primitive
+#print axioms MLC.Necklace.tendsto_diam_of_frequently_primitive
