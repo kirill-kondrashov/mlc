@@ -6,10 +6,13 @@ This file names the one plan to work on. It is short on purpose: the mathematics
 * **State:** Part I is done, on paper and in Lean: P1 to P8 (updates 208 to 213). Theorem (C) is in `PreperiodicTheorem.lean`, an example in `RealTwoOrbit.lean` (uncountably many real c in the satellite copy of the period 2).
   Part II (every finitely renormalizable c has such a graph) is on paper only, with one sketch (4.5); it uses the theory of renormalization, which is not in Lean. Written by an AI agent, no human reader.
 * **Found in P8:** the example is *not* out of reach of the periodic rays (Theorem (B)), as the plan had said: numerically one more cycle in the graph suffices (section 7 of the plan).
-* **Next step:** the question at the end of section 7, on paper and numerically only: do periodic rays at more cycles suffice for every finitely renormalizable c? First extend the numerical test to other periods of the renormalization (real c, the boxes of `test1`); then look for a proof.
-  A positive answer would make Part II simpler, since the preperiodic rays and their domain would not be needed there.
+* **Answered for real c (2026-12-26, on paper and numerically, no human reader):** periodic rays at more cycles suffice for every finitely renormalizable real c (Proposition (E), section 8 of the plan). So Theorem (B) is enough there. The proof is one-dimensional and uses no quadratic-like maps. Numerically: 420 of 420 parameters, periods 1 to 7.
+  For complex c it is open; section 8.8 says what is missing.
+* **Next step: a decision of the owner.** Two choices:
+  1. *(recommended)* formalize (E) for real c, first with p = 1 (section 8.9): Lemma T at every real c that is not renormalizable and has only repelling cycles, then at every finitely renormalizable real c. Before that search the repository, Tau Ceti and Mathlib for the one-dimensional facts, and write a table of steps.
+  2. complex c, on paper: the test in the 1/3-limb of section 8.8.
 
-  **Stop rule:** one session; write the answer or what is missing in section 7. **Part II is not to be formalized without a decision of the owner.**
+  **Stop rule:** without a decision do only the re-reading of section 8 (the most likely errors: 8.5 and 8.6). **Part II is not to be formalized without a decision of the owner.**
 * **Done before:** updates 199 to 213: (A) and (B), examples, that all cycles are repelling, and P1 to P8 ([`yoccoz_theorem.md`](yoccoz_theorem.md), [`finitely_renormalizable.md`](finitely_renormalizable.md), [`yoccoz_reading.md`](yoccoz_reading.md)).
   L1 of [`external_libraries.md`](external_libraries.md): the port of the measurable Riemann mapping theorem is in [its own repository](https://github.com/kirill-kondrashov/measurable-riemann-mapping) (local: `/home/kir/pers/measurable-riemann-mapping`); nothing of it is required here.
   The bridge to `QcEmbedding` is open: ours is `C¹`, the solution is only in `W^{1,2}_loc`, and the surgery for the straightening is missing.

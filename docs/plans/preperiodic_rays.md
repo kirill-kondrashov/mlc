@@ -28,6 +28,8 @@ Then Lemma T holds at c. Moreover 3* follows from each of
 
 The number of the earlier renormalizations does not matter; no graph of an earlier level is used.
 
+**For real c there is a simpler graph:** section 8 needs only periodic rays, so Theorem (B) is enough, and it does not use the sketch 4.5.
+
 ## 2. Two corrections to the earlier texts
 
 1. **"Classically the hypotheses 1 to 3 say: not renormalizable, …" is not right.** Condition 3 can fail at a c that is not renormalizable, if 0 is not recurrent. Test 2: c ≈ −1.9906759305 with z_4 on the repelling cycle {0.6139, −1.6139}. The tail stays below −α, where every piece of depth 1 touches α.
@@ -192,4 +194,61 @@ c real in [−1.5436, −1.5], R = f². Let b > 0 > b₁ be the cycle of period 
 
 **(B) reaches these c too, numerically.** `test3` of [`preperiodic_graph_check.py`](preperiodic_graph_check.py): 14 random c with a chaotic critical orbit in the copy. The number of the good n is 0 for cycle(α), at least 42 for the 8 rays, and also at least 42 for the **periodic** graph cycle(α) ∪ (the cycle of R of period 2).
 So the table of section 5 says only that the cycles of α and β do not suffice; it does not say that preperiodic rays are needed.
-**Question:** can every finitely renormalizable c be treated by periodic rays at more cycles? Then Theorem (B) is enough, and Part II needs another graph. For real c a sufficient condition is that two neighbours on the line in Γ ∪ −Γ are both in Γ, with a point of −(critical orbit) between them infinitely often. Not studied on paper.
+**Question:** can every finitely renormalizable c be treated by periodic rays at more cycles? Then Theorem (B) is enough, and Part II needs another graph. For real c a sufficient condition is that two neighbours on the line in Γ ∪ −Γ are both in Γ, with a point of −(critical orbit) between them infinitely often. **Answer for real c: yes, section 8.** For complex c it is open.
+
+## 8. Real c: periodic rays suffice
+
+*Written 2026-12-26 by an AI agent (Claude); no human reader; not in Lean.*
+
+**Proposition (E).** Let c ∈ M be real and at most finitely renormalizable, with all cycles repelling, and let 0 not fall on a repelling cycle. Then the hypotheses 1 to 3 of Theorem (B) hold for a graph of all rays at finitely many real **periodic** cycles. So for real c Part II needs no preperiodic rays, no 3′, and not the sketch 4.5.
+
+**8.1 Notation.** R = f^p is the last renormalization (p = 1 if there is none), on the real interval K = [−B, B], where B or −B is the fixed point β of R. Take the coordinate u = ±x in which the other fixed point is α = −a < 0, and write Q for R in it. Q is even, decreasing on [−B, 0] and increasing on [0, B]. Let x_t = Q^t(0).
+
+* (F1) −a is the only fixed point in (−B, B), and Q(t) < t on (−a, B). *On [−B, 0] Q decreases. The last fixed point before B in [0, B) would have a derivative in [0, 1], so it would not be repelling.*
+* (F2) x_1 < −a and x_2 > a. *If x_2 < a, then Q² maps [−a, a] into itself and Q[−a, a] = [x_1, −a], so R is renormalizable with the period 2. If x_2 = a, then 0 falls on α.*
+* (F3) Q² : [−a, 0] → [−a, x_2] is an increasing homeomorphism, and Q²(t) > t on (−a, 0]. *The first fixed point after −a would have a derivative in [0, 1].* Let ψ be its inverse. So ψ(t) < t for t > −a, and ψ^i(t) ↓ −a.
+* Let e_i = ψ^i(a) and e = e_1 < 0. Q² : [−e, a] → [−a, a] is a decreasing homeomorphism, as Q is even. Q² maps [e, −e] into [a, x_2]. On the positive side Q(t) ≥ a if and only if t ≥ |Q(e)|, and |Q(e)| > a.
+
+**8.2 What is needed.** Γ is periodic, so f^{−1}(Γ) = Γ ∪ −Γ, and a real piece of depth 1 touches only the stars at its two neighbours on the line. So 3 follows from:
+
+(∗) there are two neighbours u < v in Γ ∩ K with (−v, −u) ∩ Γ = ∅, and x_t ∈ (−v, −u) for infinitely many t.
+
+The points of an f-cycle in K that are not in the R-cycle are in the other intervals f^j(K); these and their negatives are off the interior of K, so only the R-cycles count in (∗). At every real periodic point in (−B, B) two conjugate rays land.
+
+**8.3 The cycles O_m.** On [−e, a] the function Q² − ψ^m is positive at −e and negative at a. So there is x_m^* ∈ (−e, a), written x below, with Q²(x) = ψ^m(x). Its Q-cycle O_m is x, ψ^m(x), …, ψ(x) and their images under Q. For m → ∞: Q²(x) → −a, so x → a, and ψ^i(x) ↑ e_i for a fixed i.
+
+* The only point of O_m in (0, B) is x; the points ψ^i(x) are in (−a, e); the images under Q are < −a.
+* Let Γ_m = cycle(α) ∪ O_m.
+
+**8.4 Case 1: ω(0) has a point y in G = (−e, a) ∪ (a, |Q(e)|).** Here ω(0) is the limit set for Q. Then (∗) holds for Γ_m with m large.
+
+* *y ∈ (−e, a):* −y ∈ (−a, e), and for a fixed i and all large m the point −y is in the gap (ψ^{i+1}(x), ψ^i(x)), since ψ^i(x) ↑ e_i strictly. The only point of Γ_m that could be in the reflected gap is x; but x → a and −ψ^{i+1}(x) → −e_{i+1} < a.
+* *y ∈ (a, |Q(e)|):* −y ∈ (Q(e), −a), and Qψ^i(x) → Q(e_i). So for a large m the point −y is between two neighbours in Γ_m, both ≤ −a, by the same strictness. The reflected gap is in (a, B), where Γ_m has no point. ∎
+
+**8.5 Case 2: ω(0) ∩ G = ∅.** *(i) Every point of ω(0) lands on −a, and some y ∈ ω(0) is in [e, −e].*
+* ω(0) is infinite: a finite one is a repelling cycle, and 0 would fall on it.
+* A point > a goes down until it is in [a, |Q(e)|), so it lands on a. A point in [e, −e] goes to a point ≥ a. A point in (−a, e) goes up under Q² until it is in [e, a), so in [e, −e]. A point < −a goes to a point > −a. This gives the first claim, and −a ∈ ω(0).
+* So some x_t are as near to −a as we like, but not equal; one step later if necessary they are above −a. They go up under Q² and pass [e_2, e]. So ω(0) meets [e_2, e] ⊂ (−a, a), and then [e, −e].
+
+y ≠ 0, since 0 does not fall on α. *(ii)* Let j be the first time with Q^j(y) = a. The points Q^i(y), 1 ≤ i ≤ j, are off (−a, a). Q^j is a local homeomorphism at −y, because 0 does not fall on α.
+Let I be a small closed interval with one end −y, on either side of it. For k = j + 1 or j + 2, Q^k maps I to an interval [−a, −a + δ]. For m large h = (Q^k|_I)^{−1} ∘ ψ^m maps I into I without the end −y; so it has a fixed point x ∈ I, x ≠ −y, and x → −y for m → ∞. The Q-cycle of x is:
+* x, near −y ≠ y; then points near Q^i(y), off a neighbourhood of [e, −e], or near −a;
+* ψ^i(x), 1 ≤ i ≤ m, all ≤ ψ(x), which is near ψ(−y) ≤ ψ(−e) < e; and their images under Q, all < −a.
+
+So these cycles miss one neighbourhood D of y for all large m. Take one such x on each side of −y, both in −D. With Γ = cycle(α) ∪ the two cycles, −y is not in Γ (it falls on −a and is not periodic), so it is between two neighbours in −D, and D ∩ Γ = ∅. This is (∗). ∎
+
+**8.6 The conditions 1 and 2.** 1: 0 does not fall on a repelling cycle. 2: let z_j ∈ P_n(0) for all n. As 0 is in the interior of K and α is in Γ, the pieces of 0 are in the end in the strip between the stars at ±α, so z_j is in the interior of K, and j = pi. Take i least. Let I be the intersection of ℝ with all P_n(0): an interval with 0 and Q^i(0) ≠ 0.
+i ≠ 1, since x_1 < −a. The intervals Q^k(I), k < i, have disjoint interiors, because no interior point of them falls on Γ and i is least; and Q^i(I) ⊂ I. So R is renormalizable with the period i ≥ 2, a contradiction. ∎
+
+**8.7 The numerical test.** `python3 docs/plans/preperiodic_graph_check.py 4 20` (4 s on 20 cores): for each period p = 1, …, 7 of the last renormalization 60 random real c with a chaotic critical orbit, in all the windows of the period p that were found (22 in all, p = 1 included).
+For cycle(α) alone 200 of the 420 have no good n. **For Γ_m none, already for each single m = 1, …, 6**; the best m gives at least 41 good n of 1451. So the proof takes a large m, but m = 1 was enough in the test. Case 2 has measure zero in such a test and was not seen.
+
+**8.8 Complex c: what is missing.** The same idea: find y ∈ ω(0) and cycles that cut −y from the rest near it and miss the reflected piece around y. Two steps use the line:
+
+1. *Where the cycles are.* A periodic point with two rays (not β) is in the hull T of the critical orbit in the Julia set of R (the analogue of the core [x_1, x_2]). So −y has to be cut off by points of T. On the line Case 1 and Case 2 always find a y with −y in the core. Off the line −y can be on a branch of the Julia set that meets T in one point t only.
+   Then the cycles must surround t and miss a neighbourhood of the whole reflected branch at −t; whether such cycles exist was not decided.
+2. *Periodic cut points on an arc.* A return map that is monotone on an arc and covers it has a fixed point there, with at least two rays. On the line every interval is such an arc. In a tree the image can leave the arc at a branch point; it has to be shown that suitable return maps cover the arc one-to-one.
+
+A first test would be c in the 1/3-limb (q = 3), with the pieces found from external angles, since real intervals are not enough there.
+
+**8.9 If it is to be formalized** (a decision of the owner). For real c (E) uses only one-dimensional facts on Q: monotone branches, the intermediate value theorem, and that all cycles are repelling. No quadratic-like map and no straightening is needed; "renormalizable" can be the statement on intervals. Not checked in the repository or the libraries: which of these facts exist already.
