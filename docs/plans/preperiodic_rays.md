@@ -298,7 +298,57 @@ The parameters: the limbs 1/3, 1/4, 2/5, 1/2, not renormalized and in five copie
 *Proof.* A star of −Γ behind s would be the negative of a star of Γ behind −s. So the gap of −x_1 in the stars of ±Γ is behind s and has only edges in Γ. By the symmetry the gap of x_1 has only edges in −Γ, and it contains x_t for infinitely many t. ∎
 
 So the critical value x_1 has to be cut off by −s from the whole of Γ. Such an O must avoid a fixed neighbourhood of 0, but have a point near the place where −x_1 branches off from T. On the line the cycles O_m of 8.3 and those of 8.5 do the corresponding work; whether such an O always exists in a tree was **not decided**: the two steps of 8.8 are not proved.
-(∗∗) was not tested by itself.
+(∗∗) was not tested by itself. *Settled in 8.11: (∗∗) fails for every real c, and another y works.*
+
+**8.11 The recurrent case: periodic rays suffice** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+
+*(∗∗) is the wrong condition.* It fails for every real c: if w = −s cuts off x_1 and O has no point behind w, then O ⊂ [w, B), so its largest point is at most R(w) = R(s) < s, but s ∈ O. The point y = x_1 has to be replaced; the choice of y below comes out of the proof.
+
+**Proposition (G).** Let c ∈ M be finitely renormalizable (or not at all) with all cycles repelling, R = f^p the last renormalization, and let 0 be recurrent. Then there are two repelling cycles C, O of R such that Γ = cycle(α) ∪ C ∪ O (periodic rays only; C = cycle(α) is possible) has the condition 3.
+
+*Notation.* Work in U_0 with K_0 and x_t = R^t(0). The *strip* between two stars is the part of U_0 that touches both. A *characteristic* point p_1 is a point of a repelling cycle C of R with a sector S_1 ∋ x_1 at p_1 that contains no point of C. Its two rays have the period m under R (m is a multiple of the period of p_1). Let p_0 ∈ C, R(p_0) = p_1, and
+Z = R^{−1}(S_1), the strip between p_0 and −p_0; 0 ∈ Z = −Z. No point of C is in Z. Let A_0 = Z, and A_j the component of R^{−j}(Z) that touches the point p_{−j} of C on the side that R^j maps to the side of Z at p_0.
+
+*Step 1: the strips A_j.* A_j contains no point of C, as R^j maps such a point into Z. If x_1 ∈ A_j, then A_j meets S_1 and does not cross the star of p_1, so A_j ⊂ S_1 touches p_1, and j ≡ m − 1 mod m. So for j < m: 0 ∉ A_j if j ≥ 1, and R^j : A_j → Z is one-to-one. (The critical values z_i, 0 < i < p, of f^p are off U_0.) A_j is the strip between p_{−j} and a point b_j with R^j(b_j) = −p_0.
+For 1 ≤ j < m, A_j does not meet Z (it does not cross the stars of ±p_0, and inside Z it would touch p_0 from Z), and A_j ∩ −A_j = ∅.
+
+Call p_1 **good** if x_1 ∉ A_{m−1}.
+
+*Step 2: a good p_1 exists.* Let H_1 be the component with the root point α (the satellite of the main cardioid whose limb contains the parameter of R). All cycles are repelling, so c is not in the closure of a hyperbolic component; so in the wake of H_i it is in a satellite limb of H_i, with the component H_{i+1}.
+Let p^{(i)} be the characteristic point of H_i, with the ray period m_i; m_i divides m_{i+1}, and m_i → ∞. Let q = m_1. The rays of p^{(i)} are tuned from those of α, so R^{ql}(p^{(i)}_1) is in the closure of A_{q−1}(α) for all l.
+Suppose no p^{(i)} is good. Then R^r(x_1) is in the strip A_{m_i−1−r}(p^{(i)}) for r < m_i. No star of α or of a preimage of α of a depth ≤ q is in such a strip for r < m_i − q, else a point of cycle(α) is in Z(p^{(i)}). So R^{ql}(x_1) is, like R^{ql}(p^{(i)}_1), in A_{q−1}(α) for all l with ql < m_i − q, so for all l, as m_i → ∞.
+Then R^{ql}(0) is in the strip between α and −α for all l, and R is renormalizable with the period q (R4). A contradiction. ∎
+
+*Step 3: the cycles O_i.* Let p_1 be good. Then no critical value of R^m is met when Z is pulled back along C, so there is a branch ψ of R^{−m} on Z with ψ(p_0) = p_0; ψ(Z) ⊂ Z, since the orbit of p_0 misses Z, and ψ(Z) is the strip between p_0 and ψ(−p_0). The ψ^i(Z) shrink to p_0 (as in 4.5, but ψ is one-to-one here).
+The map h_i = −ψ^{i+1} maps Z onto the strip between −p_0 and −ψ^{i+1}(−p_0) in Z, and exchanges the two sides. Its fixed point v_i is the intersection of nested strips, each of which touches both stars of the one before in turn; the two angular intervals of these strips shrink to two rays at v_i. So v_i is a repelling periodic point with at least two rays, it separates −p_0 from p_0, and v_i → −p_0.
+Let O_i be its cycle. By construction every point of O_i is in Z or in an A_j, 1 ≤ j < m.
+**O_i does not meet −A_j, 1 ≤ j < m:** let o be such a point. It is not in Z, so in some A_k; R^j(o) ∈ Z gives k = j; but A_j ∩ −A_j = ∅.
+
+*Step 4: the point y.* As 0 is recurrent, x_t ∈ Z for some t ≥ 1. Go back from it: as long as the point before is in A_1, A_2, …, A_{m−1}, and then again in Z (R^{−1}(A_{m−1}) ⊂ Z), start anew. If this never fails it ends at x_0 = 0; 0 is in no A_j, 1 ≤ j < m, so it ends in Z, and x_1 ∈ A_{m−1}, against "good". So there is an x_n =: y in −A_j for some 1 ≤ j < m.
+−A_j is the strip between −p_{−j} and −b_j. For i large the star of w = −o separates y from −b_j, where o ∈ O_i ∩ A_j has R^j(o) = v_i, since v_i → −p_0. The strip G ∋ y between −p_{−j} and w is in −A_j. It contains no star of Γ:
+* not of C (R^j maps it into Z) and not of O_i (step 3);
+* not of cycle(α): else R^j maps a point of cycle(α) into Z, but α is not in the strip Z;
+* the points of the cycles in the other K_j, and β, are off G, since G is a strip between two points of K_0.
+
+The star of −p_{−j} is not in Γ (else it is p_{−j}, as R is one-to-one on C), nor is that of w. So the piece of depth 1 with y is in G and touches no star of Γ, and x_t is in the same piece for infinitely many t, as 0 is recurrent. This is 3. ∎
+
+The conditions 1 and 2 hold as in 4.1 (cycle(α) is in Γ; the separation of the K_j from each other needs cycle(β) for p ≥ 2, which has periodic rays too and does not meet G). So take Γ = cycle(β) ∪ cycle(α) ∪ C ∪ O_i for p ≥ 2.
+
+*What is quoted, not proved:* the decomposition of a wake into the closure of the component and its satellite limbs; that the rays of the satellites are tuned; (R1)–(R4); the shrinking of ψ^i(Z). The points to check first are step 2 (the position of R^{ql}(p^{(i)}_1)) and the sentence on the two rays at v_i in step 3.
+
+*The test.* `python3 docs/plans/satellite_chain_check.py 600` (17 s on 20 cores) builds the chain of step 2, takes the first good point and the cycle O_i with the itinerary e^i e_1 … e_{m−1}(1 − e_m), and counts the good n for Γ = cycle(α) ∪ C ∪ O_i. No search over cycles is made. In the limbs 1/3, 1/4, 2/5, 1/2, without tuning, so p = 1:
+
+| 9600 parameters | number |
+|---|---|
+| Γ of (G) has good n (i = 1 in 9536 cases, i ≤ 6 in all) | 9569 |
+| renormalizable, so (G) does not apply | 24 |
+| O_i with i ≤ 6 fails | 3 |
+| the satellite limb has a denominator > 40 | 4 |
+
+The 7 exceptions were looked at with larger limits (i ≤ 40, denominators ≤ 130). The three failures have a non-recurrent 0 (the late critical orbit follows the kneading sequence for at most 5 steps), so (G) does not apply; for one of them i = 9 suffices all the same. Of the other four one is good; three are close to a root and are **not decided** by the test.
+The copies with p ≥ 2 were not tested with this Γ.
+
+**Not recurrent, p ≥ 2, x_t ∈ V infinitely often:** the rest of the open case of 8.10. (G) does not apply. A likely way, *not worked out*: 3′ with Γ = cycle(α) ∪ cycle(β). If every 𝒩_m is finite, then ω(0) is in the intersection over m of the pieces that touch Γ; if these shrink to the landing points of Γ, ω(0) is a repelling cycle and 0 falls on it, against 1. The shrinking is the argument of 4.5.
 
 ## 9. Section 8 in Lean
 
