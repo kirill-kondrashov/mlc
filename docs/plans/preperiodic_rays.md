@@ -198,7 +198,7 @@ So the table of section 5 says only that the cycles of α and β do not suffice;
 
 ## 8. Real c: periodic rays suffice
 
-*Written 2026-12-26 by an AI agent (Claude); no human reader; not in Lean.*
+*Written 2026-12-26 by an AI agent (Claude); no human reader; not in Lean. Re-read line by line on the same day, also by an AI agent: no error found; 8.6 had left out two steps, which are now written out.*
 
 **Proposition (E).** Let c ∈ M be real and at most finitely renormalizable, with all cycles repelling, and let 0 not fall on a repelling cycle. Then the hypotheses 1 to 3 of Theorem (B) hold for a graph of all rays at finitely many real **periodic** cycles. So for real c Part II needs no preperiodic rays, no 3′, and not the sketch 4.5.
 
@@ -238,10 +238,18 @@ Let I be a small closed interval with one end −y, on either side of it. For k 
 So these cycles miss one neighbourhood D of y for all large m. Take one such x on each side of −y, both in −D. With Γ = cycle(α) ∪ the two cycles, −y is not in Γ (it falls on −a and is not periodic), so it is between two neighbours in −D, and D ∩ Γ = ∅. This is (∗). ∎
 
 **8.6 The conditions 1 and 2.** 1: 0 does not fall on a repelling cycle. 2: let z_j ∈ P_n(0) for all n. As 0 is in the interior of K and α is in Γ, the pieces of 0 are in the end in the strip between the stars at ±α, so z_j is in the interior of K, and j = pi. Take i least. Let I be the intersection of ℝ with all P_n(0): an interval with 0 and Q^i(0) ≠ 0.
-i ≠ 1, since x_1 < −a. The intervals Q^k(I), k < i, have disjoint interiors, because no interior point of them falls on Γ and i is least; and Q^i(I) ⊂ I. So R is renormalizable with the period i ≥ 2, a contradiction. ∎
+i ≠ 1, since x_1 < −a and I ⊂ (−a, a). No point of I falls on Γ, so Q^k(I) is in all the pieces of Q^k(0), and Q^i(I) ⊂ I.
+
+* *The intervals Q^k(I), 0 ≤ k < i, are disjoint.* If Q^k(I) meets Q^l(I), k < l < i, then Q^k(0) and Q^l(0) are in the same pieces of every depth. Apply Q^{i−l}: Q^{i−l+k}(0) is in the pieces of Q^i(0), so in I, and 0 < i − l + k < i, against the choice of i. So Q^i is unimodal on I, and I = −I.
+* *Q^i maps the ends of I to ends of I.* Let b be an end. If b falls on Γ, so does Q^i(b), so it is not in I. If not, points that fall on Γ accumulate at b from outside; if Q^i(b) were in the interior of I, their images would be in I, but they fall on Γ too (all but finitely many fall on Γ only after more than pi steps).
+
+So the closure of I is a restrictive interval and R is renormalizable with the period i ≥ 2, a contradiction. Here "renormalizable" is meant on intervals; that this is the same as with quadratic-like maps for real c is classical and is not proved here. ∎
 
 **8.7 The numerical test.** `python3 docs/plans/preperiodic_graph_check.py 4 20` (4 s on 20 cores): for each period p = 1, …, 7 of the last renormalization 60 random real c with a chaotic critical orbit, in all the windows of the period p that were found (22 in all, p = 1 included).
 For cycle(α) alone 200 of the 420 have no good n. **For Γ_m none, already for each single m = 1, …, 6**; the best m gives at least 41 good n of 1451. So the proof takes a large m, but m = 1 was enough in the test. Case 2 has measure zero in such a test and was not seen.
+
+*Case 2 apart (added in the re-reading):* `python3 docs/plans/preperiodic_case2_check.py m` tests the construction of 8.5 (ii) for p = 1: 150 random c, 414 points y ∈ [e, −e] that land on −a through a. The cycles on both sides of −y give the gap of (∗) in all 414 cases for m = 8, 16, 32.
+For m = 1, 2, 4 the map h is not defined for 73, 28, 2 of them (I is too short); the others are good. That such a y is in ω(0) was not tested, it is the proof (i).
 
 **8.8 Complex c: what is missing.** The same idea: find y ∈ ω(0) and cycles that cut −y from the rest near it and miss the reflected piece around y. Two steps use the line:
 
@@ -252,3 +260,11 @@ For cycle(α) alone 200 of the 420 have no good n. **For Γ_m none, already for 
 A first test would be c in the 1/3-limb (q = 3), with the pieces found from external angles, since real intervals are not enough there.
 
 **8.9 If it is to be formalized** (a decision of the owner). For real c (E) uses only one-dimensional facts on Q: monotone branches, the intermediate value theorem, and that all cycles are repelling. No quadratic-like map and no straightening is needed; "renormalizable" can be the statement on intervals. Not checked in the repository or the libraries: which of these facts exist already.
+
+*Found in the re-reading:* the passage from the plane to the line is already in Lean. `RealSystem.parameterRealization_and_repelling` (`Mlc/Research/RealRaySystem.lean`) gives Lemma T at a real c from a system of rays at real cycles and three statements on the order of real points:
+
+* `h0`: the critical orbit misses Γ;
+* `hf`: for every j ≥ 1 some z_n and z_{n+j} are separated by a point of Γ ∪ −Γ (this is 8.6);
+* `hB`: infinitely often −z_n is cut off from every point of −Γ by a point of Γ. This is (∗): −z_n ∈ (u, v), and −Γ has no point in [u, v].
+
+So what is left for Lean is 8.1 and 8.3 to 8.6 on the line, and a `RealSystem` for given real repelling cycles (update 179 gives the rays; that they come in conjugate pairs is to be checked).
