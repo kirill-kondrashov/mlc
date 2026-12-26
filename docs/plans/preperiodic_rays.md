@@ -109,7 +109,7 @@ against 1. ∎ So 3 holds. *(The shrinking: the argument of 4.5 at β.)*
 
 **4.4 If 0 is recurrent, x_t ∈ V infinitely often.** By (R4) x_i ∈ V for some i. Infinitely many z_n are in P_N(0), N large; then p | n by (R2), and x_{n/p + i} ∈ V, as −S_{α_0} ⊂ f^{−1}(Γ_α) does not cut f^{ip}(P_N(0)). ∎
 
-**4.5 If x_t ∉ V for all t ≥ t₀** (so 0 is not recurrent). Take Γ = Γ_β ∪ Γ_α. *Sketch:* let Z be the part of U_0 between α_0 and −α_0, and g = R^{q′}, where q′ is the number of the sectors at α_0 that R permutes. An x_t ∈ Z goes once around α_0 and is in Z or in V after q′ steps, so g^i(x_t) ∈ Z for all i.
+**4.5 If x_t ∉ V for all t ≥ t₀** (so 0 is not recurrent). Take Γ = Γ_β ∪ Γ_α. *(Replaced by Lemma (H) in 8.12, which has a full proof and does not need the hypothesis on V.)* *Sketch:* let Z be the part of U_0 between α_0 and −α_0, and g = R^{q′}, where q′ is the number of the sectors at α_0 that R permutes. An x_t ∈ Z goes once around α_0 and is in Z or in V after q′ steps, so g^i(x_t) ∈ Z for all i.
 Let Z^{(j)} = {z ∈ Z : g^i(z) ∈ Z for i ≤ j}. By (R4) 0 ∉ Z^{(j)} for j ≥ j₀. So no component of Z^{(j₀)} touches both stars S_{α_0} and −S_{α_0}: only one touches the first (Janiszewski, as in 3.5), so one that touches both is symmetric and contains 0. Let C^{(j)} be the component that touches S_{α_0}.
 * If x_t ∈ C^{(j₀)} for all large t with x_t ∈ Z, then x_t ∈ C^{(j)} for all j, since the preimages of α_0 under g in cl Z are ±α_0. *The C^{(j)} shrink to α_0:* the pieces of a depth n around α_0 with the star form an open disc N_n on which the inverse branch of g at α_0 is defined and maps N_n to N_{n+pq′}; the
   closure of N_{n′} is in N_n for a large n′, else pieces of all depths touch α_0 and another preimage of α_0, and an iterate gives pieces of all depths that touch α_0 and −α_0. So x_t = α_0, against 1.
@@ -298,9 +298,9 @@ The parameters: the limbs 1/3, 1/4, 2/5, 1/2, not renormalized and in five copie
 *Proof.* A star of −Γ behind s would be the negative of a star of Γ behind −s. So the gap of −x_1 in the stars of ±Γ is behind s and has only edges in Γ. By the symmetry the gap of x_1 has only edges in −Γ, and it contains x_t for infinitely many t. ∎
 
 So the critical value x_1 has to be cut off by −s from the whole of Γ. Such an O must avoid a fixed neighbourhood of 0, but have a point near the place where −x_1 branches off from T. On the line the cycles O_m of 8.3 and those of 8.5 do the corresponding work; whether such an O always exists in a tree was **not decided**: the two steps of 8.8 are not proved.
-(∗∗) was not tested by itself. *Settled in 8.11: (∗∗) fails for every real c, and another y works.*
+(∗∗) was not tested by itself. *Settled in 8.11: (∗∗) fails for every real c, and another y works. The whole open case is settled in 8.12.*
 
-**8.11 The recurrent case: periodic rays suffice** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+**8.11 The recurrent case: periodic rays suffice** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean). *Re-read line by line on the same day, also by an AI agent: the result stands; step 3 had three steps left out (the shrinking, the two rays at v_i, the times j > k) and step 4 a wrong reason for β. They are written out now.*
 
 *(∗∗) is the wrong condition.* It fails for every real c: if w = −s cuts off x_1 and O has no point behind w, then O ⊂ [w, B), so its largest point is at most R(w) = R(s) < s, but s ∈ O. The point y = x_1 has to be replaced; the choice of y below comes out of the proof.
 
@@ -319,22 +319,27 @@ Let p^{(i)} be the characteristic point of H_i, with the ray period m_i; m_i div
 Suppose no p^{(i)} is good. Then R^r(x_1) is in the strip A_{m_i−1−r}(p^{(i)}) for r < m_i. No star of α or of a preimage of α of a depth ≤ q is in such a strip for r < m_i − q, else a point of cycle(α) is in Z(p^{(i)}). So R^{ql}(x_1) is, like R^{ql}(p^{(i)}_1), in A_{q−1}(α) for all l with ql < m_i − q, so for all l, as m_i → ∞.
 Then R^{ql}(0) is in the strip between α and −α for all l, and R is renormalizable with the period q (R4). A contradiction. ∎
 
-*Step 3: the cycles O_i.* Let p_1 be good. Then no critical value of R^m is met when Z is pulled back along C, so there is a branch ψ of R^{−m} on Z with ψ(p_0) = p_0; ψ(Z) ⊂ Z, since the orbit of p_0 misses Z, and ψ(Z) is the strip between p_0 and ψ(−p_0). The ψ^i(Z) shrink to p_0 (as in 4.5, but ψ is one-to-one here).
-The map h_i = −ψ^{i+1} maps Z onto the strip between −p_0 and −ψ^{i+1}(−p_0) in Z, and exchanges the two sides. Its fixed point v_i is the intersection of nested strips, each of which touches both stars of the one before in turn; the two angular intervals of these strips shrink to two rays at v_i. So v_i is a repelling periodic point with at least two rays, it separates −p_0 from p_0, and v_i → −p_0.
+*Step 3: the cycles O_i.* Let p_1 be good. Then no critical value of R^m is met when Z is pulled back along C, so there is a branch ψ of R^{−m} on Z with ψ(p_0) = p_0; ψ(Z) ⊂ Z, since the orbit of p_0 misses Z, and ψ(Z) is the strip between p_0 and ψ(−p_0). The ψ^i(Z) shrink to p_0: ψ extends to W = Z ∪ D, D a small disc about p_0 with ψ(D) ⊂ D, and W is a bounded domain with the attracting fixed point p_0, so ψ^i → p_0 uniformly on compact sets of W.
+The closure of ψ^i(Z) (below a fixed potential) meets the boundary of Z only in the star of p_0, at potentials that tend to 0, so it is in W for a large i.
+The map h_i = −ψ^{i+1} maps Z onto the strip between −p_0 and −ψ^{i+1}(−p_0) in Z, and exchanges the two sides. Its fixed point v_i is the intersection of nested strips, each of which touches both stars of the one before in turn; the two angular intervals of these strips shrink to two rays at v_i.
+*In detail:* the closure of h_i²(Z) is compact in Z, so h_i has one fixed point v_i in Z, and h_i^n(Z) shrinks to it. The strip h_i^{n+1}(Z) has both rays of one of the two boundary stars of h_i^n(Z) on its own boundary, and these two rays are ends of *different* angular intervals of h_i^n(Z).
+So each of the two intervals of h_i^n(Z) contains one of h_i^{n+1}(Z). The sum of their lengths is divided by 2^{m(i+1)} in every step, so each sequence shrinks to one angle. The two limits are different, periodic, and their rays land at v_i. So v_i is a repelling periodic point with at least two rays, it separates −p_0 from p_0, and v_i → −p_0.
 Let O_i be its cycle. By construction every point of O_i is in Z or in an A_j, 1 ≤ j < m.
-**O_i does not meet −A_j, 1 ≤ j < m:** let o be such a point. It is not in Z, so in some A_k; R^j(o) ∈ Z gives k = j; but A_j ∩ −A_j = ∅.
+**O_i does not meet −A_j, 1 ≤ j < m:** let o be such a point. It is not in Z, so in some A_k, 1 ≤ k < m. Also R^j(o) = R^j(−o) ∈ Z.
+If j ≤ k, then R^j(o) ∈ A_{k−j} gives k = j. If j > k, then z = R^k(o) ∈ O_i ∩ Z, and R(z) ∈ A_{m−1} for every such z (−v_i ∈ ψ(Z), and the other z are in ψ(Z)); so R^{j−k}(z) is in A_{m−(j−k)}, not in Z. So k = j; but A_j ∩ −A_j = ∅.
 
 *Step 4: the point y.* As 0 is recurrent, x_t ∈ Z for some t ≥ 1. Go back from it: as long as the point before is in A_1, A_2, …, A_{m−1}, and then again in Z (R^{−1}(A_{m−1}) ⊂ Z), start anew. If this never fails it ends at x_0 = 0; 0 is in no A_j, 1 ≤ j < m, so it ends in Z, and x_1 ∈ A_{m−1}, against "good". So there is an x_n =: y in −A_j for some 1 ≤ j < m.
 −A_j is the strip between −p_{−j} and −b_j. For i large the star of w = −o separates y from −b_j, where o ∈ O_i ∩ A_j has R^j(o) = v_i, since v_i → −p_0. The strip G ∋ y between −p_{−j} and w is in −A_j. It contains no star of Γ:
 * not of C (R^j maps it into Z) and not of O_i (step 3);
 * not of cycle(α): else R^j maps a point of cycle(α) into Z, but α is not in the strip Z;
-* the points of the cycles in the other K_j, and β, are off G, since G is a strip between two points of K_0.
+* the points of the cycles in the other K_j are off U_0 ⊃ G; β is off G, since R^j maps −A_j into Z, and β ∉ Z (S_1 does not contain β).
 
 The star of −p_{−j} is not in Γ (else it is p_{−j}, as R is one-to-one on C), nor is that of w. So the piece of depth 1 with y is in G and touches no star of Γ, and x_t is in the same piece for infinitely many t, as 0 is recurrent. This is 3. ∎
 
 The conditions 1 and 2 hold as in 4.1 (cycle(α) is in Γ; the separation of the K_j from each other needs cycle(β) for p ≥ 2, which has periodic rays too and does not meet G). So take Γ = cycle(β) ∪ cycle(α) ∪ C ∪ O_i for p ≥ 2.
 
-*What is quoted, not proved:* the decomposition of a wake into the closure of the component and its satellite limbs; that the rays of the satellites are tuned; (R1)–(R4); the shrinking of ψ^i(Z). The points to check first are step 2 (the position of R^{ql}(p^{(i)}_1)) and the sentence on the two rays at v_i in step 3.
+*What is quoted, not proved:* the decomposition of a wake into the closure of the component and its satellite limbs; that the rays of the satellites are tuned; (R1)–(R4); that a point of a cycle of R other than β has the same rays for f as for R, tuned.
+*Step 2, checked:* with a, b the two words of the length q of the rays of α_1, the rays of p^{(i)}_1 and all their images under R^{ql} are infinite words in a and b. These angles are in [a^∞, ab^∞] ∪ [ba^∞, b^∞], which are the two angular intervals of A_{q−1}(α) with their ends.
 
 *The test.* `python3 docs/plans/satellite_chain_check.py 600` (17 s on 20 cores) builds the chain of step 2, takes the first good point and the cycle O_i with the itinerary e^i e_1 … e_{m−1}(1 − e_m), and counts the good n for Γ = cycle(α) ∪ C ∪ O_i. No search over cycles is made. In the limbs 1/3, 1/4, 2/5, 1/2, without tuning, so p = 1:
 
@@ -346,9 +351,60 @@ The conditions 1 and 2 hold as in 4.1 (cycle(α) is in Γ; the separation of the
 | the satellite limb has a denominator > 40 | 4 |
 
 The 7 exceptions were looked at with larger limits (i ≤ 40, denominators ≤ 130). The three failures have a non-recurrent 0 (the late critical orbit follows the kneading sequence for at most 5 steps), so (G) does not apply; for one of them i = 9 suffices all the same. Of the other four one is good; three are close to a root and are **not decided** by the test.
-The copies with p ≥ 2 were not tested with this Γ.
+*In the copies* (`satellite_chain_check.py 100 20 2,3s,3p,4,2*3s`; Γ with cycle(β), only the times n = pt are counted): 7975 of 8000 parameters have good n, always with i ≤ 3; 10 are renormalizable again, and 15 (three words, each in all five copies) are the kind of exceptions as above:
+for two words O_i fails, and their 0 is not recurrent; for one the denominator is > 40. (The first run gave 0 good n: the script took the points in K_1 in place of K_0. That was an error of the script, not of (G).)
 
-**Not recurrent, p ≥ 2, x_t ∈ V infinitely often:** the rest of the open case of 8.10. (G) does not apply. A likely way, *not worked out*: 3′ with Γ = cycle(α) ∪ cycle(β). If every 𝒩_m is finite, then ω(0) is in the intersection over m of the pieces that touch Γ; if these shrink to the landing points of Γ, ω(0) is a repelling cycle and 0 falls on it, against 1. The shrinking is the argument of 4.5.
+**Not recurrent, p ≥ 2, x_t ∈ V infinitely often:** the rest of the open case of 8.10; see 8.12.
+
+**8.12 The case that is not recurrent, and the end of the question** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+
+**Lemma (H).** Let Γ be a finite union of periodic rays with f(Γ) ⊆ Γ that land at repelling points, at least two at every point, and let the conditions 1 and 2 of Theorem (C) hold; let 0 not fall on a repelling cycle. Then **𝒩_m is infinite for some m**.
+
+So the first half of 3′ is automatic, and the only thing 3′ asks beyond 1 and 2 is that 0 is not recurrent *in the sense of the puzzle*: for some N no z_n with a large n is in P_N(0). No renormalization theory is used in (H).
+
+*Notation.* A *corner* is a pair (a, s): a landing point a of Γ and a sector s at a between two neighbouring rays of Γ. Γ is saturated (3.4), so near a the set f^{−m}(Γ) is the star S_a, and exactly one piece of depth m touches a in s; call it P_m(a, s). It touches a in one sector only, as two rays at a separate the sectors.
+A piece of depth m whose closure meets Γ is some P_m(a, s) (3.5). The P_m(a, s) decrease with m, and f(P_{m+1}(a, s)) = P_m(f(a), f(s)). Let T be a common period of all rays of Γ; f^T fixes every corner.
+
+*Step 1: 0 leaves the corners.* There is m₀ with 0 ∉ P_m(a, s) for all corners and m ≥ m₀. Else 0 ∈ P_m(a, s) for one corner and all m. Then P_m(0) = P_m(a, s), and z_T ∈ f^T(P_{m+T}(0)) = P_m(a, s) = P_m(0) for all m, against 2.
+So for m ≥ m₀ the map f^T : P_{m+T}(a, s) → P_m(a, s) is one-to-one. Fix a corner, write P_m for P_m(a, s), and let g : P_{m₀} → P_{m₀+T} be the inverse. Then g^k(P_m) = P_{m+kT} for m ≥ m₀.
+
+*Step 2: for a large M the closure of P_M meets the boundary of P_{m₀} only in S_a.* The boundary of P_{m₀} is in the stars of f^{−m₀}(Γ) and in an equipotential, which cl P_M misses for M > m₀. If the claim is false, there is one landing point b ≠ a of f^{−m₀}(Γ) that all the P_m touch.
+
+* Take kT ≥ m₀. Then a′ = f^{kT}(b) is a landing point of Γ, and P_m = f^{kT}(P_{m+kT}) touches a′ for all m ≥ m₀.
+* a′ ≠ a: else f^{kT} maps the points of P_{m+kT} near b and those near a both onto the points of P_m near a (there is only the sector s), but it is one-to-one.
+* So the P_m touch a and a′, and f^T fixes both corners. Let D and D′ be small discs about a and a′ that the local inverses of f^T map into themselves. As P_{m₀} meets D in the sector s only, and D′ in one sector only, g extends to the bounded domain W = P_{m₀} ∪ D ∪ D′, and g(W) ⊂ W.
+  So g has two attracting fixed points in W. This is impossible: by the lemma of Schwarz and Pick the iterates of g tend to one point on all of W.
+
+*Step 3: the corners shrink.* The closure of P_M meets S_a at potentials ≤ ρ/2^M only, so it is a compact set in W = P_{m₀} ∪ D for a large M. There g^k → a uniformly. So **the diameter of P_m(a, s) tends to 0**, for each of the finitely many corners.
+
+*Step 4: the end.* Suppose every 𝒩_m is finite. Then for every m and all n ≥ n(m) the piece P_m(z_n) is one of the P_m(a, s). By step 3 the distance of z_n to the finite set X of the landing points tends to 0. X consists of repelling cycles, and an orbit that stays near a repelling cycle is on it. So 0 falls on a repelling cycle, a contradiction. ∎
+
+**Proposition (I).** Let c ∈ M be finitely renormalizable (or not at all) with all cycles repelling, and let 0 not fall on a repelling cycle. Then finitely many **periodic** cycles of rays give a graph with 1, 2 and one of 3, 3′. So Lemma T holds at c by Theorem (C) with l = 0; no preperiodic ray is needed.
+
+*Proof.* Let C be the good cycle of 8.11 (step 2 there does not use that 0 is recurrent), and Γ_C = cycle(α) ∪ C, with cycle(β) added for p ≥ 2. 1 and 2 hold as in 4.1, for this graph and for every larger one. "Recurrent for Γ" means: for every N infinitely many z_n are in P_N(0).
+
+* *0 is not recurrent for Γ_C:* 3′ by (H).
+* *0 is recurrent for Γ_C:* P_1(0) ⊂ Z, and z_n ∈ U_0 only for p | n, so some x_t, t ≥ 1, is in Z. Step 4 of 8.11 gives y = x_n ∈ −A_j, and then i and Γ = Γ_C ∪ O_i. If 0 is not recurrent for Γ, 3′ by (H). If it is, z_k ∈ P_{pn+1}(0) gives z_{k+pn} ∈ P_1(y) for infinitely many k, so 3 holds. ∎
+
+*Remarks.*
+
+* The two meanings of "recurrent" need not be compared: the proof uses only the one of the puzzle.
+* (H) replaces the sketch 4.5 in Proposition (D). With Γ = cycle(α) ∪ cycle(β) alone, (H) gives every c for which 0 is not recurrent for this Γ, and there neither (G) nor quadratic-like maps enter except through 2.
+* *Quoted, not proved:* (R1) to (R4), and the facts listed at the end of 8.11. (H) itself quotes only the lemma of Schwarz and Pick and what is proved in section 3.
+* *Where an error is most likely:* step 2, that P_{m₀} ∪ D ∪ D′ carries one map g (the local inverse at a′ is the same branch, because P_{m₀+T} touches a′ in the same sector and f^T is one-to-one on it).
+
+*The test of (H).* [`depth_check.py`](depth_check.py)` 150 3 80 <copy>`, the six kinds of copies side by side (33 s). Γ = cycle(α) ∪ cycle(β) (cycle(α) for p = 1); the least m ≤ 80 with at least 3 times n = pt in 𝒩_m in the second half of 4000 steps of R. No other cycle is used, and 0 may be recurrent.
+
+| copy | p | c tested | renormalizable again, left out | m = 1 | the other values of m | fails |
+|---|---|---|---|---|---|---|
+| none | 1 | 2382 | 18 | 2368 | 3 to 7 | 0 |
+| 2 | 2 | 2378 | 22 | 1661 | 3 to 17 | 0 |
+| 3, satellite | 3 | 2373 | 27 | 1669 | 2 to 13 | 0 |
+| 3, primitive | 3 | 2374 | 26 | 1651 | 4 to 28 | 0 |
+| 4 | 4 | 2378 | 22 | 1635 | 3 to 21 | 0 |
+| 2 ∗ 3 | 6 | 2378 | 22 | 1650 | 7 to 37 | 0 |
+
+So m is not bounded by a function of p in the test, as one expects from the proof (m₀ depends on c). An older version of the script, which built all the pieces of the depth m, gave the same table on 1680 parameters with m ≤ 14 or 16. As in 8.10, a finite orbit does not prove that 𝒩_m is infinite.
 
 ## 9. Section 8 in Lean
 
