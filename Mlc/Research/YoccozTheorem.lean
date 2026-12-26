@@ -16,7 +16,8 @@ Let `c ∈ M`, let `α` be a repelling fixed point of `f_c` at which the rays of
 
 Classically 1 and 2 say that `c` is not renormalizable, that all cycles are repelling, and that the critical orbit does not fall on `α`. That 1 and 2 imply
 that all cycles are repelling is proved in `CyclesRepelling.lean`; the rest of this translation is not proved. The third hypothesis is an extra condition: it
-can fail at a parameter that is not renormalizable, if the critical point is not recurrent (`docs/plans/preperiodic_rays.md`, section 2).
+can fail at a parameter that is not renormalizable, if the critical point is not recurrent (`docs/plans/preperiodic_rays.md`, section 2). `AlphaPuzzle.lean`
+proves the theorem without it.
 
 * **`InnerFamily.nonempty_parameterRealization`**: the same for the puzzle of any `InnerFamily` of graphs.
 * **`InnerFamily.nonempty_parameterRealization_of_divergent`**: in place of 2 and 3 it is enough that the sum of the inverse degrees over the `n` with an

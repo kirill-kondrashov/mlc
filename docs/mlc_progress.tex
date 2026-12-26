@@ -810,6 +810,13 @@ on intervals agrees with the one by quadratic-like maps is classical and is not 
 branches tend to \(a\). So the points \(f_c^{N+pk}(0)\) accumulate in this piece only if \(f_c^N(0)=a\); else they accumulate only on preimages of the landing points, and the orbit falls on a landing point. Both
 are excluded. No theory of renormalization is used. That a given complex \(c\) has such rays is a separate question, so no new parameter is claimed.
 
+\emph{The puzzle at \(\alpha\) without the condition on the critical rings} (\texttt{AlphaPuzzle.lean}, \texttt{nonempty\_parameterRealization\_of\_not\_alphaRenormalizable}). Lemma~T holds at every \(c\in M\)
+for which no \(f_c^n(0)\), \(n\ge1\), is in all the pieces \(P_N(0)\) of the puzzle of a cycle of at least two rays at a repelling fixed point \(\alpha\). There is no other hypothesis: if a fixed point is not
+repelling, or the critical orbit falls on \(\alpha\), the earlier results are used, and else such rays exist. The new step (\texttt{InnerFamily.exists\_inner\_one}): the closure of some \(P_1(f_c^j(0))\), \(j\ge1\),
+does not meet the rays. If not, the critical orbit goes around \(\alpha\) as the rays do, and by induction on the depth \(f_c^p(0)\), where \(p\) is the number of the rays, is in all the pieces \(P_n(0)\). If the critical
+point is recurrent, this inner piece comes back infinitely often; if not, the last result applies. The hypothesis holds at \(c=-2\). That it is the same as ``not renormalizable'' with quadratic-like maps, for
+parameters with repelling cycles, is classical and is not proved.
+
 
 \section{Expected methods}\label{sec:methods}
 

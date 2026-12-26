@@ -416,6 +416,23 @@ from the repository: `InnerFamily.near`, `value_mem_piece`, `iterate_expansion`,
 
 So m is not bounded by a function of p in the test, as one expects from the proof (m₀ depends on c). An older version of the script, which built all the pieces of the depth m, gave the same table on 1680 parameters with m ≤ 14 or 16. As in 8.10, a finite orbit does not prove that 𝒩_m is infinite.
 
+**8.13 The case p = 1 without conditions** (2026-12-26; in Lean since update 217, `AlphaPuzzle.lean`; no human reader). Let Γ be the rays of one cycle, p ≥ 2 of them, at a repelling fixed point α, with 1 and 2.
+
+**Lemma (J).** The closure of P_1(z_j) misses Γ for some j ≥ 1.
+
+*Proof.* Suppose not. Let P_m(i) be the corner of depth m at the ray i (8.12). Two rays at α separate the corners, so two corners that meet are the same at all depths. So z_{j+1} is in P_1(σi) if z_j is in P_1(i).
+c = z_1 is in P_1(i₁) ⊂ P_0(i₁) = f(P_1(i₀)) with σi₀ = i₁, so 0 ∈ P_1(i₀), and z_j ∈ P_1(σ^j i₀) for all j ≥ 0. *Then z_j ∈ P_n(σ^j i₀) for all n ≥ 1:* let this hold for n. z_{j+1} ∈ f(P_{n+1}(σ^j i₀)), so z_j or −z_j is in P_{n+1}(σ^j i₀).
+If 0 ∉ P_1(σ^j i₀), then f is one-to-one there, and it is z_j. If 0 is in it, it is P_1(i₀); as z_1 ∈ P_n(i₁), 0 ∈ P_{n+1}(i₀) = P_{n+1}(0), which is symmetric. For j = p: z_p ∈ P_n(i₀) = P_n(0) for all n, against 2. ∎
+
+So this replaces 4.4 and the use of V for p = 1. If 0 is recurrent, z_k ∈ P_{1+j}(0) for infinitely many k gives z_{k+j} ∈ P_1(z_j), so 3 holds; if not, (H).
+
+**Theorem.** Lemma T holds at every c ∈ M that is not `AlphaRenormalizable`: for no cycle of at least two rays at a repelling fixed point is some z_n, n ≥ 1, in all P_N(0). No other hypothesis: a fixed point that is not repelling, and a critical orbit that falls on α, are earlier results;
+the rays at α exist, because the ray 0 lands at the other fixed point β, and every repelling fixed point has a periodic ray.
+
+* The hypothesis is not empty: it holds at c = −2 (`not_alphaRenormalizable_neg_two`), since always c ∉ P_0(0). All parameters of `yoccoz_theorem.md` satisfy the hypotheses of `nonempty_parameterRealization_of_yoccoz_puzzle`, which are those of the old theorem without 3.
+* The parameters of section 2, point 1 (3 fails and 0 is not recurrent) are now covered in the form 1 and 2; that a given one has 2 is not in Lean.
+* Not proved: that `AlphaRenormalizable` is the same as "renormalizable" (classical, for parameters with repelling cycles).
+
 ## 9. Section 8 in Lean
 
 Decided by the owner on 2026-12-26: first p = 1, then every finitely renormalizable real c.

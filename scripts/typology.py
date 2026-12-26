@@ -649,7 +649,7 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RealPreperiodicSystem", "Research/RealTwoOrbit",
          "Research/RealCycleGraph", "Research/RealNotRenormalizable",
          "Research/RealCoreMap", "Research/RealFinitelyRenormalizable",
-         "Research/BackwardOrbit", "Research/CornerPieces"),
+         "Research/BackwardOrbit", "Research/CornerPieces", "Research/AlphaPuzzle"),
     ),
     Obj(
         "wave",
@@ -887,6 +887,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Lemma T at every real parameter of M that is not renormalizable", "copies"),
     ("Lemma T at every finitely renormalizable real parameter", "copies"),
     ("Lemma T for the puzzle of finitely many periodic or preperiodic rays if the critical point is not recurrent", "copies"),
+    ("Lemma T at every parameter of M whose puzzle at the fixed point α is not renormalizable", "copies"),
     ("The hypotheses of the theorem of Yoccoz imply", "copies"),
     ("Inner pieces stay inner over a parameter piece also", "copies"),
     ("The preimage of a saturated graph of periodic or preperiodic rays", "copies"),

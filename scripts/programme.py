@@ -144,6 +144,9 @@ NEST_ROOTS = (
     "MLC.Quadratic.nonempty_parameterRealization_of_realFinitelyRenormalizable",
     "MLC.Quadratic.realFinitelyRenormalizable_of_falls",
     "MLC.Quadratic.nonempty_parameterRealization_of_periodic_rays_not_recurrent",
+    "MLC.Quadratic.nonempty_parameterRealization_of_not_alphaRenormalizable",
+    "MLC.Quadratic.nonempty_parameterRealization_of_yoccoz_puzzle",
+    "MLC.Quadratic.not_alphaRenormalizable_neg_two",
     "MLC.Quadratic.YoccozParam.allCyclesRepelling",
     "MLC.Quadratic.AllCyclesRepelling.not_hasIndifferentCycle",
 )
