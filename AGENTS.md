@@ -8,7 +8,9 @@
 * **Before you include an external repository**, check the licence, read the statements, and check with `#print axioms` that every theorem that is used depends only on `propext`, `Classical.choice`, `Quot.sound`: no `sorryAx`, no new axiom.
 * **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
   Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there; the list below is the finished plans.
-* **The last plan** (Lemma T for the rays at finitely many repelling cycles, and uncountably many renormalizable real c that satisfy the hypotheses: done in updates 201 to 206) is in
+* **The last plan** (Lemma T for every finite graph of rays that separates the critical orbit from the critical point; every finitely renormalizable real c: done in updates 208 to 218) is in
+  [`docs/plans/preperiodic_rays.md`](docs/plans/preperiodic_rays.md); the last theorem is in its section 8.14.
+* The plan before it (Lemma T for the rays at finitely many repelling cycles, and uncountably many renormalizable real c that satisfy the hypotheses: done in updates 201 to 206) is in
   [`docs/plans/finitely_renormalizable.md`](docs/plans/finitely_renormalizable.md).
 * The plan before it (parameters that satisfy the hypotheses of the theorem of Yoccoz: c = −2 and uncountably many real c, done in update 200) is in
   [`docs/plans/yoccoz_example.md`](docs/plans/yoccoz_example.md); read its section "Result".

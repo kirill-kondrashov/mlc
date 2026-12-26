@@ -19,6 +19,7 @@ import Mlc.Foundations.FDynPuzzleChild
 import Mlc.Foundations.FDynPuzzleTableau
 import Mlc.Foundations.FDynPuzzleTree
 import Mlc.Foundations.FDynTableauComb
+import Mlc.Foundations.FDynTableauDepth
 import Mlc.Foundations.FDynPuzzleDepth0
 import Mlc.Foundations.FDynTableauDyn
 import Mlc.Foundations.FDynPuzzleNested

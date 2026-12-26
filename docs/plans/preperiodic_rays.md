@@ -1,6 +1,6 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
-**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Section 8 (real c) is in Lean too (updates 214 and 215, section 9).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
+**Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Section 8 (real c) is in Lean too (updates 214 and 215, section 9), and so are Lemma (H) (216), 8.13 (217) and Theorem (K) of 8.14 (218).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
 classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
@@ -433,7 +433,7 @@ the rays at α exist, because the ray 0 lands at the other fixed point β, and e
 * The parameters of section 2, point 1 (3 fails and 0 is not recurrent) are now covered in the form 1 and 2; that a given one has 2 is not in Lean.
 * Not proved: that `AlphaRenormalizable` is the same as "renormalizable" (classical, for parameters with repelling cycles).
 
-**8.14 Every p, without renormalization theory** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+**8.14 Every p, without renormalization theory** (2026-12-26, by an AI agent; no human reader; in Lean since update 218: `FDynTableauDepth.lean`, `YoccozSum.lean`, `RaySeparable.lean`).
 
 **Theorem (K).** Let c ∈ M, and let Γ be finitely many periodic rays that land at repelling points, at least two at every point, with the conditions 1 and 2 of Theorem (C). Then Lemma T holds at c.
 
@@ -491,6 +491,16 @@ The children are different and have one parent, and the weight of a generation d
 | (E) a second child not later than the return number ⌊h/N⌋ + 2, h the number of n with z_N ∈ P_n(0) | 48231 |
 
 The divergence of the sum is not tested: only finitely many depths are seen.
+
+*The proof in Lean (update 218)* follows this text; no statement had to be corrected. Differences:
+
+* (D): i need not be the largest one. For every 0 < i < t with z_i ∈ P_{p+t−i}(0) the three cases give a contradiction directly.
+* (E): the claim is kept as "for 0 < i ≤ kN, z_i ∈ V if and only if N divides i, and z_N ∈ P_{p+(k−1)N}(0)".
+* `exists_divergent_count` is now stated for every m; the genuine rings are the case m = 1, so the old counting with `Strict` is no longer used in the parameter plane.
+* `RaySeparable` does not ask that the landing points are repelling or that 0 is in all the domains: both failures are earlier results.
+* New: `raySeparable_of_not_alphaRenormalizable` (with repelling fixed points), and from it c = −2.
+
+*Searched (2026-12-26):* Mathlib and Tau Ceti have no puzzle and no critical tableau by name ("tableau" there means Young tableaux); used from the repository: `tsum_modulus_eq_top_of_binary_family`.
 
 ## 9. Section 8 in Lean
 

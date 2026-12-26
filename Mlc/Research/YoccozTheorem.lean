@@ -181,6 +181,22 @@ theorem nonempty_parameterRealization_of_divergent {Y : Set ℂ} (hcl : closure 
     (fun k w => H.encard_famParaPiece_le_critCount hW hρ hc hcW hcn N k w) hdiv'
   exact MLC.Research.nonempty_parameterRealization_of_openBasis (H.exists_open_connected hq hrep hout hρ hc hcW hcn hI) bud
 
+/-- **The sum of the inverse degrees is infinite** for some `N`, if the critical point is in all the domains, no `f^j(0)`, `j ≥ 1`, is in all the pieces
+`P_n(0)`, and the closures of infinitely many of the pieces of depth `m` at the points `f^j(0)` miss the graph. -/
+theorem exists_divergent_sum (hρ : 0 < ρ) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N)
+    (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (H.base hcW hρ).piece n 0) {m : ℕ}
+    (hgood : ∀ X, ∃ n, X ≤ n ∧ closure ((H.base hcW hρ).piece m ((fc c)^[n] 0)) ∩ (H.base hcW hρ).Γ = ∅) :
+    ∃ N : ℕ, ∑' k : ℕ, (open scoped Classical in if closure ((H.base hcW hρ).piece m ((fc c)^[N + k + 1] 0)) ∩ (H.base hcW hρ).Γ = ∅ then
+      ((2 : ℝ≥0∞) ^ critCount (H.base hcW hρ) N k c)⁻¹ else 0) = ⊤ := by
+  set B := H.base hcW hρ with hBdef
+  have hB : ∀ n x, x ∈ B.domain (n + 1) → c ∉ B.piece n (fc c x) → InjOn (fc c) (B.piece (n + 1) x) := fun n x hx hcx =>
+    H.injOn_piece hcW hρ (H.mem_famDom_of_zero hρ hcW hy n) fun h0 => hcx (by
+      have := mem_image_of_mem (fc c) h0
+      rwa [B.image_piece_succ hx, fc_zero_eq] at this)
+  obtain ⟨sd, hsd⟩ := B.exists_semiCritDepth hy hfin
+  obtain ⟨hT, hA⟩ := B.tableau_rules hB hsd
+  exact exists_divergent_count B hy hsd hT hA hgood
+
 /-- **Lemma T for the puzzle of a family of graphs.** Let the critical point be in all the domains, let no `f^j(0)`, `j ≥ 1`, be in all the pieces
 `P_n(0)`, and let the critical orbit be not trapped. Finitely many points `Y` bound `W` in `M`, and the points of the graph in `K` are on repelling cycles
 after `l` steps (`l = 0` for periodic rays). -/
@@ -190,17 +206,7 @@ theorem nonempty_parameterRealization {Y : Set ℂ} (hcl : closure W ∩ Mandelb
     (hout : ∃ y ∈ MandelbrotSet, y ∉ W) (hρ : 0 < ρ) (hc : c ∈ MandelbrotSet) (hcW : c ∈ W) (hy : ∀ N, (0 : ℂ) ∈ (H.base hcW hρ).domain N)
     (hfin : ∀ j, 1 ≤ j → ∃ n, (fc c)^[j] 0 ∉ (H.base hcW hρ).piece n 0) (hgood : ¬ CriticalTrapped (H.base hcW hρ)) (bud : MLC.Research.ReturnBudget) :
     Nonempty (MLC.Research.ParameterRealization MandelbrotSet c bud) := by
-  set B := H.base hcW hρ with hBdef
-  have hB : ∀ n x, x ∈ B.domain (n + 1) → c ∉ B.piece n (fc c x) → InjOn (fc c) (B.piece (n + 1) x) := fun n x hx hcx =>
-    H.injOn_piece hcW hρ (H.mem_famDom_of_zero hρ hcW hy n) fun h0 => hcx (by
-      have := mem_image_of_mem (fc c) h0
-      rwa [B.image_piece_succ hx, fc_zero_eq] at this)
-  obtain ⟨sd, hsd⟩ := B.exists_semiCritDepth hy hfin
-  obtain ⟨hT, hA⟩ := B.tableau_rules hB hsd
-  obtain ⟨N, hN⟩ := exists_divergent_count B hy hsd hT hA fun X => by
-    obtain ⟨n, hn, hn'⟩ := (not_criticalTrapped_iff _).1 hgood X
-    exact ⟨n, hn, (B.nestedAt_iff_interior hy n).2 hn'⟩
-  simp only [B.nestedAt_iff_interior hy] at hN
+  obtain ⟨N, hN⟩ := H.exists_divergent_sum hρ hcW hy hfin ((not_criticalTrapped_iff _).1 hgood)
   exact H.nonempty_parameterRealization_of_divergent hcl hY hcY hW hq hrep hout hρ hc hcW hy le_rfl hN bud
 
 end InnerFamily

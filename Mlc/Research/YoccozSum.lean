@@ -1,20 +1,22 @@
 import Mlc.Research.YoccozCount
+import Mlc.Foundations.FDynTableauDepth
 import Mlc.Foundations.FDynPuzzleSingle
 
 /-!
 # The sum of the inverse degrees is infinite
 
-Let the orbit of the critical point be in all the domains, let no `z_j`, `j ≥ 1`, be in all the pieces `P_n(0)`, and let infinitely many critical rings be
-genuine. Then for some depth `N` the sum of `2^{-critCount B N k c}` over the `k` with a genuine ring of depth `N + k + 1` at `0` is infinite
-(`exists_divergent_count`).
+Let the orbit of the critical point be in all the domains, let no `z_j`, `j ≥ 1`, be in all the pieces `P_n(0)`, and for some `m` let the closures of
+infinitely many of the pieces `P_m(z_n)` miss the graph. Then for some depth `N` the sum of `2^{-critCount B N k c}` over the `k` such that the closure of
+`P_m(z_{N+k+1})` misses the graph is infinite (`exists_divergent_count`). For `m = 1` these `k` are the genuine critical rings of depth `N + k + 1`.
 
-* Recurrent case: the count of a strict child is at most the count of the parent plus one (`countS_child`), so the sum over the tree of the
-  descendants is infinite by `Tableau.tableau_tsum_modulus_top_good`. No generation of the tree is used, unlike in the proof on paper.
+* Recurrent case: the count of a child is at most the count of the parent plus one (`countS_child`), so the sum over the tree of the
+  descendants is infinite by `Tableau.tableau_depth_tsum_top`, for the rings of depth `m`. No generation of the tree is used, unlike in the proof on paper.
 * The other case: the counts are bounded (`critCount_le_of_not_recurrent`). Then the sum over any infinite set of the `k` is infinite
   (`exists_divergent_of_not_recurrent`); no ring has to be genuine. This gives the case of the inner pieces of a depth `m > 1` in
   `docs/plans/preperiodic_rays.md` (3′ implies 3*).
 
-This is Lemma 6 of `docs/plans/yoccoz_theorem_proof.md`, step Y5 of `docs/plans/yoccoz_theorem.md`.
+For `m = 1` this is Lemma 6 of `docs/plans/yoccoz_theorem_proof.md`, step Y5 of `docs/plans/yoccoz_theorem.md`; for any `m` it is section 8.14 of
+`docs/plans/preperiodic_rays.md`.
 -/
 
 open Complex Filter Topology Set Metric
@@ -29,8 +31,8 @@ variable {c : ℂ}
 /-- The number of the critical pieces, in terms of the semi-critical depths: `N = e - 1`, `k = q - e`. -/
 def countS (sd : ℕ → ℕ) (e q : ℕ) : Finset ℕ := (Finset.range (q - e)).filter fun i => q - 1 - i < sd (i + 1)
 
-/-- **The count of a strict child.** -/
-lemma countS_child {sd : ℕ → ℕ} (hT : Tableau.RuleT sd) {e p N : ℕ} (hep : e ≤ p) (hS : Tableau.Strict sd p N) :
+/-- **The count of a child.** -/
+lemma countS_child {sd : ℕ → ℕ} (hT : Tableau.RuleT sd) {e m p N : ℕ} (hep : e ≤ p) (hS : Tableau.ChildAt sd m p N) :
     (countS sd e (p + N)).card ≤ (countS sd e p).card + 1 := by
   obtain ⟨h1, h2, h3⟩ := hS
   have hsub : countS sd e (p + N) ⊆ insert (N - 1) ((countS sd e p).image (· + N)) := by
@@ -107,24 +109,34 @@ theorem exists_divergent_of_not_recurrent (B : PuzzleBase c) (hy : ∀ N, (0 : �
     _ ≤ _ := tsum_comp_le_tsum_of_injective (f := fun k : J => (k : ℕ)) Subtype.val_injective
         (fun k : ℕ => if Q (N + k + 1) then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0)
 
-/-- **The sum of the inverse degrees over the genuine rings is infinite** for some depth `N`. -/
+/-- **The sum of the inverse degrees is infinite** for some depth `N`, over the `k` such that the closure of the piece of depth `m` at `f^{N+k+1}(0)` misses
+the graph, if there are infinitely many such times. -/
 theorem exists_divergent_count (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.domain N) {sd : ℕ → ℕ}
-    (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < sd j) (hT : Tableau.RuleT sd) (hA : Tableau.RuleA sd)
-    (hgood : ∀ X, ∃ n, X ≤ n ∧ B.NestedAt n 0) :
-    ∃ N : ℕ, ∑' k : ℕ, (open scoped Classical in if B.NestedAt (N + k + 1) 0 then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0) = ⊤ := by
+    (hsd : ∀ j, 1 ≤ j → ∀ n, (fc c)^[j] 0 ∈ B.piece n 0 ↔ n < sd j) (hT : Tableau.RuleT sd) (hA : Tableau.RuleA sd) {m : ℕ}
+    (hgood : ∀ X, ∃ n, X ≤ n ∧ closure (B.piece m ((fc c)^[n] 0)) ∩ B.Γ = ∅) :
+    ∃ N : ℕ, ∑' k : ℕ, (open scoped Classical in
+      if closure (B.piece m ((fc c)^[N + k + 1] 0)) ∩ B.Γ = ∅ then ((2 : ℝ≥0∞) ^ critCount B N k c)⁻¹ else 0) = ⊤ := by
   classical
+  set Q : ℕ → Prop := fun n => closure (B.piece m ((fc c)^[n] 0)) ∩ B.Γ = ∅ with hQ
   by_cases hrec : ∀ Bd X : ℕ, ∃ j, X ≤ j ∧ Bd ≤ sd j
   · -- recurrent
-    obtain ⟨e, he, hGe⟩ := hgood (sd 1 + 1)
-    set m : ℕ → ℝ≥0∞ := fun q => if e ≤ q ∧ B.NestedAt q 0 then ((2 : ℝ≥0∞) ^ (countS sd e q).card)⁻¹ else 0 with hm
-    have hchild : ∀ p N, 1 ≤ p → (e ≤ p ∧ B.NestedAt p 0) → Tableau.Strict sd p N → (e ≤ p + N ∧ B.NestedAt (p + N) 0) := by
+    obtain ⟨e, he, hGe⟩ := hgood ((Finset.range m).sup sd + 1)
+    have hGe : Q e := hGe
+    have hshort : ∀ r, 0 < r → r < m → sd r ≤ e := fun r _ hr => (Finset.le_sup (f := sd) (Finset.mem_range.2 hr)).trans (by omega)
+    set w : ℕ → ℝ≥0∞ := fun q => if e ≤ q ∧ Q q then ((2 : ℝ≥0∞) ^ (countS sd e q).card)⁻¹ else 0 with hw
+    have hchild : ∀ p N, e ≤ p → (e ≤ p ∧ Q p) → Tableau.ChildAt sd m p N → (e ≤ p + N ∧ Q (p + N)) := by
       rintro p N _ ⟨hep, hn⟩ hS
-      have hret : (fc c)^[N] 0 ∈ B.piece (p + 1) 0 := (hsd N hS.1 (p + 1)).2 (by have := hS.2.1; omega)
-      exact ⟨by omega, PuzzleBase.NestedAt.of_iterate (hy _) (hn.congr hret (hy _))⟩
-    have hsum := Tableau.tableau_tsum_modulus_top_good hT hA hrec (m := m) (fun q => e ≤ q ∧ B.NestedAt q 0) hchild
+      refine ⟨by omega, ?_⟩
+      -- the piece of depth `m` at `f^{p+N}(0)` is that at `f^p(0)`
+      have h1 := mem_image_of_mem ((fc c)^[p]) ((hsd N hS.1 (p + m)).2 hS.2.1)
+      rw [B.image_piece_iterate_le (Nat.le_add_right p m) (hy _), Nat.add_sub_cancel_left, ← Function.iterate_add_apply] at h1
+      show closure (B.piece m ((fc c)^[p + N] 0)) ∩ B.Γ = ∅
+      rw [B.piece_eq_of_mem h1]
+      exact hn
+    have hsum := Tableau.tableau_depth_tsum_top hT hA hrec (m := m) (w := w) (fun q => e ≤ q ∧ Q q) (q := e) hchild
       (fun p N hp hG hS => by
         have hG' := hchild p N hp hG hS
-        simp only [hm, ite_eq_left hG, ite_eq_left hG']
+        simp only [hw, ite_eq_left hG, ite_eq_left hG']
         have h1 := countS_child hT hG.1 hS
         calc ((2 : ℝ≥0∞) ^ (countS sd e p).card)⁻¹ = 2 * ((2 : ℝ≥0∞) ^ ((countS sd e p).card + 1))⁻¹ := by
               rw [pow_succ, ENNReal.mul_inv (Or.inr (by norm_num)) (Or.inr (by norm_num)), mul_comm, mul_assoc,
@@ -132,20 +144,20 @@ theorem exists_divergent_count (B : PuzzleBase c) (hy : ∀ N, (0 : ℂ) ∈ B.d
           _ ≤ 2 * ((2 : ℝ≥0∞) ^ (countS sd e (p + N)).card)⁻¹ := by
               gcongr
               norm_num)
-      (fun d hd => by simp only [hm, ite_eq_left hd]; exact ENNReal.inv_ne_zero.2 (by finiteness)) (q := e) (by omega) ⟨le_rfl, hGe⟩
+      (fun d hd => by simp only [hw, ite_eq_left hd]; exact ENNReal.inv_ne_zero.2 (by finiteness)) hshort ⟨le_rfl, hGe⟩
     refine ⟨e - 1, ?_⟩
     have hinj : Function.Injective fun k : ℕ => e + k := add_right_injective e
-    rw [← hinj.tsum_eq (f := m) (fun q hq => by
+    rw [← hinj.tsum_eq (f := w) (fun q hq => by
       by_contra hno
       refine hq ?_
       have : ¬ e ≤ q := fun h => hno ⟨q - e, by show e + (q - e) = q; omega⟩
-      simp only [hm]; rw [ite_eq_right (fun h => this h.1)])] at hsum
+      simp only [hw]; rw [ite_eq_right (fun h => this h.1)])] at hsum
     rw [← hsum]
     refine tsum_congr fun k => ?_
     have e1 : e - 1 + k + 1 = e + k := by omega
     have e2 : critCount B (e - 1) k c = (countS sd e (e + k)).card := by
       rw [critCount_eq_card B hy hsd, countS, show e + k - e = k by omega, show e - 1 + k = e + k - 1 by omega]
-    simp only [hm, e1, e2, Nat.le_add_right, true_and]
+    simp only [hw, hQ, e1, e2, Nat.le_add_right, true_and]
   · -- not recurrent
     push Not at hrec
     obtain ⟨N, X, hX⟩ := hrec

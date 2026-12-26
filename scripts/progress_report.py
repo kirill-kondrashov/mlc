@@ -262,6 +262,8 @@ REAL_NOT_RENORMALIZABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterR
 REAL_FINITELY_RENORMALIZABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_realFinitelyRenormalizable\b", re.MULTILINE)
 NOT_RECURRENT_RAYS_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_rays_not_recurrent\b", re.MULTILINE)
 ALPHA_PUZZLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_not_alphaRenormalizable\b", re.MULTILINE)
+RAY_SEPARABLE_THEOREM = re.compile(r"^\s*theorem\s+nonempty_parameterRealization_of_raySeparable\b", re.MULTILINE)
+TABLEAU_DEPTH_THEOREM = re.compile(r"^\s*theorem\s+tableau_depth_tsum_top\b", re.MULTILINE)
 CYCLES_REPELLING_THEOREM = re.compile(r"^\s*theorem\s+allCyclesRepelling\b", re.MULTILINE)
 SATURATED_THEOREM = re.compile(r"^\s*theorem\s+GraphFamily\.sat_of_odd\b", re.MULTILINE)
 RAY_SYSTEM_SAT_THEOREM = re.compile(r"^\s*theorem\s+sat\b", re.MULTILINE)
@@ -1662,6 +1664,11 @@ PROGRESS_MILESTONES = (
     ("Lemma T at every parameter of M whose puzzle at the fixed point α is not renormalizable, with no other hypothesis: the theorem of Yoccoz in the "
      "parameter plane without the condition on the critical rings",
      ALPHA_PUZZLE_THEOREM, 1),
+    ("Lemma T at every parameter of M for which some finite graph of periodic rays, at least two at every landing point, separates the critical orbit from "
+     "the critical point, with no condition on the critical rings, on recurrence or on the number of the landing points",
+     RAY_SEPARABLE_THEOREM, 1),
+    ("Foundations · the sum over the tableau of the critical orbit diverges for the critical rings between the depths p and p + m, for every m",
+     TABLEAU_DEPTH_THEOREM, 1),
     ("Foundations · a holomorphic self-map of a bounded domain with a fixed point that does not attract has iterates that converge to the identity "
      "(H. Cartan), by the theorem of Montel",
      SELF_MAP_THEOREM, 1),

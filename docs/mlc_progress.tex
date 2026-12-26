@@ -817,6 +817,14 @@ does not meet the rays. If not, the critical orbit goes around \(\alpha\) as the
 point is recurrent, this inner piece comes back infinitely often; if not, the last result applies. The hypothesis holds at \(c=-2\). That it is the same as ``not renormalizable'' with quadratic-like maps, for
 parameters with repelling cycles, is classical and is not proved.
 
+\emph{Every finite graph of rays that separates the critical orbit from \(0\)} (\texttt{RaySeparable.lean}, \texttt{nonempty\_parameterRealization\_of\_raySeparable}). Call \(c\) \emph{ray-separable} if there are
+finitely many periodic rays, at least two at every landing point, such that no \(f_c^j(0)\), \(j\ge1\), is in all the pieces \(P_n(0)\) of their puzzle. Lemma~T holds at every ray-separable \(c\in M\). There is no
+condition on the critical rings, on the recurrence of \(0\) or on the number of the landing points. \emph{Proof.} By the result on corners above there is a depth \(m\) such that the closures of infinitely many of the
+\(P_m(f_c^n(0))\) do not meet the rays. If \(0\) is recurrent, the counting of Branner, Hubbard and Yoccoz is done with the rings \(P_p(0)\setminus P_{p+m}(0)\) in place of \(P_p(0)\setminus P_{p+1}(0)\)
+(\texttt{FDynTableauDepth.lean}, \texttt{tableau\_depth\_tsum\_top}): if \(p\) is so large that no \(f_c^r(0)\), \(0<r<m\), is in \(P_p(0)\), then \(p\) has two children, or its only child is a depth whose ring has no
+point of the critical orbit, and all the descendants of such a depth have two children. The hypothesis holds at \(c=-2\), and at every parameter of the last paragraph with repelling fixed points. Classically every
+finitely renormalizable \(c\) with repelling cycles, whose critical orbit does not fall on a cycle, is ray-separable; this is not proved. The infinitely renormalizable parameters are not reached by finite graphs of rays.
+
 
 \section{Expected methods}\label{sec:methods}
 
