@@ -132,6 +132,28 @@ lemma GraphFamily.iterate_mem (F : GraphFamily W Γ Θ) (hc : c ∈ W) {z : ℂ}
   | zero => exact hz
   | succ m ih => rw [Function.iterate_succ_apply']; exact F.inv c hc _ ih
 
+/-- **Every piece contains a point of a ray**, for a parameter of `M`. -/
+lemma GraphFamily.exists_ray_mem_piece (F : GraphFamily W Γ Θ) (hc : c ∈ W) (hcM : c ∈ MandelbrotSet) (hρ : 0 < ρ) {m : ℕ} {u : ℂ}
+    (hu : (c, u) ∈ famDom Γ ρ m) : ∃ θ s, eG c < s ∧ s < Real.exp (ρ / 2 ^ m) ∧ ¬ Θ (2 ^ m * θ) ∧ dynRay c θ s ∈ famPiece Γ ρ m c u := by
+  set B := F.base hc hρ with hB
+  have hu : u ∈ B.domain m := hu
+  have hG0 : green_function c 0 = 0 := (green_function_eq_zero_iff_mem_K c 0).2 (zero_mem_K hcM)
+  obtain ⟨φ, t, ht, -, -, hmem⟩ := F.point c hc ρ hρ (by rw [hG0]; exact hρ) ((fc c)^[m] u) hu
+  have hmem : dynRay c φ t ∈ B.piece 0 ((fc c)^[m] u) := hmem
+  rw [← B.image_piece_iterate hu] at hmem
+  obtain ⟨w, hw, e⟩ := hmem
+  have hwG : green_function c 0 < green_function c w := by
+    have h1 := PuzzleBase.green_iterate (c := c) m w
+    rw [e, green_dynRay ht] at h1
+    have h2 := Real.log_pos ((one_le_eG c).trans_lt ht)
+    rw [h1] at h2
+    rw [hG0]; exact (mul_pos_iff_of_pos_left (by positivity)).1 h2
+  obtain ⟨θ, hθ⟩ := exists_dynRay_eq hwG
+  have ht' : eG c < Real.exp (green_function c w) := Real.exp_lt_exp.2 hwG
+  have hwD : (c, dynRay c θ (Real.exp (green_function c w))) ∈ famDom Γ ρ m := by rw [hθ]; exact B.piece_subset_domain _ _ hw
+  obtain ⟨d1, d2⟩ := (F.dynRay_mem_iff hc ht').1 hwD
+  exact ⟨θ, _, ht', d1, d2, by rw [hθ]; exact hw⟩
+
 /-! ## One touching piece -/
 
 /-- **At most one touching component.** Let `S`, `R` be disjoint closed sets, and let `S ∩ {G < ρ/2}` be connected. In one component of `{G < ρ/2} ∖ S` at
@@ -457,27 +479,10 @@ theorem not_touch_of_not_touch (F : InnerFamily W Γ Θ) (hρ : 0 < ρ) (hc₀ :
   -- an angle of the piece at `c₀`
   obtain ⟨θ, hθ, hθP⟩ : ∃ θ, ¬ Θ (2 ^ m * θ) ∧ dynRay c₀ θ s ∈ famPiece Γ ρ m c₀ (critF n c₀) := by
     have hcW := (hsub c₀ hc₀Pn).1
-    set B := F.base hcW hρ with hB
-    have hu : critF n c₀ ∈ B.domain m := h1D c₀ hc₀Pn
-    have hG0 : green_function c₀ 0 = 0 := (green_function_eq_zero_iff_mem_K c₀ 0).2 (zero_mem_K hc₀)
-    obtain ⟨φ, t, ht, -, -, hmem⟩ := F.point c₀ hcW ρ hρ (by rw [hG0]; exact hρ) ((fc c₀)^[m] (critF n c₀)) hu
-    have hmem : dynRay c₀ φ t ∈ B.piece 0 ((fc c₀)^[m] (critF n c₀)) := hmem
-    rw [← B.image_piece_iterate hu] at hmem
-    obtain ⟨w, hw, e⟩ := hmem
-    have hwG : green_function c₀ 0 < green_function c₀ w := by
-      have h1 := PuzzleBase.green_iterate (c := c₀) m w
-      rw [e, green_dynRay ht] at h1
-      have h2 := Real.log_pos ((one_le_eG c₀).trans_lt ht)
-      rw [h1] at h2
-      rw [hG0]; exact (mul_pos_iff_of_pos_left (by positivity)).1 h2
-    obtain ⟨θ, hθ⟩ := exists_dynRay_eq hwG
-    have ht' : eG c₀ < Real.exp (green_function c₀ w) := Real.exp_lt_exp.2 hwG
-    have hwD : (c₀, dynRay c₀ θ (Real.exp (green_function c₀ w))) ∈ famDom Γ ρ m := by rw [hθ]; exact B.piece_subset_domain _ _ hw
-    obtain ⟨d1, d2⟩ := (F.dynRay_mem_iff hcW ht').1 hwD
+    obtain ⟨θ, t, ht, htρ, d2, hw⟩ := F.toGraphFamily.exists_ray_mem_piece hcW hc₀ hρ (h1D c₀ hc₀Pn)
     refine ⟨θ, d2, ?_⟩
-    have h3 := F.ray_piece (ρ := ρ) hcW d2 ht' (hsG c₀ hc₀Pn).1 d1 hsρ
-    rw [hθ] at h3
-    have e2 : famPiece Γ ρ m c₀ w = famPiece Γ ρ m c₀ (critF n c₀) := (connectedComponentIn_eq hw).symm
+    have h3 := F.ray_piece (ρ := ρ) hcW d2 ht (hsG c₀ hc₀Pn).1 htρ hsρ
+    have e2 : famPiece Γ ρ m c₀ (dynRay c₀ θ t) = famPiece Γ ρ m c₀ (critF n c₀) := (connectedComponentIn_eq hw).symm
     rwa [e2] at h3
   intro ht
   have hxW := (hsub x hx).1

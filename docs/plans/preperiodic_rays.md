@@ -356,7 +356,7 @@ for two words O_i fails, and their 0 is not recurrent; for one the denominator i
 
 **Not recurrent, p ≥ 2, x_t ∈ V infinitely often:** the rest of the open case of 8.10; see 8.12.
 
-**8.12 The case that is not recurrent, and the end of the question** (2026-12-26, on paper, by an AI agent; no human reader; not in Lean).
+**8.12 The case that is not recurrent, and the end of the question** (2026-12-26, on paper, by an AI agent; no human reader). *Lemma (H) is in Lean since update 216 (`InnerFamily.exists_depth_inner` in `CornerPieces.lean`), also for saturated preperiodic rays; Proposition (I) is not.*
 
 **Lemma (H).** Let Γ be a finite union of periodic rays with f(Γ) ⊆ Γ that land at repelling points, at least two at every point, and let the conditions 1 and 2 of Theorem (C) hold; let 0 not fall on a repelling cycle. Then **𝒩_m is infinite for some m**.
 
@@ -378,6 +378,16 @@ So for m ≥ m₀ the map f^T : P_{m+T}(a, s) → P_m(a, s) is one-to-one. Fix a
 *Step 3: the corners shrink.* The closure of P_M meets S_a at potentials ≤ ρ/2^M only, so it is a compact set in W = P_{m₀} ∪ D for a large M. There g^k → a uniformly. So **the diameter of P_m(a, s) tends to 0**, for each of the finitely many corners.
 
 *Step 4: the end.* Suppose every 𝒩_m is finite. Then for every m and all n ≥ n(m) the piece P_m(z_n) is one of the P_m(a, s). By step 3 the distance of z_n to the finite set X of the landing points tends to 0. X consists of repelling cycles, and an orbit that stays near a repelling cycle is on it. So 0 falls on a repelling cycle, a contradiction. ∎
+
+*The proof in Lean (update 216) is shorter: steps 2 and 3 are not needed.*
+
+* A corner is given by one ray i: P_m(i) is the piece of depth m of the rays with an angle slightly larger than θ_i. So f(P_{m+1}(i)) = P_m(σi) is a calculation with angles, and no sectors at a are used. That two different i can give the same pieces does no harm.
+* Suppose every 𝒩_m is finite. For a large M two corners of depth M are equal at all depths or disjoint. So from some time on z_{n+1} is in the corner of σi if z_n is in that of i. As f is one-to-one on the periodic corners of depth ≥ M (step 1), one z_N is in P_m(i) **for all m**, with i periodic.
+* The inverse branches g_k of f^{pk} on U = P_M(i) are bounded, and z_N = g_k(z_{N+pk}). On the rays next to θ_i they tend to a = A_i; the set of the points of U with this property is open and closed (lemma of Schwarz, and f^p expands at a). So they tend to a on U.
+* If the z_{N+pk} accumulate at a point of U, then z_N = a. If not, they accumulate only at points of f^{−M}(Γ) of potential 0. After M + l more steps these are finitely many repelling fixed points of f^p, and an orbit that accumulates only there falls on one of them. Both contradict 1. ∎
+
+*Searched:* Tau Ceti has two fixed points of a self-map of the disc (`eqOn_id_of_isFixedPt_of_isFixedPt`); not needed in the end. Used from Mathlib: `Complex.dist_le_div_mul_dist_of_mapsTo_ball`, `IsCompact.exists_mapClusterPt_of_frequently`, `subseq_tendsto_of_neBot`;
+from the repository: `InnerFamily.near`, `value_mem_piece`, `iterate_expansion`, `differentiableOn_invFunOn`. Nothing on orbits that accumulate on repelling cycles was found by name.
 
 **Proposition (I).** Let c ∈ M be finitely renormalizable (or not at all) with all cycles repelling, and let 0 not fall on a repelling cycle. Then finitely many **periodic** cycles of rays give a graph with 1, 2 and one of 3, 3′. So Lemma T holds at c by Theorem (C) with l = 0; no preperiodic ray is needed.
 

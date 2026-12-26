@@ -648,7 +648,8 @@ OBJECTS: tuple[Obj, ...] = (
          "Research/RealThreeCycle", "Research/RealThreeOrbit",
          "Research/RealPreperiodicSystem", "Research/RealTwoOrbit",
          "Research/RealCycleGraph", "Research/RealNotRenormalizable",
-         "Research/RealCoreMap", "Research/RealFinitelyRenormalizable"),
+         "Research/RealCoreMap", "Research/RealFinitelyRenormalizable",
+         "Research/BackwardOrbit", "Research/CornerPieces"),
     ),
     Obj(
         "wave",
@@ -885,6 +886,7 @@ MILESTONE_OBJECTS: tuple[tuple[str, str], ...] = (
     ("Uncountably many real parameters in the satellite copy of period 2", "copies"),
     ("Lemma T at every real parameter of M that is not renormalizable", "copies"),
     ("Lemma T at every finitely renormalizable real parameter", "copies"),
+    ("Lemma T for the puzzle of finitely many periodic or preperiodic rays if the critical point is not recurrent", "copies"),
     ("The hypotheses of the theorem of Yoccoz imply", "copies"),
     ("Inner pieces stay inner over a parameter piece also", "copies"),
     ("The preimage of a saturated graph of periodic or preperiodic rays", "copies"),

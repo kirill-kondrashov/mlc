@@ -151,6 +151,8 @@ import Mlc.Research.RaySystemTheorem
 import Mlc.Research.RaySystemPreperiodic
 import Mlc.Research.CyclesRepelling
 import Mlc.Research.PreperiodicTheorem
+import Mlc.Research.BackwardOrbit
+import Mlc.Research.CornerPieces
 import Mlc.Research.RealRaySystem
 import Mlc.Research.RealThreeCycle
 import Mlc.Research.RealThreeOrbit

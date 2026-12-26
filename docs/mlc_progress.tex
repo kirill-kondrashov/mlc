@@ -803,6 +803,13 @@ largest period, \(g^2(0)>a\) (\texttt{exists\_coreMap}). The proof of the last r
 cycles of \(f_x\) through them. If the critical orbit were not separated from \(0\), there would be an interval of a period larger than \(p\) (\texttt{exists\_cut}). No quadratic-like map is used. That the definition
 on intervals agrees with the one by quadratic-like maps is classical and is not proved. The infinitely renormalizable real \(x\) are not done.
 
+\emph{If the critical point is not recurrent} (\texttt{CornerPieces.lean}, \texttt{nonempty\_parameterRealization\_of\_rays\_not\_recurrent}). For the puzzle of finitely many periodic or preperiodic rays, let
+\(0\) be in all the domains, and let no \(f_c^j(0)\), \(j\ge1\), be in all the pieces \(P_n(0)\). Then for some depth \(m\) the closures of infinitely many of the pieces \(P_m(f_c^j(0))\) do not meet the rays
+(\texttt{InnerFamily.exists\_depth\_inner}). So the condition on inner pieces can be left out, and Lemma~T holds at \(c\) if also no \(f_c^j(0)\) with a large \(j\) is in one of the pieces \(P_N(0)\).
+\emph{Proof.} If not, some \(f_c^N(0)\) is in the pieces of all depths next to one periodic ray, which lands at \(a\). On such a piece of a large depth \(f_c\) is one-to-one along the cycle, and the backward
+branches tend to \(a\). So the points \(f_c^{N+pk}(0)\) accumulate in this piece only if \(f_c^N(0)=a\); else they accumulate only on preimages of the landing points, and the orbit falls on a landing point. Both
+are excluded. No theory of renormalization is used. That a given complex \(c\) has such rays is a separate question, so no new parameter is claimed.
+
 
 \section{Expected methods}\label{sec:methods}
 
