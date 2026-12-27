@@ -99,7 +99,7 @@ the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conforma
 paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
 
 So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} Theorems \ref{thm:main}--\ref{thm:crit} do not depend on (F1), (F2) or (R).
-The proofs of Theorems~\ref{thm:rays}, \ref{thm:gap} and \ref{thm:raycore}, on copies defined by rays, use no part of~\cite{Kur26}, not even its classical facts.
+The proofs of Theorems~\ref{thm:rays}, \ref{thm:gap}, \ref{thm:raycore} and \ref{thm:rings}, on copies defined by rays, use no part of~\cite{Kur26}, not even its classical facts.
 Section~\ref{sec:left} asks what is left if (F1) and (F2) are not used.
 
 \section{The setting}
@@ -424,6 +424,20 @@ such that $\overline{P_{n+1}}$ is small with respect to a disc about $c$ in $P_n
 \end{proof}
 If $\kappa_n(\diam K_{n+1})^2\le\area(K_n\setminus K_{n+2})$ for nested copies by rays with $\sum\kappa_n=\infty$, then $M$ is also locally connected at $c$. The core by rays contains the satellite nests with long windows of bounded periods, which are not in the core of Theorem~\ref{thm:core}, since we do not use the rigidity theorem here.
 
+There is a second form, with moduli in place of areas. We say that $c$ has \emph{rings} if there are parameter pieces $P_0,P_1,\dots$ of copies by rays at $c$ with $\overline{P_{n+1}}\subset P_n$, and $C^1$ functions $u_n\ge0$ with $u_n=1$ on $\overline{P_{n+1}}$, $u_n=0$ off $P_n$ and $\int|\nabla u_n|^2\le E_n$, such that $\sum1/E_n=\infty$. We say that $c$ is of
+\emph{bounded type} if the periods of the copies by rays at $c$ are unbounded and the quotients of consecutive periods are bounded.
+\begin{theorem}\label{thm:rings}
+\textup{(a)} If $c\in M$ has rings, then $M$ is locally connected at $c$.
+
+\textup{(b)} $M$ is locally connected if and only if all $c\in M$ of bounded type and all other points of the core by rays have rings.
+\end{theorem}
+\begin{proof}
+(a) The gradients of the $u_n$ live on disjoint sets. So the mean of $u_0,\dots,u_{N-1}$ with weights proportional to $1/E_n$ has energy at most $1/\sum_{n<N}1/E_n$, and it is $1$ on $\bigcap\overline{P_n}$. A connected set with such functions of arbitrarily small energy is a point. (b) If $M$ is locally connected, choose the copies as in the last proof, and bump functions between the discs; their energy
+does not depend on the scale. The converse is (a).
+\end{proof}
+So at the parameters of bounded type a bound for the energies that does not depend on the level is enough, and no theorem on rigidity is needed after it. We do not prove such a bound. For satellite copies it is the main part of~\cite{DL23}, there in the dynamical plane, and we do not know a short proof. The rings can also be taken between level sets of holomorphic functions $G_n$ of the parameter, $\rho_n<|G_n|<8\rho_n$, on nested components that contain copies at $c$; then $E_n$ is a constant times the degree of $G_n$ there, and bounded degrees are
+enough (\lean{locallyConnectedAt_of_lemniscates}). We do not know functions $G_n$ with this property.
+
 The proofs in Lean use only our library, Tau Ceti and Mathlib. So in this form the equivalence of the necklace statement and MLC does not depend on~\cite{Kur26} or on Jaswal's work.
 
 \subsection*{Uniform room gives geometric decay}
@@ -489,6 +503,7 @@ Theorem \ref{thm:rays} & \lean{MLC.Quadratic.rayNecklace_iff_locallyConnected} \
 Theorem \ref{thm:two} & \lean{MLC.Quadratic.RayCopy.exists_two_centers} \\
 Theorem \ref{thm:gap} & \lean{MLC.Necklace.small_of_gap}, \lean{locallyConnectedAt_of_fast} \\
 Theorem \ref{thm:raycore} & \lean{MLC.Necklace.} \\ & \lean{locallyConnectedSpace_iff_rayCoreLink} \\
+Theorem \ref{thm:rings} & \lean{MLC.Necklace.locallyConnectedAt_of_rings} \\ & \lean{MLC.Necklace.locallyConnectedSpace_iff_links} \\
 Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
 Theorem \ref{thm:cov} & \lean{MLC.Covering.exists_test}, \lean{covering} \\
 Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\

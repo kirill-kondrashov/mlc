@@ -10,6 +10,7 @@ After `small_of_gap` the parameters without fast levels are left. Here they are 
 * `locallyConnectedAt_of_not_core`: `M` is locally connected at all other parameters.
 * `RayCopy.exists_carrier_subset`: a copy at `c` contains all copies at `c` of large period.
 * `locallyConnectedAt_of_room`: **if copies `K_0 ⊇ K_1 ⊇ ⋯` at `c` have `κ_n · diam(K_{n+1})² ≤ area(K_n ∖ K_{n+2})` with `∑ κ_n = ∞`, then `M` is locally connected at `c`.**
+* `exists_sparse`: if `M` is locally connected, the copies at `c` can be chosen such that each one is small with respect to the one before.
 * `RayCoreLink`: at every parameter of the core there are copies with such a room, where the area is taken between the closures of two parameter pieces of the copies. This is `CoreLink` of `Links.lean` in the words of our own library.
 * **`locallyConnectedSpace_iff_rayCoreLink`**: it is equivalent to the local connectivity of `M`.
 
@@ -97,37 +98,40 @@ def RayCoreLink : Prop :=
   ∀ c ∈ MandelbrotSet, RayCore c → ∃ (q : ℕ → ℕ) (C : ∀ n, RayCopy c (q n)) (m : ℕ → ℕ) (κ : ℕ → ℝ), (Antitone fun n => (C n).carrier) ∧ (Antitone fun n => closure ((C n).para (m n))) ∧
     (∀ n, 0 ≤ κ n) ∧ ¬ Summable κ ∧ ∀ n, ENNReal.ofReal (κ n * diam (C (n + 1)).carrier ^ 2) ≤ volume (closure ((C n).para (m n)) \ closure ((C (n + 2)).para (m (n + 2))))
 
+/-- **A sparse sequence of copies, if `M` is locally connected**: each piece is in a disc that is small with respect to a disc in the piece before. -/
+theorem exists_sparse (h : LocallyConnectedSpace MandelbrotSet) {c : ℂ} (hc : c ∈ MandelbrotSet) (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q) :
+    ∃ (q : ℕ → ℕ) (C : ∀ n, RayCopy c (q n)) (m : ℕ → ℕ) (r : ℕ → ℝ), (Antitone fun n => (C n).carrier) ∧ ∀ n, 0 < r n ∧ ball c (r n) ⊆ (C n).para (m n) ∧ closure ((C (n + 1)).para (m (n + 1))) ⊆ ball c (r n / 8) := by
+  have hN := rayNecklace_of_locallyConnectedSpace h c hc hunb
+  -- a copy and a piece of it in a small disc, inside a given piece
+  have step : ∀ x : (Σ q : ℕ, RayCopy c q) × ℕ, ∃ y : (Σ q : ℕ, RayCopy c q) × ℕ, ∃ r > 0, ball c r ⊆ x.1.2.para x.2 ∧ y.1.2.carrier ⊆ x.1.2.carrier ∧ closure (y.1.2.para y.2) ⊆ ball c (r / 8) := fun ⟨⟨q, C⟩, m⟩ => by
+    obtain ⟨r, hr, h1⟩ := Metric.isOpen_iff.1 (C.isOpen_para m) c (C.self_mem_para m)
+    obtain ⟨P, hP⟩ := C.exists_carrier_subset hc
+    obtain ⟨Q, hQ⟩ := hN (r / 8) (by positivity)
+    obtain ⟨q', hq', hqP⟩ := hunb (max Q P)
+    simp only [max_lt_iff] at hq'
+    obtain ⟨C'⟩ := exists_rayCopy hc hqP
+    have h2 : C'.carrier ⊆ ball c (r / 8) := fun x hx => mem_ball.2 ((dist_le_diam_of_mem C'.isCompact.isBounded hx C'.self_mem).trans_lt (hQ q' hq'.1.le C'))
+    obtain ⟨n₁, hn₁⟩ : ∃ n, closure (C'.para n) ⊆ ball c (r / 8) :=
+      exists_subset_nhds_of_isCompact C'.antitone.directed_ge (C'.fam.isCompact_closure_famParaPiece C'.pos) (isOpen_ball.mem_nhdsSet.2 h2)
+    exact ⟨⟨⟨q', C'⟩, n₁⟩, r, hr, h1, hP q' C' hq'.2, hn₁⟩
+  choose f r hr h1 h2 h3 using step
+  obtain ⟨q₀, -, hq₀⟩ := hunb 0
+  obtain ⟨C₀⟩ := exists_rayCopy hc hq₀
+  let s : ℕ → (Σ q : ℕ, RayCopy c q) × ℕ := fun n => Nat.rec (⟨q₀, C₀⟩, 0) (fun _ x => f x) n
+  exact ⟨fun n => (s n).1.1, fun n => (s n).1.2, fun n => (s n).2, fun n => r (s n), antitone_nat_of_succ_le fun n => h2 (s n), fun n => ⟨hr (s n), h1 (s n), h3 (s n)⟩⟩
+
 /-- **It is equivalent to the local connectivity of `M`.** The proof uses nothing of the external project. -/
 theorem locallyConnectedSpace_iff_rayCoreLink : LocallyConnectedSpace MandelbrotSet ↔ RayCoreLink := by
   constructor
   · intro h c hc hcore
-    have hN := rayNecklace_of_locallyConnectedSpace h c hc hcore.1
-    -- a copy and a piece of it in a small disc, inside a given piece
-    have step : ∀ x : (Σ q : ℕ, RayCopy c q) × ℕ, ∃ y : (Σ q : ℕ, RayCopy c q) × ℕ, ∃ r > 0, ball c r ⊆ x.1.2.para x.2 ∧ y.1.2.para y.2 ⊆ x.1.2.para x.2 ∧ y.1.2.carrier ⊆ x.1.2.carrier ∧
-        closure (y.1.2.para y.2) ⊆ ball c (r / 8) := fun ⟨⟨q, C⟩, m⟩ => by
-      obtain ⟨r, hr, h1⟩ := Metric.isOpen_iff.1 (C.isOpen_para m) c (C.self_mem_para m)
-      obtain ⟨P, hP⟩ := C.exists_para_subset hc
-      obtain ⟨P', hP'⟩ := C.exists_carrier_subset hc
-      obtain ⟨Q, hQ⟩ := hN (r / 8) (by positivity)
-      obtain ⟨q', hq', hqP⟩ := hcore.1 (max Q (max P P'))
-      simp only [max_lt_iff] at hq'
-      obtain ⟨C'⟩ := exists_rayCopy hc hqP
-      have h2 : C'.carrier ⊆ ball c (r / 8) := fun x hx => mem_ball.2 ((dist_le_diam_of_mem C'.isCompact.isBounded hx C'.self_mem).trans_lt (hQ q' hq'.1.le C'))
-      obtain ⟨n₁, hn₁⟩ : ∃ n, closure (C'.para n) ⊆ ball c (r / 8) :=
-        exists_subset_nhds_of_isCompact C'.antitone.directed_ge (C'.fam.isCompact_closure_famParaPiece C'.pos) (isOpen_ball.mem_nhdsSet.2 h2)
-      obtain ⟨n₂, hn₂⟩ := hP q' C' hq'.2.1 m
-      exact ⟨⟨⟨q', C'⟩, max n₁ n₂⟩, r, hr, h1, hn₂ _ (le_max_right _ _), hP' q' C' hq'.2.2, (closure_mono (C'.para_anti (le_max_left _ _))).trans hn₁⟩
-    choose f r hr h1 h2 h3 h4 using step
-    obtain ⟨q₀, -, hq₀⟩ := hcore.1 0
-    obtain ⟨C₀⟩ := exists_rayCopy hc hq₀
-    let s : ℕ → (Σ q : ℕ, RayCopy c q) × ℕ := fun n => Nat.rec (⟨q₀, C₀⟩, 0) (fun _ x => f x) n
-    have hs : ∀ n, s (n + 1) = f (s n) := fun _ => rfl
-    have hanti : Antitone fun n => closure ((s n).1.2.para (s n).2) := antitone_nat_of_succ_le fun n => closure_mono (h2 (s n))
-    refine ⟨fun n => (s n).1.1, fun n => (s n).1.2, fun n => (s n).2, fun _ => 1, antitone_nat_of_succ_le fun n => h3 (s n), hanti, fun _ => zero_le_one, fun hsum => one_ne_zero ((summable_const_iff _).1 hsum), fun n => ?_⟩
-    have e1 : closure ((s (n + 1)).1.2.para (s (n + 1)).2) ⊆ ball c (r (s n) / 8) := h4 (s n)
-    have e2 : (s (n + 1)).1.2.carrier ⊆ ball c (r (s n) / 8) := (iInter_subset _ (s (n + 1)).2).trans e1
-    have hr' := hr (s n)
-    exact room_of_ball hr' ((h1 (s n)).trans subset_closure) ((hanti (Nat.le_succ (n + 1))).trans e1) diam_nonneg ((diam_mono e2 isBounded_ball).trans ((diam_ball (by positivity)).trans (by linarith)))
+    obtain ⟨q, C, m, r, hC, hr⟩ := exists_sparse h hc hcore.1
+    have hanti : Antitone fun n => closure ((C n).para (m n)) := antitone_nat_of_succ_le fun n => by
+      obtain ⟨h1, h2, h3⟩ := hr n
+      exact (h3.trans ((ball_subset_ball (by linarith)).trans h2)).trans subset_closure
+    refine ⟨q, C, m, fun _ => 1, hC, hanti, fun _ => zero_le_one, fun hsum => one_ne_zero ((summable_const_iff _).1 hsum), fun n => ?_⟩
+    obtain ⟨h1, h2, h3⟩ := hr n
+    have e2 : (C (n + 1)).carrier ⊆ ball c (r n / 8) := (iInter_subset _ (m (n + 1))).trans h3
+    exact room_of_ball h1 (h2.trans subset_closure) ((hanti (Nat.le_succ (n + 1))).trans h3) diam_nonneg ((diam_mono e2 isBounded_ball).trans ((diam_ball (by positivity)).trans (by linarith)))
   · intro h
     rw [Research.locallyConnectedSpace_iff_pointwise]
     rintro ⟨c, hc⟩

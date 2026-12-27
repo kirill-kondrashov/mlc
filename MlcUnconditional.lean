@@ -21,6 +21,9 @@ import MlcUnconditional.OwnCopies
 import MlcUnconditional.OwnConverse
 import MlcUnconditional.GapCopies
 import MlcUnconditional.RayCore
+import MlcUnconditional.RayRings
+import MlcUnconditional.Lemniscates
+import MlcUnconditional.RecordArgument
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -70,6 +73,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `RayCrossing.lean`, `RayTransfer.lean` | the deep parameter pieces of a copy by rays of period `q` do not cross rays of a period `< q`; so puzzle periods pass to the center, and two copies have few common points |
 | `GapSequence.lean`, `GapCopies.lean` | **copies by rays with a large gap in the periods are small**: `finite_large` and `shrinks_of_fast_levels` for the copies by rays; import nothing of the external project |
 | `RayCore.lean` | **what is left, by rays**: the parameters without fast levels, described by their puzzle periods, and one inequality between copies at them, equivalent to MLC; imports nothing of the external project |
+| `RayRings.lean` | rings around copies by rays with moduli of divergent sum give local connectivity, with no rigidity theorem; what is left in two parts, the bounded types and the others; imports nothing of the external project |
+| `Lemniscates.lean` | rings between level sets of holomorphic functions of the parameter: nested ones of bounded degree around copies give local connectivity; imports nothing of the external project |
+| `RecordArgument.lean` | the last step of the a priori bounds of Dudko and Lyubich, as a statement on sequences; imports only Mathlib |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
@@ -154,6 +160,10 @@ end MLC
 #print axioms MLC.Necklace.locallyConnectedAt_of_fast
 #print axioms MLC.Necklace.locallyConnectedSpace_iff_rayCoreLink
 #print axioms MLC.Necklace.locallyConnectedAt_of_room
+#print axioms MLC.Necklace.locallyConnectedAt_of_rings
+#print axioms MLC.Necklace.locallyConnectedSpace_iff_links
+#print axioms MLC.Necklace.locallyConnectedAt_of_lemniscates
+#print axioms MLC.Records.eventually_le_of_records
 #print axioms MLC.Necklace.rayCoreLink
 #print axioms MLC.Quadratic.RayCopy.exists_two_centers
 #print axioms MLC.Necklace.diam_sq_le_of_room

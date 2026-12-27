@@ -76,6 +76,9 @@ no tuning maps, and no difference between primitive and satellite copies. New to
 The core by rays is larger than the core of `CoreLink`: the satellite nests with long bounded windows are in it, because the rigidity theorem is not used. So the open part is now one statement in our own words, and Kurik's rigidity is a special case that can be proved separately (it would make the core smaller).
 As a test: the statement follows from the external proof (`rayCoreLink` in `Links.lean`).
 
+**The rigidity theorem is not needed as such** (`RayRings.lean`, plan: [`bounded_satellites.md`](bounded_satellites.md)). Rings of bounded energy between parameter pieces of copies give local connectivity directly (`locallyConnectedAt_of_rings`). `locallyConnectedSpace_iff_links`: MLC is `BoundedLink` (rings at the bounded types) and `UnboundedLink` (the rest of the core), 0 external lines.
+What is still missing for the bounded types: the a priori bounds, and their transfer to the parameter plane with a constant that does not depend on the level.
+
 **A consequence that MLC does not give** (`Decay.lean`): room with one constant at all levels gives geometric decay, `diam(K_n)² ≤ (1 + C) θⁿ diam(M)²`, `C = 2π/κ`, `θ = C/(1 + C)`.
 
 Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).
