@@ -38,7 +38,7 @@ renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
 by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
 primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have levels of large period with respect to the levels before, or
-long windows of satellite levels with bounded periods. What is left is one inequality between the diameter of a copy and the area around it. All the proofs are formalized in Lean~4.
+long windows of satellite levels with bounded periods. What is left is one inequality between the diameter of a copy and the area around it. If it holds with one constant, the diameters decrease geometrically. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -362,6 +362,29 @@ If the constants exist, the pieces shrink to $c$ as before, and $M$ is locally c
 
 This equivalence shows that the statement is not easier than MLC. Its proof in Lean uses nothing of~\cite{Kur26}.
 
+\subsection*{Small copies by rays}
+Small copies can be defined without tuning maps. Let $\Gamma$ be a finite graph of periodic rays as in Theorem~\ref{thm:bridge}, let $q$ be the least number such that $f_c^q(0)$ is in the critical piece of every depth, and let $P_n(c)$ be the component at $c$ of the set of the parameters, in the domain where the rays of $\Gamma$ land in the
+same pattern, whose critical value is in the domain of depth $n$ of the puzzle. We call $K_q(c)=\bigcap_n\overline{P_n(c)}$ a \emph{copy by rays} of period $q$ at $c$. It is a continuum in $M$ that contains $c$.
+
+\begin{theorem}\label{thm:rays}
+Suppose that at every $c\in M$ that has copies by rays of arbitrarily large period, the diameters of the copies by rays of period $q$ at $c$ tend to $0$ for $q\to\infty$. Then $M$ is locally connected.
+\end{theorem}
+\begin{proof}
+A parameter of $M$ on the frontier of $P_n(c)$ has a critical orbit that falls on a repelling cycle, in a bounded number of steps, or is one of finitely many points that bound the domain of the rays. So $M\cap\partial P_n(c)$ is finite. As $M$ is connected, every component of $M\cap\overline{P_n(c)}$ meets this finite set, so the component of $c$ is a
+neighborhood of $c$ in $M$. If the copy has a small diameter, some piece has one. At the other points of $M$ the periods are bounded, and Theorem~\ref{thm:yoc} applies.
+\end{proof}
+The proof in Lean uses only our library and Mathlib. So in this form the step from the necklace statement to MLC does not depend on~\cite{Kur26} or on Jaswal's work.
+
+\subsection*{Uniform room gives geometric decay}
+The next statement is quantitative, and it does not follow from the local connectivity of $M$.
+\begin{theorem}\label{thm:decay}
+Let $\kappa>0$, and let a nest satisfy \eqref{eq:core} with $\kappa_n=\kappa$ for all $n\ge0$, where $K_0=M$. Put $C=2\pi/\kappa$ and $\theta=C/(1+C)$. Then $(\diam K_n)^2\le(1+C)\,\theta^n(\diam M)^2$.
+\end{theorem}
+\begin{proof}
+Let $d_n=\diam K_n$. The sum of \eqref{eq:core} over the levels from $n$ on gives $\kappa\sum_{m>n}d_m^2\le2\area K_n\le2\pi d_n^2$. So $T_n=\sum_{m\ge n}d_m^2$ satisfies $T_{n+1}\le C(T_n-T_{n+1})$, that is, $T_{n+1}\le\theta T_n$, and $d_n^2\le T_n\le\theta^nT_0\le\theta^n(1+C)d_0^2$.
+\end{proof}
+By (F1) this holds with one $\kappa$ for all nests of primitive copies. Hence there are $A$ and $\lambda<1$ such that every primitive copy at level $n$ of such a nest has diameter at most $A\lambda^n$, and a nest of primitive copies has at most $O(\log(1/\delta))$ copies of diameter $\ge\delta$. For types of bounded period the geometric decay is known from the renormalization theory of Lyubich~\cite{Lyu99}. The uniform form for all nests of primitive copies is an easy consequence of Jaswal's theorem; a short search of the literature did not find it stated.
+
 \subsection*{The constant, numerically}
 For $K=M$ the largest distance of a point of $K$ from the center of the main component is $4\,r(H)$, at $c=-2$. This value is not enough for all primitive copies: for the $250$ copies of periods $3$ to $9$ that we measured in double precision, the ratio for the tip, the point that corresponds to $-2$, is between $3.70$ and $4.18$, and it
 is larger than $4$ for $68$ of them. The largest value is at the center $0.4130+0.1528i$ of period $9$. This is evidence and not a proof.
@@ -397,6 +420,8 @@ Theorem \ref{thm:comp} & \lean{MLC.Necklace.statement_iff_finite}, \lean{satelli
  & \lean{MLC.Necklace.shrinks_of_level_bound}, \lean{Model.exists_model} \\
 Theorem \ref{thm:deep} & \lean{MLC.Necklace.shrinks_of_charts} \\
 Theorem \ref{thm:core} & \lean{MLC.Necklace.statement_of_coreLink} \\
+Theorem \ref{thm:rays} & \lean{MLC.Quadratic.locallyConnectedSpace_of_rayNecklace} \\
+Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
 Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
@@ -438,6 +463,7 @@ attention (issue 101) and reviewed a part of the repository (pull request 102); 
 \bibitem[KKL26]{KKL26} J.~Kahn, A.~Kapiamba and M.~Lyubich, \emph{MLC for parabolically bounded primitive renormalization}, \href{https://arxiv.org/abs/2606.27272}{arXiv:2606.27272}.
 \bibitem[Kon26]{Kon26} K.~Kondrashov, \emph{mlc}, Lean~4 development, 2026, \url{https://github.com/kirill-kondrashov/mlc}.
 \bibitem[Kur26]{Kur26} K.~Kurik, \emph{mandelbrot-mlc}, Lean~4 development, 2026, commit \texttt{1927e00d}, \url{https://github.com/KaarelKurik/mandelbrot-mlc}.
+\bibitem[Lyu99]{Lyu99} M.~Lyubich, \emph{Feigenbaum--Coullet--Tresser universality and Milnor's hairiness conjecture}, Ann. of Math. (2) \textbf{149} (1999), 319--420, \href{https://arxiv.org/abs/math/9903201}{arXiv:math/9903201}.
 \bibitem[Lev09]{Lev09} G.~Levin, \emph{Multipliers of periodic orbits of quadratic polynomials and the parameter plane}, Israel J. Math. (2009), \href{https://arxiv.org/abs/math/0702011}{arXiv:math/0702011}.
 \bibitem[Lev11]{Lev11} G.~Levin, \emph{Rigidity and non local connectivity of Julia sets of some quadratic polynomials}, Comm. Math. Phys. \textbf{304} (2011), 295--328, \href{https://arxiv.org/abs/0710.4406}{arXiv:0710.4406}.
 \bibitem[McM94]{McM94} C.~T.~McMullen, \emph{Complex Dynamics and Renormalization}, Ann. of Math. Stud. 135, Princeton Univ. Press, 1994.

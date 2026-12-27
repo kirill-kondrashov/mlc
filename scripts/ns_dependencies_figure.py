@@ -18,12 +18,13 @@ ROWS = [("Necklace.necklace", "Сама NS, а с ней и MLC"),
         ("Necklace.statement_of_coreLink", "CoreLink ⇒ NS"),
         ("Necklace.necklace_iff_locallyConnected", "NS ⇔ MLC"),
         ("Necklace.finite_large", "Больших копий конечное число"),
+        ("Quadratic.locallyConnectedSpace_of_rayNecklace", "NS (копии лучами) ⇒ MLC"),
         ("Detached.locallyConnectedSpace_iff_detachedLink", "DetachedLink ⇔ MLC"),
         ("Covering.area_le_of_multiplicity", "Covering Lemma, шаг 3"),
         ("Quadratic.one_sided_inequality", "Одностороннее неравенство"),
         ("Necklace.Model.exists_model", "Модель: компактности мало")]
 COLS = [("примитивные\nкопии", ("MLC.Bd.primitive_sizes₁", "MLC.theorem31_min"), BAD), ("сателлиты", ("MLC.Wr.sizeW",), BAD), ("нейтральные\nциклы", ("MLC.Quad.prop_9_2",), BAD),
-        ("жёсткость\n(Курик)", ("MLC.waveBd",), COPY), ("другой код\nКурика", ("external/MLC",), COPY)]
+        ("жёсткость\n(Курик)", ("MLC.waveBd", "MLC.Free.waveBd"), COPY), ("другой код\nКурика", ("external/MLC",), COPY)]
 
 
 def read(path):
@@ -51,16 +52,16 @@ def first(pdf):
     box(ax, 47, 68, 47, 12, "NS ⇔ MLC", "доказано в Lean вместе с внешними частями", COPY, 14)
     box(ax, 5, 42, 40, 15, "1. Примитивные копии", "|x − a| ≤ C · r\nв глубине: линейное усиление", BAD)
     box(ax, 50.5, 42, 40, 15, "2. Сателлиты", "размер на рекордах периода;\nдо Ясвала случай был открыт", BAD)
-    box(ax, 96, 42, 40, 15, "3. Нейтральные циклы", "скрытая: внутри классических фактов,\nнужна даже определению копий", BAD)
+    box(ax, 96, 42, 40, 15, "3. Нейтральные циклы", "скрытая зависимость:\nубрана 27 декабря", OK)
     for x, y in ((25, 58), (70.5, 58), (116, 58)):
         arrow(ax, (x, y), (70.5 + (x - 70.5) * .35, 67.4), BAD)
     ax.text(5, 36.3, "Чем заменяем", fontsize=13, weight="bold")
     box(ax, 5, 18, 40, 15, "Covering Lemma, затем Кан", "3 шага из 5 в Lean,\nдальше частные случаи", OK)
     box(ax, 50.5, 18, 40, 15, "Готового пути нет", "открытая задача 4.3 в обзоре Дудко", MUT)
-    box(ax, 96, 18, 40, 15, "Факт Дуади и Хаббарда", "классика; место замены найдено,\nдоказательства в Lean пока нет", MUT)
+    box(ax, 96, 18, 40, 15, "Факт Дуади и Хаббарда", "передоказан у нас;\n472 утверждения пересобраны", OK)
     for x in (25, 70.5, 116):
         arrow(ax, (x, 33.4), (x, 41.4), MUT, lw=1.4)
-    ax.text(5, 9.5, "Обходной путь: DetachedLink, то же неравенство для кусков, которые выбираем сами. Там нет ни Ясвала, ни Курика,\\nно доказать его пока нечем: оно равносильно MLC.".replace("\\n", "\n"), fontsize=11.5, va="center", linespacing=1.5)
+    ax.text(5, 9.5, "Совсем без Ясвала и Курика: NS ⇒ MLC для копий, заданных лучами, и DetachedLink ⇔ MLC.\\nСамо сжатие копий без оценок пока не доказано.".replace("\\n", "\n"), fontsize=11.5, va="center", linespacing=1.5)
     pdf.savefig(f)
     plt.close(f)
 
@@ -80,7 +81,7 @@ def second(pdf, data):
     for name, title in ROWS:
         d = data[name]
         free = not d["uses"] & {k for _, ks, _ in COLS for k in ks}
-        ax.add_patch(FancyBboxPatch((4, y - 2.75), 133, 5.5, boxstyle="round,pad=0,rounding_size=.8", fc=SOFT[OK] if free else "#ffffff", ec="none"))
+        ax.add_patch(FancyBboxPatch((4, y - 2.55), 133, 5.1, boxstyle="round,pad=0,rounding_size=.8", fc=SOFT[OK] if free else "#ffffff", ec="none"))
         ax.text(6, y, title, fontsize=11.8, va="center", weight="bold" if free else "normal")
         for x, (_, ks, c) in zip(xs, COLS):
             if d["uses"] & set(ks):
@@ -88,15 +89,15 @@ def second(pdf, data):
             else:
                 ax.plot(x, y, "o", mfc="none", mec=REST, ms=9)
         ax.text(129, y, f"{d['lines']:,}".replace(",", " ") if d["lines"] else "0", fontsize=11, ha="center", va="center", color=INK if d["lines"] else OK, weight="normal" if d["lines"] else "bold")
-        ax.plot([4, 137], [y - 2.95] * 2, color=REST, lw=.8)
-        y -= 5.95
-    ax.text(6, 6.2, "Закрашенный кружок: зависит. Зелёные строки не зависят ни от Ясвала, ни от Курика.\n«Нейтральные циклы» есть во всех строках, где есть копии: это и есть скрытая зависимость.", fontsize=11.3, va="center", linespacing=1.5)
+        ax.plot([4, 137], [y - 2.72] * 2, color=REST, lw=.8)
+        y -= 5.45
+    ax.text(6, 6.2, "Закрашенный кружок: зависит. Зелёные строки не зависят ни от Ясвала, ни от Курика.\n«Нейтральные циклы» остались только там, где берутся сами оценки размера. Мелкий остаток: под NS ⇔ MLC ещё 19 объявлений\nКурика ссылаются на тексты Ясвала. Это определения, короткие классические леммы и карты сателлитных компонент.", fontsize=11.3, va="center", linespacing=1.5)
     pdf.savefig(f)
     plt.close(f)
 
 
 def third(pdf):
-    f = page("Скрытая зависимость: как она проникает и как её убрать", "Утверждение 9.2 из препринта Ясвала о почти нейтральных циклах (prop_9_2)")
+    f = page("Скрытая зависимость: как она проникала и как убрана", "Утверждение 9.2 из препринта Ясвала о почти нейтральных циклах (prop_9_2)")
     ax = canvas(f)
     box(ax, 6, 62, 38, 14, "prop_9_2 (Ясвал)", "радиус один и тот же\nдля всех периодов", BAD)
     box(ax, 56, 69, 34, 9.5, "exists_sheet", "", COPY)
@@ -115,9 +116,9 @@ def third(pdf):
     ax.add_patch(FancyBboxPatch((6, 31.5), 129, 13, boxstyle="round,pad=0,rounding_size=1.1", fc=SOFT[OK], ec=OK, lw=1.8))
     ax.text(8.5, 38, "Пусть у z² + c есть цикл с множителем l, |l| = 1, l ≠ 1. Тогда около l есть голоморфная взаимно\nоднозначная функция Ψ, Ψ(l) = c, и у z² + Ψ(λ) есть цикл того же периода с множителем λ.", fontsize=12, va="center", linespacing=1.55)
     ax.text(6, 25.5, "Радиус может зависеть от цикла, равномерность Ясвала здесь лишняя. Это факт Дуади и Хаббарда.", fontsize=11.5, va="center")
-    ax.text(6, 18.5, "Порядок работы", fontsize=13, weight="bold", va="center")
-    ax.text(6, 10, "1. Доказать этот факт в Lean на нашей библиотеке.     2. Передоказать на нём exists_sheet и word_of_par.\n3. Автоматически пересобрать всё, что от них зависит, как уже сделано для жёсткости (Rigidity.lean).", fontsize=11.5, va="center", linespacing=1.55)
-    ax.text(135, 18.5, "Состояние: не убрана", fontsize=12.5, weight="bold", color=BAD, va="center", ha="right")
+    ax.text(6, 18.5, "Что сделано", fontsize=13, weight="bold", va="center")
+    ax.text(6, 10, "1. Факт доказан в Lean (Transversality, NeutralCharts).     2. На нём передоказаны exists_sheet и word_of_par.\n3. Программа пересобрала 472 утверждения, которые от них зависят; каждое снова проверено ядром Lean.", fontsize=11.5, va="center", linespacing=1.55)
+    ax.text(135, 18.5, "Состояние: убрана", fontsize=12.5, weight="bold", color=OK, va="center", ha="right")
     pdf.savefig(f)
     plt.close(f)
 
