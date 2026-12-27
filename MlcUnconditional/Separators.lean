@@ -144,7 +144,8 @@ lemma exists_dist_eq {E : Set M} (hE : IsPreconnected E) {c p : M} (hp : p ∈ E
 
 /-- **Large copies come near every point of a continuum in a nest that does not shrink.** -/
 theorem accumulation_at {S : Set T.P} {δ : ℝ} (hδ : 0 < δ) (hS : {i ∈ S | δ ≤ diam (T.copy [i])}.Infinite) :
-    ∃ (l : ℕ → T.P) (A : Set M), A ⊆ ⋂ n, T.copy (T.pre l n) ∧ IsPreconnected A ∧ A.Nonempty ∧ δ ≤ diam A ∧
+    ∃ (l : ℕ → T.P) (A : Set M), A ⊆ ⋂ n, T.copy (T.pre l n) ∧ IsClosed A ∧ IsPreconnected A ∧ A.Nonempty ∧ δ ≤ diam A ∧
+      (∀ a ∈ A, ∀ b ∈ A, Research.LocallyConnectedAtSet M a → Research.LocallyConnectedAtSet M b → a = b) ∧
       ∀ c ∈ A, ∀ V ∈ 𝓝 c, ∀ J : Set T.P, J.Finite → ∃ i ∈ S, i ∉ J ∧ δ ≤ diam (T.copy [i]) ∧ (T.copy [i] ∩ V).Nonempty := by
   set I := {i ∈ S | δ ≤ diam (T.copy [i])} with hI
   have hne : NeBot (cofinite ⊓ 𝓟 I) := cofinite_inf_principal_neBot_iff.2 hS
@@ -163,7 +164,8 @@ theorem accumulation_at {S : Set T.P} {δ : ℝ} (hδ : 0 < δ) (hS : {i ∈ S |
     induction n with
     | zero => simp [TuningData.pre, L]
     | succ n ih => rw [T.pre_add, ih]; rfl
-  refine ⟨l, limitSet 𝒰, subset_iInter fun n => by rw [hL]; exact (L n).2, isPreconnected_limitSet, limitSet_nonempty, hdiam, fun c hc V hV J hJ => ?_⟩
+  refine ⟨l, limitSet 𝒰, subset_iInter fun n => by rw [hL]; exact (L n).2, isClosed_limitSet, isPreconnected_limitSet, limitSet_nonempty, hdiam,
+    fun a ha b hb ha' hb' => eq_of_locallyConnectedAt h𝒰 ha hb ha' hb', fun c hc V hV J hJ => ?_⟩
   obtain ⟨i, ⟨h1, h2⟩, h3⟩ := ((hIU.and (hfin J hJ)).and (hc V hV)).exists
   exact ⟨i, h1.1, h2, h1.2, h3⟩
 
@@ -177,7 +179,7 @@ def Separated (S : Set T.P) : Prop := ∀ l : ℕ → T.P, ¬ Tendsto (fun n => 
 theorem finite_large_of_separated {S : Set T.P} (hS : Separated S) {δ : ℝ} (hδ : 0 < δ) : {i ∈ S | δ ≤ diam (T.copy [i])}.Finite := by
   have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
   by_contra h
-  obtain ⟨l, A, hA, hAc, ⟨c, hc⟩, hAd, hacc⟩ := accumulation_at hδ h
+  obtain ⟨l, A, hA, -, hAc, ⟨c, hc⟩, hAd, -, hacc⟩ := accumulation_at hδ h
   obtain ⟨s, hs, C, hC, V, hV, J, hJ, hsep⟩ := hS l (fun h' => by
     obtain ⟨n, hn⟩ := (h'.eventually (gt_mem_nhds hδ)).exists
     exact absurd (hAd.trans (diam_mono (hA.trans (iInter_subset _ n)) isBounded_of_compactSpace)) (not_le.2 hn)) c (hA hc)

@@ -37,7 +37,7 @@ connectivity of $M$, and neither direction uses an estimate of the size of a cop
 renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2^{-n})$ of the root of the copy. For the converse we show that the return time of the critical puzzle pieces of any finite graph of periodic
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
 by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
-primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have satellite levels of large period with respect to the levels before, or
+primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have levels of large period with respect to the levels before, or
 long windows of satellite levels with bounded periods. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
@@ -283,23 +283,30 @@ continua $A$ lies in one of them. Inside this copy the same argument applies to 
 
 So Theorem~\ref{thm:fast}(a) holds for the levels of every family of prime types, primitive or not, that does not accumulate on a nest that does not shrink; and NS implies that only finitely many prime copies have diameter at least $\delta$.
 
-\begin{theorem}\label{thm:satnest}
-\textup{(a)} If infinitely many primitive prime copies have diameter at least $\delta>0$, there is a nest whose levels are all satellite and whose intersection has diameter at least $\delta$.
+\begin{theorem}\label{thm:large}
+\textup{(a)} For every $\delta>0$ only finitely many prime copies have diameter at least $\delta$.
 
-\textup{(b)} If every nest whose levels are all satellite shrinks, then only finitely many prime copies have diameter at least $\delta$, for every $\delta>0$, and Theorem~\ref{thm:fast}(a) holds with levels of any type.
+\textup{(b)} Theorem~\ref{thm:fast}(a) holds with levels of any type: there is a function $Q(v,k)$ such that a nest shrinks if for every $k$ it has a level, primitive or satellite, whose relative period is at least $Q(v,k)$, where $v$ is the sequence of the levels before it.
 \end{theorem}
 \begin{proof}[Outline]
-By Theorem~\ref{thm:acc}(b) it is enough that the large primitive copies do not accumulate on a nest with a primitive level. Let $c$ be in the intersection of such a nest, let $n$ be the period of the level before a primitive one, and $P$ the period of the primitive one.
-Take the graph of the rays that land at the cycle of the point $\alpha$ of the level of period $n$. The small Julia sets of period $P$ are disjoint and are not cut by the graph; it follows that from some depth $m$ on the closed critical puzzle piece does not meet the graph below its potential.
-Let $q$ be the first return time of the critical pieces, so $q\mid P$. A primitive copy $K$ near $c$, with finitely many exceptions, has a large period, so its small Julia sets are not cut either; for a parameter $x\in K$ the point $f_x^q(0)$ leaves the nest of the critical pieces at a depth $h$. Let $t\ge h+q$ be the first
-time at which the piece of depth $m$ of $f_x^{t}(x)$ does not touch the graph. Between $h+q$ and $t$ the orbit does not come back to the critical piece of depth $m$, so the number of critical returns up to $t$ is at most $2m+q+2$, for every $h$. Hence $x\mapsto f_x^{t}(x)$ takes every value at most $2^{2m+q+2}$ times on the
-parameter piece of $K$ off $M$, in the coordinate of $\mathbb C\setminus M$, and its Dirichlet energy over the part that is sent to a fixed compact set is bounded, with one constant for all $K$. A cut-off of this map is a function that is $1$ on $K$ and $0$ on the intersection of the nest, with energy at most $C$. A function that is $1$ on
-one continuum and $0$ on another, both crossing $a<|z-c|<b$, has energy at least $\log(b/a)/2\pi$. So $K$ cannot be large and come near to $c$. Part (b) follows with Theorem~\ref{thm:sat}.
+(b) follows from (a) as in Theorem~\ref{thm:fast}, and by Theorem~\ref{thm:sat} it is enough to prove (a) for primitive copies. Suppose that infinitely many are large. As in the proof of Theorem~\ref{thm:acc}, they accumulate on a continuum $A\subset F$, and $M$ is not locally connected at some $c\in A$.
+
+\emph{Energy.} A function that is $1$ on one continuum and $0$ on another, both crossing $a<|z-c|<b$, has Dirichlet energy at least $\log(b/a)/2\pi$. So it is enough to find for the copies $K$ near $c$ functions that are $1$ on $K$ and $0$ on $A$, near $c$, with one bound for the energy.
+
+\emph{Two graphs.} There is a finite graph $G$ of periodic rays of $f_c$, landing at repelling points, that separates $0$ from $f_c(0)$. As $M$ is not locally connected at $c$, some $f_c^q(0)$, $q>1$, is in all critical puzzle pieces of $G$, by Theorem~\ref{thm:yoc}; take the least $q$. Let $p$ be the period of the rays of $G$. Add to $G$ rays that separate $0$
+from $f_c^p(0)$, and call the result $J$. Let $P$ be the rays of $J$ that land at the landing points of $G$; they are fixed by $p$ doublings. From some depth $m$ on the following holds. (i) The critical piece of $J$ is not the piece next to a ray of $P$: else $f_c^p(0)$ would be in all critical pieces. (ii) No piece of $J$ is next to a ray of $P$ and next to another ray:
+else the inverse branches of an iterate of $f_c$ on the piece would tend to two landing points. Both properties hold for the parameters near $c$ at the depth $m$.
+
+\emph{The time.} Let $x$ be a point of $K$. If the period of $K$ is large, the small Julia sets of $f_x$ are disjoint from the graphs, and $f_x^q(0)$ is in the critical piece of $G$ of a depth $h$ and not in that of depth $h+1$. Let $t\ge h+q$ be the first time at which $f_x^t(x)$ is in the critical piece of $G$ of depth $m$. If it is not next to a ray of $P$, keep $t$ and the
+graph $G$. Otherwise increase $t$ until it is not, and take the graph $J$; by (ii) the value is then not next to any ray of $J$. The number of critical returns up to $t$ is at most $2m+q+2$, for every $h$: before the time $h+q$ this is a count for the pieces of $G$, which contain those of $J$, and after it there is no return, by the choice of $t$ and by (i).
+
+\emph{The functions.} So $x\mapsto f_x^t(x)$ takes every value at most $2^{2m+q+2}$ times on the parameter piece of $K$ off $M$, in the coordinate of $\mathbb C\setminus M$. Over $K$ its values are in a compact set off the graph, the same for all $K$. This bounds the energy of a cut-off of the map, with one constant for all $K$. The cut-off is $1$ on $K$; it is $0$ on $A$ near $c$,
+because there $f^q(0)$ is in the critical pieces of all depths, and the parameter piece is defined at a depth larger than $h$.
 \end{proof}
 
-The shrinking of the decorations of a copy is a theorem of Dudko~\cite{Dud10}, which has no exception for satellite nests; separating from the next copy of the nest is an idea of that paper. The proof there moves annuli to the parameter plane by holomorphic motions. We have formalized only the case above.
+Theorem~\ref{thm:large} is close to the theorem of Dudko~\cite{Dud10} that for a given copy only finitely many decorations have diameter at least $\delta$. The two cases for the time $t$ correspond to a lemma of that paper, where a point of a renormalization domain is away from its vertices or near one of them. The proof there moves annuli to the parameter plane by holomorphic motions.
 
-Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither part treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no levels of these kinds.
+Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
 Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
 
 \section{The formal proof}
@@ -323,8 +330,7 @@ Theorem \ref{thm:sat} & \lean{MLC.Necklace.diam_satellite_le} \\
 Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
 Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
 Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
-Theorem \ref{thm:satnest} & \lean{MLC.Necklace.exists_satellite_nest} \\
- & \lean{MLC.Necklace.shrinks_of_satellite_nests} \\
+Theorem \ref{thm:large} & \lean{MLC.Necklace.finite_large}, \lean{shrinks_of_fast_levels} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -332,7 +338,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc} and \ref{thm:satnest} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc} and \ref{thm:large} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.

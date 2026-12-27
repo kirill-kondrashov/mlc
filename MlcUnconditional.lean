@@ -9,6 +9,7 @@ import MlcUnconditional.Primitive
 import MlcUnconditional.Separators
 import MlcUnconditional.EnergyFamily
 import MlcUnconditional.PrimitiveNests
+import MlcUnconditional.LargeCopies
 import MlcUnconditional.Problems
 
 /-!
@@ -33,7 +34,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Primitive.lean` | the same for prime copies of any type, by the denominator of the limb; large prime copies accumulate only on a nest that does not shrink |
 | `Separators.lean` | copies with separating functions of bounded energy cannot be large near a nest that does not shrink; so nests with fast levels from such a family shrink |
 | `ReturnCount.lean`, `EnergyFamily.lean` | the number of critical returns after the orbit leaves a periodic nest is bounded; one energy bound for a family of parameter domains |
-| `AlphaCycle.lean`, `PrimitiveGraph.lean`, `PrimitiveNests.lean` | large primitive copies do not accumulate on a nest with a primitive level; so if the satellite nests shrink, all nests with fast levels shrink |
+| `AlphaCycle.lean`, `PrimitiveGraph.lean`, `PrimitiveNests.lean` | large primitive copies do not accumulate on a nest with a primitive level; the first case, contained in `LargeCopies.lean` |
+| `TwoGraphs.lean`, `Frame.lean`, `FrameTimes.lean` | two graphs of rays at a parameter where the puzzle does not shrink, and the time at which the orbit is away from them |
+| `LargeCopies.lean` | **only finitely many prime copies are large, and all nests with fast levels shrink**, with levels of any type; no hypothesis and no estimate of the size of the copies |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -87,6 +90,9 @@ end MLC
 #print axioms MLC.Necklace.exists_satellite_nest
 #print axioms MLC.Necklace.finite_large_of_satellite_nests
 #print axioms MLC.Necklace.shrinks_of_satellite_nests
+#print axioms MLC.Necklace.exists_frame
+#print axioms MLC.Necklace.finite_large
+#print axioms MLC.Necklace.shrinks_of_fast_levels
 #print axioms MLC.Necklace.shrinks_of_rings
 #print axioms MLC.Necklace.locallyConnected_of_divergentRings
 #print axioms MLC.Necklace.divergentRings_iff

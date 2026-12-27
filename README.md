@@ -24,7 +24,8 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **Hard nests with long bounded windows shrink**, among them satellite nests with slowly growing periods and any p/q | [`shrinks_of_windows`, `exists_slow_growth`](MlcUnconditional/Windows.lean) | no |
 | **Nests with fast satellite levels shrink**: infinitely many levels whose period is large with respect to the levels before; a satellite copy of the main cardioid of period q has diameter ≤ 9/q | [`shrinks_of_fast`, `diam_satellite_le`](MlcUnconditional/Fast.lean) | no |
 | **The same for primitive levels**, if they are in limbs of large denominator, or in a family that does not accumulate on a nest that does not shrink; infinitely many large prime copies can accumulate only there | [`shrinks_of_den`, `accumulation`, `shrinks_of_tame`](MlcUnconditional/Primitive.lean) | no |
-| **If the purely satellite nests shrink, all nests with fast levels shrink**, with levels of any type, and only finitely many prime copies are large. Large primitive copies do not accumulate on a nest with a primitive level; a part of [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), proved here [by energy](docs/plans/separating_rings.md) | [`shrinks_of_satellite_nests`, `exists_satellite_nest`](MlcUnconditional/PrimitiveNests.lean) | no |
+| **All nests with fast levels shrink**, with levels of any type: infinitely many levels whose period is large with respect to the levels before | [`shrinks_of_fast_levels`](MlcUnconditional/LargeCopies.lean) | no |
+| **Only finitely many prime copies have diameter ≥ δ**, for every δ > 0. This is close to [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), with a proof [by energy](docs/plans/separating_rings.md) in place of holomorphic motions | [`finite_large`, `exists_frame`](MlcUnconditional/LargeCopies.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
@@ -37,7 +38,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 59 main statements, or all 3,404 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 58 main statements, or all 3,396 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
@@ -106,7 +107,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 |---|---|---|
 | satellite, bounded periods | solved | proved here, from Kurik's rigidity theorem |
 | satellite, unbounded periods | 4.3 | slow growth and fast growth are proved here; the growth between them is open |
-| infinitely many primitive levels | 4.4, and the classes solved on paper | fast levels of tame families are proved here, and all fast levels follow from Problem 4.3 (satellite nests); the rest is open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
+| infinitely many primitive levels | 4.4, and the classes solved on paper | fast levels of every type are proved here; the rest is open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
 
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.

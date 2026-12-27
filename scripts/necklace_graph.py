@@ -60,20 +60,19 @@ MAIN = {
     N + "diam_satellite_le": "satellite copy of period q: ≤ 9/q",
     N + "shrinks_of_den": "levels in limbs of large denominator ⇒ shrinks",
     N + "diam_le_den": "prime copy in a p/q-limb: ≤ 9/q",
-    N + "accumulation": "large copies accumulate on a bad nest",
+    N + "accumulation_at": "large copies accumulate on a bad nest",
     N + "shrinks_of_tame": "fast levels of a tame family ⇒ shrinks",
-    N + "shrinks_of_separated": "separated fast levels ⇒ shrinks",
+    N + "shrinks_of_fast_levels": "fast levels of any type ⇒ shrinks",
+    N + "finite_large": "finitely many prime copies are large",
+    N + "SeparatedAt.not_accumulate": "separated copies are not large",
+    N + "Frame.separatedAt_primitive": "separating functions of bounded energy",
+    N + "Frame.exists_time": "a time away from the graph, few returns",
+    N + "exists_frame": "two graphs of rays where M is not l.c.",
+    Q + "landing_eq_of_corners": "rays with the same corners land together",
     N + "log_le_energy": "energy ≥ log(b/a)/2π",
-    N + "Separated": "separating functions of bounded energy",
-    N + "shrinks_of_domains": "parameter domains ⇒ fast levels shrink",
-    N + "Domains": "OPEN: parameter domains near bad nests",
-    N + "shrinks_of_satellite_nests": "satellite nests shrink ⇒ all fast levels shrink",
-    N + "exists_satellite_nest": "large primitive copies ⇒ a bad satellite nest",
-    N + "domainsAt_of_primitive": "domains near a nest with a primitive level",
-    N + "not_touch": "critical pieces do not touch the rays at α",
     N + "ParaFamily.exists_separator": "one energy bound for many domains",
     N + "paraFamily_of_pieces": "parameter pieces of many centres",
-    Q + "critCount_le": "critical returns are bounded",
+    Q + "critCount_le_of_subset": "critical returns are bounded",
     N + "root_mem_of_meets": "a root separates two copies",
     N + "sierpinski": "theorem of Sierpiński on continua",
     N + "finite_large_of_statement": "NS ⇒ finitely many large copies",
@@ -89,7 +88,7 @@ MAIN = {
 # Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
 KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
 KURIK_NAMES = {N + "rigidity_of_satellite"}
-OPEN = {N + "DivergentFat", N + "DivergentRings", N + "Domains"}
+OPEN = {N + "DivergentFat", N + "DivergentRings"}
 
 
 def load(path: str | None) -> dict:

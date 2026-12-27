@@ -66,8 +66,10 @@ taken from the literature. New is that the hypothesis is proved in Lean, with a 
 
 * **`exists_satellite_nest`** (`MlcUnconditional/PrimitiveNests.lean`): if infinitely many primitive prime copies have diameter `≥ δ`, there is a *purely satellite* nest that does not shrink. So `shrinks_of_satellite_nests`: if the satellite nests shrink,
   only finitely many prime copies are large, and all nests with fast levels, of any type, shrink. The proof is by separating functions of bounded energy, see [`separating_rings.md`](separating_rings.md).
+* **`finite_large`, `shrinks_of_fast_levels`** (`MlcUnconditional/LargeCopies.lean`): the same without the hypothesis on the satellite nests. For every `δ > 0` only finitely many prime copies have diameter `≥ δ`, and all nests
+  with fast levels, of any type, shrink. This contains the statements before it, except for the bounds `9/q`.
 
-**What is missing for all fast primitive levels without a hypothesis** is the same at the purely satellite nests ([`separating_rings.md`](separating_rings.md), section 3).
+So the class of fast levels is closed.
 
 ## 5. Topology and K-theory (the owner's question)
 
@@ -103,7 +105,7 @@ writing of this work."
 
 ## 8. Next
 
-1. Large primitive copies near a purely satellite nest: the case that is left of the shrinking of decorations (section 4b). Then all fast levels are done, and every hard nest that is left has, after each word, only finitely many types to choose from.
+1. Done: fast levels of every type (section 4b). So for every hard nest that is left there is a number `k` such that after each word `v` the period of the next level is less than `Q(v, k)`: only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
 3. Satellite levels with growth between slow and fast.
 4. No route to the general case is known to us, apart from the one of Jaswal.
