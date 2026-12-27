@@ -1,7 +1,7 @@
 # Notes for agents and contributors
 
-* **The project is closed (2026-12-26), and the repository will be archived.** MLC is proved in Lean by [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc), which is a dependency here (`MlcUnconditional.lean`, `README.md`).
-  Do not start new work unless the owner asks for it. The notes below are kept as they were.
+* **MLC is proved (Jaswal on paper, Kurik in Lean), and the focus here is the necklace statement.** [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) is a dependency; only `MlcUnconditional/` imports it.
+  The current state is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md). The work on Problems 4.3 and 4.4 is closed; the notes below on its plans are kept as they were.
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).

@@ -496,7 +496,10 @@ CLAIMS: tuple[Claim, ...] = (
         "many windows have a given period, so only finitely many copies are large, and then "
         "every chain is constant or shrinks. Conjecture 1.2 of the survey (the area of a window "
         "is comparable to the square of the diameter of its copy) gives the finiteness by "
-        "packing disjoint cores.",
+        "packing disjoint cores. The equivalence of MLC with the shrinking of all nests of copies of $M$ "
+        "is proved in Lean in both directions (theorem necklace_iff_locallyConnected of the library "
+        "MlcUnconditional), and so is the shrinking itself, with the estimates of the external proof of "
+        "MLC; the finiteness is checked for the primitive copies (theorem finite_large_primitive).",
         "mixed",
         (
             "finite_large_of_fat_cores",

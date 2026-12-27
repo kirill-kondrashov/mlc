@@ -1,0 +1,68 @@
+# Retrospective
+
+What this project was, how near it came, and why it turned away. The dates are those of the commits and of [`ROADMAP.md`](../ROADMAP.md). The records of the working sessions before 22 December 2026 are not
+kept, so for the decisions of 30 November and 12 December the roadmap is the only witness.
+
+## What it was for
+
+The aim was a proof in Lean 4 that the Mandelbrot set M is locally connected (MLC), or at least an exact account of what is missing.
+
+| Time | Phase |
+|---|---|
+| June 2025 to March 2026 | A sketch of a proof with many axioms. The axioms are replaced by proofs one by one. |
+| May to November 2026 | What is left is reduced to two inputs, our operational forms of Problems 4.3 and 4.4 of [Dudko's survey](https://arxiv.org/abs/2512.24171). |
+| 27 November to 2 December | The two problems are split into 237 open statements. **On 30 November the necklace statement is written down.** |
+| 9 and 10 December | Nests of satellite copies: they shrink if infinitely often the next copy is small enough. |
+| 12 to 22 December | Back to Problems 4.3 and 4.4, then rays and wakes in the parameter plane. |
+| 22 to 26 December | Local connectivity at single parameters, then at every parameter without an infinite tower of renormalizations. |
+| 26 and 27 December | We learn of the proof of Jaswal and Kurik. The two are joined, and the necklace statement is proved equivalent to MLC. |
+
+## How near we were
+
+On 30 November the repository had, in one file ([`CopyChains.lean`](../Mlc/Research/CopyChains.lean)) and one paragraph of the roadmap:
+
+* the statement: every nest of little copies of M shrinks to a point;
+* the remark that it is equivalent to MLC, with the right idea for the direction from MLC: "the tuned angles of a window of period p lie within 2⁻ᵖ of the two root angles";
+* the area argument: if the area of the main component is comparable to the square of the diameter of the copy, only finitely many copies are large, and nests shrink.
+
+This is the frame in which the conjecture was closed three weeks later. The proof of Jaswal supplies the hypothesis of the area argument for the primitive copies, and an estimate of the same kind for the satellite copies.
+
+What was missing is the content of the frame:
+
+1. the size of the primitive copies (Jaswal, about 70 pages);
+2. the size of the satellite copies at large periods (Jaswal);
+3. the rigidity of satellite nests with bounded periods (Dudko and Lyubich on paper, Kurik in Lean).
+
+So the question was the right one, and the answer was not in our hands. It is not known whether we would have found it.
+
+## Why we turned
+
+**The verdict of 30 November.** The roadmap says that the finiteness of the large copies "is equivalent to MLC and no shortcut". The first half is true. The second half does not follow. An equivalent statement can be easier to attack,
+because it asks for something else: here for the size of sets in the plane, and not for the degeneration of a dynamical system.
+
+**A borrowed expectation.** The survey expects the size estimate (its Conjecture 1.2) to need the solution of Problem 4.3 first. We took this as a fact and did not look for a direct estimate.
+
+**The turn of 12 December.** The roadmap records a "switch to Problems 4.3 and 4.4" (commit `9b690771`). Its own assessment says that the cost to the first new estimate is "far above one session, and nothing is claimed". The updates that
+followed gave no bound of the kind that the problems ask for.
+
+**Who decided.** The roadmap was written with an AI assistant, which is a co-author of that commit. The verdict and the turn are in its words. The owner's recollection is that the necklace was his line and that the assistant led the work away
+from it. The documents that we have agree with this. The advice was wrong.
+
+**A search that was too narrow.** Jaswal's first preprint appeared on Zenodo on 18 December. Our last search of the literature was on 19 December and covered only arXiv.
+
+## What we would do differently
+
+* **Do not reject a statement because it is equivalent to the goal.** Ask what it lets one estimate.
+* **Test an expectation from the literature** before a plan depends on it.
+* **Write down who decides, and why.** A change of direction needs the owner's word, and the record should name the alternative that is given up.
+* **Give the abandoned line a date for review.** The necklace came back on 19 and 20 December only as numerical evidence for the other problems.
+* **Search beyond arXiv.**
+
+## What remains
+
+* The necklace statement is equivalent to MLC, in Lean, and neither direction uses an estimate of the size of a copy.
+* A criterion that reduces it to fat levels and rigidity by one comparison of areas.
+* A proof of Yoccoz's theorem in the parameter plane by finite graphs of rays, joined to the external proof.
+* The operational forms of Problems 4.3 and 4.4 are satisfied, so that branch is closed. The problems themselves, on uniform bounds, stay open.
+
+**Open:** a proof of the size estimates that is shorter than the known ones, or independent of them. We do not have one.

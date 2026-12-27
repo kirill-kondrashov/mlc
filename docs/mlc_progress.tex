@@ -40,8 +40,8 @@
 \newcommand{\issuenote}{\texttt{docs/\allowbreak issues/\allowbreak 101-\allowbreak satellite-\allowbreak copies-\allowbreak preprint.md}}
 
 \input{docs/mlc_progress_ref.tex}
-\title{Mandelbrot local connectivity in Lean~4:\\ a reduction to Dudko's Problems~4.3 and~4.4}
-\author{Lean formalization status report}
+\title{The Mandelbrot set is locally connected:\\ the necklace statement in Lean~4}
+\author{Report on the project \texttt{kirill-kondrashov/mlc}}
 \date{\today}
 
 
@@ -50,36 +50,91 @@
 
 \begin{abstract}
 \noindent
-\textbf{The conjecture is proved, and this project is closed (26 December 2026).} A Lean~4 proof of MLC without hypotheses, by Kaarel Kurik after preprints of Manvir Jaswal, is
-\href{https://github.com/KaarelKurik/mandelbrot-mlc}{KaarelKurik/mandelbrot-mlc}, registered as
-\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}. The proof on paper is Jaswal's \href{https://doi.org/10.5281/zenodo.25542974}{\emph{The Mandelbrot set is locally connected}} (first version 20~December 2026). The priority is theirs, and this project did not prove the conjecture. What it lacked is the local connectivity of
-\(M\) at the parameters with an infinite tower of renormalizations; MLC is equivalent to this part (\texttt{MissingPart.lean}, \texttt{locallyConnectedSpace\_iff\_missingPart}). The conjecture was closed by a statement of the necklace kind, that is by estimates of the size of the small copies of \(M\), and not by a solution of Problems~4.3 and~4.4;
-this project had the necklace statement on 30~November, judged on the same day that it was no shortcut, and turned to the two problems on 12~December (Section~\ref{sec:wrong-turn}).
-The repository uses their proof as a dependency: \texttt{MlcUnconditional.lean} closes the missing part with it and derives \texttt{LocallyConnectedSpace MLC.mandelbrotSet}, without the two open inputs of the reduction below. The file \texttt{README.md} compares the two proofs and says what was checked and
-which steps this project missed. The rest of the report describes the project as it was when it was closed.
+\textbf{MLC is proved.} The proof on paper is Manvir Jaswal's (\href{https://doi.org/10.5281/zenodo.25542974}{\emph{The Mandelbrot set is locally connected}}, first version 20~December 2026), the proof in
+Lean is Kaarel Kurik's (\href{https://github.com/KaarelKurik/mandelbrot-mlc}{mandelbrot-mlc}, registered as
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1}{PALOMAR-2026-12-25-000167}). The priority is theirs.
 
 \medskip\noindent
-This report documents a Lean~4 formalization that reduces the local connectivity of the Mandelbrot
-set (MLC) to operational forms of the two open problems that Dudko states at the end of
-\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}, Problems~4.3 and~4.4. The reduction is
-checked by the kernel and uses only the three ground axioms of Lean (\texttt{propext},
-\texttt{Quot.sound}, \texttt{Classical.choice}); no \texttt{sorry} or \texttt{admit} occurs. Both
-problems remain open as stated, and no result of this report proves MLC. The repository adds a decomposition of
-the two inputs into fourteen lemmas, a register of the open statements, a library of the classical
-theory that Mathlib lacks, a certified area bound for the non-interior part of the Mandelbrot set, and
-the \emph{necklace statement}, which is equivalent to MLC and whose towers of centers have a
-measured analytic form. Section~\ref{sec:main} lists the results with links to the Lean source;
-the appendices hold the generated tables.
+\textbf{What this project proves.} The necklace statement, that the little copies of \(M\) shrink along every nest, is equivalent to the local connectivity of \(M\). Neither direction uses an estimate of the
+size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are theorems of Jaswal and Kurik; this project has no proof of them that is
+independent of theirs.
+
+\medskip\noindent
+\textbf{How the report is ordered.} Part~I has the result, the graph of the proof, and an account of where the project turned away from the necklace statement. Part~II is the record of the programme of Problems~4.3
+and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}), which is closed: the operational forms of the two problems now follow from MLC. The appendices hold the generated tables.
 \end{abstract}
 
 \tableofcontents
 
+\part{The necklace statement and MLC}
+
+\section{The result}\label{sec:result}
+
+\textbf{Conclusion.} The necklace statement (NS) is equivalent to MLC, and both hold. All theorems of this section are checked by Lean with the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} only. A self-contained text is \texttt{docs/necklace\_statement.pdf}.
+
+\medskip\noindent
+\textbf{NS.} \emph{Along every nest of little copies of \(M\) the diameters tend to \(0\).}
+
+\begin{records}{The theorems, the Lean names in \texttt{MlcUnconditional/}, and whether they use the estimates of Jaswal or Kurik.}{tab:result}
+  \rec{NS is equivalent to MLC}{\texttt{Necklace.necklace\_iff\_locallyConnected}\recsep \texttt{Converse.lean}, \texttt{Implication.lean}\recsep no estimates}
+    {If \(M\) is locally connected and \(\omega\) is the modulus of continuity of the landing map of the parameter rays, every infinitely renormalizable point \(x\in\partial M\) of a copy of period \(n\) with the root \(r\)
+     satisfies \(|x-r|\le\omega(2^{-n})\) (\texttt{dist\_root\_le}). Conversely, \(M\) is locally connected at \(c\) by the puzzle theorem of this project, or \(c\) is in infinitely many copies, which shrink to \(c\).}
+  \rec{Bridge}{\texttt{Bridge.renorm\_of\_puzzlePeriod}\recsep \texttt{Renormalization.lean}\recsep no estimates}
+    {The return time \(q>1\) of the critical puzzle pieces of a finite graph of periodic rays is the period of a simple renormalization in the sense of Douady, Hubbard and McMullen.}
+  \rec{Criterion}{\texttt{Necklace.statement\_of\_fat\_of\_rigid}\recsep \texttt{Criterion.lean}\recsep no estimates}
+    {A level of a nest is fat if \(\kappa\,(\operatorname{diam}K_{n+1})^2\le\operatorname{area}H_n+\operatorname{area}H_{n+1}\), where \(H_n\) is the main component of \(K_n\). If primitive levels and records of satellite levels
+     are fat, and satellite nests of bounded periods are rigid, NS holds.}
+  \rec{NS and MLC without hypotheses}{\texttt{Necklace.necklace}, \texttt{MLC.mandelbrotSet\_locallyConnected}\recsep \texttt{Necklace.lean}\recsep \textbf{uses the estimates}}
+    {The hypotheses of the criterion are theorems of the external proof.}
+\end{records}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\footnotesize, node distance=9mm and 8mm,
+    here/.style={rounded corners=3pt, thick, draw=green!45!black, fill=green!12, align=center, inner sep=4pt},
+    ext/.style={rounded corners=3pt, thick, dashed, draw=black!60, fill=gray!8, align=center, inner sep=4pt}, edge/.style={->, thick}]
+    \node[ext] (p) at (0,0) {Jaswal: size of\\primitive copies};
+    \node[ext] (s) at (3.6,0) {Jaswal: size of\\satellite copies};
+    \node[ext] (r) at (7.4,0) {Kurik: rigidity,\\bounded periods};
+    \node[here] (f) at (1.8,-1.8) {fat levels};
+    \node[here] (c) at (4.6,-3.4) {criterion:\\one comparison of areas};
+    \node[here] (ns) at (4.6,-5.4) {\textbf{necklace statement}};
+    \node[here] (m) at (11.2,-5.4) {\textbf{\(M\) is locally connected}};
+    \node[here] (b) at (12.4,-3.2) {bridge: puzzle period\\\(=\) renormalization};
+    \node[here] (y) at (12.4,-1.4) {puzzle theorem\\(bounded periods)};
+    \node[here] (l) at (7.9,-7.2) {parameter rays land continuously};
+    \draw[edge] (p) -- (f); \draw[edge] (s) -- (f); \draw[edge] (f) -- (c); \draw[edge] (r) -- (c); \draw[edge] (c) -- (ns);
+    \draw[edge] (y) -- (b); \draw[edge, <->, very thick] (ns) -- node[above] {equivalent} (m); \draw[edge] (b) -- (m); \draw[edge] (m) |- (l); \draw[edge] (l) -| (ns);
+  \end{tikzpicture}
+  \caption{The graph of the proof. Dashed: theorems of the external proof. The arrows into ``\(M\) is locally connected'' use the necklace statement and the bridge; the arrows through the landing of rays are the direction from MLC to NS.}
+  \label{fig:graph}
+\end{figure}
+
+\paragraph{How independence was checked.} \texttt{scripts/proof\_size.lean} collects all the constants in the proof term of a theorem. The equivalence and the criterion do not contain the estimate of the primitive copies
+(\texttt{Bd.primitive\_sizes\(_1\)}), the estimate of the satellite copies (\texttt{Wr.sizeW}), the wave argument (\texttt{waveBd}), the rigidity theorem (\texttt{Bus.dlfib\_of\_wave}), or the external proof of Yoccoz's theorem
+(\texttt{Yoc.core}, \texttt{Tr.ren}). They do contain classical facts of the external project: tuning maps, straightening, McMullen's theorems, fibers.
+
+\paragraph{Is the proof of MLC shorter?} No. In the proof of MLC by way of NS the external proof of Yoccoz's theorem is not used, which removes 40 files and 7\,600 lines of 324\,000. Our own theory comes in with 39\,800 lines. What became
+shorter is the last step: one comparison of areas in place of separate arguments for the primitive levels and for the records.
+
+\input{docs/mlc_progress_turn.tex}
+
+\part{The programme of Problems 4.3 and 4.4 (closed)}
+
+\noindent\textbf{Status.} This part describes the project as it was on 26~December 2026. Its goal was to prove MLC from Problems~4.3 and~4.4. The goal is reached by another way, so the branch is closed:
+\begin{itemize}
+  \item the operational forms of both problems are satisfied (\texttt{MLC.Problems.nonempty\_rootInput}), and some dictionary satisfies the fourteen lemmas (\texttt{exists\_programme});
+  \item for \emph{every} dictionary the lemmas that end with a parameter nest hold, among them Lemmas~T and~VT (\texttt{MLC.Problems.realizations});
+  \item the other six open lemmas are bounds. They do not follow from MLC, and MLC does not need them. In this sense Problems~4.3 and~4.4, as the survey states them, stay open. Where the text below calls a lemma open,
+        it means this.
+\end{itemize}
+
 \section{The programme as a state diagram}\label{sec:programme}
 
-\textbf{Conclusion.} The work is organized as a state machine, and the report states in which state
-it is. Step~1 is done (the necklace form), step~2 is done at the level of a checked reduction and a
-heuristic dictionary, and step~3 is active: Appendix~\ref{app:questions} lists the sequential
-questions, of which eleven are formalized in Lean (Q21, Q24--Q27, Q29--Q32, Q34), none closes a lemma on its whole class, one closes Lemmas~T and VT on a subclass (the interior of \(M\), Q32), and one closes Lemma~T conditionally (Q27, on the chains with a scale law, given the roundness of the pieces, Q28). The diagram and
+\textbf{Conclusion.} The work was organized as a state machine. Step~1, the necklace form, is the one that led to MLC. Step~2 is done at the level of a checked reduction and a
+heuristic dictionary, and step~3 is stopped: Appendix~\ref{app:questions} lists the sequential
+questions, of which eleven are formalized in Lean (Q21, Q24--Q27, Q29--Q32, Q34), Q43 closes Lemmas~T and VT on their whole class through MLC, one closes Lemmas~T and VT on a subclass (the interior of \(M\), Q32), and one closes Lemma~T conditionally (Q27, on the chains with a scale law, given the roundness of the pieces, Q28). The diagram and
 the table are generated from \texttt{docs/programme/questions.json}, so they change when that
 file changes.
 
@@ -124,11 +179,11 @@ Section~\ref{sec:methods}.
         Problems~4.3 and~4.4 (Theorem~A), in a kernel-checked proof that uses only
         \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}, with no
         \texttt{sorry} or \texttt{admit}.
-  \item \textbf{Both problems are open, and the report claims no solution.} The two structures are
+  \item \textbf{The two structures are satisfied, because MLC holds; the problems on bounds stay open.} The structures are
         decomposed into fourteen propositions (Corollary~C): six are published theorems that enter as
-        hypotheses of the structure, and eight are open statements, namely the
+        hypotheses of the structure, and eight had no proof, namely the
         phase--parameter transfer, two statements of Problem~4.3 and five of Problem~4.4
-        (Table~\ref{tab:gaps}).
+        (Table~\ref{tab:gaps}). Lemmas~T and~VT now follow from MLC.
   \item \textbf{The skeleton of the argument of \S\S4.1--4.3 is checked, and both of its hypotheses
         are necessary.} A cap on the jumps of the degeneration of the renormalization levels, with a
         dichotomy whose error is at most linear in the period, gives a priori bounds for every tower;
@@ -155,14 +210,14 @@ Section~\ref{sec:methods}.
         per input); none was tested on the missing statements (Section~\ref{sec:related}).
 \end{enumerate}
 
-\section{Remaining gaps}\label{sec:gaps}
+\section{The gaps of the programme}\label{sec:gaps}
 
-\textbf{Conclusion.} Eight statements stand between the checked reduction and MLC. They are the
+\textbf{Conclusion.} Eight statements stood between the checked reduction and MLC. Two of them, Lemmas~T and~VT, now follow from MLC for every dictionary. The other six are bounds, which MLC does not need. They are the
 fields of \texttt{Research.ProgrammeInput} (\texttt{Mlc/ProgrammeRoot.lean}) that carry no published
 proof. Each has a group of the register of open statements (237 statements in 14 groups,
 Appendix~\ref{app:trees}).
 
-\begin{records}{The eight open statements of the programme: the problem, the field of \texttt{ProgrammeInput}, the group of the register, and the statement.}{tab:gaps}
+\begin{records}{The eight statements of the programme without a published proof: the problem, the field of \texttt{ProgrammeInput}, the group of the register, and the statement.}{tab:gaps}
   \rec{Lemma~T}
     {problem: shared\recsep Lean field: \texttt{transfer}\recsep register group: Rigidity, puzzles and the
   transfer (Lemma~T)}
@@ -853,7 +908,7 @@ Yoccoz in the parameter plane for the finitely renormalizable parameters, with t
 (\texttt{PieceClosure.lean}). There is a continuous \(\nu>0\) with \(\nu(f_c^q(x))<|(f_c^q)'(x)|\,\nu(x)\) at the common boundary points of \(Q\) and \(E\): on the rays \(\nu=C\,e^{-K\max(0,G-s_0)}\), where \(C\) is constant
 on each star and \(G\) is the potential, which \(f_c\) doubles (\texttt{GraphWeight.lean}). Let \(V\) be the union of the discs of radius \(\varepsilon\,\nu(y)\) around the points \(y\in Q\), with its holes filled. As
 \(f_c^q\) expands \(\nu\), the closure of the component of \(f_c^{-q}(V)\) at \(0\) is in \(V\) for small \(\varepsilon\) (\texttt{FThickening.lean}, \texttt{exists\_thick\_domain}), and the last result applies. That this
-definition agrees with the others in the literature is not proved, and the infinitely renormalizable parameters are not reached.
+definition agrees with simple renormalization is proved for the puzzle periods (Section~\ref{sec:result}, the bridge). The infinitely renormalizable parameters are not reached.
 
 \emph{Towers} (\texttt{RenormalizationTower.lean}, \texttt{nonempty\_parameterRealization\_of\_isEmpty\_tower}). A \emph{tower of renormalizations} of \(c\) is an infinite sequence of quadratic-like maps
 \(g_0=f_c,g_1,g_2,\dots\) with \(0\) in all the filled Julia sets, each a restriction of an iterate \(g_k^{r_k}\), \(r_k\ge2\), of the one before. Lemma~T holds at every \(c\in M\) without a tower. \emph{Proof.} If \(c\) is not
@@ -915,7 +970,7 @@ of the problems are in the appendices.
 
 \section{Main results}\label{sec:main}
 
-\textbf{Conclusion.} Theorem~A is the result: the two operational inputs give MLC. Theorems~B--E
+\textbf{Conclusion.} Theorem~A is the reduction: the two operational inputs give MLC. By Section~\ref{sec:result} the inputs exist. Theorems~B--E
 record its audit, its decomposition, the certified area and the necklace equivalence.
 The links to the sources point to \repoRefNote{} of
 \href{https://github.com/kirill-kondrashov/mlc}{kirill-kondrashov/mlc}; while the work is on a branch
@@ -975,7 +1030,7 @@ rebuilt to point to \texttt{main} (Section~\ref{sec:repro}).
 \end{description}
 
 \paragraph{What is not claimed.}
-Both root inputs are open. Numerical statements (the grid is a checked certificate; the
+The root inputs exist because MLC holds, and not because Problems~4.3 and~4.4 are solved. Numerical statements (the grid is a checked certificate; the
 experiments of Section~\ref{sec:necklace} are evidence in double precision) are labelled by their
 status wherever they occur.
 
@@ -1075,7 +1130,7 @@ LocallyConnectedSpace mandelbrotSet := mlc\_of\_programme h}
 
 \section{Proof overview and status}\label{sec:overview}
 
-\textbf{Conclusion.} Four checked steps lead from a parameter realization to MLC; the open part is
+\textbf{Conclusion.} Four checked steps lead from a parameter realization to MLC; the open part was
 the construction of the realizations (Table~\ref{tab:gaps}).
 
 \paragraph{Shape of the argument.}
@@ -1099,8 +1154,8 @@ and~4.4 address. The reduction has four checked steps.
 \end{enumerate}
 Appendix~\ref{app:verified} records every checked statement with its Lean name.
 
-\paragraph{What remains open.}
-The two root obligations are mathematical existence statements.
+\paragraph{What was open.}
+The two root obligations are mathematical existence statements; both are now met through MLC.
 (i) Pseudo-Siegel a priori realization for all remaining unbounded satellite quadratic-like cases
 (Problem~4.3); (ii) virtual-Molecule completion at every uncovered boundary parameter by a
 parameter nest with a divergent a priori separation budget (Problem~4.4). Their decomposition is the
@@ -1111,8 +1166,7 @@ near-parabolic statements that Section~\ref{sec:necklace} calibrates numerically
 
 \section{The necklace statement}\label{sec:necklace}
 
-\textbf{Conclusion.} The necklace statement is equivalent to MLC, so it carries no new strength. Its
-value is structural: the towers of centers of a window have the exact geometric form
+\textbf{Conclusion.} The necklace statement is equivalent to MLC (Section~\ref{sec:result}), and this is its strength. This section has its older form, for abstract families of copies, and the numerical part: the towers of centers of a window have the exact geometric form
 \(Z+A\rho^j\), with measured polynomial scales in \(q\), which calibrate the open statements of
 Problems~4.3 and~4.4 (Section~\ref{sec:gaps}).
 
@@ -1245,37 +1299,6 @@ bounded \(q\) is the first branch of Problem~4.4 (long virtual chains of bounded
 \(|Z_{1/q}-r_{1/q}|\asymp q^{-4}\). The details, the data and the scripts are in
 \texttt{docs/necklace/structure.md}, \texttt{docs/necklace/tower\_data.json} and
 \texttt{docs/necklace/mixed\_chains.json}; the conjectures are labelled Q1--Q4 there.
-
-\subsection{The necklace statement is proved, and where this project left it}\label{sec:wrong-turn}
-
-\textbf{Conclusion (27 December 2026).} The necklace statement is now a theorem for \(M\). The estimates are those of Jaswal's preprints and of Kurik's Lean proof; the last step
-uses the theorems of \texttt{CopyChains.lean} (\texttt{MLC.Necklace.necklace} in \texttt{MlcUnconditional/Necklace.lean}). MLC was closed in this form, by the size of the copies in the
-parameter plane, and not through Problems~4.3 and~4.4. This project had the form and left it.
-
-\emph{How the proof closes it.} A chain of copies has one of three types.
-\begin{enumerate}
-  \item \emph{Infinitely many primitive copies.} A primitive copy lies in a disc about its center, of radius at most a constant times the conformal radius of its main component (Jaswal).
-        This gives the hypothesis of our area argument \texttt{finite\_large\_of\_fat\_cores} for the primitive copies, so only finitely many of them have diameter at least \(\varepsilon\)
-        (\texttt{finite\_large\_primitive}), and the chain shrinks (\texttt{tendsto\_diam\_of\_frequently\_primitive}).
-  \item \emph{From some level on satellite copies with unbounded periods.} At a record, a period larger than all earlier ones, the next copy is small compared with the main component before it
-        (Jaswal). Our \texttt{tendsto\_diam\_of\_frequently\_fast} has the same form, with a threshold that was not explicit.
-  \item \emph{From some level on satellite copies with bounded periods.} Bounded widths and rigidity (the Lean proof of Kurik; the preprints cite Dudko and Lyubich).
-\end{enumerate}
-
-\emph{How this project left it.} The statement, its equivalence with MLC and the area argument are from 30~November 2026 (update~51); the satellite chains are from 9 and 10~December
-(updates~56, 57 and 60 to~62). The decision against it was made on the first day: the roadmap of 30~November says that the finiteness of the large copies is equivalent to
-MLC ``and no shortcut''. On 12~December the roadmap records a switch to Problems~4.3 and~4.4 (commit \texttt{9b690771}). Updates~96 to~118 are steps towards these problems, and none of them
-gave a bound of the kind that the problems ask for. On 19 and 20~December the necklace came back only as numerical evidence and heuristics for the two problems; after that the work was on local
-connectivity at the parameters without an infinite tower. The first versions of the preprints appeared on Zenodo on 18 to 20~December; our last literature search, on 19~December, covered only arXiv
-and missed them.
-
-\emph{Why.} The roadmap called the necklace statement ``MLC in another form'', and it took over the expectation of the survey that the size estimate (Conjecture~1.2) needs the hyperbolicity of the
-Molecule renormalization, and so Problem~4.3. The equivalence is right; the conclusion that this is not a way to a proof was wrong. We did not look for a direct estimate of the size of the copies. For the primitive copies Jaswal proves one
-(\href{https://hexagonmath.org/pdf/2612.06496v1}{hexagon:2612.06496}, Theorem~1.1), and Corollary~1.2 there is the necklace statement for the chains with infinitely many primitive copies. The preprint notes that Conjecture~1.2 implies MLC by a
-comparison of areas: this is the argument of the survey that \texttt{finite\_large\_of\_fat\_cores} formalizes.
-
-\emph{What this does not say.} The estimates are the hard part. This project did not have them, and it is not known whether it would have found them. Bounds on widths in the dynamical plane
-were still needed, in the first and the third case. Problems~4.3 and~4.4 stay open as they were stated.
 
 \section{Related mathematics}\label{sec:related}
 
@@ -1854,8 +1877,8 @@ are hypotheses; the roadmap lists their sources and an attack plan for each.
 \textbf{Conclusion.} The updates are dated results, each with the resolved share that it certified.
 The share is a by-product of the grid; it does not measure progress on Problems~4.3 and~4.4.
 
-The baseline (update~0) is the state of the literature: MLC follows from Dudko's
-Problems 4.3 and 4.4, which stay open. The area \(4\pi\) of the disk \(|c|\le 2\)
+The baseline (update~0) is the state of the literature: MLC was expected to follow from Dudko's
+Problems 4.3 and 4.4. The area \(4\pi\) of the disk \(|c|\le 2\)
 only normalizes the scale of the share below. The area of the parameters that the
 published theorems leave open is unknown (expected to be small, without a
 certificate), so the baseline row claims no unresolved area and the report states no
@@ -1938,12 +1961,6 @@ The commit hook rejects a proof-progress commit unless it improves the certified
 resolved share, the share of classes with a Lean certificate, or this value, and
 worsens none of them; it then records the update in the progress ledger.
 
-\begin{table}[ht]
-  \centering\footnotesize
-  \input{docs/mlc_progress_routes.tex}
-  \caption{Route-planning priors. Ranges and priors are planning estimates.}
-  \label{tab:routes}
-\end{table}
 
 \paragraph{Types of parameters and the status of their statements.}
 After the table of the updates the Progress page lists the types out of which \(M\) and its
@@ -2040,94 +2057,6 @@ weight, each with the statements of its chain; the proof of one statement lowers
 class component by the statement's share of every class that needs it. The profile
 is a dashboard invariant; its components record how much of the parameter space
 remains uncertain.
-
-\section{Route priors}
-
-The chart uses broad planning priors for four routes over a sustained
-multi-year effort:
-
-\begin{center}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{0.44\linewidth}cc}
-\toprule
-Route & Planned residual reduction & Success prior \\
-\midrule
-Problem 4.3: remaining unbounded satellite pseudo-Siegel bounds &
-\(10\)--\(30\%\) & \(12\%\) \\
-Problem 4.4: virtual bounded-period satellite interpolation &
-\(24\)--\(46\%\) & \(20\%\) \\
-Problem 4.4: virtual near-neutral interpolation &
-\(18\)--\(42\%\) & \(12\%\) \\
-Unified phase-parameter transfer conditional on genuine geometry &
-\(38\)--\(72\%\) & \(45\%\) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-These ranges are planning estimates. Their purpose is
-to prioritize theorem acquisition and estimate which route can settle the largest
-part of the residual set, the parameters that the published theorems leave open.
-The planned residual reduction is a relative research-management prior for that set
-and is unrelated to the area of the grid. The ranges must be revised after every proved
-class.
-
-\section{Mathematical frontier}
-
-\subsection{Combinatorial renormalization}
-
-Formalize primitive and satellite copies, relative periods, the finite
-chain \(M^{(0)}\supsetneq\cdots\supsetneq M^{(n)}\), \(1/2\)-decorations,
-bounded-period profiles, virtual bounded-type profiles, and virtual
-near-neutral profiles.
-
-\subsection{Dynamical and geometric data}
-
-Construct genuine small Julia sets, phase-indexed first-return domains,
-critical-orbit windows, branch degree, distortion, collars, partial
-invariance, and hulls inside \(J_c\). Prove the actual hull and return
-estimates rather than storing them as abstract fields.
-
-\subsection{Width and parameter transfer}
-
-Formalize conformal modulus, Gr\"otzsch, quasi-additivity, the Wave Lemma,
-and the Covering Lemma with all degree and topology-dependent thresholds.
-Then construct moving parameter puzzles, holomorphic motion, winding-number
-control, and a divergent parameter-side budget.
-
-\subsection{Coverage theorem}
-
-For the final candidate system \(A\), prove
-\[
-  \forall c\in M,\quad
-  c\in\operatorname{int}M
-  \;\lor\;
-  A.\mathrm{Eligible}(c)
-  \;\lor\;
-  \operatorname{Nonempty}
-  (\mathrm{VirtualMoleculeAPrioriControl}\ c).
-\]
-This is the first unconditional topological milestone. It still has to be
-assembled with the concrete Problem 4.3 realization before full MLC follows.
-
-\section{Completion criteria}
-
-The next accepted progress commits must establish, in order:
-
-\begin{enumerate}
-  \item a strict increase of the certified resolved share (a strict decrease
-        of the residual-area envelope) and a strict decrease of the
-        formalization-debt proxy;
-  \item an explicit class predicate independent of local connectedness;
-  \item a concrete geometric witness for that class;
-  \item a proved parameter realization and separation budget;
-  \item a residual outer-measure update or another rigorous component of the
-        Coverage-Uncertainty Profile;
-  \item a strict graph, axiom, and build audit.
-\end{enumerate}
-
-The terminal commit must discharge both open root obligations and instantiate
-`RootInput` without an additional input argument.
 
 \section{Analogies from other areas}\label{app:analogies}
 

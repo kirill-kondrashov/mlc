@@ -1,0 +1,263 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The necklace statement for the Mandelbrot set},pdfauthor={Kirill Kondrashov}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{ns}{Necklace statement (NS)}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\intr}{int}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+
+\title{The necklace statement for the Mandelbrot set}
+\author{Kirill Kondrashov}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 37F46; Secondary 37F25, 68V20}
+\keywords{Mandelbrot set, local connectivity, renormalization, small copies, puzzles, formal proof, Lean}
+
+\begin{document}
+\begin{abstract}
+The small copies of the Mandelbrot set $M$ form nests. The necklace statement says that the diameters of the copies tend to zero along every nest. We prove that it is equivalent to the local
+connectivity of $M$, and neither direction uses an estimate of the size of a copy. If $M$ is locally connected and $\omega$ is the modulus of continuity of the landing map of the parameter rays, every infinitely
+renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2^{-n})$ of the root of the copy. For the converse we show that the return time of the critical puzzle pieces of any finite graph of periodic
+rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
+by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. All the proofs are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $f_c(z)=z^2+c$, and let $M$ be the set of the $c\in\C$ for which the orbit of $0$ under $f_c$ is bounded. Douady and Hubbard conjectured that $M$ is locally connected (MLC). They also showed that $M$ contains
+infinitely many homeomorphic copies of itself, the \emph{small copies}~\cite{DH85}. Two copies are disjoint or one contains the other. A \emph{nest} is a sequence $K_1\supsetneq K_2\supsetneq\cdots$ of small copies in which each $K_{j+1}$ is
+a maximal copy in $K_j$.
+
+\begin{ns}
+For every nest, $\diam K_j\to0$.
+\end{ns}
+
+Then the copies of the nest have exactly one common point, and the centers of the copies converge to it. We think of the copies as the beads of a necklace strung along $\partial M$.
+
+That NS and MLC are equivalent goes back to Yoccoz's theorem and is well known; see~\cite{Hub93}, \cite[(2.1)]{Dud25} and, in the language of fibers, \cite{Sch04}. Here we give short proofs that separate what is soft from
+what is an estimate, and that are checked by a proof assistant.
+
+\begin{theorem}\label{thm:main}
+$M$ is locally connected if and only if the necklace statement holds.
+\end{theorem}
+
+The direction from MLC has a quantitative form. If $M$ is locally connected, the parameter ray of each angle $\theta$ lands at a point $L(\theta)$, and $L\colon\R/\Z\to\partial M$ is continuous and onto. Let
+$\omega$ be its modulus of continuity.
+
+\begin{theorem}\label{thm:dist}
+Let $M$ be locally connected, let $K$ be a small copy of period $n$ with root $r$, and let $x\in\partial M\cap K$ be infinitely renormalizable. Then $|x-r|\le\omega(2^{-n})$.
+\end{theorem}
+
+The direction to MLC rests on Yoccoz's theorem for puzzles and on the next statement, which joins two notions of renormalization.
+
+\begin{theorem}\label{thm:bridge}
+Let $c\in M$, and let $\Gamma$ be a finite forward invariant set of periodic rays of $f_c$ that land at repelling points, at least two at each point. Suppose that $q>1$ is the least number such that $f_c^q(0)$ lies in the
+critical puzzle piece of $\Gamma$ of every depth. Then $f_c$ has a simple renormalization of period $q$.
+\end{theorem}
+
+Finally we isolate what a proof of NS needs. For a nest $(K_j)$ let $H_j$ be the main hyperbolic component of $K_j$, and let $p_j$ be the period of $K_{j+1}$ relative to $K_j$. The copy $K_{j+1}$ is
+\emph{satellite} if its root is on $\partial H_j$, and \emph{primitive} otherwise.
+
+\begin{definition}\label{def:fat}
+Let $\kappa>0$. The level $j$ is \emph{$\kappa$-fat} if $\kappa\,(\diam K_{j+1})^2\le\area H_j+\area H_{j+1}$.
+\end{definition}
+
+\begin{theorem}[Criterion]\label{thm:crit}
+Suppose that for some $\kappa>0$ and $p_*\in\mathbb N$
+\begin{enumerate}
+\item[(F1)] every level with $K_{j+1}$ primitive is $\kappa$-fat;
+\item[(F2)] in every nest of satellite copies, a level $j\ge2$ with $p_j\ge p_*$ and $p_j\ge p_i$ for all $i<j$ is $\kappa$-fat;
+\item[(R)] a nest of satellite copies with $p_j\le p_*$ for all $j$ has at most one common point.
+\end{enumerate}
+Then the necklace statement holds, and $M$ is locally connected.
+\end{theorem}
+
+\subsection*{What is known, and what is not claimed}
+All three hypotheses are theorems. (F1) follows from Jaswal's theorem on primitive copies~\cite[Theorem 1.1]{JasP}. (F2) follows from his estimates for satellite copies at records of the period~\cite{JasS}; only
+the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conformal radius, and not its decay in the period. For (R) see Dudko and Lyubich~\cite{DL23}; Kurik gave another proof, in Lean~\cite{Kur26}. The first proof of MLC on
+paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
+
+So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} What does not depend on them is Theorems
+\ref{thm:main}--\ref{thm:crit}: the equivalence, the bridge and the criterion.
+
+\section{The setting}
+
+We use the following classical facts. References are \cite{DH85,Mil00,McM94}.
+
+\subsection*{Copies} Let $K$ be a small copy of period $n\ge2$, and let $r$ be its root. Exactly two parameter rays with angles $0<t<t'<1$ of period dividing $n$ bound the wake $W$ of $K$, and both land at $r$. For $c\in W$ the dynamical rays $t$, $t'$
+land at one repelling point $y$ with $f_c^n(y)=y$. Put $\ell=t'-t$. The rays $t+2^{-n}\ell$ and $t'-2^{-n}\ell$ land at one point $y'$ with $f_c^n(y')=y$. Let $S_c$ be the region between the two pairs of rays. A parameter
+$c\in M$, $c\ne r$, is in $K$ if and only if $c\in W$ and $f_c^{jn}(c)\in\overline{S_c}$ for all $j\ge0$.
+
+\subsection*{Renormalization} A \emph{simple renormalization} of period $n>1$ is a quadratic-like restriction $f_c^n\colon U\to V$ with connected filled Julia set $J\ni0$, such that the sets $J,f_c(J),\dots,f_c^{n-1}(J)$ are disjoint or
+meet only at the images of the $\beta$ fixed point of $f_c^n|_J$, the fixed point that does not disconnect $J$. If $f_c$ has a simple renormalization of period $n$, then $c$ is in a small copy of period $n$. If $c$ is in infinitely many copies,
+it is \emph{infinitely renormalizable}; then all cycles of $f_c$ are repelling and the orbit of $0$ is infinite~\cite[Theorem 8.1]{McM94}.
+
+\subsection*{Fibers} If $c$ is the only common point of a nest, $M$ is locally connected at $c$~\cite{Sch04}.
+
+\section{MLC implies NS}
+
+\begin{proof}[Proof of Theorem \ref{thm:dist}]
+Let $t,t',W,S_c$ be as above. Since $x$ is infinitely renormalizable, $x\ne r$, so $x\in W$. The critical value $x$ of $f_x$ is in $\overline{S_x}$. It is not $y$ or $y'$, because its orbit is infinite, so $x\in S_x$. All cycles of
+$f_x$ repel, so the rays that bound $S_c$ and their landing points move continuously with $c\in M$ near $x$. Hence
+\begin{equation}\label{eq:stab}
+b\in S_b\quad\text{for all }b\in M\text{ near }x.
+\end{equation}
+
+Choose $\theta$ with $L(\theta)=x$ and a dyadic angle $\vartheta$ near $\theta$. Then $b=L(\vartheta)$ is near $x$. The dynamical ray $0$ of $f_x$ lands at a repelling fixed point, so the same is true for $f_b$. As $2^k\vartheta\in\Z$ for some $k$, the
+dynamical ray $\vartheta$ of $f_b$ lands at the critical value $b$, by the theorem of Douady and Hubbard on Misiurewicz parameters. By \eqref{eq:stab} this ray lies in $S_b$, so modulo $1$
+\[
+\vartheta\in(t,\,t+2^{-n}\ell)\ \cup\ (t'-2^{-n}\ell,\,t').
+\]
+Since $L(t)=L(t')=r$ and $\ell<1$, we get $|b-r|\le\omega(2^{-n})$. Let $\vartheta\to\theta$.
+\end{proof}
+
+\begin{proof}[Proof that MLC implies NS]
+Let $F=\bigcap K_j$, let $n_j$ be the period of $K_j$ and $r_j$ its root. Suppose that $F$ has two points. We claim that $F$ has two points in $\partial M$.
+
+First, $\partial F\subset\partial M$. Indeed let $x\in F\cap\intr M$, and let $B$ be the component of $\intr M$ that contains $x$. As $x$ is infinitely renormalizable, $B$ is contained in every copy that contains $x$, so $B\subset F$. Second, $\partial F$ has two
+points: if $\intr F=\varnothing$ then $\partial F=F$, and a bounded nonempty open set has more than one boundary point.
+
+All points of $F$ are infinitely renormalizable. By Theorem \ref{thm:dist} each $x\in\partial F$ satisfies $|x-r_j|\le\omega(2^{-n_j})\to0$, so $x=\lim r_j$. This contradicts the claim. So $F$ is a point, and $\diam K_j\to0$ by compactness.
+\end{proof}
+
+\begin{remark}
+The angles $t_j$, $t'_j$ of a nest need not approach each other. For the period doubling nest they tend to the Thue--Morse angle $0.4124\ldots$ and to $0.5875\ldots$. Both rays land at the Feigenbaum point. So the wakes of a nest may have a large limit,
+and the argument has to follow the copies and not the wakes.
+\end{remark}
+
+\section{Puzzle periods are renormalization periods}
+
+Fix $c$, $\Gamma$ and $q$ as in Theorem \ref{thm:bridge}. Let $G$ be the union of the rays of $\Gamma$ and their landing points. The piece $P_N(z)$ of depth $N$ is the component of $z$ in $\{w: g_c(w)<2^{-N},\ f_c^N(w)\notin G\}$, where $g_c$ is
+the Green function. The critical orbit does not meet $G$.
+
+\begin{lemma}\label{lem:sep}
+For $0\le i<k<q$ there is $N$ with $P_N(f_c^i(0))\ne P_N(f_c^k(0))$.
+\end{lemma}
+\begin{proof}
+Otherwise apply $f_c^{q-k}$: the point $f_c^{q-k+i}(0)$ is in the piece of $f_c^q(0)$, that is in $P_N(0)$, for all $N$. But $0<q-k+i<q$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+There is a quadratic-like restriction $f_c^q\colon U\to V$ with connected filled Julia set $J\ni0$ and $J\subset\overline{P_N(0)}$ for all $N$.
+\end{lemma}
+\begin{proof}
+By the thickening of critical pieces, for arbitrarily large $m$ every neighborhood $O$ of $\overline{P_m(0)}$ contains the range of such a restriction, and $\overline{P_{m+q}(0)}$ is in its domain. Fix one of them, $U\to V$, for the depth $m$, with the filled
+Julia set $J$. Let $N$ be given and suppose $z\in J\setminus\overline{P_N(0)}$. Take $m'\ge\max(N,m+q)$ as above and $O=U\setminus\{z\}\supset\overline{P_{m'}(0)}$. We get a restriction $U'\to V'$ with $U'\subset U$ and $z\notin U'$. Two quadratic-like
+restrictions of one map, one inside the other, have the same filled Julia set~\cite[Theorem 5.11]{McM94}, so $z\in J\subset U'$, a contradiction. The set $J$ contains the critical point, so it is connected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bridge}]
+Let $J$ be as in Lemma \ref{lem:small}, $J_i=f_c^i(J)$, and $z\in J_i\cap J_k$ with $0\le i<k<q$. By Lemma \ref{lem:small}, $J_i\subset\overline{P_N(f_c^i(0))}$ for all $N$, so $J_i\ne J_k$ by Lemma \ref{lem:sep}. By~\cite[Theorem 7.3]{McM94}, $z$ is a repelling
+fixed point of $f_c^q$.
+
+\emph{$z$ is a landing point of $\Gamma$.} Take $N$ from Lemma \ref{lem:sep}. If $f_c^N(z)\notin G$, then $z$ is in the open set $\{g_c<2^{-N}\}\setminus f_c^{-N}(G)$ and in the closures of two of its components, which is impossible. So $f_c^N(z)$ is a landing point
+of $\Gamma$, and so is $z=f_c^{qN-N}(f_c^N(z))$.
+
+\emph{$f_c^q$ fixes a ray at $z$.} Let $Z$ be the union of $z$ and the rays of $\Gamma$ that land at $z$. The set $X=P_N(f_c^i(0))\cup(J_i\setminus\{z\})$ is connected, since it lies between a connected set and its closure, and it does not meet $Z$. Take $u\in J_i\setminus\{z\}$
+near $z$. Then $u$ and $f_c^q(u)$ are in $X$, so they are in one sector of $Z$. Near $z$ the map $f_c^q$ is injective and preserves the cyclic order of the rays, so it maps this sector to itself, and it fixes a ray that lands at $z$.
+
+\emph{$z$ is the image of $\beta$.} The point $f_c^{q-i}(z)$ is in $J$, and a ray fixed by $f_c^q$ lands there. The only point of $J$ with this property is $\beta$. So $z=f_c^q(z)=f_c^i(f_c^{q-i}(z))=f_c^i(\beta)$, and likewise $z=f_c^k(\beta)$.
+\end{proof}
+
+\section{NS implies MLC}
+
+\begin{theorem}[Yoccoz's theorem, by graphs of rays]\label{thm:yoc}
+Let $c\in M$. If the numbers $q$ of Theorem \ref{thm:bridge}, for all $\Gamma$, are bounded, then $M$ is locally connected at $c$.
+\end{theorem}
+
+This is a form of Yoccoz's theorem~\cite{Hub93} for parameters that are finitely renormalizable. The proof in the formal development has two parts. If all cycles repel and $0$ is not preperiodic, rational rays separate $0$ from every point $f_c^j(0)$, $j\ge1$; so if the
+return times are bounded there is one graph $\Gamma$ without a return. For such a graph the pieces shrink, and the estimate passes to the parameter plane by a comparison of length and area.
+
+\begin{proof}[Proof that NS implies MLC]
+Let $c\in M$. If the return times are bounded, use Theorem \ref{thm:yoc}. If not, $f_c$ has simple renormalizations of infinitely many periods by Theorem \ref{thm:bridge}, so $c$ is in infinitely many small copies. They form a nest, which shrinks to $c$ by NS. So $M$ is
+locally connected at $c$.
+\end{proof}
+
+\section{The criterion}
+
+\begin{lemma}\label{lem:fat}
+A nest with infinitely many $\kappa$-fat levels, for one $\kappa>0$, shrinks to a point.
+\end{lemma}
+\begin{proof}
+The components $H_j$ are disjoint and lie in the disk of radius $2$, so $\sum\area H_j<\infty$ and $\area H_j\to0$. So $\diam K_{j+1}\to0$ along the fat levels, and the copies decrease.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:crit}]
+Let $(K_j)$ be a nest. If infinitely many of its copies are primitive, it shrinks by (F1) and Lemma \ref{lem:fat}. Otherwise drop finitely many levels: by the tuning map of one copy, a homeomorphism onto its image, the nest corresponds to a nest of satellite copies, and one of
+them has a single common point if and only if the other has.
+
+Suppose that $p_j\ge p_*$ for infinitely many $j$. If $(p_j)$ is unbounded, infinitely many $j$ satisfy $p_j\ge p_*$ and $p_j>p_i$ for all $i<j$. If it is bounded, let $Q\ge p_*$ be its upper limit; after dropping more levels, $p_j\le Q$ for all $j$, with equality infinitely often. In both cases (F2) gives infinitely
+many fat levels. In the remaining case $p_j<p_*$ from some level on, and (R) applies.
+
+So every nest has one common point. By compactness the diameters tend to $0$, which is NS, and Theorem \ref{thm:main} gives MLC.
+\end{proof}
+
+\begin{remark}
+Jaswal's proof treats infinitely many primitive levels and records of satellite levels by two arguments of this kind. The lemma above does both at once, and it shows that an estimate at the records without decay is enough.
+\end{remark}
+
+\section{The formal proof}
+
+The proofs are formalized in Lean~4 with Mathlib, in the repository~\cite{Kon26}, directory \lean{MlcUnconditional}. The kernel reports the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean \\
+\midrule
+Theorem \ref{thm:main} & \lean{MLC.Necklace.necklace_iff_locallyConnected} \\
+Theorem \ref{thm:dist} & \lean{MLC.Necklace.dist_root_le} \\
+Theorem \ref{thm:bridge} & \lean{MLC.Bridge.renorm_of_puzzlePeriod} \\
+Theorem \ref{thm:yoc} & \lean{MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le} \\
+Lemma \ref{lem:fat} & \lean{MLC.Necklace.tendsto_diam_of_fat} \\
+Theorem \ref{thm:crit} & \lean{MLC.Necklace.locallyConnected_of_fat_of_rigid} \\
+NS without hypotheses & \lean{MLC.Necklace.necklace} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What is used from the other formal proof}
+The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain his
+formalizations of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The unconditional statement in the last line of the table contains the first two.
+
+\subsection*{Size}
+The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $148\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
+
+\section*{Declarations}
+\subsection*{Priority} The proof of MLC is due to Jaswal, and its formalization to Kurik. The equivalence of NS and MLC is known; the proofs given here and their formalization are ours.
+\subsection*{Use of AI} The formal proofs and the text were written with AI assistants (Claude, Anthropic) under the direction of the author. The formal proofs are checked by the Lean kernel. No independent expert has reviewed the text.
+\subsection*{Data} The code is available at~\cite{Kon26}.
+
+\begin{thebibliography}{McM94}
+\bibitem[DH85]{DH85} A.~Douady and J.~H.~Hubbard, \emph{On the dynamics of polynomial-like mappings}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 287--343.
+\bibitem[DL23]{DL23} D.~Dudko and M.~Lyubich, \emph{MLC at Feigenbaum points}, \href{https://arxiv.org/abs/2309.02107}{arXiv:2309.02107}.
+\bibitem[Dud25]{Dud25} D.~Dudko, \emph{On the MLC conjecture and the renormalization theory in complex dynamics}, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}.
+\bibitem[Hub93]{Hub93} J.~H.~Hubbard, \emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, in: Topological Methods in Modern Mathematics, Publish or Perish, 1993, 467--511.
+\bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.
+\bibitem[JasP]{JasP} M.~Jaswal, \emph{The size of primitive copies of the Mandelbrot set and local connectivity}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506930}{doi:10.5281/zenodo.25506930}.
+\bibitem[JasS]{JasS} M.~Jaswal, \emph{Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506943}{doi:10.5281/zenodo.25506943}.
+\bibitem[Kon26]{Kon26} K.~Kondrashov, \emph{mlc}, Lean~4 development, 2026, \url{https://github.com/kirill-kondrashov/mlc}.
+\bibitem[Kur26]{Kur26} K.~Kurik, \emph{mandelbrot-mlc}, Lean~4 development, 2026, commit \texttt{1927e00d}, \url{https://github.com/KaarelKurik/mandelbrot-mlc}.
+\bibitem[McM94]{McM94} C.~T.~McMullen, \emph{Complex Dynamics and Renormalization}, Ann. of Math. Stud. 135, Princeton Univ. Press, 1994.
+\bibitem[Mil00]{Mil00} J.~Milnor, \emph{Periodic orbits, external rays and the Mandelbrot set: an expository account}, Ast\'erisque \textbf{261} (2000), 277--333.
+\bibitem[Sch04]{Sch04} D.~Schleicher, \emph{On fibers and local connectivity of Mandelbrot and Multibrot sets}, in: Fractal Geometry and Applications, Proc. Sympos. Pure Math. 72, Part 1, Amer. Math. Soc., 2004, 477--517.
+\end{thebibliography}
+\end{document}

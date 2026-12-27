@@ -31,11 +31,13 @@ def test_check_detects_problems() -> None:
 
 def test_closing_a_lemma_is_counted() -> None:
     data = pq.load()
+    before = pq.counts(data)["lemmas_closed"]
+    assert before == 2  # T and VT follow from MLC (Q43)
     data["questions"][5]["status"] = "closed"
     data["questions"][5]["bears_on"] = ["G"]
     data["questions"][5]["lean"] = ["Mlc/Dudko.lean"]
     data["questions"][5]["by"] = "proof"
-    assert pq.counts(data)["lemmas_closed"] == 1
+    assert pq.counts(data)["lemmas_closed"] == before + 1
 
 
 def test_tex_text_keeps_math_and_escapes() -> None:

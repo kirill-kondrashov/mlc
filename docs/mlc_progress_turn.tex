@@ -1,0 +1,21 @@
+\section{Where the project fell behind, and why}\label{sec:wrong-turn}
+
+\textbf{Conclusion.} On 30~November 2026 the project had the statement, its equivalence with MLC on paper, and the area argument, which is the frame in which MLC was proved. It rejected the statement on the same day and went back
+to Problems~4.3 and~4.4. What it lacked were the estimates of the size of the copies.
+
+\begin{records}{The dates, from the commits and from \texttt{ROADMAP.md}.}{tab:turn}
+  \rec{30 November}{update 51}{The necklace statement, the area argument (\texttt{CopyChains.lean}), and the remark that the tuned angles of a copy of period \(p\) are within \(2^{-p}\) of the two root angles, from which the direction
+    from MLC is proved now. The roadmap adds: equivalent to MLC ``and no shortcut''.}
+  \rec{9 and 10 December}{updates 56, 57, 60 to 62}{Satellite nests shrink if infinitely often the next copy is small enough.}
+  \rec{12 December}{commit \texttt{9b690771}}{``Switch to Problems 4.3 and 4.4''. The updates that followed gave no bound of the kind that the problems ask for.}
+  \rec{18 to 23 December}{}{Jaswal's preprints appear on Zenodo. The last search of this project, on 19~December, covered only arXiv.}
+  \rec{26 December}{update 223}{MLC except at the parameters with an infinite tower of renormalizations; the external proof becomes known.}
+\end{records}
+
+\emph{The mistake.} ``Equivalent to MLC'' was read as ``not a way to prove it''. But NS asks for the size of sets in the plane, and size can be estimated. The roadmap also took over the expectation of the survey that the size
+estimate (its Conjecture~1.2) needs Problem~4.3 first, and nobody looked for a direct estimate.
+
+\emph{Who made it.} The roadmap was written with an AI assistant, a co-author of the commit of 12~December, and the verdict and the turn are in its words. The owner recalls that the necklace was his line and that the assistant led the
+work away from it. The documents agree with this; the records of the working sessions of these days are not kept.
+
+\emph{What this does not say.} The estimates are the hard part, and it is not known whether the project would have found them. The full account is in \texttt{docs/retrospective.md}.

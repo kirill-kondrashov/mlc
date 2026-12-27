@@ -136,13 +136,13 @@ def diagram(data: dict) -> str:
     s5 = done if c["lemmas_closed"] == c["lemmas_total"] else todo
     # explicit grid: the steps 1--2 on the top row, the loop of the questions on the middle row
     nodes = [
-        ("s0", "1. Necklace form|equivalent to MLC", "claims N0--N6; Lean partly", done, "0,0"),
+        ("s0", "1. Necklace form|equivalent to MLC", "proved in Lean, both directions", done, "0,0"),
         ("s1", "2. Connection to|Problems 4.3, 4.4", "eight lemmas; dictionary heuristic", done, "5.4,0"),
         ("s2", "3a. Question posed", f"{c['posed']} questions", active, "5.4,-3"),
         ("s3", "3b. Answered", f"{c['answered']} (literature, numerics, proof)", active, "10.8,-3"),
         ("s4", "3c. Formalized in Lean", f"{c['formalized']} added to the tree", todo, "16.2,-3"),
         ("s5", "3d. Lemma closed", f"{c['lemmas_closed']} of {c['lemmas_total']} lemmas", s5, "16.2,-6"),
-        ("s6", "MLC", "Theorem A without open inputs", todo, "10.8,-6"),
+        ("s6", "MLC", "proved, by the necklace form", done, "10.8,-6"),
         ("s7", "3e. Closed on a subclass", f"{c['subclass']} closures, {c['lemmas_subclass']} lemmas",
          active if c["subclass"] else todo, "22.6,-3"),
         ("s8", "3f. Conditionally closed", f"{c['conditional']} closures, {c['lemmas_conditional']} lemmas",
@@ -160,7 +160,8 @@ def diagram(data: dict) -> str:
         r"  \draw[edge] (s2) -- node[lab, above] {answer} (s3);",
         r"  \draw[edge] (s3) -- node[lab, above] {formalize} (s4);",
         r"  \draw[edge] (s4) -- node[lab, right] {closes a field} (s5);",
-        r"  \draw[edge] (s5) -- node[lab, above] {all eight closed} (s6);",
+        r"  \draw[edge, dashed] (s5) -- node[lab, above] {not needed} (s6);",
+        r"  \draw[edge, ultra thick, green!45!black] (s0.south) |- node[lab, below, pos=0.75] {estimates of the size of the copies (Jaswal, Kurik)} (s6.west);",
         r"  \draw[edge, dashed] (s3.north) to[bend right=35] node[lab, above=1pt, pos=0.45] {refuted: restate} (s1.east);",
         r"  \draw[edge, dashed] (s4.south west) to[bend left=22] node[lab, below, pos=0.5] {new questions: generalization, corner case, dual form, new area} (s2.south east);",
         r"  \draw[edge] (s4) -- node[lab, above] {split the class} (s7);",
