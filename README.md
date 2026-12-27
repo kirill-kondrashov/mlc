@@ -38,6 +38,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **Room with one constant gives geometric decay** of the diameters | [`diam_sq_le_of_room`](MlcUnconditional/Decay.lean) | no |
 | **The same without the external project**: the statement on nests of pieces in the parameter plane is equivalent to MLC; only our own library is used | [`locallyConnectedSpace_iff_detachedLink`](MlcUnconditional/Detached.lean) | no |
 | **The Covering Lemma of Kahn and Lyubich for rational self-maps of the half plane**, after [Drach](https://arxiv.org/abs/2611.17326), by hyperbolic area and Hardy's inequality; the general domains are not done ([plan](docs/plans/covering_lemma.md)) | [`Covering.covering`](MlcUnconditional/CoveringLemma.lean) | no, and nothing else of the external project |
+| **The Wave Lemma of [Dudko and Lyubich](https://arxiv.org/abs/2309.02107) in a strip**, one step to the bounded types: wide waves above a side of a small Julia set make its complement wide. The lift by the dynamics is a hypothesis ([plan](docs/plans/bounded_satellites.md)) | [`Waves.wave_lemma`](MlcUnconditional/WaveLemma.lean) | no, and nothing else of the external project |
 | One inequality for an invariant strip at a repelling point, which contains those of Yoccoz and of Levin; the one-sided inequality for parameters off M | [`strip_inequality`](MlcUnconditional/StripInequality.lean), [`one_sided_inequality`](MlcUnconditional/BrokenRays.lean) | no, and nothing else of the external project |
 | A nest shrinks if for infinitely many levels the next copy is well inside a univalent disc without the roots of the levels before, or if there are such functions of bounded energy | [`shrinks_of_charts`, `shrinks_of_energy`](MlcUnconditional/DeepLevels.lean) | no |
 | Compactness alone cannot prove this estimate: a [model](docs/plans/archive/hard_nests.md#4c-compactness-what-it-gives-and-what-it-cannot-give) has all the soft properties of the tuning maps, and a nest in it does not shrink | [`exists_model`](MlcUnconditional/CompactnessModel.lean) | no |
@@ -53,7 +54,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 80 main statements, or all 5,591 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 93 main statements, or all 5,921 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.

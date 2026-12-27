@@ -99,7 +99,7 @@ the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conforma
 paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
 
 So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} Theorems \ref{thm:main}--\ref{thm:crit} do not depend on (F1), (F2) or (R).
-The proofs of Theorems~\ref{thm:rays}, \ref{thm:gap}, \ref{thm:raycore} and \ref{thm:rings}, on copies defined by rays, use no part of~\cite{Kur26}, not even its classical facts.
+The proofs of Theorems~\ref{thm:rays}, \ref{thm:gap}, \ref{thm:raycore} and \ref{thm:rings}, on copies defined by rays, and of Theorems~\ref{thm:cov} and \ref{thm:wave} use no part of~\cite{Kur26}, not even its classical facts.
 Section~\ref{sec:left} asks what is left if (F1) and (F2) are not used.
 
 \section{The setting}
@@ -468,6 +468,23 @@ pairs of the $n+1$ poles, and each pair contributes at most $2\pi$ to its integr
 \end{proof}
 The degree of $f$ is only in the additive term, and the factor is the local degree $d$: if $E(v)\le E(\beta)\le X/\eta$, where $X$ is the infimum of $E(h)$, and $X$ is large with respect to $n$, then $X\le C'd^2E(v)/\eta$. The general form, for proper maps of discs, needs that every proper holomorphic self-map of $\mathbb H$ has the form of $f$; we did not formalize this.
 
+\subsection*{A tool: the Wave Lemma}
+The bounds of Dudko and Lyubich for bounded types~\cite{DL23} have several steps. We formalized the analytic and topological part of one of them, their Lemma~5.1, with a shorter proof. A small Julia set $K$ lies in a tree-like set $T$, in a disc $V$. The universal cover of $V\setminus T$ is a strip $S_h=\{0<\operatorname{Im}z<h\}$ over the line with
+period $1$, the sides of $K$ in $T$ are intervals of the line, and $1/h$ is the width of $V\setminus T$. Let $0<\kappa<h$. An \emph{arc above} an interval $J$ is a connected set in $\{0<\operatorname{Im}z\le\kappa\}$, relatively closed in $\mathbb H$, whose closure does not meet $J$ and that separates the points near $J$ from $\{\operatorname{Im}z>\kappa\}$. Let $W(J)$
+be the extremal width of the arcs above $J$ of $\sigma$-finite length. A \emph{lift} of $J$ to $(J_1,J_2)$ is a conformal map $F$ of an open set $\Omega\subset\mathbb H$ onto $S_h$ with a continuous function $v$ on $\mathbb H$, such that $v=\operatorname{Im}F$ on $\Omega$ and $v\le0$ or $v\ge h$ off $\Omega$; $v$ tends to $0$ at the points of the line;
+$\{v>\kappa\}$ is connected and contains a point of $\{\operatorname{Im}z>\kappa\}$; $F^{-1}$ has a limit in $J$ at every point of $J_1\cup J_2$; and the convex hull of $J_1\cup J_2$ has length at least $1$. Iterates of the map give such lifts, where $J_1$ and $J_2$ are translates of sides; this part we have not formalized.
+\begin{theorem}\label{thm:wave}
+Let finitely many bounded open intervals be given, each with a lift to two translates of intervals of the family. For each of them let the image under $F$ of the part of $\Omega$ over its neighbourhood of radius $3$ have area at most $A$. Then $W(J)\le2(A/\kappa^2+3\kappa)$ for all of them.
+\end{theorem}
+\begin{proof}
+Connected sets of height at most $\kappa$ over an interval of length $\ell$ have width at most $\kappa/\ell$, by the metric $1$ over this interval. So all $W(J)$ are finite, and the arcs above $J$ that cover one of the two intervals of length $1$ at distance $1$ from $J$ have width at most $2\kappa$. Let $M$ be another arc above $J$. If $v>\kappa$ somewhere on $M$, then $v$ takes
+all values in $(0,\kappa)$ on $M$, since $M$ comes near the line; the metric $|F'|$ shows that these arcs have width at most $A/\kappa^2$. If $v\le\kappa$ on $M$, then $F(M\cap\Omega)$ separates the points near $J_i$ from $\{\operatorname{Im}z>\kappa\}$ for $i=1,2$, and it contains connected sets $N_1$, $N_2$, closed in $\mathbb H$, with the same property,
+because a closed set that separates two points of the plane contains a connected closed set that separates them. If $N_1$ meets $N_2$, the union covers an interval of length $1$; such arcs have width at most $\kappa$. If not, $M$ contains two disjoint arcs that come from arcs above $J_1$ and $J_2$. For the family of these $M$ the maximum of the two extremal metrics, divided by
+$2$, gives a width of at most $(W(J_1)+W(J_2))/4$. So $W(J)\le A/\kappa^2+3\kappa+(W(J_1)+W(J_2))/4$. Take $J$ with the largest $W(J)$.
+\end{proof}
+For an iterate of degree $D$ we have $A\le7Dh$, if the intervals are shorter than $1$. With $\kappa=h/2$ the bound is $56D/h+3h$: if the waves above a side are wide, the width of $V\setminus T$ is large. In~\cite{DL23} the width grows by a factor at every step until a contradiction, and in the covering annuli an error of the size of the logarithm of the degree appears; here the
+largest width is estimated at once, and there is no such error.
+
 \subsection*{Remarks}
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
 Explicit conditions are known. Levin~\cite{Lev11} proved that $M$ is locally connected at $c$ if the relative periods satisfy $q_m\ge e^{\varepsilon N_m}$ for some $\varepsilon>0$ and infinitely many $m$, where $N_m$ is the period of the levels before and the levels are satellite; our function $B$ is not explicit. Cheraghi and
@@ -506,6 +523,7 @@ Theorem \ref{thm:raycore} & \lean{MLC.Necklace.} \\ & \lean{locallyConnectedSpac
 Theorem \ref{thm:rings} & \lean{MLC.Necklace.locallyConnectedAt_of_rings} \\ & \lean{MLC.Necklace.locallyConnectedSpace_iff_links} \\
 Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
 Theorem \ref{thm:cov} & \lean{MLC.Covering.exists_test}, \lean{covering} \\
+Theorem \ref{thm:wave} & \lean{MLC.Waves.wave_lemma} \\
 Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule

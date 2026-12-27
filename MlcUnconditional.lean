@@ -24,6 +24,7 @@ import MlcUnconditional.RayCore
 import MlcUnconditional.RayRings
 import MlcUnconditional.Lemniscates
 import MlcUnconditional.RecordArgument
+import MlcUnconditional.WaveLemma
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -76,6 +77,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `RayRings.lean` | rings around copies by rays with moduli of divergent sum give local connectivity, with no rigidity theorem; what is left in two parts, the bounded types and the others; imports nothing of the external project |
 | `Lemniscates.lean` | rings between level sets of holomorphic functions of the parameter: nested ones of bounded degree around copies give local connectivity; imports nothing of the external project |
 | `RecordArgument.lean` | the last step of the a priori bounds of Dudko and Lyubich, as a statement on sequences; imports only Mathlib |
+| `ArcWidth.lean` | widths of families of arcs, invariant under conformal maps; two arcs in one, the crossing lemma, and arcs above a long interval; imports nothing of the external project |
+| `ConnectedSeparator.lean` | a closed set that separates two points of the plane contains a connected closed set that separates them; imports only `Mlc` |
+| `WaveStep.lean`, `WaveStrip.lean`, `WaveLemma.lean` | **the Wave Lemma of Dudko and Lyubich in a strip**: wide waves above a side of a small Julia set make the complement wide; the dynamics is a hypothesis; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
@@ -185,3 +189,8 @@ end MLC
 #print axioms MLC.Necklace.finite_large_primitive
 #print axioms MLC.Problems.nonempty_rootInput
 #print axioms MLC.Problems.realizations
+#print axioms MLC.Waves.width_eq_of_conformal
+#print axioms MLC.Waves.width_le_of_crossing
+#print axioms MLC.Waves.width_wave_le
+#print axioms MLC.Waves.exists_connected_separator
+#print axioms MLC.Waves.wave_lemma

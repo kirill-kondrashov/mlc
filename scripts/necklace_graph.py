@@ -86,6 +86,7 @@ MAIN = {
     N + "locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
     Q + "RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
+    "MLC.Waves.wave_lemma": "Wave Lemma, in a strip",
     "MLC.Quadratic.RayCopy.exists_two_centers": "the angles of a copy are near two angles",
     N + "diam_sq_le_of_room": "uniform room ⇒ geometric decay",
     "MLC.Neutral.sum_ne_zero": "the multiplier of a neutral cycle moves",

@@ -34,9 +34,9 @@ So two things are left for the bounded types:
 
 | Stage | In the paper | What it needs | State |
 |---|---|---|---|
-| 1 | Theorem 7.1, the record argument | sequences only | **Lean**: `RecordArgument.lean`, `bounded_of_records`, `eventually_le_of_records` |
-| 2 | §3.2, 3.3.7: rectangles, series law, Grötzsch, widths under coverings | extremal length of families of curves; look in `Mlc/Research/ExtremalLength.lean`, `RectangleModulus.lean` and Tau Ceti first | open |
-| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | open |
+| 1 | Theorem 7.1, the record argument | sequences only | **Lean**. It was in `Mlc` before: `aPrioriBounds_of_expGrowth` (`Mlc/Research/RecordArgument.lean`), `aPrioriBounds_of_pullOff_expGrowth` (`Wave/WG1PullOff.lean`). `MlcUnconditional/RecordArgument.lean` adds the third alternative (level `n - 1`) and the bound that does not depend on the sequence |
+| 2 | §3.2, 3.3.7: rectangles, series law, Grötzsch, widths under coverings | extremal length of families of curves | **Lean**: the laws were in `Mlc` (see the inventory); new: `ArcWidth.lean`, `width_eq_of_conformal`, `width_le_of_map` (degree `d`), `four_mul_width_le`, `width_le_of_crossing` |
+| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | **the analytic and topological part in Lean**: `WaveLemma.lean`, `wave_lemma`; Lemma 5.2 in `ArcWidth.lean`, `width_wave_le`. Open: that the dynamics gives the hypothesis `Lift` |
 | 4 | §3.3.4, Theorem 3.1: the thin-thick decomposition | hyperbolic geometry of a sphere with holes; the notes in Kurik's project avoid part of it by universal covers of annuli. The largest analytic stage | open |
 | 5 | §2.2-2.4: bushes, arc diagrams, alignment with the Hubbard continuum, expansivity (Lemmas 2.1-2.6) | topology of arcs in a plane domain up to homotopy; our puzzle by rays may replace the Hubbard continuum. The largest combinatorial stage | open |
 | 6 | §3.4, 3.5: ψ•-quadratic-like maps and their renormalization | Riemann surfaces over the plane, or universal covers | open |
@@ -48,6 +48,28 @@ So two things are left for the bounded types:
 
 Stage 1 is stated with the three alternatives of Theorems 4.1 and 6.1 as hypotheses, so it fixes what stages 7 and 8 have to give: a large width `w n` forces `w (n - N) ≥ 2 w n`, or `w (n - 1) ≥ C w n`, or `w (n + 1) ≥ C w n`, with `C > Δ`.
 
+### The Wave Lemma: what is proved, and how it differs from the paper
+
+The universal cover of `V ∖ T` is a strip `0 < im z < h`. An arc above a side `(a, b)` is a connected set, closed in the half plane, that separates the points near `(a, b)` from the upper part (`IsAbove`). An iterate gives a conformal map `F` of a domain `Ω` onto the strip (`Lift`). `wave_lemma`: the arcs above each side have width at most
+`2 (A / κ² + 3 κ)`, with `A ≤ 7 D h` for an iterate of degree `D` and `κ < h`. With `κ = h / 2`: at most `56 D / h + 3 h`, and `1 / h` is the width of `V ∖ T`.
+
+* No arcs are removed at the ends of a family, and there is no logarithm of the degree. Arcs above an interval longer than a period are few because the strip is low (`width_le_of_covers`).
+* The largest width is estimated at once, in place of the factor `4/3` at every step. If an arc contains two disjoint arcs, `4 W ≤ W₁ + W₂` (`four_mul_width_le`), with no condition on the regions.
+* The topology is one lemma: a closed separating set contains a connected one (`exists_connected_separator`). Prime ends are not used.
+* **To do for the dynamics** (`Lift`): the cover of `V ∖ T` as a strip, the lift of the iterate, the function `v`, and for each side two parts of it that are mapped to sides whose hull is at least one period long.
+
+### Inventory: what `Mlc` already has for the stages (searched on 2026-12-27)
+
+| Stage | Files |
+|---|---|
+| 2 | `Mlc/Research/ExtremalLength.lean` (monotone, series, parallel, degree), `RectangleModulus.lean`, `AnnulusModulus.lean`, `NestModulus.lean`, `QuasiInvariance.lean`; `Mlc/Foundations/FFormWidth.lean` (metrics, subadditivity), `FQcCurve.lean`, `FQcCrossing.lean`, `FQcRect.lean`, `FQcAnnulusComparison.lean` (curves, holomorphic maps with bounded multiplicity), `FFormArea.lean` |
+| 3 | `Wave/WD2Series.lean`, `WD2Harmonic.lean` (arithmetic of a step), `FIllWave.lean` (two readings of the statement of the lemma) |
+| 4, 7 | `Wave/WD1*` (harmonic sums, planar and parallel arcs, for the Quasi-Additivity Law) |
+| 5 | `Wave/WG1Flower.lean`, `WG1Transform.lean` (degrees and critical visits) |
+| 8 | `Wave/WG1Grotzsch.lean` (`width_purple_ge`, `cDelta`: the step (6.3)) |
+| 9 | `Wave/WTCDilatation.lean`, `WTCGroupoid.lean` (dilatations multiply), `WVTBeau.lean` |
+| prime ends, crosscuts | Tau Ceti, `Analysis/Complex/Conformal/PrimeEnd`, `Crosscut`; `Analysis/Complex/PlaneSeparation` |
+
 ### (B) without the dynamical plane: lemniscates
 
 `Lemniscates.lean`: the rings can be taken between level sets of holomorphic functions of the parameter, and the constant is the degree (`locallyConnectedAt_of_lemniscates`, 0 external lines). The first candidate for the functions **does not work** (`scripts/lemniscates.py`, 2026-12-27): for `G_q(x) = f_x^q(0) (f_x^{q-1})'(x)` the component of the sublevel set at `c` has the full degree `2^q - 1` for `q ≤ 4`, because `|G_q|` is small in the hyperbolic components.
@@ -55,8 +77,8 @@ A function that works has to be large on a curve that crosses the main component
 
 ## Next
 
-1. Stage 2: search the library for extremal length of curve families; then state the width of a family, the series law and the two transformation rules of §3.3.7.
-2. Read the proofs of §4, §5, §6 in full, and write for each what it uses of stages 2 to 6. This comes before stages 4 to 6, because it can make them smaller.
-3. Stage 3.
+1. The dynamics of stage 3: a `Lift` for the sides of the small Julia sets of one level. It needs the uniformization of the complement of `T` and the lift of the iterate to the strips. Look first in `Mlc/Foundations` (`FDynBottcher*`, `FGlueCollar.lean`, `FKoebeCollar.lean`, `WV1Collar.lean`) and in Tau Ceti.
+2. Stage 8 from stages 2 and 3, on paper first: which parts of §6 are again statements on arcs that separate.
+3. For stages 4 to 6: what each use of them needs, in the language of separating sets, before any of it is written in Lean.
 
 **Stop rule:** at the end of each session this table is brought up to date. If a stage is not closed in five sessions, write here why, and tell the owner.

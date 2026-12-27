@@ -8,6 +8,8 @@ The last step of the a priori bounds of Dudko and Lyubich (*MLC at Feigenbaum po
 * **`bounded_of_records`**: let `w n ≤ A Δ^n`, and let every large value `w n > K`, `n ≥ N`, force a value at least twice as large at the level `n - N`, or one at least `C` times as large at the level `n - 1` or `n + 1`, with `C > Δ`. Then `w` is bounded by `K` and its first `N` values.
 * **`eventually_le_of_records`**: then `w n ≤ K + ε` from some level on. So the bound does not depend on the sequence ("beau").
 
+The case of two alternatives was in this repository before (`Mlc/Research/RecordArgument.lean`, `aPrioriBounds_of_expGrowth`; `Mlc/Research/Wave/WG1PullOff.lean`, `aPrioriBounds_of_pullOff_expGrowth`). New here are the alternative at the level `n - 1` and the bound that does not depend on the sequence.
+
 The three alternatives are Theorem 4.1, case (P), and Theorem 6.1 of the paper; the growth is its Proposition 2.7. They are not proved here. In the proof a maximum of `w n / λ^n`, `Δ < λ < C`, has the place of the choice of record levels. Only Mathlib is used.
 -/
 
