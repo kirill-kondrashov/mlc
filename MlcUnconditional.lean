@@ -24,7 +24,7 @@ import MlcUnconditional.RayCore
 import MlcUnconditional.RayRings
 import MlcUnconditional.Lemniscates
 import MlcUnconditional.RecordArgument
-import MlcUnconditional.WaveLemma
+import MlcUnconditional.WavePlane
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -80,6 +80,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `ArcWidth.lean` | widths of families of arcs, invariant under conformal maps; two arcs in one, the crossing lemma, and arcs above a long interval; imports nothing of the external project |
 | `ConnectedSeparator.lean` | a closed set that separates two points of the plane contains a connected closed set that separates them; imports only `Mlc` |
 | `WaveStep.lean`, `WaveStrip.lean`, `WaveLemma.lean` | **the Wave Lemma of Dudko and Lyubich in a strip**: wide waves above a side of a small Julia set make the complement wide; the dynamics is a hypothesis; imports nothing of the external project |
+| `WavePlane.lean` | this hypothesis for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
@@ -194,3 +195,6 @@ end MLC
 #print axioms MLC.Waves.width_wave_le
 #print axioms MLC.Waves.exists_connected_separator
 #print axioms MLC.Waves.wave_lemma
+#print axioms MLC.Waves.exists_lift
+#print axioms MLC.Waves.exists_discMap_of_subset
+#print axioms MLC.Waves.width_above_le_of_plane

@@ -472,7 +472,7 @@ The degree of $f$ is only in the additive term, and the factor is the local degr
 The bounds of Dudko and Lyubich for bounded types~\cite{DL23} have several steps. We formalized the analytic and topological part of one of them, their Lemma~5.1, with a shorter proof. A small Julia set $K$ lies in a tree-like set $T$, in a disc $V$. The universal cover of $V\setminus T$ is a strip $S_h=\{0<\operatorname{Im}z<h\}$ over the line with
 period $1$, the sides of $K$ in $T$ are intervals of the line, and $1/h$ is the width of $V\setminus T$. Let $0<\kappa<h$. An \emph{arc above} an interval $J$ is a connected set in $\{0<\operatorname{Im}z\le\kappa\}$, relatively closed in $\mathbb H$, whose closure does not meet $J$ and that separates the points near $J$ from $\{\operatorname{Im}z>\kappa\}$. Let $W(J)$
 be the extremal width of the arcs above $J$ of $\sigma$-finite length. A \emph{lift} of $J$ to $(J_1,J_2)$ is a conformal map $F$ of an open set $\Omega\subset\mathbb H$ onto $S_h$ with a continuous function $v$ on $\mathbb H$, such that $v=\operatorname{Im}F$ on $\Omega$ and $v\le0$ or $v\ge h$ off $\Omega$; $v$ tends to $0$ at the points of the line;
-$\{v>\kappa\}$ is connected and contains a point of $\{\operatorname{Im}z>\kappa\}$; $F^{-1}$ has a limit in $J$ at every point of $J_1\cup J_2$; and the convex hull of $J_1\cup J_2$ has length at least $1$. Iterates of the map give such lifts, where $J_1$ and $J_2$ are translates of sides; this part we have not formalized.
+$\{v>\kappa\}$ is connected and contains a point of $\{\operatorname{Im}z>\kappa\}$; $F^{-1}$ has a limit in $J$ at every point of $J_1\cup J_2$; and the convex hull of $J_1\cup J_2$ has length at least $1$. Iterates of the map give such lifts, where $J_1$ and $J_2$ are translates of sides.
 \begin{theorem}\label{thm:wave}
 Let finitely many bounded open intervals be given, each with a lift to two translates of intervals of the family. For each of them let the image under $F$ of the part of $\Omega$ over its neighbourhood of radius $3$ have area at most $A$. Then $W(J)\le2(A/\kappa^2+3\kappa)$ for all of them.
 \end{theorem}
@@ -484,6 +484,10 @@ $2$, gives a width of at most $(W(J_1)+W(J_2))/4$. So $W(J)\le A/\kappa^2+3\kapp
 \end{proof}
 For an iterate of degree $D$ we have $A\le7Dh$, if the intervals are shorter than $1$. With $\kappa=h/2$ the bound is $56D/h+3h$: if the waves above a side are wide, the width of $V\setminus T$ is large. In~\cite{DL23} the width grows by a factor at every step until a contradiction, and in the covering annuli an error of the size of the logarithm of the degree appears; here the
 largest width is estimated at once, and there is no such error.
+
+For a polynomial in the whole plane the lift is explicit. Let $T\ni0$ be compact, connected and full, and let $f$ be an iterate of degree $D$ with $T\subset f^{-1}(T)$, which is a covering of degree $D$ off $f^{-1}(T)$. In the coordinate $1/z$ the complements of $T$ and $f^{-1}(T)$ are conformal discs, $f$ is $s\mapsto s^D$ between them, and the inclusion is an injective holomorphic
+map $\theta$ of the unit disc into itself with $\theta(0)=0$. Then $G(w)=w/D+\frac1{2\pi i}\log(\theta(s)/s)$, $s=e^{2\pi iw/D}$, maps $\mathbb H$ injectively into $\mathbb H$, $G(w+D)=G(w)+1$, and $F=G^{-1}$ is a lift for every $h$. The map $\theta$ exists by the Riemann mapping theorem (\lean{exists_discMap_of_subset}). That $f$ is a power in these coordinates is not in Lean yet; there $D$ and $\theta$ are given. With $h=1$ and $\kappa=1/2$ all $W(J)$ are at most $56D+3$ (\lean{width_above_le_of_plane}). So the sides
+have a definite size that depends on the degree only. The case of a disc $V$ is not formalized.
 
 \subsection*{Remarks}
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
@@ -523,7 +527,7 @@ Theorem \ref{thm:raycore} & \lean{MLC.Necklace.} \\ & \lean{locallyConnectedSpac
 Theorem \ref{thm:rings} & \lean{MLC.Necklace.locallyConnectedAt_of_rings} \\ & \lean{MLC.Necklace.locallyConnectedSpace_iff_links} \\
 Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
 Theorem \ref{thm:cov} & \lean{MLC.Covering.exists_test}, \lean{covering} \\
-Theorem \ref{thm:wave} & \lean{MLC.Waves.wave_lemma} \\
+Theorem \ref{thm:wave} & \lean{MLC.Waves.wave_lemma}, \lean{width_above_le_of_plane} \\
 Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule

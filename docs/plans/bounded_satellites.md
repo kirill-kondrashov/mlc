@@ -36,7 +36,7 @@ So two things are left for the bounded types:
 |---|---|---|---|
 | 1 | Theorem 7.1, the record argument | sequences only | **Lean**. It was in `Mlc` before: `aPrioriBounds_of_expGrowth` (`Mlc/Research/RecordArgument.lean`), `aPrioriBounds_of_pullOff_expGrowth` (`Wave/WG1PullOff.lean`). `MlcUnconditional/RecordArgument.lean` adds the third alternative (level `n - 1`) and the bound that does not depend on the sequence |
 | 2 | §3.2, 3.3.7: rectangles, series law, Grötzsch, widths under coverings | extremal length of families of curves | **Lean**: the laws were in `Mlc` (see the inventory); new: `ArcWidth.lean`, `width_eq_of_conformal`, `width_le_of_map` (degree `d`), `four_mul_width_le`, `width_le_of_crossing` |
-| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | **the analytic and topological part in Lean**: `WaveLemma.lean`, `wave_lemma`; Lemma 5.2 in `ArcWidth.lean`, `width_wave_le`. Open: that the dynamics gives the hypothesis `Lift` |
+| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | **the analytic and topological part in Lean**: `WaveLemma.lean`, `wave_lemma`; Lemma 5.2 in `ArcWidth.lean`, `width_wave_le`. The hypothesis `Lift` for a tree in the whole plane: `WavePlane.lean`, `exists_lift`, `width_above_le_of_plane` (bound `56 D + 3`). Open: `Lift` for a disc `V` that is not the plane |
 | 4 | §3.3.4, Theorem 3.1: the thin-thick decomposition | hyperbolic geometry of a sphere with holes; the notes in Kurik's project avoid part of it by universal covers of annuli. The largest analytic stage | open |
 | 5 | §2.2-2.4: bushes, arc diagrams, alignment with the Hubbard continuum, expansivity (Lemmas 2.1-2.6) | topology of arcs in a plane domain up to homotopy; our puzzle by rays may replace the Hubbard continuum. The largest combinatorial stage | open |
 | 6 | §3.4, 3.5: ψ•-quadratic-like maps and their renormalization | Riemann surfaces over the plane, or universal covers | open |
@@ -56,7 +56,21 @@ The universal cover of `V ∖ T` is a strip `0 < im z < h`. An arc above a side 
 * No arcs are removed at the ends of a family, and there is no logarithm of the degree. Arcs above an interval longer than a period are few because the strip is low (`width_le_of_covers`).
 * The largest width is estimated at once, in place of the factor `4/3` at every step. If an arc contains two disjoint arcs, `4 W ≤ W₁ + W₂` (`four_mul_width_le`), with no condition on the regions.
 * The topology is one lemma: a closed separating set contains a connected one (`exists_connected_separator`). Prime ends are not used.
-* **To do for the dynamics** (`Lift`): the cover of `V ∖ T` as a strip, the lift of the iterate, the function `v`, and for each side two parts of it that are mapped to sides whose hull is at least one period long.
+* **The lift in the plane** (`WavePlane.lean`). After `z ↦ 1/z` the complements of `T ∋ 0` and of `f⁻¹(T)` are conformal discs, `f` is `s ↦ s^D` between them, and the inclusion is an injective holomorphic `θ` of the disc into itself with `θ(0) = 0`. The lift is `G w = w/D + log(θ(s)/s)/2πi`, `s = exp(2πi w/D)`. No universal cover has to be constructed.
+  `exists_discMap_of_subset`: `θ` exists for all compact connected full `T ⊆ T'` with `0 ∈ T`.
+* **To do:** (1) the iterate is `s ↦ s^D` in these coordinates, after a rotation; (2) the same for a disc `V`, where `θ` is a map between round annuli of degree one on the circles; (3) for each side the two parts that are mapped to sides whose hull is at least one period long: a statement on angles.
+
+### Choices for the next stages (2026-12-27)
+
+The notes of the external project on this paper were read (`DL-frame.md`, `DL-waves.md` in its `notes-review/`). Ideas taken from there are marked **[K]**; no code is used.
+
+* **[K] One plane, all levels.** The width of the level `k` is the width of the annular cover of `V ∖ ⋃ B_i^{[k]}` at the bush of `0`, `V = {G_c < 1}`. The iterated ψ•-renormalizations are not needed for the bounds: go back a bounded number of levels in annular covers. So stage 6 can be replaced by covers of plane domains.
+* **[K] The argument with neighbouring levels.** Theorem 7.1 needs the alternative at the level `n - 1`, which the paper does not discuss; our `eventually_le_of_records` has it.
+* **[K] Stage 10 is not needed**, if the last step uses the widths only.
+* **Our own: no annular covers either.** An arc `M` from a bush `B` in `V ∖ ⋃ B_i` is *trivial* if the full hull of `M ∪ B` meets no other bush and not the boundary of `V`. For embedded arcs this is triviality up to homotopy. If the hull of `f(M) ∪ f(B)` is of this kind, it lifts, so nontrivial arcs have nontrivial images. The width of the
+  nontrivial arcs would then replace the width of the cover, and the language is again that of separating sets. To be checked before use: that this width is comparable to that of the cover, and that it can be compared at two levels.
+* **Stage 11, a second way.** All parameters in the intersection of a nest of copies have the same periods, so the same bounds. If bounds make them quasiconformally conjugate, the intersection is one class, open or one point, and it is compact and not open. This needs the measurable Riemann mapping theorem (the owner's port), but no transfer of annuli and no theorem on line fields. To be compared
+  in length with (B).
 
 ### Inventory: what `Mlc` already has for the stages (searched on 2026-12-27)
 
@@ -77,8 +91,9 @@ A function that works has to be large on a curve that crosses the main component
 
 ## Next
 
-1. The dynamics of stage 3: a `Lift` for the sides of the small Julia sets of one level. It needs the uniformization of the complement of `T` and the lift of the iterate to the strips. Look first in `Mlc/Foundations` (`FDynBottcher*`, `FGlueCollar.lean`, `FKoebeCollar.lean`, `WV1Collar.lean`) and in Tau Ceti.
-2. Stage 8 from stages 2 and 3, on paper first: which parts of §6 are again statements on arcs that separate.
-3. For stages 4 to 6: what each use of them needs, in the language of separating sets, before any of it is written in Lean.
+1. The rest of stage 3, items (1) to (3) of the list above. Look first in `Mlc/Foundations` (`FRiem*`, `FGlueCollar.lean`, `FKoebeCollar.lean`) and in Tau Ceti (`Conformal/BoundaryCorrespondence.lean`, `Topology/FilledHull.lean`).
+2. The test of the trivial arcs by hulls ("Choices"): one comparison of widths at two levels, in Lean.
+3. Stage 8 from stages 2 and 3, on paper first: which parts of §6 are again statements on arcs that separate.
+4. For stages 4 to 6: what each use of them needs, in the language of separating sets, before any of it is written in Lean.
 
 **Stop rule:** at the end of each session this table is brought up to date. If a stage is not closed in five sessions, write here why, and tell the owner.
