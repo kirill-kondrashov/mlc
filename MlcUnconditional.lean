@@ -1,57 +1,57 @@
 import Mlc.Core
 import Mlc.Research.MissingPart
-import MLC.Main
-import MlcUnconditional.Necklace
+import MlcUnconditional.Converse
+import MlcUnconditional.Problems
 
 /-!
 # The Mandelbrot set is locally connected, without hypotheses
 
-The proof is not ours. It is the theorem `MLC.mlc_unconditional` of
-[KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) (Apache License 2.0), registered as
-[PALOMAR-2026-12-25-000167](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1), which this repository
-uses as a dependency at the registered commit. It adapts preprints of Manvir Jaswal (December 2026).
+The proof joins this repository and [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) (Apache License 2.0, registered as
+[PALOMAR-2026-12-25-000167](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000167&version=1), after preprints of Manvir Jaswal), a dependency at the
+registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 
-Here it is stated for the set `MLC.mandelbrotSet` of this repository, whose own root theorem `MLC.mlc_conjecture` has two open
-inputs. This file is not imported by `Mlc`: `lake build MlcUnconditional`. See `README.md`.
-`MlcUnconditional/Necklace.lean` proves the necklace statement of this repository for the copies of `M`.
+| file | content |
+|---|---|
+| `Dictionary.lean` | the two projects speak about the same map, set, filled Julia sets, Böttcher coordinate and rays |
+| `Sector.lean`, `Renormalization.lean` | the bridge: a puzzle period of this repository is the period of a simple renormalization of the external proof |
+| `Copies.lean` | the little copies of `M` and the facts on them that do not concern their size |
+| `Implication.lean` | the necklace statement implies MLC; no estimate is used |
+| `Exterior.lean`, `Converse.lean` | MLC implies the necklace statement; no estimate is used. So the two are equivalent |
+| `Criterion.lean` | the necklace statement follows from fat levels and rigidity, by one area argument; no estimate is used |
+| `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
+| `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
+
+This library is not imported by `Mlc`: `lake build MlcUnconditional`. See `README.md`.
 -/
 
 namespace MLC
 
 /-- Our Mandelbrot set is the set of the external theorem: the orbit of `0` under `z ↦ z ^ 2 + c` is bounded. -/
 theorem mandelbrotSet_eq_isBounded :
-    mandelbrotSet = {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} := by
-  ext c
-  have h : c ∈ {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} ↔
-      ∃ C : ℝ, ∀ n : ℕ, ‖(fun z : ℂ => z ^ 2 + c)^[n] 0‖ ≤ C := by
-    rw [Set.mem_ofPred_eq, isBounded_iff_forall_norm_le]
-    simp only [Set.forall_mem_range]
-  exact h.symm
+    mandelbrotSet = {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} :=
+  Dictionary.M_eq.symm
 
-/-- The external theorem, in the words of Mathlib only. -/
-theorem external_mlc :
-    LocallyConnectedSpace {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} :=
-  MLC.mlc_unconditional
+/-- **The Mandelbrot set is locally connected**, for the set `mandelbrotSet` of this repository and with no hypotheses, by way of the necklace statement. -/
+theorem mandelbrotSet_locallyConnected : LocallyConnectedSpace mandelbrotSet := Problems.mlc
 
-/-- **The two proofs meet here.** The external theorem is equivalent to `MissingPart`, the part that this project did not prove: the local connectivity of `M` at
-the parameters with an infinite tower of renormalizations. This equivalence is ours and does not use the external proof. -/
+/-- The external theorem is equivalent to `MissingPart`, the part that this project did not prove: the local connectivity of `M` at the parameters with an infinite tower
+of renormalizations. This equivalence does not use the external proof. -/
 theorem external_iff_missingPart :
     LocallyConnectedSpace {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} ↔ Quadratic.MissingPart := by
   rw [← mandelbrotSet_eq_isBounded]; exact Quadratic.locallyConnectedSpace_iff_missingPart
 
-/-- **The missing part, closed by the external proof.** -/
-theorem missingPart : Quadratic.MissingPart := external_iff_missingPart.1 external_mlc
-
-/-- **The Mandelbrot set is locally connected**, for the set `mandelbrotSet` of this repository and with no hypotheses: at the parameters without an infinite tower
-of renormalizations by our proof, at the other ones by `missingPart`. -/
-theorem mandelbrotSet_locallyConnected : LocallyConnectedSpace mandelbrotSet :=
-  Quadratic.locallyConnectedSpace_iff_missingPart.2 missingPart
+/-- **The missing part.** -/
+theorem missingPart : Quadratic.MissingPart := Quadratic.locallyConnectedSpace_iff_missingPart.1 mandelbrotSet_locallyConnected
 
 end MLC
 
 #print axioms MLC.mandelbrotSet_locallyConnected
 #print axioms MLC.external_iff_missingPart
+#print axioms MLC.Bridge.renorm_of_puzzlePeriod
+#print axioms MLC.Necklace.necklace_iff_locallyConnected
+#print axioms MLC.Necklace.statement_of_fat_of_rigid
 #print axioms MLC.Necklace.necklace
 #print axioms MLC.Necklace.locallyConnected_of_necklace
 #print axioms MLC.Necklace.finite_large_primitive
-#print axioms MLC.Necklace.tendsto_diam_of_frequently_primitive
+#print axioms MLC.Problems.nonempty_rootInput
+#print axioms MLC.Problems.realizations

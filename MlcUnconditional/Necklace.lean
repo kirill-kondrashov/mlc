@@ -1,20 +1,18 @@
 import Mlc.Research.CopyChains
 import MLC.Main
+import MlcUnconditional.Criterion
 
 /-!
-# The necklace statement for the Mandelbrot set
+# The necklace statement holds for the Mandelbrot set
 
-The necklace statement of this repository (N1 of the progress report): along every chain of nested little copies of `M` the centers converge, that is, the copies
-shrink to a point. It is equivalent to the local connectivity of `M`, and here it was a hypothesis or a goal, never a theorem about `M`.
+The two hypotheses of the criterion (`Criterion.lean`) are theorems of [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc):
 
-This file proves it for the copies of `M` itself. The estimates are those of the external proof ([KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc),
-after preprints of Manvir Jaswal); the conclusions are drawn by the theorems of `Mlc/Research/CopyChains.lean`, which were stated for abstract families of copies.
+* `fat_primitive`, `fat_record` (`fatLevels`): after the preprints of Manvir Jaswal on the size of primitive and of satellite copies. Of the second one only the bound
+  `diam(K_{n+1}) ≤ C · r(H_n)` is used, not its decay in the period;
+* `rigidity`: an argument of the external project, in place of a theorem of Dudko and Lyubich.
 
-* `kernel_subsingleton`: the three cases of the external proof (infinitely many primitive levels; satellite levels with large periods; satellite levels with bounded periods).
-* **`necklace`**: every nest of copies shrinks to a point `Z`, and the centers converge to `Z`.
-* **`locallyConnected_of_necklace`**: this implies MLC, by the external theorems for the finitely renormalizable parameters and for the parameters alone in their copies.
-* **`finite_large_primitive`**: only finitely many primitive copies have diameter at least `ε`: our area argument `finite_large_of_fat_cores`, whose hypothesis is
-  the external estimate of the primitive copies. `tendsto_diam_of_frequently_primitive`: so a nest with infinitely many primitive levels shrinks.
+So **`statement`**, `necklace` and **`mandelbrot_locallyConnected`** are *not* independent of the external proof. What does not depend on these estimates is in
+`Criterion.lean` and `Implication.lean`.
 -/
 
 open Set Filter Topology MeasureTheory Metric
@@ -23,85 +21,96 @@ namespace MLC.Necklace
 
 noncomputable section
 
-/-- The tuning data of the external proof: the prime little copies of `M` and their tuning maps (Douady and Hubbard). -/
-abbrev T : TuningData := Tn.TT Tn.dht
-
 /-- The facts and estimates of the external proof for these copies. -/
 theorem facts : Bd.Out₀ T :=
   Bd.out₁_of Tn.dht (Ly.lyu417B_graphs (Lg.graphs Ly.mating Ly.uniqLine))
     fun F => Ly.transverseB (Lg.graphs Ly.mating Ly.uniqLine) F.renorm F.fin F.period
 
-/-- Two parameters in all copies of a nest are equal. -/
-theorem kernel_subsingleton (l : ℕ → T.P) : ∀ c c' : M, T.Itin c l → T.Itin c' l → c' = c := by
-  obtain ⟨b, hb⟩ := Bd.dich₀ facts
-  intro c c' hl hc'
-  rcases hb l with ⟨r, hr⟩ | hu
-  · have S := Tn.sys Tn.dht
-    have O := facts
-    obtain ⟨d, rfl, hd⟩ := Wr.shift r hl
-    obtain ⟨d', rfl, hd'⟩ := Wr.shift r hc'
-    rw [Bus.dlfib_of_wave waveBd b d d' (Wr.satFrom_zero S Tn.dht O.ren hd fun n => (hr _ (by omega)).1)
-      (T.feigType_of_bounded (O.level_mem d _ hd) (fun n => (hr _ (by omega)).2) fun m hm => hm.1.le)
-      ((Wr.sameCopies_iff S Tn.dht O.ren hd).2 hd')]
-  · exact hu c c' hl hc'
+lemma pre_succ (l : ℕ → T.P) (n : ℕ) : T.pre l (n + 1) = T.pre l n ++ [l n] := by rw [T.pre_add]; simp [TuningData.pre]
 
-theorem isCompact_copy (w : List T.P) : IsCompact (T.copy w) := by
-  have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
-  have hc : ∀ w : List T.P, Continuous (T.comp w) := by
-    intro w
-    induction w with
-    | nil => exact continuous_id
-    | cons i w ih => exact (T.cont i).comp ih
-  exact isCompact_range (hc w)
+/-- A set `A` in a disc of radius `D · r(H)`, where `r(H)` is the conformal radius of `H`, is not large compared with the area of `H`. -/
+lemma fat_of_radius {A : Set M} {H : Set ℂ} {b : ℂ} {ψ : ℂ → ℂ} (hψ : Unif ψ H b) {D : ℝ} (hD : 0 < D) (a : ℂ) (h : ∀ x ∈ A, ‖(x : ℂ) - a‖ ≤ D * ‖deriv ψ 0‖) :
+    ENNReal.ofReal (Real.pi / (4 * D ^ 2) * diam A ^ 2) ≤ volume H := by
+  refine le_trans (ENNReal.ofReal_le_ofReal ?_) hψ.area
+  set s := ‖deriv ψ 0‖
+  have hs0 : 0 ≤ s := norm_nonneg _
+  have hd : diam A ≤ 2 * D * s := diam_le_of_forall_dist_le (by positivity) fun x hx y hy => by
+    have h1 := h x hx
+    have h2 := h y hy
+    rw [← dist_eq_norm] at h1 h2
+    rw [Subtype.dist_eq]
+    linarith [dist_triangle_right (x : ℂ) y a]
+  have h0 : (0 : ℝ) ≤ diam A := diam_nonneg
+  calc _ ≤ Real.pi / (4 * D ^ 2) * (2 * D * s) ^ 2 := by gcongr
+    _ = Real.pi * s ^ 2 := by field_simp; ring
 
-theorem antitone_copy (l : ℕ → T.P) : Antitone fun n => T.copy (T.pre l n) := by
-  refine antitone_nat_of_succ_le fun n => ?_
-  have e : T.pre l (n + 1) = T.pre l n ++ [l n] := by rw [T.pre_add]; simp [TuningData.pre]
-  simp only [e]
-  exact T.copy_append_subset _ _
+/-- **Primitive levels are fat** (Jaswal, the size of primitive copies). -/
+theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satellite (l n) → Fat κ l n := by
+  obtain ⟨C, hC⟩ := facts.primitive
+  have hD : 0 < |C| + 1 := by positivity
+  refine ⟨Real.pi / (4 * (|C| + 1) ^ 2), by positivity, fun l n hn => ?_⟩
+  obtain ⟨ψ, hψ⟩ := tuning.unif (T.pre l (n + 1))
+  refine (fat_of_radius hψ hD (T.center (T.pre l (n + 1))) fun x hx => ?_).trans le_add_self
+  rw [pre_succ] at hψ hx ⊢
+  refine (hC _ _ hn ψ hψ x hx).trans ?_
+  gcongr
+  linarith [le_abs_self C]
 
-/-- **The necklace statement for `M`.** Along every nest of little copies the diameters tend to `0`, the copies have exactly one common point `Z`, and the centers
+/-- **Satellite levels at weak records are fat** (Jaswal, the size of satellite copies): the period is `≥ p₀` and not smaller than any earlier one. -/
+theorem fat_record : ∃ κ > 0, ∃ p₀ : ℕ, ∀ l : ℕ → T.P, (∀ n, T.satellite (l n)) → ∀ n, 1 ≤ n → p₀ ≤ T.period (l n) → (∀ k < n, T.period (l k) ≤ T.period (l n)) → Fat κ l n := by
+  obtain ⟨rot, θ, C, p₀, hθ, -, hrec⟩ := facts.record
+  have hD : 0 < |C| + 1 := by positivity
+  refine ⟨Real.pi / (4 * (|C| + 1) ^ 2), by positivity, p₀, fun l hs n hn hp hr => ?_⟩
+  obtain ⟨ψ, hψ⟩ := tuning.unif (T.pre l n)
+  obtain ⟨ha, hb⟩ := hrec l hs n hn hp hr ψ hψ
+  have hs0 : 0 ≤ ‖deriv ψ 0‖ := norm_nonneg _
+  have hp1 : (1 : ℝ) ≤ T.period (l n) := by have := T.two_le_period (l n); exact_mod_cast (by omega : 1 ≤ T.period (l n))
+  refine le_trans ?_ (le_self_add (b := volume (T.main (T.pre l (n + 1)))))
+  by_cases hc : (T.period (l (n - 1)) : ℝ) < (T.period (l n) : ℝ) ^ θ ∨ (T.period (l n) : ℝ) ^ (-θ) < |rot (l n)|
+  · refine fat_of_radius hψ hD (T.root (T.pre l (n + 1))) fun x hx => (ha hc x hx).trans ?_
+    gcongr
+    exact (Real.rpow_le_one_of_one_le_of_nonpos hp1 (by norm_num)).trans (by linarith [abs_nonneg C])
+  · push Not at hc
+    refine fat_of_radius hψ hD ((T.comp (T.pre l (n + 1)) ⟨0, zero_mem_M⟩ : M) : ℂ) fun x hx => (hb hc x hx _ ⟨_, rfl⟩).trans ?_
+    have hfl : (1 : ℝ) ≤ ⌊(T.period (l n) : ℝ) ^ (θ / 2)⌋₊ := by
+      exact_mod_cast Nat.le_floor (by simpa using Real.one_le_rpow hp1 (by linarith) : ((1 : ℕ) : ℝ) ≤ _)
+    calc C * ‖deriv ψ 0‖ / ⌊(T.period (l n) : ℝ) ^ (θ / 2)⌋₊ ≤ (|C| + 1) * ‖deriv ψ 0‖ / ⌊(T.period (l n) : ℝ) ^ (θ / 2)⌋₊ := by gcongr; linarith [le_abs_self C]
+      _ ≤ (|C| + 1) * ‖deriv ψ 0‖ := div_le_self (by positivity) hfl
+
+/-! ## The necklace statement -/
+
+/-- **Fat levels** (Jaswal). -/
+theorem fatLevels : ∃ p₀, FatLevels p₀ := by
+  obtain ⟨κ₁, h1, hprim⟩ := fat_primitive
+  obtain ⟨κ₂, h2, p₀, hrec⟩ := fat_record
+  exact ⟨p₀, ⟨κ₁, h1, hprim⟩, κ₂, h2, hrec⟩
+
+/-- **Rigidity** (Kurik; Dudko and Lyubich on paper): a satellite nest with bounded periods has at most one common point. -/
+theorem rigidity (b : ℕ) : Rigidity b := fun l hl c c' hc hc' => by
+  have S := Tn.sys Tn.dht
+  have O := facts
+  exact Bus.dlfib_of_wave waveBd b c c' (Wr.satFrom_zero S Tn.dht O.ren hc fun n => (hl n).1) (T.feigType_of_bounded (O.level_mem c _ hc) (fun n => (hl n).2) fun m hm => hm.1.le)
+    ((Wr.sameCopies_iff S Tn.dht O.ren hc).2 hc')
+
+/-- **The necklace statement holds for `M`.** -/
+theorem statement : Statement := by
+  obtain ⟨p₀, h⟩ := fatLevels
+  exact statement_of_fat_of_rigid h (rigidity p₀)
+
+/-- **The necklace statement in full.** Along every nest of little copies the diameters tend to `0`, the copies have exactly one common point `Z`, and the centers
 converge to `Z`. -/
 theorem necklace (l : ℕ → T.P) :
     Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) ∧
       ∃ Z : M, (⋂ n, T.copy (T.pre l n)) = {Z} ∧
         Tendsto (fun n => T.center (T.pre l n)) atTop (𝓝 (Z : ℂ)) := by
-  have hK := fun n => isCompact_copy (T.pre l n)
-  have hd := (Research.Nest.tendsto_diam_zero_iff hK (antitone_copy l)).2 fun c hc c' hc' =>
-    (kernel_subsingleton l c c' (mem_iInter.1 hc) (mem_iInter.1 hc')).symm
   have hz : ∀ n, T.comp (T.pre l n) ⟨0, zero_mem_M⟩ ∈ T.copy (T.pre l n) := fun n => ⟨_, rfl⟩
-  obtain ⟨Z, h1, h2⟩ := Research.Nest.exists_unique_limit hK (fun n => ⟨_, hz n⟩) (antitone_copy l) hd hz
-  exact ⟨hd, Z, h1, (continuous_subtype_val.tendsto Z).comp h2⟩
+  obtain ⟨Z, h1, h2⟩ := Research.Nest.exists_unique_limit (fun n => isCompact_copy _) (fun n => ⟨_, hz n⟩) (antitone_copy l) (statement l) hz
+  exact ⟨statement l, Z, h1, (continuous_subtype_val.tendsto Z).comp h2⟩
 
-/-- **The necklace statement implies MLC.** -/
-theorem locallyConnected_of_necklace (h : ∀ l : ℕ → T.P, (⋂ n, T.copy (T.pre l n)).Subsingleton) :
-    LocallyConnectedSpace M := by
-  have O := facts
-  obtain ⟨E, hE, hY⟩ := Bd.yoc_countable O.ren Yoc.core (Tr.ren Tn.dht O)
-  refine locallyConnected_of_forall (Bd.lcAt_of_countable Btt.conn_M hE fun c hcE => ?_)
-  by_cases hc : T.InfRen c
-  · obtain ⟨l, hl⟩ := hc.exists_itin T
-    exact O.fiber c l hl fun c' hc' => h l (mem_iInter.2 hc') (mem_iInter.2 hl)
-  · exact hY c hcE hc
+/-- **The Mandelbrot set is locally connected**, by way of the necklace statement. -/
+theorem mandelbrot_locallyConnected : LocallyConnectedSpace M := locallyConnected_of_necklace statement
 
-/-- The main components of different copies are disjoint. -/
-theorem main_disjoint {v w : List T.P} (hvw : v ≠ w) : Disjoint (T.main v) (T.main w) := by
-  have key : ∀ (v u : List T.P), u ≠ [] → Disjoint (T.main v) (T.main (v ++ u)) := by
-    intro v u hu
-    rw [Set.disjoint_left]
-    rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩ ⟨_, ⟨y, -, rfl⟩, hy⟩
-    rw [T.comp_append] at hy
-    have h1 := T.comp_injective _ (Subtype.val_injective hy)
-    obtain ⟨i, u, rfl⟩ := List.exists_cons_of_ne_nil hu
-    refine facts.tuning.card_disj i (T.comp u y) ?_
-    change ((T.comp (i :: u) y : M) : ℂ) ∈ Card
-    rw [h1]; exact hx
-  rw [Set.disjoint_left]
-  rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩ ⟨_, ⟨y, hy, rfl⟩, e⟩
-  have e' := Subtype.val_injective e
-  rcases T.prefix_or_prefix (c := T.comp v x) ⟨x, rfl⟩ ⟨y, e'⟩ with ⟨u, rfl⟩ | ⟨u, rfl⟩
-  · exact Set.disjoint_left.1 (key v u (by rintro rfl; simp at hvw)) ⟨_, ⟨x, hx, rfl⟩, rfl⟩ ⟨_, ⟨y, hy, rfl⟩, e⟩
-  · exact Set.disjoint_left.1 (key w u (by rintro rfl; simp at hvw)) ⟨_, ⟨y, hy, rfl⟩, rfl⟩ ⟨_, ⟨x, hx, rfl⟩, e.symm⟩
+/-! ## Large primitive copies -/
 
 /-- **Finitely many large primitive copies.** The hypothesis of our area argument (the area of the main component is at least a constant times the square of the
 diameter of the copy) holds for the primitive copies, by the external estimate. -/
@@ -111,9 +120,9 @@ theorem finite_large_primitive : ∀ ε > 0,
   obtain ⟨C, hC⟩ := facts.primitive
   set D := |C| + 1 with hD
   have hD0 : 0 < D := by positivity
-  choose ψ hψ using facts.tuning.unif
+  choose ψ hψ using tuning.unif
   refine Research.finite_large_of_fat_cores (core := fun w => T.main w.1) (fun w => (hψ w.1).measurable)
-    (fun v w h => main_disjoint fun e => h (Subtype.ext e)) isCompact_M.isBounded
+    (fun v w h => main_disjoint' fun e => h (Subtype.ext e)) isCompact_M.isBounded
     (fun w => T.main_subset_M _) (κ := Real.pi / (4 * D ^ 2)) (by positivity) ?_
   rintro ⟨_, v, i, hi, rfl⟩
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hψ (v ++ [i])).area
@@ -131,28 +140,6 @@ theorem finite_large_primitive : ∀ ε > 0,
     gcongr
   calc _ ≤ Real.pi / (4 * D ^ 2) * (2 * D * s) ^ 2 := by gcongr
     _ = Real.pi * s ^ 2 := by field_simp; ring
-
-/-- A nest with infinitely many primitive levels shrinks: the first case, by our area argument. -/
-theorem tendsto_diam_of_frequently_primitive (l : ℕ → T.P) (hp : ∃ᶠ n in atTop, ¬ T.satellite (l n)) :
-    Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) := by
-  have e : ∀ n, T.pre l (n + 1) = T.pre l n ++ [l n] := fun n => by rw [T.pre_add]; simp [TuningData.pre]
-  have hdiam : ∀ w : List T.P, diam ((↑) '' T.copy w : Set ℂ) = diam (T.copy w) := fun w => isometry_subtype_coe.diam_image _
-  rw [Metric.tendsto_atTop]
-  intro ε hε
-  have hfin := finite_large_primitive ε hε
-  have hinf : {n | ¬ T.satellite (l n)}.Infinite := Nat.frequently_atTop_iff_infinite.1 hp
-  have : ∃ n, ¬ T.satellite (l n) ∧ diam (T.copy (T.pre l (n + 1))) < ε := by
-    by_contra! hno
-    refine hinf ((hfin.preimage (f := fun n : {n // ¬ T.satellite (l n)} => (⟨T.pre l (n.1 + 1), T.pre l n.1, l n.1, n.2, e n.1⟩ :
-      {w : List T.P // ∃ v i, ¬ T.satellite i ∧ w = v ++ [i]})) fun a _ b _ hab => ?_).image Subtype.val |>.subset fun n hn => ?_)
-    · have := congrArg (fun w => w.1.length) hab
-      simp only [T.pre_length] at this
-      exact Subtype.ext (by omega)
-    · exact ⟨⟨n, hn⟩, by simpa only [mem_preimage, mem_ofPred_eq, hdiam] using hno n hn, rfl⟩
-  obtain ⟨n, -, hn⟩ := this
-  refine ⟨n + 1, fun m hm => ?_⟩
-  rw [Real.dist_eq, sub_zero, abs_of_nonneg diam_nonneg]
-  exact (diam_mono (antitone_copy l hm) (isCompact_copy _).isBounded).trans_lt hn
 
 end
 
