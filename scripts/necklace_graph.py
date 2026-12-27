@@ -69,6 +69,8 @@ MAIN = {
     N + "satellite_iff_uniform": "satellite nests shrink ⇔ uniform estimate",
     N + "statement_iff_uniform": "NS ⇔ uniform estimate + bounded periods",
     N + "Uniform": "OPEN: small copies, uniformly in the word",
+    N + "shrinks_of_charts": "univalent discs at infinitely many levels ⇒ shrinks",
+    N + "shrinks_of_energy": "functions of bounded energy ⇒ shrinks",
     N + "finite_large": "finitely many prime copies are large",
     N + "SeparatedAt.not_accumulate": "separated copies are not large",
     N + "Frame.separatedAt_primitive": "separating functions of bounded energy",

@@ -12,6 +12,7 @@ import MlcUnconditional.PrimitiveNests
 import MlcUnconditional.LargeCopies
 import MlcUnconditional.Compactness
 import MlcUnconditional.CompactnessModel
+import MlcUnconditional.DeepLevels
 import MlcUnconditional.Problems
 
 /-!
@@ -41,6 +42,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `LargeCopies.lean` | **only finitely many prime copies are large, and all nests with fast levels shrink**, with levels of any type; no hypothesis and no estimate of the size of the copies |
 | `Compactness.lean` | the necklace statement is uniform in the copies; the satellite nests shrink if and only if one uniform estimate holds; one bound for each level |
 | `CompactnessModel.lean` | a model with all the soft properties of the tuning maps in which a nest does not shrink: compactness alone is not enough |
+| `DeepLevels.lean` | a nest shrinks if for infinitely many levels the copy is well inside a univalent disc without the roots of the levels before; the same with functions of bounded energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -103,6 +105,9 @@ end MLC
 #print axioms MLC.Necklace.satellite_iff_uniform
 #print axioms MLC.Necklace.statement_iff_uniform
 #print axioms MLC.Necklace.Model.exists_model
+#print axioms MLC.Necklace.shrinks_of_discs
+#print axioms MLC.Necklace.shrinks_of_charts
+#print axioms MLC.Necklace.shrinks_of_energy
 #print axioms MLC.Necklace.shrinks_of_rings
 #print axioms MLC.Necklace.locallyConnected_of_divergentRings
 #print axioms MLC.Necklace.divergentRings_iff

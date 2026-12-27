@@ -324,9 +324,20 @@ By Theorem~\ref{thm:large} and the continuity of the tuning maps, for every sequ
 The number $N$ in (c) does not depend on $w$; this is what Theorem~\ref{thm:fast} lacks. It does not follow from the properties of the tuning maps used in this section. There are strictly increasing continuous maps $\tau_0,\tau_1,\dots$ of $[0,1]$ into itself, with disjoint images whose lengths tend to $0$, such that
 $\tau_{l_0}\cdots\tau_{l_n}[0,1]$ shrinks to a point for every bounded sequence $l$, but not for the sequence $0,1,2,\dots$: let $\tau_i$ be piecewise linear, and map the image of $\tau_{i+1}$ onto the middle part of the image of $\tau_i$ of relative length $m_i<1$, with $\prod m_i>0$.
 
+\subsection*{Deep levels}
+\begin{theorem}\label{thm:deep}
+Let $r_k$ be the root of the copy $K_k$ of a nest. Suppose that for infinitely many $n$ there is a univalent function $\chi$ from an open set $D$ onto a disc $B(\omega,R)$ such that $K_{n+1}\subset D$, $|\chi-\omega|\le R/2$ on $K_{n+1}$, and $r_1,\dots,r_n\notin D$. Then the nest shrinks.
+\end{theorem}
+\begin{proof}
+The roots of the good levels have a limit point. So for every $\varepsilon>0$ there are a good level $n$ and $k\le n$ with $|r_k-r_{n+1}|<\varepsilon$. The inverse of $\chi$ is univalent on $B(\omega,R)$ and omits $r_k$, and $r_{n+1}$ is in the image of $B(\omega,R/2)$, so by Koebe's theorem the image of this disc, which contains $K_{n+1}$, has diameter at most $C\varepsilon$.
+\end{proof}
+
+For satellite levels $\chi$ can be the logarithm of the multiplier of the cycle that attracts in the main component of $K_n$, if its inverse is univalent on a disc of twice the radius in the inequality of Yoccoz, with values in the wake. This is close to the deep rotation numbers of Levin~\cite{Lev09}.
+
 \subsection*{Remarks}
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
-Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
+Explicit conditions are known. Levin~\cite{Lev11} proved that $M$ is locally connected at $c$ if the relative periods satisfy $q_m\ge e^{\varepsilon N_m}$ for some $\varepsilon>0$ and infinitely many $m$, where $N_m$ is the period of the levels before and the levels are satellite; our function $B$ is not explicit. Cheraghi and
+Shishikura, and Kapiamba have results for some classes of rotation numbers; we make no comparison with them.
 
 \section{The formal proof}
 
@@ -352,6 +363,7 @@ Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
 Theorem \ref{thm:large} & \lean{MLC.Necklace.finite_large}, \lean{shrinks_of_fast_levels} \\
 Theorem \ref{thm:comp} & \lean{MLC.Necklace.statement_iff_finite}, \lean{satellite_iff_uniform} \\
  & \lean{MLC.Necklace.shrinks_of_level_bound}, \lean{Model.exists_model} \\
+Theorem \ref{thm:deep} & \lean{MLC.Necklace.shrinks_of_charts} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -359,7 +371,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large} and \ref{thm:comp} (a), (b) contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b) and \ref{thm:comp} (c) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large}, \ref{thm:comp} (a), (b) and \ref{thm:deep} contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b) and \ref{thm:comp} (c) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
@@ -385,6 +397,8 @@ The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,00
 \bibitem[KKL26]{KKL26} J.~Kahn, A.~Kapiamba and M.~Lyubich, \emph{MLC for parabolically bounded primitive renormalization}, \href{https://arxiv.org/abs/2606.27272}{arXiv:2606.27272}.
 \bibitem[Kon26]{Kon26} K.~Kondrashov, \emph{mlc}, Lean~4 development, 2026, \url{https://github.com/kirill-kondrashov/mlc}.
 \bibitem[Kur26]{Kur26} K.~Kurik, \emph{mandelbrot-mlc}, Lean~4 development, 2026, commit \texttt{1927e00d}, \url{https://github.com/KaarelKurik/mandelbrot-mlc}.
+\bibitem[Lev09]{Lev09} G.~Levin, \emph{Multipliers of periodic orbits of quadratic polynomials and the parameter plane}, Israel J. Math. (2009), \href{https://arxiv.org/abs/math/0702011}{arXiv:math/0702011}.
+\bibitem[Lev11]{Lev11} G.~Levin, \emph{Rigidity and non local connectivity of Julia sets of some quadratic polynomials}, Comm. Math. Phys. \textbf{304} (2011), 295--328, \href{https://arxiv.org/abs/0710.4406}{arXiv:0710.4406}.
 \bibitem[McM94]{McM94} C.~T.~McMullen, \emph{Complex Dynamics and Renormalization}, Ann. of Math. Stud. 135, Princeton Univ. Press, 1994.
 \bibitem[Mil00]{Mil00} J.~Milnor, \emph{Periodic orbits, external rays and the Mandelbrot set: an expository account}, Ast\'erisque \textbf{261} (2000), 277--333.
 \bibitem[Sch04]{Sch04} D.~Schleicher, \emph{On fibers and local connectivity of Mandelbrot and Multibrot sets}, in: Fractal Geometry and Applications, Proc. Sympos. Pure Math. 72, Part 1, Amer. Math. Soc., 2004, 477--517.

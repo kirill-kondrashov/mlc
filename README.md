@@ -28,6 +28,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **Only finitely many prime copies have diameter ≥ δ**, for every δ > 0. This is close to [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), with a proof [by energy](docs/plans/separating_rings.md) in place of holomorphic motions | [`finite_large`, `exists_frame`](MlcUnconditional/LargeCopies.lean) | no |
 | **The necklace statement is uniform**: it is equivalent to "for every δ > 0 only finitely many copies, of all levels, have diameter ≥ δ" | [`statement_iff_finite`](MlcUnconditional/Compactness.lean) | no |
 | **Satellite nests shrink ⇔ one uniform estimate**: the copy of a word `w i` is small if the period of `i` is large, with one bound for all satellite words `w` | [`satellite_iff_uniform`](MlcUnconditional/Compactness.lean) | no |
+| A nest shrinks if for infinitely many levels the next copy is well inside a univalent disc without the roots of the levels before, or if there are such functions of bounded energy | [`shrinks_of_charts`, `shrinks_of_energy`](MlcUnconditional/DeepLevels.lean) | no |
 | Compactness alone cannot prove this estimate: a [model](docs/plans/hard_nests.md#4c-compactness-what-it-gives-and-what-it-cannot-give) has all the soft properties of the tuning maps, and a nest in it does not shrink | [`exists_model`](MlcUnconditional/CompactnessModel.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
@@ -41,7 +42,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 64 main statements, or all 3,418 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 66 main statements, or all 3,525 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
@@ -115,7 +116,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.
 
-[A picture of the gap](docs/ns_gap.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md)
+[A picture of the gap](docs/ns_gap.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
 
 ## Build and check
 
