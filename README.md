@@ -46,7 +46,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 78 main statements, or all 3,797 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 78 main statements, or all 3,796 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
@@ -120,7 +120,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.
 
-[A picture of the gap](docs/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
+[A picture of the gap](docs/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf), [the inequality for nine components](docs/ns_components.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
 
 ## Build and check
 

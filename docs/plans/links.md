@@ -96,8 +96,7 @@ the little copies in the words of Mathlib.
 
 ## 7. Next
 
-1. **Away from the external project:** take the first special case on paper (section 4b) as a nest for `DetachedLink`. The shortest entrance is the Covering Lemma in the form of Drach, with the energy tools of `Separators.lean`. What is missing for it here: the hyperbolic area of a disc without
-   finitely many points (his Lemma 2) and the area of parallel sets in the hyperbolic plane (his Lemma 3).
+1. **Away from the external project:** take the first special case on paper (section 4b) as a nest for `DetachedLink`. The shortest entrance is the Covering Lemma in the form of Drach, with the plan [`covering_lemma.md`](covering_lemma.md); its first step, Hardy's inequality, is in Lean.
 2. `SatelliteLink` in the range `q (p/q)² ≥ C N²`: [`explicit_growth.md`](explicit_growth.md). Step 2 there is now proved on the boundary rays; steps 3 and 4 are open.
 3. State the bound of the loop as a hypothesis of its own, in place of `sizeW`: the smallest statement on loops that gives `SatelliteLink`. This is the next place where the link can become weaker.
 4. Find where `prop_9_2` enters the classical facts, and whether the statements that we use need it.
