@@ -53,8 +53,10 @@ because it asks for something else: here for the size of sets in the plane, and 
 **The turn of 12 December.** The roadmap records a "switch to Problems 4.3 and 4.4" (commit `9b690771`). Its own assessment says that the cost to the first new estimate is "far above one session, and nothing is claimed". The updates that
 followed gave no bound of the kind that the problems ask for.
 
-**Who decided.** The roadmap was written with an AI assistant, which is a co-author of that commit. The verdict and the turn are in its words. The owner's recollection is that the necklace was the owner's line and that the assistant led the work away
-from it. The documents that we have agree with this.
+**Who decided.** The necklace was the owner's line, and the assistant led the work away from it. This follows from the documents:
+
+* [`scripts/necklace.py`](../scripts/necklace.py) of 2 December starts from the statement in its first words, "traverse the boundary of M, record the little copies met, and take the limits of the sequences of their centers"; the work was to make it precise.
+* The verdict "no shortcut" and the switch to Problems 4.3 and 4.4 are in the words of the AI assistant that wrote the roadmap. The assistant is a co-author of the commit of the switch, `9b690771`.
 
 <u>**The advice was wrong.**</u>
 

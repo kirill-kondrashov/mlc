@@ -11,7 +11,8 @@ For every node: does its closure contain Jaswal's estimates of the size of the c
 
 open Lean
 
-def roots : List Name := [`MLC.Necklace.mandelbrot_locallyConnected, `MLC.Necklace.necklace_iff_locallyConnected, `MLC.Necklace.locallyConnected_of_divergentFat, `MLC.Necklace.divergentRings_iff, `MLC.Necklace.shrinks_of_fast, `MLC.Necklace.diam_satellite_le,
+def roots : List Name := [`MLC.Necklace.mandelbrot_locallyConnected, `MLC.Necklace.necklace_iff_locallyConnected, `MLC.Necklace.locallyConnected_of_divergentFat, `MLC.Necklace.divergentRings_iff, `MLC.Necklace.shrinks_of_fast, `MLC.Necklace.diam_satellite_le, `MLC.Necklace.shrinks_of_den,
+  `MLC.Necklace.accumulation, `MLC.Necklace.shrinks_of_tame, `MLC.Necklace.finite_large_of_statement,
   `MLC.Necklace.shrinks_of_windows, `MLC.Necklace.exists_slow_growth_locallyConnectedAt, `MLC.Necklace.locallyConnectedAt_or_hard, `MLC.Necklace.finite_large_primitive, `MLC.Problems.nonempty_rootInput,
   `MLC.Problems.realizations]
 

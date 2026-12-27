@@ -95,28 +95,26 @@ theorem cardioidMap_eq {i : T.P} {l : ℂ} (hl : IsPrimitiveRoot l (T.period i))
     exact isPreconnected_range hg
   exact (hcount.isTotallyDisconnected _ subset_rfl hconn ⟨x, rfl⟩ ⟨_, rfl⟩).trans h0
 
-/-- **A prime satellite copy of period `q` has diameter at most `9 / q`.** -/
-theorem diam_satellite_le {i : T.P} (hi : T.satellite i) : diam (T.copy [i]) ≤ 9 / T.period i := by
-  obtain ⟨l, hl, hr⟩ := satellite_root hi
-  have h2 := T.two_le_period i
-  have h2' : (2 : ℝ) ≤ T.period i := by exact_mod_cast h2
-  have hq : (0 : ℝ) < T.period i := by linarith
+/-- The bound for a prime copy on which the retraction is constant, a root of unity of order `q`. -/
+lemma diam_le_of_const {i : T.P} {l : ℂ} {q : ℕ} (h2 : 2 ≤ q) (hl : IsPrimitiveRoot l q) (hc : ∀ x, cardioidMap (toQ (T.τ i x)) = l)
+    (hrep : ∀ x, ((T.τ i x : M) : ℂ) = paramOfMultiplier l ∨ 1 < ‖Quadratic.mult (T.τ i x : M)‖) : diam (T.copy [i]) ≤ 9 / q := by
+  have h2' : (2 : ℝ) ≤ q := by exact_mod_cast h2
+  have hq : (0 : ℝ) < q := by linarith
   have hn : ‖l‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hl.pow_eq_one (by omega)
   have hlog := Real.log_two_lt_d9
-  have key : ∀ x : M, ‖((T.τ i x : M) : ℂ) - paramOfMultiplier l‖ ≤ 4.5 / T.period i := by
+  have key : ∀ x : M, ‖((T.τ i x : M) : ℂ) - paramOfMultiplier l‖ ≤ 4.5 / q := by
     intro x
-    by_cases hx : (x : ℂ) = 1 / 4
-    · rw [show x = ⟨1 / 4, quarter_mem_M⟩ from Subtype.ext hx, show ((T.τ i ⟨1 / 4, quarter_mem_M⟩ : M) : ℂ) = paramOfMultiplier l from hr, sub_self, norm_zero]; positivity
-    · have h3 := one_lt_mult (i := i) hx
-      set c : ℂ := ((T.τ i x : M) : ℂ) with hc
+    rcases hrep x with hx | h3
+    · rw [hx, sub_self, norm_zero]; positivity
+    · set c : ℂ := ((T.τ i x : M) : ℂ) with hcx
       have h4 : 1 < ‖deriv ((fc c)^[1]) (Quadratic.mult c / 2)‖ := by rwa [deriv_iterate_one_alpha]
       have h5 : CycleRoot c (Quadratic.mult c / 2) 1 l := by
         have h := cycleRoot_cycleMap (ζ := fun c => Quadratic.mult c / 2) (c := toQ (T.τ i x)) (n := 1) h4 (alpha_fixed c).1 (alpha_fixed c).2
-        rwa [show cycleMap (fun c => Quadratic.mult c / 2) 1 (toQ (T.τ i x)) = l from cardioidMap_eq hl hr x] at h
+        rwa [show cycleMap (fun c => Quadratic.mult c / 2) 1 (toQ (T.τ i x)) = l from hc x] at h
       have h6 := norm_sub_le_of_primitive (c := c) (toQ (T.τ i x)).2 (alpha_fixed c).1 h4 h5 hl (by omega) (by push_cast; linarith)
       rw [deriv_iterate_one_alpha, norm_sub_rev] at h6
-      have h7 : ‖Quadratic.mult c - l‖ ≤ 2.8 / T.period i := h6.trans (by gcongr; push_cast; linarith)
-      have h8 : (2.8 : ℝ) / T.period i ≤ 1.4 := by rw [div_le_iff₀ hq]; linarith
+      have h7 : ‖Quadratic.mult c - l‖ ≤ 2.8 / q := h6.trans (by gcongr; push_cast; linarith)
+      have h8 : (2.8 : ℝ) / q ≤ 1.4 := by rw [div_le_iff₀ hq]; linarith
       have h9 : c - paramOfMultiplier l = (Quadratic.mult c - l) * (2 - 2 * l - (Quadratic.mult c - l)) / 4 := by
         conv_lhs => rw [← paramOfMultiplier_mult c]
         simp only [paramOfMultiplier]; ring
@@ -124,17 +122,25 @@ theorem diam_satellite_le {i : T.P} (hi : T.satellite i) : diam (T.copy [i]) ≤
         calc ‖2 - 2 * l - (Quadratic.mult c - l)‖ ≤ ‖(2 : ℂ)‖ + ‖2 * l‖ + ‖Quadratic.mult c - l‖ := (norm_sub_le _ _).trans (by gcongr; exact norm_sub_le _ _)
           _ ≤ _ := by rw [norm_mul, hn, Complex.norm_two]; linarith
       rw [h9, norm_div, norm_mul, show ‖(4 : ℂ)‖ = 4 by simp]
-      calc ‖Quadratic.mult c - l‖ * ‖2 - 2 * l - (Quadratic.mult c - l)‖ / 4 ≤ 2.8 / T.period i * 5.4 / 4 := by gcongr
+      calc ‖Quadratic.mult c - l‖ * ‖2 - 2 * l - (Quadratic.mult c - l)‖ / 4 ≤ 2.8 / q * 5.4 / 4 := by gcongr
         _ ≤ _ := by rw [div_mul_eq_mul_div, div_div, div_le_div_iff₀ (by positivity) hq]; nlinarith
   refine diam_le_of_forall_dist_le (by positivity) ?_
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   rw [Subtype.dist_eq, dist_eq_norm]
   calc ‖((T.τ i x : M) : ℂ) - (T.τ i y : M)‖ = ‖(((T.τ i x : M) : ℂ) - paramOfMultiplier l) - (((T.τ i y : M) : ℂ) - paramOfMultiplier l)‖ := by congr 1; ring
-    _ ≤ 4.5 / T.period i + 4.5 / T.period i := (norm_sub_le _ _).trans (add_le_add (key x) (key y))
+    _ ≤ 4.5 / q + 4.5 / q := (norm_sub_le _ _).trans (add_le_add (key x) (key y))
     _ = _ := by ring
 
-/-- **After a word, satellite copies of large period are small.** -/
-theorem exists_fast (v : List T.P) {ε : ℝ} (hε : 0 < ε) : ∃ Q : ℕ, ∀ i, T.satellite i → Q ≤ T.period i → diam (T.copy (v ++ [i])) < ε := by
+/-- **A prime satellite copy of period `q` has diameter at most `9 / q`.** -/
+theorem diam_satellite_le {i : T.P} (hi : T.satellite i) : diam (T.copy [i]) ≤ 9 / T.period i := by
+  obtain ⟨l, hl, hr⟩ := satellite_root hi
+  refine diam_le_of_const (T.two_le_period i) hl (cardioidMap_eq hl hr) fun x => ?_
+  by_cases hx : (x : ℂ) = 1 / 4
+  · left; rw [show x = ⟨1 / 4, quarter_mem_M⟩ from Subtype.ext hx]; exact hr
+  · exact Or.inr (one_lt_mult hx)
+
+/-- After a word, small prime copies give small copies: the tuning map of the word is uniformly continuous. -/
+theorem exists_small (v : List T.P) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ i, diam (T.copy [i]) < δ → diam (T.copy (v ++ [i])) < ε := by
   have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
   have hc : ∀ w : List T.P, Continuous (T.comp w) := by
     intro w
@@ -142,13 +148,17 @@ theorem exists_fast (v : List T.P) {ε : ℝ} (hε : 0 < ε) : ∃ Q : ℕ, ∀ 
     | nil => exact continuous_id
     | cons i w ih => exact (T.cont i).comp ih
   obtain ⟨δ, hδ, h⟩ := Metric.uniformContinuous_iff.1 (CompactSpace.uniformContinuous_of_continuous (hc v)) (ε / 2) (half_pos hε)
-  obtain ⟨Q, hQ⟩ := exists_nat_gt (9 / δ)
-  refine ⟨Q, fun i hi hQi => lt_of_le_of_lt (diam_le_of_forall_dist_le (half_pos hε).le ?_) (half_lt_self hε)⟩
+  refine ⟨δ, hδ, fun i hi => lt_of_le_of_lt (diam_le_of_forall_dist_le (half_pos hε).le ?_) (half_lt_self hε)⟩
   rw [TuningData.copy, T.comp_append]
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-  refine (h ?_).le
+  exact (h ((dist_le_diam_of_mem (isCompact_copy [i]).isBounded ⟨x, rfl⟩ ⟨y, rfl⟩).trans_lt hi)).le
+
+/-- **After a word, satellite copies of large period are small.** -/
+theorem exists_fast (v : List T.P) {ε : ℝ} (hε : 0 < ε) : ∃ Q : ℕ, ∀ i, T.satellite i → Q ≤ T.period i → diam (T.copy (v ++ [i])) < ε := by
+  obtain ⟨δ, hδ, h⟩ := exists_small v hε
+  obtain ⟨Q, hQ⟩ := exists_nat_gt (9 / δ)
+  refine ⟨Q, fun i hi hQi => h i ((diam_satellite_le hi).trans_lt ?_)⟩
   have hq : (0 : ℝ) < T.period i := by have := T.two_le_period i; exact_mod_cast (by omega : 0 < T.period i)
-  refine (dist_le_diam_of_mem (isCompact_copy [i]).isBounded ⟨x, rfl⟩ ⟨y, rfl⟩).trans_lt ((diam_satellite_le hi).trans_lt ?_)
   rw [div_lt_iff₀ hq]
   have h1 : 9 < δ * Q := by rwa [div_lt_iff₀' hδ] at hQ
   have h2 : (Q : ℝ) ≤ T.period i := by exact_mod_cast hQi

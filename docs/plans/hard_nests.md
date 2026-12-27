@@ -50,8 +50,23 @@ taken from the literature. New is that the hypothesis is proved in Lean, with a 
 
 * *An explicit `Q`*, of the kind `q_m ≥ K q_1 … q_{m-1}`. It needs the inverse of the multiplier map of a satellite component on a disc of a fixed radius about the points of the unit circle. The external project has it
   (`SatFam.exists_charts`), but marks it as new in Jaswal's paper on satellite nests (Theorem 2.1 there), so it is not used. Weaker extensions of Levin may give a weaker explicit `Q`; not checked.
-* *Fast primitive levels.* The same argument needs: for every `δ` only finitely many prime copies have diameter `≥ δ`. They could accumulate only at a nest that does not shrink, from outside its copies. This is the shrinking of decorations
-  (Dudko, *The decoration theorem*, on paper; from memory, not read). It is not in Lean, and it is the next candidate.
+* *Fast primitive levels*: see the next section.
+
+## 4b. Fast primitive levels
+
+**In Lean, without the size estimates** (`MlcUnconditional/Primitive.lean`):
+
+* `diam_le_den`: every prime copy, primitive or satellite, that lies in a limb of the main cardioid of denominator `q` has diameter at most `9/q`. `shrinks_of_den`: nests with infinitely many levels in limbs of large denominator with respect
+  to the levels before shrink. These are primitive types near the main cardioid, so near the molecule (Problem 4.4).
+* `accumulation`: if infinitely many prime copies of a family have diameter `≥ δ`, they accumulate on a nest that does not shrink: its intersection has diameter `≥ δ`, and every neighbourhood of it contains infinitely many of them.
+  Proof: a connected subset of `M` that meets two prime copies contains one of the two roots; so the limit set `A` of the copies has at most one point where `M` is locally connected; the other points are infinitely renormalizable, so `A` is
+  covered by one point and countably many disjoint copies; by the theorem of Sierpiński (proved there, not in Mathlib) `A` is in one copy; repeat.
+* `shrinks_of_tame`: nests with fast levels from a family that does not accumulate on such a nest shrink. `tame_of_avoid`: it is enough that every prime copy has a neighbourhood that contains only finitely many copies of the family.
+* `finite_large_of_statement`: NS implies that only finitely many prime copies are large. The other implication is not known to us without more levels.
+
+**What is missing for all primitive types.** Prime copies `K_k` outside a copy `C`, of diameter `≥ δ`, that accumulate on the intersection of a bad nest inside `C`. To exclude them one needs annuli of modulus `≥ μ > 0` that separate `K_k` from `C`:
+then `dist(K_k, C) ≥ c(μ) diam K_k`. Such annuli should come from the tubing of the Mandelbrot-like family of `C` (Douady and Hubbard; Lyubich), where the first exit from the fundamental annulus gives a set of bounded hyperbolic size. This needs
+holomorphic motions over the parameter disc and is a large formalization; the plan is ours and is not checked. It is the shrinking of decorations (Dudko, *The decoration theorem*, on paper; from memory, not read).
 
 ## 5. Topology and K-theory (the owner's question)
 
@@ -87,7 +102,7 @@ writing of this work."
 
 ## 8. Next
 
-1. Fast primitive levels, by the shrinking of decorations (section 4a). Then every hard nest that is left has, after each word, only finitely many types to choose from.
+1. Fast primitive levels of every type, by the shrinking of decorations (section 4b). Then every hard nest that is left has, after each word, only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
 3. Satellite levels with growth between slow and fast.
 4. No route to the general case is known to us, apart from the one of Jaswal.

@@ -264,7 +264,26 @@ $\varphi(n)\to\infty$ such that every satellite nest with relative periods $q_n\
 (b) There are finitely many satellite types of period at most $b$. If the lengths $L(v,b,k)$ did not exist, compactness of the space of sequences of these types would give a nest with bounded satellite periods that does not shrink, against (R).
 \end{proof}
 
-Part (b) uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither part treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no levels of these kinds.
+\subsection*{Primitive levels}
+A copy is \emph{prime} if it is maximal among the copies different from $M$.
+
+\begin{theorem}\label{thm:acc}
+\textup{(a)} A prime copy, primitive or satellite, in a limb of the main cardioid of denominator $q$ has diameter at most $9/q$.
+
+\textup{(b)} Suppose that infinitely many prime copies of a family have diameter at least $\delta>0$. Then there is a nest whose intersection $F$ has diameter at least $\delta$, and every neighborhood of $F$ contains infinitely many copies of the family.
+\end{theorem}
+\begin{proof}
+(a) On a primitive copy $\alpha$ is repelling, at the root too. So $\sigma$ is constant on the copy, a root of unity of order $q$, and the proof of Theorem~\ref{thm:sat} applies.
+
+(b) \emph{A connected set $U\subset M$ that meets two prime copies contains one of the two roots.} Otherwise $U$ lies in both wakes; then each copy, which is connected and does not contain the root of the other, lies in the wake of the other, and the angles of each root are
+between those of the other, which is absurd. Let $A$ be a limit of infinitely many distinct copies of the family of diameter at least $\delta$; it is a continuum of diameter at least $\delta$. If $M$ were locally connected at two points of $A$, there would be disjoint connected neighborhoods $U_1,U_2$
+that meet three of the copies. Each contains at least two of the three roots, which is absurd. By Theorem~\ref{thm:yoc} and Theorem~\ref{thm:bridge} the other points of $A$ are infinitely renormalizable. So $A$ is covered by one point and countably many disjoint copies. By the theorem of Sierpi\'nski on
+continua $A$ lies in one of them. Inside this copy the same argument applies to the copies of the next level, and so on. Then $A\subset F$ for a nest.
+\end{proof}
+
+So Theorem~\ref{thm:fast}(a) holds for the levels of every family of prime types, primitive or not, that does not accumulate on a nest that does not shrink; and NS implies that only finitely many prime copies have diameter at least $\delta$.
+
+Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither part treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no levels of these kinds.
 Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
 
 \section{The formal proof}
@@ -287,6 +306,7 @@ Theorem \ref{thm:div} & \lean{MLC.Necklace.shrinks_of_divergent} \\
 Theorem \ref{thm:sat} & \lean{MLC.Necklace.diam_satellite_le} \\
 Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
 Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
+Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -294,7 +314,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat} and \ref{thm:fast} (a) contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a) and \ref{thm:acc} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.

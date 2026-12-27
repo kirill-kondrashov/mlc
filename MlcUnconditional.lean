@@ -5,6 +5,7 @@ import MlcUnconditional.Frontier
 import MlcUnconditional.Windows
 import MlcUnconditional.Rings
 import MlcUnconditional.Fast
+import MlcUnconditional.Primitive
 import MlcUnconditional.Problems
 
 /-!
@@ -26,6 +27,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Frontier.lean` | what is proved without Jaswal's estimates: divergent constants are enough, bounded satellite nests shrink, and the one estimate that is left |
 | `Windows.lean` | hard nests with long bounded windows shrink, among them satellite nests with slowly growing periods |
 | `Fast.lean` | a prime satellite copy of period `q` has diameter at most `9/q`; nests with fast satellite levels shrink |
+| `Primitive.lean` | the same for prime copies of any type, by the denominator of the limb; large prime copies accumulate only on a nest that does not shrink |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -65,6 +67,10 @@ end MLC
 #print axioms MLC.Necklace.exists_slow_growth
 #print axioms MLC.Necklace.diam_satellite_le
 #print axioms MLC.Necklace.shrinks_of_fast
+#print axioms MLC.Necklace.shrinks_of_den
+#print axioms MLC.Necklace.accumulation
+#print axioms MLC.Necklace.shrinks_of_tame
+#print axioms MLC.Necklace.finite_large_of_statement
 #print axioms MLC.Necklace.shrinks_of_rings
 #print axioms MLC.Necklace.locallyConnected_of_divergentRings
 #print axioms MLC.Necklace.divergentRings_iff
