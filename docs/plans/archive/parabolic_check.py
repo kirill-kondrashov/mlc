@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerical checks for docs/plans/parabolic_parameters.md (floating point; not a proof).
+"""Numerical checks for docs/plans/archive/parabolic_parameters.md (floating point; not a proof).
 
 1. Residu iteratif of f^q at the parabolic fixed point alpha of the root p/q of the main cardioid, against 1/log 2: the inequality of Yoccoz
    alone excludes the bad parameters near the root iff Re resit < 1/log 2.

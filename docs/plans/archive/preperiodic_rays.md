@@ -1,7 +1,7 @@
 # Plan: preperiodic rays in the graph, and every finitely renormalizable parameter
 
 **Status: on paper, 2026-12-25, written by an AI agent (Claude); no human reader; in Lean are the steps P1, P2 (update 208), P3 (update 209), P4 (update 210), P5, P6 (update 211), P7 (update 212) and P8 (update 213). Section 8 (real c) is in Lean too (updates 214 and 215, section 9), and so are Lemma (H) (216), 8.13 (217) and Theorem (K) of 8.14 (218).** So Theorem (C) is in Lean with each of the conditions 3, 3* and 3′, and an example with 3. Part I (the transfer) is a complete proof that follows the Lean proof of update 204 line by line. Part II (every finitely renormalizable c has such a graph) uses
-classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](NEXT.md); the steps for Lean are in section 6.
+classical facts on renormalization that this repository does not have, and one step is a sketch; the places are marked. The numerical test is [`preperiodic_graph_check.py`](preperiodic_graph_check.py). The session starts from [`NEXT.md`](../NEXT.md); the steps for Lean are in section 6.
 
 ## 1. The result
 
@@ -121,7 +121,7 @@ Let Z^{(j)} = {z ∈ Z : g^i(z) ∈ Z for i ≤ j}. By (R4) 0 ∉ Z^{(j)} for j 
 
 ## 5. The numerical test
 
-`python3 docs/plans/preperiodic_graph_check.py` (6 s, floating point, real c only). 60 random real c with a chaotic critical orbit, 1450 steps, last renormalization of a period ≤ 16. The number of the good n:
+`python3 docs/plans/archive/preperiodic_graph_check.py` (6 s, floating point, real c only). 60 random real c with a chaotic critical orbit, 1450 steps, last renormalization of a period ≤ 16. The number of the good n:
 
 | graph | c with at least one good n |
 |---|---|
@@ -245,10 +245,10 @@ i ≠ 1, since x_1 < −a and I ⊂ (−a, a). No point of I falls on Γ, so Q^k
 
 So the closure of I is a restrictive interval and R is renormalizable with the period i ≥ 2, a contradiction. Here "renormalizable" is meant on intervals; that this is the same as with quadratic-like maps for real c is classical and is not proved here. ∎
 
-**8.7 The numerical test.** `python3 docs/plans/preperiodic_graph_check.py 4 20` (4 s on 20 cores): for each period p = 1, …, 7 of the last renormalization 60 random real c with a chaotic critical orbit, in all the windows of the period p that were found (22 in all, p = 1 included).
+**8.7 The numerical test.** `python3 docs/plans/archive/preperiodic_graph_check.py 4 20` (4 s on 20 cores): for each period p = 1, …, 7 of the last renormalization 60 random real c with a chaotic critical orbit, in all the windows of the period p that were found (22 in all, p = 1 included).
 For cycle(α) alone 200 of the 420 have no good n. **For Γ_m none, already for each single m = 1, …, 6**; the best m gives at least 41 good n of 1451. So the proof takes a large m, but m = 1 was enough in the test. Case 2 has measure zero in such a test and was not seen.
 
-*Case 2 apart (added in the re-reading):* `python3 docs/plans/preperiodic_case2_check.py m` tests the construction of 8.5 (ii) for p = 1: 150 random c, 414 points y ∈ [e, −e] that land on −a through a. The cycles on both sides of −y give the gap of (∗) in all 414 cases for m = 8, 16, 32.
+*Case 2 apart (added in the re-reading):* `python3 docs/plans/archive/preperiodic_case2_check.py m` tests the construction of 8.5 (ii) for p = 1: 150 random c, 414 points y ∈ [e, −e] that land on −a through a. The cycles on both sides of −y give the gap of (∗) in all 414 cases for m = 8, 16, 32.
 For m = 1, 2, 4 the map h is not defined for 73, 28, 2 of them (I is too short); the others are good. That such a y is in ω(0) was not tested, it is the proof (i).
 
 **8.8 Complex c: what is missing.** The same idea: find y ∈ ω(0) and cycles that cut −y from the rest near it and miss the reflected piece around y. Two steps use the line:
@@ -269,7 +269,7 @@ The first test, with the pieces found from external angles, is in 8.10: periodic
 
 So what is left for Lean is 8.1 and 8.3 to 8.6 on the line, and a `RealSystem` for given real repelling cycles (update 179 gives the rays; that they come in conjugate pairs is to be checked).
 
-**8.10 The first test for complex c** (2026-12-26, by an AI agent; no human reader). `python3 docs/plans/complex_rays_check.py 150 20 11` (one minute on 20 cores).
+**8.10 The first test for complex c** (2026-12-26, by an AI agent; no human reader). `python3 docs/plans/archive/complex_rays_check.py 150 20 11` (one minute on 20 cores).
 
 *Method.* c is given by an external angle θ of the critical value; no c and no Julia set is computed. Two periodic rays land together if and only if they have the same itinerary for the partition by θ/2, θ/2 + 1/2 (classical if all cycles are repelling; quoted, not proved here).
 A piece of depth 1 is a gap of the stars of ±Γ, and n is good if the gap of z_n has no edge in Γ. Γ = cycle(α) of the last renormalization, alone or with **one** more cycle; at least 3 good n in the second half of an orbit of 4000 steps (40000 in the long search) are asked for.
@@ -341,7 +341,7 @@ The conditions 1 and 2 hold as in 4.1 (cycle(α) is in Γ; the separation of the
 *What is quoted, not proved:* the decomposition of a wake into the closure of the component and its satellite limbs; that the rays of the satellites are tuned; (R1)–(R4); that a point of a cycle of R other than β has the same rays for f as for R, tuned.
 *Step 2, checked:* with a, b the two words of the length q of the rays of α_1, the rays of p^{(i)}_1 and all their images under R^{ql} are infinite words in a and b. These angles are in [a^∞, ab^∞] ∪ [ba^∞, b^∞], which are the two angular intervals of A_{q−1}(α) with their ends.
 
-*The test.* `python3 docs/plans/satellite_chain_check.py 600` (17 s on 20 cores) builds the chain of step 2, takes the first good point and the cycle O_i with the itinerary e^i e_1 … e_{m−1}(1 − e_m), and counts the good n for Γ = cycle(α) ∪ C ∪ O_i. No search over cycles is made. In the limbs 1/3, 1/4, 2/5, 1/2, without tuning, so p = 1:
+*The test.* `python3 docs/plans/archive/satellite_chain_check.py 600` (17 s on 20 cores) builds the chain of step 2, takes the first good point and the cycle O_i with the itinerary e^i e_1 … e_{m−1}(1 − e_m), and counts the good n for Γ = cycle(α) ∪ C ∪ O_i. No search over cycles is made. In the limbs 1/3, 1/4, 2/5, 1/2, without tuning, so p = 1:
 
 | 9600 parameters | number |
 |---|---|

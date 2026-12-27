@@ -38,7 +38,7 @@ renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
 by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
 primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have levels of large period with respect to the levels before, or
-long windows of satellite levels with bounded periods. All the proofs are formalized in Lean~4.
+long windows of satellite levels with bounded periods. What is left is one inequality between the diameter of a copy and the area around it. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -60,6 +60,9 @@ what is an estimate, and that are checked by a proof assistant.
 \begin{theorem}\label{thm:main}
 $M$ is locally connected if and only if the necklace statement holds.
 \end{theorem}
+
+NS has a consequence outside of dynamics. Hertling~\cite{Her05} proved that the distance function of $M$ is computable if the interior of $M$ is the union of the hyperbolic components. This hypothesis follows from MLC, by a theorem of Douady and Hubbard (see~\cite{Sch04}), hence from NS. So NS implies that $M$ is computable, in the sense that a computer can draw it with a guaranteed
+precision; the question goes back to Penrose. Less than NS is enough for this.
 
 The direction from MLC has a quantitative form. If $M$ is locally connected, the parameter ray of each angle $\theta$ lands at a point $L(\theta)$, and $L\colon\R/\Z\to\partial M$ is continuous and onto. Let
 $\omega$ be its modulus of continuity.
@@ -334,6 +337,38 @@ The roots of the good levels have a limit point. So for every $\varepsilon>0$ th
 
 For satellite levels $\chi$ can be the logarithm of the multiplier of the cycle that attracts in the main component of $K_n$, if its inverse is univalent on a disc of twice the radius in the inequality of Yoccoz, with values in the wake. This is close to the deep rotation numbers of Levin~\cite{Lev09}.
 
+\subsection*{What is left, as one statement}
+Let $B$ be the function of Theorem~\ref{thm:comp} (b) and $L$ the one of Theorem~\ref{thm:fast} (b). We say that a nest is in the \emph{core} if neither theorem applies to it: its relative periods satisfy $p_n<B(n)$ from some level on, and there are no long windows of satellite levels with bounded periods.
+
+\begin{theorem}\label{thm:core}
+Suppose that every nest of the core has, from some level on, constants $\kappa_n\ge0$ with $\sum\kappa_n=\infty$ and
+\begin{equation}\label{eq:core}
+\kappa_n\,(\diam K_{n+1})^2\le\area(K_n\setminus K_{n+2}).
+\end{equation}
+Then the necklace statement holds.
+\end{theorem}
+\begin{proof}
+A point is in at most two of the sets $K_n\setminus K_{n+2}$, so the sum of their areas is finite. If $\diam K_n\ge\delta>0$ for all $n$, then $\delta^2\sum\kappa_n<\infty$. Nests outside of the core shrink by the theorems above, and a nest shrinks if its tail does.
+\end{proof}
+
+The hypothesis holds by (F1) and (F2), with constants that do not tend to $0$. It is weaker in three ways: only the core is concerned, the constants may depend on the nest and tend to $0$, for example $\kappa_n=1/n$, and the area is that of everything between two copies. In terms of the conformal radius $r(H)$ of
+the main component from its center, a bound $\diam K_{n+1}\le C_n\,r(H_n)$ or $C_n\,r(H_{n+1})$ with $\sum C_n^{-2}=\infty$ is enough.
+
+The same can be said without small copies. A \emph{nest of pieces} at $c$ is a sequence of bounded open sets $P_0\supset P_1\supset\cdots$ that contain $c$, with $P_n\cap M$ connected.
+
+\begin{theorem}\label{thm:pieces}
+$M$ is locally connected if and only if every $c\in M$ with an infinite tower of renormalizations has a nest of pieces and constants $\kappa_n\ge0$ with $\sum\kappa_n=\infty$ and $\kappa_n\,(\diam\overline{P_{n+1}})^2\le\area(\overline{P_n}\setminus\overline{P_{n+2}})$ for all $n$.
+\end{theorem}
+\begin{proof}
+If the constants exist, the pieces shrink to $c$ as before, and $M$ is locally connected at $c$; the other points are treated by Theorem~\ref{thm:yoc}. If $M$ is locally connected at $c$, take a nest that shrinks and pass to a subsequence in which $P_{n+1}$ is small with respect to a disc about $c$ in $P_n$; then $\kappa_n=1$ is possible.
+\end{proof}
+
+This equivalence shows that the statement is not easier than MLC. Its proof in Lean uses nothing of~\cite{Kur26}.
+
+\subsection*{The constant, numerically}
+For $K=M$ the largest distance of a point of $K$ from the center of the main component is $4\,r(H)$, at $c=-2$. This value is not enough for all primitive copies: for the $250$ copies of periods $3$ to $9$ that we measured in double precision, the ratio for the tip, the point that corresponds to $-2$, is between $3.70$ and $4.18$, and it
+is larger than $4$ for $68$ of them. The largest value is at the center $0.4130+0.1528i$ of period $9$. This is evidence and not a proof.
+
 \subsection*{Remarks}
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
 Explicit conditions are known. Levin~\cite{Lev11} proved that $M$ is locally connected at $c$ if the relative periods satisfy $q_m\ge e^{\varepsilon N_m}$ for some $\varepsilon>0$ and infinitely many $m$, where $N_m$ is the period of the levels before and the levels are satellite; our function $B$ is not explicit. Cheraghi and
@@ -351,7 +386,7 @@ Statement & Lean \\
 Theorem \ref{thm:main} & \lean{MLC.Necklace.necklace_iff_locallyConnected} \\
 Theorem \ref{thm:dist} & \lean{MLC.Necklace.dist_root_le} \\
 Theorem \ref{thm:bridge} & \lean{MLC.Bridge.renorm_of_puzzlePeriod} \\
-Theorem \ref{thm:yoc} & \lean{MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le} \\
+Theorem \ref{thm:yoc} & \lean{MLC.Quadratic.} \\ & \lean{nonempty_parameterRealization_of_puzzlePeriods_le} \\
 Lemma \ref{lem:fat} & \lean{MLC.Necklace.tendsto_diam_of_fat} \\
 Theorem \ref{thm:crit} & \lean{MLC.Necklace.locallyConnected_of_fat_of_rigid} \\
 Theorem \ref{thm:hard} & \lean{MLC.Necklace.locallyConnectedAt_or_hard} \\
@@ -364,6 +399,8 @@ Theorem \ref{thm:large} & \lean{MLC.Necklace.finite_large}, \lean{shrinks_of_fas
 Theorem \ref{thm:comp} & \lean{MLC.Necklace.statement_iff_finite}, \lean{satellite_iff_uniform} \\
  & \lean{MLC.Necklace.shrinks_of_level_bound}, \lean{Model.exists_model} \\
 Theorem \ref{thm:deep} & \lean{MLC.Necklace.shrinks_of_charts} \\
+Theorem \ref{thm:core} & \lean{MLC.Necklace.statement_of_coreLink} \\
+Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -371,10 +408,11 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large}, \ref{thm:comp} (a), (b) and \ref{thm:deep} contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b) and \ref{thm:comp} (c) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large}, \ref{thm:comp} (a), (b) and \ref{thm:deep} contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b), \ref{thm:comp} (c) and \ref{thm:core} contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
-This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
+This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles (Proposition 9.2 there; it enters through two lemmas, \lean{MilS.exists_sheet} and \lean{LitRen.Words.word_of_par}, and through the first one into the construction of the
+tuning maps), and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
 
 \subsection*{Size}
 The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $148\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
@@ -389,6 +427,7 @@ The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,00
 \bibitem[DL23]{DL23} D.~Dudko and M.~Lyubich, \emph{MLC at Feigenbaum points}, \href{https://arxiv.org/abs/2309.02107}{arXiv:2309.02107}.
 \bibitem[Dud10]{Dud10} D.~Dudko, \emph{The decoration theorem for Mandelbrot and Multibrot sets}, \href{https://arxiv.org/abs/1004.0633}{arXiv:1004.0633}.
 \bibitem[Dud25]{Dud25} D.~Dudko, \emph{On the MLC conjecture and the renormalization theory in complex dynamics}, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}.
+\bibitem[Her05]{Her05} P.~Hertling, \emph{Is the Mandelbrot set computable?}, Math. Log. Q. \textbf{51} (2005), 5--18, \href{https://doi.org/10.1002/malq.200310124}{doi:10.1002/malq.200310124}.
 \bibitem[Hub93]{Hub93} J.~H.~Hubbard, \emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, in: Topological Methods in Modern Mathematics, Publish or Perish, 1993, 467--511.
 \bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.
 \bibitem[JasP]{JasP} M.~Jaswal, \emph{The size of primitive copies of the Mandelbrot set and local connectivity}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506930}{doi:10.5281/zenodo.25506930}.

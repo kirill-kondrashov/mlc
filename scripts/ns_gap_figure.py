@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""docs/ns_gap.pdf: what is missing in the proof of the necklace statement without Jaswal's estimates (seven pages, in Russian).
+"""docs/archive/ns_gap.pdf: what is missing in the proof of the necklace statement without Jaswal's estimates (seven pages, in Russian).
 
-    python3 scripts/ns_gap_figure.py docs/necklace/gap_ratios.json docs/ns_gap.pdf
+    python3 scripts/ns_gap_figure.py docs/necklace/gap_ratios.json docs/archive/ns_gap.pdf
 
 The first file, from scripts/ns_gap_measure.py, holds the measured ratios of the diameter of a primitive copy to the conformal radius of its main component."""
 import json

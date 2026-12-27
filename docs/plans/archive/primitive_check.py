@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerical checks for docs/plans/primitive_roots.md (floating point and exact angles; not a proof).
+"""Numerical checks for docs/plans/archive/primitive_roots.md (floating point and exact angles; not a proof).
 
 Notation: t_k = 3/7 - 1/(84*8^k), t'_k = 1 - t_k; the pair 0 is (5/12, 7/12).
 1. Exact angles: 8 t_{k+1} = t_k mod 1, and the pairs (2^j t_1, 2^j t'_1), j = 1, 2, are disjoint from the pair 0.

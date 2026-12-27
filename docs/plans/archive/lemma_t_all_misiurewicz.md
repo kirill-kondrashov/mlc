@@ -52,7 +52,7 @@ Let P = {0, c, f(c), …} and let y be a point of a cycle that does not meet P, 
 
 ## Evidence (exact rational arithmetic, 2026-12-23)
 
-`python3 docs/plans/misiurewicz_pairs.py` (about one minute; it stops at a time limit). For 32 strictly preperiodic angles θ₀ ≤ 1/2, of preperiod ≤ 3 and period ≤ 3 (not all of them): in all 32 cases the number of paths grows exponentially from every pair of
+`python3 docs/plans/archive/misiurewicz_pairs.py` (about one minute; it stops at a time limit). For 32 strictly preperiodic angles θ₀ ≤ 1/2, of preperiod ≤ 3 and period ≤ 3 (not all of them): in all 32 cases the number of paths grows exponentially from every pair of
 points of P, and every two points of P are separated by an allowed class of rays (period ≤ 7, preperiod ≤ 6). The itineraries are compared up to length 40. This tests Z2, not Z3, and it is not a proof.
 
 ## Traps met in update 177

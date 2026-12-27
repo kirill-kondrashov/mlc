@@ -1,4 +1,4 @@
-"""Floating-point test for docs/plans/preperiodic_rays.md; real c only; it proves nothing.
+"""Floating-point test for docs/plans/archive/preperiodic_rays.md; real c only; it proves nothing.
 
 Real points only: a star at a real point cuts the line there; stars at points off the line are not seen.
 Test 1. c renormalizable, R = f^p the last renormalization found (p <= PMAX), b the beta and a the alpha fixed point of R.

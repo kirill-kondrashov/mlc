@@ -25,7 +25,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **Nests with fast satellite levels shrink**: infinitely many levels whose period is large with respect to the levels before; a satellite copy of the main cardioid of period q has diameter ≤ 9/q | [`shrinks_of_fast`, `diam_satellite_le`](MlcUnconditional/Fast.lean) | no |
 | **The same for primitive levels**, if they are in limbs of large denominator, or in a family that does not accumulate on a nest that does not shrink; infinitely many large prime copies can accumulate only there | [`shrinks_of_den`, `accumulation`, `shrinks_of_tame`](MlcUnconditional/Primitive.lean) | no |
 | **All nests with fast levels shrink**, with levels of any type: infinitely many levels whose period is large with respect to the levels before | [`shrinks_of_fast_levels`](MlcUnconditional/LargeCopies.lean) | no |
-| **Only finitely many prime copies have diameter ≥ δ**, for every δ > 0. This is close to [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), with a proof [by energy](docs/plans/separating_rings.md) in place of holomorphic motions | [`finite_large`, `exists_frame`](MlcUnconditional/LargeCopies.lean) | no |
+| **Only finitely many prime copies have diameter ≥ δ**, for every δ > 0. This is close to [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), with a proof [by energy](docs/plans/archive/separating_rings.md) in place of holomorphic motions | [`finite_large`, `exists_frame`](MlcUnconditional/LargeCopies.lean) | no |
 | **The necklace statement is uniform**: it is equivalent to "for every δ > 0 only finitely many copies, of all levels, have diameter ≥ δ" | [`statement_iff_finite`](MlcUnconditional/Compactness.lean) | no |
 | **Satellite nests shrink ⇔ one uniform estimate**: the copy of a word `w i` is small if the period of `i` is large, with one bound for all satellite words `w` | [`satellite_iff_uniform`](MlcUnconditional/Compactness.lean) | no |
 | **The two links to the size estimates, apart and weakened**: the necklace statement follows from one hypothesis on nests with primitive levels and one on satellite nests, only for the nests that our theorems do not treat ([list](docs/plans/links.md)) | [`statement_of_links`](MlcUnconditional/Links.lean) | no |
@@ -33,7 +33,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **The same without the external project**: the statement on nests of pieces in the parameter plane is equivalent to MLC; only our own library is used | [`locallyConnectedSpace_iff_detachedLink`](MlcUnconditional/Detached.lean) | no |
 | One inequality for an invariant strip at a repelling point, which contains those of Yoccoz and of Levin; the one-sided inequality for parameters off M | [`strip_inequality`](MlcUnconditional/StripInequality.lean), [`one_sided_inequality`](MlcUnconditional/BrokenRays.lean) | no, and nothing else of the external project |
 | A nest shrinks if for infinitely many levels the next copy is well inside a univalent disc without the roots of the levels before, or if there are such functions of bounded energy | [`shrinks_of_charts`, `shrinks_of_energy`](MlcUnconditional/DeepLevels.lean) | no |
-| Compactness alone cannot prove this estimate: a [model](docs/plans/hard_nests.md#4c-compactness-what-it-gives-and-what-it-cannot-give) has all the soft properties of the tuning maps, and a nest in it does not shrink | [`exists_model`](MlcUnconditional/CompactnessModel.lean) | no |
+| Compactness alone cannot prove this estimate: a [model](docs/plans/archive/hard_nests.md#4c-compactness-what-it-gives-and-what-it-cannot-give) has all the soft properties of the tuning maps, and a nest in it does not shrink | [`exists_model`](MlcUnconditional/CompactnessModel.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
@@ -120,7 +120,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.
 
-[A picture of the gap](docs/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf), [the inequality for nine components](docs/ns_components.pdf), [the dependencies that are left](docs/ns_dependencies.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
+[A picture of the gap](docs/archive/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf), [the inequality for nine components](docs/ns_components.pdf), [the dependencies that are left](docs/ns_dependencies.pdf) (in Russian) · [the plan](docs/plans/archive/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
 
 ## Build and check
 

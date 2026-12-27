@@ -2,7 +2,7 @@
 
 Nothing in the project is written: the .olean files go to WORK/out, the messages to WORK/logs.
 
-    taskset -c 1-19 python3 docs/plans/external_build.py WORK Name=dir[,Name=dir...] Module.One Module.Two
+    taskset -c 1-19 python3 docs/plans/archive/external_build.py WORK Name=dir[,Name=dir...] Module.One Module.Two
     J=9 (jobs) and T=600 (seconds per file) are read from the environment.
 
 `Name` is the first part of the module names, `dir` the checkout (absolute, or relative to WORK). A second run

@@ -1,4 +1,4 @@
-# usage: seq 0 7 | xargs -P 8 -I{} python3 docs/plans/repelling_rays_tract.py {}   (about one minute)
+# usage: seq 0 7 | xargs -P 8 -I{} python3 docs/plans/archive/repelling_rays_tract.py {}   (about one minute)
 # test of R2 (summed form used in R3) at repelling points: for the components W of B(z,2r)\K that meet B(z,r):
 #   M_W(r) <= a_W(r) * M_W(2r),  a_W = area(W & B(z,2r))/(pi r^2),  sum a_W <= 4
 import numpy as np, cmath

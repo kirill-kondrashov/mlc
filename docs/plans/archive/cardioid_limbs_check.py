@@ -1,5 +1,5 @@
 """Test of the inequality of cardioid_limbs.md, |log lam - 2 pi i p/Q|^2 <= (2 log 2 / Q) Re log lam, at 20000 random points of M off the main cardioid.
-Run: python3 docs/plans/cardioid_limbs_check.py (a few seconds). It finds some p/Q that satisfies it; it does not check that Q is the period of the rays."""
+Run: python3 docs/plans/archive/cardioid_limbs_check.py (a few seconds). It finds some p/Q that satisfies it; it does not check that Q is the period of the rays."""
 import cmath, math, random
 L2=math.log(2); random.seed(1); tot=viol=out=0; worst=0; multi=0
 while tot<20000:

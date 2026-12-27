@@ -119,7 +119,7 @@ The angles come from tuning on paper; the landing was checked by tracing the ray
 | R7 | an example: a real c that is renormalizable and satisfies the hypotheses: **done, update 205** (`RealRaySystem.lean`, `RealThreeCycle.lean`) | `YoccozReal`, `YoccozExample` | 750 lines | – |
 | R8 | uncountably many renormalizable real c with an infinite critical orbit and the hypotheses: **done, update 206** (`BlockItinerary.lean`, `RealThreeOrbit.lean`; section 3e) | `YoccozExample`, `RealThreeCycle` | 380 new lines | – |
 
-**Next:** nothing here; the next step of the work is in [`NEXT.md`](NEXT.md).
+**Next:** nothing here; the next step of the work is in [`NEXT.md`](../NEXT.md).
 
 **Stop rules.**
 

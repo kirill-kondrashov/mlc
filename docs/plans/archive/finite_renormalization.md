@@ -1,6 +1,6 @@
 # Plan: finitely renormalizable parameters are ray-separable
 
-**Status: on paper, 2026-12-26, written by an AI agent (Claude); no human reader; in Lean since update 219 are Theorem (S) and Theorem (F), steps N1 to N3; Lemma (T) and Theorem (Q) are in Lean since update 221. So the whole plan is done.** It is candidate A of the last [`NEXT.md`](NEXT.md): the translation of `RaySeparable` (update 218, section 8.14 of [`preperiodic_rays.md`](preperiodic_rays.md)) into renormalization.
+**Status: on paper, 2026-12-26, written by an AI agent (Claude); no human reader; in Lean since update 219 are Theorem (S) and Theorem (F), steps N1 to N3; Lemma (T) and Theorem (Q) are in Lean since update 221. So the whole plan is done.** It is candidate A of the last [`NEXT.md`](../NEXT.md): the translation of `RaySeparable` (update 218, section 8.14 of [`preperiodic_rays.md`](preperiodic_rays.md)) into renormalization.
 The numerical test is [`separation_check.py`](separation_check.py).
 
 **Result of the session.** The translation needs neither the straightening nor the facts (R1) to (R4) of `preperiodic_rays.md`. It has two parts, and the first one alone already gives a theorem without quadratic-like maps:
@@ -124,7 +124,7 @@ Near the landing points C alone satisfies the inequality; at the other points, w
 
 ## 6. The numerical test
 
-`OMP_NUM_THREADS=1 taskset -c 1-20 python3 docs/plans/separation_check.py 20 20 9` (5 s). For every c and d ≤ 9 it takes **only the rays at the fixed points of f^d**, which is less than (S) allows, and looks for a depth at which z_d is not in P_n(0).
+`OMP_NUM_THREADS=1 taskset -c 1-20 python3 docs/plans/archive/separation_check.py 20 20 9` (5 s). For every c and d ≤ 9 it takes **only the rays at the fixed points of f^d**, which is less than (S) allows, and looks for a depth at which z_d is not in P_n(0).
 
 | c | cases | separated | largest depth needed |
 |---|---|---|---|

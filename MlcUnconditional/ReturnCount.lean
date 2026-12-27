@@ -11,7 +11,7 @@ then leaves it.
 * **`critCount_le`**: so for a time `T ≥ h + P` the degree of `f^k` on the piece of depth `T = N + k` of the critical value is at most `2^b`, where `b = 2M + P + 2` and `M` is a depth that separates
   `0` from `z_r`, `0 < r < P`; it does not depend on `h`. After the time `h + P` the pieces of depth `M` on the orbit must not contain `0` before `T - M`.
 
-This is the count for the separating rings of `docs/plans/separating_rings.md`, for a puzzle whose critical pieces do not touch the graph.
+This is the count for the separating rings of `docs/plans/archive/separating_rings.md`, for a puzzle whose critical pieces do not touch the graph.
 -/
 
 open Complex Set

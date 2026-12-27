@@ -93,7 +93,7 @@ multiplier of the cycle of period `n` in a disc of radius `n log 2 / q`. This is
 * A copy is a full continuum, so its K-theory is that of a point, for every copy. A homeomorphism of the plane that fixes the main component changes `diam/r` to any value `≥` its own, so no bound follows from the topology of the copy.
 * What topology gives: along a loop around the copy the value `f_c^p(0)` turns once around `0`. This is why the copy is full and has one center.
 * **The extra dimension is the height** of the annulus around the copy in the coordinate `log f_c^p(0)`. Measured on 250 primitive copies of the periods 3 to 9, the deviation of `diam/r` from its value for `M` (4.99) is at most 1.13, 0.35, 0.14, 0.01 for heights in `[1,2]`, `[2,3]`, `[3,5]`, `> 5`.
-  Double precision, a crude height; evidence only. See [`../ns_gap.pdf`](../ns_gap.pdf), pages 5 to 7.
+  Double precision, a crude height; evidence only. See [`../../archive/ns_gap.pdf`](../../archive/ns_gap.pdf), pages 5 to 7.
 
 ## 6. Rings: a second form of the open statement, not a weaker one
 
@@ -122,9 +122,9 @@ writing of this work."
 
 ## 8. Next
 
-The list of what the necklace statement takes from the external proof, and how weak each link is, is in [`links.md`](links.md).
+The list of what the necklace statement takes from the external proof, and how weak each link is, is in [`links.md`](../links.md).
 
 1. Done: fast levels of every type (section 4b). So for every hard nest that is left there is a number `k` such that after each word `v` the period of the next level is less than `Q(v, k)`: only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
-3. Satellite levels with growth between slow and fast. By section 4c this is the estimate `Uniform` for the satellite types, for `q` up to a multiple of the period `n` of the word before. The fast case with an explicit bound is in [`explicit_growth.md`](explicit_growth.md): the exponential condition is a theorem of Levin, a polynomial one, `q (p/q)² ≥ C n²`, is sketched there and not proved.
+3. Satellite levels with growth between slow and fast. By section 4c this is the estimate `Uniform` for the satellite types, for `q` up to a multiple of the period `n` of the word before. The fast case with an explicit bound is in [`explicit_growth.md`](../explicit_growth.md): the exponential condition is a theorem of Levin, a polynomial one, `q (p/q)² ≥ C n²`, is sketched there and not proved.
 4. No route to the general case is known to us, apart from the one of Jaswal.
