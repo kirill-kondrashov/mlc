@@ -32,6 +32,10 @@ lean_lib Ray where
 Not a default target and not imported by `Mlc`: it builds about 1200 more modules (`lake build MlcUnconditional`). -/
 lean_lib MlcUnconditional
 
+/-- `lake comparator` (`comparator.json`): statements in the words of Mathlib only, and their proofs. Not default targets. -/
+lean_lib NsChallenge
+lean_lib NsSolution
+
 /-- The search program of the certified grid (`scripts/grid_hints.lean`), compiled natively. -/
 lean_exe gridhints where
   root := `scripts.grid_hints

@@ -19,9 +19,9 @@ def library (m : Name) : String :=
   | "Mlc" :: _ | "Yoccoz" :: _ | "Ray" :: _ => "here/Mlc"
   | _ => "foundation"
 
-/-- The estimates of the size of the copies, the rigidity theorem, Yoccoz's theorem in the two projects, and two results after Jaswal that are not on the size of copies: a
+/-- The estimates of the size of the copies, linear amplification, the rigidity theorem, Yoccoz's theorem in the two projects, and two results after Jaswal that are not on the size of copies: a
 proposition on nearly neutral cycles and the count of leaves. -/
-def watched : List Name := [`MLC.Bd.primitive_sizes₁, `MLC.Wr.sizeW, `MLC.waveBd, `MLC.Bus.dlfib_of_wave, `MLC.Free.Bus.dlfib_of_wave, `MLC.Yoc.core, `MLC.Tr.ren,
+def watched : List Name := [`MLC.Bd.primitive_sizes₁, `MLC.theorem31_min, `MLC.Wr.sizeW, `MLC.waveBd, `MLC.Bus.dlfib_of_wave, `MLC.Free.Bus.dlfib_of_wave, `MLC.Yoc.core, `MLC.Tr.ren,
   `MLC.Quad.prop_9_2, `MLC.Ct.countGoal_53,
   `MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le]
 

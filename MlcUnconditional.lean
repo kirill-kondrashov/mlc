@@ -16,6 +16,7 @@ import MlcUnconditional.DeepLevels
 import MlcUnconditional.StripInequality
 import MlcUnconditional.BrokenRays
 import MlcUnconditional.Links
+import MlcUnconditional.Detached
 import MlcUnconditional.Problems
 
 /-!
@@ -48,7 +49,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `DeepLevels.lean` | a nest shrinks if for infinitely many levels the copy is well inside a univalent disc without the roots of the levels before; the same with functions of bounded energy |
 | `StripInequality.lean` | the inequality for an invariant strip at a repelling fixed point of an entire function; the common part of the inequalities of Yoccoz, of Levin and of the loops in Jaswal's proof; imports nothing of the external project |
 | `BrokenRays.lean` | the one-sided inequality for a ray that is broken on one side, for parameters off `M` (Levin); imports nothing of the external project |
-| `Links.lean` | the two places where the necklace statement needs the external size estimates, as two separate hypotheses, weakened |
+| `Links.lean` | the two places where the necklace statement needs the external size estimates, as two separate hypotheses, weakened, and as one statement |
+| `Detached.lean` | what is left, in the words of our own library: one statement on nests of pieces, equivalent to MLC; imports nothing of the external project |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -117,6 +119,10 @@ end MLC
 #print axioms MLC.Quadratic.strip_inequality
 #print axioms MLC.Quadratic.one_sided_inequality
 #print axioms MLC.Necklace.statement_of_links
+#print axioms MLC.Necklace.statement_of_coreLink
+#print axioms MLC.Necklace.coreLink
+#print axioms MLC.Detached.locallyConnectedSpace_iff_detachedLink
+#print axioms MLC.Necklace.primitiveLink_of_amplification
 #print axioms MLC.Necklace.primitiveLink
 #print axioms MLC.Necklace.satelliteLink
 #print axioms MLC.Necklace.shrinks_of_rings

@@ -9,6 +9,7 @@ and are used as one package `Out₀`. **The two proofs below are the text of `si
 `scripts/proof_size.lean` checks.
 
 * `primitive_only`: the size of the primitive copies [Jaswal, Theorem 1.1 of the preprint on primitive copies];
+* `amplification`: the one deep input of the first estimate, a statement on planar pairs; `primitive_of_amplification`: the first estimate from it;
 * `record_only`: the size of the satellite copies at weak records [Jaswal, Theorems 1.2, 1.3 of the preprint on satellite nests].
 -/
 
@@ -25,8 +26,23 @@ open MLC.LitRen (SameOrb)
 open MLC.Tn (Sys TT RR KK)
 open MLC.Ly (Lyu417B TransverseB ChartsAtB NearB)
 
-/-- `sizes₁` of the external project, for the primitive copies only. -/
-theorem primitive_only {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P → M → Set ℂ} (hAll : LitRen.AllCenters T) (hCop : Fib.Copies T Btt.Phi Btt.Rb) (A'' : CopyLit T 𝒦 Btt.Rb) (h417 : Lyu417B) (hTr : CopyFacts T → TransverseB T)
+/-- **Linear amplification** [Jaswal, the preprint on primitive copies, Theorem 3.1], as it is proved in `sizes₁`: a statement on planar pairs, without the Mandelbrot set and without tuning data. -/
+theorem amplification : Height.Theorem31 := by
+  have E : BaseFacts := Fbr.base
+  have hSch := E.schottky
+  have G : SurfaceMin := ((((((SurfaceI.mk Sf.arcBound_all).full.full).full E.schoenflies).full E.schoenflies).full).full).full
+  have hRays := Btt.rays
+  have hBoe := Btt.boe
+  have hRY := Btt.hRY
+  have hN := MilS.mil00bL Qch.charts MilS.mil00bS
+  have N' : ParamFacts.Mil00bOrbit Btt.Phi Btt.Rb := MilS.itf.mil_orbit
+  have N := hN.full E Btt.extMap N'
+  have hA : RecordWire.PortraitAngles Btt.Yb := portraitAngles (PlaneRest.parabolicFact E.flower) E.sat.unif' E.sat.gaussBonnet N N' hRays hRY
+  have B₀ : RayRest Btt.Yb Btt.Phi := ⟨Slod.moving hSch, hBoe, Btt.dh, hA⟩
+  exact theorem31_min E G B₀ (juliaRays E.riemann)
+
+/-- `sizes₁` of the external project, for the primitive copies only, with linear amplification as a hypothesis. -/
+theorem primitive_only (h31 : Height.Theorem31) {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P → M → Set ℂ} (hAll : LitRen.AllCenters T) (hCop : Fib.Copies T Btt.Phi Btt.Rb) (A'' : CopyLit T 𝒦 Btt.Rb) (h417 : Lyu417B) (hTr : CopyFacts T → TransverseB T)
     (hJ : ∀ y : M, 𝒦 [] y = FJ y) (S : ParamFacts.SatTuning T rot Btt.Rb) (D : ParamFacts.AngleTuning T rot Btt.Phi Btt.Rb) (hhalf : ∀ i, T.satellite i → |rot i| ≤ 1 / 2) (hD : DiskChoice T 𝒦)
     (hDou : SibRay.DouadyFact) : (∃ C : ℝ, ∀ w i, ¬ T.satellite i → ∀ ψ, Unif ψ (T.main (w ++ [i])) (T.center (w ++ [i])) → ∀ x ∈ T.copy (w ++ [i]), ‖(x : ℂ) - T.center (w ++ [i])‖ ≤ C * ‖deriv ψ 0‖) := by
   -- the surface and plane facts
@@ -77,7 +93,6 @@ theorem primitive_only {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P →
   have hF : PortraitFacts := portraitFacts hPar E.sat.unif' E.sat.gaussBonnet N N' hRays hBoe hRY
   have hA : RecordWire.PortraitAngles Btt.Yb := portraitAngles hPar E.sat.unif' E.sat.gaussBonnet N N' hRays hRY
   have B₀ : RayRest Btt.Yb Btt.Phi := ⟨Slod.moving hSch, hBoe, Btt.dh, hA⟩
-  have h31 : Height.Theorem31 := theorem31_min E G B₀ hC
   have hLm := level_mem hq hLev
   have hFib : ∀ c l, T.Itin c l → (∀ c', T.Itin c' l → c' = c) → LCAt c := fun c l hl hu =>
     Fib.lcAt_of_rfiber hΦ Btt.conn_M c.2 (Fbr.itin_fiber (cx₁ hAll A'' S hCop) c l hl hu)
@@ -140,7 +155,6 @@ theorem record_only {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P → M 
   have hF : PortraitFacts := portraitFacts hPar E.sat.unif' E.sat.gaussBonnet N N' hRays hBoe hRY
   have hA : RecordWire.PortraitAngles Btt.Yb := portraitAngles hPar E.sat.unif' E.sat.gaussBonnet N N' hRays hRY
   have B₀ : RayRest Btt.Yb Btt.Phi := ⟨Slod.moving hSch, hBoe, Btt.dh, hA⟩
-  have h31 : Height.Theorem31 := theorem31_min E G B₀ hC
   have hLm := level_mem hq hLev
   have hFib : ∀ c l, T.Itin c l → (∀ c', T.Itin c' l → c' = c) → LCAt c := fun c l hl hu =>
     Fib.lcAt_of_rfiber hΦ Btt.conn_M c.2 (Fbr.itin_fiber (cx₁ hAll A'' S hCop) c l hl hu)
@@ -189,11 +203,19 @@ theorem record_only {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P → M 
   obtain ⟨C₀, p₀, hrec⟩ := sizeW hM (firstStep_of_chartsW hκ Sc (exponentBoundW hCs hJu)) (Crossing.secondStep_of_inputsW hM (theta_pos hCs) hr hΦ (h2 _ (theta_pos hCs) (theta_lt hCs)))
   exact ⟨rot, _, C₀, p₀, theta_pos hCs, theta_lt hCs, hrec⟩
 
+/-- The estimate for the primitive copies of our tuning data, from linear amplification. -/
+theorem primitive_of_amplification (h31 : Height.Theorem31) : ∃ C : ℝ, ∀ w i, ¬ Necklace.T.satellite i → ∀ ψ, Unif ψ (Necklace.T.main (w ++ [i])) (Necklace.T.center (w ++ [i])) → ∀ x ∈ Necklace.T.copy (w ++ [i]), ‖(x : ℂ) - Necklace.T.center (w ++ [i])‖ ≤ C * ‖deriv ψ 0‖ :=
+  have G := Tn.good_of Tn.dht TnI.tuneRay
+  primitive_only h31 ((Tn.sys Tn.dht).allCenters Tn.dht) G.copies (copyLit Tn.dht) (Ly.lyu417B_graphs (Lg.graphs Ly.mating Ly.uniqLine))
+    (fun F => Ly.transverseB (Lg.graphs Ly.mating Ly.uniqLine) F.renorm F.fin F.period) G.nil G.sat G.ang G.half G.disks TnI.douadyFact
+
 /-- The estimate for the primitive copies of our tuning data. -/
 theorem primitive : ∃ C : ℝ, ∀ w i, ¬ Necklace.T.satellite i → ∀ ψ, Unif ψ (Necklace.T.main (w ++ [i])) (Necklace.T.center (w ++ [i])) → ∀ x ∈ Necklace.T.copy (w ++ [i]), ‖(x : ℂ) - Necklace.T.center (w ++ [i])‖ ≤ C * ‖deriv ψ 0‖ :=
-  have G := Tn.good_of Tn.dht TnI.tuneRay
-  primitive_only ((Tn.sys Tn.dht).allCenters Tn.dht) G.copies (copyLit Tn.dht) (Ly.lyu417B_graphs (Lg.graphs Ly.mating Ly.uniqLine))
-    (fun F => Ly.transverseB (Lg.graphs Ly.mating Ly.uniqLine) F.renorm F.fin F.period) G.nil G.sat G.ang G.half G.disks TnI.douadyFact
+  primitive_of_amplification amplification
+
+/-- The estimate for the satellite copies of our tuning data, from its two steps [Jaswal, the preprint on satellite nests]: the first one for a small earlier period or a rotation number that is not small, the second one for the other levels. -/
+theorem record_of_steps {rot : Necklace.T.P → ℝ} {θ : ℝ} (S1 : FirstStepW Necklace.T rot θ) (S2 : Crossing.SecondStepW Necklace.T rot θ) : ∃ (C : ℝ) (p₀ : ℕ), RecordW Necklace.T rot θ C p₀ :=
+  sizeW Btt.conn_M.isPreconnected S1 S2
 
 /-- The estimate for the satellite copies of our tuning data. -/
 theorem record : ∃ (rot : Necklace.T.P → ℝ) (θ C : ℝ) (p₀ : ℕ), 0 < θ ∧ θ < 1 ∧ RecordW Necklace.T rot θ C p₀ :=

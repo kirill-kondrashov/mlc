@@ -45,9 +45,9 @@ lemma fat_of_radius {A : Set M} {H : Set ℂ} {b : ℂ} {ψ : ℂ → ℂ} (hψ 
   calc _ ≤ Real.pi / (4 * D ^ 2) * (2 * D * s) ^ 2 := by gcongr
     _ = Real.pi * s ^ 2 := by field_simp; ring
 
-/-- **Primitive levels are fat** (Jaswal, the size of primitive copies). -/
-theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satellite (l n) → Fat κ l n := by
-  obtain ⟨C, hC⟩ := Bd.Apart.primitive
+/-- Primitive levels are fat, from linear amplification. -/
+theorem fat_primitive_of_amplification (h31 : Height.Theorem31) : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satellite (l n) → Fat κ l n := by
+  obtain ⟨C, hC⟩ := Bd.Apart.primitive_of_amplification h31
   have hD : 0 < |C| + 1 := by positivity
   refine ⟨Real.pi / (4 * (|C| + 1) ^ 2), by positivity, fun l n hn => ?_⟩
   obtain ⟨ψ, hψ⟩ := tuning.unif (T.pre l (n + 1))
@@ -56,6 +56,9 @@ theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satell
   refine (hC _ _ hn ψ hψ x hx).trans ?_
   gcongr
   linarith [le_abs_self C]
+
+/-- **Primitive levels are fat** (Jaswal, the size of primitive copies). -/
+theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satellite (l n) → Fat κ l n := fat_primitive_of_amplification Bd.Apart.amplification
 
 /-- **Satellite levels at weak records are fat** (Jaswal, the size of satellite copies): the period is `≥ p₀` and not smaller than any earlier one. -/
 theorem fat_record : ∃ κ > 0, ∃ p₀ : ℕ, ∀ l : ℕ → T.P, (∀ n, T.satellite (l n)) → ∀ n, 1 ≤ n → p₀ ≤ T.period (l n) → (∀ k < n, T.period (l k) ≤ T.period (l n)) → Fat κ l n := by

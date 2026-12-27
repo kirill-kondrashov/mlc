@@ -18,6 +18,21 @@ Outside the core nothing is needed.
 What was weakened: (1) only the core; (2) constants of the nest, which may tend to 0; (3) the area of everything between two copies in place of the area of one component; (4) the two estimates are apart, so that one of them can be replaced alone. In the external project they are one
 package; `SizesApart.lean` is the text of its theorem `sizes₁`, cut in two.
 
+**The two links as one statement: `CoreLink`** (`statement_of_coreLink : CoreLink → Statement`, no size estimate in it). For every nest of the core, from some level on, there are `κ_n ≥ 0` with `∑ κ_n = ∞` and
+
+    κ_n · diam(K_{n+1})² ≤ area(K_n ∖ K_{n+2}).
+
+This is all that is left to prove without the size estimates. It holds by the two external estimates (`coreLink`). `statement_iff_core`: the necklace statement is the same as the necklace statement for the core. After that the classical facts of section 3 still come from the external project.
+
+**The same without the external project: `DetachedLink`** (`MlcUnconditional/Detached.lean`, which imports only `Mlc`). Every `c ∈ M` with an infinite tower of renormalizations has a nest of open pieces `P_n`, connected in `M`, with `κ_n · diam(P_{n+1})² ≤ area(P_n ∖ P_{n+2})` and
+`∑ κ_n = ∞`. `locallyConnectedSpace_iff_detachedLink`: this is equivalent to MLC. So it is a target and not a smaller problem. Its use is that a proof can choose the pieces, and that a special case proved for it needs no line of the external project. The natural pieces are those of the puzzle in the
+parameter plane at the renormalization levels.
+
+**Pictures:** [`../ns_links.pdf`](../ns_links.pdf) (in Russian, 13 pages, `scripts/ns_links_figure.py`): the statement, each object of the inequalities in dimensions 2 and 3, commutative diagrams, the category, the comparison with the Grassmannian, the plan.
+
+**The deepest statement behind the first link** is linear amplification, `Height.Theorem31`: `c₀ p / h − p ≤ 1/μ` for a primitive cycle of period `p` of a planar pair, with one constant `c₀` for all pairs. `primitiveLink_of_amplification : Height.Theorem31 → PrimitiveLink`
+does not contain its proof (`MLC.theorem31_min`, in `proof_size.lean` as a watched name). The Mandelbrot set does not occur in it. For the second link the two steps are `FirstStepW` and `SecondStepW` (`Bd.Apart.record_of_steps`).
+
 ## 2. Links that are broken
 
 | Fact | Before | Now |
@@ -35,8 +50,54 @@ theory of the external proof for chains of satellite components.
 * Tuning maps, straightening, the theorems of McMullen, fibers, one period for the rays at a point: classical facts, proved in the external project. They contain Jaswal's results on nearly neutral cycles (`prop_9_2`), also in the theorems without size estimates.
 * Rigidity of the satellite nests with bounded periods (`dlfib_of_wave`): an argument of Kurik.
 
-## 4. Next
+## 4. What was tried
 
-1. `SatelliteLink` in the range `q (p/q)² ≥ C N²`: [`explicit_growth.md`](explicit_growth.md). Step 2 there is now proved on the boundary rays; steps 3 and 4 are open.
-2. State the bound of the loop as a hypothesis of its own, in place of `sizeW`: the smallest statement on loops that gives `SatelliteLink`. This is the next place where the link can become weaker.
-3. Find where `prop_9_2` enters the classical facts, and whether the statements that we use need it.
+**The owner's working hypothesis:** the last links are simple, and only hard to find, because the general theories offer too many variants. It is neither proved nor refuted. For it: both statements are short, and for the 250 primitive copies that were measured the ratio of the diameter to the
+conformal radius is between 4.81 and 6.12. Against it: the two links give MLC at the parameters of the core, and before Jaswal only special cases were known on paper (section 4b). The number of lines of the existing proof is not an argument: it measures work, not difficulty. Each excluded variant makes the search smaller:
+
+| Way | Result |
+|---|---|
+| compactness and the soft properties of the tuning maps | not enough: `Model.exists_model` |
+| topological invariants of the limit `⋂ K_n` | not enough: the limit is always connected and without holes, its Čech cohomology is that of a point |
+| Yoneda's lemma: maps `X → ⋂ K_n` in place of diameters | the same problem as rigidity (`shrinks_of_unique`); convenient, no new information |
+| fast levels | works, for all nests outside the core |
+| strip inequality, rays | a condition on deep levels; its range is not proved |
+| linear amplification at the levels of one nest, with a constant of the nest | open |
+| the hyperplane tangent to a hybrid class | open, see below |
+
+### 4b. What the literature has for each link (search of 2026-12-27)
+
+| Link | Special cases on paper | More general |
+|---|---|---|
+| primitive | bounded periods: Kahn (math/0609045); decorations: Kahn, Lyubich (math/0609046); molecules: Kahn, Lyubich (0712.2444); elephant eyes, `p = q + O(1)`: Kahn, Lyubich (2601.21905); parabolic tails: Kahn, Kapiamba, Lyubich (2606.27272, Theorems A and B) | the Covering Lemma has a new proof of 8 pages by hyperbolic area and Dirichlet energy: Drach (2611.17326). He believes that the argument extends to the Quasi-Additivity Law (his Remark 5) |
+| satellite | bounded `q`: Dudko, Lyubich (2309.02107); `q` exponential in the period, for infinitely many levels: Levin (0710.4406); for towers of a fixed height near the parabolic parameters the limb has diameter comparable to `∏ q_n^{-2}`: Kapiamba (2401.00795, Theorem 1.3), the constant depends on the height | none found: Dudko's survey (2512.24171) has the unbounded case as the open Problem 4.3 |
+
+**Prior work on the area argument** (cited in the preprint, after the criterion). Dudko's survey states as Conjecture 1.2 that `diam H` is uniformly comparable to `diam M_H`, and derives MLC from it by the sum of the areas. This is the argument of `Criterion.lean` with a uniform constant. What is ours is the weaker
+hypothesis (constants of divergent sum, only for the core, only from some level on) and the Lean proof.
+
+**The linear object** (the owner's question of 2026-12-27: what plays the role of the Grassmannian in Hatcher, *Vector Bundles and K-Theory*, Theorem 1.16). The maps with the dynamics of one parameter form a surface of codimension 1 in a space of maps that is locally linear (Lyubich). Its tangent
+hyperplane is a point of a Grassmannian, `P(𝓑*)`. At a center `a` of period `p` it is the kernel of `ℓ(v) = ∑_{k<p} v(f^k(0)) / (f^k)'(a)`, and Lemma 10.2 of the external project gives the conformal radius of the component:
+`1/r = 2 |(f^{p-1})'(a)|² |ℓ(1)|` (checked on 250 centers, relative error `3·10⁻¹⁰`). The formula sees the center only. What is missing is a bound for the angle between this hyperplane and the line `z² + c` that is the same at all points of a copy and at all levels.
+
+## 5. The plan of the long proof
+
+If there is no short proof, we build the long one (the owner's decision of 2026-12-27). Three places are open, everything between them is in Lean:
+
+* **A2. Linear amplification.** First for nests with bounded primitive periods, where Kahn has a proof on paper (math/0609045), then for a constant of the nest and infinitely many levels. The derivation from it to the size is written for one constant for all pairs; it has to be weakened too.
+* **B2. The length of the loop at a record of the periods**, with a bound that does not depend on the level.
+* **B3. The sibling ray** for small rotation numbers, the second step of Jaswal.
+
+Success in all three is a new proof of MLC at the core. There is no guarantee.
+
+## 6. Check by a comparator
+
+`lake comparator` checks that `NsSolution.lean` proves exactly the statements of `NsChallenge.lean`, which imports only Mathlib, with the three standard axioms (`comparator.json`); accepted by the kernel of Lean on 2026-12-27 (11 minutes), the other two kernels were not run. It holds MLC, the strip inequality and the model. The necklace statement is not there yet: it needs a definition of
+the little copies in the words of Mathlib.
+
+## 7. Next
+
+1. **Away from the external project:** take the first special case on paper (section 4b) as a nest for `DetachedLink`. The shortest entrance is the Covering Lemma in the form of Drach, with the energy tools of `Separators.lean`. What is missing for it here: the hyperbolic area of a disc without
+   finitely many points (his Lemma 2) and the area of parallel sets in the hyperbolic plane (his Lemma 3).
+2. `SatelliteLink` in the range `q (p/q)² ≥ C N²`: [`explicit_growth.md`](explicit_growth.md). Step 2 there is now proved on the boundary rays; steps 3 and 4 are open.
+3. State the bound of the loop as a hypothesis of its own, in place of `sizeW`: the smallest statement on loops that gives `SatelliteLink`. This is the next place where the link can become weaker.
+4. Find where `prop_9_2` enters the classical facts, and whether the statements that we use need it.

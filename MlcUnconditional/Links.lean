@@ -12,6 +12,7 @@ The necklace statement without hypotheses uses two estimates of the size of the 
 * **`PrimitiveLink`**: every core nest with infinitely many primitive levels has room with constants `κ n` of divergent sum. **`SatelliteLink`**: the same for the core nests of satellite copies with unbounded periods. The constants depend on the nest,
   they can tend to `0`, and at most levels they can be `0`.
 * **`statement_of_links`**: the two links imply the necklace statement, and nothing else is used from the size estimates. `satellite_shrinks_of_link`: for the satellite nests the second link is enough.
+* **`CoreLink`**, `statement_of_coreLink`: both links as one statement, all that is left. `primitiveLink_of_amplification`: the first link from one inequality on planar pairs.
 * `primitiveLink`, `satelliteLink`: both links hold, by the external project. The first one uses only the estimate for primitive copies, the second one only the estimate for satellite copies at records.
 
 So a proof of one of the two hypotheses by other means breaks one link, and the other one stays. This is the list of what is left. The one-sided inequality in `BrokenRays.lean` is an example of a link that is broken: it uses nothing of the
@@ -156,6 +157,48 @@ theorem primitiveLink : PrimitiveLink := fun l _ hl => by
 theorem satelliteLink : SatelliteLink := fun l _ hl hb => by
   obtain ⟨κ, hκ, p₀, h⟩ := fat_record
   exact exists_constants hκ (frequently_record hb p₀) fun n hn => (h l hl n hn.1 hn.2.1 hn.2.2).room
+
+/-! ## The one statement that is left -/
+
+/-- **What is left, as one statement.** For every nest of the core, from some level on: `κ n · diam(K_{n+1})² ≤ area(K_n ∖ K_{n+2})`, with constants `κ n ≥ 0` whose sum diverges. The constants depend on the nest, can tend to `0`, and can be `0` at most levels. -/
+def CoreLink : Prop := ∀ l : ℕ → T.P, Core coreB coreW l → ∃ (r : ℕ) (κ : ℕ → ℝ), (∀ n, 0 ≤ κ n) ∧ ¬ Summable κ ∧ ∀ n, Room (κ n) (fun k => l (r + k)) n
+
+/-- **The one statement implies the necklace statement.** -/
+theorem statement_of_coreLink (h : CoreLink) : Statement := fun l => by
+  by_cases hc : Core coreB coreW l
+  · obtain ⟨r, κ, h1, h2, h3⟩ := h l hc
+    exact shrinks_of_shift r (shrinks_of_room h1 h2 h3)
+  · exact shrinks_of_not_core hc
+
+/-- The necklace statement is the necklace statement for the core. -/
+theorem statement_iff_core : Statement ↔ ∀ l : ℕ → T.P, Core coreB coreW l → Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) :=
+  ⟨fun h l _ => h l, fun h l => by by_cases hc : Core coreB coreW l <;> [exact h l hc; exact shrinks_of_not_core hc]⟩
+
+/-- In the core a nest that is satellite from some level on has unbounded periods from there on. -/
+lemma Core.unbounded {B : ℕ → ℕ} {W : List T.P → ℕ → ℕ → ℕ} {l : ℕ → T.P} (hc : Core B W l) {r : ℕ} (hr : ∀ n, r ≤ n → T.satellite (l n)) (b : ℕ) : ∃ n, b < T.period (l (r + n)) := by
+  by_contra! h
+  obtain ⟨k, hk⟩ := hc.2
+  obtain ⟨j, -, hj⟩ := hk r b
+  exact hj ⟨hr _ (Nat.le_add_right _ _), h j⟩
+
+/-- **The one statement holds, by the two external estimates.** -/
+theorem coreLink : CoreLink := fun l hc => by
+  by_cases hp : ∃ᶠ n in atTop, ¬ T.satellite (l n)
+  · obtain ⟨κ, h⟩ := primitiveLink l hc hp
+    exact ⟨0, κ, h.1, h.2.1, by simpa using h.2.2⟩
+  · rw [not_frequently] at hp
+    obtain ⟨r, hr⟩ := eventually_atTop.1 hp
+    have hs : ∀ n, r ≤ n → T.satellite (l n) := fun n hn => not_not.1 (hr n hn)
+    obtain ⟨κ, hκ, p₀, h⟩ := fat_record
+    obtain ⟨κ', h'⟩ := exists_constants hκ (frequently_record (hc.unbounded hs) p₀) fun n hn => (h (fun k => l (r + k)) (fun k => hs _ (Nat.le_add_right _ _)) n hn.1 hn.2.1 hn.2.2).room
+    exact ⟨r, κ', h'⟩
+
+/-! ## The deepest statement behind the first link -/
+
+/-- **The first link follows from linear amplification**, a statement on planar pairs in which the Mandelbrot set does not occur. -/
+theorem primitiveLink_of_amplification (h31 : Height.Theorem31) : PrimitiveLink := fun l _ hl => by
+  obtain ⟨κ, hκ, h⟩ := fat_primitive_of_amplification h31
+  exact exists_constants hκ hl fun n hn => (h l n hn).room
 
 /-- The necklace statement, by the two links. -/
 theorem statement_by_links : Statement := statement_of_links primitiveLink satelliteLink
