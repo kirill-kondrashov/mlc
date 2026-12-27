@@ -202,12 +202,15 @@ theorem paraFamily_of_pieces {W : Set ℂ} {Γ : ℂ → Set ℂ} {Θ : ℝ → 
     rw [h1] at h2
     exact (mul_pos_iff_of_pos_left (by positivity)).1 h2
 
-/-- **The domains that are needed.** Near every point `c` of the intersection of a nest that does not shrink, all but finitely many copies `i` of the family that come near `c` have parameter domains `V i`
+/-- **The domains that are needed at a point `c` of the intersection of the nest `l`.** All but finitely many copies `i` of the family that come near `c` have parameter domains `V i`
 and times `τ i`, which form one `ParaFamily` for a moving region `𝒯`; over the copy, near `c`, the graph of `F_i` is in one compact subset `A` of `𝒯`; and the intersection of the nest does not meet `V i` near `c`. -/
-def Domains (S : Set T.P) : Prop := ∀ l : ℕ → T.P, ¬ Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) → ∀ c ∈ ⋂ n, T.copy (T.pre l n),
+def DomainsAt (S : Set T.P) (l : ℕ → T.P) (c : M) : Prop :=
   ∃ s > 0, ∃ W ∈ 𝓝 c, ∃ J : Set T.P, J.Finite ∧ ∃ (𝒯 : Set (ℂ × ℂ)) (V : {i // i ∈ S ∧ i ∉ J ∧ (T.copy [i] ∩ W).Nonempty} → Set ℂ) (τ : {i // i ∈ S ∧ i ∉ J ∧ (T.copy [i] ∩ W).Nonempty} → ℕ) (D : ℕ)
     (A : Set (ℂ × ℂ)), ParaFamily 𝒯 V τ D ∧ IsCompact A ∧ (∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q ∈ 𝒯) ∧
     (∀ i, ∀ x ∈ T.copy [i.1], dist x c < s → (x : ℂ) ∈ V i ∧ ((x : ℂ), critF (τ i) x) ∈ A) ∧ ∀ i, ∀ x ∈ ⋂ n, T.copy (T.pre l n), dist x c < s → (x : ℂ) ∉ V i
+
+/-- The domains exist at all nests that do not shrink. -/
+def Domains (S : Set T.P) : Prop := ∀ l : ℕ → T.P, ¬ Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) → ∀ c ∈ ⋂ n, T.copy (T.pre l n), DomainsAt S l c
 
 /-- The domains give separating functions. -/
 theorem separated_of_domains {S : Set T.P} (h : Domains S) : Separated S := fun l hl c hc => by

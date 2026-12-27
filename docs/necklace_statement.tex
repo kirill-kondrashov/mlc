@@ -283,6 +283,22 @@ continua $A$ lies in one of them. Inside this copy the same argument applies to 
 
 So Theorem~\ref{thm:fast}(a) holds for the levels of every family of prime types, primitive or not, that does not accumulate on a nest that does not shrink; and NS implies that only finitely many prime copies have diameter at least $\delta$.
 
+\begin{theorem}\label{thm:satnest}
+\textup{(a)} If infinitely many primitive prime copies have diameter at least $\delta>0$, there is a nest whose levels are all satellite and whose intersection has diameter at least $\delta$.
+
+\textup{(b)} If every nest whose levels are all satellite shrinks, then only finitely many prime copies have diameter at least $\delta$, for every $\delta>0$, and Theorem~\ref{thm:fast}(a) holds with levels of any type.
+\end{theorem}
+\begin{proof}[Outline]
+By Theorem~\ref{thm:acc}(b) it is enough that the large primitive copies do not accumulate on a nest with a primitive level. Let $c$ be in the intersection of such a nest, let $n$ be the period of the level before a primitive one, and $P$ the period of the primitive one.
+Take the graph of the rays that land at the cycle of the point $\alpha$ of the level of period $n$. The small Julia sets of period $P$ are disjoint and are not cut by the graph; it follows that from some depth $m$ on the closed critical puzzle piece does not meet the graph below its potential.
+Let $q$ be the first return time of the critical pieces, so $q\mid P$. A primitive copy $K$ near $c$, with finitely many exceptions, has a large period, so its small Julia sets are not cut either; for a parameter $x\in K$ the point $f_x^q(0)$ leaves the nest of the critical pieces at a depth $h$. Let $t\ge h+q$ be the first
+time at which the piece of depth $m$ of $f_x^{t}(x)$ does not touch the graph. Between $h+q$ and $t$ the orbit does not come back to the critical piece of depth $m$, so the number of critical returns up to $t$ is at most $2m+q+2$, for every $h$. Hence $x\mapsto f_x^{t}(x)$ takes every value at most $2^{2m+q+2}$ times on the
+parameter piece of $K$ off $M$, in the coordinate of $\mathbb C\setminus M$, and its Dirichlet energy over the part that is sent to a fixed compact set is bounded, with one constant for all $K$. A cut-off of this map is a function that is $1$ on $K$ and $0$ on the intersection of the nest, with energy at most $C$. A function that is $1$ on
+one continuum and $0$ on another, both crossing $a<|z-c|<b$, has energy at least $\log(b/a)/2\pi$. So $K$ cannot be large and come near to $c$. Part (b) follows with Theorem~\ref{thm:sat}.
+\end{proof}
+
+The shrinking of the decorations of a copy is a theorem of Dudko~\cite{Dud10}, which has no exception for satellite nests; separating from the next copy of the nest is an idea of that paper. The proof there moves annuli to the parameter plane by holomorphic motions. We have formalized only the case above.
+
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither part treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no levels of these kinds.
 Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
 
@@ -307,6 +323,8 @@ Theorem \ref{thm:sat} & \lean{MLC.Necklace.diam_satellite_le} \\
 Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
 Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
 Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
+Theorem \ref{thm:satnest} & \lean{MLC.Necklace.exists_satellite_nest} \\
+ & \lean{MLC.Necklace.shrinks_of_satellite_nests} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -314,7 +332,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a) and \ref{thm:acc} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc} and \ref{thm:satnest} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
@@ -330,6 +348,7 @@ The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,00
 \begin{thebibliography}{McM94}
 \bibitem[DH85]{DH85} A.~Douady and J.~H.~Hubbard, \emph{On the dynamics of polynomial-like mappings}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 287--343.
 \bibitem[DL23]{DL23} D.~Dudko and M.~Lyubich, \emph{MLC at Feigenbaum points}, \href{https://arxiv.org/abs/2309.02107}{arXiv:2309.02107}.
+\bibitem[Dud10]{Dud10} D.~Dudko, \emph{The decoration theorem for Mandelbrot and Multibrot sets}, \href{https://arxiv.org/abs/1004.0633}{arXiv:1004.0633}.
 \bibitem[Dud25]{Dud25} D.~Dudko, \emph{On the MLC conjecture and the renormalization theory in complex dynamics}, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}.
 \bibitem[Hub93]{Hub93} J.~H.~Hubbard, \emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, in: Topological Methods in Modern Mathematics, Publish or Perish, 1993, 467--511.
 \bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.

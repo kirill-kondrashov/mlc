@@ -64,7 +64,10 @@ taken from the literature. New is that the hypothesis is proved in Lean, with a 
 * `shrinks_of_tame`: nests with fast levels from a family that does not accumulate on such a nest shrink. `tame_of_avoid`: it is enough that every prime copy has a neighbourhood that contains only finitely many copies of the family.
 * `finite_large_of_statement`: NS implies that only finitely many prime copies are large. The other implication is not known to us without more levels.
 
-**What is missing for all primitive types** is in [`separating_rings.md`](separating_rings.md): separating functions of bounded energy. The step from them to the theorem is in Lean (`MlcUnconditional/Separators.lean`).
+* **`exists_satellite_nest`** (`MlcUnconditional/PrimitiveNests.lean`): if infinitely many primitive prime copies have diameter `≥ δ`, there is a *purely satellite* nest that does not shrink. So `shrinks_of_satellite_nests`: if the satellite nests shrink,
+  only finitely many prime copies are large, and all nests with fast levels, of any type, shrink. The proof is by separating functions of bounded energy, see [`separating_rings.md`](separating_rings.md).
+
+**What is missing for all fast primitive levels without a hypothesis** is the same at the purely satellite nests ([`separating_rings.md`](separating_rings.md), section 3).
 
 ## 5. Topology and K-theory (the owner's question)
 
@@ -100,7 +103,7 @@ writing of this work."
 
 ## 8. Next
 
-1. Fast primitive levels of every type, by the shrinking of decorations (section 4b). Then every hard nest that is left has, after each word, only finitely many types to choose from.
+1. Large primitive copies near a purely satellite nest: the case that is left of the shrinking of decorations (section 4b). Then all fast levels are done, and every hard nest that is left has, after each word, only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
 3. Satellite levels with growth between slow and fast.
 4. No route to the general case is known to us, apart from the one of Jaswal.
