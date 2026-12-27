@@ -74,7 +74,7 @@ Dashed boxes are theorems of the external proof. Everything else is proved here.
 
 * **The mistake.** "Equivalent to MLC" was read as "not a way to prove it". But the statement is about the *size of sets*, and size can be estimated. That is how the conjecture was proved.
 * **Who made it.** The roadmap was written with an AI assistant, and the verdict and the turn are in its text. The owner's intuition pointed to the necklace.
-* **What we did not have.** The estimates themselves. The first of them takes about 70 pages. We had the frame, and we do not know whether we would have found the rest.
+* **What we did not have.** The estimates themselves. The first of them takes about 70 pages. We had the frame, and we turned away before we tried them.
 * **Problems 4.3 and 4.4.** Our operational forms of them now follow from MLC ([`Problems.lean`](MlcUnconditional/Problems.lean)), so this branch is closed. As stated in the
   survey they ask for uniform bounds, which MLC does not give; in that form they stay open.
 

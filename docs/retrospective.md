@@ -41,7 +41,7 @@ What was missing is the content of the frame:
 2. the size of the satellite copies at large periods (Jaswal);
 3. the rigidity of satellite nests with bounded periods (Dudko and Lyubich on paper, Kurik in Lean).
 
-So the question was the right one, and to work with this statement was the right idea. We did not fail at the estimates of the sizes: we turned away before we tried them. Whether we would have found them cannot be known.
+So the question was the right one, and to work with this statement was the right idea. We did not fail at the estimates of the sizes: we turned away before we tried them.
 
 ## Why we turned
 
