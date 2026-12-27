@@ -18,6 +18,7 @@ import MlcUnconditional.BrokenRays
 import MlcUnconditional.Links
 import MlcUnconditional.Detached
 import MlcUnconditional.CoveringHardy
+import MlcUnconditional.CoveringArea
 import MlcUnconditional.Problems
 
 /-!
@@ -54,6 +55,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Detached.lean` | what is left, in the words of our own library: one statement on nests of pieces, equivalent to MLC; imports nothing of the external project |
 | `General.lean` | general lemmas that several files use |
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
+| `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -125,6 +127,7 @@ end MLC
 #print axioms MLC.Necklace.statement_of_coreLink
 #print axioms MLC.Necklace.coreLink
 #print axioms MLC.Covering.area_le_energy
+#print axioms MLC.Covering.area_le_of_multiplicity
 #print axioms MLC.Detached.locallyConnectedSpace_iff_detachedLink
 #print axioms MLC.Necklace.primitiveLink_of_amplification
 #print axioms MLC.Necklace.primitiveLink

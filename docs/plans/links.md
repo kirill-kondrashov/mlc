@@ -65,6 +65,9 @@ conformal radius is between 4.81 and 6.12. Against it: the two links give MLC at
 | linear amplification at the levels of one nest, with a constant of the nest | open |
 | the hyperplane tangent to a hybrid class | open, see below |
 
+**The size of the constant.** For the link any finite `C` is enough, also `C_n` that depends on the nest and the level with `∑ C_n^{-2} = ∞`. The value 4, which is exact for `M` itself, is too small: among the 250 measured primitive copies 68 have their tip farther than `4r` from the center, the
+largest ratio is 4.174 (period 9, center `0.4130 + 0.1528i`; `scripts/ns_tip_ratio.py`, double precision). Working conjecture: `C = 5` holds for all primitive copies. Not proved, and a proof for 5 is not easier than for any other number.
+
 ### 4b. What the literature has for each link (search of 2026-12-27)
 
 | Link | Special cases on paper | More general |

@@ -2,7 +2,7 @@
 
 **The branch `necklace_unification` is the current work** (2026-12-27); it is not merged into `main`, the owner decides when. Work there, not in `main`.
 
-* **The goal now (the owner, 2026-12-27): a proof without the code of Kurik and without the results of Jaswal, from general facts.** The target is `DetachedLink`; the first tool is the Covering Lemma: [`covering_lemma.md`](covering_lemma.md), step 1 of 5 is in Lean. **The next step is its step 2 or 3.** General lemmas go to one place
+* **The goal now (the owner, 2026-12-27): a proof without the code of Kurik and without the results of Jaswal, from general facts.** The target is `DetachedLink`; the first tool is the Covering Lemma: [`covering_lemma.md`](covering_lemma.md), steps 1 and 3 of 5 are in Lean. **The next step is its step 2.** General lemmas go to one place
   (`MlcUnconditional/General.lean`) or are replaced by Mathlib and Tau Ceti; `scripts/general_lemmas.lean` lists them.
 * **Done.** The necklace statement (NS) is equivalent to MLC, in Lean, and neither direction uses an estimate of the size of a copy (`MlcUnconditional/`, `necklace_iff_locallyConnected`). A criterion reduces NS to fat levels and
   rigidity. The operational forms of Problems 4.3 and 4.4 follow from MLC, so this branch of the work is closed (`Problems.lean`).
