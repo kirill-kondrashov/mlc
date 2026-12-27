@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/ns_gap.pdf: what is missing in the proof of the necklace statement without Jaswal's estimates (four pages, in Russian).
+"""docs/ns_gap.pdf: what is missing in the proof of the necklace statement without Jaswal's estimates (seven pages, in Russian).
 
     python3 scripts/ns_gap_figure.py docs/necklace/gap_ratios.json docs/ns_gap.pdf
 
@@ -208,6 +208,150 @@ def fourth(pdf, data):
     plt.close(f)
 
 
+def returns(c, p, b, n=120):
+    """True where the critical orbit comes back to |z| < b after every p steps."""
+    z = np.zeros_like(c)
+    ok = np.ones(c.shape, bool)
+    with np.errstate(all="ignore"):
+        for k in range(n):
+            for _ in range(p):
+                z = z * z + c
+            ok &= abs(z) < b
+            z = np.where(ok, z, 0)
+    return ok
+
+
+def fifth(pdf):
+    f = page("K-теория размера не видит", "Слева настоящее M. Справа оно же после непрерывной деформации плоскости")
+    n = 1000
+    ext = 3.3
+    x = np.linspace(-ext, ext, n)
+    w = x[None, :] - .35 + 1j * x[:, None]
+    for j, pw in enumerate((1.0, 2.05)):
+        ax = f.add_axes([.04 + .47 * j, .27, .45, .55])
+        rho = np.maximum(abs(w), 1e-9)
+        r0 = .76
+        c = np.where(rho > r0, w / rho * r0 * (rho / r0) ** (1 / pw), w)   # the inverse of the deformation
+        z = np.zeros_like(c)
+        dz = np.zeros_like(c)
+        alive = np.ones(c.shape, bool)
+        dist = np.zeros(c.shape)
+        with np.errstate(all="ignore"):
+            for _ in range(500):
+                dz = np.where(alive, 2 * z * dz + 1, dz)
+                z = np.where(alive, z * z + c, z)
+                out = alive & (abs(z) > 100)
+                dist[out] = (abs(z) * np.log(abs(z)) / abs(dz))[out]
+                alive &= ~out
+        img = np.ones(c.shape + (3,))
+        img[alive | (dist < 2 * ext / n * (1.1 if j == 0 else .75))] = matplotlib.colors.to_rgb(COPY)
+        img[abs(1 - np.sqrt(1 - 4 * c)) < 1] = matplotlib.colors.to_rgb(OK)
+        ax.imshow(img, extent=[-ext, ext, -ext, ext], origin="lower", interpolation="lanczos")
+        ax.set_ylim(-2.7, 2.7)
+        ax.axis("off")
+    f.text(.27, .235, "диаметр ≈ 5 r", ha="center", fontsize=15, weight="bold", color=OK)
+    f.text(.74, .235, "компонента та же, диаметр больше", ha="center", fontsize=15, weight="bold", color=BAD)
+    f.text(.05, .115, "Для топологии это один и тот же объект. K-теория\nобоих такая же, как у точки: K⁰ = ℤ, K¹ = 0. Поэтому\nиз одной топологии оценка размера не следует:\nдеформацией отношение можно сделать любым.", va="center", linespacing=1.5, fontsize=12.5)
+    f.text(.53, .115, "Что топология всё же даёт: обходя копию один раз,\nзначение fᵖ(0) обходит ноль ровно один раз.\nПоэтому копия целая и центр у неё один.\nРазмер приходит из другого места, см. дальше.", va="center", linespacing=1.5, fontsize=12.5)
+    pdf.savefig(f)
+    plt.close(f)
+
+
+def unfold(a, p):
+    """The parameter plane around a copy in the coordinates (angle, height) of the value f^p(0); height 0 is the tip of the model copy."""
+    z, d, lam, near = 0, 0, 1, 9
+    for k in range(p):
+        d = 2 * z * d + 1
+        z = z * z + a
+        if k < p - 1:
+            lam *= 2 * z
+            near = min(near, abs(z))
+    top = np.log(near * abs(lam) / 2)
+    th = np.linspace(0, 2 * np.pi, 721)
+    hs = np.linspace(-2.6, top, 300)
+    c = np.full(th.shape, a, complex)
+    out = []
+    for h in hs:
+        val = 2 / abs(lam) * np.exp(h + 1j * th) * (abs(lam * d) / (lam * d)) * d / abs(d)
+        if h == hs[0]:
+            c = a + val / d
+        for _ in range(12):
+            z = np.zeros_like(c)
+            dd = np.zeros_like(c)
+            for _j in range(p):
+                dd = 2 * z * dd + 1
+                z = z * z + c
+            c = c - (z - val) / dd
+        out.append(c.copy())
+    c = np.array(out)
+    return th, hs, c, returns(c, p, 3.2 / abs(lam)), top
+
+
+def sixth(pdf):
+    f = page("Лишняя размерность: развернём кольцо вокруг копии в цилиндр", "Настоящие данные. Координаты: угол и логарифм модуля значения fᵖ(0) в параметре c")
+    for j, (a, p, name, col) in enumerate(((-1.940799806529485, 4, "высокий цилиндр: период 4, c ≈ −1,941", OK), (0.37860812413292505 + 0.09855801111837961j, 9, "низкий цилиндр: период 9, у точки возврата M", BAD))):
+        th, hs, c, mask, top = unfold(a, p)
+        ax = f.add_axes([.015 + .48 * j, .25, .27, .60], projection="3d")
+        st = 5
+        T, H = np.meshgrid(th[::st], hs[::st])
+        m = mask[::st, ::st]
+        rgb = np.empty(m.shape + (4,))
+        rgb[...] = matplotlib.colors.to_rgba(col, .20)
+        rgb[(H < 0)] = matplotlib.colors.to_rgba(REST, .55)
+        rgb[m] = matplotlib.colors.to_rgba(COPY, 1)
+        ax.plot_surface(np.cos(T), np.sin(T), H, facecolors=rgb, rstride=1, cstride=1, lw=0, antialiased=False, shade=False)
+        ax.set_zlim(-2.6, 5)
+        ax.set_box_aspect((1, 1, 2.0), zoom=1.45)
+        ax.view_init(16, 150)
+        ax.axis("off")
+        bx = f.add_axes([.30 + .475 * j, .37, .165, .385])
+        bx.imshow(np.where(mask[..., None], matplotlib.colors.to_rgb(COPY), np.where((np.repeat(hs[:, None], mask.shape[1], 1) < 0)[..., None], (.93, .94, .96), np.array(matplotlib.colors.to_rgb(col)) * .22 + .78)), extent=[0, 1, -2.6, top], origin="lower", aspect="auto")
+        bx.set_ylim(-2.6, 5)
+        bx.set_xticks([0, 1], ["0", "1 оборот"])
+        bx.set_yticks([0, round(top, 1)], ["0", f"{top:.1f}".replace(".", ",")])
+        for s in ("top", "right"):
+            bx.spines[s].set_visible(False)
+        bx.annotate("", (.5, top), (.5, 0), arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=1.6))
+        bx.text(.54, top / 2, "запас", fontsize=12, va="center")
+        f.text(.05 + .48 * j, .81, name, fontsize=13, weight="bold", color=col)
+    f.text(.05, .17, "Синее: копия, внизу цилиндра. Закрашенное над ней:\nпустое кольцо, его высота и есть лишняя размерность.\n\nЕсли кольцо высокое, у копии нет свободы: она почти\nлинейная картинка самого M.", va="center", linespacing=1.5, fontsize=12.5)
+    f.text(.53, .17, "Если кольцо низкое, картинка может сильно исказиться,\nи связь диаметра с размером компоненты слабеет.\n\nТеорема, которой не хватает, теперь звучит так:\nкольцо не бывает слишком низким.", va="center", linespacing=1.5, fontsize=12.5)
+    pdf.savefig(f)
+    plt.close(f)
+
+
+def seventh(pdf, data):
+    f = page("Высота кольца управляет размером копии", "Те же 250 примитивных копий: чем выше кольцо, тем ближе отношение к его значению для M")
+    ax = f.add_axes([.08, .30, .87, .50])
+    h, q = [], []
+    for x in data["rows"]:
+        a, z, lam, near = complex(x["x"], x["y"]), 0, 1, 9
+        for _ in range(1, x["p"]):
+            z = z * z + a
+            lam *= 2 * z
+            near = min(near, abs(z))
+        h.append(np.log(near * abs(lam) / 2))
+        q.append(x["q"])
+    h, q = np.array(h), np.array(q)
+    ax.axvspan(0, 1.05, color=BAD, alpha=.10, lw=0)
+    ax.text(.52, 6.55, "это надо\nзапретить", color=BAD, ha="center", va="top", fontsize=11.5, weight="bold")
+    e = np.linspace(1.0, 10.5, 200)
+    ax.fill_between(e, data["M"] - 3.4 * np.exp(-.95 * (e - .1)), data["M"] + 3.4 * np.exp(-.95 * (e - .1)), color=OK, alpha=.12, lw=0)
+    ax.scatter(h, q, s=20, color=COPY, alpha=.65, lw=0)
+    ax.axhline(data["M"], color=OK, lw=1.4, ls=(0, (5, 3)))
+    ax.text(10.4, data["M"] + .06, "само M", color=OK, ha="right", va="bottom")
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(3.6, 6.7)
+    ax.set_xlabel("высота кольца", color=INK)
+    ax.set_title("диаметр копии / r", loc="left", fontsize=12.5, color=INK)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    f.text(.05, .125, "Перебор заменяется одной величиной. Доказать надо\nне «отношение ограничено», а «высота не меньше\nпостоянной», хотя бы на бесконечно многих уровнях\nкаждой цепочки.", va="center", linespacing=1.5, fontsize=12.5)
+    f.text(.53, .125, "Высота грубая: по ближайшей другой точке цикла.\nЗелёная полоса проведена на глаз. Это наблюдение,\nа не доказательство. При большой высоте оно\nожидаемо; нижняя граница высоты и есть пробел.", va="center", linespacing=1.5, fontsize=12.5)
+    pdf.savefig(f)
+    plt.close(f)
+
+
 def main():
     data = json.load(open(sys.argv[1]))
     with PdfPages(sys.argv[2], metadata={"Title": "Пробел в NS", "CreationDate": None}) as pdf:
@@ -215,6 +359,9 @@ def main():
         second(pdf)
         third(pdf)
         fourth(pdf, data)
+        fifth(pdf)
+        sixth(pdf)
+        seventh(pdf, data)
 
 
 if __name__ == "__main__":

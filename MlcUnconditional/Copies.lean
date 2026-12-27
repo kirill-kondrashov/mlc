@@ -51,6 +51,14 @@ theorem tuning : TuningFacts T := by
   exact (base₁ A (Lit.renormAnyP litRen Str.strUnique McL.mcM71 A.tuning) G.sat (RootMap.oneCycle E.flower) Gehr.hybHol E.charts E.riemann Btt.rays Btt.boe Btt.hRY
     (RayL.raysLand E.flower)).2.1
 
+/-- There are finitely many prime copies of each period. -/
+theorem finite_period (n : ℕ) : {i : T.P | T.period i = n}.Finite := by
+  have G := Tn.good_of Tn.dht TnI.tuneRay
+  have E : BaseFacts := Fbr.base
+  have A := copyLit Tn.dht
+  exact fin_of (base₁ A (Lit.renormAnyP litRen Str.strUnique McL.mcM71 A.tuning) G.sat (RootMap.oneCycle E.flower) Gehr.hybHol E.charts E.riemann Btt.rays Btt.boe Btt.hRY
+    (RayL.raysLand E.flower)).2.2.1 n
+
 /-- **The fiber criterion**: if `c` is the only common point of a nest of copies, `M` is locally connected at `c`. -/
 theorem fiber (c : M) (l : ℕ → T.P) (hl : T.Itin c l) (hu : ∀ c', T.Itin c' l → c' = c) : LCAt c :=
   have G := Tn.good_of Tn.dht TnI.tuneRay

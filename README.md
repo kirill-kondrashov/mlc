@@ -21,11 +21,12 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **The necklace statement ⇔ MLC** | [`necklace_iff_locallyConnected`](MlcUnconditional/Converse.lean) | no |
 | **M is locally connected at every parameter that is not in a [hard nest](#what-is-left-of-problems-43-and-44)** | [`locallyConnectedAt_or_hard`](MlcUnconditional/Frontier.lean) | no |
 | One estimate with *divergent* constants implies MLC | [`locallyConnected_of_divergentFat`](MlcUnconditional/Frontier.lean) | no |
+| **Hard nests with long bounded windows shrink**, among them satellite nests with slowly growing periods and any p/q | [`shrinks_of_windows`, `exists_slow_growth`](MlcUnconditional/Windows.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
 "Size estimates" are Jaswal's bounds for the size of the copies. The other rows are free of them, but not of all of Jaswal's work: Kurik's proofs of the classical facts that we use
-contain Jaswal's results on nearly neutral cycles, and the second and third rows also use Kurik's rigidity theorem, with a counting method of Jaswal.
+contain Jaswal's results on nearly neutral cycles, and rows two to four also use Kurik's rigidity theorem, with a counting method of Jaswal.
 
 Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.pdf)
 
@@ -99,11 +100,13 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 | Nests | Problem of the survey | Without Jaswal's size estimates |
 |---|---|---|
 | satellite, bounded periods | solved | proved here, from Kurik's rigidity theorem |
-| satellite, unbounded periods | 4.3 | open; partial results on paper |
+| satellite, unbounded periods | 4.3 | slow growth is proved here; the rest is open |
 | infinitely many primitive levels | 4.4, and the classes solved on paper | open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
 
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.
+
+[A picture of the gap](docs/ns_gap.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md)
 
 ## Build and check
 

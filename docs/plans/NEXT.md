@@ -11,6 +11,7 @@
   `DivergentFat` in `MlcUnconditional/Frontier.lean`: for a nest with infinitely many primitive levels (Problem 4.4 and the classes solved on paper), or satellite with unbounded periods (Problem 4.3), the levels are fat with constants of
   divergent sum. Constants like `1/n` are enough, so a loss that grows with the level is allowed; this is weaker than every bound in the literature. No proof is known to us. On paper: Kahn (math/0609045), Kahn, Kapiamba and Lyubich
   (2606.27272), Dudko and Lyubich (2309.02107); claimed and not checked: Redkin (satellites ±1/q, `docs/issues/101-satellite-copies-preprint.md`).
+* **The plan is in [`hard_nests.md`](hard_nests.md)**: the reading of Kahn and of Kahn and Lyubich, the windows (`Windows.lean`, done), and the next step, the bound of `diam/r` from the height of the annulus.
 * **Free of the size estimates is not independent of Jaswal:** the classical facts of the external project use results on nearly neutral cycles from those preprints. Do not write "independent".
 * **The graph** of the necklace proof is `docs/necklace_graph.html`; its arrows and colours were checked against the proof terms. Check them again after a change.
 * **Waiting for the owner:** a human reading of the preprint; its publication; the merge into `main`.
