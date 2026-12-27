@@ -3,6 +3,7 @@ import Mlc.Research.MissingPart
 import MlcUnconditional.Converse
 import MlcUnconditional.Frontier
 import MlcUnconditional.Windows
+import MlcUnconditional.Rings
 import MlcUnconditional.Problems
 
 /-!
@@ -23,6 +24,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Rigidity.lean` | Kurik's rigidity theorem for satellite nests of bounded periods, without the estimates of the size of the copies |
 | `Frontier.lean` | what is proved without Jaswal's estimates: divergent constants are enough, bounded satellite nests shrink, and the one estimate that is left |
 | `Windows.lean` | hard nests with long bounded windows shrink, among them satellite nests with slowly growing periods |
+| `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
 
@@ -59,6 +61,9 @@ end MLC
 #print axioms MLC.Necklace.locallyConnected_of_divergentFat
 #print axioms MLC.Necklace.shrinks_of_windows
 #print axioms MLC.Necklace.exists_slow_growth
+#print axioms MLC.Necklace.shrinks_of_rings
+#print axioms MLC.Necklace.locallyConnected_of_divergentRings
+#print axioms MLC.Necklace.divergentRings_iff
 #print axioms MLC.Necklace.necklace
 #print axioms MLC.Necklace.locallyConnected_of_necklace
 #print axioms MLC.Necklace.finite_large_primitive

@@ -40,8 +40,33 @@ On paper the same argument with Kahn's theorem gives windows of primitive types 
 * **The extra dimension is the height** of the annulus around the copy in the coordinate `log f_c^p(0)`. Measured on 250 primitive copies of the periods 3 to 9, the deviation of `diam/r` from its value for `M` (4.99) is at most 1.13, 0.35, 0.14, 0.01 for heights in `[1,2]`, `[2,3]`, `[3,5]`, `> 5`.
   Double precision, a crude height; evidence only. See [`../ns_gap.pdf`](../ns_gap.pdf), pages 5 to 7.
 
-## 6. Next
+## 6. Rings: a second form of the open statement, not a weaker one
 
-1. Prove the easy half: height `≥ h₀` implies `diam K ≤ C(h₀) r`, with explicit constants (Rouché and Koebe; Douady and Hubbard). Then `DivergentFat` becomes a statement on heights only.
-2. Find nests in which infinitely many levels have height `≥ h₀` for an elementary reason.
-3. The general lower bound of the height is the a priori bounds. This is the open part, and no route is known to us.
+In Lean (`MlcUnconditional/Rings.lean`), without the size estimates:
+
+* `shrinks_of_rings`: if a nest has nested rings around its copies whose heights have an infinite sum, it shrinks. This is the Grötzsch inequality; the sizes of the components do not occur.
+* `locallyConnected_of_divergentRings`: such rings around every hard nest imply MLC.
+* **`divergentRings_iff`: the converse holds too**, because round rings can be drawn around the copies of a nest that shrinks. So `DivergentRings` is NS in other words. It tells what to estimate; it does not make the problem smaller.
+
+**A correction.** We wrote that the lower bound of the heights "is the a priori bounds". This is wrong for satellites. The rings here are in the parameter plane. In the dynamical plane the modulus around the small
+Julia set tends to 0 when the satellite periods tend to infinity (Blokh, Levin, Oversteegen, Timorin, [2205.03157](https://arxiv.org/abs/2205.03157); we have this from a citation and did not check it). So for Problem 4.3 with
+periods that grow fast a bound of the dynamical annuli cannot be the way, and rings in the parameter plane need another source.
+
+## 7. Are there several ways to the size estimates? (the owner's question)
+
+Read on 2026-12-27: the introductions and outlines of the preprints of Jaswal on primitive copies ([25506930](https://doi.org/10.5281/zenodo.25506930), 69 pages) and on satellite nests
+([25506943](https://doi.org/10.5281/zenodo.25506943), 165 pages). The proofs were not read. Both state: "The AI models Claude Fable 5.2 (Anthropic) and GPT-6.3 Astra (OpenAI) were used throughout the research, checking and
+writing of this work."
+
+* **Primitive.** Jaswal keeps Kahn's method and removes the dependence of the threshold on the period: the errors are counted from one component at a time, where the degree is at most `2^8` and not `2^{8p}`. This is the place that section 2 names.
+  Other approaches in the literature cover only some types: Kahn and Lyubich (away from the molecule), Kahn, Kapiamba and Lyubich (parabolic tails).
+* **Satellite.** Jaswal improves the Pommerenke, Levin and Yoccoz inequality (the period is replaced by the length of a loop) and uses the ray of a sibling as a barrier. Other approaches cover only some rotation numbers: Levin; Cheraghi and
+  Shishikura; Redkin (±1/q, not checked by us).
+* **So** there are several methods, and each of the others is partial. We know of no second complete one.
+* **A proof along these lines is not independent.** Whoever continues this plan has now seen the outline above. A proof that counts from one component, or uses the loop or the sibling ray, must cite Jaswal.
+
+## 8. Next
+
+1. Primitive levels: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
+2. Satellite levels with fast growth: a source of rings in the parameter plane.
+3. No route to the general case is known to us, apart from the one of Jaswal.
