@@ -14,7 +14,8 @@
 * **The plan is in [`hard_nests.md`](hard_nests.md)**: the reading of Kahn and of Kahn and Lyubich, the windows (`Windows.lean`, done), the fast satellite levels (`Fast.lean`, done), the rings (`Rings.lean`, done: divergent heights imply NS, and are equivalent to it, so
   this is a second form and not a smaller problem), and the comparison with the outline of Jaswal's proofs. The next step is its section 8.
 * **Free of the size estimates is not independent of Jaswal:** the classical facts of the external project use results on nearly neutral cycles from those preprints. Do not write "independent".
-* **The graph** of the necklace proof is `docs/necklace_graph.html`; its arrows and colours were checked against the proof terms. Check them again after a change.
+* **The graph** of the necklace proof is `docs/necklace_graph.html`, made by `python3 scripts/necklace_graph.py` from the proof terms (about half a minute after `lake build MlcUnconditional`). Run it again after a change of `MlcUnconditional/`;
+  the labels of the main statements are the table `MAIN` there. Do not edit the page by hand.
 * **Waiting for the owner:** a human reading of the preprint; its publication; the merge into `main`.
 * **Open mathematics:** a shorter or independent proof of the size estimates; the converse of "a tower gives infinitely many simple renormalizations".
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.

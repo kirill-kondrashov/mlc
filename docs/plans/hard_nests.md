@@ -41,6 +41,9 @@ On paper the same argument with Kahn's theorem gives windows of primitive types 
   onto the main cardioid has countably many values on the copy; the copy is connected, so the value is constant, a root of unity of order `q`.
 * `shrinks_of_fast`: there is a function `Q(v, k)` such that a nest shrinks if for every `k` it has a satellite level with period `≥ Q(the levels before, k)`. The other levels are arbitrary, primitive or satellite.
 
+The statement on fast words is not new here: it is N5 of the necklace (9 and 10 December, `tendsto_diam_of_frequently_fast` in `Mlc/Research/FastSatellite.lean`), with the smallness of the satellite copies as a hypothesis
+taken from the literature. New is that the hypothesis is proved in Lean, with a constant, for the copies of `M` themselves.
+
 **What is left of Problem 4.3** is between the two: the periods are unbounded, no long window is bounded, and from some `k` on every period is below `Q(the levels before, k)`. After each word only finitely many satellite types are left.
 
 **What was looked at and not done.**

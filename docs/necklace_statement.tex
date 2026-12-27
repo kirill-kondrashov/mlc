@@ -37,7 +37,8 @@ connectivity of $M$, and neither direction uses an estimate of the size of a cop
 renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2^{-n})$ of the root of the copy. For the converse we show that the return time of the critical puzzle pieces of any finite graph of periodic
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
 by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
-primitive levels or unbounded satellite periods, and we show that for these nests constants with a divergent sum are enough. All the proofs are formalized in Lean~4.
+primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have satellite levels of large period with respect to the levels before, or
+long windows of satellite levels with bounded periods. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -212,7 +213,7 @@ So every nest has one common point. By compactness the diameters tend to $0$, wh
 \end{proof}
 
 \begin{remark}
-Jaswal's proof treats infinitely many primitive levels and records of satellite levels by two arguments of this kind. The lemma above does both at once, and it shows that an estimate at the records without decay is enough.
+The comparison of areas is in Dudko's survey~\cite[Conjecture 1.2]{Dud25}: if the diameter of every copy is comparable to that of its main component, then $\sum(\diam K_j)^2<\infty$ along a nest, and MLC follows. Jaswal cites it there. Jaswal's proof treats infinitely many primitive levels and records of satellite levels by two arguments of this kind. The lemma above does both at once, and it shows that an estimate at the records without decay is enough.
 \end{remark}
 
 \section{Without the estimates of the size of the copies}\label{sec:left}
@@ -238,6 +239,34 @@ Let $d=\lim\diam K_j$. Then $d^2\sum\kappa_j\le\sum(\area H_j+\area H_{j+1})<\in
 So constants that grow like $\sqrt j$ are enough. A proof of this weaker estimate for the hard nests would give MLC without (F1) and (F2). We do not have one. Partial results on paper are those of Kahn for primitive types of bounded period~\cite{Kah06}
 and of Kahn, Kapiamba and Lyubich for parabolically bounded primitive types~\cite{KKL26}. The satellite nests with unbounded periods are the subject of Problem~4.3 of~\cite{Dud25}, and the primitive types near the molecule of Problem~4.4.
 
+\subsection*{Slow and fast satellite levels}
+Two classes of hard nests shrink without (F1) and (F2). In both the other levels are arbitrary, primitive or satellite.
+
+\begin{theorem}\label{thm:sat}
+A satellite copy of period $q$ attached to the main cardioid has diameter at most $9/q$.
+\end{theorem}
+\begin{proof}
+Let $K$ be the copy, attached at the point $r$ of internal angle $p/q$, and let $\lambda(c)$ be the multiplier of the fixed point $\alpha$ of $f_c$, so that $c=\lambda/2-\lambda^2/4$. If $c\in K$ and $c\ne r$, then $f_c$ is renormalizable with
+period $q>1$, so its fixed points repel~\cite{McM94}, and $|\lambda(c)|>1$. Let $\sigma\colon M\to\overline{\mathbb D}$ be $\lambda$ on the closed main cardioid, and at the other points the root of unity $e^{2\pi ip'/q'}$, where $p'/q'$ is the
+combinatorial rotation number of the rays that land at $\alpha$. By the inequality of Yoccoz~\cite{Hub93} $\sigma$ is continuous. On $K$ it has countably many values, and $K$ is connected; so $\sigma$ is constant on $K$, equal to
+$\sigma(r)=\xi=e^{2\pi ip/q}$. Now the same inequality gives $|\log(\lambda(c)/\xi)|\le 2\log2/q$ on $K$ for a branch of the logarithm. Hence $|\lambda(c)-\xi|\le4\log2/q$, and $|c-r|\le 4.5/q$.
+\end{proof}
+
+\begin{theorem}\label{thm:fast}
+\textup{(a)} There is a function $Q(v,k)$ of a finite sequence $v$ of types and of $k\in\mathbb N$ such that a nest shrinks if for every $k$ it has a satellite level whose relative period is at least $Q(v,k)$, where $v$ is the sequence of the levels before it.
+
+\textup{(b)} There is a function $L(v,b,k)$ such that a nest shrinks if for every $k$ there are $b$ and a sequence of $L(v,b,k)$ successive satellite levels of relative periods at most $b$, where $v$ is the sequence of the levels before them. In particular there is
+$\varphi(n)\to\infty$ such that every satellite nest with relative periods $q_n\le\varphi(n)$ shrinks.
+\end{theorem}
+\begin{proof}
+(a) The tuning map of $v$ is uniformly continuous on $M$, and it maps the copy of type $i$ to the copy of type $vi$. By Theorem~\ref{thm:sat} the copies of type $vi$, $i$ satellite, have diameters that tend to $0$ with the period of $i$.
+
+(b) There are finitely many satellite types of period at most $b$. If the lengths $L(v,b,k)$ did not exist, compactness of the space of sequences of these types would give a nest with bounded satellite periods that does not shrink, against (R).
+\end{proof}
+
+Part (b) uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither part treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no levels of these kinds.
+Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
+
 \section{The formal proof}
 
 The proofs are formalized in Lean~4 with Mathlib, in the repository~\cite{Kon26}, directory \lean{MlcUnconditional}. The kernel reports the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
@@ -255,6 +284,9 @@ Lemma \ref{lem:fat} & \lean{MLC.Necklace.tendsto_diam_of_fat} \\
 Theorem \ref{thm:crit} & \lean{MLC.Necklace.locallyConnected_of_fat_of_rigid} \\
 Theorem \ref{thm:hard} & \lean{MLC.Necklace.locallyConnectedAt_or_hard} \\
 Theorem \ref{thm:div} & \lean{MLC.Necklace.shrinks_of_divergent} \\
+Theorem \ref{thm:sat} & \lean{MLC.Necklace.diam_satellite_le} \\
+Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
+Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -262,7 +294,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proof of Theorem \ref{thm:hard} contains the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat} and \ref{thm:fast} (a) contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.

@@ -90,6 +90,9 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
      44 theorems of that project were rebuilt without the package that contains the size estimates.}
   \rec{Divergent constants are enough}{\texttt{Necklace.shrinks\_of\_divergent}, \texttt{Necklace.locallyConnected\_of\_divergentFat}\recsep \texttt{Frontier.lean}\recsep no size estimates}
     {If the levels are fat with constants \(\kappa_n\) and \(\sum\kappa_n=\infty\), the nest shrinks. So a bound \(\operatorname{diam}K_{n+1}\le C_n\,r(H_n)\) with \(\sum C_n^{-2}=\infty\) for the hard nests would give MLC without the estimates of Jaswal. It is open here.}
+  \rec{Hard nests that shrink}{\texttt{Necklace.shrinks\_of\_windows}, \texttt{Necklace.shrinks\_of\_fast}, \texttt{Necklace.diam\_satellite\_le}\recsep \texttt{Windows.lean}, \texttt{Fast.lean}\recsep no size estimates}
+    {A nest shrinks if it has long windows of satellite levels with bounded periods, or satellite levels whose period is large with respect to the levels before; the other levels are arbitrary. A satellite copy of period \(q\) of the main cardioid
+     has diameter at most \(9/q\). The satellite nests that grow at a rate between the two, and most nests with infinitely many primitive levels, are open.}
   \rec{NS and MLC without hypotheses}{\texttt{Necklace.necklace}, \texttt{MLC.mandelbrotSet\_locallyConnected}\recsep \texttt{Necklace.lean}\recsep \textbf{uses the estimates}}
     {The hypotheses of the criterion are theorems of the external proof.}
 \end{records}

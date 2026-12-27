@@ -35,7 +35,9 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: click a statement to see what it says and what it rests on.
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 40 main statements, or all 3,267 declarations behind them
+([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
+one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
 
 In short:
@@ -90,7 +92,7 @@ renormalizable point x ∈ ∂M of the copy is the landing point of a ray whose 
 **NS ⇒ MLC.** If the return times of the critical puzzle pieces are bounded, M is locally connected at c by our puzzle theorem. If not, c is in infinitely many little copies, and they shrink to c.
 
 **Why it holds.** Call a level *fat* if the square of the diameter of the next copy is at most a constant times the area of the main components next to it. These components are disjoint, so
-their areas tend to 0, and a nest with infinitely many fat levels shrinks. The estimates of Jaswal give fat levels; the nests that are left have bounded periods, and Kurik's rigidity theorem closes them.
+their areas tend to 0, and a nest with infinitely many fat levels shrinks. This comparison is in [Dudko's survey](https://arxiv.org/abs/2512.24171) (Conjecture 1.2). The estimates of Jaswal give fat levels; the nests that are left have bounded periods, and Kurik's rigidity theorem closes them.
 
 There is no proof here of the necklace statement without these estimates, and we found none in the literature.
 

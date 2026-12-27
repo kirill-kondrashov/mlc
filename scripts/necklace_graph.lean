@@ -1,0 +1,112 @@
+import Lean
+
+/-!
+The declarations of this repository on which the theorems of the necklace proof rest, as JSON for `scripts/necklace_graph.py`. The edges are the constants in the elaborated types and
+proof terms; generated declarations (projections, matchers, `_proof_1`, …) are collapsed. A theorem of a dependency that a declaration here uses directly is kept as a leaf;
+its only edges go to the estimates of Jaswal, if its proof contains them.
+For every node: does its closure contain Jaswal's estimates of the size of the copies?
+
+  lake env lean --run scripts/necklace_graph.lean > graph.json
+-/
+
+open Lean
+
+def roots : List Name := [`MLC.Necklace.mandelbrot_locallyConnected, `MLC.Necklace.necklace_iff_locallyConnected, `MLC.Necklace.locallyConnected_of_divergentFat, `MLC.Necklace.divergentRings_iff, `MLC.Necklace.shrinks_of_fast, `MLC.Necklace.diam_satellite_le,
+  `MLC.Necklace.shrinks_of_windows, `MLC.Necklace.exists_slow_growth_locallyConnectedAt, `MLC.Necklace.locallyConnectedAt_or_hard, `MLC.Necklace.finite_large_primitive, `MLC.Problems.nonempty_rootInput,
+  `MLC.Problems.realizations]
+
+/-- Jaswal's estimates of the size of the copies. -/
+def estimates : List Name := [`MLC.Bd.primitive_sizes₁, `MLC.Wr.sizeW]
+
+/-- The certificates of the grid: about 43000 generated declarations, not listed one by one. -/
+def grid (m : Name) : Bool := (`Mlc.GridTiles).isPrefixOf m || m == `Mlc.GridCertified
+
+def library (m : Name) : String :=
+  match m.components.map toString with
+  | "MlcUnconditional" :: _ | "Mlc" :: _ | "Yoccoz" :: _ | "Ray" :: _ => "here"
+  | "MLC" :: _ => "kurik"
+  | "NoWanderingDomains" :: _ | "Carleson" :: _ => "ported"
+  | "TauCeti" :: _ => "TauCeti"
+  | _ => "foundation"
+
+unsafe def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  enableInitializersExecution
+  let env ← importModules #[{ module := `MlcUnconditional, importAll := true }] {} (loadExts := true) (level := .private)
+  let modOf (n : Name) : Name := match env.getModuleIdxFor? n with | some i => env.header.moduleNames[i.toNat]! | none => .anonymous
+  let used (n : Name) : Array Name := match env.find? n with
+    | none => #[]
+    | some ci => ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[] ++ (if let .inductInfo v := ci then v.ctors.toArray else #[])
+  let range (n : Name) := declRangeExt.find? (level := .server) env n <|> declRangeExt.find? (level := .exported) env n
+  -- the closure, without the foundation
+  let t0 ← IO.monoMsNow
+  let stamp (s : String) : IO Unit := do IO.eprintln s!"{s}: {(← IO.monoMsNow) - t0} ms"
+  let mut deps : Std.HashMap Name (Array Name) := {}
+  let mut todo := roots.toArray
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if deps.contains n then continue
+    let ds := (used n).filter fun m => m != n && library (modOf m) != "foundation"
+    deps := deps.insert n ds
+    for m in ds do unless deps.contains m do todo := todo.push m
+  -- who reaches the estimates: walk the reversed edges
+  stamp "closure"
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  for (n, ds) in deps.toList do
+    for m in ds do rev := rev.alter m fun a => some ((a.getD #[]).push n)
+  let mut size : NameSet := {}
+  let mut above : Std.HashMap Name NameSet := {}
+  for e in estimates do
+    let mut seen : NameSet := {}
+    todo := #[e]
+    while !todo.isEmpty do
+      let n := todo.back!
+      todo := todo.pop
+      if seen.contains n then continue
+      seen := seen.insert n
+      size := size.insert n
+      for m in rev.getD n #[] do todo := todo.push m
+    above := above.insert e seen
+  stamp "estimates"
+  -- a declaration that is written in a file: no internal name, and it has a range of its own
+  let written (n : Name) : Bool := !n.isInternalDetail && !n.hasMacroScopes && (range n).isSome && !(env.find? n matches some (.ctorInfo _) | some (.recInfo _)) && !env.isProjectionFn n
+  let ctx : Core.Context := { fileName := "", fileMap := default, options := {}, maxHeartbeats := 0 }
+  let mut out : Array Json := #[]
+  let mut leaves : NameSet := {}
+  for (n, _) in deps.toList do
+    unless library (modOf n) == "here" && written n && !grid (modOf n) do continue
+    -- pass through what is generated
+    let mut seen : NameSet := {}
+    let mut stack := deps.getD n #[]
+    let mut ds : NameSet := {}
+    while !stack.isEmpty do
+      let m := stack.back!
+      stack := stack.pop
+      if seen.contains m || m == n then continue
+      seen := seen.insert m
+      if written m then
+        ds := ds.insert m
+        if grid (modOf m) then leaves := leaves.insert m
+        if library (modOf m) != "here" then leaves := leaves.insert m
+      else stack := stack ++ deps.getD m #[]
+    out := out.push (← node env ctx n (ds.toList.toArray) size (range n) (library (modOf n)) (modOf n))
+  stamp "nodes"
+  for e in estimates do leaves := leaves.insert e
+  for n in leaves.toList do
+    -- a leaf points to the estimates that its proof contains
+    let es := estimates.filter fun e => e != n && (above.getD e {}).contains n && !estimates.contains n
+    out := out.push (← node env ctx n es.toArray size (range n) (library (modOf n)) (modOf n))
+  IO.println (Json.mkObj [("roots", toJson (roots.map toString)), ("nodes", .arr out)]).compress
+where
+  node (env : Environment) (ctx : Core.Context) (n : Name) (ds : Array Name) (size : NameSet) (r : Option DeclarationRanges) (lib : String) (m : Name) : IO Json := do
+    let some ci := env.find? n | return .null
+    let ty ← try
+        let (f, _) ← (Meta.MetaM.run' (Meta.ppExpr ci.type)).toIO ctx { env }
+        pure (f.pretty 100)
+      catch _ => pure ""
+    let doc := (← findDocString? env n).getD ""
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .axiomInfo _ => "axiom" | .inductInfo _ => if isStructure env n then "structure" else "inductive" | .defnInfo _ => "def" | _ => "other"
+    return Json.mkObj [("name", toString n), ("lib", lib), ("module", toString m), ("kind", kind), ("line", (r.map (·.range.pos.line)).getD 0), ("end", (r.map (·.range.endPos.line)).getD 0),
+      ("doc", doc), ("type", ty), ("size", size.contains n), ("deps", toJson (ds.map toString))]

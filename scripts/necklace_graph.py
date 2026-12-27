@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""The interactive graph of the necklace proof, one HTML file without external code.
+
+The data are the elaborated Lean terms (`scripts/necklace_graph.lean`); nothing is drawn by hand. Two views, both laid out here:
+
+* the main statements (`MAIN`): an arrow is a dependency in the proof terms that does not pass through another main statement, without the arrows that follow from others;
+* all declarations of this repository that the proof uses, with the theorems of the external projects that they use directly.
+
+  python3 scripts/necklace_graph.py                      # runs Lean, writes docs/necklace_graph.html; needs `lake build MlcUnconditional`
+  python3 scripts/necklace_graph.py --data graph.json    # from saved data
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = "https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/"
+KURIK = "https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/"
+
+N = "MLC.Necklace."
+Q = "MLC.Quadratic."
+# Lean name -> the label of the main view. The existence of each name is checked.
+MAIN = {
+    N + "mandelbrot_locallyConnected": "M is locally connected (MLC)",
+    N + "statement": "Necklace statement (NS)",
+    N + "necklace_iff_locallyConnected": "NS ⇔ MLC",
+    N + "locallyConnected_of_necklace": "NS ⇒ MLC",
+    N + "necklace_of_locallyConnected": "MLC ⇒ NS",
+    N + "dist_root_le": "distance to the root ≤ ω(2⁻ⁿ)",
+    Q + "exists_landing_map": "rays land continuously if M is l.c.",
+    "MLC.Dictionary.psiM_eq": "the two exterior maps agree",
+    N + "locallyConnectedAt_or_infRen": "dichotomy at c",
+    "MLC.Bridge.renorm_of_puzzlePeriod": "puzzle period = renormalization",
+    Q + "nonempty_parameterRealization_of_puzzlePeriods_le": "Yoccoz's theorem by ray graphs",
+    Q + "exists_pair_of_critical": "rays separate 0 from its orbit",
+    Q + "exists_thickening_in": "thickening of critical pieces",
+    "MLC.McL.almost": "McMullen, Theorem 7.3",
+    N + "litRen": "renormalizations = copies at c",
+    N + "fiber": "fiber criterion",
+    N + "statement_of_fat_of_rigid": "fat levels + rigidity ⇒ NS",
+    N + "tuning": "main components are discs",
+    N + "fat_primitive": "primitive levels are fat",
+    N + "fat_record": "satellite records are fat",
+    "MLC.Bd.primitive_sizes₁": "Jaswal: size of primitive copies",
+    "MLC.Wr.sizeW": "Jaswal: size of satellite copies",
+    N + "rigidity_of_satellite": "rigidity, bounded satellite types",
+    "MLC.waveBd": "wave argument (Kurik)",
+    N + "shrinks_of_bounded_satellite": "bounded satellite nests shrink",
+    N + "locallyConnectedAt_or_hard": "MLC outside the hard nests",
+    N + "locallyConnected_of_divergentFat": "divergent constants ⇒ MLC",
+    N + "DivergentFat": "OPEN: hard nests are fat, ∑κ = ∞",
+    N + "shrinks_of_windows": "long bounded windows ⇒ shrinks",
+    N + "exists_slow_growth": "slow growth ⇒ shrinks",
+    N + "shrinks_of_fast": "fast satellite levels ⇒ shrinks",
+    N + "diam_satellite_le": "satellite copy of period q: ≤ 9/q",
+    N + "cardioidMap_eq": "the retraction is constant on a copy",
+    Q + "continuous_cardioidMap": "retraction of M onto the cardioid",
+    Q + "rayTurn_spec": "inequality of Yoccoz",
+    N + "shrinks_of_rings": "rings of divergent height ⇒ shrinks",
+    N + "divergentRings_iff": "divergent rings ⇔ NS",
+    N + "DivergentRings": "OPEN: rings around hard nests",
+    "MLC.Research.ConnectedNest.DivergentModuli.shrinking": "∑ moduli = ∞ ⇒ shrinks (Grötzsch)",
+    "MLC.Problems.nonempty_rootInput": "Problems 4.3, 4.4: operational forms",
+}
+# Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
+KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
+KURIK_NAMES = {N + "rigidity_of_satellite"}
+OPEN = {N + "DivergentFat", N + "DivergentRings"}
+
+
+def load(path: str | None) -> dict:
+    if path:
+        return json.loads(Path(path).read_text())
+    run = subprocess.run(["lake", "env", "lean", "--run", "scripts/necklace_graph.lean"], cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True)
+    return json.loads(run.stdout)
+
+
+def heights(deps: dict[str, list[str]]) -> dict[str, int]:
+    """The longest path to a leaf. Raises if there is a cycle."""
+    users, left, h = defaultdict(list), {}, {}
+    for n, ds in deps.items():
+        left[n] = len(ds)
+        for d in ds:
+            users[d].append(n)
+    todo = [n for n in deps if not left[n]]
+    for n in todo:
+        h[n] = 1 + max((h[d] for d in deps[n]), default=-1)
+        for u in users[n]:
+            left[u] -= 1
+            if not left[u]:
+                todo.append(u)
+    if len(h) != len(deps):
+        raise SystemExit("the dependency graph has a cycle")
+    return h
+
+
+def main_edges(deps: dict[str, list[str]], names: list[str]) -> dict[str, list[str]]:
+    """Dependencies between the main statements, reduced transitively."""
+    main, out = set(names), {}
+    for n in names:
+        seen, stack, found = set(), list(deps[n]), set()
+        while stack:
+            m = stack.pop()
+            if m in seen:
+                continue
+            seen.add(m)
+            if m in main:
+                found.add(m)
+            else:
+                stack += deps[m]
+        out[n] = found - {n}
+    reach: dict[str, set[str]] = {}
+
+    def below(n: str) -> set[str]:
+        if n not in reach:
+            reach[n] = set(out[n]).union(*(below(m) for m in out[n])) if out[n] else set()
+        return reach[n]
+
+    return {n: sorted(m for m in out[n] if not any(m in below(k) for k in out[n] if k != m)) for n in names}
+
+
+def layout(deps: dict[str, list[str]], level: dict[str, int], dx: float, dy: float, wrap: int, inner: float) -> dict[str, tuple[float, float]]:
+    """Layers by `level`, the order in a layer by the mean place of the neighbours; a long layer takes several rows."""
+    nb = defaultdict(list)
+    for n, ds in deps.items():
+        for d in ds:
+            nb[n].append(d)
+            nb[d].append(n)
+    rows = defaultdict(list)
+    for n in sorted(deps):
+        rows[level[n]].append(n)
+    x = {n: i - len(r) / 2 for r in rows.values() for i, n in enumerate(r)}
+    order = sorted(rows)
+    for sweep in range(30):
+        for k in order if sweep % 2 else reversed(order):
+            r = rows[k]
+            want = {n: sum(x[m] for m in nb[n]) / len(nb[n]) if nb[n] else x[n] for n in r}
+            r.sort(key=lambda n: (want[n], n))
+            for i, n in enumerate(r):
+                x[n] = i - (len(r) - 1) / 2
+    pos, y = {}, 0.0
+    for k in reversed(order):
+        r = rows[k]
+        lines = -(-len(r) // wrap)
+        for j in range(lines):
+            part = r[j::lines]
+            for i, n in enumerate(part):
+                pos[n] = (round((i - (len(part) - 1) / 2) * dx, 1), round(y, 1))
+            y += dy if j == lines - 1 else inner
+    return pos
+
+
+def level_up(deps: dict[str, list[str]], h: dict[str, int]) -> dict[str, int]:
+    """Move a leaf up to just below its lowest user, so that its arrows are short."""
+    users = defaultdict(list)
+    for n, ds in deps.items():
+        for d in ds:
+            users[d].append(n)
+    lv = dict(h)
+    for n in sorted(deps, key=lambda n: -h[n]):
+        if users[n]:
+            lv[n] = min(lv[u] for u in users[n]) - 1
+    return lv
+
+
+def kind(n: dict) -> int:
+    """0 proved here, 1 uses the size estimates, 2 the proof is external, 3 open."""
+    if n["name"] in OPEN:
+        return 3
+    if n["size"]:
+        return 1
+    kurik = n["module"] in KURIK_MODULES or n["name"] in KURIK_NAMES
+    return 2 if kurik or n["lib"] != "here" else 0
+
+
+def source(n: dict) -> str:
+    path = n["module"].replace(".", "/") + ".lean"
+    base = {"here": HERE, "kurik": KURIK}.get(n["lib"])
+    return f"{base}{path}#L{n['line']}" if base else ""
+
+
+def build(data: dict) -> dict:
+    nodes = {n["name"]: n for n in data["nodes"]}
+    names = sorted(nodes)
+    for n in nodes.values():
+        n["deps"] = sorted(d for d in n["deps"] if d in nodes and d != n["name"])
+    deps = {k: nodes[k]["deps"] for k in names}
+    missing = [m for m in MAIN if m not in nodes]
+    if missing:
+        raise SystemExit("not in the graph: " + ", ".join(missing))
+    full = layout(deps, level_up(deps, heights(deps)), 26, 60, 90, 27)
+    md = main_edges(deps, list(MAIN))
+    small = layout(md, level_up(md, heights(md)), 250, 130, 6, 78)
+    index = {n: i for i, n in enumerate(names)}
+    return {
+        "nodes": [
+            [k, kind(nodes[k]), nodes[k]["kind"], nodes[k]["doc"][:1500], nodes[k]["type"][:1500], source(nodes[k]), nodes[k]["module"], [index[d] for d in deps[k]], *full[k]]
+            for k in names
+        ],
+        "main": [[index[k], MAIN[k], *small[k], [index[d] for d in md[k]]] for k in MAIN],
+        "roots": [index[r] for r in data["roots"]],
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", help="saved output of scripts/necklace_graph.lean")
+    ap.add_argument("--output", default=str(ROOT / "docs" / "necklace_graph.html"))
+    a = ap.parse_args()
+    model = build(load(a.data))
+    page = (Path(__file__).with_name("necklace_graph_page.html")).read_text()
+    text = json.dumps(model, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    Path(a.output).write_text(page.replace("/*DATA*/null", text))
+    edges = sum(len(n[7]) for n in model["nodes"])
+    print(f"{a.output}: {len(model['nodes'])} declarations, {edges} arrows, {len(model['main'])} main statements")
+
+
+if __name__ == "__main__":
+    main()
