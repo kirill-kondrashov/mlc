@@ -87,6 +87,7 @@ MAIN = {
     Q + "RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
     "MLC.Waves.wave_lemma": "Wave Lemma, in a strip",
+    "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.width_above_le_of_plane": "sides of a tree in the plane have a definite size",
     "MLC.Quadratic.RayCopy.exists_two_centers": "the angles of a copy are near two angles",
     N + "diam_sq_le_of_room": "uniform room ⇒ geometric decay",

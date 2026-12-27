@@ -25,6 +25,7 @@ import MlcUnconditional.RayRings
 import MlcUnconditional.Lemniscates
 import MlcUnconditional.RecordArgument
 import MlcUnconditional.WavePlane
+import MlcUnconditional.WaveDisc
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -80,7 +81,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `ArcWidth.lean` | widths of families of arcs, invariant under conformal maps; two arcs in one, the crossing lemma, and arcs above a long interval; imports nothing of the external project |
 | `ConnectedSeparator.lean` | a closed set that separates two points of the plane contains a connected closed set that separates them; imports only `Mlc` |
 | `WaveStep.lean`, `WaveStrip.lean`, `WaveLemma.lean` | **the Wave Lemma of Dudko and Lyubich in a strip**: wide waves above a side of a small Julia set make the complement wide; the dynamics is a hypothesis; imports nothing of the external project |
-| `WavePlane.lean` | this hypothesis for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
+| `WaveRing.lean`, `WaveDisc.lean` | this hypothesis from a map of a ring, the inclusion of the two complements in round coordinates; **the Wave Lemma for a disc**: the arcs above a side have width at most `56 D / h + 3 h`, where `1 / h` is the width of the complement; import nothing of the external project |
+| `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
@@ -198,3 +200,5 @@ end MLC
 #print axioms MLC.Waves.exists_lift
 #print axioms MLC.Waves.exists_discMap_of_subset
 #print axioms MLC.Waves.width_above_le_of_plane
+#print axioms MLC.Waves.exists_lift_of_ring
+#print axioms MLC.Waves.width_above_le_of_disc

@@ -1,4 +1,4 @@
-import MlcUnconditional.WaveLemma
+import MlcUnconditional.WaveRing
 import Mlc.Foundations.FRiemMap
 import Mlc.Research.YoccozTools
 import TauCeti.Analysis.Complex.Conformal.SimplyConnected
@@ -10,7 +10,6 @@ Stage 3 of `docs/plans/bounded_satellites.md`: the hypothesis `Lift` of `WaveLem
 
 After the inversion `z ↦ 1/z` the complements of `T` and of `f⁻¹(T)` are conformal discs around `0`, with Riemann maps `k` and `k'`, and `f` becomes `s ↦ s^D` between them. The inclusion of the complements is `θ = k⁻¹ ∘ k'`: an injective holomorphic self-map of the unit disc with `θ(0) = 0`. This is all that the construction uses.
 
-* `line θ D`: the lift `G w = w / D + log (θ(s) / s) / 2πi`, `s = exp (2πi w / D)`, of the inclusion to the half plane; `G (w + D) = G w + 1`, and `G` is injective.
 * **`exists_lift`**: so there is a `Lift` with the area `7 D h`, for every height `h`, if `G` has limits in `(a, b)` at the two intervals.
 * **`exists_discMap_of_subset`**: `θ` exists for all compact connected full sets `T ⊆ T'` with `0 ∈ T`, by the Riemann mapping theorem; that the complements are simply connected is `isSimplyConnected_outside`.
 * **`width_above_le_of_plane`**: finitely many sides, each of which contains two pieces that are mapped to sides, not both in one interval of length less than a period: the arcs above each of them have width at most `56 D + 3`. So the sides have a definite harmonic measure, with a bound that depends on the degree only.
@@ -53,125 +52,25 @@ theorem exists_discMap {θ : ℂ → ℂ} (h1 : DifferentiableOn ℂ θ (ball 0 
   have := sub_smul_dslope θ 0 s
   rwa [sub_zero, h4, sub_zero, smul_eq_mul] at this
 
-/-- The coordinate `exp (2πi w / D)`. -/
-def coord (D : ℕ) (w : ℂ) : ℂ := exp (2 * π * I * (w / D))
+/-- A map of the disc is one of the punctured disc. -/
+lemma DiscMap.ringMap {θ Λ : ℂ → ℂ} (T : DiscMap θ Λ) : RingMap 0 θ Λ := by
+  have hsub : ring 0 ⊆ ball 0 1 := fun s hs => mem_ball_zero_iff.2 hs.2
+  exact ⟨le_rfl, T.inj.mono hsub, fun s hs => mem_ball_zero_iff.1 (T.maps (hsub hs)), T.logHolo.mono hsub, fun s hs => T.log s (hsub hs)⟩
 
-/-- **The lift of `θ` to the half plane.** -/
-def line (Λ : ℂ → ℂ) (D : ℕ) (w : ℂ) : ℂ := w / D + Λ (coord D w) / (2 * π * I)
-
-lemma two_pi_I_ne : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
-
-lemma norm_exp_two_pi (z : ℂ) : ‖exp (2 * π * I * z)‖ = Real.exp (-(2 * π * z.im)) := by
-  rw [Complex.norm_exp]
-  congr 1
-  simp [mul_re, mul_im]
-
-lemma norm_exp_lt_one {z : ℂ} (hz : 0 < z.im) : ‖exp (2 * π * I * z)‖ < 1 := by
-  rw [norm_exp_two_pi, Real.exp_lt_one_iff]
-  have := mul_pos Real.two_pi_pos hz
-  linarith
-
-namespace DiscMap
-
-variable {θ Λ : ℂ → ℂ} (T : DiscMap θ Λ) {D : ℕ} (hD : 0 < D)
-
-lemma im_div (w : ℂ) : (w / (D : ℂ)).im = w.im / D := by
-  rw [← ofReal_natCast, div_ofReal_im]
-
-include hD in
-lemma coord_mem {w : ℂ} (hw : 0 < w.im) : coord D w ∈ ball (0 : ℂ) 1 := by
-  rw [mem_ball_zero_iff]
-  exact norm_exp_lt_one (by rw [im_div]; positivity)
-
-include T hD
-
-/-- The lift covers `θ`. -/
-lemma exp_line {w : ℂ} (hw : 0 < w.im) : exp (2 * π * I * line Λ D w) = θ (coord D w) := by
-  rw [← T.log _ (coord_mem hD hw), line, mul_add, mul_div_cancel₀ _ two_pi_I_ne, exp_add]
-  rfl
-
-lemma line_im_pos {w : ℂ} (hw : 0 < w.im) : 0 < (line Λ D w).im := by
-  have h1 : ‖exp (2 * π * I * line Λ D w)‖ < 1 := by
-    rw [T.exp_line hD hw]
-    exact mem_ball_zero_iff.1 (T.maps (coord_mem hD hw))
-  rw [norm_exp_two_pi, Real.exp_lt_one_iff] at h1
-  by_contra h
-  have := mul_nonpos_of_nonneg_of_nonpos Real.two_pi_pos.le (not_lt.1 h)
-  linarith
+lemma coord_mem_zero {D : ℕ} (hD : 0 < D) {w : ℂ} (hw : 0 < w.im) : coord D w ∈ ring 0 := by
+  refine ⟨norm_pos_iff.2 (exp_ne_zero _), norm_exp_lt_one ?_⟩
+  rw [RingMap.im_div]
+  positivity
 
 /-- The height does not decrease, up to the factor `D` (Schwarz's lemma). -/
-lemma le_line_im {w : ℂ} (hw : 0 < w.im) : w.im / D ≤ (line Λ D w).im := by
-  have hs := coord_mem hD hw
+lemma DiscMap.le_line_im {θ Λ : ℂ → ℂ} (T : DiscMap θ Λ) {D : ℕ} (hD : 0 < D) {w : ℂ} (hw : 0 < w.im) : w.im / D ≤ (line Λ D w).im := by
+  have hs : coord D w ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.2 (coord_mem_zero hD hw).2
   have h1 : ‖θ (coord D w)‖ ≤ ‖coord D w‖ := by
     have := Complex.norm_le_norm_of_mapsTo_ball T.holo (R := 1) (fun z hz => ball_subset_closedBall (T.maps hz)) T.zero (mem_ball_zero_iff.1 hs)
     simpa using this
-  rw [← T.exp_line hD hw, coord, norm_exp_two_pi, norm_exp_two_pi, Real.exp_le_exp, im_div] at h1
+  rw [← T.ringMap.exp_line (coord_mem_zero hD hw), coord, norm_exp_two_pi, norm_exp_two_pi, Real.exp_le_exp, RingMap.im_div] at h1
   have h2 : 2 * π * (w.im / D) ≤ 2 * π * (line Λ D w).im := by linarith
   exact le_of_mul_le_mul_left h2 Real.two_pi_pos
-
-omit T in
-lemma coord_add (w : ℂ) (m : ℤ) : coord D (w + (m : ℂ) * D) = coord D w := by
-  have hD' : (D : ℂ) ≠ 0 := by exact_mod_cast hD.ne'
-  rw [coord, coord, add_div, mul_div_cancel_right₀ _ hD', mul_add, exp_add, mul_comm (2 * π * I : ℂ) (m : ℂ), exp_int_mul_two_pi_mul_I, mul_one]
-
-omit T in
-/-- The lift commutes with the translations. -/
-lemma line_add (w : ℂ) (m : ℤ) : line Λ D (w + (m : ℂ) * D) = line Λ D w + m := by
-  have hD' : (D : ℂ) ≠ 0 := by exact_mod_cast hD.ne'
-  rw [line, line, coord_add hD, add_div, mul_div_cancel_right₀ _ hD']
-  ring
-
-lemma line_holo : DifferentiableOn ℂ (line Λ D) upper := by
-  have h1 : DifferentiableOn ℂ (coord D) upper := by unfold coord; fun_prop
-  exact (differentiableOn_id.div_const _).add ((T.logHolo.comp h1 fun w hw => coord_mem hD hw).div_const _)
-
-omit T in
-lemma exists_add_of_coord_eq {w w' : ℂ} (h : coord D w = coord D w') : ∃ m : ℤ, w = w' + (m : ℂ) * D := by
-  have hD' : (D : ℂ) ≠ 0 := by exact_mod_cast hD.ne'
-  obtain ⟨m, hm⟩ := exp_eq_exp_iff_exists_int.1 h
-  refine ⟨m, ?_⟩
-  have h1 : 2 * π * I * (w / D) = 2 * π * I * (w' / D + m) := by rw [hm]; ring
-  have h2 := mul_left_cancel₀ two_pi_I_ne h1
-  field_simp at h2
-  rw [h2]
-  ring
-
-lemma line_inj : InjOn (line Λ D) upper := by
-  intro w hw w' hw' h
-  have h1 : θ (coord D w) = θ (coord D w') := by rw [← T.exp_line hD hw, ← T.exp_line hD hw', h]
-  obtain ⟨m, hm⟩ := exists_add_of_coord_eq hD (T.inj (coord_mem hD hw) (coord_mem hD hw') h1)
-  rw [hm, line_add hD] at h
-  have h2 : (m : ℂ) = 0 := by simpa using h
-  rw [hm, h2, zero_mul, add_zero]
-
-/-- A point that `θ` covers is in the image of the lift. -/
-lemma exists_line_eq {z s : ℂ} (hs : s ∈ ball (0 : ℂ) 1) (h : exp (2 * π * I * z) = θ s) : ∃ w ∈ upper, line Λ D w = z ∧ coord D w = s := by
-  have hD' : (D : ℂ) ≠ 0 := by exact_mod_cast hD.ne'
-  have hs0 : s ≠ 0 := by
-    rintro rfl
-    rw [T.zero] at h
-    exact exp_ne_zero _ h
-  set w₀ : ℂ := D * (Complex.log s / (2 * π * I)) with hw₀
-  have hc : coord D w₀ = s := by
-    rw [coord, hw₀, mul_div_cancel_left₀ _ hD', mul_div_cancel₀ _ two_pi_I_ne, exp_log hs0]
-  have hw₀' : 0 < w₀.im := by
-    have h1 : ‖coord D w₀‖ < 1 := by rw [hc]; exact mem_ball_zero_iff.1 hs
-    rw [coord, norm_exp_two_pi, Real.exp_lt_one_iff, im_div] at h1
-    by_contra h2
-    have h3 : w₀.im / D ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.1 h2) (Nat.cast_nonneg D)
-    have := mul_nonpos_of_nonneg_of_nonpos Real.two_pi_pos.le h3
-    linarith
-  have h1 : exp (2 * π * I * z) = exp (2 * π * I * line Λ D w₀) := by rw [T.exp_line hD hw₀', hc, h]
-  obtain ⟨m, hm⟩ := exp_eq_exp_iff_exists_int.1 h1
-  have h2 : z = line Λ D w₀ + m := by
-    have : 2 * π * I * z = 2 * π * I * (line Λ D w₀ + m) := by rw [hm]; ring
-    exact mul_left_cancel₀ two_pi_I_ne this
-  refine ⟨w₀ + (m : ℂ) * D, ?_, by rw [line_add hD, h2], by rw [coord_add hD, hc]⟩
-  have : (w₀ + (m : ℂ) * D).im = w₀.im := by simp
-  rw [upper, mem_ofPred_eq, this]
-  exact hw₀'
-
-end DiscMap
 
 /-! ### The radius of the preimage -/
 
@@ -253,88 +152,6 @@ lemma radius_pos {t : ℂ} (ht : t ≠ 0) : 0 < radius θ t := by
 
 end DiscMap
 
-/-! ### The area -/
-
-section Area
-
-variable {θ Λ : ℂ → ℂ} (T : DiscMap θ Λ) {D : ℕ} (hD : 0 < D)
-include T hD
-
-/-- The points of the strip that the lift maps over one period have area at most `D h`. -/
-lemma DiscMap.volume_period_le (h c : ℝ) : volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico c (c + 1)} ≤ ENNReal.ofReal (D * h) := by
-  classical
-  have hD' : (0 : ℝ) < D := by exact_mod_cast hD
-  set E : Set ℂ := {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico c (c + 1)} with hE
-  have hsu : strip h ⊆ upper := fun w hw => hw.1
-  have hEm : MeasurableSet E := by
-    have h1 : ContinuousOn (fun w => (line Λ D w).re) (strip h) := Complex.continuous_re.comp_continuousOn ((T.line_holo hD).continuousOn.mono hsu)
-    have h2 : E = strip h ∩ (((strip h).piecewise (fun w => (line Λ D w).re) 0) ⁻¹' Ico c (c + 1)) := by
-      ext w
-      constructor
-      · rintro ⟨hw, hw'⟩
-        exact ⟨hw, by rw [mem_preimage, piecewise_eq_of_mem _ _ _ hw]; exact hw'⟩
-      · rintro ⟨hw, hw'⟩
-        rw [mem_preimage, piecewise_eq_of_mem _ _ _ hw] at hw'
-        exact ⟨hw, hw'⟩
-    have hsm := (isOpen_strip h).measurableSet
-    rw [h2]
-    refine hsm.inter (measurableSet_Ico.preimage (measurable_of_restrict_of_restrict_compl hsm ?_ ?_))
-    · have : (strip h).domRestrict ((strip h).piecewise (fun w => (line Λ D w).re) 0) = (strip h).domRestrict fun w => (line Λ D w).re := funext fun w => piecewise_eq_of_mem _ _ _ w.2
-      rw [this]
-      exact (continuousOn_iff_continuous_domRestrict.1 h1).measurable
-    · have : (strip h)ᶜ.domRestrict ((strip h).piecewise (fun w => (line Λ D w).re) 0) = fun _ => 0 := funext fun w => piecewise_eq_of_notMem _ _ _ w.2
-      rw [this]
-      exact measurable_const
-  -- cut into pieces and move them into one rectangle
-  set P : ℤ → Set ℂ := fun m => {w | w.re ∈ Ico (m * D : ℝ) ((m + 1) * D)} with hP
-  have hPm : ∀ m, MeasurableSet (P m) := fun m => measurableSet_Ico.preimage Complex.measurable_re
-  set S : ℤ → Set ℂ := fun m => (fun w : ℂ => w + (m : ℂ) * D) ⁻¹' (E ∩ P m) with hS
-  have hSm : ∀ m, MeasurableSet (S m) := fun m => (hEm.inter (hPm m)).preimage (measurable_id.add_const _)
-  have hSE : ∀ m, ∀ w ∈ S m, w ∈ Qc.closedRect 0 D 0 h ∧ (line Λ D w).re + m ∈ Ico c (c + 1) := by
-    rintro m w ⟨⟨h1, h2⟩, h3⟩
-    simp only [strip, mem_ofPred_eq, add_im, mul_im, intCast_re, natCast_im, mul_zero, intCast_im, zero_mul, add_zero] at h1
-    simp only [hP, mem_ofPred_eq, add_re, mul_re, intCast_re, natCast_re, intCast_im, zero_mul, sub_zero, mem_Ico] at h3
-    rw [line_add hD] at h2
-    refine ⟨⟨⟨by linarith [h3.1], by nlinarith [h3.2]⟩, h1.1.le, h1.2.le⟩, by simpa using h2⟩
-  have hSd : Pairwise (Function.onFun Disjoint S) := by
-    intro m n hmn
-    refine disjoint_left.2 fun w hm hn => hmn ?_
-    have h1 := (hSE m w hm).2
-    have h2 := (hSE n w hn).2
-    have h3 : (m : ℝ) < n + 1 := by linarith [h1.2, h2.1, h1.1, h2.2]
-    have h4 : (n : ℝ) < m + 1 := by linarith [h1.2, h2.1, h1.1, h2.2]
-    have h5 : m < n + 1 := by exact_mod_cast h3
-    have h6 : n < m + 1 := by exact_mod_cast h4
-    omega
-  have hcov : E ⊆ ⋃ m, E ∩ P m := fun w hw => by
-    refine mem_iUnion.2 ⟨⌊w.re / D⌋, hw, ?_, ?_⟩
-    · have := Int.floor_le (w.re / D)
-      rwa [le_div_iff₀ hD'] at this
-    · have := Int.lt_floor_add_one (w.re / D)
-      rwa [div_lt_iff₀ hD'] at this
-  calc volume E ≤ ∑' m, volume (E ∩ P m) := (measure_mono hcov).trans (measure_iUnion_le _)
-    _ = ∑' m, volume (S m) := by
-        congr 1
-        ext m
-        exact (measure_preimage_add_right volume _ _).symm
-    _ = volume (⋃ m, S m) := (measure_iUnion hSd hSm).symm
-    _ ≤ volume (Qc.closedRect 0 D 0 h) := measure_mono (iUnion_subset fun m w hw => (hSE m w hw).1)
-    _ ≤ ENNReal.ofReal (D * h) := by rw [Qc.volume_closedRect, sub_zero, sub_zero, ENNReal.ofReal_mul hD'.le]
-
-/-- The points of the strip that the lift maps over an interval of length at most `7`. -/
-lemma DiscMap.volume_seven_le {h c d : ℝ} (hcd : d ≤ c + 7) : volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ioo c d} ≤ ENNReal.ofReal (7 * (D * h)) := by
-  have hsub : {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ioo c d} ⊆ ⋃ i ∈ Finset.range 7, {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico (c + i) (c + i + 1)} := by
-    rintro w ⟨hw, hw1, hw2⟩
-    have h0 : 0 ≤ (line Λ D w).re - c := by linarith
-    refine mem_iUnion₂.2 ⟨⌊(line Λ D w).re - c⌋₊, Finset.mem_range.2 ((Nat.floor_lt h0).2 (by push_cast; linarith)), hw, ?_, ?_⟩
-    · linarith [Nat.floor_le h0]
-    · linarith [Nat.lt_floor_add_one ((line Λ D w).re - c)]
-  calc _ ≤ ∑ i ∈ Finset.range 7, volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico (c + i) (c + i + 1)} := (measure_mono hsub).trans (measure_biUnion_finset_le _ _)
-    _ ≤ ∑ _i ∈ Finset.range 7, ENNReal.ofReal (D * h) := Finset.sum_le_sum fun i _ => T.volume_period_le hD h (c + i)
-    _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ENNReal.ofReal_mul (by norm_num)]; norm_num
-
-end Area
-
 /-! ### The lift -/
 
 /-- **The lift exists.** `θ` is the inclusion of the complements in the coordinates of the discs, `D` the degree. -/
@@ -344,87 +161,51 @@ theorem exists_lift {θ Λ : ℂ → ℂ} (T : DiscMap θ Λ) {D : ℕ} (hD : 0 
     (hull : 1 ≤ max b₁ b₂ - min a₁ a₂) : Nonempty (Lift κ h (7 * (D * h)) a b a₁ b₁ a₂ b₂) := by
   have hD' : (0 : ℝ) < D := by exact_mod_cast hD
   have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD
-  set G := line Λ D with hG
+  have R := T.ringMap
+  have hS : MapsTo (coord D) upper (ring 0) := fun w hw => coord_mem_zero hD hw
   have hsu : strip h ⊆ upper := fun w hw => hw.1
-  have hGh : DifferentiableOn ℂ G (strip h) := (T.line_holo hD).mono hsu
-  have hGi : InjOn G (strip h) := (T.line_inj hD).mono hsu
-  have hGu : G '' strip h ⊆ upper := by rintro _ ⟨w, hw, rfl⟩; exact T.line_im_pos hD hw.1
-  set F := Function.invFunOn G (strip h) with hF
-  have hFG : ∀ w ∈ strip h, F (G w) = w := fun w hw => hGi.leftInvOn_invFunOn hw
-  have hFi : InjOn F (G '' strip h) := by
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ he
-    rw [hFG x hx, hFG y hy] at he
-    rw [he]
-  have hFim : F '' (G '' strip h) = strip h := by
-    rw [← image_comp]
-    exact (image_congr fun w hw => hFG w hw).trans (image_id _)
-  -- the inverse of `F` is `G`
-  have hback : ∀ w ∈ strip h, Function.invFunOn F (G '' strip h) w = G w := fun w hw => by
-    have h1 := hFi.leftInvOn_invFunOn (mem_image_of_mem G hw)
-    rwa [hFG w hw] at h1
-  have hland : ∀ {τ : ℝ} {t : ℂ}, Tendsto G (𝓝[upper] (τ : ℂ)) (𝓝 t) → Tendsto (Function.invFunOn F (G '' strip h)) (𝓝[strip h] (τ : ℂ)) (𝓝 t) := fun ht =>
-    (ht.mono_left (nhdsWithin_mono _ hsu)).congr' (by filter_upwards [self_mem_nhdsWithin] with w hw using (hback w hw).symm)
-  -- the height after `F`
+  have hball : ∀ s ∈ ring 0, s ∈ ball (0 : ℂ) 1 := fun s hs => mem_ball_zero_iff.2 hs.2
   set v : ℂ → ℝ := fun z => -(D / (2 * π)) * Real.log (radius θ (exp (2 * π * I * z))) with hv
-  have hvG : ∀ w ∈ upper, v (G w) = w.im := fun w hw => by
+  have hvG : ∀ w ∈ upper, v (line Λ D w) = w.im := fun w hw => by
     simp only [hv]
-    rw [T.exp_line hD hw, T.radius_image (DiscMap.coord_mem hD hw), coord, norm_exp_two_pi, Real.log_exp, DiscMap.im_div]
+    rw [R.exp_line (hS hw), T.radius_image (hball _ (hS hw)), coord, norm_exp_two_pi, Real.log_exp, RingMap.im_div]
     field_simp
-  have hvpos : ∀ z, 0 < v z → ∃ w ∈ upper, G w = z ∧ v z = w.im := fun z hz => by
-    have h1 : radius θ (exp (2 * π * I * z)) < 1 := by
-      by_contra h
-      have h2 : radius θ (exp (2 * π * I * z)) = 1 := le_antisymm (T.radius_le_one _) (not_lt.1 h)
-      simp [hv, h2] at hz
-    obtain ⟨s, hs, hst⟩ := (T.radius_lt_iff le_rfl).1 h1
-    obtain ⟨w, hw, hw', -⟩ := T.exists_line_eq hD hs hst.symm
-    exact ⟨w, hw, hw', by rw [← hw', hvG w hw]⟩
-  have hvc : Continuous v := by
-    refine continuous_const.mul (Continuous.log ?_ fun z => (T.radius_pos (exp_ne_zero _)).ne')
-    exact T.continuous_radius.comp (by fun_prop)
-  have hvreal : ∀ x : ℝ, v x = 0 := fun x => by
-    have h1 : ‖exp (2 * π * I * (x : ℂ))‖ = 1 := by rw [norm_exp_two_pi]; simp
-    have h2 : radius θ (exp (2 * π * I * (x : ℂ))) = 1 := DiscMap.radius_of_notMem (by
-      rintro ⟨s, hs, he⟩
-      have := mem_ball_zero_iff.1 (T.maps hs)
-      rw [he, h1] at this
-      exact lt_irrefl _ this)
-    simp [hv, h2]
-  have hhi : {z | z ∈ upper ∧ κ < v z} = G '' {w | κ < w.im} := by
+  have hmem : ∀ t, t ≠ 0 → radius θ t < 1 → t ∈ θ '' ring 0 := fun t ht h1 => by
+    obtain ⟨s, hs, rfl⟩ := (T.radius_lt_iff le_rfl).1 h1
+    exact ⟨s, ⟨norm_pos_iff.2 fun h => ht (by rw [h, T.zero]), mem_ball_zero_iff.1 hs⟩, rfl⟩
+  have hhi : {z | z ∈ upper ∧ κ < v z} = line Λ D '' {w | κ < w.im} := by
     ext z
     constructor
     · rintro ⟨-, hz⟩
-      obtain ⟨w, hw, hwz, he⟩ := hvpos z (hκ.trans hz)
-      exact ⟨w, by rw [mem_ofPred_eq, ← he]; exact hz, hwz⟩
+      have h1 : radius θ (exp (2 * π * I * z)) < 1 := by
+        by_contra hcon
+        have h2 : radius θ (exp (2 * π * I * z)) = 1 := le_antisymm (T.radius_le_one _) (not_lt.1 hcon)
+        simp only [hv, h2, Real.log_one, mul_zero] at hz
+        linarith
+      obtain ⟨s, hs, hst⟩ := hmem _ (exp_ne_zero _) h1
+      obtain ⟨w, hw, rfl, -⟩ := R.exists_line_eq hD hs hst.symm
+      exact ⟨w, by rw [hvG w hw] at hz; exact hz, rfl⟩
     · rintro ⟨w, hw, rfl⟩
       have hw0 : w ∈ upper := hκ.trans hw
-      exact ⟨T.line_im_pos hD hw0, by rw [hvG w hw0]; exact hw⟩
-  refine ⟨⟨G '' strip h, F, v, hκh, TauCeti.isOpen_image_of_differentiableOn_of_injOn (isOpen_strip h) hGh hGi, hGu, hGh.invFunOn (isOpen_strip h) hGi, hFi, hFim, ?_, ?_, hvc.continuousOn, ?_, ?_, ?_,
-    fun τ hτ => ?_, fun τ hτ => ?_, hull, ?_⟩⟩
-  · rintro _ ⟨w, hw, rfl⟩
-    rw [hvG w hw.1, hFG w hw]
-  · intro z _ hz1 hz2
-    obtain ⟨w, hw, hwz, he⟩ := hvpos z hz1
-    exact ⟨w, ⟨hw, he ▸ hz2⟩, hwz⟩
-  · intro x
-    have := (hvc.tendsto (x : ℂ)).mono_left (nhdsWithin_le_nhds (s := upper))
-    rwa [hvreal] at this
-  · rw [hhi]
-    exact (convex_halfSpace_im_gt κ).isPreconnected.image _ ((T.line_holo hD).continuousOn.mono fun w hw => hκ.trans hw)
+      exact ⟨R.line_im_pos (hS hw0), by rw [hvG w hw0]; exact hw⟩
+  refine exists_lift_of_radius R hD hκh hab (Real.exp_pos _).le T.continuous_radius.continuousOn (fun t ht => T.radius_pos ht) (fun s hs => T.radius_image (hball s hs)) (fun t ht _ h1 => hmem t ht h1) (fun t ht => ?_) ?_ ?_
+    (fun τ hτ => ?_) (fun τ hτ => ?_) hull
+  · refine DiscMap.radius_of_notMem ?_
+    rintro ⟨s, hs, rfl⟩
+    exact absurd ht (mem_ball_zero_iff.1 (T.maps hs)).ne
+  · have := (convex_halfSpace_im_gt κ).isPreconnected.image _ ((R.line_holo hS).continuousOn.mono fun w (hw : κ < w.im) => hκ.trans hw)
+    exact hhi ▸ this
   · set w : ℂ := ((D * κ + 1 : ℝ) : ℂ) * I with hw
     have hwim : w.im = D * κ + 1 := by simp [hw]
     have hκw : κ < w.im := by rw [hwim]; nlinarith
     have hwu : w ∈ upper := hκ.trans hκw
-    refine ⟨G w, T.line_im_pos hD hwu, by rw [hvG w hwu]; exact hκw, lt_of_lt_of_le ?_ (T.le_line_im hD hwu)⟩
+    refine ⟨line Λ D w, R.line_im_pos (hS hwu), by have := hvG w hwu; simp only [hv] at this; rw [this]; exact hκw, lt_of_lt_of_le ?_ (T.le_line_im hD hwu)⟩
     rw [hwim, lt_div_iff₀ hD']
     linarith
   · obtain ⟨t, ht, hlt⟩ := land₁ τ hτ
-    exact ⟨t, ht, hland hlt⟩
+    exact ⟨t, ht, hlt.mono_left (nhdsWithin_mono _ hsu)⟩
   · obtain ⟨t, ht, hlt⟩ := land₂ τ hτ
-    exact ⟨t, ht, hland hlt⟩
-  · refine (measure_mono ?_).trans (T.volume_seven_le hD (h := h) (c := a - 3) (d := b + 3) (by linarith))
-    rintro _ ⟨_, ⟨⟨w, hw, rfl⟩, hwr⟩, rfl⟩
-    rw [hFG w hw]
-    exact ⟨hw, hwr⟩
+    exact ⟨t, ht, hlt.mono_left (nhdsWithin_mono _ hsu)⟩
 
 /-- **Sides of a tree in the plane.** Finitely many sides `(a i, b i)`, at most one period long. Each contains the limits of the lift at the translates `(a (α i), b (α i)) + s i` and `(a (β i), b (β i)) + t i` of two sides, whose hull has length at least one period. Then the arcs above each side have width at most `56 D + 3`, a bound that depends on the
 degree only. -/
