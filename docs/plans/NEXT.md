@@ -11,7 +11,7 @@ A proof of the necklace statement (NS, equivalent to MLC) without the code of Ku
 
 ## The next steps, in this order
 
-1. **Remove the hidden dependence** on nearly neutral cycles (`prop_9_2`): [`links.md`](links.md), end of section 3. First the classical fact of Douady and Hubbard, then the two lemmas, then the copies of what depends on them.
+1. **Copies in our own words.** `prop_9_2` is removed ([`links.md`](links.md), end of section 3). What is left of the external project under `NS ⇔ MLC` enters through the definition of the copies. Define a copy by rays in the words of `Mlc` and prove `NS ⇒ MLC` there, then the converse.
 2. **The Covering Lemma**: [`covering_lemma.md`](covering_lemma.md). Steps 1, 2 and 3 of 5 are in Lean; the next one is step 4 with the assembly.
 3. A special case of the first link from the literature, as a nest for `DetachedLink`.
 4. The satellite range `q (p/q)² ≥ C N²`: [`explicit_growth.md`](explicit_growth.md).

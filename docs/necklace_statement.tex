@@ -61,9 +61,6 @@ what is an estimate, and that are checked by a proof assistant.
 $M$ is locally connected if and only if the necklace statement holds.
 \end{theorem}
 
-NS has a consequence outside of dynamics. Hertling~\cite{Her05} proved that the distance function of $M$ is computable if the interior of $M$ is the union of the hyperbolic components. This hypothesis follows from MLC, by a theorem of Douady and Hubbard (see~\cite{Sch04}), hence from NS. So NS implies that $M$ is computable, in the sense that a computer can draw it with a guaranteed
-precision; the question goes back to Penrose. Less than NS is enough for this.
-
 The direction from MLC has a quantitative form. If $M$ is locally connected, the parameter ray of each angle $\theta$ lands at a point $L(\theta)$, and $L\colon\R/\Z\to\partial M$ is continuous and onto. Let
 $\omega$ be its modulus of continuity.
 
@@ -411,23 +408,28 @@ The classical facts of Section~2 (tuning maps, small copies, straightening, the 
 formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large}, \ref{thm:comp} (a), (b) and \ref{thm:deep} contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b), \ref{thm:comp} (c) and \ref{thm:core} contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
-This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles (Proposition 9.2 there; it enters through two lemmas, \lean{MilS.exists_sheet} and \lean{LitRen.Words.word_of_par}, and through the first one into the construction of the
-tuning maps), and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
+In~\cite{Kur26} the classical facts rest on Jaswal's results on nearly neutral cycles. We removed this: the only thing that is needed is that the multiplier of a neutral cycle with multiplier $l\ne1$ moves with the parameter, a fact of Douady and Hubbard, for which we give a proof
+(\lean{MLC.Neutral.sum_ne_zero}, \lean{exists_chart}); then the $472$ declarations of~\cite{Kur26} that depend on it were copied with the new version by a program, and checked again by the kernel. What is still there from Jaswal's text in the proofs of Theorems \ref{thm:main}--\ref{thm:crit} are some definitions and short lemmas, and charts of
+satellite components with a margin that does not depend on the period. The proof of the rigidity theorem contains Jaswal's method of counting leaves.
 
 \subsection*{Size}
-The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $148\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
+The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $132\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
 
 \section*{Declarations}
 \subsection*{Priority} The proof of MLC is due to Jaswal, and its formalization to Kurik. The equivalence of NS and MLC is known; the proofs given here and their formalization are ours.
-\subsection*{Use of AI} The formal proofs and the text were written with AI assistants (Claude, Anthropic) under the direction of the author. The formal proofs are checked by the Lean kernel. No independent expert has reviewed the text.
+\subsection*{Authorship and use of AI} The necklace statement, in the form of this paper, was formulated by the author, who refined it with the help of AI assistants (Claude Sonnet and Claude Opus, Anthropic). The formal proofs and the text were written with these assistants under the direction of the author. The author
+has read and checked the whole text; the author holds a PhD and is not a specialist in dynamical systems. The formal proofs are checked by the Lean kernel. The paper has not yet been reviewed by an independent specialist in holomorphic dynamics.
 \subsection*{Data} The code is available at~\cite{Kon26}.
+
+\section*{Acknowledgements}
+The GitHub user \texttt{sergantche} contributed the Lean proof of the area formula with bounded multiplicity for holomorphic maps (pull request 99 of~\cite{Kon26}). It is used in the proof of Theorem~\ref{thm:large}, for the energy of the separating functions. Dmitry Redkin brought satellite copies with unbounded periods to our
+attention (issue 101) and reviewed a part of the repository (pull request 102); his preprints on this case and his code are separate work and are not used in the proofs here. The GitHub user \texttt{ilerik} took an active part in the discussions.
 
 \begin{thebibliography}{McM94}
 \bibitem[DH85]{DH85} A.~Douady and J.~H.~Hubbard, \emph{On the dynamics of polynomial-like mappings}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 287--343.
 \bibitem[DL23]{DL23} D.~Dudko and M.~Lyubich, \emph{MLC at Feigenbaum points}, \href{https://arxiv.org/abs/2309.02107}{arXiv:2309.02107}.
 \bibitem[Dud10]{Dud10} D.~Dudko, \emph{The decoration theorem for Mandelbrot and Multibrot sets}, \href{https://arxiv.org/abs/1004.0633}{arXiv:1004.0633}.
 \bibitem[Dud25]{Dud25} D.~Dudko, \emph{On the MLC conjecture and the renormalization theory in complex dynamics}, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}.
-\bibitem[Her05]{Her05} P.~Hertling, \emph{Is the Mandelbrot set computable?}, Math. Log. Q. \textbf{51} (2005), 5--18, \href{https://doi.org/10.1002/malq.200310124}{doi:10.1002/malq.200310124}.
 \bibitem[Hub93]{Hub93} J.~H.~Hubbard, \emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, in: Topological Methods in Modern Mathematics, Publish or Perish, 1993, 467--511.
 \bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.
 \bibitem[JasP]{JasP} M.~Jaswal, \emph{The size of primitive copies of the Mandelbrot set and local connectivity}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506930}{doi:10.5281/zenodo.25506930}.

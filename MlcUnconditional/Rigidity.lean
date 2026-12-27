@@ -26,61 +26,22 @@ theorem renPeriods_infinite_of {c : M} {l : ℕ → T.P} (hl : T.Itin c l) : (re
   (Set.infinite_range_of_injective ((strictMono_nat_of_lt_succ fun n => T.lvlPeriod_lt l n).injective.comp (add_left_injective 1))).mono
     (by rintro _ ⟨n, rfl⟩; exact level_mem c l hl (n + 1) (by omega))
 
-/-- Copies `target` and all the theorems below it that depend on `Ck.out`, with the package replaced by the facts of `Copies.lean`. -/
+/-- Copies the target with the package `Ck.out` replaced by the facts of `Copies.lean`, and with the new versions of `Transplant.lean`. -/
 elab "transplant " t:ident : command => liftTermElabM do
-  let target := t.getId
   let out := `MLC.Ck.out
-  -- the constants of the external project between `out` and the target
-  let mut memo : NameMap Bool := {}
-  let mut order : Array Name := #[]
-  let mut stack : List (Name × Bool) := [(target, false)]
-  let deps : Name → MetaM (Array Name) := fun n => do
-    let some ci := (← getEnv).find? n | return #[]
-    return (ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]).filter fun m => (`MLC).isPrefixOf m
-  while !stack.isEmpty do
-    let (n, done) := stack.head!
-    stack := stack.tail!
-    if done then
-      let ds ← deps n
-      let b := ds.any fun m => m == out || memo.getD m false
-      memo := memo.insert n b
-      if b then order := order.push n
-    else
-      if memo.contains n || n == out then continue
-      memo := memo.insert n false
-      stack := (n, true) :: stack
-      for m in ← deps n do
-        unless memo.contains m || m == out do stack := (m, false) :: stack
-  let copied : NameSet := order.foldl (·.insert ·) {}
-  let new : Name → Name := fun n => `MLC.Free ++ n.replacePrefix `MLC .anonymous
-  let subst : Expr → Expr := fun e => e.replace fun e =>
-    match e with
-    | .const n us => if copied.contains n then some (.const (new n) us) else none
-    | .app .. =>
-      let f := e.getAppFn
+  let k ← Transplant.run [t.getId] (some out) fun e =>
+    if e.isApp then
       let as := e.getAppArgs
       if as.size ≥ 2 && as[1]!.isConstOf out then
         let rest := as.extract 2 as.size
-        match f.constName? with
+        match e.getAppFn.constName? with
         | some `MLC.Bd.Out₀.ren => some (mkAppN (mkConst ``litRen) rest)
         | some `MLC.Bd.Out₀.level_mem => some (mkAppN (mkConst ``level_mem) rest)
         | some `MLC.Bd.renPeriods_infinite₀ => some (mkAppN (mkConst ``renPeriods_infinite_of) rest)
         | _ => none
       else none
-    | _ => none
-  let rec fix (fuel : Nat) (e : Expr) : Expr :=
-    match fuel with
-    | 0 => e
-    | k + 1 => let e' := subst e; if e' == e then e else fix k e'
-  for n in order do
-    let ci ← getConstInfo n
-    let some v := ci.value? (allowOpaque := true) | throwError "no value: {n}"
-    unless ci matches .thmInfo _ do throwError "not a theorem: {n}"
-    let type := fix 60 ci.type
-    let value := fix 60 v
-    if (value.getUsedConstants ++ type.getUsedConstants).contains out then throwError "{n} uses the package in another way"
-    addDecl (.thmDecl { name := new n, levelParams := ci.levelParams, type, value })
-  logInfo m!"{order.size} theorems copied: {order}"
+    else none
+  logInfo m!"{k} declarations copied"
 
 transplant MLC.Bus.dlfib_of_wave
 

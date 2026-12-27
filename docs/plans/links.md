@@ -50,12 +50,17 @@ theory of the external proof for chains of satellite components.
 * Tuning maps, straightening, the theorems of McMullen, fibers, one period for the rays at a point: classical facts, proved in the external project. They contain Jaswal's results on nearly neutral cycles (`prop_9_2`), also in the theorems without size estimates.
 * Rigidity of the satellite nests with bounded periods (`dlfib_of_wave`): an argument of Kurik.
 
-**The hidden dependence, and how to remove it** (found on 2026-12-27 with `scripts/proof_path.lean`; not removed yet). `prop_9_2` (Jaswal, nearly neutral cycles) enters through two lemmas of the external project only: `MilS.exists_sheet` and `LitRen.Words.word_of_par`. Through the first one it is in the
-definition of the copies `T` itself (`Tn.dht`). Both need a classical fact without the uniform radius of `prop_9_2`:
+**The hidden dependence is removed (2026-12-27).** `prop_9_2` (Jaswal, nearly neutral cycles) entered through two lemmas of the external project, `MilS.exists_sheet` and `LitRen.Words.word_of_par`. Now:
 
-> let `z² + c` have a cycle of period `p` with multiplier `l`, `|l| = 1`, `l ≠ 1`; then there is an injective holomorphic `Ψ` near `l` with `Ψ(l) = c`, such that `z² + Ψ(λ)` has a cycle of period `p` with multiplier `λ`, and `Ψ` agrees in the unit disc with the chart of a hyperbolic component.
+* `Transversality.lean`, `Neutral.sum_ne_zero`: the multiplier of a neutral cycle moves with the parameter (Douady and Hubbard; the proof by a quadratic differential that is its own push-forward is known, after Levin and Epstein). Only Mathlib.
+* `NeutralCharts.lean`, `Neutral.exists_chart`: the parameter as an injective holomorphic function of the multiplier near a neutral cycle with multiplier `≠ 1`. Of the external project only definitions.
+* `NeutralLemmas.lean`: the two lemmas with the same statements. `Transplant.lean`: the command `transplant*` copies the 472 declarations of the external project that depend on them; the kernel checks every copy. The copies of `M` are defined from there.
 
-This is due to Douady and Hubbard; the point is that the derivative of the multiplier with respect to the parameter is not `0`. It is not in `Mlc` (searched). The order: prove it, prove the two lemmas from it, and copy everything that depends on them with the new versions, as `Rigidity.lean` does for 44 theorems.
+`scripts/proof_size.lean` confirms: `necklace_iff_locallyConnected`, `finite_large`, `statement_of_coreLink`, `locallyConnectedAt_or_hard` do not contain `Quad.prop_9_2` or `Quad.exists_rad_nine`. The necklace statement without hypotheses still does, through the size estimates.
+
+**What a stricter search still finds.** Under `necklace_iff_locallyConnected` 19 declarations of the external project name a preprint of Jaswal in their documentation. Most are definitions or short classical lemmas (the length and area principle, rays at a parabolic point). One is more: `AMap.SatCore`, charts of satellite components with a margin that does not depend on the
+period (Theorem 2.1 of the preprint on satellite nests); it enters through `Orbit.Mil00bL.full`, a fact on the critical orbit. All of them enter through the definition of the copies and the facts on them in `Copies.lean`.
+
 Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).
 
 ## 4. What was tried

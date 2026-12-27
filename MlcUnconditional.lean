@@ -18,6 +18,7 @@ import MlcUnconditional.BrokenRays
 import MlcUnconditional.Links
 import MlcUnconditional.Detached
 import MlcUnconditional.CoveringHardy
+import MlcUnconditional.Transplant
 import MlcUnconditional.CoveringArea
 import MlcUnconditional.CoveringRing
 import MlcUnconditional.Problems
@@ -54,6 +55,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `BrokenRays.lean` | the one-sided inequality for a ray that is broken on one side, for parameters off `M` (Levin); imports nothing of the external project |
 | `Links.lean` | the two places where the necklace statement needs the external size estimates, as two separate hypotheses, weakened, and as one statement |
 | `Detached.lean` | what is left, in the words of our own library: one statement on nests of pieces, equivalent to MLC; imports nothing of the external project |
+| `Transversality.lean`, `NeutralCharts.lean`, `NeutralLemmas.lean` | the multiplier of a neutral cycle moves with the parameter (Douady and Hubbard), with a proof here; two lemmas of the external project from it, without Jaswal's proposition on nearly neutral cycles |
+| `Transplant.lean` | everything in the external project that depends on these two lemmas and that we use, copied with the new versions |
 | `General.lean` | general lemmas that several files use |
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
 | `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
@@ -128,6 +131,8 @@ end MLC
 #print axioms MLC.Necklace.statement_of_links
 #print axioms MLC.Necklace.statement_of_coreLink
 #print axioms MLC.Necklace.coreLink
+#print axioms MLC.Neutral.sum_ne_zero
+#print axioms MLC.Neutral.exists_chart
 #print axioms MLC.Covering.area_le_energy
 #print axioms MLC.Covering.area_le_of_multiplicity
 #print axioms MLC.Covering.exists_ring

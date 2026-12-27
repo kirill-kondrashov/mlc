@@ -1,3 +1,4 @@
+import MlcUnconditional.Transplant
 import Mlc.Research.RenormalizationTower
 import MLC.McMB
 import MLC.McLG
@@ -134,7 +135,7 @@ theorem exists_small : ∃ U V : Set ℂ, TopQL c q U V ∧ (0 : ℂ) ∈ Kf (f 
   have h1 : closure (H.base.piece m' 0) ⊆ closure (H.base.piece N 0) := closure_mono (H.base.piece_anti ((le_max_left _ _).trans hm') (H.dom0 _))
   have h2 : closure (H.base.piece m' 0) ⊆ closure (H.base.piece (m + q) 0) := closure_mono (H.base.piece_anti ((le_max_right _ _).trans hm') (H.dom0 _))
   obtain ⟨U', V', hT', hO, -, -⟩ := h' (U ∩ {z}ᶜ) (hT.1.inter isOpen_compl_singleton) (subset_inter (h2.trans hU) fun x hx hxz => hzN (h1 (mem_singleton_iff.1 hxz ▸ hx)))
-  have h3 := McM.mcm511 _ _ _ _ _ (ql_of_top Tn.hyps.riem H.hq.le hT) (ql_of_top Tn.hyps.riem H.hq.le hT') (hO.trans inter_subset_left)
+  have h3 := McM.mcm511 _ _ _ _ _ (ql_of_top Free.Tn.hyps.riem H.hq.le hT) (ql_of_top Free.Tn.hyps.riem H.hq.le hT') (hO.trans inter_subset_left)
   rw [← h3] at hz
   exact (hO (hz 0)).2 rfl
 
@@ -170,7 +171,7 @@ theorem exists_fixed_ray {U V : Set ℂ} (hT : TopQL c q U V) (h0 : (0 : ℂ) �
     rw [← B.piece_eq_of_mem h2, B.piece_eq_of_mem h1]; exact B.mem_piece_self (H.dom i N)
   have hray : ∀ (j : Fin n) (s : ℝ), 1 < s → dynRay c (θ j) s ∉ Quadratic.K c := fun j s hs h => by
     rw [← Real.exp_log (show 0 < s by linarith), dynRay_exp H.hc _ (Real.log_pos hs)] at h
-    exact (Tn.hyps.dyn (M_eq ▸ H.hc)).esc (θ j) _ (Real.log_pos hs) (fill_eq c ▸ h)
+    exact (Free.Tn.hyps.dyn (M_eq ▸ H.hc)).esc (θ j) _ (Real.log_pos hs) (fill_eq c ▸ h)
   obtain ⟨j₀, hj₀⟩ : ∃ j, (fc c)^[N] z = A j := by
     rw [hΓ] at hzΓ
     obtain ⟨j, h | ⟨s, hs, h⟩⟩ := hzΓ
@@ -194,7 +195,7 @@ theorem exists_fixed_ray {U V : Set ℂ} (hT : TopQL c q U V) (h0 : (0 : ℂ) �
     | zero => exact hw
     | succ m ih => rw [Function.iterate_succ_apply']; exact B.inv _ ih
   have hcM : c ∈ M := M_eq ▸ H.hc
-  have X := Tn.hyps.dyn hcM
+  have X := Free.Tn.hyps.dyn hcM
   have hang : ∀ (m : ℕ) (j : Fin n), ∃ a : ℤ, 2 ^ m * θ j = θ (σ^[m] j) + a := fun m j => by
     induction m with
     | zero => exact ⟨0, by simp⟩
@@ -223,7 +224,7 @@ theorem exists_fixed_ray {U V : Set ℂ} (hT : TopQL c q U V) (h0 : (0 : ℂ) �
   -- a point near `z`
   have h0' := StarRot.orbit_ne (a := c) (n := q) (y := z) fun h1 => by rw [h1, norm_zero] at hzr; linarith
   have hinj := Near.iter_locInj c q h0'
-  obtain ⟨W₀, hW₀, h2⟩ := X.local_fixed_of_subset Tn.hyps.jan (fill_eq c ▸ hzK) hzq hinj hl₁ ⟨p, by have := H.hp; omega, by
+  obtain ⟨W₀, hW₀, h2⟩ := X.local_fixed_of_subset Free.Tn.hyps.jan (fill_eq c ▸ hzK) hzq hinj hl₁ ⟨p, by have := H.hp; omega, by
     obtain ⟨a, ha⟩ := hang p j₁
     exact ⟨a, by rw [ha, H.hper]; ring⟩⟩ hZr
   obtain ⟨W, hW, hWi⟩ := hinj
@@ -240,8 +241,8 @@ theorem exists_fixed_ray {U V : Set ℂ} (hT : TopQL c q U V) (h0 : (0 : ℂ) �
 theorem renorm : Renorm c q := by
   have hq0 : 0 < q := by have := H.hq; omega
   obtain ⟨U, V, hT, h0, hsm⟩ := H.exists_small
-  have hK : IsConnected (Kf (f c)^[q] U) := ⟨⟨0, h0⟩, McL.QE.conn (ql_of_top Tn.hyps.riem hq0 hT) (continuous_iterate_fc c q) (Pseudo.isOpenMap_iter c q) h0⟩
-  obtain ⟨β, b1, b2, b3, b4⟩ := Tn.hyps.one_point Str.strExists hq0 hT hK
+  have hK : IsConnected (Kf (f c)^[q] U) := ⟨⟨0, h0⟩, McL.QE.conn (ql_of_top Free.Tn.hyps.riem hq0 hT) (continuous_iterate_fc c q) (Pseudo.isOpenMap_iter c q) h0⟩
+  obtain ⟨β, b1, b2, b3, b4⟩ := Free.Tn.hyps.one_point Str.strExists hq0 hT hK
   obtain ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11⟩ := hT
   have hT : TopQL c q U V := ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11⟩
   refine ⟨H.hq, U, V, β, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, hK, b1, b2, b3, fun i k hik hk z hz => ?_⟩
@@ -250,7 +251,7 @@ theorem renorm : Renorm c q := by
     obtain ⟨x, hx, hxz⟩ := hzj
     have h1 : (f c)^[q - j] z ∈ Kf (f c)^[q] U := by
       rw [← hxz, ← Function.iterate_add_apply, Nat.sub_add_cancel hj]; exact Kf_maps hx
-    have h2 := b4 (2 ^ (q - j) * ϑ) ⟨2 ^ (q - j) * m, by push_cast; linear_combination (2 : ℝ) ^ (q - j) * hm⟩ _ h1 ((Tn.hyps.dyn (M_eq ▸ H.hc)).ld_iter hϑ (q - j))
+    have h2 := b4 (2 ^ (q - j) * ϑ) ⟨2 ^ (q - j) * m, by push_cast; linear_combination (2 : ℝ) ^ (q - j) * hm⟩ _ h1 ((Free.Tn.hyps.dyn (M_eq ▸ H.hc)).ld_iter hϑ (q - j))
     rw [← h2, ← Function.iterate_add_apply, Nat.add_sub_cancel' hj, hzq]
   exact ⟨key i (by omega) hz.1, key k hk.le hz.2⟩
 

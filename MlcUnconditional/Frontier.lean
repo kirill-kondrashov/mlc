@@ -38,9 +38,9 @@ theorem shrinks_of_divergent {κ : ℕ → ℝ} (hκ : ∀ n, 0 ≤ κ n) (hdiv 
 
 /-- **Rigidity** (Kurik; on paper Dudko and Lyubich), without the estimates of the size of the copies. -/
 theorem rigidity_of_satellite (b : ℕ) : Rigidity b := fun l hl c c' hc hc' => by
-  have S := Tn.sys Tn.dht
-  exact Free.Bus.dlfib_of_wave waveBd b c c' (Wr.satFrom_zero S Tn.dht litRen hc fun n => (hl n).1) (T.feigType_of_bounded (level_mem c _ hc) (fun n => (hl n).2) fun m hm => hm.1.le)
-    ((Wr.sameCopies_iff S Tn.dht litRen hc).2 hc')
+  have S := Free.Tn.sys Free.Tn.dht
+  exact Free.Bus.dlfib_of_wave Free.waveBd b c c' (Free.Wr.satFrom_zero S Free.Tn.dht litRen hc fun n => (hl n).1) (T.feigType_of_bounded (level_mem c _ hc) (fun n => (hl n).2) fun m hm => hm.1.le)
+    ((Free.Wr.sameCopies_iff S Free.Tn.dht litRen hc).2 hc')
 
 /-- A nest with at most one common point shrinks. -/
 lemma shrinks_of_unique {l : ℕ → T.P} (h : ∀ c c', T.Itin c l → T.Itin c' l → c' = c) : Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) :=

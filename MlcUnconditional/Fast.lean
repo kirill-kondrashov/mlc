@@ -55,12 +55,12 @@ lemma norm_sub_le_of_primitive {c z x : ℂ} {n q : ℕ} (hc : c ∈ MandelbrotS
 
 /-- The rotation numbers of the satellite types. -/
 lemma satellite_root {i : T.P} (hi : T.satellite i) : ∃ l : ℂ, IsPrimitiveRoot l (T.period i) ∧ T.root [i] = paramOfMultiplier l :=
-  ⟨_, (Tn.sys Tn.dht).rot i hi⟩
+  ⟨_, Free.Tn.Sys.rot (Free.Tn.sys Free.Tn.dht) i hi⟩
 
 /-- Off its root a prime copy has parameters whose fixed point `α` repels. -/
 lemma one_lt_mult {i : T.P} {x : M} (hx : (x : ℂ) ≠ 1 / 4) : 1 < ‖Quadratic.mult (T.τ i x : M)‖ := by
-  have S := Tn.sys Tn.dht
-  have h := Fbr.ren_repels (Tn.renorm_off (S.po i) (S.mem i x) (Tn.Sys.ne_root hx)) one_pos (T.two_le_period i) (fc_alpha _)
+  have S := Free.Tn.sys Free.Tn.dht
+  have h := Fbr.ren_repels (Free.Tn.renorm_off (S.po i) (S.mem i x) (Tn.Sys.ne_root hx)) one_pos (T.two_le_period i) (fc_alpha _)
   rwa [show deriv (f (T.τ i x : M))^[1] (Quadratic.mult (T.τ i x : M) / 2) = Quadratic.mult (T.τ i x : M) from deriv_iterate_one_alpha _] at h
 
 /-- The parameter as a point of the Mandelbrot set of this repository. -/

@@ -39,7 +39,7 @@ lemma one_lt_mult_of_primitive {i : T.P} (hi : ¬ T.satellite i) (x : M) : 1 < �
   · by_contra h
     have h1 := mem_closure_card (not_lt.1 h)
     rw [show x = ⟨1 / 4, quarter_mem_M⟩ from Subtype.ext hx] at h1
-    exact hi ((NoSize.letter (Tn.sys Tn.dht).cardSat i).1 h1)
+    exact hi ((NoSize.letter (Free.Tn.sys Free.Tn.dht).cardSat i).1 h1)
   · exact one_lt_mult hx
 
 /-- The retraction onto the main cardioid is constant on a primitive copy. -/
@@ -167,7 +167,7 @@ theorem sierpinski {ι : Type*} [Countable ι] {F : ι → Set ℂ} (hF : ∀ i,
 
 /-! ## The root of one of two copies separates them -/
 
-lemma coe_copy (i : T.P) : Subtype.val '' T.copy [i] = Tun.Co (T.period i) i.1.2.1 i.1.2.2.1 (T.root [i]) := ((Tn.sys Tn.dht).tu i).img
+lemma coe_copy (i : T.P) : Subtype.val '' T.copy [i] = Tun.Co (T.period i) i.1.2.1 i.1.2.2.1 (T.root [i]) := ((Free.Tn.sys Free.Tn.dht).tu i).img
 
 lemma root_mem_copy (i : T.P) : T.root [i] ∈ Subtype.val '' T.copy [i] := ⟨_, ⟨⟨1 / 4, quarter_mem_M⟩, rfl⟩, rfl⟩
 
@@ -193,8 +193,8 @@ lemma subset_wake {i : T.P} {U : Set ℂ} (hU : IsPreconnected U) (hUM : U ⊆ M
 
 /-- If the root of `j` is in the wake of `i`, the angles of `j` are between those of `i`. -/
 lemma angle_lt {i j : T.P} (h : T.root [j] ∈ ParamFacts.WP Btt.Phi i.1.2.1 i.1.2.2.1 (T.root [i])) : i.1.2.1 < j.1.2.1 := by
-  have P := (Tn.sys Tn.dht).po i
-  have P' := (Tn.sys Tn.dht).po j
+  have P := (Free.Tn.sys Free.Tn.dht).po i
+  have P' := (Free.Tn.sys Free.Tn.dht).po j
   obtain ⟨g, h3, h4⟩ := ((P'.lands.eventually ((Tn.wp_open P).mem_nhds h)).and self_mem_nhdsWithin).exists
   exact (Tn.ang_mem P P'.pos (P'.lt.trans P'.lt_one) h4 h3).1
 
@@ -206,7 +206,7 @@ theorem root_mem_of_meets {i j : T.P} (hij : i ≠ j) {U : Set ℂ} (hU : IsPrec
   -- `U` is in both wakes, so each copy is in the wake of the other one
   have key : ∀ {i j : T.P}, i ≠ j → (U ∩ Subtype.val '' T.copy [i]).Nonempty → (U ∩ Subtype.val '' T.copy [j]).Nonempty → T.root [i] ∉ U → i.1.2.1 < j.1.2.1 := by
     intro i j hij ⟨x, hx, hxi⟩ ⟨y, hy, hyj⟩ hr
-    have hw := Tn.copy_wake ((Tn.sys Tn.dht).po i) (coe_copy i ▸ hxi) (fun e => hr (e ▸ hx))
+    have hw := Free.Tn.copy_wake ((Free.Tn.sys Free.Tn.dht).po i) (coe_copy i ▸ hxi) (fun e => hr (e ▸ hx))
     have h1 := subset_wake hU hUM hr hx hw hy
     have hsub : Subtype.val '' T.copy [j] ⊆ M := by rintro _ ⟨z, -, rfl⟩; exact z.2
     have hn : T.root [i] ∉ Subtype.val '' T.copy [j] := by

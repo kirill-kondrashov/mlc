@@ -55,8 +55,8 @@ theorem exists_alpha_ray (v : List T.P) (c' : M) (hα : 1 < ‖Quadratic.mult c'
   rw [List.concat_eq_append]
   set v := w ++ [i] with hv
   set n := T.wordPeriod v with hn
-  have S := Tn.sys Tn.dht
-  obtain ⟨t, t', P, H, -⟩ := S.word Tn.dht w i
+  have S := Free.Tn.sys Free.Tn.dht
+  obtain ⟨t, t', P, H, -⟩ := Free.Tn.Sys.word S Free.Tn.dht w i
   have hcq : c' ≠ Tun.q4 := fun h => by
     have h1 : (c' : ℂ) = 1 / 4 := congrArg Subtype.val h
     have h2 : Quadratic.mult (1 / 4) = 1 := by
@@ -117,7 +117,7 @@ theorem exists_smallSet (w : List T.P) {i : T.P} (hi : ¬ T.satellite i) (y : M)
     (∀ a < T.wordPeriod (w ++ [i]), ∀ b < T.wordPeriod (w ++ [i]), a ≠ b → Disjoint ((fc (T.comp (w ++ [i]) y : M))^[a] '' J) ((fc (T.comp (w ++ [i]) y : M))^[b] '' J)) ∧
     ∀ U V, Lit.TopQL (T.comp (w ++ [i]) y : M) (T.wordPeriod (w ++ [i])) U V → (0 : ℂ) ∈ HC.Kf (f (T.comp (w ++ [i]) y : M))^[T.wordPeriod (w ++ [i])] U →
       HC.Kf (f (T.comp (w ++ [i]) y : M))^[T.wordPeriod (w ++ [i])] U = J := by
-  obtain ⟨U, V, N, ψ, β, D, -, h⟩ := (Tn.sys Tn.dht).hdat Tn.dht w i (y := y) (Or.inr hi)
+  obtain ⟨U, V, N, ψ, β, D, -, h⟩ := Free.Tn.Sys.hdat (Free.Tn.sys Free.Tn.dht) Free.Tn.dht w i (y := y) (Or.inr hi)
   have hp : 0 < T.wordPeriod (w ++ [i]) := Annul.wordPeriod_pos _
   have hβ : ¬ Function.minimalPeriod (f (T.comp (w ++ [i]) y : M)) β < T.wordPeriod (w ++ [i]) := fun h' => hi (h.2 h')
   refine ⟨_, D.dat.conn, D.dat.zero, ?_, fun z hz => HC.Kf_maps hz, fun a ha b hb hab => ?_, fun U' V' h1 h2 => ?_⟩
@@ -130,8 +130,8 @@ theorem exists_smallSet (w : List T.P) {i : T.P} (hi : ¬ T.satellite i) (y : M)
       exact disjoint_left.1 (Tn.hdat_dis hp D.dat hcon a b hlt hb) h1 h2
     · by_contra hcon
       exact disjoint_left.1 (Tn.hdat_dis hp D.dat hcon b a hlt ha) h2 h1
-  · have hQ := LitRen.ql_of_top Tn.hyps.riem hp D.dat.ql
-    have hQ' := LitRen.ql_of_top Tn.hyps.riem hp h1
+  · have hQ := LitRen.ql_of_top Free.Tn.hyps.riem hp D.dat.ql
+    have hQ' := LitRen.ql_of_top Free.Tn.hyps.riem hp h1
     exact (McL.mcM71 _ _ _ _ _ _ hp hQ hQ' D.dat.zero D.dat.conn h2).symm
 
 end MLC.Necklace

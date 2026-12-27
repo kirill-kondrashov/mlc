@@ -44,7 +44,7 @@ lemma exists_dyadic (θ : ℝ) {η : ℝ} (hη : 0 < η) : ∃ (a : ℤ) (k : �
 /-- Near a parameter of `M` whose cycles all repel, the dynamical ray `0` lands at a repelling fixed point. -/
 lemma eventually_ray_zero {x : ℂ} (hx : x ∈ M) (hrep : Fib.AllRep x) :
     ∀ᶠ b in 𝓝 x, b ∈ M → ∃ w, Pseudo.Lands Btt.Rb b 0 w ∧ 1 < ‖deriv (fc b)^[1] w‖ := by
-  obtain ⟨w, h1, h2, -⟩ := Tn.hyps.rays.land_per x hx 0 1 one_pos ⟨0, by simp⟩
+  obtain ⟨w, h1, h2, -⟩ := Free.Tn.hyps.rays.land_per x hx 0 1 one_pos ⟨0, by simp⟩
   have h3 := hrep 1 one_pos w h2
   have hd : ∀ b v : ℂ, deriv (fc b)^[1] v = 2 * v := fun b v => by
     rw [Function.iterate_one]
@@ -52,7 +52,7 @@ lemma eventually_ray_zero {x : ℂ} (hx : x ∈ M) (hrep : Fib.AllRep x) :
     exact h.deriv
   have h3' : 1 < ‖2 * w‖ := by rw [← hd x w]; exact h3
   have hw0 : w ≠ 0 := fun h => by rw [h, mul_zero, norm_zero] at h3'; linarith
-  obtain ⟨B, hB, v, v0, v1, v2⟩ := Tn.hyps.rays.stab x hx 0 0 1 w one_pos ⟨0, by simp⟩ h1 (by simpa using h2) h3 fun i => by
+  obtain ⟨B, hB, v, v0, v1, v2⟩ := Free.Tn.hyps.rays.stab x hx 0 0 1 w one_pos ⟨0, by simp⟩ h1 (by simpa using h2) h3 fun i => by
     rw [Function.iterate_fixed (show f x w = w from h2) i]; exact hw0
   have v3 : ContinuousWithinAt v (B ∩ M) x := by
     have h4 := v2 (x, 0) ⟨⟨mem_of_mem_nhds hB, hx⟩, self_mem_Ici⟩
@@ -71,15 +71,15 @@ lemma eventually_outer {n : ℕ} {t t' : ℝ} {r x : ℂ} (P : Po n t t' r) (hx 
     (horb : ∀ i m, 0 < m → (f x)^[m] (Thurston.z x i) ≠ Thurston.z x i) (hxr : x ≠ r) :
     ∀ᶠ b in 𝓝 x, ∀ (a : ℤ) (k : ℕ), Tendsto (paraRay (a / 2 ^ k)) (𝓝[>] 1) (𝓝 b) →
       ∃ j : ℤ, (a : ℝ) / 2 ^ k + j ∈ Ioo t (t + (t' - t) / 2 ^ n) ∨ (a : ℝ) / 2 ^ k + j ∈ Ioo (t' - (t' - t) / 2 ^ n) t' := by
-  obtain ⟨hW, hz⟩ := (Tn.co_iff P hx hxr).1 hC
+  obtain ⟨hW, hz⟩ := (Free.Tn.co_iff P hx hxr).1 hC
   have hn := Tn.npos P
-  have h1 : Thurston.z x (0 * n + 1) ∈ Tn.S4 n t t' x := Tn.s4_of_clos P hx hW (fun h => horb ((0 + 1) * n + 1) n hn (by
+  have h1 : Thurston.z x (0 * n + 1) ∈ Tn.S4 n t t' x := Free.Tn.s4_of_clos P hx hW (fun h => horb ((0 + 1) * n + 1) n hn (by
     refine Eq.trans ?_ h
     show (f x)^[n] ((f x)^[(0 + 1) * n + 1] 0) = (f x)^[(0 + 2) * n + 1] 0
     rw [← Function.iterate_add_apply]; congr 1; ring)) (hz 0)
   have hz1 : ∀ b : ℂ, Thurston.z b (0 * n + 1) = b := fun b => by simp [Thurston.z, f]
   rw [hz1] at h1
-  have h2 : ∀ᶠ b in 𝓝 x, b ∈ M → b ∈ Tn.S4 n t t' b := ((continuous_id.prodMk continuous_id).tendsto x).eventually (Tn.inn P hx hW h1)
+  have h2 : ∀ᶠ b in 𝓝 x, b ∈ M → b ∈ Tn.S4 n t t' b := ((continuous_id.prodMk continuous_id).tendsto x).eventually (Free.Tn.inn P hx hW h1)
   filter_upwards [h2, (Tn.wp_open P).mem_nhds hW, eventually_ray_zero hx hrep] with b h3 h4 h5 a k hl
   have hbQ : b ∈ MandelbrotSet := mem_mandelbrot_of_tendsto hl
   have hb : b ∈ M := by rw [M_eq]; exact hbQ
@@ -92,10 +92,10 @@ lemma eventually_outer {n : ℕ} {t t' : ℝ} {r x : ℂ} (P : Po n t t' r) (hx 
     have hs : (1 : ℝ) < s := hs
     rw [h2k, show (a : ℝ) = 0 + (a : ℤ) by simp, dynRay_add_int b _ _ (by linarith)]
   have h9 := dynRay_lands_at_paraRay_landing (k := k) (p := 1) le_rfl (m := a) (by rw [pow_succ, mul_comm _ (2 : ℝ), mul_assoc, h2k]; ring) hl h8 h7
-  obtain ⟨y, y', α, U', U, e, D, -⟩ := Tn.data4 P hb h4
+  obtain ⟨y, y', α, U', U, e, D, -⟩ := Free.Tn.data4 P hb h4
   have h10 := h3 hb
   rw [(Tn.s4_eq D).1] at h10
-  exact (Tn.hyps.dyn hb).ray_sec' Tn.hyps.jan D.crit D.pull (Fbr.self_fill hb) h10 ((lands_iff hbQ).1 h9)
+  exact (Free.Tn.hyps.dyn hb).ray_sec' Free.Tn.hyps.jan D.crit D.pull (Fbr.self_fill hb) h10 ((lands_iff hbQ).1 h9)
 
 /-- **The distance to the root of a copy.** `L` is the landing map of the parameter rays, `ε` a bound for its oscillation at the scale `δ ≥ 2^{-n}`. -/
 theorem dist_root_le {L : ℝ → ℂ} (hLc : Continuous L) (hL1 : ∀ θ, L (θ + 1) = L θ) (hLl : ∀ θ, Tendsto (paraRay θ) (𝓝[>] 1) (𝓝 (L θ))) {δ ε : ℝ}
@@ -157,9 +157,9 @@ lemma two_frontier {l : ℕ → T.P} {c c' : M} (hc : T.Itin c l) (hc' : T.Itin 
     cases n with
     | zero => exact ⟨⟨w, interior_subset (connectedComponentIn_subset _ _ hw)⟩, ⟨_, rfl⟩, rfl⟩
     | succ n =>
-      obtain ⟨t, t', r, P, hCo, -⟩ := Wr.copy_of (Tn.sys Tn.dht) Tn.dht l n
+      obtain ⟨t, t', r, P, hCo, -⟩ := Free.Wr.copy_of (Free.Tn.sys Free.Tn.dht) Free.Tn.dht l n
       rw [← hCo]
-      exact Re.int_copy P hxi (by rw [hCo]; exact ⟨y, hy _, rfl⟩) (fun i m hm => (Fbr.mcM81 (renPeriods_infinite hy)).2 i m hm) hw
+      exact Free.Re.int_copy P hxi (by rw [hCo]; exact ⟨y, hy _, rfl⟩) (fun i m hm => (Fbr.mcM81 (renPeriods_infinite hy)).2 i m hm) hw
   have hbd : Bornology.IsBounded F := isCompact_M.isBounded.subset hFM
   have hns : ¬ (frontier F).Subsingleton := fun hs => by
     rcases (interior F).eq_empty_or_nonempty with h0 | h0
@@ -176,7 +176,7 @@ theorem necklace_of_locallyConnected (h : LocallyConnectedSpace M) : Statement :
   intro l
   refine (Research.Nest.tendsto_diam_zero_iff (fun _ => isCompact_copy _) (antitone_copy l)).2 fun c hc c' hc' => ?_
   by_contra hne
-  have S := Tn.sys Tn.dht
+  have S := Free.Tn.sys Free.Tn.dht
   obtain ⟨x, x', f1, f2, hxx, hx, hx'⟩ := two_frontier (mem_iInter.1 hc) (mem_iInter.1 hc') (Ne.symm hne)
   -- the landing map
   obtain ⟨L, hLc, hL1, hLf, hLl⟩ := exists_landing_map (by rw [← M_eq]; exact h)
@@ -184,14 +184,14 @@ theorem necklace_of_locallyConnected (h : LocallyConnectedSpace M) : Statement :
   refine hxx (Subtype.ext (eq_of_forall_dist_le fun ε hε => ?_))
   obtain ⟨δ, hδ, h1⟩ := Metric.uniformContinuousOn_iff.1 (isCompact_Icc.uniformContinuousOn_of_continuous (s := Icc (0 : ℝ) 1) hLc.continuousOn) (ε / 2) (half_pos hε)
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hδ (show (1 / 2 : ℝ) < 1 by norm_num)
-  obtain ⟨t, t', r, P, hCo, -⟩ := Wr.copy_of S Tn.dht l N
+  obtain ⟨t, t', r, P, hCo, -⟩ := Free.Wr.copy_of S Free.Tn.dht l N
   have hper : N ≤ T.lvlPeriod l (N + 1) := (strictMono_nat_of_lt_succ (f := T.lvlPeriod l) fun n => T.lvlPeriod_lt l n).id_le _ |>.trans' (Nat.le_succ N)
   have key : ∀ y : M, (y : ℂ) ∈ frontier M → T.Itin y l → dist (y : ℂ) r ≤ ε / 2 := fun y hy hyl => by
     obtain ⟨a1, a2⟩ := Fbr.mcM81 (renPeriods_infinite hyl)
     refine dist_root_le hLc hL1 hLl (fun s hs s' hs' hd => (h1 s hs s' hs' hd).le) (le_trans (pow_le_pow_of_le_one (by norm_num) (by norm_num) hper) hN.le) P
       (by rw [← hLf] at hy; exact image_subset_range _ _ hy) y.2 (by rw [hCo]; exact ⟨y, hyl _, rfl⟩) a1 (fun i m hm => a2 i m hm) ?_
     rintro e
-    obtain ⟨-, -, w, -, -, -, -, -, C, hd⟩ := Tn.root_data P
+    obtain ⟨-, -, w, -, -, -, -, -, C, hd⟩ := Free.Tn.root_data P
     rw [← e] at C hd
     have := a1 _ (Tn.npos P) w C.fix
     rw [hd] at this; simp at this
