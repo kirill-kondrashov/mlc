@@ -1,6 +1,6 @@
 import Mlc.Research.CopyChains
 import MLC.Main
-import MlcUnconditional.Criterion
+import MlcUnconditional.Frontier
 
 /-!
 # The necklace statement holds for the Mandelbrot set
@@ -9,10 +9,10 @@ The two hypotheses of the criterion (`Criterion.lean`) are theorems of [KaarelKu
 
 * `fat_primitive`, `fat_record` (`fatLevels`): after the preprints of Manvir Jaswal on the size of primitive and of satellite copies. Of the second one only the bound
   `diam(K_{n+1}) ≤ C · r(H_n)` is used, not its decay in the period;
-* `rigidity`: an argument of the external project, in place of a theorem of Dudko and Lyubich.
+* `rigidity_of_satellite` (`Frontier.lean`): an argument of the external project, in place of a theorem of Dudko and Lyubich.
 
-So **`statement`**, `necklace` and **`mandelbrot_locallyConnected`** are *not* independent of the external proof. What does not depend on these estimates is in
-`Criterion.lean` and `Implication.lean`.
+So **`statement`**, `necklace` and **`mandelbrot_locallyConnected`** use the estimates of the size of the copies. What does not use them is in `Implication.lean`,
+`Converse.lean`, `Criterion.lean` and `Frontier.lean`.
 -/
 
 open Set Filter Topology MeasureTheory Metric
@@ -85,17 +85,10 @@ theorem fatLevels : ∃ p₀, FatLevels p₀ := by
   obtain ⟨κ₂, h2, p₀, hrec⟩ := fat_record
   exact ⟨p₀, ⟨κ₁, h1, hprim⟩, κ₂, h2, hrec⟩
 
-/-- **Rigidity** (Kurik; Dudko and Lyubich on paper): a satellite nest with bounded periods has at most one common point. -/
-theorem rigidity (b : ℕ) : Rigidity b := fun l hl c c' hc hc' => by
-  have S := Tn.sys Tn.dht
-  have O := facts
-  exact Bus.dlfib_of_wave waveBd b c c' (Wr.satFrom_zero S Tn.dht O.ren hc fun n => (hl n).1) (T.feigType_of_bounded (O.level_mem c _ hc) (fun n => (hl n).2) fun m hm => hm.1.le)
-    ((Wr.sameCopies_iff S Tn.dht O.ren hc).2 hc')
-
 /-- **The necklace statement holds for `M`.** -/
 theorem statement : Statement := by
   obtain ⟨p₀, h⟩ := fatLevels
-  exact statement_of_fat_of_rigid h (rigidity p₀)
+  exact statement_of_fat_of_rigid h (rigidity_of_satellite p₀)
 
 /-- **The necklace statement in full.** Along every nest of little copies the diameters tend to `0`, the copies have exactly one common point `Z`, and the centers
 converge to `Z`. -/

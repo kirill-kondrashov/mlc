@@ -7,6 +7,12 @@
 * **Texts.** [`../necklace_statement.pdf`](../necklace_statement.pdf) (the preprint), [`../mlc_progress.pdf`](../mlc_progress.pdf) (the report), [`../retrospective.md`](../retrospective.md).
 * **Not to be claimed.** A proof of NS or of MLC that is independent of Jaswal and Kurik. NS without hypotheses uses their estimates; only the equivalence and the criterion do not. `scripts/proof_size.lean` checks by name what a theorem uses:
   run it after every change of `MlcUnconditional/`. A lemma of the external project can bring the estimates in through its package `Bd.Out₀` (this happened once, with `Re.two_frontier`).
+* **The task that is open: the hard nests without Jaswal's size estimates** (the owner's request of 2026-12-27). Everything else is proved without them (`locallyConnectedAt_or_hard`). What is left is one statement,
+  `DivergentFat` in `MlcUnconditional/Frontier.lean`: for a nest with infinitely many primitive levels (Problem 4.4 and the classes solved on paper), or satellite with unbounded periods (Problem 4.3), the levels are fat with constants of
+  divergent sum. Constants like `1/n` are enough, so a loss that grows with the level is allowed; this is weaker than every bound in the literature. No proof is known to us. On paper: Kahn (math/0609045), Kahn, Kapiamba and Lyubich
+  (2606.27272), Dudko and Lyubich (2309.02107); claimed and not checked: Redkin (satellites ±1/q, `docs/issues/101-satellite-copies-preprint.md`).
+* **Free of the size estimates is not independent of Jaswal:** the classical facts of the external project use results on nearly neutral cycles from those preprints. Do not write "independent".
+* **The graph** of the necklace proof is `docs/necklace_graph.html`; its arrows and colours were checked against the proof terms. Check them again after a change.
 * **Waiting for the owner:** a human reading of the preprint; its publication; the merge into `main`.
 * **Open mathematics:** a shorter or independent proof of the size estimates; the converse of "a tower gives infinitely many simple renormalizations".
 * **Warning:** `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.

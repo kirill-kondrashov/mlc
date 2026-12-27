@@ -36,7 +36,8 @@ The small copies of the Mandelbrot set $M$ form nests. The necklace statement sa
 connectivity of $M$, and neither direction uses an estimate of the size of a copy. If $M$ is locally connected and $\omega$ is the modulus of continuity of the landing map of the parameter rays, every infinitely
 renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2^{-n})$ of the root of the copy. For the converse we show that the return time of the critical puzzle pieces of any finite graph of periodic
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
-by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. All the proofs are formalized in Lean~4.
+by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
+primitive levels or unbounded satellite periods, and we show that for these nests constants with a divergent sum are enough. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -91,12 +92,12 @@ Then the necklace statement holds, and $M$ is locally connected.
 \end{theorem}
 
 \subsection*{What is known, and what is not claimed}
-All three hypotheses are theorems. (F1) follows from Jaswal's theorem on primitive copies~\cite[Theorem 1.1]{JasP}. (F2) follows from his estimates for satellite copies at records of the period~\cite{JasS}; only
+All three hypotheses are theorems. (F1) follows from Jaswal's theorem on primitive copies~\cite[Theorem 1.1]{JasP}. (F2) follows from Jaswal's estimates for satellite copies at records of the period~\cite{JasS}; only
 the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conformal radius, and not its decay in the period. For (R) see Dudko and Lyubich~\cite{DL23}; Kurik gave another proof, in Lean~\cite{Kur26}. The first proof of MLC on
 paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
 
-So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} What does not depend on them is Theorems
-\ref{thm:main}--\ref{thm:crit}: the equivalence, the bridge and the criterion.
+So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} Theorems \ref{thm:main}--\ref{thm:crit} do not depend on (F1), (F2) or (R).
+Section~\ref{sec:left} asks what is left if (F1) and (F2) are not used.
 
 \section{The setting}
 
@@ -214,11 +215,34 @@ So every nest has one common point. By compactness the diameters tend to $0$, wh
 Jaswal's proof treats infinitely many primitive levels and records of satellite levels by two arguments of this kind. The lemma above does both at once, and it shows that an estimate at the records without decay is enough.
 \end{remark}
 
+\section{Without the estimates of the size of the copies}\label{sec:left}
+
+Call a nest \emph{hard} if infinitely many of its copies are primitive, or if its copies are satellite from some level on and $(p_j)$ is unbounded.
+
+\begin{theorem}\label{thm:hard}
+$M$ is locally connected at every parameter that is not in a hard nest.
+\end{theorem}
+\begin{proof}
+A nest that is not hard is satellite with bounded periods from some level on. It shrinks by (R). At a parameter that is in no nest use Theorem \ref{thm:yoc} with Theorem \ref{thm:bridge}.
+\end{proof}
+
+The proof uses (R), but neither (F1) nor (F2). For hard nests the constant in Definition \ref{def:fat} may depend on the level.
+
+\begin{theorem}\label{thm:div}
+Let the level $j$ of a nest be $\kappa_j$-fat for all $j$, where $\kappa_j\ge0$ and $\sum\kappa_j=\infty$. Then the nest shrinks to a point. In particular it shrinks if $\diam K_{j+1}\le C_j\,r(H_j)$ and $\sum C_j^{-2}=\infty$.
+\end{theorem}
+\begin{proof}
+Let $d=\lim\diam K_j$. Then $d^2\sum\kappa_j\le\sum(\area H_j+\area H_{j+1})<\infty$, so $d=0$. For the second statement, $\area H_j\ge\pi\,r(H_j)^2$, since a univalent map of the unit disk with derivative of modulus $r$ at $0$ has an image of area at least $\pi r^2$.
+\end{proof}
+
+So constants that grow like $\sqrt j$ are enough. A proof of this weaker estimate for the hard nests would give MLC without (F1) and (F2). We do not have one. Partial results on paper are those of Kahn for primitive types of bounded period~\cite{Kah06}
+and of Kahn, Kapiamba and Lyubich for parabolically bounded primitive types~\cite{KKL26}. The satellite nests with unbounded periods are the subject of Problem~4.3 of~\cite{Dud25}, and the primitive types near the molecule of Problem~4.4.
+
 \section{The formal proof}
 
 The proofs are formalized in Lean~4 with Mathlib, in the repository~\cite{Kon26}, directory \lean{MlcUnconditional}. The kernel reports the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
 
-\begin{center}\small
+\begin{center}\footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
 Statement & Lean \\
@@ -229,14 +253,19 @@ Theorem \ref{thm:bridge} & \lean{MLC.Bridge.renorm_of_puzzlePeriod} \\
 Theorem \ref{thm:yoc} & \lean{MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le} \\
 Lemma \ref{lem:fat} & \lean{MLC.Necklace.tendsto_diam_of_fat} \\
 Theorem \ref{thm:crit} & \lean{MLC.Necklace.locallyConnected_of_fat_of_rigid} \\
+Theorem \ref{thm:hard} & \lean{MLC.Necklace.locallyConnectedAt_or_hard} \\
+Theorem \ref{thm:div} & \lean{MLC.Necklace.shrinks_of_divergent} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection*{What is used from the other formal proof}
-The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain his
-formalizations of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The unconditional statement in the last line of the table contains the first two.
+The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proof of Theorem \ref{thm:hard} contains the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
+
+This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.
 
 \subsection*{Size}
 The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $148\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
@@ -254,6 +283,8 @@ The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,00
 \bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.
 \bibitem[JasP]{JasP} M.~Jaswal, \emph{The size of primitive copies of the Mandelbrot set and local connectivity}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506930}{doi:10.5281/zenodo.25506930}.
 \bibitem[JasS]{JasS} M.~Jaswal, \emph{Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506943}{doi:10.5281/zenodo.25506943}.
+\bibitem[Kah06]{Kah06} J.~Kahn, \emph{A priori bounds for some infinitely renormalizable quadratics: I. Bounded primitive combinatorics}, \href{https://arxiv.org/abs/math/0609045}{arXiv:math/0609045}.
+\bibitem[KKL26]{KKL26} J.~Kahn, A.~Kapiamba and M.~Lyubich, \emph{MLC for parabolically bounded primitive renormalization}, \href{https://arxiv.org/abs/2606.27272}{arXiv:2606.27272}.
 \bibitem[Kon26]{Kon26} K.~Kondrashov, \emph{mlc}, Lean~4 development, 2026, \url{https://github.com/kirill-kondrashov/mlc}.
 \bibitem[Kur26]{Kur26} K.~Kurik, \emph{mandelbrot-mlc}, Lean~4 development, 2026, commit \texttt{1927e00d}, \url{https://github.com/KaarelKurik/mandelbrot-mlc}.
 \bibitem[McM94]{McM94} C.~T.~McMullen, \emph{Complex Dynamics and Renormalization}, Ann. of Math. Stud. 135, Princeton Univ. Press, 1994.

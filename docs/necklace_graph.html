@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The necklace proof</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#23211d;--mut:#6d675c;--line:#b9b2a3;--here:#2f6f4f;--ext:#7a6a3a;--size:#a8472f;--open:#6a4c93;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--fg:#ece8df;--mut:#a59d8d;--line:#57513f;--here:#7cc39d;--ext:#cdb874;--size:#e58a6f;--open:#b99be0;--card:#211f1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Noto Serif",serif}
+header{padding:20px 24px 8px}h1{font-size:22px;margin:0 0 4px}p{margin:4px 0;color:var(--mut);max-width:80ch}a{color:inherit}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:8px 24px 24px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.wrap{overflow-x:auto}svg{min-width:900px;width:100%;height:auto;display:block}
+.n{cursor:pointer}.n rect{fill:var(--card);stroke-width:1.6}.n text{fill:var(--fg);font-size:13px;text-anchor:middle}
+.n:focus{outline:none}.n:focus rect,.n.sel rect{stroke-width:3.5}.e{fill:none;stroke:var(--line);stroke-width:1.5}.e.on{stroke:var(--fg);stroke-width:2.4}.dim{opacity:.22}
+aside{border-top:3px solid var(--line);padding-top:10px;font-size:14px}aside h2{font-size:17px;margin:0 0 6px}code{font:12.5px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h1>The necklace proof</h1>
+<p>Click a statement to see what it says and everything it rests on. The arrows are read from the Lean proof terms (direct dependencies between the named theorems).</p>
+<div class="key">
+<span><i style="background:var(--here)"></i>proved here</span><span><i style="background:var(--ext)"></i>classical fact or theorem from Kurik's project</span>
+<span><i style="background:var(--size)"></i>uses Jaswal's size estimates</span><span><i style="background:var(--open)"></i>open: would replace the size estimates</span></div>
+</header>
+<main><div class="wrap"><svg id="g" viewBox="-160 0 1340 700" role="img" aria-label="Graph of the proof"></svg></div><aside id="a" aria-live="polite"></aside></main>
+<script>
+const B="https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/",K="https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/";
+// id: [x, y, kind, label (| = new line), text, Lean name, file, dependencies]
+const N={
+mlc:[590,40,"size","M is locally|connected (MLC)","MLC, with no hypotheses, by way of the necklace statement.","MLC.Necklace.mandelbrot_locallyConnected",B+"MlcUnconditional/Necklace.lean",["ns","imp"]],
+prob:[930,40,"size","Problems 4.3, 4.4:|operational forms","The two old inputs of this project are satisfied, because MLC holds. The problems of the survey ask for uniform bounds; in that form they stay open.","MLC.Problems.nonempty_rootInput",B+"MlcUnconditional/Problems.lean",["mlc"]],
+ns:[590,160,"size","Necklace statement|(NS)","Along every nest of little copies of M the diameters tend to 0.","MLC.Necklace.statement",B+"MlcUnconditional/Necklace.lean",["crit","fatp","fats","rig"]],
+imp:[270,160,"here","NS ⇒ MLC","If every nest shrinks, M is locally connected.","MLC.Necklace.locallyConnected_of_necklace",B+"MlcUnconditional/Implication.lean",["dich","fib"]],
+conv:[90,160,"here","MLC ⇒ NS","If M is locally connected, every nest shrinks. So the two statements are equivalent.","MLC.Necklace.necklace_of_locallyConnected",B+"MlcUnconditional/Converse.lean",["dist","land"]],
+dist:[90,290,"here","distance to the root|≤ ω(2⁻ⁿ)","An infinitely renormalizable point x of ∂M in a copy of period n is within ω(2⁻ⁿ) of the root r, where ω is the modulus of continuity of the landing map.","MLC.Necklace.dist_root_le",B+"MlcUnconditional/Converse.lean",["psi"]],
+land:[-70,290,"here","rays land|continuously","If M is locally connected, the parameter rays land, continuously in the angle and onto ∂M (Carathéodory).","MLC.Quadratic.exists_landing_map",B+"Mlc/Foundations/FCaraMandelbrot.lean",[]],
+psi:[90,420,"here","the two exterior|maps agree","The Douady–Hubbard maps of the two projects are the same.","MLC.Dictionary.psiM_eq",B+"MlcUnconditional/Exterior.lean",[]],
+dich:[270,290,"here","dichotomy at c","M is locally connected at c, or c is in infinitely many little copies.","MLC.Necklace.locallyConnectedAt_or_infRen",B+"MlcUnconditional/Implication.lean",["bridge","puz","lit"]],
+bridge:[270,420,"here","puzzle period =|renormalization","The return time q > 1 of the critical puzzle pieces is the period of a simple renormalization.","MLC.Bridge.renorm_of_puzzlePeriod",B+"MlcUnconditional/Renormalization.lean",["thick","mcm"]],
+puz:[430,420,"here","Yoccoz's theorem|by ray graphs","If the return times of the critical pieces are bounded, M is locally connected at c.","MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le",B+"Mlc/Research/FinitePuzzlePeriods.lean",["sep"]],
+sep:[430,550,"here","rays separate 0|from its orbit","Rational rays separate the critical point from every point of its orbit.","MLC.Quadratic.exists_pair_of_critical",B+"Mlc/Research/CriticalSeparation.lean",[]],
+thick:[270,550,"here","thickening of|critical pieces","Near the closure of a deep critical piece there is a quadratic-like restriction.","MLC.Quadratic.exists_thickening_in",B+"Mlc/Research/PuzzleThickening.lean",[]],
+mcm:[160,660,"ext","McMullen,|Thms 5.11 and 7.3","A restriction has the same small Julia set, and two small Julia sets meet in at most one repelling point.","MLC.McL.almost",K+"MLC/McLG.lean",[]],
+lit:[430,660,"ext","renormalizations =|copies containing c","Douady and Hubbard; Milnor. The proof in Kurik's project uses results of Jaswal on nearly neutral cycles, not on the size of copies.","MLC.Necklace.litRen",B+"MlcUnconditional/Copies.lean",["mcm"]],
+fib:[430,290,"ext","fiber criterion","If c is the only common point of a nest, M is locally connected at c.","MLC.Necklace.fiber",B+"MlcUnconditional/Copies.lean",[]],
+crit:[590,290,"here","criterion: fat levels|and rigidity ⇒ NS","One comparison of areas: the main components are disjoint, so their areas tend to 0.","MLC.Necklace.statement_of_fat_of_rigid",B+"MlcUnconditional/Criterion.lean",["tun"]],
+tun:[590,420,"ext","main components|are discs","The main components of the copies are images of the disc under univalent maps, and are disjoint.","MLC.Necklace.tuning",B+"MlcUnconditional/Copies.lean",[]],
+fatp:[740,290,"size","primitive levels|are fat","From Jaswal's theorem on the size of primitive copies.","MLC.Necklace.fat_primitive",B+"MlcUnconditional/Necklace.lean",["jp","tun"]],
+fats:[782,420,"size","satellite records|are fat","From Jaswal's theorem on the size of satellite copies.","MLC.Necklace.fat_record",B+"MlcUnconditional/Necklace.lean",["js","tun"]],
+jp:[640,550,"size","Jaswal: size of|primitive copies","The copy is in a disc about its center of radius C times the conformal radius of its main component. This is Lemmas G, D and VG2, VD2 of the old programme in another form.","MLC.Bd.primitive_sizes₁",K+"MLC/BdG.lean",[]],
+js:[790,550,"size","Jaswal: size of|satellite copies","At a record of the period the next copy is small compared with the main component before it.","MLC.Wr.sizeW",K+"MLC/WrA.lean",[]],
+rig:[945,420,"ext","rigidity: satellite,|bounded periods","A satellite nest of bounded periods has one common point (Kurik; on paper Dudko and Lyubich). Freed here from the package of the size estimates (Rigidity.lean).","MLC.Necklace.rigidity_of_satellite",B+"MlcUnconditional/Frontier.lean",["wave","lit"]],
+wave:[945,550,"ext","wave argument","Bounded widths for satellite towers of bounded type.","MLC.waveBd",K+"MLC/Main.lean",[]],
+bdd:[945,290,"here","bounded satellite|nests shrink","No size estimate is used.","MLC.Necklace.shrinks_of_bounded_satellite",B+"MlcUnconditional/Frontier.lean",["rig"]],
+hard:[930,160,"here","MLC outside|the hard nests","M is locally connected at every parameter that is not in a hard nest. No size estimate is used.","MLC.Necklace.locallyConnectedAt_or_hard",B+"MlcUnconditional/Frontier.lean",["bdd","dich","fib"]],
+divt:[1095,160,"here","divergent constants|⇒ MLC","If the levels of the hard nests are fat with constants of divergent sum, NS and MLC follow.","MLC.Necklace.locallyConnected_of_divergentFat",B+"MlcUnconditional/Frontier.lean",["open","bdd","imp","tun"]],
+open:[1095,290,"open","OPEN: hard nests|are fat, ∑κₙ = ∞","Hard nests: infinitely many primitive levels (Problem 4.4 and the classes solved on paper), or satellite with unbounded periods (Problem 4.3). A proof of this would give MLC without Jaswal's size estimates.","MLC.Necklace.DivergentFat",B+"MlcUnconditional/Frontier.lean",[]]
+};
+const S=document.getElementById("g"),A=document.getElementById("a"),X="http://www.w3.org/2000/svg",W=142,H=46,E=[],G={};
+const mk=(t,a,p)=>{const e=document.createElementNS(X,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const d=mk("defs",{},S),m=mk("marker",{id:"h",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"},d);mk("path",{d:"M0 0L8 4L0 8z",fill:"var(--line)"},m);
+for(const k in N)for(const q of N[k][7]){const a=N[q],b=N[k],same=a[1]===b[1],s=Math.sign(b[0]-a[0]);
+ const y1=a[1]>b[1]?a[1]-H/2:a[1]+H/2,y2=a[1]>b[1]?b[1]+H/2:b[1]-H/2,c=(y1+y2)/2;
+ const p=same?`M${a[0]+s*W/2} ${a[1]}L${b[0]-s*W/2} ${b[1]}`:`M${a[0]} ${y1}C${a[0]} ${c} ${b[0]} ${c} ${b[0]} ${y2}`;E.push([q,k,mk("path",{d:p,class:"e","marker-end":"url(#h)"},S)])}
+for(const k in N){const [x,y,c,l]=N[k],g=G[k]=mk("g",{class:"n",tabindex:0,role:"button","aria-label":l.replace("|"," ")},S);
+ mk("rect",{x:x-W/2,y:y-H/2,width:W,height:H,rx:7,stroke:`var(--${c})`,...(c==="open"?{"stroke-dasharray":"5 4"}:{})},g);
+ const t=l.split("|");t.forEach((s,i)=>{mk("text",{x,y:y+4.5+(i-(t.length-1)/2)*16},g).textContent=s});
+ g.onclick=()=>pick(k);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(k)}}}
+function pick(k){const R=new Set,go=q=>{if(!R.has(q)){R.add(q);N[q][7].forEach(go)}};go(k);
+ for(const q in G){G[q].classList.toggle("dim",!R.has(q));G[q].classList.toggle("sel",q===k)}
+ for(const [a,b,e] of E){const on=R.has(a)&&R.has(b);e.classList.toggle("on",on);e.classList.toggle("dim",!on)}
+ const n=N[k],T={here:"proved here",ext:"classical, or from Kurik's project",size:"uses Jaswal's size estimates",open:"open"};
+ A.innerHTML="";const add=(t,s)=>{const e=document.createElement(t);e.textContent=s;A.appendChild(e);return e};
+ add("h2",n[3].replace("|"," "));add("p","Status: "+T[n[2]]+".");add("p",n[4]).style.color="var(--fg)";const c=add("p","");const l=document.createElement("a");l.href=n[6];const o=document.createElement("code");o.textContent=n[5];l.appendChild(o);c.appendChild(l);
+ add("p","Rests on "+(R.size-1)+" of the statements shown.")}
+function clear(){for(const q in G)G[q].classList.remove("dim","sel");for(const [,,e] of E)e.classList.remove("dim","on");A.innerHTML="<h2>How to read it</h2><p>Red: the route by which MLC is proved, with Jaswal's size estimates. Violet: the one statement that would replace them.</p><p>Click a statement. Click the background to come back.</p>"}
+S.onclick=e=>{if(e.target===S)clear()};clear();
+</script>
+</body>
+</html>

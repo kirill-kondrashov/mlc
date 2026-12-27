@@ -453,8 +453,15 @@ def _generate_site(repo_root: Path, output_root: Path) -> None:
         spine_page_html("MLC proof spine", model, metrics, problems),
         encoding="utf-8",
     )
+    # the graph of the necklace proof: written by hand, because the library `MlcUnconditional` is not built in CI
+    (graph_dir / "necklace.html").write_text(
+        (repo_root / "docs" / "necklace_graph.html").read_text(encoding="utf-8"), encoding="utf-8"
+    )
     (output_root / "index.html").write_text(
-        index_html([("The proof spine of MLC.mlc_conjecture", "mlc_conjecture/index.html")]),
+        index_html([
+            ("The necklace proof", "mlc_conjecture/necklace.html"),
+            ("The proof spine of MLC.mlc_conjecture", "mlc_conjecture/index.html"),
+        ]),
         encoding="utf-8",
     )
     usage = object_usage(fq_index, edges)

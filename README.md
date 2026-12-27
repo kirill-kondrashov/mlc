@@ -16,19 +16,23 @@ little copies of M, and joins its own theory to the Lean proof.
 
 All of it is checked by Lean, with the three standard axioms and without `sorry`.
 
-| Result | Lean | Uses the estimates of Jaswal or Kurik? |
+| Result | Lean | Uses the size estimates? |
 |---|---|---|
 | **The necklace statement ⇔ MLC** | [`necklace_iff_locallyConnected`](MlcUnconditional/Converse.lean) | no |
-| A criterion: fat levels and rigidity ⇒ the necklace statement | [`statement_of_fat_of_rigid`](MlcUnconditional/Criterion.lean) | no |
+| **M is locally connected at every parameter that is not in a [hard nest](#what-is-left-of-problems-43-and-44)** | [`locallyConnectedAt_or_hard`](MlcUnconditional/Frontier.lean) | no |
+| One estimate with *divergent* constants implies MLC | [`locallyConnected_of_divergentFat`](MlcUnconditional/Frontier.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
-| M is locally connected at every c without an infinite tower of renormalizations | [`locallyConnectedAt_of_isEmpty_tower`](Mlc/Research/MissingPart.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
-The first three also use classical facts on tuning and renormalization that are proved in Kurik's repository.
+"Size estimates" are Jaswal's bounds for the size of the copies. The other rows are free of them, but not of all of Jaswal's work: Kurik's proofs of the classical facts that we use
+contain Jaswal's results on nearly neutral cycles, and the second and third rows also use Kurik's rigidity theorem, with a counting method of Jaswal.
 
-Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.md)
+Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.pdf)
 
 ## 2. The proof graph
+
+**Interactive:** [the proof spine of the library, with every declaration](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/) ·
+[the necklace proof](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/necklace.html) (online after the merge into `main`; until then open [`docs/necklace_graph.html`](docs/necklace_graph.html) in a browser)
 
 ```mermaid
 flowchart TD
@@ -66,7 +70,7 @@ Dashed boxes are theorems of the external proof. Everything else is proved here.
 * **Problems 4.3 and 4.4.** Our operational forms of them now follow from MLC ([`Problems.lean`](MlcUnconditional/Problems.lean)), so this branch is closed. As stated in the
   survey they ask for uniform bounds, which MLC does not give; in that form they stay open.
 
-The full story is in the [retrospective](docs/retrospective.md).
+The full story is in the [retrospective](docs/retrospective.pdf).
 
 ## 4. The necklace statement
 
@@ -82,7 +86,20 @@ renormalizable point x ∈ ∂M of the copy is the landing point of a ray whose 
 **Why it holds.** Call a level *fat* if the square of the diameter of the next copy is at most a constant times the area of the main components next to it. These components are disjoint, so
 their areas tend to 0, and a nest with infinitely many fat levels shrinks. The estimates of Jaswal give fat levels; the nests that are left have bounded periods, and Kurik's rigidity theorem closes them.
 
-There is no proof here of the necklace statement that is independent of these estimates. Independent are the equivalence and the criterion.
+There is no proof here of the necklace statement without these estimates, and we found none in the literature.
+
+### What is left of Problems 4.3 and 4.4
+
+A nest is **hard** if it has infinitely many primitive levels, or is satellite from some level on with unbounded periods. All other nests shrink without the size estimates.
+
+| Nests | Problem of the survey | Without Jaswal's size estimates |
+|---|---|---|
+| satellite, bounded periods | solved | proved here, from Kurik's rigidity theorem |
+| satellite, unbounded periods | 4.3 | open; partial results on paper |
+| infinitely many primitive levels | 4.4, and the classes solved on paper | open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
+
+What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
+constants may grow like √n.
 
 ## Build and check
 

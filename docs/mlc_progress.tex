@@ -76,15 +76,20 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
 \medskip\noindent
 \textbf{NS.} \emph{Along every nest of little copies of \(M\) the diameters tend to \(0\).}
 
-\begin{records}{The theorems, the Lean names in \texttt{MlcUnconditional/}, and whether they use the estimates of Jaswal or Kurik.}{tab:result}
-  \rec{NS is equivalent to MLC}{\texttt{Necklace.necklace\_iff\_locallyConnected}\recsep \texttt{Converse.lean}, \texttt{Implication.lean}\recsep no estimates}
+\begin{records}{The theorems, the Lean names in \texttt{MlcUnconditional/}, and whether they use Jaswal's estimates of the size of the copies.}{tab:result}
+  \rec{NS is equivalent to MLC}{\texttt{Necklace.necklace\_iff\_locallyConnected}\recsep \texttt{Converse.lean}, \texttt{Implication.lean}\recsep no size estimates}
     {If \(M\) is locally connected and \(\omega\) is the modulus of continuity of the landing map of the parameter rays, every infinitely renormalizable point \(x\in\partial M\) of a copy of period \(n\) with the root \(r\)
      satisfies \(|x-r|\le\omega(2^{-n})\) (\texttt{dist\_root\_le}). Conversely, \(M\) is locally connected at \(c\) by the puzzle theorem of this project, or \(c\) is in infinitely many copies, which shrink to \(c\).}
-  \rec{Bridge}{\texttt{Bridge.renorm\_of\_puzzlePeriod}\recsep \texttt{Renormalization.lean}\recsep no estimates}
+  \rec{Bridge}{\texttt{Bridge.renorm\_of\_puzzlePeriod}\recsep \texttt{Renormalization.lean}\recsep no size estimates}
     {The return time \(q>1\) of the critical puzzle pieces of a finite graph of periodic rays is the period of a simple renormalization in the sense of Douady, Hubbard and McMullen.}
-  \rec{Criterion}{\texttt{Necklace.statement\_of\_fat\_of\_rigid}\recsep \texttt{Criterion.lean}\recsep no estimates}
+  \rec{Criterion}{\texttt{Necklace.statement\_of\_fat\_of\_rigid}\recsep \texttt{Criterion.lean}\recsep no size estimates}
     {A level of a nest is fat if \(\kappa\,(\operatorname{diam}K_{n+1})^2\le\operatorname{area}H_n+\operatorname{area}H_{n+1}\), where \(H_n\) is the main component of \(K_n\). If primitive levels and records of satellite levels
      are fat, and satellite nests of bounded periods are rigid, NS holds.}
+  \rec{MLC outside the hard nests}{\texttt{Necklace.locallyConnectedAt\_or\_hard}\recsep \texttt{Frontier.lean}, \texttt{Rigidity.lean}\recsep no size estimates}
+    {A nest is hard if infinitely many of its levels are primitive, or if it is satellite from some level on with unbounded periods. \(M\) is locally connected at every parameter that is in no hard nest. The proof uses Kurik's rigidity theorem;
+     44 theorems of that project were rebuilt without the package that contains the size estimates.}
+  \rec{Divergent constants are enough}{\texttt{Necklace.shrinks\_of\_divergent}, \texttt{Necklace.locallyConnected\_of\_divergentFat}\recsep \texttt{Frontier.lean}\recsep no size estimates}
+    {If the levels are fat with constants \(\kappa_n\) and \(\sum\kappa_n=\infty\), the nest shrinks. So a bound \(\operatorname{diam}K_{n+1}\le C_n\,r(H_n)\) with \(\sum C_n^{-2}=\infty\) for the hard nests would give MLC without the estimates of Jaswal. It is open here.}
   \rec{NS and MLC without hypotheses}{\texttt{Necklace.necklace}, \texttt{MLC.mandelbrotSet\_locallyConnected}\recsep \texttt{Necklace.lean}\recsep \textbf{uses the estimates}}
     {The hypotheses of the criterion are theorems of the external proof.}
 \end{records}
@@ -113,7 +118,8 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
 
 \paragraph{How independence was checked.} \texttt{scripts/proof\_size.lean} collects all the constants in the proof term of a theorem. The equivalence and the criterion do not contain the estimate of the primitive copies
 (\texttt{Bd.primitive\_sizes\(_1\)}), the estimate of the satellite copies (\texttt{Wr.sizeW}), the wave argument (\texttt{waveBd}), the rigidity theorem (\texttt{Bus.dlfib\_of\_wave}), or the external proof of Yoccoz's theorem
-(\texttt{Yoc.core}, \texttt{Tr.ren}). They do contain classical facts of the external project: tuning maps, straightening, McMullen's theorems, fibers.
+(\texttt{Yoc.core}, \texttt{Tr.ren}). They do contain classical facts of the external project: tuning maps, straightening, McMullen's theorems, fibers. The proofs of these facts there use Jaswal's results on nearly neutral cycles, so the theorems are free of the size estimates,
+but not independent of all of Jaswal's work. An interactive graph of the proof is \texttt{docs/necklace\_graph.html}.
 
 \paragraph{Is the proof of MLC shorter?} No. In the proof of MLC by way of NS the external proof of Yoccoz's theorem is not used, which removes 40 files and 7\,600 lines of 324\,000. Our own theory comes in with 39\,800 lines. What became
 shorter is the last step: one comparison of areas in place of separate arguments for the primitive levels and for the records.
@@ -126,6 +132,7 @@ shorter is the last step: one comparison of areas in place of separate arguments
 \begin{itemize}
   \item the operational forms of both problems are satisfied (\texttt{MLC.Problems.nonempty\_rootInput}), and some dictionary satisfies the fourteen lemmas (\texttt{exists\_programme});
   \item for \emph{every} dictionary the lemmas that end with a parameter nest hold, among them Lemmas~T and~VT (\texttt{MLC.Problems.realizations});
+  \item without the size estimates of Jaswal, what is left of the two problems is one statement on the hard nests, \texttt{Necklace.DivergentFat} (Section~\ref{sec:result});
   \item the other six open lemmas are bounds. They do not follow from MLC, and MLC does not need them. In this sense Problems~4.3 and~4.4, as the survey states them, stay open. Where the text below calls a lemma open,
         it means this.
 \end{itemize}

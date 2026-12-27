@@ -45,7 +45,7 @@ because it asks for something else: here for the size of sets in the plane, and 
 **The turn of 12 December.** The roadmap records a "switch to Problems 4.3 and 4.4" (commit `9b690771`). Its own assessment says that the cost to the first new estimate is "far above one session, and nothing is claimed". The updates that
 followed gave no bound of the kind that the problems ask for.
 
-**Who decided.** The roadmap was written with an AI assistant, which is a co-author of that commit. The verdict and the turn are in its words. The owner's recollection is that the necklace was his line and that the assistant led the work away
+**Who decided.** The roadmap was written with an AI assistant, which is a co-author of that commit. The verdict and the turn are in its words. The owner's recollection is that the necklace was the owner's line and that the assistant led the work away
 from it. The documents that we have agree with this. The advice was wrong.
 
 **A search that was too narrow.** Jaswal's first preprint appeared on Zenodo on 18 December. Our last search of the literature was on 19 December and covered only arXiv.
@@ -61,8 +61,12 @@ from it. The documents that we have agree with this. The advice was wrong.
 ## What remains
 
 * The necklace statement is equivalent to MLC, in Lean, and neither direction uses an estimate of the size of a copy.
-* A criterion that reduces it to fat levels and rigidity by one comparison of areas.
+* Without the estimates of the size of the copies: M is locally connected at every parameter outside the hard nests, those with infinitely many primitive levels or with unbounded satellite periods.
+* One estimate with constants of divergent sum would close the hard nests.
 * A proof of Yoccoz's theorem in the parameter plane by finite graphs of rays, joined to the external proof.
 * The operational forms of Problems 4.3 and 4.4 are satisfied, so that branch is closed. The problems themselves, on uniform bounds, stay open.
 
-**Open:** a proof of the size estimates that is shorter than the known ones, or independent of them. We do not have one.
+**Open:** a proof for the hard nests that does not use Jaswal's estimates. We do not have one, and a search on 27 December found only partial results: Kahn (bounded primitive types), Kahn, Kapiamba and
+Lyubich (parabolically bounded primitive types), Dudko and Lyubich (bounded satellite types).
+
+**A correction.** "Without the estimates" does not mean "independent of Jaswal". The proofs of the classical facts in Kurik's project use Jaswal's results on nearly neutral cycles.

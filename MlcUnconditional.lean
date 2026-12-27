@@ -1,6 +1,7 @@
 import Mlc.Core
 import Mlc.Research.MissingPart
 import MlcUnconditional.Converse
+import MlcUnconditional.Frontier
 import MlcUnconditional.Problems
 
 /-!
@@ -18,6 +19,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Implication.lean` | the necklace statement implies MLC; no estimate is used |
 | `Exterior.lean`, `Converse.lean` | MLC implies the necklace statement; no estimate is used. So the two are equivalent |
 | `Criterion.lean` | the necklace statement follows from fat levels and rigidity, by one area argument; no estimate is used |
+| `Rigidity.lean` | Kurik's rigidity theorem for satellite nests of bounded periods, without the estimates of the size of the copies |
+| `Frontier.lean` | what is proved without Jaswal's estimates: divergent constants are enough, bounded satellite nests shrink, and the one estimate that is left |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
 
@@ -50,6 +53,8 @@ end MLC
 #print axioms MLC.Bridge.renorm_of_puzzlePeriod
 #print axioms MLC.Necklace.necklace_iff_locallyConnected
 #print axioms MLC.Necklace.statement_of_fat_of_rigid
+#print axioms MLC.Necklace.locallyConnectedAt_or_hard
+#print axioms MLC.Necklace.locallyConnected_of_divergentFat
 #print axioms MLC.Necklace.necklace
 #print axioms MLC.Necklace.locallyConnected_of_necklace
 #print axioms MLC.Necklace.finite_large_primitive
