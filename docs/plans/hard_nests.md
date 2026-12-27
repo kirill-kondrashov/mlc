@@ -31,7 +31,24 @@ A theorem for every bound gives, by compactness, a theorem for some unbounded ty
 
 On paper the same argument with Kahn's theorem gives windows of primitive types of bounded period.
 
-**What it does not give.** Nests without long bounded windows: periods that grow fast, or infinitely many primitive levels with short gaps.
+**What it does not give.** Nests without long bounded windows: periods that grow faster, or infinitely many primitive levels with short gaps.
+
+## 4a. What follows now: fast satellite levels
+
+**In Lean, without the size estimates** (`MlcUnconditional/Fast.lean`):
+
+* `diam_satellite_le`: a prime satellite copy of period `q` has diameter at most `9/q`. It is the inequality of Yoccoz of our own library. Off its root the copy has only parameters whose fixed point α repels, so the retraction of `M`
+  onto the main cardioid has countably many values on the copy; the copy is connected, so the value is constant, a root of unity of order `q`.
+* `shrinks_of_fast`: there is a function `Q(v, k)` such that a nest shrinks if for every `k` it has a satellite level with period `≥ Q(the levels before, k)`. The other levels are arbitrary, primitive or satellite.
+
+**What is left of Problem 4.3** is between the two: the periods are unbounded, no long window is bounded, and from some `k` on every period is below `Q(the levels before, k)`. After each word only finitely many satellite types are left.
+
+**What was looked at and not done.**
+
+* *An explicit `Q`*, of the kind `q_m ≥ K q_1 … q_{m-1}`. It needs the inverse of the multiplier map of a satellite component on a disc of a fixed radius about the points of the unit circle. The external project has it
+  (`SatFam.exists_charts`), but marks it as new in Jaswal's paper on satellite nests (Theorem 2.1 there), so it is not used. Weaker extensions of Levin may give a weaker explicit `Q`; not checked.
+* *Fast primitive levels.* The same argument needs: for every `δ` only finitely many prime copies have diameter `≥ δ`. They could accumulate only at a nest that does not shrink, from outside its copies. This is the shrinking of decorations
+  (Dudko, *The decoration theorem*, on paper; from memory, not read). It is not in Lean, and it is the next candidate.
 
 ## 5. Topology and K-theory (the owner's question)
 
@@ -67,6 +84,7 @@ writing of this work."
 
 ## 8. Next
 
-1. Primitive levels: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
-2. Satellite levels with fast growth: a source of rings in the parameter plane.
-3. No route to the general case is known to us, apart from the one of Jaswal.
+1. Fast primitive levels, by the shrinking of decorations (section 4a). Then every hard nest that is left has, after each word, only finitely many types to choose from.
+2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
+3. Satellite levels with growth between slow and fast.
+4. No route to the general case is known to us, apart from the one of Jaswal.

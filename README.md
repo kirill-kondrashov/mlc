@@ -22,6 +22,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **M is locally connected at every parameter that is not in a [hard nest](#what-is-left-of-problems-43-and-44)** | [`locallyConnectedAt_or_hard`](MlcUnconditional/Frontier.lean) | no |
 | One estimate with *divergent* constants implies MLC | [`locallyConnected_of_divergentFat`](MlcUnconditional/Frontier.lean) | no |
 | **Hard nests with long bounded windows shrink**, among them satellite nests with slowly growing periods and any p/q | [`shrinks_of_windows`, `exists_slow_growth`](MlcUnconditional/Windows.lean) | no |
+| **Nests with fast satellite levels shrink**: infinitely many levels whose period is large with respect to the levels before; a satellite copy of the main cardioid of period q has diameter ≤ 9/q | [`shrinks_of_fast`, `diam_satellite_le`](MlcUnconditional/Fast.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
@@ -100,7 +101,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 | Nests | Problem of the survey | Without Jaswal's size estimates |
 |---|---|---|
 | satellite, bounded periods | solved | proved here, from Kurik's rigidity theorem |
-| satellite, unbounded periods | 4.3 | slow growth is proved here; the rest is open |
+| satellite, unbounded periods | 4.3 | slow growth and fast growth are proved here; the growth between them is open |
 | infinitely many primitive levels | 4.4, and the classes solved on paper | open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
 
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
