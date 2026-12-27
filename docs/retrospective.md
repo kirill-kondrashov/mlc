@@ -54,7 +54,9 @@ because it asks for something else: here for the size of sets in the plane, and 
 followed gave no bound of the kind that the problems ask for.
 
 **Who decided.** The roadmap was written with an AI assistant, which is a co-author of that commit. The verdict and the turn are in its words. The owner's recollection is that the necklace was the owner's line and that the assistant led the work away
-from it. The documents that we have agree with this. The advice was wrong.
+from it. The documents that we have agree with this.
+
+<u>**The advice was wrong.**</u>
 
 **The same tools.** Jaswal's preprints state that "the AI models Claude Fable 5.2 (Anthropic) and GPT-6.3 Astra (OpenAI) were used throughout the research, checking and writing of this work". Kurik's proofs are written by AI agents (Claude).
 So the estimates were within the reach of work like ours; the direction was what differed.
