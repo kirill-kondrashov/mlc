@@ -1,6 +1,7 @@
 import MlcUnconditional.TwoGraphs
-import MlcUnconditional.AlphaCycle
-import MlcUnconditional.Rigidity
+import MlcUnconditional.RayDomain
+import Mlc.Research.RenormalizationTower
+import Mlc.Research.RayPeriod
 
 /-!
 # Two graphs at a parameter where the puzzle does not shrink
@@ -12,7 +13,7 @@ Let `c ∈ M` be a limit of parameters off `M`, with all cycles repelling, let t
 * from some depth on the critical pieces of `J` are not corners at rays of `P` (`inner`), and no piece of `J` is a corner at a ray of `P` and at another ray (`apart`).
 
 **`exists_frame`**: a frame exists. For `J` add to `G` finitely many rays that separate `0` from `f^p(0)`, where `p` is the period of the rays of `G` (`RayGraph.exists_separating`). If the critical pieces
-of all depths are corners at a ray of `P`, then `f^p(0)` is in all of them, since all rays at one point have one period (`orbit_data` of Kurik's project).
+of all depths are corners at a ray of `P`, then `f^p(0)` is in all of them, since all periodic rays at one point have one period (`fixed_of_lands`). The return `q` can be larger than any given number (`exists_frame_gt`). Nothing of the external project is imported.
 
 This replaces the renormalization domains `X`, `V` of two levels in Dudko's proof of the decoration theorem (arXiv:1004.0633, Lemma 4.4).
 -/
@@ -22,7 +23,7 @@ open scoped Real
 
 namespace MLC.Necklace
 
-open Quadratic Dictionary
+open Quadratic
 
 noncomputable section
 
@@ -84,6 +85,7 @@ structure Frame (c : ℂ) where
   hcW : c ∈ W
   hY : Y.Finite
   hcl : closure W ∩ MandelbrotSet ⊆ W ∪ Y
+  conv : RayConvex W r
   hWr : ∀ ξ r r' : ℝ, 1 < r → 1 < r' → paraRay ξ r ∈ W → paraRay ξ r' ∈ W
   hn : 1 ≤ n
   hp : 1 ≤ p
@@ -109,18 +111,42 @@ structure Frame (c : ℂ) where
   ret : ∀ N, (fc c)^[q] 0 ∈ famPiece (sysGraph σ θ) 1 N c 0
   sep : ∀ j, 0 < j → j < q → ∃ N, (fc c)^[j] 0 ∉ famPiece (sysGraph σ θ) 1 N c 0
 
-/-- All rays at a point have the period of one of them. -/
-lemma fixed_of_lands {c : ℂ} (hc : c ∈ MandelbrotSet) {n : ℕ} (hn : 1 ≤ n) {t x : ℝ} {z : ℂ} (ht : ∃ m : ℤ, (2 : ℝ) ^ n * t = t + m) (h1 : Lands c t z) (h2 : Lands c x z) :
-    ∃ m : ℤ, (2 : ℝ) ^ n * x = x + m := by
-  have I := MilS.itf
-  have hcM : c ∈ M := Dictionary.M_eq ▸ hc
-  exact (LitRen.orbit_data I.jan I.rays I.boe I.eq I.land hcM hn ht ((lands_iff hc).1 h1)).2.2.2 0 x ((lands_iff hc).1 h2)
+/-- **The root of unity of a given periodic ray** at a repelling point. -/
+lemma exists_root_of_ray {c : ℂ} (hc : c ∈ MandelbrotSet) {n : ℕ} {z : ℂ} (hz : (fc c)^[n] z = z) (hrep : 1 < ‖deriv ((fc c)^[n]) z‖) (hmin : Function.minimalPeriod (fc c) z = n) {θ : ℝ} {k : ℕ}
+    (hk : 1 ≤ k) (hj : ∃ j : ℤ, (2 : ℝ) ^ k * θ = θ + j) (hl : Lands c θ z) :
+    ∃ (m : ℕ) (w : ℂ), 1 ≤ m ∧ n * m ∣ k ∧ (∃ j : ℤ, (2 : ℝ) ^ (n * m) * θ = θ + j) ∧ (∀ i : ℕ, (∃ j : ℤ, (2 : ℝ) ^ i * θ = θ + j) → n * m ∣ i) ∧ RayTurn c z θ (((n * m : ℕ) : ℝ) * Real.log 2) w ∧
+      CycleRoot c z n (deriv ((fc c)^[n]) z * Complex.exp (-(w / m))) := by
+  obtain ⟨Q, hQ, hper, hex⟩ := exists_exact_period hk hj
+  obtain ⟨m, rfl⟩ : n ∣ Q := by
+    obtain ⟨j, hj⟩ := hper
+    rw [← hmin]
+    exact Function.IsPeriodicPt.minimalPeriod_dvd (iterate_fixed_of_landing hc hj hl)
+  have hm : 1 ≤ m := Nat.pos_of_ne_zero fun h => by simp [h] at hQ
+  obtain ⟨w, hw, -⟩ := exists_rayTurn hc hm hz hrep hper hex hl
+  exact ⟨m, w, hm, hex k hj, hper, hex, hw, θ, m, w, hm, hper, hex, hl, hw, rfl⟩
 
-/-- **A frame exists** at every parameter that is regular and not ray-separable. -/
-theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (MandelbrotSet : Set ℂ)ᶜ) (h0 : Reg c 0)
-    (hrep : ∀ q, 1 ≤ q → ∀ p, (fc c)^[q] p = p → 1 < ‖deriv ((fc c)^[q]) p‖) (hns : ¬ RaySeparable c) : Nonempty (Frame c) := by
+/-- All periodic rays at a repelling point have the period of one of them. -/
+lemma fixed_of_lands {c : ℂ} (hc : c ∈ MandelbrotSet) (hrep : ∀ q, 1 ≤ q → ∀ p, (fc c)^[q] p = p → 1 < ‖deriv ((fc c)^[q]) p‖) {n r : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r) {t x : ℝ} {z : ℂ}
+    (ht : ∃ m : ℤ, (2 : ℝ) ^ n * t = t + m) (hx : ∃ m : ℤ, (2 : ℝ) ^ r * x = x + m) (h1 : Lands c t z) (h2 : Lands c x z) :
+    ∃ m : ℤ, (2 : ℝ) ^ n * x = x + m := by
+  have hfix : (fc c)^[n] z = z := by obtain ⟨m, hm⟩ := ht; exact iterate_fixed_of_landing hc hm h1
+  set n₀ := Function.minimalPeriod (fc c) z with hn₀
+  have hn1 : 1 ≤ n₀ := Function.minimalPeriod_pos_of_mem_periodicPts ⟨n, hn, hfix⟩
+  have hz : (fc c)^[n₀] z = z := Function.iterate_minimalPeriod
+  have hr' := hrep n₀ hn1 z hz
+  obtain ⟨m, w, hm, hd, hper, hex, hw, hR⟩ := exists_root_of_ray hc hz hr' rfl hn ht h1
+  obtain ⟨m', w', hm', -, hper', hex', hw', hR'⟩ := exists_root_of_ray hc hz hr' rfl hr hx h2
+  have h3 := (rayTurn_spec hc hz hr' hm hper hex h1 hw).1
+  rw [hR.unique hc hz hr' hR'] at h3
+  obtain ⟨d, hd⟩ := hd
+  rw [hd]
+  exact exists_period_mul (ray_period_of_pow_eq_one hc hz hr' hm' hper' hex' h2 hw' h3) d
+
+/-- **A frame exists** at every parameter that is regular and not ray-separable; its return time is as large as we like. -/
+theorem exists_frame_gt {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (MandelbrotSet : Set ℂ)ᶜ) (h0 : Reg c 0)
+    (hrep : ∀ q, 1 ≤ q → ∀ p, (fc c)^[q] p = p → 1 < ‖deriv ((fc c)^[q]) p‖) (hns : ¬ RaySeparable c) (D : ℕ) : ∃ F : Frame c, D < F.q := by
   classical
-  obtain ⟨G, hG⟩ := RayGraph.exists_separating hc hrep hcl h0 1
+  obtain ⟨G, hG⟩ := RayGraph.exists_separating hc hrep hcl h0 (D + 1)
   obtain ⟨H, hH⟩ := RayGraph.exists_separating hc hrep hcl h0 G.p
   -- the union
   let J := Fin G.n ⊕ Fin H.n
@@ -150,8 +176,7 @@ theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (
     have e : c = A i := e
     have e1 : (fc c)^[1] 0 = A i := by rw [← e]; exact fc_zero_eq c
     exact h0.2 1 r hr (by rw [e1, hfixA]) (by rw [e1]; exact hrepA i)
-  obtain ⟨W, Y, hWo, -, hcW, hYf, hWcl, -, -, hWr, hsys⟩ := exists_domain_of_preperiodic (l := 0) hc hη hr (fun i => by simpa using hτ i) hl (fun i _ => hrepA i) hcA
-    fun i _ => (htwo i).imp fun j hj => ⟨hτ j, hj⟩
+  obtain ⟨W, Y, hWo, hcW, hYf, hWcl, -, -, hWr, hsys, hconv⟩ := exists_convex_domain hc hη hr hτ hl hrepA (fun i e => hcA i (hτ i) 0 le_rfl e.symm) htwo
   have FJ : InnerFamily W (sysGraph τ η) (SysAngle η) := raySystemInner hWo hsys (h₀.saturated_of_periodic hr hτ)
   -- the smaller graph
   have hsysG : ∀ x ∈ W, ∃ E A', RaySystem x G.σ G.θ E A' ∧ ∀ i j, A' i = A' j ↔ G.A i = G.A j := fun x hx => by
@@ -239,9 +264,11 @@ theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (
       push Not at hcon
       obtain ⟨i, hi⟩ := (hcon 0).1
       have hall := fun M => (hcon M).2
-      obtain ⟨m, hm⟩ : ∃ m : ℤ, (2 : ℝ) ^ G.p * η j = η j + m := fixed_of_lands hc G.hp (t := G.θ i) (z := G.A i) (by
+      obtain ⟨m, hm⟩ : ∃ m : ℤ, (2 : ℝ) ^ G.p * η j = η j + m := fixed_of_lands hc hrep G.hp hr (t := G.θ i) (z := G.A i) (by
         obtain ⟨k, hk⟩ := angle_iterate G.hθ G.p i
-        exact ⟨-k, by rw [G.hper] at hk; push_cast; linarith⟩) (G.hl i) (hi ▸ hl j)
+        exact ⟨-k, by rw [G.hper] at hk; push_cast; linarith⟩) (by
+        obtain ⟨k, hk⟩ := angle_iterate hη r j
+        exact ⟨-k, by rw [hτ] at hk; push_cast; linarith⟩) (G.hl i) (hi ▸ hl j)
       have key : ∀ n M, (fc c)^[n] 0 ∈ corner (sysGraph τ η) (SysAngle η) 1 M c (2 ^ n * η j) := fun n => by
         induction n with
         | zero => intro M; simpa using hall M
@@ -285,9 +312,13 @@ theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (
     exact hns ⟨G.n, G.σ, G.θ, G.A, G.p, 1, G.hn, G.hp, one_pos, G.hθ, G.hper, G.hl, G.htwo, hno⟩
   obtain ⟨q, ⟨hq, hall⟩, hmin⟩ : ∃ q, (1 ≤ q ∧ ∀ N, (fc c)^[q] 0 ∈ G.piece N 0) ∧ ∀ j, j < q → ¬ (1 ≤ j ∧ ∀ N, (fc c)^[j] 0 ∈ G.piece N 0) :=
     ⟨Nat.find hcon, Nat.find_spec hcon, fun j hj => Nat.find_min hcon hj⟩
+  have hDq : D + 1 < q := by
+    by_contra hle
+    obtain ⟨N, hN⟩ := hG q hq (not_lt.1 hle)
+    exact hN (hall N)
   refine ⟨{ W := W, Y := Y, n := G.n, σ := G.σ, θ := G.θ, p := G.p, J := J, fin := inferInstance, τ := τ, η := η, r := r, P := P, q := q, hcM := hc, hWo := hWo, hcW := hcW, hY := hYf, hcl := hWcl,
-            hWr := hWr, hn := G.hn, hp := G.hp, hr := hr, hθ := G.hθ, hper := G.hper, hη := hη, hτ := hτ, sysG := fun x hx => ?_, sysJ := fun x hx => ?_, FG := FG, FJ := FJ, sub := hsub, mapP := hP,
-            nearG := fun w hw _ u hu hu0 => near₁ w hw u ?_ hu0, nearJ := fun w hw _ u hu hu0 m => ?_, inner := hinner, apart := hapart, one_lt := ?_, ret := hall, sep := fun j h1 h2 => ?_ }⟩
+            hWr := hWr, conv := hconv, hn := G.hn, hp := G.hp, hr := hr, hθ := G.hθ, hper := G.hper, hη := hη, hτ := hτ, sysG := fun x hx => ?_, sysJ := fun x hx => ?_, FG := FG, FJ := FJ, sub := hsub, mapP := hP,
+            nearG := fun w hw _ u hu hu0 => near₁ w hw u ?_ hu0, nearJ := fun w hw _ u hu hu0 m => ?_, inner := hinner, apart := hapart, one_lt := by omega, ret := hall, sep := fun j h1 h2 => ?_ }, (by omega : D < q)⟩
   · obtain ⟨E, A', h1, h2⟩ := hsysG x hx
     exact ⟨E, A', h1, fun i => by obtain ⟨j, h3, h4⟩ := G.htwo i; exact ⟨j, (h2 _ _).2 h3, h4⟩⟩
   · obtain ⟨E, A', h1, -⟩ := hsys x hx
@@ -302,12 +333,15 @@ theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (
     rcases hu with hu | hu
     · exact Or.inl (near₁ w hw u hu hu0 m)
     · exact Or.inr (near₂ w hw u hu hu0 m)
-  · refine lt_of_le_of_ne hq fun e => ?_
-    obtain ⟨N, hN⟩ := hG 1 le_rfl le_rfl
-    exact hN (by have := hall N; rwa [← e] at this)
   · by_contra h
     push Not at h
     exact hmin j h2 ⟨h1, h⟩
+
+/-- **A frame exists.** -/
+theorem exists_frame {c : ℂ} (hc : c ∈ MandelbrotSet) (hcl : c ∈ closure (MandelbrotSet : Set ℂ)ᶜ) (h0 : Reg c 0)
+    (hrep : ∀ q, 1 ≤ q → ∀ p, (fc c)^[q] p = p → 1 < ‖deriv ((fc c)^[q]) p‖) (hns : ¬ RaySeparable c) : Nonempty (Frame c) := by
+  obtain ⟨F, -⟩ := exists_frame_gt hc hcl h0 hrep hns 1
+  exact ⟨F⟩
 
 end
 

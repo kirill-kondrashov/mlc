@@ -68,6 +68,9 @@ with the copies `T`, and of course the shrinking itself.
 The proof does not use the root of a copy. The angles of the pieces on the critical orbit are unlinked and move by doubling, so the angles of a copy of period `q` are within `2^{-(q-1)}` of one of two angles (`Doubling.lean`, `RayCopy.exists_two_centers`; no hypothesis on `M`). With the continuous landing map the frontier of the copy is,
 up to a finite set, in two small discs, and the copy is connected. Searched for laminations and unlinked sets of angles in Mathlib and Tau Ceti: nothing.
 
+**Large copies, without anything external** (`GapCopies.lean`, `small_of_gap`; plan and proof: [`gap_copies.md`](gap_copies.md)). For the copies by rays: a copy of period `q ≥ Q(D, δ)` at `c` has diameter `< δ`, if `c` has no puzzle period between `D` and `q`. This contains `finite_large` (`D = 1`) and the fast levels, with 0 lines of the external project,
+no tuning maps, and no difference between primitive and satellite copies. New tool: a deep parameter piece of a copy of period `q` contains no parameter ray of a period `< q` (`RayCopy.no_ray`).
+
 **A consequence that MLC does not give** (`Decay.lean`): room with one constant at all levels gives geometric decay, `diam(K_n)² ≤ (1 + C) θⁿ diam(M)²`, `C = 2π/κ`, `θ = C/(1 + C)`.
 
 Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).

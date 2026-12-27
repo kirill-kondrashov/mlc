@@ -1,5 +1,6 @@
 import MlcUnconditional.ReturnCount
-import MlcUnconditional.PrimitiveGraph
+import Mlc.Research.CornerPieces
+import Mlc.Research.RaySeparable
 import Mlc.Foundations.FDynInverseBranch
 
 /-!
@@ -243,7 +244,7 @@ theorem landing_eq_of_corners (F : InnerFamily W (sysGraph σ θ) (SysAngle θ))
     refine h0' (M₀ + (p - n)) (by omega) n ?_
     rw [← hKimg' n, ← hn0]
     exact ⟨w, by rw [show M₀ + (p - n) + n = M₀ + p by omega]; exact hw, rfl⟩
-  obtain ⟨g, hgd, hg1, hg2⟩ := exists_differentiable_inverse ((MLC.Research.WDY.differentiable_fc c).iterate p) (hopen _ _) (hopen _ _) (hinj p 0) himg hcrit
+  obtain ⟨g, hgd, hg1, hg2⟩ := exists_differentiable_inverse ((differentiable_fc c).iterate p) (hopen _ _) (hopen _ _) (hinj p 0) himg hcrit
   have hgQ : MapsTo g Q Q := fun w hw => hSQ (hg1 w hw).1
   have hgkd : ∀ k, DifferentiableOn ℂ (g^[k]) Q := fun k => by
     induction k with

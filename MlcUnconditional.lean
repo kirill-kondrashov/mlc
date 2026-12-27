@@ -19,6 +19,7 @@ import MlcUnconditional.Links
 import MlcUnconditional.Detached
 import MlcUnconditional.OwnCopies
 import MlcUnconditional.OwnConverse
+import MlcUnconditional.GapCopies
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -64,6 +65,10 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `OwnCopies.lean` | small copies by rays, in the words of our own library, and the theorem that the necklace statement for them implies MLC; imports nothing of the external project |
 | `Doubling.lean` | sets of angles that are not linked and are moved by angle doubling in a cycle of length `q`: the angles that return are within `2^{-(q-1)}` of one of two; imports only Mathlib |
 | `OwnConverse.lean` | MLC implies the necklace statement for the copies by rays, so the two are equivalent; imports nothing of the external project |
+| `RayDomain.lean` | the domain of parameters of a system of rays, bounded by parameter rays of the same period |
+| `RayCrossing.lean`, `RayTransfer.lean` | the deep parameter pieces of a copy by rays of period `q` do not cross rays of a period `< q`; so puzzle periods pass to the center, and two copies have few common points |
+| `GapSequence.lean`, `GapCopies.lean` | **copies by rays with a large gap in the periods are small**: `finite_large` and `shrinks_of_fast_levels` for the copies by rays; import nothing of the external project |
+| `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
@@ -143,6 +148,8 @@ end MLC
 #print axioms MLC.Quadratic.locallyConnectedSpace_of_rayNecklace
 #print axioms MLC.Quadratic.rayNecklace_iff_locallyConnected
 #print axioms MLC.Doubling.Cycle.exists_two_centers
+#print axioms MLC.Necklace.small_of_gap
+#print axioms MLC.Necklace.locallyConnectedAt_of_fast
 #print axioms MLC.Quadratic.RayCopy.exists_two_centers
 #print axioms MLC.Necklace.diam_sq_le_of_room
 #print axioms MLC.Neutral.sum_ne_zero

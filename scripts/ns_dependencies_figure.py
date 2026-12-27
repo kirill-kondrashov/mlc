@@ -19,6 +19,7 @@ ROWS = [("Necklace.necklace", "Сама NS, а с ней и MLC"),
         ("Necklace.necklace_iff_locallyConnected", "NS ⇔ MLC"),
         ("Necklace.finite_large", "Больших копий конечное число"),
         ("Quadratic.rayNecklace_iff_locallyConnected", "NS (копии лучами) ⇔ MLC"),
+        ("Necklace.small_of_gap", "Разрыв периодов ⇒ копия мала"),
         ("Detached.locallyConnectedSpace_iff_detachedLink", "DetachedLink ⇔ MLC"),
         ("Covering.covering", "Covering Lemma, полуплоскость"),
         ("Quadratic.one_sided_inequality", "Одностороннее неравенство"),
@@ -81,7 +82,7 @@ def second(pdf, data):
     for name, title in ROWS:
         d = data[name]
         free = not d["uses"] & {k for _, ks, _ in COLS for k in ks}
-        ax.add_patch(FancyBboxPatch((4, y - 2.55), 133, 5.1, boxstyle="round,pad=0,rounding_size=.8", fc=SOFT[OK] if free else "#ffffff", ec="none"))
+        ax.add_patch(FancyBboxPatch((4, y - 2.2), 133, 4.4, boxstyle="round,pad=0,rounding_size=.8", fc=SOFT[OK] if free else "#ffffff", ec="none"))
         ax.text(6, y, title, fontsize=11.8, va="center", weight="bold" if free else "normal")
         for x, (_, ks, c) in zip(xs, COLS):
             if d["uses"] & set(ks):
@@ -89,8 +90,8 @@ def second(pdf, data):
             else:
                 ax.plot(x, y, "o", mfc="none", mec=REST, ms=9)
         ax.text(129, y, f"{d['lines']:,}".replace(",", " ") if d["lines"] else "0", fontsize=11, ha="center", va="center", color=INK if d["lines"] else OK, weight="normal" if d["lines"] else "bold")
-        ax.plot([4, 137], [y - 2.72] * 2, color=REST, lw=.8)
-        y -= 5.45
+        ax.plot([4, 137], [y - 2.36] * 2, color=REST, lw=.8)
+        y -= 4.72
     ax.text(6, 6.2, "Закрашенный кружок: зависит. Зелёные строки не зависят ни от Ясвала, ни от Курика.\n«Нейтральные циклы» остались только там, где берутся сами оценки размера. Мелкий остаток: под NS ⇔ MLC ещё 19 объявлений\nКурика ссылаются на тексты Ясвала. Это определения, короткие классические леммы и карты сателлитных компонент.", fontsize=11.3, va="center", linespacing=1.5)
     pdf.savefig(f)
     plt.close(f)

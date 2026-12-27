@@ -1,4 +1,7 @@
 import MlcUnconditional.FrameTimes
+import MlcUnconditional.PrimitiveNests
+import MlcUnconditional.AlphaCycle
+import MlcUnconditional.Rigidity
 
 /-!
 # Only finitely many prime copies are large
@@ -93,38 +96,27 @@ theorem SeparatedAt.not_accumulate {S : Set T.P} {A : Set M} {c : M} (hS : Separ
 
 /-! ## Parameter domains at one point -/
 
-/-- **The graphs over the copies are in one compact set**, if they stay away from the points of the graph in the filled Julia sets. -/
-theorem exists_compact_of_avoid {W : Set ℂ} {Γ : ℂ → Set ℂ} {ρ : ℝ} (hρ : 0 < ρ) {ι : Type*} {K : ι → Set ℂ} {t : ι → ℕ} {c : ℂ} {s : ℝ} (hKM : ∀ i, K i ⊆ MandelbrotSet)
-    (hsW : closedBall c s ⊆ W) (hav : ∀ w ∈ closedBall c s, w ∈ MandelbrotSet → ∀ u ∈ Γ w, green_function w u = 0 → ∀ᶠ q : ℂ × ℂ in 𝓝 (w, u), ∀ i, ∀ w' ∈ K i, q ≠ (w', critF (t i) w')) :
-    ∃ A : Set (ℂ × ℂ), IsCompact A ∧ (∀ q ∈ A, q.1 ∈ MandelbrotSet ∧ q ∈ {q : ℂ × ℂ | q.1 ∈ W ∧ q ∈ famDom Γ ρ 0}) ∧ ∀ i, ∀ w ∈ K i, dist w c < s → (w, critF (t i) w) ∈ A := by
-  obtain ⟨𝒮, h𝒮⟩ : ∃ 𝒮 : Set (ℂ × ℂ), ∀ q, q ∈ 𝒮 ↔ ∃ i, ∃ w ∈ K i, dist w c < s ∧ q = (w, critF (t i) w) := ⟨{q | ∃ i, ∃ w ∈ K i, dist w c < s ∧ q = (w, critF (t i) w)}, fun q => Iff.rfl⟩
-  have hG0 : ∀ q ∈ 𝒮, green_function q.1 q.2 = 0 := fun q hq => by
-    obtain ⟨i, w, hw, -, rfl⟩ := (h𝒮 q).1 hq
-    show green_function w ((fc w)^[t i] w) = 0
-    rw [PuzzleBase.green_iterate, show green_function w w = 0 from greenM_eq_zero_iff.2 (hKM i hw), mul_zero]
-  have hbdd : 𝒮 ⊆ closedBall c s ×ˢ closedBall (0 : ℂ) (max (48 * (1 + (‖c‖ + s))) (Real.exp 0 + 1)) := fun q hq' => by
-    have h1 := hG0 q hq'
-    obtain ⟨i, w, hw, hws, rfl⟩ := (h𝒮 q).1 hq'
-    have h2 : w ∈ closedBall c s := mem_closedBall.2 hws.le
-    refine ⟨h2, ?_⟩
-    rw [mem_closedBall, dist_zero_right]
-    refine (norm_le_of_green_le w h1.le).trans (max_le_max ?_ le_rfl)
-    have h3 := norm_le_of_mem_closedBall h2
-    linarith
-  have hclb := closure_minimal hbdd (isClosed_closedBall.prod isClosed_closedBall)
-  have hclM : closure 𝒮 ⊆ Prod.fst ⁻¹' MandelbrotSet := closure_minimal (fun q hq => by obtain ⟨i, w, hw, -, rfl⟩ := (h𝒮 q).1 hq; exact hKM i hw) (isClosed_mandelbrot.preimage continuous_fst)
-  have hclG : closure 𝒮 ⊆ {q | green_function q.1 q.2 = 0} := closure_minimal hG0 (isClosed_eq continuous_green_joint continuous_const)
-  refine ⟨closure 𝒮, ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)).of_isClosed_subset isClosed_closure hclb, ?_, fun i w hw hws => subset_closure ((h𝒮 _).2 ⟨i, w, hw, hws, rfl⟩)⟩
-  intro q hwu
-  have h1 : q.1 ∈ MandelbrotSet := mem_preimage.1 (hclM hwu)
-  have h2 : q.1 ∈ closedBall c s := (mem_prod.1 (hclb hwu)).1
-  have h4 : green_function q.1 q.2 = 0 := mem_ofPred_eq.mp (hclG hwu)
-  refine ⟨h1, hsW h2, (mem_famDom_zero Γ ρ q).2 ⟨by rw [h4]; exact hρ, fun hΓ => ?_⟩⟩
-  obtain ⟨q', h5, hq'⟩ := mem_closure_iff_nhds.1 hwu _ (hav _ h2 h1 _ hΓ h4)
-  obtain ⟨i, w', hw', -, e⟩ := (h𝒮 q').1 hq'
-  exact h5 i w' hw' e
-
 namespace Frame
+
+/-- The critical point is in all the domains, at an infinitely renormalizable parameter. -/
+lemma dom_zero {c : ℂ} (F : Frame c) {x : ℂ} (hx : x ∈ F.W) (hxM : x ∈ MandelbrotSet) (h : (renPeriods x).Infinite) (N : ℕ) : (x, (0 : ℂ)) ∈ famDom (sysGraph F.τ F.η) 1 N := by
+  obtain ⟨E, A, h₀⟩ := F.sysJ x hx
+  have hG : ∀ n, green_function x ((fc x)^[n] 0) = 0 := fun n => by rw [PuzzleBase.green_iterate, (green_function_eq_zero_iff_mem_K x 0).2 (zero_mem_K hxM), mul_zero]
+  refine mem_famDom_iff.2 ⟨by rw [(green_function_eq_zero_iff_mem_K x 0).2 (zero_mem_K hxM)]; positivity, fun hN => ?_⟩
+  rw [h₀.graph_eq] at hN
+  obtain ⟨i, e | ⟨s, hs, e⟩⟩ := hN
+  · have h1 := (Fbr.mcM81 h).2 N F.r F.hr
+    refine h1 ?_
+    show (f x)^[F.r] ((f x)^[N] 0) = (f x)^[N] 0
+    have h2 : ∀ n, (fc x)^[n] (A i) = A (F.τ^[n] i) := fun n => by
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [Function.iterate_succ_apply', ih, h₀.fixed, Function.iterate_succ_apply']
+    rw [Dictionary.f_eq, e, h2, F.hτ]
+  · have h1 := h₀.green i hs
+    rw [← e, hG] at h1
+    exact (Real.log_pos hs).ne h1
+
 
 /-- **Parameter domains for one class of copies.** `Γ` is one of the two graphs of the frame, or a graph between them. The copies of the class have centres `x i` and times `t i`. -/
 theorem separatedAt {c : M} (F : Frame c) {Γ : ℂ → Set ℂ} {Θ : ℝ → Prop} (FΓ : GraphFamily F.W Γ Θ) (hΓ₁ : ∀ x ∈ F.W, sysGraph F.σ F.θ x ⊆ Γ x) (hΓ₂ : ∀ x ∈ F.W, Γ x ⊆ sysGraph F.τ F.η x)
@@ -222,7 +214,7 @@ lemma _root_.MLC.Necklace.finite_exceptional (n : ℕ) {Y : Set ℂ} (hY : Y.Fin
 
 /-- **The primitive copies are separated near `c`.** -/
 theorem separatedAt_primitive {c : M} (F : Frame c) {A : Set M} {l : ℕ → T.P} (hA : A ⊆ ⋂ n, T.copy (T.pre l n)) (hcA : c ∈ A) : SeparatedAt {i | ¬ T.satellite i} A c := by
-  obtain ⟨m, hM, s, hs, hsW, hdepth⟩ := F.exists_depth (renPeriods_infinite (mem_iInter.1 (hA hcA)))
+  obtain ⟨m, hM, s, hs, hsW, hdepth⟩ := F.exists_depth (F.dom_zero F.hcW F.hcM (renPeriods_infinite (mem_iInter.1 (hA hcA))))
   set J₀ : Set T.P := {i | T.period i ≤ max F.r F.q} ∪ {i | (Subtype.val '' T.copy [i] ∩ F.Y).Nonempty} with hJ₀
   -- the copies near `c` are in `W`, and are not cut
   have hKW : ∀ i, i ∉ J₀ → (T.copy [i] ∩ ball c s).Nonempty → Subtype.val '' T.copy [i] ⊆ F.W := fun i hiJ ⟨x, hx, hxs⟩ => by

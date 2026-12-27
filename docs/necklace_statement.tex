@@ -38,7 +38,7 @@ renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2
 rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
 by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
 primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have levels of large period with respect to the levels before, or
-long windows of satellite levels with bounded periods. For copies that are defined by finite graphs of rays, without tuning maps, we prove the equivalence again; there every angle of a copy of period $q$ is within $2^{-(q-1)}$ of one of two angles.
+long windows of satellite levels with bounded periods. For copies that are defined by finite graphs of rays, without tuning maps, we prove the equivalence again; there every angle of a copy of period $q$ is within $2^{-(q-1)}$ of one of two angles, and a copy is small if there is a large gap in the periods before it.
 What is left is one inequality between the diameter of a copy and the area around it. If it holds with one constant, the diameters decrease geometrically. All the proofs are formalized in Lean~4.
 \end{abstract}
 \maketitle
@@ -99,7 +99,7 @@ the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conforma
 paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
 
 So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} Theorems \ref{thm:main}--\ref{thm:crit} do not depend on (F1), (F2) or (R).
-The equivalence of Theorem~\ref{thm:rays}, for copies defined by rays, uses no part of~\cite{Kur26}, not even its classical facts.
+The equivalence of Theorem~\ref{thm:rays} and Theorem~\ref{thm:gap}, for copies defined by rays, use no part of~\cite{Kur26}, not even its classical facts.
 Section~\ref{sec:left} asks what is left if (F1) and (F2) are not used.
 
 \section{The setting}
@@ -394,6 +394,24 @@ $x$ and $y$ contains no angle of the other sets, and all the other sets are on o
 (3) Take three angles in $A_0$ that are in $A_0$ again after $q$ doublings. An arc between two of them that contains an angle of another set keeps this property after a doubling. By (2) one of the three arcs has no such angle at the time $q-1$, so it never contained $A_{q-1}$, and its length was doubled $q-1$ times. So it is at most $2^{-(q-1)}$. A set of angles in which
 any three have two at distance at most $\delta$ is in the $\delta$-neighborhood of two angles.
 \end{proof}
+\begin{theorem}\label{thm:gap}
+For all $D\in\mathbb N$ and $\delta>0$ there is $Q$ with the following property. Let $K_q(c)$ be a copy by rays of period $q\ge Q$, and suppose that no $q'$ with $D<q'<q$ is the period of a copy by rays at $c$. Then $\diam K_q(c)<\delta$.
+\end{theorem}
+For $D=1$ these are the copies of the first level, and this is the analogue of Theorem~\ref{thm:large}(a) for copies by rays. For $D=q_m$ we see that the copies by rays at $c$ shrink, and $M$ is locally connected at $c$, if $c$ has for every $k$ two consecutive periods $q_m<q_{m+1}$ with $q_{m+1}\ge Q(q_m,1/k)$. The types of the levels do not matter.
+\begin{proof}
+\emph{No crossing.} Let $1\le p<q$, let $2^{l+p}\xi\equiv2^l\xi$ modulo $1$, and let $P_n$ be the parameter pieces of the copy. For large $n$ no point of the parameter ray $\xi$ is in $P_n$: otherwise $2^l\xi\equiv2^{l+p}\xi$ would be an angle of the puzzle pieces of a large depth at $f_c^{l+1}(0)$ and at $f_c^{l+p+1}(0)$, but the time between two visits of one deep piece is a
+multiple of $q$. In the same way $f_x^N(0)$ is not on a graph of rays of period $p$, for $x\in P_n\cap M$ and $n$ large with respect to $N$. A finite system of rays of period $p$ moves with one pattern over a component of an intersection of wakes whose rays have period $p$. So a deep $P_n$ that meets this domain is contained in it, and in one of its parameter pieces of any given
+depth. Hence a period at a point of $\bigcap P_n\cap M$, by rays of a period less than $q$, is a period at $c$.
+
+\emph{The limit.} Suppose that there are copies $K_i$ of periods $q_i\to\infty$ that satisfy the hypothesis and have diameter at least $\delta$. We may choose them so that $K_i\cap K_j$ is countable for $i\ne j$: at a common point off a countable set $q_i$ is a period, so it is one at the center of $K_j$, if $q_j$ is larger than the period of the rays of $K_i$, and $D<q_i<q_j$.
+Let $A$ be the set where the copies accumulate along an ultrafilter. It is a continuum of diameter at least $\delta$. (a) It has no interior point of $M$, because the component would be in two copies. (b) It has no parameter $a$ with an irrationally indifferent cycle. Indeed, near $a$ there is a retraction $\sigma$ of $M$ to the multipliers of modulus at most $1$, whose value is a root of
+unity where the cycle is repelling, and $\sigma=\sigma(a)$ only at $a$. The part of $K_i$ near $a$ joins a point near $a$ to a fixed circle, so $\sigma$ takes on it values from an interval of distances to $\sigma(a)$; all of them but countably many belong to indifferent parameters, and for each value these are finitely many. So two copies have uncountably many common points. If the multiplier has modulus less than $1$ somewhere
+on $K_i$ near $a$, for infinitely many $i$, two copies contain one component of the interior. (c) It has no parameter $a$, with all cycles repelling and an infinite critical orbit, for which a finite graph of periodic rays separates $0$ from its orbit: the parameter pieces of this graph shrink to $a$ by Yoccoz's theorem, and $K_i$ is in the closure of any given one of them. The parabolic
+parameters and those with a finite critical orbit are countable. So $A$ contains a point $a$ at which the construction of the two graphs $G\subset J$ in the proof of Theorem~\ref{thm:large} is possible, and the return time of $G$ can be taken larger than $D$.
+
+\emph{Energy.} As in that proof we get for the copies $K_i$ near $a$ parameter pieces $V_i\supset P_n$ and functions $u_i$ with one bound for the energy, $u_i=1$ on $K_i$ near $a$ and $u_i=0$ off $V_i$. The set $A$ does not meet $V_i$. For if $b\in A\cap V_i$, a later copy $K_j$ comes near $b$ and near $a$, and it is in one parameter piece of $J$ of any given depth. Near $a$ the return of $G$ holds at
+the depth $h+1$ at which the critical orbit escapes for the points of $K_i$; so it holds on $V_i$, a contradiction. Now $K_i$ and $A$ both cross an annulus about $a$ of large modulus, which contradicts the bound for the energy.
+\end{proof}
 The proofs in Lean use only our library, Tau Ceti and Mathlib. So in this form the equivalence of the necklace statement and MLC does not depend on~\cite{Kur26} or on Jaswal's work.
 
 \subsection*{Uniform room gives geometric decay}
@@ -457,6 +475,7 @@ Theorem \ref{thm:deep} & \lean{MLC.Necklace.shrinks_of_charts} \\
 Theorem \ref{thm:core} & \lean{MLC.Necklace.statement_of_coreLink} \\
 Theorem \ref{thm:rays} & \lean{MLC.Quadratic.rayNecklace_iff_locallyConnected} \\
 Theorem \ref{thm:two} & \lean{MLC.Quadratic.RayCopy.exists_two_centers} \\
+Theorem \ref{thm:gap} & \lean{MLC.Necklace.small_of_gap}, \lean{locallyConnectedAt_of_fast} \\
 Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
 Theorem \ref{thm:cov} & \lean{MLC.Covering.exists_test}, \lean{covering} \\
 Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\

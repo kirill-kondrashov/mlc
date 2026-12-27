@@ -1,5 +1,5 @@
 import MlcUnconditional.Frame
-import MlcUnconditional.PrimitiveNests
+import MlcUnconditional.ParaRel
 
 /-!
 # The time at which the orbit is away from the graph
@@ -23,7 +23,7 @@ open scoped Real
 
 namespace MLC.Necklace
 
-open Quadratic Dictionary MLC.LitRen MLC.Lit
+open Quadratic
 
 noncomputable section
 
@@ -40,38 +40,24 @@ lemma dom_sub {x : ℂ} (hx : x ∈ F.W) {n : ℕ} : {w | (x, w) ∈ famDom (sys
 
 lemma piece_sub {x : ℂ} (hx : x ∈ F.W) (n : ℕ) (z : ℂ) : F.pJ n x z ⊆ F.pG n x z := connectedComponentIn_mono z (F.dom_sub hx)
 
-/-- The critical point is in all the domains, at an infinitely renormalizable parameter. -/
-lemma dom_zero {x : ℂ} (hx : x ∈ F.W) (hxM : x ∈ MandelbrotSet) (h : (renPeriods x).Infinite) (N : ℕ) : (x, (0 : ℂ)) ∈ famDom (sysGraph F.τ F.η) 1 N := by
-  obtain ⟨E, A, h₀⟩ := F.sysJ x hx
-  have hG : ∀ n, green_function x ((fc x)^[n] 0) = 0 := fun n => by rw [PuzzleBase.green_iterate, (green_function_eq_zero_iff_mem_K x 0).2 (zero_mem_K hxM), mul_zero]
-  refine mem_famDom_iff.2 ⟨by rw [(green_function_eq_zero_iff_mem_K x 0).2 (zero_mem_K hxM)]; positivity, fun hN => ?_⟩
-  rw [h₀.graph_eq] at hN
-  obtain ⟨i, e | ⟨s, hs, e⟩⟩ := hN
-  · have h1 := (Fbr.mcM81 h).2 N F.r F.hr
-    refine h1 ?_
-    show (f x)^[F.r] ((f x)^[N] 0) = (f x)^[N] 0
-    have h2 : ∀ n, (fc x)^[n] (A i) = A (F.τ^[n] i) := fun n => by
-      induction n with
-      | zero => rfl
-      | succ n ih => rw [Function.iterate_succ_apply', ih, h₀.fixed, Function.iterate_succ_apply']
-    rw [Dictionary.f_eq, e, h2, F.hτ]
-  · have h1 := h₀.green i hs
-    rw [← e, hG] at h1
-    exact (Real.log_pos hs).ne h1
-
 lemma dom_self {x : ℂ} (h : ∀ N, (x, (0 : ℂ)) ∈ famDom (sysGraph F.τ F.η) 1 N) (N : ℕ) : (x, x) ∈ famDom (sysGraph F.τ F.η) 1 N := value_mem_famDom h N
 
 /-- **Marks.** The corners of the depths `≤ M` are the pieces of points that move continuously. -/
-theorem exists_marks (M : ℕ) : ∃ v : F.J → ℂ → ℂ, ∀ j, ∀ x ∈ F.W, x ∈ MandelbrotSet → ContinuousAt (v j) x ∧ ∀ m ≤ M, (x, v j x) ∈ famDom (sysGraph F.τ F.η) 1 m ∧ F.cJ m x j = F.pJ m x (v j x) := by
+theorem exists_marks_gt (M : ℕ) : ∃ s₀ > 1, ∃ v : F.J → ℂ → ℂ, ∀ j, ∀ x ∈ F.W, eG x < s₀ → ContinuousAt (v j) x ∧ ∀ m ≤ M, (x, v j x) ∈ famDom (sysGraph F.τ F.η) 1 m ∧ F.cJ m x j = F.pJ m x (v j x) := by
   have G := F.FJ.toGraphFamily
   have h1 : ∀ j : F.J, ∃ η' s : ℝ, F.η j < η' ∧ (∀ u, F.η j < u → u ≤ η' → ¬ SysAngle F.η (2 ^ M * u)) ∧ 1 < s ∧ s < Real.exp (1 / 2 ^ M) := fun j => by
     obtain ⟨z, η', s, h1, h2, h3, h4, -⟩ := G.corner_nonempty F.hcW F.FJ.finite F.hcM one_pos M (F.η j)
     rw [show eG c = 1 from exp_green_zero_of_mem F.hcM] at h3
     exact ⟨η', s, h1, h2, h3, h4⟩
   choose η' s h1 h2 h3 h4 using h1
-  refine ⟨fun j x => dynRay x (η' j) (s j), fun j x hx hxM => ?_⟩
-  have hG : eG x = 1 := exp_green_zero_of_mem hxM
-  have hs : eG x < s j := by rw [hG]; exact h3 j
+  have := F.fin
+  obtain ⟨s₀, hs₀, hs₁⟩ : ∃ s₀ > 1, ∀ j, s₀ ≤ s j := by
+    rcases isEmpty_or_nonempty F.J with hJ | hJ
+    · exact ⟨2, one_lt_two, fun j => hJ.elim j⟩
+    · obtain ⟨j₀, hj₀⟩ := Finite.exists_min s
+      exact ⟨s j₀, h3 j₀, hj₀⟩
+  refine ⟨s₀, hs₀, fun j x => dynRay x (η' j) (s j), fun j x hx hxM => ?_⟩
+  have hs : eG x < s j := hxM.trans_le (hs₁ j)
   refine ⟨?_, fun m hm => ?_⟩
   · have hdom : (x, paraRayPt (η' j) (s j)) ∈ Quadratic.Dom := paraRayPt_mem_Omc hs
     have h5 : ContinuousAt (fun q : ℂ × ℂ => psiU q.1 q.2) (x, paraRayPt (η' j) (s j)) := continuousOn_psiU.continuousAt (isOpen_Dom.mem_nhds hdom)
@@ -87,8 +73,13 @@ theorem exists_marks (M : ℕ) : ∃ v : F.J → ℂ → ℂ, ∀ j, ∀ x ∈ F
     have hD : (x, dynRay x (η' j) (s j)) ∈ famDom (sysGraph F.τ F.η) 1 m := (G.dynRay_mem_iff hx hs).2 ⟨hsm, hnear _ (h1 j) le_rfl⟩
     exact ⟨hD, G.corner_eq hx ⟨η' j, s j, h1 j, hnear, hs, hsm, mem_connectedComponentIn hD⟩⟩
 
+/-- The marks at the parameters of `M`. -/
+theorem exists_marks (M : ℕ) : ∃ v : F.J → ℂ → ℂ, ∀ j, ∀ x ∈ F.W, x ∈ MandelbrotSet → ContinuousAt (v j) x ∧ ∀ m ≤ M, (x, v j x) ∈ famDom (sysGraph F.τ F.η) 1 m ∧ F.cJ m x j = F.pJ m x (v j x) := by
+  obtain ⟨s₀, hs₀, v, hv⟩ := F.exists_marks_gt M
+  exact ⟨v, fun j x hx hxM => hv j x hx (by rw [show eG x = 1 from exp_green_zero_of_mem hxM]; exact hs₀)⟩
+
 /-- **One depth and one disc.** -/
-theorem exists_depth (hren : (renPeriods c).Infinite) : ∃ M, 1 ≤ M ∧ ∃ s > 0, closedBall c s ⊆ F.W ∧ ∀ x ∈ closedBall c s, x ∈ MandelbrotSet →
+theorem exists_depth (hd0 : ∀ N, (c, (0 : ℂ)) ∈ famDom (sysGraph F.τ F.η) 1 N) : ∃ M, 1 ≤ M ∧ ∃ s > 0, closedBall c s ⊆ F.W ∧ ∀ x ∈ closedBall c s, x ∈ MandelbrotSet →
     (∀ j ∈ F.P, (0 : ℂ) ∉ F.cJ M x j) ∧ (∀ j ∈ F.P, ∀ k ∉ F.P, Disjoint (F.cJ (M - 1) x j) (F.cJ (M - 1) x k)) ∧
     (∀ r, 0 < r → r < F.q → (fc x)^[r] 0 ∉ F.pG M x 0) ∧ (fc x)^[F.q] 0 ∈ F.pG (M + F.q) x 0 := by
   classical
@@ -96,7 +87,6 @@ theorem exists_depth (hren : (renPeriods c).Infinite) : ∃ M, 1 ≤ M ∧ ∃ s
   have GJ := F.FJ.toGraphFamily
   have GG := F.FG.toGraphFamily
   have hantiJ : ∀ {m n : ℕ} (i : F.J), m ≤ n → F.cJ n c i ⊆ F.cJ m c i := fun {m n} i h => antitone_nat_of_succ_le (f := fun m => F.cJ m c i) (fun m => GJ.corner_succ_subset F.hcW one_pos) h
-  have hd0 := F.dom_zero F.hcW F.hcM hren
   have hd0G : ∀ N, (c, (0 : ℂ)) ∈ famDom (sysGraph F.σ F.θ) 1 N := fun N => F.dom_sub F.hcW (hd0 N)
   obtain ⟨M₁, hM₁⟩ := F.inner
   obtain ⟨M₂, hM₂⟩ := F.apart
