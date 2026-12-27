@@ -10,6 +10,8 @@ import MlcUnconditional.Separators
 import MlcUnconditional.EnergyFamily
 import MlcUnconditional.PrimitiveNests
 import MlcUnconditional.LargeCopies
+import MlcUnconditional.Compactness
+import MlcUnconditional.CompactnessModel
 import MlcUnconditional.Problems
 
 /-!
@@ -37,6 +39,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `AlphaCycle.lean`, `PrimitiveGraph.lean`, `PrimitiveNests.lean` | large primitive copies do not accumulate on a nest with a primitive level; the first case, contained in `LargeCopies.lean` |
 | `TwoGraphs.lean`, `Frame.lean`, `FrameTimes.lean` | two graphs of rays at a parameter where the puzzle does not shrink, and the time at which the orbit is away from them |
 | `LargeCopies.lean` | **only finitely many prime copies are large, and all nests with fast levels shrink**, with levels of any type; no hypothesis and no estimate of the size of the copies |
+| `Compactness.lean` | the necklace statement is uniform in the copies; the satellite nests shrink if and only if one uniform estimate holds; one bound for each level |
+| `CompactnessModel.lean` | a model with all the soft properties of the tuning maps in which a nest does not shrink: compactness alone is not enough |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -93,6 +97,12 @@ end MLC
 #print axioms MLC.Necklace.exists_frame
 #print axioms MLC.Necklace.finite_large
 #print axioms MLC.Necklace.shrinks_of_fast_levels
+#print axioms MLC.Necklace.statement_iff_finite
+#print axioms MLC.Necklace.shrinks_of_level_bound
+#print axioms MLC.Necklace.exists_extremal
+#print axioms MLC.Necklace.satellite_iff_uniform
+#print axioms MLC.Necklace.statement_iff_uniform
+#print axioms MLC.Necklace.Model.exists_model
 #print axioms MLC.Necklace.shrinks_of_rings
 #print axioms MLC.Necklace.locallyConnected_of_divergentRings
 #print axioms MLC.Necklace.divergentRings_iff

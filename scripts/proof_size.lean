@@ -29,6 +29,11 @@ unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let env ← importModules #[{ module := `MlcUnconditional, importAll := true }] {} (loadExts := true) (level := .private)
+  -- a name that does not exist uses nothing: refuse it
+  for n in watched ++ args.map String.toName do
+    if (env.find? n).isNone then
+      IO.eprintln s!"unknown declaration: {n}"
+      return 1
   for a in args do
     let root := a.toName
     let mut seen : NameSet := {}

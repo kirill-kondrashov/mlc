@@ -306,6 +306,25 @@ because there $f^q(0)$ is in the critical pieces of all depths, and the paramete
 
 Theorem~\ref{thm:large} is close to the theorem of Dudko~\cite{Dud10} that for a given copy only finitely many decorations have diameter at least $\delta$. The two cases for the time $t$ correspond to a lemma of that paper, where a point of a renormalization domain is away from its vertices or near one of them. The proof there moves annuli to the parameter plane by holomorphic motions.
 
+\subsection*{Compactness}
+By Theorem~\ref{thm:large} and the continuity of the tuning maps, for every sequence $v$ of types only finitely many types $i$ give a copy of type $vi$ of diameter at least $\delta$. So the types of the copies of diameter at least $\delta$ form a tree with finite branching.
+
+\begin{theorem}\label{thm:comp}
+\textup{(a)} NS holds if and only if for every $\delta>0$ only finitely many copies, of all levels, have diameter at least $\delta$.
+
+\textup{(b)} There is a function $B\colon\mathbb N\to\mathbb N$ such that a nest shrinks if the relative period of its $n$-th level is at least $B(n)$ for infinitely many $n$.
+
+\textup{(c)} All nests of satellite copies shrink if and only if for every $\varepsilon>0$ there is an $N$ such that the copy of type $wi$ has diameter less than $\varepsilon$ for every finite sequence $w$ of satellite types and every satellite type $i$ of relative period at least $N$.
+\end{theorem}
+\begin{proof}
+(a) If infinitely many copies have diameter at least $\delta$, then by K\"onig's lemma the tree has an infinite branch, which is a nest that does not shrink. The converse is clear. (b) At every level the tree of $\delta$ is finite; let $b_\delta(n)$ be larger than all relative periods on its level $n$, and $B(n)=\max_{k\le n}b_{1/k}(n)$.
+(c) If the nests shrink, the tree of $\varepsilon$ for the satellite types is finite, as in (a). Conversely, a nest with unbounded relative periods has arbitrarily small copies by the condition, and a nest with bounded ones shrinks by (R).
+\end{proof}
+
+The number $N$ in (c) does not depend on $w$; this is what Theorem~\ref{thm:fast} lacks. It does not follow from the properties of the tuning maps used in this section. There are strictly increasing continuous maps $\tau_0,\tau_1,\dots$ of $[0,1]$ into itself, with disjoint images whose lengths tend to $0$, such that
+$\tau_{l_0}\cdots\tau_{l_n}[0,1]$ shrinks to a point for every bounded sequence $l$, but not for the sequence $0,1,2,\dots$: let $\tau_i$ be piecewise linear, and map the image of $\tau_{i+1}$ onto the middle part of the image of $\tau_i$ of relative length $m_i<1$, with $\prod m_i>0$.
+
+\subsection*{Remarks}
 Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
 Levin, Cheraghi and Shishikura, and Kapiamba have explicit results for some classes of rotation numbers; we make no comparison with them.
 
@@ -331,6 +350,8 @@ Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
 Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
 Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
 Theorem \ref{thm:large} & \lean{MLC.Necklace.finite_large}, \lean{shrinks_of_fast_levels} \\
+Theorem \ref{thm:comp} & \lean{MLC.Necklace.statement_iff_finite}, \lean{satellite_iff_uniform} \\
+ & \lean{MLC.Necklace.shrinks_of_level_bound}, \lean{Model.exists_model} \\
 NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 \bottomrule
 \end{tabular}
@@ -338,7 +359,7 @@ NS without hypotheses & \lean{MLC.Necklace.necklace} \\
 
 \subsection*{What is used from the other formal proof}
 The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
-formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc} and \ref{thm:large} contain none of these three either. The proofs of Theorems \ref{thm:hard} and \ref{thm:fast} (b) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large} and \ref{thm:comp} (a), (b) contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b) and \ref{thm:comp} (c) contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
 size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
 
 This is not independence of all of Jaswal's work. The proofs of the classical facts in~\cite{Kur26} contain Jaswal's results on nearly neutral cycles, and the proof of the rigidity theorem contains Jaswal's method of counting leaves.

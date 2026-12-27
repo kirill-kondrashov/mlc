@@ -71,6 +71,23 @@ taken from the literature. New is that the hypothesis is proved in Lean, with a 
 
 So the class of fast levels is closed.
 
+## 4c. Compactness: what it gives, and what it cannot give
+
+**In Lean, without the size estimates** (`MlcUnconditional/Compactness.lean`). After every word only finitely many types give a copy of diameter `≥ δ`, so König's lemma applies to the tree of the large copies.
+
+* `statement_iff_finite`: NS holds if and only if for every `δ > 0` only finitely many copies, of all levels, have diameter `≥ δ`.
+* `shrinks_of_level_bound`: there is one function `B : ℕ → ℕ` such that a nest shrinks if the period of its `n`-th level is `≥ B(n)` for infinitely many `n`. The bound no longer depends on the types before. It is not explicit.
+* `exists_extremal`: if NS fails, there is one nest for which the limit of the diameters is positive and the largest among all nests. We found no contradiction from its extremality: the tuning maps are not known to decrease distances.
+* `shrinks_iff_uniform`, **`satellite_iff_uniform`**: the satellite nests shrink if and only if `Uniform` holds: for every `ε > 0` there is an `N` such that the copy of `w i` has diameter `< ε` for every satellite word `w` and every satellite type `i` of
+  period `≥ N`. For all types NS is `Uniform` together with the nests of bounded periods; those with infinitely many primitive levels are Kahn's theorem on paper.
+
+**What it cannot give** (`MlcUnconditional/CompactnessModel.lean`, `exists_model`). There are embeddings `τ_0, τ_1, …` of an interval into itself with disjoint images whose lengths tend to 0, such that every nest shrinks, except for those that end with
+`k, k+1, k+2, …`; in particular all nests of bounded types shrink. So the soft facts together do not imply NS. A proof of `Uniform` has to use the geometry of the tuning maps. This closes the
+approach by compactness alone.
+
+**What the known inequality gives for `Uniform`** (by hand, not checked, not in Lean). Let `n` be the period of the satellite word `w`, and `p/q` the rotation number of `i`. On the copy of `w i` the inequality of Pommerenke, Levin and Yoccoz puts the logarithm of the
+multiplier of the cycle of period `n` in a disc of radius `n log 2 / q`. This is small only for `q` much larger than `n`. For `Uniform` the factor `n` has to go. This is the place where Jaswal replaces the period by the length of a loop (section 7).
+
 ## 5. Topology and K-theory (the owner's question)
 
 * A copy is a full continuum, so its K-theory is that of a point, for every copy. A homeomorphism of the plane that fixes the main component changes `diam/r` to any value `≥` its own, so no bound follows from the topology of the copy.
@@ -107,5 +124,5 @@ writing of this work."
 
 1. Done: fast levels of every type (section 4b). So for every hard nest that is left there is a number `k` such that after each word `v` the period of the next level is less than `Q(v, k)`: only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
-3. Satellite levels with growth between slow and fast.
+3. Satellite levels with growth between slow and fast. By section 4c this is the estimate `Uniform` for the satellite types, for `q` up to a multiple of the period `n` of the word before. First step: make the fast case explicit, `q ≥ C n`, by rings in the coordinate of the multiplier.
 4. No route to the general case is known to us, apart from the one of Jaswal.

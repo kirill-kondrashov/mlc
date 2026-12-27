@@ -63,6 +63,12 @@ MAIN = {
     N + "accumulation_at": "large copies accumulate on a bad nest",
     N + "shrinks_of_tame": "fast levels of a tame family ⇒ shrinks",
     N + "shrinks_of_fast_levels": "fast levels of any type ⇒ shrinks",
+    N + "shrinks_of_level_bound": "one bound for each level ⇒ shrinks",
+    N + "statement_iff_finite": "NS ⇔ finitely many large copies of all levels",
+    N + "exists_extremal": "not NS ⇒ an extremal nest",
+    N + "satellite_iff_uniform": "satellite nests shrink ⇔ uniform estimate",
+    N + "statement_iff_uniform": "NS ⇔ uniform estimate + bounded periods",
+    N + "Uniform": "OPEN: small copies, uniformly in the word",
     N + "finite_large": "finitely many prime copies are large",
     N + "SeparatedAt.not_accumulate": "separated copies are not large",
     N + "Frame.separatedAt_primitive": "separating functions of bounded energy",
@@ -88,7 +94,7 @@ MAIN = {
 # Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
 KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
 KURIK_NAMES = {N + "rigidity_of_satellite"}
-OPEN = {N + "DivergentFat", N + "DivergentRings"}
+OPEN = {N + "Uniform", N + "DivergentFat", N + "DivergentRings"}
 
 
 def load(path: str | None) -> dict:

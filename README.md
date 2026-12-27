@@ -26,11 +26,14 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **The same for primitive levels**, if they are in limbs of large denominator, or in a family that does not accumulate on a nest that does not shrink; infinitely many large prime copies can accumulate only there | [`shrinks_of_den`, `accumulation`, `shrinks_of_tame`](MlcUnconditional/Primitive.lean) | no |
 | **All nests with fast levels shrink**, with levels of any type: infinitely many levels whose period is large with respect to the levels before | [`shrinks_of_fast_levels`](MlcUnconditional/LargeCopies.lean) | no |
 | **Only finitely many prime copies have diameter ≥ δ**, for every δ > 0. This is close to [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633), with a proof [by energy](docs/plans/separating_rings.md) in place of holomorphic motions | [`finite_large`, `exists_frame`](MlcUnconditional/LargeCopies.lean) | no |
+| **The necklace statement is uniform**: it is equivalent to "for every δ > 0 only finitely many copies, of all levels, have diameter ≥ δ" | [`statement_iff_finite`](MlcUnconditional/Compactness.lean) | no |
+| **Satellite nests shrink ⇔ one uniform estimate**: the copy of a word `w i` is small if the period of `i` is large, with one bound for all satellite words `w` | [`satellite_iff_uniform`](MlcUnconditional/Compactness.lean) | no |
+| Compactness alone cannot prove this estimate: a [model](docs/plans/hard_nests.md#4c-compactness-what-it-gives-and-what-it-cannot-give) has all the soft properties of the tuning maps, and a nest in it does not shrink | [`exists_model`](MlcUnconditional/CompactnessModel.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
 "Size estimates" are Jaswal's bounds for the size of the copies. The other rows are free of them, but not of all of Jaswal's work: Kurik's proofs of the classical facts that we use
-contain Jaswal's results on nearly neutral cycles, and rows two to four also use Kurik's rigidity theorem, with a counting method of Jaswal.
+contain Jaswal's results on nearly neutral cycles, and rows two to four and the row on satellite nests also use Kurik's rigidity theorem, with a counting method of Jaswal.
 
 Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.pdf)
 
@@ -38,7 +41,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 58 main statements, or all 3,396 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 64 main statements, or all 3,418 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
@@ -106,7 +109,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 | Nests | Problem of the survey | Without Jaswal's size estimates |
 |---|---|---|
 | satellite, bounded periods | solved | proved here, from Kurik's rigidity theorem |
-| satellite, unbounded periods | 4.3 | slow growth and fast growth are proved here; the growth between them is open |
+| satellite, unbounded periods | 4.3 | slow growth and fast growth are proved here; the growth between them is open, and is equivalent to one uniform estimate |
 | infinitely many primitive levels | 4.4, and the classes solved on paper | fast levels of every type are proved here; the rest is open; [bounded](https://arxiv.org/abs/math/0609045) and [parabolically bounded](https://arxiv.org/abs/2606.27272) types on paper |
 
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the

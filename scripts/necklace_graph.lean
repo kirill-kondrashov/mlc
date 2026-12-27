@@ -12,7 +12,8 @@ For every node: does its closure contain Jaswal's estimates of the size of the c
 open Lean
 
 def roots : List Name := [`MLC.Necklace.mandelbrot_locallyConnected, `MLC.Necklace.necklace_iff_locallyConnected, `MLC.Necklace.locallyConnected_of_divergentFat, `MLC.Necklace.divergentRings_iff, `MLC.Necklace.shrinks_of_fast, `MLC.Necklace.diam_satellite_le, `MLC.Necklace.shrinks_of_den,
-  `MLC.Necklace.shrinks_of_tame, `MLC.Necklace.finite_large_of_statement, `MLC.Necklace.shrinks_of_fast_levels, `MLC.Necklace.paraFamily_of_pieces, `MLC.Quadratic.critCount_le_of_subset,
+  `MLC.Necklace.shrinks_of_tame, `MLC.Necklace.finite_large_of_statement, `MLC.Necklace.shrinks_of_fast_levels, `MLC.Necklace.shrinks_of_level_bound, `MLC.Necklace.statement_iff_finite, `MLC.Necklace.statement_iff_uniform, `MLC.Necklace.satellite_iff_uniform, `MLC.Necklace.exists_extremal,
+  `MLC.Necklace.paraFamily_of_pieces, `MLC.Quadratic.critCount_le_of_subset,
   `MLC.Necklace.shrinks_of_windows, `MLC.Necklace.exists_slow_growth_locallyConnectedAt, `MLC.Necklace.locallyConnectedAt_or_hard, `MLC.Necklace.finite_large_primitive, `MLC.Problems.nonempty_rootInput,
   `MLC.Problems.realizations]
 
