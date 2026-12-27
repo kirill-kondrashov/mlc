@@ -11,8 +11,8 @@ A proof of the necklace statement (NS, equivalent to MLC) without the code of Ku
 
 ## The next steps, in this order
 
-1. **Copies in our own words.** `prop_9_2` is removed ([`links.md`](links.md), end of section 3). What is left of the external project under `NS ⇔ MLC` enters through the definition of the copies. `OwnCopies.lean` defines a copy by rays in the words of `Mlc` and proves `NS ⇒ MLC` with nothing external. **Next there:** the converse `MLC ⇒ RayNecklace`. Then the consequences for the preprint: `∂M` as an image of the circle, its lamination, density of hyperbolicity for `z² + c` (not in Kurik's project).
-2. **The Covering Lemma**: [`covering_lemma.md`](covering_lemma.md). Steps 1, 2 and 3 of 5 are in Lean; the next one is step 4 with the assembly.
+1. **Copies in our own words.** `prop_9_2` is removed ([`links.md`](links.md), end of section 3). What is left of the external project under `NS ⇔ MLC` enters through the definition of the copies. `OwnCopies.lean` defines a copy by rays in the words of `Mlc`, and `OwnConverse.lean` has `NS by rays ⇔ MLC` with nothing external (`rayNecklace_iff_locallyConnected`). **Next there:** the theorems on large copies and fast levels (`finite_large`, `shrinks_of_level_bound`) for the copies by rays, so that they too are free of the external project. Then the consequences for the preprint: `∂M` as an image of the circle, its lamination, density of hyperbolicity for `z² + c` (not in Kurik's project).
+2. **The Covering Lemma**: [`covering_lemma.md`](covering_lemma.md). In Lean for the rational self-maps of the half plane (`Covering.covering`); the next step is 5b: every proper self-map of the half plane has this form, then general domains by the Riemann map.
 3. A special case of the first link from the literature, as a nest for `DetachedLink`.
 4. The satellite range `q (p/q)² ≥ C N²`: [`explicit_growth.md`](explicit_growth.md).
 

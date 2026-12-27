@@ -18,9 +18,9 @@ ROWS = [("Necklace.necklace", "Сама NS, а с ней и MLC"),
         ("Necklace.statement_of_coreLink", "CoreLink ⇒ NS"),
         ("Necklace.necklace_iff_locallyConnected", "NS ⇔ MLC"),
         ("Necklace.finite_large", "Больших копий конечное число"),
-        ("Quadratic.locallyConnectedSpace_of_rayNecklace", "NS (копии лучами) ⇒ MLC"),
+        ("Quadratic.rayNecklace_iff_locallyConnected", "NS (копии лучами) ⇔ MLC"),
         ("Detached.locallyConnectedSpace_iff_detachedLink", "DetachedLink ⇔ MLC"),
-        ("Covering.area_le_of_multiplicity", "Covering Lemma, шаг 3"),
+        ("Covering.covering", "Covering Lemma, полуплоскость"),
         ("Quadratic.one_sided_inequality", "Одностороннее неравенство"),
         ("Necklace.Model.exists_model", "Модель: компактности мало")]
 COLS = [("примитивные\nкопии", ("MLC.Bd.primitive_sizes₁", "MLC.theorem31_min"), BAD), ("сателлиты", ("MLC.Wr.sizeW",), BAD), ("нейтральные\nциклы", ("MLC.Quad.prop_9_2",), BAD),
@@ -56,7 +56,7 @@ def first(pdf):
     for x, y in ((25, 58), (70.5, 58), (116, 58)):
         arrow(ax, (x, y), (70.5 + (x - 70.5) * .35, 67.4), BAD)
     ax.text(5, 36.3, "Чем заменяем", fontsize=13, weight="bold")
-    box(ax, 5, 18, 40, 15, "Covering Lemma, затем Кан", "3 шага из 5 в Lean,\nдальше частные случаи", OK)
+    box(ax, 5, 18, 40, 15, "Covering Lemma, затем Кан", "для полуплоскости в Lean,\nдальше частные случаи", OK)
     box(ax, 50.5, 18, 40, 15, "Готового пути нет", "открытая задача 4.3 в обзоре Дудко", MUT)
     box(ax, 96, 18, 40, 15, "Факт Дуади и Хаббарда", "передоказан у нас;\n472 утверждения пересобраны", OK)
     for x in (25, 70.5, 116):

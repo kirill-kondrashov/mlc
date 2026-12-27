@@ -61,8 +61,12 @@ theory of the external proof for chains of satellite components.
 **What a stricter search still finds.** Under `necklace_iff_locallyConnected` 19 declarations of the external project name a preprint of Jaswal in their documentation. Most are definitions or short classical lemmas (the length and area principle, rays at a parabolic point). One is more: `AMap.SatCore`, charts of satellite components with a margin that does not depend on the
 period (Theorem 2.1 of the preprint on satellite nests); it enters through `Orbit.Mil00bL.full`, a fact on the critical orbit. All of them enter through the definition of the copies and the facts on them in `Copies.lean`.
 
-**Copies in our own words: `NS ⇒ MLC` without anything external** (`OwnCopies.lean`, `locallyConnectedSpace_of_rayNecklace`). A copy is defined by rays (`RayCopy`, for every puzzle period: `exists_rayCopy`). The theorem uses 0 lines of the external project, also not its definitions. Open here: the converse, `MLC ⇒ RayNecklace`; the comparison
-with the copies `T`; and of course the shrinking itself.
+**Copies in our own words: `NS ⇒ MLC` without anything external** (`OwnCopies.lean`, `locallyConnectedSpace_of_rayNecklace`). A copy is defined by rays (`RayCopy`, for every puzzle period: `exists_rayCopy`). The theorem uses 0 lines of the external project, also not its definitions. Open here: the comparison
+with the copies `T`, and of course the shrinking itself.
+
+**The converse, also without anything external** (`OwnConverse.lean`, `rayNecklace_iff_locallyConnected`): `NS by rays ⇔ MLC` with 0 lines of the external project. The definition of `RayCopy` has one more field than before, `rays : RayClosed W` (the domain contains whole parameter rays); `exists_rayCopy` gives it.
+The proof does not use the root of a copy. The angles of the pieces on the critical orbit are unlinked and move by doubling, so the angles of a copy of period `q` are within `2^{-(q-1)}` of one of two angles (`Doubling.lean`, `RayCopy.exists_two_centers`; no hypothesis on `M`). With the continuous landing map the frontier of the copy is,
+up to a finite set, in two small discs, and the copy is connected. Searched for laminations and unlinked sets of angles in Mathlib and Tau Ceti: nothing.
 
 **A consequence that MLC does not give** (`Decay.lean`): room with one constant at all levels gives geometric decay, `diam(K_n)² ≤ (1 + C) θⁿ diam(M)²`, `C = 2π/κ`, `θ = C/(1 + C)`.
 

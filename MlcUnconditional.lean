@@ -18,11 +18,13 @@ import MlcUnconditional.BrokenRays
 import MlcUnconditional.Links
 import MlcUnconditional.Detached
 import MlcUnconditional.OwnCopies
+import MlcUnconditional.OwnConverse
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
 import MlcUnconditional.CoveringArea
 import MlcUnconditional.CoveringRing
+import MlcUnconditional.CoveringLemma
 import MlcUnconditional.Problems
 
 /-!
@@ -60,10 +62,13 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Transversality.lean`, `NeutralCharts.lean`, `NeutralLemmas.lean` | the multiplier of a neutral cycle moves with the parameter (Douady and Hubbard), with a proof here; two lemmas of the external project from it, without Jaswal's proposition on nearly neutral cycles |
 | `Transplant.lean` | everything in the external project that depends on these two lemmas and that we use, copied with the new versions |
 | `OwnCopies.lean` | small copies by rays, in the words of our own library, and the theorem that the necklace statement for them implies MLC; imports nothing of the external project |
+| `Doubling.lean` | sets of angles that are not linked and are moved by angle doubling in a cycle of length `q`: the angles that return are within `2^{-(q-1)}` of one of two; imports only Mathlib |
+| `OwnConverse.lean` | MLC implies the necklace statement for the copies by rays, so the two are equivalent; imports nothing of the external project |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
 | `General.lean` | general lemmas that several files use |
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
 | `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
+| `CoveringLemma.lean` | **the Covering Lemma of Kahn and Lyubich for rational self-maps of the half plane**, after Drach: the bound contains the local degree only, not the degree of the map; imports nothing of the external project |
 | `CoveringDiscs.lean`, `CoveringLevel.lean`, `CoveringCircles.lean`, `CoveringBumps.lean`, `CoveringRing.lean` | the second step: if the levels of a function around a connected set are short in the hyperbolic metric, the set has a test function of small energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
@@ -136,12 +141,16 @@ end MLC
 #print axioms MLC.Necklace.statement_of_coreLink
 #print axioms MLC.Necklace.coreLink
 #print axioms MLC.Quadratic.locallyConnectedSpace_of_rayNecklace
+#print axioms MLC.Quadratic.rayNecklace_iff_locallyConnected
+#print axioms MLC.Doubling.Cycle.exists_two_centers
+#print axioms MLC.Quadratic.RayCopy.exists_two_centers
 #print axioms MLC.Necklace.diam_sq_le_of_room
 #print axioms MLC.Neutral.sum_ne_zero
 #print axioms MLC.Neutral.exists_chart
 #print axioms MLC.Covering.area_le_energy
 #print axioms MLC.Covering.area_le_of_multiplicity
 #print axioms MLC.Covering.exists_ring
+#print axioms MLC.Covering.covering
 #print axioms MLC.Detached.locallyConnectedSpace_iff_detachedLink
 #print axioms MLC.Necklace.primitiveLink_of_amplification
 #print axioms MLC.Necklace.primitiveLink

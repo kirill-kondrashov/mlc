@@ -11,7 +11,7 @@ The copies of `M` in `Copies.lean` are taken from the external project. Here a c
   this is the small copy.
 * `exists_rayCopy`: every puzzle period of `c` has such a copy.
 * `RayNecklace`: at every `c ∈ M` with puzzle periods without a bound, the diameters of the copies of period `q` tend to `0` for `q → ∞`.
-* **`locallyConnectedSpace_of_rayNecklace`**: then `M` is locally connected.
+* **`locallyConnectedSpace_of_rayNecklace`**: then `M` is locally connected. The converse is in `OwnConverse.lean`.
 
 The proof: a parameter piece meets `M ∖ P` only through finitely many points (parameters whose critical orbit falls on a repelling cycle, and the finite set that bounds `W`), so the component of `c` in `M ∩ closure P` is a neighbourhood of `c` in `M`. If the copy is small, some piece is small.
 -/
@@ -44,6 +44,8 @@ structure RayCopy (c : ℂ) (q : ℕ) where
   finite : Y.Finite
   bound : closure W ∩ MandelbrotSet ⊆ W ∪ Y
   out : ∃ y ∈ MandelbrotSet, y ∉ W
+  /-- a parameter ray that meets `W` is in `W` -/
+  rays : RayClosed W
   pos : 0 < ρ
   mem : c ∈ W
   dom : ∀ n, (c, c) ∈ famDom Γ ρ n
@@ -121,10 +123,10 @@ theorem exists_rayCopy (hc : c ∈ MandelbrotSet) (hq : PuzzlePeriod c q) : None
   have : Nonempty (Fin k) := ⟨⟨0, hk⟩⟩
   have h₀ := exists_raySystem hc hθ hl hp hrep
   have hy : ∀ N, (0 : ℂ) ∈ (h₀.base hρ).domain N := fun N => connectedComponentIn_nonempty_iff.1 ⟨_, hall N⟩
-  obtain ⟨W, Y, F, hcW, hY, hcl, hYM, hYn, -, hsys⟩ := h₀.exists_innerFamily (l := 0) hc hθ hp hper hl (fun i _ => hrep i) (fun i _ => (htwo i).imp fun j hj => ⟨hper j, hj⟩)
+  obtain ⟨W, Y, F, hcW, hY, hcl, hYM, hYn, hWr, hsys⟩ := h₀.exists_innerFamily (l := 0) hc hθ hp hper hl (fun i _ => hrep i) (fun i _ => (htwo i).imp fun j hj => ⟨hper j, hj⟩)
     (h₀.saturated_of_periodic hp hper) hρ hy
   obtain ⟨y, hyY⟩ := hYn inferInstance
-  exact ⟨{ W := W, Y := Y, Γ := sysGraph σ θ, Θ := SysAngle θ, ρ := ρ, m := p, fam := F, one_le := hp, finite := hY, bound := hcl, out := ⟨y, hYM y hyY⟩, pos := hρ, mem := hcW
+  exact ⟨{ W := W, Y := Y, Γ := sysGraph σ θ, Θ := SysAngle θ, ρ := ρ, m := p, fam := F, one_le := hp, finite := hY, bound := hcl, out := ⟨y, hYM y hyY⟩, rays := hWr, pos := hρ, mem := hcW
            rep := fun x hx _ z hz hG0 => by
              obtain ⟨E, A', h⟩ := hsys x hx
              exact h.repelling_of_mem_graph (l := 0) hp hper hz hG0
