@@ -64,7 +64,12 @@ MAIN = {
     N + "shrinks_of_tame": "fast levels of a tame family ⇒ shrinks",
     N + "shrinks_of_separated": "separated fast levels ⇒ shrinks",
     N + "log_le_energy": "energy ≥ log(b/a)/2π",
-    N + "Separated": "OPEN: separating functions of bounded energy",
+    N + "Separated": "separating functions of bounded energy",
+    N + "shrinks_of_domains": "parameter domains ⇒ fast levels shrink",
+    N + "Domains": "OPEN: parameter domains near bad nests",
+    N + "ParaFamily.exists_separator": "one energy bound for many domains",
+    N + "paraFamily_of_pieces": "parameter pieces of many centres",
+    Q + "critCount_le": "critical returns are bounded",
     N + "root_mem_of_meets": "a root separates two copies",
     N + "sierpinski": "theorem of Sierpiński on continua",
     N + "finite_large_of_statement": "NS ⇒ finitely many large copies",
@@ -80,7 +85,7 @@ MAIN = {
 # Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
 KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
 KURIK_NAMES = {N + "rigidity_of_satellite"}
-OPEN = {N + "DivergentFat", N + "DivergentRings", N + "Separated"}
+OPEN = {N + "DivergentFat", N + "DivergentRings", N + "Domains"}
 
 
 def load(path: str | None) -> dict:

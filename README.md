@@ -24,6 +24,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 | **Hard nests with long bounded windows shrink**, among them satellite nests with slowly growing periods and any p/q | [`shrinks_of_windows`, `exists_slow_growth`](MlcUnconditional/Windows.lean) | no |
 | **Nests with fast satellite levels shrink**: infinitely many levels whose period is large with respect to the levels before; a satellite copy of the main cardioid of period q has diameter ≤ 9/q | [`shrinks_of_fast`, `diam_satellite_le`](MlcUnconditional/Fast.lean) | no |
 | **The same for primitive levels**, if they are in limbs of large denominator, or in a family that does not accumulate on a nest that does not shrink; infinitely many large prime copies can accumulate only there | [`shrinks_of_den`, `accumulation`, `shrinks_of_tame`](MlcUnconditional/Primitive.lean) | no |
+| What is left for all fast primitive levels is one [combinatorial statement](docs/plans/separating_rings.md) without estimates, after [Dudko's decoration theorem](https://arxiv.org/abs/1004.0633) | [`shrinks_of_domains`](MlcUnconditional/EnergyFamily.lean), [`critCount_le`](MlcUnconditional/ReturnCount.lean) | no |
 | Every puzzle period is the period of a simple renormalization | [`renorm_of_puzzlePeriod`](MlcUnconditional/Renormalization.lean) | no |
 | The necklace statement and MLC, without hypotheses | [`necklace`](MlcUnconditional/Necklace.lean), [`mandelbrotSet_locallyConnected`](MlcUnconditional.lean) | **yes** |
 
@@ -36,7 +37,7 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 [![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
 
-**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 50 main statements, or all 3,321 declarations behind them
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: 55 main statements, or all 3,342 declarations behind them
 ([open the full graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html#all)). Click a statement to see its text in Lean, what it uses and what uses it; search, zoom, show
 one branch. It is made by [`scripts/necklace_graph.py`](scripts/necklace_graph.py) from the Lean proof terms, so no arrow is drawn by hand.
 There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
