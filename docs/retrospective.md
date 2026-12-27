@@ -65,7 +65,6 @@ So the estimates were within the reach of work like ours; the direction was what
 
 * **Do not reject a statement because it is equivalent to the goal.** Ask what it lets one estimate.
 * **Test an expectation from the literature** before a plan depends on it.
-* **Write down who decides, and why.** A change of direction needs the owner's word, and the record should name the alternative that is given up.
 * **Give the abandoned line a date for review.** The necklace came back on 19 and 20 December only as numerical evidence for the other problems.
 * **Search beyond arXiv.**
 
