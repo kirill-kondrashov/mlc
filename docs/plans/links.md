@@ -50,6 +50,14 @@ theory of the external proof for chains of satellite components.
 * Tuning maps, straightening, the theorems of McMullen, fibers, one period for the rays at a point: classical facts, proved in the external project. They contain Jaswal's results on nearly neutral cycles (`prop_9_2`), also in the theorems without size estimates.
 * Rigidity of the satellite nests with bounded periods (`dlfib_of_wave`): an argument of Kurik.
 
+**The hidden dependence, and how to remove it** (found on 2026-12-27 with `scripts/proof_path.lean`; not removed yet). `prop_9_2` (Jaswal, nearly neutral cycles) enters through two lemmas of the external project only: `MilS.exists_sheet` and `LitRen.Words.word_of_par`. Through the first one it is in the
+definition of the copies `T` itself (`Tn.dht`). Both need a classical fact without the uniform radius of `prop_9_2`:
+
+> let `z² + c` have a cycle of period `p` with multiplier `l`, `|l| = 1`, `l ≠ 1`; then there is an injective holomorphic `Ψ` near `l` with `Ψ(l) = c`, such that `z² + Ψ(λ)` has a cycle of period `p` with multiplier `λ`, and `Ψ` agrees in the unit disc with the chart of a hyperbolic component.
+
+This is due to Douady and Hubbard; the point is that the derivative of the multiplier with respect to the parameter is not `0`. It is not in `Mlc` (searched). The order: prove it, prove the two lemmas from it, and copy everything that depends on them with the new versions, as `Rigidity.lean` does for 44 theorems.
+Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).
+
 ## 4. What was tried
 
 **The owner's working hypothesis:** the last links are simple, and only hard to find, because the general theories offer too many variants. It is neither proved nor refuted. For it: both statements are short, and for the 250 primitive copies that were measured the ratio of the diameter to the

@@ -120,7 +120,7 @@ A nest is **hard** if it has infinitely many primitive levels, or is satellite f
 What would finish it is weaker than a uniform bound. If the copy K(n+1) has diameter at most C(n) times the conformal radius of the main component of K(n), it is enough that **∑ 1/C(n)² = ∞**: the
 constants may grow like √n.
 
-[A picture of the gap](docs/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf), [the inequality for nine components](docs/ns_components.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
+[A picture of the gap](docs/ns_gap.pdf) and [of the one statement that is left](docs/ns_links.pdf), [the inequality for nine components](docs/ns_components.pdf), [the dependencies that are left](docs/ns_dependencies.pdf) (in Russian) · [the plan](docs/plans/hard_nests.md) · [explicit growth: what Levin proved, and a sketch](docs/plans/explicit_growth.md)
 
 ## Build and check
 

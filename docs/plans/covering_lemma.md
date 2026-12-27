@@ -26,7 +26,7 @@ the aim is `X² ≤ C d² · W' · (W + C(D)) + C`, with an absolute constant `C
 | 4 | The maximum principle, `v ≥ b` | the product `b · v`: its energy is at most `2 (W + W')`, and `{bv > 1/2} ⊂ {v > 1/2}` | paper |
 | 5 | Assembly | The same, by Cauchy and Schwarz. Then: every proper holomorphic self-map of the half plane has the form of step 3 (finite Blaschke products; Tau Ceti has `Analysis/Complex/Conformal/BlaschkeProduct.lean`) and the general domains by the Riemann map | paper |
 
-Steps 1 and 3 are done. The next step is 2. **Stop rule:** if a step is not closed in two sessions, write here why, and tell the owner the same day.
+Steps 1 and 3 are done. The next step is 2; it is begun: `CoveringDiscs.lean` (discs that cover the half plane, every point is in at most 12) and `CoveringCircles.lean` (the values of a function on concentric circles, in place of the co-area formula) are in Lean. What is left of it: the topology of the level `{u = t}` and the test function `θ(∑ φ_i)`. **Stop rule:** if a step is not closed in two sessions, write here why, and tell the owner the same day.
 
 ## What is searched for in the libraries
 

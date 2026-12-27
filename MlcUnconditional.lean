@@ -19,6 +19,8 @@ import MlcUnconditional.Links
 import MlcUnconditional.Detached
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.CoveringArea
+import MlcUnconditional.CoveringDiscs
+import MlcUnconditional.CoveringCircles
 import MlcUnconditional.Problems
 
 /-!
@@ -56,6 +58,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `General.lean` | general lemmas that several files use |
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
 | `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
+| `CoveringDiscs.lean`, `CoveringCircles.lean` | parts of the second step: discs that cover the half plane, and the values of a function on concentric circles |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
