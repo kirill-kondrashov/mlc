@@ -25,36 +25,15 @@ open MLC.Foundations
 
 noncomputable section
 
-/-- **The preimage of a connected open set around `0` under `z ↦ exp (2πi z)`** is connected: every point of it is joined to the points of large height. -/
-theorem isPreconnected_exp_preimage {X : Set ℂ} (hXo : IsOpen X) (hXc : IsPreconnected X) {r : ℝ} (hr : 0 < r) (hrX : closedBall (0 : ℂ) r ⊆ X) : IsPreconnected {z : ℂ | exp (2 * π * I * z) ∈ X} := by
-  have hpi := Real.two_pi_pos
-  set S : Set ℂ := {z : ℂ | exp (2 * π * I * z) ∈ X} with hS
-  -- the points of large height
-  set y₀ : ℝ := -(Real.log r / (2 * π)) with hy₀
-  set Q : Set ℂ := {z | y₀ ≤ z.im} with hQ
-  have hQr : ∀ z ∈ Q, ‖exp (2 * π * I * z)‖ ≤ r := fun z hz => by
-    rw [norm_exp_two_pi, ← Real.le_log_iff_exp_le hr]
-    have h1 : y₀ * (2 * π) ≤ z.im * (2 * π) := mul_le_mul_of_nonneg_right hz hpi.le
-    have h2 : y₀ * (2 * π) = -Real.log r := by rw [hy₀]; field_simp
-    linarith
-  have hQS : Q ⊆ S := fun z hz => hrX (mem_closedBall_zero_iff.2 (hQr z hz))
-  have hQim : ∀ z : ℂ, ‖exp (2 * π * I * z)‖ ≤ r → z ∈ Q := fun z hz => by
-    rw [norm_exp_two_pi, ← Real.le_log_iff_exp_le hr] at hz
-    change -(Real.log r / (2 * π)) ≤ z.im
-    rw [neg_le, le_div_iff₀ hpi]
-    linarith
-  have hQc : IsPreconnected Q := (convex_halfSpace_im_ge y₀).isPreconnected
-  set x₀ : ℂ := (y₀ : ℂ) * I with hx₀
-  have hx₀Q : x₀ ∈ Q := by simp [hx₀, hQ]
-  -- the punctured set is path connected
-  have hY : IsPreconnected (X \ {0}) := Quadratic.IsPreconnected.diff_singleton_of_isOpen hXo hXc 0
-  have hYo : IsOpen (X \ {0}) := hXo.sdiff isClosed_singleton
-  have hp : exp (2 * π * I * x₀) ∈ X \ {0} := ⟨hQS hx₀Q, exp_ne_zero _⟩
-  have hYp : IsPathConnected (X \ {0}) := hYo.isConnected_iff_isPathConnected.1 ⟨⟨_, hp⟩, hY⟩
+/-- **The preimage of a connected open set under `z ↦ exp (2πi z)`** is connected, if it contains a connected set `Q` with all its translates: every point is joined to `Q` by a lift of a path. -/
+theorem isPreconnected_exp_preimage_of {Y : Set ℂ} (hYo : IsOpen Y) (hY : IsPreconnected Y) (hY0 : (0 : ℂ) ∉ Y) {Q : Set ℂ} (hQc : IsPreconnected Q) {x₀ : ℂ} (hx₀Q : x₀ ∈ Q) (hQS : ∀ z ∈ Q, exp (2 * π * I * z) ∈ Y)
+    (hQim : ∀ z, exp (2 * π * I * z) = exp (2 * π * I * x₀) → z ∈ Q) : IsPreconnected {z : ℂ | exp (2 * π * I * z) ∈ Y} := by
+  have hp := hQS x₀ hx₀Q
+  have hYp : IsPathConnected Y := hYo.isConnected_iff_isPathConnected.1 ⟨⟨_, hp⟩, hY⟩
   refine isPreconnected_of_forall x₀ fun z hz => ?_
-  obtain ⟨γ, hγ⟩ := hYp.joinedIn (exp (2 * π * I * z)) ⟨hz, exp_ne_zero _⟩ _ hp
+  obtain ⟨γ, hγ⟩ := hYp.joinedIn (exp (2 * π * I * z)) hz _ hp
   obtain ⟨L, hL0, hL⟩ : ∃ L : C(unitInterval, ℂ), L 0 = 2 * π * I * z ∧ ∀ t, exp (L t) = γ t := by
-    obtain ⟨L, hL⟩ := Wind.exists_continuous_log γ.toContinuousMap fun t => (hγ t).2
+    obtain ⟨L, hL⟩ := Wind.exists_continuous_log γ.toContinuousMap fun t h0 => hY0 (h0 ▸ hγ t)
     obtain ⟨n, hn⟩ := exp_eq_exp_iff_exists_int.1 (show exp (2 * π * I * z) = exp (L 0) by rw [hL 0]; exact γ.source.symm)
     refine ⟨⟨fun t => L t + n * (2 * π * I), L.continuous.add continuous_const⟩, hn.symm, fun t => ?_⟩
     change exp (L t + n * (2 * π * I)) = γ t
@@ -64,11 +43,26 @@ theorem isPreconnected_exp_preimage {X : Set ℂ} (hXo : IsOpen X) (hXc : IsPrec
   have hδc : Continuous δ := L.continuous.div_const _
   have hδe : ∀ t, exp (2 * π * I * δ t) = γ t := fun t => by rw [hδ]; simp only; rw [mul_div_cancel₀ _ two_pi_I_ne, hL]
   have h0 : δ 0 = z := by simp only [hδ, hL0]; rw [mul_div_cancel_left₀ _ two_pi_I_ne]
-  have h1 : δ 1 ∈ Q := hQim _ (by rw [hδe, γ.target]; exact hQr _ hx₀Q)
+  have h1 : δ 1 ∈ Q := hQim _ (by rw [hδe, γ.target])
   refine ⟨range δ ∪ Q, union_subset ?_ hQS, .inr hx₀Q, .inl ⟨0, h0⟩, IsPreconnected.union _ ⟨1, rfl⟩ h1 (isPreconnected_range hδc) hQc⟩
   rintro _ ⟨t, rfl⟩
-  rw [hS, mem_ofPred_eq, hδe]
-  exact (hγ t).1
+  rw [mem_ofPred_eq, hδe]
+  exact hγ t
+
+/-- **The preimage of a connected open set around `0`** under `z ↦ exp (2πi z)` is connected: every point of it is joined to the points of large height. -/
+theorem isPreconnected_exp_preimage {X : Set ℂ} (hXo : IsOpen X) (hXc : IsPreconnected X) {r : ℝ} (hr : 0 < r) (hrX : closedBall (0 : ℂ) r ⊆ X) : IsPreconnected {z : ℂ | exp (2 * π * I * z) ∈ X} := by
+  have hpi := Real.two_pi_pos
+  -- the points of large height
+  set y₀ : ℝ := -(Real.log r / (2 * π)) with hy₀
+  have hQiff : ∀ z : ℂ, y₀ ≤ z.im ↔ ‖exp (2 * π * I * z)‖ ≤ r := fun z => by
+    rw [norm_exp_two_pi, ← Real.le_log_iff_exp_le hr, hy₀, neg_le, le_div_iff₀ hpi]
+    constructor <;> intro h <;> linarith
+  have hx₀ : y₀ ≤ ((y₀ : ℂ) * I).im := by simp
+  have h := isPreconnected_exp_preimage_of (hXo.sdiff isClosed_singleton) (Quadratic.IsPreconnected.diff_singleton_of_isOpen hXo hXc 0) (fun h => h.2 rfl) (Q := {z | y₀ ≤ z.im}) (convex_halfSpace_im_ge y₀).isPreconnected hx₀
+    (fun z hz => ⟨hrX (mem_closedBall_zero_iff.2 ((hQiff z).1 hz)), exp_ne_zero _⟩) (fun z hz => (hQiff z).2 (by rw [hz]; exact (hQiff _).1 hx₀))
+  convert h using 1
+  ext z
+  exact ⟨fun hz => ⟨hz, exp_ne_zero _⟩, fun hz => hz.1⟩
 
 /-! ### The radius -/
 
