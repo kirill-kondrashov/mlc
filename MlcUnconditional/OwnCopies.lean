@@ -40,9 +40,9 @@ structure RayCopy (c : ℂ) (q : ℕ) where
   /-- a common period of the points of the graph -/
   m : ℕ
   fam : InnerFamily W Γ Θ
-  /-- the graph is a system of finitely many periodic rays, at least two at every landing point -/
+  /-- the graph is a system of finitely many periodic rays, at least two at every landing point, and the domain is bounded by rays of the same period -/
   sys : ∃ (n : ℕ) (σ : Fin n → Fin n) (θ : Fin n → ℝ) (p : ℕ), 1 ≤ n ∧ 1 ≤ p ∧ Γ = sysGraph σ θ ∧ (∀ i, ∃ k : ℤ, θ (σ i) = 2 * θ i + k) ∧ (∀ i, σ^[p] i = i) ∧
-    ∀ x ∈ W, ∃ E A, RaySystem x σ θ E A ∧ ∀ i, ∃ j, A j = A i ∧ ∀ k : ℤ, θ j ≠ θ i + k
+    RayConvex W p ∧ ∀ x ∈ W, ∃ E A, RaySystem x σ θ E A ∧ ∀ i, ∃ j, A j = A i ∧ ∀ k : ℤ, θ j ≠ θ i + k
   one_le : 1 ≤ m
   rep : ∀ x ∈ W, x ∈ MandelbrotSet → ∀ z ∈ Γ x, green_function x z = 0 → (fc x)^[m] ((fc x)^[0] z) = (fc x)^[0] z ∧ 1 < ‖deriv ((fc x)^[m]) ((fc x)^[0] z)‖
   finite : Y.Finite
@@ -132,11 +132,11 @@ theorem exists_rayCopy (hc : c ∈ MandelbrotSet) (hq : PuzzlePeriod c q) : None
     refine h1 ?_
     rw [h₀.graph_eq]
     exact ⟨i, Or.inl ((fc_zero_eq c).trans e.symm)⟩
-  obtain ⟨W, Y, hWo, hcW, hY, hcl, hYM, hYn, hWr, hsys, -⟩ := exists_convex_domain hc hθ hp hper hl hrep hcA htwo
+  obtain ⟨W, Y, hWo, hcW, hY, hcl, hYM, hYn, hWr, hsys, hconv⟩ := exists_convex_domain hc hθ hp hper hl hrep hcA htwo
   have F := raySystemInner hWo hsys (h₀.saturated_of_periodic hp hper)
   obtain ⟨y, hyY⟩ := hYn inferInstance
   exact ⟨{ W := W, Y := Y, Γ := sysGraph σ θ, Θ := SysAngle θ, ρ := ρ, m := p, fam := F, one_le := hp, finite := hY, bound := hcl, out := ⟨y, hYM y hyY⟩, rays := hWr, pos := hρ, mem := hcW
-           sys := ⟨k, σ, θ, p, hk, hp, rfl, hθ, hper, fun x hx => by
+           sys := ⟨k, σ, θ, p, hk, hp, rfl, hθ, hper, hconv, fun x hx => by
              obtain ⟨E, A', h, h1⟩ := hsys x hx
              exact ⟨E, A', h, fun i => by obtain ⟨j, h2, h3⟩ := htwo i; exact ⟨j, (h1 _ _).2 h2, h3⟩⟩⟩
            rep := fun x hx _ z hz hG0 => by

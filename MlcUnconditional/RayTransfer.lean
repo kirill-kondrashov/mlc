@@ -72,7 +72,7 @@ lemma countable_diff (C : RayCopy c q) : {x | x ∈ C.carrier ∧ ¬ ∀ n, x �
 /-- **Two copies have few common points.** -/
 theorem countable_inter {c₁ : ℂ} {q₁ : ℕ} (C₁ : RayCopy c₁ q₁) (hq₁ : 1 ≤ q₁) :
     ∃ P, ∀ (c₂ : ℂ) (q₂ : ℕ) (C₂ : RayCopy c₂ q₂), c₂ ∈ MandelbrotSet → P < q₂ → ¬ PuzzlePeriod c₂ q₁ → (C₁.carrier ∩ C₂.carrier).Countable := by
-  obtain ⟨k, σ, θ, p, hk, hp, hΓ, hθ, hper, hsys⟩ := C₁.sys
+  obtain ⟨k, σ, θ, p, hk, hp, hΓ, hθ, hper, -, hsys⟩ := C₁.sys
   refine ⟨p, fun c₂ q₂ C₂ hc₂ hP hno => ((C₁.countable_diff).union C₂.countable_diff).mono fun x ⟨h1, h2⟩ => ?_⟩
   by_cases hx₁ : ∀ n, x ∈ C₁.para n
   swap

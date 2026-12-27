@@ -33,22 +33,7 @@ variable {S : Set ℂ} {c : ℂ}
 /-- **A roomy nest with constants of divergent sum shrinks to its center.** -/
 theorem kernel_eq_of_roomy (D : ConnectedNest S c) {κ : ℕ → ℝ} (hκ : ∀ n, 0 ≤ κ n) (hdiv : ¬ Summable κ) (h : Roomy D κ) : D.kernel = {c} := by
   have hanti : Antitone fun n => closure (D.piece n) := antitone_nat_of_succ_le D.closure_nested
-  have hmeas : ∀ n, MeasurableSet (closure (D.piece n)) := fun n => isClosed_closure.measurableSet
-  have hdisj : Pairwise (Function.onFun Disjoint fun n => closure (D.piece n) \ closure (D.piece (n + 1))) := by
-    have key : ∀ m n, m < n → Disjoint (closure (D.piece m) \ closure (D.piece (m + 1))) (closure (D.piece n) \ closure (D.piece (n + 1))) :=
-      fun m n hmn => disjoint_left.2 fun z hz hz' => hz.2 (hanti hmn hz'.1)
-    intro m n hmn
-    rcases lt_or_gt_of_ne hmn with h | h
-    · exact key m n h
-    · exact (key n m h).symm
-  have hv : ∑' n, volume (closure (D.piece n) \ closure (D.piece (n + 1))) ≠ ⊤ := by
-    rw [← measure_iUnion hdisj fun n => MeasurableSet.diff (hmeas n) (hmeas _)]
-    exact ((measure_mono (iUnion_subset fun n => sdiff_subset.trans (hanti (Nat.zero_le n)))).trans_lt (D.compact_closure 0).measure_lt_top).ne
-  refine (D.tendsto_diam_closure_piece_iff).1 (tendsto_zero_of_divergent (fun m n hmn => diam_mono (hanti hmn) (D.compact_closure m).isBounded) (fun n => diam_nonneg) hv hκ hdiv fun n => (h n).trans ?_)
-  refine (measure_mono fun z hz => ?_).trans (measure_union_le _ _)
-  by_cases h1 : z ∈ closure (D.piece (n + 1))
-  · exact .inr ⟨h1, hz.2⟩
-  · exact .inl ⟨hz.1, h1⟩
+  exact (D.tendsto_diam_closure_piece_iff).1 (tendsto_zero_of_room hanti D.compact_closure (fun m n hmn => diam_mono (hanti hmn) (D.compact_closure m).isBounded) (fun n => diam_nonneg) hκ hdiv h)
 
 /-- A nest that shrinks has a subnest that is roomy with all constants `1`. -/
 theorem exists_roomy (D : ConnectedNest S c) (hD : ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n, N ≤ n → closure (D.piece n) ⊆ ball c ε) : ∃ D' : ConnectedNest S c, Roomy D' fun _ => 1 := by
@@ -67,22 +52,7 @@ theorem exists_roomy (D : ConnectedNest S c) (hD : ∀ ε : ℝ, 0 < ε → ∃ 
   have e1 : closure (D.piece (s (n + 1))) ⊆ ball c (ρ / 8) := hout _
   have e2 : closure (D.piece (s (n + 2))) ⊆ ball c (ρ / 8) := (closure_mono (hanti (hg (s (n + 1))))).trans e1
   have e3 : diam (closure (D.piece (s (n + 1)))) ≤ ρ / 4 := (diam_mono e1 isBounded_ball).trans ((diam_ball (by positivity)).trans (by linarith))
-  -- a disc of radius `ρ / 4` beside the small one
-  have e4 : ball (c + (ρ / 2 : ℝ)) (ρ / 4) ⊆ closure (D.piece (s n)) \ closure (D.piece (s (n + 2))) := fun z hz => by
-    have h1 : dist (c + (ρ / 2 : ℝ)) c = ρ / 2 := by rw [dist_eq_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
-    have h2 := mem_ball.1 hz
-    refine ⟨subset_closure (hin _ (mem_ball.2 ?_)), fun h => ?_⟩
-    · linarith [dist_triangle z (c + (ρ / 2 : ℝ)) c]
-    · have h3 := mem_ball.1 (e2 h)
-      linarith [dist_triangle_left (c + (ρ / 2 : ℝ)) c z]
-  refine le_trans ?_ (measure_mono e4)
-  have e5 : 1 * diam (closure (D.piece (s (n + 1)))) ^ 2 ≤ (ρ / 4) ^ 2 * Real.pi := by
-    have := pow_le_pow_left₀ diam_nonneg e3 2
-    nlinarith [Real.pi_gt_three, sq_nonneg (ρ / 4)]
-  refine (ENNReal.ofReal_le_ofReal e5).trans (le_of_eq ?_)
-  rw [Complex.volume_ball, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by positivity)]
-  congr 1
-  exact ENNReal.ofReal_coe_nnreal (p := NNReal.pi)
+  exact room_of_ball hρ ((hin _).trans subset_closure) e2 diam_nonneg e3
 
 /-- **What is left, without the external project.** -/
 def DetachedLink : Prop :=

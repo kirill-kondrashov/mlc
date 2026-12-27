@@ -78,6 +78,8 @@ MAIN = {
     "MLC.Quadratic.rayNecklace_iff_locallyConnected": "NS by rays ⇔ MLC, without the external project",
     N + "small_of_gap": "large gap in the periods ⇒ small copy, without the external project",
     N + "locallyConnectedAt_of_fast": "fast levels ⇒ l.c., without the external project",
+    N + "locallyConnectedSpace_iff_rayCoreLink": "what is left, by rays ⇔ MLC, without the external project",
+    N + "locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
     Q + "RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
     "MLC.Quadratic.RayCopy.exists_two_centers": "the angles of a copy are near two angles",

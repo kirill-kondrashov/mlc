@@ -1,5 +1,6 @@
 import MlcUnconditional.Compactness
 import MlcUnconditional.Necklace
+import MlcUnconditional.RayCore
 
 /-!
 # The links to the external proof, one by one
@@ -202,6 +203,9 @@ theorem primitiveLink_of_amplification (h31 : Height.Theorem31) : PrimitiveLink 
 
 /-- The necklace statement, by the two links. -/
 theorem statement_by_links : Statement := statement_of_links primitiveLink satelliteLink
+
+/-- **A test of the statement by rays**: `RayCoreLink` (`RayCore.lean`) is true, by the external proof. -/
+theorem rayCoreLink : RayCoreLink := locallyConnectedSpace_iff_rayCoreLink.1 (Dictionary.M_eq ▸ mandelbrot_locallyConnected)
 
 end
 

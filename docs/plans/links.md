@@ -71,6 +71,11 @@ up to a finite set, in two small discs, and the copy is connected. Searched for 
 **Large copies, without anything external** (`GapCopies.lean`, `small_of_gap`; plan and proof: [`gap_copies.md`](gap_copies.md)). For the copies by rays: a copy of period `q ≥ Q(D, δ)` at `c` has diameter `< δ`, if `c` has no puzzle period between `D` and `q`. This contains `finite_large` (`D = 1`) and the fast levels, with 0 lines of the external project,
 no tuning maps, and no difference between primitive and satellite copies. New tool: a deep parameter piece of a copy of period `q` contains no parameter ray of a period `< q` (`RayCopy.no_ray`).
 
+**The core and the link by rays** (`RayCore.lean`). `RayCore c`: the puzzle periods of `c` have no bound, and for some `k` the next period after `p` is always `< coreQ p k`. Off the core `M` is locally connected (`locallyConnectedAt_of_not_core`), with 0 external lines. `RayCoreLink`: at every `c` of the core there are nested copies `K_n`, pieces `P_n` of them and
+`κ_n ≥ 0`, `∑ κ_n = ∞`, with `κ_n · diam(K_{n+1})² ≤ area(cl P_n ∖ cl P_{n+2})`. **`locallyConnectedSpace_iff_rayCoreLink`**: equivalent to MLC, 0 external lines. For the area between the copies themselves only one direction is proved (`locallyConnectedAt_of_room`).
+The core by rays is larger than the core of `CoreLink`: the satellite nests with long bounded windows are in it, because the rigidity theorem is not used. So the open part is now one statement in our own words, and Kurik's rigidity is a special case that can be proved separately (it would make the core smaller).
+As a test: the statement follows from the external proof (`rayCoreLink` in `Links.lean`).
+
 **A consequence that MLC does not give** (`Decay.lean`): room with one constant at all levels gives geometric decay, `diam(K_n)² ≤ (1 + C) θⁿ diam(M)²`, `C = 2π/κ`, `θ = C/(1 + C)`.
 
 Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).
