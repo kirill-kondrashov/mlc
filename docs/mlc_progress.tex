@@ -97,7 +97,8 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
      By compactness NS holds if and only if for every \(\delta>0\) only finitely many copies of all levels have diameter at least \(\delta\) (\texttt{Necklace.statement\_iff\_finite}), and the satellite nests shrink if and only if one estimate,
      uniform in the levels before, holds (\texttt{Necklace.satellite\_iff\_uniform}). A model shows that the topological properties of the tuning maps do not imply this estimate (\texttt{Necklace.Model.exists\_model}).
      A nest shrinks if for infinitely many levels the next copy is well inside a univalent disc without the roots of the levels before (\texttt{Necklace.shrinks\_of\_charts}). An explicit exponential condition on the periods is a theorem of Levin
-     (arXiv:0710.4406); a polynomial one is only a sketch here (\texttt{docs/plans/explicit\_growth.md}).
+     (arXiv:0710.4406); a polynomial one is only a sketch here (\texttt{docs/plans/explicit\_growth.md}). The inequality of Levin for rays that are broken on one side is proved without the external project (\texttt{one\_sided\_inequality}).
+     The two size estimates enter as two separate hypotheses, weakened to the nests that are not treated here (\texttt{Necklace.statement\_of\_links}, \texttt{docs/plans/links.md}).
      The satellite nests that grow at a rate between the two, and the nests with infinitely many primitive levels and no fast ones, are open.}
   \rec{NS and MLC without hypotheses}{\texttt{Necklace.necklace}, \texttt{MLC.mandelbrotSet\_locallyConnected}\recsep \texttt{Necklace.lean}\recsep \textbf{uses the estimates}}
     {The hypotheses of the criterion are theorems of the external proof.}

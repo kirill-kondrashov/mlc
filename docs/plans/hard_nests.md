@@ -122,6 +122,8 @@ writing of this work."
 
 ## 8. Next
 
+The list of what the necklace statement takes from the external proof, and how weak each link is, is in [`links.md`](links.md).
+
 1. Done: fast levels of every type (section 4b). So for every hard nest that is left there is a number `k` such that after each word `v` the period of the next level is less than `Q(v, k)`: only finitely many types to choose from.
 2. Primitive levels in general: we need less than Jaswal proves, a divergent sum and not a uniform bound. Find whether the weaker aim has a shorter proof from Kahn's theorem with an explicit `M(p)`, together with the transfer from the dynamical to the parameter plane.
 3. Satellite levels with growth between slow and fast. By section 4c this is the estimate `Uniform` for the satellite types, for `q` up to a multiple of the period `n` of the word before. The fast case with an explicit bound is in [`explicit_growth.md`](explicit_growth.md): the exponential condition is a theorem of Levin, a polynomial one, `q (p/q)² ≥ C n²`, is sketched there and not proved.

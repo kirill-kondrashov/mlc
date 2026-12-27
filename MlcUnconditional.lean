@@ -13,6 +13,9 @@ import MlcUnconditional.LargeCopies
 import MlcUnconditional.Compactness
 import MlcUnconditional.CompactnessModel
 import MlcUnconditional.DeepLevels
+import MlcUnconditional.StripInequality
+import MlcUnconditional.BrokenRays
+import MlcUnconditional.Links
 import MlcUnconditional.Problems
 
 /-!
@@ -43,6 +46,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `Compactness.lean` | the necklace statement is uniform in the copies; the satellite nests shrink if and only if one uniform estimate holds; one bound for each level |
 | `CompactnessModel.lean` | a model with all the soft properties of the tuning maps in which a nest does not shrink: compactness alone is not enough |
 | `DeepLevels.lean` | a nest shrinks if for infinitely many levels the copy is well inside a univalent disc without the roots of the levels before; the same with functions of bounded energy |
+| `StripInequality.lean` | the inequality for an invariant strip at a repelling fixed point of an entire function; the common part of the inequalities of Yoccoz, of Levin and of the loops in Jaswal's proof; imports nothing of the external project |
+| `BrokenRays.lean` | the one-sided inequality for a ray that is broken on one side, for parameters off `M` (Levin); imports nothing of the external project |
+| `Links.lean` | the two places where the necklace statement needs the external size estimates, as two separate hypotheses, weakened |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
 | `Problems.lean` | so the two open inputs of the old root theorem are satisfied |
@@ -108,6 +114,11 @@ end MLC
 #print axioms MLC.Necklace.shrinks_of_discs
 #print axioms MLC.Necklace.shrinks_of_charts
 #print axioms MLC.Necklace.shrinks_of_energy
+#print axioms MLC.Quadratic.strip_inequality
+#print axioms MLC.Quadratic.one_sided_inequality
+#print axioms MLC.Necklace.statement_of_links
+#print axioms MLC.Necklace.primitiveLink
+#print axioms MLC.Necklace.satelliteLink
 #print axioms MLC.Necklace.shrinks_of_rings
 #print axioms MLC.Necklace.locallyConnected_of_divergentRings
 #print axioms MLC.Necklace.divergentRings_iff

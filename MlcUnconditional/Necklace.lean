@@ -1,6 +1,7 @@
 import Mlc.Research.CopyChains
 import MLC.Main
 import MlcUnconditional.Frontier
+import MlcUnconditional.SizesApart
 
 /-!
 # The necklace statement holds for the Mandelbrot set
@@ -46,7 +47,7 @@ lemma fat_of_radius {A : Set M} {H : Set ℂ} {b : ℂ} {ψ : ℂ → ℂ} (hψ 
 
 /-- **Primitive levels are fat** (Jaswal, the size of primitive copies). -/
 theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satellite (l n) → Fat κ l n := by
-  obtain ⟨C, hC⟩ := facts.primitive
+  obtain ⟨C, hC⟩ := Bd.Apart.primitive
   have hD : 0 < |C| + 1 := by positivity
   refine ⟨Real.pi / (4 * (|C| + 1) ^ 2), by positivity, fun l n hn => ?_⟩
   obtain ⟨ψ, hψ⟩ := tuning.unif (T.pre l (n + 1))
@@ -58,7 +59,7 @@ theorem fat_primitive : ∃ κ > 0, ∀ (l : ℕ → T.P) (n : ℕ), ¬ T.satell
 
 /-- **Satellite levels at weak records are fat** (Jaswal, the size of satellite copies): the period is `≥ p₀` and not smaller than any earlier one. -/
 theorem fat_record : ∃ κ > 0, ∃ p₀ : ℕ, ∀ l : ℕ → T.P, (∀ n, T.satellite (l n)) → ∀ n, 1 ≤ n → p₀ ≤ T.period (l n) → (∀ k < n, T.period (l k) ≤ T.period (l n)) → Fat κ l n := by
-  obtain ⟨rot, θ, C, p₀, hθ, -, hrec⟩ := facts.record
+  obtain ⟨rot, θ, C, p₀, hθ, -, hrec⟩ := Bd.Apart.record
   have hD : 0 < |C| + 1 := by positivity
   refine ⟨Real.pi / (4 * (|C| + 1) ^ 2), by positivity, p₀, fun l hs n hn hp hr => ?_⟩
   obtain ⟨ψ, hψ⟩ := tuning.unif (T.pre l n)
@@ -110,7 +111,7 @@ diameter of the copy) holds for the primitive copies, by the external estimate. 
 theorem finite_large_primitive : ∀ ε > 0,
     {w : {w : List T.P // ∃ v i, ¬ T.satellite i ∧ w = v ++ [i]} |
       ε ≤ diam ((↑) '' T.copy w.1 : Set ℂ)}.Finite := by
-  obtain ⟨C, hC⟩ := facts.primitive
+  obtain ⟨C, hC⟩ := Bd.Apart.primitive
   set D := |C| + 1 with hD
   have hD0 : 0 < D := by positivity
   choose ψ hψ using tuning.unif
