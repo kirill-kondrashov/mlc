@@ -31,8 +31,12 @@ Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [pro
 
 ## 2. The proof graph
 
-**Interactive:** [the proof spine of the library, with every declaration](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/) ·
-[the necklace proof](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/necklace.html) (online after the merge into `main`; until then open [`docs/necklace_graph.html`](docs/necklace_graph.html) in a browser)
+[![The graph of the necklace proof](docs/necklace_graph.png)](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)
+
+**[Open the interactive graph](https://htmlpreview.github.io/?https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/necklace_graph.html)**: click a statement to see what it says and what it rests on.
+There is also [the proof spine of the whole library](https://kirill-kondrashov.github.io/mlc/mlc_conjecture/), with every declaration.
+
+In short:
 
 ```mermaid
 flowchart TD
