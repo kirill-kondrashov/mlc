@@ -62,6 +62,9 @@ MAIN = {
     N + "diam_le_den": "prime copy in a p/q-limb: ≤ 9/q",
     N + "accumulation": "large copies accumulate on a bad nest",
     N + "shrinks_of_tame": "fast levels of a tame family ⇒ shrinks",
+    N + "shrinks_of_separated": "separated fast levels ⇒ shrinks",
+    N + "log_le_energy": "energy ≥ log(b/a)/2π",
+    N + "Separated": "OPEN: separating functions of bounded energy",
     N + "root_mem_of_meets": "a root separates two copies",
     N + "sierpinski": "theorem of Sierpiński on continua",
     N + "finite_large_of_statement": "NS ⇒ finitely many large copies",
@@ -77,7 +80,7 @@ MAIN = {
 # Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
 KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
 KURIK_NAMES = {N + "rigidity_of_satellite"}
-OPEN = {N + "DivergentFat", N + "DivergentRings"}
+OPEN = {N + "DivergentFat", N + "DivergentRings", N + "Separated"}
 
 
 def load(path: str | None) -> dict:

@@ -64,9 +64,7 @@ taken from the literature. New is that the hypothesis is proved in Lean, with a 
 * `shrinks_of_tame`: nests with fast levels from a family that does not accumulate on such a nest shrink. `tame_of_avoid`: it is enough that every prime copy has a neighbourhood that contains only finitely many copies of the family.
 * `finite_large_of_statement`: NS implies that only finitely many prime copies are large. The other implication is not known to us without more levels.
 
-**What is missing for all primitive types.** Prime copies `K_k` outside a copy `C`, of diameter `≥ δ`, that accumulate on the intersection of a bad nest inside `C`. To exclude them one needs annuli of modulus `≥ μ > 0` that separate `K_k` from `C`:
-then `dist(K_k, C) ≥ c(μ) diam K_k`. Such annuli should come from the tubing of the Mandelbrot-like family of `C` (Douady and Hubbard; Lyubich), where the first exit from the fundamental annulus gives a set of bounded hyperbolic size. This needs
-holomorphic motions over the parameter disc and is a large formalization; the plan is ours and is not checked. It is the shrinking of decorations (Dudko, *The decoration theorem*, on paper; from memory, not read).
+**What is missing for all primitive types** is in [`separating_rings.md`](separating_rings.md): separating functions of bounded energy. The step from them to the theorem is in Lean (`MlcUnconditional/Separators.lean`).
 
 ## 5. Topology and K-theory (the owner's question)
 

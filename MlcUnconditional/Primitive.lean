@@ -395,12 +395,12 @@ theorem tame_of_avoid {S : Set T.P} (h : ∀ j, ∃ G : Set M, IsOpen G ∧ T.co
 theorem finite_large_of_statement (h : Statement) {δ : ℝ} (hδ : 0 < δ) : {i : T.P | δ ≤ diam (T.copy [i])}.Finite := by
   simpa using finite_large_of_tame (S := univ) (fun l hl => absurd (h l) hl) hδ
 
-/-- **Nests with fast levels from a tame family shrink**: for every `k` one level of the family with period at least `Q (the levels before) k` is enough. The types may be primitive. -/
-theorem shrinks_of_tame {S : Set T.P} (hS : Tame S) : ∃ Q : List T.P → ℕ → ℕ, ∀ l : ℕ → T.P, (∀ k, ∃ m, l m ∈ S ∧ Q (T.pre l m) k ≤ T.period (l m)) →
-    Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) := by
+/-- Nests with fast levels from a family with finitely many large copies shrink. -/
+theorem shrinks_of_finite_large {S : Set T.P} (hS : ∀ δ > 0, {i ∈ S | δ ≤ diam (T.copy [i])}.Finite) : ∃ Q : List T.P → ℕ → ℕ, ∀ l : ℕ → T.P,
+    (∀ k, ∃ m, l m ∈ S ∧ Q (T.pre l m) k ≤ T.period (l m)) → Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) := by
   have key : ∀ (v : List T.P) (k : ℕ), ∃ Q : ℕ, ∀ i ∈ S, Q ≤ T.period i → diam (T.copy (v ++ [i])) < 1 / ((k : ℝ) + 1) := fun v k => by
     obtain ⟨δ, hδ, h⟩ := exists_small v (ε := 1 / ((k : ℝ) + 1)) Nat.one_div_pos_of_nat
-    obtain ⟨Q, hQ⟩ := ((finite_large_of_tame hS hδ).image T.period).bddAbove
+    obtain ⟨Q, hQ⟩ := ((hS δ hδ).image T.period).bddAbove
     refine ⟨Q + 1, fun i hi hQi => h i (not_le.1 fun h' => ?_)⟩
     have := hQ (mem_image_of_mem T.period (show i ∈ {i ∈ S | δ ≤ diam (T.copy [i])} from ⟨hi, h'⟩))
     omega
@@ -410,5 +410,10 @@ theorem shrinks_of_tame {S : Set T.P} (hS : Tame S) : ∃ Q : List T.P → ℕ �
   refine ⟨m + 1, ?_⟩
   rw [T.pre_add]
   exact hQ _ k _ h1 h2
+
+/-- **Nests with fast levels from a tame family shrink**: for every `k` one level of the family with period at least `Q (the levels before) k` is enough. The types may be primitive. -/
+theorem shrinks_of_tame {S : Set T.P} (hS : Tame S) : ∃ Q : List T.P → ℕ → ℕ, ∀ l : ℕ → T.P, (∀ k, ∃ m, l m ∈ S ∧ Q (T.pre l m) k ≤ T.period (l m)) →
+    Tendsto (fun n => diam (T.copy (T.pre l n))) atTop (𝓝 0) :=
+  shrinks_of_finite_large fun _ hδ => finite_large_of_tame hS hδ
 
 end MLC.Necklace
