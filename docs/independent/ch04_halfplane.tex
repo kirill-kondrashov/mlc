@@ -1,0 +1,101 @@
+\section{Arcs in the half plane}\label{sec:halfplane}
+A homotopy class of arcs between two holes of a plane domain is a pair of intervals on the boundary of the universal cover. So the width of a class is a number that belongs to four points of the line, and all estimates of classes are estimates of cross ratios. In this section we collect them.
+
+\subsection{Two intervals}
+For disjoint compact intervals $I,J\subset\R$ let $\mathcal P(I,J)$ be the family of the sets $T\subset\Hp$ whose closure meets $I$ and $J$. Let $g$ be the distance of $I$ and $J$, $m=\min(|I|,|J|)$, and $u$ the midpoint of the gap.
+\begin{theorem}[\stL{} \lean{le_width_halfCircles}, \lean{width_pairArcs_le}]\label{thm:pair}
+\[\frac1\pi\log\frac mg\le\W(\mathcal P(I,J))\le\frac1\pi\log\Bigl(4+\frac{8m}g\Bigr)+8\pi .\]
+The lower bound holds already for the half circles with centre $u$ and radii in $(g,m)$.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Let $m>g$. A half circle $|z-u|=r$, $z\in\Hp$, with $g<r<m$ has its ends in $I$ and $J$. Let $\rho$ be admissible for these half circles. By Cauchy and Schwarz $1\le\bigl(\int_0^\pi\rho\,r\,d\theta\bigr)^2\le\pi r\int_0^\pi\rho^2r\,d\theta$. Divide by $\pi r$ and integrate over $r$: $\int\rho^2\ge\frac1\pi\log\frac mg$.
+
+\emph{Upper bound.} Let $r=g/2$, $R=g/2+m$, $u=0$. The set $T$ comes to a point $x\le-r$ and to a point $y\ge r$, and one of the two has modulus at most $R$. On $\{r/2<|z|<2R\}$ take $\rho_1=\frac1{\pi|z|}$, whose square has integral $\frac1\pi\log\frac{4R}r$ over the half ring. If $T$ stays in this half ring, its argument takes all values in $(0,\pi)$, so its $\rho_1$-length is at least $1$. If $T$ leaves it inwards, $T$ crosses the half ring $\{r/2<|z|<r\}$; if it leaves it outwards, it crosses $\{R<|z|<2R\}$, because one end has modulus at most $R$ and at least $r$. By Lemma~\ref{lem:local} each of these two families has width at most $\pi\cdot4$. The sum is the assertion, with $4R/r=4+8m/g$.
+\end{proof}
+So up to an absolute additive constant the width of a pair is $\frac1\pi\log(1+m/g)$.
+
+\begin{theorem}[Non-crossing, \stL{} \lean{width_le_of_interleaved}]\label{thm:noncross}
+Let $I_1<I_2<I_3<I_4$ be disjoint compact intervals. Then $\W(\mathcal P(I_1,I_3))\le8$ or $\W(\mathcal P(I_2,I_4))\le8$.
+\end{theorem}
+\begin{proof}
+Every connected set that joins $I_1$ and $I_3$ in $\Hp$ separates $I_2$ from $I_4$. If both families were wide, each arc of one would cross each arc of the other. In quantitative form: normalize by a similarity such that the shorter of $I_2$ and $I_3$, say $I_2$, has length $1$. Both ends of the gap between $I_1$ and $I_3$ are at a distance at least $1$. An arc from $I_1$ to $I_3$ either stays within a bounded distance of $I_2$, where the constant metric is admissible, or goes away, where Lemma~\ref{lem:local} applies. Dually for $I_3$ and the arcs from $I_2$ to $I_4$. A comparison of the two cases gives the constant $8$; the computation is in the Lean file.
+\end{proof}
+\begin{theorem}[Marked line, \stL{} \lean{thin_thick}; after~{\cite[Theorem 3.7]{KL26}}]\label{thm:marked}
+Let $I_0<\dots<I_{n-1}$, $n\ge3$, be disjoint compact intervals, $W_{ij}=\W(\mathcal P(I_i,I_j))$, and $W_i$ the width of the arcs from $I_i$ to the union of the others. The pairs with $W_{ij}>8$ do not cross, there are at most $2n-3$ of them, and
+\[\sum_iW_i\le2\sum_{W_{ij}>8}W_{ij}+8n^2 .\]
+\end{theorem}
+\begin{proof}
+The first statement is Theorem~\ref{thm:noncross}. Non-crossing pairs of $n$ points on a circle are the sides and some diagonals of a polygon, at most $n+(n-3)$. By subadditivity $W_i\le\sum_jW_{ij}$, and at most $n^2$ ordered pairs have $W_{ij}\le8$.
+\end{proof}
+
+\subsection{Deep geodesics}
+The geodesic of $\Hp$ with ends $x<x'$ is the half circle over $[x,x']$.
+\begin{definition}\label{def:deep}
+Let $\Lambda\ge1$, $I=[a,b]$, $J=[c,d]$, $b<c$, $x\in I$, $x'\in J$. The pair $(x,x')$ is \emph{deep} if
+\[\Lambda(c-b)(x'-x)<(b-x)(x'-c)\quad\text{and}\quad\Lambda(x'-x)(d-a)<(x-a)(d-x').\]
+\end{definition}
+These are conditions on cross ratios, so they are invariant under real Möbius maps. Let $\Omega_\Lambda(I,J)\subset\Hp$ be the union of the geodesics whose ends are a deep pair.
+\begin{lemma}[\stL{} \lean{not_interleave}]\label{lem:interleave}
+Let $(I,J)\ne(I',J')$ be two pairs of intervals from a family of pairwise disjoint compact intervals. The ends of a deep pair of $(I,J)$ and of a deep pair of $(I',J')$ do not interleave.
+\end{lemma}
+\begin{proof}
+Let $x<y<x'<y'$, $x\in I=[a,b]$, $x'\in J=[c,d]$, $y\in I'=[a',b']$, $y'\in J'=[c',d']$. From the first inequality and $b-x\le x'-x$, $x'-c\le x'-x$ one gets $c-b<x'-c$ and $c-b<b-x$; from the second one, $x'-x<d-x'$ and $x'-x<x-a$. The same holds for $(I',J')$ and $y,y'$.
+
+\emph{Four different intervals.} Then $I<I'<J<J'$. The gap between $I'$ and $J'$ contains $J$, and the gap between $I$ and $J$ contains $I'$. So
+\[c'-b'>d-c\ge x'-c>c-b>b'-a'\ge b'-y>c'-b' .\]
+
+\emph{$I'=I$.} Then $J<J'$ and $J$ is in the gap between $I$ and $J'$. So $d-x'>x'-x>b-y>c'-b>d-x'$.
+
+\emph{$J'=J$} is the mirror image. \emph{$I'=J$.} Then $x',y\in J$ and $J<J'$, so $y-c>y'-y>d-x'>x'-x>y-c$. In all cases we have a contradiction.
+\end{proof}
+\begin{corollary}[\stL{} \lean{regions_disjoint}]\label{cor:regions}
+$\Omega_\Lambda(I,J)\cap\Omega_\Lambda(I',J')=\emptyset$ for different pairs.
+\end{corollary}
+\begin{theorem}[Shallow arcs, \stL{} \lean{width_shallow_le}]\label{thm:shallow}
+The arcs between $I$ and $J$ that have points $x\in I$, $x'\in J$ in their closure that are not a deep pair have width at most $C(\Lambda)$.
+\end{theorem}
+\begin{proof}
+If the first inequality fails, then with $s=b-x$, $t=x'-c$, $g=c-b$ we have $st\le\Lambda g(s+t+g)$, so $\min(s,t)\le C\Lambda g$. The arc is then an arc of a pair of intervals of which the shorter one has length at most $C\Lambda g$ and the gap is $g$. By Theorem~\ref{thm:pair} the width is at most $\frac1\pi\log(4+8C\Lambda)+8\pi$. The second inequality is the first one after a Möbius map that exchanges the two gaps.
+\end{proof}
+So all arcs of a wide class, up to a bounded width, have ends that are a deep pair. This will be used in this form: \emph{a deep pair of $(I,J)$ is not linked with the common perpendicular of two other intervals $M,M'$, if $\{M,M'\}$ does not separate $I$ from $J$} (\stL{} \lean{Deep.not_links_ortho}).
+
+\subsection{Marked covers}
+Let $Y$ be a plane domain and $Q\colon\Hp\to Y$ a holomorphic covering whose deck transformations are real Möbius maps. A \emph{mark} over a hole $K$ of $Y$ is a component $I$ of the set of the points of $\R$ near which $Q$ tends to $K$.
+\begin{theorem}[\stL{} \lean{exists_markedCover}]\label{thm:marks}
+Let $Y$ be a bounded plane domain with at least three holes $K_i$, each with a ring in $Y$ around it. Then there is such a covering $Q$, with infinity over a hole that can be prescribed. Over every other hole there is a mark. Marks are bounded intervals with disjoint closures, and the deck transformations permute them.
+\end{theorem}
+\begin{proof}
+The covering by the disc is obtained by Koebe's method: among all holomorphic maps $P$ from the disc to $Y$, coverings over their images of a suitable kind, with $P(0)=y_0$, minimize $|P'(0)|$; if $P$ is not a covering of $Y$, a square root gives a better one (\lean{exists_discCov}). The annular cover of $Y$ for a loop around $K_i$ is a strip or a half plane with the translation by $1$; since there is a ring around $K_i$, and $K_i$ is not a point or the cover is a half plane, the edge of the strip lies over $K_i$. A logarithm changes the strip to $\Hp$ with the dilation $z\mapsto lz$, and $(0,\infty)$ lies over $K_i$. Every covering of $Y$ by $\Hp$ differs from this one by a real Möbius map $m$, and $m((0,\infty))$ is a mark.
+\end{proof}
+\begin{definition}
+A \emph{class} of arcs in $Y$ is a pair $\{I,J\}$ of different marks, up to deck transformations. An arc $T\subset Y$ \emph{belongs} to it if $T\supset Q(S)$ for an arc $S\in\mathcal P(I,J)$ on which $Q$ is injective. We write $\W(\alpha)$ for the width of the arcs that belong to $\alpha$, and $\hat\W(\alpha)=\W(\mathcal P(I,J))$.
+\end{definition}
+\begin{theorem}[\stL]\label{thm:class}
+\textup{(a)} A simple path in $Y$ between two holes belongs to a class of marks over them, or its lift returns to the mark where it starts.
+
+\textup{(b)} $\W(\alpha)\le\hat\W(\alpha)\le\W(\alpha)+\frac1\pi\log768+8\pi$.
+
+\textup{(c)} $Q$ is injective on $\Omega_\Lambda(I,J)$ for every pair of marks, and the sets $Q(\Omega_\Lambda(I,J))$ are disjoint for different classes.
+\end{theorem}
+\begin{proof}
+(a) By compactness of the annular cover near its edge the lift of the end of the path that tends to $K$ has in its closure a point of the closed interval $\bar I$ for some mark $I$ over $K$. (c) follows from Corollary~\ref{cor:regions}, because a deck transformation takes a pair of marks to a pair of marks. The first inequality in (b) is Theorem~\ref{thm:push}. For the second one take the half circles of Theorem~\ref{thm:pair} with radii in $(4g,m/16)$. They lie in $\Omega_1(I,J)$, so their images are arcs of $\alpha$, and the width of the images is at least $\frac1\pi\log\frac m{64g}$ by (c) and Theorem~\ref{thm:map}. The upper bound of Theorem~\ref{thm:pair} exceeds this by at most $\frac1\pi\log768+8\pi$.
+\end{proof}
+In Lean: (a) is \lean{mem_classArcs_of_path}, (b) is \lean{MarkedCover.width_classArcs}, (c) is \lean{MarkedCover.injOn_region} and \lean{MarkedCover.disjoint_image_region}. The theorem has the role of the canonical rectangles of Thurston and Kahn: $Q(\Omega_1(I,J))$ is an embedded region that carries all but a bounded part of the width of the class, and the regions of different classes are disjoint. We use two consequences.
+\begin{corollary}\label{cor:cover}
+Let $p\colon Y'\to Y$ be a covering and let $\alpha'$ be a lift of the class $\alpha$. Then $|\W(\alpha')-\W(\alpha)|\le C$ with an absolute constant.
+\end{corollary}
+\begin{proof}
+Both classes are the same pair of marks in $\Hp$.
+\end{proof}
+\begin{corollary}[Superadditivity, \stP]\label{cor:super}
+Let $\alpha_1,\dots,\alpha_k$ be different classes in $Y$. Then $\sum_i\W(\alpha_i)\le\W(\bigcup_i\alpha_i)+Ck$.
+\end{corollary}
+\begin{proof}
+The images of the half circles of the classes are families in disjoint open sets $V_i$. If $\rho$ is admissible for the union of these families, $\rho|_{V_i}$ is admissible for the $i$-th one. So the widths of the families add. The width of the $i$-th is at least $\W(\alpha_i)-C$.
+\end{proof}
+\begin{lemma}[Classes that cross themselves, \stP]\label{lem:selfcross}
+Let $I,J$ be marks and let some deck transformation $g$ satisfy: $I,J,gI,gJ$ are four different marks and $\{gI,gJ\}$ separates $I$ from $J$. Then $\hat\W(I,J)\le8$.
+\end{lemma}
+\begin{proof}
+The two pairs have the same width, and Theorem~\ref{thm:noncross} applies; one of the four intervals may contain infinity, which is changed by a Möbius map.
+\end{proof}

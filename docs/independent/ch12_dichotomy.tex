@@ -1,0 +1,120 @@
+\section{The dichotomy}\label{sec:dichotomy}
+\subsection{Widths of a level}
+Let $w_a$ be the width of the annular cover of $D_0\setminus\mathcal C$ around the bush $C_a$, that is $1/h_a$, if this cover is a strip of height $h_a$ with the translation by $1$.
+\begin{lemma}[\stP{} (a), (b); \stD{} (c), {\cite[(3.23), (3.24)]{DL23}}]\label{lem:widths}
+\textup{(a)} $\frac12w_0\le w_a\le w_0$ for all $a$. \textup{(b)} Every family of arcs in $D_0\setminus\mathcal C$ that start at $C_a$ and are not trivial has width at most $w_a$. \textup{(c)} The horizontal and vertical arcs at $C_a$ in $D_0$ together have width at least $w_a-C(p)$.
+\end{lemma}
+\begin{proof}
+(a) The covering $g\colon D_1\setminus g^{-1}(\mathcal C)\to D_0\setminus\mathcal C$ maps a loop around the island of $C_{a-1}$ to a loop around $C_a$ with degree $d_a$, $d_1=2$ and $d_a=1$ for $a\ne1$. So the annular cover of $D_1\setminus g^{-1}(\mathcal C)$ around this island has width $d_aw_a$. It covers a subdomain of $D_0\setminus\mathcal C$, so $w_{a-1}\le d_aw_a$. Hence $w_1\le w_2\le\dots\le w_p=w_0\le2w_1$. (b) The lift of such an arc to the annular cover crosses the strip. The width of the arcs that cross the strip, modulo the translation, is $1/h_a$; apply Theorem~\ref{thm:push}. (c) is the statement that the canonical lamination carries all but a bounded part of the width.
+\end{proof}
+Put $K=w_0$. The theorem of this section is the analogue of~\cite[Theorem 4.1]{DL23}.
+We represent classes by half circles. For a class $e$ and $t\ge0$ let $V_e^t\subset D_t\setminus\mathcal C$ be the embedded region of Theorem~\ref{thm:class} that is filled by the images $\gamma_x$ of the half circles in the core of $e$, in the surface $D_t\setminus\mathcal C$; here $x=\frac1\pi\log(\text{radius})$ runs over an interval $J_t(e)$ of length at least $w_t(e)-C$, if $w_t(e)>C$. The $\gamma_x$ are simple arcs. We write $|A|$ for the Lebesgue measure of $A\subset J_t(e)$. By Cauchy and Schwarz, as in the proof of Theorem~\ref{thm:pair}, every metric $\rho$ satisfies
+\begin{equation}\label{eq:lower}
+\int_{V_e^t}\rho^2\,dx\,dy\ge\int_{J_t(e)}\Bigl(\int_{\gamma_x}\rho\,d\Hm\Bigr)^2dx .
+\end{equation}
+In particular $|A|\le\W\{\gamma_x:x\in A\}$. For $e\in\mathcal A$ and $r\ge0$, $t\ge t_0+r$, let
+\[\mu_r^t(e)=|\{x\in J_t(e):\gamma_x\text{ is good at the time }r\text{ and has at least two essential pieces}\}| .\]
+\begin{definition}\label{def:periodic}
+Let $\delta>0$ and let $\Theta$ be a multiple of $p$. A class $e\in\mathcal A$ from $C_a$ to $C_b$ is \emph{$\delta$-almost periodic up to the time $\Theta$ in $D_t$} if for all $x\in J_t(e)$, except a set of measure at most $\delta w_t(e)$, and all multiples $r\le\Theta$ of $p$, the arc $\gamma_x$ has exactly one essential piece at the time $r$, and this piece belongs to a lift of the class $e$ under $g^r$.
+\end{definition}
+So the arc goes from $C_a$ through its island $I_a$ of the time $r$, then it follows the lift of the class $e$ from $I_a$ to $I_b$, and then it goes through $I_b$ to $C_b$.
+\begin{theorem}[Dichotomy, \stP]\label{thm:dichotomy}
+For every $\delta>0$ and $\vartheta\in\N$ there are $p_0=p_0(\delta,\vartheta)$ and for every $p$ a number $K_0(p,\delta,\vartheta)$ with the following property. Let $g$ be as in Section~\ref{ssec:setting}, with $p\ge p_0$ bushes and $K\ge K_0$. Then
+\begin{enumerate}
+\item[\textup{(P)}] $\capa(K(g),D_0)\ge2K$, or
+\item[\textup{(S)}] there are a nontrivial subgroup $G\subset\Z/p$ and a class $e\in\mathcal A$ from $C_a$ to $C_b$, $b-a\in G$, neighbours in the cyclic order of the bushes $C_x$, $x\in a+G$, such that for some $t\le Lp$, with $L=L(\delta,\vartheta)$, one has $w_t(e)\ge K/6$ and $e$ is $\delta$-almost periodic up to the time $\vartheta p$ in $D_t$.
+\end{enumerate}
+\end{theorem}
+Lemma~\ref{lem:widths}(c) is used. The proof takes the rest of the section. Let $\delta_1>0$ be small and $h$ large, depending on $\delta$ and $\vartheta$; put $T_0=(\vartheta+1)p$, $T=h(T_0+p)$ and $t_1=t_0+T+T_0$. So $t_1\le Lp$ with $L=L(h,\vartheta)$. Constants $C(p)$ may depend on $L$ too.
+
+\subsection{The case of a large vertical part}
+\begin{proposition}[\stP]\label{prop:vertical}
+If $V_{t_1}(\kappa)\ge\delta_1K$ for some $\kappa$, then \textup{(P)} holds, if $p\ge p_0(\delta_1,L)$ and $K\ge K_0(p,\delta_1,L)$.
+\end{proposition}
+\begin{proof}
+\emph{Every bush is wide in $D_0$.} Let $j\in\Z/p$ and take $m\in[t_1,t_1+p)$ with $\kappa+m\equiv j$. We apply the Covering Lemma to $g^m\colon D_m\to D_0$, of degree $2^m$, and $\Lambda=C_\kappa$, $g^m(\Lambda)=C_j$. By Lemma~\ref{lem:mono}, $X=\capa(C_\kappa,D_m)\ge V_m(\kappa)\ge\delta_1K$.
+
+Let $B_j\supset C_j$ be the disc that is bounded by the closed geodesic of $D_0\setminus\mathcal C$ around $C_j$. The ring $B_j\setminus C_j$ is the lower half of the strip in the annular cover, which embeds. So its width is $2w_j\le2K$, and there is a test function $\beta_j$ in $B_j$, $1$ near $C_j$, with $E(\beta_j)\le3K$. Let $\Lambda'$ be the component of $g^{-m}(B_j)$ that contains $C_\kappa$. $B_j$ contains no critical value of $g^m$ off $C_j$, so $\Lambda'$ is a disc, $g^m\colon\Lambda'\to B_j$ is proper, and its degree is $2$ to the power of the number of the $i<m$ with $\kappa+i\equiv0$. So
+\[d\le2^{m/p+1}\le2^{L+2} .\]
+This does not depend on $p$, and here it is used that the number of iterates is linear in $p$. Let $v$ be a test function in $D_0$ that is $1$ on $C_j$ and has almost the least energy; $\capa(C_j,D_0)\le\capa(C_j,B_j)$. Theorem~\ref{thm:covproper} with $\eta=\delta_1/3$ gives, for $K\ge K_0(p)$,
+\begin{equation}\label{eq:each}
+\capa(C_j,D_0)\ge\frac{\eta X}{Cd^2}\ge c_1K,\qquad c_1=c_1(\delta_1,L)>0,\qquad\text{for all }j\in\Z/p.
+\end{equation}
+
+\emph{All bushes together.} The function $\beta_j$ is $1$ on $C_j$ and $0$ on the other bushes. So Corollary~\ref{cor:qal} applies to the islands $C_j$ in $D_0$ with $Y=\sum_j\capa(C_j,D_0)\ge c_1pK$ and $\sum E(\beta_j)\le3pK\le\frac3{c_1}Y$. If $K$ is large, $Y>Cp$. Hence
+\[\capa(\mathcal C,D_0)\ge\frac Y{C(1+3/c_1)}\ge c_2pK,\qquad c_2=c_2(\delta_1,L)>0 .\]
+As $\mathcal C\subset K(g)$, $\capa(K(g),D_0)\ge c_2pK\ge2K$ if $p\ge2/c_2$.
+\end{proof}
+
+From now on let $V_{t_1}(a)\le\delta_1K$ for all $a$. Then $V_t(a)\le\delta_1K$ for $t\le t_1$ by Lemma~\ref{lem:mono}. Put
+\[S_t=\sum_{\alpha\in\mathcal A}w_t(\alpha),\qquad t_0\le t\le t_1 .\]
+\begin{lemma}[\stP]\label{lem:sum}
+For $t_0\le t\le t+r\le t_1$ one has $S_t-S_{t+r}\le p\,\delta_1K+C(p)$, and $S_t\ge\frac p4K-p\,\delta_1K-C(p)$.
+\end{lemma}
+\begin{proof}
+Assign every class of $\mathcal A$ to one of its two bushes and use Lemma~\ref{lem:mono}(b) for each bush. For the second statement: by Lemma~\ref{lem:widths} the horizontal arcs at $C_a$ in $D_0$ have width at least $K/2-\delta_1K-C(p)$. Those that leave $D_t$ contain a vertical arc and have width at most $\delta_1K$. Those in $D_t$ that are not in classes of $\mathcal A$ have width $C(p)$ by Theorem~\ref{thm:stable}. So $\sum_{\alpha\text{ at }C_a}w_t(\alpha)\ge K/2-2\delta_1K-C(p)$. Sum over $a$; every class is counted twice, since $\mathcal A$ contains no loops by Corollary~\ref{cor:outer}.
+\end{proof}
+
+\subsection{Arcs between different flowers}
+Let $s$ be the side function of Lemma~\ref{lem:tiles} and $G=G_{T_0}\cap H$. Let $\mathcal A^G$ be the set of the classes of $\mathcal A$ between bushes $C_a$, $C_b$ with $b-a\in G$.
+\begin{lemma}[\stP{} from \stL{} Theorem~\ref{thm:narrow}]\label{lem:outside}
+For $\alpha\in\mathcal A\setminus\mathcal A^G$ and $t\ge t_0+T$ one has $w_t(\alpha)\le\frac{K}{h+1}+C(p)$. So
+\[R:=\sum_{\alpha\in\mathcal A\setminus\mathcal A^G}w_{t}(\alpha)\le\frac{9p}{h+1}K+C(p).\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:good} we may take the arcs of $\alpha$ that are good at the time $T=h(T_0+p)$. The pieces of such an arc $\gamma$ belong to a trail, if we replace each of them by the lift $\varepsilon$ of the perpendicular of its class: $g^r(\varepsilon)$ does not meet the set $E_{T-r}$, because $g^{T}(\varepsilon)$ is disjoint from the $v_a$. By Theorem~\ref{thm:walk} the addresses form a walk. The pieces of $\gamma$ with sides $\sigma$ that leave an island of label $i$ belong to lifts of the classes $\alpha'\in\mathcal A$ at $C_i$, one lift for each class, since $(\sigma,i)$ determines the tile and in it the island. By Lemma~\ref{lem:pieces} and Corollary~\ref{cor:super} the family of all such pieces has width at most
+\[\sum_{\alpha'\in\mathcal A\text{ at }C_i}(w_{t-T}(\alpha')+C)\le w_i+C(p)\le K+C(p).\]
+Theorem~\ref{thm:narrow} gives the bound. There are at most $9p$ classes.
+\end{proof}
+If $G=0$, this and Lemma~\ref{lem:sum} contradict each other when $\delta_1$ is small, $h$ is large (absolute numbers are enough), and $K\ge K_0(p)$. So $G\ne0$, or (P) holds.
+
+\subsection{The conservation law}
+Let $X=x+G$ be a coset, and $r\le T_0$. The bushes $C_a$, $a\in X$, have pairwise distance $1$ in the tree of the time $r$, so their islands touch one tile $\Omega_X^r$: in a tree three vertices with pairwise common neighbours have one common neighbour.
+\begin{lemma}[Conservation, \stP]\label{lem:conservation}
+Let $0\le r\le T_0$, $t\ge t_0+T$ and $t+r\le t_1$. Then
+\[\sum_{e\in\mathcal A^G}\mu^{t+r}_r(e)\le p\,\delta_1K+4R+C(p) .\]
+\end{lemma}
+\begin{proof}
+\emph{The metrics.} Let $\varepsilon\in\mathcal A$, let $X$ be a coset of $G$, and suppose that $\varepsilon$ has an end at a bush of $X+r$. Let $\tilde\varepsilon_X$ be the lift of $\varepsilon$ under $g^r$ that goes through the tile $\Omega_X^r$. A class of $\mathcal A^G$ occurs here with one coset, any other class with at most two. By Lemma~\ref{lem:pieces} the arcs of $\tilde\varepsilon_X$ in $D_{t+r}$ have width at most $w_t(\varepsilon)+C$. Choose admissible metrics with integrals of the squares at most $w_t(\varepsilon)+2C$. Let $\rho$ be the maximum of those for $\varepsilon\in\mathcal A^G$, and $\rho'$ the maximum of the others. Then
+\begin{equation}\label{eq:upper}
+\int\rho^2\le\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p),\qquad\int\rho'^2\le2R+C(p).
+\end{equation}
+
+\emph{The arcs.} Let $e\in\mathcal A^G$ join bushes of the coset $X$, and $x\in J_{t+r}(e)$. By \eqref{eq:lower} and Lemma~\ref{lem:good} the $x$ for which $\gamma_x$ is not good at the time $r$ have measure at most $C(p)$. Let $\gamma_x$ be good. By Lemma~\ref{lem:essential} its essential pieces are in $\Omega_X^r$. The first one starts at the island of a bush of $X$. If its class is in $\mathcal A^G$, it ends at an island in $\Omega_X^r$ whose label is in $X+r$. Since $\Omega_X^r$ touches one island of each label, this is the island of a bush of $X$. So the second piece, if there is one, starts at the island of a bush of $X$. Hence each good $x$ is in one of these sets:
+\begin{itemize}
+\item $P_1(e)$: there is one essential piece, and its class is in $\mathcal A^G$ (this is so, because it joins islands of bushes of $X$);
+\item $P_2(e)$: the first two essential pieces belong to lifts $\tilde\varepsilon_X$ with $\varepsilon\in\mathcal A^G$;
+\item $P_3(e)$: one of the first two essential pieces belongs to a lift $\tilde\varepsilon_X$ with $\varepsilon\notin\mathcal A^G$.
+\end{itemize}
+Let $|P_i|=\sum_e|P_i(e)|$. The regions $V_e^{t+r}$ are disjoint for different $e$. The length of $\gamma_x$ is at least $1$ in the metric $\rho'$ for $x\in P_3(e)$, so $|P_3|\le2R+C(p)$ by \eqref{eq:lower} and \eqref{eq:upper}. It is at least $1$ in the metric $\rho$ for $x\in P_1(e)$ and at least $2$ for $x\in P_2(e)$, because the pieces are disjoint. So
+\[|P_1|+4|P_2|\le\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p).\]
+On the other hand $\sum_{e\in\mathcal A^G}w_{t+r}(e)\le|P_1|+|P_2|+|P_3|+C(p)$. Subtract:
+\[3|P_2|\le\sum_{e\in\mathcal A^G}\bigl(w_t(e)-w_{t+r}(e)\bigr)+|P_3|+C(p)\le p\,\delta_1K+2R+C(p),\]
+by the proof of Lemma~\ref{lem:sum} for $\mathcal A^G$ in place of $\mathcal A$. The sum of the $\mu^{t+r}_r(e)$ is at most $|P_2|+|P_3|$.
+\end{proof}
+The factor $4=2^2$ against $1$ is the series law: an arc that uses two lifts costs twice the length, and the whole supply of width of the lifts is only as large as the demand of arcs that use one.
+
+\subsection{Diagonals}
+Let $g_X$ be the cyclic order of the bushes $C_a$, $a\in X$, around the tile $\Omega_X^{T_0}$. For $r\le T_0$ it is the same around $\Omega_X^r$, because the position of the bushes does not change. Let $p'=p/|G|$. The map $g^{p'}$ takes $\Omega_X^{T_0}$ homeomorphically to a tile of the time $T_0-p'$ that touches the islands of the bushes $C_{a+p'}$, $a\in X$, and keeps the orientation. As $p'$ generates $G$, this is a transitive action on $X$ that preserves the cyclic order, so it is a rotation. Choose $1\le j<|G|$ such that $a\mapsto a+jp'$ is the rotation to the next bush. We call a class $e\in\mathcal A^G$ a \emph{side} if its bushes are neighbours in the cyclic order, and else a \emph{diagonal}.
+\begin{lemma}[\stP]\label{lem:diagonal}
+For $t\ge t_0+T$ with $t+p\le t_1$ the sum of $w_{t+p}(e)$ over the diagonals $e$ is at most $p\,\delta_1K+4R+C(p)$.
+\end{lemma}
+\begin{proof}
+Let $e$ be a diagonal from $C_a$ to $C_b$, and $r=jp'<p$. Suppose that some arc of $e$ is good at the time $r$ and has one essential piece. This piece goes through $\Omega_X^r$ from the island of $C_a$ to that of $C_b$, and its image belongs to a class $\varepsilon\in\mathcal A$ from $C_{a+r}$ to $C_{b+r}$. By Corollary~\ref{cor:outer} there is only one class of arcs between two bushes that is unlinked with the vertical arcs. So $e$ and $\varepsilon$ are represented by the diagonals from $a$ to $b$ and from $a+r$ to $b+r$ of a polygon in $\Omega_0$ whose vertices are the bushes of $X$ in their cyclic order. A diagonal of a polygon and the same diagonal rotated by one step cross. So $e$ and $\varepsilon$ are linked, and both are in $\mathcal A$. This contradicts Theorem~\ref{thm:stable}(i). Hence all good arcs of $e$ have at least two essential pieces at the time $r$, and $w_{t+r}(e)\le\mu^{t+r}_r(e)+C(p)$. Apply Lemma~\ref{lem:conservation} and $w_{t+p}\le w_{t+r}$.
+\end{proof}
+If $|G|=2$ there are no diagonals; if $|G|=3$ neither.
+
+\subsection{End of the proof}
+Let $t=t_0+T+\vartheta p$, so $t+p\le t_1$. By Lemmas~\ref{lem:sum}, \ref{lem:outside} and~\ref{lem:diagonal} the sides carry
+\[\sum_{e\text{ side}}w_t(e)\ge\frac p4K-C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK-C(p),\]
+where for the diagonals we use $t-p\ge t_0+T$. There are at most $p$ sides. For a side $e$ let $\mu(e)=\sum_r\mu_r^t(e)$ over the multiples $r\le\vartheta p$ of $p$. By Lemma~\ref{lem:conservation}, with $t-r$ in place of $t$, the sum of $\mu(e)$ over all sides is at most $C\vartheta(\delta_1+\frac1{h+1})pK+C(p)$. Let $\delta_2=\delta/12$. The number of the sides with $\mu(e)>\delta_2K$ is at most $\frac{C\vartheta}{\delta_2}(\delta_1+\frac1{h+1})p+\frac{C(p)}{\delta_2K}$, and each of them has $w_t(e)\le K+C$. If $\delta_1$ is small and $h$ is large, depending on $\delta$ and $\vartheta$, and $K\ge K_0(p)$, they carry together at most $\frac p{100}K$. So the other sides carry at least $\frac p5K$, and one of them has $w_t(e)\ge K/6$ and $\mu(e)\le\delta_2K\le\frac\delta2w_t(e)$. For this $e$ all $x\in J_t(e)$, except a set of measure at most $\frac\delta2w_t(e)+C(p)\le\delta w_t(e)$, give arcs that are good and have one essential piece at all times $r\le\vartheta p$, $p\mid r$. The image of this piece belongs to a class of $\mathcal A$ from $C_{a+r}=C_a$ to $C_{b+r}=C_b$. There is only one such class, so it is $e$. This is (S). \qed
+
+\begin{remark}
+Where is it used that $T_0$, $h$, $\vartheta$ do not depend on $p$? Only in the bound of the local degree $d$ in Proposition~\ref{prop:vertical}. The order of the choices is: $\delta$ and $\vartheta$, then $\delta_1$ and $h$, then $L$, then $p_0$, and at last $K_0(p)$.
+\end{remark}
+\begin{remark}
+For polynomials $f_c$ and $D_0=\{G_c<1\}$ one has $\capa(K_c,D_0)=2\pi$. So (P) is impossible for $K>\pi$, and a level with $p\ge p_0$ bushes of width $K\ge K_0(p)$ has an almost periodic side.
+\end{remark}
+\begin{remark}[Immersed domains]\label{rem:immersed}
+In Section~\ref{sec:bounds} the theorem is needed for the renormalizations of $f_c$. For a bush $B$ of an earlier level take the annular cover of $D_0\setminus(\mathcal C'\setminus B)$ around $B$, where $\mathcal C'$ is the cycle of this level, and glue $B$ into it. This is a disc $\hat D_0\supset B$, and the return map lifts to a double covering $\hat D_1\to\hat D_0$. But $\hat D_1$ is not a subset of $\hat D_0$; there is only a holomorphic immersion $\iota\colon\hat D_1\to\hat D_0$, injective near $B$. This is the setting of $\psi^\bullet$-maps of~\cite{DL23}. The arguments of Sections~\ref{sec:stable} and~\ref{sec:dichotomy} are about arcs that start at a bush and are continued as long as they can be lifted by $\iota$. We expect that they hold with this change, and have not written it down. This belongs to (M1).
+\end{remark}

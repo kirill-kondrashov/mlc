@@ -1,0 +1,105 @@
+\section{Reduction to rings around copies}\label{sec:reduction}
+All theorems of this section are formalized. We give the proofs because the later sections aim at their hypotheses.
+
+\subsection{Rays, puzzles, periods}
+For $c\in M$ the external rays of $f_c$ of rational angle land. Let $\Gamma=\Gamma(c)$ be a finite union of rays with periodic angles, closed under $f_c$, with their landing points, such that at least two rays land at every landing point and the landing points are repelling. The components of $\{G_c<2^{-n}\}\setminus f_c^{-n}(\Gamma)$ are the \emph{puzzle pieces} of depth $n$. The piece that contains $0$ is the critical piece.
+
+\begin{definition}\label{def:period}
+A number $q\ge2$ is a \emph{puzzle period} of $c$ if for some $\Gamma$ the point $f_c^q(0)$ is in the critical piece of every depth and $q$ is the least number $\ge1$ with this property.
+\end{definition}
+The puzzle periods of $c$ are periods of simple renormalizations. If $c$ has only finitely many of them, $M$ is locally connected at $c$ by Yoccoz's theorem.
+
+Let $q$ be a puzzle period for $\Gamma$. The rays of $\Gamma$ land in the same pattern for all parameters in a domain $W\ni c$ that is bounded by finitely many parameter rays with their landing points. Let $P_n(c)\subset W$ be the component at $c$ of the set of the $x\in W$ for which the critical value $x$ is in the piece of depth $n$ of the puzzle of $f_x$ that corresponds to the piece of $c$. We call $P_n(c)$ a \emph{parameter piece} and
+\[K_q(c)=\bigcap_n\overline{P_n(c)}\]
+a \emph{copy by rays} of period $q$ at $c$. It is a compact connected set that contains $c$. If $\Gamma$ consists of the rays at the root of a small copy of $M$ and their images, this is the small copy. We do not need this, and use no tuning maps.
+
+\begin{theorem}[\stL{} \lean{exists_rayCopy}]
+Every puzzle period of every $c\in M$ has a copy by rays.
+\end{theorem}
+
+\begin{lemma}[\stL]\label{lem:finitefrontier}
+$M\cap\partial P_n(c)$ is finite, and the component of $c$ in $M\cap\overline{P_n(c)}$ is a neighbourhood of $c$ in $M$.
+\end{lemma}
+\begin{proof}
+Let $x\in M\cap\partial P_n(c)$. Either $x$ is one of the finitely many points of $M\cap\partial W$, or $x\in W$ and the critical value of $f_x$ is on the boundary of a piece of depth $n$. As $G_x(x)=0$, it is a preimage of a landing point of $\Gamma(x)$: $f_x^{n+m}(x)=f_x^n(x)$ for the common period $m$ of the landing points. This is a polynomial equation for $x$, and it is not an identity. So the set is finite. $M$ is connected. Hence every component of the compact set $M\cap\overline{P_n(c)}$ meets the finite set $S=M\cap\partial P_n(c)$, if it is not all of $M$. So there are finitely many components, and the one of $c$ is open and closed in $M\cap\overline{P_n(c)}$; since $c$ is an inner point of $P_n(c)$, it is a neighbourhood of $c$.
+\end{proof}
+
+\subsection{The necklace statement}
+\begin{theorem}[\stL{} \lean{rayNecklace_iff_locallyConnected}]\label{thm:necklace}
+$M$ is locally connected if and only if for every $c\in M$ with infinitely many puzzle periods the diameters of the copies by rays of period $q$ at $c$ tend to $0$ as $q\to\infty$.
+\end{theorem}
+The direction from the copies to $M$ is immediate from Lemma~\ref{lem:finitefrontier}: if $K_q(c)=\bigcap_n\overline{P_n(c)}$ has a small diameter, so has some $\overline{P_n(c)}$. The other direction needs the following fact.
+
+\begin{theorem}[\stL{} \lean{RayCopy.exists_two_centers}]\label{thm:centers}
+Let $K_q(c)$ be a copy by rays. There are $n$ and two angles $a,b$ such that every $\theta$ whose parameter ray meets $P_n(c)$ is within $2^{-(q-1)}$ of $a$ or $b$ modulo $1$.
+\end{theorem}
+\begin{proof}
+The angles of $P_n(c)$ are angles of the piece of depth $n$ at the critical value of $f_c$. Let $A_0,\dots,A_{q-1}$ be the sets of angles of the pieces at $f_c(0),\dots,f_c^q(0)$, with depths that fall by one at each step; let the last piece contain $0$ and none of the points $f_c^j(0)$, $1\le j<q$. Doubling maps $A_j$ into $A_{j+1}$. The pieces are disjoint, so the sets are pairwise unlinked. $A_{q-1}$ contains both halves of every angle of $A_0$.
+
+(1) \emph{All $A_j$, $1\le j\le q-1$, are on one side of every chord of $A_0$.} Let $x,y\in A_0$ be at distance $\ell\le1/2$ on the circle. Each $A_m$ with $m\le q-2$ has two angles at distance at least $\ell$: this holds for $m=0$, and if $u,v\in A_m$ have distance $s\ge\ell$, their doubles have distance $2s$ or $1-2s$; in the second case $A_0$ is in an arc of length $1-2s$, because the halves of its angles are on the long side of $u,v$, and so $\ell\le1-2s$. Hence the short arc between $x$ and $y$ contains no angle of the other sets, and they are all on the other side.
+
+(2) \emph{Let three angles have their doubles in $A_0$. Then one of the three arcs between them contains no angle of any $A_j$, $j\le q-2$.} Otherwise the doubles of three such angles would lie in one gap of $A_0$, by (1). The preimage of a gap consists of two arcs. So two of the three angles would be in one arc, and not separated.
+
+(3) Take three angles of $A_0$ that are again in $A_0$ after $q$ doublings. If an arc between two of them contains an angle of another set, then this is so after a doubling. By (2) one of the three arcs has no such angle at the time $q-1$. So it never contained $A_{q-1}$, which means that its length was doubled $q-1$ times. It is at most $2^{-(q-1)}$. A set of angles in which any three have two at distance at most $\delta$ lies in the $\delta$-neighbourhood of two of its elements.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:necklace}, second direction]
+Let $M$ be locally connected and $L$ the continuous landing map of the parameter rays. First, $\partial K_q(c)\subset\partial M$: since $M\cap\partial P_n(c)$ is finite, a component of the interior of $M$ that meets $K_q(c)$ is in every $\overline{P_n(c)}$. So a point of $\partial K_q(c)$ outside a finite set is $L(\theta)$ with $\theta$ near $a$ or $b$. Let $\varepsilon_q$ be the oscillation of $L$ on arcs of length $2^{-(q-1)}$. Then $\partial K_q(c)$ is, up to a finite set, in two discs of radius $\varepsilon_q$. Every line that is orthogonal to a diameter of the connected set $K_q(c)$ and meets this diameter meets $\partial K_q(c)$. So $\diam K_q(c)\le4\varepsilon_q\to0$.
+\end{proof}
+
+\subsection{Rings}
+\begin{definition}\label{def:rings}
+A parameter $c\in M$ \emph{has rings} if there are parameter pieces $P_0,P_1,\dots$ of copies by rays at $c$ with $\overline{P_{n+1}}\subset P_n$, and functions $u_n\ge0$ of class $C^1$ with $u_n=1$ on $\overline{P_{n+1}}$, $u_n=0$ off $P_n$, $E(u_n)\le E_n$, such that $\sum_n1/E_n=\infty$.
+\end{definition}
+\begin{theorem}[\stL{} \lean{locallyConnectedAt_of_rings}]\label{thm:ringslc}
+If $c$ has rings, $M$ is locally connected at $c$.
+\end{theorem}
+\begin{proof}
+The gradients of the $u_n$ live on disjoint sets. Put $S_N=\sum_{n<N}1/E_n$ and $u=S_N^{-1}\sum_{n<N}u_n/E_n$. Then $u=1$ on $A=\bigcap_n\overline{P_n}$, $u$ is $0$ off $P_0$, and
+\[E(u)=S_N^{-2}\sum_{n<N}E(u_n)/E_n^2\le1/S_N .\]
+A connected set $A$ of diameter $d>0$ in a disc of radius $R$ has, for every function that is $1$ on $A$ and $0$ off the disc, energy at least a number $e(d,R)>0$. As $S_N\to\infty$, the connected set $A$ is a point. So $\diam\overline{P_n}\to0$, and Lemma~\ref{lem:finitefrontier} gives small connected neighbourhoods.
+\end{proof}
+
+\subsection{Large gaps in the periods}
+\begin{theorem}[\stL{} \lean{small_of_gap}]\label{thm:gap}
+For all $D\in\N$ and $\delta>0$ there is $Q=Q(D,\delta)$: if $q\ge Q$ is a puzzle period of $c\in M$ and no puzzle period $q'$ of $c$ has $D<q'<q$, then every copy by rays of period $q$ at $c$ has diameter less than $\delta$.
+\end{theorem}
+\begin{proof}[Idea of the proof]
+\emph{No crossing.} Let $1\le m<q$ and let $\xi$ be an angle with $2^{l+m}\xi\equiv2^l\xi$. For large $n$ no point of the parameter ray $\xi$ is in $P_n$: otherwise $2^l\xi$ would be an angle of the pieces of a large depth at $f_c^{l+1}(0)$ and at $f_c^{l+m+1}(0)$, but the time between two visits of one deep piece is a multiple of $q$. In the same way $f_x^N(0)$ is not on a graph of rays of period $m$, for $x\in P_n\cap M$ and $n$ large. So a deep $P_n$ is contained in one parameter piece of any given depth of a graph of rays of period $m$, if it meets its domain. Hence a period at a point of $K_q(c)$, by rays of a period less than $q$, is a period at $c$.
+
+\emph{The limit.} Suppose that there are copies $K_i$ of periods $q_i\to\infty$ as in the theorem with $\diam K_i\ge\delta$. We may assume that $K_i\cap K_j$ is countable for $i\ne j$. Indeed, at a common point off a countable set $q_i$ is a period, so by the first part it is a period at the centre of $K_j$ when $q_j$ is large, and $D<q_i<q_j$. Let $A$ be the set where the copies accumulate along an ultrafilter. It is a continuum of diameter at least $\delta$.
+
+(a) $A$ has no interior point of $M$, because the component of the interior would be in two copies.
+
+(b) $A$ has no parameter $a$ with an irrationally indifferent cycle. Near $a$ there is a retraction $\sigma$ of $M$ to the multipliers of modulus at most $1$; its value is a root of unity where the cycle is repelling, and $\sigma=\sigma(a)$ only at $a$. The part of $K_i$ near $a$ joins a point near $a$ to a fixed circle, so $\sigma$ takes on it values from an interval of distances to $\sigma(a)$. All but countably many of them belong to indifferent parameters, finitely many for each value. So two copies have uncountably many common points. If the multiplier has modulus less than $1$ somewhere on $K_i$ near $a$ for infinitely many $i$, two copies contain one component of the interior.
+
+(c) Let $a$ be a parameter with all cycles repelling and an infinite critical orbit, such that a finite graph of periodic rays separates $0$ from its orbit. Then $a\notin A$: the parameter pieces of the graph shrink to $a$ by Yoccoz's theorem, and $K_i$ is in the closure of any given one of them.
+
+The parabolic parameters and those with a finite critical orbit are countable. So $A$ contains a parameter $a$ with all cycles repelling at which finite graphs of periodic rays have return periods larger than $D$.
+
+\emph{Energy (outline; the details are in the Lean proof).} Let $\Gamma$ be such a graph at $a$, with the period $q_a>D$. If $x\in K_i$ is near $a$, then $q_a$ is not a puzzle period of $x$, since $D<q_a<q_i$. So the critical orbit of $x$ leaves the returning pieces at some depth. Pulling back a ring of the puzzle of $a$ with a bounded number of critical returns one gets functions $u_i$ with one bound for the energy, $u_i=1$ on $K_i$ near $a$, and $u_i=0$ on $A$ near $a$: on $A$ the graph returns at every depth, and on the support of $u_i$ it does not. Now $K_i$ and $A$ both cross a ring $\{r_i<|z-a|<R\}$ with $r_i\to0$. On every circle of this ring $u_i$ takes the values $0$ and $1$, so $E(u_i)\ge c\log(R/r_i)$ with an absolute constant $c>0$. This is a contradiction.
+\end{proof}
+
+\begin{definition}\label{def:core}
+Let $Q(D,k)$ be the number of Theorem~\ref{thm:gap} for $D$ and $\delta=1/(k+1)$. The \emph{core} is the set of the $c\in M$ with infinitely many puzzle periods for which there is $k$ with this property: if $D<q$ are two consecutive puzzle periods of $c$, then $q<Q(D,k)$.
+\end{definition}
+\begin{corollary}[\stL{} \lean{locallyConnectedAt_of_not_core}]
+$M$ is locally connected at every $c\in M$ outside the core.
+\end{corollary}
+
+\subsection{The two links}
+We say that $c$ is of \emph{bounded type} if it has infinitely many puzzle periods and the quotients of consecutive ones are bounded.
+\begin{theorem}[\stL{} \lean{locallyConnectedSpace_iff_links}]\label{thm:rings}
+MLC is equivalent to the conjunction of
+\begin{enumerate}
+\item[\textup{(B)}] every $c\in M$ of bounded type has rings;
+\item[\textup{(U)}] every $c$ in the core that is not of bounded type has rings.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If (B) and (U) hold, $M$ is locally connected at the points of the core by Theorem~\ref{thm:ringslc}, and at all others by the corollary. Conversely, let $M$ be locally connected and let $c$ have infinitely many puzzle periods. By Theorem~\ref{thm:necklace} the copies at $c$ shrink. A parameter piece of one copy at $c$ contains a parameter piece of every copy at $c$ of a large period. So we can choose pieces $P_0,P_1,\dots$ one after another such that $\overline{P_{n+1}}$ is in a disc $B(c,r_n)$ with $B(c,2r_n)\subset P_n$. Bump functions between these discs have an energy that does not depend on $r_n$, so $\sum1/E_n=\infty$.
+\end{proof}
+The theorem is an equivalence, so (B) and (U) together are not easier than MLC. What is gained is the form: one has to find functions of bounded energy, or of energies $E_n$ with $\sum1/E_n=\infty$, and nothing about rigidity is left to prove.
+
+\begin{remark}
+There is a version with areas in place of energies: $M$ is locally connected if and only if at every $c$ of the core there are copies $K_0\supset K_1\supset\cdots$ with parameter pieces $P_n$ and constants $\kappa_n\ge0$ of divergent sum such that $\kappa_n(\diam K_{n+1})^2\le\area(\overline{P_n}\setminus\overline{P_{n+2}})$ (\lean{locallyConnectedSpace_iff_rayCoreLink}). If $\kappa_n=\kappa$ for all $n$, the diameters decrease geometrically: with $d_n=\diam K_n$ and $T_n=\sum_{m\ge n}d_m^2$ one has $\kappa T_{n+1}\le2\pi d_n^2$, so $T_{n+1}\le\theta T_n$ with $\theta=C/(1+C)$, $C=2\pi/\kappa$.
+\end{remark}

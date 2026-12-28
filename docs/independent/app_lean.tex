@@ -1,0 +1,31 @@
+\section{The state of the formalization}\label{app:lean}
+The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The files of this line import Mathlib, Tau Ceti, and our own library; the measurable Riemann mapping theorem is that of Li and Luo. A script checks that nothing of~\cite{Kur26} is under a theorem that is marked \stL{} here, and that only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} are used.
+\begin{center}
+\begin{longtable}{@{}p{0.30\textwidth}p{0.10\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Part & State & Files\\
+\midrule
+\endhead
+Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
+Widths, Section~\ref{sec:widths} & \stL & \texttt{ArcWidth}, \texttt{ManyPieces}, \texttt{PushWidth}, \texttt{DisjointArcs}, \texttt{FiniteClasses}\\
+Half plane, Section~\ref{sec:halfplane} & \stL & \texttt{PairWidth}, \texttt{HalfCircles}, \texttt{MarkedLine}, \texttt{GeodesicCores}, \texttt{DeepPairs}, \texttt{SurfaceCores}, \texttt{HoleMarks}, \texttt{PathLift}, \texttt{ClassWidth}\\
+\quad Corollary~\ref{cor:super}, Lemma~\ref{lem:selfcross} & \stP & \\
+Holes, Section~\ref{sec:holes} & \stL & \texttt{Tripods}, \texttt{LinearCount}, \texttt{PlanarBridges}, \texttt{ThinThick}, \texttt{LocalWidth}, \texttt{OrthoArcs}, \texttt{LinearClasses}, \texttt{LinearHoleClasses}, \texttt{LoopCount}, \texttt{VerticalArc}\\
+Covering Lemma, Section~\ref{sec:covering} & \stL & \texttt{CoveringHardy}, \texttt{CoveringRing}, \texttt{CoveringGain}, \texttt{CoveringArea}, \texttt{CoveringLemma}, \texttt{QuasiAdditivity}, \texttt{CoveringDomains}\\
+Waves, Section~\ref{sec:waves} & \stL & \texttt{WaveStrip}, \texttt{WaveLemma}, \texttt{WaveCovering}, \texttt{SideMap}\\
+\quad Statement~\ref{hyp:petals} & \stD & \\
+Growth, Section~\ref{sec:growth} & \stL & \texttt{Straightening}, \texttt{QuadraticModel}, \texttt{LevelGrowth}, \texttt{TameTypes}, \texttt{LevelCovers}\\
+\quad Statement~\ref{hyp:tame} & \stD & \\
+Visits, Section~\ref{sec:visits} & \stL & \texttt{Itineraries}, \texttt{VisitWidth}\\
+Sides, Section~\ref{sec:sides} & \stL & \texttt{IslandWalks}, \texttt{SteadySides}, \texttt{SettledSides}, \texttt{CrossingPieces}\\
+\quad Remark~\ref{rem:trivial}, Corollaries~\ref{cor:outer}, \ref{cor:steady}, Lemma~\ref{lem:cosets} & \stP & \\
+Stable system, Section~\ref{sec:stable} & \stP & \\
+Dichotomy, Section~\ref{sec:dichotomy} & \stP & (Lemma~\ref{lem:widths}(c) \stD)\\
+Record argument, Theorem~\ref{thm:record} & \stL & \texttt{RecordArgument}\\
+Theorem~\ref{thm:pulloff}, Statement~\ref{hyp:transfer} & \stD & \\
+Proposition~\ref{prop:openclosed} & \stP & \\
+Statement~\ref{hyp:unbounded} & \stK & \\
+\bottomrule
+\end{longtable}
+\end{center}
+\subsection*{Use of AI} The author directed the work. The proofs in Lean and this text were written with AI assistants (Claude, Anthropic). The statements marked \stP{} have been checked only by their authors, and an error in them would not be a surprise; see Example~\ref{ex:locked}.

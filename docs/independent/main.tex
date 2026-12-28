@@ -1,0 +1,71 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,booktabs,longtable,array}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Statement to be proved}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\capa}{cap}
+\DeclareMathOperator{\modu}{mod}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hp}{\mathbb{H}}
+\newcommand{\Dd}{\mathbb{D}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Hm}{\mathcal{H}^1}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\stL}{\textup{[L]}}
+\newcommand{\stP}{\textup{[P]}}
+\newcommand{\stD}{\textup{[D]}}
+\newcommand{\stK}{\textup{[K]}}
+\newcommand{\visits}{\nu}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\begin{document}
+\title[Toward another proof of MLC]{Toward another proof of the local connectivity of the Mandelbrot set}
+\author{Kirill Kondrashov}
+\date{Version 1, December 28, 2026}
+\subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
+\keywords{Mandelbrot set, local connectivity, renormalization, a priori bounds, extremal width, formal proof, Lean}
+\begin{abstract}
+The local connectivity of the Mandelbrot set (MLC) was proved by Jaswal, and the proof was formalized in Lean by Kurik. This text collects the parts of another proof that uses neither. It is a working document: every statement carries a mark that says whether it is formalized in our own Lean library, proved here on paper only, proved elsewhere on paper, or known to us only through the existing proof. We reduce MLC, with a formal proof, to the existence of rings with moduli of divergent sum around small copies defined by rays, separately for the parameters of bounded type and for the others. For the bounded types we follow the plan of Dudko and Lyubich, with other proofs of most of its tools: extremal widths of families of sets, a thin--thick decomposition without hyperbolic geometry, the Covering Lemma and the Quasi-Additivity Law by hyperbolic area, a Wave Lemma with one estimate in place of an iteration, and the growth of energies. The main new part concerns the arcs between the $p$ bushes of one level. A recursion over one step of the map counts the islands that such an arc has to visit; the bushes that are never separated form the cosets of a subgroup of $\Z/p$, and all other arcs are narrow by the series law. With a conservation law for the widths inside a coset this gives the dichotomy of Dudko and Lyubich: a large width at a deep level forces a width twice as large at an earlier level, or an almost periodic wide rectangle between two neighbouring bushes of a satellite flower. The text does not contain a complete proof of MLC. What is missing is listed.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{ch01_introduction}
+\input{ch02_reduction}
+\input{ch03_widths}
+\input{ch04_halfplane}
+\input{ch05_holes}
+\input{ch06_covering}
+\input{ch07_waves}
+\input{ch08_growth}
+\input{ch09_visits}
+\input{ch10_sides}
+\input{ch11_stable}
+\input{ch12_dichotomy}
+\input{ch13_bounds}
+\input{ch14_open}
+\appendix
+\input{app_lean}
+\input{bib}
+\end{document}

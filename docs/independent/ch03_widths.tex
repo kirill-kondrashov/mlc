@@ -1,0 +1,82 @@
+\section{Widths of families of sets}\label{sec:widths}
+The estimates of~\cite{DL23,Kahn06,KL09} are written for laminations of curves, canonical rectangles, and weighted arc diagrams. We use a more elementary object: the extremal width of a family of \emph{sets}. This makes the topology lighter, because an arc may be any connected set of $\sigma$-finite length, and there is no need for disjoint supports in the series law.
+
+\subsection{Definition}
+\begin{definition}
+An \emph{arc} is a $\sigma$-compact connected set $T\subset\C$ such that $\Hm$ restricted to $T$ is $\sigma$-finite. A \emph{metric} is a Borel function $\rho\colon\C\to[0,\infty]$. For a family $\mathcal T$ of sets,
+\[\W(\mathcal T)=\inf_\rho\int_\C\rho^2\,dx\,dy ,\]
+where $\rho$ runs over the metrics with $\int_T\rho\,d\Hm\ge1$ for every arc $T\in\mathcal T$. Such a metric is \emph{admissible}.
+\end{definition}
+So $\W$ is the reciprocal of the extremal length. Members of $\mathcal T$ that are not arcs do not count. The horizontal arcs of a rectangle that connect the two sides of length $a$ at distance $b$ have width $a/b$.
+
+\begin{lemma}[\stL{} \lean{width_mono}, \lean{width_union_le}, \lean{width_le_of_overflow}]\label{lem:basic}
+\textup{(a)} If $\mathcal T\subset\mathcal T'$ then $\W(\mathcal T)\le\W(\mathcal T')$.
+\textup{(b)} $\W(\bigcup_i\mathcal T_i)\le\sum_i\W(\mathcal T_i)$ for countable unions.
+\textup{(c)} If every arc of $\mathcal T$ contains an arc of $\mathcal S$, then $\W(\mathcal T)\le\W(\mathcal S)$.
+\end{lemma}
+\begin{proof}
+(a) and (c): a metric that is admissible for the right side is admissible for the left side. (b): if $\rho_i$ is admissible for $\mathcal T_i$, then $\rho=\sup_i\rho_i$ is admissible for the union, and $\rho^2\le\sum\rho_i^2$.
+\end{proof}
+
+\begin{theorem}[Many pieces, \stL{} \lean{sq_mul_width_le}, \lean{width_le_div}]\label{thm:many}
+Let $\mathcal S_1,\dots,\mathcal S_h$ be families, and let every arc $T\in\mathcal T$ contain pairwise disjoint arcs $S_1,\dots,S_h$ with $S_k\in\mathcal S_k$. Then
+\[h^2\,\W(\mathcal T)\le\sum_{k=1}^h\W(\mathcal S_k).\]
+In particular $\W(\mathcal T)\le m/h$ if $\W(\mathcal S_k)\le m$ for all $k$.
+\end{theorem}
+\begin{proof}
+Let $\rho_k$ be admissible for $\mathcal S_k$ and $\rho=\max_k\rho_k$. For $T\in\mathcal T$ we have $\int_T\rho\,d\Hm\ge\sum_k\int_{S_k}\rho_k\,d\Hm\ge h$, because the $S_k$ are disjoint. So $\rho/h$ is admissible for $\mathcal T$, and $\int\rho^2\le\sum_k\int\rho_k^2$. Take the infimum over the $\rho_k$.
+\end{proof}
+The families $\mathcal S_k$ may live in the same region; only the pieces of one arc have to be disjoint. In the usual form of the series law the regions are disjoint. This extra freedom is used in the Wave Lemma, where one arc passes above one interval and then above another one that overlaps with it, and in Section~\ref{sec:visits}.
+
+\begin{theorem}[Series law, \stL{} \lean{width_series_le}, \lean{groetzsch_step}]\label{thm:series}
+Let every arc of $\mathcal T$ contain two disjoint arcs, one of $\mathcal S_1$ and one of $\mathcal S_2$, with $0<\W(\mathcal S_i)<\infty$. Then
+\[\frac1{\W(\mathcal T)}\ge\frac1{\W(\mathcal S_1)}+\frac1{\W(\mathcal S_2)}.\]
+If $\W(\mathcal T)\ge(1-\delta)\W(\mathcal S_1)$ with $0<\delta<1$, then $\W(\mathcal S_2)\ge\frac{1-\delta}\delta\,\W(\mathcal S_1)$.
+\end{theorem}
+\begin{proof}
+Let $w_i=\W(\mathcal S_i)$ and $\rho_i$ be admissible with $\int\rho_i^2\le w_i+\varepsilon$. Put $t_i=w_i^{-1}/(w_1^{-1}+w_2^{-1})$, so $t_1+t_2=1$. The metric $\rho=\max(t_1\rho_1,t_2\rho_2)$ has $\int_T\rho\ge t_1+t_2=1$ and $\int\rho^2\le t_1^2w_1+t_2^2w_2+\varepsilon=(w_1^{-1}+w_2^{-1})^{-1}+\varepsilon$. For the second part, $1/w_2\le1/\W(\mathcal T)-1/w_1\le\bigl(\frac1{1-\delta}-1\bigr)/w_1$.
+\end{proof}
+The second part is the step (6.3) of~\cite{DL23}: if almost the whole width of a family is used by one of its sub-pieces, the other piece is much wider. The constant $(1-\delta)/\delta$ tends to $\infty$ for $\delta\to0$.
+
+\subsection{Holomorphic maps}
+\begin{theorem}[\stL{} \lean{width_le_of_map}, \lean{width_eq_of_conformal}]\label{thm:map}
+Let $f$ be holomorphic on an open set $U$ and take every value at most $d$ times there. If every arc $T\in\mathcal T$ is in $U$ and $f(T)$ contains an arc of $\mathcal S$, then $\W(\mathcal T)\le d\,\W(\mathcal S)$. If $f$ is injective on $U$ and all sets of $\mathcal T$ are in $U$, then $\W(f(\mathcal T))=\W(\mathcal T)$.
+\end{theorem}
+\begin{proof}
+Let $\rho$ be admissible for $\mathcal S$ and $\rho^*=|f'|\cdot\rho\circ f$ on $U$, $0$ elsewhere. The length formula gives $\int_{f(T)}\rho\,d\Hm\le\int_T\rho^*\,d\Hm$, so $\rho^*$ is admissible, and the area formula with multiplicity gives $\int(\rho^*)^2\le d\int\rho^2$. For injective $f$ apply this to $f$ and to $f^{-1}$.
+\end{proof}
+\begin{theorem}[Push-forward, \stL{} \lean{width_le_of_push}]\label{thm:push}
+Let $Q$ be holomorphic without critical points on an open set $U$. If every arc of $\mathcal T$ contains $Q(S)$ for some arc $S\in\mathcal S$ in $U$ on which $Q$ is injective, then $\W(\mathcal T)\le\W(\mathcal S)$.
+\end{theorem}
+\begin{proof}
+Divide $U$ into countably many disjoint Borel sets $A_n$ in open sets $O_n$ on which $Q$ is injective. For $\rho$ admissible for $\mathcal S$ let $\sigma_n(y)=\rho(z)/|Q'(z)|$ if $y=Q(z)$ with $z\in A_n$, and $0$ otherwise, and $\sigma=(\sum_n\sigma_n^2)^{1/2}$. Then $\int\sigma^2=\sum_n\int_{A_n}\rho^2=\int_U\rho^2$. If $T\supset Q(S)$, the sets $Q(S\cap A_n)$ are disjoint, since $Q$ is injective on $S$, so
+\[\int_T\sigma\,d\Hm\ge\sum_n\int_{Q(S\cap A_n)}\sigma_n\,d\Hm=\sum_n\int_{S\cap A_n}\rho\,d\Hm=\int_S\rho\,d\Hm\ge1.\qedhere\]
+\end{proof}
+No bound for the number of sheets is needed. This is the reason why the degree of the iterates does not enter in Section~\ref{sec:visits}: the pieces are lifted to the universal cover, where the class of a piece is one pair of intervals, and the width of the class downstairs is at most that upstairs.
+
+\subsection{Small and local families}
+\begin{lemma}[\stL{} \lean{width_local_le}]\label{lem:local}
+Arcs that meet a closed disc $B(z,r)$ and leave $B(z,r+g)$ have width at most $\pi\bigl(\frac{r+g}g\bigr)^2$.
+\end{lemma}
+\begin{proof}
+Take $\rho=1/g$ on $B(z,r+g)$. An arc that meets $B(z,r)$ and leaves $B(z,r+g)$ has length at least $g$ in the ring.
+\end{proof}
+\begin{lemma}[\stL{} \lean{width_meeting_le}]\label{lem:meeting}
+Let $A$ be a set of diameter at most $2d$. The arcs of diameter at least $d$ that meet $A$ have width at most $81\pi$.
+\end{lemma}
+\begin{proof}
+$A$ is in a disc $B(z,2d)$. Take $\rho=c/d$ on $B(z,2d+g)$ and $0$ elsewhere. An arc that meets $A$ and leaves $B(z,2d+g)$ has $\rho$-length at least $cg/d$; one that does not leave it has length at least its diameter, so $\rho$-length at least $c$. With $g=d/4$, $c=4$ the first is at least $1$, the second at least $4$, and the area is $16\pi(9/4)^2=81\pi$.
+\end{proof}
+\begin{theorem}[Disjoint representatives, \stL{} \lean{exists_disjoint}]\label{thm:disjoint}
+Let $\varepsilon>0$ and let $\mathcal T_1,\dots,\mathcal T_N$ be families of compact sets of diameter at least $\varepsilon$, with $\W(\mathcal T_i)>81\pi N$ for all $i$. Then there are pairwise disjoint arcs $T_i\in\mathcal T_i$.
+\end{theorem}
+\begin{proof}
+Let $d\ge\varepsilon$ be the infimum of the diameters of all arcs of all families. Take an arc $T\in\mathcal T_i$, for some $i$, with $\diam T<2d$. By Lemma~\ref{lem:meeting} the arcs of $\bigcup_j\mathcal T_j$ that meet $T$ have width at most $81\pi$. Remove them from the other $N-1$ families. By subadditivity these still have width more than $81\pi(N-1)$. Go on by induction.
+\end{proof}
+This replaces the statement that two wide canonical rectangles do not cross. The topology of the domain and the notion of homotopy play no role: the theorem holds for every division of the arcs into finitely many families.
+\begin{corollary}[\stL{} \lean{exists_finite_classes}]\label{cor:finite}
+Let the compact arcs of a family, all of diameter at least some $\varepsilon>0$, be divided into classes, possibly infinitely many, such that at most $N$ disjoint arcs have pairwise different classes. Then there are at most $N$ classes such that the arcs of all others together have width at most $81\pi N$.
+\end{corollary}
+\begin{proof}
+Take an arc $T_1$ of almost the smallest diameter; drop the arcs of its class, and the arcs that meet it, which have width at most $81\pi$. Go on with the rest. The arcs $T_1,T_2,\dots$ are disjoint and of different classes, so this stops after at most $N$ steps.
+\end{proof}

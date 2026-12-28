@@ -1,0 +1,72 @@
+\section{The stable system of wide classes}\label{sec:stable}
+\subsection{Setting}\label{ssec:setting}
+From now on $g\colon D_1\to D_0$ is a quadratic-like map, $D_1\Subset D_0$ discs, with connected filled Julia set $K(g)$, and $\mathcal C\subset K(g)$ is the union of the small Julia sets of a period of a simple renormalization of $g$. Its components are the bushes $C_a$, $a\in\Z/p$, as in Section~\ref{ssec:bushes}. We write $D_t=g^{-t}(D_0)$. Sections~\ref{sec:visits} and~\ref{sec:sides} were written for $f_c$ and $D_t=\{G_c<2^{-t}\}$; for them only the following was used: $g^t\colon D_t\setminus g^{-t}(\mathcal C)\to D_0\setminus\mathcal C$ is a covering, and $g$ is a double covering branched at one point. By the straightening theorem we may take a conjugate polynomial when only topology matters.
+
+For $t\ge0$ consider the surface $D_t\setminus\mathcal C$. Since $D_t\subset D_0$ are discs, the inclusion induces a bijection of the classes of arcs between bushes; so we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
+\begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
+\begin{lemma}[\stP]\label{lem:mono}
+\textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
+
+\textup{(b)} Let $\mathcal K_a$ be a set of classes at $C_a$. Then $\sum_{\alpha\in\mathcal K_a}w_t(\alpha)\le\sum_{\alpha\in\mathcal K_a}w_{t+r}(\alpha)+V_{t+r}(a)+C|\mathcal K_a|$ for $r\ge0$.
+\end{lemma}
+\begin{proof}
+(a) An arc in $D_{t+1}\setminus\mathcal C$ is one in $D_t\setminus\mathcal C$, of the same class. A vertical arc in $D_t$ contains one in $D_{t+1}$. (b) An arc of a class $\alpha\in\mathcal K_a$ in $D_t$ is in $D_{t+r}$, or it leaves $D_{t+r}$ and contains a vertical arc at $C_a$ in $D_{t+r}$. So the union of these classes in $D_t$ has width at most $\sum w_{t+r}(\alpha)+V_{t+r}(a)$. By Corollary~\ref{cor:super} this width is at least $\sum w_t(\alpha)-C|\mathcal K_a|$.
+\end{proof}
+
+\subsection{Pieces}
+Let $\gamma$ be a horizontal arc in $D_t\setminus\mathcal C$ and $0\le r\le t$. The islands of the time $r$ cut $\gamma$ into pieces, which are arcs in $D_t\setminus g^{-r}(\mathcal C)$ between islands. The images under $g^r$ of the pieces lie in $D_{t-r}\setminus\mathcal C$. A piece is \emph{trivial} if it can be deformed, in $D_r\setminus g^{-r}(\mathcal C)$, into the island where it starts. Only finitely many pieces are not trivial, because different islands have a positive distance.
+\begin{lemma}[\stP]\label{lem:pieces}
+There are at most $p2^r$ islands of the time $r$. Let $\beta$ be a class of arcs in $D_t\setminus g^{-r}(\mathcal C)$ and $\beta_*=g^r(\beta)$ its image, a class in $D_{t-r}\setminus\mathcal C$. Then the width of $\beta$ in $D_t\setminus g^{-r}(\mathcal C)$ is at most $w_{t-r}(\beta_*)+C$.
+\end{lemma}
+\begin{proof}
+$g^r$ is a covering $D_t\setminus g^{-r}(\mathcal C)\to D_{t-r}\setminus\mathcal C$, and Corollary~\ref{cor:cover} applies. The class $\beta_*$ may contain no simple arc; then $w_{t-r}(\beta_*)\le C$ by Lemma~\ref{lem:selfcross}.
+\end{proof}
+
+\begin{theorem}[Stable system, \stP; the idea is from~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
+There are constants $M_0<M_1<\cdots$, $M_t=C(p,t)$, and for every $g$ as above there is $t_0\le9p$ such that the set $\mathcal A=\{\alpha:w_{t_0}(\alpha)>M_{t_0}\}$ of classes of horizontal arcs has these properties.
+\begin{enumerate}
+\item[(i)] It has at most $9p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
+\item[(ii)] It is invariant in the sense of Section~\ref{ssec:settle}.
+\item[(iii)] The horizontal arcs in $D_{t_0}\setminus\mathcal C$ that do not belong to classes of $\mathcal A$ have width at most $C(p)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $M_0$ be a large absolute constant. By Theorem~\ref{thm:noncross} two classes of width more than $M_0$ are unlinked, and by Theorem~\ref{thm:linear} there are at most $7p+2p$ of them. Put $\mathcal A_t=\{\alpha:w_t(\alpha)>M_t\}$. As $w_t(\alpha)$ decreases and $M_t$ increases with $t$, $\mathcal A_0\supset\mathcal A_1\supset\cdots$. So there is $t_0\le9p$ with $\mathcal A_{t_0}=\mathcal A_{t_0+1}$. This gives (i), and (iii) follows from Theorem~\ref{thm:linear} and its version for loops: the arcs outside of $9p$ classes have width $C(p)$, and each of these classes that is not in $\mathcal A$ has width at most $M_{t_0}$.
+
+For (ii) let $\alpha\in\mathcal A=\mathcal A_{t_0+1}$. Suppose that every arc of $\alpha$ in $D_{t_0+1}$ has a piece at the time $1$ that is not trivial and whose image is not in a class of $\mathcal A=\mathcal A_{t_0}$. These pieces are simple arcs in $D_{t_0+1}\setminus g^{-1}(\mathcal C)$, a domain with at most $2p$ holes. Up to a family of width $C(p)$ they are in at most $18p$ classes $\beta$. If $\beta_*\notin\mathcal A_{t_0}$, the width of $\beta$ is at most $M_{t_0}+C$ by Lemma~\ref{lem:pieces}. So $w_{t_0+1}(\alpha)\le18p(M_{t_0}+C)+C(p)$. If the constants are chosen with
+\[M_{t+1}>18p(M_t+C)+C(p),\]
+this contradicts $\alpha\in\mathcal A_{t_0+1}$. So $\alpha$ contains an arc all of whose pieces are trivial or have images in $\mathcal A$.
+\end{proof}
+Invariance is a property of the classes. It can be applied any number of times, although an individual arc of $\alpha$ need not have good pieces at all times.
+\begin{lemma}[Good arcs, \stP]\label{lem:good}
+Let $r\ge0$ and $t\ge t_0+r$. The arcs of the classes of $\mathcal A$ in $D_t\setminus\mathcal C$ that have a piece at the time $r$ that is not trivial and whose image does not belong to $\mathcal A$ have width at most $C(p,r)$.
+\end{lemma}
+\begin{proof}
+The images are in $D_{t-r}\subset D_{t_0}$. As in the last proof the pieces are in at most $9p2^r$ classes, each of width at most $M_{t_0}+C$, up to a family of width $C(p,r)$.
+\end{proof}
+We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
+
+\subsection{Vertical arcs}
+By Theorem~\ref{thm:vertical} there is a vertical arc at some bush that is disjoint from the perpendiculars of $\mathcal A$. By Theorem~\ref{thm:lifts} we lift it along the cycle. After $p$ lifts take its next $p$ lifts, and for each $a$ let $v_a$ be the geodesic of $D_0\setminus\mathcal C$ in the class of the lift at $C_a$. So every $v_a$ is, up to homotopy, a lift of order at least $p$; the $v_a$ are disjoint from the perpendiculars of $\mathcal A$. They may be chosen pairwise disjoint: by Corollary~\ref{cor:outer} and the proof of Theorem~\ref{thm:settle} only the corner of $v_a$ between the perpendiculars at $C_a$ matters, and in the unbounded component of the complement of the bushes and the perpendiculars one can join the corners to $\partial D_0$ by disjoint arcs. Put
+\[\Omega_0=D_0\setminus\bigl(\mathcal C\cup\textstyle\bigcup_av_a\bigr).\]
+This is a disc without critical values of $g^r$. So $g^{-r}(\Omega_0)$ consists of $2^r$ discs, the \emph{tiles} of the time $r$, each mapped homeomorphically onto $\Omega_0$. A tile touches exactly one island of each label.
+\begin{lemma}[\stP]\label{lem:tiles}
+\textup{(a)} The tiles and the islands of the time $r$ are the vertices of a tree, in which a tile is joined with the $p$ islands that it touches.
+
+\textup{(b)} There is a steady side function $s$ such that for $a-b\in H$ the number $\visits_r(a,b)$ is the number of tiles on the path from $C_a$ to $C_b$ in this tree.
+\end{lemma}
+\begin{proof}
+(a) The graph is connected because $D_r$ is. It has $2^r$ tiles and $p2^r$ edges. The number of islands is $(p-1)2^r+1$: going from $r$ to $r+1$ each island has two preimages, except the one that contains the critical value; $N_{r+1}=2N_r-1$, $N_0=p$. So the number of vertices is $p2^r+1$, one more than the number of edges.
+
+(b) Let $E_k$ be the union of $C_1$, the lift by $g^k$ at $C_1$ of $v_{1+k}$, and the outside. It is steady by Corollary~\ref{cor:steady}. $g^{-1}(E_{r})$ is contained in the union of the islands of the time $r+1$ and the lifts of the arcs $v_a$. On each side of it $g$ is injective, and it maps the tiles and islands of the time $r+1$ to those of the time $r$, as a map of graphs. So the tree of the time $r+1$ consists of two copies of the tree of the time $r$ that are glued at the vertex $C_1$, which becomes $Z_0$. This is the recursion of Definition~\ref{def:visits}.
+\end{proof}
+Every good arc at the time $r$ gives a walk in this tree. A piece is homotopic to a lift of the perpendicular of a class of $\mathcal A$, which is disjoint from the lifts of the $v_a$; so it goes through one tile, from one island to another.
+\begin{definition}
+Let $\gamma$ be a good arc at the time $r$, from $C_a$ to $C_b$. Its \emph{essential pieces} are found like this: take the last visit of the island of $C_a$ and the next piece; at the island where this piece ends take the last visit and the next piece; and so on, until the island of $C_b$ is reached.
+\end{definition}
+\begin{lemma}[\stP]\label{lem:essential}
+The essential pieces start at different islands, and the islands and tiles on the path from $C_a$ to $C_b$ in the tree are among those that they pass. If $C_a$ and $C_b$ touch a common tile $\Omega$, all essential pieces are in $\Omega$.
+\end{lemma}
+\begin{proof}
+The first statement is clear. A walk in a tree passes all vertices of the path. If the path is $C_a,\Omega,C_b$, then the walk after the last visit of $C_a$ is in the component of the tree without $C_a$ that contains $C_b$, so the next tile is $\Omega$. If the next island $I$ is not that of $C_b$, the path from $I$ to $C_b$ is $I,\Omega,C_b$, and the argument is repeated.
+\end{proof}

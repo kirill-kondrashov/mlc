@@ -51,7 +51,7 @@ All of it is checked by Lean, with the three standard axioms and without `sorry`
 "Size estimates" are Jaswal's bounds for the size of the copies. The other rows are free of them, but not of all of Jaswal's work: Kurik's proofs of the classical facts that we use
 contain Jaswal's results on nearly neutral cycles, and rows two to four and the row on satellite nests also use Kurik's rigidity theorem, with a counting method of Jaswal.
 
-Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.pdf)
+Papers: [the necklace statement](docs/necklace_statement.pdf) (preprint) · [toward another proof of MLC](docs/independent/main.pdf) (long preprint, every statement marked as formalized, on paper, or open) · [progress report](docs/mlc_progress.pdf) · [retrospective](docs/retrospective.pdf)
 
 ## 2. The proof graph
 

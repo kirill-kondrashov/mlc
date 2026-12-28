@@ -1,0 +1,65 @@
+\section{Domains with holes}\label{sec:holes}
+Let $K_1,\dots,K_n\subset\C$ be disjoint compact connected sets (\emph{holes}), $G$ a set off them, and $z_0$ a point off $G$ and off the holes, thought of as outside. In the applications the $K_i$ are the bushes of one level. The number $n$ of holes is $p$, the period; it grows with the level. So one has to be careful with constants: factors in front of the width must be absolute, numbers of classes may be linear in $n$, and only additive errors may depend on $n$ in an arbitrary way.
+
+\subsection{Pairs of holes}
+\begin{theorem}[\stL{} \lean{not_three_tripods}]\label{thm:k33}
+Let $K_1,K_2,K_3$ be disjoint, not empty, $K_1$, $K_2$ compact connected. There are no three pairs $(B_j,T_j)$ such that $B_j$ is a compact connected set that meets $K_1$ and $K_2$, $T_j$ is a connected set that contains $B_j\setminus(K_1\cup K_2)$ and joins it to $K_3$, and $T_j\cap B_i=\emptyset$ for $i\ne j$.
+\end{theorem}
+\begin{proof}
+For three arcs with arms this says that $K_{3,3}$ is not planar. Let $a\in K_1$, $b\in K_2$, and $h(z)=(z-a)/(z-b)$. Off the connected set $K_1\cup K_2\cup B_j$ the function $h$ has a continuous logarithm $L_j$, for each $j$. Normalize the three logarithms at a point $k$ of $K_3$. The set $T_i$ is connected, contains $k$ in its closure, and avoids $B_j$ for $j\ne i$. So the two $L_j$ with $j\ne i$ agree on $T_i$, that is, near $B_i\setminus(K_1\cup K_2)$. Consider the set of the points where at least two of the three logarithms are defined and agree. It is open and closed in the complement of $K_1\cup K_2$, and it is not empty. So the value of the majority is a continuous logarithm of $h$ on the complement of $K_1\cup K_2$. This contradicts Borsuk's criterion, because $K_1\cup K_2$ separates the plane near $K_1$: $h$ has winding number $1$ on a loop around $K_1$ alone.
+\end{proof}
+\begin{theorem}[Mader's argument, \stL{} \lean{card_edges_le}]\label{thm:mader}
+Let $\mathcal G$ be a class of finite graphs that is closed under deletion of edges, deletion of isolated vertices and contraction of edges, and in which no graph contains $K_{3,3}$. Then a graph in $\mathcal G$ with $n$ vertices has at most $5n$ edges.
+\end{theorem}
+\begin{proof}
+Take a counterexample with the least number of vertices, and then of edges. If an edge $xy$ is contracted, the number of vertices falls by $1$ and the number of edges by $1+k$, where $k$ is the number of common neighbours. By minimality $k\ge5$. The graph has exactly $5n+1$ edges and more than two vertices, so some vertex $x$ has degree at most $10$. In the graph on the neighbours of $x$ every vertex has degree at least $5$, and there are at most $10$ vertices. Let it have $m\le10$ vertices. The number of paths of length $2$ is at least $m\binom52=10m$, and there are $\binom m2\le\frac92m$ pairs of ends, so two vertices $y$, $y'$ have at least three common neighbours $z_1,z_2,z_3$ among the neighbours of $x$. The vertices $x,y,y'$ and $z_1,z_2,z_3$ form a $K_{3,3}$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{Drawn.card_le}]\label{thm:drawn}
+Let $E$ be a set of pairs $\{i,j\}$ and for each let $B_{ij}$ be a compact connected set that meets $K_i$ and $K_j$ and no other hole, with the $B_{ij}$ pairwise disjoint off the holes. Then $|E|\le5n$.
+\end{theorem}
+\begin{proof}
+The graphs that can be drawn in this way are closed under contraction, since $K_i\cup B_{ij}\cup K_j$ is again a compact connected set. No $K_{3,3}$ can be drawn, by Theorem~\ref{thm:k33}. Apply Theorem~\ref{thm:mader}.
+\end{proof}
+Let $W_{ij}$ be the width of the paths from $K_i$ to $K_j$ with inner part in $G$, and $W_i$ that of the paths from $K_i$ to all other holes.
+\begin{theorem}[\stL{} \lean{card_wide_le}, \lean{width_hole_le}, \lean{exists_wide_pair}]\label{thm:widepair}
+At most $5n$ of the $W_{ij}$ exceed $81\pi n^2$. For every $i$ one has $W_i\le\sum W_{ij}+81\pi n^3$, with the sum over these pairs. If $W_i\ge w$ for all $i$, then $w\le10W_{ij}+81\pi n^3$ for some pair.
+\end{theorem}
+\begin{proof}
+There are at most $n^2$ pairs. By Theorem~\ref{thm:disjoint} all wide ones have pairwise disjoint representatives, so by Theorem~\ref{thm:drawn} there are at most $5n$. The second statement is subadditivity. Sum it over $i$: $nw\le2\cdot5n\max W_{ij}+81\pi n^4$.
+\end{proof}
+The factor $10$ does not depend on $n$. This is what the later arguments need. In~\cite{KL26} the corresponding theorem has an additive error that is linear in the topological complexity, by hyperbolic area; here it is $81\pi n^3$, and this is no loss for us.
+
+\subsection{Arcs from a hole to itself}
+Let the holes be full. A path $T$ from $K_i$ to $K_i$ through $G$ is sorted by the set $X$ of the holes that $K_i\cup T$ separates from $z_0$. It is \emph{trivial} if $X=\emptyset$.
+\begin{theorem}[\stL{} \lean{exists_wide_class}, \lean{width_local_hole_le}]\label{thm:local}
+Let the \emph{local width} $W_i^{\mathrm{loc}}$ be the width of all paths from $K_i$ to other holes and of all paths from $K_i$ to itself that are not trivial. Then $W_i^{\mathrm{loc}}$ is at most the sum of the widths of at most $C(n)$ classes $\{i,j\}$, $(i,X)$, up to an error $C(n)$. Together there are at most $7n$ wide classes. If $W_i^{\mathrm{loc}}\ge w$ for all $i$, then some class has width at least $w/12-C(n)$.
+\end{theorem}
+\begin{proof}
+If $T$, $T'$ are disjoint and not trivial, the sets $X$, $X'$ are nested or disjoint; and for $i\ne i'$ they are different. A family of different sets with this property in a set of $n$ elements has at most $2n$ members. With Theorems~\ref{thm:disjoint} and~\ref{thm:drawn} one has at most $5n+2n$ wide classes. In the sum over $i$ a pair counts twice and a loop once, so $nw\le(10n+2n)\max+C(n)$.
+\end{proof}
+
+\subsection{Homotopy classes}
+Now let $Y$ be a bounded plane domain with the holes $K_1,\dots,K_n$ as in Theorem~\ref{thm:marks}, and let $\alpha$ be a class with marks $I$, $J$. The \emph{perpendicular} of $\alpha$ is the image of the common perpendicular of the geodesics over $I$ and $J$.
+\begin{theorem}[\stL{} \lean{orthoArcs_of_disjoint}, \lean{injOn_orthoArc_of_simple}]
+A simple path of the class $\alpha$ has an embedded perpendicular, and disjoint simple paths of different classes have disjoint perpendiculars.
+\end{theorem}
+\begin{proof}
+If lifts of two paths do not meet, their ends do not interleave, so the pairs of marks do not interleave, or have a common mark. In both cases the common perpendiculars of the two pairs do not meet: a half circle that is orthogonal to the half circles over $I$ and $J$ lies in the region between them, and in case of a common mark the two perpendiculars start on one geodesic in the order of their other ends.
+\end{proof}
+\begin{theorem}[Few classes, \stL]\label{thm:linear}
+Disjoint perpendiculars of different classes between different holes are at most $7n$, and those from a hole to itself at most $2n$. All simple arcs between different holes, except a family of width at most $81\pi\cdot7n$, are in at most $7n$ classes with disjoint perpendiculars.
+\end{theorem}
+\begin{proof}
+\emph{Two disjoint perpendiculars $A$, $B$ of different classes between $K_i$ and $K_j$ enclose a hole.} The set $F=K_i\cup K_j\cup A\cup B$ separates the plane by Janiszewski's theorem: $K_i\cup A\cup K_j$ and $K_i\cup B\cup K_j$ are connected and their intersection is not. Suppose that a component $D$ of the complement contains no hole and not $z_0$. Then $D$ is simply connected. It lies on one side of $A$, and it lifts to a region $U\subset\Hp$ between lifts of $A$ and $B$. Let $\tilde A$ be a lift of $A$ on the boundary of $U$, from the mark $I$ to the mark $J$. Next to $\tilde A$ along $I$ there is a lift $\tilde B_1$ of $B$ on the boundary of $U$, and next to it along $J$ a lift $\tilde B_2$. A deck transformation takes $\tilde B_1$ to $\tilde B_2$. It keeps the side on which $U$ lies, so it moves a point of $U$ to a point of $U$. Since $D$ is simply connected, it is the identity. So $\tilde B_1=\tilde B_2$ joins $I$ and $J$, and $A$, $B$ are of one class. (In the Lean proof ``next to it'' is made precise by the ray of argument $\pi/4$ in the coordinate in which the deck transformation of the mark is a dilation.)
+
+\emph{The count.} For every pair of holes that is joined choose one arc; by Theorem~\ref{thm:drawn} there are at most $5n$ of these. Every other arc encloses with the chosen parallel arc a set of holes which is not empty. These sets are nested or disjoint, because the arcs are disjoint, and they are different: if two different pairs of arcs enclose the same set, a third arc lies in a region without holes. So there are at most $2n$ of them. For loops the enclosed sets are different by the same argument (Theorem~\ref{thm:local}).
+
+\emph{The rest} has width at most $81\pi\cdot7n$ by Corollary~\ref{cor:finite}.
+\end{proof}
+In Lean: \lean{HoleSystem.exists_linear_classes} and \lean{HoleSystem.card_loops_le}. The linear bound is needed in Section~\ref{sec:stable}: the system of wide classes becomes invariant after as many iterates as there are classes, and the number of iterates has to be linear in $p$.
+\begin{theorem}[\stL{} \lean{exists_near_hole}, after~{\cite[5.4]{Kahn06}}]\label{thm:vertical}
+Let $F$ be the union of the holes and of finitely many disjoint embedded perpendiculars. Every component of $\C\setminus F$ has a hole in the closure of its part near the holes. In particular the unbounded one comes near a hole, so there is an arc from outside to some hole that crosses no perpendicular.
+\end{theorem}
+\begin{proof}
+A component $D$ of the complement comes near a point of $F$. If it is on a hole we are done. If it is an inner point of a perpendicular $A$, then $D$ contains the free strip next to a compact part of $A$ on one side: this is the image of a neighbourhood of the lifted geodesic, on which the covering is injective, and other perpendiculars do not come near a compact part of $A$. Following $A$ to its end one comes to a hole.
+\end{proof}

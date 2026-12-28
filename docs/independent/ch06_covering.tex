@@ -1,0 +1,71 @@
+\section{The Covering Lemma and the Quasi-Additivity Law}\label{sec:covering}
+Both are due to Kahn and Lyubich~\cite{KL05,KL09}. The proof of the first follows Drach~\cite{Dra26}, with test functions in place of harmonic functions; the proof of the second by the same method seems to be new.
+
+\subsection{Test functions}
+A \emph{test function} in an open set $U$ is a $C^1$ function $h\colon\C\to[0,1]$ with compact support in $U$. For $\Lambda\subset U$ let
+\[\capa(\Lambda,U)=\inf\{E(h):h\text{ a test function in }U,\ h=1\text{ on }\Lambda\}.\]
+This is the width of the family of arcs from $\Lambda$ to $\partial U$, if $\Lambda$ is a continuum and $U$ a disc. In $\Hp$ we have the hyperbolic area $dA=y^{-2}dx\,dy$ and the hyperbolic length $|dz|/y$.
+\begin{lemma}[Hardy, \stL{} \lean{hardy}, \lean{area_le_energy}]\label{lem:hardy}
+For a test function $v$ in $\Hp$ one has $\int v^2y^{-2}\,dx\,dy\le4E(v)$. So $A(\{v\ge t\})\le4E(v)/t^2$.
+\end{lemma}
+\begin{proof}
+For fixed $x$, $\int_0^\infty v^2y^{-2}dy=\int_0^\infty2vv_yy^{-1}dy\le2\bigl(\int v^2y^{-2}\bigr)^{1/2}\bigl(\int v_y^2\bigr)^{1/2}$.
+\end{proof}
+\begin{lemma}[Short levels, \stL{} \lean{exists_ring}]\label{lem:ring}
+There is an absolute constant $C$: if $u$ is a $C^1$ function with compact support in $\Hp$, $0\le a<b$, and $u\ge b$ on a connected set $\Lambda$, then
+\[\capa(\Lambda,\Hp)\le C\Bigl(1+\frac1{b-a}\int_{\{a<u<b\}}\frac{|\nabla u|}y\,dx\,dy\Bigr).\]
+\end{lemma}
+\begin{proof}
+By the coarea formula the integral divided by $b-a$ is the mean over $t\in(a,b)$ of the hyperbolic length of $\{u=t\}$. Take a level $t$ whose length $\ell$ is at most the mean. Let $O$ be the component of $\{u>t\}$ that contains $\Lambda$, and $\hat O$ the union of $\bar O$ and the bounded components of its complement. The boundary of $\hat O$ is connected and lies in $\{u=t\}$, so it is covered by at most $C(1+\ell)$ hyperbolic discs of radius $1$. Let $h=1$ on $\hat O$, and outside let $h$ be a smooth function of $\sum_k\varphi_k$, where $\varphi_k$ are bump functions of these discs, equal to $1$ on the discs of radius $1$ and $0$ off the discs of radius $2$. The energy of a bump function is an absolute constant, and a point is in at most $C$ of the discs of radius $2$, if the centres are chosen at distances at least $1/2$. So $E(h)\le C(1+\ell)$.
+
+In Lean the level sets are not used as curves: that few discs meet the boundary of $O$ is derived from the values of $u$ on the circles around a disc.
+\end{proof}
+
+\subsection{The Covering Lemma}
+\begin{lemma}[\stL{} \lean{area_gain}, \lean{area_le_of_multiplicity}]\label{lem:gain}
+Let $f(z)=az+b-\sum_{j=1}^n\frac{c_j}{z-\xi_j}$ with $a,c_j\ge0$, not all zero, and $b,\xi_j\in\R$. If $f$ takes every value at most $d$ times on an open set $U\subset\Hp$ and $X\subset U$, $f(X)\subset X'$, then $A(X)\le d\,A(X')+2\pi(n+1)^2$.
+\end{lemma}
+\begin{proof}
+$f$ maps $\Hp$ into $\Hp$, and $\Imm f/\Imm z=a+\sum c_j|z-\xi_j|^{-2}=:P$. Let $g_0=\sqrt a$, $g_j=\sqrt{c_j}/(z-\xi_j)$. Then $P=\sum|g_k|^2$ and $f'=\sum g_k^2$. By Lagrange's identity $P^2-|\sum g_k^2|^2=\sum_{k<l}4\bigl(\Imm(g_k\bar g_l)\bigr)^2$. So
+\[\frac1{y^2}-\frac{|f'|^2}{(\Imm f)^2}=\frac{P^2-|f'|^2}{y^2P^2}\le\sum_{k<l}\frac{4\,(\Imm g_k\bar g_l)^2}{y^2(|g_k|^2+|g_l|^2)^2}.\]
+Let $w=g_k/g_l$. Then $w$ is a real Möbius function of $z$, and the summand is $\frac{4|w'|^2}{(1+|w|^2)^2}$ up to a factor at most $1$, because $|\Imm w|=y|w'|$. This is the spherical area density of the half plane, whose integral is at most $2\pi$. There are at most $n(n+1)/2$ pairs. The rest is the area formula: $\int_X\frac{|f'|^2}{(\Imm f)^2}\le d\,A(X')$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{covering}]\label{thm:cov}
+Let $f$ be as in the lemma. Let $\Lambda\subset\Lambda'\subset\Hp$, $\Lambda$ connected, $\Lambda'$ open, and let $f$ take every value at most $d$ times on $\Lambda'$. Let $v,\beta$ be test functions in $\Hp$ that are $1$ on $f(\Lambda)$, such that $\Lambda'\cap f^{-1}(\supp\beta)$ is compact. Then
+\[\capa(\Lambda,\Hp)\le C\Bigl(1+d\sqrt{(E(v)+E(\beta))\,(E(v)+(n+1)^2)}\Bigr)\]
+with an absolute constant $C$.
+\end{theorem}
+\begin{proof}
+Let $u=(\beta v)\circ f$ on $\Lambda'$ and $u=0$ elsewhere. This is a $C^1$ function with compact support, because $\Lambda'\cap f^{-1}(\supp\beta)$ is compact; $u=1$ on $\Lambda$; and $E(u)\le d\,E(\beta v)\le2d(E(\beta)+E(v))$. The set $X=\{u>1/2\}$ is mapped into $\{v\ge1/2\}$, whose area is at most $16E(v)$. So $A(X)\le16d\,E(v)+2\pi(n+1)^2$ by Lemma~\ref{lem:gain}. By Cauchy and Schwarz $\int_{1/2<u<1}|\nabla u|y^{-1}\le E(u)^{1/2}A(X)^{1/2}$. Apply Lemma~\ref{lem:ring} with $a=1/2$, $b=1$.
+\end{proof}
+The degree of $f$ is only in the additive term $(n+1)^2$, and the factor is the local degree $d$. This is the point of the Covering Lemma.
+\begin{theorem}[Covering Lemma, \stL{} \lean{covering_proper}]\label{thm:covproper}
+Let $U,V$ be domains conformal to the disc and $f\colon U\to V$ a proper holomorphic map with at most $D$ points in a fibre. Let $\Lambda\subset\Lambda'\subset U$ with $\Lambda$ connected and $\Lambda'$ open, let $f$ have at most $d$ points over every value on $\Lambda'$, and let $v$, $\beta$ be test functions in $V$ that are $1$ on $f(\Lambda)$, with $\Lambda'\cap f^{-1}(\supp\beta)$ compact. Let $X=\capa(\Lambda,U)$, $\eta>0$ and $E(v)\le E(\beta)\le X/\eta$. If $X\ge C$ and $X\ge Cd^2(D+1)^2/\eta$, then
+\[X\le\frac{C\,d^2}\eta\,E(v).\]
+\end{theorem}
+\begin{proof}
+In coordinates of $U$ and $V$ in $\Hp$ the map is a proper holomorphic self-map of $\Hp$, that is a finite Blaschke product in the disc, and it has the form of Lemma~\ref{lem:gain} with $n\le D$: a finite Blaschke product is a rational function that is real on $\R$, and the residues at its real poles have one sign because $\Imm f>0$ in $\Hp$. Theorem~\ref{thm:cov} gives $X\le C(1+d\sqrt{\frac{2X}\eta(E(v)+(D+1)^2)})$. For large $X$ this is $X\le\frac{C'd^2}\eta(E(v)+(D+1)^2)$, and the last term is absorbed on the left.
+\end{proof}
+
+\subsection{The Quasi-Additivity Law}
+Let $A_1,\dots,A_N\subset\Hp$ be disjoint connected sets, not empty; let $v$ be a test function that is $1$ on all of them, and $b_j$ one that is $1$ on $A_j$ and $0$ on the other sets.
+\begin{theorem}[\stL{} \lean{quasi_additivity}]\label{thm:qal}
+There is an absolute constant $C$ with
+\[\sum_j\capa(A_j,\Hp)\le C\Bigl(N+\sqrt{E(v)\bigl(E(v)+\textstyle\sum_jE(b_j)\bigr)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $s=\sum_kb_k^2$ and $\psi_j=\frac{2b_j^2}{1+s}$. On $A_j$ we have $b_j=1$ and $b_k=0$ for $k\ne j$, so $\psi_j=1$. For $j\ne k$, $\psi_j+\psi_k\le\frac{2s}{1+s}<2$; more precisely, if $\psi_j>3/4$ and $\psi_k>3/4$ then $b_j^2+b_k^2>\frac34(1+s)\ge\frac34(1+b_j^2+b_k^2)$, so $b_j^2+b_k^2>3$, which is impossible as $b_j,b_k\le1$. So the sets $\{\psi_j>3/4\}$ are disjoint. Next,
+\[\nabla\psi_j=\frac{4b_j\nabla b_j}{1+s}-\frac{4b_j^2\sum_kb_k\nabla b_k}{(1+s)^2},\qquad\sum_j|\nabla\psi_j|^2\le64\sum_k|\nabla b_k|^2,\]
+where in the second term one uses $|\sum_kb_k\nabla b_k|^2\le s\sum|\nabla b_k|^2$ and $\sum_jb_j^4\le s^2$.
+
+Put $u_j=\psi_jv$. The sets $X_j=\{u_j>3/4\}$ are disjoint and lie in $\{v\ge1/2\}$, so $\sum_jA(X_j)\le16E(v)$. Moreover $|\nabla u_j|^2\le2|\nabla\psi_j|^2+2\cdot4|\nabla v|^2$ on $X_j$, so $\sum_j\int_{X_j}|\nabla u_j|^2\le C(E(v)+\sum E(b_j))$. By Cauchy and Schwarz over all $j$ together,
+\[\sum_j\int_{X_j}\frac{|\nabla u_j|}y\le\Bigl(\sum_jA(X_j)\Bigr)^{1/2}\Bigl(\sum_j\int_{X_j}|\nabla u_j|^2\Bigr)^{1/2}.\]
+Apply Lemma~\ref{lem:ring} with $a=3/4$, $b=1$ to every $u_j$ and add.
+\end{proof}
+\begin{corollary}[\stL{} \lean{quasi_additivity_domain}]\label{cor:qal}
+Let $V$ be conformal to the disc, $A_j\subset V$ as above, $Y=\sum_j\capa(A_j,V)$, $X=\capa(\bigcup A_j,V)$, and let there be test functions $b_j$ in $V$, $1$ on $A_j$ and $0$ on the others, with $\sum E(b_j)\le\xi Y$. Then $Y\le CN$ or $Y\le C(1+\xi)X$.
+\end{corollary}
+\begin{proof}
+Everything is conformally invariant. If $Y>2CN$, the theorem gives $Y^2\le4C^2X(X+\xi Y)$. If $X\ge Y$ we are done, and otherwise $Y^2\le4C^2(1+\xi)XY$.
+\end{proof}
+In the original law the error depends on the topology of the islands in a way that is not made explicit. Here it is $CN$.

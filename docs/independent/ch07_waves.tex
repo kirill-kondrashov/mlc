@@ -1,0 +1,64 @@
+\section{The Wave Lemma}\label{sec:waves}
+A small Julia set $K$ lies in a tree-like invariant set $T$ in a disc $V$. If many disjoint curves start and end on $T$ and go around a whole side of $K$, then the ring $V\setminus T$ is wide. This is Lemma~5.1 of~\cite{DL23}. The proof there takes a wave of width $W$ and produces one of width $\frac43W-O(1)$, again and again. We estimate the largest width at once. So there is no loss at the ends of a family, and no logarithm of the degree.
+
+\subsection{In a strip}
+The universal cover of the ring $V\setminus T$ is a strip $S_h=\{0<\Imm z<h\}$, with $T$ under $\Imm z=0$ and the deck transformation $z\mapsto z+1$. The width of the ring is $1/h$. A side of $K$ is an interval of $\R$, of length at most $1$.
+\begin{definition}
+Let $0<\kappa<h$ and let $J\subset\R$ be a bounded open interval. An \emph{arc above} $J$ is a connected set $N\subset\{0<\Imm z\le\kappa\}$, relatively closed in $\Hp$, whose closure does not meet $J$, and which separates the points of $\Hp$ near $J$ from $\{\Imm z>\kappa\}$. Let $W(J)$ be the width of the arcs above $J$.
+\end{definition}
+\begin{definition}\label{def:lift}
+A \emph{lift} of $J$ to $(J_1,J_2)$ consists of a conformal map $F$ of an open set $\Omega\subset\Hp$ onto $S_h$ and a continuous function $v$ on $\Hp$ such that
+\begin{enumerate}
+\item[(i)] $v=\Imm F$ on $\Omega$, and $v\le0$ or $v\ge h$ off $\Omega$;
+\item[(ii)] $v(z)\to0$ as $z$ tends to a point of $\R$;
+\item[(iii)] $\{v>\kappa\}$ is connected and contains a point $z$ with $\Imm z>\kappa$;
+\item[(iv)] at every point of the intervals $J_1$, $J_2$ the inverse $F^{-1}$ has a limit, and it is in $J$;
+\item[(v)] the convex hull of $J_1\cup J_2$ has length at least $1$.
+\end{enumerate}
+\end{definition}
+In the application $f\colon V'\to V$ is an iterate, $V'\subset V$, $T'=f^{-1}(T)\supset T$, $\Omega$ is the part of the strip over $V'\setminus T'$, and $F$ is a lift of $f$. The set $\{v\le0\}$ lies over $T'\setminus T$, and $\{v\ge h\}$ over $V\setminus V'$.
+\begin{lemma}[\stL{} \lean{exists_connected_separator}]\label{lem:separator}
+If a closed subset of the plane separates two points, some component of it separates them.
+\end{lemma}
+\begin{lemma}[\stL{} \lean{width_le_of_covers}]\label{lem:covers}
+Connected subsets of $\{0<\Imm z\le\kappa\}$ whose projection to $\R$ covers an interval of length $\ell$ have width at most $\kappa/\ell$.
+\end{lemma}
+\begin{proof}
+Take $\rho=1/\ell$ over the interval.
+\end{proof}
+\begin{theorem}[Wave Lemma, \stL{} \lean{wave_lemma}]\label{thm:wave}
+Let finitely many bounded open intervals be given, and let each interval $J$ have a lift to $(J_1,J_2)$, where $J_1$, $J_2$ are translates of intervals of the family. Let $A$ be a bound for the areas of the sets $F(\{z\in\Omega:\Ree z\in J+(-3,3)\})$. Then for all intervals of the family
+\[W(J)\le2\Bigl(\frac A{\kappa^2}+3\kappa\Bigr).\]
+\end{theorem}
+\begin{proof}
+All $W(J)$ are finite: an arc above $J$ covers $J$ after projection, so $W(J)\le\kappa/|J|$. The arcs above $J$ that cover one of the two intervals of length $1$ at distance $1$ from $J$ have width at most $2\kappa$. Let $N$ be another arc above $J$. It stays over $J+(-3,3)$.
+
+\emph{Case 1: $v>\kappa$ somewhere on $N$.} The arc comes near $\R$, where $v$ is near $0$, so $v$ takes all values in $(0,\kappa)$ on $N$. The metric $|F'|/\kappa$ on $F^{-1}(\{0<\Imm<\kappa\})$ is admissible. These arcs have width at most $A/\kappa^2$.
+
+\emph{Case 2: $v\le\kappa$ on $N$.} Then $F(N\cap\Omega)$ separates the points of $S_h$ near $J_i$ from $\{\Imm z>\kappa\}$, for $i=1,2$. Indeed, a path in $S_h$ from a point near $J_1$ to $\{\Imm>\kappa\}$ off $F(N\cap\Omega)$ would give, by $F^{-1}$, a path from a point near $J$ to $\{v>\kappa\}$ off $N$, and by (iii) one could go on to a point of $\{\Imm z>\kappa\}$ off $N$. By Lemma~\ref{lem:separator} there are connected closed parts $N_1$, $N_2$ of $F(N\cap\Omega)$ that are arcs above $J_1$ and $J_2$. If $N_1\cap N_2\ne\emptyset$, then $N_1\cup N_2$ is connected and its projection covers the convex hull of $J_1\cup J_2$; by (v) and Lemma~\ref{lem:covers} such arcs have width at most $\kappa$. If $N_1\cap N_2=\emptyset$, then $N$ contains the disjoint arcs $F^{-1}(N_1)$ and $F^{-1}(N_2)$. By Theorems~\ref{thm:many} and~\ref{thm:map} the family of these $N$ has width at most $\frac14(W(J_1)+W(J_2))$.
+
+Together $W(J)\le\frac A{\kappa^2}+3\kappa+\frac14(W(J_1)+W(J_2))$, where $W$ is invariant under translations. Take $J$ with the largest $W(J)$, which is finite. Then $\frac12W(J)\le\frac A{\kappa^2}+3\kappa$.
+\end{proof}
+
+\subsection{From the dynamics}
+\begin{theorem}[\stL{} \lean{RingSystem.width_above_le}]\label{thm:wavedyn}
+Let $V'\subset V$ be discs, $T\subset T'$ compact connected full sets, $T\subset V$, $T'\subset V'$, and let $f\colon V'\setminus T'\to V\setminus T$ be a holomorphic covering of degree at most $D$ that takes points near $T'$ to points near $T$. Let $1/h$ be the width of $V\setminus T$. Let finitely many intervals of length at most $1$ be given, such that each contains the limits of $F^{-1}$ at two translates $J_1$, $J_2$ of intervals of the family, whose convex hull has length at least $1$. Then the arcs of height at most $h/2$ above each of them have width at most
+\[56\,\frac Dh+3h .\]
+\end{theorem}
+\begin{proof}
+The universal cover of a ring in the plane is simply connected, and the deck transformation is an automorphism of the disc without fixed points. It is not parabolic, because the complement of $V$ is not a point, so the cover is a strip on which it is $w\mapsto w+1$. The map $f$ lifts to a conformal map between the covers of $V'\setminus T'$ and $V\setminus T$ with $\tilde f(w+1)=\tilde f(w)+n$, $n\le D$. The inclusion $V'\setminus T'\subset V\setminus T$ lifts to an injective map, and $F$ is $\tilde f$ after its inverse. The height of the point after $f$ is a function on the ring that tends to $0$ at $T'$ and to $h$ at $\partial V'$: near $T'$ by the slope of the mean of the height over a period, and near $\partial V'$ by the winding number of a level curve. So it extends to a continuous function $v$ on $\Hp$. The image under $F$ of a part over an interval of length at most $7$ has area at most $7Dh$. Apply Theorem~\ref{thm:wave} with $\kappa=h/2$.
+\end{proof}
+If the arcs above a side have a large width $W$, then $56D/h\ge W-3h$. So for $h\le1$ the width $1/h$ of $V\setminus T$ is at least $(W-3)/56D$. If $h>1$, one uses the theorem with a smaller $\kappa$.
+
+\subsection{The sides of a petal}
+For the sides of the small Julia sets one needs the two parts $J_1$, $J_2$.
+\begin{theorem}[\stL{} \lean{RingSystem.width_above_le_of_petals}]\label{thm:petals}
+In the situation of Theorem~\ref{thm:wavedyn} let each interval $J$ contain two open parts such that nothing of $T'\setminus T$ is attached to them, and let the boundary values of $F$ on the two parts have the ends of $J+s$ and $J+t$ as limits, $s\ne t\in\Z$. Then the conclusion of Theorem~\ref{thm:wavedyn} holds.
+\end{theorem}
+\begin{proof}
+On an interval of $\R$ at which nothing of $T'\setminus T$ is attached $\Imm F$ tends to $0$, so $F$ extends by reflection, and its boundary values are strictly increasing and continuous. So $F^{-1}$ has limits in $J$ at all points of $J+s$ and $J+t$. The convex hull of these two intervals has length at least $|s-t|\ge1$.
+\end{proof}
+\begin{hypothesis}[Position of the petals; \stD, part of~{\cite[Lemma 5.1]{DL23}}]\label{hyp:petals}
+Let $K$ be a periodic small Julia set in the tree $T$ of the bushes of a satellite level, with $f^N(K)=K$ and $f^N|_K$ of degree at least $4$. Then every side of $K$ in $T$ contains two parts as in Theorem~\ref{thm:petals}, for $f^N$ and suitable $T'$.
+\end{hypothesis}
+The reason is this. On the circle of prime ends of $K$ the map $f^N$ is conjugate to $x\mapsto2^kx$. The points at which $T$ is attached to $K$ are finitely many, periodic or preperiodic, and the side $J$ is a complementary interval of this finite set. Under $x\mapsto2^kx$ with $2^k\ge4$ it covers the circle at least $2^k|J|\geq2$ times when $|J|\ge1/2$, and contains two full preimages of itself. For a flower with one attaching point at each petal one has $J=(0,1)$. What has to be written down is that the additional limbs of $T'$ are attached outside of the two parts.

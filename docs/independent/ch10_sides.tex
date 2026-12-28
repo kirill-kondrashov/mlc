@@ -1,0 +1,83 @@
+\section{Vertical arcs and sides}\label{sec:sides}
+Theorem~\ref{thm:narrow} needs two things: that the pieces of a wide arc form a walk, and that the sides are steady.
+
+\subsection{The two sides}
+In this section $E\subset\C$ is a closed connected unbounded set that contains $C_1$: the bush $C_1$, a vertical arc $v_1$, and $\C\setminus D_0$.
+\begin{theorem}[\stL{} \lean{exists_halves}]\label{thm:halves}
+The set $f_c^{-1}(\C\setminus E)$ is the union of two disjoint open sets $U_0,U_1=-U_0$, and $f_c$ is injective on each.
+\end{theorem}
+\begin{proof}
+The winding number of a loop in $\C\setminus E$ around $c\in E$ is $0$, since $E$ is connected and unbounded. So $w-c$ has a continuous square root $r$ on $\C\setminus E$. For $f_c(z)\notin E$ we have $r(f_c(z))^2=z^2$ and $z\ne0$, so $r(f_c(z))=z$ or $r(f_c(z))=-z$, and exactly one of these holds. Let $U_0$, $U_1$ be the two sets. Both are closed in $f_c^{-1}(\C\setminus E)$, so both are open.
+\end{proof}
+\begin{definition}[\lean{Trail}]
+Let $E_0,E_1,\dots$ be sets as above. A \emph{trail} at the time $t$ is a finite sequence of islands $I_0,I_1,\dots,I_m$ of the time $t$ and connected sets $e_1,\dots,e_m$ such that $e_k\cup I_{k-1}$ and $e_k\cup I_k$ are connected, and such that for $1\le r\le t$ the images $f^r(e_k)$ do not meet $E_{t-r}$, and the images $f^r(I_k)$ either are $C_1$ or do not meet $E_{t-r}$.
+\end{definition}
+\begin{theorem}[\stL{} \lean{Sides.isWalk}]\label{thm:walk}
+Let $s_r(a)$ be the side of $C_a$ for $E_r$. The addresses of the arcs of a trail from $C_a$ to $C_b$ at the time $t$ form a walk.
+\end{theorem}
+\begin{proof}
+Induction over $t$. The image of the trail under $f$ is a trail at the time $t-1$ from $C_{a+1}$ to $C_{b+1}$. A connected set whose image is off $E_{t-1}$ is on one side. So $e_k$ is on one side; and if $f(I_k)\ne C_1$, then $e_k\cup I_k$ and $I_k\cup e_{k+1}$ are on one side, so the side does not change at $I_k$.
+\end{proof}
+Only this trivial topology is used, and not the construction of a tree of islands. The set $E_r$ may depend on $r$. This is necessary, because the arcs that represent a class are straight in the hyperbolic metric of different domains at different times.
+
+\subsection{When two arcs give the same sides}
+For $E$ and the sides $U_0,U_1$ only the relation ``$s(a)=s(b)$'' matters.
+\begin{theorem}[\stL{} \lean{side_iff_of_homotopy}, \lean{eventually_disjoint}]\label{thm:homotopy}
+Let $E_\tau$, $\tau\in[0,1]$, be sets as above with connected complements, which move continuously: a compact set off $E_\tau$ is off $E_{\tau'}$ for $\tau'$ near $\tau$. If all bushes $C_a$, $a\ne1$, are off all $E_\tau$, then $E_0$ and $E_1$ give the same relation. In particular this holds for homotopic vertical arcs, with ends that may slide on $C_1$ and on $\partial D_0$.
+\end{theorem}
+\begin{proof}
+Let $C_a$ and $C_b$ be on the side $U$ for $E_\tau$. $U$ is homeomorphic to $\C\setminus E_\tau$, so it is connected, and there is a compact connected set $W\subset U$ that contains $C_a\cup C_b$. The compact set $f(W)$ is off $E_\tau$, so off $E_{\tau'}$ for $\tau'$ near $\tau$, and $W$ is on one side for $E_{\tau'}$. If $C_a$, $C_b$ are on different sides, use $C_a$ and $-C_b$. So the relation is locally constant in $\tau$. For a homotopy $h\colon[0,1]\times(0,1)\to\C$ of arcs whose ends tend to $K=C_1\cup\partial D_0$ uniformly, the set of the $\tau$ at which the arc meets a compact set $W$ off $K$ is the projection of a compact set, so it is closed.
+\end{proof}
+
+\subsection{Vertical arcs settle}\label{ssec:settle}
+Let $\mathcal A$ be a finite set of classes of arcs in $Y$ between bushes. We say that $\mathcal A$ is \emph{invariant} if every class of $\mathcal A$ contains an arc that is cut by the islands of the time $1$ into pieces whose images under $f$ are trivial or belong to $\mathcal A$. In Section~\ref{sec:stable} we find an invariant system that carries almost the whole width. Two classes are \emph{unlinked} if no lifts of their pairs of marks interleave. Suppose that the classes of $\mathcal A$ are pairwise unlinked and that a vertical arc $v$ at some bush is unlinked with all of them.
+\begin{theorem}[\stL{} \lean{exists_linked_piece}, \lean{IsChain.not_links}; after~{\cite[5.3]{Kahn06}}]\label{thm:lifts}
+If $v$ is a vertical arc at $C_{a+1}$ that is unlinked with $\mathcal A$ and with the trivial pieces that occur, then its lift under $f$ at $C_a$ (continued to $\partial D_0$ outside of $D_1$) is unlinked with $\mathcal A$.
+\end{theorem}
+\begin{proof}
+Let $g\colon\Hp\to\Hp$ be a lift of the inverse branch of $f$ along $v$, $\tilde v$ a lift of $v$, and $E$ the image $g(\tilde v)$ with its continuation; it is a closed arc in $\bar\Hp$. Suppose that a class $\alpha\in\mathcal A$ is linked with $E$. Take a lift $\sigma$ of the arc of $\alpha$ that is a chain of pieces. Its ends are not in one component of $\bar\Hp\setminus E$. Consider the last point of $\sigma$ on the lifted islands that is joined with the beginning of $\sigma$ off $E$, and the next one. They bound a piece $\beta$ whose ends are not joined off $E$. So $\beta$ meets $E$, and it is in $g(\Hp)$, $\beta=g(\beta_1)$, where $\beta_1$ is a lift of $f(\beta)$. If the ends of $\beta_1$ were not linked with $\tilde v$, nor with any other translate of $\tilde v$ that $g$ maps to $E$, then points of $\beta_1$ near its ends could be joined by a circular arc that avoids all these geodesics, because on such an arc the side of a geodesic is an affine function of a parameter. The image under $g$ joins the ends of $\beta$ off $E$, a contradiction. So $f(\beta)$ is linked with $v$. But it is trivial or belongs to $\mathcal A$.
+\end{proof}
+\begin{remark}[Trivial pieces]\label{rem:trivial}
+A trivial piece goes from an island $I$ back to $I$ and can be deformed into $I$. At an island over a bush it could jump over the end of the lifted arc. For an island without the critical point this does not matter: the image is a trivial arc at a bush, it makes less than one turn, and one chooses $v$ to land at a point over which no such arc of the finite system of representatives passes. At $Z_0=C_0\cup(-C_0)$ let a piece $\beta$ jump from $-C_0\setminus C_0$ to $-C_0\setminus C_0$ over a part of $C_0$, with less than one turn after $f$. Then $\beta$ and $-\beta$ lie over disjoint intervals of the circle of prime ends of $Z_0$. If $C_0\setminus(-C_0)$ is connected and $C_0\cap(-C_0)$ is so without its attaching point, one of the intervals contains all accesses to $C_0\cap(-C_0)$; by symmetry the other one does so too, a contradiction. These two properties hold for satellite flowers, and for primitive levels $C_0=-C_0$. \stP
+\end{remark}
+Starting from one arc $v$ at a bush we get, by at most $p-1$ lifts, one vertical arc at every bush, all unlinked with $\mathcal A$.
+\begin{corollary}[\stP]\label{cor:outer}
+$\mathcal A$ contains no class of arcs from a bush to itself, and at most one class for every pair of bushes. If $a,b,x$ are different, the class from $C_a$ to $C_b$ passes $C_x$ on the side that does not contain the vertical arc at $C_x$.
+\end{corollary}
+\begin{proof}
+A loop at $C_a$ that is not trivial encloses a bush $C_x$, and its vertical arc would be linked with the loop. Two different classes from $C_a$ to $C_b$ enclose a bush, by the proof of Theorem~\ref{thm:linear}. The set $D_0$ without all bushes and vertical arcs is a disc, in which there is one class of arcs from $C_a$ to $C_b$.
+\end{proof}
+
+Now we come to the steadiness. The arcs $E_r$ in Theorem~\ref{thm:walk} have to avoid the representatives of $\mathcal A$ after $r$ more iterates. So $v_1^{[r]}$ is the lift by $f^r$ of the arc at $C_{1+r}$. We have to show that the arcs $v_1^{[r]}$ give the same sides for all large $r$. Let $\Gamma$ be the graph with vertices $\Z/p$ and an edge for each class of $\mathcal A$.
+\begin{lemma}[\stP]\label{lem:cosets}
+The components of $\Gamma$ are the cosets of a subgroup $H$ of $\Z/p$. If $a-b\in H$, $a,b\ne0$, and $C_a$, $C_b$ are on different sides of some $f^{-1}(C_1\cup v)$ with a vertical arc $v$ at $C_1$ that is unlinked with $\mathcal A$, then $a\in H$.
+\end{lemma}
+\begin{proof}
+By invariance an edge from $a$ to $b$ gives a chain of edges from $a+1$ to $b+1$. So $a\sim b$ implies $a+1\sim b+1$ for the relation of being in one component, and an equivalence relation on $\Z/p$ with this property is the congruence modulo a subgroup. For the second statement take a path in $\Gamma$ from $a$ to $b$, and realize each edge by a chain of pieces. The images of the pieces are not linked with $v$. So the side changes only if the chain visits $Z_0$. Then the image chain passes $C_1$, so $1\sim a+1$ and $0\sim a$.
+\end{proof}
+\begin{lemma}[\stL{} \lean{exists_not_separating}]\label{lem:noncut}
+In a finite connected graph there is a vertex $b$ such that all other vertices are joined with each other by paths that avoid $b$.
+\end{lemma}
+\begin{proof}
+Take a leaf of a spanning tree.
+\end{proof}
+\begin{theorem}[Vertical arcs settle, \stL{} \lean{root_sign}, \lean{side_iff_of_trails}]\label{thm:settle}
+Let $b\in H+1$ be a vertex that does not separate the component $H+1$ of $\Gamma$, $b=1+r$, $0\le r<p$. Let $w,w'$ be two vertical arcs at $C_b$ that are disjoint from representatives of $\mathcal A$, and let $v,v'$ be their lifts by $f^r$ at $C_1$. Then $C_1\cup v$ and $C_1\cup v'$ give the same relation ``on one side'' for the bushes $C_a$, $a\in H\setminus\{0\}$.
+\end{theorem}
+\begin{proof}
+Let $E_b=C_b\cup w\cup(\C\setminus D_0)$, $E=C_1\cup v\cup(\C\setminus D_0)$, and $E_b'$, $E'$ with $w'$, $v'$. Let $c_b=f^r(c)\in C_b$. Let $q,q'$ be the square roots of $y-c$ off $E$, $E'$, and $Q,Q'$ those of $y-c_b$ off $E_b$, $E_b'$, as in Theorem~\ref{thm:halves}. Let $N$ be the union of the bushes $C_x$, $x\in(H+b)\setminus\{b\}$, and of the representatives of $\mathcal A$ between them and from them to $C_b$, without the end on $C_b$. By the choice of $b$ the set $N$ is connected, and it does not meet $E_b\cup E_b'$. So $Q=\pm Q'$ on $N$ with one sign.
+
+The map $F=f^r$ is injective on a disc $D\supset C_1$, because $C_1,\dots,C_{b-1}$ do not contain $0$. So $\frac{F(y)-F(c)}{y-c}$ has no zero in $D$ and has a holomorphic square root $h$ there. On $D\setminus E$, which is connected for a suitable $D$, we have $Q(F(y))^2=(h(y)q(y))^2$, so $Q\circ F=\pm hq$ with one sign, and in the same way $Q'\circ F=\pm hq'$ on $D\setminus E'$. Hence $q=\varrho q'$, with one sign $\varrho$, at all points of $D\setminus(E\cup E')$ that $F$ maps to $N$. This holds in particular on all arcs of trails at the time $r$ near their ends on $C_1$.
+
+Let $a\in H\setminus\{0\}$. There is a trail from $C_a$ to $C_0$ at the time $r+1$ that consists of lifts of representatives of $\mathcal A$. Its part before the first island $J$ with $f(J)=C_1$ is a connected set $W\supset C_a$ with $f(W)\cap(E\cup E')=\emptyset$. The last arc of it is close to $J$ at some point $z$, so $f(z)\in D$ and $f^{r+1}(z)\in N$. The set $W$ is on one side for $E$ and on one side for $E'$. The side for $E$ is given by $q(f(z))=\pm z$, the one for $E'$ by $q'(f(z))=\pm z$. Since $q(f(z))=\varrho q'(f(z))$ with the same $\varrho$ for all $a$, the relation is the same.
+\end{proof}
+\begin{remark}
+The set $N$ is connected at $C_b$, but its lift at $C_1$ need not be connected. This is why the theorem compares signs and not sets.
+\end{remark}
+\begin{corollary}[\stP]\label{cor:steady}
+There is a steady side function $s$ such that Proposition~\ref{prop:congr} holds for $H$ and the sides of the sets $E_r=C_1\cup v_1^{[r]}\cup(\C\setminus D_0)$ with $r\ge p$, for every choice of vertical arcs at the bushes that are unlinked with $\mathcal A$.
+\end{corollary}
+\begin{proof}
+For $r\ge p$ the arc $v_1^{[r]}$ is a lift by $f^{r_0}$, $r_0<p$, of an arc $w^{[r]}$ at $C_b$ with $b=1+r_0$ as in the theorem. $w^{[r]}$ is unlinked with $\mathcal A$ by Theorem~\ref{thm:lifts}, so it is homotopic to a geodesic that is disjoint from the geodesic representatives of $\mathcal A$. The lifts by $f^{r_0}$ at $C_1$ of homotopic arcs are homotopic, so by Theorem~\ref{thm:homotopy} we may replace $w^{[r]}$ by the geodesic. By Theorem~\ref{thm:settle} the relation for $a,b\in H$ does not depend on $r$. Let $s$ be the side function for one $r$ on $H\setminus\{0\}$, and constant on the other cosets. Lemma~\ref{lem:cosets} gives the rest.
+\end{proof}
+In~\cite{Kahn06} and~\cite{DL23} the corresponding step is that the iterated lifts of a vertical arc converge to arcs that do not cross the Hubbard tree, or to external rays, by contraction. Here $p$ lifts are enough, no metric is used, and external rays do not occur.
