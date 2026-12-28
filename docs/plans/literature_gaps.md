@@ -33,4 +33,16 @@ Seen, not read: *Rigidity of the attractor of neutral renormalization*, [2609.37
   2. The others form chains, and in a chain the two holes are the same: a chain of length `N` is a rectangle between two holes of width comparable to `N`.
   3. The metric `1 / d` on the discs of a hole bounds the width of all nontrivial arcs from it by `C` times the number of its discs.
 
-**What is needed of the decomposition.** For the bounded types a weaker form seems to be enough: there is `C = C(n)`, such that a hole with `W ≥ C` has a class of arcs of width at least `W / C`. The factor is harmless where the argument has amplification (`C_δ → ∞`), and the pull-backs compare a rectangle with its own lift, which is sharp by conformal invariance. To be checked against sections 4 and 6 of [2309.02107](https://arxiv.org/abs/2309.02107) before it is used.
+  **Two gaps found on 2026-12-28.** (a) "Within `C d(z)` in the domain" is not the right cost: next to the apex of a cone between two holes, with a tiny third hole at the apex, all points are near the third hole in this sense, and there are arbitrarily many disjoint ones. The cost has to be quasihyperbolic. (b) Thick points can be joined to the *same* hole in two different homotopy classes; the count by `K_{3,3}` does not see them.
+  So tripods alone do not give Theorem 3.9.
+
+**What is needed of the decomposition** (checked against the proof of Theorem 4.1 of [2309.02107](https://arxiv.org/abs/2309.02107), 4.1-4.3, on 2026-12-28). The constants `14`, `20` there must not depend on the level `n`: `δ` is chosen first, by `C_δ > 20 Δ`, and `n` after it. So a factor `C(n)` is **not** allowed. What is enough: the widths of the holes satisfy `∑ W_i ≤ C ∑ W(α) + C(n)` with an *absolute* `C`, and the number of wide classes is at most `C n`. Then some class has width at least `W / C'`, with `C'` absolute, because every hole has width at least `W / 2`.
+An earlier version of this file proposed a factor `C(n)`; that was wrong.
+
+* **In Lean with absolute constants** (`BalancedPoints.lean`): `width_le_card` (width from above by the number of disjoint discs at balanced points), `le_width_of_circles` (from below by arcs of circles), `sum_width_le` (disjoint supports).
+
+* **Third way: cuts along shortest segments** (own idea, 2026-12-28, on paper, not checked in full). Join the holes one after another by segments `e_1, …, e_n` that realize the distance from the holes already joined to the others (a minimal spanning tree). The domain cut along them is simply connected, with at most `4 n` marked intervals, so `thin_thick` applies to it. An arc of the domain is described by the sequence of the cuts it crosses.
+  1. Sequences without repetition: finitely many classes, and subadditivity gives `W_i ≤ ∑ W(class) + rest` with factor `1`.
+  2. The rest are nontrivial arcs that cross one cut twice, essentially. **To be proved:** their width is at most `C(n)`. Reason: such an arc goes around one of the two groups of holes that the cut joins, and the discs around the points of a shortest segment are free of holes.
+  3. The number of wide classes is `O(n)`: they do not cross (`width_le_of_interleaved` in the cut domain).
+  This avoids hyperbolic area and a fundamental polygon.
