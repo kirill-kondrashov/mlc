@@ -35,6 +35,8 @@ import MlcUnconditional.QuadraticModel
 import MlcUnconditional.EnergyTransport
 import MlcUnconditional.LevelGrowth
 import MlcUnconditional.BoundedChains
+import MlcUnconditional.RingEnergy
+import MlcUnconditional.TameTypes
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -102,6 +104,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `EnergyTransport.lean` | smooth cut-off functions of small energy (`CapLt`) are pulled back by quasiconformal maps, with the factor `(1 + k) / (1 - k)`, and by conformal maps; the same imports |
 | `LevelGrowth.lean` | **the energies of the levels grow at most exponentially**, on a set of parameters whose first levels have one bound and that is closed under straightening; that the parameters of bounded type are in such a set is open here; the same imports |
 | `BoundedChains.lean` | chains of nested thickenings with bounded quotients of the periods, without crossed renormalizations; **the straightening of the first level has a chain of the same type**; so the growth `Δⁿ E₀` follows from one statement, `UniformFirstLevels`, which is open here; the same imports |
+| `RingEnergy.lean` | the width of a ring is at most the energy of every cut-off function in it; imports nothing of the external project |
+| `TameTypes.lean` | tame parameters: all successive straightenings have first levels with one bound; the growth `Δⁿ E₀` holds for them with no compactness; what is left as `TameLink` and `WildLink`, together equivalent to MLC (this holds for every division); that bounded types are tame is open here; the ported measurable Riemann mapping theorem, nothing of Kurik's own code |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
@@ -239,6 +243,9 @@ end MLC
 #print axioms MLC.Qc.exists_growth
 #print axioms MLC.Qc.Chain.straighten
 #print axioms MLC.Qc.exists_growth_of_chains
+#print axioms MLC.Qc.exists_growth_of_tame
+#print axioms MLC.Waves.inv_height_le_energy
+#print axioms MLC.Necklace.locallyConnectedSpace_iff_tame_wild
 #print axioms MLC.Qc.CapLt.pull_conformal
 #print axioms MLC.Waves.exists_discCov
 #print axioms MLC.Waves.exists_annular_cover

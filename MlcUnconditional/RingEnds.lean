@@ -319,6 +319,53 @@ theorem exists_high {δ : ℝ} (hδ : 0 < δ) (hδh : δ < h) : ∃ ρ : ℝ, 0 
   rw [hwind] at h0
   exact one_ne_zero h0
 
+/-- **Away from the ends** the height is away from `0` and `h`. -/
+theorem exists_height_bounds {ρ η : ℝ} (hρ : 0 < ρ) (hη : 0 < η) : ∃ c : ℝ, 0 < c ∧ ∀ z ∈ cover H, ρ ≤ infDist (exp (2 * π * I * z)) H → η ≤ z.im → c ≤ (ψ z).im ∧ (ψ z).im ≤ h - c := by
+  have h1' := h1
+  have hb' := hb
+  have hpi := Real.two_pi_pos
+  have hne : H.Nonempty := ⟨0, N.ball (mem_closedBall_self N.pos.le)⟩
+  set y₀ : ℝ := -(Real.log r / (2 * π)) with hy₀
+  have hbd : ∀ z ∈ cover H, z.im ≤ y₀ := fun z hz => by
+    by_contra h1
+    refine hz.2 (N.ball (mem_closedBall_zero_iff.2 ?_))
+    rw [norm_exp_two_pi, ← Real.le_log_iff_exp_le N.pos]
+    have h2 : y₀ * (2 * π) ≤ z.im * (2 * π) := mul_le_mul_of_nonneg_right (not_le.1 h1).le hpi.le
+    have h3 : y₀ * (2 * π) = -Real.log r := by rw [hy₀]; field_simp
+    linarith
+  set A : Set ℂ := (Icc (0 : ℝ) 1 ×ℂ Icc η y₀) ∩ {z | ρ ≤ infDist (exp (2 * π * I * z)) H} with hA
+  have hAc : IsCompact A := (isCompact_Icc.reProdIm isCompact_Icc).inter_right (isClosed_le continuous_const ((continuous_infDist_pt H).comp continuous_exp_two_pi))
+  have hAs : A ⊆ cover H := fun z hz => ⟨mem_ball_zero_iff.2 (norm_exp_lt_one (hη.trans_le hz.1.2.1)), fun h1 => by
+    have h2 : ρ ≤ infDist (exp (2 * π * I * z)) H := hz.2
+    rw [infDist_zero_of_mem h1] at h2
+    linarith⟩
+  -- every point moves into `A`
+  have hmove : ∀ z ∈ cover H, ρ ≤ infDist (exp (2 * π * I * z)) H → η ≤ z.im → ∃ x ∈ A, (ψ x).im = (ψ z).im := fun z hz h1 h2 => by
+    refine ⟨z + ((-⌊z.re⌋ : ℤ) : ℂ), ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    · simp only [add_re, intCast_re]; push_cast; linarith [Int.floor_le z.re]
+    · simp only [add_re, intCast_re]; push_cast; linarith [Int.lt_floor_add_one z.re]
+    · simpa using ⟨h2, hbd z hz⟩
+    · rw [mem_ofPred_eq, mul_add, exp_add, mul_comm (2 * π * I : ℂ) ((-⌊z.re⌋ : ℤ) : ℂ), exp_int_mul_two_pi_mul_I, mul_one]
+      exact h1
+    · rw [strip_add_int h1' hz]
+      simp
+  rcases A.eq_empty_or_nonempty with he | hAne
+  · refine ⟨1, one_pos, fun z hz h1 h2 => ?_⟩
+    obtain ⟨x, hx, -⟩ := hmove z hz h1 h2
+    rw [he] at hx
+    exact hx.elim
+  have hcont : ContinuousOn (fun z => (ψ z).im) A := Complex.continuous_im.comp_continuousOn (hψ.continuousOn.mono hAs)
+  obtain ⟨x₁, hx₁, hmin⟩ := hAc.exists_isMinOn hAne hcont
+  obtain ⟨x₂, hx₂, hmax⟩ := hAc.exists_isMaxOn hAne hcont
+  have h1 := (hb'.mapsTo (hAs hx₁)).1
+  have h2 := (hb'.mapsTo (hAs hx₂)).2
+  refine ⟨min (ψ x₁).im (h - (ψ x₂).im), lt_min h1 (by linarith), fun z hz h3 h4 => ?_⟩
+  obtain ⟨x, hx, e⟩ := hmove z hz h3 h4
+  have a1 : (ψ x₁).im ≤ (ψ x).im := hmin hx
+  have a2 : (ψ x).im ≤ (ψ x₂).im := hmax hx
+  rw [← e]
+  exact ⟨(min_le_left _ _).trans a1, by linarith [min_le_right (ψ x₁).im (h - (ψ x₂).im)]⟩
+
 end Ends
 
 end
