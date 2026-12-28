@@ -114,6 +114,8 @@ MAIN = {
     "MLC.Waves.Deep.not_links_ortho": "deep ends are not linked with a perpendicular",
     "MLC.Waves.width_shallow_le": "arcs with shallow ends have bounded width",
     "MLC.Waves.width_le_div": "the series law for many pieces",
+    "MLC.Tiles.nextTo": "neighbours in the tree of tiles: a subgroup",
+    "MLC.Tiles.Separation.linear_growth": "many bushes separate two that are not neighbours",
     "MLC.Waves.charts_eq": "no hole between them: one class",
     "MLC.Waves.orthoArcs_of_disjoint": "disjoint paths, disjoint perpendiculars",
     "MLC.Plane.not_linked": "arcs with linked ends meet",
