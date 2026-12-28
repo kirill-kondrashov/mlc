@@ -368,7 +368,7 @@ theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsP
     {P : ι → ℂ → ℂ} {l : ι → ℝ} (hPc : ∀ i, IsDiscCov (P i) (ball 0 1) Y) (hPl : ∀ i, OverRay (P i ∘ uncayley) (K i) (l i)) (i₀ : ι) (h3 : ∃ i₁ i₂, i₁ ≠ i₀ ∧ i₂ ≠ i₀ ∧ i₁ ≠ i₂) :
     ∃ Q : ℂ → ℂ, MarkedCover Q (marks Q (range K)) ∧ MapsTo Q upper Y ∧ (∀ w ∈ upper, deriv Q w ≠ 0) ∧ (∀ i ≠ i₀, ∃ L ∈ marks Q (range K), Ioo L.a L.b ⊆ overHole Q (K i)) ∧
       (∃ P₀ : ℂ → ℂ, IsDiscCov P₀ (ball 0 1) Y ∧ Q = P₀ ∘ uncayley) ∧ (∀ i ≠ i₀, ∀ m : Moebius, (∀ z ∈ upper, Q (m.onPlane z) = (P i ∘ uncayley) z) → 0 < m.r * m.s) ∧
-      ∀ L ∈ marks Q (range K), ∀ M ∈ marks Q (range K), Apart L M := by
+      (∀ L ∈ marks Q (range K), ∀ M ∈ marks Q (range K), Apart L M) ∧ NotRing Q (range K) := by
   -- the cover for the chosen hole, with infinity over it
   set R := toOne with hR
   have hs0 : (Real.sqrt 2)⁻¹ ≠ 0 := by positivity
@@ -482,7 +482,7 @@ theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsP
       have hx : (N.a + N.b) / 2 ∈ Ioo N.a N.b := ⟨by linarith [N.lt], by linarith [N.lt]⟩
       exact hNM (heq hN hM _ hx ⟨lt_of_le_of_lt ht.1 hx.1, hx.2.trans_le h⟩)
     · exact ⟨N.b, fun ht => h ht.2, fun K' hK' => (hN.2.1 K' hK').2⟩
-  exact ⟨Q, markedCover_marks q1 hNR q4, q2, q3, hmark, ⟨_, hP0, rfl⟩, hrs, apart_marks hNR⟩
+  exact ⟨Q, markedCover_marks q1 hNR q4, q2, q3, hmark, ⟨_, hP0, rfl⟩, hrs, apart_marks hNR, hNR⟩
 
 end
 

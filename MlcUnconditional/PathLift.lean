@@ -266,7 +266,7 @@ theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁
     {T : Set ℂ} (hTa : IsArc T) {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hT : T = γ '' Icc 0 1) (h0 : γ 0 ∈ K₁) (h1 : γ 1 ∈ K₂) (hγY : γ '' Ioo 0 1 ⊆ Y) (hγi : InjOn γ (Ioo 0 1)) :
     ∃ L ∈ marks (P₀ ∘ uncayley) 𝒦, ∃ M ∈ marks (P₀ ∘ uncayley) 𝒦, Ioo L.a L.b ⊆ overHole (P₀ ∘ uncayley) K₁ ∧ Ioo M.a M.b ⊆ overHole (P₀ ∘ uncayley) K₂ ∧
       (L = M ∨ (L.Left M ∧ T ∈ classArcs (P₀ ∘ uncayley) L M) ∨ (M.Left L ∧ T ∈ classArcs (P₀ ∘ uncayley) M L)) ∧
-      ∃ S : Set ℂ, LiftOf (P₀ ∘ uncayley) T L M S := by
+      ∃ S : Set ℂ, LiftOf (P₀ ∘ uncayley) T L M S ∧ IsArc S ∧ InjOn (P₀ ∘ uncayley) S := by
   have hmaps : MapsTo γ (Ioo 0 1) Y := fun t ht => hγY (mem_image_of_mem γ ht)
   have hhalf : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by constructor <;> norm_num
   obtain ⟨b, hb, hbe⟩ := hP.surjOn hY hYc ⟨0, mem_ball_self one_pos⟩ (hmaps hhalf)
@@ -322,7 +322,7 @@ theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁
     refine isArc_of_image isOpen_upper hP.halfPlane.1 hP.halfPlane.2.2.1 (h2.image_of_continuousOn hσ) (isPreconnected_Ioo.image _ hσ) hSU ?_
     have := hTa.sigmaFinite
     exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hST le_rfl)
-  refine ⟨L, hL, M, hM, hLo, hMo, ?_, _, isPreconnected_Ioo.image _ hσ, hSU, hST, ⟨x, hx, hxc⟩, ⟨x', hx', hxc''⟩, hcl⟩
+  refine ⟨L, hL, M, hM, hLo, hMo, ?_, _, ⟨isPreconnected_Ioo.image _ hσ, hSU, hST, ⟨x, hx, hxc⟩, ⟨x', hx', hxc''⟩, hcl⟩, hSa, hSi⟩
   rcases hap L hL M hM with h | h | h
   · exact .inl h
   · exact .inr (.inl ⟨h, _, ⟨hSU, x, hx, x', hx', hxc, hxc''⟩, hSa, hSi, hST⟩)

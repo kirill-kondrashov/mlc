@@ -98,6 +98,8 @@ MAIN = {
     "MLC.Waves.MarkedCover.width_pairArcs_le_image": "width of a class in the cover and in the surface",
     "MLC.Waves.sameClass_of_component": "different classes enclose holes on both sides",
     "MLC.Waves.card_classes_le": "the number of classes between two holes is bounded",
+    "MLC.Waves.exists_holeSystem": "a domain with holes and its marked covering",
+    "MLC.Waves.HoleSystem.exists_finite_classes": "arcs between two holes: finitely many classes and a bounded rest",
     "MLC.Waves.charts_eq": "no hole between them: one class",
     "MLC.Waves.orthoArcs_of_disjoint": "disjoint paths, disjoint perpendiculars",
     "MLC.Plane.not_linked": "arcs with linked ends meet",

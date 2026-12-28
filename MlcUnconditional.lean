@@ -57,6 +57,7 @@ import MlcUnconditional.TwoCharts
 import MlcUnconditional.EnclosedHole
 import MlcUnconditional.TriangleCount
 import MlcUnconditional.ClassCount
+import MlcUnconditional.HoleClasses
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -147,6 +148,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `MarkChart.lean`, `HoleBetween.lean`, `EnclosedHole.lean` | the polar charts from the marks; **two disjoint perpendiculars of different classes between the same two holes enclose holes on both sides**: if a component of the complement of the two holes and the two arcs lies in the domain, the arcs are of one class; import nothing of the external project |
 | `TriangleCount.lean` | if the pairs of a finite set are coloured with `n` colours without a triangle of one colour, the set has at most `bound n` elements; for the number of classes of arcs between two holes; imports nothing of the external project |
 | `ArcSides.lean`, `ClassCount.lean` | one perpendicular between two holes does not separate the plane, two of three disjoint ones do, and three do not separate the same two points pairwise; so **the number of classes of disjoint perpendiculars between two holes is bounded by a function of the number of holes**; no Jordan curve theorem; import nothing of the external project |
+| `HoleClasses.lean` | the same for a domain with at least three holes with rings around them and its covering from `exists_markedCover`: **all simple arcs between two holes, except a family of bounded width, are in boundedly many classes** with disjoint perpendiculars; imports nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -332,6 +334,8 @@ end MLC
 #print axioms MLC.Graph.card_le_of_no_triangle
 #print axioms MLC.Waves.isPreconnected_compl_arc
 #print axioms MLC.Waves.card_classes_le
+#print axioms MLC.Waves.exists_holeSystem
+#print axioms MLC.Waves.HoleSystem.exists_finite_classes
 #print axioms MLC.Waves.exists_ringEnd_of_ring
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles
