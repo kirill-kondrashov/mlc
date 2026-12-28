@@ -42,7 +42,7 @@ So two things are left for the bounded types:
 | 6 | §3.4, 3.5: ψ•-quadratic-like maps and their renormalization | Riemann surfaces over the plane, or universal covers | the annular covers of plane domains are in **Lean** (`AnnularCover.lean`); open: the lifts of the iterates to them |
 | 7 | Theorem 4.1 (with the Covering Lemma of Kahn and Lyubich) | stages 2, 4, 5, 6; `covering_lemma.md`, step 5b | open; the Covering Lemma is in Lean for rational self-maps of the half plane |
 | 8 | Theorem 6.1 | stages 2, 3, 5, 6 | open |
-| 9 | Proposition 2.7, the growth `W = O(Δⁿ)` | quasiconformal conjugacies and the straightening theorem. The owner's port of the measurable Riemann mapping theorem is the natural place | open |
+| 9 | Proposition 2.7, the growth `W = O(Δⁿ)` | quasiconformal conjugacies and the straightening theorem. The owner's port of the measurable Riemann mapping theorem has Lean and Mathlib `v4.36.0`, as here (checked on 2026-12-28); to use it, it has to become a dependency of its own: **a decision of the owner**. The bound on a level from a ring is in Lean: `mul_height_le` | open |
 | 10 | Theorem 7.2: from bushes to the small Julia sets | stages 2 to 8 | open |
 | 11 | In place of the Rigidity Theorem of Lyubich, which the paper cites: (B), the transfer to the parameter plane, then `locallyConnectedAt_of_rings` | see below | `locallyConnectedAt_of_rings` is in **Lean**; (B) is open |
 
@@ -67,6 +67,7 @@ The universal cover of `V ∖ T` is a strip `0 < im z < h`. An arc above a side 
   Also to do, and not deep: that `f⁻¹` of a disc and a tree gives the hypotheses of `exists_ringSystem` (proper, no critical values in `V ∖ T`).
   The shape of this statement is known (**[K]**, `DL-waves.md`, 2.8): on a petal `Q` with `f^N(Q) = Q` the map acts on the prime ends as `x ↦ 4x`, the attaching points are `{0}` or `{0, 1/2}`, and each side contains two intervals that are mapped onto the same side. In `width_above_le` this is `α = β = id` with integers `s ≠ t`, so the hull is at least one period.
 * **Annular covers** (`DiscCovering.lean`, `AnnularCover.lean`). A bounded plane domain is covered by the disc (Koebe's square roots, with a minimum of `|P'(0)|`); its deck transformations; for a loop around a point outside the domain the covering by a strip or a half plane with `p (w + 1) = p w`. The width of a level is `1 / h`. A ring around the same loop has at most the modulus `h` (`mul_height_le`).
+* **The levels** (`Levels.lean`). For a puzzle period `q` there is a quadratic-like restriction `g` of `f_c^q`; the cycle of its filled Julia set is compact, invariant and contains the critical orbit, so `f_c^N` is a covering over its complement for every `N` (`isCoveringMapOn_compl_cycle`), of degree at most `2^N`. This is the hypothesis on `q` in `exists_ringSystem`, before the choice of `V` and of the tree.
 * **The series law has no loss** (`width_series_le`, `groetzsch_step` in `ArcWidth.lean`): the maximum of the two metrics makes disjoint supports unnecessary, so (6.3) of the paper holds with `C_δ = (1 - δ) / δ`. The external project proves it with a factor `1 / (100 δ)` (S1 in its list).
 
 ### Choices for the next stages (2026-12-27)
