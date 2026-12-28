@@ -468,6 +468,16 @@ pairs of the $n+1$ poles, and each pair contributes at most $2\pi$ to its integr
 \end{proof}
 The degree of $f$ is only in the additive term, and the factor is the local degree $d$: if $E(v)\le E(\beta)\le X/\eta$, where $X$ is the infimum of $E(h)$, and $X$ is large with respect to $n$, then $X\le C'd^2E(v)/\eta$. The general form, for proper maps of discs, needs that every proper holomorphic self-map of $\mathbb H$ has the form of $f$; we did not formalize this.
 
+The same method gives the Quasi-Additivity Law of Kahn and Lyubich~\cite{KL09} in the half plane; Drach~\cite{Dra26} expects such a proof, but does not give it. Let $A_1,\dots,A_N\subset\mathbb H$ be connected sets, not empty, let $v$ be a function as above that is $1$ on all of them, and $b_j$ one that is $1$ on $A_j$ and $0$ on the other sets.
+\begin{theorem}\label{thm:qal}
+There is an absolute constant $C$ such that some functions $h_j$ as above are $1$ on $A_j$ and have
+\[\sum_jE(h_j)\le C\Bigl(N+\sqrt{E(v)\bigl(E(v)+\textstyle\sum_jE(b_j)\bigr)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $\psi_j=2b_j^2/(1+\sum_kb_k^2)$. Then $\psi_j=1$ on $A_j$, $\sum_j|\nabla\psi_j|^2\le64\sum_k|\nabla b_k|^2$, and $\psi_j+\psi_k\le4/3$ for $j\ne k$. So the sets $\{\psi_jv>3/4\}$ are disjoint. They lie in $\{v\ge1/2\}$, whose hyperbolic area is at most $16E(v)$. By the Cauchy--Schwarz inequality this bounds the sum over $j$ of the integrals of the hyperbolic lengths of the levels of $\psi_jv$ between $3/4$ and $1$. The rest is as in Theorem~\ref{thm:cov}, for every $j$.
+\end{proof}
+In particular, let $Y$ be the infimum of $\sum_jE(h_j)$, and let $\sum_jE(b_j)\le\xi Y$. Then $Y\le C'N$ or $Y\le C'(1+\xi)E(v)$ (\lean{quasi_additivity_width}).
+
 \subsection*{A tool: the Wave Lemma}
 The bounds of Dudko and Lyubich for bounded types~\cite{DL23} have several steps. We formalized the analytic and topological part of one of them, their Lemma~5.1, with a shorter proof. A small Julia set $K$ lies in a tree-like set $T$, in a disc $V$. The universal cover of $V\setminus T$ is a strip $S_h=\{0<\operatorname{Im}z<h\}$ over the line with
 period $1$, the sides of $K$ in $T$ are intervals of the line, and $1/h$ is the width of $V\setminus T$. Let $0<\kappa<h$. An \emph{arc above} an interval $J$ is a connected set in $\{0<\operatorname{Im}z\le\kappa\}$, relatively closed in $\mathbb H$, whose closure does not meet $J$ and that separates the points near $J$ from $\{\operatorname{Im}z>\kappa\}$. Let $W(J)$

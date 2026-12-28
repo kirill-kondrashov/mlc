@@ -86,3 +86,38 @@ Read for this: 2.3, 2.4, 3.5, 4 of [2309.02107](https://arxiv.org/abs/2309.02107
   * **Done** (`PairWidth.lean`, `ClassWidth.lean`): the arcs in the half plane between two intervals have width at most `log (4 + 8 m / g) / π + 8 π` (`width_pairArcs_le`), so the width of a class in the cover is at most its width in the surface plus the absolute constant `log 768 / π + 8 π` (`MarkedCover.width_pairArcs_le_image`). This is the inequality that was missing for lifts.
   * An earlier idea, now not needed: the pigeonhole principle over the iterates, to find a time after which the plane widths of the lifts hardly grow.
 * **Alignment.** Not solved in our language: an arc between two bushes may go around the Julia set outside. The paper and the notes pull back a vertical arc that is disjoint from the wide classes. `exists_disjoint` gives disjoint representatives of the wide classes; the vertical arc is still needed.
+
+## Second review (2026-12-28, evening)
+
+Again arXiv and the web, for the parts that were still open after the first translations. "Read" has the same meaning as above.
+
+| Missing | Source | What it gives | Read | Verdict |
+|---|---|---|---|---|
+| Stage 7: the sum of the widths of many islands against the width of all of them | Kahn, Lyubich, *The Quasi-Additivity Law in conformal geometry*, [math/0505191](https://arxiv.org/abs/math/0505191) | `Y ≥ K ⇒ Y ≤ 2 ξ X`, if the local widths together are at most `ξ Y` | statements in section 1; 2.1, 2.5-2.9 | **in Lean for the half plane**, with another proof (`QuasiAdditivity.lean`) |
+| The same | Drach, [2611.17326](https://arxiv.org/abs/2611.17326), Remark 5 | says that a proof of the law by hyperbolic area is to be expected; gives none | the proof of the Covering Lemma, Remark 5 | the idea of our proof |
+| Stage 7: alignment | Kahn, [math/0609045](https://arxiv.org/abs/math/0609045), 4.9, 5.1-5.4 | the wide classes become invariant after at most `3 p` levels (5.2); an invariant horizontal diagram is disjoint from a vertical arc (5.4); so it follows the Hubbard tree (5.3, 4.11-4.13) | these sections | **the plan below** |
+| Stage 7: alignment, satellite levels | Dudko, Lyubich, [2309.02107](https://arxiv.org/abs/2309.02107), 2.4 | the statement that is needed | yes | cites the above |
+| The same, by topology | Belk, Lanier, Margalit, Winarski, *Recognizing topological polynomials by lifting trees*, [1906.07680](https://arxiv.org/abs/1906.07680) | iterated lifts of a tree reach the Hubbard tree | search result only | a second way for the last step |
+| Stage 4: the number of disjoint arcs of different classes | math/0505191, Lemma 2.6; Przytycki, [1402.1570](https://arxiv.org/abs/1402.1570) | at most `3 \|χ\|`, by a triangulation and Euler's formula | 2.6 | not needed so sharp: any bound by the number of holes is enough |
+| Stage 7: wide coverings of annuli | Drach, Dudko, *Near-Degenerate Regime in Transcendental Dynamics*, [2612.32622](https://arxiv.org/abs/2612.32622), Appendix A | "Abelian Covering Lemmas" for coverings of large or infinite degree, error `O(log m)` | the outline, beginning of A | possible replacement of a step in stage 7; no statement on MLC |
+| `UnboundedLink`, `WildLink` | the survey [2512.24171](https://arxiv.org/abs/2512.24171) again; [1509.07843](https://arxiv.org/abs/1509.07843); [2606.27272](https://arxiv.org/abs/2606.27272) | nothing new: Problems 4.3 and 4.4 are open there | as above | no independent proof was found |
+| Another formalization | [girving/ray](https://github.com/girving/ray) | the Böttcher map, connectedness of `M` | search result only | nothing on extremal length |
+
+Only the abstracts were seen of [2509.23031](https://arxiv.org/abs/2509.23031), [2611.05949](https://arxiv.org/abs/2611.05949), [2611.04190](https://arxiv.org/abs/2611.04190).
+
+### The Quasi-Additivity Law: how it was translated
+
+Islands `A_j`, `N` of them, `v = 1` on all, `b_j = 1` on `A_j` and `0` on the others. `ψ_j = 2 b_j² / (1 + ∑ b_k²)` is `1` on `A_j`, and `ψ_j + ψ_k ≤ 4/3`, so the sets `{ψ_j v > 3/4}` are disjoint; `∑ |∇ψ_j|² ≤ 64 ∑ |∇b_k|²`. They lie in `{v ≥ 1/2}`, of hyperbolic area at most `16 E(v)`. Cauchy and Schwarz and `exists_ring` give `∑ E(h_j) ≤ C (N + √(E(v) (E(v) + ∑ E(b_j))))`. No topology of the islands is used.
+
+*Left for stage 7:* the same in a disc `V` instead of the half plane (by the Riemann map, as step 5b of [`covering_lemma.md`](covering_lemma.md)).
+
+### The plan for the alignment
+
+In our language "intersection number `0`" of two classes is `Unlinked` for all their lifts.
+
+1. **A vertical arc.** The holes and disjoint representatives of the wide classes (`exists_disjoint`) form a compact set. The unbounded component of its complement touches a hole, since arcs alone do not hide all holes from outside; so some arc from a hole to the outer boundary is disjoint from all of them.
+2. **Lifts.** If an arc is disjoint from another one, so are all their lifts. With the invariance of the wide classes under pull-back the vertical arc may be pulled back any number of times and stays disjoint from the wide classes.
+3. **Convergence.** The iterated pull-backs of a vertical arc become homotopic to the arcs that do not cross the Hubbard tree: the part up to the last crossing with the tree is contracted in the hyperbolic metric.
+4. **The conclusion.** A wide class is disjoint from all these arcs, so it follows the tree.
+
+Step 1 is elementary. Step 3 is the one with content; for bounded satellite types the arcs can be taken explicitly, as the external rays at the attaching points, and then only finitely many levels are needed (idea in the notes of Kurik, **[K]**; one count there is from Jaswal and is not to be used, the Quasi-Additivity Law is meant to replace it).

@@ -86,6 +86,7 @@ MAIN = {
     N + "locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
     Q + "RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
+    "MLC.Covering.quasi_additivity_width": "Quasi-Additivity Law, half plane",
     "MLC.Waves.wave_lemma": "Wave Lemma, in a strip",
     "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.RingSystem.width_above_le_of_petals": "Wave Lemma for petals",

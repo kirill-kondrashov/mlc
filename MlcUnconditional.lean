@@ -62,6 +62,7 @@ import MlcUnconditional.Transplant
 import MlcUnconditional.CoveringArea
 import MlcUnconditional.CoveringRing
 import MlcUnconditional.CoveringLemma
+import MlcUnconditional.QuasiAdditivity
 import MlcUnconditional.Problems
 
 /-!
@@ -153,6 +154,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CoveringHardy.lean` | Hardy's inequality in the upper half plane, the first step to the Covering Lemma of Kahn and Lyubich; imports only Mathlib |
 | `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
 | `CoveringLemma.lean` | **the Covering Lemma of Kahn and Lyubich for rational self-maps of the half plane**, after Drach: the bound contains the local degree only, not the degree of the map; imports nothing of the external project |
+| `QuasiAdditivity.lean` | **the Quasi-Additivity Law of Kahn and Lyubich in the half plane**, with another proof (hyperbolic area and Hardy's inequality) and an error linear in the number of islands; imports nothing of the external project |
 | `CoveringDiscs.lean`, `CoveringLevel.lean`, `CoveringCircles.lean`, `CoveringBumps.lean`, `CoveringRing.lean` | the second step: if the levels of a function around a connected set are short in the hyperbolic metric, the set has a test function of small energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
@@ -244,6 +246,8 @@ end MLC
 #print axioms MLC.Covering.area_le_of_multiplicity
 #print axioms MLC.Covering.exists_ring
 #print axioms MLC.Covering.covering
+#print axioms MLC.Covering.quasi_additivity
+#print axioms MLC.Covering.quasi_additivity_width
 #print axioms MLC.Detached.locallyConnectedSpace_iff_detachedLink
 #print axioms MLC.Necklace.primitiveLink_of_amplification
 #print axioms MLC.Necklace.primitiveLink
