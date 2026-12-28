@@ -8,7 +8,7 @@ For stage 9 of `docs/plans/bounded_satellites.md`. No code of Kurik, no result o
 
 * `Thick.exists_subset`: the pull-backs of a thickening shrink to the small Julia set.
 * `IsConj.push`: a deeper thickening of `c` goes to a thickening of the straightening `c'` (the converse of `exists_step`).
-* `Chain b c p V`: nested thickenings for periods `p 0 ∣ p 1 ∣ ⋯` with quotients between `2` and `b`.
+* `Chain b c p V`: nested thickenings for periods `p 0 ∣ p 1 ∣ ⋯` with quotients between `2` and `b`, without crossed renormalizations.
 * **`Chain.straighten`**: the straightening of the first level of a chain has a chain of the same type.
 * `UniformFirstLevels b`: the first levels of all chains of the type `b` have one bound. **`exists_growth_of_chains`**: then the energies at the level `n` are at most `Δⁿ E₀`, with constants that depend on `b` only.
 
@@ -177,7 +177,8 @@ theorem IsConj.push (H : IsConj c c' q V₁ D h t₀) (hh : ContinuousOn h V₁)
   · rw [e]; exact hcl.trans (image_mono hX.closure_subset)
   · rw [est]; exact ⟨0, hX.zero_mem, H.zero⟩
 
-/-- **A chain of thickenings of bounded type.** The periods `p 0 ∣ p 1 ∣ ⋯`, `p 0 ≥ 2`, have quotients between `2` and `b`, the small Julia sets are nested, and the critical orbit is in the one of the level `n` only at the multiples of `p n`. -/
+/-- **A chain of thickenings of bounded type.** The periods `p 0 ∣ p 1 ∣ ⋯`, `p 0 ≥ 2`, have quotients between `2` and `b`, the small Julia sets are nested, the critical orbit is in the one of the level `n` only at the multiples of `p n`, and the images of a small Julia set do not cut it (`simple`).
+The last condition excludes the crossed renormalizations of McMullen, whose small Julia sets cross at a fixed point. Without it there are chains of the type `2` in limbs of `M` that seem to accumulate at `1/4`, and `UniformFirstLevels` would then be false. -/
 structure Chain (b : ℕ) (c : ℂ) (p : ℕ → ℕ) (V : ℕ → Set ℂ) : Prop where
   two_le : 2 ≤ p 0
   le : p 0 ≤ b
@@ -187,6 +188,7 @@ structure Chain (b : ℕ) (c : ℂ) (p : ℕ → ℕ) (V : ℕ → Set ℂ) : Pr
   thick : ∀ n, ∃ τ E, Thick c (p n) (V n) τ E
   nest : ∀ n, stay c (p (n + 1)) (V (n + 1)) ⊆ stay c (p n) (V n)
   sep : ∀ n j, ¬ p n ∣ j → (fc c)^[j] 0 ∉ stay c (p n) (V n)
+  simple : ∀ n j, ¬ p n ∣ j → IsPreconnected (stay c (p n) (V n) \ (fc c)^[j] '' stay c (p n) (V n))
 
 /-- **The straightening of the first level of a chain has a chain of the same type.** -/
 theorem Chain.straighten {b : ℕ} {p : ℕ → ℕ} {V : ℕ → Set ℂ} (hc : Chain b c p V) {τ₁ : ℝ} {E₁ : ℝ≥0∞} (hT₁ : Thick c (p 0) V₁ τ₁ E₁) (hsub : stay c (p 1) (V 1) ⊆ stay c (p 0) V₁) (hs : IsStraightening c c' (p 0) V₁) :
@@ -212,8 +214,11 @@ theorem Chain.straighten {b : ℕ} {p : ℕ → ℕ} {V : ℕ → Set ℂ} (hc :
     have h1 := H.push (m := p (n + 1) / p 0) (V := V (n + 1)) (τ := τ) (E := E) hh hK himg hq hT₁.open' (subset_closure.trans hT₁.closure_subset) (hm _) (by rw [hpm]; exact hT) (by rw [hpm]; exact hnest n)
     rwa [hpm] at h1
   choose V' hV' hst using hpush
+  have hdj : ∀ n j, ¬ p (n + 1) / p 0 ∣ j → ¬ p (n + 1) ∣ p 0 * j := fun n j hj h5 => hj (by
+    rw [← hpm (n + 1)] at h5
+    exact Nat.dvd_of_mul_dvd_mul_left hq h5)
   have hV₁ : ∀ n, stay c (p (n + 1)) (V (n + 1)) ⊆ V₁ := fun n => (hnest n).trans hT₁.stay_subset
-  refine ⟨V', ?_, ?_, fun n => Nat.div_dvd_div (hdv _) (hc.dvd _), fun n => ?_, fun n => ?_, hV', fun n => ?_, fun n j hj hmem => ?_⟩
+  refine ⟨V', ?_, ?_, fun n => Nat.div_dvd_div (hdv _) (hc.dvd _), fun n => ?_, fun n => ?_, hV', fun n => ?_, fun n j hj hmem => ?_, fun n j hj => ?_⟩
   · exact (Nat.le_div_iff_mul_le hq).mpr (hc.lower 0)
   · exact Nat.div_le_of_le_mul (by rw [mul_comm]; exact hc.upper 0)
   · refine (Nat.le_div_iff_mul_le hq).mpr ?_
@@ -233,9 +238,26 @@ theorem Chain.straighten {b : ℕ} {p : ℕ → ℕ} {V : ℕ → Set ℂ} (hc :
     have h3 := H.iterate_of_zero H.zero_mem h2 j
     rw [H.zero, ← hz'] at h3
     have h4 := H.inj (hV₁ n hz) h3.1 h3.2.symm
-    refine hc.sep (n + 1) (p 0 * j) (fun h5 => hj ?_) (h4 ▸ hz)
-    rw [← hpm (n + 1)] at h5
-    exact Nat.dvd_of_mul_dvd_mul_left hq h5
+    exact hc.sep (n + 1) (p 0 * j) (hdj n j hj) (h4 ▸ hz)
+  · -- the images do not cut
+    rw [hst]
+    set S := stay c (p (n + 1)) (V (n + 1)) with hS
+    have h2 : ∀ z ∈ S, (fc c)^[p 0 * j] z ∈ V₁ ∧ h ((fc c)^[p 0 * j] z) = (fc c')^[j] (h z) := fun z hz =>
+      H.iterate_of_zero (hV₁ n hz) ((green_function_eq_zero_iff_mem_K c' _).mpr ((hK z (hV₁ n hz)).mp (hnest n hz))) j
+    have h3 : (fc c)^[p 0 * j] '' S ⊆ V₁ := by rintro _ ⟨z, hz, rfl⟩; exact (h2 z hz).1
+    have h4 : (fc c')^[j] '' (h '' S) = h '' ((fc c)^[p 0 * j] '' S) := by
+      rw [image_image, image_image]
+      exact image_congr fun z hz => (h2 z hz).2.symm
+    have h5 : h '' S \ h '' ((fc c)^[p 0 * j] '' S) = h '' (S \ (fc c)^[p 0 * j] '' S) := by
+      ext w
+      constructor
+      · rintro ⟨⟨z, hz, rfl⟩, hn⟩
+        exact ⟨z, ⟨hz, fun h6 => hn (mem_image_of_mem h h6)⟩, rfl⟩
+      · rintro ⟨z, ⟨hz, hn⟩, rfl⟩
+        refine ⟨mem_image_of_mem h hz, fun ⟨y, hy, e⟩ => hn ?_⟩
+        rwa [← H.inj (h3 hy) (hV₁ n hz) e]
+    rw [h4, h5]
+    exact (hc.simple (n + 1) (p 0 * j) (hdj n j hj)).image _ (hh.mono (sdiff_subset.trans (hV₁ n)))
 
 /-- **What is left for the growth**: the first levels of all chains of the type `b` have one bound `ρ`. -/
 def UniformFirstLevels (b : ℕ) : Prop :=
