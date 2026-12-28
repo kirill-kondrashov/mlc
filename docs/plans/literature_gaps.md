@@ -115,9 +115,9 @@ Islands `A_j`, `N` of them, `v = 1` on all, `b_j = 1` on `A_j` and `0` on the ot
 
 In our language "intersection number `0`" of two classes is `Unlinked` for all their lifts.
 
-1. **A vertical arc.** The holes and disjoint representatives of the wide classes (`exists_disjoint`) form a compact set. The unbounded component of its complement touches a hole, since arcs alone do not hide all holes from outside; so some arc from a hole to the outer boundary is disjoint from all of them.
+1. **A vertical arc.** The holes and disjoint representatives of the wide classes (`exists_disjoint`) form a compact set. The unbounded component of its complement touches a hole, since arcs alone do not hide all holes from outside; so some arc from a hole to the outer boundary is disjoint from all of them. **In Lean:** that the component comes near a hole (`VerticalArc.lean`, `exists_near_hole`). Left: the path itself, which tends to the hole along the arc.
 2. **Lifts.** If an arc is disjoint from another one, so are all their lifts. With the invariance of the wide classes under pull-back the vertical arc may be pulled back any number of times and stays disjoint from the wide classes.
 3. **Convergence.** The iterated pull-backs of a vertical arc become homotopic to the arcs that do not cross the Hubbard tree: the part up to the last crossing with the tree is contracted in the hyperbolic metric.
 4. **The conclusion.** A wide class is disjoint from all these arcs, so it follows the tree.
 
-Step 1 is elementary. Step 3 is the one with content; for bounded satellite types the arcs can be taken explicitly, as the external rays at the attaching points, and then only finitely many levels are needed (idea in the notes of Kurik, **[K]**; one count there is from Jaswal and is not to be used, the Quasi-Additivity Law is meant to replace it).
+Step 2 needs the iterates as coverings between the complements of the bushes; for that the objects of stage 5 have to be fixed in Lean first. Step 3 is the one with content; for bounded satellite types the arcs can be taken explicitly, as the external rays at the attaching points, and then only finitely many levels are needed (idea in the notes of Kurik, **[K]**; one count there is from Jaswal and is not to be used, the Quasi-Additivity Law is meant to replace it).

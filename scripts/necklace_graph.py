@@ -100,6 +100,7 @@ MAIN = {
     "MLC.Waves.card_classes_le": "the number of classes between two holes is bounded",
     "MLC.Waves.exists_holeSystem": "a domain with holes and its marked covering",
     "MLC.Waves.HoleSystem.exists_finite_classes": "arcs between two holes: finitely many classes and a bounded rest",
+    "MLC.Waves.exists_near_hole": "a hole is reached from outside without crossing the arcs",
     "MLC.Waves.charts_eq": "no hole between them: one class",
     "MLC.Waves.orthoArcs_of_disjoint": "disjoint paths, disjoint perpendiculars",
     "MLC.Plane.not_linked": "arcs with linked ends meet",
