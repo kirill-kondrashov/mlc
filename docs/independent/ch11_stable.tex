@@ -2,7 +2,28 @@
 \subsection{Setting}\label{ssec:setting}
 From now on $g\colon D_1\to D_0$ is a quadratic-like map, $D_1\Subset D_0$ discs, with connected filled Julia set $K(g)$, and $\mathcal C\subset K(g)$ is the union of the small Julia sets of a period of a simple renormalization of $g$. Its components are the bushes $C_a$, $a\in\Z/p$, as in Section~\ref{ssec:bushes}. We write $D_t=g^{-t}(D_0)$. Sections~\ref{sec:visits} and~\ref{sec:sides} were written for $f_c$ and $D_t=\{G_c<2^{-t}\}$; for them only the following was used: $g^t\colon D_t\setminus g^{-t}(\mathcal C)\to D_0\setminus\mathcal C$ is a covering, and $g$ is a double covering branched at one point. By the straightening theorem we may take a conjugate polynomial when only topology matters.
 
-For $t\ge0$ consider the surface $D_t\setminus\mathcal C$. Since $D_t\subset D_0$ are discs, the inclusion induces a bijection of the classes of arcs between bushes; so we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
+\subsection{Classes in a smaller domain}
+For $t\ge0$ consider the surface $D_t\setminus\mathcal C\subset D_0\setminus\mathcal C$. We want to speak of the classes of arcs between bushes without mentioning $t$. Let $Q\colon\Hp\to Y=D_0\setminus\mathcal C$ be the covering of Theorem~\ref{thm:marks}, and $Y'=D_t\setminus\mathcal C$.
+\begin{lemma}[\stL{} \lean{isSimplyConnected_part}, \lean{exists_iso_part}]\label{lem:part}
+Every component $X$ of $Q^{-1}(Y')$ is simply connected.
+\end{lemma}
+\begin{proof}
+Suppose that the complement of $X$ has a bounded component $B$. It is compact. It is in $\Hp$, since otherwise it would contain the lower half plane. It contains a point $w$ with $Q(w)\notin Y'$: if $z\in B$ and $Q(z)\in Y'$, the component of $z$ in $Q^{-1}(Y')$ is in $B$, and its boundary points are in $B$ and not over $Y'$. In $D_0\setminus D_t$ there is a path from $Q(w)$ that leaves every compact part of $Y$, toward $\partial D_0$. Its lift from $w$ does not meet $X$, so it stays in the compact set $B\subset\Hp$, and the path stays in the compact set $Q(B)\subset Y$. This is a contradiction.
+\end{proof}
+So $Q|_X\colon X\to Y'$ is the universal covering of $Y'$, and with a conformal map $\Hp\to X$ it is a covering $Q'$ of $Y'$ as in Theorem~\ref{thm:marks}.
+\begin{lemma}[Collars, \stL{} \lean{sector_eq_or_disjoint}, \lean{exists_sector}]\label{lem:collars}
+For every bush $C_a$ there is $\varepsilon>0$ such that the set of the points $z\in\Hp$ with $\dist(Q(z),C_a)<\varepsilon$ is contained in a union of open sets, one for each mark over $C_a$, that are pairwise disjoint. So a connected set in $\Hp$ over points close to $C_a$ belongs to one mark.
+\end{lemma}
+\begin{proof}
+In the coordinate of the annular cover the mark is $(0,\infty)$ and the points close to $C_a$ are images of points of small argument; two such points with the same image have the same argument. Let $m,m'$ be real Möbius maps from this coordinate to $\Hp$, and let the images of the sectors $\{\arg z<\theta\}$ meet. Then $m^{-1}m'$ keeps the argument on an open set. For a real Möbius map $z\mapsto\frac{pz+q}{rz+s}$ this means $pr|z|^2+2qr\Ree z+qs=0$ on an open set, so $pr=qr=qs=0$, and the map is a dilation. So the two images are equal.
+\end{proof}
+\begin{corollary}[\stP]\label{cor:classes}
+The classes of arcs between bushes in $D_t\setminus\mathcal C$ correspond one to one to those in $D_0\setminus\mathcal C$.
+\end{corollary}
+\begin{proof}
+An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class in $Y$, and choose lifts to $\Hp$ that start at one mark $I$ and end at one mark $J$. By Lemma~\ref{lem:collars} their beginnings can be joined inside the collar of $I$ over $Y'$. So they are in one component $X$, and in the coordinate of $X$ they start at one mark and end at one mark, again by Lemma~\ref{lem:collars}, now for $Q'$. So they are of one class in $Y'$. The converse is similar and easier. Every class in $Y$ occurs, since the annulus $D_0\setminus D_t$ can be avoided.
+\end{proof}
+From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
 \begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
 \begin{lemma}[\stP]\label{lem:mono}
 \textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
