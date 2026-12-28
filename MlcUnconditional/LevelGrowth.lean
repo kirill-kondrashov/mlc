@@ -170,15 +170,32 @@ theorem Thick.pull (h : Thick c p V τ E) (hp : 1 ≤ p) : Thick c p (comp c p V
         exact_mod_cast hle
       · exact_mod_cast ENNReal.mul_lt_mul_right two_ne_zero ENNReal.ofNat_ne_top hE
 
+theorem Thick.stay_subset (h : Thick c p V τ E) : stay c p V ⊆ V := fun _ hz => h.closure_subset (subset_closure (hz 0))
+
+theorem Thick.isPreconnected_stay (h : Thick c p V τ E) (hp : 1 ≤ p) : IsPreconnected (stay c p V) := by
+  obtain ⟨g, -, h2, -, h4, h5⟩ := h.exists_quadraticLike hp
+  exact h4 ▸ isPreconnected_filled g (h4 ▸ h.zero_mem) h5 (by rw [h2]; exact fun e => NormedSpace.unbounded_univ ℂ ℂ (e ▸ h.bounded))
+
+/-- The small Julia set does not change under a pull-back. -/
+theorem Thick.stay_pull (h : Thick c p V τ E) (hp : 1 ≤ p) : stay c p (comp c p V) = stay c p V ∧ comp c p (comp c p V) ⊆ comp c p V := by
+  have h0 := h.zero_mem 0
+  have hV : comp c p V ⊆ V := subset_closure.trans h.closure_subset
+  have hstep : ∀ z ∈ stay c p V, (fc c)^[p] z ∈ stay c p V := fun z hz k => by
+    rw [← Function.iterate_add_apply, show p * k + p = p * (k + 1) by ring]; exact hz (k + 1)
+  have h1 : comp c p (comp c p V) ⊆ comp c p V := isPreconnected_connectedComponentIn.subset_connectedComponentIn (mem_connectedComponentIn ((hstep 0 h.zero_mem) 0)) ((comp_subset c p _).trans (preimage_mono hV))
+  have h2 : stay c p V ⊆ comp c p (comp c p V) := (h.isPreconnected_stay hp).subset_connectedComponentIn h.zero_mem fun z hz => hstep z hz 0
+  refine ⟨Subset.antisymm (fun z hz k => h1 (hz k)) fun z hz k => h2 fun i => ?_, h1⟩
+  rw [← Function.iterate_add_apply, ← mul_add]; exact hz _
+
 /-- `j` pull-backs. -/
-theorem Thick.exists_pull (h : Thick c p V τ E) (hp : 1 ≤ p) (j : ℕ) : ∃ V', Thick c p V' (τ / 2 ^ j) (2 ^ j * E) := by
+theorem Thick.exists_pull (h : Thick c p V τ E) (hp : 1 ≤ p) (j : ℕ) : ∃ V' ⊆ V, Thick c p V' (τ / 2 ^ j) (2 ^ j * E) ∧ stay c p V' = stay c p V := by
   induction j with
-  | zero => exact ⟨V, by simpa using h⟩
+  | zero => exact ⟨V, Subset.rfl, by simpa using h, rfl⟩
   | succ j ih =>
-    obtain ⟨V', h'⟩ := ih
+    obtain ⟨V', hV', h', hs⟩ := ih
     have := h'.pull hp
     rw [div_div, ← pow_succ, ← mul_assoc, ← pow_succ'] at this
-    exact ⟨_, this⟩
+    exact ⟨_, (subset_closure.trans h'.closure_subset).trans hV', this, (h'.stay_pull hp).1.trans hs⟩
 
 /-- **A conjugacy** of `f_c^q` on `D ⊆ V₁` to `f_c'`, by a map `h` that is injective on `V₁`, onto a neighbourhood of `{G < t₀}`. -/
 structure IsConj (c c' : ℂ) (q : ℕ) (V₁ D : Set ℂ) (h : ℂ → ℂ) (t₀ : ℝ) : Prop where
@@ -312,14 +329,25 @@ theorem IsConj.stay_subset (H : IsConj c c' q V₁ D h t₀) (hV₁ : IsOpen V�
     rw [mul_assoc]
     exact ⟨h1, by rw [mem_preimage, h2, H.zero]; exact hT.zero_mem k⟩
 
-/-- `c'` is a straightening of `f_c^q` on the thickening `V₁`. -/
-def IsStraightening (c c' : ℂ) (q : ℕ) (V₁ : Set ℂ) : Prop :=
-  c' ∈ MandelbrotSet ∧ ∃ (D : Set ℂ) (h : ℂ → ℂ) (t₀ : ℝ), IsConj c c' q V₁ D h t₀ ∧ IsOpen D ∧ ContinuousOn h V₁ ∧ ContinuousOn (Function.invFunOn h V₁) (h '' V₁) ∧ (∀ z ∈ V₁, z ∈ stay c q V₁ ↔ h z ∈ K c') ∧
+/-- `h` conjugates `f_c^q` on a part of the thickening `V₁` to `f_c'`, and takes the small Julia set to the filled Julia set. -/
+def StraightBy (c c' : ℂ) (q : ℕ) (V₁ : Set ℂ) (h : ℂ → ℂ) : Prop :=
+  ∃ (D : Set ℂ) (t₀ : ℝ), IsConj c c' q V₁ D h t₀ ∧ IsOpen D ∧ ContinuousOn h V₁ ∧ ContinuousOn (Function.invFunOn h V₁) (h '' V₁) ∧ (∀ z ∈ V₁, z ∈ stay c q V₁ ↔ h z ∈ K c') ∧
     ∀ O ⊆ V₁, IsOpen O → IsOpen (h '' O) ∧ (IsSimplyConnected O → IsSimplyConnected (h '' O))
+
+/-- `c'` is a straightening of `f_c^q` on the thickening `V₁`. -/
+def IsStraightening (c c' : ℂ) (q : ℕ) (V₁ : Set ℂ) : Prop := c' ∈ MandelbrotSet ∧ ∃ h, StraightBy c c' q V₁ h
+
+/-- The small Julia sets of a pulled back thickening. -/
+theorem IsConj.stay_eq (H : IsConj c c' q V₁ D h t₀) (hV₁ : IsOpen V₁) (hh : ContinuousOn h V₁) (hv : ContinuousOn (Function.invFunOn h V₁) (h '' V₁)) (hT : Thick c' p' V'' τ E) (hp' : 1 ≤ p') (hτ : τ ≤ t₀) :
+    stay c (q * p') (V₁ ∩ h ⁻¹' V'') = V₁ ∩ h ⁻¹' stay c' p' V'' := by
+  refine Subset.antisymm (H.stay_subset hV₁ hh hv hT hp' hτ).1 fun z hz k => ?_
+  rw [(H.comp_eq hV₁ hh hv hT hτ).1, mul_assoc]
+  obtain ⟨h1, h2⟩ := H.iterate_of_zero hz.1 (hT.green_eq_zero hp' hz.2) (p' * k)
+  exact ⟨h1, by rw [mem_preimage, h2]; exact hz.2 k⟩
 
 /-- **The step of the induction.** Let `V₁` be a thickening for the first period `q` of `c`, with the component of `0` in `|u| < ρ` in the Riemann coordinate `u` of `V₁`. Then there is `c' ∈ M` such that every thickening for a period `p'` of `c'` gives one for the period `q p'` of `c`, inside `V₁`, and the energy grows at most by a factor `Δ` that depends only on `ρ`. -/
 theorem exists_step {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ : ℝ≥0∞, Δ ≠ ⊤ ∧ ∀ (c : ℂ) (q : ℕ) (V₁ : Set ℂ) (τ₁ : ℝ) (E₁ : ℝ≥0∞) (u : ℂ → ℂ), 1 ≤ q → Thick c q V₁ τ₁ E₁ → IsConformalOntoDisc V₁ u → u ((fc c)^[q] 0) = 0 → (∀ z ∈ comp c q V₁, ‖u z‖ < ρ) → (∀ j, ¬ q ∣ j → (fc c)^[j] 0 ∉ V₁) →
-    ∃ c', IsStraightening c c' q V₁ ∧ ∀ (p' : ℕ) (V' : Set ℂ) (E : ℝ≥0∞), 1 ≤ p' → Thick c' p' V' 1 E → ∃ V ⊆ V₁, Thick c (q * p') V τ₁ (Δ * E) := by
+    ∃ c' h, c' ∈ MandelbrotSet ∧ StraightBy c c' q V₁ h ∧ ∀ (p' : ℕ) (V' : Set ℂ) (E : ℝ≥0∞), 1 ≤ p' → Thick c' p' V' 1 E → ∃ V ⊆ V₁ ∩ h ⁻¹' V', Thick c (q * p') V τ₁ (Δ * E) ∧ stay c (q * p') V = V₁ ∩ h ⁻¹' stay c' p' V' := by
   obtain ⟨k, t₀, hk1, ht₀, HY⟩ := exists_hybrid hρ0 hρ1
   obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (1 / t₀) one_lt_two
   have hj' : 1 / 2 ^ j ≤ t₀ := by
@@ -352,13 +380,13 @@ theorem exists_step {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ : ℝ≥
     rintro _ ⟨z, hz, rfl⟩
     rw [Function.comp_apply, hGW, ← hu3]
     exact mem_image_of_mem u hz
-  refine ⟨c', ⟨hc', D, W ∘ u, t₀, H, hDo, hh, hvc, fun z hz => by rw [← g4]; exact hfK z (g2.symm ▸ hz), fun O hO hOo => ?_⟩, fun p' V' E hp' hT' => ?_⟩
+  refine ⟨c', W ∘ u, hc', ⟨D, t₀, H, hDo, hh, hvc, fun z hz => by rw [← g4]; exact hfK z (g2.symm ▸ hz), fun O hO hOo => ?_⟩, fun p' V' E hp' hT' => ?_⟩
   · have h1 : DifferentiableOn ℂ u O := hu1.mono hO
     have h2 : InjOn u O := hu2.mono hO
     rw [image_comp]
     refine ⟨hW.1.1.isOpenMap _ (TauCeti.isOpen_image_of_differentiableOn_of_injOn hOo h1 h2), fun hs => ?_⟩
     exact ((hW.1.1.homeomorph W).isSimplyConnected_image).mpr (TauCeti.isSimplyConnected_image_of_differentiableOn_of_injOn hOo hs h1 h2)
-  obtain ⟨V'', hT⟩ := hT'.exists_pull hp' j
+  obtain ⟨V'', hV'', hT, hTs⟩ := hT'.exists_pull hp' j
   obtain ⟨e, hcl⟩ := H.comp_eq hV₁ hh hvc hT hj'
   obtain ⟨hst, h0⟩ := H.stay_subset hV₁ hh hvc hT hp' hj'
   have hVi : V'' ⊆ (W ∘ u) '' V₁ := fun w hw => (image_mono H.sub) (H.surj ((hT.level w hw).trans_le hj'))
@@ -370,7 +398,7 @@ theorem exists_step {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ : ℝ≥
     rw [preimage_comp]; exact preimage_eq_image hu2 h1
   obtain ⟨g', g1', g2', -, g4', -⟩ := hT.exists_quadraticLike hp'
   have hKc : IsCompact (W ⁻¹' stay c' p' V'') := (hW.1.1.homeomorph W).isCompact_preimage.mpr (g4' ▸ g'.isCompact_filled)
-  refine ⟨V₁ ∩ (W ∘ u) ⁻¹' V'', inter_subset_left, hh.isOpen_inter_preimage hV₁ hT.open', ?_, hT₁.bounded.subset inter_subset_left, fun i hi0 hi hiV => ?_, ?_, h0, fun z hz => hT₁.level z hz.1, ?_⟩
+  refine ⟨V₁ ∩ (W ∘ u) ⁻¹' V'', inter_subset_inter_right _ (preimage_mono hV''), ⟨hh.isOpen_inter_preimage hV₁ hT.open', ?_, hT₁.bounded.subset inter_subset_left, fun i hi0 hi hiV => ?_, ?_, h0, fun z hz => hT₁.level z hz.1, ?_⟩, by rw [← hTs]; exact H.stay_eq hV₁ hh hvc hT hp' hj'⟩
   · -- simply connected
     rw [hVeq]
     refine TauCeti.isSimplyConnected_image_of_differentiableOn_of_injOn (hT.open'.preimage hWc) ?_ (hvd.mono hWV) fun x hx y hy exy => ?_
@@ -425,6 +453,14 @@ structure FirstLevel (ρ : ℝ) (c : ℂ) (q : ℕ) (V₁ : Set ℂ) (u : ℂ �
   small : ∀ z ∈ comp c q V₁, ‖u z‖ < ρ
   crit : ∀ j, ¬ q ∣ j → (fc c)^[j] 0 ∉ V₁
 
+/-- A first level has a cut-off function with an energy that depends only on `ρ`. -/
+theorem FirstLevel.thick_of_cap {ρ : ℝ} {u : ℂ → ℂ} (h : FirstLevel ρ c q V₁ u) {E₀ : ℝ≥0∞} (hcap : CapLt (closedBall 0 ρ) (ball 0 1) E₀) : Thick c q V₁ 1 E₀ := by
+  obtain ⟨E, hT⟩ := h.thick
+  obtain ⟨hu1, hu2, hu3⟩ := h.conformal
+  refine { hT with cap := CapLt.pull_conformal hT.open' hu1 hu2 hT.stay_subset Subset.rfl (hcap.mono ?_ hu3.ge le_rfl) }
+  rintro _ ⟨z, hz, rfl⟩
+  exact mem_closedBall_zero_iff.mpr (h.small z (hz 0)).le
+
 /-- **The energies grow at most exponentially with the level.** `S` is a set of parameters that have a first level with one bound `ρ` and that is closed under straightening. Then for every `n` and `c ∈ S` there is a thickening for a period `p ≥ 2ⁿ⁺¹` of `c`, below the level `1`, with a cut-off function of energy less than `Δⁿ E₀`; `Δ` and `E₀` depend only on `ρ`. -/
 theorem exists_growth {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ E₀ : ℝ≥0∞, Δ ≠ ⊤ ∧ E₀ ≠ ⊤ ∧ ∀ S : Set ℂ, (∀ c ∈ S, ∃ q V₁ u, FirstLevel ρ c q V₁ u ∧ ∀ c', IsStraightening c c' q V₁ → c' ∈ S) →
     ∀ (n : ℕ), ∀ c ∈ S, ∃ (p : ℕ) (V : Set ℂ), 2 ^ (n + 1) ≤ p ∧ Thick c p V 1 (Δ ^ n * E₀) := by
@@ -435,21 +471,14 @@ theorem exists_growth {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ E₀ :
   | zero =>
     intro c hc
     obtain ⟨q, V₁, u, h, -⟩ := hS c hc
-    obtain ⟨E, hT⟩ := h.thick
-    obtain ⟨hu1, hu2, hu3⟩ := h.conformal
-    have hsV : stay c q V₁ ⊆ V₁ := fun z hz => hT.closure_subset (subset_closure (hz 0))
-    refine ⟨q, V₁, by simpa using h.two_le, { hT with cap := ?_ }⟩
-    rw [pow_zero, one_mul]
-    refine CapLt.pull_conformal hT.open' hu1 hu2 hsV Subset.rfl (hcap.mono ?_ hu3.ge le_rfl)
-    rintro _ ⟨z, hz, rfl⟩
-    exact mem_closedBall_zero_iff.mpr (h.small z (hz 0)).le
+    exact ⟨q, V₁, by simpa using h.two_le, by rw [pow_zero, one_mul]; exact h.thick_of_cap hcap⟩
   | succ n ih =>
     intro c hc
     obtain ⟨q, V₁, u, h, hcl⟩ := hS c hc
     obtain ⟨E, hT⟩ := h.thick
-    obtain ⟨c', hc', hstep⟩ := H c q V₁ 1 E u (by linarith [h.two_le]) hT h.conformal h.zero h.small h.crit
-    obtain ⟨p', V', hp', hT'⟩ := ih c' (hcl c' hc')
-    obtain ⟨V, -, hV⟩ := hstep p' V' _ (Nat.one_le_two_pow.trans hp') hT'
+    obtain ⟨c', h', hc', hs, hstep⟩ := H c q V₁ 1 E u (by linarith [h.two_le]) hT h.conformal h.zero h.small h.crit
+    obtain ⟨p', V', hp', hT'⟩ := ih c' (hcl c' ⟨hc', h', hs⟩)
+    obtain ⟨V, -, hV, -⟩ := hstep p' V' _ (Nat.one_le_two_pow.trans hp') hT'
     refine ⟨q * p', V, ?_, ?_⟩
     · rw [pow_succ']; exact Nat.mul_le_mul h.two_le hp'
     · rw [pow_succ', mul_assoc]; exact hV

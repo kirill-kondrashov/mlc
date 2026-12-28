@@ -41,23 +41,6 @@ theorem Thick.isCompact_stay (h : Thick c p V τ E) (hp : 1 ≤ p) : IsCompact (
   obtain ⟨g, -, -, -, h4, -⟩ := h.exists_quadraticLike hp
   exact h4 ▸ g.isCompact_filled
 
-theorem Thick.stay_subset (h : Thick c p V τ E) : stay c p V ⊆ V := fun _ hz => h.closure_subset (subset_closure (hz 0))
-
-theorem Thick.isPreconnected_stay (h : Thick c p V τ E) (hp : 1 ≤ p) : IsPreconnected (stay c p V) := by
-  obtain ⟨g, -, h2, -, h4, h5⟩ := h.exists_quadraticLike hp
-  exact h4 ▸ isPreconnected_filled g (h4 ▸ h.zero_mem) h5 (by rw [h2]; exact fun e => NormedSpace.unbounded_univ ℂ ℂ (e ▸ h.bounded))
-
-/-- The small Julia set does not change under a pull-back. -/
-theorem Thick.stay_pull (h : Thick c p V τ E) (hp : 1 ≤ p) : stay c p (comp c p V) = stay c p V ∧ comp c p (comp c p V) ⊆ comp c p V := by
-  have h0 := h.zero_mem 0
-  have hV : comp c p V ⊆ V := subset_closure.trans h.closure_subset
-  have hstep : ∀ z ∈ stay c p V, (fc c)^[p] z ∈ stay c p V := fun z hz k => by
-    rw [← Function.iterate_add_apply, show p * k + p = p * (k + 1) by ring]; exact hz (k + 1)
-  have h1 : comp c p (comp c p V) ⊆ comp c p V := isPreconnected_connectedComponentIn.subset_connectedComponentIn (mem_connectedComponentIn ((hstep 0 h.zero_mem) 0)) ((comp_subset c p _).trans (preimage_mono hV))
-  have h2 : stay c p V ⊆ comp c p (comp c p V) := (h.isPreconnected_stay hp).subset_connectedComponentIn h.zero_mem fun z hz => hstep z hz 0
-  refine ⟨Subset.antisymm (fun z hz k => h1 (hz k)) fun z hz k => h2 fun i => ?_, h1⟩
-  rw [← Function.iterate_add_apply, ← mul_add]; exact hz _
-
 /-- The pulled back thickenings. -/
 noncomputable def pulls (c : ℂ) (p : ℕ) (V : Set ℂ) : ℕ → Set ℂ
   | 0 => V
@@ -193,7 +176,7 @@ structure Chain (b : ℕ) (c : ℂ) (p : ℕ → ℕ) (V : ℕ → Set ℂ) : Pr
 /-- **The straightening of the first level of a chain has a chain of the same type.** -/
 theorem Chain.straighten {b : ℕ} {p : ℕ → ℕ} {V : ℕ → Set ℂ} (hc : Chain b c p V) {τ₁ : ℝ} {E₁ : ℝ≥0∞} (hT₁ : Thick c (p 0) V₁ τ₁ E₁) (hsub : stay c (p 1) (V 1) ⊆ stay c (p 0) V₁) (hs : IsStraightening c c' (p 0) V₁) :
     ∃ V', Chain b c' (fun n => p (n + 1) / p 0) V' := by
-  obtain ⟨-, D, h, t₀, H, -, hh, -, hK, himg⟩ := hs
+  obtain ⟨-, h, D, t₀, H, -, hh, -, hK, himg⟩ := hs
   have hq : 1 ≤ p 0 := by linarith [hc.two_le]
   have hdv : ∀ n, p 0 ∣ p n := fun n => by
     induction n with

@@ -86,8 +86,10 @@ The universal cover of `V ∖ T` is a strip `0 < im z < h`. An arc above a side 
 * **Left:**
   1. **The bounded types are tame**: `UniformFirstLevels b` and the passage from rays to chains. The plan, on paper only: let `c_k → c₀` have first levels of one period `q`, and let `α'_k` be the fixed point of `f^q` in the small Julia set. Its combinatorial rotation number has a denominator of at most `b`, since the next period is bounded. If `c₀` is the root of the copy, the multiplier of `α'_k` tends to `1`, and by the inequality of Pommerenke, Levin and Yoccoz
      the denominators tend to infinity. This excludes roots of primitive and satellite copies in the same way. Also to exclude: limits at which the critical orbit falls on a repelling cycle (the tips). Then the thickening of `c₀` works near `c₀`. Needed: rays at `α'_k`, that is the connection of thickenings with rays.
-  2. The rings of the levels in the form of `inv_height_le_energy`: a filled neighbourhood `H` of the small Julia set in the coordinate of the disc, with a connected complement (`exists_filledHull_subset` in `Mlc`); then `mul_height_le` for the annular cover.
-  3. The other small Julia sets of the level are off the range (part (II) of Proposition 2.7).
+  2. A tame family needs in addition that the second levels are separated (`TameFamily.next`). For the bounded types this is the same compactness.
+  3. The annular cover of `V ∖ ⋃ B_i` at each level, with `exists_annular_cover` for a loop in the ring of `exists_separated_rings`, and `mul_height_le`: the height is at least `(Δⁿ E₀)⁻¹`. All parts are in Lean; they have to be put together.
+* **The rings of the levels** (`LevelRings.lean`): `Thick.exists_ring` (the inner set is a sublevel set of the Green function of the straightening; its ring is connected by a collar) and `Thick.exists_ring_width`.
+* **Part (II) of Proposition 2.7** (`SeparatedLevels.lean`): `exists_separated_growth`, **`exists_separated_rings`**. At satellite levels the small Julia sets of one level touch, so the range avoids the images of the small Julia set of the *next* level.
 
 ### Choices for the next stages (2026-12-27)
 

@@ -90,6 +90,8 @@ MAIN = {
     "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.RingSystem.width_above_le_of_petals": "Wave Lemma for petals",
     "MLC.Qc.exists_hybrid": "straightening of quadratic-like maps",
+    "MLC.Qc.Thick.exists_ring_width": "a ring around a small Julia set",
+    "MLC.Qc.exists_separated_rings": "separated rings of all levels",
     "MLC.Qc.exists_growth_of_tame": "growth at the tame parameters",
     "MLC.Waves.inv_height_le_energy": "the width of a ring is at most the energy",
     "MLC.Necklace.locallyConnectedSpace_iff_tame_wild": "what is left, divided by tameness",
