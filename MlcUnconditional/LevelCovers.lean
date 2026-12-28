@@ -48,8 +48,8 @@ theorem exists_strip_map {a : ℝ} (ha : 0 < a) : ∃ R : ℂ → ℂ, Different
   · exact fun w hw => ⟨F w, h3 ▸ mem_image_of_mem F hw, h2.leftInvOn_invFunOn hw⟩
 
 /-- **The annular cover around a ring.** -/
-theorem exists_annular_cover_of_ring {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y) (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hc : c ∉ Y)
-    (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, exp (ℓ w) = P w - c) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + 2 * π * Complex.I) :
+theorem exists_annular_cover_of_ring' {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y) (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hc : c ∉ Y)
+    (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, exp (ℓ w) = P w - c) {n : ℤ} (hn : n ≠ 0) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + n * (2 * π * Complex.I)) :
     ∃ (S : Set ℂ) (p f : ℂ → ℂ), ((∃ h : ℝ, a ≤ h ∧ S = strip h) ∨ S = Waves.upper) ∧ IsDiscCov p S Y ∧ (∀ w ∈ S, p (w + 1) = p w) ∧ DifferentiableOn ℂ f (strip a) ∧ MapsTo f (strip a) S ∧ (∀ w ∈ strip a, p (f w) = P w) ∧
       ((∀ w ∈ strip a, f (w + 1) = f w + 1) ∨ ∀ w ∈ strip a, f (w + 1) = f w - 1) := by
   -- the middle loop
@@ -60,9 +60,9 @@ theorem exists_annular_cover_of_ring {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornol
   have hadd : ∀ w ∈ strip a, w + 1 ∈ strip a := fun w hw => by simpa [strip] using hw
   set γ : C(unitInterval, ℂ) := ⟨fun t => P (s t), hP.continuousOn.comp_continuous hsc hsm⟩ with hγ
   have hloop : γ 0 = γ 1 := by change P (s 0) = P (s 1); rw [hs1, hP1 _ (hsm 0)]
-  have hwind : Wind.windingNumber γ c = 1 := Wind.windingNumber_eq_of_lift γ c (L := fun t => ℓ (s t)) (hℓ.comp_continuous hsc hsm) (fun t => hℓe _ (hsm t)) 1 (by
-    rw [hs1, hℓ1 _ (hsm 0)]; push_cast; ring)
-  obtain ⟨S, p, hS, hp, hp1, σ, hσS, hσγ, hσ1⟩ := exists_annular_cover hY hYb γ (fun t => hPm (hsm t)) hloop hc (by rw [hwind]; exact one_ne_zero)
+  have hwind : Wind.windingNumber γ c = n := Wind.windingNumber_eq_of_lift γ c (L := fun t => ℓ (s t)) (hℓ.comp_continuous hsc hsm) (fun t => hℓe _ (hsm t)) n (by
+    rw [hs1, hℓ1 _ (hsm 0)]; ring)
+  obtain ⟨S, p, hS, hp, hp1, σ, hσS, hσγ, hσ1⟩ := exists_annular_cover hY hYb γ (fun t => hPm (hsm t)) hloop hc (by rw [hwind]; exact hn)
   -- the lift of `P`
   obtain ⟨R, hR, hRb⟩ := exists_strip_map ha
   obtain ⟨x₀, hx₀, hx₀s⟩ := hRb.surjOn (hsm 0)
@@ -115,6 +115,13 @@ theorem exists_annular_cover_of_ring {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornol
         · simpa using this.1) (fun w hw => by rw [h1 w hw]; push_cast; ring) ha
       simpa using h2
   · exact .inr rfl
+
+/-- The same for a ring that goes once around a point in the positive direction. -/
+theorem exists_annular_cover_of_ring {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y) (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hc : c ∉ Y)
+    (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, exp (ℓ w) = P w - c) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + 2 * π * Complex.I) :
+    ∃ (S : Set ℂ) (p f : ℂ → ℂ), ((∃ h : ℝ, a ≤ h ∧ S = strip h) ∨ S = Waves.upper) ∧ IsDiscCov p S Y ∧ (∀ w ∈ S, p (w + 1) = p w) ∧ DifferentiableOn ℂ f (strip a) ∧ MapsTo f (strip a) S ∧ (∀ w ∈ strip a, p (f w) = P w) ∧
+      ((∀ w ∈ strip a, f (w + 1) = f w + 1) ∨ ∀ w ∈ strip a, f (w + 1) = f w - 1) :=
+  exists_annular_cover_of_ring' hY hYb ha hP hPm hP1 hc hℓ hℓe one_ne_zero fun w hw => by rw [hℓ1 w hw]; push_cast; ring
 
 /-- The plane below the level `1` of the Green function, without the small Julia set of a level, and without the images of the small Julia set of the next level that are not in it. -/
 def levelDomain (c : ℂ) (p m : ℕ) (U V₂ : Set ℂ) : Set ℂ :=

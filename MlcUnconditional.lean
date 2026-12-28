@@ -73,6 +73,10 @@ import MlcUnconditional.ClassCounts
 import MlcUnconditional.ClassArcsWidth
 import MlcUnconditional.WideClasses
 import MlcUnconditional.StableSystem
+import MlcUnconditional.ContinuumRing
+import MlcUnconditional.Islands
+import MlcUnconditional.GreenDomains
+import MlcUnconditional.GoodArcs
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -182,7 +186,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `HoleClasses.lean` | the same for a domain with at least three holes with rings around them and its covering from `exists_markedCover`: **all simple arcs between two holes, except a family of bounded width, are in boundedly many classes** with disjoint perpendiculars; imports nothing of the external project |
 | `SubdomainCover.lean`, `HoleCollars.lean`, `ClassTransfer.lean` | for the classes of arcs in a smaller domain: **the components of its preimage in the covering half plane are simply connected**, and a connected set close to a hole belongs to one mark; so **two arcs in the smaller domain are of one class there if and only if they are of one class in the larger domain**; imports nothing of the external project |
 | `PathClasses.lean`, `ClassBridges.lean`, `ClassCounts.lean`, `ClassArcsWidth.lean` | classes of arcs as classes of paths, with their widths measured in the covering half plane: the width decreases when the domain shrinks, and **the width of a piece of an arc is at most the width of the class of its image under a covering**; it is carried by simple closed arcs; narrow classes have together a width that is linear in the number of holes; import nothing of the external project |
-| `WideClasses.lean`, `StableSystem.lean` | **the stable system of wide classes**: in a decreasing sequence of domains with `k` holes there is a time `t ≤ 27 k` such that every wide class contains a simple arc all whose pieces between the islands are trivial or have images in wide classes (after Kahn); the hypotheses are not yet verified for the levels of `z² + c`; import nothing of the external project |
+| `WideClasses.lean`, `StableSystem.lean` | **the stable system of wide classes**: in a decreasing sequence of domains with `k` holes there is a time `t ≤ 27 k` such that every wide class contains a simple arc all whose pieces between the islands are trivial or have images in wide classes (after Kahn); import nothing of the external project |
+| `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
+| `ContinuumRing.lean`, `Islands.lean`, `GreenDomains.lean` | **the stable system for the bushes of a level of `z² + c`**: every full continuum that is not a point has an annular covering that is a strip; the preimage of a full continuum consists of one or two full continua; the discs below the levels of the Green function without the bushes satisfy all hypotheses; `ContinuumRing.lean` uses the measurable Riemann mapping theorem of `NoWanderingDomains` through its imports; import nothing of the external project |
 | `LinearClasses.lean`, `LinearHoleClasses.lean` | the same with **linear bounds, for all pairs of holes together**: for `n` holes, all simple arcs between different holes, except a family of width at most `81 π · 7 n`, are in at most `7 n` classes; two parallel arcs enclose a set of holes, and these sets are nested or disjoint; import nothing of the external project |
 | `ArcCollars.lean`, `LoopClasses.lean`, `PlanarLoopPairs.lean`, `LoopCount.lean` | **the arcs from a hole to itself**: two disjoint embedded perpendiculars, with the same or different holes at their ends, with a simply connected region between them that lies on one side of each, belong to one class; so two disjoint loops at one hole that enclose the same holes are of one class, and there are at most `2 n` classes of disjoint loops for `n` holes; import nothing of the external project |
 | `VerticalArc.lean` | every component of the complement of the holes and of finitely many disjoint perpendiculars comes near a hole; so some hole can be reached from outside without crossing the arcs, the first step of the alignment after Kahn (math/0609045, Lemma 5.4); imports nothing of the external project |
@@ -414,6 +420,10 @@ end MLC
 #print axioms MLC.Waves.HoledDomain.card_wide_le
 #print axioms MLC.Waves.exists_stable_time
 #print axioms MLC.Waves.exists_stable_system
+#print axioms MLC.Waves.exists_ringCov
+#print axioms MLC.Tiles.exists_islands
+#print axioms MLC.Waves.exists_stable_system_green
+#print axioms MLC.Waves.width_bad_green
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

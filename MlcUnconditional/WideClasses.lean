@@ -7,6 +7,7 @@ For stage 7 of `docs/plans/bounded_satellites.md`; Theorem "stable system" of `d
 
 * **`HoledDomain.card_wide_le`**: at most `27 k` different classes of arcs between `k` holes are wide.
 * **`exists_stable_time`**: in a decreasing sequence of domains, with increasing thresholds, there is a time `t ≤ 27 k` at which every wide class is wide at the time `t + 1` too.
+* `width_bad_le`: the arcs with a piece whose image is in a narrow class have together a width that is linear in the number of islands.
 * **`exists_good_arc`**: a class that is wide at the time `t + 1` contains a simple arc such that all pieces between the islands `f⁻¹ C` are trivial or have images in classes that are wide at the time `t`.
 -/
 
@@ -118,6 +119,22 @@ lemma Bridge.piece {Y Y' A B I J : Set ℂ} {γ : ℝ → ℂ} (h : Bridge Y A B
   have h2 := h.inj ⟨h0.trans_lt (hO t ht).1, (hO t ht).2.trans_le h1⟩ ⟨h0.trans_lt (hO t' ht').1, (hO t' ht').2.trans_le h1⟩ e
   exact mul_left_cancel₀ hd.ne' (add_left_cancel h2)
 
+/-- **The arcs with a bad piece are few.** `Y'` lies over `Y` by `f`, with the holes `I c`, the islands, that `f` maps into the holes `K (b c)` of `Y`. The simple closed arcs that have a piece between the islands that is not trivial, and whose image belongs to a class of width at most `M`, have together a width that is linear in the number of islands. -/
+theorem width_bad_le {Y₁ Y' A B E' : Set ℂ} {z' : ℂ} {P' f : ℂ → ℂ} {k' : ℕ} {I : Fin k' → Set ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k}
+    (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hP : Dom Y P) (hR : ∀ i, RingCov Y (K i) (Pa i)) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) (hfI : ∀ c, MapsTo f (I c) (K (b c))) (M : ℝ≥0∞) :
+    width {T | ∃ γ, Bridge Y₁ A B γ ∧ T = γ '' Icc 0 1 ∧ ∃ (s u : ℝ) (c d : Fin k'), 0 ≤ s ∧ s < u ∧ u ≤ 1 ∧ γ s ∈ I c ∧ γ u ∈ I d ∧ MapsTo γ (Ioo s u) Y' ∧
+      ¬ (c = d ∧ Trivial Y' (I c) (piece γ s u)) ∧ pathWidth Y (K (b c)) (K (b d)) (f ∘ piece γ s u) ≤ M} ≤ (27 * k' : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) := by
+  refine (width_le_of_overflow ?_).trans (H'.width_narrow_le M)
+  rintro _ ⟨γ, h1, rfl, s, u, c, d, h0, hsu, hu1, hs, hu, hm, h3, h4⟩ hTa
+  have hb : Bridge Y' (I c) (I d) (piece γ s u) := h1.piece h0 hsu hu1 hs hu hm
+  have hsub : γ '' Icc s u ⊆ γ '' Icc 0 1 := image_mono (Icc_subset_Icc h0 hu1)
+  refine ⟨_, ⟨c, d, _, hb, fun e h => h3 ⟨e, h⟩, ?_, rfl⟩, ?_, by rw [piece_image γ hsu]; exact hsub⟩
+  · exact (pathWidth_le_of_cover hP hP' hf he (H'.compact c) (H'.compact d) (H'.nonempty c) (H'.nonempty d) (hfI c) (hfI d) (hR _) (hR _) (H'.ringCov c) (H'.ringCov d) hb.isPath).trans h4
+  · refine ⟨(isCompact_Icc.image_of_continuousOn hb.cont).isSigmaCompact, isPreconnected_Icc.image _ hb.cont, ?_⟩
+    have := hTa.sigmaFinite
+    have hsub' : piece γ s u '' Icc 0 1 ⊆ γ '' Icc 0 1 := by rw [piece_image γ hsu]; exact hsub
+    exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hsub' le_rfl)
+
 /-- **A wide class contains an arc with good pieces.** `Y₁` is the next domain, with the holes `K`; `Y'` lies over `Y` by `f`, with the holes `I c`, the islands, that `f` maps into the holes `K (b c)` of `Y`. -/
 theorem exists_good_arc {Y₁ Y' E₁ E' : Set ℂ} {z₁ z' : ℂ} {P₁ P' f : ℂ → ℂ} {k' : ℕ} {I : Fin k' → Set ℂ} {Pa₁ : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k}
     (H₁ : HoledDomain Y₁ E₁ K z₁ Pa₁) (hP₁ : Dom Y₁ P₁) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hP : Dom Y P) (hR : ∀ i, RingCov Y (K i) (Pa i)) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) (hfI : ∀ c, MapsTo f (I c) (K (b c)))
@@ -126,17 +143,10 @@ theorem exists_good_arc {Y₁ Y' E₁ E' : Set ℂ} {z₁ z' : ℂ} {P₁ P' f :
       (c = d ∧ Trivial Y' (I c) (piece γ s u)) ∨ M < pathWidth Y (K (b c)) (K (b d)) (f ∘ piece γ s u) := by
   by_contra hno
   push Not at hno
-  refine absurd hw (not_lt.2 ((H₁.pathWidth_le hP₁ hγ hnt).trans (add_le_add_left ((width_le_of_overflow ?_).trans (H'.width_narrow_le M)) _)))
+  refine absurd hw (not_lt.2 ((H₁.pathWidth_le hP₁ hγ hnt).trans (add_le_add_left ((width_le_of_overflow ?_).trans (width_bad_le (Y₁ := Y₁) (A := K i) (B := K j) H' hP' hP hR hf he hfI M)) _)))
   rintro _ ⟨γ, h1, h2, rfl⟩ hTa
   obtain ⟨s, u, c, d, h0, hsu, hu1, hs, hu, hm, h3, h4⟩ := hno γ h1 h2 hTa
-  have hb : Bridge Y' (I c) (I d) (piece γ s u) := h1.piece h0 hsu hu1 hs hu hm
-  have hsub : γ '' Icc s u ⊆ γ '' Icc 0 1 := image_mono (Icc_subset_Icc h0 hu1)
-  refine ⟨_, ⟨c, d, _, hb, h3, ?_, rfl⟩, ?_, by rw [piece_image γ hsu]; exact hsub⟩
-  · exact (pathWidth_le_of_cover hP hP' hf he (H'.compact c) (H'.compact d) (H'.nonempty c) (H'.nonempty d) (hfI c) (hfI d) (hR _) (hR _) (H'.ringCov c) (H'.ringCov d) hb.isPath).trans h4
-  · refine ⟨(isCompact_Icc.image_of_continuousOn hb.cont).isSigmaCompact, isPreconnected_Icc.image _ hb.cont, ?_⟩
-    have := hTa.sigmaFinite
-    have hsub' : piece γ s u '' Icc 0 1 ⊆ γ '' Icc 0 1 := by rw [piece_image γ hsu]; exact hsub
-    exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hsub' le_rfl)
+  exact ⟨_, ⟨γ, h1, rfl, s, u, c, d, h0, hsu, hu1, hs, hu, hm, fun h => h3 h.1 h.2, h4⟩, hTa, Subset.rfl⟩
 
 /-! ### The stable time -/
 

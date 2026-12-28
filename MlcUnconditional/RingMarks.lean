@@ -17,12 +17,13 @@ noncomputable section
 
 theorem exists_ringEnd_of_ring {Y K : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCompact K) (hKne : K.Nonempty) (hKY : Disjoint K Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y)
     (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hPi : ∀ w ∈ strip a, ∀ v ∈ strip a, P w = P v → ∃ n : ℤ, v = w + n) (hPK : ∀ ε > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → infDist (P w) K < ε) (hcov : ∀ η > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ strip a, w.im < η ∧ P w = y) (hc : c ∉ Y)
-    (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, Complex.exp (ℓ w) = P w - c) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + 2 * Real.pi * Complex.I) :
-    (∃ (Q : ℂ → ℂ) (l : ℝ), IsDiscCov Q (ball 0 1) Y ∧ RingEnd (Q ∘ uncayley) Y K l) ∨ ∃ p : ℂ → ℂ, IsDiscCov p upper Y ∧ ∀ w ∈ upper, p (w + 1) = p w := by
-  obtain ⟨S, p, f, hS, hp, hp1, hf, hfm, hpf, hf1⟩ := Qc.exists_annular_cover_of_ring hY hYb ha hP hPm hP1 hc hℓ hℓe hℓ1
+    (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, Complex.exp (ℓ w) = P w - c) {n : ℤ} (hn : n ≠ 0) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + n * (2 * Real.pi * Complex.I)) :
+    (∃ (Q : ℂ → ℂ) (l : ℝ), IsDiscCov Q (ball 0 1) Y ∧ RingEnd (Q ∘ uncayley) Y K l) ∨
+      ∃ p f : ℂ → ℂ, IsDiscCov p upper Y ∧ (∀ w ∈ upper, p (w + 1) = p w) ∧ DifferentiableOn ℂ f (strip a) ∧ MapsTo f (strip a) upper ∧ (∀ w ∈ strip a, p (f w) = P w) ∧ ((∀ w ∈ strip a, f (w + 1) = f w + 1) ∨ ∀ w ∈ strip a, f (w + 1) = f w - 1) := by
+  obtain ⟨S, p, f, hS, hp, hp1, hf, hfm, hpf, hf1⟩ := Qc.exists_annular_cover_of_ring' hY hYb ha hP hPm hP1 hc hℓ hℓe hn hℓ1
   rcases hS with ⟨h, hah, rfl⟩ | rfl
   swap
-  · exact .inr ⟨p, hp, hp1⟩
+  · exact .inr ⟨p, f, hp, hp1, hf, hfm, hpf, hf1⟩
   left
   have hh : 0 < h := ha.trans_le hah
   have hsa : ∀ w : ℂ, w + 1 ∈ strip a ↔ w ∈ strip a := fun w => by simp [strip]

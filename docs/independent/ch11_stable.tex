@@ -65,7 +65,13 @@ Let $Y$ be a bounded domain with $k\ge3$ holes with rings around them.
 \end{proof}
 {\sloppy In Lean: (a) is \lean{width_class_le} and \lean{HoledDomain.pathWidth_le}, (b) is \lean{HoledDomain.width_narrow_le}, (c) is \lean{HoledDomain.card_wide_le}.\par}
 
-\begin{theorem}[Stable system, \stL{} in general form; after~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
+\begin{lemma}[\stL{} \lean{exists_ringCov}]\label{lem:rings}
+Let $C$ be a compact connected set with connected complement, not a point, and $Y$ a bounded domain with $C\cap Y=\emptyset$ that contains all points near $C$ that are not in $C$. Then there is a ring in $Y$ around $C$, and the annular cover of $Y$ around $C$ is a strip of finite height. So there are marks over $C$ as in Theorem~\ref{thm:marks}.
+\end{lemma}
+\begin{proof}
+Let $a\in C$. In the coordinate $v=1/(z-a)$ the complement of $C$ with infinity is a domain $\Omega\ni0$. It is simply connected: every component of $C\setminus\{a\}$ comes near $a$, so every component of $\C\setminus\Omega$ is unbounded. The conformal map $G\colon\Dd\to\Omega$ with $G(0)=0$ gives the ring $w\mapsto a+1/G(e^{2\pi iw})$, $0<\Imm w<h$. Its logarithm at a point $c\in C$ changes by $-2\pi i$ along the ring. Suppose that the annular cover is the half plane, $P(w+1)=P(w)$. As $Y$ is bounded, $P(w)$ has a limit $y_0$ for $\Imm w\to\infty$. If $y_0\ne c$, the loops $P(x+iH)$, $0\le x\le1$, do not go around $c$ for large $H$. But they are homotopic in $Y$ to the ring or its reverse. So $y_0=c$ for all $c\in C$, and $C$ is a point.
+\end{proof}
+\begin{theorem}[Stable system, \stL; after~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
 Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as above, with $p\ge3$, there is $t_0\le27p$ such that the set $\mathcal A$ of the nontrivial classes with $\hat\W_{D_{t_0}\setminus\mathcal C}>M_{t_0}$ has these properties.
 \begin{enumerate}
 \item[(i)] It has at most $27p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
@@ -83,14 +89,14 @@ Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as ab
 \emph{Images are not trivial.} Let the image of the piece $\beta$ be trivial (\stL{} \lean{trivial_of_image}). Then a lift of $\beta$ begins and ends at one mark $I$ for $Q$. The points of a small collar of $I$ are mapped by $Q'$ close to $g^{-1}(C_a)$, a finite union of islands; the image of the collar is connected, so it is close to one island. So $\beta$ begins and ends at this island, and a small collar of $I$ is in one collar for $Q'$, in which $\beta$ begins and ends. So $\beta$ is trivial.
 \end{proof}
 \begin{remark}
-In Lean the theorem is \lean{exists_stable_system}. It is proved for any decreasing sequence of domains $Y_t$ with $k$ holes, and coverings $f\colon Y'_t\to Y_t$ with $k'$ holes, for a continuous map $f$ of the plane, under these hypotheses: all holes have rings; from every point of $Y_s\setminus Y_t$ one can go to the boundary of $Y_s$ in this set; $Y_t$ contains the points of $Y_s$ near the holes; the holes of $Y'_t$ are the components of the preimages of the holes. That $D_t\setminus\mathcal C$ satisfies them is elementary, and is \stP{} for now. An earlier version of the proof used Lemma~\ref{lem:selfcross}; it is not needed.
+In Lean the theorem is \lean{exists_stable_system}. It is proved for any decreasing sequence of domains $Y_t$ with $k$ holes, and coverings $f\colon Y'_t\to Y_t$ with $k'$ holes, for a continuous map $f$ of the plane, under these hypotheses: all holes have rings; from every point of $Y_s\setminus Y_t$ one can go to the boundary of $Y_s$ in this set; $Y_t$ contains the points of $Y_s$ near the holes; the holes of $Y'_t$ are the components of the preimages of the holes. For $f_c$, $c\in M$, $D_t=\{G_c<2^{-t}\}$, and at least three disjoint full continua $C_a\subset K_c$, not points, whose union is mapped into itself and contains $c$, these hypotheses are verified (\lean{exists_stable_system_green}): by Lemma~\ref{lem:rings}, because one can go to the boundary along a ray, and because the preimage of a full continuum consists of one full continuum or of two, according to whether it contains $c$ or not (\lean{exists_islands}). For a general quadratic-like map $g$ and discs $D_0$ the verification is the same, and has not been written in Lean. An earlier version of the proof used Lemma~\ref{lem:selfcross}; it is not needed.
 \end{remark}
 Invariance is a property of the classes. It can be applied any number of times, although an individual arc of $\alpha$ need not have good pieces at all times.
-\begin{lemma}[Good arcs, \stP]\label{lem:good}
-Let $r\ge0$ and $t\ge t_0+r$. The arcs of the classes of $\mathcal A$ in $D_t\setminus\mathcal C$ that have a piece at the time $r$ that is not trivial and whose image does not belong to $\mathcal A$ have width at most $C(p,r)$.
+\begin{lemma}[Good arcs, \stL{} \lean{width_bad_green}]\label{lem:good}
+Let $r\ge0$ and $t\ge t_0+r$. The simple closed arcs in $D_t\setminus\mathcal C$ that have a piece at the time $r$ that is not trivial and whose image does not belong to $\mathcal A$ have width at most $27p2^r(M_{t_0}+81\pi)$.
 \end{lemma}
 \begin{proof}
-The images are in $D_{t-r}\subset D_{t_0}$. As in the last proof the pieces have $\hat\W\le M_{t_0}$, and there are at most $p2^r$ holes, so the pieces have width at most $27p2^r(M_{t_0}+81\pi)$.
+There are at most $p2^r$ islands of the time $r$. The images of the pieces are in $D_{t-r}\subset D_{t_0}$. If the class of the image is trivial, the piece is trivial, as in the last proof. If it is not in $\mathcal A$, then $\hat\W_{D_{t-r}\setminus\mathcal C}\le\hat\W_{D_{t_0}\setminus\mathcal C}\le M_{t_0}$ for it, and $\hat\W\le M_{t_0}$ for the piece, by Lemma~\ref{lem:pieces}. Apply Lemma~\ref{lem:hatw}(b) to the pieces. (In Lean, for $f_c$ and $D_t=\{G_c<2^{-t}\}$, the images are compared with any bound $M$ in $D_{t-r}\setminus\mathcal C$.)
 \end{proof}
 We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
 
