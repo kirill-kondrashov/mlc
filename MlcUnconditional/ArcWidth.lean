@@ -16,6 +16,7 @@ An *arc* is here a measurable connected set of `σ`-finite length (`IsArc`), and
 
 * `width_le_of_metric`, `width_mono`, `width_union_le`, `width_le_of_overflow`.
 * **`four_mul_width_le`**: if every arc of `𝒯` contains an arc of `𝒮₁` and an arc of `𝒮₂` that meet in a set of length `0`, then `4 W(𝒯) ≤ W(𝒮₁) + W(𝒮₂)`. The two families need not live in disjoint regions; this is what the Wave Lemma needs, where one arc passes above one interval and then above another.
+* **`width_series_le`**, **`groetzsch_step`**: the series law without disjoint supports, and the constant `C_δ = (1 - δ) / δ` of Dudko and Lyubich.
 * **`width_le_of_map`**: if a holomorphic map with at most `d` preimages takes the arcs of `𝒯` to arcs of `𝒮`, then `W(𝒯) ≤ d W(𝒮)`; so the width is a conformal invariant (`width_eq_of_conformal`).
 * **`width_le_of_levels`**, **`width_le_of_crossing`**: arcs that cross all the leaves of a conformal rectangle of width `W`, whose chart takes every value at most `d` times, have width at most `d / W`. This is the shift argument.
 * **`width_far_le`**: connected sets whose closure contains two points `x`, `y` with `|x - y| ≥ |y - a| ≥ 1`, `|y - a| ≤ M`, have width at most `4 (π + 2π log (4 M))`.
@@ -180,6 +181,85 @@ theorem four_mul_width_le (h : ∀ T ∈ 𝒯, IsArc T → ∃ S₁ ∈ 𝒮₁,
     _ = rhoArea volume fun z => max (ρ₁ z) (ρ₂ z) := by rw [← mul_assoc, h4, one_mul]
     _ ≤ (width 𝒮₁ + ε / 2) + (width 𝒮₂ + ε / 2) := harea.trans (add_le_add ha₁ ha₂)
     _ = width 𝒮₁ + width 𝒮₂ + ε := by rw [add_add_add_comm, ENNReal.add_halves]
+
+/-- **The series law, with weights.** If every arc of `𝒯` contains an arc of `𝒮₁` and an arc of `𝒮₂` with an intersection of length `0`, then `(s + t)² W(𝒯) ≤ s² W(𝒮₁) + t² W(𝒮₂)`. The best weights give `1 / W(𝒯) ≥ 1 / W(𝒮₁) + 1 / W(𝒮₂)`. The arcs of `𝒮₁` and of `𝒮₂` need not lie in disjoint regions. -/
+theorem width_series_le (s t : ℝ≥0) (h : ∀ T ∈ 𝒯, IsArc T → ∃ S₁ ∈ 𝒮₁, ∃ S₂ ∈ 𝒮₂, IsArc S₁ ∧ IsArc S₂ ∧ S₁ ⊆ T ∧ S₂ ⊆ T ∧ μH[1] (S₁ ∩ S₂) = 0) :
+    ((s : ℝ≥0∞) + t) ^ 2 * width 𝒯 ≤ s ^ 2 * width 𝒮₁ + t ^ 2 * width 𝒮₂ := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · have h2 : width 𝒯 ≤ width 𝒮₂ := width_le_of_overflow fun T hT hT' => by
+      obtain ⟨-, -, S₂, hS₂, -, hA₂, -, hs₂, -⟩ := h T hT hT'
+      exact ⟨S₂, hS₂, hA₂, hs₂⟩
+    simpa using mul_le_mul_right h2 ((t : ℝ≥0∞) ^ 2)
+  rcases eq_or_ne t 0 with rfl | ht
+  · have h2 : width 𝒯 ≤ width 𝒮₁ := width_le_of_overflow fun T hT hT' => by
+      obtain ⟨S₁, hS₁, -, -, hA₁, -, hs₁, -, -⟩ := h T hT hT'
+      exact ⟨S₁, hS₁, hA₁, hs₁⟩
+    simpa using mul_le_mul_right h2 ((s : ℝ≥0∞) ^ 2)
+  have hs' : (s : ℝ≥0∞) ^ 2 ≠ 0 := pow_ne_zero 2 (by exact_mod_cast hs)
+  have ht' : (t : ℝ≥0∞) ^ 2 ≠ 0 := pow_ne_zero 2 (by exact_mod_cast ht)
+  by_cases h1 : width 𝒮₁ = ⊤
+  · rw [h1, ENNReal.mul_top hs', top_add]; exact le_top
+  by_cases h2 : width 𝒮₂ = ⊤
+  · rw [h2, ENNReal.mul_top ht', add_top]; exact le_top
+  have hst : (s : ℝ≥0∞) + t ≠ 0 := by simp [hs]
+  have hstt : (s : ℝ≥0∞) + t ≠ ⊤ := by simp
+  refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+  have hsum : (s : ℝ≥0∞) ^ 2 + t ^ 2 ≠ 0 := fun h0 => hs' (by simpa using (add_eq_zero.1 h0).1)
+  have hsumt : (s : ℝ≥0∞) ^ 2 + t ^ 2 ≠ ⊤ := by simp
+  have hε2 : (ε : ℝ≥0∞) / (s ^ 2 + t ^ 2) ≠ 0 := by simp [ENNReal.div_eq_zero_iff, hε.ne']
+  obtain ⟨ρ₁, hρ₁, hl₁, ha₁⟩ := exists_metric h1 hε2
+  obtain ⟨ρ₂, hρ₂, hl₂, ha₂⟩ := exists_metric h2 hε2
+  set ρ : ℂ → ℝ≥0∞ := fun z => max (s * ρ₁ z) (t * ρ₂ z) with hρ
+  have hρm : Measurable ρ := (hρ₁.const_mul _).max (hρ₂.const_mul _)
+  have hw : width 𝒯 ≤ ((s : ℝ≥0∞) + t)⁻¹ ^ 2 * rhoArea volume ρ := by
+    refine width_le_of_metric hρm fun T hT hT' => ?_
+    obtain ⟨S₁, hS₁, S₂, hS₂, hA₁, hA₂, hs₁, hs₂, h0⟩ := h T hT hT'
+    have hlen : (s : ℝ≥0∞) + t ≤ ∫⁻ z in T, ρ z ∂μH[1] := by
+      calc (s : ℝ≥0∞) + t ≤ s * ∫⁻ z in S₁, ρ₁ z ∂μH[1] + t * ∫⁻ z in S₂, ρ₂ z ∂μH[1] := by
+            refine add_le_add ?_ ?_
+            · simpa using mul_le_mul_right (hl₁ S₁ hS₁ hA₁) (s : ℝ≥0∞)
+            · simpa using mul_le_mul_right (hl₂ S₂ hS₂ hA₂) (t : ℝ≥0∞)
+        _ = ∫⁻ z in S₁, s * ρ₁ z ∂μH[1] + ∫⁻ z in S₂, t * ρ₂ z ∂μH[1] := by rw [lintegral_const_mul _ hρ₁, lintegral_const_mul _ hρ₂]
+        _ ≤ ∫⁻ z in S₁, ρ z ∂μH[1] + ∫⁻ z in S₂, ρ z ∂μH[1] := add_le_add (lintegral_mono fun z => le_max_left _ _) (lintegral_mono fun z => le_max_right _ _)
+        _ = ∫⁻ z in S₁ ∪ S₂, ρ z ∂μH[1] := by rw [Measure.restrict_union₀ (h0 : AEDisjoint _ _ _) hA₂.measurable.nullMeasurableSet, lintegral_add_measure]
+        _ ≤ _ := lintegral_mono_set (union_subset hs₁ hs₂)
+    calc (1 : ℝ≥0∞) = ((s : ℝ≥0∞) + t)⁻¹ * (s + t) := (ENNReal.inv_mul_cancel hst hstt).symm
+      _ ≤ _ := by gcongr
+  have harea : rhoArea volume ρ ≤ s ^ 2 * rhoArea volume ρ₁ + t ^ 2 * rhoArea volume ρ₂ := by
+    rw [← Form.rhoArea_const_mul volume _ hρ₁, ← Form.rhoArea_const_mul volume _ hρ₂, rhoArea, rhoArea, rhoArea, ← lintegral_add_left ((hρ₁.const_mul _).pow_const 2)]
+    refine lintegral_mono fun z => ?_
+    rcases max_choice (s * ρ₁ z) (t * ρ₂ z) with h | h <;> simp only [hρ, h]
+    exacts [le_self_add, le_add_self]
+  have hcancel : ((s : ℝ≥0∞) + t) ^ 2 * ((s : ℝ≥0∞) + t)⁻¹ ^ 2 = 1 := by rw [← mul_pow, ENNReal.mul_inv_cancel hst hstt, one_pow]
+  calc ((s : ℝ≥0∞) + t) ^ 2 * width 𝒯 ≤ (s + t) ^ 2 * (((s : ℝ≥0∞) + t)⁻¹ ^ 2 * rhoArea volume ρ) := by gcongr
+    _ = rhoArea volume ρ := by rw [← mul_assoc, hcancel, one_mul]
+    _ ≤ s ^ 2 * (width 𝒮₁ + ε / (s ^ 2 + t ^ 2)) + t ^ 2 * (width 𝒮₂ + ε / (s ^ 2 + t ^ 2)) := harea.trans (by gcongr)
+    _ = s ^ 2 * width 𝒮₁ + t ^ 2 * width 𝒮₂ + (s ^ 2 + t ^ 2) * (ε / (s ^ 2 + t ^ 2)) := by ring
+    _ = _ := by rw [ENNReal.mul_div_cancel hsum hsumt]
+
+/-- **The Grötzsch step.** A family of width at least `(1 - δ) K` whose arcs contain an arc of `𝒮₁` and an arc of a family `𝒮₂` of width at most `K`: then `W(𝒮₁) ≥ ((1 - δ) / δ) K`, here as `(1 - δ) K ≤ δ W(𝒮₁)`. This is the constant `C_δ` of Dudko and Lyubich, (6.3), with no loss and with no disjoint supports. -/
+theorem groetzsch_step {K δ : ℝ≥0} (hδ0 : 0 < δ) (hδ : δ ≤ 1) (hK : ((1 - δ) * K : ℝ≥0) ≤ width 𝒯) (h2 : width 𝒮₂ ≤ K)
+    (h : ∀ T ∈ 𝒯, IsArc T → ∃ S₁ ∈ 𝒮₁, ∃ S₂ ∈ 𝒮₂, IsArc S₁ ∧ IsArc S₂ ∧ S₁ ⊆ T ∧ S₂ ⊆ T ∧ μH[1] (S₁ ∩ S₂) = 0) :
+    ((1 - δ) * K : ℝ≥0) ≤ δ * width 𝒮₁ := by
+  by_cases hW : width 𝒮₁ = ⊤
+  · rw [hW, ENNReal.mul_top (by exact_mod_cast hδ0.ne')]; exact le_top
+  -- the weights `δ` and `1 - δ`
+  have h1 := width_series_le δ (1 - δ) h
+  have hone : (δ : ℝ≥0∞) + ((1 - δ : ℝ≥0) : ℝ≥0∞) = 1 := by rw [← ENNReal.coe_add, add_tsub_cancel_of_le hδ, ENNReal.coe_one]
+  rw [hone, one_pow, one_mul] at h1
+  lift width 𝒮₁ to ℝ≥0 using hW with w
+  have h3 : ((1 - δ) * K : ℝ≥0) ≤ ((δ ^ 2 * w + (1 - δ) ^ 2 * K : ℝ≥0) : ℝ≥0∞) := by
+    refine (hK.trans h1).trans ?_
+    push_cast
+    gcongr
+  have h4 : (1 - δ) * K ≤ δ ^ 2 * w + (1 - δ) ^ 2 * K := by exact_mod_cast h3
+  have h5 : (1 - δ) * K ≤ δ * w := by
+    rw [← NNReal.coe_le_coe] at h4 ⊢
+    push_cast [NNReal.coe_sub hδ] at h4 ⊢
+    have h6 : (0 : ℝ) < δ := by exact_mod_cast hδ0
+    have h7 : (δ : ℝ) * ((1 - δ) * K) ≤ δ * (δ * w) := by nlinarith
+    exact le_of_mul_le_mul_left h7 h6
+  exact_mod_cast h5
 
 /-! ### Holomorphic maps -/
 
