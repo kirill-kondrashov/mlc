@@ -118,6 +118,8 @@ MAIN = {
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",
+    "MLC.Qc.exists_family": "the family of an invariant coefficient",
+    "MLC.Qc.locallyConnectedAt_of_qcConj": "conjugate parameters in all copies: local connectivity",
     "MLC.Covering.amplification_fc": "the vertical part of linear amplification",
     "MLC.Waves.MarkedCover.sum_classArcs_le": "the widths of different classes add",
     "MLC.Tiles.visits_growth": "many bushes separate two that are not in one flower",

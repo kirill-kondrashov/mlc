@@ -22,6 +22,8 @@ import MlcUnconditional.OwnConverse
 import MlcUnconditional.GapCopies
 import MlcUnconditional.RayCore
 import MlcUnconditional.RayRings
+import MlcUnconditional.QcFamily
+import MlcUnconditional.QcRigidity
 import MlcUnconditional.Lemniscates
 import MlcUnconditional.RecordArgument
 import MlcUnconditional.WavePlane
@@ -127,6 +129,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `GapSequence.lean`, `GapCopies.lean` | **copies by rays with a large gap in the periods are small**: `finite_large` and `shrinks_of_fast_levels` for the copies by rays; import nothing of the external project |
 | `RayCore.lean` | **what is left, by rays**: the parameters without fast levels, described by their puzzle periods, and one inequality between copies at them, equivalent to MLC; imports nothing of the external project |
 | `RayRings.lean` | rings around copies by rays with moduli of divergent sum give local connectivity, with no rigidity theorem; what is left in two parts, the bounded types and the others; imports nothing of the external project |
+| `QcFamily.lean`, `QcRigidity.lean` | **if the parameters in all copies at `c` are quasiconformally conjugate, there is only one, and `M` is locally connected at `c`**: an invariant coefficient gives a holomorphic family of parameters, so the intersection of the copies is open and compact; no theorem on invariant line fields; imports nothing of the external project except the common modules on the measurable Riemann mapping theorem |
 | `Lemniscates.lean` | rings between level sets of holomorphic functions of the parameter: nested ones of bounded degree around copies give local connectivity; imports nothing of the external project |
 | `RecordArgument.lean` | the last step of the a priori bounds of Dudko and Lyubich, as a statement on sequences; imports only Mathlib |
 | `ArcWidth.lean` | widths of families of arcs, invariant under conformal maps; two arcs in one, the crossing lemma, and arcs above a long interval; imports nothing of the external project |
@@ -393,6 +396,8 @@ end MLC
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le
+#print axioms MLC.Qc.exists_family
+#print axioms MLC.Qc.locallyConnectedAt_of_qcConj
 #print axioms MLC.Covering.amplification_fc
 #print axioms MLC.Waves.MarkedCover.sum_classArcs_le
 #print axioms MLC.Tiles.visits_growth
