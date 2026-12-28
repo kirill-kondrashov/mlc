@@ -30,6 +30,12 @@ lemma Chain.mono {z z' : ℝ} {a b : κ} {l : List (ℝ × ℝ)} (h : Chain γ I
   | nil => exact .nil _ _
   | cons h1 h2 h3 h4 h5 h6 h7 h8 => exact .cons (hz.trans h1) h2 h3 h4 h5 h6 h7 h8
 
+/-- A weaker property of the pieces. -/
+lemma Chain.imp {N' : ℝ → ℝ → Prop} (hN : ∀ s u, N s u → N' s u) {z : ℝ} {a b : κ} {l : List (ℝ × ℝ)} (h : Chain γ I N z a b l) : Chain γ I N' z a b l := by
+  induction h with
+  | nil => exact .nil _ _
+  | cons h1 h2 h3 h4 h5 h6 h7 _ ih => exact .cons h1 h2 h3 h4 h5 h6 (hN _ _ h7) ih
+
 lemma Chain.le {z : ℝ} {a b : κ} {l : List (ℝ × ℝ)} (h : Chain γ I N z a b l) : ∀ x ∈ l, z ≤ x.1 := by
   induction h with
   | nil => simp
