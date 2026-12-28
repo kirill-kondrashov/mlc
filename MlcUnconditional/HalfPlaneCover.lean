@@ -10,7 +10,7 @@ For stages 4 and 7 of `docs/plans/bounded_satellites.md`. No code of Kurik, no r
 * `exists_moebius`: in the coordinate `cayley 1` every automorphism of the disc is a real Möbius map; the matrix is explicit.
 * **`exists_halfPlane_cover`**: a bounded plane domain `Y` has a holomorphic map `Q` of the upper half plane into it, through a given point, without critical points, such that two points with the same image are moved to each other by a real Möbius map `m` with `Q ∘ m = Q`, and `m` has no fixed point unless the two points are equal.
 
-This is one part of a `MarkedCover` (`SurfaceCores.lean`). The other part, not done here, are the intervals of the line that lie over the holes of `Y`.
+This is one part of a `MarkedCover` (`SurfaceCores.lean`). The other part, the intervals of the line that lie over the holes of `Y`, is in `MarkedIntervals.lean` and `HoleMarks.lean`.
 -/
 
 open Set Metric Complex
@@ -113,23 +113,22 @@ theorem exists_moebius {g : ℂ → ℂ} (hg : Hyp.IsDiscAut g) : ∃ m : Moebiu
   rw [mul_assoc, h3, w2]
   linear_combination -((α + conj α + β + conj β) / 2) * w1
 
-/-- **A bounded plane domain is covered by the half plane.** -/
-theorem exists_halfPlane_cover {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) {y : ℂ} (hy : y ∈ Y) :
-    ∃ Q : ℂ → ℂ, DifferentiableOn ℂ Q upper ∧ MapsTo Q upper Y ∧ (∃ w ∈ upper, Q w = y) ∧ (∀ w ∈ upper, deriv Q w ≠ 0) ∧
-      ∀ z ∈ upper, ∀ w ∈ upper, Q z = Q w → ∃ m : Moebius, m.onPlane z = w ∧ (∀ v ∈ upper, Q (m.onPlane v) = Q v) ∧ ((∃ v ∈ upper, m.onPlane v = v) → ∀ v ∈ upper, m.onPlane v = v) := by
-  obtain ⟨P, hP, hP0⟩ := exists_discCov_at hY hYb hy
-  have hinv : ∀ z ∈ ball (0 : ℂ) 1, uncayley (cayley 1 z) = z := fun z hz => by
-    have h1 := (bijOn_cayley (ζ₁ := 1) norm_one).mapsTo hz
-    exact (bijOn_cayley (ζ₁ := 1) norm_one).injOn (uncayley_mem h1) hz (cayley_uncayley h1)
+lemma uncayley_cayley {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) : uncayley (cayley 1 z) = z := by
+  have h1 := (bijOn_cayley (ζ₁ := 1) norm_one).mapsTo hz
+  exact (bijOn_cayley (ζ₁ := 1) norm_one).injOn (uncayley_mem h1) hz (cayley_uncayley h1)
+
+/-- **A covering by the disc in the coordinate of the half plane.** -/
+theorem IsDiscCov.halfPlane {P : ℂ → ℂ} {Y : Set ℂ} (hP : IsDiscCov P (ball 0 1) Y) :
+    DifferentiableOn ℂ (P ∘ uncayley) upper ∧ MapsTo (P ∘ uncayley) upper Y ∧ (∀ w ∈ upper, deriv (P ∘ uncayley) w ≠ 0) ∧
+      ∀ z ∈ upper, ∀ w ∈ upper, (P ∘ uncayley) z = (P ∘ uncayley) w → ∃ m : Moebius, m.onPlane z = w ∧ (∀ v ∈ upper, (P ∘ uncayley) (m.onPlane v) = (P ∘ uncayley) v) ∧ ((∃ v ∈ upper, m.onPlane v = v) → ∀ v ∈ upper, m.onPlane v = v) := by
+  have hinv := fun z hz => uncayley_cayley (z := z) hz
   have hder : ∀ w ∈ upper, HasDerivAt uncayley (-(4 * I) / (2 * I * w - 1) ^ 2) w := fun w hw => by
     have h1 : HasDerivAt (fun w : ℂ => 2 * I * w + 1) (2 * I) w := by simpa using ((hasDerivAt_id w).const_mul (2 * I)).add_const 1
     have h2 : HasDerivAt (fun w : ℂ => 2 * I * w - 1) (2 * I) w := by simpa using ((hasDerivAt_id w).const_mul (2 * I)).sub_const 1
     refine (h1.div h2 (uncayley_den hw)).congr_deriv ?_
     congr 1; ring
   have hhol : DifferentiableOn ℂ uncayley upper := fun w hw => (hder w hw).differentiableAt.differentiableWithinAt
-  refine ⟨P ∘ uncayley, hP.holo.comp hhol fun w hw => uncayley_mem hw, fun w hw => hP.maps (uncayley_mem hw), ?_, fun w hw => ?_, fun z hz w hw e => ?_⟩
-  · have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
-    exact ⟨cayley 1 0, (bijOn_cayley (ζ₁ := 1) norm_one).mapsTo h0, by rw [Function.comp_apply, hinv 0 h0, hP0]⟩
+  refine ⟨hP.holo.comp hhol fun w hw => uncayley_mem hw, fun w hw => hP.maps (uncayley_mem hw), fun w hw => ?_, fun z hz w hw e => ?_⟩
   · have h1 := (hP.holo.differentiableAt (hP.isOpen.mem_nhds (uncayley_mem hw))).hasDerivAt.comp w (hder w hw)
     rw [h1.deriv]
     exact mul_ne_zero (hP.ne _ (uncayley_mem hw)) (div_ne_zero (neg_ne_zero.2 (mul_ne_zero (by norm_num) I_ne_zero)) (pow_ne_zero 2 (uncayley_den hw)))
@@ -148,6 +147,15 @@ theorem exists_halfPlane_cover {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.Is
       -- a deck transformation with a fixed point is the identity
       have h3 := hP.unique g1.differentiableOn differentiableOn_id g1.mapsTo (fun x hx => g2 x hx) (uncayley_mem hv) h1 (uncayley_mem hx)
       rw [hm' x hx, h3]; exact cayley_uncayley hx
+
+/-- **A bounded plane domain is covered by the half plane.** -/
+theorem exists_halfPlane_cover {Y : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) {y : ℂ} (hy : y ∈ Y) :
+    ∃ Q : ℂ → ℂ, DifferentiableOn ℂ Q upper ∧ MapsTo Q upper Y ∧ (∃ w ∈ upper, Q w = y) ∧ (∀ w ∈ upper, deriv Q w ≠ 0) ∧
+      ∀ z ∈ upper, ∀ w ∈ upper, Q z = Q w → ∃ m : Moebius, m.onPlane z = w ∧ (∀ v ∈ upper, Q (m.onPlane v) = Q v) ∧ ((∃ v ∈ upper, m.onPlane v = v) → ∀ v ∈ upper, m.onPlane v = v) := by
+  obtain ⟨P, hP, hP0⟩ := exists_discCov_at hY hYb hy
+  obtain ⟨h1, h2, h3, h4⟩ := hP.halfPlane
+  have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
+  exact ⟨P ∘ uncayley, h1, h2, ⟨cayley 1 0, (bijOn_cayley (ζ₁ := 1) norm_one).mapsTo h0, by rw [Function.comp_apply, uncayley_cayley h0, hP0]⟩, h3, h4⟩
 
 end
 
