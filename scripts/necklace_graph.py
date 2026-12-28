@@ -93,6 +93,8 @@ MAIN = {
     "MLC.Waves.width_through_cut_le": "arcs through a shortest cut",
     "MLC.Waves.exists_disjoint": "wide families have disjoint arcs",
     "MLC.Plane.Drawn.card_le": "at most 5n disjoint bridges",
+    "MLC.Plane.card_loops_le": "at most 2n disjoint loops",
+    "MLC.Waves.exists_wide_class": "thin-thick decomposition with loops",
     "MLC.Waves.exists_wide_pair": "thin-thick decomposition for n holes",
     "MLC.Plane.CutTree.full": "the cut domain is simply connected",
     "MLC.Waves.width_le_card": "width by discs at balanced points",

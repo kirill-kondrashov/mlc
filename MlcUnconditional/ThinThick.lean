@@ -13,7 +13,7 @@ Let `K_i` be `n` disjoint compact connected sets, `G` any set off them, and `W_{
 * **`width_hole_le`**: `W_i ≤ ∑ W_{ij} + 81 π n³`, the sum over the wide pairs, where `W_i` is the width of the paths from `K_i` to all other holes. The factor is `1`.
 * **`exists_wide_pair`**: if all `W_i ≥ w`, then `w ≤ 10 W_{ij} + 81 π n³` for some pair. The factor `10` does not depend on `n`; this is what the pull-off argument needs.
 
-Differences from the paper. The arcs are sorted by their two holes, not by their homotopy class, and the arcs from a hole to itself are not counted here. `exists_disjoint` holds for any finite number of families, so also for a finer sorting.
+Differences from the paper. The arcs are sorted by their two holes, not by their homotopy class, and the arcs from a hole to itself are not counted here; for these see `LocalWidth.lean`. `exists_disjoint` holds for any finite number of families, so also for a finer sorting.
 -/
 
 open Set Filter Topology Metric MeasureTheory

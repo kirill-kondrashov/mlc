@@ -44,6 +44,7 @@ import MlcUnconditional.Tripods
 import MlcUnconditional.BalancedPoints
 import MlcUnconditional.CutTree
 import MlcUnconditional.ThinThick
+import MlcUnconditional.LocalWidth
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -119,7 +120,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `ThreeBridges.lean`, `Tripods.lean` | a fact on the plane, in place of hyperbolic area for the thin-thick decomposition: **three disjoint tripods to the same three holes do not exist** (`K_{3,3}` is not planar, for connected sets), so `n` holes have at most `2 n³` disjoint tripods; import nothing of the external project |
 | `BalancedPoints.lean` | the width between two closed sets is at most `4 π` times the number of disjoint discs at points with equal distances to them, and at least `log (R / r) / (2 π)` if both are met by the circles of the radii between `r` and `R`; absolute constants; imports nothing of the external project |
 | `ShortestCut.lean`, `CutTree.lean` | the holes of a plane domain joined one after another by shortest segments: two cuts meet only at a common end, and **the holes with the cuts are connected and do not separate the plane**, so the cut domain is simply connected; the arcs between two groups of holes through the cut between them have width at most `8 π`; import nothing of the external project |
-| `DisjointArcs.lean`, `LinearCount.lean`, `PlanarBridges.lean`, `ThinThick.lean` | **the thin-thick decomposition for `n` disjoint compact connected holes in the plane, by pairs of holes** (after Theorem 3.9 of arXiv:2601.21905, by another proof without hyperbolic geometry): finitely many wide families of arcs have pairwise disjoint representatives; at most `5 n` pairs of holes are joined by disjoint bridges; so at most `5 n` pairs are wide, the width of a hole is at most the sum over its wide pairs plus a constant `C(n)`, and **some pair has a tenth of the width of a hole**, up to `C(n)`; arcs from a hole to itself are not counted; import nothing of the external project |
+| `DisjointArcs.lean`, `LinearCount.lean`, `PlanarBridges.lean`, `ThinThick.lean` | **the thin-thick decomposition for `n` disjoint compact connected holes in the plane, by pairs of holes** (after Theorem 3.9 of arXiv:2601.21905, by another proof without hyperbolic geometry): finitely many wide families of arcs have pairwise disjoint representatives; at most `5 n` pairs of holes are joined by disjoint bridges; so at most `5 n` pairs are wide, the width of a hole is at most the sum over its wide pairs plus a constant `C(n)`, and **some pair has a tenth of the width of a hole**, up to `C(n)`; import nothing of the external project |
+| `Laminar.lean`, `PlanarLoops.lean`, `LocalWidth.lean` | the same **with the arcs from a hole to itself that go around other holes**, sorted by the set of these holes: disjoint loops give a laminar family, so at most `2 n` classes of loops are wide, and if every hole has local width at least `w`, **one class has width at least `w / 12`**, up to `C(n)`; import nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -271,6 +273,9 @@ end MLC
 #print axioms MLC.Waves.card_wide_le
 #print axioms MLC.Waves.width_hole_le
 #print axioms MLC.Waves.exists_wide_pair
+#print axioms MLC.Plane.card_loops_le
+#print axioms MLC.Waves.width_local_hole_le
+#print axioms MLC.Waves.exists_wide_class
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles
 #print axioms MLC.Plane.not_three_bridges
