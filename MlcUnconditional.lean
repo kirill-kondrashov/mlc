@@ -28,6 +28,7 @@ import MlcUnconditional.WavePlane
 import MlcUnconditional.WaveDisc
 import MlcUnconditional.RingCover
 import MlcUnconditional.WaveCovering
+import MlcUnconditional.SideMap
 import MlcUnconditional.AnnularCover
 import MlcUnconditional.Levels
 import MlcUnconditional.Decay
@@ -90,6 +91,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CoverLift.lean`, `RingEnds.lean` | a covering of rings lifts to a conformal map of the covers, `Q (z + 1) = Q z + n` with `|n|` at most the degree; the height of the strip coordinate at the two ends; import nothing of the external project |
 | `RingSystem.lean`, `WaveCovering.lean` | **the Wave Lemma from the dynamics**: an iterate that is a covering of degree at most `D` between the rings gives the bound `56 D / h + 3 h`; what is left is a statement on the angles of the sides; import nothing of the external project |
 | `DiscCovering.lean`, `AnnularCover.lean` | **a bounded plane domain is covered by the disc**, holomorphically, with its deck transformations; the annular cover for a loop as a strip or a half plane, and the comparison of heights; import nothing of the external project |
+| `BoundaryReflection.lean`, `SideMap.lean` | reflection of a holomorphic function whose imaginary part tends to `0` at the line; the boundary values of the iterate on a side; **the Wave Lemma for petals**, where each side has two parts that are mapped onto it; import nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
@@ -213,6 +215,9 @@ end MLC
 #print axioms MLC.Waves.width_above_le_of_disc
 #print axioms MLC.Waves.exists_translation
 #print axioms MLC.Waves.exists_strip
+#print axioms MLC.Waves.exists_reflection
+#print axioms MLC.Waves.exists_side_map
+#print axioms MLC.Waves.RingSystem.width_above_le_of_petals
 #print axioms MLC.Waves.groetzsch_step
 #print axioms MLC.Waves.exists_discCov
 #print axioms MLC.Waves.exists_annular_cover

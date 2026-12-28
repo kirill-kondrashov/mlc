@@ -311,6 +311,22 @@ omit S in
 /-- **The inverse of the iterate in the strip**: `ψ ∘ J ∘ φ⁻¹`, where `J` is the lift of the inclusion. -/
 def back (ψ φ Λ : ℂ → ℂ) (H' : Set ℂ) (w : ℂ) : ℂ := ψ (line Λ 1 (Function.invFunOn φ (cover H') w))
 
+/-- `back` is conformal on the strip, and the height after it is the height. -/
+theorem back_spec : DifferentiableOn ℂ (back ψ φ Λ H') (strip h) ∧ InjOn (back ψ φ Λ H') (strip h) ∧ ∀ w ∈ strip h, height φ θ ψ H H' h (back ψ φ Λ H' w) = w.im := by
+  set ω := Function.invFunOn φ (cover H') with hω
+  have hωm : ∀ w ∈ strip h, ω w ∈ cover H' := fun w hw => Function.invFunOn_mem (S.bij'.surjOn hw)
+  have hφω : ∀ w ∈ strip h, φ (ω w) = w := fun w hw => Function.invFunOn_eq (S.bij'.surjOn hw)
+  have hωd : DifferentiableOn ℂ ω (strip h) := by
+    have := S.hol'.invFunOn (isOpen_cover S.inner') S.bij'.injOn
+    rwa [S.bij'.image_eq] at this
+  have hu : ∀ z ∈ cover H', z ∈ upper := fun z hz => cover_im_pos hz
+  have hJ : MapsTo (fun w => line Λ 1 (ω w)) (strip h) (cover H) := fun w hw => S.line_mem (hωm w hw)
+  refine ⟨S.hol.comp (S.line_holo.comp hωd fun w hw => hu _ (hωm w hw)) hJ, fun w hw w' hw' e => ?_, fun w hw => ?_⟩
+  · have h1 := S.line_inj (hu _ (hωm w hw)) (hu _ (hωm w' hw')) (S.bij.injOn (hJ hw) (hJ hw') e)
+    rw [← hφω w hw, ← hφω w' hw']
+    exact congrArg φ h1
+  · rw [back, S.height_psi (hJ hw), S.exp_line (hu _ (hωm w hw)), S.level_theta (hωm w hw), hφω w hw]
+
 /-- **The lift.** Every interval of the line, at most one period long, has a `Lift` to two intervals in which `back` has limits in it. -/
 theorem exists_lift {κ a b a₁ b₁ a₂ b₂ : ℝ} (hκ : 0 < κ) (hκh : κ < h) (hab : b ≤ a + 1)
     (land₁ : ∀ τ ∈ Ioo a₁ b₁, ∃ t ∈ Ioo a b, Tendsto (back ψ φ Λ H') (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
@@ -319,20 +335,11 @@ theorem exists_lift {κ a b a₁ b₁ a₂ b₂ : ℝ} (hκ : 0 < κ) (hκh : κ
   set ω := Function.invFunOn φ (cover H') with hω
   have hωm : ∀ w ∈ strip h, ω w ∈ cover H' := fun w hw => Function.invFunOn_mem (S.bij'.surjOn hw)
   have hφω : ∀ w ∈ strip h, φ (ω w) = w := fun w hw => Function.invFunOn_eq (S.bij'.surjOn hw)
+  obtain ⟨hs1, hs2, hval⟩ := S.back_spec
   have hωφ : ∀ z ∈ cover H', ω (φ z) = z := fun z hz => S.bij'.injOn.leftInvOn_invFunOn hz
-  have hωd : DifferentiableOn ℂ ω (strip h) := by
-    have := S.hol'.invFunOn (isOpen_cover S.inner') S.bij'.injOn
-    rwa [S.bij'.image_eq] at this
   have hu : ∀ z ∈ cover H', z ∈ upper := fun z hz => cover_im_pos hz
   have hJ : MapsTo (fun w => line Λ 1 (ω w)) (strip h) (cover H) := fun w hw => S.line_mem (hωm w hw)
-  have hval : ∀ w ∈ strip h, height φ θ ψ H H' h (back ψ φ Λ H' w) = w.im := fun w hw => by
-    rw [back, S.height_psi (hJ hw), S.exp_line (hu _ (hωm w hw)), S.level_theta (hωm w hw), hφω w hw]
-  refine exists_lift_of_map S.pos hκh hab (G := back ψ φ Λ H') (v := height φ θ ψ H H' h) ?_ ?_ ?_ ?_ hval ?_ S.continuousOn_height S.tendsto_height (S.isPreconnected_height hκ hκh) ?_ land₁ land₂ hull
-  · exact S.hol.comp (S.line_holo.comp hωd fun w hw => hu _ (hωm w hw)) hJ
-  · intro w hw w' hw' e
-    have h1 := S.line_inj (hu _ (hωm w hw)) (hu _ (hωm w' hw')) (S.bij.injOn (hJ hw) (hJ hw') e)
-    rw [← hφω w hw, ← hφω w' hw']
-    exact congrArg φ h1
+  refine exists_lift_of_map S.pos hκh hab (G := back ψ φ Λ H') (v := height φ θ ψ H H' h) hs1 hs2 ?_ ?_ hval ?_ S.continuousOn_height S.tendsto_height (S.isPreconnected_height hκ hκh) ?_ land₁ land₂ hull
   · exact fun w hw => (S.bij.mapsTo (hJ hw)).1
   · intro w hw m
     have h1 : ω (w + (m : ℂ) * n) = ω w + m := by
