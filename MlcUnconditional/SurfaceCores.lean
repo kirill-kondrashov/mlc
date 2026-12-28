@@ -236,8 +236,18 @@ lemma exists_outside {g : Moebius} (hg : Keeps g 𝓛) (hL : L ∈ 𝓛) (hM : M
     rw [h2] at h3
     linarith [pos_of_mul_pos_left h3 h4.le, hx.1]
 
-/-- **If the regions of two pairs meet after a map that keeps the family, the map moves one pair onto the other.** -/
-theorem moves_of_meet (hΛ : 1 ≤ Λ) {g : Moebius} (hg : Keeps g 𝓛) (hL : L ∈ 𝓛) (hL' : L' ∈ 𝓛) (hM : M ∈ 𝓛) (hM' : M' ∈ 𝓛) (hLL : L.Left L') {z : ℂ} (hz : z ∈ region Λ L L') (hw : g.onPlane z ∈ region Λ M M') : Moves g L L' M M' := by
+/-- **A common coordinate** for two pairs of intervals and a map `g` that keeps the family: `σ` is finite on the second pair, `κ = σ ∘ g` on the first one, and the images are equal or apart. -/
+structure Coordinate (g κ σ : Moebius) (𝓛 : Set Seg) (L L' M M' : Seg) : Prop where
+  first : κ.Fits L
+  first' : κ.Fits L'
+  second : σ.Fits M
+  second' : σ.Fits M'
+  plane : ∀ z ∈ upper, κ.onPlane z = σ.onPlane (g.onPlane z)
+  line : ∀ x, g.den x ≠ 0 → κ.den x ≠ 0 → σ.den (g.onLine x) ≠ 0 ∧ κ.onLine x = σ.onLine (g.onLine x)
+  apart : ∀ {A B : Seg}, A ∈ 𝓛 → B ∈ 𝓛 → ∀ (hA : κ.Fits A) (hB : σ.Fits B), Apart (Moebius.seg hB) (Moebius.seg hA)
+  same : ∀ {A B : Seg}, A ∈ 𝓛 → B ∈ 𝓛 → ∀ (hA : κ.Fits A) (hB : σ.Fits B), Moebius.seg hB = Moebius.seg hA → ∃ h : g.Fits A, Moebius.seg h = B
+
+theorem exists_coordinate {g : Moebius} (hg : Keeps g 𝓛) (hL : L ∈ 𝓛) (hM : M ∈ 𝓛) (hM' : M' ∈ 𝓛) (hLL : L.Left L') : ∃ κ σ : Moebius, Coordinate g κ σ 𝓛 L L' M M' := by
   have dL : ∀ x ∈ Icc L.a L.b, x ∉ Icc L'.a L'.b := fun x hx hx' => by have : L.b < L'.a := hLL; linarith [hx.2, hx'.1]
   obtain ⟨t, t1, t2, t3, t4⟩ := exists_outside hg hL hM hM' dL
   set σ := Moebius.send t with hσ
@@ -247,8 +257,6 @@ theorem moves_of_meet (hΛ : 1 ≤ Λ) {g : Moebius} (hg : Keeps g 𝓛) (hL : L
   have hκL' : κ.Fits L' := Moebius.fits_of_ne fun x hx => by rw [hden]; exact t4 x hx
   have hσM : σ.Fits M := Moebius.fits_of_ne fun x hx => by rw [hσ, Moebius.den_send]; exact sub_ne_zero.2 fun e => t1 (e ▸ hx)
   have hσM' : σ.Fits M' := Moebius.fits_of_ne fun x hx => by rw [hσ, Moebius.den_send]; exact sub_ne_zero.2 fun e => t2 (e ▸ hx)
-  have hzu := region_subset_upper hz
-  have e1 : κ.onPlane z = σ.onPlane (g.onPlane z) := Moebius.onPlane_comp hzu
   -- a common point of the images
   have hcommon : ∀ {A B : Seg}, A ∈ 𝓛 → B ∈ 𝓛 → ∀ (hA : κ.Fits A) (hB : σ.Fits B), (∃ y, y ∈ Icc (Moebius.seg hA).a (Moebius.seg hA).b ∧ y ∈ Icc (Moebius.seg hB).a (Moebius.seg hB).b) → ∃ h : g.Fits A, Moebius.seg h = B := by
     intro A B hAm hBm hA hB ⟨y, hyA, hyB⟩
@@ -300,13 +308,26 @@ theorem moves_of_meet (hΛ : 1 ≤ Λ) {g : Moebius} (hg : Keeps g 𝓛) (hL : L
       exact .inr (apart_of_disjoint fun y hy hy' => h y hy' hy)
   have heq : ∀ {A B : Seg}, A ∈ 𝓛 → B ∈ 𝓛 → ∀ (hA : κ.Fits A) (hB : σ.Fits B), Moebius.seg hB = Moebius.seg hA → ∃ h : g.Fits A, Moebius.seg h = B := fun hA' hB' hA hB e =>
     hcommon hA' hB' hA hB ⟨_, Moebius.left_mem _, e ▸ Moebius.left_mem _⟩
+  refine ⟨κ, σ, hκL, hκL', hσM, hσM', fun z hz => Moebius.onPlane_comp hz, fun x hx hκx => ?_, hap, heq⟩
+  rw [hκ, Moebius.den_comp hx] at hκx
+  have h1 := left_ne_zero_of_mul hκx
+  exact ⟨h1, Moebius.onLine_comp hx h1⟩
+
+/-- **If the regions of two pairs meet after a map that keeps the family, the map moves one pair onto the other.** -/
+theorem moves_of_meet (hΛ : 1 ≤ Λ) {g : Moebius} (hg : Keeps g 𝓛) (hL : L ∈ 𝓛) (hL' : L' ∈ 𝓛) (hM : M ∈ 𝓛) (hM' : M' ∈ 𝓛) (hLL : L.Left L') {z : ℂ} (hz : z ∈ region Λ L L') (hw : g.onPlane z ∈ region Λ M M') : Moves g L L' M M' := by
+  obtain ⟨κ, σ, C⟩ := exists_coordinate (L' := L') (M := M) (M' := M') hg hL hM hM' hLL
+  have hκL := C.first
+  have hκL' := C.first'
+  have hσM := C.second
+  have hσM' := C.second'
+  have e1 := C.plane z (region_subset_upper hz)
   -- compare in the new coordinate
   have key : ∀ {A A' B B' : Seg}, A ∈ 𝓛 → A' ∈ 𝓛 → B ∈ 𝓛 → B' ∈ 𝓛 → ∀ (hA : κ.Fits A) (hA' : κ.Fits A') (hB : σ.Fits B) (hB' : σ.Fits B'), κ.onPlane z ∈ region Λ (Moebius.seg hA) (Moebius.seg hA') → κ.onPlane z ∈ region Λ (Moebius.seg hB) (Moebius.seg hB') →
       (∃ h : g.Fits A, Moebius.seg h = B) ∧ ∃ h : g.Fits A', Moebius.seg h = B' := by
     intro A A' B B' mA mA' mB mB' hA hA' hB hB' h1 h2
     by_contra hne
-    refine disjoint_left.1 (regions_disjoint hΛ (hap mA mB hA hB) (hap mA' mB hA' hB) (hap mA mB' hA hB') (hap mA' mB' hA' hB') fun e => hne ?_) h2 h1
-    exact ⟨heq mA mB hA hB e.1, heq mA' mB' hA' hB' e.2⟩
+    refine disjoint_left.1 (regions_disjoint hΛ (C.apart mA mB hA hB) (C.apart mA' mB hA' hB) (C.apart mA mB' hA hB') (C.apart mA' mB' hA' hB') fun e => hne ?_) h2 h1
+    exact ⟨C.same mA mB hA hB e.1, C.same mA' mB' hA' hB' e.2⟩
   rcases Moebius.map_region hκL hκL' hz with h1 | h1 <;> rcases Moebius.map_region hσM hσM' hw with h2 | h2 <;> rw [← e1] at h2
   · obtain ⟨⟨a1, a2⟩, b1, b2⟩ := key hL hL' hM hM' hκL hκL' hσM hσM' h1 h2; exact ⟨a1, b1, .inl ⟨a2, b2⟩⟩
   · obtain ⟨⟨a1, a2⟩, b1, b2⟩ := key hL hL' hM' hM hκL hκL' hσM' hσM h1 h2; exact ⟨a1, b1, .inr ⟨a2, b2⟩⟩

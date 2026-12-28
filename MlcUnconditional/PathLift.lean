@@ -148,7 +148,8 @@ lemma exists_cluster {m : Moebius} (hrs : 0 < m.r * m.s) {z : ℕ → ℂ} (hz :
 /-- **The end of a lifted path at a hole.** -/
 theorem exists_mark_at_end (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l) (hrs : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) → 0 < m.r * m.s)
     {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Ioo 0 1)) (hσu : MapsTo σ (Ioo 0 1) upper) (h0 : Tendsto (fun t => infDist ((P₀ ∘ uncayley) (σ t)) K) (𝓝[>] 0) (𝓝 0)) :
-    ∃ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) ∧ ∃ x ∈ Icc (m.onLine 0) (m.p / m.r), (x : ℂ) ∈ closure (σ '' Ioo 0 1) := by
+    ∃ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) ∧
+      ∀ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) → Tendsto u atTop (𝓝 0) → ∃ x ∈ Icc (m.onLine 0) (m.p / m.r), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun n => σ (u (φ n))) atTop (𝓝 (x : ℂ)) := by
   obtain ⟨θ₀, hθ₀, hsep⟩ := hK.sep
   have hmaps := hP.halfPlane.2.1
   obtain ⟨ε, hε, hnear⟩ := hK.near (θ₀ / 2) (half_pos hθ₀)
@@ -207,17 +208,56 @@ theorem exists_mark_at_end (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov
     have h3 : 0 ≤ arg (ρ t) := arg_nonneg_iff.2 (le_of_lt (hρu t (hsub htτ)))
     rw [Real.dist_eq, sub_zero, abs_of_nonneg h3, h2]
     exact hzθ.trans_le (min_le_left _ _)
-  -- a sequence
-  set u : ℕ → ℝ := fun n => τ / (n + 1) with hu
-  have hun : ∀ n, u n ∈ Ioc 0 τ := fun n => ⟨div_pos hτ.1 (by positivity), div_le_self hτ.1.le (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; linarith)⟩
-  have hu0 : Tendsto u atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨by
-    have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul τ
-    rw [mul_zero] at this
-    exact this.congr fun n => by simp only [hu]; ring, .of_forall fun n => (hun n).1⟩
-  obtain ⟨x, hx, φ, -, hφ⟩ := exists_cluster (hrs m hmQ) (z := fun n => ρ (u n)) (fun n => hρu _ (hsub (hun n))) (hlim.comp hu0)
-  refine ⟨m, hmQ, x, hx, mem_closure_of_tendsto hφ (.of_forall fun n => ?_)⟩
-  rw [hmρ _ (hsub (hun _))]
-  exact mem_image_of_mem σ (hsub (hun _))
+  refine ⟨m, hmQ, fun u hu hu0 => ?_⟩
+  -- from some index on the sequence is near the hole
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hu0.eventually (gt_mem_nhds hτ.1))
+  have hun : ∀ n, u (n + N) ∈ Ioc 0 τ := fun n => ⟨(hu _).1, (hN _ (by omega)).le⟩
+  have hu0' : Tendsto (fun n => u (n + N)) atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨hu0.comp (tendsto_add_atTop_nat N), .of_forall fun n => (hun n).1⟩
+  obtain ⟨x, hx, φ, hφm, hφ⟩ := exists_cluster (hrs m hmQ) (z := fun n => ρ (u (n + N))) (fun n => hρu _ (hsub (hun n))) (hlim.comp hu0')
+  exact ⟨x, hx, fun n => φ n + N, fun a b hab => Nat.add_lt_add_right (hφm hab) N, hφ.congr fun n => hmρ _ (hsub (hun _))⟩
+
+/-- A path whose ends come near two compact sets of real points is compact together with them. -/
+lemma isCompact_path {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Ioo 0 1)) {I₀ I₁ : Set ℝ} (hI₀ : IsCompact I₀) (hI₁ : IsCompact I₁) (h0 : ∀ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) → Tendsto u atTop (𝓝 0) → ∃ x ∈ I₀, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun n => σ (u (φ n))) atTop (𝓝 (x : ℂ)))
+    (h1 : ∀ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) → Tendsto u atTop (𝓝 0) → ∃ x ∈ I₁, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun n => σ (1 - u (φ n))) atTop (𝓝 (x : ℂ))) :
+    IsCompact (σ '' Ioo 0 1 ∪ ((fun t : ℝ => (t : ℂ)) '' I₀ ∪ (fun t : ℝ => (t : ℂ)) '' I₁)) := by
+  have hR : IsCompact ((fun t : ℝ => (t : ℂ)) '' I₀ ∪ (fun t : ℝ => (t : ℂ)) '' I₁) := (hI₀.image continuous_ofReal).union (hI₁.image continuous_ofReal)
+  refine IsSeqCompact.isCompact fun z hz => ?_
+  by_cases hfr : ∃ᶠ n in atTop, z n ∈ (fun t : ℝ => (t : ℂ)) '' I₀ ∪ (fun t : ℝ => (t : ℂ)) '' I₁
+  · obtain ⟨φ, hφ, h2⟩ := Filter.extraction_of_frequently_atTop hfr
+    obtain ⟨w, hw, ψ, hψ, h3⟩ := hR.tendsto_subseq h2
+    exact ⟨w, .inr hw, φ ∘ ψ, hφ.comp hψ, h3⟩
+  · -- from some index on the points are on the path
+    obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (Filter.not_frequently.1 hfr)
+    have hpath : ∀ n, z (n + N) ∈ σ '' Ioo 0 1 := fun n => (hz _).resolve_right (hN _ (by omega))
+    choose t ht htz using hpath
+    have hshift : StrictMono fun n : ℕ => n + N := fun a b hab => Nat.add_lt_add_right hab N
+    obtain ⟨s, hs, φ, hφ, hlim⟩ := isCompact_Icc.tendsto_subseq fun n => Ioo_subset_Icc_self (ht n)
+    rcases eq_or_lt_of_le hs.1 with h | h
+    · obtain ⟨x, hx, ψ, hψ, hl⟩ := h0 (fun n => t (φ n)) (fun n => ht _) (by rw [h]; exact hlim)
+      exact ⟨x, .inr (.inl ⟨x, hx, rfl⟩), _, hshift.comp (hφ.comp hψ), hl.congr fun n => htz _⟩
+    rcases eq_or_lt_of_le hs.2 with h' | h'
+    · obtain ⟨x, hx, ψ, hψ, hl⟩ := h1 (fun n => 1 - t (φ n)) (fun n => ⟨by linarith [(ht (φ n)).2], by linarith [(ht (φ n)).1]⟩) (by
+        have := hlim.const_sub 1; rw [h', sub_self] at this; exact this)
+      refine ⟨x, .inr (.inr ⟨x, hx, rfl⟩), _, hshift.comp (hφ.comp hψ), hl.congr fun n => ?_⟩
+      rw [sub_sub_cancel]; exact htz _
+    · exact ⟨σ s, .inl ⟨s, ⟨h, h'⟩, rfl⟩, _, hshift.comp hφ, ((hσ.continuousAt (Ioo_mem_nhds h h')).tendsto.comp hlim).congr fun n => htz _⟩
+
+/-- A sequence to the left end. -/
+lemma exists_seq_zero : ∃ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) ∧ Tendsto u atTop (𝓝 0) := by
+  refine ⟨fun n => 1 / ((n : ℝ) + 2), fun n => ⟨by positivity, ?_⟩, ?_⟩
+  · rw [div_lt_one (by positivity)]; have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; linarith
+  · have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
+    refine h.congr fun n => ?_
+    simp only [Function.comp_apply]; push_cast; ring_nf
+
+/-- A lift `S` of a path in `T` that joins the marks `L` and `M`. -/
+structure LiftOf (Q : ℂ → ℂ) (T : Set ℂ) (L M : Seg) (S : Set ℂ) : Prop where
+  connected : IsPreconnected S
+  sub : S ⊆ upper
+  image : Q '' S ⊆ T
+  first : ∃ x ∈ Icc L.a L.b, (x : ℂ) ∈ closure S
+  second : ∃ y ∈ Icc M.a M.b, (y : ℂ) ∈ closure S
+  compact : IsCompact (S ∪ ((fun t : ℝ => (t : ℂ)) '' Icc L.a L.b ∪ (fun t : ℝ => (t : ℂ)) '' Icc M.a M.b))
 
 /-- **Paths between holes belong to classes.** `Q = P₀ ∘ uncayley` is a covering with its marks, as in `exists_markedCover`; `K₁`, `K₂` are two holes, or the same. -/
 theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁ P₂ : ℂ → ℂ} {l₁ l₂ : ℝ} (hY : IsOpen Y) (hYc : IsPreconnected Y) (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hP₂ : IsDiscCov P₂ (ball 0 1) Y) (hK₁ : RingEnd (P₁ ∘ uncayley) Y K₁ l₁) (hK₂ : RingEnd (P₂ ∘ uncayley) Y K₂ l₂)
@@ -225,7 +265,8 @@ theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁
     (hrs₁ : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) → 0 < m.r * m.s) (hrs₂ : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₂ ∘ uncayley) z) → 0 < m.r * m.s)
     {T : Set ℂ} (hTa : IsArc T) {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hT : T = γ '' Icc 0 1) (h0 : γ 0 ∈ K₁) (h1 : γ 1 ∈ K₂) (hγY : γ '' Ioo 0 1 ⊆ Y) (hγi : InjOn γ (Ioo 0 1)) :
     ∃ L ∈ marks (P₀ ∘ uncayley) 𝒦, ∃ M ∈ marks (P₀ ∘ uncayley) 𝒦, Ioo L.a L.b ⊆ overHole (P₀ ∘ uncayley) K₁ ∧ Ioo M.a M.b ⊆ overHole (P₀ ∘ uncayley) K₂ ∧
-      (L = M ∨ (L.Left M ∧ T ∈ classArcs (P₀ ∘ uncayley) L M) ∨ (M.Left L ∧ T ∈ classArcs (P₀ ∘ uncayley) M L)) := by
+      (L = M ∨ (L.Left M ∧ T ∈ classArcs (P₀ ∘ uncayley) L M) ∨ (M.Left L ∧ T ∈ classArcs (P₀ ∘ uncayley) M L)) ∧
+      ∃ S : Set ℂ, LiftOf (P₀ ∘ uncayley) T L M S := by
   have hmaps : MapsTo γ (Ioo 0 1) Y := fun t ht => hγY (mem_image_of_mem γ ht)
   have hhalf : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by constructor <;> norm_num
   obtain ⟨b, hb, hbe⟩ := hP.surjOn hY hYc ⟨0, mem_ball_self one_pos⟩ (hmaps hhalf)
@@ -253,19 +294,19 @@ theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁
     refine ((hzero h1).comp h3).congr' ?_
     filter_upwards [Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with t ht
     rw [Function.comp_apply, hσQ _ (hrev ht)]
-  obtain ⟨m, hm, x, hx, hxc⟩ := exists_mark_at_end hP hP₁ hY hYc hK₁ hrs₁ hσ hσu e0
-  obtain ⟨m', hm', x', hx', hxc'⟩ := exists_mark_at_end hP hP₂ hY hYc hK₂ hrs₂ (hσ.comp (by fun_prop) hrev) (hσu.comp hrev) e1
-  have eimg : (σ ∘ fun t : ℝ => 1 - t) '' Ioo 0 1 = σ '' Ioo 0 1 := by
-    rw [image_comp]; congr 1
-    ext t; constructor
-    · rintro ⟨s, hs, rfl⟩; exact hrev hs
-    · exact fun ht => ⟨1 - t, hrev ht, by simp⟩
-  have hxc'' : (x' : ℂ) ∈ closure (σ '' Ioo 0 1) := by rw [← eimg]; exact hxc'
+  obtain ⟨m, hm, hend⟩ := exists_mark_at_end hP hP₁ hY hYc hK₁ hrs₁ hσ hσu e0
+  obtain ⟨m', hm', hend'⟩ := exists_mark_at_end hP hP₂ hY hYc hK₂ hrs₂ (hσ.comp (by fun_prop) hrev) (hσu.comp hrev) e1
+  have hcl := isCompact_path hσ isCompact_Icc isCompact_Icc hend hend'
+  obtain ⟨u, hu, hu0⟩ := exists_seq_zero
+  obtain ⟨x, hx, φ, -, hφ⟩ := hend u hu hu0
+  obtain ⟨x', hx', φ', -, hφ'⟩ := hend' u hu hu0
+  have hxc : (x : ℂ) ∈ closure (σ '' Ioo 0 1) := mem_closure_of_tendsto hφ (.of_forall fun n => mem_image_of_mem σ (hu _))
+  have hxc'' : (x' : ℂ) ∈ closure (σ '' Ioo 0 1) := mem_closure_of_tendsto hφ' (.of_forall fun n => mem_image_of_mem σ (hrev (hu _)))
   have hoff' : ∀ K ∈ 𝒦, ∀ z ∈ upper, 0 < infDist ((P₀ ∘ uncayley) z) K := fun K hK z hz => hoff K hK _ (hP.halfPlane.2.1 hz)
   obtain ⟨L, hL, hLo, La, Lb⟩ := mark_of_overRay hK₁.toOverRay hm₁ hm (hrs₁ m hm) hoff'
   obtain ⟨M, hM, hMo, Ma, Mb⟩ := mark_of_overRay hK₂.toOverRay hm₂ hm' (hrs₂ m' hm') hoff'
-  rw [← La, ← Lb] at hx
-  rw [← Ma, ← Mb] at hx'
+  rw [← La, ← Lb] at hx hcl
+  rw [← Ma, ← Mb] at hx' hcl
   -- the lift is an arc on which the covering is injective
   have hQS : (P₀ ∘ uncayley) '' (σ '' Ioo 0 1) = γ '' Ioo 0 1 := by rw [← image_comp]; exact image_congr hσQ
   have hST : (P₀ ∘ uncayley) '' (σ '' Ioo 0 1) ⊆ T := by rw [hQS, hT]; exact image_mono Ioo_subset_Icc_self
@@ -281,7 +322,7 @@ theorem mem_classArcs_of_path {𝒦 : Set (Set ℂ)} {K₁ K₂ : Set ℂ} {P₁
     refine isArc_of_image isOpen_upper hP.halfPlane.1 hP.halfPlane.2.2.1 (h2.image_of_continuousOn hσ) (isPreconnected_Ioo.image _ hσ) hSU ?_
     have := hTa.sigmaFinite
     exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hST le_rfl)
-  refine ⟨L, hL, M, hM, hLo, hMo, ?_⟩
+  refine ⟨L, hL, M, hM, hLo, hMo, ?_, _, isPreconnected_Ioo.image _ hσ, hSU, hST, ⟨x, hx, hxc⟩, ⟨x', hx', hxc''⟩, hcl⟩
   rcases hap L hL M hM with h | h | h
   · exact .inl h
   · exact .inr (.inl ⟨h, _, ⟨hSU, x, hx, x', hx', hxc, hxc''⟩, hSa, hSi, hST⟩)
