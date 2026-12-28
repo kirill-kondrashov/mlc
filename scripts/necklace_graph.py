@@ -114,6 +114,8 @@ MAIN = {
     "MLC.Waves.Deep.not_links_ortho": "deep ends are not linked with a perpendicular",
     "MLC.Waves.width_shallow_le": "arcs with shallow ends have bounded width",
     "MLC.Waves.width_le_div": "the series law for many pieces",
+    "MLC.Waves.sum_sq_mul_width_le": "supply and demand of widths",
+    "MLC.Waves.MarkedCover.sum_classArcs_le": "the widths of different classes add",
     "MLC.Tiles.visits_growth": "many bushes separate two that are not in one flower",
     "MLC.Tiles.visits_congr": "steady sides within the cosets are enough",
     "MLC.Tiles.settled_family": "after p lifts the arcs start at one corner",

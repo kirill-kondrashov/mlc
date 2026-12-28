@@ -87,11 +87,11 @@ Let $p\colon Y'\to Y$ be a covering and let $\alpha'$ be a lift of the class $\a
 \begin{proof}
 Both classes are the same pair of marks in $\Hp$.
 \end{proof}
-\begin{corollary}[Superadditivity, \stP]\label{cor:super}
+\begin{corollary}[Superadditivity, \stL{} \lean{MarkedCover.sum_classArcs_le}]\label{cor:super}
 Let $\alpha_1,\dots,\alpha_k$ be different classes in $Y$. Then $\sum_i\W(\alpha_i)\le\W(\bigcup_i\alpha_i)+Ck$.
 \end{corollary}
 \begin{proof}
-The images of the half circles of the classes are families in disjoint open sets $V_i$. If $\rho$ is admissible for the union of these families, $\rho|_{V_i}$ is admissible for the $i$-th one. So the widths of the families add. The width of the $i$-th is at least $\W(\alpha_i)-C$.
+The images of the half circles of the classes are families in disjoint open sets $V_i$. By Theorem~\ref{thm:supply} with $n_i=1$ the sum of their widths is at most the width of their union. The width of the $i$-th is at least $\W(\alpha_i)-C$.
 \end{proof}
 \begin{lemma}[Classes that cross themselves, \stP]\label{lem:selfcross}
 Let $I,J$ be marks and let some deck transformation $g$ satisfy: $I,J,gI,gJ$ are four different marks and $\{gI,gJ\}$ separates $I$ from $J$. Then $\hat\W(I,J)\le8$.

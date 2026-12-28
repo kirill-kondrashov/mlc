@@ -50,6 +50,7 @@ import MlcUnconditional.ClassWidth
 import MlcUnconditional.HalfPlaneCover
 import MlcUnconditional.RingMarks
 import MlcUnconditional.PushWidth
+import MlcUnconditional.ClassSums
 import MlcUnconditional.PathLift
 import MlcUnconditional.FiniteClasses
 import MlcUnconditional.DisjointClasses
@@ -154,6 +155,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `HalfPlaneCover.lean` | a bounded plane domain is covered by the upper half plane, and **the deck transformations are real Möbius maps** without fixed points, by an explicit matrix; imports nothing of the external project |
 | `MarkedIntervals.lean`, `HoleEnd.lean`, `HoleMarks.lean`, `RingMarks.lean` | the intervals of the line over the holes: every deck transformation keeps them; the annular cover tends to the hole at its end; **a bounded plane domain with at least three holes in rings has a `MarkedCover` with an interval over every hole but one chosen one**; so the theorems on classes of arcs hold for such domains; the last file uses the annular covers of `LevelCovers.lean`, nothing of Kurik's own code |
 | `PushWidth.lean` | the width does not grow under the projection of a covering, for arcs on which it is injective; so **the width of a class of arcs in the surface and in the cover differ by at most an absolute constant**; imports nothing of the external project |
+| `ClassSums.lean` | **the widths of different classes add**, up to an absolute constant for each; **the conservation law** `∑ n² W(𝒯) ≤ ∑ W(𝒮)` for arcs that use `n` pieces; imports nothing of the external project |
 | `PathLift.lean` | paths between holes lift to arcs between marks: **a simple path between two holes belongs to the class of a pair of marks over them**, or its lift returns to the mark where it starts; no family has to be left out, also not the paths that wind around a hole without end; imports nothing of the external project |
 | `FiniteClasses.lean` | arcs sorted into any number of classes: if at most `N` disjoint arcs have pairwise different classes, then **all arcs but a family of width `81 π N` are in at most `N` classes**; imports nothing of the external project |
 | `OrthoArcs.lean`, `CrossingArcs.lean`, `DisjointClasses.lean` | the canonical representative of a class of arcs, the common perpendicular of two intervals, by an explicit formula; arcs in a half plane with linked ends meet (by logarithms, no Jordan curve theorem); so **disjoint paths between holes have classes whose perpendiculars are disjoint in the surface, or the same class**, and the perpendicular of the class of a simple path is embedded; import nothing of the external project |
@@ -381,6 +383,8 @@ end MLC
 #print axioms MLC.Waves.Deep.not_links_ortho
 #print axioms MLC.Waves.width_shallow_le
 #print axioms MLC.Waves.width_le_div
+#print axioms MLC.Waves.sum_sq_mul_width_le
+#print axioms MLC.Waves.MarkedCover.sum_classArcs_le
 #print axioms MLC.Tiles.visits_growth
 #print axioms MLC.Tiles.visits_congr
 #print axioms MLC.Tiles.settled_family

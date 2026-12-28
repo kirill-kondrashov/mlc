@@ -28,6 +28,15 @@ Let $\rho_k$ be admissible for $\mathcal S_k$ and $\rho=\max_k\rho_k$. For $T\in
 \end{proof}
 The families $\mathcal S_k$ may live in the same region; only the pieces of one arc have to be disjoint. In the usual form of the series law the regions are disjoint. This extra freedom is used in the Wave Lemma, where one arc passes above one interval and then above another one that overlaps with it, and in Section~\ref{sec:visits}.
 
+\begin{theorem}[Supply and demand, \stL{} \lean{sum_sq_mul_width_le}]\label{thm:supply}
+Let $\mathcal T_1,\dots,\mathcal T_m$ be families of arcs in pairwise disjoint Borel sets, and $\mathcal S_1,\dots,\mathcal S_l$ any families. Let every arc of $\mathcal T_i$ contain $n_i$ pairwise disjoint arcs, each of one of the families $\mathcal S_k$. Then
+\[\sum_{i=1}^mn_i^2\,\W(\mathcal T_i)\le\sum_{k=1}^l\W(\mathcal S_k).\]
+\end{theorem}
+\begin{proof}
+Let $\rho$ be the maximum of admissible metrics for the $\mathcal S_k$, and let $\mathcal T_i$ live in $U_i$. If $n_i>0$, then $\rho|_{U_i}/n_i$ is admissible for $\mathcal T_i$. So $n_i^2\W(\mathcal T_i)\le\int_{U_i}\rho^2$. Add over $i$.
+\end{proof}
+An arc that uses $n$ pieces costs $n^2$. So if the families $\mathcal S_k$ together are hardly wider than the families $\mathcal T_i$ together, almost all arcs use only one piece. This is the conservation law of Section~\ref{sec:dichotomy}.
+
 \begin{theorem}[Series law, \stL{} \lean{width_series_le}, \lean{groetzsch_step}]\label{thm:series}
 Let every arc of $\mathcal T$ contain two disjoint arcs, one of $\mathcal S_1$ and one of $\mathcal S_2$, with $0<\W(\mathcal S_i)<\infty$. Then
 \[\frac1{\W(\mathcal T)}\ge\frac1{\W(\mathcal S_1)}+\frac1{\W(\mathcal S_2)}.\]

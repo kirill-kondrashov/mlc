@@ -162,11 +162,8 @@ theorem width_le_of_push {U : Set ℂ} (hU : IsOpen U) {Q : ℂ → ℂ} (hQ : D
 /-- The arcs of a class in the surface. -/
 def classArcs (Q : ℂ → ℂ) (L L' : Seg) : Set (Set ℂ) := {T | ∃ S ∈ pairArcs L L', IsArc S ∧ InjOn Q S ∧ Q '' S ⊆ T}
 
-/-- **The width of a class in the surface and in the cover.** -/
-theorem MarkedCover.width_classArcs {Q : ℂ → ℂ} {𝓛 : Set Seg} {L L' : Seg} (hQ : MarkedCover Q 𝓛) (hd : ∀ z ∈ upper, deriv Q z ≠ 0) (hL : L ∈ 𝓛) (hL' : L' ∈ 𝓛) (hLL : L.Left L') :
-    width (classArcs Q L L') ≤ width (pairArcs L L') ∧ width (pairArcs L L') ≤ width (classArcs Q L L') + ENNReal.ofReal classError := by
-  refine ⟨width_le_of_push isOpen_upper hQ.holo hd fun T ⟨S, h1, h2, h3, h4⟩ _ => ⟨S, h1, h2, h1.1, h3, h4⟩, (hQ.width_pairArcs_le_image hL hL' hLL).trans (add_le_add_left (width_mono ?_) _)⟩
-  rintro _ ⟨_, ⟨r, hr, rfl⟩, rfl⟩
+/-- The images of the half circles of the core belong to the class. -/
+theorem halfCircle_mem_classArcs {Q : ℂ → ℂ} {𝓛 : Set Seg} {L L' : Seg} (hQ : MarkedCover Q 𝓛) (hL : L ∈ 𝓛) (hL' : L' ∈ 𝓛) (hLL : L.Left L') {r : ℝ} (hr : r ∈ radii 1 L L') : Q '' halfCircle ((L.b + L'.a) / 2) r ∈ classArcs Q L L' := by
   have hg : 0 < L'.a - L.b := sub_pos.2 hLL
   have hr0 : 0 < r := lt_trans (by linarith) hr.1
   have hsub := halfCircle_subset le_rfl hLL hr
@@ -207,6 +204,13 @@ theorem MarkedCover.width_classArcs {Q : ℂ → ℂ} {𝓛 : Set Seg} {L L' : S
   · have h5 := (isArc_circle hr0 0 π).image isOpen_univ (f := fun z => (u : ℂ) + z) (by fun_prop) (subset_univ _)
     rw [image_image] at h5
     rw [himg]; exact h5
+
+/-- **The width of a class in the surface and in the cover.** -/
+theorem MarkedCover.width_classArcs {Q : ℂ → ℂ} {𝓛 : Set Seg} {L L' : Seg} (hQ : MarkedCover Q 𝓛) (hd : ∀ z ∈ upper, deriv Q z ≠ 0) (hL : L ∈ 𝓛) (hL' : L' ∈ 𝓛) (hLL : L.Left L') :
+    width (classArcs Q L L') ≤ width (pairArcs L L') ∧ width (pairArcs L L') ≤ width (classArcs Q L L') + ENNReal.ofReal classError := by
+  refine ⟨width_le_of_push isOpen_upper hQ.holo hd fun T ⟨S, h1, h2, h3, h4⟩ _ => ⟨S, h1, h2, h1.1, h3, h4⟩, (hQ.width_pairArcs_le_image hL hL' hLL).trans (add_le_add_left (width_mono ?_) _)⟩
+  rintro _ ⟨_, ⟨r, hr, rfl⟩, rfl⟩
+  exact halfCircle_mem_classArcs hQ hL hL' hLL hr
 
 end
 

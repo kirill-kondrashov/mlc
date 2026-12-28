@@ -75,10 +75,7 @@ Let $0\le r\le T_0$, $t\ge t_0+T$ and $t+r\le t_1$. Then
 \[\sum_{e\in\mathcal A^G}\mu^{t+r}_r(e)\le p\,\delta_1K+4R+C(p) .\]
 \end{lemma}
 \begin{proof}
-\emph{The metrics.} Let $\varepsilon\in\mathcal A$, let $X$ be a coset of $G$, and suppose that $\varepsilon$ has an end at a bush of $X+r$. Let $\tilde\varepsilon_X$ be the lift of $\varepsilon$ under $g^r$ that goes through the tile $\Omega_X^r$. A class of $\mathcal A^G$ occurs here with one coset, any other class with at most two. By Lemma~\ref{lem:pieces} the arcs of $\tilde\varepsilon_X$ in $D_{t+r}$ have width at most $w_t(\varepsilon)+C$. Choose admissible metrics with integrals of the squares at most $w_t(\varepsilon)+2C$. Let $\rho$ be the maximum of those for $\varepsilon\in\mathcal A^G$, and $\rho'$ the maximum of the others. Then
-\begin{equation}\label{eq:upper}
-\int\rho^2\le\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p),\qquad\int\rho'^2\le2R+C(p).
-\end{equation}
+\emph{The lifts.} Let $\varepsilon\in\mathcal A$, let $X$ be a coset of $G$, and suppose that $\varepsilon$ has an end at a bush of $X+r$. Let $\tilde\varepsilon_X$ be the lift of $\varepsilon$ under $g^r$ that goes through the tile $\Omega_X^r$. A class of $\mathcal A^G$ occurs here with one coset, any other class with at most two. By Lemma~\ref{lem:pieces} the arcs of $\tilde\varepsilon_X$ in $D_{t+r}$ have width at most $w_t(\varepsilon)+C$. So the lifts with $\varepsilon\in\mathcal A^G$ have together width at most $\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p)$, and the others at most $2R+C(p)$.
 
 \emph{The arcs.} Let $e\in\mathcal A^G$ join bushes of the coset $X$, and $x\in J_{t+r}(e)$. By \eqref{eq:lower} and Lemma~\ref{lem:good} the $x$ for which $\gamma_x$ is not good at the time $r$ have measure at most $C(p)$. Let $\gamma_x$ be good. By Lemma~\ref{lem:essential} its essential pieces are in $\Omega_X^r$. The first one starts at the island of a bush of $X$. If its class is in $\mathcal A^G$, it ends at an island in $\Omega_X^r$ whose label is in $X+r$. Since $\Omega_X^r$ touches one island of each label, this is the island of a bush of $X$. So the second piece, if there is one, starts at the island of a bush of $X$. Hence each good $x$ is in one of these sets:
 \begin{itemize}
@@ -86,7 +83,7 @@ Let $0\le r\le T_0$, $t\ge t_0+T$ and $t+r\le t_1$. Then
 \item $P_2(e)$: the first two essential pieces belong to lifts $\tilde\varepsilon_X$ with $\varepsilon\in\mathcal A^G$;
 \item $P_3(e)$: one of the first two essential pieces belongs to a lift $\tilde\varepsilon_X$ with $\varepsilon\notin\mathcal A^G$.
 \end{itemize}
-Let $|P_i|=\sum_e|P_i(e)|$. The regions $V_e^{t+r}$ are disjoint for different $e$. The length of $\gamma_x$ is at least $1$ in the metric $\rho'$ for $x\in P_3(e)$, so $|P_3|\le2R+C(p)$ by \eqref{eq:lower} and \eqref{eq:upper}. It is at least $1$ in the metric $\rho$ for $x\in P_1(e)$ and at least $2$ for $x\in P_2(e)$, because the pieces are disjoint. So
+Let $|P_i|=\sum_e|P_i(e)|$. The regions $V_e^{t+r}$ are disjoint for different $e$. By \eqref{eq:lower}, $|P_i(e)|$ is at most the width of the family $\{\gamma_x:x\in P_i(e)\}$. An arc with $x\in P_3(e)$ contains one arc of a lift $\tilde\varepsilon_X$ with $\varepsilon\notin\mathcal A^G$, so $|P_3|\le2R+C(p)$ by Theorem~\ref{thm:supply}. An arc with $x\in P_1(e)$ contains one arc of a lift with $\varepsilon\in\mathcal A^G$, and for $x\in P_2(e)$ it contains two disjoint ones. The families for different $e$ and for $i=1,2$ live in disjoint sets. So Theorem~\ref{thm:supply} gives
 \[|P_1|+4|P_2|\le\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p).\]
 On the other hand $\sum_{e\in\mathcal A^G}w_{t+r}(e)\le|P_1|+|P_2|+|P_3|+C(p)$. Subtract:
 \[3|P_2|\le\sum_{e\in\mathcal A^G}\bigl(w_t(e)-w_{t+r}(e)\bigr)+|P_3|+C(p)\le p\,\delta_1K+2R+C(p),\]

@@ -13,7 +13,7 @@ A proof of the necklace statement (NS, equivalent to MLC) without the code of Ku
 
 The mathematics is written first in the long preprint [`../independent/main.pdf`](../independent/main.pdf) (sources `docs/independent/ch*.tex`), then formalized part by part. Every statement there has a mark: `[L]` in our Lean library, with the name; `[P]` proved there on paper only; `[D]` proved in the literature; `[K]` known only by the existing proof (Jaswal, Kurik). When a part is in Lean, change its mark and correct the text. Commit and push every version, with the PDF. `scripts/test_independent.py` checks the names and the references.
 
-**The order of the formalization:** Corollary 4.12 and Lemma 4.13; Section 11 (stable system); Section 12 (dichotomy); Proposition 13.5 (open and closed); then the same for immersed domains (Remark 12.11). **The order of the missing proofs, on paper:** (M4) conjugacy from bounds, (M3) tameness, (M2) pull-off, (M5) unbounded types. For (M5) there is no independent proof yet; do not mark it as proved.
+**The order of the formalization:** Lemma 4.13 (Corollary 4.12 and the conservation law are done, `ClassSums.lean`); Section 11 (stable system); Section 12 (dichotomy); Proposition 13.5 (open and closed); then the same for immersed domains (Remark 12.11). **The order of the missing proofs, on paper:** (M4) conjugacy from bounds, (M3) tameness, (M2) pull-off, (M5) unbounded types. For (M5) there is no independent proof yet; do not mark it as proved.
 
 ## The next steps, in this order
 
