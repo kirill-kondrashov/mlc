@@ -40,6 +40,7 @@ import MlcUnconditional.TameTypes
 import MlcUnconditional.SeparatedLevels
 import MlcUnconditional.MarkedLine
 import MlcUnconditional.LevelCovers
+import MlcUnconditional.Tripods
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -112,6 +113,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `LevelRings.lean` | every neighbourhood of a small Julia set contains a filled neighbourhood that is the inner set of a ring; so the range of a level contains a ring of width less than the energy; the ported measurable Riemann mapping theorem, nothing of Kurik's own code |
 | `SeparatedLevels.lean` | for a tame family with separated second levels: at every level a ring of width less than `Δⁿ E₀` that avoids the other small Julia sets of the next level; that bounded types are in such a family is open here; the same imports |
 | `LevelCovers.lean` | the annular cover of a bounded domain around a ring in it is a half plane or a strip at least as high as that of the ring; **the widths of the annular covers of the levels are at most `Δⁿ E₀`**, for a tame family with separated second levels; the ported measurable Riemann mapping theorem, nothing of Kurik's own code |
+| `ThreeBridges.lean`, `Tripods.lean` | a fact on the plane, in place of hyperbolic area for the thin-thick decomposition: **three disjoint tripods to the same three holes do not exist** (`K_{3,3}` is not planar, for connected sets), so `n` holes have at most `2 n³` disjoint tripods; import nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; the version for surfaces is not proved; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -255,6 +257,9 @@ end MLC
 #print axioms MLC.Waves.width_le_of_interleaved
 #print axioms MLC.Waves.thin_thick
 #print axioms MLC.Qc.exists_annular_cover_of_ring
+#print axioms MLC.Plane.not_three_bridges
+#print axioms MLC.Plane.not_three_tripods
+#print axioms MLC.Plane.card_tripods_le
 #print axioms MLC.Qc.exists_level_covers
 #print axioms MLC.Qc.exists_separated_growth
 #print axioms MLC.Qc.exists_separated_rings
