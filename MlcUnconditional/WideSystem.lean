@@ -22,7 +22,7 @@ variable {Y : Set ℂ} {k : ℕ} {E₀ : Set ℂ} {K : Fin k → Set ℂ} {z₀ 
 /-- **The perpendiculars of the wide classes.** `S` is a marked covering for the holes `K i` and one more hole `B`, the outer boundary, over infinity. `D` is a set of paths `(i, j, δ)` from `K i` to `K j` in wide classes. -/
 theorem exists_wide_system (H : HoledDomain Y E₀ K z₀ Pa) {B : Set ℂ} {P₁ P₀ : ℂ → ℂ} {l : Fin (k + 1) → ℝ} (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀)
     {D : Set (Fin k × Fin k × (ℝ → ℂ))} (hD : ∀ q ∈ D, IsPath Y (K q.1) (K q.2.1) q.2.2 ∧ (q.1 = q.2.1 → ¬ Trivial Y (K q.1) q.2.2) ∧ (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError < pathWidth Y (K q.1) (K q.2.1) q.2.2) :
-    ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L M : Fin n → Seg) (xs ys : Fin n → ℝ), (∀ a, q a ∈ D) ∧ ArcSystem (P₀ ∘ uncayley) K L M xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧ (∀ a, InMark P₀ (Pa (q a).1) (xs a)) ∧ (∀ a, InMark P₀ (Pa (q a).2.1) (ys a)) ∧
+    ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L M : Fin n → Seg) (xs ys : Fin n → ℝ), (∀ a, q a ∈ D) ∧ ArcSystem (P₀ ∘ uncayley) K L M xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧ (∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (Fin.cons B K : Fin (k + 1) → Set ℂ)) ∧ M a ∈ marks (P₀ ∘ uncayley) (range (Fin.cons B K : Fin (k + 1) → Set ℂ))) ∧ (∀ a, InMark P₀ (Pa (q a).1) (xs a)) ∧ (∀ a, InMark P₀ (Pa (q a).2.1) (ys a)) ∧
       (∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2) ∧
       ∀ i j δ, (i, j, δ) ∈ D → ∃ a, ((q a).1 = i ∧ (q a).2.1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (arcPath P₀ xs ys a)) ∨ ((q a).2.1 = i ∧ (q a).1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (rev (arcPath P₀ xs ys a))) := by
   classical
@@ -183,7 +183,7 @@ theorem exists_wide_system (H : HoledDomain Y E₀ K z₀ Pa) {B : Set ℂ} {P�
     · rw [rev_geodPath]
       exact begins_of_tendsto r2 (by filter_upwards [hI] with t ht using geodPath_upper hxy.symm ht) y1 ((tendsto_geodPath_zero hxy.symm).mono_right nhdsWithin_le_nhds)
   have hsameq : ∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2 := fun a => (hsame a).trans hP.cov (hR _) (hR _) (hs a)
-  refine ⟨n, q, L, M, xs, ys, hq, ⟨hperp, hinj, hdisj, hxL, hyM⟩, fun a => ?_, fun a => ?_, hsameq, fun i j δ hδD => ?_⟩
+  refine ⟨n, q, L, M, xs, ys, hq, ⟨hperp, hinj, hdisj, hxL, hyM⟩, fun a => ⟨(hL a).1, (hM a).1⟩, fun a => ?_, fun a => ?_, hsameq, fun i j δ hδD => ?_⟩
   · obtain ⟨σ, m, n, -, hm, -, -, -, h1, -⟩ := hmk' a; exact ⟨m, hm, h1⟩
   · obtain ⟨σ, m, n, -, -, hn, -, -, -, h1⟩ := hmk' a; exact ⟨n, hn, h1⟩
   · -- otherwise the family is not maximal

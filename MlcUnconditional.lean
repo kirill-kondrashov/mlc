@@ -90,6 +90,8 @@ import MlcUnconditional.LiftedArcs
 import MlcUnconditional.ReachStep
 import MlcUnconditional.WideSystem
 import MlcUnconditional.StableReach
+import MlcUnconditional.CornerRay
+import MlcUnconditional.OuterRays
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -203,6 +205,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `OuterRing.lean`, `SumWidths.lean` | the covering of a disc without the bushes, with infinity over the outer boundary; **the widths of finitely many different classes add up** to at most the width of the union, up to an absolute constant for each, and in a smaller domain their sum decreases at most by the width of the vertical arcs; import nothing of the external project |
 | `OuterLogs.lean`, `LogGraphs.lean`, `Reachable.lean`, `LiftedArcs.lean`, `ReachStep.lean` | **vertical arcs for an invariant system**: if the image of a bush can be reached from outside without crossing the arcs of the system, so can the bush, when the bush is an island; so at a primitive level every bush can be reached. By outer components, their preimages, and logarithms, without a comparison of geodesics; import nothing of the external project |
 | `WideSystem.lean`, `StableReach.lean` | **the stable system of a primitive level of `z² + c`, with vertical arcs**: at some time `t ≤ 27 k` all wide classes are represented by finitely many disjoint embedded perpendiculars, and every small Julia set of the level can be reached from outside without crossing them; import nothing of the external project |
+| `CornerRay.lean`, `OuterRays.lean` | a hole that can be reached from outside without crossing a system of arcs is joined to infinity by a ray off the system; so **at a primitive level there is a ray at every small Julia set that does not cross the wide classes**; import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -456,6 +459,8 @@ end MLC
 #print axioms MLC.Waves.reach_all
 #print axioms MLC.Waves.exists_wide_system
 #print axioms MLC.Waves.exists_stable_reach
+#print axioms MLC.Waves.exists_slide
+#print axioms MLC.Waves.exists_stable_rays
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

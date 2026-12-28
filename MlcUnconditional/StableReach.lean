@@ -26,9 +26,10 @@ def WideAt (c : ℂ) (K : Fin k → Set ℂ) (t : ℕ) (M : ℝ≥0∞) (q : Fin
 /-- **The stable system of a primitive level, with vertical arcs.** -/
 theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
     (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hcv : c ∈ ⋃ i, K i) {next : Fin k → Fin k} (himg : ∀ i, fc c '' K i = K (next i)) (horb : ∀ i j, ∃ n, next^[n] i = j) (hprim : ∀ i, c ∈ K (next i) → fc c ⁻¹' K (next i) ⊆ K i) :
-    ∃ (P₀ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ), Dom (surface c K 1) P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
+    ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
       ∀ M : ℕ → ℝ≥0∞, (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError ≤ M 0 → (∀ t, (54 * k : ℕ) * (M t + ENNReal.ofReal (81 * Real.pi)) + ENNReal.ofReal classError ≤ M (t + 1)) → Monotone M →
         ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), (∀ a, WideAt c K t (M t) (q a)) ∧ ArcSystem (P₀ ∘ uncayley) K L N xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧
+          (∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))) ∧
           (∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2) ∧
           (∀ i j δ, WideAt c K t (M t) (i, j, δ) → ∃ a, ((q a).1 = i ∧ (q a).2.1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (arcPath P₀ xs ys a)) ∨ ((q a).2.1 = i ∧ (q a).1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (rev (arcPath P₀ xs ys a)))) ∧
           ∀ i, (closure (outer (sysSet (P₀ ∘ uncayley) K xs ys)) ∩ K i).Nonempty := by
@@ -98,7 +99,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
       exact ⟨by show green_function c z < 1; linarith [green_function_nonneg c z], fun h => hz'.2 (hinv h)⟩)
   rw [hpre1] at hP'c
   have hP' : Dom (surface c I (1 / 2)) P' := ⟨H'.isOpen, H'.connY, hP'c⟩
-  refine ⟨P₀, Pa, hP₀, hR, fun M hM0 hM hMm => ?_⟩
+  refine ⟨P₀, P₁, Pa, l, S, hR, fun M hM0 hM hMm => ?_⟩
   obtain ⟨t, ht, hst⟩ := hstab M hM0 hM hMm
   refine ⟨t, ht, ?_⟩
   set r : ℝ := (1 / 2) ^ t with hr
@@ -135,8 +136,8 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     subst e'
     obtain ⟨ε, hε, h5⟩ := hfar i
     exact h2 rfl (h.of_larger hP₀ hD₁ hsub hesc (hR i) (H₁.ringCov i) hε h5 h1)
-  obtain ⟨n, q, L, N, xs, ys, hq, hsys, hx, hy, hsame, hall⟩ := exists_wide_system H S hD
-  refine ⟨n, q, L, N, xs, ys, hq, hsys, hsame, fun i j δ h => hall i j δ h, ?_⟩
+  obtain ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hx, hy, hsame, hall⟩ := exists_wide_system H S hD
+  refine ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hsame, fun i j δ h => hall i j δ h, ?_⟩
   -- the classes do not depend on the covering
   have hch : ∀ {i j : Fin k} {δ₁ δ₂ : ℝ → ℂ}, IsPath (surface c K 1) (K i) (K j) δ₁ → IsPath (surface c K 1) (K i) (K j) δ₂ → SameLifts P (Pa i) (Pa j) δ₁ δ₂ → SameLifts P₀ (Pa i) (Pa j) δ₁ δ₂ := fun {i j δ₁ δ₂} g1 g2 => by
     obtain ⟨l₁, r1⟩ := (hR i).ring

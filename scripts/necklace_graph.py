@@ -142,6 +142,8 @@ MAIN = {
     "MLC.Waves.reach_all": "at a primitive level every bush can be reached",
     "MLC.Waves.exists_wide_system": "disjoint perpendiculars of the wide classes",
     "MLC.Waves.exists_stable_reach": "the stable system of a primitive level, with vertical arcs",
+    "MLC.Waves.exists_slide": "a ray in the corner between two arcs",
+    "MLC.Waves.exists_stable_rays": "the stable system of a primitive level, with a ray at every small Julia set",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",
