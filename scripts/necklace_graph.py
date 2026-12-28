@@ -106,6 +106,7 @@ MAIN = {
     "MLC.Waves.HoleSystem.exists_finite_classes": "arcs between two holes: finitely many classes and a bounded rest",
     "MLC.Waves.exists_near_hole": "a hole is reached from outside without crossing the arcs",
     "MLC.Waves.exists_branch_below": "inverse branches as maps of the half plane",
+    "MLC.Waves.IsChain.not_links": "lifts of an arc stay disjoint from an invariant system",
     "MLC.Waves.charts_eq": "no hole between them: one class",
     "MLC.Waves.orthoArcs_of_disjoint": "disjoint paths, disjoint perpendiculars",
     "MLC.Plane.not_linked": "arcs with linked ends meet",
