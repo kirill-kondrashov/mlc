@@ -59,6 +59,7 @@ import MlcUnconditional.TriangleCount
 import MlcUnconditional.ClassCount
 import MlcUnconditional.HoleClasses
 import MlcUnconditional.VerticalArc
+import MlcUnconditional.LinearHoleClasses
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.Decay
@@ -153,6 +154,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `TriangleCount.lean` | if the pairs of a finite set are coloured with `n` colours without a triangle of one colour, the set has at most `bound n` elements; for the number of classes of arcs between two holes; imports nothing of the external project |
 | `ArcSides.lean`, `ClassCount.lean` | one perpendicular between two holes does not separate the plane, two of three disjoint ones do, and three do not separate the same two points pairwise; so **the number of classes of disjoint perpendiculars between two holes is bounded by a function of the number of holes**; no Jordan curve theorem; import nothing of the external project |
 | `HoleClasses.lean` | the same for a domain with at least three holes with rings around them and its covering from `exists_markedCover`: **all simple arcs between two holes, except a family of bounded width, are in boundedly many classes** with disjoint perpendiculars; imports nothing of the external project |
+| `LinearClasses.lean`, `LinearHoleClasses.lean` | the same with **linear bounds, for all pairs of holes together**: for `n` holes, all simple arcs between different holes, except a family of width at most `81 π · 7 n`, are in at most `7 n` classes; two parallel arcs enclose a set of holes, and these sets are nested or disjoint; import nothing of the external project |
 | `VerticalArc.lean` | every component of the complement of the holes and of finitely many disjoint perpendiculars comes near a hole; so some hole can be reached from outside without crossing the arcs, the first step of the alignment after Kahn (math/0609045, Lemma 5.4); imports nothing of the external project |
 | `InverseBranches.lean` | an inverse branch of an iterate, off a forward invariant set with the critical value, is a holomorphic self-map of the half plane that covers the domain; existence, uniqueness, composition, disjoint arcs stay disjoint, Schwarz and Pick; imports nothing of the external project |
 | `CrossingPieces.lean` | **the second step of the alignment** (after Kahn, math/0609045, Lemma 5.3, with another proof, without homotopies): a path that crosses the lift of an arc has a piece whose image crosses the arc; so an arc that is disjoint from an invariant system has lifts that are disjoint from it; imports nothing of the external project |
@@ -350,6 +352,8 @@ end MLC
 #print axioms MLC.Waves.exists_holeSystem
 #print axioms MLC.Waves.HoleSystem.exists_finite_classes
 #print axioms MLC.Waves.exists_near_hole
+#print axioms MLC.Plane.ClassSystem.card_le
+#print axioms MLC.Waves.HoleSystem.exists_linear_classes
 #print axioms MLC.Waves.exists_branch_below
 #print axioms MLC.Waves.Branch.disjoint_image
 #print axioms MLC.Waves.Branch.dist_le

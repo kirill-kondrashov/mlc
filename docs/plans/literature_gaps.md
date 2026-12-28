@@ -134,3 +134,18 @@ Step 2 needs the iterates as coverings between the complements of the bushes; fo
   * *Left for an application:* the sides of the bushes as open intervals on the line; the boundary values of `g` on them (from `BoundaryReflection.lean`); the set `X` over `{G_c ≥ 2^{-N}}`; and that the wide side classes form an invariant system.
 * **Step 3, a possible way without external rays** (own idea, on paper only): the components of `{0 < G_c < 1}` in the half plane are moved by `g` into such components, so `g` acts on the outer marks. By Schwarz and Pick (`Branch.dist_le`) the orbit of a vertical arc stays at a bounded distance from the invariant one. To be checked: that every periodic access is reached, which the halving argument in the notes gives (**[K]**, 6.4).
 * It is not enough to know that *some* vertical arc at every bush is disjoint from the wide classes: for an estimate that does not depend on the number of the bushes, one has to know through which preperiodic bushes a wide arc passes within `O(p)` iterates.
+
+### Linear bounds, and how the alignment is to be put together (2026-12-28)
+
+**Why linear.** The stable system of wide classes is found after as many iterates as there are wide classes, and the number of iterates has to be `O(p)`, `p` the number of the bushes: the degree of `f^q` on a bush is `2^{q/p}`, and it must not depend on `p`. So the bound of `ClassCount.lean` is not enough here. **In Lean** (`LinearClasses.lean`, `LinearHoleClasses.lean`, `exists_linear_classes`): `7 n` classes for `n` holes. The proof: choose one arc for every pair of holes that is joined, at most `5 n`; every other arc encloses with the chosen parallel one a set of holes; these sets are nested or disjoint and different, so at most `2 n`. It uses that two arcs between the same holes separate the plane (Janiszewski's second theorem, Tau Ceti).
+
+**The parts of the alignment**, on paper; the frame is that of the notes of Kurik (**[K]**, `AL-proof.md`, 5 and 6), the proofs of the steps are ours.
+
+1. *Wide classes*: `exists_linear_classes`, with sides in place of holes (the number of sides of a bush is bounded by the type). **Left:** sides; arcs from a hole to itself.
+2. *A vertical arc disjoint from them*: `exists_near_hole`.
+3. *The stable system*: the wide classes of the pieces at the time `t` decrease with `N - t`, so they are constant from some time `O(p)` on. The leaves with a piece outside the wide classes have width `O_p(1)`, since the rest in 1 has width `81 π · 7 n`.
+4. *Lifts of the vertical arc stay disjoint from the stable system*: `IsChain.not_links`. These lifts cost no iterates of the leaves, as the system is fixed.
+5. *The lifts become periodic rays.* **Left.** (**[K]**, 6.4: the number of crossings with the rays at the centres is halved at every visit of the critical bush.)
+6. *A wide class disjoint from the periodic rays follows the tree*, so it passes through known preperiodic bushes within `O(p)` iterates. **Left.**
+
+**An observation that may shorten 3** (own, on paper): the arcs in the half plane that are linked with the vertical pair of a side `σ` and the outer mark `O`, with ends off `σ` and `O`, cross a quadrilateral, so their width is `1 / W(σ, O)`; and `exists_linked_piece` with a push-forward of metrics under `g` shows that this crossing width does not increase under lifts. So the crossing width of a vertical arc is a monotone quantity that needs no classes.
