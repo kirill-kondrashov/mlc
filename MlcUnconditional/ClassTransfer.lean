@@ -142,10 +142,9 @@ lemma sector_eq_of_eq {R Q : ℂ → ℂ} {θ₀ θ : ℝ} (hsep : ∀ z ∈ upp
   have h2 : arg w = arg u := hsep w hw u hu hwa (hua.trans_le hθ) (by rw [← hm' w hw, e, hm u hu])
   exact disjoint_left.1 hd ⟨u, ⟨hu, hua⟩, rfl⟩ ⟨w, ⟨hw, by rw [h2]; exact hua⟩, e⟩
 
-/-- **Paths that begin in one collar are taken to paths that begin in one collar.** `k` is a lift of the inclusion, or of its inverse, defined on a set `D` that contains a collar of `m'`. The primed objects belong to the source. -/
-theorem exists_begins_image (hP : IsDiscCov P (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l)
-    (hK' : RingEnd (P₁' ∘ uncayley) Y' K l') {k : ℂ → ℂ} {D : Set ℂ} (hk : ContinuousOn k D) (hku : MapsTo k D upper) (hkQ : ∀ z ∈ D, (P ∘ uncayley) (k z) = (P' ∘ uncayley) z)
-    {m' : Moebius} (hm' : Coord P' P₁' m') {θ₁ : ℝ} (hθ₁ : 0 < θ₁) (hD : sector m' θ₁ ⊆ D) : ∃ m : Moebius, Coord P P₁ m ∧ ∀ σ : ℝ → ℂ, Begins σ m' → Begins (k ∘ σ) m := by
+/-- **Paths that begin in one collar are taken to paths that begin in one collar.** `k` is defined on a set `D` that contains a collar of `m'`, and takes points of small collars to points over a neighbourhood of the hole. -/
+theorem exists_begins_of_near (hP : IsDiscCov P (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l)
+    {k : ℂ → ℂ} {D : Set ℂ} (hk : ContinuousOn k D) (hku : MapsTo k D upper) {m' : Moebius} {θ₁ : ℝ} (hθ₁ : 0 < θ₁) (hD : sector m' θ₁ ⊆ D) (hnear : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ sector m' θ, z ∈ D → infDist ((P ∘ uncayley) (k z)) K < ε) : ∃ m : Moebius, Coord P P₁ m ∧ ∀ σ : ℝ → ℂ, Begins σ m' → Begins (k ∘ σ) m := by
   obtain ⟨θ₂, hθ₂, hsep⟩ := hK.sep
   obtain ⟨θ₃, hθ₃, hsec⟩ := exists_sector hP hP₁ hY hYc hK
   set θ₀ := min θ₂ θ₃ with hθ₀
@@ -154,13 +153,11 @@ theorem exists_begins_image (hP : IsDiscCov P (ball 0 1) Y) (hP₁ : IsDiscCov P
   -- the image of a small collar
   have key : ∀ θ ∈ Ioc 0 θ₀, ∃ θ' > 0, ∃ m : Moebius, Coord P P₁ m ∧ θ' ≤ θ₁ ∧ k '' sector m' θ' ⊆ sector m θ := fun θ hθ => by
     obtain ⟨ε, hε, h1⟩ := hsec θ ⟨hθ.1, hθ.2.trans (min_le_right _ _)⟩
-    obtain ⟨θ', hθ', h2⟩ := exists_low_near hK' hε
+    obtain ⟨θ', hθ', h2⟩ := hnear ε hε
     have hsub : sector m' (min θ' θ₁) ⊆ D := (sector_mono m' (min_le_right _ _)).trans hD
     obtain ⟨m, hm, h3, -⟩ := h1 (k '' sector m' (min θ' θ₁)) (by rintro _ ⟨z, hz, rfl⟩; exact hku (hsub hz)) ((isPreconnected_sector _ _).image _ (hk.mono hsub)) ((sector_nonempty _ (lt_min hθ' hθ₁)).image _) (by
       rintro _ ⟨z, hz, rfl⟩
-      rw [hkQ z (hsub hz)]
-      obtain ⟨w, ⟨hw, hwa⟩, rfl⟩ := hz
-      rw [hm' w hw]; exact h2 w hw (hwa.trans_le (min_le_left _ _)))
+      exact h2 z (sector_mono m' (min_le_left _ _) hz) (hsub hz))
     exact ⟨_, lt_min hθ' hθ₁, m, hm, min_le_right _ _, h3⟩
   obtain ⟨θ', hθ', m, hm, hle, hsub⟩ := key θ₀ ⟨hθ₀0, le_rfl⟩
   refine ⟨m, hm, fun σ hσ θ hθ => ?_⟩
@@ -175,6 +172,17 @@ theorem exists_begins_image (hP : IsDiscCov P (ball 0 1) Y) (hP₁ : IsDiscCov P
   filter_upwards [hσ θ'' hθ''] with t ht
   have h5 : (k ∘ σ) t ∈ sector m (min θ θ₀) := by rw [heq']; exact hsub₂ ⟨_, ht, rfl⟩
   exact sector_mono m (min_le_left θ θ₀) h5
+
+/-- The same for a map `k` over the identity: `k` is a lift of the inclusion, or of its inverse, defined on a set `D` that contains a collar of `m'`. The primed objects belong to the source. -/
+theorem exists_begins_image (hP : IsDiscCov P (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l)
+    (hK' : RingEnd (P₁' ∘ uncayley) Y' K l') {k : ℂ → ℂ} {D : Set ℂ} (hk : ContinuousOn k D) (hku : MapsTo k D upper) (hkQ : ∀ z ∈ D, (P ∘ uncayley) (k z) = (P' ∘ uncayley) z)
+    {m' : Moebius} (hm' : Coord P' P₁' m') {θ₁ : ℝ} (hθ₁ : 0 < θ₁) (hD : sector m' θ₁ ⊆ D) : ∃ m : Moebius, Coord P P₁ m ∧ ∀ σ : ℝ → ℂ, Begins σ m' → Begins (k ∘ σ) m := by
+  refine exists_begins_of_near hP hP₁ hY hYc hK hk hku hθ₁ hD fun ε hε => ?_
+  obtain ⟨θ, hθ, h2⟩ := exists_low_near hK' hε
+  refine ⟨θ, hθ, fun z hz hzD => ?_⟩
+  rw [hkQ z hzD]
+  obtain ⟨w, ⟨hw, hwa⟩, rfl⟩ := hz
+  rw [hm' w hw]; exact h2 w hw hwa
 
 /-- A component of the preimage of the smaller domain, in its coordinates, is a covering of the smaller domain. -/
 theorem isDiscCov_part (hP : IsDiscCov P (ball 0 1) Y) (hsub : Y' ⊆ Y) {z₀ : ℂ} {Φ Ψ : ℂ → ℂ} (hI : Iso (part (P ∘ uncayley) Y' z₀) upper Φ Ψ) : IsDiscCov ((P ∘ uncayley) ∘ Ψ ∘ cayley 1) (ball 0 1) Y' := by

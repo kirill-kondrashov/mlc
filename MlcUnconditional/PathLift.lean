@@ -145,12 +145,10 @@ lemma exists_cluster {m : Moebius} (hrs : 0 < m.r * m.s) {z : ℕ → ℂ} (hz :
     rw [h7, h8, ← mul_div_mul_right _ ((m.r : ℂ) * z (φ n) + m.s) (one_div_ne_zero h6)]
     congr 1 <;> ring
 
-/-- **The end of a lifted path at a hole**, with the collar: the path is eventually in the image of every sector `arg z < θ`. -/
-theorem exists_mark_at_end' (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l) (hrs : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) → 0 < m.r * m.s)
+/-- **The end of a lifted path at a hole belongs to a mark**: in a coordinate at the hole its argument tends to `0`. -/
+theorem exists_collar (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l)
     {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Ioo 0 1)) (hσu : MapsTo σ (Ioo 0 1) upper) (h0 : Tendsto (fun t => infDist ((P₀ ∘ uncayley) (σ t)) K) (𝓝[>] 0) (𝓝 0)) :
-    ∃ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) ∧
-      (∀ θ > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ), σ t ∈ m.onPlane '' {z | z ∈ upper ∧ arg z < θ}) ∧
-      ∀ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) → Tendsto u atTop (𝓝 0) → ∃ x ∈ Icc (m.onLine 0) (m.p / m.r), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun n => σ (u (φ n))) atTop (𝓝 (x : ℂ)) := by
+    ∃ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) ∧ Tendsto (fun t => arg (m.inv.onPlane (σ t))) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨θ₀, hθ₀, hsep⟩ := hK.sep
   have hmaps := hP.halfPlane.2.1
   obtain ⟨ε, hε, hnear⟩ := hK.near (θ₀ / 2) (half_pos hθ₀)
@@ -209,15 +207,23 @@ theorem exists_mark_at_end' (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCo
     have h3 : 0 ≤ arg (ρ t) := arg_nonneg_iff.2 (le_of_lt (hρu t (hsub htτ)))
     rw [Real.dist_eq, sub_zero, abs_of_nonneg h3, h2]
     exact hzθ.trans_le (min_le_left _ _)
+  exact ⟨m, hmQ, hlim⟩
+
+/-- **The end of a lifted path at a hole**, with the collar: the path is eventually in the image of every sector `arg z < θ`. -/
+theorem exists_mark_at_end' (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l) (hrs : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) → 0 < m.r * m.s)
+    {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Ioo 0 1)) (hσu : MapsTo σ (Ioo 0 1) upper) (h0 : Tendsto (fun t => infDist ((P₀ ∘ uncayley) (σ t)) K) (𝓝[>] 0) (𝓝 0)) :
+    ∃ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) ∧
+      (∀ θ > 0, ∀ᶠ t in 𝓝[>] (0 : ℝ), σ t ∈ m.onPlane '' {z | z ∈ upper ∧ arg z < θ}) ∧
+      ∀ u : ℕ → ℝ, (∀ n, u n ∈ Ioo (0 : ℝ) 1) → Tendsto u atTop (𝓝 0) → ∃ x ∈ Icc (m.onLine 0) (m.p / m.r), ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (fun n => σ (u (φ n))) atTop (𝓝 (x : ℂ)) := by
+  obtain ⟨m, hmQ, hlim⟩ := exists_collar hP hP₁ hY hYc hK hσ hσu h0
+  have hρu : ∀ t ∈ Ioo (0 : ℝ) 1, m.inv.onPlane (σ t) ∈ upper := fun t ht => Moebius.onPlane_im (hσu ht)
+  have hmρ : ∀ t ∈ Ioo (0 : ℝ) 1, m.onPlane (m.inv.onPlane (σ t)) = σ t := fun t ht => by have := Moebius.onPlane_inv (g := m.inv) (z := σ t) (hσu ht); rwa [Moebius.inv_inv] at this
   refine ⟨m, hmQ, fun θ hθ => ?_, fun u hu hu0 => ?_⟩
-  · filter_upwards [hlim.eventually (gt_mem_nhds hθ), Ioc_mem_nhdsGT hτ.1] with t ht htτ
-    exact ⟨ρ t, ⟨hρu t (hsub htτ), ht⟩, hmρ t (hsub htτ)⟩
-  -- from some index on the sequence is near the hole
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hu0.eventually (gt_mem_nhds hτ.1))
-  have hun : ∀ n, u (n + N) ∈ Ioc 0 τ := fun n => ⟨(hu _).1, (hN _ (by omega)).le⟩
-  have hu0' : Tendsto (fun n => u (n + N)) atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨hu0.comp (tendsto_add_atTop_nat N), .of_forall fun n => (hun n).1⟩
-  obtain ⟨x, hx, φ, hφm, hφ⟩ := exists_cluster (hrs m hmQ) (z := fun n => ρ (u (n + N))) (fun n => hρu _ (hsub (hun n))) (hlim.comp hu0')
-  exact ⟨x, hx, fun n => φ n + N, fun a b hab => Nat.add_lt_add_right (hφm hab) N, hφ.congr fun n => hmρ _ (hsub (hun _))⟩
+  · filter_upwards [hlim.eventually (gt_mem_nhds hθ), Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with t ht ht1
+    exact ⟨_, ⟨hρu t ht1, ht⟩, hmρ t ht1⟩
+  have hu0' : Tendsto u atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨hu0, .of_forall fun n => (hu n).1⟩
+  obtain ⟨x, hx, φ, hφm, hφ⟩ := exists_cluster (hrs m hmQ) (z := fun n => m.inv.onPlane (σ (u n))) (fun n => hρu _ (hu n)) (hlim.comp hu0')
+  exact ⟨x, hx, φ, hφm, hφ.congr fun n => hmρ _ (hu _)⟩
 
 /-- **The end of a lifted path at a hole.** -/
 theorem exists_mark_at_end (hP : IsDiscCov P₀ (ball 0 1) Y) (hP₁ : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hK : RingEnd (P₁ ∘ uncayley) Y K l) (hrs : ∀ m : Moebius, (∀ z ∈ upper, (P₀ ∘ uncayley) (m.onPlane z) = (P₁ ∘ uncayley) z) → 0 < m.r * m.s)

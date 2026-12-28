@@ -37,34 +37,60 @@ So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\math
 
 \subsection{Pieces}
 Let $\gamma$ be a horizontal arc in $D_t\setminus\mathcal C$ and $0\le r\le t$. The islands of the time $r$ cut $\gamma$ into pieces, which are arcs in $D_t\setminus g^{-r}(\mathcal C)$ between islands. The images under $g^r$ of the pieces lie in $D_{t-r}\setminus\mathcal C$. A piece is \emph{trivial} if it can be deformed, in $D_r\setminus g^{-r}(\mathcal C)$, into the island where it starts. Only finitely many pieces are not trivial, because different islands have a positive distance.
-\begin{lemma}[\stP]\label{lem:pieces}
-There are at most $p2^r$ islands of the time $r$. Let $\beta$ be a class of arcs in $D_t\setminus g^{-r}(\mathcal C)$ and $\beta_*=g^r(\beta)$ its image, a class in $D_{t-r}\setminus\mathcal C$. Then the width of $\beta$ in $D_t\setminus g^{-r}(\mathcal C)$ is at most $w_{t-r}(\beta_*)+C$.
+To compare widths of classes in different surfaces we measure them in the half plane. Let $Y$ be a domain with the covering $Q\colon\Hp\to Y$, and $\gamma$ a path in $Y$ between two holes, simple or not. It has a lift that begins at a mark $I$ and ends at a mark $J$. Let $\hat\W_Y(\gamma)$ be the width of all paths in $\Hp$ that begin at $I$ and end at $J$. It depends only on $Y$ and on the class of $\gamma$. (In Lean, \lean{pathWidth}; a path begins at a mark if it is eventually in every collar of the mark.)
+\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{pathWidth_le_of_cover}]\label{lem:pieces}
+\textup{(a)} If $Y'\subset Y$ are as in Corollary~\ref{cor:classes} and $\gamma$ is a path in $Y'$, then $\hat\W_{Y'}(\gamma)\le\hat\W_Y(\gamma)$.
+
+\textup{(b)} Let $g\colon Y'\to Y$ be a covering, and $\beta$ a path in $Y'$ between holes that $g$ maps into holes of $Y$. Then $\hat\W_{Y'}(\beta)\le\hat\W_Y(g\circ\beta)$.
 \end{lemma}
 \begin{proof}
-$g^r$ is a covering $D_t\setminus g^{-r}(\mathcal C)\to D_{t-r}\setminus\mathcal C$, and Corollary~\ref{cor:cover} applies. The class $\beta_*$ may contain no simple arc; then $w_{t-r}(\beta_*)\le C$ by Lemma~\ref{lem:selfcross}.
+(a) The lift $j\colon\Hp\to\Hp$ of the inclusion is injective, and it takes paths from $I'$ to $J'$ to paths from $I$ to $J$ by Lemma~\ref{lem:collars}. (b) Take the coverings such that $g\circ Q'=Q$. Then a lift of $\beta$ is a lift of $g\circ\beta$, and paths that begin at a mark for $Q'$ begin at a mark for $Q$, since $g$ is continuous.
 \end{proof}
+There are at most $p2^r$ islands of the time $r$. So the lemma applies to pieces, with $Y'=D_t\setminus g^{-r}(\mathcal C)$ and $Y=D_{t-r}\setminus\mathcal C$. The image of a piece need not be simple; this is why $\hat\W$ is defined for all paths.
+\begin{lemma}[\stL]\label{lem:hatw}
+Let $Y$ be a bounded domain with $k\ge3$ holes with rings around them.
 
-\begin{theorem}[Stable system, \stP; the idea is from~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
-There are constants $M_0<M_1<\cdots$, $M_t=C(p,t)$, and for every $g$ as above there is $t_0\le9p$ such that the set $\mathcal A=\{\alpha:w_{t_0}(\alpha)>M_{t_0}\}$ of classes of horizontal arcs has these properties.
+\textup{(a)} The simple arcs of the class of $\gamma$ have width at most $\hat\W_Y(\gamma)$, and at least $\hat\W_Y(\gamma)-C$ if $\gamma$ is not trivial. For the lower bound simple closed arcs with ends on the holes suffice.
+
+\textup{(b)} The simple closed arcs that are not trivial and whose classes have $\hat\W_Y\le M$ have together width at most $27k(M+81\pi)$.
+
+\textup{(c)} If $n$ different classes that are not trivial have $\hat\W_Y>81\pi n+C$, then $n\le27k$. Here a loop and the reversed loop count as one.
+\end{lemma}
+\begin{proof}
+(a) The upper bound is Theorem~\ref{thm:push}. For the lower bound take the images of the half circles between $I$ and $J$, as in Theorem~\ref{thm:class}. The arcs of infinite length in a bounded domain have width $0$: use a small constant metric. A simple path of finite length converges at both ends, because the length of its part near an end tends to $0$; so it can be closed, and the points that are added do not matter for the width.
+
+(b) Among pairwise disjoint arcs of different classes that avoid one of the holes there are at most $7k+2k$, by Theorem~\ref{thm:linear}. By Corollary~\ref{cor:finite} all arcs, up to a family of width $9k\cdot81\pi$, are in $9k$ of the classes, and each of these has width at most $M$. Two holes always avoid one of three given holes, which gives the factor $3$.
+
+(c) By Theorem~\ref{thm:disjoint} the $n$ classes have pairwise disjoint simple closed representatives. Count them as in (b).
+\end{proof}
+{\sloppy In Lean: (a) is \lean{width_class_le} and \lean{HoledDomain.pathWidth_le}, (b) is \lean{HoledDomain.width_narrow_le}, (c) is \lean{HoledDomain.card_wide_le}.\par}
+
+\begin{theorem}[Stable system, \stL{} in general form; after~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
+Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as above, with $p\ge3$, there is $t_0\le27p$ such that the set $\mathcal A$ of the nontrivial classes with $\hat\W_{D_{t_0}\setminus\mathcal C}>M_{t_0}$ has these properties.
 \begin{enumerate}
-\item[(i)] It has at most $9p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
-\item[(ii)] It is invariant in the sense of Section~\ref{ssec:settle}.
-\item[(iii)] The horizontal arcs in $D_{t_0}\setminus\mathcal C$ that do not belong to classes of $\mathcal A$ have width at most $C(p)$.
+\item[(i)] It has at most $27p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
+\item[(ii)] It is invariant in the sense of Section~\ref{ssec:settle}: every class of $\mathcal A$ contains a simple closed arc in $D_{t_0+1}\setminus\mathcal C$ such that each piece of it at the time $1$ is trivial, or its image is not trivial and belongs to a class of $\mathcal A$.
+\item[(iii)] The simple closed arcs in $D_{t_0}\setminus\mathcal C$ that are not trivial and do not belong to classes of $\mathcal A$ have width at most $27p(M_{t_0}+81\pi)$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Let $M_0$ be a large absolute constant. By Theorem~\ref{thm:noncross} two classes of width more than $M_0$ are unlinked, and by Theorem~\ref{thm:linear} there are at most $7p+2p$ of them. Put $\mathcal A_t=\{\alpha:w_t(\alpha)>M_t\}$. As $w_t(\alpha)$ decreases and $M_t$ increases with $t$, $\mathcal A_0\supset\mathcal A_1\supset\cdots$. So there is $t_0\le9p$ with $\mathcal A_{t_0}=\mathcal A_{t_0+1}$. This gives (i), and (iii) follows from Theorem~\ref{thm:linear} and its version for loops: the arcs outside of $9p$ classes have width $C(p)$, and each of these classes that is not in $\mathcal A$ has width at most $M_{t_0}$.
+(i) and (iii) are Lemma~\ref{lem:hatw} and Theorem~\ref{thm:noncross}. Write $Y_t=D_t\setminus\mathcal C$.
 
-For (ii) let $\alpha\in\mathcal A=\mathcal A_{t_0+1}$. Suppose that every arc of $\alpha$ in $D_{t_0+1}$ has a piece at the time $1$ that is not trivial and whose image is not in a class of $\mathcal A=\mathcal A_{t_0}$. These pieces are simple arcs in $D_{t_0+1}\setminus g^{-1}(\mathcal C)$, a domain with at most $2p$ holes. Up to a family of width $C(p)$ they are in at most $18p$ classes $\beta$. If $\beta_*\notin\mathcal A_{t_0}$, the width of $\beta$ is at most $M_{t_0}+C$ by Lemma~\ref{lem:pieces}. So $w_{t_0+1}(\alpha)\le18p(M_{t_0}+C)+C(p)$. If the constants are chosen with
-\[M_{t+1}>18p(M_t+C)+C(p),\]
-this contradicts $\alpha\in\mathcal A_{t_0+1}$. So $\alpha$ contains an arc all of whose pieces are trivial or have images in $\mathcal A$.
+\emph{The time $t_0$.} We look for $t\le27p$ such that every nontrivial class of $Y_t$ with $\hat\W_{Y_t}>M_t$ contains a path in $Y_{t+1}$ with $\hat\W_{Y_{t+1}}>M_{t+1}$. Suppose that there is none. Then for every $t\le27p$ there is a path $\delta_t$ in $Y_t$ with $\hat\W_{Y_t}(\delta_t)>M_t$, and no path of its class in $Y_{t+1}$ has $\hat\W_{Y_{t+1}}>M_{t+1}$. Let $s<t$. The path $\delta_t$ is in $Y_{s+1}$, and by Lemma~\ref{lem:pieces}(a) $\hat\W_{Y_{s+1}}(\delta_t)\ge\hat\W_{Y_t}(\delta_t)>M_t\ge M_{s+1}$. So $\delta_t$ is not of the class of $\delta_s$. Hence the $27p+1$ classes of the $\delta_t$ are different, and in $Y_0$ all have width more than $M_0$. This contradicts Lemma~\ref{lem:hatw}(c).
+
+\emph{Good arcs.} Let $\alpha\in\mathcal A$, $t=t_0$. By the choice of $t$ there is a path $\delta$ of the class $\alpha$ in $Y_{t+1}$ with $\hat\W_{Y_{t+1}}(\delta)>M_{t+1}$. Suppose that every simple closed arc of the class of $\delta$ in $Y_{t+1}$ has a piece $\beta$ at the time $1$ that is not trivial and with $\hat\W_{Y_t}(g\circ\beta)\le M_t$. The pieces are simple closed arcs in $D_{t+1}\setminus g^{-1}(\mathcal C)$, a domain with at most $2p$ holes, and $\hat\W(\beta)\le M_t$ there by Lemma~\ref{lem:pieces}(b). By Lemma~\ref{lem:hatw}(b) they have width at most $54p(M_t+81\pi)$. With Lemma~\ref{lem:hatw}(a), $\hat\W_{Y_{t+1}}(\delta)\le54p(M_t+81\pi)+C\le M_{t+1}$, a contradiction.
+
+\emph{Images are not trivial.} Let the image of the piece $\beta$ be trivial (\stL{} \lean{trivial_of_image}). Then a lift of $\beta$ begins and ends at one mark $I$ for $Q$. The points of a small collar of $I$ are mapped by $Q'$ close to $g^{-1}(C_a)$, a finite union of islands; the image of the collar is connected, so it is close to one island. So $\beta$ begins and ends at this island, and a small collar of $I$ is in one collar for $Q'$, in which $\beta$ begins and ends. So $\beta$ is trivial.
 \end{proof}
+\begin{remark}
+In Lean the theorem is \lean{exists_stable_system}. It is proved for any decreasing sequence of domains $Y_t$ with $k$ holes, and coverings $f\colon Y'_t\to Y_t$ with $k'$ holes, for a continuous map $f$ of the plane, under these hypotheses: all holes have rings; from every point of $Y_s\setminus Y_t$ one can go to the boundary of $Y_s$ in this set; $Y_t$ contains the points of $Y_s$ near the holes; the holes of $Y'_t$ are the components of the preimages of the holes. That $D_t\setminus\mathcal C$ satisfies them is elementary, and is \stP{} for now. An earlier version of the proof used Lemma~\ref{lem:selfcross}; it is not needed.
+\end{remark}
 Invariance is a property of the classes. It can be applied any number of times, although an individual arc of $\alpha$ need not have good pieces at all times.
 \begin{lemma}[Good arcs, \stP]\label{lem:good}
 Let $r\ge0$ and $t\ge t_0+r$. The arcs of the classes of $\mathcal A$ in $D_t\setminus\mathcal C$ that have a piece at the time $r$ that is not trivial and whose image does not belong to $\mathcal A$ have width at most $C(p,r)$.
 \end{lemma}
 \begin{proof}
-The images are in $D_{t-r}\subset D_{t_0}$. As in the last proof the pieces are in at most $9p2^r$ classes, each of width at most $M_{t_0}+C$, up to a family of width $C(p,r)$.
+The images are in $D_{t-r}\subset D_{t_0}$. As in the last proof the pieces have $\hat\W\le M_{t_0}$, and there are at most $p2^r$ holes, so the pieces have width at most $27p2^r(M_{t_0}+81\pi)$.
 \end{proof}
 We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
 
