@@ -22,3 +22,9 @@ Seen, not read: *Rigidity of the attractor of neutral renormalization*, [2609.37
 1. **Theorem 3.9 of 2601.21905**, for the plane minus finitely many full compact sets. Needed: the width of a quadrilateral against the length of the thin part of a geodesic (Lemma 3.1 there), a fundamental polygon with Gauss-Bonnet from Tau Ceti, and disjoint discs. The error may depend on the number of holes in any way.
 2. **The inequality `2 ∑ W_{ij} ≤ ∑ W_i`**, after a correction of each width: disjoint rectangles (Lemma 3.3 there, "square buffers").
 3. **Transformation rules** (Lemma 3.12 there) in the language of `ArcWidth.lean`; for conformal maps and maps of bounded degree they are there.
+
+### Two ways to Theorem 3.9 (2026-12-28)
+
+* **Hyperbolic area**, as in the paper. The hard part in Lean is a fundamental polygon with a bounded number of sides for the plane without `n` continua. Gauss-Bonnet for the polygon is in Tau Ceti.
+* **Tripods**, without hyperbolic geometry (own idea, not checked in full). A thick point of the domain is one that can be joined, inside the domain and at a bounded cost, to three different holes. Three disjoint tripods to the same three holes would draw `K_{3,3}` in the plane, so there are at most two for each triple of holes, and the thick part is bounded by the number of holes. The tripods must lie in the domain: discs that meet three holes are not enough, as three parallel segments show. Needed:
+  that `K_{3,3}` is not planar, for connected sets; and that between thick points the domain is a rectangle between two holes. The error depends on the number of holes in a worse way, which does not matter for bounded types.

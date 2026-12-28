@@ -90,6 +90,7 @@ MAIN = {
     "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.RingSystem.width_above_le_of_petals": "Wave Lemma for petals",
     "MLC.Qc.exists_hybrid": "straightening of quadratic-like maps",
+    "MLC.Qc.exists_level_covers": "annular covers of the levels",
     "MLC.Waves.thin_thick": "thin-thick decomposition for a marked line",
     "MLC.Qc.Thick.exists_ring_width": "a ring around a small Julia set",
     "MLC.Qc.exists_separated_rings": "separated rings of all levels",
