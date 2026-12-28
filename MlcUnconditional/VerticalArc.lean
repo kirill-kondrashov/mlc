@@ -122,6 +122,70 @@ structure ArcSystem {α ι : Type*} (Q : ℂ → ℂ) (K : ι → Set ℂ) (L M 
   first : ∀ a, x a ∈ limitSet Q (K (h a))
   second : ∀ a, y a ∈ limitSet Q (K (h' a))
 
+/-- **A component that comes near an arc comes near the holes at both ends.** -/
+theorem ArcSystem.near_ends {α ι : Type*} [Finite α] [Finite ι] {K : ι → Set ℂ} {L M : α → Seg} {x y : α → ℝ} {h h' : α → ι} (hQ : DifferentiableOn ℂ Q upper) (hd : ∀ v ∈ upper, deriv Q v ≠ 0) (S : ArcSystem Q K L M x y h h')
+    (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hQK : ∀ v ∈ upper, ∀ i, Q v ∉ K i) (a : α) (ha : (closure (connectedComponentIn ((⋃ i, K i) ∪ ⋃ a, Q '' geod (x a) (y a))ᶜ w) ∩ Q '' geod (x a) (y a)).Nonempty) :
+    (closure (connectedComponentIn ((⋃ i, K i) ∪ ⋃ a, Q '' geod (x a) (y a))ᶜ w) ∩ K (h a)).Nonempty ∧ (closure (connectedComponentIn ((⋃ i, K i) ∪ ⋃ a, Q '' geod (x a) (y a))ᶜ w) ∩ K (h' a)).Nonempty := by
+  set H := ⋃ i, K i with hH
+  set F := H ∪ ⋃ a, Q '' geod (x a) (y a) with hF
+  have hQc := hQ.continuousOn
+  have hHc : IsCompact H := isCompact_iUnion hK
+  have harc : ∀ a, IsCompact (Q '' geod (x a) (y a) ∪ (K (h a) ∪ K (h' a))) := fun a => isCompact_arc_union hQc (hK _) (hK _) (hKn _) (hKn _) (S.first a) (S.second a)
+  have hFc : IsCompact F := by
+    have : F = H ∪ ⋃ a, (Q '' geod (x a) (y a) ∪ (K (h a) ∪ K (h' a))) := by
+      refine Subset.antisymm (union_subset_union_right _ (iUnion_mono fun a => subset_union_left)) (union_subset subset_union_left (iUnion_subset fun a => union_subset ?_ ?_))
+      · exact (subset_iUnion (fun a => Q '' geod (x a) (y a)) a).trans subset_union_right
+      · exact (union_subset (subset_iUnion K _) (subset_iUnion K _)).trans subset_union_left
+    rw [this]; exact hHc.union (isCompact_iUnion harc)
+  -- the other parts of `F` stay away from the arc
+  have hiso : ∀ v ∈ geod (x a) (y a), ∀ᶠ u in 𝓝 v, u ∈ upper → Q u ∈ F → u ∈ geod (x a) (y a) := by
+    intro v hv
+    have hQv : ContinuousAt Q v := hQc.continuousAt (isOpen_upper.mem_nhds hv.1)
+    have hself : ∀ᶠ u in 𝓝 v, u ∈ upper → Q u ∈ Q '' geod (x a) (y a) → u ∈ geod (x a) (y a) := by
+      -- the second arc is empty here
+      have he : geod (x a) (x a) = ∅ := eq_empty_of_forall_notMem fun u hu => by
+        have h1 : 0 < u.im := hu.1
+        have h2 := hu.2
+        nlinarith [mul_self_nonneg (u.re - x a), pow_pos h1 2]
+      have hpos : ∀ i, 0 < infDist (Q v) (K i) := fun i => ((hK i).isClosed.notMem_iff_infDist_pos (hKn i)).1 (hQK v hv.1 i)
+      have h1 := eventually_perp hQ hd (x₂ := x a) (y₂ := x a) (S.inj a) (by rw [he, image_empty]; exact disjoint_empty _) hv (by
+        rintro e (rfl | rfl | rfl | rfl)
+        exacts [⟨_, S.first a, hpos _⟩, ⟨_, S.second a, hpos _⟩, ⟨_, S.first a, hpos _⟩, ⟨_, S.first a, hpos _⟩])
+      filter_upwards [h1] with u hu huu huA using hu huu (.inl huA)
+    have hother : ∀ᶠ u in 𝓝 v, Q u ∉ H ∪ ⋃ b ∈ {b | b ≠ a}, (Q '' geod (x b) (y b) ∪ (K (h b) ∪ K (h' b))) := by
+      refine hQv.eventually ((hHc.isClosed.union (Set.Finite.isClosed_biUnion (toFinite _) fun b _ => (harc b).isClosed)).isOpen_compl.mem_nhds ?_)
+      rintro (h1 | h1)
+      · obtain ⟨i, hi⟩ := mem_iUnion.1 h1; exact hQK v hv.1 i hi
+      · obtain ⟨b, hb, h1 | h1 | h1⟩ := mem_iUnion₂.1 h1
+        · exact disjoint_left.1 (S.disj b a hb) h1 ⟨v, hv, rfl⟩
+        · exact hQK v hv.1 _ h1
+        · exact hQK v hv.1 _ h1
+    filter_upwards [hself, hother] with u h1 h2 huu huF
+    rcases huF with h3 | h3
+    · exact absurd (.inl h3) h2
+    · obtain ⟨b, hb⟩ := mem_iUnion.1 h3
+      by_cases hba : b = a
+      · subst hba; exact h1 huu hb
+      · exact absurd (.inr (mem_iUnion₂.2 ⟨b, hba, .inl hb⟩)) h2
+  have hsub : Q '' geod (x a) (y a) ⊆ F := (subset_iUnion (fun a => Q '' geod (x a) (y a)) a).trans subset_union_right
+  refine ⟨near_hole hQ hd (S.perp a) (hK _) (hKn _) (S.first a) hiso hsub ha, ?_⟩
+  refine near_hole hQ hd (S.perp a).symm (hK _) (hKn _) (S.second a) ?_ (by rw [geod_symm]; exact hsub) (by rw [geod_symm]; exact ha)
+  rw [geod_symm]; exact hiso
+
+lemma ArcSystem.isCompact {α ι : Type*} [Finite α] [Finite ι] {K : ι → Set ℂ} {L M : α → Seg} {x y : α → ℝ} {h h' : α → ι} (hQ : DifferentiableOn ℂ Q upper) (S : ArcSystem Q K L M x y h h') (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) : IsCompact ((⋃ i, K i) ∪ ⋃ a, Q '' geod (x a) (y a)) := by
+  set H := ⋃ i, K i with hH
+  set F := H ∪ ⋃ a, Q '' geod (x a) (y a) with hF
+  have hQc := hQ.continuousOn
+  have hHc : IsCompact H := isCompact_iUnion hK
+  have harc : ∀ a, IsCompact (Q '' geod (x a) (y a) ∪ (K (h a) ∪ K (h' a))) := fun a => isCompact_arc_union hQc (hK _) (hK _) (hKn _) (hKn _) (S.first a) (S.second a)
+  have hFc : IsCompact F := by
+    have : F = H ∪ ⋃ a, (Q '' geod (x a) (y a) ∪ (K (h a) ∪ K (h' a))) := by
+      refine Subset.antisymm (union_subset_union_right _ (iUnion_mono fun a => subset_union_left)) (union_subset subset_union_left (iUnion_subset fun a => union_subset ?_ ?_))
+      · exact (subset_iUnion (fun a => Q '' geod (x a) (y a)) a).trans subset_union_right
+      · exact (union_subset (subset_iUnion K _) (subset_iUnion K _)).trans subset_union_left
+    rw [this]; exact hHc.union (isCompact_iUnion harc)
+  exact hFc
+
 /-- **Every component comes near a hole**, in particular the one outside. -/
 theorem exists_near_hole {α ι : Type*} [Finite α] [Finite ι] {K : ι → Set ℂ} {L M : α → Seg} {x y : α → ℝ} {h h' : α → ι} (hQ : DifferentiableOn ℂ Q upper) (hd : ∀ v ∈ upper, deriv Q v ≠ 0) (S : ArcSystem Q K L M x y h h')
     (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hQK : ∀ v ∈ upper, ∀ i, Q v ∉ K i) (i₁ : ι) (hw : w ∉ (⋃ i, K i) ∪ ⋃ a, Q '' geod (x a) (y a)) :
@@ -154,37 +218,7 @@ theorem exists_near_hole {α ι : Type*} [Finite α] [Finite ι] {K : ι → Set
   · obtain ⟨i, hi⟩ := mem_iUnion.1 hzH
     exact (hno i).subset ⟨hz, hi⟩
   obtain ⟨a, ha⟩ := mem_iUnion.1 hzA
-  -- the other parts of `F` stay away from the arc
-  have hiso : ∀ v ∈ geod (x a) (y a), ∀ᶠ u in 𝓝 v, u ∈ upper → Q u ∈ F → u ∈ geod (x a) (y a) := by
-    intro v hv
-    have hQv : ContinuousAt Q v := hQc.continuousAt (isOpen_upper.mem_nhds hv.1)
-    have hself : ∀ᶠ u in 𝓝 v, u ∈ upper → Q u ∈ Q '' geod (x a) (y a) → u ∈ geod (x a) (y a) := by
-      -- the second arc is empty here
-      have he : geod (x a) (x a) = ∅ := eq_empty_of_forall_notMem fun u hu => by
-        have h1 : 0 < u.im := hu.1
-        have h2 := hu.2
-        nlinarith [mul_self_nonneg (u.re - x a), pow_pos h1 2]
-      have hpos : ∀ i, 0 < infDist (Q v) (K i) := fun i => ((hK i).isClosed.notMem_iff_infDist_pos (hKn i)).1 (hQK v hv.1 i)
-      have h1 := eventually_perp hQ hd (x₂ := x a) (y₂ := x a) (S.inj a) (by rw [he, image_empty]; exact disjoint_empty _) hv (by
-        rintro e (rfl | rfl | rfl | rfl)
-        exacts [⟨_, S.first a, hpos _⟩, ⟨_, S.second a, hpos _⟩, ⟨_, S.first a, hpos _⟩, ⟨_, S.first a, hpos _⟩])
-      filter_upwards [h1] with u hu huu huA using hu huu (.inl huA)
-    have hother : ∀ᶠ u in 𝓝 v, Q u ∉ H ∪ ⋃ b ∈ {b | b ≠ a}, (Q '' geod (x b) (y b) ∪ (K (h b) ∪ K (h' b))) := by
-      refine hQv.eventually ((hHc.isClosed.union (Set.Finite.isClosed_biUnion (toFinite _) fun b _ => (harc b).isClosed)).isOpen_compl.mem_nhds ?_)
-      rintro (h1 | h1)
-      · obtain ⟨i, hi⟩ := mem_iUnion.1 h1; exact hQK v hv.1 i hi
-      · obtain ⟨b, hb, h1 | h1 | h1⟩ := mem_iUnion₂.1 h1
-        · exact disjoint_left.1 (S.disj b a hb) h1 ⟨v, hv, rfl⟩
-        · exact hQK v hv.1 _ h1
-        · exact hQK v hv.1 _ h1
-    filter_upwards [hself, hother] with u h1 h2 huu huF
-    rcases huF with h3 | h3
-    · exact absurd (.inl h3) h2
-    · obtain ⟨b, hb⟩ := mem_iUnion.1 h3
-      by_cases hba : b = a
-      · subst hba; exact h1 huu hb
-      · exact absurd (.inr (mem_iUnion₂.2 ⟨b, hba, .inl hb⟩)) h2
-  exact (hno (h a)).subset (near_hole hQ hd (S.perp a) (hK _) (hKn _) (S.first a) hiso ((subset_iUnion (fun a => Q '' geod (x a) (y a)) a).trans subset_union_right) ⟨z, hz, ha⟩).some_mem
+  exact (hno (h a)).subset (S.near_ends hQ hd hK hKn hQK a ⟨z, hz, ha⟩).1.some_mem
 
 end
 

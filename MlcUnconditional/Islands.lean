@@ -8,6 +8,7 @@ import Mlc.Research.Wave.WV1Hull
 
 For stage 7 of `docs/plans/bounded_satellites.md`; the islands of `docs/independent`, Sections 9 and 11. No code of Kurik, no result of Jaswal.
 
+* `outer F`: the unbounded component of the complement of a compact set. **`preimage_outer`**: its preimage under `f_c` is the outer component of the preimage; `touches_preimage`: what comes near it has preimages that come near it.
 * `isPreconnected_compl_preimage`: the preimage of a compact set with connected complement under `f_c` has connected complement.
 * `isPreconnected_compl_of_union`: one of two disjoint continua whose union does not separate the plane does not separate it.
 * **`exists_two_islands`**: the preimage of a full continuum without the critical value consists of two disjoint full continua, each of which is mapped onto it.
@@ -37,66 +38,68 @@ lemma exists_fc_eq (c w : ℂ) : ∃ z, fc c z = w := by
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (w - c) (n := 2) (by norm_num)
   exact ⟨z, by rw [fc_eq, hz]; ring⟩
 
-/-- **The preimage does not separate the plane.** -/
-theorem isPreconnected_compl_preimage (hK : IsCompact K) (hKf : IsPreconnected Kᶜ) : IsPreconnected (fc c ⁻¹' K)ᶜ := by
+/-- `f_c` is an open map. -/
+lemma isOpen_image_fc {U : Set ℂ} (hU : IsOpen U) : IsOpen (fc c '' U) := by
+  have hd : Differentiable ℂ (fc c) := by unfold fc; fun_prop
+  have han : AnalyticOnNhd ℂ (fc c) univ := hd.differentiableOn.analyticOnNhd isOpen_univ
+  rcases han.is_constant_or_isOpen isPreconnected_univ with ⟨w, hw⟩ | h
+  · -- the map is not constant
+    exfalso
+    have hfin : {v : ℂ | fc c v = w}.Finite := by
+      have := encard_iterate_le c 1 w
+      exact finite_of_encard_le_coe this
+    exact infinite_univ (hfin.subset fun v _ => hw v (mem_univ v))
+  · exact h U (subset_univ _) hU
+
+/-- **A bounded component of the complement of the preimage is mapped onto a component of the complement.** -/
+theorem subset_image_component (hK : IsCompact K) {z : ℂ} (hz : z ∈ (fc c ⁻¹' K)ᶜ) (hb : Bornology.IsBounded (connectedComponentIn (fc c ⁻¹' K)ᶜ z)) : connectedComponentIn Kᶜ (fc c z) ⊆ fc c '' connectedComponentIn (fc c ⁻¹' K)ᶜ z := by
   set S := fc c ⁻¹' K with hS
   have hSc : IsCompact S := isCompact_preimage_fc hK
-  obtain ⟨R, hR⟩ := hSc.isBounded.exists_norm_le
+  set U := connectedComponentIn Sᶜ z with hU
+  have hUo : IsOpen U := hSc.isClosed.isOpen_compl.connectedComponentIn
+  have hzU : z ∈ U := mem_connectedComponentIn hz
+  have hUs : U ⊆ Sᶜ := connectedComponentIn_subset _ _
+  have hopen : IsOpen (fc c '' U) := isOpen_image_fc hUo
+  have hcl : fc c '' U = fc c '' closure U ∩ Kᶜ := by
+    refine Subset.antisymm ?_ ?_
+    · rintro _ ⟨v, hv, rfl⟩; exact ⟨⟨v, subset_closure hv, rfl⟩, hUs hv⟩
+    · rintro _ ⟨⟨v, hv, rfl⟩, hvK⟩
+      refine ⟨v, ?_, rfl⟩
+      -- a point of the closure that is not in `S` is in the component
+      have hvS : v ∈ Sᶜ := hvK
+      have h1 : connectedComponentIn Sᶜ v ∈ 𝓝 v := hSc.isClosed.isOpen_compl.connectedComponentIn.mem_nhds (mem_connectedComponentIn hvS)
+      obtain ⟨u, hu1, hu2⟩ := mem_closure_iff_nhds.1 hv _ h1
+      rw [hU, connectedComponentIn_eq hu2, ← connectedComponentIn_eq hu1]
+      exact mem_connectedComponentIn hvS
+  have hcc : IsCompact (fc c '' closure U) := (hb.isCompact_closure).image (continuous_fc' c)
+  have hsub : connectedComponentIn Kᶜ (fc c z) ⊆ Kᶜ := connectedComponentIn_subset _ _
+  by_contra hno
+  obtain ⟨w, hw, hwU⟩ := not_subset.1 hno
+  have hzc : fc c z ∈ connectedComponentIn Kᶜ (fc c z) := mem_connectedComponentIn (show fc c z ∈ Kᶜ from hz)
+  obtain ⟨x, hx, hx1, hx2⟩ := (isPreconnected_connectedComponentIn (F := Kᶜ) (x := fc c z)) (fc c '' U) (fc c '' closure U)ᶜ hopen hcc.isClosed.isOpen_compl (fun x hx => by
+    by_cases h : x ∈ fc c '' closure U
+    · left; rw [hcl]; exact ⟨h, hsub hx⟩
+    · exact .inr h) ⟨_, hzc, mem_image_of_mem _ hzU⟩ ⟨w, hw, fun h => hwU (by rw [hcl]; exact ⟨h, hsub hw⟩)⟩
+  exact hx2 (image_mono subset_closure hx1)
+
+/-! ### The outer component -/
+
+/-- The unbounded component of the complement. -/
+def outer (F : Set ℂ) : Set ℂ := {z | z ∈ Fᶜ ∧ ¬ Bornology.IsBounded (connectedComponentIn Fᶜ z)}
+
+lemma outer_subset (F : Set ℂ) : outer F ⊆ Fᶜ := fun _ h => h.1
+
+/-- **There is only one unbounded component.** -/
+theorem outer_eq (hK : IsCompact K) {z : ℂ} (hz : z ∈ outer K) : connectedComponentIn Kᶜ z = outer K := by
+  obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
   set R' := max R 0 with hR'
   have hE : IsPreconnected {w : ℂ | R' < ‖w‖} := MLC.Research.WV1.isPreconnected_exterior (le_max_right _ _)
-  have hES : {w : ℂ | R' < ‖w‖} ⊆ Sᶜ := fun w hw h => absurd (hR w h) (not_le.2 ((le_max_left _ _).trans_lt hw))
-  -- every component is unbounded
-  have hunb : ∀ z ∈ Sᶜ, ¬ Bornology.IsBounded (connectedComponentIn Sᶜ z) := by
-    intro z hz hb
-    set U := connectedComponentIn Sᶜ z with hU
-    have hUo : IsOpen U := hSc.isClosed.isOpen_compl.connectedComponentIn
-    have hzU : z ∈ U := mem_connectedComponentIn hz
-    have hUs : U ⊆ Sᶜ := connectedComponentIn_subset _ _
-    have hopen : IsOpen (fc c '' U) := by
-      have hd : Differentiable ℂ (fc c) := by unfold fc; fun_prop
-      have han : AnalyticOnNhd ℂ (fc c) univ := hd.differentiableOn.analyticOnNhd isOpen_univ
-      rcases (han.mono (subset_univ U)).is_constant_or_isOpen isPreconnected_connectedComponentIn with ⟨w, hw⟩ | h
-      · -- the map is not constant
-        exfalso
-        have hinf : U.Infinite := by
-          obtain ⟨r, hr, h1⟩ := Metric.isOpen_iff.1 hUo z hzU
-          exact (infinite_of_mem_nhds z (ball_mem_nhds z hr)).mono h1
-        have hfin : {v : ℂ | fc c v = w}.Finite := by
-          have := encard_iterate_le c 1 w
-          exact finite_of_encard_le_coe this
-        exact hinf (hfin.subset fun v hv => hw v hv)
-      · exact h U Subset.rfl hUo
-    have hcl : fc c '' U = fc c '' closure U ∩ Kᶜ := by
-      refine Subset.antisymm ?_ ?_
-      · rintro _ ⟨v, hv, rfl⟩; exact ⟨⟨v, subset_closure hv, rfl⟩, hUs hv⟩
-      · rintro _ ⟨⟨v, hv, rfl⟩, hvK⟩
-        refine ⟨v, ?_, rfl⟩
-        -- a point of the closure that is not in `S` is in the component
-        have hvS : v ∈ Sᶜ := hvK
-        have h1 : connectedComponentIn Sᶜ v ∈ 𝓝 v := hSc.isClosed.isOpen_compl.connectedComponentIn.mem_nhds (mem_connectedComponentIn hvS)
-        obtain ⟨u, hu1, hu2⟩ := mem_closure_iff_nhds.1 hv _ h1
-        rw [hU, connectedComponentIn_eq hu2, ← connectedComponentIn_eq hu1]
-        exact mem_connectedComponentIn hvS
-    have hcc : IsCompact (fc c '' closure U) := (hb.isCompact_closure).image (continuous_fc' c)
-    -- so the image is everything
-    have hall : Kᶜ ⊆ fc c '' U := by
-      by_contra hno
-      obtain ⟨w, hw, hwU⟩ := not_subset.1 hno
-      obtain ⟨x, hx, hx1, hx2⟩ := hKf (fc c '' U) (fc c '' closure U)ᶜ hopen hcc.isClosed.isOpen_compl (fun x hx => by
-        by_cases h : x ∈ fc c '' closure U
-        · left; rw [hcl]; exact ⟨h, hx⟩
-        · exact .inr h) ⟨_, hUs hzU, mem_image_of_mem _ hzU⟩ ⟨w, hw, fun h => hwU (by rw [hcl]; exact ⟨h, hw⟩)⟩
-      exact hx2 (image_mono subset_closure hx1)
-    -- but the complement of `K` is not bounded
-    have h1 : Bornology.IsBounded (univ : Set ℂ) := by
-      rw [← union_compl_self K]; exact hK.isBounded.union ((hcc.isBounded.subset (image_mono subset_closure)).subset hall)
-    exact NormedSpace.unbounded_univ ℝ ℂ h1
-  refine isPreconnected_of_forall_pair fun p hp q hq => ?_
-  have key : ∀ z ∈ Sᶜ, {w : ℂ | R' < ‖w‖} ⊆ connectedComponentIn Sᶜ z := fun z hz => by
-    have : ∃ w ∈ connectedComponentIn Sᶜ z, R' < ‖w‖ := by
+  have hES : {w : ℂ | R' < ‖w‖} ⊆ Kᶜ := fun w hw h => absurd (hR w h) (not_le.2 ((le_max_left _ _).trans_lt hw))
+  have key : ∀ z ∈ outer K, {w : ℂ | R' < ‖w‖} ⊆ connectedComponentIn Kᶜ z := fun z hz => by
+    have : ∃ w ∈ connectedComponentIn Kᶜ z, R' < ‖w‖ := by
       by_contra hno
       push Not at hno
-      exact hunb z hz (isBounded_iff_forall_norm_le.2 ⟨R', hno⟩)
+      exact hz.2 (isBounded_iff_forall_norm_le.2 ⟨R', hno⟩)
     obtain ⟨w, hw, hwR⟩ := this
     rw [connectedComponentIn_eq hw]
     exact hE.subset_connectedComponentIn hwR hES
@@ -104,9 +107,77 @@ theorem isPreconnected_compl_preimage (hK : IsCompact K) (hKf : IsPreconnected K
     have : (0 : ℝ) ≤ R' := le_max_right _ _
     show R' < ‖((R' + 1 : ℝ) : ℂ)‖
     rw [norm_real, Real.norm_of_nonneg (by linarith)]; linarith
-  refine ⟨connectedComponentIn Sᶜ p, connectedComponentIn_subset _ _, mem_connectedComponentIn hp, ?_, isPreconnected_connectedComponentIn⟩
-  rw [connectedComponentIn_eq (key p hp hne), ← connectedComponentIn_eq (key q hq hne)]
-  exact mem_connectedComponentIn hq
+  ext w; constructor
+  · intro hw
+    refine ⟨connectedComponentIn_subset _ _ hw, ?_⟩
+    rw [← connectedComponentIn_eq hw]; exact hz.2
+  · intro hw
+    rw [connectedComponentIn_eq (key z hz hne), ← connectedComponentIn_eq (key w hw hne)]
+    exact mem_connectedComponentIn hw.1
+
+lemma outer_nonempty (hK : IsCompact K) : (outer K).Nonempty := by
+  obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
+  set R' := max R 0 with hR'
+  have hR0 : (0 : ℝ) ≤ R' := le_max_right _ _
+  have hE : IsPreconnected {w : ℂ | R' < ‖w‖} := MLC.Research.WV1.isPreconnected_exterior hR0
+  have hES : {w : ℂ | R' < ‖w‖} ⊆ Kᶜ := fun w hw h => absurd (hR w h) (not_le.2 ((le_max_left _ _).trans_lt hw))
+  have hn : ∀ r : ℝ, 0 ≤ r → ‖(r : ℂ)‖ = r := fun r hr => by rw [norm_real, Real.norm_of_nonneg hr]
+  have hne : (((R' + 1 : ℝ) : ℂ)) ∈ {w : ℂ | R' < ‖w‖} := by show R' < ‖((R' + 1 : ℝ) : ℂ)‖; rw [hn _ (by linarith)]; linarith
+  refine ⟨_, hES hne, fun hb => ?_⟩
+  obtain ⟨B, hB⟩ := (hb.subset (hE.subset_connectedComponentIn hne hES)).exists_norm_le
+  have hm : (0 : ℝ) ≤ max B R' := hR0.trans (le_max_right _ _)
+  have := hB (((max B R' + 1 : ℝ) : ℂ)) (by show R' < ‖((max B R' + 1 : ℝ) : ℂ)‖; rw [hn _ (by linarith)]; linarith [le_max_right B R'])
+  rw [hn _ (by linarith)] at this; linarith [le_max_left B R']
+
+lemma isOpen_outer (hK : IsCompact K) : IsOpen (outer K) := by
+  obtain ⟨z, hz⟩ := outer_nonempty hK
+  rw [← outer_eq hK hz]; exact hK.isClosed.isOpen_compl.connectedComponentIn
+
+lemma isPreconnected_outer (hK : IsCompact K) : IsPreconnected (outer K) := by
+  obtain ⟨z, hz⟩ := outer_nonempty hK
+  rw [← outer_eq hK hz]; exact isPreconnected_connectedComponentIn
+
+lemma not_isBounded_outer (hK : IsCompact K) : ¬ Bornology.IsBounded (outer K) := by
+  obtain ⟨z, hz⟩ := outer_nonempty hK
+  rw [← outer_eq hK hz]; exact hz.2
+
+/-- A set with connected complement has only the outer component. -/
+lemma outer_eq_compl (hK : IsCompact K) (hKf : IsPreconnected Kᶜ) : outer K = Kᶜ := by
+  obtain ⟨z, hz⟩ := outer_nonempty hK
+  rw [← outer_eq hK hz]
+  exact (connectedComponentIn_subset _ _).antisymm (hKf.subset_connectedComponentIn hz.1 Subset.rfl)
+
+/-- **The preimage of the outer component is the outer component of the preimage.** -/
+theorem preimage_outer (hK : IsCompact K) : fc c ⁻¹' outer K = outer (fc c ⁻¹' K) := by
+  ext z; constructor
+  · intro hz
+    refine ⟨hz.1, fun hb => ?_⟩
+    exact hz.2 (((hb.isCompact_closure.image (continuous_fc' c)).isBounded.subset (image_mono subset_closure)).subset (subset_image_component hK hz.1 hb))
+  · intro hz
+    refine ⟨hz.1, fun hb => ?_⟩
+    -- the preimage of a bounded set is bounded
+    have h1 := isBounded_preimage_iterate_fc c 1 hb
+    rw [Function.iterate_one] at h1
+    refine hz.2 (h1.subset fun w hw => ?_)
+    have h2 : IsPreconnected (fc c '' connectedComponentIn (fc c ⁻¹' K)ᶜ z) := isPreconnected_connectedComponentIn.image _ (continuous_fc' c).continuousOn
+    exact h2.subset_connectedComponentIn ⟨z, mem_connectedComponentIn hz.1, rfl⟩ (by
+      rintro _ ⟨v, hv, rfl⟩
+      have h3 : v ∈ (fc c ⁻¹' K)ᶜ := connectedComponentIn_subset _ _ hv
+      exact h3) ⟨w, hw, rfl⟩
+
+/-- **A set that comes near the outer component has preimages that come near the outer component of the preimage.** -/
+theorem touches_preimage (hK : IsCompact K) {A B : Set ℂ} (hAB : fc c '' A = B) (h : (closure (outer K) ∩ B).Nonempty) : (closure (outer (fc c ⁻¹' K)) ∩ A).Nonempty := by
+  obtain ⟨x, hx, hxB⟩ := h
+  rw [← hAB] at hxB
+  obtain ⟨y, hy, rfl⟩ := hxB
+  refine ⟨y, mem_closure_iff.2 fun O hO hyO => ?_, hy⟩
+  obtain ⟨_, ⟨w, hw, rfl⟩, hw'⟩ := mem_closure_iff.1 hx _ (isOpen_image_fc (c := c) hO) ⟨y, hyO, rfl⟩
+  exact ⟨w, hw, by rw [← preimage_outer hK]; exact hw'⟩
+
+/-- **The preimage does not separate the plane.** -/
+theorem isPreconnected_compl_preimage (hK : IsCompact K) (hKf : IsPreconnected Kᶜ) : IsPreconnected (fc c ⁻¹' K)ᶜ := by
+  have h : outer (fc c ⁻¹' K) = (fc c ⁻¹' K)ᶜ := by rw [← preimage_outer hK, outer_eq_compl hK hKf]; rfl
+  rw [← h]; exact isPreconnected_outer (isCompact_preimage_fc hK)
 
 /-- **One of two disjoint continua** whose union does not separate the plane does not separate it. -/
 theorem isPreconnected_compl_of_union {A B : Set ℂ} (hB : IsCompact B) (hBc : IsPreconnected B) (hA : IsCompact A) (hAB : Disjoint A B) (h : IsPreconnected (A ∪ B)ᶜ) : IsPreconnected Aᶜ := by
@@ -182,7 +253,7 @@ lemma exists_ray_off (hK : IsCompact K) (hKf : IsPreconnected Kᶜ) (hc : c ∉ 
 
 /-- **Two islands** over a full continuum without the critical value. -/
 theorem exists_two_islands (hK : IsCompact K) (hKc : IsPreconnected K) (hKf : IsPreconnected Kᶜ) (hc : c ∉ K) :
-    ∃ I : Bool → Set ℂ, (∀ σ, IsCompact (I σ) ∧ IsPreconnected (I σ) ∧ IsPreconnected (I σ)ᶜ ∧ fc c '' I σ = K) ∧ Disjoint (I true) (I false) ∧ fc c ⁻¹' K = I true ∪ I false := by
+    ∃ I : Bool → Set ℂ, (∀ σ, IsCompact (I σ) ∧ IsPreconnected (I σ) ∧ IsPreconnected (I σ)ᶜ ∧ fc c '' I σ = K ∧ InjOn (fc c) (I σ)) ∧ Disjoint (I true) (I false) ∧ fc c ⁻¹' K = I true ∪ I false := by
   obtain ⟨E, h1, h2, h3, h4, h5⟩ := exists_ray_off hK hKf hc
   obtain ⟨U, u1, u2, u3, u4⟩ := exists_halves h1 h2 h3 h4
   have hS := isCompact_preimage_fc (c := c) hK
@@ -234,10 +305,24 @@ theorem exists_two_islands (hK : IsCompact K) (hKc : IsPreconnected K) (hKf : Is
   have hd : Disjoint (I true) (I false) := u2.mono inter_subset_right inter_subset_right
   have hf := isPreconnected_compl_preimage (c := c) hK hKf
   rw [hun] at hf
-  refine ⟨I, fun σ => ⟨hIc σ, hIp σ, ?_, hIK σ⟩, hd, hun⟩
+  refine ⟨I, fun σ => ⟨hIc σ, hIp σ, ?_, hIK σ, (u4 σ).mono inter_subset_right⟩, hd, hun⟩
   cases σ
   · rw [union_comm] at hf; exact isPreconnected_compl_of_union (hIc true) (hIp true) (hIc false) hd.symm hf
   · exact isPreconnected_compl_of_union (hIc false) (hIp false) (hIc true) hd hf
+
+/-- **A bush whose image does not contain the critical value is an island.** `A` is a connected set over `K` that contains the bush `B`. -/
+theorem island_eq (hK : IsCompact K) (hKc : IsPreconnected K) (hKf : IsPreconnected Kᶜ) (hc : c ∉ K) {A B : Set ℂ} (hA : IsPreconnected A) (hAK : MapsTo (fc c) A K) (hBA : B ⊆ A) (hBn : B.Nonempty) (hB : fc c '' B = K) : A = B := by
+  obtain ⟨J, h1, h2, h3⟩ := exists_two_islands (c := c) hK hKc hKf hc
+  obtain ⟨w, hw⟩ := hBn
+  -- the connected set is in one of the two islands
+  have hAJ : A ⊆ J true ∪ J false := fun z hz => h3 ▸ hAK hz
+  obtain ⟨σ, hσ⟩ : ∃ σ, A ⊆ J σ := by
+    rcases isPreconnected_iff_subset_of_disjoint_closed.1 hA _ _ (h1 true).1.isClosed (h1 false).1.isClosed hAJ (by rw [h2.inter_eq, inter_empty]) with h | h
+    exacts [⟨true, h⟩, ⟨false, h⟩]
+  refine Subset.antisymm (fun z hz => ?_) hBA
+  have h4 : fc c z ∈ fc c '' B := hB ▸ hAK hz
+  obtain ⟨y, hy, e⟩ := h4
+  rwa [← (h1 σ).2.2.2.2 (hσ (hBA hy)) (hσ hz) e]
 
 /-- **The islands** over finitely many disjoint full continua. -/
 theorem exists_islands {k : ℕ} {K : Fin k → Set ℂ} (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j)) :
@@ -252,7 +337,7 @@ theorem exists_islands {k : ℕ} {K : Fin k → Set ℂ} (hK : ∀ i, IsCompact 
         rw [e]; exact h1
       · exact image_preimage_eq (K i) (f := fc c) fun w => exists_fc_eq c w
     · obtain ⟨J, h1, h2, h3⟩ := exists_two_islands (hK i) (hKc i) (hKf i) hc
-      refine ⟨J, fun σ _ => h1 σ, fun _ => h2, fun y hy => ?_⟩
+      refine ⟨J, fun σ _ => ⟨(h1 σ).1, (h1 σ).2.1, (h1 σ).2.2.1, (h1 σ).2.2.2.1⟩, fun _ => h2, fun y hy => ?_⟩
       have : y ∈ J true ∪ J false := h3 ▸ hy
       rcases this with h | h
       exacts [⟨true, fun h' => absurd h' hc, h⟩, ⟨false, fun h' => absurd h' hc, h⟩]
