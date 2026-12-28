@@ -8,12 +8,13 @@ For stage 4 of `docs/plans/bounded_satellites.md`. Source: J. Kahn and M. Lyubic
 
 Let `I_0 < I_1 < ⋯ < I_{n-1}` be disjoint intervals of the line, and let `W_{ij}` be the width of the arcs, in any set `G`, whose closure meets `I_i` and `I_j`.
 
+* `width_local_le`: arcs that come to a disc of radius `r` and go to the distance `g` from there have width at most `π ((r + g) / g)²`.
 * `width_joining_le`: if one of two sets is in a disc of radius `r` and their distance is at least `g`, the arcs that join them have width at most `π ((r + g) / g)²`.
 * **`width_le_of_interleaved`** (the non-intersection principle, Lemma 3.3 there): for `i < k < j < l` one of `W_{ij}`, `W_{kl}` is at most `8`.
 * **`thin_thick`** (Theorem 3.7 there): the pairs with `W_{ij} > 8` do not cross, there are at most `2n - 3` of them, and `∑ W_i ≤ 2 ∑ W_{ij} + 8 n²`, the second sum over these pairs, where `W_i` is the width of the arcs from `I_i` to all other intervals.
 
 Differences from the paper. The proof here is by explicit metrics and subadditivity; the paper uses hyperbolic area. The error is `8 n²` in place of `O(n)`; for a bounded number of intervals this is no loss. The other inequality of the paper, `2 ∑ W_{ij} ≤ ∑ W_i` after a correction of each width by `2`, needs disjoint rectangles and is not proved here.
-The version for surfaces with holes (Theorem 3.9 there), which stage 4 needs, is not proved either: the universal cover has infinitely many intervals, and subadditivity is not enough for the small ones.
+The version for holes in the plane (after Theorem 3.9 there), which stage 4 needs, is in `ThinThick.lean`, by another proof.
 -/
 
 open Set Filter Topology Metric MeasureTheory
@@ -68,26 +69,21 @@ lemma le_length_ball {T : Set ℂ} (hT : IsArc T) {x y : ℂ} {g : ℝ} (hx : x 
     _ ≤ μH[1] (φ '' (T ∩ closedBall y g)) := measure_mono hsub
     _ ≤ _ := by simpa using hφl.hausdorffMeasure_image_le zero_le_one (T ∩ closedBall y g)
 
-/-- **Arcs that join a small set to a set at a distance.** -/
-theorem width_joining_le {G I J : Set ℂ} {m : ℂ} {r g : ℝ} (hg : 0 < g) (hJ : J ⊆ closedBall m r) (hd : ∀ x ∈ I, ∀ y ∈ J, g ≤ dist x y) : width (joining G I J) ≤ ENNReal.ofReal (π * ((r + g) / g) ^ 2) := by
+/-- **Arcs that come to a disc and go to a definite distance from there.** -/
+theorem width_local_le {𝒯 : Set (Set ℂ)} {m : ℂ} {r g : ℝ} (hg : 0 < g) (h : ∀ T ∈ 𝒯, IsArc T → ∃ x ∈ closure T, ∃ y ∈ closure T, y ∈ closedBall m r ∧ g ≤ dist x y) : width 𝒯 ≤ ENNReal.ofReal (π * ((r + g) / g) ^ 2) := by
   rcases lt_or_ge r 0 with hr | hr
-  · -- then `J` is empty
-    have : joining G I J = ∅ := by
-      ext T
-      simp only [mem_empty_iff_false, iff_false]
-      rintro ⟨-, -, y, -, hy⟩
-      have := hJ hy
-      rw [closedBall_eq_empty.2 hr] at this; exact this
-    refine (width_le_rhoArea (ρ := 0) measurable_const fun T hT => ?_).trans ?_
-    · rw [this] at hT; exact hT.elim
+  · -- then there are no such arcs
+    refine (width_le_rhoArea (ρ := 0) measurable_const fun T hT hTa => ?_).trans ?_
+    · obtain ⟨-, -, y, -, hy, -⟩ := h T hT hTa
+      rw [closedBall_eq_empty.2 hr] at hy; exact hy.elim
     · simp [rhoArea]
   set ρ : ℂ → ℝ≥0∞ := (closedBall m (r + g)).indicator fun _ => ENNReal.ofReal (1 / g) with hρ
   have hρm : Measurable ρ := measurable_const.indicator measurableSet_closedBall
   refine (width_le_rhoArea hρm fun T hT hTa => ?_).trans ?_
-  · obtain ⟨-, ⟨x, hx, hxI⟩, y, hy, hyJ⟩ := hT
-    have h1 := le_length_ball hTa hx hy (hd x hxI y hyJ)
+  · obtain ⟨x, hx, y, hy, hyJ, hxy⟩ := h T hT hTa
+    have h1 := le_length_ball hTa hx hy hxy
     have hsub : T ∩ closedBall y g ⊆ closedBall m (r + g) := fun z hz => by
-      have h2 := mem_closedBall.1 (hJ hyJ)
+      have h2 := mem_closedBall.1 hyJ
       have h3 := mem_closedBall.1 hz.2
       rw [mem_closedBall]; linarith [dist_triangle z y m]
     calc (1 : ℝ≥0∞) = ENNReal.ofReal (1 / g) * ENNReal.ofReal g := by rw [← ENNReal.ofReal_mul (by positivity), one_div_mul_cancel hg.ne', ENNReal.ofReal_one]
@@ -105,6 +101,10 @@ theorem width_joining_le {G I J : Set ℂ} {m : ℂ} {r g : ℝ} (hg : 0 < g) (h
     rw [show ((NNReal.pi : NNReal) : ℝ≥0∞) = ENNReal.ofReal π from (ENNReal.ofReal_eq_coe_nnreal Real.pi_pos.le).symm, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
     field_simp
+
+/-- **Arcs that join a small set to a set at a distance.** -/
+theorem width_joining_le {G I J : Set ℂ} {m : ℂ} {r g : ℝ} (hg : 0 < g) (hJ : J ⊆ closedBall m r) (hd : ∀ x ∈ I, ∀ y ∈ J, g ≤ dist x y) : width (joining G I J) ≤ ENNReal.ofReal (π * ((r + g) / g) ^ 2) :=
+  width_local_le hg fun _ ⟨_, ⟨x, hx, hxI⟩, y, hy, hyJ⟩ _ => ⟨x, hx, y, hy, hJ hyJ, hd x hxI y hyJ⟩
 
 /-- The intervals of a marked line. -/
 def seg (a b : ℝ) : Set ℂ := (fun t : ℝ => (t : ℂ)) '' Icc a b

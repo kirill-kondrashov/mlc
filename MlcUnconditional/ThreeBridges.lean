@@ -61,14 +61,12 @@ lemma eqOn_of_exp_eq {f g : ℂ → ℂ} {C : Set ℂ} {k : ℂ} (hC : IsPreconn
   exact fun x hx => (hu ▸ mem_univ (⟨x, hx⟩ : C) : (⟨x, hx⟩ : C) ∈ {x : C | f x = g x})
 
 /-- **The logarithm of the majority.** -/
-theorem hasLog_of_bridges {K M : Set ℂ} {a b k : ℂ} {E X : Fin 3 → Set ℂ} (hK : IsCompact K) (hΩ : IsPreconnected Kᶜ) (hE : ∀ j, IsCompact (E j)) (hEc : ∀ j, IsPreconnected (E j)) (hKE : ∀ j, K ⊆ E j) (ha : a ∈ K) (hb : b ∈ K)
-    (hX : ∀ j, IsOpen (X j)) (hXc : ∀ j, IsPreconnected (X j)) (hkX : ∀ j, k ∈ X j) (hEX : ∀ j, E j \ K ⊆ X j) (hXE : ∀ i j, i ≠ j → Disjoint (X j) (E i)) (hM : IsCompact M) (hMK : Disjoint M K) :
+theorem hasLog_of_bridges {K M U : Set ℂ} {a b k : ℂ} {E X : Fin 3 → Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U) (hUK : U ⊆ Kᶜ) (hkU : k ∈ U) (hE : ∀ j, IsCompact (E j)) (hEc : ∀ j, IsPreconnected (E j)) (hKE : ∀ j, K ⊆ E j) (ha : a ∈ K) (hb : b ∈ K)
+    (hX : ∀ j, IsOpen (X j)) (hXc : ∀ j, IsPreconnected (X j)) (hkX : ∀ j, k ∈ X j) (hEX : ∀ j, E j \ K ⊆ X j) (hXE : ∀ i j, i ≠ j → Disjoint (X j) (E i)) (hM : IsCompact M) (hMU : M ⊆ U) :
     HasContinuousLogOn (fun z => (z - a) / (z - b)) M := by
-  have hXK : ∀ j, X j ⊆ Kᶜ := fun j z hz hzK => by
-    obtain ⟨i, _, _, hi, -⟩ := fin_three_third j
-    exact disjoint_left.1 (hXE i j hi) hz (hKE i hzK)
   -- a compact connected set that contains `M` and `k`
-  obtain ⟨N, hNc, hNp, hMN, hNK⟩ := exists_isCompact_isPreconnected_between (hM.insert k) hK.isClosed.isOpen_compl hΩ (insert_subset (hXK 0 (hkX 0)) fun z hz hzK => disjoint_left.1 hMK hz hzK)
+  obtain ⟨N, hNc, hNp, hMN, hNU⟩ := exists_isCompact_isPreconnected_between (hM.insert k) hU hUc (insert_subset hkU hMU)
+  have hNK : N ⊆ Kᶜ := hNU.trans hUK
   have hMN' : insert k M ⊆ N := hMN.trans interior_subset
   have hkN : k ∈ N := hMN' (mem_insert _ _)
   have hEne : ∀ j, (E j).Nonempty := fun j => ⟨a, hKE j ha⟩
@@ -221,7 +219,7 @@ theorem hasLog_of_bridges {K M : Set ℂ} {a b k : ℂ} {E X : Fin 3 → Set ℂ
   exact (huniq x hxN i' l' hil' b1 b2 b3).symm
 
 /-- **Three bridges between two disjoint compact sets have no common neighbour.** -/
-theorem not_three_bridges {K₁ K₂ : Set ℂ} {k : ℂ} {E X : Fin 3 → Set ℂ} (h1 : IsCompact K₁) (h2 : IsCompact K₂) (hdis : Disjoint K₁ K₂) (hne1 : K₁.Nonempty) (hne2 : K₂.Nonempty) (hΩ : IsPreconnected (K₁ ∪ K₂)ᶜ)
+theorem not_three_bridges {K₁ K₂ : Set ℂ} {k : ℂ} {E X : Fin 3 → Set ℂ} (h1 : IsCompact K₁) (h2 : IsCompact K₂) (hdis : Disjoint K₁ K₂) (hne1 : K₁.Nonempty) (hne2 : K₂.Nonempty)
     (hE : ∀ j, IsCompact (E j)) (hEc : ∀ j, IsPreconnected (E j)) (hKE : ∀ j, K₁ ∪ K₂ ⊆ E j) (hX : ∀ j, IsOpen (X j)) (hXc : ∀ j, IsPreconnected (X j)) (hkX : ∀ j, k ∈ X j) (hEX : ∀ j, E j \ (K₁ ∪ K₂) ⊆ X j) (hXE : ∀ i j, i ≠ j → Disjoint (X j) (E i)) : False := by
   obtain ⟨a, ha⟩ := hne1
   obtain ⟨b, hb⟩ := hne2
@@ -240,7 +238,49 @@ theorem not_three_bridges {K₁ K₂ : Set ℂ} {k : ℂ} {E X : Fin 3 → Set �
     rcases hzK with h | h
     · rw [infDist_zero_of_mem h] at hz'; linarith
     · linarith [hbd z h]
-  have hlog := hasLog_of_bridges (h1.union h2) hΩ hE hEc hKE (.inl ha) (.inr hb) hX hXc hkX hEX hXE hMc hMK
+  -- the bridges are in one component of the complement; the first bridge gives a logarithm in the others
+  have hXK : ∀ j, X j ⊆ (K₁ ∪ K₂)ᶜ := fun j z hz hzK => by
+    obtain ⟨i, _, _, hi, -⟩ := fin_three_third j
+    exact disjoint_left.1 (hXE i j hi) hz (hKE i hzK)
+  have hKo : IsOpen (K₁ ∪ K₂)ᶜ := (h1.union h2).isClosed.isOpen_compl
+  set U := connectedComponentIn (K₁ ∪ K₂)ᶜ k with hU
+  have hUo : IsOpen U := hKo.connectedComponentIn
+  have hkU : k ∈ U := mem_connectedComponentIn (hXK 0 (hkX 0))
+  have hc1 : IsClosed (M ∩ U) := by
+    have e : M ∩ U = M \ ⋃ y ∈ (K₁ ∪ K₂)ᶜ \ U, connectedComponentIn (K₁ ∪ K₂)ᶜ y := by
+      ext z
+      constructor
+      · rintro ⟨hz, hzU⟩
+        refine ⟨hz, fun h => ?_⟩
+        obtain ⟨y, hy, hzy⟩ := mem_iUnion₂.1 h
+        exact hy.2 (by rw [hU, connectedComponentIn_eq hzU, ← connectedComponentIn_eq hzy]; exact mem_connectedComponentIn hy.1)
+      · rintro ⟨hz, hzU⟩
+        refine ⟨hz, by_contra fun h => hzU ?_⟩
+        have h' : z ∈ (K₁ ∪ K₂)ᶜ := fun h => disjoint_left.1 hMK hz h
+        exact mem_iUnion₂.2 ⟨z, ⟨h', h⟩, mem_connectedComponentIn h'⟩
+    rw [e]
+    exact hMcl.sdiff (isOpen_biUnion fun _ _ => hKo.connectedComponentIn)
+  have hc2 : IsClosed (M \ U) := hMcl.sdiff hUo
+  have hlog : HasContinuousLogOn (fun z => (z - a) / (z - b)) M := by
+    classical
+    obtain ⟨L₁, l1, l2⟩ := hasLog_of_bridges hUo isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _) hkU hE hEc hKE (.inl ha) (.inr hb) hX hXc hkX hEX hXE (hMc.of_isClosed_subset hc1 inter_subset_left) inter_subset_right
+    have hE0 : E 0 ⊆ (M \ U)ᶜ := fun z hz hzM => by
+      by_cases hzK : z ∈ K₁ ∪ K₂
+      · exact disjoint_left.1 hMK hzM.1 hzK
+      · exact hzM.2 ((hXc 0).subset_connectedComponentIn (hkX 0) (hXK 0) (hEX 0 ⟨hz, hzK⟩))
+    obtain ⟨L₂, l3, l4⟩ := hasContinuousLogOn_sub_div_sub hc2 ((hEc 0).subset_connectedComponentIn (hKE 0 (.inl ha)) hE0 (hKE 0 (.inr hb)))
+    have e1 : EqOn (U.piecewise L₁ L₂) L₁ (M ∩ U) := fun z hz => piecewise_eq_of_mem _ _ _ hz.2
+    have e2 : EqOn (U.piecewise L₁ L₂) L₂ (M \ U) := fun z hz => piecewise_eq_of_notMem _ _ _ hz.2
+    refine ⟨U.piecewise L₁ L₂, ?_, fun z hz => ?_⟩
+    · rw [← inter_union_sdiff M U]
+      exact (l1.congr e1).union_of_isClosed (l3.congr e2) hc1 hc2
+    · by_cases hzU : z ∈ U
+      · have := l2 ⟨hz, hzU⟩
+        change Complex.exp _ = _
+        rw [e1 ⟨hz, hzU⟩]; exact this
+      · have := l4 ⟨hz, hzU⟩
+        change Complex.exp _ = _
+        rw [e2 ⟨hz, hzU⟩]; exact this
   have hcomp := mem_connectedComponentIn_of_hasContinuousLogOn hMcl hMb hlog
   -- but the component of `a` stays where the distance is less than `d`
   have haM : a ∈ Mᶜ := fun h => disjoint_left.1 hMK h (.inl ha)

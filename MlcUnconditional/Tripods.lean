@@ -12,7 +12,7 @@ A *tripod* to three disjoint holes `K₁`, `K₂`, `K₃` is a compact connected
 * **`not_three_tripods`**: there are no three tripods to the same three holes, such that `T` of each is disjoint from `B` of the others.
 * **`card_tripods_le`**: so for `n` holes a family of disjoint tripods has at most `2 n³` elements.
 
-This is to bound the thick part of a plane domain with `n` holes: a point is thick if a tripod of bounded size starts there. That the domain is a union of rectangles between two holes off such points is not proved here.
+The holes need not be full. Used in `PlanarBridges.lean`: `K_{3,3}` cannot be drawn with connected sets as vertices.
 -/
 
 open Set Filter Topology Metric
@@ -55,7 +55,7 @@ structure IsTripod (K₁ K₂ K₃ B T : Set ℂ) : Prop where
   third : Disjoint K₃ B
 
 /-- **There are no three disjoint tripods to the same three holes.** -/
-theorem not_three_tripods {K₁ K₂ K₃ : Set ℂ} (h1 : IsCompact K₁) (h2 : IsCompact K₂) (c1 : IsPreconnected K₁) (c2 : IsPreconnected K₂) (f1 : IsPreconnected K₁ᶜ) (f2 : IsPreconnected K₂ᶜ) (h3 : K₃.Nonempty)
+theorem not_three_tripods {K₁ K₂ K₃ : Set ℂ} (h1 : IsCompact K₁) (h2 : IsCompact K₂) (c1 : IsPreconnected K₁) (c2 : IsPreconnected K₂) (h3 : K₃.Nonempty)
     (d12 : Disjoint K₁ K₂) (d13 : Disjoint K₁ K₃) (d23 : Disjoint K₂ K₃) {B T : Fin 3 → Set ℂ} (h : ∀ j, IsTripod K₁ K₂ K₃ (B j) (T j)) (hdis : ∀ i j, i ≠ j → Disjoint (T j) (B i)) : False := by
   obtain ⟨k, hk⟩ := h3
   -- the neighbourhoods
@@ -72,7 +72,7 @@ theorem not_three_tripods {K₁ K₂ K₃ : Set ℂ} (h1 : IsCompact K₁) (h2 :
     · obtain ⟨i, hij, hi⟩ := mem_iUnion₂.1 hz'
       exact disjoint_left.1 (hdis i j hij) hz hi
   choose X hXo hXc hXs hXd using hX
-  refine not_three_bridges (k := k) (E := fun j => K₁ ∪ K₂ ∪ B j) (X := X) h1 h2 d12 ((h 0).first.mono inter_subset_right) ((h 0).second.mono inter_subset_right) (isPreconnected_compl_union h1.isClosed h2.isClosed d12 f1 f2)
+  refine not_three_bridges (k := k) (E := fun j => K₁ ∪ K₂ ∪ B j) (X := X) h1 h2 d12 ((h 0).first.mono inter_subset_right) ((h 0).second.mono inter_subset_right)
     (fun j => (h1.union h2).union (h j).compact) (fun j => ?_) (fun j => subset_union_left) hXo hXc (fun j => hXs j (.inl hk)) (fun j z hz => ?_) (fun i j hij => ?_)
   · -- the bridge with the two holes is connected
     obtain ⟨x, hxB, hx⟩ := (h j).first
@@ -86,7 +86,7 @@ theorem not_three_tripods {K₁ K₂ K₃ : Set ℂ} (h1 : IsCompact K₁) (h2 :
   · refine (hXd j).mono_right (union_subset subset_union_left fun z hz => .inr (mem_iUnion₂.2 ⟨i, hij, hz⟩))
 
 /-- **For `n` holes there are at most `2 n³` disjoint tripods.** -/
-theorem card_tripods_le {n : ℕ} {K : Fin n → Set ℂ} (hK : ∀ i, IsCompact (K i)) (hc : ∀ i, IsPreconnected (K i)) (hf : ∀ i, IsPreconnected (K i)ᶜ) (hne : ∀ i, (K i).Nonempty) (hd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
+theorem card_tripods_le {n : ℕ} {K : Fin n → Set ℂ} (hK : ∀ i, IsCompact (K i)) (hc : ∀ i, IsPreconnected (K i)) (hne : ∀ i, (K i).Nonempty) (hd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
     {ι : Type*} (s : Finset ι) (t : ι → Fin n × Fin n × Fin n) (B T : ι → Set ℂ) (ht : ∀ x ∈ s, (t x).1 ≠ (t x).2.1 ∧ (t x).1 ≠ (t x).2.2 ∧ (t x).2.1 ≠ (t x).2.2)
     (h : ∀ x ∈ s, IsTripod (K (t x).1) (K (t x).2.1) (K (t x).2.2) (B x) (T x)) (hdis : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → Disjoint (T x) (B y)) : s.card ≤ 2 * n ^ 3 := by
   classical
@@ -105,7 +105,7 @@ theorem card_tripods_le {n : ℕ} {K : Fin n → Set ℂ} (hK : ∀ i, IsCompact
       fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | (simp; first | exact hxy | exact hxz | exact hyz | exact hxy.symm | exact hxz.symm | exact hyz.symm)
     obtain ⟨n1, n2, n3⟩ := ht x hx.1
     rw [hx.2] at n1 n2 n3
-    refine not_three_tripods (hK a.1) (hK a.2.1) (hc _) (hc _) (hf _) (hf _) (hne a.2.2) (hd _ _ n1) (hd _ _ n2) (hd _ _ n3) (B := fun j => B (![x, y, z] j)) (T := fun j => T (![x, y, z] j)) (fun j => ?_) fun i j hij => hdis _ (hm j).1 _ (hm i).1 (hinj i j hij)
+    refine not_three_tripods (hK a.1) (hK a.2.1) (hc _) (hc _) (hne a.2.2) (hd _ _ n1) (hd _ _ n2) (hd _ _ n3) (B := fun j => B (![x, y, z] j)) (T := fun j => T (![x, y, z] j)) (fun j => ?_) fun i j hij => hdis _ (hm j).1 _ (hm i).1 (hinj i j hij)
     have := h _ (hm j).1
     rwa [(hm j).2] at this
   have h1 := Finset.card_le_mul_card_image_of_maps_to (s := s) (t := (Finset.univ : Finset (Fin n × Fin n × Fin n))) (f := t) (fun x _ => Finset.mem_univ _) 2 hle
