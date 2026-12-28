@@ -89,6 +89,7 @@ MAIN = {
     "MLC.Waves.wave_lemma": "Wave Lemma, in a strip",
     "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.RingSystem.width_above_le_of_petals": "Wave Lemma for petals",
+    "MLC.Qc.exists_straightening": "the straightening theorem",
     "MLC.Waves.RingSystem.width_above_le": "Wave Lemma for a covering of rings",
     "MLC.Waves.exists_ringSystem": "an iterate gives a system of rings",
     "MLC.Waves.exists_annular_cover": "annular covers of bounded domains",
