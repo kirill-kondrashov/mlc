@@ -125,6 +125,8 @@ MAIN = {
     "MLC.Tiles.side_iff_of_link": "a common link gives the same sides",
     "MLC.Tiles.side_iff_of_homotopy": "homotopic arcs give the same sides",
     "MLC.Tiles.eventually_disjoint": "a homotopy of arcs moves the set continuously",
+    "MLC.Tiles.root_sign": "two square roots near a bush differ by one sign",
+    "MLC.Tiles.side_iff_of_trails": "one bush gives the same sides for all vertical arcs",
     "MLC.Waves.charts_eq": "no hole between them: one class",
     "MLC.Waves.orthoArcs_of_disjoint": "disjoint paths, disjoint perpendiculars",
     "MLC.Plane.not_linked": "arcs with linked ends meet",
