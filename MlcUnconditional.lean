@@ -79,6 +79,8 @@ import MlcUnconditional.CoveringRing
 import MlcUnconditional.CoveringLemma
 import MlcUnconditional.QuasiAdditivity
 import MlcUnconditional.CoveringDomains
+import MlcUnconditional.CoveringTower
+import MlcUnconditional.CoveringTowerDomains
 import MlcUnconditional.Problems
 
 /-!
@@ -188,6 +190,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `QuasiAdditivity.lean` | **the Quasi-Additivity Law of Kahn and Lyubich in the half plane**, with another proof (hyperbolic area and Hardy's inequality) and an error linear in the number of islands; imports nothing of the external project |
 | `FiniteBlaschke.lean`, `RealRational.lean`, `ProperHalfPlane.lean` | holomorphic self-maps of the disc whose modulus tends to `1` at the circle are finite Blaschke products; in the half plane they are `a z + b - ∑ c_j / (z - ξ_j)` with `a, c_j ≥ 0`, with at most as many poles as there are points in a fibre; import nothing of the external project |
 | `CoveringDomains.lean` | **the Covering Lemma for proper holomorphic maps between domains conformal to the disc**, and the Quasi-Additivity Law in such domains; imports nothing of the external project |
+| `CoveringTower.lean`, `CoveringTowerDomains.lean` | **the Covering Lemma and the Quasi-Additivity Law in one step** for many sets at the same time and an iterate taken map after map: the error is linear in the number of the sets and of the maps, and does not contain the degree of the iterate; imports nothing of the external project |
 | `CoveringDiscs.lean`, `CoveringLevel.lean`, `CoveringCircles.lean`, `CoveringBumps.lean`, `CoveringRing.lean` | the second step: if the levels of a function around a connected set are short in the hyperbolic metric, the set has a test function of small energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
@@ -384,6 +387,8 @@ end MLC
 #print axioms MLC.Waves.width_shallow_le
 #print axioms MLC.Waves.width_le_div
 #print axioms MLC.Waves.sum_sq_mul_width_le
+#print axioms MLC.Covering.area_step
+#print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Waves.MarkedCover.sum_classArcs_le
 #print axioms MLC.Tiles.visits_growth
 #print axioms MLC.Tiles.visits_congr

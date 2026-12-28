@@ -124,16 +124,10 @@ theorem quasi_additivity_domain : ∃ C : ℝ, 0 < C ∧ ∀ (V : Set ℂ) (φ :
   · refine (hYh (fun j => pull V Φ (h j)) fun j => ⟨(hI.test (testIn_upper.2 (hh j).1)).1, fun z hz => ?_⟩).trans (Finset.sum_le_sum fun j _ => (hI.test (testIn_upper.2 (hh j).1)).2)
     rw [pull_of_mem (hAV j hz)]; exact (hh j).2 _ ⟨z, hz, rfl⟩
 
-/-- **The Covering Lemma** for a proper holomorphic map `f : U → V` with at most `D` points in a fibre. `Λ ⊆ Λ' ⊆ U`, and `f` has at most `d` points over a point in `Λ'`; `v = β = 1` on `f Λ`, and the part of the preimage of the support of `β` in `Λ'` is compact. If every test function in `U` that is `1` on `Λ` has energy at least `X`, `E(v) ≤ E(β) ≤ X / η`, and `X` is large with respect to `D`, then `X ≤ C d² E(v) / η`. -/
-theorem covering_proper : ∃ C : ℝ, 0 < C ∧ ∀ (U V : Set ℂ) (φ ψ f : ℂ → ℂ) (D : ℕ), IsOpen U → IsOpen V → IsConformalOntoDisc U φ → IsConformalOntoDisc V ψ → DifferentiableOn ℂ f U → MapsTo f U V → (∀ K ⊆ V, IsCompact K → IsCompact (U ∩ f ⁻¹' K)) → (∀ w : ℂ, {z | z ∈ U ∧ f z = w}.encard ≤ D) →
-    ∀ (Λ Λ' : Set ℂ) (d : ℕ) (v β : ℂ → ℝ) (X E B η : ℝ), IsPreconnected Λ → Λ.Nonempty → Λ ⊆ Λ' → IsOpen Λ' → Λ' ⊆ U → (∀ w : ℂ, {z | z ∈ Λ' ∧ f z = w}.encard ≤ d) →
-    TestIn V v → TestIn V β → (∀ z ∈ Λ, v (f z) = 1) → (∀ z ∈ Λ, β (f z) = 1) → IsCompact (Λ' ∩ f ⁻¹' tsupport β) →
-    (∀ h : ℂ → ℝ, TestIn U h → (∀ z ∈ Λ, h z = 1) → ENNReal.ofReal X ≤ energy h) → 0 ≤ E → energy v = ENNReal.ofReal E → energy β = ENNReal.ofReal B → E ≤ B → 0 < η → B ≤ X / η →
-    C ≤ X → C * d ^ 2 * (D + 1) ^ 2 / η ≤ X → X ≤ C * d ^ 2 * E / η := by
-  obtain ⟨C, hC, H⟩ := covering
-  refine ⟨C, hC, fun U V φ ψ f D hU hV hφ hψ hf hfm hprop hD Λ Λ' d v β X E B η hΛ hΛn hΛΛ hΛo hΛU hd hv hβ hv1 hβ1 hKc hX hE hvE hβB hEB hη hBX hX1 hX2 => ?_⟩
-  obtain ⟨Φ, Ψ, hI, hΦ, hΨ⟩ := exists_iso hU hφ
-  obtain ⟨Φ', Ψ', hI', hΦ', hΨ'⟩ := exists_iso hV hψ
+/-- **A proper holomorphic map in the coordinates** is a rational map of the explicit form, with at most as many poles as there are points in a fibre. -/
+theorem exists_ratMap_coord {φ ψ : ℂ → ℂ} {D : ℕ} (hφ : IsConformalOntoDisc U φ) (hψ : IsConformalOntoDisc V ψ) (hf : DifferentiableOn ℂ f U) (hfm : MapsTo f U V) (hprop : ∀ K ⊆ V, IsCompact K → IsCompact (U ∩ f ⁻¹' K)) (hD : ∀ w : ℂ, {z | z ∈ U ∧ f z = w}.encard ≤ D)
+    (hI : Iso U Waves.upper Φ Ψ) (hΨ : ∀ w ∈ Waves.upper, φ (Ψ w) = uncayley w) (hI' : Iso V Waves.upper Φ' Ψ') (hΦ' : ∀ z ∈ V, Φ' z = cayley 1 (ψ z)) :
+    ∃ (ι : Type) (_ : Fintype ι) (a b : ℝ) (c ξ : ι → ℝ), 0 ≤ a ∧ (∀ j, 0 ≤ c j) ∧ 0 < a + ∑ j, c j ∧ Fintype.card ι ≤ D ∧ ∀ z ∈ Waves.upper, ratMap a b c ξ z = Φ' (f (Ψ z)) := by
   have hC1 := bijOn_cayley (ζ₁ := 1) norm_one
   have hφm : MapsTo φ U (ball 0 1) := fun z hz => hφ.2.2 ▸ mem_image_of_mem φ hz
   have hψm : MapsTo ψ V (ball 0 1) := fun z hz => hψ.2.2 ▸ mem_image_of_mem ψ hz
@@ -180,6 +174,19 @@ theorem covering_proper : ∃ C : ℝ, 0 < C ∧ ∀ (U V : Set ℂ) (φ ψ f : 
   have hR : ∀ z ∈ Waves.upper, ratMap a b c ξ z = Φ' (f (Ψ z)) := fun z hz => by
     rw [← hform z hz, hΦ' _ (hfm (hI.maps' hz))]
     simp only [hF, Function.comp_apply]; rw [cayley_uncayley hz]
+  exact ⟨ι, inferInstance, a, b, c, ξ, ha, hc, hpos, hι, hR⟩
+
+/-- **The Covering Lemma** for a proper holomorphic map `f : U → V` with at most `D` points in a fibre. `Λ ⊆ Λ' ⊆ U`, and `f` has at most `d` points over a point in `Λ'`; `v = β = 1` on `f Λ`, and the part of the preimage of the support of `β` in `Λ'` is compact. If every test function in `U` that is `1` on `Λ` has energy at least `X`, `E(v) ≤ E(β) ≤ X / η`, and `X` is large with respect to `D`, then `X ≤ C d² E(v) / η`. -/
+theorem covering_proper : ∃ C : ℝ, 0 < C ∧ ∀ (U V : Set ℂ) (φ ψ f : ℂ → ℂ) (D : ℕ), IsOpen U → IsOpen V → IsConformalOntoDisc U φ → IsConformalOntoDisc V ψ → DifferentiableOn ℂ f U → MapsTo f U V → (∀ K ⊆ V, IsCompact K → IsCompact (U ∩ f ⁻¹' K)) → (∀ w : ℂ, {z | z ∈ U ∧ f z = w}.encard ≤ D) →
+    ∀ (Λ Λ' : Set ℂ) (d : ℕ) (v β : ℂ → ℝ) (X E B η : ℝ), IsPreconnected Λ → Λ.Nonempty → Λ ⊆ Λ' → IsOpen Λ' → Λ' ⊆ U → (∀ w : ℂ, {z | z ∈ Λ' ∧ f z = w}.encard ≤ d) →
+    TestIn V v → TestIn V β → (∀ z ∈ Λ, v (f z) = 1) → (∀ z ∈ Λ, β (f z) = 1) → IsCompact (Λ' ∩ f ⁻¹' tsupport β) →
+    (∀ h : ℂ → ℝ, TestIn U h → (∀ z ∈ Λ, h z = 1) → ENNReal.ofReal X ≤ energy h) → 0 ≤ E → energy v = ENNReal.ofReal E → energy β = ENNReal.ofReal B → E ≤ B → 0 < η → B ≤ X / η →
+    C ≤ X → C * d ^ 2 * (D + 1) ^ 2 / η ≤ X → X ≤ C * d ^ 2 * E / η := by
+  obtain ⟨C, hC, H⟩ := covering
+  refine ⟨C, hC, fun U V φ ψ f D hU hV hφ hψ hf hfm hprop hD Λ Λ' d v β X E B η hΛ hΛn hΛΛ hΛo hΛU hd hv hβ hv1 hβ1 hKc hX hE hvE hβB hEB hη hBX hX1 hX2 => ?_⟩
+  obtain ⟨Φ, Ψ, hI, hΦ, hΨ⟩ := exists_iso hU hφ
+  obtain ⟨Φ', Ψ', hI', hΦ', hΨ'⟩ := exists_iso hV hψ
+  obtain ⟨ι, _, a, b, c, ξ, ha, hc, hpos, hι, hR⟩ := exists_ratMap_coord hφ hψ hf hfm hprop hD hI hΨ hI' hΦ'
   have hRΦ : ∀ z ∈ U, ratMap a b c ξ (Φ z) = Φ' (f z) := fun z hz => by rw [hR _ (hI.maps hz), hI.left z hz]
   have hval : ∀ (g : ℂ → ℝ), ∀ z ∈ U, pull Waves.upper Ψ' g (Φ' (f z)) = g (f z) := fun g z hz => by rw [pull_of_mem (hI'.maps (hfm hz)), hI'.left _ (hfm hz)]
   have himg : Φ '' Λ' = Waves.upper ∩ Ψ ⁻¹' Λ' := by

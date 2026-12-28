@@ -115,6 +115,8 @@ MAIN = {
     "MLC.Waves.width_shallow_le": "arcs with shallow ends have bounded width",
     "MLC.Waves.width_le_div": "the series law for many pieces",
     "MLC.Waves.sum_sq_mul_width_le": "supply and demand of widths",
+    "MLC.Covering.area_step": "areas of disjoint sets under one map",
+    "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Waves.MarkedCover.sum_classArcs_le": "the widths of different classes add",
     "MLC.Tiles.visits_growth": "many bushes separate two that are not in one flower",
     "MLC.Tiles.visits_congr": "steady sides within the cosets are enough",
