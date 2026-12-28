@@ -63,6 +63,7 @@ import MlcUnconditional.ClassCount
 import MlcUnconditional.HoleClasses
 import MlcUnconditional.HoleCollars
 import MlcUnconditional.SubdomainCover
+import MlcUnconditional.ClassTransfer
 import MlcUnconditional.VerticalArc
 import MlcUnconditional.LinearHoleClasses
 import MlcUnconditional.LoopCount
@@ -173,7 +174,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `TriangleCount.lean` | if the pairs of a finite set are coloured with `n` colours without a triangle of one colour, the set has at most `bound n` elements; for the number of classes of arcs between two holes; imports nothing of the external project |
 | `ArcSides.lean`, `ClassCount.lean` | one perpendicular between two holes does not separate the plane, two of three disjoint ones do, and three do not separate the same two points pairwise; so **the number of classes of disjoint perpendiculars between two holes is bounded by a function of the number of holes**; no Jordan curve theorem; import nothing of the external project |
 | `HoleClasses.lean` | the same for a domain with at least three holes with rings around them and its covering from `exists_markedCover`: **all simple arcs between two holes, except a family of bounded width, are in boundedly many classes** with disjoint perpendiculars; imports nothing of the external project |
-| `SubdomainCover.lean`, `HoleCollars.lean` | for the classes of arcs in a smaller domain: **the components of its preimage in the covering half plane are simply connected**, and a connected set close to a hole belongs to one mark; imports nothing of the external project |
+| `SubdomainCover.lean`, `HoleCollars.lean`, `ClassTransfer.lean` | for the classes of arcs in a smaller domain: **the components of its preimage in the covering half plane are simply connected**, and a connected set close to a hole belongs to one mark; so **two arcs in the smaller domain are of one class there if and only if they are of one class in the larger domain**; imports nothing of the external project |
 | `LinearClasses.lean`, `LinearHoleClasses.lean` | the same with **linear bounds, for all pairs of holes together**: for `n` holes, all simple arcs between different holes, except a family of width at most `81 π · 7 n`, are in at most `7 n` classes; two parallel arcs enclose a set of holes, and these sets are nested or disjoint; import nothing of the external project |
 | `ArcCollars.lean`, `LoopClasses.lean`, `PlanarLoopPairs.lean`, `LoopCount.lean` | **the arcs from a hole to itself**: two disjoint embedded perpendiculars, with the same or different holes at their ends, with a simply connected region between them that lies on one side of each, belong to one class; so two disjoint loops at one hole that enclose the same holes are of one class, and there are at most `2 n` classes of disjoint loops for `n` holes; import nothing of the external project |
 | `VerticalArc.lean` | every component of the complement of the holes and of finitely many disjoint perpendiculars comes near a hole; so some hole can be reached from outside without crossing the arcs, the first step of the alignment after Kahn (math/0609045, Lemma 5.4); imports nothing of the external project |
@@ -398,6 +399,7 @@ end MLC
 #print axioms MLC.Waves.sum_sq_mul_width_le
 #print axioms MLC.Waves.isSimplyConnected_part
 #print axioms MLC.Waves.exists_sector
+#print axioms MLC.Waves.sameLifts_iff
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

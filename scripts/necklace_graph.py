@@ -117,6 +117,7 @@ MAIN = {
     "MLC.Waves.sum_sq_mul_width_le": "supply and demand of widths",
     "MLC.Waves.isSimplyConnected_part": "parts over a smaller domain are simply connected",
     "MLC.Waves.exists_sector": "a connected set near a hole is in one collar",
+    "MLC.Waves.sameLifts_iff": "classes of arcs in a smaller domain and in a larger one",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",

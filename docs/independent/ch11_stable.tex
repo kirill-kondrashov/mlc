@@ -17,13 +17,14 @@ For every bush $C_a$ there is $\varepsilon>0$ such that the set of the points $z
 \begin{proof}
 In the coordinate of the annular cover the mark is $(0,\infty)$ and the points close to $C_a$ are images of points of small argument; two such points with the same image have the same argument. Let $m,m'$ be real Möbius maps from this coordinate to $\Hp$, and let the images of the sectors $\{\arg z<\theta\}$ meet. Then $m^{-1}m'$ keeps the argument on an open set. For a real Möbius map $z\mapsto\frac{pz+q}{rz+s}$ this means $pr|z|^2+2qr\Ree z+qs=0$ on an open set, so $pr=qr=qs=0$, and the map is a dilation. So the two images are equal.
 \end{proof}
-\begin{corollary}[\stP]\label{cor:classes}
-The classes of arcs between bushes in $D_t\setminus\mathcal C$ correspond one to one to those in $D_0\setminus\mathcal C$.
+\begin{corollary}[\stL{} \lean{sameLifts_iff}]\label{cor:classes}
+Two arcs between bushes in $D_t\setminus\mathcal C$ are of one class in $D_t\setminus\mathcal C$ if and only if they are of one class in $D_0\setminus\mathcal C$.
 \end{corollary}
+Here two arcs are of one class if they have lifts to $\Hp$ that begin at one mark and end at one mark. In Lean this is proved for any domain $Y$ covered by $\Hp$, a subdomain $Y'$ that contains the points of $Y$ near the two holes in question, and such that from every point of $Y\setminus Y'$ one can go to the boundary of $Y$ in $Y\setminus Y'$; the arcs are any paths.
 \begin{proof}
-An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class in $Y$, and choose lifts to $\Hp$ that start at one mark $I$ and end at one mark $J$. By Lemma~\ref{lem:collars} their beginnings can be joined inside the collar of $I$ over $Y'$. So they are in one component $X$, and in the coordinate of $X$ they start at one mark and end at one mark, again by Lemma~\ref{lem:collars}, now for $Q'$. So they are of one class in $Y'$. The converse is similar and easier. Every class in $Y$ occurs, since the annulus $D_0\setminus D_t$ can be avoided.
+An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class in $Y$, and choose lifts to $\Hp$ that start at one mark $I$ and end at one mark $J$. By Lemma~\ref{lem:collars} their beginnings can be joined inside the collar of $I$ over $Y'$. So they are in one component $X$, and in the coordinate of $X$ they start at one mark and end at one mark, again by Lemma~\ref{lem:collars}, now for $Q'$. So they are of one class in $Y'$. For the converse lift the inclusion $Y'\to Y$ to a holomorphic map $j\colon\Hp\to\Hp$ of the coverings. By Lemma~\ref{lem:collars} it takes all paths that begin at one mark to paths that begin at one mark.
 \end{proof}
-From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
+So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\mathcal C$. (All occur, since the annulus $D_0\setminus D_t$ can be avoided; this is not used.) From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
 \begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
 \begin{lemma}[\stP]\label{lem:mono}
 \textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
