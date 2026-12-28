@@ -41,9 +41,9 @@ inductive Runs (R : ZMod p → ZMod p → List (Address p) → Prop) : Bool → 
   | cross {σ σ' τ : Bool} {i j : ZMod p} {l l' : List (Address p)} : R i 1 l → Runs R σ' 1 τ j l' → Runs R σ i τ j (l.map (onSide σ) ++ l')
 
 /-- **The possible lists of addresses** of an arc from `C_a` to `C_b`. The bush `C_a` is on the side `s a`, and `C_0` is on both sides. -/
-def IsWalk (s : ZMod p → Bool) : ℕ → ZMod p → ZMod p → List (Address p) → Prop
+def IsWalk (s : ℕ → ZMod p → Bool) : ℕ → ZMod p → ZMod p → List (Address p) → Prop
   | 0, a, b, l => Steps a b l
-  | T + 1, a, b, l => ∃ σ τ, (a = 0 ∨ σ = s a) ∧ (b = 0 ∨ τ = s b) ∧ Runs (IsWalk s T) σ (a + 1) τ (b + 1) l
+  | T + 1, a, b, l => ∃ σ τ, (a = 0 ∨ σ = s T a) ∧ (b = 0 ∨ τ = s T b) ∧ Runs (IsWalk s T) σ (a + 1) τ (b + 1) l
 
 lemma Steps.append {a b c : ZMod p} {l l' : List (Address p)} (h : Steps a b l) (h' : Steps b c l') : Steps a c (l ++ l') := by
   induction h with
@@ -91,12 +91,12 @@ lemma Runs.one_side {σ : Bool} {i j : ZMod p} {l : List (Address p)} (h : Runs 
 
 end Runs
 
-variable {s : ZMod p → Bool}
+variable {s : ℕ → ZMod p → Bool}
 
 lemma IsWalk.nil (T : ℕ) (a : ZMod p) : IsWalk s T a a [] := by
   induction T generalizing a with
   | zero => exact Steps.nil a
-  | succ T ih => exact ⟨s a, s a, .inr rfl, .inr rfl, .run _ (ih (a + 1))⟩
+  | succ T ih => exact ⟨s T a, s T a, .inr rfl, .inr rfl, .run _ (ih (a + 1))⟩
 
 lemma IsWalk.append {T : ℕ} {a b c : ZMod p} {l l' : List (Address p)} (h : IsWalk s T a b l) (h' : IsWalk s T b c l') : IsWalk s T a c (l ++ l') := by
   induction T generalizing a b c l l' with
@@ -119,14 +119,14 @@ def Fits (e : Address p) (w : List Bool × ZMod p) : Prop := e.1 = w.1 ∧ e.2.1
 lemma Fits.onSide {e : Address p} {w : List Bool × ZMod p} (h : Fits e w) (σ : Bool) : Fits (onSide σ e) (σ :: w.1, w.2) := ⟨by rw [Tiles.onSide, h.1], h.2.1, h.2.2⟩
 
 /-- `W` is a list of addresses that occur in this order in every walk. -/
-def Occur (s : ZMod p → Bool) (T : ℕ) (a b : ZMod p) (W : List (List Bool × ZMod p)) : Prop := ∀ l, IsWalk s T a b l → ∃ m, m.Sublist l ∧ List.Forall₂ Fits m W
+def Occur (s : ℕ → ZMod p → Bool) (T : ℕ) (a b : ZMod p) (W : List (List Bool × ZMod p)) : Prop := ∀ l, IsWalk s T a b l → ∃ m, m.Sublist l ∧ List.Forall₂ Fits m W
 
 lemma forall₂_onSide {m : List (Address p)} {W : List (List Bool × ZMod p)} (h : List.Forall₂ Fits m W) (σ : Bool) : List.Forall₂ Fits (m.map (onSide σ)) (W.map fun w => (σ :: w.1, w.2)) := by
   rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
   exact h.imp fun _ _ h => h.onSide σ
 
 /-- **The addresses that no walk avoids**: as many as `visits` counts. -/
-theorem exists_addresses (s : ZMod p → Bool) (T : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ W, W.length = visits s T a b ∧ Occur s T a b W := by
+theorem exists_addresses (s : ℕ → ZMod p → Bool) (T : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ W, W.length = visits s T a b ∧ Occur s T a b W := by
   induction T generalizing a b with
   | zero =>
     refine ⟨[([], a)], by simp [visits, hab], fun l hl => ?_⟩
@@ -146,7 +146,7 @@ theorem exists_addresses (s : ZMod p → Bool) (T : ℕ) (a b : ZMod p) (hab : a
     split_ifs with h
     · obtain ⟨W, h1, h2⟩ := ih _ _ (hone a h.1)
       obtain ⟨W', h1', h2'⟩ := ih _ _ (hone b h.2.1).symm
-      refine ⟨W.map (fun w => (s a :: w.1, w.2)) ++ W'.map fun w => (s b :: w.1, w.2), by simp [h1, h1'], ?_⟩
+      refine ⟨W.map (fun w => (s T a :: w.1, w.2)) ++ W'.map fun w => (s T b :: w.1, w.2), by simp [h1, h1'], ?_⟩
       rintro l ⟨σ, τ, h3, h4, h5⟩
       obtain rfl := h3.resolve_left h.1
       obtain rfl := h4.resolve_left h.2.1
@@ -157,7 +157,7 @@ theorem exists_addresses (s : ZMod p → Bool) (T : ℕ) (a b : ZMod p) (hab : a
       · exact absurd h6 h.2.2
     · obtain ⟨W, h1, h2⟩ := ih (a + 1) (b + 1) (by simpa using hab)
       -- both ends can be put on one side
-      set υ := if a = 0 then s b else s a with hυ
+      set υ := if a = 0 then s T b else s T a with hυ
       refine ⟨W.map fun w => (υ :: w.1, w.2), by simp [h1], ?_⟩
       rintro l ⟨σ, τ, h3, h4, h5⟩
       have hside : ∃ l₁, (l₁.map (onSide υ)).Sublist l ∧ IsWalk s T (a + 1) (b + 1) l₁ := by
@@ -166,16 +166,16 @@ theorem exists_addresses (s : ZMod p → Bool) (T : ℕ) (a b : ZMod p) (hab : a
           obtain rfl := h4.resolve_left (Ne.symm hab)
           rw [hυ, ite_eq_left rfl]
           rw [zero_add] at h5 ⊢
-          exact Runs.one_side IsWalk.append (.cross (σ := s b) (IsWalk.nil T 1) h5)
+          exact Runs.one_side IsWalk.append (.cross (σ := s T b) (IsWalk.nil T 1) h5)
         obtain rfl := h3.resolve_left ha
         rw [hυ, ite_eq_right ha]
         by_cases hb : b = 0
         · subst hb
           rw [zero_add] at h5 ⊢
-          obtain ⟨l₁, h6, h7⟩ := (h5.append_cross (.run (s a) (IsWalk.nil T 1))).one_side IsWalk.append
+          obtain ⟨l₁, h6, h7⟩ := (h5.append_cross (.run (s T a) (IsWalk.nil T 1))).one_side IsWalk.append
           exact ⟨l₁, by simpa using h6, h7⟩
         · obtain rfl := h4.resolve_left hb
-          have e : s a = s b := by by_contra e; exact h ⟨ha, hb, e⟩
+          have e : s T a = s T b := by by_contra e; exact h ⟨ha, hb, e⟩
           rw [← e] at h5
           exact h5.one_side IsWalk.append
       obtain ⟨l₁, h6, h7⟩ := hside
@@ -206,8 +206,8 @@ theorem width_le_visits {M : ℝ≥0∞} {T : ℕ} {a b : ZMod p} (hab : a ≠ b
   simpa using h4
 
 /-- **Arcs between bushes that are not in one flower are narrow.** -/
-theorem width_le_of_not_flower [NeZero p] {M : ℝ≥0∞} {T₀ h : ℕ} {a b : ZMod p} (hab : b - a ∉ (treeDist_visits s T₀).nextTo) {piece : Address p → Set (Set ℂ)} (hM : ∀ w, width {P | ∃ e, Fits e w ∧ P ∈ piece e} ≤ M) {𝒯 : Set (Set ℂ)}
-    (hT : ∀ R ∈ 𝒯, IsArc R → ∃ l : List (Address p × Set ℂ), IsWalk s (h * (T₀ + p)) a b (l.map Prod.fst) ∧ l.Pairwise (fun x y => Disjoint x.2 y.2) ∧ ∀ x ∈ l, x.2 ∈ piece x.1 ∧ IsArc x.2 ∧ x.2 ⊆ R) : width 𝒯 ≤ M / (h + 1) := by
+theorem width_le_of_not_flower [NeZero p] {s : ZMod p → Bool} {M : ℝ≥0∞} {T₀ h : ℕ} {a b : ZMod p} (hab : b - a ∉ (treeDist_visits (steady s) T₀).nextTo) {piece : Address p → Set (Set ℂ)} (hM : ∀ w, width {P | ∃ e, Fits e w ∧ P ∈ piece e} ≤ M) {𝒯 : Set (Set ℂ)}
+    (hT : ∀ R ∈ 𝒯, IsArc R → ∃ l : List (Address p × Set ℂ), IsWalk (steady s) (h * (T₀ + p)) a b (l.map Prod.fst) ∧ l.Pairwise (fun x y => Disjoint x.2 y.2) ∧ ∀ x ∈ l, x.2 ∈ piece x.1 ∧ IsArc x.2 ∧ x.2 ⊆ R) : width 𝒯 ≤ M / (h + 1) := by
   have hne : a ≠ b := fun e => hab (by rw [e, sub_self]; exact zero_mem _)
   refine (width_le_visits hne hM hT).trans (ENNReal.div_le_div_left ?_ _)
   exact_mod_cast visits_growth s T₀ h a b hab

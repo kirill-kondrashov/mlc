@@ -129,7 +129,7 @@ def HasAddress (f : ℂ → ℂ) (C : ZMod p → Set ℂ) (U : ℕ → Bool → 
   | 0, e, w => w.1 = [] ∧ Joins e (C w.2.1) (C w.2.2)
   | T + 1, e, w => ∃ σ w', w = onSide σ w' ∧ e ⊆ U T σ ∧ HasAddress f C U T (f '' e) w'
 
-variable {f : ℂ → ℂ} {C : ZMod p → Set ℂ} {E : ℕ → Set ℂ} {U : ℕ → Bool → Set ℂ} {s : ZMod p → Bool}
+variable {f : ℂ → ℂ} {C : ZMod p → Set ℂ} {E : ℕ → Set ℂ} {U : ℕ → Bool → Set ℂ} {s : ℕ → ZMod p → Bool}
 
 lemma Joins.image (hf : Continuous f) {e I J : Set ℂ} (h : Joins e I J) : Joins (f '' e) (f '' I) (f '' J) := by
   obtain ⟨h0, h1, h2, h3⟩ := h
@@ -146,7 +146,7 @@ namespace Sides
 
 section
 
-variable {E : Set ℂ} {U : Bool → Set ℂ} (H : Sides f C E U s)
+variable {E : Set ℂ} {U : Bool → Set ℂ} {s : ZMod p → Bool} (H : Sides f C E U s)
 
 include H
 
@@ -171,14 +171,14 @@ lemma side_unique {A : Set ℂ} (hne : A.Nonempty) {σ τ : Bool} (h : A ⊆ U �
 
 end
 
-variable (H : ∀ T, Sides f C (E T) (U T) s)
+variable (H : ∀ T, Sides f C (E T) (U T) (s T))
 
 include H
 
 /-- **The step**: a part of the trail that has already been followed on the side `σ`, and the rest. -/
 lemma runs {T : ℕ} (ih : ∀ a b l, Trail f C E T (C a) (C b) l → ∃ W, List.Forall₂ (HasAddress f C U T) l W ∧ IsWalk s T a b W) {I K : Set ℂ} {l : List (Set ℂ)} (h : Trail f C E (T + 1) I K l) {b : ZMod p} (hK : K = C b) :
     ∀ (i : ZMod p) (σ : Bool) (m : List (Set ℂ)), (f '' I = C 1 ∨ I.Nonempty ∧ I ⊆ U T σ) → Trail f C E T (C i) (f '' I) (m.map (f '' ·)) → (∀ e ∈ m, e ⊆ U T σ) →
-      ∃ τ W, (b = 0 ∨ τ = s b) ∧ List.Forall₂ (HasAddress f C U (T + 1)) (m ++ l) W ∧ Runs (IsWalk s T) σ i τ (b + 1) W := by
+      ∃ τ W, (b = 0 ∨ τ = s T b) ∧ List.Forall₂ (HasAddress f C U (T + 1)) (m ++ l) W ∧ Runs (IsWalk s T) σ i τ (b + 1) W := by
   -- the addresses of the first part
   have key : ∀ (j k : ZMod p) (σ : Bool) (m : List (Set ℂ)), Trail f C E T (C j) (C k) (m.map (f '' ·)) → (∀ e ∈ m, e ⊆ U T σ) → ∃ W, List.Forall₂ (HasAddress f C U (T + 1)) m (W.map (onSide σ)) ∧ IsWalk s T j k W := fun j k σ m h1 h2 => by
     obtain ⟨W, h3, h4⟩ := ih _ _ _ h1
@@ -249,22 +249,22 @@ theorem isWalk (T : ℕ) (a b : ZMod p) (l : List (Set ℂ)) (h : Trail f C E T 
       subst hI
       exact ⟨([], a, j) :: W, .cons ⟨rfl, h1⟩ h4, Steps.cons h5⟩
   | succ T ih =>
-    obtain ⟨τ, W, h1, h2, h3⟩ := runs H ih h rfl (a + 1) (s a) [] (by
+    obtain ⟨τ, W, h1, h2, h3⟩ := runs H ih h rfl (a + 1) (s T a) [] (by
       by_cases ha : a = 0
       · left; rw [(H T).image, ha, zero_add]
       · exact .inr ⟨(H T).nonempty a, (H T).side a ha⟩) (by rw [(H T).image]; exact .nil _) (by simp)
-    exact ⟨W, by simpa using h2, s a, τ, .inr rfl, h1, h3⟩
+    exact ⟨W, by simpa using h2, s T a, τ, .inr rfl, h1, h3⟩
 
 end Sides
 
 /-- **A family of arcs that follow trails is narrow.** Every arc of `𝒯` contains disjoint arcs, each of one of the families `piece w`, where `w` is the address of the arcs of a trail from `C_a` to `C_b`. The arcs of the trail are representatives of the classes of the pieces. -/
-theorem Sides.width_le [NeZero p] (H : ∀ T, Sides f C (E T) (U T) s) {M : ENNReal} {T₀ h : ℕ} {a b : ZMod p} (hab : b - a ∉ (treeDist_visits s T₀).nextTo) {piece : Address p → Set (Set ℂ)}
+theorem Sides.width_le [NeZero p] {s : ZMod p → Bool} (H : ∀ T, Sides f C (E T) (U T) s) {M : ENNReal} {T₀ h : ℕ} {a b : ZMod p} (hab : b - a ∉ (treeDist_visits (steady s) T₀).nextTo) {piece : Address p → Set (Set ℂ)}
     (hM : ∀ w, Waves.width {P | ∃ e, Fits e w ∧ P ∈ piece e} ≤ M) {𝒯 : Set (Set ℂ)}
     (hT : ∀ R ∈ 𝒯, Waves.IsArc R → ∃ l : List (Set ℂ × Set ℂ), Trail f C E (h * (T₀ + p)) (C a) (C b) (l.map Prod.fst) ∧ l.Pairwise (fun x y => Disjoint x.2 y.2) ∧
       ∀ x ∈ l, (∀ w, HasAddress f C U (h * (T₀ + p)) x.1 w → x.2 ∈ piece w) ∧ Waves.IsArc x.2 ∧ x.2 ⊆ R) : Waves.width 𝒯 ≤ M / (h + 1) := by
   refine width_le_of_not_flower hab hM fun R hR hR' => ?_
   obtain ⟨l, h1, h2, h3⟩ := hT R hR hR'
-  obtain ⟨W, h4, h5⟩ := Sides.isWalk H _ _ _ _ h1
+  obtain ⟨W, h4, h5⟩ := Sides.isWalk (s := steady s) H _ _ _ _ h1
   -- the addresses beside the pieces
   suffices h6 : ∃ l' : List (Address p × Set ℂ), l'.map Prod.fst = W ∧ l'.map Prod.snd = l.map Prod.snd ∧ ∀ x ∈ l', x.2 ∈ piece x.1 ∧ Waves.IsArc x.2 ∧ x.2 ⊆ R by
     obtain ⟨l', rfl, h7, h8⟩ := h6

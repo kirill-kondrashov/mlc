@@ -7,11 +7,13 @@ For stage 7 of `docs/plans/bounded_satellites.md`; `docs/plans/literature_gaps.m
 
 `p` bushes `C_a`, `a : ZMod p`, are permuted by `f : C_a ↦ C_{a + 1}`. The preimage of `C_1` and of one vertical arc at it divides the plane into two *sides*, and `f` is injective on each. The bush `C_a`, `a ≠ 0`, is on the side `s a`; the bush `C_0` is a part of the preimage. An arc from `C_a` to `C_b` with `s a ≠ s b` visits the preimage of `C_1`. This one step determines everything; no tree in the plane is needed.
 
-* `visits s T a b`: the number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`, by recursion over `T`, for any function `s : ZMod p → Bool`.
+* `visits s T a b`: the number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`, by recursion over `T`, for any functions `s T : ZMod p → Bool`.
 * `TreeDist`: the condition of four points, which characterizes the metrics of trees; `treeDist_visits`: the numbers `visits s T` satisfy it.
 * **`TreeDist.nextTo`**: if `C_a` and `C_{a + δ}` are at the distance `1` for all `a`, one says that `δ` is in the *flower*; the flower is a subgroup of `ZMod p`.
 * `Separation`: the properties of the numbers `visits` that give the growth.
-* **`Separation.linear_growth`**, **`visits_growth`**: if `b - a` is not in the flower of the time `T₀`, then `visits s (h (T₀ + p)) a b ≥ h + 1`.
+* **`Separation.linear_growth`**, **`visits_growth`**: if `b - a` is not in the flower of the time `T₀`, then `visits s (h (T₀ + p)) a b ≥ h + 1`, for sides that do not depend on the time (`steady`).
+* **`settled_family`**: if one bush has only one corner between the arcs of the system, the corners of the lifted arcs do not depend on the time after `p` lifts. `exists_not_separating` gives this bush.
+* `visits_congr`: it is enough that the sides are steady for the bushes that are joined by arcs of the system.
 -/
 
 namespace MLC.Tiles
@@ -195,12 +197,12 @@ end Separation
 
 /-! ### The numbers of pieces -/
 
-/-- The number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`. If `C_a` and `C_b` are on different sides, the arc visits the preimage of `C_1`; its image consists of an arc from `C_{a + 1}` to `C_1` and one from `C_1` to `C_{b + 1}`. Otherwise the image goes from `C_{a + 1}` to `C_{b + 1}`. -/
-def visits (s : ZMod p → Bool) : ℕ → ZMod p → ZMod p → ℕ
+/-- The number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`. If `C_a` and `C_b` are on different sides, the arc visits the preimage of `C_1`; its image consists of an arc from `C_{a + 1}` to `C_1` and one from `C_1` to `C_{b + 1}`. Otherwise the image goes from `C_{a + 1}` to `C_{b + 1}`. The sides `s T` may depend on the time `T` that is left. -/
+def visits (s : ℕ → ZMod p → Bool) : ℕ → ZMod p → ZMod p → ℕ
   | 0, a, b => if a = b then 0 else 1
-  | T + 1, a, b => if a ≠ 0 ∧ b ≠ 0 ∧ s a ≠ s b then visits s T (a + 1) 1 + visits s T 1 (b + 1) else visits s T (a + 1) (b + 1)
+  | T + 1, a, b => if a ≠ 0 ∧ b ≠ 0 ∧ s T a ≠ s T b then visits s T (a + 1) 1 + visits s T 1 (b + 1) else visits s T (a + 1) (b + 1)
 
-variable (s : ZMod p → Bool)
+variable (s : ℕ → ZMod p → Bool)
 
 /-- **The numbers of pieces are the distances in a tree.** -/
 theorem treeDist_visits (T : ℕ) : TreeDist (visits s T) := by
@@ -224,7 +226,7 @@ theorem treeDist_visits (T : ℕ) : TreeDist (visits s T) := by
       split_ifs <;> first | omega | (exfalso; simp_all)
     · -- the bush `C_0` can be put on any side
       have o : ∀ a, visits s T 1 a = visits s T a 1 := fun a => ih.symm _ _
-      have e : ∀ a b : ZMod p, visits s (T + 1) a b = if s a ≠ s b then visits s T (a + 1) 1 + visits s T (b + 1) 1 else visits s T (a + 1) (b + 1) := fun a b => by
+      have e : ∀ a b : ZMod p, visits s (T + 1) a b = if s T a ≠ s T b then visits s T (a + 1) 1 + visits s T (b + 1) 1 else visits s T (a + 1) (b + 1) := fun a b => by
         simp only [visits, o (b + 1)]
         by_cases ha : a = 0
         · simp [ha, o, ih.self]
@@ -244,33 +246,54 @@ theorem treeDist_visits (T : ℕ) : TreeDist (visits s T) := by
       have c3 := ih.symm (u + 1) (x + 1)
       have c4 := ih.symm (v + 1) (w + 1)
       simp only [e]
-      generalize s u = su, s v = sv, s w = sw, s x = sx
+      generalize s T u = su, s T v = sv, s T w = sw, s T x = sx
       cases su <;> cases sv <;> cases sw <;> cases sx <;> simp only [ne_eq, not_true_eq_false, reduceCtorEq, not_false_eq_true, ite_true, ite_false] <;> omega
 
-lemma visits_mono (a b : ZMod p) : Monotone fun T => visits s T a b := by
+/-- Sides that are the same at all times. -/
+abbrev steady (s : ZMod p → Bool) : ℕ → ZMod p → Bool := fun _ => s
+
+/-- **Sides that are steady only within the cosets of a subgroup.** `H` consists of the differences of bushes that are joined by arcs of the system. Bushes of one coset are on different sides only if they are in `H` itself, and then always or never. The two sides may be exchanged at any time. -/
+theorem visits_congr {s : ℕ → ZMod p → Bool} {s₀ : ZMod p → Bool} {H : AddSubgroup (ZMod p)} (h : ∀ T a b, a - b ∈ H → a ≠ 0 → b ≠ 0 → (s T a = s T b ↔ s₀ a = s₀ b))
+    (h0 : ∀ a b, a - b ∈ H → a ≠ 0 → b ≠ 0 → s₀ a ≠ s₀ b → a ∈ H) (T : ℕ) (a b : ZMod p) (hab : a - b ∈ H) : visits s T a b = visits (steady s₀) T a b := by
+  induction T generalizing a b with
+  | zero => rfl
+  | succ T ih =>
+    have e : (a ≠ 0 ∧ b ≠ 0 ∧ s T a ≠ s T b) ↔ (a ≠ 0 ∧ b ≠ 0 ∧ steady s₀ T a ≠ steady s₀ T b) :=
+      and_congr_right fun ha => and_congr_right fun hb => not_congr (h T a b hab ha hb)
+    rw [visits, visits]
+    by_cases hs : a ≠ 0 ∧ b ≠ 0 ∧ s T a ≠ s T b
+    · have hs' := e.1 hs
+      have hH := h0 a b hab hs.1 hs.2.1 hs'.2.2
+      have hH' : b ∈ H := by simpa using H.sub_mem hH hab
+      rw [ite_eq_left hs, ite_eq_left hs', ih _ _ (by simpa using hH), ih _ _ (by simpa using H.neg_mem hH')]
+    · rw [ite_eq_right hs, ite_eq_right (mt e.2 hs), ih _ _ (by simpa using hab)]
+
+variable (s : ZMod p → Bool)
+
+lemma visits_mono (a b : ZMod p) : Monotone fun T => visits (steady s) T a b := by
   refine monotone_nat_of_le_succ fun T => ?_
   induction T generalizing a b with
   | zero =>
     by_cases h : a = b
     · simp [visits, h]
-    · have := (treeDist_visits s 1).pos a b h
+    · have := (treeDist_visits (steady s) 1).pos a b h
       simpa [visits, h] using this
   | succ T ih =>
     have h1 := ih (a + 1) 1
     have h2 := ih 1 (b + 1)
     have h3 := ih (a + 1) (b + 1)
-    rw [visits, visits.eq_def s (T + 1 + 1)]
+    rw [visits, visits.eq_def (steady s) (T + 1 + 1)]
     dsimp only at h1 h2 h3 ⊢
     split_ifs <;> omega
 
-lemma visits_shift (T : ℕ) (a b : ZMod p) : visits s T (a + 1) (b + 1) ≤ visits s (T + 1) a b := by
-  have h := (treeDist_visits s T).triangle (a + 1) (b + 1) 1
+lemma visits_shift (T : ℕ) (a b : ZMod p) : visits (steady s) T (a + 1) (b + 1) ≤ visits (steady s) (T + 1) a b := by
+  have h := (treeDist_visits (steady s) T).triangle (a + 1) (b + 1) 1
   rw [visits]
   split_ifs <;> omega
 
 /-- **The itinerary of the pieces**: the labels of the islands on the way from `C_a` to `C_b`; at a later time each piece is cut as an arc between the bushes with these labels. -/
-theorem exists_itinerary (T₀ : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ i : ℕ → ZMod p, i 0 = a + T₀ ∧ i (visits s T₀ a b) = b + T₀ ∧ (∀ k < visits s T₀ a b, i k ≠ i (k + 1)) ∧
-    ∀ T, ∑ k ∈ Finset.range (visits s T₀ a b), visits s T (i k) (i (k + 1)) = visits s (T₀ + T) a b := by
+theorem exists_itinerary (T₀ : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ i : ℕ → ZMod p, i 0 = a + T₀ ∧ i (visits (steady s) T₀ a b) = b + T₀ ∧ (∀ k < visits (steady s) T₀ a b, i k ≠ i (k + 1)) ∧
+    ∀ T, ∑ k ∈ Finset.range (visits (steady s) T₀ a b), visits (steady s) T (i k) (i (k + 1)) = visits (steady s) (T₀ + T) a b := by
   induction T₀ generalizing a b with
   | zero => exact ⟨fun k => if k = 0 then a else b, by simp, by simp [visits, hab], by simp [visits, hab], fun T => by simp [visits, hab]⟩
   | succ T₀ ih =>
@@ -279,10 +302,10 @@ theorem exists_itinerary (T₀ : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ i : �
     by_cases h : a ≠ 0 ∧ b ≠ 0 ∧ s a ≠ s b
     · obtain ⟨i, i0, im, hi, hs⟩ := ih (a + 1) 1 (by simpa using h.1)
       obtain ⟨j, j0, jm, hj, hs'⟩ := ih 1 (b + 1) (fun e => h.2.1 (by simpa using e.symm))
-      have ev : ∀ T, visits s (T + 1) a b = visits s T (a + 1) 1 + visits s T 1 (b + 1) := fun T => by rw [visits, ite_eq_left h]
+      have ev : ∀ T, visits (steady s) (T + 1) a b = visits (steady s) T (a + 1) 1 + visits (steady s) T 1 (b + 1) := fun T => by rw [visits, ite_eq_left h]
       rw [ev]
-      set m := visits s T₀ (a + 1) 1
-      set n := visits s T₀ 1 (b + 1) with hn
+      set m := visits (steady s) T₀ (a + 1) 1
+      set n := visits (steady s) T₀ 1 (b + 1) with hn
       have hij : i m = j 0 := im.trans j0.symm
       have hl : ∀ k ≤ m, (fun k => if k ≤ m then i k else j (k - m)) k = i k := fun k hk => by simp [hk]
       have hr : ∀ k, (fun k => if k ≤ m then i k else j (k - m)) (m + k) = j k := fun k => by
@@ -302,13 +325,13 @@ theorem exists_itinerary (T₀ : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ i : �
           rw [hl k hk'.le, hl (k + 1) hk']
         · rw [hr, add_assoc, hr]
     · obtain ⟨i, i0, im, hi, hs⟩ := ih (a + 1) (b + 1) (by simpa using hab)
-      have ev : ∀ T, visits s (T + 1) a b = visits s T (a + 1) (b + 1) := fun T => by rw [visits, ite_eq_right h]
+      have ev : ∀ T, visits (steady s) (T + 1) a b = visits (steady s) T (a + 1) (b + 1) := fun T => by rw [visits, ite_eq_right h]
       rw [ev]
       exact ⟨i, by rw [i0, ec], by rw [im, ec], hi, fun T => by rw [et, ev, hs]⟩
 
 /-- **The numbers of pieces have the properties that give the growth.** -/
-theorem separation_visits [NeZero p] (T₀ : ℕ) : Separation (treeDist_visits s T₀).nextTo T₀ (visits s) where
-  one_le T := (treeDist_visits s T).pos
+theorem separation_visits [NeZero p] (T₀ : ℕ) : Separation (treeDist_visits (steady s) T₀).nextTo T₀ (visits (steady s)) where
+  one_le T := (treeDist_visits (steady s) T).pos
   mono := visits_mono s
   shift := visits_shift s
   split δ hδ := by
@@ -317,10 +340,53 @@ theorem separation_visits [NeZero p] (T₀ : ℕ) : Separation (treeDist_visits 
     obtain ⟨h0, y, hy⟩ := hδ
     have hne : y ≠ y + δ := fun e => h0 (by simpa using e.symm)
     obtain ⟨i, i0, im, hi, hs⟩ := exists_itinerary s T₀ y (y + δ) hne
-    have := (treeDist_visits s T₀).pos _ _ hne
+    have := (treeDist_visits (steady s) T₀).pos _ _ hne
     exact ⟨y, _, i, by omega, i0, im, hi, fun T => (hs T).le⟩
 
 /-- **Linear growth of the number of pieces**, for every function `s`: two bushes whose difference is not in the flower of the time `T₀` are at least at the distance `h + 1` at the time `h (T₀ + p)`. -/
-theorem visits_growth [NeZero p] (T₀ h : ℕ) (a b : ZMod p) (hab : b - a ∉ (treeDist_visits s T₀).nextTo) : h + 1 ≤ visits s (h * (T₀ + p)) a b := (separation_visits s T₀).linear_growth h a b hab
+theorem visits_growth [NeZero p] (T₀ h : ℕ) (a b : ZMod p) (hab : b - a ∉ (treeDist_visits (steady s) T₀).nextTo) : h + 1 ≤ visits (steady s) (h * (T₀ + p)) a b := (separation_visits s T₀).linear_growth h a b hab
+
+/-! ### The place of the arc at a bush -/
+
+/-- **Some bush does not separate the others.** Let the bushes be the vertices of a finite connected graph, for instance one with an edge for every class of arcs of the system. Then all others are joined off one of them. -/
+theorem exists_not_separating {V : Type*} [Finite V] {A : SimpleGraph V} (hA : A.Connected) : ∃ b, ∀ x y, x ≠ b → y ≠ b → ∃ q : A.Walk x y, b ∉ q.support := by
+  obtain ⟨b, hb⟩ := hA.exists_preconnected_induce_compl_singleton_of_finite
+  refine ⟨b, fun x y hx hy => ?_⟩
+  obtain ⟨q⟩ := hb ⟨x, hx⟩ ⟨y, hy⟩
+  set F : A.induce ({b}ᶜ : Set V) →g A := (SimpleGraph.Embedding.induce _).toHom
+  have h1 := SimpleGraph.Walk.support_map F q
+  refine ⟨q.map F, fun h => ?_⟩
+  have h2 : b ∈ q.support.map F := by rw [← h1]; exact h
+  obtain ⟨z, _, hz⟩ := List.mem_map.1 h2
+  exact z.2 hz
+
+section Settled
+
+variable [NeZero p] {K : Type*} {base : K → ZMod p} {φ : K → K} (hφ : ∀ κ, base (φ κ) = base κ - 1)
+
+include hφ
+
+omit [NeZero p] in
+lemma base_iterate (r : ℕ) (κ : K) : base (φ^[r] κ) = base κ - r := by
+  induction r generalizing κ with
+  | zero => simp
+  | succ r ih => rw [Function.iterate_succ_apply, ih, hφ]; push_cast; ring
+
+/-- **After `p` lifts the place of the arc is determined.** `K` is the set of the places (*corners*) at the bushes where a vertical arc can start; the lift `φ` leads from the bush `C_a` to `C_{a - 1}`. If one bush has only one corner, then the corner after at least `p` lifts depends only on the bush. -/
+theorem settled {b : ZMod p} (hb : ∀ κ κ', base κ = b → base κ' = b → κ = κ') {n : ℕ} (hn : p ≤ n) {κ κ' : K} (h : base κ = base κ') : φ^[n] κ = φ^[n] κ' := by
+  set r := (base κ - b).val with hr
+  have hrn : r ≤ n := (ZMod.val_lt _).le.trans hn
+  have e : (r : ZMod p) = base κ - b := by rw [hr, ZMod.natCast_zmod_val]
+  have h1 : φ^[r] κ = φ^[r] κ' := hb _ _ (by rw [base_iterate hφ, e]; ring) (by rw [base_iterate hφ, ← h, e]; ring)
+  rw [← Nat.sub_add_cancel hrn, Function.iterate_add_apply, Function.iterate_add_apply, h1]
+
+/-- **The arcs that are used at the times `k ≥ p` start at one corner.** `v a` is the arc at the bush `C_a`, and its lift by `f^k` for `a = c + k` is an arc at `C_c`. -/
+theorem settled_family {b : ZMod p} (hb : ∀ κ κ', base κ = b → base κ' = b → κ = κ') {v : ZMod p → K} (hv : ∀ a, base (v a) = a) (c : ZMod p) {k k' : ℕ} (hk : p ≤ k) (hk' : p ≤ k') : φ^[k] (v (c + k)) = φ^[k'] (v (c + k')) := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk
+  obtain ⟨j', rfl⟩ := Nat.exists_eq_add_of_le hk'
+  rw [Function.iterate_add_apply, Function.iterate_add_apply]
+  exact settled hφ hb le_rfl (by rw [base_iterate hφ, base_iterate hφ, hv, hv]; push_cast; ring)
+
+end Settled
 
 end MLC.Tiles
