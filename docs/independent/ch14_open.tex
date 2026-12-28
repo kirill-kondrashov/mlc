@@ -18,6 +18,32 @@ In Theorem~\ref{thm:dichotomy} one can take $K_0\le C(\delta,\vartheta)\,p$, or 
 \end{hypothesis}
 We have no evidence for or against this. It would follow from a version of the thin--thick decomposition for homotopy classes with an additive error that is linear in $p$, which is known on paper~\cite[Theorem 3.9]{KL26}, and from a better choice of the thresholds. It would not be enough by itself, because of the growth.
 
+\subsection{Linear amplification}\label{ssec:amplification}
+In Jaswal's proof the unbounded types are treated by two estimates of the size of copies, one for primitive copies and one for satellite copies at the records of the denominators. With such estimates the areas between consecutive copies are comparable to the squares of their diameters, and the version of Theorem~\ref{thm:rings} with areas applies; no rigidity is needed. By~\cite{Kur26} both are formalized. We record the statement under the first one, because a part of it follows from Section~\ref{ssec:onestep}.
+\begin{hypothesis}[Linear amplification; \stK, {\cite[Theorem 3.1]{Jas26}}, in the version of~\cite{Kur26}]\label{hyp:amplification}
+There is an absolute constant $c_0>0$: if $\mathcal C$ is a primitive cycle of period $p$ of small Julia sets of a quadratic-like map $g\colon D_1\to D_0$, and $w$ is the width of the annular cover of $D_0\setminus\mathcal C$ around $C_0$, then
+\[\capa(\mathcal C,D_0)\ge c_0\,p\,w-p .\]
+\end{hypothesis}
+For a polynomial and $D_0=\{G_c<1\}$ the left side is at most $2\pi$, so $w\le(2\pi+p)/c_0p$ is bounded by an absolute constant. All primitive small Julia sets of the first level, of any period, then have a definite space around them.
+
+Our results give the following. By Proposition~\ref{prop:primitive} and Theorem~\ref{thm:dichotomy}, $\capa(\mathcal C,D_0)\ge c\,p\,w$ with an absolute $c>0$ if $w\ge K_0(p)$. The point is to replace $K_0(p)$ by an absolute constant. In the part of the proof with a large vertical width this is now done, by Corollary~\ref{cor:amplify}. So Statement~\ref{hyp:amplification}, up to the constant in the last term, is reduced to the horizontal part:
+\begin{hypothesis}[Horizontal part; \stK{} as a consequence of~\cite{Jas26,Kur26}]\label{hyp:horizontal}
+There are absolute constants $\varepsilon>0$, $L$, $K_0$: for every primitive cycle as above with $w\ge K_0$ there is $m\le Lp$ with $\sum_a\capa(C_a,D_m)\ge\varepsilon pw$.
+\end{hypothesis}
+\begin{proposition}[\stP]\label{prop:reduceamp}
+Statement~\ref{hyp:horizontal} implies $\capa(\mathcal C,D_0)\ge c\,p\,w-C\,p$ with absolute constants $c>0$, $C$.
+\end{proposition}
+\begin{proof}
+Take for $B_a$ the discs that are bounded by the closed geodesics of $D_0\setminus\mathcal C$ around the $C_a$. They are disjoint, and $\capa(C_a,B_a)=2w_a\le2w$. If $w<K_0$ or $w<C/\varepsilon$, the assertion holds with a large $C$. Otherwise use Corollary~\ref{cor:amplify}.
+\end{proof}
+Statement~\ref{hyp:horizontal} says: it is not possible that almost the whole width at all bushes is carried by arcs between the bushes that stay in $D_{Lp}$. For $w\ge K_0(p)$ this is what Sections~\ref{sec:stable} and~\ref{sec:dichotomy} prove. Where the constants depend on $p$ in that proof, and what could be done:
+\begin{enumerate}
+\item The number of the classes at one bush. Every bush has local width between $w/2$ and $w$, and there are at most $9p$ wide classes. So the classes of width less than $\eta w$ carry together at most $9\eta pw$, and can be left out; then at most $1/\eta$ classes are left at every bush. This is absolute.
+\item The rest outside of the wide classes. In the thin--thick decomposition of~\cite[Theorem 3.9]{KL26} the error is linear in $p$ in total. \stD
+\item The stable system. The thresholds $M_t$ grow with a factor $Cp$ at each of up to $9p$ steps. This is the real obstacle. One would have to find the invariant system, or the vertical arcs, in a bounded number of steps, or to show the count of visits for classes that are invariant only on average.
+\end{enumerate}
+The analogue for satellite copies with large denominators has a second difficulty, since flowers with many petals occur, for which there are wide periodic arcs between neighbours. For it we have nothing to add to~\cite{Jas26,JasS}.
+
 \subsection{Known partial results}
 Without Jaswal's work the following is known on paper: primitive levels whose combinatorics are bounded~\cite{Kahn06}, or satisfy conditions on decorations and molecules~\cite{KL08}, or are of elephant eye type with $p=q+O(1)$~\cite{KL26}, or have parabolic tails~\cite{KKL26}; satellite levels with bounded denominators~\cite{DL23}, or with denominators that grow at least exponentially in the period, for infinitely many levels~\cite{Lev11}. In the survey~\cite{Dud25} the case of unbounded satellite levels is stated as Problem 4.3, and the neighbourhood of the main molecule as Problem 4.4. Theorem~\ref{thm:gap} contains the types with infinitely many fast levels, of any kind, with a function that is not explicit.
 

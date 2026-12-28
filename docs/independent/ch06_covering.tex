@@ -69,3 +69,44 @@ Let $V$ be conformal to the disc, $A_j\subset V$ as above, $Y=\sum_j\capa(A_j,V)
 Everything is conformally invariant. If $Y>2CN$, the theorem gives $Y^2\le4C^2X(X+\xi Y)$. If $X\ge Y$ we are done, and otherwise $Y^2\le4C^2(1+\xi)XY$.
 \end{proof}
 In the original law the error depends on the topology of the islands in a way that is not made explicit. Here it is $CN$.
+
+\subsection{Both laws in one step}\label{ssec:onestep}
+In Theorem~\ref{thm:covproper} the capacity has to be large with respect to the degree $D$ of the whole map, and $D=2^m$ for an iterate. If all bushes of a cycle are treated at the same time, the additional area is shared between them, and the error is linear in the number of the bushes. For a domain $V$ let $A_V$ be the hyperbolic area.
+\begin{lemma}[Punctures, \stD{} \cite{Dra26}]\label{lem:puncture}
+Let $V$ be conformal to the disc and $P\subset V$ finite. For every Borel set $X\subset V$ one has $A_{V\setminus P}(X)\le A_V(X)+2\pi|P|$.
+\end{lemma}
+For one puncture this is a computation. In the unit disc with $P=\{0\}$ the densities are $\frac1{r\log(1/r)}$ and $\frac2{1-r^2}$, the first one is larger, and
+\[2\pi\int_0^R\Bigl(\frac1{r^2\log^2r}-\frac4{(1-r^2)^2}\Bigr)r\,dr=2\pi\Bigl(\frac1{\log(1/R)}-\frac2{1-R^2}+2\Bigr)\longrightarrow2\pi\qquad(R\to1).\]
+The general case follows from the formula of Gauss and Bonnet: every puncture adds $2\pi$ to the area.
+
+Let $g\colon D_1\to D_0$ be a quadratic-like map, $D_t=g^{-t}(D_0)$, and $C_a$, $a\in\Z/p$, disjoint compact connected full sets with $g(C_a)=C_{a+1}$, whose union $\mathcal C$ contains the critical orbit, $0\in C_0$. Let $B_a\supset C_a$ be disjoint discs in $D_0$, and
+\[w=\max_a\capa(C_a,B_a),\qquad W=\capa(\mathcal C,D_0).\]
+\begin{theorem}[\stP]\label{thm:onestep}
+There is an absolute constant $C$ such that for all $L\ge1$ and $m\le Lp$
+\[\sum_{a\in\Z/p}\capa(C_a,D_m)\le C\Bigl(p+2^{L}\sqrt{(W+Lp)\,(W+pw)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $v$ be a test function in $D_0$, $1$ on $\mathcal C$, with $E(v)\le2W$, and $\beta_a$ one in $B_a$, $1$ on $C_a$, with $E(\beta_a)\le2w$. For $a\in\Z/p$ let $j=a+m$ and let $\Lambda_a$ be the component of $g^{-m}(B_j)$ that contains $C_a$. The critical values of $g^m$ are the points $g^i(0)$, $1\le i\le m$. They are in $\mathcal C$, so those in $B_j$ are in $C_j$, and $\Lambda_a$ is a disc on which $g^m$ is proper onto $B_j$, of degree $2$ to the power of the number of the $0\le i<m$ with $a+i\equiv0$. This is at most $d=2^{L+1}$. The $\Lambda_a$ are disjoint for different $a$, because the $B_j$ are.
+
+Let $u_a=(\beta_jv)\circ g^m$ on $\Lambda_a$ and $0$ elsewhere. It is a test function in $D_m$, and $u_a=1$ on $C_a$. As the $B_j$ are disjoint,
+\[\sum_aE(u_a)\le d\sum_jE(\beta_jv)\le2d\sum_j\Bigl(E(\beta_j)+\int_{B_j}|\nabla v|^2\Bigr)\le4d\,(pw+W).\]
+Let $X_a=\{u_a>1/2\}$ and $F_j=\{\beta_jv>1/2\}$. Then $g^m(X_a)\subset F_j$, the sets $F_j$ are disjoint, and they are in $\{v>1/2\}$. Let $P$ be the set of the critical values of $g^m$, $|P|\le m\le Lp$. The map $g^m\colon D_m\setminus g^{-m}(P)\to D_0\setminus P$ is a covering, so it is a local isometry of the hyperbolic metrics. A smaller domain has the larger metric. So, with Lemmas~\ref{lem:puncture} and~\ref{lem:hardy},
+\begin{align*}
+\sum_aA_{D_m}(X_a)&\le\sum_aA_{D_m\setminus g^{-m}(P)}(X_a)\le d\sum_jA_{D_0\setminus P}(F_j)\\
+&\le d\bigl(A_{D_0}(\{v\ge\tfrac12\})+2\pi Lp\bigr)\le d\,(32W+2\pi Lp).
+\end{align*}
+Now apply Lemma~\ref{lem:ring} in $D_m\cong\Hp$ to every $u_a$ with the levels $1/2$ and $1$, add, and use the inequality of Cauchy and Schwarz for all $a$ together:
+\begin{align*}
+\sum_a\capa(C_a,D_m)&\le C\Bigl(p+\bigl(\textstyle\sum_aA_{D_m}(X_a)\bigr)^{1/2}\bigl(\sum_aE(u_a)\bigr)^{1/2}\Bigr)\\
+&\le C'\Bigl(p+d\sqrt{(W+Lp)(W+pw)}\Bigr).\qedhere
+\end{align*}
+\end{proof}
+\begin{corollary}[\stP]\label{cor:amplify}
+For $\varepsilon>0$ and $L\ge1$ there are $c=c(\varepsilon,L)>0$ and an absolute $C$ with the following property. If $w\ge C/\varepsilon$ and for some $m\le Lp$
+\[\sum_a\capa(C_a,D_m)\ge\varepsilon\,p\,w,\]
+then $W\ge c\,p\,w-Lp$.
+\end{corollary}
+\begin{proof}
+If $W\ge pw$ there is nothing to prove. Otherwise the theorem gives $\varepsilon pw\le C_1(p+2^{L}\sqrt{2(W+Lp)pw})$. If $w\ge2C_1/\varepsilon$, the first term on the right is at most half of the left side, so $\varepsilon^2pw\le8C_1^2\,4^{L}(W+Lp)$.
+\end{proof}
+No constant depends on $p$, except for the linear terms. This is the form that is needed for unbounded types; see Section~\ref{ssec:amplification}.

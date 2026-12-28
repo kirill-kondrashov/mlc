@@ -106,6 +106,19 @@ Let $t=t_0+T+\vartheta p$, so $t+p\le t_1$. By Lemmas~\ref{lem:sum}, \ref{lem:ou
 \[\sum_{e\text{ side}}w_t(e)\ge\frac p4K-C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK-C(p),\]
 where for the diagonals we use $t-p\ge t_0+T$. There are at most $p$ sides. For a side $e$ let $\mu(e)=\sum_r\mu_r^t(e)$ over the multiples $r\le\vartheta p$ of $p$. By Lemma~\ref{lem:conservation}, with $t-r$ in place of $t$, the sum of $\mu(e)$ over all sides is at most $C\vartheta(\delta_1+\frac1{h+1})pK+C(p)$. Let $\delta_2=\delta/12$. The number of the sides with $\mu(e)>\delta_2K$ is at most $\frac{C\vartheta}{\delta_2}(\delta_1+\frac1{h+1})p+\frac{C(p)}{\delta_2K}$, and each of them has $w_t(e)\le K+C$. If $\delta_1$ is small and $h$ is large, depending on $\delta$ and $\vartheta$, and $K\ge K_0(p)$, they carry together at most $\frac p{100}K$. So the other sides carry at least $\frac p5K$, and one of them has $w_t(e)\ge K/6$ and $\mu(e)\le\delta_2K\le\frac\delta2w_t(e)$. For this $e$ all $x\in J_t(e)$, except a set of measure at most $\frac\delta2w_t(e)+C(p)\le\delta w_t(e)$, give arcs that are good and have one essential piece at all times $r\le\vartheta p$, $p\mid r$. The image of this piece belongs to a class of $\mathcal A$ from $C_{a+r}=C_a$ to $C_{b+r}=C_b$. There is only one such class, so it is $e$. This is (S). \qed
 
+\subsection{Primitive levels}
+\begin{proposition}[\stP]\label{prop:primitive}
+Suppose that the bushes are the small Julia sets of a primitive level, so that every $C_a$ is a component of $g^{-t}(\mathcal C)$ for all $t$. Then the case \textup{(S)} of Theorem~\ref{thm:dichotomy} is impossible, for $\vartheta\ge1$ and $\delta<1$. So \textup{(P)} holds, and the proof of Proposition~\ref{prop:vertical} gives $\capa(\mathcal C,D_0)\ge c\,pK$ with an absolute constant $c>0$.
+\end{proposition}
+\begin{proof}
+Let $e$ be the class of (S), from $C_a$ to $C_b$, and let $\gamma$ be an arc of $e$ with one essential piece at the time $p$, which belongs to the lift $\tilde e$ of $e$ under $g^p$. The islands of $C_a$ and $C_b$ are $C_a$ and $C_b$ themselves, and $\gamma$ does not return to them. So the essential piece begins at the beginning of $\gamma$ and ends at its end, and it is all of $\gamma$. Hence $\gamma$ belongs to $e$ and to $\tilde e$: if $\eta_0$ is an arc of $e$ and $\eta_1$ its lift under $g^p$ that belongs to $\tilde e$, then $\eta_0$ and $\eta_1$ are homotopic in $D_0\setminus\mathcal C$. This homotopy can be lifted. So there are arcs $\eta_n$ of the class $e$ from $C_a$ to $C_b$ such that $\eta_{n+1}$ is a lift of $\eta_n$ under $g^p$.
+
+Let $N_a\supset C_a$ and $N_b\supset C_b$ be disjoint closed discs, bounded by curves in $D_0\setminus\mathcal C$, such that the component of $g^{-p}(N_a)$ at $C_a$ is in $N_a$, and in the same way for $b$. The part of $\eta_0$ outside of $N_a\cup N_b$ has a finite length in the hyperbolic metric of $D_0\setminus\mathcal C$, if $\eta_0$ is chosen well. The inclusion of $D_p\setminus g^{-p}(\mathcal C)$ into $D_0\setminus\mathcal C$ is a strict contraction on compact sets, and $g^p$ is a local isometry from the first surface to the second. So the length of the part of $\eta_n$ between $N_a$ and $N_b$ tends to $0$. But this part joins $N_a$ and $N_b$, whose distance is positive. This is a contradiction.
+
+The constants $\vartheta=1$ and $\delta=1/2$ are absolute, so $L$ and the constant $c_2$ in the proof of Proposition~\ref{prop:vertical} are absolute.
+\end{proof}
+For satellite levels the argument fails at the islands: the component of $g^{-t}(\mathcal C)$ that contains $C_a$ grows, and for two neighbouring petals of a flower the two components meet.
+
 \begin{remark}
 Where is it used that $T_0$, $h$, $\vartheta$ do not depend on $p$? Only in the bound of the local degree $d$ in Proposition~\ref{prop:vertical}. The order of the choices is: $\delta$ and $\vartheta$, then $\delta_1$ and $h$, then $L$, then $p_0$, and at last $K_0(p)$.
 \end{remark}
