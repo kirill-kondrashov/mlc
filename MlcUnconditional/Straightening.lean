@@ -287,10 +287,11 @@ theorem model_growth {ρ s : ℝ} (hρ : 0 < ρ) (hs0 : 0 < s) {p a : ℂ} (ha :
     _ ≤ _ := by gcongr
 
 /-- **The straightening theorem**, in the coordinate of the range. A quadratic-like map `g : U → V` with Riemann maps `ψ` of `U` and `φ` of `V` and `g (ψ t) = φ (t²)` is given by the univalent map `m = φ⁻¹ ∘ ψ` of the unit disc into `|z| < ρ`; in the coordinate `φ` it is `m t ↦ t²`. There is a quasiconformal map `W` of the plane that conjugates it to `z² + c`.
-The bound of the coefficient depends only on `ρ`. -/
+The bound of the coefficient depends only on `ρ`. The map `Q` continues it to the plane, and points outside the domain escape at a rate that depends only on `ρ`. -/
 theorem exists_straightening {ρ s : ℝ} (hρ : 0 < ρ) (hs0 : 0 < s) (hs1 : s < 1) (hρs : ρ < s ^ 2) : ∃ k : ℝ, k < 1 ∧ ∀ m : ℂ → ℂ, DifferentiableOn ℂ m (Metric.ball 0 1) → InjOn m (Metric.ball 0 1) → MapsTo m (Metric.ball 0 1) (Metric.ball 0 ρ) →
     ∃ (W : ℂ → ℂ) (b : BeltramiCoeff) (c : ℂ), IsQCAnalytic W b ∧ (∀ z, ‖b.μ z‖ ≤ k) ∧ W (m 0) = 0 ∧ (∀ t, ‖t‖ ≤ s → W (t ^ 2) = W (m t) ^ 2 + c) ∧
       (∀ z, (∃ t : ℕ → ℂ, m (t 0) = z ∧ ∀ n, ‖t n‖ < 1 ∧ m (t (n + 1)) = t n ^ 2) → b.μ z = 0) ∧
+      (∃ Q : ℂ → ℂ, (∀ z, W (Q z) = W z ^ 2 + c) ∧ ∀ z ∉ m '' Metric.ball 0 s, ∀ j, (s ^ 2 / ρ) ^ j * ρ ≤ ‖Q^[j + 1] z‖) ∧
       ∀ z, (∃ t : ℕ → ℂ, m (t 0) = z ∧ ∀ n, ‖t n‖ < 1 ∧ m (t (n + 1)) = t n ^ 2) ↔ ∃ B, ∀ n, ‖(fun w => w ^ 2 + c)^[n] (W z)‖ ≤ B := by
   have hR : 1 < 1 / s := (one_lt_div hs0).mpr hs1
   have hs' : (s : ℂ) ≠ 0 := by exact_mod_cast hs0.ne'
@@ -382,7 +383,25 @@ theorem exists_straightening {ρ s : ℝ} (hρ : 0 < ρ) (hs0 : 0 < s) (hs1 : s 
     linarith [hin u (not_le.mp h)]
   have hsemi : ∀ n z, (fun w => w ^ 2 + c)^[n] (W z) = W (Q^[n] z) := fun n z =>
     ((show Function.Semiconj W Q (fun w => w ^ 2 + c) from hWQ).iterate_right n z).symm
-  refine ⟨W, b, c, hWqc, fun z => Real.le_sqrt_of_sq_le (hb2 z), by simp only [hW]; ring, fun t ht => by rw [← hQm t ht, hWQ], fun z hz => hb3 z ((hstay z).mp hz), fun z => ?_⟩
+  have hone : 1 < s ^ 2 / ρ := (one_lt_div hρ).mpr hρs
+  have hesc : ∀ z, 1 ≤ ‖ω z‖ → ∀ j, (s ^ 2 / ρ) ^ j * ρ ≤ ‖Q^[j + 1] z‖ := by
+    intro z hn j
+    induction j with
+    | zero =>
+      simp only [pow_zero, one_mul, zero_add, Function.iterate_one, hQ, norm_pow, norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le]
+      nlinarith [mul_le_mul_of_nonneg_left hn hs0.le]
+    | succ j ih =>
+      have h2 := hgrow _ (le_trans (le_mul_of_one_le_left hρ.le (one_le_pow₀ hone.le)) ih)
+      rw [← Function.iterate_succ_apply' Q] at h2
+      calc _ = s ^ 2 / ρ * ((s ^ 2 / ρ) ^ j * ρ) := by ring
+        _ ≤ s ^ 2 / ρ * ‖Q^[j + 1] z‖ := by gcongr
+        _ ≤ _ := h2
+  refine ⟨W, b, c, hWqc, fun z => Real.le_sqrt_of_sq_le (hb2 z), by simp only [hW]; ring, fun t ht => by rw [← hQm t ht, hWQ], fun z hz => hb3 z ((hstay z).mp hz), ⟨Q, hWQ, fun z hz => hesc z ?_⟩, fun z => ?_⟩
+  · by_contra h
+    push Not at h
+    refine hz ⟨s * ω z, ?_, by rw [← hΩ1 _ h.le, hω]⟩
+    rw [mem_ball_zero_iff, norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le]
+    nlinarith [norm_nonneg (ω z)]
   rw [hstay]
   constructor
   · intro h
@@ -392,31 +411,16 @@ theorem exists_straightening {ρ s : ℝ} (hρ : 0 < ρ) (hs0 : 0 < s) (hs1 : s 
     by_contra h
     push Not at h
     obtain ⟨n, hn⟩ := h
-    have hone : 1 < s ^ 2 / ρ := (one_lt_div hρ).mpr hρs
-    have h1 : ∀ j, ρ ≤ ‖Q^[n + 1 + j] z‖ ∧ (s ^ 2 / ρ) ^ j * ρ ≤ ‖Q^[n + 1 + j] z‖ := by
-      intro j
-      induction j with
-      | zero =>
-        have : ρ ≤ ‖Q^[n + 1] z‖ := by
-          rw [Function.iterate_succ_apply']
-          simp only [hQ, norm_pow, norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le]
-          nlinarith [mul_le_mul_of_nonneg_left hn hs0.le]
-        simpa using this
-      | succ j ih =>
-        have h2 := hgrow _ ih.1
-        rw [← Function.iterate_succ_apply' Q] at h2
-        have h3 : (s ^ 2 / ρ) ^ (j + 1) * ρ ≤ ‖Q^[n + 1 + (j + 1)] z‖ := by
-          calc _ = s ^ 2 / ρ * ((s ^ 2 / ρ) ^ j * ρ) := by ring
-            _ ≤ s ^ 2 / ρ * ‖Q^[n + 1 + j] z‖ := by gcongr; exact ih.2
-            _ ≤ _ := h2
-        refine ⟨le_trans ?_ h3, h3⟩
-        exact le_mul_of_one_le_left hρ.le (one_le_pow₀ hone.le)
+    have h1 := hesc _ hn
     -- but the orbit stays in a compact set
     have hcomp : IsCompact (W ⁻¹' Metric.closedBall 0 B) := (hWqc.1.1.homeomorph W).isCompact_preimage.mpr (isCompact_closedBall _ _)
     obtain ⟨T, hT⟩ := hcomp.isBounded.exists_norm_le
     obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (T / ρ) hone
-    have h4 := hT (Q^[n + 1 + j] z) (by rw [mem_preimage, mem_closedBall_zero_iff, ← hsemi]; exact hB _)
+    have e : Q^[j + 1] (Q^[n] z) = Q^[j + 1 + n] z := (Function.iterate_add_apply Q (j + 1) n z).symm
+    have h4 := hT (Q^[j + 1 + n] z) (by rw [mem_preimage, mem_closedBall_zero_iff, ← hsemi]; exact hB _)
+    have h5 := h1 j
+    rw [e] at h5
     rw [div_lt_iff₀ hρ] at hj
-    linarith [(h1 j).2]
+    linarith
 
 end MLC.Qc

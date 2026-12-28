@@ -31,7 +31,8 @@ import MlcUnconditional.WaveCovering
 import MlcUnconditional.SideMap
 import MlcUnconditional.AnnularCover
 import MlcUnconditional.Levels
-import MlcUnconditional.Straightening
+import MlcUnconditional.QuadraticModel
+import MlcUnconditional.EnergyTransport
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -95,6 +96,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `BoundaryReflection.lean`, `SideMap.lean` | reflection of a holomorphic function whose imaginary part tends to `0` at the line; the boundary values of the iterate on a side; **the Wave Lemma for petals**, where each side has two parts that are mapped onto it; import nothing of the external project |
 | `BeltramiLocal.lean`, `InvariantCoefficient.lean` | two quasiconformal maps with the same coefficient on an open set differ there by a holomorphic map; a map that is not holomorphic on a set with few visits preserves a coefficient, so it is conjugate to an entire function; import the ported measurable Riemann mapping theorem (Li and Luo), nothing of Kurik's own code |
 | `QcDiffeo.lean`, `Straightening.lean` | diffeomorphisms of the plane with bounded dilatation, the extension of univalent maps; **the straightening theorem**: a quadratic-like map is conjugate to `z² + c` by a quasiconformal map of the plane, with a bound of the coefficient that depends only on the modulus; the same imports |
+| `StraighteningLevel.lean`, `QuadraticModel.lean` | **the straightening of a quadratic-like map** in the sense of `Mlc`: with a critical point it is `t ↦ t²` in conformal coordinates of its domain and range; the bound of the coefficient and a level `t₀` of the Green function, below which the conjugacy holds, depend only on the modulus; the same imports |
+| `EnergyTransport.lean` | smooth cut-off functions of small energy (`CapLt`) are pulled back by quasiconformal maps, with the factor `(1 + k) / (1 - k)`, and by conformal maps; the same imports |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
@@ -226,6 +229,9 @@ end MLC
 #print axioms MLC.Qc.exists_conjugacy
 #print axioms MLC.Qc.exists_extension
 #print axioms MLC.Qc.exists_straightening
+#print axioms MLC.Qc.exists_hybrid
+#print axioms MLC.Qc.CapLt.pull
+#print axioms MLC.Qc.CapLt.pull_conformal
 #print axioms MLC.Waves.exists_discCov
 #print axioms MLC.Waves.exists_annular_cover
 #print axioms MLC.Waves.mul_height_le
