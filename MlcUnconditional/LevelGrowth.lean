@@ -314,7 +314,8 @@ theorem IsConj.stay_subset (H : IsConj c c' q V₁ D h t₀) (hV₁ : IsOpen V�
 
 /-- `c'` is a straightening of `f_c^q` on the thickening `V₁`. -/
 def IsStraightening (c c' : ℂ) (q : ℕ) (V₁ : Set ℂ) : Prop :=
-  c' ∈ MandelbrotSet ∧ ∃ (D : Set ℂ) (h : ℂ → ℂ) (t₀ : ℝ), IsConj c c' q V₁ D h t₀ ∧ IsOpen D ∧ ContinuousOn h V₁ ∧ ContinuousOn (Function.invFunOn h V₁) (h '' V₁) ∧ ∀ z ∈ V₁, z ∈ stay c q V₁ ↔ h z ∈ K c'
+  c' ∈ MandelbrotSet ∧ ∃ (D : Set ℂ) (h : ℂ → ℂ) (t₀ : ℝ), IsConj c c' q V₁ D h t₀ ∧ IsOpen D ∧ ContinuousOn h V₁ ∧ ContinuousOn (Function.invFunOn h V₁) (h '' V₁) ∧ (∀ z ∈ V₁, z ∈ stay c q V₁ ↔ h z ∈ K c') ∧
+    ∀ O ⊆ V₁, IsOpen O → IsOpen (h '' O) ∧ (IsSimplyConnected O → IsSimplyConnected (h '' O))
 
 /-- **The step of the induction.** Let `V₁` be a thickening for the first period `q` of `c`, with the component of `0` in `|u| < ρ` in the Riemann coordinate `u` of `V₁`. Then there is `c' ∈ M` such that every thickening for a period `p'` of `c'` gives one for the period `q p'` of `c`, inside `V₁`, and the energy grows at most by a factor `Δ` that depends only on `ρ`. -/
 theorem exists_step {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ : ℝ≥0∞, Δ ≠ ⊤ ∧ ∀ (c : ℂ) (q : ℕ) (V₁ : Set ℂ) (τ₁ : ℝ) (E₁ : ℝ≥0∞) (u : ℂ → ℂ), 1 ≤ q → Thick c q V₁ τ₁ E₁ → IsConformalOntoDisc V₁ u → u ((fc c)^[q] 0) = 0 → (∀ z ∈ comp c q V₁, ‖u z‖ < ρ) → (∀ j, ¬ q ∣ j → (fc c)^[j] 0 ∉ V₁) →
@@ -351,7 +352,12 @@ theorem exists_step {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) : ∃ Δ : ℝ≥
     rintro _ ⟨z, hz, rfl⟩
     rw [Function.comp_apply, hGW, ← hu3]
     exact mem_image_of_mem u hz
-  refine ⟨c', ⟨hc', D, W ∘ u, t₀, H, hDo, hh, hvc, fun z hz => by rw [← g4]; exact hfK z (g2.symm ▸ hz)⟩, fun p' V' E hp' hT' => ?_⟩
+  refine ⟨c', ⟨hc', D, W ∘ u, t₀, H, hDo, hh, hvc, fun z hz => by rw [← g4]; exact hfK z (g2.symm ▸ hz), fun O hO hOo => ?_⟩, fun p' V' E hp' hT' => ?_⟩
+  · have h1 : DifferentiableOn ℂ u O := hu1.mono hO
+    have h2 : InjOn u O := hu2.mono hO
+    rw [image_comp]
+    refine ⟨hW.1.1.isOpenMap _ (TauCeti.isOpen_image_of_differentiableOn_of_injOn hOo h1 h2), fun hs => ?_⟩
+    exact ((hW.1.1.homeomorph W).isSimplyConnected_image).mpr (TauCeti.isSimplyConnected_image_of_differentiableOn_of_injOn hOo hs h1 h2)
   obtain ⟨V'', hT⟩ := hT'.exists_pull hp' j
   obtain ⟨e, hcl⟩ := H.comp_eq hV₁ hh hvc hT hj'
   obtain ⟨hst, h0⟩ := H.stay_subset hV₁ hh hvc hT hp' hj'
