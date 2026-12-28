@@ -54,6 +54,7 @@ import MlcUnconditional.PathLift
 import MlcUnconditional.FiniteClasses
 import MlcUnconditional.DisjointClasses
 import MlcUnconditional.TwoCharts
+import MlcUnconditional.EnclosedHole
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -139,7 +140,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `PathLift.lean` | paths between holes lift to arcs between marks: **a simple path between two holes belongs to the class of a pair of marks over them**, or its lift returns to the mark where it starts; no family has to be left out, also not the paths that wind around a hole without end; imports nothing of the external project |
 | `FiniteClasses.lean` | arcs sorted into any number of classes: if at most `N` disjoint arcs have pairwise different classes, then **all arcs but a family of width `81 π N` are in at most `N` classes**; imports nothing of the external project |
 | `OrthoArcs.lean`, `CrossingArcs.lean`, `DisjointClasses.lean` | the canonical representative of a class of arcs, the common perpendicular of two intervals, by an explicit formula; arcs in a half plane with linked ends meet (by logarithms, no Jordan curve theorem); so **disjoint paths between holes have classes whose perpendiculars are disjoint in the surface, or the same class**, and the perpendicular of the class of a simple path is embedded; import nothing of the external project |
-| `PolarChart.lean`, `TwoCharts.lean` | polar charts at a hole, in which the perpendiculars that end there are half circles around `0`; **two disjoint perpendiculars between the same two holes, with a simply connected part of the surface between them, belong to one class** (stated for two charts; the charts are not yet built from the marks); no Jordan curve theorem; import nothing of the external project |
+| `PolarChart.lean`, `TwoCharts.lean` | polar charts at a hole, in which the perpendiculars that end there are half circles around `0`; **two disjoint perpendiculars between the same two holes, with a simply connected part of the surface between them, belong to one class**, stated for two charts; no Jordan curve theorem; import nothing of the external project |
+| `MarkChart.lean`, `HoleBetween.lean`, `EnclosedHole.lean` | the polar charts from the marks; **two disjoint perpendiculars of different classes between the same two holes enclose holes on both sides**: if a component of the complement of the two holes and the two arcs lies in the domain, the arcs are of one class; import nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -316,6 +318,9 @@ end MLC
 #print axioms MLC.Waves.PolarChart.next_above
 #print axioms MLC.Waves.eq_of_connected
 #print axioms MLC.Waves.charts_eq
+#print axioms MLC.Waves.polarChart_of_marks
+#print axioms MLC.Waves.sameClass_of_side
+#print axioms MLC.Waves.sameClass_of_component
 #print axioms MLC.Waves.exists_ringEnd_of_ring
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles
