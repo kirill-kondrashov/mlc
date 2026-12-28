@@ -51,6 +51,7 @@ import MlcUnconditional.HalfPlaneCover
 import MlcUnconditional.RingMarks
 import MlcUnconditional.PushWidth
 import MlcUnconditional.PathLift
+import MlcUnconditional.FiniteClasses
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -134,6 +135,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `MarkedIntervals.lean`, `HoleEnd.lean`, `HoleMarks.lean`, `RingMarks.lean` | the intervals of the line over the holes: every deck transformation keeps them; the annular cover tends to the hole at its end; **a bounded plane domain with at least three holes in rings has a `MarkedCover` with an interval over every hole but one chosen one**; so the theorems on classes of arcs hold for such domains; the last file uses the annular covers of `LevelCovers.lean`, nothing of Kurik's own code |
 | `PushWidth.lean` | the width does not grow under the projection of a covering, for arcs on which it is injective; so **the width of a class of arcs in the surface and in the cover differ by at most an absolute constant**; imports nothing of the external project |
 | `PathLift.lean` | paths between holes lift to arcs between marks: **a simple path between two holes belongs to the class of a pair of marks over them**, or its lift returns to the mark where it starts; no family has to be left out, also not the paths that wind around a hole without end; imports nothing of the external project |
+| `FiniteClasses.lean` | arcs sorted into any number of classes: if at most `N` disjoint arcs have pairwise different classes, then **all arcs but a family of width `81 π N` are in at most `N` classes**; imports nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -302,6 +304,7 @@ end MLC
 #print axioms MLC.Waves.MarkedCover.width_classArcs
 #print axioms MLC.Waves.exists_mark_at_end
 #print axioms MLC.Waves.mem_classArcs_of_path
+#print axioms MLC.Waves.exists_finite_classes
 #print axioms MLC.Waves.exists_ringEnd_of_ring
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles

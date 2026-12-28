@@ -95,6 +95,7 @@ MAIN = {
     "MLC.Plane.Drawn.card_le": "at most 5n disjoint bridges",
     "MLC.Waves.MarkedCover.disjoint_image_region": "cores of different classes are disjoint",
     "MLC.Waves.MarkedCover.width_pairArcs_le_image": "width of a class in the cover and in the surface",
+    "MLC.Waves.exists_finite_classes": "finitely many classes carry the width",
     "MLC.Waves.mem_classArcs_of_path": "simple paths between holes belong to classes",
     "MLC.Waves.MarkedCover.width_classArcs": "width of a class, two-sided",
     "MLC.Waves.exists_markedCover": "intervals over the holes of a domain",
