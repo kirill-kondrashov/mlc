@@ -107,6 +107,8 @@ MAIN = {
     "MLC.Waves.exists_near_hole": "a hole is reached from outside without crossing the arcs",
     "MLC.Plane.ClassSystem.card_le": "the number of arcs of different classes is linear",
     "MLC.Waves.HoleSystem.exists_linear_classes": "arcs between holes: linearly many classes and a linear rest",
+    "MLC.Waves.moves_of_region": "arcs with a simply connected region between them: one class",
+    "MLC.Waves.HoleSystem.card_loops_le": "the number of classes of loops at the holes is linear",
     "MLC.Waves.exists_branch_below": "inverse branches as maps of the half plane",
     "MLC.Waves.IsChain.not_links": "lifts of an arc stay disjoint from an invariant system",
     "MLC.Waves.charts_eq": "no hole between them: one class",

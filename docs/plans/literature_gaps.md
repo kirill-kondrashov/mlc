@@ -141,7 +141,7 @@ Step 2 needs the iterates as coverings between the complements of the bushes; fo
 
 **The parts of the alignment**, on paper; the frame is that of the notes of Kurik (**[K]**, `AL-proof.md`, 5 and 6), the proofs of the steps are ours.
 
-1. *Wide classes*: `exists_linear_classes`, with sides in place of holes (the number of sides of a bush is bounded by the type). **Left:** sides; arcs from a hole to itself.
+1. *Wide classes*: `exists_linear_classes`, with sides in place of holes (the number of sides of a bush is bounded by the type). The arcs from a hole to itself: at most `2 n` classes (`LoopCount.lean`, `card_loops_le`). **Left:** sides; joining the loops with `exists_linear_classes` in one statement.
 2. *A vertical arc disjoint from them*: `exists_near_hole`.
 3. *The stable system*: the wide classes of the pieces at the time `t` decrease with `N - t`, so they are constant from some time `O(p)` on. The leaves with a piece outside the wide classes have width `O_p(1)`, since the rest in 1 has width `81 π · 7 n`.
 4. *Lifts of the vertical arc stay disjoint from the stable system*: `IsChain.not_links`. These lifts cost no iterates of the leaves, as the system is fixed.
@@ -149,3 +149,5 @@ Step 2 needs the iterates as coverings between the complements of the bushes; fo
 6. *A wide class disjoint from the periodic rays follows the tree*, so it passes through known preperiodic bushes within `O(p)` iterates. **Left.**
 
 **An observation that may shorten 3** (own, on paper): the arcs in the half plane that are linked with the vertical pair of a side `σ` and the outer mark `O`, with ends off `σ` and `O`, cross a quadrilateral, so their width is `1 / W(σ, O)`; and `exists_linked_piece` with a push-forward of metrics under `g` shows that this crossing width does not increase under lifts. So the crossing width of a vertical arc is a monotone quantity that needs no classes.
+
+**The proof for loops** (2026-12-28, own). The next half circle in a chart can be the other end of the same arc, so the charts of `HoleBetween.lean` do not work. Instead: let `D` be a simply connected component between the two arcs `A`, `B`, and let `D` lie on one side of `A` only. The ray of argument `π / 4` from `A` through `D` leaves `D` at a point over `B` (`exists_next`): at a point over `A` a deck transformation `g` would take the end of the ray back to `A`; on the other side of `A` this contradicts the assumption, and on the same side the collar of `A` and the ray are one connected set over `D` with two points over one point. The two rays from the two ends of `A` end on the same translate of `B` (`deck_eq`), so its ends are in the two marks of `A`. This proof covers different holes too. One-sidedness: another component of the complement comes near the arc (`exists_region_between`).

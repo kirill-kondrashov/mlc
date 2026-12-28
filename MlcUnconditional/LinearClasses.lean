@@ -44,6 +44,28 @@ lemma component_eq_of_both {x : ℂ} (hF : IsClosed F) (hx : x ∉ F) (hx' : x �
     exact component_closure hz h2 hx'
   · exact component_closure hz h1 hx
 
+/-- Two rings that are outside each other enclose disjoint sets of holes. -/
+lemma IsRing.enc_disjoint (h : IsRing K z₀ V F) (h' : IsRing K z₀ V' F') (hne : ∀ i, (K i).Nonempty) (hc : IsPreconnected (F ∩ F')ᶜ) (a' : F' \ F ⊆ outer F z₀) (b' : F \ F' ⊆ outer F' z₀) : Disjoint (enc K z₀ V F) (enc K z₀ V' F') := by
+  rw [Finset.disjoint_left]
+  intro k hk hk'
+  obtain ⟨k1, k2⟩ := mem_enc.1 hk
+  obtain ⟨k3, k4⟩ := mem_enc.1 hk'
+  obtain ⟨x, hx⟩ := hne k
+  have hxF : x ∉ F := disjoint_left.1 (h.off k k1) hx
+  have hxF' : x ∉ F' := disjoint_left.1 (h'.off k k3) hx
+  -- the components of `x` are equal
+  have half : ∀ {F F' : Set ℂ}, x ∉ F → x ∉ F' → x ∉ outer F z₀ → F' \ F ⊆ outer F z₀ → connectedComponentIn Fᶜ x ⊆ connectedComponentIn F'ᶜ x := by
+    intro F F' hxF hxF' hxO hs
+    refine isPreconnected_connectedComponentIn.subset_connectedComponentIn (mem_connectedComponentIn hxF) fun z hz hzF' => hxO ?_
+    have h5 := hs ⟨hzF', connectedComponentIn_subset _ _ hz⟩
+    rw [outer, connectedComponentIn_eq h5, ← connectedComponentIn_eq hz]; exact mem_connectedComponentIn hxF
+  have hxO : x ∉ outer F z₀ := disjoint_left.1 k2 hx
+  have e := Subset.antisymm (half hxF hxF' hxO a') (half hxF' hxF (disjoint_left.1 k4 hx) b')
+  have h5 := component_eq_of_both h.compact.isClosed hxF hxF' hc e
+  have h6 : z₀ ∈ connectedComponentIn Fᶜ x := h5 fun h6 => h.base h6.1
+  apply hxO
+  rw [outer, ← connectedComponentIn_eq h6]; exact mem_connectedComponentIn hxF
+
 /-- **Rings enclose nested or disjoint sets of holes.** -/
 theorem IsRing.laminar (hne : ∀ i, (K i).Nonempty) (h : IsRing K z₀ V F) (h' : IsRing K z₀ V' F') (h1 : IsPreconnected (F' \ F)) (h2 : IsPreconnected (F \ F')) (hc : IsPreconnected (F ∩ F')ᶜ) :
     (enc K z₀ V F).NestedOrDisjoint (enc K z₀ V' F') ∧ (V.card = V'.card → V ≠ V' → (enc K z₀ V F).Nonempty → enc K z₀ V F ≠ enc K z₀ V' F') := by
@@ -89,26 +111,7 @@ theorem IsRing.laminar (hne : ∀ i, (K i).Nonempty) (h : IsRing K z₀ V F) (h'
   -- each is in the outer part of the other
   have a' : F' \ F ⊆ outer F z₀ := subset_of_meets h1 disjoint_sdiff_left (not_disjoint_iff_nonempty_inter.1 a)
   have b' : F \ F' ⊆ outer F' z₀ := subset_of_meets h2 disjoint_sdiff_left (not_disjoint_iff_nonempty_inter.1 b)
-  have hdis : Disjoint (enc K z₀ V F) (enc K z₀ V' F') := by
-    rw [Finset.disjoint_left]
-    intro k hk hk'
-    obtain ⟨k1, k2⟩ := mem_enc.1 hk
-    obtain ⟨k3, k4⟩ := mem_enc.1 hk'
-    obtain ⟨x, hx⟩ := hne k
-    have hxF : x ∉ F := disjoint_left.1 (h.off k k1) hx
-    have hxF' : x ∉ F' := disjoint_left.1 (h'.off k k3) hx
-    -- the components of `x` are equal
-    have half : ∀ {F F' : Set ℂ}, x ∉ F → x ∉ F' → x ∉ outer F z₀ → F' \ F ⊆ outer F z₀ → connectedComponentIn Fᶜ x ⊆ connectedComponentIn F'ᶜ x := by
-      intro F F' hxF hxF' hxO hs
-      refine isPreconnected_connectedComponentIn.subset_connectedComponentIn (mem_connectedComponentIn hxF) fun z hz hzF' => hxO ?_
-      have h5 := hs ⟨hzF', connectedComponentIn_subset _ _ hz⟩
-      rw [outer, connectedComponentIn_eq h5, ← connectedComponentIn_eq hz]; exact mem_connectedComponentIn hxF
-    have hxO : x ∉ outer F z₀ := disjoint_left.1 k2 hx
-    have e := Subset.antisymm (half hxF hxF' hxO a') (half hxF' hxF (disjoint_left.1 k4 hx) b')
-    have h5 := component_eq_of_both h.compact.isClosed hxF hxF' hc e
-    have h6 : z₀ ∈ connectedComponentIn Fᶜ x := h5 fun h6 => h.base h6.1
-    apply hxO
-    rw [outer, ← connectedComponentIn_eq h6]; exact mem_connectedComponentIn hxF
+  have hdis := h.enc_disjoint h' hne hc a' b'
   refine ⟨.inr (.inr hdis), fun _ _ hn e => ?_⟩
   rw [← e, Finset.disjoint_self_iff_empty] at hdis
   exact hn.ne_empty hdis
