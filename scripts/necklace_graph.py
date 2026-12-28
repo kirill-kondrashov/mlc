@@ -90,6 +90,8 @@ MAIN = {
     "MLC.Waves.width_above_le_of_disc": "Wave Lemma for a disc, in round coordinates",
     "MLC.Waves.RingSystem.width_above_le_of_petals": "Wave Lemma for petals",
     "MLC.Qc.exists_hybrid": "straightening of quadratic-like maps",
+    "MLC.Waves.width_through_cut_le": "arcs through a shortest cut",
+    "MLC.Plane.CutTree.full": "the cut domain is simply connected",
     "MLC.Waves.width_le_card": "width by discs at balanced points",
     "MLC.Waves.le_width_of_circles": "width from below by circle arcs",
     "MLC.Plane.not_three_tripods": "no three tripods to three holes",
