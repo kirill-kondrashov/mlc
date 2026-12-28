@@ -66,6 +66,8 @@ import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
 import MlcUnconditional.ManyPieces
 import MlcUnconditional.Itineraries
+import MlcUnconditional.VisitWidth
+import MlcUnconditional.IslandWalks
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -165,7 +167,9 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CrossingPieces.lean` | **the second step of the alignment** (after Kahn, math/0609045, Lemma 5.3, with another proof, without homotopies): a path that crosses the lift of an arc has a piece whose image crosses the arc; so an arc that is disjoint from an invariant system has lifts that are disjoint from it; imports nothing of the external project |
 | `DeepPairs.lean` | the ends of an arc in two marks are deep if they are far from the ends of the marks, in a Möbius invariant way: deep pairs of different classes are not linked, nor with the perpendicular of other marks, and **the arcs of a class whose ends are not deep have width at most an absolute constant**; imports nothing of the external project |
 | `ManyPieces.lean` | the series law for many pieces: if every arc of a family contains `h` disjoint arcs from families of width at most `M`, the family has width at most `M / h`; imports nothing of the external project |
-| `Itineraries.lean` | **the combinatorics of the bushes that separate two bushes**: in the tree of the tiles and the islands the differences of bushes that always touch a common tile form a subgroup of `ℤ / p`, and for all other pairs the number of separating islands grows linearly; imports Mathlib only |
+| `Itineraries.lean` | **the combinatorics of the bushes that separate two bushes**: the numbers `visits` of pieces, given by one step of the map, are the distances in a tree; the differences of bushes that are always at the distance `1` form a subgroup of `ℤ / p`, and for all other pairs the number grows linearly; imports Mathlib only |
+| `VisitWidth.lean` | **arcs between bushes that are not in one flower are narrow**: every walk contains `visits` prescribed addresses, so the width is at most `M / (h + 1)`, where `M` is the width of the pieces at one bush; the degree of the iterate does not enter; imports nothing of the external project |
+| `IslandWalks.lean` | the topology for it: the two sides of the preimage of a bush with an arc to infinity, by the square root, and **chains of arcs between the preimages of the bushes are walks**; imports nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -373,8 +377,11 @@ end MLC
 #print axioms MLC.Waves.Deep.not_links_ortho
 #print axioms MLC.Waves.width_shallow_le
 #print axioms MLC.Waves.width_le_div
-#print axioms MLC.Tiles.nextTo
-#print axioms MLC.Tiles.Separation.linear_growth
+#print axioms MLC.Tiles.visits_growth
+#print axioms MLC.Tiles.width_le_visits
+#print axioms MLC.Tiles.exists_halves
+#print axioms MLC.Tiles.Sides.isWalk
+#print axioms MLC.Tiles.Sides.width_le
 #print axioms MLC.Waves.exists_ringEnd_of_ring
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles

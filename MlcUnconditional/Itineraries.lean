@@ -5,85 +5,64 @@ import Mathlib
 
 For stage 7 of `docs/plans/bounded_satellites.md`; `docs/plans/literature_gaps.md`, "A shorter way through stage 7", point 6. No code of Kurik, no result of Jaswal.
 
-`p` bushes `C_a`, `a : ZMod p`, are permuted by `C_a ↦ C_{a + 1}`. The complement of the bushes and of one vertical arc at each of them is a disc. Its preimages under an iterate (*tiles*) and the preimages of the bushes (*islands*) are the vertices of a tree: a tile is joined with the islands that it touches.
+`p` bushes `C_a`, `a : ZMod p`, are permuted by `f : C_a ↦ C_{a + 1}`. The preimage of `C_1` and of one vertical arc at it divides the plane into two *sides*, and `f` is injective on each. The bush `C_a`, `a ≠ 0`, is on the side `s a`; the bush `C_0` is a part of the preimage. An arc from `C_a` to `C_b` with `s a ≠ s b` visits the preimage of `C_1`. This one step determines everything; no tree in the plane is needed.
 
-* `not_reachable_avoiding`: two different neighbours of a vertex of an acyclic graph are not joined off this vertex.
-* **`nextTo`**: the differences `δ` such that `C_a` and `C_{a + δ}` touch a common tile for all `a` form a subgroup of `ZMod p`.
-* `Separation`: the properties of the numbers `X T a b` (one more than the number of islands of the time `T` that every arc of the system from `C_a` to `C_b` has to visit).
-* **`Separation.linear_growth`**: if `b - a` is not in the subgroup, then `X (h (T₀ + p)) a b ≥ h + 1`.
+* `visits s T a b`: the number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`, by recursion over `T`, for any function `s : ZMod p → Bool`.
+* `TreeDist`: the condition of four points, which characterizes the metrics of trees; `treeDist_visits`: the numbers `visits s T` satisfy it.
+* **`TreeDist.nextTo`**: if `C_a` and `C_{a + δ}` are at the distance `1` for all `a`, one says that `δ` is in the *flower*; the flower is a subgroup of `ZMod p`.
+* `Separation`: the properties of the numbers `visits` that give the growth.
+* **`Separation.linear_growth`**, **`visits_growth`**: if `b - a` is not in the flower of the time `T₀`, then `visits s (h (T₀ + p)) a b ≥ h + 1`.
 -/
 
 namespace MLC.Tiles
 
-open SimpleGraph
-
-/-! ### The tree -/
+/-! ### Metrics of trees -/
 
 section Tree
 
-variable {V : Type*} {H : SimpleGraph V}
+variable {p : ℕ}
 
-/-- `u` and `w` are joined by a walk that avoids `x`. -/
-def Off (H : SimpleGraph V) (x u w : V) : Prop := ∃ q : H.Walk u w, x ∉ q.support
+/-- A metric with values in `ℕ` on the bushes that satisfies the condition of four points. -/
+structure TreeDist (d : ZMod p → ZMod p → ℕ) : Prop where
+  self : ∀ a, d a a = 0
+  pos : ∀ a b, a ≠ b → 1 ≤ d a b
+  symm : ∀ a b, d a b = d b a
+  four : ∀ u v w x, d u v + d w x ≤ max (d u w + d v x) (d u x + d v w)
 
-lemma Off.trans {x u v w : V} (h : Off H x u v) (h' : Off H x v w) : Off H x u w := by
-  obtain ⟨q, hq⟩ := h
-  obtain ⟨q', hq'⟩ := h'
-  exact ⟨q.append q', fun hx => (Walk.mem_support_append_iff _ _).1 hx |>.elim hq hq'⟩
+namespace TreeDist
 
-lemma Off.of_adj {x u w : V} (h : H.Adj u w) (hu : x ≠ u) (hw : x ≠ w) : Off H x u w := ⟨h.toWalk, by simp [hu, hw]⟩
+variable {d : ZMod p → ZMod p → ℕ} (D : TreeDist d)
 
-/-- **Two neighbours of a vertex are not joined off it.** -/
-theorem not_reachable_avoiding (hH : H.IsAcyclic) {x u w : V} (hu : H.Adj x u) (hw : H.Adj x w) (h : Off H x u w) : u = w := by
-  classical
-  by_contra hne
-  obtain ⟨q, hq⟩ := h
-  have h1 : x ∉ q.toPath.1.support := fun hx => hq (q.support_toPath_subset_support hx)
-  set r : H.Walk u w := Walk.cons hu.symm (Walk.cons hw Walk.nil) with hr
-  have hrp : r.IsPath := by
-    rw [hr, Walk.cons_isPath_iff, Walk.cons_isPath_iff]
-    refine ⟨⟨Walk.IsPath.nil, by simpa using hw.ne⟩, ?_⟩
-    simp [hu.ne.symm, hne]
-  have h2 : q.toPath = ⟨r, hrp⟩ := (hH.subsingleton_path u w).elim _ _
-  rw [h2] at h1
-  exact h1 (by simp [hr])
+include D
 
-variable {p : ℕ} [NeZero p] (c : ZMod p → V) (tile : Set V)
+lemma triangle (u v x : ZMod p) : d u v ≤ d u x + d x v := by
+  have h1 := D.four u v x x
+  have h2 := D.self x
+  have h3 := D.symm v x
+  omega
 
-/-- `C_a` and `C_b` touch a common tile. -/
-def Share (H : SimpleGraph V) (c : ZMod p → V) (tile : Set V) (a b : ZMod p) : Prop := ∃ ω ∈ tile, H.Adj (c a) ω ∧ H.Adj ω (c b)
+/-- To be joined off `x` is transitive. -/
+lemma off_trans {x u v w : ZMod p} (h : d u v < d u x + d x v) (h' : d v w < d v x + d x w) : d u w < d u x + d x w := by
+  have h1 := D.four u w x v
+  have h2 := D.symm x v
+  have h3 := D.symm w v
+  have h4 := D.symm w x
+  omega
 
-variable {c tile}
+/-- Two bushes at the distance `1` are joined off every third one. -/
+lemma off_of_one {a b x : ZMod p} (h : d a b = 1) (ha : a ≠ x) (hb : x ≠ b) : d a b < d a x + d x b := by
+  have h1 := D.pos _ _ ha
+  have h2 := D.pos _ _ hb
+  omega
 
-omit [NeZero p] in
-lemma Share.symm {a b : ZMod p} (h : Share H c tile a b) : Share H c tile b a := by
-  obtain ⟨ω, h1, h2, h3⟩ := h; exact ⟨ω, h1, h3.symm, h2.symm⟩
-
-omit [NeZero p] in
-/-- Two bushes with a common tile are joined off every third one. -/
-lemma Share.off (hc : Function.Injective c) (ht : ∀ a, c a ∉ tile) {a b x : ZMod p} (h : Share H c tile a b) (ha : x ≠ a) (hb : x ≠ b) : Off H (c x) (c a) (c b) := by
-  obtain ⟨ω, h1, h2, h3⟩ := h
-  have hω : c x ≠ ω := fun e => ht x (e ▸ h1)
-  exact (Off.of_adj h2 (fun e => ha (hc e)) hω).trans (Off.of_adj h3 hω fun e => hb (hc e))
-
-omit [NeZero p] in
-/-- **The third side of a triangle**: if `C_b` shares tiles with `C_a` and `C_d`, and these two are joined off `C_b`, then all three share one tile. -/
-lemma Share.triangle (hH : H.IsAcyclic) (ht : ∀ a, c a ∉ tile) {a b d : ZMod p} (h : Share H c tile a b) (h' : Share H c tile b d) (hab : c b ≠ c a) (hbd : c b ≠ c d) (ho : Off H (c b) (c a) (c d)) : Share H c tile a d := by
-  obtain ⟨ω, h1, h2, h3⟩ := h
-  obtain ⟨ω', h1', h2', h3'⟩ := h'
-  have hω : c b ≠ ω := fun e => ht b (e ▸ h1)
-  have hω' : c b ≠ ω' := fun e => ht b (e ▸ h1')
-  have e := not_reachable_avoiding hH h3.symm h2' (((Off.of_adj h2.symm hω hab).trans ho).trans (Off.of_adj h3'.symm hbd hω'))
-  exact ⟨ω, h1, h2, e ▸ h3'⟩
-
-/-- **The differences of bushes that always touch a common tile form a subgroup.** -/
-def nextTo (hH : H.IsAcyclic) (hc : Function.Injective c) (ht : ∀ a, c a ∉ tile) : AddSubgroup (ZMod p) where
-  carrier := {δ | δ = 0 ∨ ∀ a, Share H c tile a (a + δ)}
+/-- **The differences of bushes that are always at the distance `1` form a subgroup.** -/
+def nextTo [NeZero p] : AddSubgroup (ZMod p) where
+  carrier := {δ | δ = 0 ∨ ∀ a, d a (a + δ) = 1}
   zero_mem' := .inl rfl
   neg_mem' := by
     rintro δ (rfl | h)
     · left; simp
-    · right; intro a; have := (h (a + -δ)).symm; rwa [neg_add_cancel_right] at this
+    · right; intro a; have := h (a + -δ); rwa [neg_add_cancel_right, D.symm] at this
   add_mem' := by
     rintro δ ε (rfl | h) (rfl | h')
     · left; simp
@@ -100,16 +79,15 @@ def nextTo (hH : H.IsAcyclic) (hc : Function.Injective c) (ht : ∀ a, c a ∉ t
     have h1 := h a
     have h2 := h' (a + δ)
     rw [add_assoc] at h2
-    have n1 : c (a + δ) ≠ c a := fun e => hδ (by simpa using hc e)
-    have n2 : c (a + δ) ≠ c (a + (δ + ε)) := fun e => hε (by simpa using hc e)
-    refine h1.triangle hH ht h2 n1 n2 ?_
+    have n0 := D.pos a (a + (δ + ε)) fun e => h0 (by simpa using e.symm)
+    suffices hoff : d a (a + (δ + ε)) < d a (a + δ) + d (a + δ) (a + (δ + ε)) by omega
     by_cases hδε : δ = ε
     · -- go round the orbit of `δ`
       subst hδε
-      have key : ∀ k : ℕ, 2 ≤ k → k ≤ addOrderOf δ → Off H (c (a + δ)) (c (a + (δ + δ))) (c (a + k • δ)) := by
+      have key : ∀ k : ℕ, 2 ≤ k → k ≤ addOrderOf δ → d (a + (δ + δ)) (a + k • δ) < d (a + (δ + δ)) (a + δ) + d (a + δ) (a + k • δ) := by
         intro k hk
         induction k, hk using Nat.le_induction with
-        | base => intro _; rw [two_nsmul]; exact ⟨Walk.nil, by simpa using n2⟩
+        | base => intro _; rw [two_nsmul, D.self]; have := D.pos (a + (δ + δ)) (a + δ) fun e => hδ (by simpa using e); omega
         | succ k hk ih =>
           intro hk'
           have h3 := h (a + k • δ)
@@ -121,7 +99,7 @@ def nextTo (hH : H.IsAcyclic) (hc : Function.Injective c) (ht : ∀ a, c a ∉ t
               rw [e3] at e2; simpa using e2.symm
             have := addOrderOf_le_of_nsmul_eq_zero (by omega) e1
             omega
-          exact (ih (by omega)).trans (h3.off hc ht (hne k hk (by omega)) (hne (k + 1) (by omega) hk'))
+          exact D.off_trans (ih (by omega)) (D.off_of_one h3 (hne k hk (by omega)).symm (hne (k + 1) (by omega) hk'))
       have hpos : 0 < addOrderOf δ := addOrderOf_pos δ
       have h2' : 2 ≤ addOrderOf δ := by
         by_contra hlt
@@ -129,16 +107,21 @@ def nextTo (hH : H.IsAcyclic) (hc : Function.Injective c) (ht : ∀ a, c a ∉ t
         exact hδ (AddMonoid.addOrderOf_eq_one_iff.1 this)
       have h3 := key _ h2' le_rfl
       rw [addOrderOf_nsmul_eq_zero, add_zero] at h3
-      obtain ⟨q, hq⟩ := h3
-      exact ⟨q.reverse, by simpa using hq⟩
+      rw [D.symm a, D.symm a, D.symm (a + δ) (a + (δ + δ))]
+      omega
     · -- the parallelogram
       have h3 := h' a
       have h4 := h (a + ε)
       rw [add_assoc, add_comm ε δ] at h4
-      have m1 : a + δ ≠ a := fun e => hδ (by simpa using e)
+      have m1 : a ≠ a + δ := fun e => hδ (by simpa using e.symm)
       have m2 : a + δ ≠ a + ε := fun e => hδε (by simpa using e)
       have m3 : a + δ ≠ a + (δ + ε) := fun e => hε (by simpa using e)
-      exact (h3.off hc ht m1 m2).trans (h4.off hc ht m2 m3)
+      exact D.off_trans (D.off_of_one h3 m1 m2) (D.off_of_one h4 m2.symm m3)
+
+omit D in
+lemma mem_nextTo [NeZero p] {D : TreeDist d} {δ : ZMod p} : δ ∈ D.nextTo ↔ δ = 0 ∨ ∀ a, d a (a + δ) = 1 := Iff.rfl
+
+end TreeDist
 
 end Tree
 
@@ -209,5 +192,135 @@ theorem linear_growth [NeZero p] (S : Separation G T₀ X) (h : ℕ) : ∀ a b :
     omega
 
 end Separation
+
+/-! ### The numbers of pieces -/
+
+/-- The number of pieces into which the islands of the time `T` cut an arc from `C_a` to `C_b`. If `C_a` and `C_b` are on different sides, the arc visits the preimage of `C_1`; its image consists of an arc from `C_{a + 1}` to `C_1` and one from `C_1` to `C_{b + 1}`. Otherwise the image goes from `C_{a + 1}` to `C_{b + 1}`. -/
+def visits (s : ZMod p → Bool) : ℕ → ZMod p → ZMod p → ℕ
+  | 0, a, b => if a = b then 0 else 1
+  | T + 1, a, b => if a ≠ 0 ∧ b ≠ 0 ∧ s a ≠ s b then visits s T (a + 1) 1 + visits s T 1 (b + 1) else visits s T (a + 1) (b + 1)
+
+variable (s : ZMod p → Bool)
+
+/-- **The numbers of pieces are the distances in a tree.** -/
+theorem treeDist_visits (T : ℕ) : TreeDist (visits s T) := by
+  induction T with
+  | zero =>
+    refine ⟨fun a => by simp [visits], fun a b h => by simp [visits, h], fun a b => by simp [visits, eq_comm], fun u v w x => ?_⟩
+    simp only [visits]
+    split_ifs <;> simp_all
+  | succ T ih =>
+    have hself : ∀ a, visits s (T + 1) a a = 0 := fun a => by simp [visits, ih.self]
+    refine ⟨hself, fun a b h => ?_, fun a b => ?_, fun u v w x => ?_⟩
+    · have h1 := ih.pos (a + 1) (b + 1) (by simpa using h)
+      simp only [visits]
+      split_ifs with hs
+      · have := ih.pos (a + 1) 1 (by simpa using hs.1); omega
+      · exact h1
+    · simp only [visits]
+      have h1 := ih.symm (a + 1) (b + 1)
+      have h2 := ih.symm (a + 1) 1
+      have h3 := ih.symm (b + 1) 1
+      split_ifs <;> first | omega | (exfalso; simp_all)
+    · -- the bush `C_0` can be put on any side
+      have o : ∀ a, visits s T 1 a = visits s T a 1 := fun a => ih.symm _ _
+      have e : ∀ a b : ZMod p, visits s (T + 1) a b = if s a ≠ s b then visits s T (a + 1) 1 + visits s T (b + 1) 1 else visits s T (a + 1) (b + 1) := fun a b => by
+        simp only [visits, o (b + 1)]
+        by_cases ha : a = 0
+        · simp [ha, o, ih.self]
+        by_cases hb : b = 0
+        · simp [hb, ih.self]
+        simp [ha, hb]
+      have f0 := ih.four (u + 1) (v + 1) (w + 1) (x + 1)
+      have f1 := ih.four 1 (v + 1) (w + 1) (x + 1)
+      have f2 := ih.four 1 (u + 1) (w + 1) (x + 1)
+      have f3 := ih.four 1 (x + 1) (u + 1) (v + 1)
+      have f4 := ih.four 1 (w + 1) (u + 1) (v + 1)
+      have t1 := ih.triangle (u + 1) (v + 1) 1
+      have t2 := ih.triangle (w + 1) (x + 1) 1
+      simp only [o] at f1 f2 f3 f4 t1 t2
+      have c1 := ih.symm (u + 1) (w + 1)
+      have c2 := ih.symm (v + 1) (x + 1)
+      have c3 := ih.symm (u + 1) (x + 1)
+      have c4 := ih.symm (v + 1) (w + 1)
+      simp only [e]
+      generalize s u = su, s v = sv, s w = sw, s x = sx
+      cases su <;> cases sv <;> cases sw <;> cases sx <;> simp only [ne_eq, not_true_eq_false, reduceCtorEq, not_false_eq_true, ite_true, ite_false] <;> omega
+
+lemma visits_mono (a b : ZMod p) : Monotone fun T => visits s T a b := by
+  refine monotone_nat_of_le_succ fun T => ?_
+  induction T generalizing a b with
+  | zero =>
+    by_cases h : a = b
+    · simp [visits, h]
+    · have := (treeDist_visits s 1).pos a b h
+      simpa [visits, h] using this
+  | succ T ih =>
+    have h1 := ih (a + 1) 1
+    have h2 := ih 1 (b + 1)
+    have h3 := ih (a + 1) (b + 1)
+    rw [visits, visits.eq_def s (T + 1 + 1)]
+    dsimp only at h1 h2 h3 ⊢
+    split_ifs <;> omega
+
+lemma visits_shift (T : ℕ) (a b : ZMod p) : visits s T (a + 1) (b + 1) ≤ visits s (T + 1) a b := by
+  have h := (treeDist_visits s T).triangle (a + 1) (b + 1) 1
+  rw [visits]
+  split_ifs <;> omega
+
+/-- **The itinerary of the pieces**: the labels of the islands on the way from `C_a` to `C_b`; at a later time each piece is cut as an arc between the bushes with these labels. -/
+theorem exists_itinerary (T₀ : ℕ) (a b : ZMod p) (hab : a ≠ b) : ∃ i : ℕ → ZMod p, i 0 = a + T₀ ∧ i (visits s T₀ a b) = b + T₀ ∧ (∀ k < visits s T₀ a b, i k ≠ i (k + 1)) ∧
+    ∀ T, ∑ k ∈ Finset.range (visits s T₀ a b), visits s T (i k) (i (k + 1)) = visits s (T₀ + T) a b := by
+  induction T₀ generalizing a b with
+  | zero => exact ⟨fun k => if k = 0 then a else b, by simp, by simp [visits, hab], by simp [visits, hab], fun T => by simp [visits, hab]⟩
+  | succ T₀ ih =>
+    have ec : ∀ x : ZMod p, x + 1 + (T₀ : ZMod p) = x + ((T₀ + 1 : ℕ) : ZMod p) := fun x => by push_cast; ring
+    have et : ∀ T, T₀ + 1 + T = (T₀ + T) + 1 := fun T => by omega
+    by_cases h : a ≠ 0 ∧ b ≠ 0 ∧ s a ≠ s b
+    · obtain ⟨i, i0, im, hi, hs⟩ := ih (a + 1) 1 (by simpa using h.1)
+      obtain ⟨j, j0, jm, hj, hs'⟩ := ih 1 (b + 1) (fun e => h.2.1 (by simpa using e.symm))
+      have ev : ∀ T, visits s (T + 1) a b = visits s T (a + 1) 1 + visits s T 1 (b + 1) := fun T => by rw [visits, ite_eq_left h]
+      rw [ev]
+      set m := visits s T₀ (a + 1) 1
+      set n := visits s T₀ 1 (b + 1) with hn
+      have hij : i m = j 0 := im.trans j0.symm
+      have hl : ∀ k ≤ m, (fun k => if k ≤ m then i k else j (k - m)) k = i k := fun k hk => by simp [hk]
+      have hr : ∀ k, (fun k => if k ≤ m then i k else j (k - m)) (m + k) = j k := fun k => by
+        rcases Nat.eq_zero_or_pos k with rfl | hk
+        · simp [hij]
+        · simp [show ¬ m + k ≤ m by omega]
+      refine ⟨fun k => if k ≤ m then i k else j (k - m), ?_, ?_, fun k hk => ?_, fun T => ?_⟩
+      · rw [hl 0 (Nat.zero_le _), i0, ec]
+      · rw [hr, jm, ec]
+      · rcases lt_or_ge k m with h1 | h1
+        · rw [hl k h1.le, hl (k + 1) h1]; exact hi k h1
+        · obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le h1
+          rw [hr, add_assoc, hr]; exact hj l (by omega)
+      · rw [Finset.sum_range_add, et, ev, ← hs, ← hs']
+        refine congrArg₂ _ (Finset.sum_congr rfl fun k hk => ?_) (Finset.sum_congr rfl fun k _ => ?_)
+        · have hk' := Finset.mem_range.1 hk
+          rw [hl k hk'.le, hl (k + 1) hk']
+        · rw [hr, add_assoc, hr]
+    · obtain ⟨i, i0, im, hi, hs⟩ := ih (a + 1) (b + 1) (by simpa using hab)
+      have ev : ∀ T, visits s (T + 1) a b = visits s T (a + 1) (b + 1) := fun T => by rw [visits, ite_eq_right h]
+      rw [ev]
+      exact ⟨i, by rw [i0, ec], by rw [im, ec], hi, fun T => by rw [et, ev, hs]⟩
+
+/-- **The numbers of pieces have the properties that give the growth.** -/
+theorem separation_visits [NeZero p] (T₀ : ℕ) : Separation (treeDist_visits s T₀).nextTo T₀ (visits s) where
+  one_le T := (treeDist_visits s T).pos
+  mono := visits_mono s
+  shift := visits_shift s
+  split δ hδ := by
+    rw [TreeDist.mem_nextTo] at hδ
+    push Not at hδ
+    obtain ⟨h0, y, hy⟩ := hδ
+    have hne : y ≠ y + δ := fun e => h0 (by simpa using e.symm)
+    obtain ⟨i, i0, im, hi, hs⟩ := exists_itinerary s T₀ y (y + δ) hne
+    have := (treeDist_visits s T₀).pos _ _ hne
+    exact ⟨y, _, i, by omega, i0, im, hi, fun T => (hs T).le⟩
+
+/-- **Linear growth of the number of pieces**, for every function `s`: two bushes whose difference is not in the flower of the time `T₀` are at least at the distance `h + 1` at the time `h (T₀ + p)`. -/
+theorem visits_growth [NeZero p] (T₀ h : ℕ) (a b : ZMod p) (hab : b - a ∉ (treeDist_visits s T₀).nextTo) : h + 1 ≤ visits s (h * (T₀ + p)) a b := (separation_visits s T₀).linear_growth h a b hab
 
 end MLC.Tiles
