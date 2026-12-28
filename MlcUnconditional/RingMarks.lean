@@ -6,7 +6,7 @@ import MlcUnconditional.LevelCovers
 
 For stages 4 and 7 of `docs/plans/bounded_satellites.md`. No code of Kurik's own, no result of Jaswal.
 
-* **`exists_overRay_of_ring`**: let `P` be a ring in a bounded plane domain `Y` around a compact hole `K`, given on a strip `{0 < im < a}` and injective up to integer translations, that tends to `K` as `im → 0`. Then `K` satisfies the hypothesis of `exists_markedCover`, or the annular cover of `Y` around `K` is a half plane (the case of width `0`).
+* **`exists_ringEnd_of_ring`**: let `P` be a ring in a bounded plane domain `Y` around a compact hole `K`, given on a strip `{0 < im < a}` and injective up to integer translations, that tends to `K` as `im → 0` and fills the points of `Y` near `K`. Then `K` satisfies the hypothesis of `exists_markedCover`, or the annular cover of `Y` around `K` is a half plane (the case of width `0`).
 -/
 
 open Set Filter Topology Metric
@@ -15,10 +15,10 @@ namespace MLC.Waves
 
 noncomputable section
 
-theorem exists_overRay_of_ring {Y K : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCompact K) (hKne : K.Nonempty) (hKY : Disjoint K Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y)
-    (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hPi : ∀ w ∈ strip a, ∀ v ∈ strip a, P w = P v → ∃ n : ℤ, v = w + n) (hPK : ∀ ε > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → infDist (P w) K < ε) (hc : c ∉ Y)
+theorem exists_ringEnd_of_ring {Y K : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCompact K) (hKne : K.Nonempty) (hKY : Disjoint K Y) {a : ℝ} (ha : 0 < a) {P ℓ : ℂ → ℂ} {c : ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y)
+    (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hPi : ∀ w ∈ strip a, ∀ v ∈ strip a, P w = P v → ∃ n : ℤ, v = w + n) (hPK : ∀ ε > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → infDist (P w) K < ε) (hcov : ∀ η > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ strip a, w.im < η ∧ P w = y) (hc : c ∉ Y)
     (hℓ : ContinuousOn ℓ (strip a)) (hℓe : ∀ w ∈ strip a, Complex.exp (ℓ w) = P w - c) (hℓ1 : ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + 2 * Real.pi * Complex.I) :
-    (∃ (Q : ℂ → ℂ) (l : ℝ), IsDiscCov Q (ball 0 1) Y ∧ OverRay (Q ∘ uncayley) K l) ∨ ∃ p : ℂ → ℂ, IsDiscCov p upper Y ∧ ∀ w ∈ upper, p (w + 1) = p w := by
+    (∃ (Q : ℂ → ℂ) (l : ℝ), IsDiscCov Q (ball 0 1) Y ∧ RingEnd (Q ∘ uncayley) Y K l) ∨ ∃ p : ℂ → ℂ, IsDiscCov p upper Y ∧ ∀ w ∈ upper, p (w + 1) = p w := by
   obtain ⟨S, p, f, hS, hp, hp1, hf, hfm, hpf, hf1⟩ := Qc.exists_annular_cover_of_ring hY hYb ha hP hPm hP1 hc hℓ hℓe hℓ1
   rcases hS with ⟨h, hah, rfl⟩ | rfl
   swap
@@ -41,7 +41,7 @@ theorem exists_overRay_of_ring {Y K : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.
   have D : HoleData h a p f P K Y := ⟨ha, strip_eq_band h ▸ hp.holo.continuousOn, strip_eq_band h ▸ hp.maps, strip_eq_band h ▸ hp1, hf, hfi, strip_eq_band h ▸ hfm, ⟨k, hk, hk1⟩, hpf, hK, hKne, hKY, hPK⟩
   have h0 : (0 : EReal) < h := by exact_mod_cast hh
   rcases D.end_or h0 with hlow | hhigh
-  · obtain ⟨Q, l, h1, h2⟩ := exists_overRay hh hp hp1 (fun ε hε => by rw [strip_eq_band]; exact D.tends_to_hole hlow ε hε)
+  · obtain ⟨Q, l, h1, h2⟩ := exists_ringEnd hh hp hp1 (fun ε hε => by rw [strip_eq_band]; exact D.tends_to_hole hlow ε hε) (fun δ hδ => by rw [strip_eq_band]; exact D.near hlow hcov δ hδ) (by rw [strip_eq_band]; exact D.sep hlow hPi)
     exact ⟨Q, l, h1, h2⟩
   · -- turn the strip over
     set τ : ℂ → ℂ := fun w => -w + (h : ℂ) * Complex.I with hτ
@@ -61,7 +61,7 @@ theorem exists_overRay_of_ring {Y K : Set ℂ} (hY : IsOpen Y) (hYb : Bornology.
     have hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → ((τ ∘ f) w).im < δ := fun δ hδ => by
       obtain ⟨η, hη, h1⟩ := hhigh (h - δ) (by exact_mod_cast (by linarith : h - δ < h))
       exact ⟨η, hη, fun w hw hwη => by rw [Function.comp_apply, hτi]; linarith [h1 w hw hwη]⟩
-    obtain ⟨Q, l, h1, h2⟩ := exists_overRay hh hp' hp1' (fun ε hε => by rw [strip_eq_band]; exact D'.tends_to_hole hlow ε hε)
+    obtain ⟨Q, l, h1, h2⟩ := exists_ringEnd hh hp' hp1' (fun ε hε => by rw [strip_eq_band]; exact D'.tends_to_hole hlow ε hε) (fun δ hδ => by rw [strip_eq_band]; exact D'.near hlow hcov δ hδ) (by rw [strip_eq_band]; exact D'.sep hlow hPi)
     exact ⟨Q, l, h1, h2⟩
 
 end

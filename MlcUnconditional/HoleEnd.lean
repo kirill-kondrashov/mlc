@@ -131,12 +131,10 @@ theorem HoleData.end_or (D : HoleData h a p f P K Y) (h0 : 0 < h) : (∀ δ > 0,
     have h1 := hhigh w hw (hwη.trans_le (min_le_right _ _))
     exact lt_of_le_of_lt (le_max_left _ _) ((hsp w hw (hwη.trans_le (min_le_left _ _))).resolve_left (not_lt.2 h1.le))
 
-/-- **The cover tends to the hole at this end.** -/
-theorem HoleData.tends_to_hole (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → (f w).im < δ) : ∀ ε > 0, ∃ δ > 0, ∀ w ∈ band h, w.im < δ → infDist (p w) K < ε := by
-  intro ε hε
-  obtain ⟨η₁, hη₁, hP⟩ := D.tends ε hε
+/-- **The end of the band is covered by the ring.** -/
+theorem HoleData.covered (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → (f w).im < δ) {η₁ : ℝ} (hη₁ : 0 < η₁) : ∃ δ > 0, ∀ w ∈ band h, w.im < δ → ∃ w' ∈ strip a, w'.im < η₁ ∧ f w' = w := by
   have ha := D.pos
-  -- a line in the ring below which `P` is near the hole
+  -- a line in the ring
   set c := min (η₁ / 2) (a / 2) with hc
   have hc0 : 0 < c := lt_min (by linarith) (by linarith)
   have hca : c < a := (min_le_right _ _).trans_lt (by linarith)
@@ -219,8 +217,40 @@ theorem HoleData.tends_to_hole (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, 
       linear_combination (-(n : ℂ)) * hkk
   refine ⟨m, hm0, fun w hw hwm => ?_⟩
   obtain ⟨w', ⟨hw', hwc⟩, rfl⟩ := hcov (show w ∈ B from ⟨hw.1, hwm⟩)
+  exact ⟨w', hw', lt_trans hwc hcη, rfl⟩
+
+/-- **The cover tends to the hole at this end.** -/
+theorem HoleData.tends_to_hole (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → (f w).im < δ) : ∀ ε > 0, ∃ δ > 0, ∀ w ∈ band h, w.im < δ → infDist (p w) K < ε := by
+  intro ε hε
+  obtain ⟨η₁, hη₁, hP⟩ := D.tends ε hε
+  obtain ⟨δ, hδ, h1⟩ := D.covered hlow hη₁
+  refine ⟨δ, hδ, fun w hw hwδ => ?_⟩
+  obtain ⟨w', hw', hη, rfl⟩ := h1 w hw hwδ
   rw [D.lift w' hw']
-  exact hP w' hw' (lt_trans hwc hcη)
+  exact hP w' hw' hη
+
+/-- **Every point of the domain near the hole is the image of a low point**, if the ring fills a neighbourhood of the hole. -/
+theorem HoleData.near (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → (f w).im < δ) (hcov : ∀ η > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ strip a, w.im < η ∧ P w = y) :
+    ∀ δ > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ band h, w.im < δ ∧ p w = y := by
+  intro δ hδ
+  obtain ⟨η, hη, h1⟩ := hlow δ hδ
+  obtain ⟨ε, hε, h2⟩ := hcov η hη
+  refine ⟨ε, hε, fun y hy hyK => ?_⟩
+  obtain ⟨w, hw, hwη, rfl⟩ := h2 y hy hyK
+  exact ⟨f w, D.into hw, h1 w hw hwη, D.lift w hw⟩
+
+/-- **Low points with the same image have the same height.** -/
+theorem HoleData.sep (D : HoleData h a p f P K Y) (hlow : ∀ δ > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → (f w).im < δ) (hPi : ∀ w ∈ strip a, ∀ v ∈ strip a, P w = P v → ∃ n : ℤ, v = w + n) :
+    ∃ δ > 0, ∀ w ∈ band h, ∀ v ∈ band h, w.im < δ → v.im < δ → p w = p v → w.im = v.im := by
+  obtain ⟨δ, hδ, h1⟩ := D.covered hlow one_pos
+  obtain ⟨k, -, hk⟩ := D.shift
+  refine ⟨δ, hδ, fun w hw v hv hwδ hvδ e => ?_⟩
+  obtain ⟨w', hw', -, rfl⟩ := h1 w hw hwδ
+  obtain ⟨v', hv', -, rfl⟩ := h1 v hv hvδ
+  rw [D.lift w' hw', D.lift v' hv'] at e
+  obtain ⟨n, rfl⟩ := hPi w' hw' v' hv' e
+  rw [(add_int_of_add_one (S := strip a) (fun w => by simp [strip]) hk w' hw' n).1]
+  simp
 
 end
 

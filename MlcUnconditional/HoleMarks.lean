@@ -7,9 +7,9 @@ import MlcUnconditional.MarkedIntervals
 For stages 4 and 7 of `docs/plans/bounded_satellites.md`. No code of Kurik, no result of Jaswal.
 
 * `IsDiscCov.surjOn`, `exists_aut`: a covering of a connected domain is onto, and two coverings by the disc differ by an automorphism.
-* `OverRay Q K l`: `Q` tends to `K` at every point of `(0, ∞)`, and `Q (l z) = Q z` with `l > 1`. `exists_overRay`: the annular cover at a hole gives a covering by the half plane with this property.
+* `OverRay Q K l`: `Q` tends to `K` at every point of `(0, ∞)`, and `Q (l z) = Q z` with `l > 1`. `RingEnd Q Y K l`: also `Q` covers the points of `Y` near `K` by points of small argument, and these are determined up to the dilation. `exists_ringEnd`: the annular cover at a hole gives a covering by the half plane with this property.
 * **`mark_of_overRay`**: if `Q₁ = Q ∘ m` with a real Möbius map `m` that is finite on `[0, ∞]`, then `(m 0, m ∞)` is a mark of `Q` over the hole.
-* **`exists_markedCover`**: a bounded plane domain with at least three holes that have rings around them is covered by the half plane, so that every hole but one chosen one has a mark, and the covering is a `MarkedCover` with its marks.
+* **`exists_markedCover`**: a bounded plane domain with at least three holes that have rings around them is covered by the half plane, so that every hole but one chosen one has a mark, and the covering is a `MarkedCover` with its marks; every lift of the half line over another hole is bounded.
 -/
 
 open Set Filter Topology Metric Complex
@@ -63,6 +63,11 @@ structure OverRay (Q : ℂ → ℂ) (K : Set ℂ) (l : ℝ) : Prop where
   lim : ∀ x : ℝ, 0 < x → x ∈ limitSet Q K
   dil : ∀ z ∈ upper, Q (l * z) = Q z
 
+/-- The covering near the hole: the points of `Y` near `K` are images of points of small argument, and such points with the same image have the same argument. -/
+structure RingEnd (Q : ℂ → ℂ) (Y K : Set ℂ) (l : ℝ) : Prop extends OverRay Q K l where
+  near : ∀ θ > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ z ∈ upper, arg z < θ ∧ Q z = y
+  sep : ∃ θ > 0, ∀ z ∈ upper, ∀ w ∈ upper, arg z < θ → arg w < θ → Q z = Q w → arg z = arg w
+
 /-- The coordinate of the strip on the half plane. -/
 def stripCoord (h : ℝ) (z : ℂ) : ℂ := (h / Real.pi : ℝ) * log z
 
@@ -96,8 +101,9 @@ lemma bijOn_stripCoord {h : ℝ} (hh : 0 < h) : BijOn (stripCoord h) upper (stri
     · rw [stripCoord, log_exp (by linarith) h2.le, hv, mul_div_cancel₀ _ hkc]
 
 /-- **The covering by the half plane from the annular cover at a hole.** -/
-theorem exists_overRay {h : ℝ} (hh : 0 < h) {p : ℂ → ℂ} {K Y : Set ℂ} (hp : IsDiscCov p (strip h) Y) (h1 : ∀ w ∈ strip h, p (w + 1) = p w) (hK : ∀ ε > 0, ∃ δ > 0, ∀ w ∈ strip h, w.im < δ → infDist (p w) K < ε) :
-    ∃ (P : ℂ → ℂ) (l : ℝ), IsDiscCov P (ball 0 1) Y ∧ OverRay (P ∘ uncayley) K l := by
+theorem exists_ringEnd {h : ℝ} (hh : 0 < h) {p : ℂ → ℂ} {K Y : Set ℂ} (hp : IsDiscCov p (strip h) Y) (h1 : ∀ w ∈ strip h, p (w + 1) = p w) (hK : ∀ ε > 0, ∃ δ > 0, ∀ w ∈ strip h, w.im < δ → infDist (p w) K < ε)
+    (hnear : ∀ δ > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ strip h, w.im < δ ∧ p w = y) (hsep : ∃ δ > 0, ∀ w ∈ strip h, ∀ v ∈ strip h, w.im < δ → v.im < δ → p w = p v → w.im = v.im) :
+    ∃ (P : ℂ → ℂ) (l : ℝ), IsDiscCov P (ball 0 1) Y ∧ RingEnd (P ∘ uncayley) Y K l := by
   have hpi := Real.pi_pos
   have hk : 0 < h / Real.pi := div_pos hh hpi
   have hbij := bijOn_stripCoord hh
@@ -106,7 +112,8 @@ theorem exists_overRay {h : ℝ} (hh : 0 < h) {p : ℂ → ℂ} {K Y : Set ℂ} 
   have c1 : IsDiscCov (stripCoord h ∘ cayley 1) (ball 0 1) (strip h) := isDiscCov_of_bijOn isOpen_ball (hd.comp (differentiableOn_cayley norm_one) hC.mapsTo) (hbij.comp hC)
   have hval : ∀ z ∈ upper, ((p ∘ stripCoord h ∘ cayley 1) ∘ uncayley) z = p (stripCoord h z) := fun z hz => by
     simp only [Function.comp_apply]; rw [cayley_uncayley hz]
-  refine ⟨p ∘ stripCoord h ∘ cayley 1, Real.exp (Real.pi / h), hp.comp c1, Real.one_lt_exp_iff.2 (div_pos hpi hh), fun x hx => ?_, fun z hz => ?_⟩
+  have him : ∀ z, (stripCoord h z).im = h / Real.pi * arg z := fun z => by rw [stripCoord, im_ofReal_mul, log_im]
+  refine ⟨p ∘ stripCoord h ∘ cayley 1, Real.exp (Real.pi / h), hp.comp c1, ⟨Real.one_lt_exp_iff.2 (div_pos hpi hh), fun x hx => ?_, fun z hz => ?_⟩, fun θ hθ => ?_, ?_⟩
   · -- the height tends to `0`
     rw [limitSet, mem_ofPred_eq, Metric.tendsto_nhds]
     intro ε hε
@@ -128,6 +135,19 @@ theorem exists_overRay {h : ℝ} (hh : 0 < h) {p : ℂ → ℂ} {K Y : Set ℂ} 
       rw [stripCoord, stripCoord, log_ofReal_mul (Real.exp_pos _) (slitPlane_ne_zero (upper_subset_slit hz)), Real.log_exp, mul_add, ← ofReal_mul, show h / Real.pi * (Real.pi / h) = 1 by field_simp]
       push_cast; ring
     rw [h6, h1 _ (hbij.mapsTo hz)]
+  · obtain ⟨ε, hε, h2⟩ := hnear (h / Real.pi * θ) (by positivity)
+    refine ⟨ε, hε, fun y hy hyK => ?_⟩
+    obtain ⟨w, hw, hwθ, rfl⟩ := h2 y hy hyK
+    obtain ⟨z, hz, rfl⟩ := hbij.surjOn hw
+    rw [him] at hwθ
+    exact ⟨z, hz, lt_of_mul_lt_mul_left hwθ hk.le, hval z hz⟩
+  · obtain ⟨δ, hδ, h2⟩ := hsep
+    have e : ∀ {z : ℂ}, arg z < δ / (h / Real.pi) → (stripCoord h z).im < δ := fun {z} hz => by rw [him, mul_comm]; exact (lt_div_iff₀ hk).1 hz
+    refine ⟨δ / (h / Real.pi), div_pos hδ hk, fun z hz w hw hzθ hwθ e' => ?_⟩
+    rw [hval z hz, hval w hw] at e'
+    have h3 := h2 _ (hbij.mapsTo hz) _ (hbij.mapsTo hw) (e hzθ) (e hwθ) e'
+    rw [him, him] at h3
+    exact mul_left_cancel₀ hk.ne' h3
 
 /-! ### From the half line to a mark -/
 
@@ -220,7 +240,7 @@ lemma dilation_onPlane {l : ℝ} (hl : 0 < l) (z : ℂ) : (dilation hl).onPlane 
 
 /-- **A mark from the half line.** -/
 theorem mark_of_overRay (h : OverRay Q₁ K l) (hK : K ∈ 𝒦) (hm : ∀ z ∈ upper, Q (m.onPlane z) = Q₁ z) (hrs : 0 < m.r * m.s) (hoff : ∀ K' ∈ 𝒦, ∀ z ∈ upper, 0 < infDist (Q z) K') :
-    ∃ L ∈ marks Q 𝒦, Ioo L.a L.b ⊆ overHole Q K := by
+    ∃ L ∈ marks Q 𝒦, Ioo L.a L.b ⊆ overHole Q K ∧ L.a = m.onLine 0 ∧ L.b = m.p / m.r := by
   have hl0 : 0 < l := lt_trans one_pos h.one_lt
   have hr : m.r ≠ 0 := left_ne_zero_of_mul hrs.ne'
   have hs : m.s ≠ 0 := right_ne_zero_of_mul hrs.ne'
@@ -282,7 +302,7 @@ theorem mark_of_overRay (h : OverRay Q₁ K l) (hK : K ∈ 𝒦) (hm : ∀ z ∈
     have h2 : 0 < (m.inv.onPlane (m.onPlane u)).im := Moebius.onPlane_im h1
     have h3 : 0 < ((D.comp m.inv).onPlane (m.onPlane u)).im := Moebius.onPlane_im h1
     rw [hf, Moebius.onPlane_comp h1, Moebius.onPlane_comp h1, Moebius.onPlane_inv hu, hD, dilation_onPlane]
-  refine ⟨⟨m.onLine 0, m.p / m.r, hab⟩, ⟨⟨K, hK, hin'⟩, fun K' hK' => ⟨fun h => ha K' hK' (interior_subset h), fun h => hb K' hK' (interior_subset h)⟩, f, fun v hv => ?_, ⟨m.onPlane I, Moebius.onPlane_im I_mem_upper, ?_⟩, ?_, ?_, ?_, ?_⟩, hin'⟩
+  refine ⟨⟨m.onLine 0, m.p / m.r, hab⟩, ⟨⟨K, hK, hin'⟩, fun K' hK' => ⟨fun h => ha K' hK' (interior_subset h), fun h => hb K' hK' (interior_subset h)⟩, f, fun v hv => ?_, ⟨m.onPlane I, Moebius.onPlane_im I_mem_upper, ?_⟩, ?_, ?_, ?_, ?_⟩, hin', rfl, rfl⟩
   · have h1 : 0 < (m.inv.onPlane v).im := Moebius.onPlane_im hv
     have h2 : m.onPlane (m.inv.onPlane v) = v := by have := Moebius.onPlane_inv (g := m.inv) (z := v) hv; rwa [Moebius.inv_inv] at this
     have h3 := fdeck _ h1
@@ -301,6 +321,22 @@ theorem mark_of_overRay (h : OverRay Q₁ K l) (hK : K ∈ 𝒦) (hm : ∀ z ∈
     rw [Moebius.onLine, da, fp, fq, e0]; field_simp; linear_combination m.q * hdet
   · change f.onLine (m.p / m.r) = m.p / m.r
     rw [Moebius.onLine, db, fp, fq]; field_simp; linear_combination m.p * t ^ 2 * hdet
+
+/-- **Marks are equal or apart.** -/
+lemma apart_marks (hNR : NotRing Q 𝒦) : ∀ L ∈ marks Q 𝒦, ∀ M ∈ marks Q 𝒦, Apart L M := by
+  intro L hL M hM
+  set e : Moebius := ⟨1, 0, 0, 1, by ring⟩ with he
+  have e1 : ∀ x, e.den x = 1 := fun x => by simp [he, Moebius.den]
+  have e2 : ∀ x, e.onLine x = x := fun x => by rw [Moebius.onLine, e1]; simp [he]
+  have hd : IsDeck Q e := fun v _ => by simp [he, Moebius.onPlane]
+  by_cases h : ∃ x ∈ Icc L.a L.b, x ∈ Icc M.a M.b
+  · obtain ⟨x, hx, hx'⟩ := h
+    obtain ⟨h1, h2⟩ := keeps_marks hNR hd L hL M hM x hx (by rw [e1]; exact one_ne_zero) (by rw [e2]; exact hx')
+    left
+    rw [← h2]
+    exact Seg.ext (e2 _).symm (e2 _).symm
+  · push Not at h
+    exact .inr (apart_of_disjoint h)
 
 /-! ### All holes but one -/
 
@@ -327,11 +363,12 @@ lemma not_both {K K' : Set ℂ} (hK : IsCompact K) (hKne : K.Nonempty) (hK' : Is
   rw [dist_comm, ← hbd] at h2
   linarith
 
-/-- **A covering with marks over all holes but one.** `K i` are the holes of `Y`, at least three of them, each with an annular cover that is a strip (`OverRay`, from `exists_overRay`). -/
+/-- **A covering with marks over all holes but one.** `K i` are the holes of `Y`, at least three of them, each with an annular cover that is a strip (`OverRay`, from `exists_ringEnd`). -/
 theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsPreconnected Y) (K : ι → Set ℂ) (hK : ∀ i, IsCompact (K i)) (hKne : ∀ i, (K i).Nonempty) (hKY : ∀ i, Disjoint (K i) Y) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hP : ∀ i, ∃ (P : ℂ → ℂ) (l : ℝ), IsDiscCov P (ball 0 1) Y ∧ OverRay (P ∘ uncayley) (K i) l) (i₀ : ι) (h3 : ∃ i₁ i₂, i₁ ≠ i₀ ∧ i₂ ≠ i₀ ∧ i₁ ≠ i₂) :
-    ∃ Q : ℂ → ℂ, MarkedCover Q (marks Q (range K)) ∧ MapsTo Q upper Y ∧ (∀ w ∈ upper, deriv Q w ≠ 0) ∧ ∀ i ≠ i₀, ∃ L ∈ marks Q (range K), Ioo L.a L.b ⊆ overHole Q (K i) := by
-  choose P l hPc hPl using hP
+    {P : ι → ℂ → ℂ} {l : ι → ℝ} (hPc : ∀ i, IsDiscCov (P i) (ball 0 1) Y) (hPl : ∀ i, OverRay (P i ∘ uncayley) (K i) (l i)) (i₀ : ι) (h3 : ∃ i₁ i₂, i₁ ≠ i₀ ∧ i₂ ≠ i₀ ∧ i₁ ≠ i₂) :
+    ∃ Q : ℂ → ℂ, MarkedCover Q (marks Q (range K)) ∧ MapsTo Q upper Y ∧ (∀ w ∈ upper, deriv Q w ≠ 0) ∧ (∀ i ≠ i₀, ∃ L ∈ marks Q (range K), Ioo L.a L.b ⊆ overHole Q (K i)) ∧
+      (∃ P₀ : ℂ → ℂ, IsDiscCov P₀ (ball 0 1) Y ∧ Q = P₀ ∘ uncayley) ∧ (∀ i ≠ i₀, ∀ m : Moebius, (∀ z ∈ upper, Q (m.onPlane z) = (P i ∘ uncayley) z) → 0 < m.r * m.s) ∧
+      ∀ L ∈ marks Q (range K), ∀ M ∈ marks Q (range K), Apart L M := by
   -- the cover for the chosen hole, with infinity over it
   set R := toOne with hR
   have hs0 : (Real.sqrt 2)⁻¹ ≠ 0 := by positivity
@@ -357,16 +394,12 @@ theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsP
   have hoff : ∀ K' ∈ range K, ∀ z ∈ upper, 0 < infDist (Q z) K' := by
     rintro _ ⟨i, rfl⟩ z hz
     exact ((hK i).isClosed.notMem_iff_infDist_pos (hKne i)).1 fun h => disjoint_left.1 (hKY i) h (q2 hz)
-  -- the marks
-  have hmark : ∀ i ≠ i₀, ∃ L ∈ marks Q (range K), Ioo L.a L.b ⊆ overHole Q (K i) := by
-    intro i hi
-    obtain ⟨g, hg, hgP⟩ := exists_aut (hPc i₀) (hPc i) hY hYc
-    obtain ⟨μ, hμ⟩ := exists_moebius hg
-    -- `P i = P i₀ ∘ μ` in the half plane
+  -- infinity is over the chosen hole, so the intervals over the others are bounded
+  have hrs : ∀ i ≠ i₀, ∀ m : Moebius, (∀ z ∈ upper, Q (m.onPlane z) = (P i ∘ uncayley) z) → 0 < m.r * m.s := by
+    intro i hi m hm
+    set μ := R.comp m with hμd
     have hμQ : ∀ z ∈ upper, (P i₀ ∘ uncayley) (μ.onPlane z) = (P i ∘ uncayley) z := fun z hz => by
-      have h1 := hμ _ (uncayley_mem hz)
-      rw [cayley_uncayley hz] at h1
-      rw [Function.comp_apply, Function.comp_apply, ← h1, uncayley_cayley (hg.mapsTo (uncayley_mem hz)), hgP _ (uncayley_mem hz)]
+      rw [hμd, Moebius.onPlane_comp hz, ← hQv _ (Moebius.onPlane_im hz), hm z hz]
     have hOi := hPl i
     have hl0 : 0 < l i := lt_trans one_pos hOi.one_lt
     have h1lim := (hPl i₀).lim 1 one_pos
@@ -396,16 +429,32 @@ theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsP
         have hv := fun n : ℕ => mul_mem_upper (inv_pos.2 (pow_pos hl0 n)) I_mem_upper
         exact not_mem_limitSet_of_seq hv (by simpa using hlow) (fun n => (hOi.orbit n).2) hval hu3
       · exact (not_both (hK i₀) (hKne i₀) (hK i) (hKne i) (hKd _ _ (Ne.symm hi)) hu3 (hOi.lim u h)).elim
-    refine mark_of_overRay (Q := Q) (Q₁ := P i ∘ uncayley) (m := R.inv.comp μ) hOi ⟨i, rfl⟩ (fun z hz => ?_) ?_ hoff
-    · have h1 : 0 < (μ.onPlane z).im := Moebius.onPlane_im hz
+    set k := (Real.sqrt 2)⁻¹ with hk
+    have e1 : μ.p - μ.r = -(2 * k) * m.r := by simp only [hμd, hR, Moebius.comp, toOne, ← hk]; ring
+    have e2 : μ.s - μ.q = 2 * k * m.s := by simp only [hμd, hR, Moebius.comp, toOne, ← hk]; ring
+    have hr : m.r ≠ 0 := fun h => hpr (by rw [e1, h, mul_zero])
+    have e3 : m.s = -u * m.r := by
+      refine mul_left_cancel₀ (mul_ne_zero two_ne_zero hs0) ?_
+      rw [e1, e2] at hu1; linear_combination -hu1
+    rw [e3]
+    have h5 : 0 < -u := by linarith
+    have h6 : m.r * (-u * m.r) = -u * m.r ^ 2 := by ring
+    rw [h6]; positivity
+  -- the marks
+  have hmark : ∀ i ≠ i₀, ∃ L ∈ marks Q (range K), Ioo L.a L.b ⊆ overHole Q (K i) := by
+    intro i hi
+    obtain ⟨g, hg, hgP⟩ := exists_aut (hPc i₀) (hPc i) hY hYc
+    obtain ⟨μ, hμ⟩ := exists_moebius hg
+    have hμQ : ∀ z ∈ upper, (P i₀ ∘ uncayley) (μ.onPlane z) = (P i ∘ uncayley) z := fun z hz => by
+      have h1 := hμ _ (uncayley_mem hz)
+      rw [cayley_uncayley hz] at h1
+      rw [Function.comp_apply, Function.comp_apply, ← h1, uncayley_cayley (hg.mapsTo (uncayley_mem hz)), hgP _ (uncayley_mem hz)]
+    have hm : ∀ z ∈ upper, Q ((R.inv.comp μ).onPlane z) = (P i ∘ uncayley) z := fun z hz => by
+      have h1 : 0 < (μ.onPlane z).im := Moebius.onPlane_im hz
       have h2 : R.onPlane (R.inv.onPlane (μ.onPlane z)) = μ.onPlane z := by have := Moebius.onPlane_inv (g := R.inv) (z := μ.onPlane z) h1; rwa [Moebius.inv_inv] at this
       rw [Moebius.onPlane_comp hz, hQv _ (Moebius.onPlane_im h1), h2, hμQ z hz]
-    · have e : (R.inv.comp μ).r * (R.inv.comp μ).s = (Real.sqrt 2)⁻¹ ^ 2 * ((-u) * (μ.p - μ.r) ^ 2) := by
-        simp only [Moebius.comp, Moebius.inv, hR, toOne]
-        linear_combination ((Real.sqrt 2)⁻¹ ^ 2 * (μ.p - μ.r)) * hu1
-      rw [e]
-      have : 0 < -u := by linarith
-      positivity
+    obtain ⟨L, h1, h2, -⟩ := mark_of_overRay (hPl i) (mem_range_self i) hm (hrs i hi _ hm) hoff
+    exact ⟨L, h1, h2⟩
   -- two different marks
   have hNR : NotRing Q (range K) := by
     obtain ⟨i₁, i₂, h1, h2, h12⟩ := h3
@@ -433,7 +482,7 @@ theorem exists_markedCover {ι : Type*} {Y : Set ℂ} (hY : IsOpen Y) (hYc : IsP
       have hx : (N.a + N.b) / 2 ∈ Ioo N.a N.b := ⟨by linarith [N.lt], by linarith [N.lt]⟩
       exact hNM (heq hN hM _ hx ⟨lt_of_le_of_lt ht.1 hx.1, hx.2.trans_le h⟩)
     · exact ⟨N.b, fun ht => h ht.2, fun K' hK' => (hN.2.1 K' hK').2⟩
-  exact ⟨Q, markedCover_marks q1 hNR q4, q2, q3, hmark⟩
+  exact ⟨Q, markedCover_marks q1 hNR q4, q2, q3, hmark, ⟨_, hP0, rfl⟩, hrs, apart_marks hNR⟩
 
 end
 
