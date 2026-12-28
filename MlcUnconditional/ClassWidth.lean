@@ -13,7 +13,7 @@ Let `P` be a covering of a surface by the upper half plane with marked intervals
 
 So the width of a class does not grow by more than this constant when the class is lifted to a covering of the surface: the pair of intervals stays the same.
 
-Not proved here: the other inequality, that a family of arcs of the class in the surface is not wider than `pairArcs L L'`. For simple arcs one pushes metrics forward. In our definition of the width an arc is a set, so an arc that runs twice through one piece of its trace is counted once there, and this case has to be excluded.
+The other inequality is in `PushWidth.lean`.
 -/
 
 open Set Metric MeasureTheory
