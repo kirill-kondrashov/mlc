@@ -27,6 +27,7 @@ import MlcUnconditional.RecordArgument
 import MlcUnconditional.WavePlane
 import MlcUnconditional.WaveDisc
 import MlcUnconditional.RingCover
+import MlcUnconditional.WaveCovering
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -84,6 +85,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `WaveStep.lean`, `WaveStrip.lean`, `WaveLemma.lean` | **the Wave Lemma of Dudko and Lyubich in a strip**: wide waves above a side of a small Julia set make the complement wide; the dynamics is a hypothesis; imports nothing of the external project |
 | `WaveRing.lean`, `WaveDisc.lean` | this hypothesis from a map of a ring, the inclusion of the two complements in round coordinates; **the Wave Lemma for a disc**: the arcs above a side have width at most `56 D / h + 3 h`, where `1 / h` is the width of the complement; import nothing of the external project |
 | `DiscTranslation.lean`, `RingCover.lean` | an automorphism of the disc without fixed points is a translation of a strip or a half plane; **the universal cover of a ring is a strip**, with the deck transformation `w ↦ w + 1`; import nothing of the external project |
+| `CoverLift.lean`, `RingEnds.lean` | a covering of rings lifts to a conformal map of the covers, `Q (z + 1) = Q z + n` with `|n|` at most the degree; the height of the strip coordinate at the two ends; import nothing of the external project |
+| `RingSystem.lean`, `WaveCovering.lean` | **the Wave Lemma from the dynamics**: an iterate that is a covering of degree at most `D` between the rings gives the bound `56 D / h + 3 h`; what is left is a statement on the angles of the sides; import nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
 | `ParaRel.lean`, `EnergyPieces.lean` | the parts of the energy argument that do not speak about copies |
 | `Decay.lean` | room with one constant at all levels gives geometric decay of the diameters, with a ratio that depends on the constant only |
@@ -206,3 +209,7 @@ end MLC
 #print axioms MLC.Waves.width_above_le_of_disc
 #print axioms MLC.Waves.exists_translation
 #print axioms MLC.Waves.exists_strip
+#print axioms MLC.Waves.exists_cover_lift
+#print axioms MLC.Waves.exists_ringSystem
+#print axioms MLC.Waves.RingSystem.exists_lift
+#print axioms MLC.Waves.RingSystem.width_above_le

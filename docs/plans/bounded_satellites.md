@@ -36,7 +36,7 @@ So two things are left for the bounded types:
 |---|---|---|---|
 | 1 | Theorem 7.1, the record argument | sequences only | **Lean**. It was in `Mlc` before: `aPrioriBounds_of_expGrowth` (`Mlc/Research/RecordArgument.lean`), `aPrioriBounds_of_pullOff_expGrowth` (`Wave/WG1PullOff.lean`). `MlcUnconditional/RecordArgument.lean` adds the third alternative (level `n - 1`) and the bound that does not depend on the sequence |
 | 2 | §3.2, 3.3.7: rectangles, series law, Grötzsch, widths under coverings | extremal length of families of curves | **Lean**: the laws were in `Mlc` (see the inventory); new: `ArcWidth.lean`, `width_eq_of_conformal`, `width_le_of_map` (degree `d`), `four_mul_width_le`, `width_le_of_crossing` |
-| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | **the analytic and topological part in Lean**: `WaveLemma.lean`, `wave_lemma`; Lemma 5.2 in `ArcWidth.lean`, `width_wave_le`. The hypothesis `Lift` for a tree in the whole plane: `WavePlane.lean`, `exists_lift`, `width_above_le_of_plane` (bound `56 D + 3`). For a disc `V`: `WaveDisc.lean`, `width_above_le_of_disc` (bound `56 D / h + 3 h`), from the round coordinates of the two rings. The cover of a ring is a strip: `RingCover.lean`, `exists_strip`. Open: the lift of the iterate between the two covers, and the statement on angles |
+| 3 | §5: Wave Lemma (Lemmas 5.1, 5.2) | stage 2, coverings of annuli | **the analytic and topological part in Lean**: `WaveLemma.lean`, `wave_lemma`; Lemma 5.2 in `ArcWidth.lean`, `width_wave_le`. The hypothesis `Lift` for a tree in the whole plane: `WavePlane.lean`, `exists_lift`, `width_above_le_of_plane` (bound `56 D + 3`). For a disc `V`: `WaveDisc.lean`, `width_above_le_of_disc` (bound `56 D / h + 3 h`), from the round coordinates of the two rings. The cover of a ring is a strip: `RingCover.lean`, `exists_strip`. **From the dynamics**: `WaveCovering.lean`, `exists_ringSystem`, `RingSystem.width_above_le`: an iterate that is a covering of degree at most `D` between the rings gives `56 D / h + 3 h`, with no coordinates given. Open: only the statement on angles |
 | 4 | §3.3.4, Theorem 3.1: the thin-thick decomposition | hyperbolic geometry of a sphere with holes; the notes in Kurik's project avoid part of it by universal covers of annuli. The largest analytic stage | open |
 | 5 | §2.2-2.4: bushes, arc diagrams, alignment with the Hubbard continuum, expansivity (Lemmas 2.1-2.6) | topology of arcs in a plane domain up to homotopy; our puzzle by rays may replace the Hubbard continuum. The largest combinatorial stage | open |
 | 6 | §3.4, 3.5: ψ•-quadratic-like maps and their renormalization | Riemann surfaces over the plane, or universal covers | open |
@@ -58,7 +58,14 @@ The universal cover of `V ∖ T` is a strip `0 < im z < h`. An arc above a side 
 * The topology is one lemma: a closed separating set contains a connected one (`exists_connected_separator`). Prime ends are not used.
 * **The lift in the plane** (`WavePlane.lean`). After `z ↦ 1/z` the complements of `T ∋ 0` and of `f⁻¹(T)` are conformal discs, `f` is `s ↦ s^D` between them, and the inclusion is an injective holomorphic `θ` of the disc into itself with `θ(0) = 0`. The lift is `G w = w/D + log(θ(s)/s)/2πi`, `s = exp(2πi w/D)`. No universal cover has to be constructed.
   `exists_discMap_of_subset`: `θ` exists for all compact connected full `T ⊆ T'` with `0 ∈ T`.
-* **To do:** (1) **done** in the form of covers: `RingCover.lean`, `exists_strip`: the cover of `V ∖ T` in the coordinate of the complement of `T` is simply connected, and conformally a strip with the deck transformation `w ↦ w + 1`. It was not in Mathlib, Tau Ceti or `Mlc`. So the second ring needs no round coordinate: the iterate lifts to a conformal map from the cover of `V' ∖ T'` onto the cover of `V ∖ T`, by the lifting of covering maps (Tau Ceti, `Topology/Covering`), and `Lift` can be built from it directly; (2) or, in round coordinates, the iterate is `s ↦ s^D` in these coordinates, after a rotation, and the inclusion gives `RingMap` and `Inner` of `WaveDisc.lean`; (3) for each side the two parts that are mapped to sides whose hull is at least one period long: a statement on angles.
+* **From the dynamics** (`RingCover.lean`, `CoverLift.lean`, `RingEnds.lean`, `RingSystem.lean`, `WaveCovering.lean`). `𝔻 ∖ H` and `𝔻 ∖ H'` are `V ∖ T` and `V' ∖ T'` in the coordinates of the complements.
+  1. The cover of a ring is simply connected and is a strip with the deck transformation `w ↦ w + 1` (`exists_strip`).
+  2. An iterate `q : 𝔻 ∖ H' → 𝔻 ∖ H`, a covering of finite degree, lifts to a conformal map of the covers with `Q (z + 1) = Q z + n`, and `|n|` is at most the degree (`exists_cover_lift`, `natAbs_le_encard`). No statement `s ↦ s^D` is needed.
+  3. The height of the strip coordinate tends to `0` at the circle and to `h` at `H` (`exists_low`, by the slope of the mean height; `exists_high`, by the winding number of a level curve).
+  4. So the height after the iterate is a continuous function on the plane (`continuous_level`), its upper part is connected, and `ψ ∘ J ∘ φ⁻¹` gives the `Lift` (`RingSystem.exists_lift`).
+* **To do:** for each side the two parts that are mapped to sides whose hull is at least one period long (`land₁`, `land₂`, `hull` in `RingSystem.width_above_le`): a statement on angles.
+  Also to do, and not deep: that `f⁻¹` of a disc and a tree gives the hypotheses of `exists_ringSystem` (proper, no critical values in `V ∖ T`).
+* **New in Tau Ceti for later stages:** universal covers exist (`AlgebraicTopology/UniversalCover`), so the annular covers of `V ∖ ⋃ B_i` can be built; a conformal structure on them and the uniformization of the disc cover are not there.
 
 ### Choices for the next stages (2026-12-27)
 
@@ -91,7 +98,7 @@ A function that works has to be large on a curve that crosses the main component
 
 ## Next
 
-1. The rest of stage 3, items (1) to (3) of the list above. Look first in `Mlc/Foundations` (`FRiem*`, `FGlueCollar.lean`, `FKoebeCollar.lean`) and in Tau Ceti (`Conformal/BoundaryCorrespondence.lean`, `Topology/FilledHull.lean`).
+1. The rest of stage 3, the last item of the list above: the angles of the sides. Our puzzle by rays should give them.
 2. The test of the trivial arcs by hulls ("Choices"): one comparison of widths at two levels, in Lean.
 3. Stage 8 from stages 2 and 3, on paper first: which parts of §6 are again statements on arcs that separate.
 4. For stages 4 to 6: what each use of them needs, in the language of separating sets, before any of it is written in Lean.

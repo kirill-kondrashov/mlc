@@ -9,6 +9,7 @@ Stage 3 of `docs/plans/bounded_satellites.md`. Nothing of the external project i
 
 * `line Λ D`: the lift `G w = w / D + Λ(s) / 2πi`, `s = exp (2πi w / D)`, `Λ = log (θ(s) / s)`, of the inclusion to the half plane; `G (w + D) = G w + 1`, and `G` is injective.
 * `volume_seven_le`: the points of the strip of height `h` that `G` maps over an interval of length `7` have area at most `7 D h`.
+* `exists_lift_of_map`: a `Lift` from an injective map `G` of the strip with `G (w + D) = G w + 1` and a height function `v`.
 * **`exists_lift_of_radius`**: a `Lift` from `θ` and a continuous extension `m` of the radius `|θ⁻¹|` to the plane.
 -/
 
@@ -151,17 +152,17 @@ end RingMap
 
 section Area
 
-variable {Λ : ℂ → ℂ} {D : ℕ} (hD : 0 < D) {h : ℝ} (hc : ContinuousOn (line Λ D) (strip h))
-include hD hc
+variable {G : ℂ → ℂ} {D : ℕ} (hD : 0 < D) {h : ℝ} (hc : ContinuousOn G (strip h)) (hadd : ∀ w ∈ strip h, ∀ m : ℤ, G (w + (m : ℂ) * D) = G w + m)
+include hD hc hadd
 
-/-- The points of the strip that the lift maps over one period have area at most `D h`. -/
-lemma volume_period_le (c : ℝ) : volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico c (c + 1)} ≤ ENNReal.ofReal (D * h) := by
+/-- The points of the strip that `G` maps over one period have area at most `D h`. -/
+lemma volume_period_le (c : ℝ) : volume {w | w ∈ strip h ∧ (G w).re ∈ Ico c (c + 1)} ≤ ENNReal.ofReal (D * h) := by
   classical
   have hD' : (0 : ℝ) < D := by exact_mod_cast hD
-  set E : Set ℂ := {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico c (c + 1)} with hE
+  set E : Set ℂ := {w | w ∈ strip h ∧ (G w).re ∈ Ico c (c + 1)} with hE
   have hEm : MeasurableSet E := by
-    have h1 : ContinuousOn (fun w => (line Λ D w).re) (strip h) := Complex.continuous_re.comp_continuousOn hc
-    have h2 : E = strip h ∩ (((strip h).piecewise (fun w => (line Λ D w).re) 0) ⁻¹' Ico c (c + 1)) := by
+    have h1 : ContinuousOn (fun w => (G w).re) (strip h) := Complex.continuous_re.comp_continuousOn hc
+    have h2 : E = strip h ∩ (((strip h).piecewise (fun w => (G w).re) 0) ⁻¹' Ico c (c + 1)) := by
       ext w
       constructor
       · rintro ⟨hw, hw'⟩
@@ -172,10 +173,10 @@ lemma volume_period_le (c : ℝ) : volume {w | w ∈ strip h ∧ (line Λ D w).r
     have hsm := (isOpen_strip h).measurableSet
     rw [h2]
     refine hsm.inter (measurableSet_Ico.preimage (measurable_of_restrict_of_restrict_compl hsm ?_ ?_))
-    · have : (strip h).domRestrict ((strip h).piecewise (fun w => (line Λ D w).re) 0) = (strip h).domRestrict fun w => (line Λ D w).re := funext fun w => piecewise_eq_of_mem _ _ _ w.2
+    · have : (strip h).domRestrict ((strip h).piecewise (fun w => (G w).re) 0) = (strip h).domRestrict fun w => (G w).re := funext fun w => piecewise_eq_of_mem _ _ _ w.2
       rw [this]
       exact (continuousOn_iff_continuous_domRestrict.1 h1).measurable
-    · have : (strip h)ᶜ.domRestrict ((strip h).piecewise (fun w => (line Λ D w).re) 0) = fun _ => 0 := funext fun w => piecewise_eq_of_notMem _ _ _ w.2
+    · have : (strip h)ᶜ.domRestrict ((strip h).piecewise (fun w => (G w).re) 0) = fun _ => 0 := funext fun w => piecewise_eq_of_notMem _ _ _ w.2
       rw [this]
       exact measurable_const
   -- cut into pieces and move them into one rectangle
@@ -183,11 +184,12 @@ lemma volume_period_le (c : ℝ) : volume {w | w ∈ strip h ∧ (line Λ D w).r
   have hPm : ∀ m, MeasurableSet (P m) := fun m => measurableSet_Ico.preimage Complex.measurable_re
   set S : ℤ → Set ℂ := fun m => (fun w : ℂ => w + (m : ℂ) * D) ⁻¹' (E ∩ P m) with hS
   have hSm : ∀ m, MeasurableSet (S m) := fun m => (hEm.inter (hPm m)).preimage (measurable_id.add_const _)
-  have hSE : ∀ m, ∀ w ∈ S m, w ∈ Qc.closedRect 0 D 0 h ∧ (line Λ D w).re + m ∈ Ico c (c + 1) := by
+  have hSE : ∀ m, ∀ w ∈ S m, w ∈ Qc.closedRect 0 D 0 h ∧ (G w).re + m ∈ Ico c (c + 1) := by
     rintro m w ⟨⟨h1, h2⟩, h3⟩
     simp only [strip, mem_ofPred_eq, add_im, mul_im, intCast_re, natCast_im, mul_zero, intCast_im, zero_mul, add_zero] at h1
     simp only [hP, mem_ofPred_eq, add_re, mul_re, intCast_re, natCast_re, intCast_im, zero_mul, sub_zero, mem_Ico] at h3
-    rw [RingMap.line_add hD] at h2
+    have hws : w ∈ strip h := by simpa [strip] using h1
+    rw [hadd w hws] at h2
     refine ⟨⟨⟨by linarith [h3.1], by nlinarith [h3.2]⟩, h1.1.le, h1.2.le⟩, by simpa using h2⟩
   have hSd : Pairwise (Function.onFun Disjoint S) := by
     intro m n hmn
@@ -214,37 +216,30 @@ lemma volume_period_le (c : ℝ) : volume {w | w ∈ strip h ∧ (line Λ D w).r
     _ ≤ volume (Qc.closedRect 0 D 0 h) := measure_mono (iUnion_subset fun m w hw => (hSE m w hw).1)
     _ ≤ ENNReal.ofReal (D * h) := by rw [Qc.volume_closedRect, sub_zero, sub_zero, ENNReal.ofReal_mul hD'.le]
 
-/-- The points of the strip that the lift maps over an interval of length at most `7`. -/
-lemma volume_seven_le {c d : ℝ} (hcd : d ≤ c + 7) : volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ioo c d} ≤ ENNReal.ofReal (7 * (D * h)) := by
-  have hsub : {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ioo c d} ⊆ ⋃ i ∈ Finset.range 7, {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico (c + i) (c + i + 1)} := by
+/-- The points of the strip that `G` maps over an interval of length at most `7`. -/
+lemma volume_seven_le {c d : ℝ} (hcd : d ≤ c + 7) : volume {w | w ∈ strip h ∧ (G w).re ∈ Ioo c d} ≤ ENNReal.ofReal (7 * (D * h)) := by
+  have hsub : {w | w ∈ strip h ∧ (G w).re ∈ Ioo c d} ⊆ ⋃ i ∈ Finset.range 7, {w | w ∈ strip h ∧ (G w).re ∈ Ico (c + i) (c + i + 1)} := by
     rintro w ⟨hw, hw1, hw2⟩
-    have h0 : 0 ≤ (line Λ D w).re - c := by linarith
-    refine mem_iUnion₂.2 ⟨⌊(line Λ D w).re - c⌋₊, Finset.mem_range.2 ((Nat.floor_lt h0).2 (by push_cast; linarith)), hw, ?_, ?_⟩
+    have h0 : 0 ≤ (G w).re - c := by linarith
+    refine mem_iUnion₂.2 ⟨⌊(G w).re - c⌋₊, Finset.mem_range.2 ((Nat.floor_lt h0).2 (by push_cast; linarith)), hw, ?_, ?_⟩
     · linarith [Nat.floor_le h0]
-    · linarith [Nat.lt_floor_add_one ((line Λ D w).re - c)]
-  calc _ ≤ ∑ i ∈ Finset.range 7, volume {w | w ∈ strip h ∧ (line Λ D w).re ∈ Ico (c + i) (c + i + 1)} := (measure_mono hsub).trans (measure_biUnion_finset_le _ _)
-    _ ≤ ∑ _i ∈ Finset.range 7, ENNReal.ofReal (D * h) := Finset.sum_le_sum fun i _ => volume_period_le hD hc (c + i)
+    · linarith [Nat.lt_floor_add_one ((G w).re - c)]
+  calc _ ≤ ∑ i ∈ Finset.range 7, volume {w | w ∈ strip h ∧ (G w).re ∈ Ico (c + i) (c + i + 1)} := (measure_mono hsub).trans (measure_biUnion_finset_le _ _)
+    _ ≤ ∑ _i ∈ Finset.range 7, ENNReal.ofReal (D * h) := Finset.sum_le_sum fun i _ => volume_period_le hD hc hadd (c + i)
     _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ENNReal.ofReal_mul (by norm_num)]; norm_num
 
 end Area
 
 /-! ### The lift -/
 
-/-- **The lift from a ring.** `m` is the radius of the preimage under `θ`, extended to the plane: `≥ 1` or at most the inner radius off the image. -/
-theorem exists_lift_of_radius {ρ : ℝ} {θ Λ : ℂ → ℂ} (T : RingMap ρ θ Λ) {D : ℕ} (hD : 0 < D) {κ h a b a₁ b₁ a₂ b₂ : ℝ} (hκh : κ < h) (hab : b ≤ a + 1)
-    (hρ : ρ ≤ Real.exp (-(2 * π * (h / D)))) {m : ℂ → ℝ} (hmc : ContinuousOn m {0}ᶜ) (hm0 : ∀ t, t ≠ 0 → 0 < m t) (hmθ : ∀ s ∈ ring ρ, m (θ s) = ‖s‖)
-    (hmem : ∀ t, t ≠ 0 → Real.exp (-(2 * π * (h / D))) < m t → m t < 1 → t ∈ θ '' ring ρ) (hm1 : ∀ t, ‖t‖ = 1 → m t = 1)
-    (hconn : IsPreconnected {z | z ∈ upper ∧ κ < -(D / (2 * π)) * Real.log (m (exp (2 * π * I * z)))}) (hmeet : ∃ z ∈ upper, κ < -(D / (2 * π)) * Real.log (m (exp (2 * π * I * z))) ∧ κ < z.im)
-    (land₁ : ∀ τ ∈ Ioo a₁ b₁, ∃ t ∈ Ioo a b, Tendsto (line Λ D) (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
-    (land₂ : ∀ τ ∈ Ioo a₂ b₂, ∃ t ∈ Ioo a b, Tendsto (line Λ D) (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
+/-- **The lift from a map of the strip.** `G` is an injective map of the strip into the half plane with `G (w + D) = G w + 1`, and `v` is a continuous function with `v (G w) = im w`, whose values lie in `(0, h)` only on the image of `G`. -/
+theorem exists_lift_of_map {G : ℂ → ℂ} {v : ℂ → ℝ} {D : ℕ} (hD : 0 < D) {κ h a b a₁ b₁ a₂ b₂ : ℝ} (hκh : κ < h) (hab : b ≤ a + 1)
+    (hGh : DifferentiableOn ℂ G (strip h)) (hGi : InjOn G (strip h)) (hGu : MapsTo G (strip h) upper) (hadd : ∀ w ∈ strip h, ∀ m : ℤ, G (w + (m : ℂ) * D) = G w + m)
+    (hvG : ∀ w ∈ strip h, v (G w) = w.im) (hvm : ∀ z ∈ upper, 0 < v z → v z < h → z ∈ G '' strip h) (hvc : ContinuousOn v upper) (hv0 : ∀ x : ℝ, Tendsto v (𝓝[upper] (x : ℂ)) (𝓝 0))
+    (hconn : IsPreconnected {z | z ∈ upper ∧ κ < v z}) (hmeet : ∃ z ∈ upper, κ < v z ∧ κ < z.im)
+    (land₁ : ∀ τ ∈ Ioo a₁ b₁, ∃ t ∈ Ioo a b, Tendsto G (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
+    (land₂ : ∀ τ ∈ Ioo a₂ b₂, ∃ t ∈ Ioo a b, Tendsto G (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
     (hull : 1 ≤ max b₁ b₂ - min a₁ a₂) : Nonempty (Lift κ h (7 * (D * h)) a b a₁ b₁ a₂ b₂) := by
-  have hD' : (0 : ℝ) < D := by exact_mod_cast hD
-  have hpi := Real.two_pi_pos
-  set G := line Λ D with hG
-  have hS : MapsTo (coord D) (strip h) (ring ρ) := fun w hw => RingMap.coord_mem hρ hD hw
-  have hGh : DifferentiableOn ℂ G (strip h) := T.line_holo hS
-  have hGi : InjOn G (strip h) := T.line_inj hD hS
-  have hGu : G '' strip h ⊆ upper := by rintro _ ⟨w, hw, rfl⟩; exact T.line_im_pos (hS hw)
   set F := Function.invFunOn G (strip h) with hF
   have hFG : ∀ w ∈ strip h, F (G w) = w := fun w hw => hGi.leftInvOn_invFunOn hw
   have hFi : InjOn F (G '' strip h) := by
@@ -260,6 +255,34 @@ theorem exists_lift_of_radius {ρ : ℝ} {θ Λ : ℂ → ℂ} (T : RingMap ρ �
     rwa [hFG w hw] at h1
   have hland : ∀ {τ : ℝ} {t : ℂ}, Tendsto G (𝓝[strip h] (τ : ℂ)) (𝓝 t) → Tendsto (Function.invFunOn F (G '' strip h)) (𝓝[strip h] (τ : ℂ)) (𝓝 t) := fun ht =>
     ht.congr' (by filter_upwards [self_mem_nhdsWithin] with w hw using (hback w hw).symm)
+  refine ⟨⟨G '' strip h, F, v, hκh, TauCeti.isOpen_image_of_differentiableOn_of_injOn (isOpen_strip h) hGh hGi, image_subset_iff.2 hGu, hGh.invFunOn (isOpen_strip h) hGi, hFi, hFim, ?_, hvm, hvc, hv0, hconn, hmeet,
+    fun τ hτ => ?_, fun τ hτ => ?_, hull, ?_⟩⟩
+  · rintro _ ⟨w, hw, rfl⟩
+    rw [hvG w hw, hFG w hw]
+  · obtain ⟨t, ht, hlt⟩ := land₁ τ hτ
+    exact ⟨t, ht, hland hlt⟩
+  · obtain ⟨t, ht, hlt⟩ := land₂ τ hτ
+    exact ⟨t, ht, hland hlt⟩
+  · refine (measure_mono ?_).trans (volume_seven_le hD hGh.continuousOn hadd (c := a - 3) (d := b + 3) (by linarith))
+    rintro _ ⟨_, ⟨⟨w, hw, rfl⟩, hwr⟩, rfl⟩
+    rw [hFG w hw]
+    exact ⟨hw, hwr⟩
+
+/-- **The lift from a ring.** `m` is the radius of the preimage under `θ`, extended to the plane: `≥ 1` or at most the inner radius off the image. -/
+theorem exists_lift_of_radius {ρ : ℝ} {θ Λ : ℂ → ℂ} (T : RingMap ρ θ Λ) {D : ℕ} (hD : 0 < D) {κ h a b a₁ b₁ a₂ b₂ : ℝ} (hκh : κ < h) (hab : b ≤ a + 1)
+    (hρ : ρ ≤ Real.exp (-(2 * π * (h / D)))) {m : ℂ → ℝ} (hmc : ContinuousOn m {0}ᶜ) (hm0 : ∀ t, t ≠ 0 → 0 < m t) (hmθ : ∀ s ∈ ring ρ, m (θ s) = ‖s‖)
+    (hmem : ∀ t, t ≠ 0 → Real.exp (-(2 * π * (h / D))) < m t → m t < 1 → t ∈ θ '' ring ρ) (hm1 : ∀ t, ‖t‖ = 1 → m t = 1)
+    (hconn : IsPreconnected {z | z ∈ upper ∧ κ < -(D / (2 * π)) * Real.log (m (exp (2 * π * I * z)))}) (hmeet : ∃ z ∈ upper, κ < -(D / (2 * π)) * Real.log (m (exp (2 * π * I * z))) ∧ κ < z.im)
+    (land₁ : ∀ τ ∈ Ioo a₁ b₁, ∃ t ∈ Ioo a b, Tendsto (line Λ D) (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
+    (land₂ : ∀ τ ∈ Ioo a₂ b₂, ∃ t ∈ Ioo a b, Tendsto (line Λ D) (𝓝[strip h] (τ : ℂ)) (𝓝 (t : ℂ)))
+    (hull : 1 ≤ max b₁ b₂ - min a₁ a₂) : Nonempty (Lift κ h (7 * (D * h)) a b a₁ b₁ a₂ b₂) := by
+  have hD' : (0 : ℝ) < D := by exact_mod_cast hD
+  have hpi := Real.two_pi_pos
+  set G := line Λ D with hG
+  have hS : MapsTo (coord D) (strip h) (ring ρ) := fun w hw => RingMap.coord_mem hρ hD hw
+  have hGh : DifferentiableOn ℂ G (strip h) := T.line_holo hS
+  have hGi : InjOn G (strip h) := T.line_inj hD hS
+  have hGu : MapsTo G (strip h) upper := fun w hw => T.line_im_pos (hS hw)
   -- the height after `F`
   set v : ℂ → ℝ := fun z => -(D / (2 * π)) * Real.log (m (exp (2 * π * I * z))) with hv
   have hvs : ∀ (w : ℂ) (z : ℂ), coord D w ∈ ring ρ → exp (2 * π * I * z) = θ (coord D w) → v z = w.im := fun w z hw he => by
@@ -273,12 +296,8 @@ theorem exists_lift_of_radius {ρ : ℝ} {θ Λ : ℂ → ℂ} (T : RingMap ρ �
   have hvreal : ∀ x : ℝ, v x = 0 := fun x => by
     have h1 : ‖exp (2 * π * I * (x : ℂ))‖ = 1 := by rw [norm_exp_two_pi]; simp
     simp [hv, hm1 _ h1]
-  refine ⟨⟨G '' strip h, F, v, hκh, TauCeti.isOpen_image_of_differentiableOn_of_injOn (isOpen_strip h) hGh hGi, hGu, hGh.invFunOn (isOpen_strip h) hGi, hFi, hFim, ?_, ?_, hvc.continuousOn, ?_, hconn, hmeet,
-    fun τ hτ => ?_, fun τ hτ => ?_, hull, ?_⟩⟩
-  · rintro _ ⟨w, hw, rfl⟩
-    rw [hvG w hw, hFG w hw]
-  · intro z _ hz1 hz2
-    set t := exp (2 * π * I * z) with ht
+  refine exists_lift_of_map hD hκh hab hGh hGi hGu (fun w _ m => RingMap.line_add hD w m) hvG (fun z _ hz1 hz2 => ?_) hvc.continuousOn (fun x => ?_) hconn hmeet land₁ land₂ hull
+  · set t := exp (2 * π * I * z) with ht
     have ht0 : t ≠ 0 := exp_ne_zero _
     have hmt := hm0 t ht0
     have hz1' : 0 < -(D / (2 * π)) * Real.log (m t) := hz1
@@ -297,17 +316,8 @@ theorem exists_lift_of_radius {ρ : ℝ} {θ Λ : ℂ → ℂ} (T : RingMap ρ �
     obtain ⟨w, hw, hw', hws⟩ := T.exists_line_eq hD hs hst.symm
     have h3 : v z = w.im := hvs w z (by rw [hws]; exact hs) (by rw [hws]; exact hst.symm)
     exact ⟨w, ⟨hw, h3 ▸ hz2⟩, hw'⟩
-  · intro x
-    have := (hvc.tendsto (x : ℂ)).mono_left (nhdsWithin_le_nhds (s := upper))
+  · have := (hvc.tendsto (x : ℂ)).mono_left (nhdsWithin_le_nhds (s := upper))
     rwa [hvreal] at this
-  · obtain ⟨t, ht, hlt⟩ := land₁ τ hτ
-    exact ⟨t, ht, hland hlt⟩
-  · obtain ⟨t, ht, hlt⟩ := land₂ τ hτ
-    exact ⟨t, ht, hland hlt⟩
-  · refine (measure_mono ?_).trans (volume_seven_le hD hGh.continuousOn (c := a - 3) (d := b + 3) (by linarith))
-    rintro _ ⟨_, ⟨⟨w, hw, rfl⟩, hwr⟩, rfl⟩
-    rw [hFG w hw]
-    exact ⟨hw, hwr⟩
 
 end
 

@@ -131,6 +131,18 @@ lemma isPreconnected_cover : IsPreconnected (cover H) := by
   rw [mem_ofPred_eq, h2]
   exact hx₀
 
+/-- The neighbourhoods of `H` are connected. -/
+lemma isPreconnected_thickening {δ : ℝ} (hδ : 0 < δ) : IsPreconnected (thickening δ H) := by
+  have hne : H.Nonempty := ⟨0, N.ball (mem_closedBall_self N.pos.le)⟩
+  have h1 : thickening δ H = ⋃ x : H, ball (x : ℂ) δ := by ext w; simp [mem_thickening_iff]
+  have h2 : thickening δ H = ⋃ x : H, (H ∪ ball (x : ℂ) δ) := by
+    rw [h1]
+    refine Subset.antisymm (iUnion_mono fun x => subset_union_right) (iUnion_subset fun x => union_subset (fun w hw => mem_iUnion.2 ⟨⟨w, hw⟩, mem_ball_self hδ⟩) (subset_iUnion (fun x : H => ball (x : ℂ) δ) x))
+  rw [h2]
+  exact isPreconnected_iUnion (by
+    obtain ⟨x, hx⟩ := hne
+    exact ⟨x, mem_iInter.2 fun _ => .inl hx⟩) fun x => IsPreconnected.union (x : ℂ) x.2 (mem_ball_self hδ) N.conn (convex_ball _ _).isPreconnected
+
 /-- **The cover is simply connected**: a bounded hole would be a bounded part of the preimage of `H`, but the preimages of the neighbourhoods of `H` are connected and unbounded. -/
 theorem isSimplyConnected_cover : IsSimplyConnected (cover H) := by
   obtain ⟨ε, hε, hlow⟩ := exists_low_strip N
@@ -159,15 +171,7 @@ theorem isSimplyConnected_cover : IsSimplyConnected (cover H) := by
   have hmeet : ∀ δ : ℝ, 0 < δ → ∃ w ∈ frontier O, infDist (exp (2 * π * I * w)) H < δ := by
     intro δ hδ
     have hne : H.Nonempty := ⟨_, hzH⟩
-    have hTc : IsPreconnected (thickening δ H) := by
-      have h1 : thickening δ H = ⋃ x : H, ball (x : ℂ) δ := by ext w; simp [mem_thickening_iff]
-      have h2 : thickening δ H = ⋃ x : H, (H ∪ ball (x : ℂ) δ) := by
-        rw [h1]
-        refine Subset.antisymm (iUnion_mono fun x => subset_union_right) (iUnion_subset fun x => union_subset (fun w hw => mem_iUnion.2 ⟨⟨w, hw⟩, mem_ball_self hδ⟩) (subset_iUnion (fun x : H => ball (x : ℂ) δ) x))
-      rw [h2]
-      exact isPreconnected_iUnion (by
-        obtain ⟨x, hx⟩ := hne
-        exact ⟨x, mem_iInter.2 fun _ => .inl hx⟩) fun x => IsPreconnected.union (x : ℂ) x.2 (mem_ball_self hδ) N.conn (convex_ball _ _).isPreconnected
+    have hTc := isPreconnected_thickening N hδ
     have h1 := isPreconnected_exp_preimage isOpen_thickening hTc N.pos (N.ball.trans (self_subset_thickening hδ H))
     set y : ℝ := max R (-(Real.log r / (2 * π))) with hy
     have him : ((y : ℂ) * I).im = y := by simp
