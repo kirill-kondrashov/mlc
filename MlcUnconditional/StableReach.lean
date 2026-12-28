@@ -23,6 +23,12 @@ variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ}
 def WideAt (c : ℂ) (K : Fin k → Set ℂ) (t : ℕ) (M : ℝ≥0∞) (q : Fin k × Fin k × (ℝ → ℂ)) : Prop :=
   IsPath (surface c K ((1 / 2) ^ t)) (K q.1) (K q.2.1) q.2.2 ∧ (q.1 = q.2.1 → ¬ Trivial (surface c K ((1 / 2) ^ t)) (K q.1) q.2.2) ∧ M < pathWidth (surface c K ((1 / 2) ^ t)) (K q.1) (K q.2.1) q.2.2
 
+/-- **The system is invariant**: each class contains a simple closed arc such that the image of each piece between visits of the preimages of the bushes is trivial, or is in a class of the system, in one of the two directions. -/
+def InvariantSystem {α : Type*} (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) : Prop :=
+  ∀ a, ∃ γ, Bridge Y (K (h a)) (K (h' a)) γ ∧ SameLifts P (Pa (h a)) (Pa (h' a)) γ (arcPath P xs ys a) ∧ (∀ x ∈ Ioo (0 : ℝ) 1, fc c (γ x) ∉ ⋃ i, K i → fc c (γ x) ∈ Y) ∧
+    ∀ (s v : ℝ) (i j : Fin k), 0 ≤ s → s < v → v ≤ 1 → fc c (γ s) ∈ K i → fc c (γ v) ∈ K j → MapsTo (fc c ∘ γ) (Ioo s v) Y → (i = j ∧ Trivial Y (K i) (fc c ∘ piece γ s v)) ∨
+      ∃ a', (h a' = i ∧ h' a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = i ∧ h a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (rev (arcPath P xs ys a')))
+
 /-- **The stable system of a primitive level, with vertical arcs.** -/
 theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
     (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hcv : c ∈ ⋃ i, K i) {next : Fin k → Fin k} (himg : ∀ i, fc c '' K i = K (next i)) (horb : ∀ i j, ∃ n, next^[n] i = j) (hprim : ∀ i, c ∈ K (next i) → fc c ⁻¹' K (next i) ⊆ K i) :
@@ -32,6 +38,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
           (∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))) ∧
           (∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2) ∧
           (∀ i j δ, WideAt c K t (M t) (i, j, δ) → ∃ a, ((q a).1 = i ∧ (q a).2.1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (arcPath P₀ xs ys a)) ∨ ((q a).2.1 = i ∧ (q a).1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (rev (arcPath P₀ xs ys a)))) ∧
+          InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧
           ∀ i, (closure (outer (sysSet (P₀ ∘ uncayley) K xs ys)) ∩ K i).Nonempty := by
   classical
   have hinv : MapsTo (fc c) (⋃ i, K i) (⋃ i, K i) := fun z hz => by
@@ -170,6 +177,21 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
       obtain ⟨a', h5 | h5⟩ := hall (b d) (b d') (fc c ∘ piece γ s v) ⟨w1, w2, w3⟩
       · exact ⟨a', .inl h5⟩
       · exact ⟨a', .inr h5⟩
+  -- the same without the islands
+  have hInv : InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) := by
+    intro a
+    obtain ⟨u, hu1, hu2⟩ := H.exists_third (q a).1 (q a).2.1
+    obtain ⟨γ, g1, g2, g3, g4⟩ := hinvar _ a hu1 hu2
+    refine ⟨γ, g1, g2, fun x hx h1 => ?_, fun s v i j h0 hsv hv1 hs hv hm => ?_⟩
+    · have h2 := g3 x hx fun h2 => h1 ((hIU _).2 h2)
+      rw [← hpre1] at h2; exact h2
+    · obtain ⟨d, rfl, hsd⟩ := hfib i _ hs
+      obtain ⟨d', rfl, hvd⟩ := hfib j _ hv
+      have hm' : MapsTo γ (Ioo s v) (surface c I (1 / 2)) := fun x hx => by rw [← hpre1]; exact hm hx
+      rcases g4 s v d d' h0 hsv hv1 hsd hvd hm' with ⟨e, htr⟩ | h
+      · subst e
+        exact .inl ⟨rfl, Trivial.image hP₀ (continuous_fc' c) he hP' (H'.compact d) (H'.nonempty d) (hI d).2.2.2.2 (hR _) (H'.ringCov d) (g1.piece h0 hsv hv1 hsd hvd hm').isPath htr⟩
+      · exact .inr h
   -- the bushes are islands
   have hisl : ∀ i, ∃ d, I d = K i := by
     intro i
@@ -183,6 +205,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     · exact Subset.antisymm (fun w hw => hprim i hcn (hdm hw)) hsubI
     · exact island_eq (hK _) (hKc _) (hKf _) hcn (hI d).2.1 hdm hsubI ⟨z, hz⟩ (himg i)
   have hcrit : ∃ i, fc c 0 ∈ K i := by rw [hfc0]; exact mem_iUnion.1 hcv
+  refine ⟨hInv, ?_⟩
   exact reach_all (by omega) hP₀ H.pieces.bounded H' hP' hR he hK (fun i => (hKn i).nonempty) hKc H.off hKd (fun d => (hI d).2.2.2.2) hfib hKI hcrit hsys hx hy hinvar hisl himg horb
 
 end

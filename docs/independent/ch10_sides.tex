@@ -20,6 +20,46 @@ Induction over $t$. The image of the trail under $f$ is a trail at the time $t-1
 \end{proof}
 Only this trivial topology is used, and not the construction of a tree of islands. The set $E_r$ may depend on $r$. This is necessary, because the arcs that represent a class are straight in the hyperbolic metric of different domains at different times.
 
+\subsection{One cut for all times}\label{ssec:onecut}
+At a primitive level the sides are steady for a simple reason: one set $E$ can be used at all times. Let the bushes be the small Julia sets of a primitive level of $f=f_c$; then every $C_a$ is a component of $f^{-n}(\mathcal C)$ for all $n$ (\stL{} \lean{PrimCycle.island}). Let $\mathcal A$ be an invariant system, $F$ the union of the bushes and of the perpendiculars of $\mathcal A$, and $U$ the unbounded component of $\C\setminus F$. By Theorem~\ref{thm:reach} below, whose proof does not use this subsection, there is a path $R_a$ in $U$ from $C_a$ to infinity, for every $a$ (Lemma~\ref{lem:rayto}).
+\begin{lemma}[\stL{} \lean{RayTo.lift}, \lean{PrimCycle.exists_cut}]\label{lem:cut}
+For every $N$ there is a closed connected unbounded set $E\supset C_1$ such that $f^N$ maps no point of $E\setminus C_1$ into $F$.
+\end{lemma}
+\begin{proof}
+The path $R_{a+1}$ avoids $c\in C_1\subset F$, so it has two lifts under $f$, which differ by the sign. They come near $f^{-1}(C_{a+1})=C_a\cup(-C_a)$. If $C_a=-C_a$, both come near $C_a$. If not, these two compact sets are disjoint, and one of the lifts comes near $C_a$. After $N$ steps we have a path from $C_1$ to infinity in $f^{-N}(U)$. Let $E$ be its union with $C_1$.
+\end{proof}
+Let $U_0,U_1$ be the two sides of $f^{-1}(E)$, by Theorem~\ref{thm:halves}. An island $I$ of the time $n\le N+1$ is $C_0$, or it is on one side: if $f(I)$ meets $E$, then it meets $C_1$, so $f(I)=C_1$ and $I=C_0$.
+\begin{theorem}[\stL{} \lean{Level.same_side}]\label{thm:oneside}
+Let $\beta$ be a path in $D_n\setminus f^{-n}(\mathcal C)$, $n\le N+1$, between two islands $I,J\ne C_0$ of the time $n$, such that $f^n\circ\beta$ belongs to a class of $\mathcal A$. Then $I$ and $J$ are on one side of $f^{-1}(E)$.
+\end{theorem}
+\begin{proof}
+The path itself may cross $f^{-1}(E)$. We use induction from $n=N+1$ down to $0$. In all steps $\beta$ may be replaced by another path from $I$ to $J$, if the images under $f^n$ are of one class: the homotopy can be lifted.
+
+Let $n=N+1$. Take for $\beta$ a lift of the perpendicular. Then $f^N(f(\beta))\subset F$, and $f(\beta)$ does not meet $C_1$, since $f^n(\beta)$ does not meet the bushes. So $f(\beta)$ does not meet $E$, and $\beta$ is on one side. It comes near $I$ and near $J$.
+
+Let $n\le N$, and suppose that the theorem holds for $n+1$. By invariance the class of $f^n\circ\beta$ contains a simple closed arc $\gamma$ such that the images under $f$ of its pieces between the islands of the time $1$ are trivial or belong to $\mathcal A$. Take for $\beta$ the lift of $\gamma$. It is in $D_n\setminus f^{-n}(\mathcal C)$, so it does not meet $C_0$. The islands of the time $n+1$ that it visits, and those that contain $I$ and $J$, are different from $C_0$, so each of them is on one side. We show that this side does not change along $\beta$. The set of the times of the visits is closed, and the side is a locally constant function on it, because the sides are open. So it is enough that the side does not change across a gap. A gap is a piece $\beta'$ of $\beta$ between islands of the time $n+1$, and $f^{n+1}\circ\beta'$ is the image of a piece of $\gamma$. If this image is trivial, $\beta'$ returns to its island, as in the proof of Theorem~\ref{thm:stable}. If not, it belongs to a class of $\mathcal A$, and the theorem for $n+1$ applies.
+\end{proof}
+So for $r=1,\dots,n$ the islands $f^{r-1}(I)$ and $f^{r-1}(J)$ of a piece $\beta$ as in the theorem are on one side, where $C_0$ counts for both sides. These sides, together with the bushes that contain $f^n(I)$ and $f^n(J)$, are the \emph{address} of the pair $(I,J)$. For $a\ne0$ let $s(a)$ be the side of $C_a$. It does not depend on a time.
+\begin{theorem}[\stL{} \lean{TwoSides.isWalk}, \lean{Frame.exists_walk}]\label{thm:cutwalk}
+Let $\gamma$ be a simple closed arc from $C_a$ to $C_b$ in $D_n\setminus\mathcal C$, $n\le N+1$, such that every piece of $\gamma$ at the time $n$ is trivial or has an image in a class of $\mathcal A$. The addresses of the pieces that are not trivial, in their order, form a walk from $a$ to $b$ for the steady side function $s$.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{thm:walk} uses only that the two islands of each arc are on one side.
+\end{proof}
+\begin{lemma}[\stL{} \lean{Frame.lift_unique}, \lean{Frame.width_fits_le}]\label{lem:unique}
+\textup{(a)} Let $\beta_1,\beta_2$ be pieces of the time $n\le N+1$ with $f^n\circ\beta_1=f^n\circ\beta_2$, a path between two different bushes, and with the same sides in their addresses. Then $\beta_1=\beta_2$.
+
+\textup{(b)} The pieces with given sides whose image under $f^n$ leaves $C_i$ and goes to another bush have together width at most the sum of $\hat\W_{D_0\setminus\mathcal C}$ over the classes of $\mathcal A$ at $C_i$.
+\end{lemma}
+\begin{proof}
+(a) By induction $f\circ\beta_1=f\circ\beta_2$, so $\beta_2=\pm\beta_1$. Suppose $\beta_2=-\beta_1$. The images of the two ends of $\beta_1$ under $f^n$ are in different bushes, so one end of $\beta_1$ is not at $C_0$. Near this end $\beta_1$ and $\beta_2=-\beta_1$ are on one side. But $f$ is injective on it. (b) By (a) the pieces that belong to one class of $\mathcal A$ are all homotopic to one lift of its perpendicular. Use Lemma~\ref{lem:pieces}(b).
+\end{proof}
+With Theorem~\ref{thm:narrow} we get
+\begin{corollary}[\stL{} \lean{Frame.width_good_le}]\label{cor:goodnarrow}
+Let $n=h(T_0+p)\le N+1$ and $b-a\notin G_{T_0}$. The arcs from $C_a$ to $C_b$ as in Theorem~\ref{thm:cutwalk} have width at most $m/(h+1)$, if the classes of $\mathcal A$ at each bush have together width $\hat\W$ at most $m$.
+\end{corollary}
+For the bushes of a primitive level of $z^2+c$ and the stable system of Theorem~\ref{thm:stable} all these hypotheses are verified (\stL{} \lean{PrimCycle.exists_frame}). At a satellite level the proof of Theorem~\ref{thm:oneside} fails, because $\beta$ may visit $-C_0\setminus C_0$. The rest of this section is needed only there.
+
 \subsection{When two arcs give the same sides}
 For $E$ and the sides $U_0,U_1$ only the relation ``$s(a)=s(b)$'' matters.
 \begin{theorem}[\stL{} \lean{side_iff_of_homotopy}, \lean{eventually_disjoint}]\label{thm:homotopy}
@@ -53,7 +93,7 @@ Let $\mathcal A$ be invariant, with disjoint embedded perpendiculars, and let $F
 \begin{remark}[The critical bush of a satellite level]\label{rem:trivial}
 If $a\ne0$, then $C_a$ is an island. The island of $C_0$ is $Z_0=C_0\cup(-C_0)$. At a primitive level $C_0=-C_0$. At a satellite level $Z_0\ne C_0$, and a piece may go from $-C_0\setminus C_0$ to $-C_0\setminus C_0$ around a part of $C_0$. So here (b) does not apply to $a=0$. From a bush $C_\kappa$, $1\le\kappa\le p$, that can be reached the theorem gives $C_\kappa,C_{\kappa-1},\dots,C_1$. An earlier version of this text excluded such pieces under the assumption that $C_0\setminus(-C_0)$ is connected. For a flower with $q\ge3$ petals this is false: it consists of $q-1$ petals without their common point. So the step $a=0$ at satellite levels is open in this text.
 \end{remark}
-At a primitive level we get one vertical arc at every bush, all disjoint from the perpendiculars of $\mathcal A$. At a satellite level we assume this from now on (see the remark).
+At a primitive level this gives one vertical arc at every bush, all disjoint from the perpendiculars of $\mathcal A$. At a satellite level we assume this from now on (see the remark).
 \begin{corollary}[\stP]\label{cor:outer}
 $\mathcal A$ contains no class of arcs from a bush to itself, and at most one class for every pair of bushes. If $a,b,x$ are different, the class from $C_a$ to $C_b$ passes $C_x$ on the side that does not contain the vertical arc at $C_x$.
 \end{corollary}

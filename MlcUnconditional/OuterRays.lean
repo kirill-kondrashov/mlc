@@ -400,11 +400,12 @@ theorem exists_stable_rays {c : ℂ} (hc : c ∈ MLC.Quadratic.MandelbrotSet) (h
           (∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))) ∧
           (∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2) ∧
           (∀ i j δ, WideAt c K t (M t) (i, j, δ) → ∃ a, ((q a).1 = i ∧ (q a).2.1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (arcPath P₀ xs ys a)) ∨ ((q a).2.1 = i ∧ (q a).1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (rev (arcPath P₀ xs ys a)))) ∧
+          InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧
           ∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R := by
   obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := exists_stable_reach hc h3 hK hKc hKf hKn hKd hKJ hcv himg horb hprim
   refine ⟨P₀, P₁, Pa, l, S, hR, fun M h0 h1 h2 => ?_⟩
-  obtain ⟨t, ht, n, q, L, N, xs, ys, a1, a2, a3, a4, a5, a6⟩ := h M h0 h1 h2
-  refine ⟨t, ht, n, q, L, N, xs, ys, a1, a2, a3, a4, a5, fun i => ?_⟩
+  obtain ⟨t, ht, n, q, L, N, xs, ys, a1, a2, a3, a4, a5, a5', a6⟩ := h M h0 h1 h2
+  refine ⟨t, ht, n, q, L, N, xs, ys, a1, a2, a3, a4, a5, a5', fun i => ?_⟩
   -- the points near a small Julia set are in the surface
   have hsub : K i ⊆ {z | green_function c z < 1} := fun z hz => by
     show green_function c z < 1

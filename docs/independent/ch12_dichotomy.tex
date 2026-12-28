@@ -106,18 +106,47 @@ Let $t=t_0+T+\vartheta p$, so $t+p\le t_1$. By Lemmas~\ref{lem:sum}, \ref{lem:ou
 \[\sum_{e\text{ side}}w_t(e)\ge\frac p4K-C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK-C(p),\]
 where for the diagonals we use $t-p\ge t_0+T$. There are at most $p$ sides. For a side $e$ let $\mu(e)=\sum_r\mu_r^t(e)$ over the multiples $r\le\vartheta p$ of $p$. By Lemma~\ref{lem:conservation}, with $t-r$ in place of $t$, the sum of $\mu(e)$ over all sides is at most $C\vartheta(\delta_1+\frac1{h+1})pK+C(p)$. Let $\delta_2=\delta/12$. The number of the sides with $\mu(e)>\delta_2K$ is at most $\frac{C\vartheta}{\delta_2}(\delta_1+\frac1{h+1})p+\frac{C(p)}{\delta_2K}$, and each of them has $w_t(e)\le K+C$. If $\delta_1$ is small and $h$ is large, depending on $\delta$ and $\vartheta$, and $K\ge K_0(p)$, they carry together at most $\frac p{100}K$. So the other sides carry at least $\frac p5K$, and one of them has $w_t(e)\ge K/6$ and $\mu(e)\le\delta_2K\le\frac\delta2w_t(e)$. For this $e$ all $x\in J_t(e)$, except a set of measure at most $\frac\delta2w_t(e)+C(p)\le\delta w_t(e)$, give arcs that are good and have one essential piece at all times $r\le\vartheta p$, $p\mid r$. The image of this piece belongs to a class of $\mathcal A$ from $C_{a+r}=C_a$ to $C_{b+r}=C_b$. There is only one such class, so it is $e$. This is (S). \qed
 
-\subsection{Primitive levels}
+\subsection{Primitive levels}\label{ssec:primitive}
+At a primitive level there is a shorter way, which does not use the tiles, the diagonals and the case (S). Let the bushes be the small Julia sets of a primitive level, so that every $C_a$ is a component of $g^{-t}(\mathcal C)$ for all $t$. The sides are those of Section~\ref{ssec:onecut}, with $N\ge t_1$.
+\begin{lemma}[No class is its own lift, \stP]\label{lem:ownlift}
+Let $a\ne b$, $Y=D_0\setminus\mathcal C$, $Y'=D_p\setminus g^{-p}(\mathcal C)$, and let $\beta$ be a path in $Y'$ from $C_a$ to $C_b$. Then $\beta$ and $g^p\circ\beta$ are not of one class in $Y$.
+\end{lemma}
+\begin{proof}
+Let $Q\colon\Hp\to Y$ be the covering of Theorem~\ref{thm:marks}, and $Q'\colon\Hp\to Y'$ the covering with $g^p\circ Q'=Q$. Let $\sigma$ be a lift of $\beta$ for $Q'$; it is also a lift of $g^p\circ\beta$ for $Q$. It goes from a mark $I$ over $C_a$ to a mark $J$ over $C_b$. Let $j\colon\Hp\to\Hp$ be a lift of the inclusion, $Q\circ j=Q'$. Then $j\circ\sigma$ is a lift of $\beta$ for $Q$. Suppose that $\beta$ and $g^p\circ\beta$ are of one class. Then we can choose $j$ such that $j\circ\sigma$ goes from $I$ to $J$ too. By Lemma~\ref{lem:collars} every collar of $I$ contains the image under $j$ of a smaller collar of $I$: this image is connected, it is over points close to $C_a$, and it contains points of $j\circ\sigma$.
+
+Take a coordinate in which $I=(0,\infty)$; then the collars are the sectors $\{\arg z<\theta\}$. We claim $\arg j(z)\le\arg z$. In the coordinate $\zeta=\log z$, $0<\Imm\zeta<\pi$, the function $\Imm(\log j(e^\zeta)-\zeta)$ is harmonic and bounded. Its upper limit at the line $\Imm\zeta=0$ is at most $0$, uniformly, by what was said on the collars, and at the line $\Imm\zeta=\pi$ too, since $\arg j<\pi$. By the theorem of Phragm\'en and Lindel\"of it is at most $0$. So $j$ maps the half plane $H_I=\{\arg z\le\frac\pi2\}$, which is bounded by the geodesic $\eta_I$ with the ends of $I$, into itself. In the same way $j(H_J)\subset H_J$.
+
+The closures of $I$ and $J$ are disjoint. So there are points $z_I\in\eta_I$, $z_J\in\eta_J$ whose hyperbolic distance is the distance $D>0$ of $H_I$ and $H_J$. As $j(z_I)\in H_I$ and $j(z_J)\in H_J$, their distance is at least $D$. By the lemma of Schwarz and Pick it is at most $D$, and equality holds only if $j$ is an automorphism of $\Hp$. Then $Y'=Q(j(\Hp))=Y$, which is false.
+\end{proof}
+\begin{lemma}[Two pieces, \stP]\label{lem:twopieces}
+Let $e\in\mathcal A$ be a class from $C_a$ to $C_b$ with $b-a\in G_p$. Let $\gamma$ be an arc of $e$ that is good at the time $p$, in $D_{t+p}$, $t\ge t_0$. Then
+\begin{enumerate}
+\item[(A)] $\gamma$ contains a simple arc $\beta$ from $C_a$ to $C_b$ that is not trivial and belongs to a class with $\hat\W_{D_{t_0}\setminus\mathcal C}\le M_{t_0}$, or
+\item[(B)] $\gamma$ contains two disjoint pieces with the sides of the pair $(C_a,C_b)$. The image of the first one goes from $C_a$ to some $C_j$, $j\ne a,b$, and that of the second one from $C_j$ to some $C_{j'}$, $j'\ne j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The walk of $\gamma$ is as in Lemma~\ref{lem:essential} with $\visits_p(a,b)=1$, since $b-a\in G_p$. So we have (B), or a piece $\beta$ whose address is that of the pair $(C_a,C_b)$ of islands. An island is determined by its address: if $f(I)=f(I')$ is not $C_1$, and $I,I'$ are on one side, then $I=I'$, because $f$ is injective on the side; and $f(I)=C_1$ only for $I=C_0$. So $\beta$ goes from $C_a$ to $C_b$. Its image under $g^p$ is in a class $\varepsilon\in\mathcal A$ from $C_a$ to $C_b$, and $\varepsilon=e$ by Corollary~\ref{cor:outer}. If (A) is false, $\beta$ belongs to a class of $\mathcal A$ from $C_a$ to $C_b$, which is again $e$. This contradicts Lemma~\ref{lem:ownlift}.
+\end{proof}
 \begin{proposition}[\stP]\label{prop:primitive}
-Suppose that the bushes are the small Julia sets of a primitive level, so that every $C_a$ is a component of $g^{-t}(\mathcal C)$ for all $t$. Then the case \textup{(S)} of Theorem~\ref{thm:dichotomy} is impossible, for $\vartheta\ge1$ and $\delta<1$. So \textup{(P)} holds, and the proof of Proposition~\ref{prop:vertical} gives $\capa(\mathcal C,D_0)\ge c\,pK$ with an absolute constant $c>0$.
+There are absolute constants $c>0$, $p_0$, and for every $p$ a number $K_0(p)$, such that for a primitive level with $p\ge p_0$ bushes and $K\ge K_0(p)$ one has $\capa(\mathcal C,D_0)\ge c\,pK$.
 \end{proposition}
 \begin{proof}
-Let $e$ be the class of (S), from $C_a$ to $C_b$, and let $\gamma$ be an arc of $e$ with one essential piece at the time $p$, which belongs to the lift $\tilde e$ of $e$ under $g^p$. The islands of $C_a$ and $C_b$ are $C_a$ and $C_b$ themselves, and $\gamma$ does not return to them. So the essential piece begins at the beginning of $\gamma$ and ends at its end, and it is all of $\gamma$. Hence $\gamma$ belongs to $e$ and to $\tilde e$: if $\eta_0$ is an arc of $e$ and $\eta_1$ its lift under $g^p$ that belongs to $\tilde e$, then $\eta_0$ and $\eta_1$ are homotopic in $D_0\setminus\mathcal C$. This homotopy can be lifted. So there are arcs $\eta_n$ of the class $e$ from $C_a$ to $C_b$ such that $\eta_{n+1}$ is a lift of $\eta_n$ under $g^p$.
+Let $\delta_1$, $1/h$ be small absolute numbers, $T_0=p$, $T=2hp$, $t=t_0+T$ and $t_1=t+p$, so $t_1\le Lp$ with an absolute constant $L$. By the proof of Proposition~\ref{prop:vertical} we may assume $V_{t_1}(a)\le\delta_1K$ for all $a$. Then Lemma~\ref{lem:sum} holds. Let $G=G_{p}$, and let $\mathcal A^G$ be the set of the classes of $\mathcal A$ from $C_a$ to $C_b$ with $b-a\in G$. By Corollary~\ref{cor:goodnarrow} and Lemma~\ref{lem:good} the other classes satisfy $w_t(\alpha)\le\frac K{h+1}+C(p)$, as in Lemma~\ref{lem:outside}. There are at most $9p$ of them, so their sum $R$ is at most $\frac{9p}{h+1}K+C(p)$.
 
-Let $N_a\supset C_a$ and $N_b\supset C_b$ be disjoint closed discs, bounded by curves in $D_0\setminus\mathcal C$, such that the component of $g^{-p}(N_a)$ at $C_a$ is in $N_a$, and in the same way for $b$. The part of $\eta_0$ outside of $N_a\cup N_b$ has a finite length in the hyperbolic metric of $D_0\setminus\mathcal C$, if $\eta_0$ is chosen well. The inclusion of $D_p\setminus g^{-p}(\mathcal C)$ into $D_0\setminus\mathcal C$ is a strict contraction on compact sets, and $g^p$ is a local isometry from the first surface to the second. So the length of the part of $\eta_n$ between $N_a$ and $N_b$ tends to $0$. But this part joins $N_a$ and $N_b$, whose distance is positive. This is a contradiction.
-
-The constants $\vartheta=1$ and $\delta=1/2$ are absolute, so $L$ and the constant $c_2$ in the proof of Proposition~\ref{prop:vertical} are absolute.
+Let $W=\sum_{e\in\mathcal A^G}w_t(e)$ and $W'=\sum_{e\in\mathcal A^G}w_{t+p}(e)$. The arcs of all $e\in\mathcal A^G$ in $D_{t+p}$, in disjoint regions as in the proof of Lemma~\ref{lem:conservation}, have width at least $W'-C(p)$. Those that are not good at the time $p$ have width $C(p)$ by Lemma~\ref{lem:good}, and those with (A) have width $C(p)$ by Lemma~\ref{lem:hatw}(b). The others contain two disjoint pieces as in (B). The sides of the pair $(C_a,C_b)$ depend only on the coset $X=a+G$ (\lean{tileOf_congr}). By Lemma~\ref{lem:unique} each class $\varepsilon\in\mathcal A$ with an end in $X$ has for these sides one lift that leaves this end. If $\varepsilon\in\mathcal A^G$, the lifts for its two ends are one lift with its two directions, and $\varepsilon$ has ends in only one coset. So the lifts of the classes of $\mathcal A^G$ have together width at most $W+C(p)$, and the lifts of the others at most $2R+C(p)$. The arcs that contain a lift of the second kind have width at most $2R+C(p)$. In all the others the first piece is in $\mathcal A^G$, so $j\in X$, and the second one is a lift of the first kind too. By Theorem~\ref{thm:supply} they have width at most $\frac14W+C(p)$. So
+\[W'\le\tfrac14W+2R+C(p).\]
+On the other hand $W'\ge W-p\,\delta_1K-C(p)$ by the proof of Lemma~\ref{lem:sum}, and $W\ge\frac p4K-p\,\delta_1K-R-C(p)$. Hence
+\[\tfrac34\cdot\tfrac p4K\le C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK+C(p),\]
+which is false if $\delta_1$ and $1/h$ are small and $K\ge K_0(p)$. So $V_{t_1}(\kappa)\ge\delta_1K$ for some $\kappa$, and the proof of Proposition~\ref{prop:vertical} gives $\capa(\mathcal C,D_0)\ge c\,pK$, where $c$ depends only on $\delta_1$ and $L$.
 \end{proof}
-For satellite levels the argument fails at the islands: the component of $g^{-t}(\mathcal C)$ that contains $C_a$ grows, and for two neighbouring petals of a flower the two components meet.
+\begin{corollary}[\stP]\label{cor:firstprimitive}
+Let $c\in M$, and let the first level of $f_c$, or any level in $D_0=\{G_c<1\}$, be primitive with $p\ge p_0$ bushes. Then the width $w_0$ of its rings is at most $K_0(p)$.
+\end{corollary}
+\begin{proof}
+$\capa(K_c,D_0)=2\pi$ does not depend on $c$. So $c\,pw_0\le2\pi$ or $w_0<K_0(p)$; increase $K_0$.
+\end{proof}
+For satellite levels these arguments fail at the islands: the component of $g^{-t}(\mathcal C)$ that contains $C_a$ grows, and for two neighbouring petals of a flower the two components meet.
 
 \begin{remark}
 Where is it used that $T_0$, $h$, $\vartheta$ do not depend on $p$? Only in the bound of the local degree $d$ in Proposition~\ref{prop:vertical}. The order of the choices is: $\delta$ and $\vartheta$, then $\delta_1$ and $h$, then $L$, then $p_0$, and at last $K_0(p)$.

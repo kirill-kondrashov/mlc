@@ -265,11 +265,10 @@ theorem SameLifts.pathWidth_eq (hP : Dom Y P) (hK : RingCov Y K P₁) (hK₂ : R
   obtain ⟨σ₁, σ₂, m, n, l1, l2, hm, hn, b1, b2, e1, e2⟩ := h
   rw [HasMarks.pathWidth_eq hP hK hK₂ ⟨σ₁, l1, hm, hn, b1, e1⟩, HasMarks.pathWidth_eq hP hK hK₂ ⟨σ₂, l2, hm, hn, b2, e2⟩]
 
-/-- **Pieces.** Let `P'` be the covering of `Y'` with `f ∘ P' = P`. A path in `Y'` between holes that `f` maps into the holes `K`, `K₂` of `Y` is in a class of at most the width of the class of its image. -/
-theorem pathWidth_le_of_cover (hP : Dom Y P) (hP' : Dom Y' P') (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) {I I₂ : Set ℂ} (hI : IsCompact I) (hI₂ : IsCompact I₂) (hIn : I.Nonempty) (hIn₂ : I₂.Nonempty) (hfI : MapsTo f I K) (hfI₂ : MapsTo f I₂ K₂)
-    (hK : RingCov Y K P₁) (hK₂ : RingCov Y K₂ P₂) (hK' : RingCov Y' I P₁') (hK₂' : RingCov Y' I₂ P₂') (hγ : IsPath Y' I I₂ γ) : pathWidth Y' I I₂ γ ≤ pathWidth Y K K₂ (f ∘ γ) := by
-  obtain ⟨m', n', h⟩ := exists_hasMarks hP' hK' hK₂' hγ
-  rw [h.pathWidth_eq hP' hK' hK₂']
+/-- **The marks of the image of a path.** `P'` is the covering of `Y'` with `f ∘ P' = P`; `f` maps the holes `I`, `I₂` into `K`, `K₂`. What begins at a mark of `Y'` begins at the mark of `Y`. -/
+theorem HasMarks.image (hP : Dom Y P) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) {I I₂ : Set ℂ} (hI : IsCompact I) (hI₂ : IsCompact I₂) (hIn : I.Nonempty) (hIn₂ : I₂.Nonempty) (hfI : MapsTo f I K) (hfI₂ : MapsTo f I₂ K₂)
+    (hK : RingCov Y K P₁) (hK₂ : RingCov Y K₂ P₂) (hK' : RingCov Y' I P₁') (hK₂' : RingCov Y' I₂ P₂') (h : HasMarks P' P₁' P₂' γ m' n') :
+    ∃ m n, HasMarks P P₁ P₂ (f ∘ γ) m n ∧ (∀ τ : ℝ → ℂ, Begins τ m' → Begins τ m) ∧ ∀ τ : ℝ → ℂ, Begins τ n' → Begins τ n := by
   obtain ⟨σ, l1, hm', hn', b, e⟩ := h
   -- points close to `I` are mapped close to `K`
   have hnear : ∀ {J L : Set ℂ} {R : ℂ → ℂ} {q : Moebius}, IsCompact J → J.Nonempty → MapsTo f J L → RingCov Y' J R → Coord P' R q → ∀ ε > 0, ∃ θ > 0, ∀ z ∈ sector q θ, z ∈ upper → infDist ((P ∘ uncayley) (id z)) L < ε := by
@@ -291,9 +290,16 @@ theorem pathWidth_le_of_cover (hP : Dom Y P) (hP' : Dom Y' P') (hf : Continuous 
   obtain ⟨l₂, r2⟩ := hK₂.ring
   obtain ⟨m, hm, hm2⟩ := exists_begins_of_near hP.cov hK.cov hP.isOpen hP.conn r1 (k := id) continuousOn_id (mapsTo_id _) one_pos (hs m') (hnear hI hIn hfI hK' hm')
   obtain ⟨n, hn, hn2⟩ := exists_begins_of_near hP.cov hK₂.cov hP.isOpen hP.conn r2 (k := id) continuousOn_id (mapsTo_id _) one_pos (hs n') (hnear hI₂ hIn₂ hfI₂ hK₂' hn')
-  have h6 : HasMarks P P₁ P₂ (f ∘ γ) m n := ⟨σ, ⟨l1.cont, l1.maps, fun t ht => by
+  exact ⟨m, n, ⟨σ, ⟨l1.cont, l1.maps, fun t ht => by
     show _ = f (γ t)
-    rw [← l1.eq t ht]; exact (he _ (uncayley_mem (l1.maps ht))).symm⟩, hm, hn, hm2 _ b, hn2 _ e⟩
+    rw [← l1.eq t ht]; exact (he _ (uncayley_mem (l1.maps ht))).symm⟩, hm, hn, hm2 _ b, hn2 _ e⟩, hm2, hn2⟩
+
+/-- **Pieces.** Let `P'` be the covering of `Y'` with `f ∘ P' = P`. A path in `Y'` between holes that `f` maps into the holes `K`, `K₂` of `Y` is in a class of at most the width of the class of its image. -/
+theorem pathWidth_le_of_cover (hP : Dom Y P) (hP' : Dom Y' P') (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) {I I₂ : Set ℂ} (hI : IsCompact I) (hI₂ : IsCompact I₂) (hIn : I.Nonempty) (hIn₂ : I₂.Nonempty) (hfI : MapsTo f I K) (hfI₂ : MapsTo f I₂ K₂)
+    (hK : RingCov Y K P₁) (hK₂ : RingCov Y K₂ P₂) (hK' : RingCov Y' I P₁') (hK₂' : RingCov Y' I₂ P₂') (hγ : IsPath Y' I I₂ γ) : pathWidth Y' I I₂ γ ≤ pathWidth Y K K₂ (f ∘ γ) := by
+  obtain ⟨m', n', h⟩ := exists_hasMarks hP' hK' hK₂' hγ
+  rw [h.pathWidth_eq hP' hK' hK₂']
+  obtain ⟨m, n, h6, hm2, hn2⟩ := h.image hP hf he hI hI₂ hIn hIn₂ hfI hfI₂ hK hK₂ hK' hK₂'
   rw [h6.pathWidth_eq hP hK hK₂]
   exact crossWidth_le_of_map differentiableOn_id (injOn_id _) (mapsTo_id _) hm2 hn2
 
@@ -321,6 +327,16 @@ theorem trivial_iff (hP : Dom Y P) (hK : RingCov Y K P₁) (hγ : HasMarks P P�
 theorem Trivial.of_subdomain (h : Trivial Y' K γ) (hP : Dom Y P) (hsub : Y' ⊆ Y) (hesc : Escapes Y Y') (hK : RingCov Y K P₁) (hγ : IsPath Y K K γ) : Trivial Y K γ := by
   obtain ⟨m, n, h1⟩ := exists_hasMarks hP hK hK hγ
   exact (trivial_iff hP hK h1).2 (h.marks hP hsub hesc hK h1)
+
+/-- **The image of a trivial path is trivial.** -/
+theorem Trivial.image (hP : Dom Y P) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) {I : Set ℂ} (hP' : Dom Y' P') (hI : IsCompact I) (hIn : I.Nonempty) (hfI : MapsTo f I K) (hK : RingCov Y K P₁) (hK' : RingCov Y' I P₁') (hγ : IsPath Y' I I γ) (h : Trivial Y' I γ) : Trivial Y K (f ∘ γ) := by
+  obtain ⟨m', n', h1⟩ := exists_hasMarks hP' hK' hK' hγ
+  have h2 := (trivial_iff hP' hK' h1).1 h
+  obtain ⟨m, n, h3, hm, hn⟩ := h1.image hP hf he hI hI hIn hIn hfI hfI hK hK hK' hK'
+  obtain ⟨σ, -, -, -, b1, -⟩ := h1
+  have h4 := h3
+  obtain ⟨-, -, c1, c2, -⟩ := h4
+  exact (trivial_iff hP hK h3).2 fun τ => begins_iff hK c1 c2 (hm _ b1) (hn _ ((h2 σ).1 b1)) τ
 
 /-- Paths of one class are trivial together. -/
 theorem SameLifts.trivial_iff (hP : Dom Y P) (hK : RingCov Y K P₁) (h : SameLifts P P₁ P₁ γ γ') : Trivial Y K γ ↔ Trivial Y K γ' := by
