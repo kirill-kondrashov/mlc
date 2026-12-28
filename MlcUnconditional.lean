@@ -77,6 +77,9 @@ import MlcUnconditional.ContinuumRing
 import MlcUnconditional.Islands
 import MlcUnconditional.GreenDomains
 import MlcUnconditional.GoodArcs
+import MlcUnconditional.OuterRing
+import MlcUnconditional.SumWidths
+import MlcUnconditional.OneTile
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -187,6 +190,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `SubdomainCover.lean`, `HoleCollars.lean`, `ClassTransfer.lean` | for the classes of arcs in a smaller domain: **the components of its preimage in the covering half plane are simply connected**, and a connected set close to a hole belongs to one mark; so **two arcs in the smaller domain are of one class there if and only if they are of one class in the larger domain**; imports nothing of the external project |
 | `PathClasses.lean`, `ClassBridges.lean`, `ClassCounts.lean`, `ClassArcsWidth.lean` | classes of arcs as classes of paths, with their widths measured in the covering half plane: the width decreases when the domain shrinks, and **the width of a piece of an arc is at most the width of the class of its image under a covering**; it is carried by simple closed arcs; narrow classes have together a width that is linear in the number of holes; import nothing of the external project |
 | `WideClasses.lean`, `StableSystem.lean` | **the stable system of wide classes**: in a decreasing sequence of domains with `k` holes there is a time `t ≤ 27 k` such that every wide class contains a simple arc all whose pieces between the islands are trivial or have images in wide classes (after Kahn); import nothing of the external project |
+| `OuterRing.lean`, `SumWidths.lean` | the covering of a disc without the bushes, with infinity over the outer boundary; **the widths of finitely many different classes add up** to at most the width of the union, up to an absolute constant for each, and in a smaller domain their sum decreases at most by the width of the vertical arcs; import nothing of the external project |
+| `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
 | `ContinuumRing.lean`, `Islands.lean`, `GreenDomains.lean` | **the stable system for the bushes of a level of `z² + c`**: every full continuum that is not a point has an annular covering that is a strip; the preimage of a full continuum consists of one or two full continua; the discs below the levels of the Green function without the bushes satisfy all hypotheses; `ContinuumRing.lean` uses the measurable Riemann mapping theorem of `NoWanderingDomains` through its imports; import nothing of the external project |
 | `LinearClasses.lean`, `LinearHoleClasses.lean` | the same with **linear bounds, for all pairs of holes together**: for `n` holes, all simple arcs between different holes, except a family of width at most `81 π · 7 n`, are in at most `7 n` classes; two parallel arcs enclose a set of holes, and these sets are nested or disjoint; import nothing of the external project |
@@ -424,6 +429,10 @@ end MLC
 #print axioms MLC.Tiles.exists_islands
 #print axioms MLC.Waves.exists_stable_system_green
 #print axioms MLC.Waves.width_bad_green
+#print axioms MLC.Waves.exists_outerSystem
+#print axioms MLC.Waves.HoleSystem.sum_pathWidth_le
+#print axioms MLC.Waves.HoleSystem.sum_pathWidth_le_vertical
+#print axioms MLC.Tiles.exists_essential
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

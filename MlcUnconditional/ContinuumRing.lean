@@ -34,15 +34,14 @@ lemma isPreconnected_strip (a : ℝ) : IsPreconnected (strip a) := by
   rw [this]
   exact ((convex_Ioo 0 a).is_linear_preimage Complex.imLm.isLinear).isPreconnected
 
-/-- **A ring around a hole that is not a point.** -/
-theorem exists_ringCov_of_ring (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCompact K) (hnt : K.Nontrivial) (hKY : Disjoint K Y) {a : ℝ} (ha : 0 < a) {P : ℂ → ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y)
+/-- **A ring at a hole `K`** that goes around the points of a set `Z` off the domain, not a point. For a full hole `Z = K`; for the outer boundary `Z` is an inner hole. -/
+theorem exists_ringCov_of_ring (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCompact K) (hKn : K.Nonempty) (hKY : Disjoint K Y) {Z : Set ℂ} (hnt : Z.Nontrivial) (hZY : Disjoint Z Y) {a : ℝ} (ha : 0 < a) {P : ℂ → ℂ} (hP : DifferentiableOn ℂ P (strip a)) (hPm : MapsTo P (strip a) Y)
     (hP1 : ∀ w ∈ strip a, P (w + 1) = P w) (hPi : ∀ w ∈ strip a, ∀ v ∈ strip a, P w = P v → ∃ n : ℤ, v = w + n) (hPK : ∀ ε > 0, ∃ η > 0, ∀ w ∈ strip a, w.im < η → infDist (P w) K < ε) (hcov : ∀ η > 0, ∃ ε > 0, ∀ y ∈ Y, infDist y K < ε → ∃ w ∈ strip a, w.im < η ∧ P w = y)
-    {n : ℤ} (hn : n ≠ 0) (hlog : ∀ c ∈ K, ∃ ℓ : ℂ → ℂ, ContinuousOn ℓ (strip a) ∧ (∀ w ∈ strip a, exp (ℓ w) = P w - c) ∧ ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + n * (2 * Real.pi * I)) : ∃ Q, RingCov Y K Q := by
-  have hKn := hnt.nonempty
-  obtain ⟨c₀, hc₀⟩ := hKn
-  have hoff : ∀ c ∈ K, c ∉ Y := fun c hc => disjoint_left.1 hKY hc
+    {n : ℤ} (hn : n ≠ 0) (hlog : ∀ c ∈ Z, ∃ ℓ : ℂ → ℂ, ContinuousOn ℓ (strip a) ∧ (∀ w ∈ strip a, exp (ℓ w) = P w - c) ∧ ∀ w ∈ strip a, ℓ (w + 1) = ℓ w + n * (2 * Real.pi * I)) : ∃ Q, RingCov Y K Q := by
+  obtain ⟨c₀, hc₀⟩ := hnt.nonempty
+  have hoff : ∀ c ∈ Z, c ∉ Y := fun c hc => disjoint_left.1 hZY hc
   obtain ⟨ℓ₀, l1, l2, l3⟩ := hlog c₀ hc₀
-  rcases exists_ringEnd_of_ring hY hYb hK ⟨c₀, hc₀⟩ hKY ha hP hPm hP1 hPi hPK hcov (hoff c₀ hc₀) l1 l2 hn l3 with ⟨Q, l, h1, h2⟩ | ⟨p, f, hp, hp1, hf, hfm, hpf, hf1⟩
+  rcases exists_ringEnd_of_ring hY hYb hK hKn hKY ha hP hPm hP1 hPi hPK hcov (hoff c₀ hc₀) l1 l2 hn l3 with ⟨Q, l, h1, h2⟩ | ⟨p, f, hp, hp1, hf, hfm, hpf, hf1⟩
   · exact ⟨Q, h1, l, h2⟩
   exfalso
   -- the covering has a limit at the end of the half plane
@@ -67,8 +66,8 @@ theorem exists_ringCov_of_ring (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK
       filter_upwards [hev] with w hw
       rw [hpv w hw]; simpa using hR _ (hp.maps hw)
   obtain ⟨y₀, hy₀⟩ := hlim
-  -- every point of `K` is this limit
-  have key : ∀ c ∈ K, y₀ = c := by
+  -- every point of `Z` is this limit
+  have key : ∀ c ∈ Z, y₀ = c := by
     intro c hc
     by_contra hne
     obtain ⟨ℓ, l1, l2, l3⟩ := hlog c hc
@@ -224,7 +223,7 @@ theorem exists_ringCov (hY : IsOpen Y) (hYb : Bornology.IsBounded Y) (hK : IsCom
     by_cases h0 : ζ = 0
     · rw [h0, dslope_same] at h; exact TauCeti.deriv_ne_zero_of_injOn hG isOpen_ball hGi h0b h
     · exact hGne ζ hζ h0 (by rw [hds ζ hζ, h, mul_zero])
-  refine exists_ringCov_of_ring hY hYb hK ⟨a, ha, b, hb, hab⟩ hKY hd0 hPd hPY (fun w _ => by simp only [hP, Function.comp_apply, hq1]) (fun w hw v hv h => ?_) (fun ε hε => ?_) (fun η hη => ?_) (n := -1) (by norm_num) fun c hc => ?_
+  refine exists_ringCov_of_ring hY hYb hK hKn hKY ⟨a, ha, b, hb, hab⟩ hKY hd0 hPd hPY (fun w _ => by simp only [hP, Function.comp_apply, hq1]) (fun w hw v hv h => ?_) (fun ε hε => ?_) (fun η hη => ?_) (n := -1) (by norm_num) fun c hc => ?_
   · -- injective up to translations
     have h1 : q w = q v := hEi _ (hqb w hw) _ (hqb v hv) h
     obtain ⟨n, hn⟩ := exp_eq_exp_iff_exists_int.1 h1.symm

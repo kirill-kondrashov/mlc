@@ -26,7 +26,7 @@ An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class 
 \end{proof}
 So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\mathcal C$. (All occur, since the annulus $D_0\setminus D_t$ can be avoided; this is not used.) From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
 \begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
-\begin{lemma}[\stP]\label{lem:mono}
+\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{HoleSystem.sum_pathWidth_le_vertical}]\label{lem:mono}
 \textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
 
 \textup{(b)} Let $\mathcal K_a$ be a set of classes at $C_a$. Then $\sum_{\alpha\in\mathcal K_a}w_t(\alpha)\le\sum_{\alpha\in\mathcal K_a}w_{t+r}(\alpha)+V_{t+r}(a)+C|\mathcal K_a|$ for $r\ge0$.
@@ -34,8 +34,9 @@ So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\math
 \begin{proof}
 (a) An arc in $D_{t+1}\setminus\mathcal C$ is one in $D_t\setminus\mathcal C$, of the same class. A vertical arc in $D_t$ contains one in $D_{t+1}$. (b) An arc of a class $\alpha\in\mathcal K_a$ in $D_t$ is in $D_{t+r}$, or it leaves $D_{t+r}$ and contains a vertical arc at $C_a$ in $D_{t+r}$. So the union of these classes in $D_t$ has width at most $\sum w_{t+r}(\alpha)+V_{t+r}(a)$. By Corollary~\ref{cor:super} this width is at least $\sum w_t(\alpha)-C|\mathcal K_a|$.
 \end{proof}
+In Lean the widths are the $\hat\W$ of Section~\ref{ssec:pieces}, which differ from the $w_t$ by at most an absolute constant, and (b) is proved for any finite set of different classes, each assigned to one of its two bushes; the vertical width is then summed over these bushes. All classes of the surface have to be treated in one covering. For this infinity is put over the outer boundary $\partial D_t$; then all marks over the bushes are bounded intervals (\lean{exists_outerSystem}).
 
-\subsection{Pieces}
+\subsection{Pieces}\label{ssec:pieces}
 Let $\gamma$ be a horizontal arc in $D_t\setminus\mathcal C$ and $0\le r\le t$. The islands of the time $r$ cut $\gamma$ into pieces, which are arcs in $D_t\setminus g^{-r}(\mathcal C)$ between islands. The images under $g^r$ of the pieces lie in $D_{t-r}\setminus\mathcal C$. A piece is \emph{trivial} if it can be deformed, in $D_r\setminus g^{-r}(\mathcal C)$, into the island where it starts. Only finitely many pieces are not trivial, because different islands have a positive distance.
 To compare widths of classes in different surfaces we measure them in the half plane. Let $Y$ be a domain with the covering $Q\colon\Hp\to Y$, and $\gamma$ a path in $Y$ between two holes, simple or not. It has a lift that begins at a mark $I$ and ends at a mark $J$. Let $\hat\W_Y(\gamma)$ be the width of all paths in $\Hp$ that begin at $I$ and end at $J$. It depends only on $Y$ and on the class of $\gamma$. (In Lean, \lean{pathWidth}; a path begins at a mark if it is eventually in every collar of the mark.)
 \begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{pathWidth_le_of_cover}]\label{lem:pieces}
@@ -118,9 +119,10 @@ Every good arc at the time $r$ gives a walk in this tree. A piece is homotopic t
 \begin{definition}
 Let $\gamma$ be a good arc at the time $r$, from $C_a$ to $C_b$. Its \emph{essential pieces} are found like this: take the last visit of the island of $C_a$ and the next piece; at the island where this piece ends take the last visit and the next piece; and so on, until the island of $C_b$ is reached.
 \end{definition}
-\begin{lemma}[\stP]\label{lem:essential}
+\begin{lemma}[\stL{} \lean{exists_essential} for walks, \stP]\label{lem:essential}
 The essential pieces start at different islands, and the islands and tiles on the path from $C_a$ to $C_b$ in the tree are among those that they pass. If $C_a$ and $C_b$ touch a common tile $\Omega$, all essential pieces are in $\Omega$.
 \end{lemma}
 \begin{proof}
 The first statement is clear. A walk in a tree passes all vertices of the path. If the path is $C_a,\Omega,C_b$, then the walk after the last visit of $C_a$ is in the component of the tree without $C_a$ that contains $C_b$, so the next tile is $\Omega$. If the next island $I$ is not that of $C_b$, the path from $I$ to $C_b$ is $I,\Omega,C_b$, and the argument is repeated.
 \end{proof}
+In Lean this is a statement on the walks of Theorem~\ref{thm:walk}: if $\visits_r(a,b)=1$, every walk from $C_a$ to $C_b$ contains a piece in the tile $\Omega$ from $C_a$ to $C_b$, or two pieces in $\Omega$ one after the other, the first of which starts at $C_a$ and ends at an island other than that of $C_b$. This is what the conservation law in Section~\ref{sec:dichotomy} needs.

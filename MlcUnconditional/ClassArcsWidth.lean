@@ -180,9 +180,15 @@ theorem IsPath.exists_bridge (h : IsPath Y A B γ) (hi : InjOn γ (Ioo 0 1)) (hA
 
 variable {k : ℕ} {E₀ : Set ℂ} {K : Fin k → Set ℂ} {z₀ : ℂ} {Pa : Fin k → ℂ → ℂ}
 
-/-- The case of two marks in their order on the line. -/
-theorem HoleSystem.pathWidth_le_of_left {l : Fin k → ℝ} {i₀ i j : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) (hYb : Bornology.IsBounded Y) (hi : i ≠ i₀) (hj : j ≠ i₀) {L M : Seg} (hL : L ∈ over₁ (P₀ ∘ uncayley) K i) (hM : M ∈ over₁ (P₀ ∘ uncayley) K j) (hLM : L.Left M) (h : MarksOf P₀ (Pa i) (Pa j) γ₀ L M) :
-    pathWidth Y (K i) (K j) γ₀ ≤ width {T | ∃ γ, Bridge Y (K i) (K j) γ ∧ SameLifts P₀ (Pa i) (Pa j) γ γ₀ ∧ T = γ '' Icc 0 1} + ENNReal.ofReal classError := by
+/-- The images of the half circles in the core of a pair of marks. -/
+def coreArcs (Q : ℂ → ℂ) (L M : Seg) : Set (Set ℂ) := (fun T => Q '' T) '' (halfCircle ((L.b + M.a) / 2) '' radii 1 L M)
+
+lemma coreArcs_subset {l : Fin k → ℝ} {i₀ : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) {L M : Seg} : ∀ T ∈ coreArcs (P₀ ∘ uncayley) L M, T ⊆ Y := by
+  rintro _ ⟨_, ⟨r, -, rfl⟩, rfl⟩ _ ⟨z, hz, rfl⟩; exact S.cover.halfPlane.2.1 hz.2
+
+/-- **The core carries the class**, up to an absolute constant. -/
+theorem HoleSystem.pathWidth_le_core {l : Fin k → ℝ} {i₀ i j : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) (hi : i ≠ i₀) (hj : j ≠ i₀) {L M : Seg} (hL : L ∈ over₁ (P₀ ∘ uncayley) K i) (hM : M ∈ over₁ (P₀ ∘ uncayley) K j) (hLM : L.Left M) (h : MarksOf P₀ (Pa i) (Pa j) γ₀ L M) :
+    pathWidth Y (K i) (K j) γ₀ ≤ width (coreArcs (P₀ ∘ uncayley) L M) + ENNReal.ofReal classError := by
   obtain ⟨σ₀, m, n, l0, hm, hn, b, e, ⟨La, Lb⟩, ⟨Ma, Mb⟩⟩ := h
   have hrm := S.rs i hi m hm
   have hrn := S.rs j hj n hn
@@ -196,21 +202,17 @@ theorem HoleSystem.pathWidth_le_of_left {l : Fin k → ℝ} {i₀ i j : Fin k} {
     rw [← La, ← Lb] at hx
     rw [← Ma, ← Mb] at hy
     exact ⟨image_subset_iff.2 c2, x, hx, y, hy, mem_closure_of_tendsto hφ (.of_forall fun n => mem_image_of_mem σ (hu _)), mem_closure_of_tendsto hφ' (.of_forall fun n => mem_image_of_mem σ (mem_rev (hu _)))⟩
-  refine (width_mono h1).trans ((S.marked.width_pairArcs_le_image hL.1 hM.1 hLM).trans (add_le_add_left ?_ _))
+  exact (width_mono h1).trans (S.marked.width_pairArcs_le_image hL.1 hM.1 hLM)
+
+/-- **The arcs of the core are simple arcs of the class.** Those of finite length can be closed. -/
+theorem HoleSystem.core_bridge {l : Fin k → ℝ} {i₀ i j : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) (hi : i ≠ i₀) (hj : j ≠ i₀) {L M : Seg} (hL : L ∈ over₁ (P₀ ∘ uncayley) K i) (hM : M ∈ over₁ (P₀ ∘ uncayley) K j) (hLM : L.Left M) (h : MarksOf P₀ (Pa i) (Pa j) γ₀ L M) {T : Set ℂ} (hT : T ∈ coreArcs (P₀ ∘ uncayley) L M) (hlen : μH[1] T ≠ ⊤) :
+    ∃ γ, Bridge Y (K i) (K j) γ ∧ SameLifts P₀ (Pa i) (Pa j) γ γ₀ ∧ IsArc (γ '' Icc 0 1) ∧ γ '' Ioo 0 1 = T ∧ μH[1] (γ '' Icc 0 1 \ T) = 0 := by
+  obtain ⟨σ₀, m, n, l0, hm, hn, b, e, ⟨La, Lb⟩, ⟨Ma, Mb⟩⟩ := h
+  have hrm := S.rs i hi m hm
+  have hrn := S.rs j hj n hn
   set u := (L.b + M.a) / 2 with hu
-  set 𝒯 := (fun T => (P₀ ∘ uncayley) '' T) '' (halfCircle u '' radii 1 L M) with h𝒯
   have hg : 0 < M.a - L.b := sub_pos.2 hLM
-  have hYT : ∀ T ∈ 𝒯, T ⊆ Y := by
-    rintro _ ⟨_, ⟨r, -, rfl⟩, rfl⟩ _ ⟨z, hz, rfl⟩; exact S.cover.halfPlane.2.1 hz.2
-  -- the arcs of infinite length do not matter
-  have h2 : 𝒯 ⊆ {T | T ∈ 𝒯 ∧ μH[1] T ≠ ⊤} ∪ {T | T ⊆ Y ∧ μH[1] T = ⊤} := fun T hT => by
-    by_cases h : μH[1] T = ⊤
-    · exact .inr ⟨hYT T hT, h⟩
-    · exact .inl ⟨hT, h⟩
-  refine (width_mono h2).trans ((width_union_le _ _).trans ?_)
-  rw [width_infinite_length hYb S.isOpen.measurableSet, add_zero]
-  refine width_le_of_null ?_
-  rintro _ ⟨⟨_, ⟨r, hr, rfl⟩, rfl⟩, hlen⟩ -
+  obtain ⟨_, ⟨r, hr, rfl⟩, rfl⟩ := hT
   have hr0 : 0 < r := lt_trans (by linarith) hr.1
   have hr1 : r < min (L.b - L.a) (M.b - M.a) := by
     have := (le_div_iff₀ (by norm_num : (0 : ℝ) < 16 * 1)).1 hr.2
@@ -276,10 +278,27 @@ theorem HoleSystem.pathWidth_le_of_left {l : Fin k → ℝ} {i₀ i j : Fin k} {
     · exact (show Tendsto _ _ _ from interior_subset (hM.2 hy)).comp (tendsto_nhdsWithin_iff.2 ⟨c1, hcu''⟩)
   have hsame : SameLifts P₀ (Pa i) (Pa j) γ γ₀ := ⟨c, σ₀, m, n, hlift, l0, hm, hn, begins_of_tendsto hrm hcu' (by rw [← La, ← Lb]; exact hx) c0, b, begins_of_tendsto hrn hcu'' (by rw [← Ma, ← Mb]; exact hy) c1, e⟩
   change μH[1] ((P₀ ∘ uncayley) '' halfCircle u r) ≠ ⊤ at hlen
-  change ∃ S ∈ _, IsArc S ∧ μH[1] (S \ (P₀ ∘ uncayley) '' halfCircle u r) = 0
+  change ∃ γ, _ ∧ _ ∧ _ ∧ γ '' Ioo 0 1 = (P₀ ∘ uncayley) '' halfCircle u r ∧ μH[1] (γ '' Icc 0 1 \ (P₀ ∘ uncayley) '' halfCircle u r) = 0
   rw [← himγ] at hlen ⊢
   obtain ⟨γ', d1, d2, d3, d4⟩ := hpath.exists_bridge hγi (S.compact i).isClosed (S.nonempty i) (S.compact j).isClosed (S.nonempty j) hlen
-  exact ⟨_, ⟨γ', d1, hsame.congr_left d2, rfl⟩, d3, d4⟩
+  exact ⟨γ', d1, hsame.congr_left d2, d3, (image_congr d2).symm, d4⟩
+
+/-- Families of arcs in the cores can be closed without loss of width. -/
+theorem width_le_of_core {l : Fin k → ℝ} {i₀ : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) (hYb : Bornology.IsBounded Y) {𝒯 𝒮 : Set (Set ℂ)} (hY : ∀ T ∈ 𝒯, T ⊆ Y) (h : ∀ T ∈ 𝒯, IsArc T → μH[1] T ≠ ⊤ → ∃ S ∈ 𝒮, IsArc S ∧ μH[1] (S \ T) = 0) : width 𝒯 ≤ width 𝒮 := by
+  have h2 : 𝒯 ⊆ {T | T ∈ 𝒯 ∧ μH[1] T ≠ ⊤} ∪ {T | T ⊆ Y ∧ μH[1] T = ⊤} := fun T hT => by
+    by_cases h : μH[1] T = ⊤
+    · exact .inr ⟨hY T hT, h⟩
+    · exact .inl ⟨hT, h⟩
+  refine (width_mono h2).trans ((width_union_le _ _).trans ?_)
+  rw [width_infinite_length hYb S.isOpen.measurableSet, add_zero]
+  exact width_le_of_null fun T hT hTa => h T hT.1 hTa hT.2
+
+/-- The case of two marks in their order on the line. -/
+theorem HoleSystem.pathWidth_le_of_left {l : Fin k → ℝ} {i₀ i j : Fin k} {P₀ : ℂ → ℂ} (S : HoleSystem Y K Pa l i₀ P₀) (hYb : Bornology.IsBounded Y) (hi : i ≠ i₀) (hj : j ≠ i₀) {L M : Seg} (hL : L ∈ over₁ (P₀ ∘ uncayley) K i) (hM : M ∈ over₁ (P₀ ∘ uncayley) K j) (hLM : L.Left M) (h : MarksOf P₀ (Pa i) (Pa j) γ₀ L M) :
+    pathWidth Y (K i) (K j) γ₀ ≤ width {T | ∃ γ, Bridge Y (K i) (K j) γ ∧ SameLifts P₀ (Pa i) (Pa j) γ γ₀ ∧ T = γ '' Icc 0 1} + ENNReal.ofReal classError := by
+  refine (S.pathWidth_le_core hi hj hL hM hLM h).trans (add_le_add_left (width_le_of_core S hYb (coreArcs_subset S) fun T hT _ hlen => ?_) _)
+  obtain ⟨γ, h1, h2, h3, -, h4⟩ := S.core_bridge hi hj hL hM hLM h hT hlen
+  exact ⟨_, ⟨γ, h1, h2, rfl⟩, h3, h4⟩
 
 /-- **The width of a class is carried by its simple closed arcs**, up to an absolute constant. -/
 theorem HoledDomain.pathWidth_le (H : HoledDomain Y E₀ K z₀ Pa) (hP : Dom Y P) {i j : Fin k} (hγ : IsPath Y (K i) (K j) γ₀) (hnt : i = j → ¬ Trivial Y (K i) γ₀) :
