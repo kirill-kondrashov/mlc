@@ -102,6 +102,14 @@ There are at most $p2^r$ islands of the time $r$. The images of the pieces are i
 We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
 
 \subsection{Vertical arcs}
+\begin{corollary}[\stL{} \lean{exists_stable_reach}]\label{cor:stablereach}
+Let $C_a$, $a\in\Z/p$, $p\ge3$, be the small Julia sets of a primitive level of $f_c$, and $t_0$, $\mathcal A$ as in Theorem~\ref{thm:stable}, for $D_t=\{G_c<2^{-t}\}$. The classes of $\mathcal A$ have pairwise disjoint embedded perpendiculars $\varepsilon_\alpha$ in $D_0\setminus\mathcal C$. The unbounded component of the complement of $\mathcal C\cup\bigcup_\alpha\varepsilon_\alpha$ has points of every $C_a$ in its closure.
+\end{corollary}
+\begin{proof}
+There are at most $27p$ classes in $\mathcal A$, and each has width more than $81\pi(27p+1)$. So by Theorem~\ref{thm:disjoint} they have pairwise disjoint simple closed representatives, and then disjoint embedded perpendiculars. By Theorem~\ref{thm:stable}(ii) the system is invariant. At a primitive level every $C_a$ is an island: for $a\ne0$ because $f_c$ is injective on the islands over $C_{a+1}$, and for $a=0$ because $f_c^{-1}(C_1)=C_0$. So Theorem~\ref{thm:reach} applies.
+\end{proof}
+In Lean the $C_a$ are any $k\ge3$ disjoint full continua in $K_c$, not points, that are permuted transitively, such that the one that is mapped onto the continuum with $c$ is its full preimage.
+
 By Theorem~\ref{thm:vertical} there is a vertical arc at some bush that is disjoint from the perpendiculars of $\mathcal A$. By Theorem~\ref{thm:reach} there is one at every bush, if the level is primitive; for satellite levels see Remark~\ref{rem:trivial}. We lift them along the cycle. After $p$ lifts take its next $p$ lifts, and for each $a$ let $v_a$ be the geodesic of $D_0\setminus\mathcal C$ in the class of the lift at $C_a$. So every $v_a$ is, up to homotopy, a lift of order at least $p$; the $v_a$ are disjoint from the perpendiculars of $\mathcal A$. They may be chosen pairwise disjoint: by Corollary~\ref{cor:outer} and the proof of Theorem~\ref{thm:settle} only the corner of $v_a$ between the perpendiculars at $C_a$ matters, and in the unbounded component of the complement of the bushes and the perpendiculars one can join the corners to $\partial D_0$ by disjoint arcs. Put
 \[\Omega_0=D_0\setminus\bigl(\mathcal C\cup\textstyle\bigcup_av_a\bigr).\]
 This is a disc without critical values of $g^r$. So $g^{-r}(\Omega_0)$ consists of $2^r$ discs, the \emph{tiles} of the time $r$, each mapped homeomorphically onto $\Omega_0$. A tile touches exactly one island of each label.
