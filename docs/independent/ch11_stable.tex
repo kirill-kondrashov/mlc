@@ -115,7 +115,19 @@ This is a disc without critical values of $g^r$. So $g^{-r}(\Omega_0)$ consists 
 
 (b) Let $E_k$ be the union of $C_1$, the lift by $g^k$ at $C_1$ of $v_{1+k}$, and the outside. It is steady by Corollary~\ref{cor:steady}. $g^{-1}(E_{r})$ is contained in the union of the islands of the time $r+1$ and the lifts of the arcs $v_a$. On each side of it $g$ is injective, and it maps the tiles and islands of the time $r+1$ to those of the time $r$, as a map of graphs. So the tree of the time $r+1$ consists of two copies of the tree of the time $r$ that are glued at the vertex $C_1$, which becomes $Z_0$. This is the recursion of Definition~\ref{def:visits}.
 \end{proof}
-Every good arc at the time $r$ gives a walk in this tree. A piece is homotopic to a lift of the perpendicular of a class of $\mathcal A$, which is disjoint from the lifts of the $v_a$; so it goes through one tile, from one island to another.
+\begin{lemma}[\stL{} \lean{exists_chain}, \lean{exists_trail_arc}]\label{lem:chain}
+Let $\gamma$ be a simple closed arc between two bushes in $D_t\setminus\mathcal C$, $t\ge r$.
+
+\textup{(a)} The pieces of $\gamma$ at the time $r$ that are not trivial form a finite sequence: the first one starts at the island of the beginning of $\gamma$, each one starts at the island where the one before ends, and the last one ends at the island of the end of $\gamma$.
+
+\textup{(b)} Let $\beta$ be a piece whose image is in the class of a perpendicular $\varepsilon$. Then there is a lift $\tilde\varepsilon$ of $\varepsilon$ under $g^r$ that joins the same two islands as $\beta$.
+\end{lemma}
+\begin{proof}
+(a) Different islands have a positive distance, and by Lemma~\ref{lem:collars} a piece that stays close to the island where it starts and ends is trivial. So the pieces that are not trivial have a definite diameter, hence a definite length in the parameter of $\gamma$. Let $\gamma(z)$ be on the island $I$, and let $w$ be the largest number such that $\gamma$ visits no other island than $I$ in $[z,w]$. If $w$ is not the end, there is no visit immediately after $w$, since the other islands are at a positive distance; the next piece starts at $w$ and is not trivial, by the choice of $w$. Continue at its end.
+
+(b) A lift of $\beta$ to $\Hp$ goes from a mark $I$ to a mark $J$, for $Q'$ and for $Q=g^r\circ Q'$. The geodesic $\tilde\varepsilon_0$ over $\varepsilon$ between inner points of $I$ and $J$ is mapped by $Q'$ to a lift of $\varepsilon$. A small collar of $I$ is over a small neighbourhood of one island, as in the proof of Theorem~\ref{thm:stable}. Since $\beta$ begins in it, this is the island where $\beta$ starts.
+\end{proof}
+So every good arc at the time $r$ gives a walk in this tree: replace its pieces by the lifts of (b), which are disjoint from the lifts of the $v_a$; each of them goes through one tile.
 \begin{definition}
 Let $\gamma$ be a good arc at the time $r$, from $C_a$ to $C_b$. Its \emph{essential pieces} are found like this: take the last visit of the island of $C_a$ and the next piece; at the island where this piece ends take the last visit and the next piece; and so on, until the island of $C_b$ is reached.
 \end{definition}

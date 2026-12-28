@@ -39,8 +39,8 @@ theorem width_le_of_classes {α : Type*} (cls : Set ℂ → α) {ε : ℝ} (hε 
   refine (width_mono hsub).trans ((width_union_le _ _).trans ((add_le_add h4 hun).trans (le_of_eq ?_)))
   rw [mul_add, add_comm]
 
-/-- **A path that lands in the inner part of a marked interval begins in its collar.** -/
-theorem begins_of_tendsto (hrs : 0 < m.r * m.s) {τ : ℝ → ℂ} (hτ : ∀ᶠ t in 𝓝[>] (0 : ℝ), τ t ∈ upper) {x : ℝ} (hx : x ∈ Ioo (m.onLine 0) (m.p / m.r)) (hl : Tendsto τ (𝓝[>] 0) (𝓝 (x : ℂ))) : Begins τ m := by
+/-- **Points near an inner point of a marked interval are in its collar.** -/
+theorem eventually_sector (hrs : 0 < m.r * m.s) {x : ℝ} (hx : x ∈ Ioo (m.onLine 0) (m.p / m.r)) {θ : ℝ} (hθ : 0 < θ) : ∀ᶠ z in 𝓝[upper] (x : ℂ), z ∈ sector m θ := by
   have hr : m.r ≠ 0 := left_ne_zero_of_mul hrs.ne'
   have hs : m.s ≠ 0 := right_ne_zero_of_mul hrs.ne'
   have e0 : m.onLine 0 = m.q / m.s := by simp [Moebius.onLine, Moebius.den]
@@ -62,17 +62,21 @@ theorem begins_of_tendsto (hrs : 0 < m.r * m.s) {τ : ℝ → ℂ} (hτ : ∀ᶠ
   have hy : 0 < m.inv.onLine x := by
     have : m.inv.onLine x = (m.s * x - m.q) / (m.p - m.r * x) := by rw [Moebius.onLine, hi]; congr 1
     rw [this, ← mul_div_mul_right _ _ hne]; exact div_pos hpos (mul_self_pos.2 hne)
-  have h3 : Tendsto (fun t => m.inv.onPlane (τ t)) (𝓝[>] 0) (𝓝 ((m.inv.onLine x : ℝ) : ℂ)) := by
-    have := (Moebius.continuousAt_onPlane (g := m.inv) (x := x) (by rw [hi]; exact hne)).tendsto.comp hl
-    rwa [Moebius.onPlane_ofReal] at this
-  have h4 : Tendsto (fun t => arg (m.inv.onPlane (τ t))) (𝓝[>] 0) (𝓝 0) := by
+  have h3 : Tendsto m.inv.onPlane (𝓝[upper] (x : ℂ)) (𝓝 ((m.inv.onLine x : ℝ) : ℂ)) := by
+    have := (Moebius.continuousAt_onPlane (g := m.inv) (x := x) (by rw [hi]; exact hne)).tendsto
+    rw [Moebius.onPlane_ofReal] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  have h4 : Tendsto (fun z => arg (m.inv.onPlane z)) (𝓝[upper] (x : ℂ)) (𝓝 0) := by
     have h5 : ContinuousAt arg ((m.inv.onLine x : ℝ) : ℂ) := continuousAt_arg (.inl (by simpa using hy))
     have := h5.tendsto.comp h3
     rwa [arg_ofReal_of_nonneg hy.le] at this
-  intro θ hθ
-  filter_upwards [h4.eventually (gt_mem_nhds hθ), hτ] with t ht hu
+  filter_upwards [h4.eventually (gt_mem_nhds hθ), self_mem_nhdsWithin] with z ht hu
   refine ⟨_, ⟨Moebius.onPlane_im hu, ht⟩, ?_⟩
-  have := Moebius.onPlane_inv (g := m.inv) (z := τ t) hu; rwa [Moebius.inv_inv] at this
+  have := Moebius.onPlane_inv (g := m.inv) (z := z) hu; rwa [Moebius.inv_inv] at this
+
+/-- **A path that lands in the inner part of a marked interval begins in its collar.** -/
+theorem begins_of_tendsto (hrs : 0 < m.r * m.s) {τ : ℝ → ℂ} (hτ : ∀ᶠ t in 𝓝[>] (0 : ℝ), τ t ∈ upper) {x : ℝ} (hx : x ∈ Ioo (m.onLine 0) (m.p / m.r)) (hl : Tendsto τ (𝓝[>] 0) (𝓝 (x : ℂ))) : Begins τ m :=
+  fun _ hθ => (tendsto_nhdsWithin_iff.2 ⟨hl, hτ⟩).eventually (eventually_sector hrs hx hθ)
 
 /-- A path that begins in a collar has cluster points in the closed interval. -/
 theorem Begins.cluster {q : Moebius} {τ : ℝ → ℂ} (hq : Begins τ q) (hrs : 0 < q.r * q.s) (hτ : MapsTo τ (Ioo 0 1) upper) (u : ℕ → ℝ) (hu : ∀ n, u n ∈ Ioo (0 : ℝ) 1) (hu0 : Tendsto u atTop (𝓝 0)) :

@@ -53,6 +53,75 @@ theorem Trivial.of_larger (h : Trivial Y K γ) (hP : Dom Y P) (hP' : Dom Y' P') 
   obtain ⟨M, hM, hM'⟩ := exists_begins_image hP'.cov hK'.cov hP'.isOpen hP'.conn r1' r1 hI.holo.continuousOn hI.maps hi hm hθ hc
   exact ⟨P', P₁', M, M, hP', hK', ⟨i ∘ σ, ⟨hI.holo.continuousOn.comp l1.cont hσX, hI.maps.comp hσX, fun t ht => (hi _ (hσX ht)).trans (l1.eq t ht)⟩, hM, hM, hM' _ b1, hM' _ b3⟩, fun _ => Iff.rfl⟩
 
+/-- **A small collar of a mark is over a small neighbourhood of one island.** `m` is a mark over the hole `K a` for the covering `P`; the same half plane covers `Y'` by `P'`. -/
+theorem collar_over_island {k k' : ℕ} {E' : Set ℂ} {z' : ℂ} {K : Fin k → Set ℂ} {I : Fin k' → Set ℂ} {Pa : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k}
+    (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hR : ∀ i, RingCov Y (K i) (Pa i)) (hKc : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) (hfib : ∀ i y, f y ∈ K i → ∃ c, b c = i ∧ y ∈ I c)
+    {a : Fin k} (hm : Coord P (Pa a) m) (e : Fin k') {ε : ℝ} (hε : 0 < ε) : ∃ θ₁ > 0, ∀ τ : ℝ → ℂ, Begins τ m → Tendsto (fun t => infDist ((P' ∘ uncayley) (τ t)) (I e)) (𝓝[>] 0) (𝓝 0) → ∀ z ∈ sector m θ₁, infDist ((P' ∘ uncayley) z) (I e) < ε := by
+  classical
+  have hs : ∀ q : Moebius, ∀ θ, sector q θ ⊆ upper := fun q θ => by rintro _ ⟨z, hz, rfl⟩; exact Moebius.onPlane_im hz.1
+  obtain ⟨l, r1⟩ := (hR a).ring
+  -- distinct islands have a positive distance
+  obtain ⟨l₀, hl₀⟩ := H'.exists_system
+  obtain ⟨P₀, S⟩ := hl₀ e
+  obtain ⟨ρ, hρ, hdist⟩ := S.exists_dist
+  set ε' := min ε (ρ / 3) with hε'
+  have hε'0 : 0 < ε' := lt_min hε (by positivity)
+  -- points of `Y'` with images near `K a` are near the islands
+  obtain ⟨η, hη, h1⟩ : ∃ η > 0, ∀ y ∈ Y', infDist (f y) (K a) < η → ∃ g, infDist y (I g) < ε' := by
+    obtain ⟨R, hRb⟩ := H'.pieces.bounded.subset_closedBall 0
+    set W := closedBall (0 : ℂ) R ∩ ⋂ g, {y | ε' ≤ infDist y (I g)} with hW
+    have hWc : IsCompact W := (isCompact_closedBall _ _).inter_right (isClosed_iInter fun g => isClosed_le continuous_const (continuous_infDist_pt _))
+    have hin : ∀ y ∈ Y', (∀ g, ε' ≤ infDist y (I g)) → y ∈ W := fun y hy h => ⟨hRb hy, mem_iInter.2 h⟩
+    rcases W.eq_empty_or_nonempty with h0 | h0
+    · refine ⟨1, one_pos, fun y hy _ => ?_⟩
+      by_contra hno
+      push Not at hno
+      have := hin y hy hno; rw [h0] at this; exact this
+    · obtain ⟨y₀, hy₀, hmin⟩ := hWc.exists_isMinOn h0 ((continuous_infDist_pt (K a)).comp hf).continuousOn
+      refine ⟨infDist (f y₀) (K a), ((hKc a).isClosed.notMem_iff_infDist_pos (hKn a)).1 fun h => ?_, fun y hy h => ?_⟩
+      · obtain ⟨g, -, hg⟩ := hfib a y₀ h
+        have := mem_iInter.1 hy₀.2 g
+        rw [mem_ofPred_eq, infDist_zero_of_mem hg] at this; linarith
+      · by_contra hno
+        push Not at hno
+        exact absurd h (not_lt.2 (hmin (hin y hy hno)))
+  obtain ⟨θ₁, hθ₁, h2⟩ := exists_low_near r1 hη
+  refine ⟨θ₁, hθ₁, fun τ hτ hlim => ?_⟩
+  -- the image of the collar is connected
+  have hcon : IsPreconnected ((P' ∘ uncayley) '' sector m θ₁) := (isPreconnected_sector m θ₁).image _ (hP'.cov.halfPlane.1.continuousOn.mono (hs m θ₁))
+  have hsubY : ∀ z ∈ sector m θ₁, (P' ∘ uncayley) z ∈ Y' := fun z hz => hP'.cov.halfPlane.2.1 (hs m θ₁ hz)
+  have hcover : ∀ z ∈ sector m θ₁, ∃ g, infDist ((P' ∘ uncayley) z) (I g) < ε' := by
+    rintro _ ⟨w, ⟨hw, hwa⟩, rfl⟩
+    refine h1 _ (hsubY _ ⟨w, ⟨hw, hwa⟩, rfl⟩) ?_
+    have := h2 w hw hwa
+    rw [← hm w hw] at this
+    rwa [Function.comp_apply, he _ (uncayley_mem (Moebius.onPlane_im hw))]
+  set U : Set ℂ := {y | infDist y (I e) < ε'} with hU
+  set V : Set ℂ := ⋃ g ∈ {g : Fin k' | g ≠ e}, {y | infDist y (I g) < ε'} with hV
+  have hUo : IsOpen U := isOpen_lt (continuous_infDist_pt _) continuous_const
+  have hVo : IsOpen V := isOpen_biUnion fun g _ => isOpen_lt (continuous_infDist_pt _) continuous_const
+  have hUV : Disjoint U V := by
+    rw [disjoint_left]
+    intro y hy hyV
+    obtain ⟨g, hg, hyg⟩ := mem_iUnion₂.1 hyV
+    have hy' : infDist y (I e) < ε' := hy
+    have hyg' : infDist y (I g) < ε' := hyg
+    obtain ⟨p, hp, hp'⟩ := (infDist_lt_iff (H'.nonempty e)).1 hy'
+    obtain ⟨q, hq, hq'⟩ := (infDist_lt_iff (H'.nonempty g)).1 hyg'
+    have h3 := hdist e g (Ne.symm hg) p hp q hq
+    have h4 := dist_triangle_left p q y
+    have h5 : ε' ≤ ρ / 3 := min_le_right ε (ρ / 3)
+    linarith
+  obtain ⟨t, t1, t2⟩ := ((hτ θ₁ hθ₁).and (hlim.eventually (gt_mem_nhds hε'0))).exists
+  have hne' : (((P' ∘ uncayley) '' sector m θ₁) ∩ U).Nonempty := ⟨_, ⟨_, t1, rfl⟩, t2⟩
+  have hsubU : (P' ∘ uncayley) '' sector m θ₁ ⊆ U := hcon.subset_left_of_subset_union hUo hVo hUV (by
+    rintro _ ⟨z, hz, rfl⟩
+    obtain ⟨g, hg⟩ := hcover z hz
+    by_cases h : g = e
+    · subst h; exact .inl hg
+    · exact .inr (mem_iUnion₂.2 ⟨g, h, hg⟩)) hne'
+  exact fun z hz => (show infDist _ _ < ε' from hsubU ⟨z, hz, rfl⟩).trans_le (min_le_left _ _)
+
 /-- **If the image of a piece is trivial, the piece is trivial.** `I c` are the islands, the components of `f⁻¹ K` for the holes `K`. -/
 theorem trivial_of_image {k k' : ℕ} {E' : Set ℂ} {z' : ℂ} {K : Fin k → Set ℂ} {I : Fin k' → Set ℂ} {Pa : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k}
     (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hP : Dom Y P) (hR : ∀ i, RingCov Y (K i) (Pa i)) (hKc : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P z) (hfI : ∀ c, MapsTo f (I c) (K (b c))) (hfib : ∀ i y, f y ∈ K i → ∃ c, b c = i ∧ y ∈ I c)
@@ -89,66 +158,8 @@ theorem trivial_of_image {k k' : ℕ} {E' : Set ℂ} {z' : ℂ} {K : Fin k → S
   obtain ⟨l₀, hl₀⟩ := H'.exists_system
   obtain ⟨P₀, S⟩ := hl₀ c
   obtain ⟨ρ, hρ, hdist⟩ := S.exists_dist
-  -- a small collar of `m` is over a small neighbourhood of one island
-  have hsmall : ∀ (e : Fin k'), ∀ ε > 0, ∃ θ₁ > 0, ∀ τ : ℝ → ℂ, Begins τ m → Tendsto (fun t => infDist ((P' ∘ uncayley) (τ t)) (I e)) (𝓝[>] 0) (𝓝 0) → ∀ z ∈ sector m θ₁, infDist ((P' ∘ uncayley) z) (I e) < ε := by
-    intro e ε hε
-    set ε' := min ε (ρ / 3) with hε'
-    have hε'0 : 0 < ε' := lt_min hε (by positivity)
-    -- points of `Y'` with images near `K a` are near the islands
-    obtain ⟨η, hη, h1⟩ : ∃ η > 0, ∀ y ∈ Y', infDist (f y) (K a) < η → ∃ g, infDist y (I g) < ε' := by
-      obtain ⟨R, hRb⟩ := H'.pieces.bounded.subset_closedBall 0
-      set W := closedBall (0 : ℂ) R ∩ ⋂ g, {y | ε' ≤ infDist y (I g)} with hW
-      have hWc : IsCompact W := (isCompact_closedBall _ _).inter_right (isClosed_iInter fun g => isClosed_le continuous_const (continuous_infDist_pt _))
-      have hin : ∀ y ∈ Y', (∀ g, ε' ≤ infDist y (I g)) → y ∈ W := fun y hy h => ⟨hRb hy, mem_iInter.2 h⟩
-      rcases W.eq_empty_or_nonempty with h0 | h0
-      · refine ⟨1, one_pos, fun y hy _ => ?_⟩
-        by_contra hno
-        push Not at hno
-        have := hin y hy hno; rw [h0] at this; exact this
-      · obtain ⟨y₀, hy₀, hmin⟩ := hWc.exists_isMinOn h0 ((continuous_infDist_pt (K a)).comp hf).continuousOn
-        refine ⟨infDist (f y₀) (K a), ((hKc a).isClosed.notMem_iff_infDist_pos (hKn a)).1 fun h => ?_, fun y hy h => ?_⟩
-        · obtain ⟨g, -, hg⟩ := hfib a y₀ h
-          have := mem_iInter.1 hy₀.2 g
-          rw [mem_ofPred_eq, infDist_zero_of_mem hg] at this; linarith
-        · by_contra hno
-          push Not at hno
-          exact absurd h (not_lt.2 (hmin (hin y hy hno)))
-    obtain ⟨θ₁, hθ₁, h2⟩ := exists_low_near r1 hη
-    refine ⟨θ₁, hθ₁, fun τ hτ hlim => ?_⟩
-    -- the image of the collar is connected
-    have hcon : IsPreconnected ((P' ∘ uncayley) '' sector m θ₁) := (isPreconnected_sector m θ₁).image _ (hP'.cov.halfPlane.1.continuousOn.mono (hs m θ₁))
-    have hsubY : ∀ z ∈ sector m θ₁, (P' ∘ uncayley) z ∈ Y' := fun z hz => hP'.cov.halfPlane.2.1 (hs m θ₁ hz)
-    have hcover : ∀ z ∈ sector m θ₁, ∃ g, infDist ((P' ∘ uncayley) z) (I g) < ε' := by
-      rintro _ ⟨w, ⟨hw, hwa⟩, rfl⟩
-      refine h1 _ (hsubY _ ⟨w, ⟨hw, hwa⟩, rfl⟩) ?_
-      have := h2 w hw hwa
-      rw [← hm w hw] at this
-      rwa [Function.comp_apply, he _ (uncayley_mem (Moebius.onPlane_im hw))]
-    set U : Set ℂ := {y | infDist y (I e) < ε'} with hU
-    set V : Set ℂ := ⋃ g ∈ {g : Fin k' | g ≠ e}, {y | infDist y (I g) < ε'} with hV
-    have hUo : IsOpen U := isOpen_lt (continuous_infDist_pt _) continuous_const
-    have hVo : IsOpen V := isOpen_biUnion fun g _ => isOpen_lt (continuous_infDist_pt _) continuous_const
-    have hUV : Disjoint U V := by
-      rw [disjoint_left]
-      intro y hy hyV
-      obtain ⟨g, hg, hyg⟩ := mem_iUnion₂.1 hyV
-      have hy' : infDist y (I e) < ε' := hy
-      have hyg' : infDist y (I g) < ε' := hyg
-      obtain ⟨p, hp, hp'⟩ := (infDist_lt_iff (H'.nonempty e)).1 hy'
-      obtain ⟨q, hq, hq'⟩ := (infDist_lt_iff (H'.nonempty g)).1 hyg'
-      have h3 := hdist e g (Ne.symm hg) p hp q hq
-      have h4 := dist_triangle_left p q y
-      have h5 : ε' ≤ ρ / 3 := min_le_right ε (ρ / 3)
-      linarith
-    obtain ⟨t, t1, t2⟩ := ((hτ θ₁ hθ₁).and (hlim.eventually (gt_mem_nhds hε'0))).exists
-    have hne' : (((P' ∘ uncayley) '' sector m θ₁) ∩ U).Nonempty := ⟨_, ⟨_, t1, rfl⟩, t2⟩
-    have hsubU : (P' ∘ uncayley) '' sector m θ₁ ⊆ U := hcon.subset_left_of_subset_union hUo hVo hUV (by
-      rintro _ ⟨z, hz, rfl⟩
-      obtain ⟨g, hg⟩ := hcover z hz
-      by_cases h : g = e
-      · subst h; exact .inl hg
-      · exact .inr (mem_iUnion₂.2 ⟨g, h, hg⟩)) hne'
-    exact fun z hz => (show infDist _ _ < ε' from hsubU ⟨z, hz, rfl⟩).trans_le (min_le_left _ _)
+  have hsmall : ∀ (e : Fin k'), ∀ ε > 0, ∃ θ₁ > 0, ∀ τ : ℝ → ℂ, Begins τ m → Tendsto (fun t => infDist ((P' ∘ uncayley) (τ t)) (I e)) (𝓝[>] 0) (𝓝 0) → ∀ z ∈ sector m θ₁, infDist ((P' ∘ uncayley) z) (I e) < ε := fun e ε hε =>
+    collar_over_island (b := b) H' hP' hR hKc hKn hf he hfib hm e hε
   have hI := Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)
   have t1 : Tendsto (fun t => infDist ((P' ∘ uncayley) (σ t)) (I c)) (𝓝[>] 0) (𝓝 0) := hγ.first.congr' (by filter_upwards [hI] with t ht; rw [l1.eq t ht])
   have t2 : Tendsto (fun t => infDist ((P' ∘ uncayley) (rev σ t)) (I d)) (𝓝[>] 0) (𝓝 0) := hγ.last.congr' (by filter_upwards [hI] with t ht; rw [l1.reverse.eq t ht])

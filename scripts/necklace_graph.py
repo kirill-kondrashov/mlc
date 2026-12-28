@@ -132,6 +132,8 @@ MAIN = {
     "MLC.Waves.HoleSystem.sum_pathWidth_le": "the widths of different classes add up",
     "MLC.Waves.HoleSystem.sum_pathWidth_le_vertical": "the loss of width in a smaller domain",
     "MLC.Tiles.exists_essential": "arcs between bushes at one tile stay in it",
+    "MLC.Waves.exists_trail_arc": "a piece can be replaced by the lift of a perpendicular",
+    "MLC.Waves.exists_chain": "the essential pieces of a path form a finite chain",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",

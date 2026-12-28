@@ -113,30 +113,35 @@ theorem isCompact_arc_union (hQ : ContinuousOn Q upper) (hK₁ : IsCompact K₁)
   · obtain ⟨k, hk, ψ, hψ, h4⟩ := hend hK₂ n₂ hy h
     exact ⟨k, .inr (.inr hk), ψ, hψ, h4⟩
 
+/-- A geodesic comes to its end. -/
+lemma left_mem_closure_geod (hxy : x ≠ y) : (x : ℂ) ∈ closure (geod x y) := by
+  have hc : Continuous fun θ : ℝ => (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp (θ * I) := by fun_prop
+  have h0 : (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp ((0 : ℝ) * I) = x := by push_cast; simp; ring
+  have hgeo : ∀ θ : ℝ, 0 < (x - y) / 2 * Real.sin θ → (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp (θ * I) ∈ geod x y := fun θ hθ => by
+    refine ⟨by rw [add_im, ofReal_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im]; exact hθ, ?_⟩
+    rw [add_im, ofReal_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im, add_re, ofReal_re, re_ofReal_mul, exp_ofReal_mul_I_re]
+    linear_combination ((x - y) / 2) ^ 2 * Real.sin_sq_add_cos_sq θ
+  have hpi := Real.pi_pos
+  rcases lt_or_gt_of_ne hxy with h | h
+  · have h1 : (0 : ℝ) ∈ closure (Ioo (-Real.pi) 0) := by rw [closure_Ioo (by linarith)]; exact ⟨by linarith, le_rfl⟩
+    have h2 := image_closure_subset_closure_image hc (mem_image_of_mem _ h1)
+    rw [h0] at h2
+    refine closure_mono ?_ h2
+    rintro _ ⟨θ, hθ, rfl⟩
+    exact hgeo θ (mul_pos_of_neg_of_neg (by linarith) (Real.sin_neg_of_neg_of_neg_pi_lt hθ.2 hθ.1))
+  · have h1 : (0 : ℝ) ∈ closure (Ioo 0 Real.pi) := by rw [closure_Ioo (by linarith)]; exact ⟨le_rfl, by linarith⟩
+    have h2 := image_closure_subset_closure_image hc (mem_image_of_mem _ h1)
+    rw [h0] at h2
+    refine closure_mono ?_ h2
+    rintro _ ⟨θ, hθ, rfl⟩
+    exact hgeo θ (mul_pos (by linarith) (Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2))
+
+lemma nonempty_geod (hxy : x ≠ y) : (geod x y).Nonempty := closure_nonempty_iff.1 ⟨_, left_mem_closure_geod hxy⟩
+
 /-- The perpendicular comes to the hole. -/
 lemma exists_limit_at_end (hK₁ : IsCompact K₁) (n₁ : K₁.Nonempty) (hxy : x ≠ y) (hx : x ∈ limitSet Q K₁) : (closure (Q '' geod x y) ∩ K₁).Nonempty := by
   -- points of the geodesic that tend to its end
-  have hcl : (x : ℂ) ∈ closure (geod x y) := by
-    have hc : Continuous fun θ : ℝ => (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp (θ * I) := by fun_prop
-    have h0 : (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp ((0 : ℝ) * I) = x := by push_cast; simp; ring
-    have hgeo : ∀ θ : ℝ, 0 < (x - y) / 2 * Real.sin θ → (((x + y) / 2 : ℝ) : ℂ) + (((x - y) / 2 : ℝ) : ℂ) * exp (θ * I) ∈ geod x y := fun θ hθ => by
-      refine ⟨by rw [add_im, ofReal_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im]; exact hθ, ?_⟩
-      rw [add_im, ofReal_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im, add_re, ofReal_re, re_ofReal_mul, exp_ofReal_mul_I_re]
-      linear_combination ((x - y) / 2) ^ 2 * Real.sin_sq_add_cos_sq θ
-    have hpi := Real.pi_pos
-    rcases lt_or_gt_of_ne hxy with h | h
-    · have h1 : (0 : ℝ) ∈ closure (Ioo (-Real.pi) 0) := by rw [closure_Ioo (by linarith)]; exact ⟨by linarith, le_rfl⟩
-      have h2 := image_closure_subset_closure_image hc (mem_image_of_mem _ h1)
-      rw [h0] at h2
-      refine closure_mono ?_ h2
-      rintro _ ⟨θ, hθ, rfl⟩
-      exact hgeo θ (mul_pos_of_neg_of_neg (by linarith) (Real.sin_neg_of_neg_of_neg_pi_lt hθ.2 hθ.1))
-    · have h1 : (0 : ℝ) ∈ closure (Ioo 0 Real.pi) := by rw [closure_Ioo (by linarith)]; exact ⟨le_rfl, by linarith⟩
-      have h2 := image_closure_subset_closure_image hc (mem_image_of_mem _ h1)
-      rw [h0] at h2
-      refine closure_mono ?_ h2
-      rintro _ ⟨θ, hθ, rfl⟩
-      exact hgeo θ (mul_pos (by linarith) (Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2))
+  have hcl : (x : ℂ) ∈ closure (geod x y) := left_mem_closure_geod hxy
   obtain ⟨s, hs, hlim⟩ := mem_closure_iff_seq_limit.1 hcl
   have h1 : Tendsto s atTop (𝓝[upper] (x : ℂ)) := tendsto_nhdsWithin_iff.2 ⟨hlim, .of_forall fun n => (hs n).1⟩
   obtain ⟨k, hk, φ, -, h2⟩ := exists_limit_in hK₁ n₁ ((show Tendsto _ _ _ from hx).comp h1)
