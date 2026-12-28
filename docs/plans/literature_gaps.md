@@ -109,7 +109,7 @@ Only the abstracts were seen of [2509.23031](https://arxiv.org/abs/2509.23031), 
 
 Islands `A_j`, `N` of them, `v = 1` on all, `b_j = 1` on `A_j` and `0` on the others. `ψ_j = 2 b_j² / (1 + ∑ b_k²)` is `1` on `A_j`, and `ψ_j + ψ_k ≤ 4/3`, so the sets `{ψ_j v > 3/4}` are disjoint; `∑ |∇ψ_j|² ≤ 64 ∑ |∇b_k|²`. They lie in `{v ≥ 1/2}`, of hyperbolic area at most `16 E(v)`. Cauchy and Schwarz and `exists_ring` give `∑ E(h_j) ≤ C (N + √(E(v) (E(v) + ∑ E(b_j))))`. No topology of the islands is used.
 
-*Left for stage 7:* the same in a disc `V` instead of the half plane (by the Riemann map, as step 5b of [`covering_lemma.md`](covering_lemma.md)).
+For a disc `V` instead of the half plane: `quasi_additivity_domain` (`CoveringDomains.lean`).
 
 ### The plan for the alignment
 
@@ -121,3 +121,11 @@ In our language "intersection number `0`" of two classes is `Unlinked` for all t
 4. **The conclusion.** A wide class is disjoint from all these arcs, so it follows the tree.
 
 Step 2 needs the iterates as coverings between the complements of the bushes; for that the objects of stage 5 have to be fixed in Lean first. Step 3 is the one with content; for bounded satellite types the arcs can be taken explicitly, as the external rays at the attaching points, and then only finitely many levels are needed (idea in the notes of Kurik, **[K]**; one count there is from Jaswal and is not to be used, the Quasi-Additivity Law is meant to replace it).
+
+### The language for steps 2 and 3: inverse branches in the half plane
+
+`InverseBranches.lean`. Let `Q` be the covering of `Y = {G_c < 1} ∖ C` by the half plane, `C` the cycle of a level. An inverse branch of `f_c^N` is a holomorphic self-map `g` of the half plane with `f_c^N (Q (g z)) = Q z` (`Branch`). There is one through every pair of points over a point and its preimage; two branches with a common value differ by a deck transformation.
+
+* **Step 2** begins with `Branch.disjoint_image`: over disjoint arcs there are disjoint arcs, whatever branches are used. *Not done:* an arc of the invariant system is a chain of such lifts, joined along the components of `f⁻¹ C`. The joints that run around `f⁻¹ C` next to the landing point of the vertical arc need care; the definition 2.10 of [2309.02107](https://arxiv.org/abs/2309.02107) does not discuss them, and in the notes of Kurik (**[K]**, `AL-proof.md`, 6.3) they are treated by *sides* of the bushes and by the assumption that no class is linked with itself. The definition of an invariant system in Lean has to contain this.
+* **Step 3, a possible way without external rays** (own idea, on paper only): the components of `{0 < G_c < 1}` in the half plane are moved by `g` into such components, so `g` acts on the outer marks. By Schwarz and Pick (`Branch.dist_le`) the orbit of a vertical arc stays at a bounded distance from the invariant one. To be checked: that every periodic access is reached, which the halving argument in the notes gives (**[K]**, 6.4).
+* It is not enough to know that *some* vertical arc at every bush is disjoint from the wide classes: for an estimate that does not depend on the number of the bushes, one has to know through which preperiodic bushes a wide arc passes within `O(p)` iterates.

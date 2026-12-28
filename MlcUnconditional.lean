@@ -59,6 +59,7 @@ import MlcUnconditional.TriangleCount
 import MlcUnconditional.ClassCount
 import MlcUnconditional.HoleClasses
 import MlcUnconditional.VerticalArc
+import MlcUnconditional.InverseBranches
 import MlcUnconditional.Decay
 import MlcUnconditional.CoveringHardy
 import MlcUnconditional.Transplant
@@ -66,6 +67,7 @@ import MlcUnconditional.CoveringArea
 import MlcUnconditional.CoveringRing
 import MlcUnconditional.CoveringLemma
 import MlcUnconditional.QuasiAdditivity
+import MlcUnconditional.CoveringDomains
 import MlcUnconditional.Problems
 
 /-!
@@ -151,6 +153,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `ArcSides.lean`, `ClassCount.lean` | one perpendicular between two holes does not separate the plane, two of three disjoint ones do, and three do not separate the same two points pairwise; so **the number of classes of disjoint perpendiculars between two holes is bounded by a function of the number of holes**; no Jordan curve theorem; import nothing of the external project |
 | `HoleClasses.lean` | the same for a domain with at least three holes with rings around them and its covering from `exists_markedCover`: **all simple arcs between two holes, except a family of bounded width, are in boundedly many classes** with disjoint perpendiculars; imports nothing of the external project |
 | `VerticalArc.lean` | every component of the complement of the holes and of finitely many disjoint perpendiculars comes near a hole; so some hole can be reached from outside without crossing the arcs, the first step of the alignment after Kahn (math/0609045, Lemma 5.4); imports nothing of the external project |
+| `InverseBranches.lean` | an inverse branch of an iterate, off a forward invariant set with the critical value, is a holomorphic self-map of the half plane that covers the domain; existence, uniqueness, composition, disjoint arcs stay disjoint, Schwarz and Pick; imports nothing of the external project |
 | `MarkedLine.lean` | the non-intersection principle and the thin-thick decomposition for a line with `n` marked intervals, after Kahn and Lyubich (arXiv:2601.21905), with an error `8 n²`; for holes in the plane see `ThinThick.lean`; imports nothing of the external project |
 | `Levels.lean` | the cycle of the small Julia sets of a level: compact, invariant, with the critical orbit; so every iterate of `f_c` is a covering over its complement; imports nothing of the external project |
 | `WavePlane.lean` | the same for a tree in the whole plane: from an injective holomorphic self-map of the disc that fixes `0`; so the sides have a definite size, with a bound that depends on the degree only; imports nothing of the external project |
@@ -161,6 +164,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CoveringGain.lean`, `CoveringArea.lean` | the hyperbolic area under a map of degree `D` of the half plane: `area(E) ≤ d · area(f(E))` and a constant that depends on `D`; the third step to the Covering Lemma |
 | `CoveringLemma.lean` | **the Covering Lemma of Kahn and Lyubich for rational self-maps of the half plane**, after Drach: the bound contains the local degree only, not the degree of the map; imports nothing of the external project |
 | `QuasiAdditivity.lean` | **the Quasi-Additivity Law of Kahn and Lyubich in the half plane**, with another proof (hyperbolic area and Hardy's inequality) and an error linear in the number of islands; imports nothing of the external project |
+| `FiniteBlaschke.lean`, `RealRational.lean`, `ProperHalfPlane.lean` | holomorphic self-maps of the disc whose modulus tends to `1` at the circle are finite Blaschke products; in the half plane they are `a z + b - ∑ c_j / (z - ξ_j)` with `a, c_j ≥ 0`, with at most as many poles as there are points in a fibre; import nothing of the external project |
+| `CoveringDomains.lean` | **the Covering Lemma for proper holomorphic maps between domains conformal to the disc**, and the Quasi-Additivity Law in such domains; imports nothing of the external project |
 | `CoveringDiscs.lean`, `CoveringLevel.lean`, `CoveringCircles.lean`, `CoveringBumps.lean`, `CoveringRing.lean` | the second step: if the levels of a function around a connected set are short in the hyperbolic metric, the set has a test function of small energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
@@ -254,6 +259,10 @@ end MLC
 #print axioms MLC.Covering.covering
 #print axioms MLC.Covering.quasi_additivity
 #print axioms MLC.Covering.quasi_additivity_width
+#print axioms MLC.Blaschke.Inner.exists_blaschke
+#print axioms MLC.Blaschke.exists_ratMap
+#print axioms MLC.Covering.covering_proper
+#print axioms MLC.Covering.quasi_additivity_domain
 #print axioms MLC.Detached.locallyConnectedSpace_iff_detachedLink
 #print axioms MLC.Necklace.primitiveLink_of_amplification
 #print axioms MLC.Necklace.primitiveLink
@@ -339,6 +348,9 @@ end MLC
 #print axioms MLC.Waves.exists_holeSystem
 #print axioms MLC.Waves.HoleSystem.exists_finite_classes
 #print axioms MLC.Waves.exists_near_hole
+#print axioms MLC.Waves.exists_branch_below
+#print axioms MLC.Waves.Branch.disjoint_image
+#print axioms MLC.Waves.Branch.dist_le
 #print axioms MLC.Waves.exists_ringEnd_of_ring
 #print axioms MLC.Waves.width_le_card
 #print axioms MLC.Waves.le_width_of_circles
