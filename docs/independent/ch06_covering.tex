@@ -99,12 +99,16 @@ Now apply Lemma~\ref{lem:ring} in $D_m\cong\Hp$ to every $u_a$ with the levels $
 &\le C'\Bigl(p+d\sqrt{(W+Lp)(W+pw)}\Bigr).\qedhere
 \end{align*}
 \end{proof}
-\begin{corollary}[\stP]\label{cor:amplify}
-For $\varepsilon>0$ and $L\ge1$ there are $c=c(\varepsilon,L)>0$ and an absolute $C$ with the following property. If $w\ge C/\varepsilon$ and for some $m\le Lp$
-\[\sum_a\capa(C_a,D_m)\ge\varepsilon\,p\,w,\]
-then $W\ge c\,p\,w-Lp$.
+In Lean the theorem is stated for a sequence of proper maps of degree at most two between domains conformal to the disc, with open pieces on which the maps are proper and the products of the degrees are at most $B$; the conclusion has $E(v)$, $\sum E(\beta_a)$, $m$ and $B$ in place of $2W$, $2pw$, $Lp$ and $2^{L+1}$ (for capacities: \lean{sum_cap_le}). The first paragraph of the proof is formalized for $f_c$.
+\begin{corollary}[Vertical part of linear amplification, \stL{} \lean{amplification_fc}]\label{cor:amplify}
+There is an absolute constant $C$ with the following property. Let $D\subset\C$ be a bounded simply connected domain, $C_a\subset O_a\subset D$, $a\in\Z/p$, where the $O_a$ are disjoint simply connected domains and the $C_a$ are connected with $f_c(C_a)\subset C_{a+1}$ and $f_c^j(0)\in C_j$ for all $j\ge0$. Let $0<\varepsilon\le1$, $\capa(C_a,O_a)<w$ for all $a$, $\capa(\bigcup C_a,D)<W$ and $w\ge C/\varepsilon$. If for some $m$
+\[\sum_a\capa(C_a,f_c^{-m}(D))\ge\varepsilon\,p\,w,\qquad\text{then}\qquad\varepsilon^2\,p\,w\le C\,4^{m/p}\,(W+m).\]
 \end{corollary}
 \begin{proof}
-If $W\ge pw$ there is nothing to prove. Otherwise the theorem gives $\varepsilon pw\le C_1(p+2^{L}\sqrt{2(W+Lp)pw})$. If $w\ge2C_1/\varepsilon$, the first term on the right is at most half of the left side, so $\varepsilon^2pw\le8C_1^2\,4^{L}(W+Lp)$.
+\emph{The pieces.} Let $O$ be a bounded simply connected domain and $S$ a connected set with $f_c(S)\subset O$. If $c\in O$, then $f_c^{-1}(O)$ is simply connected, since an odd square root of the Riemann map of $O$ is a Riemann map of it. If $c\notin O$, there is a branch of $\sqrt{w-c}$ on $O$ whose image contains $S$, and $f_c$ is injective on this image. So we find a simply connected piece of $f_c^{-1}(O)$ that contains $S$ and on which $f_c$ is proper of degree $2$ or $1$. We start with $O_{a+m}$ and repeat this $m$ times. The degree at the step from $C_{a+k}$ to $C_{a+k+1}$ is $2$ only if the piece around $C_{a+k+1}$ contains $c$; then $f_c^{m-k-1}(c)\in O_{a+m}\cap C_{m-k}$, so $a+k\equiv0$. This happens at most $m/p+1$ times.
+
+\emph{The inequality.} If $W\ge pw$ there is nothing to prove. Otherwise the theorem gives $\varepsilon pw\le C_1(p+2^{m/p+1}\sqrt{2(W+m)pw})$. If $w\ge2C_1/\varepsilon$, the first term on the right is at most half of the left side, so $\varepsilon^2pw\le8C_1^2\,4^{m/p+1}(W+m)$.
 \end{proof}
-In Lean the theorem is stated for a sequence of proper maps of degree at most two between domains conformal to the disc, with open pieces on which the maps are proper and the products of the degrees are at most $B$; the conclusion has $E(v)$, $\sum E(\beta_a)$, $m$ and $B$ in place of $2W$, $2pw$, $Lp$ and $2^{L+1}$. That the discs $B_a$ and their preimages satisfy the hypotheses is the first paragraph of the proof, and is not formalized. No constant depends on $p$, except for the linear terms. This is the form that is needed for unbounded types; see Section~\ref{ssec:amplification}.
+So for $m\le Lp$ one has $W\ge c(\varepsilon,L)\,pw-Lp$. The domain $D$ need not satisfy $f_c^{-1}(D)\subset D$. For a quadratic-like map the proof is the same.
+
+No constant depends on $p$, except for the linear terms. This is the form that is needed for unbounded types; see Section~\ref{ssec:amplification}.

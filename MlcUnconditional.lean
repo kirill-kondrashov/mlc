@@ -81,6 +81,8 @@ import MlcUnconditional.QuasiAdditivity
 import MlcUnconditional.CoveringDomains
 import MlcUnconditional.CoveringTower
 import MlcUnconditional.CoveringTowerDomains
+import MlcUnconditional.Amplification
+import MlcUnconditional.AmplificationDynamics
 import MlcUnconditional.Problems
 
 /-!
@@ -191,6 +193,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `FiniteBlaschke.lean`, `RealRational.lean`, `ProperHalfPlane.lean` | holomorphic self-maps of the disc whose modulus tends to `1` at the circle are finite Blaschke products; in the half plane they are `a z + b - ∑ c_j / (z - ξ_j)` with `a, c_j ≥ 0`, with at most as many poles as there are points in a fibre; import nothing of the external project |
 | `CoveringDomains.lean` | **the Covering Lemma for proper holomorphic maps between domains conformal to the disc**, and the Quasi-Additivity Law in such domains; imports nothing of the external project |
 | `CoveringTower.lean`, `CoveringTowerDomains.lean` | **the Covering Lemma and the Quasi-Additivity Law in one step** for many sets at the same time and an iterate taken map after map: the error is linear in the number of the sets and of the maps, and does not contain the degree of the iterate; imports nothing of the external project |
+| `Amplification.lean`, `AmplificationDynamics.lean` | **the vertical part of linear amplification**: if the bushes of a cycle of period `p` are wide in `f_c^{-m}(D)`, then all together are `p` times as wide in `D`, with absolute constants and an error linear in `m`; imports nothing of the external project |
 | `CoveringDiscs.lean`, `CoveringLevel.lean`, `CoveringCircles.lean`, `CoveringBumps.lean`, `CoveringRing.lean` | the second step: if the levels of a function around a connected set are short in the hyperbolic metric, the set has a test function of small energy |
 | `Rings.lean` | nested rings whose heights have an infinite sum make a nest shrink; such rings around the hard nests are equivalent to the necklace statement |
 | `Necklace.lean` | the necklace statement holds: the two hypotheses are theorems of the external proof |
@@ -389,6 +392,8 @@ end MLC
 #print axioms MLC.Waves.sum_sq_mul_width_le
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
+#print axioms MLC.Covering.sum_cap_le
+#print axioms MLC.Covering.amplification_fc
 #print axioms MLC.Waves.MarkedCover.sum_classArcs_le
 #print axioms MLC.Tiles.visits_growth
 #print axioms MLC.Tiles.visits_congr
