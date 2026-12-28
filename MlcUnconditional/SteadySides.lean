@@ -77,19 +77,22 @@ theorem side_iff_of_link (H : Sides f C E U s) (F : Fold f E U) (H' : Sides f C 
 
 /-! ### Homotopic arcs -/
 
+/-- Each side is mapped onto the complement of `E`. -/
+lemma Sides.image_side (H : Sides f C E U s) (F : Fold f E U) (himg : Eᶜ ⊆ range f) (σ : Bool) : f '' U σ = Eᶜ := by
+  refine Subset.antisymm ?_ fun w hw => ?_
+  · rintro _ ⟨z, hz, rfl⟩; exact (H.cover z).2 ⟨σ, hz⟩
+  · obtain ⟨z, rfl⟩ := himg hw
+    obtain ⟨τ, hτ⟩ := (H.cover z).1 hw
+    by_cases h : τ = σ
+    · exact ⟨z, h ▸ hτ, rfl⟩
+    · refine ⟨-z, ?_, F.even z⟩
+      have h2 := H.neg_side F (singleton_subset_iff.2 hτ) (show -z ∈ -({z} : Set ℂ) by simp)
+      have h3 : (!τ) = σ := by revert h; cases τ <;> cases σ <;> simp
+      exact h3 ▸ h2
+
 /-- If the complement of `E` is connected, so is each side. -/
 lemma Sides.isPreconnected_side (H : Sides f C E U s) (F : Fold f E U) (hf : Differentiable ℂ f) (hE : IsPreconnected Eᶜ) (himg : Eᶜ ⊆ range f) (σ : Bool) : IsPreconnected (U σ) := by
-  have h1 : f '' U σ = Eᶜ := by
-    refine Subset.antisymm ?_ fun w hw => ?_
-    · rintro _ ⟨z, hz, rfl⟩; exact (H.cover z).2 ⟨σ, hz⟩
-    · obtain ⟨z, rfl⟩ := himg hw
-      obtain ⟨τ, hτ⟩ := (H.cover z).1 hw
-      by_cases h : τ = σ
-      · exact ⟨z, h ▸ hτ, rfl⟩
-      · refine ⟨-z, ?_, F.even z⟩
-        have h2 := H.neg_side F (singleton_subset_iff.2 hτ) (show -z ∈ -({z} : Set ℂ) by simp)
-        have h3 : (!τ) = σ := by revert h; cases τ <;> cases σ <;> simp
-        exact h3 ▸ h2
+  have h1 := H.image_side F himg σ
   have e : Function.invFunOn f (U σ) '' Eᶜ = U σ := by
     rw [← h1, ← image_comp]
     exact (image_congr fun z hz => (F.inj σ).leftInvOn_invFunOn hz).trans (image_id _)
