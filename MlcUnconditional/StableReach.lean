@@ -29,16 +29,28 @@ def InvariantSystem {α : Type*} (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : 
     ∀ (s v : ℝ) (i j : Fin k), 0 ≤ s → s < v → v ≤ 1 → fc c (γ s) ∈ K i → fc c (γ v) ∈ K j → MapsTo (fc c ∘ γ) (Ioo s v) Y → (i = j ∧ Trivial Y (K i) (fc c ∘ piece γ s v)) ∨
       ∃ a', (h a' = i ∧ h' a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = i ∧ h a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (rev (arcPath P xs ys a')))
 
+/-- The path `γ` from `K i` to `K j` is in the class `a` of the system, in one of the two directions. -/
+def SysClass {α : Type*} (P : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (a : α) (i j : Fin k) (γ : ℝ → ℂ) : Prop :=
+  (h a = i ∧ h' a = j ∧ SameLifts P (Pa i) (Pa j) γ (arcPath P xs ys a)) ∨ (h' a = i ∧ h a = j ∧ SameLifts P (Pa i) (Pa j) γ (rev (arcPath P xs ys a)))
+
+/-- **The system of the wide classes at the time `t`**: disjoint perpendiculars, one for each class `q a` that is wide for the threshold `M`. The system is invariant. -/
+structure IsWideSystem (c : ℂ) (K : Fin k → Set ℂ) (P₀ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (t : ℕ) (M : ℝ≥0∞) {n : ℕ} (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ) : Prop where
+  wide : ∀ a, WideAt c K t M (q a)
+  arcs : ArcSystem (P₀ ∘ uncayley) K L N xs ys (fun a => (q a).1) (fun a => (q a).2.1)
+  marks : ∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))
+  first : ∀ a, InMark P₀ (Pa (q a).1) (xs a)
+  second : ∀ a, InMark P₀ (Pa (q a).2.1) (ys a)
+  same : ∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2
+  distinct : ∀ a b, a ≠ b → ((q a).1 = (q b).1 → (q a).2.1 = (q b).2.1 → ¬ SameLifts P₀ (Pa (q b).1) (Pa (q b).2.1) (q a).2.2 (q b).2.2) ∧ ((q a).1 = (q b).2.1 → (q a).2.1 = (q b).1 → ¬ SameLifts P₀ (Pa (q b).2.1) (Pa (q b).1) (q a).2.2 (rev (q b).2.2))
+  all : ∀ i j δ, WideAt c K t M (i, j, δ) → ∃ a, SysClass P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) a i j δ
+  inv : InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1)
+
 /-- **The stable system of a primitive level, with vertical arcs.** -/
 theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
     (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hcv : c ∈ ⋃ i, K i) {next : Fin k → Fin k} (himg : ∀ i, fc c '' K i = K (next i)) (horb : ∀ i j, ∃ n, next^[n] i = j) (hprim : ∀ i, c ∈ K (next i) → fc c ⁻¹' K (next i) ⊆ K i) :
     ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
       ∀ M : ℕ → ℝ≥0∞, (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError ≤ M 0 → (∀ t, (54 * k : ℕ) * (M t + ENNReal.ofReal (81 * Real.pi)) + ENNReal.ofReal classError ≤ M (t + 1)) → Monotone M →
-        ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), (∀ a, WideAt c K t (M t) (q a)) ∧ ArcSystem (P₀ ∘ uncayley) K L N xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧
-          (∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))) ∧
-          (∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2) ∧
-          (∀ i j δ, WideAt c K t (M t) (i, j, δ) → ∃ a, ((q a).1 = i ∧ (q a).2.1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (arcPath P₀ xs ys a)) ∨ ((q a).2.1 = i ∧ (q a).1 = j ∧ SameLifts P₀ (Pa i) (Pa j) δ (rev (arcPath P₀ xs ys a)))) ∧
-          InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) ∧
+        ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), IsWideSystem c K P₀ Pa t (M t) q L N xs ys ∧
           ∀ i, (closure (outer (sysSet (P₀ ∘ uncayley) K xs ys)) ∩ K i).Nonempty := by
   classical
   have hinv : MapsTo (fc c) (⋃ i, K i) (⋃ i, K i) := fun z hz => by
@@ -143,8 +155,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     subst e'
     obtain ⟨ε, hε, h5⟩ := hfar i
     exact h2 rfl (h.of_larger hP₀ hD₁ hsub hesc (hR i) (H₁.ringCov i) hε h5 h1)
-  obtain ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hx, hy, hsame, hall⟩ := exists_wide_system H S hD
-  refine ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hsame, fun i j δ h => hall i j δ h, ?_⟩
+  obtain ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hx, hy, hsame, hdist, hall⟩ := exists_wide_system H S hD
   -- the classes do not depend on the covering
   have hch : ∀ {i j : Fin k} {δ₁ δ₂ : ℝ → ℂ}, IsPath (surface c K 1) (K i) (K j) δ₁ → IsPath (surface c K 1) (K i) (K j) δ₂ → SameLifts P (Pa i) (Pa j) δ₁ δ₂ → SameLifts P₀ (Pa i) (Pa j) δ₁ δ₂ := fun {i j δ₁ δ₂} g1 g2 => by
     obtain ⟨l₁, r1⟩ := (hR i).ring
@@ -205,7 +216,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     · exact Subset.antisymm (fun w hw => hprim i hcn (hdm hw)) hsubI
     · exact island_eq (hK _) (hKc _) (hKf _) hcn (hI d).2.1 hdm hsubI ⟨z, hz⟩ (himg i)
   have hcrit : ∃ i, fc c 0 ∈ K i := by rw [hfc0]; exact mem_iUnion.1 hcv
-  refine ⟨hInv, ?_⟩
+  refine ⟨n, q, L, N, xs, ys, ⟨hq, hsys, hmarks, hx, hy, hsame, hdist, fun i j δ h => hall i j δ h, hInv⟩, ?_⟩
   exact reach_all (by omega) hP₀ H.pieces.bounded H' hP' hR he hK (fun i => (hKn i).nonempty) hKc H.off hKd (fun d => (hI d).2.2.2.2) hfib hKI hcrit hsys hx hy hinvar hisl himg horb
 
 end

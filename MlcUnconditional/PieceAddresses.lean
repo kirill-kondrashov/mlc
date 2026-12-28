@@ -11,6 +11,7 @@ A piece of the time `T` is an arc between two islands of the time `T` whose imag
 * `Frame`: a primitive cycle, an invariant system and a cut of order `N`.
 * **`Frame.sided`**: for `T ≤ N + 1` the images of the two islands of a piece are on one side of the cut at all times.
 * **`Frame.lift_unique`**: a lift of a path between different bushes under `f^T` is determined by the sides in its address.
+* **`Frame.width_lift_le`**: the pieces with given sides that belong to one class have together at most the width of this class.
 * **`Frame.width_fits_le`**: the pieces with given sides whose last image leaves a given bush have together at most the width of the classes of the system at this bush.
 -/
 
@@ -24,10 +25,6 @@ open MLC.Tiles MLC.Quadratic
 noncomputable section
 
 variable {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ} {p : ℕ} {e : ZMod p → Fin k}
-
-/-- The path `γ` from `K i` to `K j` is in the class `a` of the system, in one of the two directions. -/
-def SysClass (P : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (a : α) (i j : Fin k) (γ : ℝ → ℂ) : Prop :=
-  (h a = i ∧ h' a = j ∧ SameLifts P (Pa i) (Pa j) γ (arcPath P xs ys a)) ∨ (h' a = i ∧ h a = j ∧ SameLifts P (Pa i) (Pa j) γ (rev (arcPath P xs ys a)))
 
 /-- A primitive cycle with an invariant system and a cut; `e` numbers the bushes along the cycle, from the bush over `c`, which is `e 1`. -/
 structure Frame (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (next : Fin k → Fin k) (xs ys : α → ℝ) (h h' : α → Fin k) (E : Set ℂ) (N : ℕ) (U : Bool → Set ℂ) (e : ZMod p → Fin k) : Prop where
@@ -220,71 +217,86 @@ end Frame
 def pieceFam (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (U : Bool → Set ℂ) (e : ZMod p → Fin k) (T : ℕ) {k' : ℕ} (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (w : Address p) : Set (Set ℂ) :=
   {S | ∃ (d d' : Fin k') (β : ℝ → ℂ) (a : α), Bridge ((fc c)^[T] ⁻¹' Y) (I d) (I d') β ∧ S = β '' Ioo 0 1 ∧ SysClass P Pa xs ys h h' a (b d) (b d') ((fc c)^[T] ∘ β) ∧ HasAddr (fc c) (K ∘ e) U T (I d, I d') w}
 
+/-- The pieces of the time `T` with the sides `v` whose images are in the class `a` of the system, in the direction of the class. -/
+def liftFam (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (U : Bool → Set ℂ) (e : ZMod p → Fin k) (T : ℕ) {k' : ℕ} (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (a : α) (v : List Bool) : Set (Set ℂ) :=
+  {S | ∃ (d d' : Fin k') (β : ℝ → ℂ) (w : Address p), Bridge ((fc c)^[T] ⁻¹' Y) (I d) (I d') β ∧ S = β '' Ioo 0 1 ∧ b d = h a ∧ b d' = h' a ∧ SameLifts P (Pa (h a)) (Pa (h' a)) ((fc c)^[T] ∘ β) (arcPath P xs ys a) ∧ HasAddr (fc c) (K ∘ e) U T (I d, I d') w ∧ w.1 = v}
+
+lemma _root_.MLC.Tiles.HasAddr.swap {f : ℂ → ℂ} {C : ZMod p → Set ℂ} {T : ℕ} : ∀ {A B : Set ℂ} {w : Address p}, HasAddr f C U T (A, B) w → HasAddr f C U T (B, A) (w.1, w.2.2, w.2.1) := by
+  induction T with
+  | zero => exact fun h => ⟨h.1, h.2.2, h.2.1⟩
+  | succ T ih =>
+    rintro A B w ⟨σ, w', rfl, ⟨h1, h2⟩, h3⟩
+    exact ⟨σ, (w'.1, w'.2.2, w'.2.1), rfl, ⟨h2, h1⟩, ih h3⟩
+
+/-- **The width of the pieces of one class with given sides.** -/
+theorem Frame.width_lift_le (X : Frame c Y P K Pa next xs ys h h' E N U e) {T k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (L : Level c Y P K T I b P' Pa') {a : α} (ha : h a ≠ h' a) (v : List Bool) :
+    width (liftFam c Y P K Pa xs ys h h' U e T I b a v) ≤ pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a) := by
+  obtain ⟨E', z', H'⟩ := L.holed
+  have hf : Continuous (fc c)^[T] := (continuous_fc' c).iterate _
+  rcases (liftFam c Y P K Pa xs ys h h' U e T I b a v).eq_empty_or_nonempty with h0 | ⟨S₀, d₀, d₀', β₀, w₀, g1, -, l1, l2, g3, g4, g5⟩
+  · rw [h0]
+    have : width (∅ : Set (Set ℂ)) = 0 := by simpa using width_biUnion_le (∅ : Finset ℕ) fun _ => (∅ : Set (Set ℂ))
+    rw [this]; exact zero_le
+  have g3' := g3
+  rw [← l1, ← l2] at g3
+  obtain ⟨β₀', p1, p2, p3⟩ := exists_lifted_path (b := b) X.dom H' L.dom X.ring X.cyc.compact X.cyc.nonempty hf L.eq L.fib g1.isPath (L.image_path g1.isPath) g3
+  refine (width_mono ?_).trans ((width_class_le L.dom (H'.ringCov d₀) (H'.ringCov d₀') g1.isPath).trans ((pathWidth_le_of_cover X.dom L.dom hf L.eq (H'.compact _) (H'.compact _) (H'.nonempty _) (H'.nonempty _) (L.maps d₀) (L.maps d₀') (X.ring _) (X.ring _) (H'.ringCov d₀) (H'.ringCov d₀') g1.isPath).trans (by rw [l1, l2, g3'.pathWidth_eq X.dom (X.ring _) (X.ring _)])))
+  -- all these pieces are in one class
+  rintro _ ⟨d, d', β, w, q1, rfl, m1, m2, q3, q4, q5⟩
+  refine ⟨β, q1.inj, ?_, Subset.rfl⟩
+  have m6 := q3
+  rw [← m1, ← m2] at m6
+  obtain ⟨β', r1, r2, r3⟩ := exists_lifted_path (b := b) X.dom H' L.dom X.ring X.cyc.compact X.cyc.nonempty hf L.eq L.fib q1.isPath (L.image_path q1.isPath) m6
+  have hu : ∀ t ∈ Ioo (0 : ℝ) 1, β' t = β₀' t := X.lift_unique ha T (H'.compact d) (H'.pieces.conn d) (H'.nonempty d) (H'.compact d') (H'.pieces.conn d') (H'.nonempty d') (H'.compact d₀) (H'.pieces.conn d₀) (H'.nonempty d₀) (H'.compact d₀') (H'.pieces.conn d₀') (H'.nonempty d₀') r1 p1
+    (m1 ▸ L.maps d) (m2 ▸ L.maps d') (l1 ▸ L.maps d₀) (l2 ▸ L.maps d₀') (fun t ht => (r3 t ht).trans (p3 t ht).symm) q4 g4 (q5.trans g5.symm)
+  have r4 := r1.congr hu
+  have hsame : ∀ {d d₀ : Fin k'} {β : ℝ → ℂ}, Tendsto (fun t => infDist (β t) (I d)) (𝓝[>] 0) (𝓝 0) → Tendsto (fun t => infDist (β t) (I d₀)) (𝓝[>] 0) (𝓝 0) → d = d₀ := fun {d d₀ β} h1 h2 => by
+    by_contra hne
+    exact not_disjoint_iff_nonempty_inter.2 (inter_nonempty_of_near (H'.compact d) (H'.nonempty d) (H'.compact d₀) (H'.nonempty d₀) h1 h2) (H'.disj _ _ hne)
+  obtain rfl := hsame r4.first p1.first
+  obtain rfl := hsame r4.last p1.last
+  exact (r2.congr_left hu).symm.trans L.dom.cov (H'.ringCov _) (H'.ringCov _) p2
+
+/-- A piece is a lift of a class, in one of the two directions. -/
+theorem Frame.exists_liftFam (X : Frame c Y P K Pa next xs ys h h' E N U e) {T k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (L : Level c Y P K T I b P' Pa') {w : Address p} {S : Set ℂ} (hS : S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b w) :
+    ∃ a, S ∈ liftFam c Y P K Pa xs ys h h' U e T I b a w.1 ∧ ((h a = e w.2.1 ∧ h' a = e w.2.2) ∨ (h' a = e w.2.1 ∧ h a = e w.2.2)) := by
+  obtain ⟨E', z', H'⟩ := L.holed
+  obtain ⟨d, d', β, a, h1, h2, h3, h4⟩ := hS
+  obtain ⟨m1, m2⟩ := h4.labels
+  have h5 : ∀ {d : Fin k'} {i : Fin k}, MapsTo (fc c)^[T] (I d) (K i) → b d = i := fun {d i} hm => by
+    obtain ⟨z, hz⟩ := H'.nonempty d
+    by_contra hne; exact disjoint_left.1 (X.cyc.disj _ _ hne) (L.maps d hz) (hm hz)
+  have e1 : b d = e w.2.1 := h5 m1
+  have e2 : b d' = e w.2.2 := h5 m2
+  rcases h3 with ⟨f1, f2, f3⟩ | ⟨f1, f2, f3⟩
+  · exact ⟨a, ⟨d, d', β, w, h1, h2, f1.symm, f2.symm, by rw [f1, f2]; exact f3, h4, rfl⟩, .inl ⟨f1.trans e1, f2.trans e2⟩⟩
+  · refine ⟨a, ⟨d', d, rev β, _, h1.reverse, by rw [h2, image_rev], f2.symm, f1.symm, ?_, h4.swap, rfl⟩, .inr ⟨f1.trans e1, f2.trans e2⟩⟩
+    have h6 := f3.reverse
+    rw [rev_rev] at h6
+    rw [f1, f2]; exact h6
+
 /-- **The width of the pieces with given sides that leave a given bush.** -/
 theorem Frame.width_fits_le (X : Frame c Y P K Pa next xs ys h h' E N U e) [Fintype α] {T k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (L : Level c Y P K T I b P' Pa') (w : List Bool × ZMod p) :
     width {S | ∃ v, Fits v w ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b v} ≤ ∑ a with h a = e w.2 ∨ h' a = e w.2, pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a) := by
   classical
-  obtain ⟨E', z', H'⟩ := L.holed
-  have hf : Continuous (fc c)^[T] := (continuous_fc' c).iterate _
-  -- the labels
-  have hlab : ∀ {v : Address p} {d d' : Fin k'}, Fits v w → HasAddr (fc c) (K ∘ e) U T (I d, I d') v → b d = e w.2 ∧ b d' ≠ b d := fun {v d d'} hv hd => by
-    obtain ⟨h1, h2⟩ := hd.labels
-    have h3 : ∀ {d : Fin k'} {i : Fin k}, MapsTo (fc c)^[T] (I d) (K i) → b d = i := fun {d i} hm => by
-      obtain ⟨z, hz⟩ := H'.nonempty d
-      by_contra hne; exact disjoint_left.1 (X.cyc.disj _ _ hne) (L.maps d hz) (hm hz)
-    have h4 : b d = e v.2.1 := h3 h1
-    have h5 : b d' = e v.2.2 := h3 h2
-    rw [h4, h5, hv.2.1]
-    exact ⟨rfl, fun he => hv.2.2 (X.bij.1 he)⟩
-  set 𝒲 : α → Set (Set ℂ) := fun a => {S | ∃ (v : Address p) (d d' : Fin k') (β : ℝ → ℂ), Fits v w ∧ Bridge ((fc c)^[T] ⁻¹' Y) (I d) (I d') β ∧ S = β '' Ioo 0 1 ∧ SysClass P Pa xs ys h h' a (b d) (b d') ((fc c)^[T] ∘ β) ∧ HasAddr (fc c) (K ∘ e) U T (I d, I d') v} with h𝒲
-  have hcov : {S | ∃ v, Fits v w ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b v} ⊆ ⋃ a ∈ Finset.univ.filter fun a => h a = e w.2 ∨ h' a = e w.2, 𝒲 a := by
-    rintro S ⟨v, hv, d, d', β, a, h1, h2, h3, h4⟩
-    refine mem_iUnion₂.2 ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, v, d, d', β, hv, h1, h2, h3, h4⟩
-    rw [← (hlab hv h4).1]
-    exact h3.imp (fun h => h.1) fun h => h.1
+  have hcov : {S | ∃ v, Fits v w ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b v} ⊆ ⋃ a ∈ Finset.univ.filter fun a => h a = e w.2 ∨ h' a = e w.2, {S | h a ≠ h' a ∧ S ∈ liftFam c Y P K Pa xs ys h h' U e T I b a w.1} := by
+    rintro S ⟨v, hv, hS⟩
+    obtain ⟨a, h1, h2⟩ := X.exists_liftFam L hS
+    have hne : e v.2.1 ≠ e v.2.2 := fun he => hv.2.2 ((X.bij.1 he).symm.trans hv.2.1)
+    rw [hv.1] at h1
+    refine mem_iUnion₂.2 ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, ?_, h1⟩
+    · rw [← hv.2.1]; exact h2.imp And.left And.left
+    · rcases h2 with ⟨f1, f2⟩ | ⟨f1, f2⟩
+      · rw [f1, f2]; exact hne
+      · rw [f1, f2]; exact hne.symm
   refine (width_mono hcov).trans ((width_biUnion_le _ _).trans (Finset.sum_le_sum fun a _ => ?_))
-  rcases (𝒲 a).eq_empty_or_nonempty with h0 | ⟨S₀, v₀, d₀, d₀', β₀, hv₀, g1, -, g3, g4⟩
-  · rw [h0]
+  by_cases ha : h a = h' a
+  · have h0 : {S | h a ≠ h' a ∧ S ∈ liftFam c Y P K Pa xs ys h h' U e T I b a w.1} = ∅ := eq_empty_of_forall_notMem fun S hS => hS.1 ha
+    rw [h0]
     have : width (∅ : Set (Set ℂ)) = 0 := by simpa using width_biUnion_le (∅ : Finset ℕ) fun _ => (∅ : Set (Set ℂ))
     rw [this]; exact zero_le
-  obtain ⟨l1, l2⟩ := hlab hv₀ g4
-  -- the path below, in the direction of the pieces
-  obtain ⟨τ, t1, t2, t3⟩ : ∃ τ : ℝ → ℂ, SameLifts P (Pa (b d₀)) (Pa (b d₀')) ((fc c)^[T] ∘ β₀) τ ∧ pathWidth Y (K (b d₀)) (K (b d₀')) τ = pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a) ∧
-      ∀ (d d' : Fin k') (β : ℝ → ℂ), b d = b d₀ → b d' ≠ b d → SysClass P Pa xs ys h h' a (b d) (b d') ((fc c)^[T] ∘ β) → b d' = b d₀' ∧ SameLifts P (Pa (b d₀)) (Pa (b d₀')) ((fc c)^[T] ∘ β) τ := by
-    rcases g3 with ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩
-    · refine ⟨_, e3, by rw [e1, e2], fun d d' β hd hd' hs => ?_⟩
-      rcases hs with ⟨f1, f2, f3⟩ | ⟨f1, f2, f3⟩
-      · have : b d' = b d₀' := f2.symm.trans e2
-        rw [hd, this] at f3; exact ⟨this, f3⟩
-      · exact absurd (f2.symm.trans (e1.trans hd.symm)) hd'
-    · refine ⟨_, e3, by rw [← e1, ← e2, pathWidth_rev], fun d d' β hd hd' hs => ?_⟩
-      rcases hs with ⟨f1, f2, f3⟩ | ⟨f1, f2, f3⟩
-      · exact absurd (f2.symm.trans (e1.trans hd.symm)) hd'
-      · have : b d' = b d₀' := f2.symm.trans e2
-        rw [hd, this] at f3; exact ⟨this, f3⟩
-  obtain ⟨β₀', p1, p2, p3⟩ := exists_lifted_path (b := b) X.dom H' L.dom X.ring X.cyc.compact X.cyc.nonempty hf L.eq L.fib g1.isPath (L.image_path g1.isPath) t1
-  refine (width_mono ?_).trans ((width_class_le L.dom (H'.ringCov d₀) (H'.ringCov d₀') g1.isPath).trans ((pathWidth_le_of_cover X.dom L.dom hf L.eq (H'.compact _) (H'.compact _) (H'.nonempty _) (H'.nonempty _) (L.maps d₀) (L.maps d₀') (X.ring _) (X.ring _) (H'.ringCov d₀) (H'.ringCov d₀') g1.isPath).trans (by rw [t1.pathWidth_eq X.dom (X.ring _) (X.ring _), t2])))
-  -- all these pieces are in one class
-  rintro _ ⟨v, d, d', β, hv, q1, rfl, q3, q4⟩
-  refine ⟨β, q1.inj, ?_, Subset.rfl⟩
-  obtain ⟨m1, m2⟩ := hlab hv q4
-  obtain ⟨m3, m4⟩ := t3 d d' β (m1.trans l1.symm) m2 q3
-  have m5 : b d = b d₀ := m1.trans l1.symm
-  have m6 := m4
-  rw [← m3, ← m5] at m6
-  obtain ⟨β', r1, r2, r3⟩ := exists_lifted_path (b := b) X.dom H' L.dom X.ring X.cyc.compact X.cyc.nonempty hf L.eq L.fib q1.isPath (L.image_path q1.isPath) m6
-  have hu : ∀ t ∈ Ioo (0 : ℝ) 1, β' t = β₀' t := X.lift_unique (Ne.symm l2) T (H'.compact d) (H'.pieces.conn d) (H'.nonempty d) (H'.compact d') (H'.pieces.conn d') (H'.nonempty d') (H'.compact d₀) (H'.pieces.conn d₀) (H'.nonempty d₀) (H'.compact d₀') (H'.pieces.conn d₀') (H'.nonempty d₀') r1 p1
-    (m5 ▸ L.maps d) (m3 ▸ L.maps d') (L.maps d₀) (L.maps d₀') (fun t ht => (r3 t ht).trans (p3 t ht).symm) q4 g4 (hv.1.trans hv₀.1.symm)
-  have r4 := r1.congr hu
-  have hsame : ∀ {d d₀ : Fin k'}, Tendsto (fun t => infDist (β₀' t) (I d)) (𝓝[>] 0) (𝓝 0) → Tendsto (fun t => infDist (β₀' t) (I d₀)) (𝓝[>] 0) (𝓝 0) → d = d₀ := fun {d d₀} h1 h2 => by
-    by_contra hne
-    exact not_disjoint_iff_nonempty_inter.2 (inter_nonempty_of_near (H'.compact d) (H'.nonempty d) (H'.compact d₀) (H'.nonempty d₀) h1 h2) (H'.disj _ _ hne)
-  have hsame' : ∀ {d d₀ : Fin k'}, Tendsto (fun t => infDist (rev β₀' t) (I d)) (𝓝[>] 0) (𝓝 0) → Tendsto (fun t => infDist (rev β₀' t) (I d₀)) (𝓝[>] 0) (𝓝 0) → d = d₀ := fun {d d₀} h1 h2 => by
-    by_contra hne
-    exact not_disjoint_iff_nonempty_inter.2 (inter_nonempty_of_near (H'.compact d) (H'.nonempty d) (H'.compact d₀) (H'.nonempty d₀) h1 h2) (H'.disj _ _ hne)
-  obtain rfl := hsame r4.first p1.first
-  obtain rfl := hsame' r4.last p1.last
-  exact (r2.congr_left hu).symm.trans L.dom.cov (H'.ringCov _) (H'.ringCov _) p2
+  · refine (width_mono ?_).trans (X.width_lift_le L ha w.1)
+    exact fun S hS => hS.2
 
 end
 

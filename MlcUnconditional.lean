@@ -99,6 +99,9 @@ import MlcUnconditional.CutWalks
 import MlcUnconditional.PieceAddresses
 import MlcUnconditional.GoodWalks
 import MlcUnconditional.PrimitiveFrame
+import MlcUnconditional.UniqueClass
+import MlcUnconditional.OwnLift
+import MlcUnconditional.FlowerWidth
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -215,6 +218,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CornerRay.lean`, `OuterRays.lean` | a hole that can be reached from outside without crossing a system of arcs is joined to infinity by a ray off the system; so **at a primitive level there is a ray at every small Julia set that does not cross the wide classes**; import nothing of the external project |
 | `RayLifts.lean`, `PrimCycle.lean`, `SystemSides.lean` | **one cut for all times at a primitive level**: the ray at the bush over `c`, lifted `N` times, cuts the plane, and the two islands at the ends of a piece of any time `n ≤ N + 1` whose image is in a class of the invariant system are on one side of the preimage of this cut, although the piece may cross it; import nothing of the external project |
 | `CutWalks.lean`, `PieceAddresses.lean`, `GoodWalks.lean`, `PrimitiveFrame.lean` | so the pieces of a good arc form a walk with steady sides, a lift is determined by the sides in its address, and **the good arcs between bushes of different flowers are narrow**; all hypotheses hold for the stable system of a primitive level of `z² + c`; import nothing of the external project |
+| `UniqueClass.lean`, `OwnLift.lean` | at a primitive level the system of wide classes contains **no loops and at most one class for two bushes**, since every bush can be reached; and **no class of arcs is its own lift**: a holomorphic self-map of the half plane that does not decrease the angles at which two disjoint intervals are seen is the identity; import nothing of the external project |
+| `FlowerWidth.lean` | **the series law inside the flowers**: a good arc between two bushes of one flower contains a narrow arc between them or two disjoint pieces in one tile, so all these arcs together have at most a quarter of the width of the classes in the flowers, up to twice the width of the other classes and a constant; imports nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -480,6 +485,14 @@ end MLC
 #print axioms MLC.Waves.Frame.exists_walk
 #print axioms MLC.Waves.Frame.width_good_le
 #print axioms MLC.Waves.PrimCycle.exists_frame
+#print axioms MLC.Waves.same_of_reach
+#print axioms MLC.Waves.no_loop_of_reach
+#print axioms MLC.Waves.IsWideSystem.unique
+#print axioms MLC.Waves.eq_id_of_gauges
+#print axioms MLC.Waves.no_own_lift
+#print axioms MLC.Waves.Frame.width_own_le
+#print axioms MLC.Waves.Frame.width_two_le
+#print axioms MLC.Waves.Frame.width_flower_le
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

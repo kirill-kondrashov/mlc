@@ -19,13 +19,14 @@ The mathematics is written first in the long preprint [`../independent/main.pdf`
 
 Done (version 17): **one cut for all times** (Section 10, "One cut for all times"; `RayLifts`, `PrimCycle`, `SystemSides`, `CutWalks`, `PieceAddresses`, `GoodWalks`, `PrimitiveFrame`): a ray lifted `N` times gives one set `E`, and `Level.same_side` shows that the islands of every piece of the time `n ≤ N + 1` are on one side of its preimage. So the sides are steady with no further argument: neither the corners nor `settled_family` are needed at primitive levels. `Frame.width_good_le`: good arcs between different flowers are narrow. `PrimCycle.exists_frame`: all hypotheses hold for the stable system.
 
-The rest of the way for primitive levels is short on paper (Section 12, "Primitive levels"), and has no diagonals and no tiles. To formalize, in this order:
+Done (version 18): `lem:onepair` (`UniqueClass`), `lem:ownlift` (`OwnLift`), `prop:twopieces` (`FlowerWidth`, `Frame.width_flower_le`). `IsWideSystem` in `StableReach.lean` bundles the output of the stable system.
 
-1. `lem:ownlift`: no class is its own lift under `f^p`. In the half plane: the lift `j` of the inclusion maps the collars of two marks into themselves, so `arg j ≤ arg` in the coordinate of each mark (Phragmén and Lindelöf in a strip, in Mathlib), and Schwarz and Pick for the nearest points of two geodesics.
-2. `cor:outer` at primitive levels: no loops, and one class for two bushes; from `loop_encloses`, `sameClass_of_component` and the rays.
-3. `lem:twopieces`, from `exists_essential`, `tileOf_congr`, `Frame.lift_unique`; then the sum over the classes with `sum_sq_mul_width_le`.
-4. `lem:sum` with `sum_pathWidth_le_vertical`; `lem:widths` (c) is only in the literature so far.
-5. `prop:vertical` with `Covering.exists_tests_domains`; then `prop:primitive` and its corollary for `f_c`.
+The rest of the way for primitive levels, on paper in Section 12, "Primitive levels" (no diagonals, no tiles, no annular covers, `lem:widths` is not used):
+
+1. `lem:firstpieces`: `m_i ≤ 2 m_j + V + C(p)`, from the first piece of an arc and `Frame.width_lift_le` (two lifts at most: the sides of a lift that starts at `K i`).
+2. `thm:primitive`: `max m_i ≤ C₁ max V_{t₁}(i) + C(p)`. The ingredients in Lean: `sum_pathWidth_le_vertical` (loss), `width_bad_green` (arcs that are not good), `width_good_le` (outside the flowers), `width_flower_le` (inside), `no_own_lift` and `IsWideSystem.unique` for its hypotheses.
+3. `lem:disc`: a disc around a bush from a metric (length and area, no hyperbolic geometry).
+4. `prop:primitive` with `Covering.exists_tests_domains`.
 
 After that: the satellite levels (Theorem `thm:dichotomy`, the gap in Remark `rem:trivial`) and the horizontal part of linear amplification.
 
