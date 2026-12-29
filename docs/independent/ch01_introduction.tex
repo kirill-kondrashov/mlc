@@ -45,7 +45,7 @@ Section~\ref{ssec:changing}.
 \subsection{Partial results for primitive and satellite types}\label{ssec:literature}
 For primitive renormalizations, results cover bounded combinatorics~\cite{Kahn06},
 the decoration and molecule conditions~\cite{KL08}, elephant eyes with
-$p=q+O(1)$~\cite{KL26}, and parabolically bounded combinatorics~\cite{KKL26}.
+$p=q+O(1)$~\cite{KL26}, and parabolically bounded prime primitive types~\cite{KKL26} (see the dependency noted in Section~\ref{ssec:transfer}).
 Dudko and Lyubich~\cite{DL23} cover bounded type, including satellite
 nests with bounded denominators. For the unbounded satellite case and
 the neighbourhood of the main molecule see the questions in
@@ -55,7 +55,7 @@ Our gap theorem (Theorem~\ref{thm:gap}) applies to sufficiently large
 jumps of puzzle periods of either type, with an implicit threshold.
 
 \paragraph{An independent satellite estimate.}
-For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets.
+For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets. Theorem~\ref{thm:fibercases} transfers shrinking through the fiber without asserting a rate for copies by rays.
 
 This estimate distinguishes growth relative to the preceding denominator from growth relative to the whole period. For example take $d_{j+1}=d_j^2$ and $N_j=d_1\cdots d_{j-1}$. Then $N_j=d_j/d_1$, so $\log(d_j)/N_j\to0$. Thus the exponential test of~\cite[Theorem 1(2)]{Lev11} misses this sequence. Conversely, neither that test nor the one-entry case above treats the sequence $d_j=j+2$. These are tests of sufficient conditions only.
 
@@ -84,7 +84,7 @@ Theorem~\ref{thm:fiberidentity} (\stP{} using \stD{} inputs)
 identifies its diameter with the infimum of the diameters of the
 copies by rays at $c$. Theorem~\ref{thm:corefibers} proves the
 equivalence with MLC. The assertion for every core parameter in
-\eqref{eq:corefibers} remains open in this proof.
+\eqref{eq:corefibers} remains open in this proof. Theorem~\ref{thm:fibercases} covers bounded classical combinatorics and two growth conditions from the literature, including finite tunings. Corollary~\ref{cor:fiberqc} describes the obstruction on a single impression.
 
 \paragraph{The series approach for all types.}
 \stL{} Theorem~\ref{thm:seriescriterion} reduces MLC to finding copies

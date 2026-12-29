@@ -180,3 +180,156 @@ implication follows from \cite[Corollary 3.6]{SchF}.
 The impression formulation follows from Corollary~\ref{cor:fiberangles}
 and the containment of each impression in a fiber.
 \end{proof}
+
+\subsection{Where a failure of rigidity would occur}\label{ssec:fiberlc}
+\begin{lemma}[Local connectivity along a fiber, \stP{} using \stD{} inputs]\label{lem:fiberlc}
+Suppose $c$ has arbitrarily large puzzle periods. If $M$ is locally
+connected at each point of $F(c)\cap\partial M$, then $F(c)=\{c\}$.
+\end{lemma}
+\begin{proof}
+Fix an impression meeting $F(c)$. It lies in $F(c)$. Write
+$w_0=2\pi i\theta$ for a lift of its angle and
+$D_r=B(w_0,r)\cap\{\Ree w>0\}$. The function $Z$ is univalent on
+$D_1$ and has bounded image there. For the image $\gamma_r$ of the
+open semicircle of radius $r$ in the right half-plane, let $L(r)$
+denote its length. Cauchy--Schwarz in the angular variable gives
+\[
+ \int_0^1 L(r)^2\,\frac{dr}{r}
+ \le \pi\int_{D_1}|Z'(w)|^2\,dA(w)
+ =\pi\area Z(D_1)<\infty .
+\]
+Choose $r_j\downarrow0$ with $L(r_j)$ finite and tending to zero.
+Finite length gives endpoints in $\partial M$ by continuity of the
+potential. They may coincide. Passing to a subsequence, the closed
+arcs converge to a point $p\in I(\theta)$.
+
+Fix $\varepsilon>0$. Local connectivity at $p$ gives a connected
+relative neighbourhood of $p$ in $M$ whose closure $E$ lies in
+$B(p,\varepsilon)$. For all large $j$ this closure contains both
+endpoints and the closed arc lies in the same ball. Put
+$T=E\cup\overline{\gamma_{r_j}}$. The bounded open set $U=Z(D_{r_j})$
+misses $M\cup T$ and has boundary in $M\cup T$. Indeed, a boundary
+limit in the exterior has a preimage on the semicircle by compactness
+of $\overline{D_{r_j}}$ and positivity of its limiting potential.
+
+If $x\in U$ were outside the closed ball, take $y$ sufficiently far
+away. The set $M$ does not separate them by fullness, and $T$ does
+not separate them since both lie outside the ball. As $M\cap T=E$
+is connected, Janiszewski's theorem gives the same conclusion for
+$M\cup T$, contradicting the boundary property of $U$. Thus
+$I(\theta)\subset\overline U\subset\overline{B(p,\varepsilon)}$.
+Letting $\varepsilon$ decrease proves $I(\theta)=\{p\}$.
+Apply Corollary~\ref{cor:fiberangles}.
+\end{proof}
+
+\begin{corollary}[An obstruction on one impression, \stP{} using \stD{} inputs]\label{cor:fiberqc}
+If \eqref{eq:corefibers} fails at $c$, there is an irrational
+impression in $F(c)$ containing a point of failure of local connectivity
+and uncountably many pairwise non-qc-conjugate parameters with the
+same rational ray landing pattern in the dynamical plane.
+\end{corollary}
+\begin{proof}
+Take the nondegenerate impression from Corollary~\ref{cor:fiberangles}.
+The semicircle argument shows that $M$ cannot be locally connected
+at the resulting point $p$. The impression is connected as the
+intersection of the nested compact connected sets
+$\overline{Z(D_{1/j})}$, hence uncountable by taking distances from $p$.
+The common landing pattern follows from \cite[Proposition 7.4]{SchF},
+since fibers on closures of hyperbolic components are trivial.
+If two distinct parameters in the impression were qc conjugate in
+the sense of Section~13, Lemma~\ref{lem:family} would give a
+nonconstant holomorphic family through them with image in $M$,
+since conjugacy preserves boundedness of the critical orbit.
+The open mapping theorem would put both in the interior, whereas
+the impression lies in $\partial M$.
+\end{proof}
+
+\subsection{Transferring classical rigidity}\label{ssec:transfer}
+\begin{proposition}[Classical nests, \stP{} using \stD{} inputs]\label{prop:transfer}
+Let $c\in M$. Every classical little Mandelbrot set containing $c$
+and every closed rational wake containing $c$ contains $F(c)$.
+In particular, if $c$ is the only point of $M$
+common to a collection of these sets, then $F(c)=\{c\}$.
+If $c$ has arbitrarily large puzzle periods it also suffices that
+$M$ be locally connected at every boundary point of $M$ in that
+common intersection.
+\end{proposition}
+\begin{proof}
+A closed rational wake containing $c$ contains $F(c)$, since its
+bounding pair separates $c$ from every parameter outside the wake
+unless $c$ is the landing point, in which case its fiber is trivial.
+By \cite[Proposition 4.5]{CS} (\stD{}), a proper classical copy $L$
+is obtained from its closed parabolic wake intersected with $M$ by
+deleting open Misiurewicz wakes. For any deleted wake the two
+adjacent rays bounding it land at a Misiurewicz point $b$. If $c=b$
+we are done. Otherwise this rational pair separates $c$ from every
+parameter in the deleted wake. Hence $F(c)\subset L$, as also in
+\cite[Theorem 3.1 and proof of Corollary 3.2]{SchR}. Intersect the inclusions
+and, in the last case, apply Lemma~\ref{lem:fiberlc}.
+\end{proof}
+
+\begin{theorem}[Classes with trivial fibers, \stP{} using \stD{} inputs]\label{thm:fibercases}
+Each of the following conditions implies $F(c)=\{c\}$.
+\begin{enumerate}
+\item $c$ is a Feigenbaum parameter of bounded renormalization
+combinatorics in the sense of \cite{DL23}.
+\item $c$ is infinitely polynomial-like renormalizable with satellite
+itinerary in $\mathrm{QG}_N$ of \cite[Theorem D]{CS}, for the
+threshold there.
+\item There are simple renormalizations of periods $n_m\uparrow\infty$
+with separating fixed point rotation numbers $p_m/q_m\in(-1/2,1/2]$
+in lowest terms, and
+\[
+ \limsup_m\frac{\log |p_m|}{n_m}>0 .
+\]
+For a sequence of satellite renormalizations one may replace $|p_m|$
+by $q_m$.
+\end{enumerate}
+The conclusion persists under any finite sequence of tunings.
+At any resulting parameter with arbitrarily large puzzle periods,
+all copies by rays shrink as their periods tend to infinity.
+\end{theorem}
+\begin{proof}
+In the first case the classical nest has intersection $\{c\}$ by
+\cite[Theorem B and the discussion before Theorem D]{DL23}.
+In the second case the successive prefixes specify nested little
+copies by inverse straightening \cite[\S4.3]{CS}. Any two points in
+their intersection have distance at most $C\lambda^n$ for every
+$n$, with $0<\lambda<1$, by \cite[Theorem D]{CS}. This includes
+rotations $\pm1/d_j$ with $d_1\ge N$ and $d_{j+1}\ge d_j^2$.
+In the third case use the proof of \cite[Theorem 1, \S3.2]{Lev11}.
+The sets $L(O_{n_m})$ there are intersections of $M$ with closed
+rational wakes containing $c$, and Levin proves that their intersection
+$S$ is a singleton. Proposition~\ref{prop:transfer} now applies in
+all three cases. Tuning preserves triviality by
+\cite[Corollary 3.2]{SchR}. The last assertion follows from
+Theorem~\ref{thm:fiberidentity}, without any comparison of the two
+period scales.
+\end{proof}
+
+\paragraph{Families with local connectivity throughout an itinerary.}
+For a sequence of classical tuning maps $\tau_j$ put
+$L_n=\tau_1\circ\cdots\circ\tau_n(M)$. If $c\in\bigcap_n L_n$,
+then every $x\in F(c)$ belongs to every $L_n$. Indeed this is
+Proposition~\ref{prop:transfer}. Applying the first $j$ inverse
+tunings puts $x$ in $\tau_{j+1}(M)$ for each $j$. Thus the same
+successive simple renormalizations are prescribed by straightening
+\cite[Definition 2.2 and Theorem 2.3]{SchR}. Rational attachment
+points already have trivial fibers. Consequently for $c$ of
+arbitrarily large puzzle periods, a theorem giving local connectivity
+at all parameters of this itinerary suffices by Lemma~\ref{lem:fiberlc}.
+
+For example, for prime primitive types with beau bounds and bounded
+puzzle Teichm\"uller diameter this uses \cite[Theorem B]{KKL26}.
+The extension to parabolically bounded prime primitive families
+uses Theorem C there. Its deduction invokes a bound for parabolic
+tails attributed in \cite[\S1.1]{KKL26} to \emph{Elephant puzzles},
+listed there as work in preparation. This application depends on
+that additional input.
+
+\paragraph{Remaining assertion.}
+Outside the cases covered above one still has to exclude the
+impression of Corollary~\ref{cor:fiberqc} at every remaining core
+parameter. For instance, countably many qc conjugacy classes on
+each such impression would suffice. The restriction to at most
+two angles supplies no such bound on the parameters in one impression.
