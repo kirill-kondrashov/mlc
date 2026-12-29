@@ -106,6 +106,42 @@ Let $t=t_0+T+\vartheta p$, so $t+p\le t_1$. By Lemmas~\ref{lem:sum}, \ref{lem:ou
 \[\sum_{e\text{ side}}w_t(e)\ge\frac p4K-C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK-C(p),\]
 where for the diagonals we use $t-p\ge t_0+T$. There are at most $p$ sides. For a side $e$ let $\mu(e)=\sum_r\mu_r^t(e)$ over the multiples $r\le\vartheta p$ of $p$. By Lemma~\ref{lem:conservation}, with $t-r$ in place of $t$, the sum of $\mu(e)$ over all sides is at most $C\vartheta(\delta_1+\frac1{h+1})pK+C(p)$. Let $\delta_2=\delta/12$. The number of the sides with $\mu(e)>\delta_2K$ is at most $\frac{C\vartheta}{\delta_2}(\delta_1+\frac1{h+1})p+\frac{C(p)}{\delta_2K}$, and each of them has $w_t(e)\le K+C$. If $\delta_1$ is small and $h$ is large, depending on $\delta$ and $\vartheta$, and $K\ge K_0(p)$, they carry together at most $\frac p{100}K$. So the other sides carry at least $\frac p5K$, and one of them has $w_t(e)\ge K/6$ and $\mu(e)\le\delta_2K\le\frac\delta2w_t(e)$. For this $e$ all $x\in J_t(e)$, except a set of measure at most $\frac\delta2w_t(e)+C(p)\le\delta w_t(e)$, give arcs that are good and have one essential piece at all times $r\le\vartheta p$, $p\mid r$. The image of this piece belongs to a class of $\mathcal A$ from $C_{a+r}=C_a$ to $C_{b+r}=C_b$. There is only one such class, so it is $e$. This is (S). \qed
 
+\subsection{One flower, without vertical arcs}\label{ssec:oneflower}
+The vertical arcs are an assumption at satellite levels (Section~\ref{ssec:settle}). For the simplest satellite level we show that the classes that block a bush lose their width. Nothing is assumed about vertical arcs.
+
+\emph{Setting.} Let $g$ have a repelling fixed point $\alpha$ at which $p\ge3$ rays land that are permuted cyclically, and let the bushes $C_a$, $a\in\Z/p$, be in the $p$ sectors at $\alpha$, one in each, off $\alpha$, with $0\in C_0$. This is the case if the first level of $g$ is satellite with $p$ petals and the $C_a$ are the bushes of the next level. In the sector of $C_a$ let $v_a$ be an arc from $C_a$ to $\partial D_0$; all such arcs are homotopic in the sector, with ends that slide. The set $\Omega=D_0\setminus\bigcup_a(C_a\cup v_a)$ is a disc that contains $\alpha$. For a class $e\in\mathcal A$ let $k(e)$ be the least number of intersections of its arcs with $\bigcup_av_a$. Let $x_a$ be the loop at $\alpha$ that goes once around $C_a$; it crosses $v_a$ once. An arc of $e$ gives a reduced word in the $x_a^{\pm1}$. The class $e$ has simple arcs, and a simple arc does not go twice around one $C_a$ in succession. So every syllable $x_a^m$ of the word has $m=\pm1$, and $k(e)$ is the number of its syllables. A bush $C_a$ is accessible for all classes with $k(e)=0$, by $v_a$. For $t\ge t_0$ put
+\[S_j(t)=\sum_{e\in\mathcal A}(k(e)+1)^j\,w_t(e),\quad j=0,1,2,\qquad B(t)=\sum_{k(e)\ge1}w_t(e).\]
+\begin{proposition}[\stP]\label{prop:oneflower}
+There is a constant $C_{\mathcal A}$ that depends on $p$ and the numbers $k(e)$, $e\in\mathcal A$, such that for $t\ge t_0$
+\[S_2(t+p)\le\tfrac12\bigl(S_2(t)+S_1(t)\bigr)+C_{\mathcal A} .\]
+Let $k^*$ be the largest $k(e)$. Then for $h\ge1$
+\[3B(t+hp)\le\bigl(\tfrac34\bigr)^h(k^*+1)^2S_0(t)+\sum_aV_{t+hp}(a)+5\,C_{\mathcal A}.\]
+\end{proposition}
+\begin{proof}
+\emph{The central tile.} The components of $g^{-p}(\Omega)$ are discs that $g^p$ maps homeomorphically onto $\Omega$. Let $\Omega'$ be the one that contains $\alpha$. It touches one island $I_a$ of the time $p$ of each label. Near $\alpha$ the map $g^p$ keeps every sector, so $I_a$ is the island that contains $C_a$. The orbit $C_a,\dots,C_{a+p-1}$ passes $C_0$ once, so $g^p$ has degree $2$ at $I_a$, and two different tiles meet at $I_a$. Hence a path in $D_p\setminus g^{-p}(\mathcal C)$ that leaves $\Omega'$ across a lift of $v_a$ enters another tile.
+
+\emph{Segments.} Let $e'\in\mathcal A$ have $k'=k(e')$, and let $\varepsilon'$ be an arc of $e'$ with $k'$ intersections with the $v_a$. They cut it into $k'+1$ segments in $\Omega$. For a lift $\beta$ of $\varepsilon'$ under $g^p$ let $\lambda(\beta)$ be the number of the segments of $\varepsilon'$ whose lift in $\beta$ is in $\Omega'$. Every segment has exactly one lift in $\Omega'$, so
+\[\sum_\beta\lambda(\beta)=k'+1 .\]
+Two consecutive segments of $\varepsilon'$ do not both have their lifts in $\beta$ in $\Omega'$, by what was said about $I_a$. So $\lambda(\beta)\le\frac{k'+2}2$, and
+\begin{equation}\label{eq:lambda}
+\sum_\beta\lambda(\beta)^2\le\tfrac12(k'+2)(k'+1)=\tfrac12\bigl((k'+1)^2+(k'+1)\bigr).
+\end{equation}
+
+\emph{The word of a chain.} Let $\gamma$ be an arc of $e\in\mathcal A$ that is good at the time $p$, with the pieces $\beta_1,\dots,\beta_n$ that are not trivial. Replace every $\beta_i$ by a homotopic lift of an arc $\varepsilon'$ as above, and every trivial piece by a path in its island. We get a path $\gamma'$ in the class of $e$ in $D_0\setminus\mathcal C$, not necessarily simple. Let $N=\sum_i\lambda(\beta_i)$ be the number of its segments in $\Omega'$. The components of $D_0\setminus(\Omega'\cup\bigcup_aI_a)$ that touch $\Omega'$ are behind the $I_a$. So between two consecutive segments in $\Omega'$ the path $\gamma'$ is in the union $X_a$ of one $I_a$ and what is behind it. $X_a$ contains no other bush, so this part gives a power $x_a^m$, $m\in\Z$, and so does the part of $\gamma'$ before the first and after the last segment, up to a slide of the end on the bush. Hence the word of $e$ is a product of at most $N-1$ such powers. After reduction it has at most $N-1$ syllables, that is
+\begin{equation}\label{eq:segments}
+k(e)+1\le\sum_i\lambda(\beta_i) .
+\end{equation}
+
+\emph{Supply and demand.} For every $e'\in\mathcal A$ and every lift $\beta$ of $e'$ with $\lambda(\beta)>0$ take a metric $\rho_\beta$ that is admissible for the paths of the class of $\beta$ in $D_{t+p}\setminus g^{-p}(\mathcal C)$, with $\int\rho_\beta^2\le w_t(e')+C$; this is possible by Lemma~\ref{lem:pieces}(b). Let $\rho^2=\sum_\beta\lambda(\beta)^2\rho_\beta^2$. For the good arcs $\gamma$ of $e$ we get $\int_\gamma\rho\ge\sum_i\lambda(\beta_i)\ge k(e)+1$, since the pieces are disjoint. The arcs of different $e$ live in disjoint sets, up to a bounded width. So as in Theorem~\ref{thm:supply}
+\[\sum_e(k(e)+1)^2w_{t+p}(e)\le\sum_{e'}\sum_\beta\lambda(\beta)^2\,w_t(e')+C_{\mathcal A},\]
+where the arcs that are not good are in the constant. With \eqref{eq:lambda} this is the first assertion.
+
+\emph{The conclusion.} Let $T=S_0(t)$ and $y_h=S_2(t+hp)/T$. By Cauchy and Schwarz $S_1^2\le S_0S_2\le T\,S_2$. So $y_{h+1}\le\frac12(y_h+\sqrt{y_h})+C_{\mathcal A}/T$. As $\sqrt y-1\le\frac12(y-1)$, we get $y_{h+1}-1\le\frac34(y_h-1)+C_{\mathcal A}/T$ if $y_h\geq1$; if $y_h<1$ the right side of the last inequality is replaced by $C_{\mathcal A}/T$. Hence $S_2(t+hp)-T\le(\frac34)^h(k^*+1)^2T+4C_{\mathcal A}$. On the other hand $(k+1)^2\ge1+3$ for $k\ge1$, so $S_2\ge S_0+3B$ at the time $t+hp$, and $T-S_0(t+hp)\le\sum_aV_{t+hp}(a)+C(p)$ by Lemma~\ref{lem:mono}(b).
+\end{proof}
+So for one flower either the vertical part is large, which is the case (P), or after some time almost the whole width is in classes that leave every bush accessible.
+
+\emph{What is not proved.} The time $h$ depends on $k^*$, and we have no bound of $k^*$ by a function of $p$. For the use in Theorem~\ref{thm:dichotomy} one needs $h$ smaller than a small multiple of $\log p$, because the degree $2^h$ of $g^{hp}$ enters the constant in Proposition~\ref{prop:vertical}. Classes with a large $k(e)$ are twisted with respect to the $v_a$; every period halves the twist of a piece, but the width is not lost if the piece comes from a class that is twisted twice as much. The second open point is the case of several flowers, where the path from one flower to another goes through the critical bush.
+
 \subsection{Primitive levels}\label{ssec:primitive}
 At a primitive level there is a shorter way, which does not use the tiles, the diagonals, the case (S) and Lemma~\ref{lem:widths}. Let the bushes be the small Julia sets of a primitive level, so that every $C_a$ is a component of $g^{-t}(\mathcal C)$ for all $t$. The sides are those of Section~\ref{ssec:onecut}, with $N\ge t_1$. All classes of this subsection are measured by $\hat\W_Y$ in the first surface $Y=D_0\setminus\mathcal C$, if no other surface is named.
 \begin{lemma}[Uniqueness, \stL{} \lean{IsWideSystem.no_loops}, \lean{IsWideSystem.unique}]\label{lem:onepair}
