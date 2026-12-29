@@ -4,6 +4,10 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 73.** Section 14 gives a block estimate on paper for area in the exterior of M, using the two angular centres of a parameter piece. No results of Jaswal or Kurik are used. The lower bound charges squared separation of three escaping parameters divided by block length. To conclude one still needs dynamical control of escape delays. An arbitrary sequence of finite delays could have summable reciprocals. Paper first. The new estimate has not been formalized.
+
+Checked RayCopy.exists_two_centers in OwnConverse, GraphFamily.paraRay_mem_famParaDom_iff in YoccozCount, and the critical-return hypotheses of GapCopies. The latter require a missing period and do not apply to a general nested chain. Searches of Tau Ceti, Mathlib and GitHub for angular distortion, ray oscillation and parameter block energy gave no matching block theorem. The analytic input is the disc mean inequality and change of variables. Literature checked for parapuzzle bounds and the decoration theorem. The fixed-copy decoration theorem gives no rate in the changing period used here.
+
 **Version 72.** The former Section 14, “The unbounded types”, is [archived unchanged](../../archive/preprint/v71/ch14_open.tex). The introduction now reviews the special cases. The series test follows Section 13 directly.
 
 **Series approach (owner, December 29).** Work without the estimates of Jaswal. Section 14 uses the area of actual ray copies and the isodiametric inequality to control the product of the relative losses. AreaProduct.lean proves the finite product bound, the summable majorant and the ray-copy corollary. MLC.boundedOrbitMLC_iff_summableCopies is an exact equivalence with a summable selection, without nesting. Next seek a lower bound for cumulative relative losses using puzzle geometry. The unproved geometric input is divergence of the logarithmic sum for a chain at each core parameter without a singleton copy. Finite total area alone cannot supply it. The temporary route via size estimates of classical copies is excluded.

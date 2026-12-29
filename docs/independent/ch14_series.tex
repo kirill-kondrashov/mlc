@@ -97,3 +97,134 @@ connected full sets with $d_n\ge1$. Here $A_n=3\cdot2^{-n-1}$, so
 the logarithmic sum is bounded by $3/\pi$. These rectangles are not
 claimed to be parameter copies. The example isolates the need for
 information about their dynamics.
+
+\subsection{Blocks of escape times}\label{ssec:escape_blocks}
+There is a way to charge a block to area without a lower bound for
+$\area(K_n\setminus K_{n+2})$. We use disjoint bands in the \emph{exterior}
+of $M$. The cost depends on how long one must wait for three separated
+parameters to escape. We first prove the estimate, then specify the
+quantifier about escape times that remains open.
+
+Write $\Phi$ for the normalized exterior map of $M$ onto $\{|w|>1\}$,
+$g=\log|\Phi|$, and
+\[
+ Z(t+i y)=\Phi^{-1}(\exp(t+i y)),\qquad t>0 .
+\]
+Here $y$ is in radians. Put $B_k=\{2^{-k-2}<g<2^{1-k}\}$ and
+$e_k=\area(B_k)$ for $k\ge 1$. The sum of the $e_k$ is finite since
+the bands have multiplicity at most three and $\{0<g<1\}$ is bounded.
+We will not use any boundary extension of $Z$.
+
+\begin{lemma}[One band, \stP]\label{lem:one_escape_band}
+Let $h=2^{-k}$ and $L>0$. The image by $Z$ of any rectangle
+$[h/2,h]\times [y_0-Lh,y_0+Lh]$ has diameter at most
+$C_L\sqrt{e_k}$, where $C_L=4(1+2L)/\sqrt{\pi}$.
+\end{lemma}
+\begin{proof}
+For each point $w$ of the rectangle the open disc $D(w,h/4)$
+maps injectively into $B_k$. Indeed, its imaginary span is less than
+$2\pi$ and its real parts lie strictly between $h/4$ and $2h$.
+The mean inequality and change of variables give
+\[
+ |Z'(w)|^2\le\frac{16}{\pi h^2}
+       \int_{D(w,h/4)}|Z'|^2\,dA\le\frac{16 e_k}{\pi h^2}.
+\]
+Integrate along a segment in the rectangle of length at most $(1+2L)h$.
+\end{proof}
+
+For $q\ge 2$ let $h_q=2^{-q}$. For a copy $K$ by rays of period $q$
+choose a piece as in Theorem~\ref{thm:centers}. Its exterior angles
+lie in two arcs of radius $4\pi h_q$ in radians. We can arrange that
+its exterior height is exactly $h_q$ while retaining these angles.
+Indeed, in exterior coordinates its intersection with the complement of
+$M$ has the form $0<t<b$, $y\in I$, with $I$ open on the circle.
+Membership in the defining domain at depth $n$ on a parameter ray
+is given by membership in $W$, avoidance of the graph angles after $n$
+doublings, and $2^nt<\rho$; here $\rho$ is the initial height.
+Each permitted radial interval is connected, so passing to a component
+keeps it whole or removes it. Apply an increasing homeomorphism of
+$(0,\infty)$ sending $b$ to $h_q$, equal to the identity near zero
+and near infinity, and leave the angle fixed. This extends by the
+identity across $M$ because it already fixes a neighbourhood of $M$.
+Denote the resulting open set by $U$. It is bounded,
+$K\subset\overline U$, and $M\cap\partial U$ is finite by
+Lemma~\ref{lem:finitefrontier}. We only use $U$ as a test domain.
+
+For a bounded set $S$, let $s_3(S)$ be the supremum of the minimum
+of the three pairwise distances of triples in $S$, with value zero
+if there is no triple. Let $F_m(x)=f_x^m(0)$. Define
+\[
+ S_m(U)=\{x\in U:|F_m(x)|>4\},\qquad
+ b_q(U)=\sup_{m\ge q} s_3(S_m(U)).
+\]
+The following two estimates concern the same test domain.
+\begin{theorem}[Escape and area, \stP]\label{thm:escape_area}
+For $m\ge q$,
+\begin{align}
+ \tfrac12\diam K &\le b_q(U), \label{eq:three_limit}\\
+ s_3(S_m(U))^2 &\le C_{4\pi}^2(m-q+1)\sum_{k=q}^m e_k .
+ \label{eq:three_block}
+\end{align}
+\end{theorem}
+\begin{proof}
+Project onto a diameter of $K$. Its projection is an interval of
+length $\diam K$ by connectedness. Every point of this interval lies in
+the projection of $\partial U$: the perpendicular line meets the compact
+set $\overline U$, and an extreme point on that line belongs to the boundary.
+For positive diameter choose three projection values arbitrarily close
+to the ends and the midpoint, avoiding the finite projection of
+$M\cap\partial U$. The corresponding boundary points are exterior and
+can be approximated by points of $U\setminus M$. All three orbits
+eventually stay outside the disc of radius four. This proves
+\eqref{eq:three_limit}, including the trivial zero-diameter case.
+
+For \eqref{eq:three_block}, a parameter in $S_m(U)$ is exterior and
+has $g(x)>2^{-m}$. To check the normalization, for $|x|\le4$ and
+$|z|>4$ one has $|f_x(z)|\ge |z|^2/2$ and the iterates remain outside.
+For $|x|>4$ the same inequality holds along the orbit from $z=x$ on,
+since the moduli increase. Hence from time $m$ on,
+$\log|F_{m+j}(x)|\ge2^j\log(|F_m(x)|/2)+\log 2$.
+Use $g(x)=\lim_{j\to\infty}2^{1-m-j}\log|F_{m+j}(x)|$ and
+$2\log 2>1$. Thus each point in the triple has height in
+$(2^{-m},2^{-q})$. Two angles belong to the same arc. Lift them to
+one interval of radius $4\pi h_q$. Join the points in logarithmic
+coordinates by going to height $h_q$ on each radial line and using
+the horizontal segment there. The image of each radial portion
+in a band $[2^{-k-1},2^{-k}]$ has length at most
+$2\sqrt{e_k/\pi}$ by the derivative estimate of
+Lemma~\ref{lem:one_escape_band}. The horizontal portion costs at most
+$32\pi\sqrt{e_q/\pi}$. Together these bounds give distance at most
+$C_{4\pi}\sum_{k=q}^m\sqrt{e_k}$. Cauchy--Schwarz gives
+\eqref{eq:three_block}.
+\end{proof}
+
+\begin{corollary}[Disjoint blocks, \stP]\label{cor:escape_blocks}
+For any copies and test domains $U_j$ as above with integer intervals
+$[q_j,m_j]$ pairwise disjoint,
+\[
+ \sum_j \frac{s_3(S_{m_j}(U_j))^2}{m_j-q_j+1}
+ \le 3 C_{4\pi}^2\area\{0<g<1\}.
+\]
+If local connectivity fails at $c$ with arbitrarily large puzzle periods,
+there is $\eta>0$ such that for every such copy at $c$ the time
+\[
+ m(U)=\min\{m\ge q:s_3(S_m(U))>\eta\}
+\]
+is finite. For every disjoint selection of $[q_j,m(U_j)]$ one then has
+$\sum_j (m(U_j)-q_j+1)^{-1}<\infty$.
+\end{corollary}
+\begin{proof}
+Sum \eqref{eq:three_block}. Under failure of local connectivity,
+\lean{locallyConnectedAt_of_small} gives a common positive lower bound
+for the diameters at $c$. Take $\eta$ strictly below half that bound
+and apply \eqref{eq:three_limit} and the displayed sum.
+\end{proof}
+
+\emph{What remains.} For each core parameter and each $\eta>0$, it
+would suffice to find a copy of diameter at most $2\eta$, or test
+domains with disjoint blocks in which the three-point separation exceeds
+$\eta$ and the reciprocal block lengths have divergent sum. For example
+lengths at most $Cj$ for the $j$-th selected block would suffice.
+The linear bound here is in the index of the selected block, not in its
+starting period. Finiteness of every $m(U)$ does not give such a bound.
+The proof controls the cost of escape, but does not yet control the delay.
