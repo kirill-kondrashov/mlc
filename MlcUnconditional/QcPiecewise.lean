@@ -71,6 +71,25 @@ lemma ac_of_hasDerivAt {l l' : ℝ → ℂ} (hl : Continuous l) {F : Set ℝ} (h
     · exact (h1 hab).symm
   exact absolutelyContinuousOnInterval_of_re_im (key (φ := Complex.re) (fun x y => by rw [← Complex.sub_re]; exact Complex.abs_re_le_norm _) a b) (key (φ := Complex.im) (fun x y => by rw [← Complex.sub_im]; exact Complex.abs_im_le_norm _) a b)
 
+/-- **The energy.** The derivative of a homeomorphism with a bounded dilatation is locally square integrable, because the Jacobian is integrable. -/
+lemma memLpLocOn_fderiv {h : ℂ → ℂ} (hh : IsHomeomorph h) {k : ℝ} (hk0 : 0 ≤ k) (hk : k < 1) {L : Set ℂ} (hLm : MeasurableSet L) (hL0 : volume L = 0) (hd : ∀ z ∉ L, DifferentiableAt ℝ h z ∧ ‖dzbar h z‖ ≤ k * ‖dz h z‖) (v : ℂ) (hv : ‖v‖ = 1) : MemLpLocOn (fun z => fderiv ℝ h z v) 2 univ := fun K _ hK => by
+  have hm : Measurable fun z => fderiv ℝ h z v := measurable_fderiv_apply_const ℝ h v
+  have hKm : MeasurableSet (K \ L) := hK.measurableSet.diff hLm
+  have e1 : ∫⁻ z in K \ L, ENNReal.ofReal |(fderiv ℝ h z).det| = volume (h '' (K \ L)) := lintegral_abs_det_fderiv_eq_addHaar_image volume hKm (fun z hz => ((hd z hz.2).1.hasFDerivAt).hasFDerivWithinAt) hh.injective.injOn
+  have e2 : volume (h '' (K \ L)) < ⊤ := (measure_mono (image_mono sdiff_subset)).trans_lt (hK.image hh.continuous).measure_lt_top
+  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hm.aestronglyMeasurable]
+  have e3 : ∫⁻ z in K, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal ≤ ENNReal.ofReal ((1 + k) / (1 - k)) * ∫⁻ z in K \ L, ENNReal.ofReal |(fderiv ℝ h z).det| := by
+    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    have e4 : ∫⁻ z in K, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal = ∫⁻ z in K \ L, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal := by
+      rw [Measure.restrict_congr_set (diff_null_ae_eq_self hL0)]
+    rw [e4]
+    refine setLIntegral_mono' hKm fun z hz => ?_
+    rw [← ENNReal.ofReal_mul (div_nonneg (by linarith) (by linarith)), ← ofReal_norm, ENNReal.toReal_ofNat, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have := normSq_le_det hk0 hk (hd z hz.2).2 v hv
+    exact_mod_cast this
+  exact e3.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (e1 ▸ e2))
+
 /-- **Smooth off finitely many lines.** -/
 theorem isQCAnalytic_of_off_lines {h : ℂ → ℂ} (hh : IsHomeomorph h) {F : Set ℝ} (hF : F.Finite) {k : ℝ} (hk0 : 0 ≤ k) (hk : k < 1) (hd : ∀ z : ℂ, z.im ∉ F → DifferentiableAt ℝ h z ∧ dz h z ≠ 0 ∧ ‖dzbar h z‖ ≤ k * ‖dz h z‖) :
     ∃ b : BeltramiCoeff, IsQCAnalytic h b ∧ b.normInf ≤ k := by
@@ -83,24 +102,7 @@ theorem isQCAnalytic_of_off_lines {h : ℂ → ℂ} (hh : IsHomeomorph h) {F : S
     rw [h2, h1, Measure.volume_eq_prod, Measure.prod_prod, hF.measure_zero, mul_zero]
   have hae : ∀ᵐ z, z ∉ L := measure_eq_zero_iff_ae_notMem.1 hL0
   have hdiff : ∀ᵐ z, DifferentiableAt ℝ h z := hae.mono fun z hz => (hd z hz).1
-  -- the energy
-  have mem : ∀ v : ℂ, ‖v‖ = 1 → MemLpLocOn (fun z => fderiv ℝ h z v) 2 univ := fun v hv K _ hK => by
-    have hm : Measurable fun z => fderiv ℝ h z v := measurable_fderiv_apply_const ℝ h v
-    have hKm : MeasurableSet (K \ L) := hK.measurableSet.diff hLm
-    have e1 : ∫⁻ z in K \ L, ENNReal.ofReal |(fderiv ℝ h z).det| = volume (h '' (K \ L)) := lintegral_abs_det_fderiv_eq_addHaar_image volume hKm (fun z hz => ((hd z hz.2).1.hasFDerivAt).hasFDerivWithinAt) hh.injective.injOn
-    have e2 : volume (h '' (K \ L)) < ⊤ := (measure_mono (image_mono sdiff_subset)).trans_lt (hK.image ch).measure_lt_top
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hm.aestronglyMeasurable]
-    have e3 : ∫⁻ z in K, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal ≤ ENNReal.ofReal ((1 + k) / (1 - k)) * ∫⁻ z in K \ L, ENNReal.ofReal |(fderiv ℝ h z).det| := by
-      rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-      have e4 : ∫⁻ z in K, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal = ∫⁻ z in K \ L, ‖fderiv ℝ h z v‖ₑ ^ (2 : ℝ≥0∞).toReal := by
-        rw [Measure.restrict_congr_set (diff_null_ae_eq_self hL0)]
-      rw [e4]
-      refine setLIntegral_mono' hKm fun z hz => ?_
-      rw [← ENNReal.ofReal_mul (div_nonneg (by linarith) (by linarith)), ← ofReal_norm, ENNReal.toReal_ofNat, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num)]
-      refine ENNReal.ofReal_le_ofReal ?_
-      have := normSq_le_det hk0 hk (hd z hz.2).2.2 v hv
-      exact_mod_cast this
-    exact e3.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (e1 ▸ e2))
+  have mem : ∀ v : ℂ, ‖v‖ = 1 → MemLpLocOn (fun z => fderiv ℝ h z v) 2 univ := memLpLocOn_fderiv hh hk0 hk hLm hL0 fun z hz => ⟨(hd z hz).1, (hd z hz).2.2⟩
   have mx := mem 1 (by simp)
   have my := mem Complex.I (by simp)
   have li : ∀ {g : ℂ → ℂ}, MemLpLocOn g 2 univ → LocallyIntegrable g := fun hg => locallyIntegrableOn_univ.1 (locallyIntegrableOn_of_memLpLocOn (p := 2) (by norm_num) (by rw [ENNReal.ofReal_ofNat]; exact hg))
