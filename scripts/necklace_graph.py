@@ -260,6 +260,7 @@ MAIN = {
     "MLC.Qc.exists_near_cover": "the conjugacy for a near parameter",
     "MLC.Qc.NearDisc.near_mark": "the marking for a near parameter",
     "MLC.Qc.exists_near_margins": "uniform margins for the marking",
+    "MLC.Qc.NearDisc.marking_qc": "uniform dilatation of the marking off the small Julia sets",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
