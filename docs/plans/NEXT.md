@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 80.** The paper proves an angular mean estimate and gives a Jordan exterior where small tails on selected rational pairs do not imply (14.9) on those pairs. The example uses no Mandelbrot dynamics. The independent implication to MLC remains conditional. Next investigate selection among admissible side sets, since the measure estimate does not control prescribed rational sides. Literature search on parameter ray estimates, bounded type and primitive renormalization yielded no uniform side bound for the core.
+
 **Version 79.** Priority is now an independent paper proof of (14.9) and MLC. EscapeBlocks completes Corollary 14.6 including the common threshold, least crossing and summable reciprocal lengths. Applied the v73 searches for block energy, Mathlib measureReal_sdiff, Finset.sum_biUnion, sum_range_sub' and Nat.find. The formal bound holds for arbitrary index types.
 
 **Version 78.** EscapeTriples proves both estimates for the same test domain in Theorem 14.5. The construction of a test domain from a puzzle piece is separate. The searches for the block theorem in v73 apply. Reused exists_frontier_on_line, green_ge_log_of_norm, Yoccoz escape_lemma and Mathlib Ioo_infinite and sq_sum_le_card_mul_sum_sq. Next sum disjoint blocks and formalize the common threshold and first crossing time.

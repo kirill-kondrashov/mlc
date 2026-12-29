@@ -233,3 +233,130 @@ of Section~\ref{ssec:side_derivatives}, take $q_j=j$ and the single
 row $j$ as the set of sides. Then $B=2j-1$ and $E_j\ge1/j$.
 Thus even summable majorants for each row and a vanishing square tail
 do not by themselves imply \eqref{eq:movingtarget}.
+
+\subsection{Can one reverse the tail comparison?}\label{ssec:reverse}
+There is a positive selection result for freely chosen angles. It also
+gives a way of testing the converse with an actual exterior map.
+Write $Z(w)=\Psi(e^w)$ for any conformal map $\Psi$ of the exterior
+disc onto the exterior of a compact set, fixing infinity. Put
+\[
+ A_k(y)=h_k|Z'(h_k+iy)|,\qquad
+ D_k=\area\, Z\{w:h_k/4<\Ree w<2h_k\}.
+\]
+In this subsection use $A_k$ in place of $a_k$ in $B,E,T$, writing
+$B(Y,q),E_q,T(Y,q)$ for the resulting quantities. For the Mandelbrot
+exterior these replacements change the bounds only by absolute factors
+by Lemma~\ref{lem:escape_derivative}.
+
+\begin{lemma}[Selection on an interval, \stP]\label{lem:freeangle}
+For every angular interval $I$ of length $0<|I|\le 2\pi$,
+\[
+ \frac{1}{|I|}\int_I\sum_{k\ge q} A_k(y)\,dy
+ \le C\sqrt{\frac{h_q}{|I|}\sum_{k\ge q}D_k}.
+\]
+In particular, on either half of an interval of length $h_q$ a
+positive proportion of angles have tail at most
+$C'\sqrt{\sum_{k\ge q}D_k}$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:one_escape_band},
+$A_k(y)^2\le (16/\pi)\int_{D(h_k+iy,h_k/4)}|Z'|^2\,dA$.
+Integrate in $y$ over a period, using periodicity across the seam.
+Each point of the cylinder is counted over a set of centres of length
+at most $h_k/2$. Change of variables on the cylinder gives
+$\int_0^{2\pi}A_k^2\le (8/\pi)h_kD_k$.
+Apply Cauchy--Schwarz first on $I$, then in $k$, using
+$\sum_{k\ge q}h_k=2h_q$. Markov's inequality gives the last assertion.
+The areas have finite sum by the same multiplicity-three argument as
+before, since the image of $1<|z|<e$ is bounded.
+\end{proof}
+
+\begin{example}[Failure of the converse for exterior maps, \stP]\label{ex:horn}
+There is a Jordan exterior with an angle $\theta$ and pairs of rational
+angles $Y_q$ straddling $\theta$ within $h_q$ for every $q\ge2$ such that
+\[
+ T(Y_q,q)\longrightarrow0,\qquad
+ B(Y_q,q)\min\{1/(q-1),E_q\}\longrightarrow+\infty.
+\]
+Here $\sum_{k\ge2}\sup_y A_k(y)^2<\infty$ and every fixed rational
+angle has a geometric majorant. At an unbounded sequence of indices
+$q_j$ the lower bound holds for \emph{every} nonempty choice of angles
+within $h_{q_j}$ of $\theta$.
+\end{example}
+\begin{proof}
+Let $r_j=2^{-j}$ and $x_j=1-r_j$ for $j\ge0$. Form the symmetric
+Jordan domain
+\[
+ \Omega=\{x+iv:-1<x<1,\ |v|<b(x)\}.
+\]
+Set $b=1/10$ on $[-1,0]$, $b(1)=0$ and $b(x_j)=r_j/10$.
+On the middle third of $[x_{j-1},x_j]$, $j\ge1$, set $b=r_j^5/10$
+and interpolate linearly on the two remaining thirds. The function is
+Lipschitz with constant at most one. Thus
+$\dist(x_j,\partial\Omega)\asymp r_j$, for instance the disc of
+radius $r_j/20$ about $x_j$ lies in $\Omega$.
+
+Let $f:\Dd\to\Omega$ fix zero with positive derivative.
+By symmetry $f$ takes the real diameter increasingly onto $(-1,1)$.
+Write $f(e^{-t_j})=x_j$ for $j\ge1$.
+Use the hyperbolic density $2/(1-|z|^2)$ in the disc.
+The real segment from $0$ to $x_j$ is geodesic. On the middle third
+just described the density is at least $1/(2b(x))$ by Koebe's quarter
+theorem. Consequently
+\[
+ \log\frac{1+e^{-t_j}}{1-e^{-t_j}}
+       =d_\Omega(0,x_j)\ge c r_j^{-4}.
+\]
+Take $q_j=\lfloor\log_2(1/t_j)\rfloor$. Then
+$t_j\le h_{q_j}<2t_j$ and $q_j\ge c' r_j^{-4}$ for large $j$.
+Discard finitely many indices and pass to a strictly increasing subsequence.
+
+Take $Z(w)=1/f(e^{-w+i\theta})$. This is an exterior coordinate,
+with a continuous boundary homeomorphism by Carath\'eodory's theorem.
+Choose the rotation so that no rational angle maps to a vertex or the
+tip at $1$. There are only countably many excluded rotations.
+At every rational angle Schwarz reflection across a straight edge
+before inversion gives $A_k(y)=O_y(h_k)$. The square sum follows
+from $\sup_y A_k(y)^2\le(16/\pi)D_k$.
+
+At $w=t_j+i\theta$ the conformal radius
+$(1-e^{-2t_j})|f'(e^{-t_j})|$ is at least $r_j/20$ by inclusion
+of the disc above. Differentiating $Z$ gives
+$t_j|Z'(t_j+i\theta)|\ge c_1 r_j$.
+For $|y-\theta|\le h_{q_j}$ it follows that
+\[
+                    A_{q_j}(y)\ge c_2 r_j .
+\]
+Indeed, after translation by $-i\theta$ and division by $h_{q_j}$
+both arguments lie in the fixed rectangle
+$[1/2,1]\times[-1,1]$. A fixed finite chain of overlapping discs
+inside the right half-plane compares the derivatives by Koebe
+distortion, with univalence on each disc since the original imaginary
+span can be kept below $2\pi$.
+
+For each $q$ choose the first retained $q_j\ge q$.
+In each half of the interval of length $h_{q_j}$ centred at $\theta$,
+Lemma~\ref{lem:freeangle} supplies an angle with small tail from $q_j$
+on, avoiding all vertices and the tip. On a neighbourhood of this
+angle reflection gives a uniform geometric bound, hence continuity
+of the tail. We may therefore take rational angles with at most twice
+the stated bound. Let these form $Y_q$.
+For $q\le k<q_j$ distortion gives $A_k(y)\le C A_k(\theta)$ on
+this interval. Also $A_k(\theta)$ is bounded by a constant times the
+length of $Z([h_k/2,h_k]+i\theta)$ by distortion on that segment.
+These lengths telescope on the real axis to give a tail tending to
+zero, since $1/f(e^{-t})\to1$ as $t\downarrow0$. This proves the
+claim on $T$ for the full sequence.
+
+Finally $B(Y_q,q)\ge c_2 q_j^2 r_j$ and $E_q\ge c_2^2 r_j^2$.
+Since $q\le q_j$ and $q_j r_j^2\to\infty$, the product is at least
+$c_2 q_j r_j\to\infty$ for large $j$. For $q=q_j$ only the lower
+bound on the rectangle was used.
+\end{proof}
+
+The example disproves the converse for the same selected families even
+with a Jordan boundary. It does not exclude other selections, or give
+a counterexample for the Mandelbrot set. In particular the free angles
+in Lemma~\ref{lem:freeangle} need not bound a puzzle piece. Positive
+angular measure alone cannot ensure even one periodic or preperiodic
+angle in a measurable set.
