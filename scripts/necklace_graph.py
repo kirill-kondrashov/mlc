@@ -201,6 +201,7 @@ MAIN = {
     "MLC.Waves.exists_outerSystem_disc": "the covering with infinity over the unit circle",
     "MLC.Waves.exists_islands_fold": "islands under a quadratic-like map",
     "MLC.Waves.touches_preimage_fold": "the outer component under a quadratic-like map",
+    "MLC.Waves.RayTo.lift_fold": "rays to infinity lift under a quadratic-like map",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",

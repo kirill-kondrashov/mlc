@@ -1,13 +1,15 @@
 import MlcUnconditional.OuterRays
+import MlcUnconditional.FoldMap
 
 /-!
-# Lifts of rays under a quadratic polynomial
+# Lifts of rays under a quadratic polynomial and under a fold
 
 For stage 7 of `docs/plans/bounded_satellites.md`; the vertical arcs of `docs/independent`, Sections 10 and 11. No code of Kurik, no result of Jaswal.
 
 * `exists_path_sqrt`: a path that avoids the critical value lifts under `f = z² + c`.
 * **`RayTo.lift`**: a ray from `A` to infinity in `U` that avoids the critical value has a lift from `B`, if `f B = A` and the preimage of `A` is `B`, or `B` and `-B`, disjoint.
-* **`exists_ray_iterate`**: at a primitive level, for every time `n` there are rays from all `K i` in the preimage of `U` under `f^n`.
+* **`RayTo.lift_fold`**: the same for a fold `f_c ∘ ω`.
+* **`exists_ray_iterate`**: at a primitive level of a fold, for every time `n` there are rays from all `K i` in the preimage of `U` under `f^n`.
 * `rayEnd`: the bush `K 1` with such a ray; it is closed, connected and unbounded and contains the critical value; `disjoint_rayEnd`: it does not meet what `f^n` maps into the system.
 -/
 
@@ -140,12 +142,41 @@ theorem RayTo.lift {A B U : Set ℂ} {R : ℝ → ℂ} (h : RayTo A U R) (hcU : 
   have h7 : (max b 0) ^ 2 ≤ ‖R' t‖ ^ 2 := by linarith
   exact (le_max_left b 0).trans ((sq_le_sq₀ (le_max_right b 0) (norm_nonneg _)).1 h7)
 
-variable {k : ℕ} {K : Fin k → Set ℂ} {F : Set ℂ}
+/-- **The lift of a ray under a fold.** -/
+theorem RayTo.lift_fold {ω : ℂ ≃ₜ ℂ} {A B U : Set ℂ} {R : ℝ → ℂ} (h : RayTo A U R) (hcU : c ∉ U) (hA : IsCompact A) (hAn : A.Nonempty) (hB : IsCompact B) (hBn : B.Nonempty) (hpre : fold ω c ⁻¹' A = B ∪ foldNeg ω '' B) (hd : foldNeg ω '' B = B ∨ Disjoint B (foldNeg ω '' B)) :
+    ∃ R', RayTo B (fold ω c ⁻¹' U) R' ∧ ∀ t ∈ Ioo (0 : ℝ) 1, fold ω c (R' t) = R t := by
+  have hneg : (fun z : ℂ => -z) '' (ω '' B) = ω '' (foldNeg ω '' B) := by
+    rw [image_image, image_image]; exact image_congr fun z _ => by rw [foldNeg, ω.apply_symm_apply]
+  have hpre' : fc c ⁻¹' A = ω '' B ∪ (fun z => -z) '' (ω '' B) := by
+    rw [hneg, ← image_union, ← hpre]
+    ext z; constructor
+    · exact fun hz => ⟨ω.symm z, by show fc c (ω (ω.symm z)) ∈ A; rw [ω.apply_symm_apply]; exact hz, ω.apply_symm_apply z⟩
+    · rintro ⟨w, hw, rfl⟩; exact hw
+  obtain ⟨R', h1, h2⟩ := h.lift (B := ω '' B) (c := c) hcU hA hAn (hB.image ω.continuous) (hBn.image _) hpre' (hd.imp (fun h => by rw [hneg, h]) fun h => by rw [hneg]; exact (disjoint_image_iff ω.injective).2 h)
+  refine ⟨fun t => ω.symm (R' t), ⟨ω.symm.continuous.comp_continuousOn h1.cont, fun t ht => ?_, ?_, ?_⟩, fun t ht => ?_⟩
+  · show fc c (ω (ω.symm (R' t))) ∈ U
+    rw [ω.apply_symm_apply]; exact h1.maps ht
+  · -- near the bush
+    rw [Metric.tendsto_nhds]
+    intro ε hε
+    obtain ⟨δ, hδ, h3⟩ := (hB.image ω.continuous).exists_thickening_subset_open ((isOpen_thickening (δ := ε) (E := B)).preimage ω.symm.continuous) (by
+      rintro _ ⟨z, hz, rfl⟩; show ω.symm (ω z) ∈ thickening ε B; rw [ω.symm_apply_apply]; exact self_subset_thickening hε _ hz)
+    filter_upwards [h1.first.eventually (gt_mem_nhds hδ)] with t ht
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg infDist_nonneg]
+    exact (mem_thickening_iff_infDist_lt hBn).1 (h3 ((mem_thickening_iff_infDist_lt (hBn.image _)).2 ht))
+  · -- to infinity
+    have h3 : Tendsto R' (𝓝[<] 1) (cocompact ℂ) := by
+      rw [← Metric.cobounded_eq_cocompact, ← tendsto_norm_atTop_iff_cobounded]; exact h1.last
+    exact tendsto_norm_cocompact_atTop.comp (ω.symm.isClosedEmbedding.tendsto_cocompact.comp h3)
+  · show fc c (ω (ω.symm (R' t))) = R t
+    rw [ω.apply_symm_apply]; exact h2 t ht
+
+variable {ω : ℂ ≃ₜ ℂ} {k : ℕ} {K : Fin k → Set ℂ} {F : Set ℂ}
 
 /-- **Rays of all orders at a primitive level.** `F` is a compact set that contains the `K i`. -/
-theorem exists_ray_iterate (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) {next : Fin k → Fin k} (hpre : ∀ i, fc c ⁻¹' K (next i) = K i ∪ (fun z => -z) '' K i) (hd : ∀ i, (fun z => -z) '' K i = K i ∨ Disjoint (K i) ((fun z => -z) '' K i))
-    (himg : ∀ i, fc c '' K i = K (next i)) (hcF : c ∈ ⋃ i, K i) (hKF : ⋃ i, K i ⊆ F) (h0 : ∀ i, ∃ R, RayTo (K i) (outer F) R) (n : ℕ) : ∀ i, ∃ R, RayTo (K i) ((fc c)^[n] ⁻¹' outer F) R := by
-  have hinv : ∀ m : ℕ, ∀ z ∈ ⋃ i, K i, (fc c)^[m] z ∈ ⋃ i, K i := fun m z hz => by
+theorem exists_ray_iterate (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) {next : Fin k → Fin k} (hpre : ∀ i, fold ω c ⁻¹' K (next i) = K i ∪ foldNeg ω '' K i) (hd : ∀ i, foldNeg ω '' K i = K i ∨ Disjoint (K i) (foldNeg ω '' K i))
+    (himg : ∀ i, fold ω c '' K i = K (next i)) (hcF : c ∈ ⋃ i, K i) (hKF : ⋃ i, K i ⊆ F) (h0 : ∀ i, ∃ R, RayTo (K i) (outer F) R) (n : ℕ) : ∀ i, ∃ R, RayTo (K i) ((fold ω c)^[n] ⁻¹' outer F) R := by
+  have hinv : ∀ m : ℕ, ∀ z ∈ ⋃ i, K i, (fold ω c)^[m] z ∈ ⋃ i, K i := fun m z hz => by
     induction m with
     | zero => exact hz
     | succ m ih =>
@@ -157,14 +188,14 @@ theorem exists_ray_iterate (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Non
   | succ n ih =>
     intro i
     obtain ⟨R, hR⟩ := ih (next i)
-    obtain ⟨R', hR', -⟩ := hR.lift (B := K i) (c := c) (fun h => (outer_subset F h) (hKF (hinv n c hcF))) (hK _) (hKn _) (hK i) (hKn i) (hpre i) (hd i)
+    obtain ⟨R', hR', -⟩ := hR.lift_fold (B := K i) (ω := ω) (c := c) (fun h => (outer_subset F h) (hKF (hinv n c hcF))) (hK _) (hKn _) (hK i) (hKn i) (hpre i) (hd i)
     exact ⟨R', by rw [Function.iterate_succ, preimage_comp]; exact hR'⟩
 
 /-- A bush with a ray. -/
 def rayEnd (A : Set ℂ) (R : ℝ → ℂ) : Set ℂ := A ∪ R '' Ioo 0 1
 
 /-- **What is mapped into the system does not meet the rays.** -/
-lemma disjoint_rayEnd {A W : Set ℂ} {R : ℝ → ℂ} {n : ℕ} (h : RayTo A ((fc c)^[n] ⁻¹' outer F) R) (hW : (fc c)^[n] '' W ⊆ F) (hAW : Disjoint W A) : Disjoint W (rayEnd A R) := by
+lemma disjoint_rayEnd {A W : Set ℂ} {R : ℝ → ℂ} {n : ℕ} (h : RayTo A ((fold ω c)^[n] ⁻¹' outer F) R) (hW : (fold ω c)^[n] '' W ⊆ F) (hAW : Disjoint W A) : Disjoint W (rayEnd A R) := by
   refine disjoint_left.2 fun z hz hz' => ?_
   rcases hz' with h1 | ⟨t, ht, rfl⟩
   · exact disjoint_left.1 hAW hz h1

@@ -579,6 +579,7 @@ end MLC
 #print axioms MLC.Waves.exists_outerSystem_disc
 #print axioms MLC.Waves.exists_islands_fold
 #print axioms MLC.Waves.touches_preimage_fold
+#print axioms MLC.Waves.RayTo.lift_fold
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains

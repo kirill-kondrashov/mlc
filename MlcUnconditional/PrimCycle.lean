@@ -140,7 +140,10 @@ end Cut
 /-- **There is a cut of every order.** -/
 theorem PrimCycle.exists_cut (H : PrimCycle c K next) (hKF : ⋃ i, K i ⊆ F) (h0 : ∀ i, ∃ R, RayTo (K i) (outer F) R) (N : ℕ) : ∃ E U, Cut c K F E N U := by
   obtain ⟨i, hi⟩ := mem_iUnion.1 H.crit
-  obtain ⟨R, hR⟩ := exists_ray_iterate H.compact H.nonempty H.preimage H.neg_or H.image H.crit hKF h0 N i
+  have hng : foldNeg (Homeomorph.refl ℂ) = fun z => -z := rfl
+  have hray := exists_ray_iterate (ω := Homeomorph.refl ℂ) (c := c) H.compact H.nonempty (next := next) (by rw [hng, fold_refl]; exact H.preimage) (by rw [hng]; exact H.neg_or) (by rw [fold_refl]; exact H.image) H.crit hKF h0 N i
+  rw [fold_refl] at hray
+  obtain ⟨R, hR⟩ := hray
   obtain ⟨h1, h2, h3⟩ := hR.isClosed_union (H.compact i) (H.nonempty i) (H.conn i)
   obtain ⟨U, u1, u2, u3, u4⟩ := exists_halves (c := c) h1 h2 h3 (.inl hi)
   have hu : ∀ j, c ∈ K j → j = i := fun j hj => by
