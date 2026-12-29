@@ -51,17 +51,22 @@ Let $h\circ f_x=f_y\circ h$ as above, and let $k<1$ be the norm of the coefficie
 \begin{proof}
 From $h\circ f_x=f_y\circ h$ one gets $\mu(f_x(z))\,\overline{f_x'(z)}=\mu(z)f_x'(z)$ almost everywhere; preimages of null sets under $f_x$ are null sets. This is linear in $\mu$, so $\lambda\mu$ has the same property. Let $F_\lambda$ be the solution of the Beltrami equation with coefficient $\lambda\mu$ and $F_\lambda(z)-z\to0$ at infinity. It depends holomorphically on $\lambda$ at every point~\cite{AB60}; here it is used that $\mu$ has compact support. Put $\psi_\lambda=F_\lambda-F_\lambda(0)$. Since $f_x$ preserves $\lambda\mu$, the map $\psi_\lambda\circ f_x\circ\psi_\lambda^{-1}$ is entire. It folds the plane like a square around $0$, so it is $a\zeta^2+\psi_\lambda(x)$. The behaviour at infinity gives $a=1$. So $\kappa(\lambda)=F_\lambda(x)-F_\lambda(0)$ has the asserted property, and it is holomorphic. For $\lambda=0$, $F_0$ is the identity and $\kappa(0)=x$. For $\lambda=1$ the map $h$ has the same coefficient as $\psi_1$. As $h(-z)^2=h(z)^2$ and $h$ is injective, $h(0)=0$. So $h=\alpha\psi_1$. Comparing $h\circ f_x=f_y\circ h$ with the equation for $\psi_1$ one finds $\alpha=1$ and $y=\kappa(1)$.
 \end{proof}
-\begin{proposition}[Open and closed, \stL{} \lean{locallyConnectedAt_of_qcConj}]\label{prop:openclosed}
-Let $c\in M$ have infinitely many puzzle periods, and let $Q$ be the intersection of all copies by rays at $c$. Suppose that $f_x$ and $f_{x'}$ are qc conjugate for any two different points $x,x'\in Q$. Then $Q=\{c\}$, and $M$ is locally connected at $c$.
+\begin{proposition}[Open and closed, \stL{}]\label{prop:openclosed}
+Let $c\in M$ have infinitely many puzzle periods, and let $Q$ be the intersection of all copies by rays at $c$. Let $E\subset\C$ be countable. Suppose that $f_x$ and $f_{x'}$ are qc conjugate for any two different points $x,x'\in Q\setminus E$. Then $Q=\{c\}$, and $M$ is locally connected at $c$.
 \end{proposition}
 \begin{proof}
-Suppose that $Q$ has more than one point, and let $x\in Q$. Choose $x'\in Q$, $x'\ne x$, and $\kappa$ as in the lemma. It is not constant, so its image $V$ is open and connected, and $x\in V$. All $f_{\kappa(\lambda)}$ are conjugate to $f_x$ with the critical point going to the critical point, so $V\subset M$.
+The copies form a downward directed family of compact connected sets. Indeed, each of two given copies contains every copy of sufficiently large period, and there is such a period. Hence $Q$ is connected. If it has more than one point, the distances to one of them fill a nondegenerate interval, so $Q$ is uncountable.
+
+Take any $x\in Q\setminus E$. Choose $x'\in Q\setminus E$, $x'\ne x$, and $\kappa$ as in the lemma. It is not constant, so its image $V$ is open and connected, and $x\in V$. All $f_{\kappa(\lambda)}$ are conjugate to $f_x$ with the critical point going to the critical point, so $V\subset M$.
 
 \emph{$V\subset\overline P$ for every parameter piece $P$ of a copy at $c$.} The set $V\cap\overline P$ is closed in $V$, and it contains $x$. It is open in $V$: let $z\in V\cap\partial P$. By Lemma~\ref{lem:finitefrontier} $M\cap\partial P$ is finite. So there is a disc $B\subset V$ around $z$ with $B\cap\partial P=\{z\}$. The connected set $B\setminus\{z\}$ does not meet $\partial P$ but meets $P$, so it is in $P$, and $B\subset\overline P$.
 
-Hence $V\subset Q$. So every point of $Q$ is an inner point, and $Q$ is open, compact and not empty, which is impossible in the plane. So $Q=\{c\}$. By compactness finitely many of the sets $\overline P$ have their intersection in a given disc around $c$, and a copy of large period is contained in all of them. Lemma~\ref{lem:finitefrontier} gives small connected neighbourhoods of $c$ in $M$.
+Hence $V\subset Q$, even if $V$ meets $E$. Thus $Q\setminus E$ is relatively open and closed in $\C\setminus E$. This complement is dense and path connected. Indeed, given two of its points, choose an intermediate point outside the countably many lines through either endpoint and a point of $E$. The two segments avoid $E$. Thus $Q$ contains the dense complement of $E$, contrary to compactness.
+
+It follows that $Q=\{c\}$. In a fixed compact copy, finitely many of the conditions $z\in\overline P$ force $z$ into any prescribed disc around $c$, by compactness. Every copy of sufficiently large period lies in the fixed copy and satisfies these conditions. Lemma~\ref{lem:finitefrontier} gives small connected neighbourhoods of $c$ in $M$.
 \end{proof}
-In Lean the first statement is \lean{subsingleton_of_qcConj}. No theorem on invariant line fields is used, and nothing about the dynamics at the frontier of the pieces.
+The Lean theorem is \lean{locallyConnectedAt_of_qcConj_off_countable}. The case $E=\emptyset$ is \lean{locallyConnectedAt_of_qcConj}. No theorem on invariant line fields is used.
+
 \subsection{Conjugacy from uniform extensions}
 For $x,x'\in M$ let $B\colon\C\setminus K_x\to\C\setminus K_{x'}$ be the conformal map with $B\circ f_x=f_{x'}\circ B$ and $B(z)/z\to1$ at infinity, that is, the composition of the B\"ottcher maps. It is the only candidate for a conjugacy that is conformal near infinity.
 \begin{proposition}[\stL{} \lean{qcConj_of_extensions}]\label{prop:extensions}
@@ -329,7 +334,11 @@ Let $\sigma$ be a primitive type, and let $s\in(0,1]$ and $\rho\in(0,t_0/2]$ be 
 Let $c\in M$ have periods $q_0\mid q_1\mid\cdots$ of copies by rays with $q_0\ge3$ and $3\le q_{n+1}/q_n\le b$, such that for every $n$ the small Julia sets of the period $q_n$ are pairwise disjoint. Then $M$ is locally connected at $c$.
 \end{theorem}
 \begin{proof}
-Let $Q$ be the intersection of the copies at $c$, and $Q^*\subset Q$ the set of the points of $Q$ that are in no frontier of one of the parameter pieces of these copies; $Q\setminus Q^*$ is countable by Lemma~\ref{lem:finitefrontier}.
+Let $Q$ be the intersection of all copies at $c$. For each $n$ choose the copy of period $q_n$ from the hypothesis, and denote its open parameter pieces by $P_{n,m}$, $m\ge0$. Put
+\[
+  E=\bigcup_{n,m\ge0}(M\cap\partial P_{n,m}),\qquad Q^*=Q\setminus E.
+\]
+Only the chosen sequence enters this union. Each term is finite by Lemma~\ref{lem:finitefrontier}, so $E$ is countable. Since $Q\subset\overline P_{n,m}$, every point of $Q^*$ belongs to every $P_{n,m}$.
 
 \emph{Two parameters.} Let $x,x'\in Q^*$. At every level and every depth the puzzles of $f_x$ and $f_{x'}$ have the same pattern, and the critical orbits are in corresponding pieces. The small Julia set $J_n^r$ is the intersection of the closed pieces around $f_x^r(0)$. A common point of two of these sets is a landing point of the graph that is in the closed pieces around two points of the orbit at every depth, and this is seen from the pattern; so the sets of a level are disjoint for $x'$, as for $c$. Both parameters satisfy the hypotheses of Theorem~\ref{thm:boundedprimitive}. So there are $n_0$ and a constant such that for $n\ge n_0$ the maps $f_x^{q_n}$, $f_{x'}^{q_n}$ have quadratic-like restrictions $U_n\to V_n$ with $\capa(J_n,V_n)$ bounded by it, where $V_n$ does not meet the other $J_n^r$, and hence hybrid conjugacies $\chi_n$, $\chi'_n$ to $f_{y_n}$ and $f_{y'_n}$ that are $K_1$-quasiconformal and defined near $\{G\circ\chi\le t_0\}$, with $K_1$ and $t_0$ independent of $n$. The parameters $y_n$ and $y'_n$ are in one copy $M_{\sigma_n}$ of a primitive type of period $q_{n+1}/q_n\le b$, so there are finitely many types $\sigma_n$. We take $K_1$, $t_0$ also as constants for these types, and $C\ge C_\sigma$ for all of them. Let $\beta_n=\chi_n'^{-1}\circ B\circ\chi_n$, for $0<\rho\le t_0$ let $W_n(\rho)=\{G_{y_n}\circ\chi_n\le\rho\}$, and let $D_n^r(\rho)$, $1\le r<q_n$, be the components of $f_x^{-(q_n-r)}(W_n(\rho))$ around $J_n^r$. For small $t_0$ the $W_n(\rho)$ are adapted discs, because the half collars of Lemma~\ref{lem:nested} are pairwise disjoint.
 
@@ -349,7 +358,7 @@ Let $T_n$ be given, and let $S$ be the marking of Proposition~\ref{prop:onelevel
 
 \emph{Conclusion.} $K_x$ has no interior points: all cycles of the infinitely renormalizable map $f_x$ are repelling~\cite{McM94}, and there are no wandering domains~\cite{Sul85}. So Corollary~\ref{cor:lifts} shows that $f_x$ and $f_{x'}$ are qc conjugate.
 
-Suppose that $Q$ has more than one point. It is connected, so it is uncountable, and $Q^*$ has at least two points. By the first two parts of the proof of Proposition~\ref{prop:openclosed} every point of $Q^*$ is an inner point of $Q$. So the frontier of the bounded open set $\operatorname{int}Q\ne\emptyset$ is in the countable set $Q\setminus Q^*$. But the frontier of a bounded non-empty open set in the plane is uncountable, as every line through an inner point meets it on both sides. This is a contradiction. So $Q=\{c\}$, and $M$ is locally connected at $c$ as in the proof of Proposition~\ref{prop:openclosed}.
+Proposition~\ref{prop:openclosed} now gives $Q=\{c\}$ and local connectivity at $c$. The reduction to conjugacies on the chosen open pieces is \stL{} \lean{locallyConnectedAt_of_qcConj_on_pieces}.
 \end{proof}
 The $q_n$ in the theorem need not be all periods of $c$. This gives more than the types with primitive levels only.
 \begin{lemma}[\stP]\label{lem:afterprimitive}

@@ -236,3 +236,4 @@ end MLC
 
 #print axioms MLC.external_iff_missingPart
 #print axioms MLC.boundedOrbitMLC_iff_links
+#print axioms MLC.Qc.locallyConnectedAt_of_qcConj_on_pieces

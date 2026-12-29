@@ -215,6 +215,7 @@ def roots : List Name := [
   `MLC.Covering.sum_cap_le,
   `MLC.Qc.exists_family,
   `MLC.Qc.locallyConnectedAt_of_qcConj,
+  `MLC.Qc.locallyConnectedAt_of_qcConj_on_pieces,
   `MLC.Covering.amplification_fc,
   `MLC.Waves.MarkedCover.sum_classArcs_le,
   `MLC.Tiles.visits_growth,
