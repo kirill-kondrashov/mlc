@@ -1,0 +1,81 @@
+\section{A series test on the copies themselves}\label{sec:series}
+The following argument uses Lebesgue area and the planar isodiametric
+inequality. It needs no estimates for multipliers, conformal radii, or the
+sizes of hyperbolic components. We distinguish the estimate, which holds
+for every nested chain, from the growth required to apply it.
+
+\subsection{An integral and a product}
+Let $X_0\supset X_1\supset\cdots$ be compact plane sets. Write
+$d_n=\diam X_n$, $v_n=\area(X_n)$, $b=\pi/2$ and
+$A_n=\area(X_n\setminus X_{n+2})$. Take any numbers $\kappa_n\ge0$
+with $\kappa_n d_{n+1}^2\le A_n$. In particular, if $d_{n+1}>0$ we
+may always take $\kappa_n=A_n/d_{n+1}^2$. If a diameter vanishes, use
+zero weights thereafter. Set
+\[
+ P_0=1,\qquad P_N=\prod_{n=0}^{N-1}(1+\kappa_n/\pi).
+\]
+Here the areas are those of the sets whose diameters occur in the test.
+In the remark at the end of Section~\ref{sec:reduction} the larger closed
+parameter pieces were allowed instead. Their areas need not satisfy the
+upper bound used below for the diameters of the copies.
+
+\begin{theorem}[Product estimate, \stP]\label{thm:areaproduct}
+For every $N\ge0$,
+\[
+ d_N^2 P_N\le 2d_0^2 .
+\]
+In particular $\sum P_N^{-1/2}<\infty$ implies $\sum d_N<\infty$.
+\end{theorem}
+\begin{proof}
+Every point lies in at most two of the differences $X_n\setminus X_{n+2}$.
+Thus monotone convergence gives
+\[
+ \sum_{n\ge0}\kappa_n d_{n+1}^2\le
+ \int_{\C}\sum_{n\ge0}{\bf1}_{X_n\setminus X_{n+2}}(z)\,dA(z)
+ \le 2v_0.
+\]
+To obtain a rate, retain the two areas still available at each step.
+The isodiametric inequality gives $v_n\le \pi d_n^2/4$. Consequently
+\[
+ F_n=b d_n^2+v_n+v_{n+1},\qquad
+ b d_n^2\le F_n\le\pi d_n^2 .
+\]
+We have the exact cancellation
+\[
+ F_n-F_{n+1}=b(d_n^2-d_{n+1}^2)+A_n
+ \ge\kappa_n d_{n+1}^2\ge(\kappa_n/\pi)F_{n+1}.
+\]
+Thus $P_N F_N\le F_0$. The bounds on $F$ give the assertion and comparison
+with $\sqrt2\,d_0/\sqrt{P_N}$ gives the series test.
+\end{proof}
+
+\begin{corollary}[Polynomial growth, \stP]\label{cor:areapower}
+Suppose $a>0$ and $P_N\ge a(N+1)^4$ for every $N$.
+Then $\sum d_N<\infty$. For nested copies by rays at $c$ this gives
+local connectivity of $M$ at $c$.
+\end{corollary}
+\begin{proof}
+Compare $d_N$ with $\sqrt{2/a}\,d_0/(N+1)^2$. Convergence implies that
+the terms tend to zero. Arbitrarily small copies suffice by
+Lemma~\ref{lem:finitefrontier} and compactness of the nested closed pieces
+of each copy.
+\end{proof}
+For instance $\kappa_n\ge4\pi/(n+1)$ gives
+$P_N\ge(N+1)(N+2)(N+3)(N+4)/24$. The product test also allows long
+intervals of zero weights. For shrinking alone $P_N\to\infty$ suffices,
+even if the comparison series diverges.
+
+\subsection{The geometric question}
+For a nonsingleton chain take the maximal weights $A_n/d_{n+1}^2$.
+A sufficient condition for shrinking is
+\begin{equation}\label{eq:seriesgap}
+ \sup_N\sum_{n<N}\log\left(1+\frac{A_n}{\pi d_{n+1}^2}\right)=\infty .
+\end{equation}
+It would suffice to find one such chain at each point of the core,
+or a singleton copy there. This is the remaining hypothesis in this
+approach. The convergence of the area integral alone cannot establish it.
+For example $X_n=[0,1]\times[-2^{-n},2^{-n}]$ are nested compact
+connected full sets with $d_n\ge1$. Here $A_n=3\cdot2^{-n-1}$, so
+the logarithmic sum is bounded by $3/\pi$. These rectangles are not
+claimed to be parameter copies. The example isolates the need for
+information about their dynamics.

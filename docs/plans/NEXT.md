@@ -3,6 +3,10 @@
 **Branch `necklace_unification`** (not merged into `main`; the owner decides when). Work there.
 
 ## The goal (the owner, 2026-12-27)
+**Version 70, series approach (owner, December 29).** Work without the estimates of Jaswal. Section 15 uses the area of actual ray copies and the isodiametric inequality to control the product of the relative losses. Next formalize the product, the summable majorant and the ray-copy corollary. The unproved geometric input is divergence of the logarithmic sum for a chain at each core parameter without a singleton copy. Finite total area alone cannot supply it. The temporary route via size estimates of classical copies is excluded.
+
+Library search: Tau Ceti has Measure.addHaar_le_addHaar_closedBall_diam_div_two (checked the statement and three standard axioms), Mathlib has measureReal_sdiff, Finset.prod_range_succ and Real.summable_one_div_nat_pow. GitHub searches for Lean Mandelbrot diameter decay and packing gave no matching theorem. The local General.lean covers qualitative shrinking with divergent weights. The archived Decay.lean treats a fixed weight using tails of squares. Neither gives the variable product.
+
 
 A proof of the necklace statement (NS, equivalent to MLC) without the code of Kurik and without the results of Jaswal, from general facts. Any mathematics is allowed; Mathlib and Tau Ceti wherever they have what is needed. It is open mathematics: no promise.
 
