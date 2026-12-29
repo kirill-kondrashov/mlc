@@ -1,0 +1,231 @@
+\subsection{Summable majorants for individual sides}\label{ssec:individual}
+Write $x_y(t)=Z(t+iy)$ and $R_c(t,y)=\phi_c^{-1}(\exp(t+iy))$
+for the dynamic ray above the critical potential. Angles in this
+subsection are in radians. A rational angle means $y/(2\pi)\in\mathbb Q$.
+For fixed $t>0$ the dynamic point depends holomorphically on $c$ near
+each $c_0\in M$, locally uniformly for $t$ in a compact subinterval
+of $(0,\infty)$. Indeed one starts at large potential and takes finitely
+many unbranched inverse steps. In particular
+\[
+ f_c^\ell(c)=R_c(2^\ell t,2^\ell y)\quad\text{if }c=x_y(t).
+\]
+
+\begin{theorem}[Fixed rational angle, \stP{} using \stD{} inputs]\label{thm:individual}
+For each rational $y$ there is $B_y<\infty$ such that
+\[
+               a_k(y)\le B_y/k^2\qquad(k\ge2).
+\]
+At a strictly preperiodic angle there is a geometric majorant.
+At a periodic angle landing at the root of a primitive component
+one may replace $k^2$ by $k^3$. The constants here depend on the ray.
+\end{theorem}
+\begin{proof}
+It suffices to estimate successive differences. With $h=2^{-k}$,
+$Z$ is univalent on the disc of radius $h/2$ about $h+iy$.
+The image of $h/2+iy$ is outside the image of this open disc, by
+injectivity in the strip of imaginary width $2\pi$ centred at $y$.
+Koebe's quarter theorem and Lemma~\ref{lem:escape_derivative} give
+\begin{equation}\label{eq:ray_difference}
+ a_k(y)\le (8/c_*)\,|x_y(h)-x_y(h/2)|.
+\end{equation}
+We use the rational landing theorem~\cite[Theorem 1.1]{Sch00}.
+
+\emph{Strictly preperiodic angles.}
+Let $c_0$ be the landing parameter. Choose $\ell$ so that
+$\beta=2^\ell y\bmod 2\pi$ is periodic of period $P$ and
+$f_{c_0}^\ell(c_0)=z_0$ is repelling periodic. The dynamic ray of
+angle $\beta$ lands at $z_0$. Continue the repelling point as $z(c)$.
+A local inverse of $f_c^P$ fixing $z(c)$ contracts on a common small
+disc with constant $\lambda<1$ for $c$ near $c_0$.
+Choose $s>0$ so small that at $c_0$ the segment of potentials
+$[2^{-P}s,2^P s]$ is in this disc. This persists in a parameter
+neighbourhood. On $[s,2^P s]$ the chosen inverse takes the segment
+to the one at potentials divided by $2^P$, by local uniqueness.
+Successive inverse segments therefore join and agree with the
+dynamic ray wherever the latter is defined above the critical potential:
+continue the lift from the common endpoint using the covering there.
+For $c=x_y(t)$ the potential $2^\ell t$ is above $G_c(0)=t/2$.
+Writing $2^\ell t=2^{-mP}s'$ with $s'\in[s,2^P s]$ gives
+\[
+              |f_c^\ell(c)-z(c)|\le C\lambda^m.
+\]
+The holomorphic difference on the left has a zero of finite order
+$d$ at $c_0$, since an identity would give the polynomial identity
+$f_c^{\ell+P}(c)=f_c^\ell(c)$ between polynomials of different degrees.
+Thus $|x_y(2^{-k})-c_0|\le C'(\lambda^{1/(Pd)})^k$ for large $k$.
+Apply \eqref{eq:ray_difference}.
+
+\emph{Periodic angles. The local parameters.}
+Let $c_0$ be parabolic with orbit period $r$ and multiplier
+$\exp(2\pi i p/b)$, in lowest terms, and set $P=rb$.
+We use the following classical facts about the quadratic family
+\cite[\S4, especially Lemmas 4.2 and 4.5]{Mil00},
+\cite[Theorem 1.1 and \S2]{Sch00}.
+At a point of the orbit the return $f_{c_0}^r$ has a nondegenerate
+$p/b$-parabolic germ. Its $b$-th iterate has $b$ attracting and $b$
+repelling petals. The ray period is $P$. The orbit point and parameter
+can be written holomorphically as functions of the multiplier near
+its given value. The parameter function has local degree $d=1$ for
+$b>1$ and $d=2$ for $b=1$. At $c_0=1/4$ this follows directly from
+$c=\lambda/2-\lambda^2/4$ for the fixed point multiplier $\lambda$.
+
+Choose $\ell$ large so that $f_{c_0}^\ell(c_0)$ is in an attracting
+petal at a point $z_0$ of the orbit, labelled petal $0$. The critical
+orbit is attracted to the cycle. We may increase $\ell$ by multiples
+of $P$ to put the point arbitrarily far into this petal.
+Choose a periodic dynamic ray of angle $\beta$ landing through an
+adjacent repelling petal. For $b>1$ both neighbours are available:
+there is a landing ray at $z_0$, and $f_{c_0}^r$ permutes the
+repelling directions transitively. For $b=1$ the two characteristic
+rays, transported along the orbit to $z_0$, use the unique repelling
+petal. At $1/4$ there is just the ray of angle zero.
+We make the construction for each of the two indicated choices,
+or the single one at $1/4$.
+
+\emph{Passage through the petals.}
+For the sign of the chosen neighbour take the multiplier
+$\exp(2\pi i\mu^\pm_{p/b}(\alpha))$ in the notation of
+\cite[Proposition 2.1]{Kap22}. The fractional linear function $\mu^\pm$
+takes $0$ to $p/b$ with nonzero derivative. Write $c(\alpha)$ for
+the resulting parameter, so
+\[
+                  c(\alpha)=c_0+A\alpha^d+O(\alpha^{d+1}),\qquad A\ne0 .
+\]
+Translate the moving orbit point to zero when applying the
+near-parabolic theorem to $f_{c(\alpha)}^r$.
+Let $\rho$ be the incoming Fatou coordinate and $\chi$ the inverse
+outgoing coordinate for the chosen neighbour, in compatible
+normalizations. We write their arguments and values in the original
+dynamical plane. For $\alpha=(n-\delta)^{-1}$ and bounded complex
+$\delta$, put $c_n(\delta)=c(\alpha)$.
+The transit formula~\cite[Propositions 2.11 and 2.20]{Kap22} gives
+\begin{equation}\label{eq:ray_transit}
+ f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))
+ \longrightarrow
+ \chi\big(\rho(f_{c_0}^\ell(c_0))+\delta\big).
+\end{equation}
+Here convergence is uniform on compact phase sets where the outgoing
+coordinate is defined. Indeed $\alpha$ approaches zero in the required
+sector, $n-1/\alpha=\delta$, and the incoming point stays in a compact
+part of section zero. In Proposition 2.20 the number of iterates of
+the return is therefore $nb$. The convergence of the two coordinates
+on compact sets gives \eqref{eq:ray_transit} also for moving incoming
+points. We only need a compact part of the univalent outgoing petal.
+
+\emph{Identifying a whole parameter ray.}
+Choose $s>0$ small enough that the dynamic segment
+$R_{c_0}(u,\beta)$, $s\le u\le2^P s$, lies in that petal, with a
+neighbourhood in the image of the univalent branch of $\chi$.
+This is possible since the periodic ray approaches along the repelling
+direction, and we can take a fundamental segment arbitrarily near
+the parabolic point. Define the continuous function
+\[
+ \delta(u)=\chi^{-1}(R_{c_0}(u,\beta))-\rho(f_{c_0}^\ell(c_0)).
+\]
+The Fatou translation law gives $\delta(2^P s)=\delta(s)+1$.
+For each large $n$ solve
+\begin{equation}\label{eq:ray_match}
+ f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))
+                  =R_{c_n(\delta)}(u,\beta).
+\end{equation}
+There is a continuous solution $\delta_n(u)=\delta(u)+o(1)$ uniformly
+on this segment. Indeed the limiting equation has a simple zero at
+$\delta(u)$. Take equal small discs about these zeros in the univalent
+coordinate domain. On their boundary circles the limiting differences
+have a common positive lower bound by compactness. Uniform convergence
+and Rouch\'e's theorem give a unique zero inside each disc, and the same
+argument on smaller discs gives the uniform error. Uniqueness and
+continuity of the equation give continuity in $u$.
+
+Write $b_n(u)=c_n(\delta_n(u))$. These arcs join exactly:
+\[
+ b_n(s)=b_{n+1}(2^P s).
+\]
+Indeed applying $f_{b_n(s)}^P$ to \eqref{eq:ray_match} at $s$ gives
+the next equation at $2^P s$ with phase $\delta_n(s)+1$ since
+$c_{n+1}(\delta+1)=c_n(\delta)$. This phase is close to
+$\delta(2^P s)$, so uniqueness applies.
+
+The parameters on these arcs escape, since the right side of
+\eqref{eq:ray_match} escapes. Applying the B\"ottcher coordinate gives
+\[
+       \Phi(b_n(u))^{2^{\ell+nP}}=\exp(u+i\beta).
+\]
+Thus the parameter angle is constant along each arc by continuity
+and the finite choice of roots. Gluing makes it constant for the entire
+tail. Its potential is $2^{-\ell-nP}u$, so the arcs exhaust that
+tail. The resulting angle $y$ is rational and the ray lands at $c_0$.
+It is periodic by~\cite[Theorem 1.1]{Sch00}, since a strictly
+preperiodic angle lands at a Misiurewicz parameter. Distinct choices
+of $\beta$ give distinct parameter angles by the displayed equation.
+We have accounted for both periodic parameter rays at $c_0$, or the
+only one at $1/4$, by the same theorem.
+
+Finally, uniformly on the $n$-th arc,
+\[
+                 b_n(u)=c_0+A n^{-d}+O(n^{-d-1}).
+\]
+The potentials $2^{-k}$ and $2^{-k-1}$ are on the same or consecutive
+arcs, with $n=k/P+O_y(1)$. Their parameter difference is therefore
+$O_y(k^{-d-1})$. Equation~\eqref{eq:ray_difference} proves the assertion,
+enlarging the constant for finitely many initial terms.
+\end{proof}
+
+\subsection{Changing the angles}\label{ssec:changing}
+Each $Y(U)$ is a finite set of rational angles. Indeed the graph angles
+are periodic, their finite preimages under doubling are rational, and the
+angles bounding $W$ are periodic. Thus the following quantities are finite
+for $q\ge2$:
+\[
+ B(U,q)=\max_{y\in Y(U)}\sup_{k\ge q} k^2a_k(y),\qquad
+ E_q=\sum_{k\ge q}\sup_y a_k(y)^2 .
+\]
+This follows from Theorem~\ref{thm:individual} for the first quantity and
+\eqref{eq:side_squares} for the second. In particular $E_q\to0$.
+Define $T(U,q)=\max_{y\in Y(U)}\sum_{k\ge q}a_k(y)$.
+
+\begin{proposition}[Tail comparison, \stP]\label{prop:changing}
+For $B=B(U,q)$ one has
+\[
+ T(U,q)\le \min\left\{\frac{B}{q-1},\
+             (1+\sqrt2)(B E_q)^{1/3}\right\}.
+\]
+\end{proposition}
+\begin{proof}
+The first estimate follows by summing $B/k^2$ and using
+$\sum_{k\ge q} k^{-2}\le\int_{q-1}^{\infty}t^{-2}\,dt$.
+For any integer $L\ge1$ split after the first $L$ terms.
+Cauchy--Schwarz on these terms and the same integral on the rest give
+\[
+                 T(U,q)\le \sqrt{L E_q}+\frac{B}{q+L-1}.
+\]
+For $B^2\le E_q$ the first estimate already gives $T(U,q)\le(BE_q)^{1/3}$.
+Otherwise take $L=\lceil(B^2/E_q)^{1/3}\rceil$, at most twice the quantity
+being rounded. This gives the second estimate. If $E_q=0$ all terms vanish.
+\end{proof}
+
+\begin{corollary}[Sufficient growth control, \stP]\label{cor:changing}
+Suppose for each core parameter there are copies of periods $q_j\to\infty$
+and associated test domains $U_j$ with
+\begin{equation}\label{eq:movingtarget}
+ \liminf_j B(U_j,q_j)\min\{1/(q_j-1),E_{q_j}\}=0 .
+\end{equation}
+Then MLC holds.
+\end{corollary}
+\begin{proof}
+Along a subsequence one of the two products tends to zero.
+Proposition~\ref{prop:changing} gives $T(U_j,q_j)\to0$ there.
+Apply Corollary~\ref{cor:side_derivatives} in the core and the gap
+theorem of Section~\ref{sec:reduction} outside it.
+\end{proof}
+
+\emph{Open step.} Equation~\eqref{eq:movingtarget} is a sufficient
+condition. Its existence assertion has not been proved. A uniform
+constant in Theorem~\ref{thm:individual} would suffice, as would
+$B(U_j,q_j)=o(q_j)$. The dependence on the ray enters both through
+the onset of the local estimates and through the inverse branches or
+the parabolic transit. For instance, for the scalar array at the end
+of Section~\ref{ssec:side_derivatives}, take $q_j=j$ and the single
+row $j$ as the set of sides. Then $B=2j-1$ and $E_j\ge1/j$.
+Thus even summable majorants for each row and a vanishing square tail
+do not by themselves imply \eqref{eq:movingtarget}.
