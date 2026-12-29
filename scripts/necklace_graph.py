@@ -229,6 +229,8 @@ MAIN = {
     "MLC.Qc.exists_symmetric_solution": "the solution with a symmetric coefficient keeps the axis",
     "MLC.Qc.exists_join_radius": "a uniform radius for normalized maps",
     "MLC.Qc.exists_join": "the joining on a ring",
+    "MLC.Qc.exists_disc_solution": "the solution that keeps a disc",
+    "MLC.Qc.exists_disc_extension": "embeddings of discs extend from smaller discs",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
