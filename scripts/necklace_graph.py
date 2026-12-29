@@ -169,6 +169,7 @@ MAIN = {
     "MLC.Waves.PrimCycle.horizontal_le": "horizontal widths are bounded by vertical ones at a primitive level",
     "MLC.Tiles.exists_large_loops": "a continuum whose loops around the others are not small",
     "MLC.Waves.subset_outer_of_pieces": "regions made of small pieces do not enclose holes",
+    "MLC.Waves.exists_region": "the region of short curves around a continuum",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",
