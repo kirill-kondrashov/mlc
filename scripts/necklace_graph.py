@@ -173,6 +173,7 @@ MAIN = {
     "MLC.Waves.lintegral_curve_le": "the length of the image of a curve",
     "MLC.Waves.exists_shifted_curve": "a curve beside a given one",
     "MLC.Waves.area_avg_le": "the area of the averaged metric",
+    "MLC.Waves.no_compact_component": "preimages of connected sets have no compact components",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",

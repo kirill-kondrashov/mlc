@@ -110,6 +110,7 @@ import MlcUnconditional.BushDisc
 import MlcUnconditional.BushRegion
 import MlcUnconditional.CurveLength
 import MlcUnconditional.AverageMetric
+import MlcUnconditional.Preimages
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -233,6 +234,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `BushDisc.lean` | an open set whose points are joined with a continuum by small sets does not separate a hole from infinity, if small sets together with the continuum do not; imports nothing of the external project |
 | `BushRegion.lean` | **the region of short curves around a continuum**, for the metric of the gradient of a test function plus a constant, is open and connected and does not enclose the sets where the test function is `0`; no hyperbolic geometry; imports nothing of the external project |
 | `CurveLength.lean`, `AverageMetric.lean` | the integral of a Borel metric along the image of a curve is at most its integral over the time; **the mean values of a metric in small discs** give a metric that is bounded near every point, with at most three times the area, and for which curves are not much shorter; import nothing of the external project |
+| `Preimages.lean` | the preimage of a closed connected set that is not compact, under an open continuous map, has no compact components; imports nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -517,6 +519,7 @@ end MLC
 #print axioms MLC.Waves.lintegral_curve_le
 #print axioms MLC.Waves.exists_shifted_curve
 #print axioms MLC.Waves.area_avg_le
+#print axioms MLC.Waves.no_compact_component
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le
