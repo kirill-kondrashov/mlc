@@ -183,6 +183,7 @@ MAIN = {
     "MLC.Waves.exists_generator": "the dilations of the annular covering are cyclic",
     "MLC.Waves.annular_width_le": "width of the annular covering of a bush",
     "MLC.Waves.exists_narrow": "a bush with a narrow annular covering",
+    "MLC.Waves.PrimLevel.leaving_le": "width of the arcs that leave a bush",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",
