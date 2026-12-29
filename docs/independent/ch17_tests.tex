@@ -84,3 +84,35 @@ A positive impression diameter is a positive lower bound for all
 $d_q(b)$, contradicting Theorem~\ref{thm:score} under the divergence
 hypothesis. Apply Theorem~\ref{thm:corefibers}.
 \end{proof}
+
+\subsection{The lower bound imposed by resolution}
+A positive score at fixed depth is inevitable. With 32 midpoints
+per interval the smallest atom has weight $2^{-k-6}$. The observed
+minimum scores over the available fine samples at $k=8,16,24$
+were $.2365,.1640,.1503$, respectively. Even arbitrary nonconstant
+data at these nodes give at least $.0507,.0324,.0238$, respectively,
+by the first bound below. A similar obstruction persists with
+continuous angular integration.
+
+\begin{proposition}[Finite-depth lower bounds, \stP]\label{prop:floor}
+For a nonconstant discrete sample with minimum atom weight $w$,
+its score is at least $1/(1+\log(1/(2w^2)))$. For the uniform
+angular distribution at potential $t=h_q2^{-k}$, $k\ge1$,
+normalized by its own diameter, the score is at least $c/(1+k)$.
+\end{proposition}
+\begin{proof}
+Both orders of a diameter pair contribute for every fraction below
+one. Let the fraction tend to one. For the continuous version let
+$D$ be the diameter of the image of the closed angular interval.
+At any point $w_0=t+iy$ on it one of $w_0\pm it/2$ is still on
+the interval. Koebe's growth theorem on the disc of radius $t$
+about $w_0$ gives $D\ge(2/9)t|Z'(w_0)|$.
+Consequently subintervals within $t/36$ of the preimages of
+diameter endpoints have images within $D/8$ of those endpoints.
+Their normalized lengths are at least $t/(72h_q)$, so the probability
+at fraction $1/2$ is at least $(2^{-k}/72)^2$. Substitute into
+the definition of the score.
+\end{proof}
+Thus even the continuous finite-potential scores have divergent
+square sum whenever $k(q)=O(\sqrt q)$. This calculation cannot
+certify divergence for the landing distribution.
