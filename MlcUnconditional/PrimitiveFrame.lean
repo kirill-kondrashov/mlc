@@ -68,7 +68,8 @@ theorem PrimCycle.exists_frame (H : PrimCycle c K next) (hc : c ∈ MandelbrotSe
   have hP : Dom (surface c K 1) P₀ := S.dom
   obtain ⟨q1, q2, -, -⟩ := hP.cov.halfPlane
   refine ⟨E, U, e, H, hP, fun i => disjoint_left.2 fun z hz hz' => hz'.2 (mem_iUnion.2 ⟨i, hz⟩), hR, a1.inv, fun a => (a2.perp a).ne, fun a => isPath_geodPath q1.continuousOn q2 (a2.perp a).ne (a2.first a) (a2.second a), D, fun m => ?_, e1, e2, by rw [e3]; exact hi₁⟩
-  obtain ⟨k', I, b, P', Pa', -, hL⟩ := exists_level hc h3 H.compact H.conn H.full H.nontrivial H.disj hKJ H.mapsTo H.crit one_pos hP m
+  obtain ⟨k', I, b, -, hL⟩ := exists_level hc h3 H.compact H.conn H.full H.nontrivial H.disj hKJ H.mapsTo H.crit m
+  obtain ⟨P', Pa', hL⟩ := hL 1 P₀ one_pos hP
   exact ⟨k', I, b, P', Pa', hL⟩
 
 end

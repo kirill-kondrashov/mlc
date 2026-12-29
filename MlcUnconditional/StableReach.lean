@@ -35,6 +35,7 @@ def SysClass {α : Type*} (P : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys 
 
 /-- **The system of the wide classes at the time `t`**: disjoint perpendiculars, one for each class `q a` that is wide for the threshold `M`. The system is invariant. -/
 structure IsWideSystem (c : ℂ) (K : Fin k → Set ℂ) (P₀ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (t : ℕ) (M : ℝ≥0∞) {n : ℕ} (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ) : Prop where
+  card : n ≤ 27 * k
   wide : ∀ a, WideAt c K t M (q a)
   arcs : ArcSystem (P₀ ∘ uncayley) K L N xs ys (fun a => (q a).1) (fun a => (q a).2.1)
   marks : ∀ a, L a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1)) ∧ N a ∈ marks (P₀ ∘ uncayley) (range (withOuter c K 1))
@@ -155,7 +156,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     subst e'
     obtain ⟨ε, hε, h5⟩ := hfar i
     exact h2 rfl (h.of_larger hP₀ hD₁ hsub hesc (hR i) (H₁.ringCov i) hε h5 h1)
-  obtain ⟨n, q, L, N, xs, ys, hq, hsys, hmarks, hx, hy, hsame, hdist, hall⟩ := exists_wide_system H S hD
+  obtain ⟨n, q, L, N, xs, ys, hcard, hq, hsys, hmarks, hx, hy, hsame, hdist, hall⟩ := exists_wide_system H S hD
   -- the classes do not depend on the covering
   have hch : ∀ {i j : Fin k} {δ₁ δ₂ : ℝ → ℂ}, IsPath (surface c K 1) (K i) (K j) δ₁ → IsPath (surface c K 1) (K i) (K j) δ₂ → SameLifts P (Pa i) (Pa j) δ₁ δ₂ → SameLifts P₀ (Pa i) (Pa j) δ₁ δ₂ := fun {i j δ₁ δ₂} g1 g2 => by
     obtain ⟨l₁, r1⟩ := (hR i).ring
@@ -216,7 +217,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     · exact Subset.antisymm (fun w hw => hprim i hcn (hdm hw)) hsubI
     · exact island_eq (hK _) (hKc _) (hKf _) hcn (hI d).2.1 hdm hsubI ⟨z, hz⟩ (himg i)
   have hcrit : ∃ i, fc c 0 ∈ K i := by rw [hfc0]; exact mem_iUnion.1 hcv
-  refine ⟨n, q, L, N, xs, ys, ⟨hq, hsys, hmarks, hx, hy, hsame, hdist, fun i j δ h => hall i j δ h, hInv⟩, ?_⟩
+  refine ⟨n, q, L, N, xs, ys, ⟨hcard, hq, hsys, hmarks, hx, hy, hsame, hdist, fun i j δ h => hall i j δ h, hInv⟩, ?_⟩
   exact reach_all (by omega) hP₀ H.pieces.bounded H' hP' hR he hK (fun i => (hKn i).nonempty) hKc H.off hKd (fun d => (hI d).2.2.2.2) hfib hKI hcrit hsys hx hy hinvar hisl himg horb
 
 end

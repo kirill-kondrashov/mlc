@@ -76,9 +76,11 @@ Let $A$ be a set of diameter at most $2d$. The arcs of diameter at least $d$ tha
 \begin{proof}
 $A$ is in a disc $B(z,2d)$. Take $\rho=c/d$ on $B(z,2d+g)$ and $0$ elsewhere. An arc that meets $A$ and leaves $B(z,2d+g)$ has $\rho$-length at least $cg/d$; one that does not leave it has length at least its diameter, so $\rho$-length at least $c$. With $g=d/4$, $c=4$ the first is at least $1$, the second at least $4$, and the area is $16\pi(9/4)^2=81\pi$.
 \end{proof}
+\begin{sloppypar}
 \begin{theorem}[Disjoint representatives, \stL{} \lean{exists_disjoint}]\label{thm:disjoint}
 Let $\varepsilon>0$ and let $\mathcal T_1,\dots,\mathcal T_N$ be families of compact sets of diameter at least $\varepsilon$, with $\W(\mathcal T_i)>81\pi N$ for all $i$. Then there are pairwise disjoint arcs $T_i\in\mathcal T_i$.
 \end{theorem}
+\end{sloppypar}
 \begin{proof}
 Let $d\ge\varepsilon$ be the infimum of the diameters of all arcs of all families. Take an arc $T\in\mathcal T_i$, for some $i$, with $\diam T<2d$. By Lemma~\ref{lem:meeting} the arcs of $\bigcup_j\mathcal T_j$ that meet $T$ have width at most $81\pi$. Remove them from the other $N-1$ families. By subadditivity these still have width more than $81\pi(N-1)$. Go on by induction.
 \end{proof}

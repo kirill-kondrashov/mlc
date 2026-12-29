@@ -102,6 +102,9 @@ import MlcUnconditional.PrimitiveFrame
 import MlcUnconditional.UniqueClass
 import MlcUnconditional.OwnLift
 import MlcUnconditional.FlowerWidth
+import MlcUnconditional.PrimitiveWidths
+import MlcUnconditional.FirstPieces
+import MlcUnconditional.PrimitiveTheorem
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -220,6 +223,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CutWalks.lean`, `PieceAddresses.lean`, `GoodWalks.lean`, `PrimitiveFrame.lean` | so the pieces of a good arc form a walk with steady sides, a lift is determined by the sides in its address, and **the good arcs between bushes of different flowers are narrow**; all hypotheses hold for the stable system of a primitive level of `z² + c`; import nothing of the external project |
 | `UniqueClass.lean`, `OwnLift.lean` | at a primitive level the system of wide classes contains **no loops and at most one class for two bushes**, since every bush can be reached; and **no class of arcs is its own lift**: a holomorphic self-map of the half plane that does not decrease the angles at which two disjoint intervals are seen is the identity; import nothing of the external project |
 | `FlowerWidth.lean` | **the series law inside the flowers**: a good arc between two bushes of one flower contains a narrow arc between them or two disjoint pieces in one tile, so all these arcs together have at most a quarter of the width of the classes in the flowers, up to twice the width of the other classes and a constant; imports nothing of the external project |
+| `PrimitiveWidths.lean`, `FirstPieces.lean`, `PrimitiveTheorem.lean` | **at a primitive level of `z² + c` the horizontal classes are not wider than the vertical arcs**: the sum of the widths of the wide classes at every bush is at most `42 V + C(p)`, where `V` bounds the widths of the vertical arcs in a disc `D_{t₁}`, `t₁` linear in the number `p` of the bushes, and `C(p)` depends only on `p` (`PrimCycle.horizontal_le`); import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -493,6 +497,11 @@ end MLC
 #print axioms MLC.Waves.Frame.width_own_le
 #print axioms MLC.Waves.Frame.width_two_le
 #print axioms MLC.Waves.Frame.width_flower_le
+#print axioms MLC.Waves.Frame.width_first_le
+#print axioms MLC.Waves.PrimLevel.loss
+#print axioms MLC.Waves.PrimLevel.outside_le
+#print axioms MLC.Waves.PrimLevel.inside_le
+#print axioms MLC.Waves.PrimCycle.horizontal_le
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

@@ -143,29 +143,31 @@ Let $\gamma$ be such an arc from $C_a$ to $C_b$. Then $\visits_T(a,b)=1$. By Lem
 (B) $\gamma$ contains two disjoint pieces with the sides of the pair $(C_a,C_b)$. The image of the first one goes from $C_a$ to some $C_j$, $j\ne a$, and that of the second one from $C_j$ to some $C_{j'}$, $j'\ne j$. The sides of $(C_a,C_b)$ depend only on the coset $a+G$ (\lean{tileOf_congr}). By Lemma~\ref{lem:unique} each class of $\mathcal A$ has at most one lift with given sides, up to homotopy, and the lifts have at most the width of the class. A class in a flower has ends in one coset, so its lifts that occur here have width at most $W_G$ together. Any other class has ends in at most two cosets. So the arcs $\gamma$ that contain a lift of a class that is not in a flower have together width at most $2R$. If the first piece is in a flower, then $j\in a+G$. So all the other arcs $\gamma$ contain two disjoint lifts of classes in flowers, and by Theorem~\ref{thm:supply} they have together width at most $\frac14W_G$.
 \end{proof}
 For $i\in\Z/p$ let $m_i$ be the sum of $\hat\W_Y$ over the classes of $\mathcal A$ at $C_i$, and $m=\max_im_i$. For a time $t_1$ let $V=\max_iV_{t_1}(i)$ be the largest width of the vertical arcs in $D_{t_1}$.
-\begin{lemma}[First pieces, \stP]\label{lem:firstpieces}
+\begin{lemma}[First pieces, \stL{} \lean{Frame.width_first_le}, \lean{PrimLevel.first_le}]\label{lem:firstpieces}
 Let $t_1\ge t_0+p$. Then $m_i\le2m_j+V+C(p)$ for all $i,j$.
 \end{lemma}
 \begin{proof}
 Let $j=i+r$, $0\le r<p$. The classes of $\mathcal A$ at $C_i$ are different, so by Lemma~\ref{lem:mono}(b) their arcs in $D_{t_1}\setminus\mathcal C$ have together width at least $m_i-V-C(p)$. By Lemma~\ref{lem:good} we may take those that are good at the time $r$. The first piece of such an arc that is not trivial starts at the island $C_i$. Its image is in a class of $\mathcal A$ at $C_{i+r}=C_j$. The map $f^r$ has degree at most $2$ near $C_i$, because $C_i,\dots,C_{i+r-1}$ contain $0$ at most once. So every class at $C_j$ has at most two lifts that start at $C_i$, and the first pieces have together width at most $2m_j$.
 \end{proof}
-\begin{theorem}[\stP]\label{thm:primitive}
-There are absolute constants $C_1$ and $L$ such that for a primitive level with $p\ge3$ bushes and $t_1=t_0+Lp$
+\begin{theorem}[\stL{} \lean{PrimCycle.horizontal_le}]\label{thm:primitive}
+There are absolute constants $C_1$ and $L$ such that for a primitive level with $p\ge3$ bushes and $t_1\ge t_0+Lp$
 \[\max_im_i\le C_1\max_iV_{t_1}(i)+C(p).\]
 \end{theorem}
 \begin{proof}
-Let $T=p$ and $T'=2hp$ with an absolute number $h$, and $L=2h$. The cut has the order $N=t_1$.
+Let $T=p$ and $T'=2hp$ with an absolute number $h$, and $L=2h$; we may take $C_1=42$ and $h=1583$. The cut has the order $N=t_1$.
 
-\emph{Outside the flowers.} The arcs of a class of $\mathcal A$ that is not in a flower and that are good at the time $T'=h(T+p)$ have width at most $\frac m{h+1}$ by Corollary~\ref{cor:goodnarrow}. There are at most $27p$ classes. By Lemma~\ref{lem:mono}(b) and Lemma~\ref{lem:good}
-\[R\le\frac{27p}{h+1}m+pV+C(p).\]
+\emph{Outside the flowers.} The arcs of a class of $\mathcal A$ that is not in a flower and that are good at the time $T'=h(T+p)$ have width at most $\frac{2m}{h+1}$ by Corollary~\ref{cor:goodnarrow}, applied to both directions. There are at most $27p$ classes. By Lemma~\ref{lem:mono}(b) and Lemma~\ref{lem:good}
+\[R\le\frac{54p}{h+1}m+pV+C(p).\]
 
 \emph{Inside the flowers.} In the same way, with Proposition~\ref{prop:twopieces},
 \[W_G\le\tfrac14W_G+2R+pV+C(p).\]
 
-\emph{Together.} $\frac34(W_G+R)\le3R+pV+C(p)$. By Lemma~\ref{lem:firstpieces} $m_i\ge\frac12(m-V)-C(p)$ for all $i$, and every class is counted in two of the $m_i$. So $W_G+R=\frac12\sum_im_i\ge\frac p4(m-V)-C(p)$. We get
-\[\Bigl(\frac3{16}-\frac{81}{h+1}\Bigr)p\,m\le5p\,V+C(p),\]
-and it is enough to take $h=863$.
+\emph{Together.} Every class is counted in two of the $m_i$. So by Lemma~\ref{lem:firstpieces}
+\begin{align*}p\,m&\le2\sum_im_i+pV+C(p)=4(W_G+R)+pV+C(p)\\&\le\tfrac{44}3R+\tfrac{19}3pV+C(p)\le\tfrac{792}{h+1}\,p\,m+21\,pV+C(p),\end{align*}
+and $\frac{792}{h+1}=\frac12$.
 \end{proof}
+In Lean this is proved for the cycles of $p$ disjoint full continua $C_i\subset K_c$, $c\in M$, that are permuted by $f_c$, such that the one with $c$ has only one preimage among all continua, and for $D_t=\{G_c<2^{-t}\}$. The constant $C(p)$ depends on nothing else.
+
 So the horizontal classes of a primitive level are at most as wide as its vertical arcs, up to an absolute factor. To use this in the Covering Lemma we need a disc around every bush.
 \begin{lemma}[\stP]\label{lem:disc}
 Let $W_i^{\mathrm{loc}}$ be the width of all simple arcs in $Y$ from $C_i$ to another bush or to $\partial D_0$, and of all those from $C_i$ to itself that are not trivial. For every $\varepsilon>0$ there is a disc $B\subset D_0$ that contains $C_i$ and no other bush, such that $\capa(C_i,B)\le16\,W_i^{\mathrm{loc}}+\varepsilon$.

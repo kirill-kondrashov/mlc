@@ -23,10 +23,11 @@ Done (version 18): `lem:onepair` (`UniqueClass`), `lem:ownlift` (`OwnLift`), `pr
 
 The rest of the way for primitive levels, on paper in Section 12, "Primitive levels" (no diagonals, no tiles, no annular covers, `lem:widths` is not used):
 
-1. `lem:firstpieces`: `m_i ≤ 2 m_j + V + C(p)`, from the first piece of an arc and `Frame.width_lift_le` (two lifts at most: the sides of a lift that starts at `K i`).
-2. `thm:primitive`: `max m_i ≤ C₁ max V_{t₁}(i) + C(p)`. The ingredients in Lean: `sum_pathWidth_le_vertical` (loss), `width_bad_green` (arcs that are not good), `width_good_le` (outside the flowers), `width_flower_le` (inside), `no_own_lift` and `IsWideSystem.unique` for its hypotheses.
-3. `lem:disc`: a disc around a bush from a metric (length and area, no hyperbolic geometry).
-4. `prop:primitive` with `Covering.exists_tests_domains`.
+Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.lean`, `PrimCycle.horizontal_le`): the sum of the widths of the classes at every bush is at most `42 V + C(p)`.
+
+1. `lem:disc`: a disc around a bush from a metric (length and area, no hyperbolic geometry).
+2. `prop:primitive` with `Covering.exists_tests_domains`.
+3. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
 
 After that: the satellite levels (Theorem `thm:dichotomy`, the gap in Remark `rem:trivial`) and the horizontal part of linear amplification.
 

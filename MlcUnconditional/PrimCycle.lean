@@ -162,12 +162,13 @@ structure Level (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ
   maps : ∀ d, MapsTo (fc c)^[n] (I d) (K (b d))
   fib : ∀ i y, (fc c)^[n] y ∈ K i → ∃ d, b d = i ∧ y ∈ I d
 
-/-- **The levels over the surface `{G < s}` without the bushes.** -/
+/-- **The levels over the surfaces `{G < s}` without the bushes.** The islands do not depend on `s`. -/
 theorem exists_level (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hinv : MapsTo (fc c) (⋃ i, K i) (⋃ i, K i)) (hcv : c ∈ ⋃ i, K i) {s : ℝ} (hs : 0 < s) {P : ℂ → ℂ} (hP : Dom (surface c K s) P) (n : ℕ) :
-    ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), k' ≤ 2 ^ n * k ∧ Level c (surface c K s) P K n I b P' Pa' := by
+    (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hinv : MapsTo (fc c) (⋃ i, K i) (⋃ i, K i)) (hcv : c ∈ ⋃ i, K i) (n : ℕ) :
+    ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k), k' ≤ 2 ^ n * k ∧ ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level c (surface c K s) P K n I b P' Pa' := by
   classical
   obtain ⟨k', I, b, hk, hk', hI, hId, hfib⟩ := exists_islands_iterate (c := c) hK hKc hKf hKn hKd n
+  refine ⟨k', I, b, hk', fun s P hs hP => ?_⟩
   have hG0 : ∀ z ∈ MLC.Quadratic.K c, green_function c z = 0 := fun z hz => (green_function_eq_zero_iff_mem_K c z).2 hz
   have h2r : (0 : ℝ) < 2 ^ n := by positivity
   have hs' : 0 < s / 2 ^ n := div_pos hs h2r
@@ -208,7 +209,7 @@ theorem exists_level (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCo
   have hsurj : Function.Surjective (fc c)^[n] := (show Function.Surjective (fc c) from fun w => exists_fc_eq c w).iterate n
   obtain ⟨P', h1, h2⟩ := exists_cover_preimage hP e1 hsurj e2 e3 e4
   rw [← hpre] at H'
-  exact ⟨k', I, b, P', Pa', hk', ⟨_, _, H'⟩, ⟨H'.isOpen, H'.connY, h1⟩, h2, fun a => (hI a).2.2.2.2, hfib⟩
+  exact ⟨P', Pa', ⟨_, _, H'⟩, ⟨H'.isOpen, H'.connY, h1⟩, h2, fun a => (hI a).2.2.2.2, hfib⟩
 
 end
 

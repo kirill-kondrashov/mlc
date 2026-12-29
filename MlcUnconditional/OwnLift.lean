@@ -197,12 +197,25 @@ theorem eq_id_of_gauges {a₁ b₁ a₂ b₂ : ℝ} (h1 : a₁ < b₁) (h12 : b�
   have hcon : IsPreconnected upper := (convex_halfSpace_im_gt 0).isPreconnected
   exact (hj.analyticOnNhd hO).eqOn_of_preconnected_of_frequently_eq (differentiableOn_id.analyticOnNhd hO) hcon (hζu hDpos) hfreq
 
+/-- **The lift of the inclusion** of a subdomain. -/
+theorem exists_inclusion_lift {Y Y' : Set ℂ} {P P' : ℂ → ℂ} (hP : Dom Y P) (hP' : Dom Y' P') (hsub : Y' ⊆ Y) : ∃ j₀ : ℂ → ℂ, DifferentiableOn ℂ j₀ upper ∧ MapsTo j₀ upper upper ∧ ∀ z ∈ upper, (P ∘ uncayley) (j₀ z) = (P' ∘ uncayley) z := by
+  have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
+  obtain ⟨w, hw, hwe⟩ := hP.cov.surjOn hP.isOpen hP.conn ⟨0, h0⟩ (hsub (hP'.cov.maps h0))
+  obtain ⟨F, F1, F2, F3, -⟩ := hP.cov.lift P' hP'.cov.holo (fun z hz => hsub (hP'.cov.maps hz)) 0 h0 w hw hwe
+  have hund : DifferentiableOn ℂ uncayley upper := fun z hz => by
+    have h1 : DifferentiableAt ℂ (fun w : ℂ => (2 * I * w + 1) / (2 * I * w - 1)) z := by fun_prop (disch := exact uncayley_den hz)
+    exact h1.differentiableWithinAt
+  have hC := bijOn_cayley (ζ₁ := 1) norm_one
+  refine ⟨cayley 1 ∘ F ∘ uncayley, (differentiableOn_cayley norm_one).comp (F1.comp hund fun z hz => uncayley_mem hz) fun z hz => F2 (uncayley_mem hz), fun z hz => hC.mapsTo (F2 (uncayley_mem hz)), fun z hz => ?_⟩
+  show P (uncayley (cayley 1 (F (uncayley z)))) = P' (uncayley z)
+  rw [uncayley_cayley (F2 (uncayley_mem hz))]; exact F3 _ (uncayley_mem hz)
+
 /-! ### The lift of a class -/
 
 variable {k k' : ℕ} {Y Y' E' B : Set ℂ} {z' : ℂ} {K : Fin k → Set ℂ} {I : Fin k' → Set ℂ} {Pa : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k} {P₀ P₁ P' f : ℂ → ℂ} {l : Fin (k + 1) → ℝ}
 
 /-- **No class is its own lift.** `f : Y' → Y` is a covering, `Y'` is a proper subdomain of `Y`, and the holes `K i`, `K j` of `Y` are islands. -/
-theorem no_own_lift (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀) (hR : ∀ i, RingCov Y (K i) (Pa i)) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hsub : Y' ⊆ Y) (hesc : Escapes Y Y') (hYY : Y' ≠ Y)
+theorem no_own_lift (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀) (hR : ∀ i, RingCov Y (K i) (Pa i)) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hsub : Y' ⊆ Y) (hYY : Y' ≠ Y)
     (hKc : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hf : Continuous f) (he : ∀ z ∈ ball (0 : ℂ) 1, f (P' z) = P₀ z) (hfib : ∀ i y, f y ∈ K i → ∃ c, b c = i ∧ y ∈ I c)
     {i j : Fin k} (hij : i ≠ j) {d d' : Fin k'} (hd : I d = K i) (hd' : I d' = K j) {β : ℝ → ℂ} (hβ : IsPath Y' (K i) (K j) β) (hfβ : IsPath Y (K i) (K j) (f ∘ β)) (h : SameLifts P₀ (Pa i) (Pa j) β (f ∘ β)) : False := by
   have hP : Dom Y P₀ := S.dom
@@ -215,15 +228,13 @@ theorem no_own_lift (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set ℂ) (
   have l2 : IsLift P₀ (f ∘ β) σ := ⟨l1.cont, l1.maps, fun t ht => by rw [← hle _ (l1.maps ht), l1.eq t ht]; rfl⟩
   obtain ⟨m, n, hm, hn, b3, b4⟩ := l2.exists_marks hP (hR i) (hR j) hfβ
   -- the lift of the inclusion
-  obtain ⟨-, -, σ', l3, -, -, -, -⟩ := exists_hasMarks hP (hR i) (hR j) ⟨hβ.cont, hβ.maps.mono_right hsub, hβ.first, hβ.last⟩
-  obtain ⟨Φ, j₀, hIso, -, hj₀⟩ := exists_inclusion_iso hP.cov hP'.cov hP.isOpen hP'.isOpen hP'.conn hsub hesc (l3.maps hhalf) (by rw [l3.eq _ hhalf]; exact hβ.maps hhalf)
-  have hju : MapsTo j₀ upper upper := fun z hz => (part_subset (hIso.maps' hz)).1
-  have l4 : IsLift P₀ β (j₀ ∘ σ) := ⟨hIso.holo'.continuousOn.comp l1.cont l1.maps, fun t ht => hju (l1.maps ht), fun t ht => by rw [Function.comp_apply (f := j₀), hj₀ _ (l1.maps ht), l1.eq t ht]⟩
+  obtain ⟨j₀, hjd, hju, hj₀⟩ := exists_inclusion_lift hP hP' hsub
+  have l4 : IsLift P₀ β (j₀ ∘ σ) := ⟨hjd.continuousOn.comp l1.cont l1.maps, fun t ht => hju (l1.maps ht), fun t ht => by rw [Function.comp_apply (f := j₀), hj₀ _ (l1.maps ht), l1.eq t ht]⟩
   obtain ⟨σ₂, l5, b5, b6⟩ := h.lift_to hP.cov (hR i) (hR j) l2 hm hn b3 b4
   obtain ⟨g, g1, g2, -⟩ := hP.cov.halfPlane.2.2.2 _ (l4.maps hhalf) _ (l5.maps hhalf) ((l4.eq _ hhalf).trans (l5.eq _ hhalf).symm)
   set J : ℂ → ℂ := g.onPlane ∘ j₀ with hJ
   have hJu : MapsTo J upper upper := fun z hz => Moebius.onPlane_im (hju hz)
-  have hJd : DifferentiableOn ℂ J upper := (Branch.onPlane_diff g).comp hIso.holo' hju
+  have hJd : DifferentiableOn ℂ J upper := (Branch.onPlane_diff g).comp hjd hju
   have hJP : ∀ z ∈ upper, (P₀ ∘ uncayley) (J z) = (P' ∘ uncayley) z := fun z hz => (g2 _ (hju hz)).trans (hj₀ z hz)
   have l6 : IsLift P₀ β (J ∘ σ) := ⟨hJd.continuousOn.comp l1.cont l1.maps, fun t ht => hJu (l1.maps ht), fun t ht => (hJP _ (l1.maps ht)).trans (l1.eq t ht)⟩
   have e1 : EqOn σ₂ (J ∘ σ) (Ioo 0 1) := (l6.eqOn hP.cov l5 hhalf g1).symm

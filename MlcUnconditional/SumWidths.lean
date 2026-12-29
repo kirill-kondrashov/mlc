@@ -130,29 +130,29 @@ def _root_.MLC.Waves.classWidth (P₀ P₁ P₂ : ℂ → ℂ) (Y' A B : Set ℂ
 /-- The arcs from the hole `A` through `Y'` to the rest of `Y`. -/
 def _root_.MLC.Waves.vertical (Y Y' A : Set ℂ) : Set (Set ℂ) := {T | ∃ γ : ℝ → ℂ, ContinuousOn γ (Icc 0 1) ∧ γ 0 ∈ A ∧ MapsTo γ (Ioo 0 1) Y' ∧ γ 1 ∈ Y \ Y' ∧ InjOn γ (Ioo 0 1) ∧ T = γ '' Icc 0 1}
 
-/-- **The loss of width in a smaller domain** is at most the width of the vertical arcs. `e a` is one of the ends of the class `a`. -/
-theorem sum_pathWidth_le_vertical (hYb : Bornology.IsBounded Y) {Y' : Set ℂ} {P' : ℂ → ℂ} {Pa' : Fin k → ℂ → ℂ} (hY' : Dom Y' P') (hR' : ∀ i, RingCov Y' (K i) (Pa' i)) (hsub : Y' ⊆ Y) (hesc : Escapes Y Y') (hfar : ∀ i, ∃ ε > 0, ∀ y ∈ Y, infDist y (K i) < ε → y ∈ Y')
-    {α : Type*} [Fintype α] (p : α → Fin k × Fin k) (δ : α → ℝ → ℂ) (hp : ∀ a, (p a).1 ≠ i₀ ∧ (p a).2 ≠ i₀) (hδ : ∀ a, IsPath Y (K (p a).1) (K (p a).2) (δ a)) (hnt : ∀ a, (p a).1 = (p a).2 → ¬ Trivial Y (K (p a).1) (δ a))
+/-- **The loss of width in a smaller domain**, for the union of the classes. `e a = (p a).1` is one of the ends of the class `a`. -/
+theorem sum_pathWidth_le_union (hYb : Bornology.IsBounded Y) {Y' : Set ℂ} (hY' : IsOpen Y') {α : Type*} [Fintype α] (p : α → Fin k × Fin k) (δ : α → ℝ → ℂ) (hfar : ∀ a, ∃ ε > 0, ∀ y ∈ Y, infDist y (K (p a).1) < ε → y ∈ Y')
+    (hp : ∀ a, (p a).1 ≠ i₀ ∧ (p a).2 ≠ i₀) (hδ : ∀ a, IsPath Y (K (p a).1) (K (p a).2) (δ a)) (hnt : ∀ a, (p a).1 = (p a).2 → ¬ Trivial Y (K (p a).1) (δ a))
     (hne : ∀ a b, a ≠ b → (p a = p b → ¬ SameLifts P₀ (P (p b).1) (P (p b).2) (δ a) (δ b)) ∧ (p a = (p b).swap → ¬ SameLifts P₀ (P (p b).2) (P (p b).1) (δ a) (rev (δ b)))) :
-    ∑ a, pathWidth Y (K (p a).1) (K (p a).2) (δ a) ≤ ∑ a, classWidth P₀ (P (p a).1) (P (p a).2) Y' (K (p a).1) (K (p a).2) (δ a) + ∑ i ∈ Finset.univ.image fun a => (p a).1, width (vertical Y Y' (K i)) + Fintype.card α * ENNReal.ofReal classError := by
+    ∑ a, pathWidth Y (K (p a).1) (K (p a).2) (δ a) ≤ width (⋃ a, {T | ∃ γ, Bridge Y' (K (p a).1) (K (p a).2) γ ∧ SameLifts P₀ (P (p a).1) (P (p a).2) γ (δ a) ∧ T = γ '' Icc 0 1}) + ∑ i ∈ Finset.univ.image fun a => (p a).1, width (vertical Y Y' (K i)) + Fintype.card α * ENNReal.ofReal classError := by
   classical
   refine (S.sum_pathWidth_le hYb p δ hp hδ hnt hne).trans ?_
   gcongr
   -- the arcs that stay in the smaller domain, and the others
   set 𝒜 : α → Set (Set ℂ) := fun a => {T | ∃ γ, Bridge Y' (K (p a).1) (K (p a).2) γ ∧ SameLifts P₀ (P (p a).1) (P (p a).2) γ (δ a) ∧ T = γ '' Icc 0 1} with h𝒜
-  have hcov : ∀ T ∈ ⋃ a, {T | ∃ γ, Bridge Y (K (p a).1) (K (p a).2) γ ∧ SameLifts P₀ (P (p a).1) (P (p a).2) γ (δ a) ∧ T = γ '' Icc 0 1}, IsArc T → ∃ S' ∈ (⋃ a ∈ (Finset.univ : Finset α), 𝒜 a) ∪ ⋃ i ∈ Finset.univ.image fun a => (p a).1, vertical Y Y' (K i), IsArc S' ∧ S' ⊆ T := by
+  have hcov : ∀ T ∈ ⋃ a, {T | ∃ γ, Bridge Y (K (p a).1) (K (p a).2) γ ∧ SameLifts P₀ (P (p a).1) (P (p a).2) γ (δ a) ∧ T = γ '' Icc 0 1}, IsArc T → ∃ S' ∈ (⋃ a, 𝒜 a) ∪ ⋃ i ∈ Finset.univ.image fun a => (p a).1, vertical Y Y' (K i), IsArc S' ∧ S' ⊆ T := by
     intro T hT hTa
     obtain ⟨a, γ, h1, h2, rfl⟩ := mem_iUnion.1 hT
     by_cases hst : MapsTo γ (Ioo 0 1) Y'
-    · exact ⟨_, .inl (mem_iUnion₂.2 ⟨a, Finset.mem_univ _, γ, ⟨h1.cont, h1.first, h1.last, hst, h1.inj⟩, h2, rfl⟩), hTa, Subset.rfl⟩
+    · exact ⟨_, .inl (mem_iUnion.2 ⟨a, γ, ⟨h1.cont, h1.first, h1.last, hst, h1.inj⟩, h2, rfl⟩), hTa, Subset.rfl⟩
     · -- the first exit
       obtain ⟨t₁, ht₁, hout⟩ : ∃ t ∈ Ioo (0 : ℝ) 1, γ t ∉ Y' := by
         by_contra h; push Not at h; exact hst fun t ht => h t ht
-      obtain ⟨ε, hε, hnear⟩ := hfar (p a).1
+      obtain ⟨ε, hε, hnear⟩ := hfar a
       -- the times of the exits are closed and not near `0`
       set G : Set ℝ := Icc 0 t₁ ∩ γ ⁻¹' (Y'ᶜ ∩ {z | ε ≤ infDist z (K (p a).1)}) with hG
       have hsub1 : Icc 0 t₁ ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc_right ht₁.2.le
-      have hGc : IsClosed G := (h1.cont.mono hsub1).preimage_isClosed_of_isClosed isClosed_Icc (hY'.isOpen.isClosed_compl.inter (isClosed_le continuous_const (continuous_infDist_pt _)))
+      have hGc : IsClosed G := (h1.cont.mono hsub1).preimage_isClosed_of_isClosed isClosed_Icc (hY'.isClosed_compl.inter (isClosed_le continuous_const (continuous_infDist_pt _)))
       have hmemG : ∀ t ∈ Ioc 0 t₁, γ t ∉ Y' → t ∈ G := fun t ht hn => by
         refine ⟨Ioc_subset_Icc_self ht, hn, ?_⟩
         by_contra hlt
@@ -173,7 +173,20 @@ theorem sum_pathWidth_le_vertical (hYb : Bornology.IsBounded Y) {Y' : Set ℂ} {
       refine ⟨_, .inr (mem_iUnion₂.2 ⟨(p a).1, Finset.mem_image_of_mem _ (Finset.mem_univ a), piece γ 0 u, hb.cont, hb.first, hb.maps, hb.last, hb.inj, rfl⟩), ⟨(isCompact_Icc.image_of_continuousOn hb.cont).isSigmaCompact, isPreconnected_Icc.image _ hb.cont, ?_⟩, hsubT⟩
       have := hTa.sigmaFinite
       exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hsubT le_rfl)
-  refine (width_le_of_overflow hcov).trans ((width_union_le _ _).trans (add_le_add ((width_biUnion_le _ _).trans (Finset.sum_le_sum fun a _ => ?_)) (width_biUnion_le _ _)))
+  exact (width_le_of_overflow hcov).trans ((width_union_le _ _).trans (add_le_add le_rfl (width_biUnion_le _ _)))
+
+/-- **The loss of width in a smaller domain** is at most the width of the vertical arcs. `e a` is one of the ends of the class `a`. -/
+theorem sum_pathWidth_le_vertical (hYb : Bornology.IsBounded Y) {Y' : Set ℂ} {P' : ℂ → ℂ} {Pa' : Fin k → ℂ → ℂ} (hY' : Dom Y' P') (hR' : ∀ i, RingCov Y' (K i) (Pa' i)) (hsub : Y' ⊆ Y) (hesc : Escapes Y Y') (hfar : ∀ i, ∃ ε > 0, ∀ y ∈ Y, infDist y (K i) < ε → y ∈ Y')
+    {α : Type*} [Fintype α] (p : α → Fin k × Fin k) (δ : α → ℝ → ℂ) (hp : ∀ a, (p a).1 ≠ i₀ ∧ (p a).2 ≠ i₀) (hδ : ∀ a, IsPath Y (K (p a).1) (K (p a).2) (δ a)) (hnt : ∀ a, (p a).1 = (p a).2 → ¬ Trivial Y (K (p a).1) (δ a))
+    (hne : ∀ a b, a ≠ b → (p a = p b → ¬ SameLifts P₀ (P (p b).1) (P (p b).2) (δ a) (δ b)) ∧ (p a = (p b).swap → ¬ SameLifts P₀ (P (p b).2) (P (p b).1) (δ a) (rev (δ b)))) :
+    ∑ a, pathWidth Y (K (p a).1) (K (p a).2) (δ a) ≤ ∑ a, classWidth P₀ (P (p a).1) (P (p a).2) Y' (K (p a).1) (K (p a).2) (δ a) + ∑ i ∈ Finset.univ.image fun a => (p a).1, width (vertical Y Y' (K i)) + Fintype.card α * ENNReal.ofReal classError := by
+  classical
+  refine (S.sum_pathWidth_le_union hYb hY'.isOpen p δ (fun a => hfar _) hp hδ hnt hne).trans ?_
+  gcongr
+  set 𝒜 : α → Set (Set ℂ) := fun a => {T | ∃ γ, Bridge Y' (K (p a).1) (K (p a).2) γ ∧ SameLifts P₀ (P (p a).1) (P (p a).2) γ (δ a) ∧ T = γ '' Icc 0 1} with h𝒜
+  have hU : (⋃ a, 𝒜 a) = ⋃ a ∈ (Finset.univ : Finset α), 𝒜 a := by simp
+  rw [hU]
+  refine (width_biUnion_le _ _).trans (Finset.sum_le_sum fun a _ => ?_)
   -- one class in the smaller domain
   rcases (𝒜 a).eq_empty_or_nonempty with h0 | ⟨T, γ₁, h1, h2, -⟩
   · rw [h0]
