@@ -445,3 +445,58 @@ $R_q(w)=\log(h_q/t)+O(1)$ by the geodesic at fixed angle and a segment
 at potential $h_q$. Neither mere existence of the two sequences
 nor ordinary local connectivity gives a quantitative rate in this
 argument.
+
+\subsection{Minimum hyperbolic cost of a separated pair}\label{ssec:cost}
+For $0<\lambda<1$ define
+\begin{equation}\label{eq:cost}
+ T_q(b,\lambda)=\inf\{R_q(w_1)+R_q(w_2):
+ |Z(w_1)-Z(w_2)|\ge\lambda d_q(b),\quad w_1,w_2\in V_q(b)\},
+\end{equation}
+where $d_q(b)=\diam K_{q,b}$,
+$V_q(b)=\{t+iy:0<t\le h_q/2,\ |y-b|<h_q/2\}$ and
+$\inf\varnothing=+\infty$. The formula for the half-plane metric is
+\[
+ R_q(h_q u+i(b+h_q x))
+ =\operatorname{arcosh}\frac{1+u^2+x^2}{2u}.
+\]
+It follows by sending $h_q+ib$ to zero in the disc via the
+fractional linear map $(w-ib-h_q)/(w-ib+h_q)$ and integrating
+the radial density $2/(1-r^2)$.
+
+\paragraph{Finite search.}
+Use the six centres of Section~\ref{ssec:adaptive}. At depth $k$
+replace $d_q(b)$ by the sampled image diameter at $u=2^{-k}$
+with $|x|<1$. Minimize over all pairs on the inner grid
+$|x|<1/2$, $u=2^{-j}$ for $1\le j\le k$, allowing different
+levels for the two points. Denote the result by $\widehat T_{q,k}$.
+For $\lambda=1/2$ fit $\log\widehat T_{q,k}=\log C+\beta\log q$
+by least squares on $q=8,16,24,32$ with equal weights for all
+centres. The last column gives the largest factor between prediction
+and observation in either direction at $q=48,64$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $C$ & $\beta$ & Maximum factor\\
+\midrule
+4 & 2.271 & .017 & 1.324\\
+8 & 1.437 & .302 & 1.384\\
+12 & 1.442 & .375 & 1.399\\
+16 & 1.426 & .419 & 1.627\\
+24 & 1.253 & .510 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The deepest search used only the four fitting scales.
+At $k=16$ the half-diameter cost changed by up to $0.498$ between
+angular meshes. The product of this cost with the area estimate
+at depth $8$ decreased between $q=8$ and $64$ at all six centres.
+For example at the doubling centre it fell from $0.00719$ to
+$2.24\cdot10^{-7}$. This comparison does not establish a limiting
+rate. At fixed $k$ every finite search cost is bounded by
+$2k\log 2+1$ by a path at potential $h_q$ followed by a radial
+segment. Also, the sampled diameter need not approximate the support
+diameter with small relative error. The fitted exponent crosses
+$1/2$ as the depth increases. The data therefore do not decide
+even which side of $1/2$ a limiting exponent would occupy.
+The grids, code and data are described in
+\texttt{docs/experiments/impression\_cost.md}.

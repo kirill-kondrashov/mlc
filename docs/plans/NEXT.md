@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 91.** Measured the minimum sum of hyperbolic distances for pairs at moving fractions of sampled diameter. Section 16.7 records the sensitivity of the power fit to the sampling depth. The main and deeper searches have 336 rows. Reused the existing trace. Tau Ceti Conformal/Hyperbolic has distance and closed form modules. Next prove an inverse square series criterion using the maximal inequality, keeping the growth conjecture separate. Paper only.
+
 **Version 90.** Section 16.6 proves (16.3) under local Hölder regularity and (16.4) by Harnack for separated interior points. Reviewed Smith--Stegenga, Graczyk--Świątek, harmonic measure bounds and shadow criteria. Searched Tau Ceti, Mathlib and GitHub for Harnack, harmonic measure and hyperbolic costs. Tau Ceti Analysis/PDE/Harnack/Planar has the centre inequality. No ready pair estimate for exceptional angles found. Next control the cost in Corollary 16.11 using parameter dynamics, or exclude the remaining impressions independently. Paper only. The numerical data do not establish a boundary rate.
 
 **Version 89.** Recorded the adaptive pair test and finite equipotential experiment. Sensitivity to potential dominates angular mesh errors in the observed half-diameter probabilities. The exponent is a sufficient choice, not a fit. Reused the Section 16 concentration proof and side_window continuation method. Next relate the proposed estimate to geometric harmonic measure bounds in the literature. Paper only.
