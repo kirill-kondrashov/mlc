@@ -148,9 +148,10 @@ theorem multiplier_le (hJ : DifferentiableOn ℂ J upper) (hm : MapsTo J upper u
 
 end Multiplier
 
-/-- **Comparison of annular coverings.** -/
-theorem gen_le {P₁ S : ℂ → ℂ} {Y K : Set ℂ} {l lam : ℝ} (hP : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hl : RingEnd (P₁ ∘ uncayley) Y K l) (hgen : IsGen (P₁ ∘ uncayley) l) (hS : DifferentiableOn ℂ S upper) (hSm : MapsTo S upper Y) (hlam : 1 < lam) (hSl : ∀ z ∈ upper, S (lam * z) = S z)
-    (hnear : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) K < ε) : l ≤ lam := by
+/-- **The lift to the annular covering.** -/
+theorem exists_collar_lift {P₁ S : ℂ → ℂ} {Y K : Set ℂ} {l lam : ℝ} (hP : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hl : RingEnd (P₁ ∘ uncayley) Y K l) (hgen : IsGen (P₁ ∘ uncayley) l) (hS : DifferentiableOn ℂ S upper) (hSm : MapsTo S upper Y) (hlam : 1 < lam) (hSl : ∀ z ∈ upper, S (lam * z) = S z)
+    (hnear : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) K < ε) :
+    ∃ J : ℂ → ℂ, DifferentiableOn ℂ J upper ∧ MapsTo J upper upper ∧ (∀ z ∈ upper, (P₁ ∘ uncayley) (J z) = S z) ∧ (∀ θ > 0, ∃ θ' > 0, ∀ z ∈ upper, arg z < θ' → arg (J z) < θ) ∧ ∃ n : ℤ, ∀ z ∈ upper, J (lam * z) = ((l ^ n : ℝ) : ℂ) * J z := by
   have hlam0 : 0 < lam := one_pos.trans hlam
   -- a lift of `S`
   have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
@@ -217,8 +218,14 @@ theorem gen_le {P₁ S : ℂ → ℂ} {Y K : Set ℂ} {l lam : ℝ} (hP : IsDisc
     refine (g1.analyticOnNhd isOpen_upper).eqOn_of_preconnected_of_eventuallyEq (g2.analyticOnNhd isOpen_upper) (convex_halfSpace_im_gt 0).isPreconnected hz₁.1 ?_
     filter_upwards [c1.eventually hstr, c2.eventually hstr, isOpen_upper.mem_nhds hz₁.1] with z k1 k2 hz
     rw [← k1, ← k2, i3 _ (hdm hlam0 hz), hSl z hz, e2 _ (i2 hz), i3 z hz]
-  obtain ⟨h6, h7⟩ := multiplier_le i1 i2 i5 hlam hmu he
   obtain ⟨n, rfl⟩ := hgen mu hmu e2
+  exact ⟨J, i1, i2, i3, i5, n, he⟩
+
+/-- **Comparison of annular coverings.** -/
+theorem gen_le {P₁ S : ℂ → ℂ} {Y K : Set ℂ} {l lam : ℝ} (hP : IsDiscCov P₁ (ball 0 1) Y) (hY : IsOpen Y) (hYc : IsPreconnected Y) (hl : RingEnd (P₁ ∘ uncayley) Y K l) (hgen : IsGen (P₁ ∘ uncayley) l) (hS : DifferentiableOn ℂ S upper) (hSm : MapsTo S upper Y) (hlam : 1 < lam) (hSl : ∀ z ∈ upper, S (lam * z) = S z)
+    (hnear : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) K < ε) : l ≤ lam := by
+  obtain ⟨J, i1, i2, -, i5, n, he⟩ := exists_collar_lift hP hY hYc hl hgen hS hSm hlam hSl hnear
+  obtain ⟨h6, h7⟩ := multiplier_le i1 i2 i5 hlam (zpow_pos (one_pos.trans hl.one_lt) n) he
   have hn : 1 ≤ n := by
     by_contra hn
     have := zpow_le_one_of_nonpos₀ hl.one_lt.le (show n ≤ 0 by omega)

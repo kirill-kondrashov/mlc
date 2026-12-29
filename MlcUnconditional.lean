@@ -127,6 +127,9 @@ import MlcUnconditional.DiscCapacity
 import MlcUnconditional.PrimitiveDiscs
 import MlcUnconditional.VerticalLifts
 import MlcUnconditional.PrimitiveGrowth
+import MlcUnconditional.IterateLifts
+import MlcUnconditional.NestedCollars
+import MlcUnconditional.BushReturn
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -257,6 +260,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CompareCovers.lean`, `NeighbourWidths.lean` | a map of the half plane that is invariant under a dilation and goes to a hole bounds the generator of the annular covering at the hole; **the annular widths of all bushes of a primitive level are comparable, with the factor `2`**; import nothing of the external project |
 | `HalfDiscs.lean`, `BushDiscs.lean`, `DiscCapacity.lean`, `PrimitiveDiscs.lean` | half discs over different marks are disjoint; the disc around a bush is a simply connected domain, and the capacity of the bush in it is at most a constant times the annular width; **disjoint discs around the bushes of a primitive level with capacities at most `A V + C`**; import nothing of the external project |
 | `VerticalLifts.lean`, `PrimitiveGrowth.lean` | vertical arcs lift to vertical arcs, and their width is at most the capacity; **for a primitive level with `k` bushes the capacity of their union in `{G < 1}` is at least `a k V` with an absolute constant `a`, if some bush has vertical arcs of a large width `V`**; import nothing of the external project |
+| `IterateLifts.lean`, `NestedCollars.lean`, `BushReturn.lean` | lifts of functions on the half plane under the iterates of `z² + c`; **the half collar of a bush contains the closure of its preimage under the return map**, by the lemma of Schwarz for the angle; so the return map of a bush of a primitive level is quadratic-like on the half collar; import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -561,6 +565,9 @@ end MLC
 #print axioms MLC.Waves.PrimCycle.width_vertical_lift
 #print axioms MLC.Waves.width_vertical_le_cap
 #print axioms MLC.Waves.PrimCycle.capacity_growth
+#print axioms MLC.Waves.arg_lt_of_lift
+#print axioms MLC.Waves.Return.closure_subset
+#print axioms MLC.Waves.PrimCycle.exists_return
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le
