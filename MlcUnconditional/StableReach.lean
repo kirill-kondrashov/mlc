@@ -163,7 +163,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     obtain ⟨l₂, r2⟩ := (hR j).ring
     exact (sameLifts_iff hP₀.cov hP.cov hP₀.isOpen hP₀.isOpen hP₀.conn hP₀.conn Subset.rfl escapes_self (hR i).cov (hR j).cov (hR i).cov (hR j).cov r1 r2 r1 r2 one_pos (fun y hy _ => hy) g1.maps g2.maps).1
   -- the system is invariant
-  have hinvar : ∀ u, Invariant c P₀ (surface c K 1) (surface c I (1 / 2)) K I Pa b xs ys (fun a => (q a).1) (fun a => (q a).2.1) u := by
+  have hinvar : ∀ u, Invariant (fc c) P₀ (surface c K 1) (surface c I (1 / 2)) K I Pa b xs ys (fun a => (q a).1) (fun a => (q a).2.1) u := by
     intro u a _ _
     obtain ⟨h1, h2, h4⟩ := hq a
     obtain ⟨γ, g1, g2, -, g4⟩ := hst (q a).1 (q a).2.1 (q a).2.2 h1 h2 h4
@@ -218,7 +218,8 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
     · exact island_eq (hK _) (hKc _) (hKf _) hcn (hI d).2.1 hdm hsubI ⟨z, hz⟩ (himg i)
   have hcrit : ∃ i, fc c 0 ∈ K i := by rw [hfc0]; exact mem_iUnion.1 hcv
   refine ⟨n, q, L, N, xs, ys, ⟨hcard, hq, hsys, hmarks, hx, hy, hsame, hdist, fun i j δ h => hall i j δ h, hInv⟩, ?_⟩
-  exact reach_all (by omega) hP₀ H.pieces.bounded H' hP' hR he hK (fun i => (hKn i).nonempty) hKc H.off hKd (fun d => (hI d).2.2.2.2) hfib hKI hcrit hsys hx hy hinvar hisl himg horb
+  have hcrit' : ∃ i, fold (Homeomorph.refl ℂ) c ((Homeomorph.refl ℂ).symm 0) ∈ K i := hcrit
+  exact reach_all (ω := Homeomorph.refl ℂ) (c := c) (by omega) hP₀ H.pieces.bounded H' hP' hR he hK (fun i => (hKn i).nonempty) hKc H.off hKd (fun d => (hI d).2.2.2.2) hfib hKI hcrit' hsys hx hy hinvar hisl himg horb
 
 end
 

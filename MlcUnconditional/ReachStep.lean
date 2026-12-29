@@ -1,11 +1,12 @@
 import MlcUnconditional.LiftedArcs
+import MlcUnconditional.FoldMap
 
 /-!
 # If the image of a bush can be reached from outside, so can the bush
 
 For stage 7 of `docs/plans/bounded_satellites.md`; the vertical arcs of `docs/independent`, Sections 10 and 11. No code of Kurik, no result of Jaswal; that an invariant system lets vertical arcs be lifted is Kahn's idea, the proof is another one.
 
-`f = z² + c`. `F` is the union of the bushes `K i` and of the perpendiculars of a system of classes. The system is *invariant*: every class of it contains a simple arc whose pieces between the islands are trivial, or have images in classes of the system.
+`f = fold ω c` is a quadratic-like map in the form `f_c ∘ ω`; for `ω = id` it is `z² + c`. `F` is the union of the bushes `K i` and of the perpendiculars of a system of classes. The system is *invariant*: every class of it contains a simple arc whose pieces between the islands are trivial, or have images in classes of the system.
 
 * `Invariant`: this property, for the arcs that do not end at the bush `K t`.
 * **`reach_step`**: if `f (K t) = K u`, the bush `K t` is an island, and `K u` can be reached, then `K t` can be reached.
@@ -21,16 +22,16 @@ open MLC.Tiles MLC.Quadratic
 
 noncomputable section
 
-variable {c : ℂ} {P P' : ℂ → ℂ} {Y Y' : Set ℂ} {k k' : ℕ} {E' : Set ℂ} {z' : ℂ} {K : Fin k → Set ℂ} {I : Fin k' → Set ℂ} {Pa : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k} {α : Type*} {L M : α → Seg} {xs ys : α → ℝ} {h h' : α → Fin k} {t u : Fin k} {c₀ : Fin k'}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {P P' : ℂ → ℂ} {Y Y' : Set ℂ} {k k' : ℕ} {E' : Set ℂ} {z' : ℂ} {K : Fin k → Set ℂ} {I : Fin k' → Set ℂ} {Pa : Fin k → ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {b : Fin k' → Fin k} {α : Type*} {L M : α → Seg} {xs ys : α → ℝ} {h h' : α → Fin k} {t u : Fin k} {c₀ : Fin k'}
 
 /-- The arc of the class `a` as a path. -/
 def arcPath (P : ℂ → ℂ) (xs ys : α → ℝ) (a : α) : ℝ → ℂ := (P ∘ uncayley) ∘ geodPath (xs a) (ys a)
 
 /-- **The system is invariant**, for the arcs that do not end at `K t`: each class contains a simple closed arc all whose pieces between the islands are trivial, or have images in classes of the system, in one of the two directions. -/
-def Invariant (c : ℂ) (P : ℂ → ℂ) (Y Y' : Set ℂ) (K : Fin k → Set ℂ) (I : Fin k' → Set ℂ) (Pa : Fin k → ℂ → ℂ) (b : Fin k' → Fin k) (xs ys : α → ℝ) (h h' : α → Fin k) (t : Fin k) : Prop :=
+def Invariant (g : ℂ → ℂ) (P : ℂ → ℂ) (Y Y' : Set ℂ) (K : Fin k → Set ℂ) (I : Fin k' → Set ℂ) (Pa : Fin k → ℂ → ℂ) (b : Fin k' → Fin k) (xs ys : α → ℝ) (h h' : α → Fin k) (t : Fin k) : Prop :=
   ∀ a, h a ≠ t → h' a ≠ t → ∃ γ, Bridge Y (K (h a)) (K (h' a)) γ ∧ SameLifts P (Pa (h a)) (Pa (h' a)) γ (arcPath P xs ys a) ∧ (∀ x ∈ Ioo (0 : ℝ) 1, γ x ∉ ⋃ d, I d → γ x ∈ Y') ∧
     ∀ (s v : ℝ) (d d' : Fin k'), 0 ≤ s → s < v → v ≤ 1 → γ s ∈ I d → γ v ∈ I d' → MapsTo γ (Ioo s v) Y' → (d = d' ∧ Trivial Y' (I d) (piece γ s v)) ∨
-      ∃ a', (h a' = b d ∧ h' a' = b d' ∧ SameLifts P (Pa (b d)) (Pa (b d')) (fc c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = b d ∧ h a' = b d' ∧ SameLifts P (Pa (b d)) (Pa (b d')) (fc c ∘ piece γ s v) (rev (arcPath P xs ys a')))
+      ∃ a', (h a' = b d ∧ h' a' = b d' ∧ SameLifts P (Pa (b d)) (Pa (b d')) (g ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = b d ∧ h a' = b d' ∧ SameLifts P (Pa (b d)) (Pa (b d')) (g ∘ piece γ s v) (rev (arcPath P xs ys a')))
 
 /-- The end of an arc of the system is an inner point of a mark. -/
 def InMark (P P₁ : ℂ → ℂ) (x : ℝ) : Prop := ∃ m : Moebius, Coord P P₁ m ∧ 0 < m.r * m.s ∧ x ∈ Ioo (m.onLine 0) (m.p / m.r)
@@ -53,22 +54,28 @@ lemma subset_one {κ : Type*} [Finite κ] {I : κ → Set ℂ} (hI : ∀ d, IsCl
   · have h2 : w ∈ I d ∩ ⋃ e ∈ {e | e ≠ d}, I e := ⟨hwd, h1 hw⟩
     rw [hdis] at h2; exact absurd h2 (notMem_empty w)
 
+/-- Two lifts of one path under a fold differ by the involution. -/
+lemma eq_or_foldNeg_of_lifts {β e : ℝ → ℂ} (h1 : ContinuousOn β (Ioo 0 1)) (h2 : ContinuousOn e (Ioo 0 1)) (h0 : ∀ t ∈ Ioo (0 : ℝ) 1, e t ≠ ω.symm 0) (h : ∀ t ∈ Ioo (0 : ℝ) 1, fold ω c (β t) = fold ω c (e t)) : (∀ t ∈ Ioo (0 : ℝ) 1, β t = e t) ∨ ∀ t ∈ Ioo (0 : ℝ) 1, β t = foldNeg ω (e t) := by
+  have h3 := eq_or_neg_of_lifts (c := c) (β := fun t => ω (β t)) (e := fun t => ω (e t)) (ω.continuous.comp_continuousOn h1) (ω.continuous.comp_continuousOn h2) (fun t ht h4 => h0 t ht (by rw [← h4, ω.symm_apply_apply])) h
+  refine h3.imp (fun h4 t ht => ω.injective (h4 t ht)) fun h4 t ht => ?_
+  rw [foldNeg, ← h4 t ht, ω.symm_apply_apply]
+
 /-- **The step.** -/
-theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hR : ∀ i, RingCov Y (K i) (Pa i)) (he : ∀ z ∈ ball (0 : ℂ) 1, fc c (P' z) = P z)
+theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hR : ∀ i, RingCov Y (K i) (Pa i)) (he : ∀ z ∈ ball (0 : ℂ) 1, fold ω c (P' z) = P z)
     (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hKc : ∀ i, IsPreconnected (K i)) (hKY : ∀ i, Disjoint (K i) Y) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hfI : ∀ d, MapsTo (fc c) (I d) (K (b d))) (hfib : ∀ i y, fc c y ∈ K i → ∃ d, b d = i ∧ y ∈ I d) (hKI : ∀ i, K i ⊆ ⋃ d, I d) (hcrit : ∃ i, fc c 0 ∈ K i)
-    (S : ArcSystem (P ∘ uncayley) K L M xs ys h h') (hx : ∀ a, InMark P (Pa (h a)) (xs a)) (hy : ∀ a, InMark P (Pa (h' a)) (ys a)) (hinv : Invariant c P Y Y' K I Pa b xs ys h h' t)
-    (hisl : I c₀ = K t) (himg : fc c '' K t = K u) (hu : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K u).Nonempty) : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K t).Nonempty := by
+    (hfI : ∀ d, MapsTo (fold ω c) (I d) (K (b d))) (hfib : ∀ i y, fold ω c y ∈ K i → ∃ d, b d = i ∧ y ∈ I d) (hKI : ∀ i, K i ⊆ ⋃ d, I d) (hcrit : ∃ i, fold ω c (ω.symm 0) ∈ K i)
+    (S : ArcSystem (P ∘ uncayley) K L M xs ys h h') (hx : ∀ a, InMark P (Pa (h a)) (xs a)) (hy : ∀ a, InMark P (Pa (h' a)) (ys a)) (hinv : Invariant (fold ω c) P Y Y' K I Pa b xs ys h h' t)
+    (hisl : I c₀ = K t) (himg : fold ω c '' K t = K u) (hu : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K u).Nonempty) : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K t).Nonempty := by
   classical
   obtain ⟨q1, q2, q3, -⟩ := hP.cov.halfPlane
   obtain ⟨q1', q2', -, -⟩ := hP'.cov.halfPlane
-  have hfc : Continuous (fc c) := continuous_fc' c
-  have hle : ∀ z ∈ upper, fc c ((P' ∘ uncayley) z) = (P ∘ uncayley) z := fun z hz => he _ (uncayley_mem hz)
-  have hneg : ∀ z, fc c (-z) = fc c z := fun z => by rw [fc_eq, fc_eq]; ring
-  have hY'Y : ∀ y ∈ Y', fc c y ∈ Y := fun y hy => by
+  have hfc : Continuous (fold ω c) := continuous_fold
+  have hle : ∀ z ∈ upper, fold ω c ((P' ∘ uncayley) z) = (P ∘ uncayley) z := fun z hz => he _ (uncayley_mem hz)
+  have hneg : ∀ z, fold ω c (foldNeg ω z) = fold ω c z := fold_foldNeg
+  have hY'Y : ∀ y ∈ Y', fold ω c y ∈ Y := fun y hy => by
     obtain ⟨w, hw, rfl⟩ := hP'.cov.surjOn hP'.isOpen hP'.conn ⟨0, mem_ball_self one_pos⟩ hy
     rw [he w hw]; exact hP.cov.maps hw
-  have hY'0 : ∀ y ∈ Y', y ≠ 0 := fun y hy h0 => by
+  have hY'0 : ∀ y ∈ Y', y ≠ ω.symm 0 := fun y hy h0 => by
     obtain ⟨i, hi⟩ := hcrit
     exact disjoint_left.1 (hKY i) hi (h0 ▸ hY'Y y hy)
   have hxy : ∀ a, xs a ≠ ys a := fun a => (S.perp a).ne
@@ -76,10 +83,10 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
   have hFc : IsCompact F := S.isCompact q1 hK hKn
   have hKF : ∀ i, K i ⊆ F := fun i => (subset_iUnion K i).trans subset_union_left
   -- the bush comes near the outer component upstairs
-  obtain ⟨x₀, hx₀, hx₀t⟩ := touches_preimage (c := c) hFc himg hu
+  obtain ⟨x₀, hx₀, hx₀t⟩ := touches_preimage_fold (ω := ω) (c := c) hFc himg hu
   -- the lifts of the arcs
   set e : α → ℝ → ℂ := fun a => (P' ∘ uncayley) ∘ geodPath (xs a) (ys a) with hedef
-  have hef : ∀ a, ∀ s ∈ Ioo (0 : ℝ) 1, fc c (e a s) = arcPath P xs ys a s := fun a s hs => hle _ (geodPath_upper (hxy a) hs)
+  have hef : ∀ a, ∀ s ∈ Ioo (0 : ℝ) 1, fold ω c (e a s) = arcPath P xs ys a s := fun a s hs => hle _ (geodPath_upper (hxy a) hs)
   have hend : ∀ {x : ℝ} {i : Fin k}, InMark P (Pa i) x → ∃ d, b d = i ∧ x ∈ limitSet (P' ∘ uncayley) (I d) := by
     rintro x i ⟨m, hm, hrs, hxm⟩
     obtain ⟨d, hd, h1⟩ := exists_island_of_mark (b := b) H' hP' hR hK hKn hfc he hfib hm
@@ -97,20 +104,20 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
   have hCc : ∀ a, IsCompact (C a) := fun a => isCompact_arc_union q1'.continuousOn (H'.compact _) (H'.compact _) (H'.nonempty _) (H'.nonempty _) (hl₁ a) (hl₂ a)
   have heC : ∀ a, ∀ s ∈ Ioo (0 : ℝ) 1, e a s ∈ C a := fun a s hs => .inl ⟨_, geodPath_mem (hxy a) hs, rfl⟩
   -- the two signs
-  set sg : Bool → ℂ → ℂ := fun σ z => bif σ then z else -z with hsg
-  have hsgc : ∀ σ, Continuous (sg σ) := fun σ => by cases σ <;> simp only [hsg, Bool.cond_false, Bool.cond_true] <;> fun_prop
-  have hsgf : ∀ σ z, fc c (sg σ z) = fc c z := fun σ z => by cases σ; exacts [hneg z, rfl]
+  set sg : Bool → ℂ → ℂ := fun σ z => bif σ then z else foldNeg ω z with hsg
+  have hsgc : ∀ σ, Continuous (sg σ) := fun σ => by cases σ; exacts [continuous_foldNeg, continuous_id]
+  have hsgf : ∀ σ z, fold ω c (sg σ z) = fold ω c z := fun σ z => by cases σ; exacts [hneg z, rfl]
   -- the compact set of the islands and lifts that do not come near the bush
   set V := ⋃ d ∈ {d | d ≠ c₀}, I d with hV
   set good : Set (α × Bool) := {q | Disjoint (K t) (sg q.2 '' (I (d₁ q.1) ∪ I (d₂ q.1)))} with hgood
   set T := V ∪ ⋃ q ∈ good, sg q.2 '' C q.1 with hT
   have hVc : IsCompact V := (toFinite _).isCompact_biUnion fun d _ => H'.compact d
   have hTc : IsCompact T := hVc.union ((toFinite _).isCompact_biUnion fun q _ => (hCc q.1).image (hsgc q.2))
-  have hTF : T ⊆ fc c ⁻¹' F := by
+  have hTF : T ⊆ fold ω c ⁻¹' F := by
     rintro z (hz | hz)
     · obtain ⟨d, -, hd⟩ := mem_iUnion₂.1 hz; exact hKF _ (hfI d hd)
     · obtain ⟨q, -, w, hw, rfl⟩ := mem_iUnion₂.1 hz
-      show fc c (sg q.2 w) ∈ F
+      show fold ω c (sg q.2 w) ∈ F
       rw [hsgf]
       rcases hw with ⟨v, hv, rfl⟩ | hw | hw
       · rw [hle v hv.1]; exact .inr (mem_iUnion.2 ⟨q.1, v, hv, rfl⟩)
@@ -123,22 +130,22 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
       exact disjoint_left.1 (H'.disj d c₀ hd) hzd (hisl ▸ hz)
     · obtain ⟨q, hq, w, hw, rfl⟩ := mem_iUnion₂.1 hz'
       rcases hw with ⟨v, hv, rfl⟩ | hw
-      · have h1 : fc c (sg q.2 ((P' ∘ uncayley) v)) ∈ K u := himg ▸ mem_image_of_mem _ hz
+      · have h1 : fold ω c (sg q.2 ((P' ∘ uncayley) v)) ∈ K u := himg ▸ mem_image_of_mem _ hz
         rw [hsgf, hle v hv.1] at h1
         exact disjoint_left.1 (hKY u) h1 (q2 hv.1)
       · exact disjoint_left.1 hq hz ⟨w, hw, rfl⟩
   have hx₀T : x₀ ∈ outer T := by
-    have h1 : outer (fc c ⁻¹' F) ⊆ outer T := outer_anti hTF
-    have hF1 : IsCompact (fc c ⁻¹' F) := isCompact_preimage_fc hFc
+    have h1 : outer (fold ω c ⁻¹' F) ⊆ outer T := outer_anti hTF
+    have hF1 : IsCompact (fold ω c ⁻¹' F) := isCompact_preimage_fold hFc
     obtain ⟨w, hw⟩ := outer_nonempty hF1
-    have h2 : IsPreconnected (insert x₀ (outer (fc c ⁻¹' F))) := (isPreconnected_outer hF1).subset_closure (subset_insert _ _) (insert_subset hx₀ subset_closure)
+    have h2 : IsPreconnected (insert x₀ (outer (fold ω c ⁻¹' F))) := (isPreconnected_outer hF1).subset_closure (subset_insert _ _) (insert_subset hx₀ subset_closure)
     rw [← outer_eq hTc (h1 hw)]
     refine h2.subset_connectedComponentIn (mem_insert_of_mem _ hw) (insert_subset (fun h => disjoint_left.1 hTt hx₀t h) (h1.trans (outer_subset T))) (mem_insert _ _)
   obtain ⟨O, ℓ, hO, hTO, hℓc, hℓe⟩ := exists_log_near hTc hx₀T
   have hbr : ∀ {A : Set ℂ}, A ⊆ T → LogBranch x₀ A ℓ := fun hA => ⟨O, hO, hA.trans hTO, hℓc, hℓe⟩
   have hId : ∀ d, d ≠ c₀ → I d ⊆ T := fun d hd => (subset_biUnion_of_mem (u := I) (show d ∈ {d | d ≠ c₀} from hd)).trans subset_union_left
   have hx₀Y' : x₀ ∉ Y' := fun h1 => by
-    have h2 : fc c x₀ ∈ K u := himg ▸ mem_image_of_mem _ hx₀t
+    have h2 : fold ω c x₀ ∈ K u := himg ▸ mem_image_of_mem _ hx₀t
     exact disjoint_left.1 (hKY u) h2 (hY'Y _ h1)
   have hKV : ∀ i, i ≠ t → K i ⊆ V := fun i hi z hz => by
     obtain ⟨d, hd⟩ := mem_iUnion.1 (hKI i hz)
@@ -153,7 +160,7 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
     obtain ⟨w, -, φ, hφ, hw⟩ := tendsto_subseq_of_bounded H'.pieces.bounded (x := fun n => β (v n)) fun n => hβ.maps (hv n)
     refine ⟨w, (hA.isClosed.mem_iff_infDist_zero hAn).2 (tendsto_nhds_unique (((continuous_infDist_pt A).tendsto w).comp hw) ((hβ.first.comp hv0').comp hφ.tendsto_atTop)), v ∘ φ, fun n => hv _, hv0'.comp hφ.tendsto_atTop, hw⟩
   -- a lift of an arc between islands that are not the bush does not turn
-  have hlift : ∀ {β δ : ℝ → ℂ} {d d' : Fin k'} (a : α), d ≠ c₀ → d' ≠ c₀ → IsPath Y' (I d) (I d') β → (δ = e a ∨ δ = rev (e a)) → (∀ s ∈ Ioo (0 : ℝ) 1, fc c (β s) = fc c (δ s)) → NoTurn x₀ ℓ ℓ β := by
+  have hlift : ∀ {β δ : ℝ → ℂ} {d d' : Fin k'} (a : α), d ≠ c₀ → d' ≠ c₀ → IsPath Y' (I d) (I d') β → (δ = e a ∨ δ = rev (e a)) → (∀ s ∈ Ioo (0 : ℝ) 1, fold ω c (β s) = fold ω c (δ s)) → NoTurn x₀ ℓ ℓ β := by
     intro β δ d d' a hd hd' hβ hδ hfβ
     -- `δ` is a path between islands
     obtain ⟨g, g', hδp, hgg⟩ : ∃ g g' : Fin k', IsPath Y' (I g) (I g') δ ∧ I (d₁ a) ∪ I (d₂ a) = I g ∪ I g' := by
@@ -164,7 +171,7 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
       rcases hδ with rfl | rfl
       exacts [heC a s hs, heC a _ (mem_rev hs)]
     obtain ⟨σ, hσ⟩ : ∃ σ, ∀ s ∈ Ioo (0 : ℝ) 1, β s = sg σ (δ s) := by
-      rcases eq_or_neg_of_lifts hβ.cont hδp.cont (fun s hs => hY'0 _ (hδp.maps hs)) hfβ with h1 | h1
+      rcases eq_or_foldNeg_of_lifts (ω := ω) (c := c) hβ.cont hδp.cont (fun s hs => hY'0 _ (hδp.maps hs)) hfβ with h1 | h1
       · exact ⟨true, h1⟩
       · exact ⟨false, h1⟩
     -- the image of an end island is an island that is not the bush
@@ -209,8 +216,8 @@ theorem reach_step [Finite α] (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' 
         · rw [hgc, hisl] at hg; exact disjoint_left.1 (hKY t) hg (g1.maps hx1)
         · exact hgap x hx (mem_iUnion₂.2 ⟨g, hgc, hg⟩)
       have hb : Bridge Y' (I d) (I d') (piece γ s v) := g1.piece h0 hsv hv1 hsd hvd hmap
-      have hfb : IsPath Y (K (b d)) (K (b d')) (fc c ∘ piece γ s v) := by
-        have key : ∀ {β : ℝ → ℂ} {A : Fin k'} {B : Set ℂ}, Bridge Y' (I A) B β → Tendsto (fun x => infDist ((fc c ∘ β) x) (K (b A))) (𝓝[>] 0) (𝓝 0) := by
+      have hfb : IsPath Y (K (b d)) (K (b d')) (fold ω c ∘ piece γ s v) := by
+        have key : ∀ {β : ℝ → ℂ} {A : Fin k'} {B : Set ℂ}, Bridge Y' (I A) B β → Tendsto (fun x => infDist ((fold ω c ∘ β) x) (K (b A))) (𝓝[>] 0) (𝓝 0) := by
           intro β A B hβ
           have h5 : Tendsto β (𝓝[>] 0) (𝓝 (β 0)) := (hβ.cont 0 ⟨le_rfl, zero_le_one⟩).mono_left (by
             rw [← nhdsWithin_Ioo_eq_nhdsGT (one_pos : (0 : ℝ) < 1)]; exact nhdsWithin_mono _ Ioo_subset_Icc_self)
@@ -239,11 +246,11 @@ theorem exists_reach [Finite α] (hk : 0 < k) (hP : Dom Y P) (hK : ∀ i, IsComp
   rwa [outer_eq hF hw] at h1
 
 /-- **Every bush can be reached from outside** without crossing the arcs of an invariant system, if all bushes are islands: this is so at a primitive level. `next` is the action of `f` on the bushes. -/
-theorem reach_all [Finite α] (hk : 0 < k) (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hR : ∀ i, RingCov Y (K i) (Pa i)) (he : ∀ z ∈ ball (0 : ℂ) 1, fc c (P' z) = P z)
+theorem reach_all [Finite α] (hk : 0 < k) (hP : Dom Y P) (hYb : Bornology.IsBounded Y) (H' : HoledDomain Y' E' I z' Pa') (hP' : Dom Y' P') (hR : ∀ i, RingCov Y (K i) (Pa i)) (he : ∀ z ∈ ball (0 : ℂ) 1, fold ω c (P' z) = P z)
     (hK : ∀ i, IsCompact (K i)) (hKn : ∀ i, (K i).Nonempty) (hKc : ∀ i, IsPreconnected (K i)) (hKY : ∀ i, Disjoint (K i) Y) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hfI : ∀ d, MapsTo (fc c) (I d) (K (b d))) (hfib : ∀ i y, fc c y ∈ K i → ∃ d, b d = i ∧ y ∈ I d) (hKI : ∀ i, K i ⊆ ⋃ d, I d) (hcrit : ∃ i, fc c 0 ∈ K i)
-    (S : ArcSystem (P ∘ uncayley) K L M xs ys h h') (hx : ∀ a, InMark P (Pa (h a)) (xs a)) (hy : ∀ a, InMark P (Pa (h' a)) (ys a)) (hinv : ∀ t, Invariant c P Y Y' K I Pa b xs ys h h' t)
-    (hisl : ∀ t, ∃ c₀, I c₀ = K t) {next : Fin k → Fin k} (himg : ∀ t, fc c '' K t = K (next t)) (horb : ∀ i j, ∃ n, next^[n] i = j) (t : Fin k) : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K t).Nonempty := by
+    (hfI : ∀ d, MapsTo (fold ω c) (I d) (K (b d))) (hfib : ∀ i y, fold ω c y ∈ K i → ∃ d, b d = i ∧ y ∈ I d) (hKI : ∀ i, K i ⊆ ⋃ d, I d) (hcrit : ∃ i, fold ω c (ω.symm 0) ∈ K i)
+    (S : ArcSystem (P ∘ uncayley) K L M xs ys h h') (hx : ∀ a, InMark P (Pa (h a)) (xs a)) (hy : ∀ a, InMark P (Pa (h' a)) (ys a)) (hinv : ∀ t, Invariant (fold ω c) P Y Y' K I Pa b xs ys h h' t)
+    (hisl : ∀ t, ∃ c₀, I c₀ = K t) {next : Fin k → Fin k} (himg : ∀ t, fold ω c '' K t = K (next t)) (horb : ∀ i j, ∃ n, next^[n] i = j) (t : Fin k) : (closure (outer (sysSet (P ∘ uncayley) K xs ys)) ∩ K t).Nonempty := by
   obtain ⟨κ, hκ⟩ := exists_reach hk hP hK hKn hKY S
   obtain ⟨n, hn⟩ := horb t κ
   induction n generalizing t with
