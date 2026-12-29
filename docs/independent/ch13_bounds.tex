@@ -18,7 +18,7 @@ Let $B'=C_a$ and $B''=C_b$ be the two neighbouring petals of the flower, and let
 
 \emph{Spiral.} If there is an arc with more than $4$ turns around $B'$, all have at least $4$, and their lifts have less. So the arcs of $e$ first turn around $B'$ before they follow $\tilde e$. The parts that turn form a wave above a side of $B'$, with width at least $\frac1{3\delta}w$, and the Wave Lemma gives a large width at the level before.
 \end{proof}
-To carry this over to our setting one needs, besides Remark~\ref{rem:immersed}: the numbers of turns as differences of the positions of the ends of the lifts in the annular covers at $B'$ and $B''$, where the return map is the multiplication by $2$ up to a bounded error; and Statement~\ref{hyp:petals} for the Wave Lemma. This is (M2).
+To carry this over to our setting one needs, besides Lemma~\ref{lem:nested}: the numbers of turns as differences of the positions of the ends of the lifts in the annular covers at $B'$ and $B''$, where the return map is the multiplication by $2$ up to a bounded error; and Statement~\ref{hyp:petals} for the Wave Lemma. This is (M2).
 
 \subsection{The record argument}
 \begin{theorem}[\stL{} \lean{bounded_of_records}, \lean{eventually_le_of_records}]\label{thm:record}
@@ -32,10 +32,10 @@ Let $B$ be the maximum and $S=\{n:w_n>B\}$, so $n\ge N$ for $n\in S$. Let $\Delt
 For the second assertion let $\varepsilon>0$. The sequence is bounded, by $B$. If $w_n>K+\varepsilon$ for a large $n$, follow the alternatives: in the first case the value doubles, in the other two it is multiplied by $C>1$, and one can go on until the value exceeds $B$, unless the index falls below $N$. The number of steps before the value exceeds $B$ is bounded in terms of $B/(K+\varepsilon)$, and each step changes the index by at most $N$. So this is impossible for large $n$.
 \end{proof}
 \begin{theorem}[A priori bounds, \stP, conditional]\label{thm:apriori}
-Assume that Theorem~\ref{thm:dichotomy} holds in the setting of Remark~\ref{rem:immersed}, and Theorem~\ref{thm:pulloff}. Then for every $b$ and $\rho<1$ there is $K(b,\rho)$: for every tame parameter $c$ with constants $(b,\rho)$ and the separation property of Theorem~\ref{thm:levelcovers} the width $w_n$ of the level $n$ is at most $K(b,\rho)$ for all large $n$.
+Assume Theorem~\ref{thm:pulloff}. Then for every $b$ and $\rho<1$ there is $K(b,\rho)$: for every tame parameter $c$ with constants $(b,\rho)$ and the separation property of Theorem~\ref{thm:levelcovers} the width $w_n$ of the level $n$ is at most $K(b,\rho)$ for all large $n$.
 \end{theorem}
 \begin{proof}
-Let $\Delta=\Delta(\rho)$ be the constant of Theorem~\ref{thm:levelcovers}. Choose $\delta$ with $C_\delta>\Delta$ and $\vartheta$ as in Theorem~\ref{thm:pulloff}. Let $p_0=p_0(\delta,\vartheta)$ be as in the dichotomy and $N$ with $2^N\ge p_0$. A bush of the level $n-N$ contains at least $2^N$ bushes of the level $n$ and at most $b^N$. Apply the dichotomy to the level $n$ in the plane of the level $n-N$. If $w_n\ge K_0$, a number that depends on $b$, $N$, $\delta$, $\vartheta$, then (P) gives $w_{n-N}\ge2w_n$, and (S) with Theorem~\ref{thm:pulloff} gives $w_{n\pm1}\ge C_\delta w_n$. The widths grow at most like $\Delta^n$. Theorem~\ref{thm:record} gives the bound.
+Let $\Delta=\Delta(\rho)$ be the constant of Theorem~\ref{thm:levelcovers}. Choose $\delta$ with $C_\delta>\Delta$ and $\vartheta$ as in Theorem~\ref{thm:pulloff}. Let $p_0=p_0(\delta,\vartheta)$ be as in the dichotomy and $N$ with $2^N\ge p_0$. A bush of the level $n-N$ contains at least $2^N$ bushes of the level $n$ and at most $b^N$. Apply the dichotomy to the level $n$ and the quadratic-like map $g\colon U_\theta\to V_\theta$, $\theta=\frac\pi3$, of Lemma~\ref{lem:nested} for the level $n-N$. Let $K$ be the width of the level $n$ in $V_\theta$; then $K\ge w_n$ by Lemma~\ref{lem:compare}. If $w_n\ge K_0$, a number that depends on $b$, $N$, $\delta$, $\vartheta$, then (P) gives $3w_{n-N}=\capa(K(g),V_\theta)\ge6K$, so $w_{n-N}\ge2w_n$, and (S) with Theorem~\ref{thm:pulloff} gives $w_{n\pm1}\ge C_\delta w_n$. The widths grow at most like $\Delta^n$. Theorem~\ref{thm:record} gives the bound.
 \end{proof}
 
 \subsection{From the dynamical plane to the parameter plane}
@@ -67,5 +67,5 @@ Let $x,x'\in M$ be in the same copies by rays for infinitely many puzzle periods
 \end{hypothesis}
 In the usual construction the conjugacy is the composition of the B\"ottcher maps near infinity, so it is conformal there. The known proofs start from quadratic-like restrictions with moduli bounded below around the small Julia sets. For satellite types the small Julia sets of one level touch, and one needs in addition the passage from bushes to small Julia sets,~\cite[Theorem 7.2]{DL23}. This statement is (M4). It would complete the link (B) for tame parameters: all points of $Q$ have the same puzzle periods and are of the same type, so they have the same bounds.
 \begin{corollary}[\stP, conditional]\label{cor:bounded}
-Assume Theorem~\ref{thm:dichotomy} in the setting of Remark~\ref{rem:immersed}, Theorem~\ref{thm:pulloff}, and Statements~\ref{hyp:tame} and~\ref{hyp:transfer}. Then $M$ is locally connected at all parameters of bounded type.
+Assume Theorem~\ref{thm:pulloff} and Statements~\ref{hyp:tame} and~\ref{hyp:transfer}. Then $M$ is locally connected at all parameters of bounded type.
 \end{corollary}

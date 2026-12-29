@@ -32,7 +32,10 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
    `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
 3. Done (version 28): **`cor:discs`** (`PrimitiveDiscs.lean`, `PrimCycle.exists_discs`), with `lem:leaving` (`BushArcs.lean`), `lem:compare` (`CompareCovers.lean`, `gen_le`), `lem:neighbours` (`NeighbourWidths.lean`, `gen_all`), the half discs (`HalfDiscs.lean`, `quad_meet`), simple connectivity by square roots (`BushDiscs.lean`) and the capacity (`DiscCapacity.lean`).
 4. Done (version 29): **`prop:primitive`** (`PrimitiveGrowth.lean`, `PrimCycle.capacity_growth`), with `VerticalLifts.lean`. So the part "Primitive levels" of Section 12 is in Lean for the polynomials `z² + c`.
-5. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
+5. **Quadratic-like maps, without immersed domains** (version 30 of the preprint, Section 12, "The return map of a bush" and "Primitive levels inside a bush"). The half collar `V_θ = B ∪ R (arg z < θ)` of a bush satisfies `U_θ ⋐ V_θ` for the return map (`lem:nested`, by `arg_le_of_collars`). Aim: `thm:inside`, `w (q p) ≤ C₄ / p * w q + C p`, and `thm:boundedprimitive`, a priori bounds for primitive levels of bounded type. To formalize, in this order:
+   * `lem:nested` for `z² + c`: the lift of the annular covering under `f^q` (as `exists_root_cover`, `q` times), the angle, the component of the preimage.
+   * The part on primitive levels for a map `g : D₁ → D₀` in place of `fc c` and `{G < 2 ^ (-t)}`. In Lean everything is for `z² + c` so far. What is used of the polynomial: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`, the involution `z ↦ -z`, and the ray to infinity of the cut. A way: put `g = p` (a point off `D₀`) off `D₁`, so that `g⁻ⁿ D₀ = D_n`.
+   * `thm:inside` and `thm:boundedprimitive`, with `gen_le` for the comparison of `V ∖ C` with the plane.
 
 After that: the satellite levels (Theorem `thm:dichotomy`, the gap in Remark `rem:trivial`) and the horizontal part of linear amplification.
 
