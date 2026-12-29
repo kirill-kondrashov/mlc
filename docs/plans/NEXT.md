@@ -31,7 +31,7 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
    * Done (version 26): `prop:annular` (`AnnularTheorem.lean`, `annular_width_le`, `exists_narrow`), with the generator of the dilations (`exists_generator`). The hypotheses are those of `HoledDomain`; the width of the arcs that leave the bush is `width (leaving Y E₀ K i)`.
    `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
 3. Done (version 28): **`cor:discs`** (`PrimitiveDiscs.lean`, `PrimCycle.exists_discs`), with `lem:leaving` (`BushArcs.lean`), `lem:compare` (`CompareCovers.lean`, `gen_le`), `lem:neighbours` (`NeighbourWidths.lean`, `gen_all`), the half discs (`HalfDiscs.lean`, `quad_meet`), simple connectivity by square roots (`BushDiscs.lean`) and the capacity (`DiscCapacity.lean`).
-4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
+4. Done (version 29): **`prop:primitive`** (`PrimitiveGrowth.lean`, `PrimCycle.capacity_growth`), with `VerticalLifts.lean`. So the part "Primitive levels" of Section 12 is in Lean for the polynomials `z² + c`.
 5. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
 
 After that: the satellite levels (Theorem `thm:dichotomy`, the gap in Remark `rem:trivial`) and the horizontal part of linear amplification.
