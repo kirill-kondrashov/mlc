@@ -1,0 +1,232 @@
+\section{Dimension, integral means and harmonic measure of impressions}\label{sec:imeans}
+
+Let $E$ consist of the angles whose impressions meet a fiber of a
+core parameter outside the cases settled in Section~\ref{sec:fibers}.
+This definition makes no identification between puzzle periods and
+classical renormalization periods. Put $X(E)=\bigcup_{\theta\in E}I(\theta)$.
+
+\subsection{Which dimension estimate would suffice?}
+\begin{proposition}[Dimension test, \stP{} using \stD{} inputs]\label{prop:dimtest}
+MLC is equivalent to $\Hm(I(\theta))=0$ for each $\theta\in E$.
+In particular $\dim_H X(E)<1$ would suffice.
+\end{proposition}
+\begin{proof}
+For a compact connected set $K$ take a diameter endpoint $a$.
+The $1$-Lipschitz map $x\mapsto |x-a|$ takes $K$ onto
+$[0,\diam K]$, so $\Hm(K)\ge\diam K$. Impressions are continua
+by the nested intersection argument of Corollary~\ref{cor:fiberqc}.
+Apply Theorem~\ref{thm:corefibers}. The last implication follows
+from monotonicity of Hausdorff measure.
+\end{proof}
+
+Bruin and Schleicher \cite[Proposition 2.10]{BS} give dimension at
+most $1/m$ for simply $m$-renormalizable parameter angles and zero
+for infinitely renormalizable angles in their combinatorial sense.
+Even granting $\dim_H E=0$, a separate estimate in the parameter
+plane is needed. Also, singleton impressions alone give no dimension
+bound for their uncountable union without additional regularity.
+
+\begin{example}[A single exceptional angle, \stP]\label{ex:comb}
+The impression of a single irrational angle can have Hausdorff
+dimension at least one for a conformal exterior map.
+\end{example}
+\begin{proof}
+Take the full continuum
+\[
+ K=[0,1]\cup\{x+iy:x\in\{0\}\cup\{1/n:n\ge1\},\ 0\le y\le1\}.
+\]
+Indeed the complement is path connected by going above or below
+the comb and around its ends. The boundary equals $K$ and is not
+locally connected at $i/2$. In a ball of radius $1/4$ there, the
+real projection of any connected subset is a singleton, whereas
+every relative neighbourhood meets infinitely many teeth.
+If all impressions were singletons the exterior Riemann map would
+extend continuously to the circle. Indeed singleton cluster sets
+give limits from the exterior, and continuity along the circle
+follows by approximating boundary values by exterior values.
+The boundary map would be onto $K$ by compactness. This contradicts
+the Hahn--Mazurkiewicz theorem since a continuous image of a circle
+is a continuous image of an interval and hence locally connected.
+Choose one nondegenerate impression and rotate the source so its
+angle is irrational. Apply the diameter inequality above.
+\end{proof}
+
+\subsection{Recovering the full impression from landing rays}
+Use radians $y$ on the circle, put $b=2\pi\theta$, $h_q=2^{-q}$,
+$q\ge2$, and write $J_q(b)=\{y:|y-b|<h_q\}$ using circular distance.
+Let $L(y)=\lim_{t\downarrow0}Z(t+iy)$ wherever this limit exists.
+It exists almost everywhere. Indeed on a period of $0<t<1$ the
+integral of $|Z'|^2$ is finite by univalence on the cylinder and
+boundedness of its image. Fubini and Cauchy--Schwarz give finite
+radial length almost everywhere. Define the probability measure
+\[
+ \nu_{q,b}(B)=\frac{|\{y\in J_q(b): L(y)\in B\}|}{2h_q},
+ \qquad K_{q,b}=\operatorname{supp}\nu_{q,b}.
+\]
+This is harmonic measure from infinity conditioned on the
+\emph{source angle} lying in the arc, by conformal invariance.
+In particular the full harmonic measure set of
+\cite[Theorem 1]{Zak} has full $\nu_{q,b}$-measure for every $q,b$.
+
+\begin{theorem}[Support formula, \stP]\label{thm:impsupport}
+For every angle, including those at which the ray does not land,
+\[
+ I(\theta)=\bigcap_{q\ge2} K_{q,b},\qquad
+ \diam I(\theta)=\lim_{q\to\infty}\diam K_{q,b}.
+\]
+\end{theorem}
+\begin{proof}
+The supports are nested nonempty compact sets. A point common to
+all of them can be approximated within $1/q$ by $L(y_q)$ with
+$y_q\in J_q(b)$, and then within another $1/q$ by a point of the
+same ray at potential below $1/q$. This gives one inclusion.
+
+For the other, let $Z(t_j+iy_j)\to x$ with $t_j\downarrow0$ and
+$y_j\to b$. In local lifts put
+\[
+ R_j=\{t+iy:0<t<2t_j,\ |y-y_j|<2t_j\},\qquad
+ d_j=\int_{R_j}|Z'|^2\,dA\longrightarrow0 .
+\]
+The limit follows from absolute continuity of the integral.
+The submean inequality on discs of radius $t_j/2$ gives
+$|Z'(t_j+iy)|\le C\sqrt{d_j}/t_j$ for $|y-y_j|<t_j$.
+Thus movement along this level of potential costs at
+most $C\sqrt{d_j}$ in the image. Moreover
+\[
+ \int_{|y-y_j|<t_j}
+ \left(\int_0^{t_j}|Z'(t+iy)|\,dt\right)^2dy\le t_j d_j .
+\]
+On at least half the interval the inner integral is at most
+$\sqrt{d_j}$. Hence a positive length of angles lands within
+$C'\sqrt{d_j}$ of $Z(t_j+iy_j)$. For every fixed $q$ the interval
+eventually lies in $J_q(b)$, so every ball about $x$ has positive
+$\nu_{q,b}$-measure. This proves the reverse inclusion, even for
+tangential sequences. Compactness applied to pairs realizing the
+diameters proves the limit.
+\end{proof}
+
+\subsection{Integral means and the order of the limits}
+Suppress $b$ in the notation. For $p\ge1$, $\delta>0$ put
+\[
+ M_{q,p}=\left(\iint |u-v|^p\,d\nu_q(u)d\nu_q(v)\right)^{1/p},
+ \qquad m_q(\delta)=(\nu_q\times\nu_q)\{|u-v|>\delta\}.
+\]
+The means can equally be computed on equipotentials by replacing
+$L(y)$ by $Z(t+iy)$ and taking $t\downarrow0$ at fixed $q,p$,
+by bounded convergence.
+
+\begin{corollary}[Two exact tests, \stP]\label{cor:imeanstest}
+For every $\theta$,
+\[
+ \diam I(\theta)=\lim_{q\to\infty}\lim_{p\to\infty}M_{q,p}.
+\]
+The impression is nondegenerate if and only if for some rational
+$\delta>0$ one has $m_q(\delta)>0$ for every $q\ge2$.
+\end{corollary}
+\begin{proof}
+For $d=\diam K_{q,b}$ one has $M_{q,p}\le d$. For $0<\delta<d$
+two sufficiently small balls about diameter endpoints give positive
+product mass to distances exceeding $\delta$. Hence
+$M_{q,p}\ge\delta m_q(\delta)^{1/p}$. Let $p\to\infty$, then
+$\delta\uparrow d$ if $d>0$. The support formula proves both claims.
+\end{proof}
+
+\subsection{Exponential concentration and the missing lower bound}
+Use the local Dirichlet integral
+\[
+ D_q(b)=\{w:\Ree w>0,\ |w-ib|<2h_q\},\qquad
+ a_q^*(b)=\frac1\pi\int_{D_q(b)}|Z'(w)|^2\,dA(w).
+\]
+Here $a_q^*$ measures image area divided by $\pi$. It decreases to
+zero, uniformly in $b$, by integrability on a period.
+
+\begin{theorem}[Local harmonic measure estimate, \stP{} using a \stD{} input]\label{thm:implocal}
+With an absolute constant $C$, for $q\ge2$, every $b$, $\delta>0$ and $1\le p<\infty$,
+\begin{equation}\label{eq:imptail}
+ m_q(\delta)\le C\exp\left(-\frac{\delta^2}{2a_q^*(b)}\right),
+ \qquad M_{q,p}\le C\sqrt{p\,a_q^*(b)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take a fixed Riemann map $g$ of the disc onto the right half of
+the unit disc with $g(0)=1/2$. Put $G(z)=ib+2h_qg(z)$,
+$z_q=Z(G(0))$ and
+\[
+ f(z)=\frac{Z(G(z))-z_q}{\sqrt{a_q^*(b)}} .
+\]
+Then $f(0)=0$ and $\int_{\Dd}|f'|^2\,dA=\pi$ by change of variables.
+The Chang--Marshall inequality \cite[Theorem 1]{Mar} bounds
+$\int_0^{2\pi}\exp(|f(e^{is})|^2)\,ds$ by an absolute constant.
+
+On the preimage of the middle half of the straight side, $g$
+extends conformally by boundary correspondence and Schwarz
+reflection. Hence $dy/(2h_q)$ has bounded density with respect
+to $ds$ there. The radial boundary values used in the theorem
+agree almost everywhere with the limits defining $L$. Indeed at
+a point with $G(e^{is})=iy$ the image of the radius approaches
+normally, with imaginary displacement $O(t^2)$ at real part $t$
+by Taylor expansion. The derivative of $Z$ is $O(1/t)$ there by
+Cauchy's estimate and boundedness near potential zero. The resulting
+error tends to zero. Consequently
+\[
+ \int\exp\left(\frac{|u-z_q|^2}{a_q^*(b)}\right)d\nu_q(u)\le C .
+\]
+Since $|u-v|^2/2\le |u-z_q|^2+|v-z_q|^2$, integrating the
+exponential of $|u-v|^2/(2a_q^*(b))$ against the product measure
+gives at most $C^2$. Markov's inequality gives the first bound
+after enlarging the constant. For the second use
+$s^p\le(p/(2e))^{p/2}\exp(s^2)$ for $s\ge0$, then the triangle
+inequality in $L^p$ on the product space.
+\end{proof}
+
+Thus $\lim_{p\to\infty}\lim_{q\to\infty}M_{q,p}=0$ for every
+angle, even for the exterior in Example~\ref{ex:comb}, since the
+proof applies unchanged there. Corollary~\ref{cor:imeanstest}
+requires the opposite order. Even allowing $p=p_q\to\infty$
+with $p_q a_q^*(b)\to0$ still gives zero in that example.
+
+\begin{corollary}[Depth of separated points, \stP{} using a \stD{} input]\label{cor:impdepth}
+Fix $\delta>0$. Suppose $0<t\le h_q/2$, $|y_i-b|<h_q/2$ for
+$i=1,2$ and $|Z(t+iy_1)-Z(t+iy_2)|>2\delta$. For all sufficiently
+large $q$ one has
+\[
+ t\le C h_q\exp\left(-\frac{\delta^2}{4a_q^*(b)}\right).
+\]
+\end{corollary}
+\begin{proof}
+Both rectangles of the support proof, with centres $t+iy_i$ and
+scale $t$, lie in $D_q(b)$ since
+$\sqrt{1+(3/2)^2}<2$. Thus each point is approximated within
+$C\sqrt{\pi a_q^*(b)}<\delta/2$ by landings on a set of angles
+of length at least $t$ in $J_q(b)$. Consequently
+$(t/(2h_q))^2\le m_q(\delta)$. Apply \eqref{eq:imptail}.
+\end{proof}
+
+\paragraph{A sufficient estimate still to be proved for $M$.}
+For each $\theta\in E$ and each rational $\delta>0$, suppose that
+whenever $m_q(\delta)>0$ for every $q$, one has
+\begin{equation}\label{eq:implower}
+ \liminf_{q\to\infty}a_q^*(b)\log\frac1{m_q(\delta)}
+ <\frac{\delta^2}{2}.
+\end{equation}
+\begin{corollary}[Conditional conclusion, \stP{} using \stD{} inputs]\label{cor:implower}
+Under this hypothesis MLC holds.
+\end{corollary}
+\begin{proof}
+A nondegenerate impression at an angle in $E$ supplies such a
+$\delta$ by Corollary~\ref{cor:imeanstest}. Taking logarithms in
+\eqref{eq:imptail} gives a lower bound
+$\delta^2/2-a_q^*(b)\log C$ for the expression inside the limit,
+contradicting \eqref{eq:implower}. Apply Theorem~\ref{thm:corefibers}.
+\end{proof}
+
+For instance it would suffice to find, along a subsequence, two
+measurable subsets of $J_q(b)$ whose landing images have mutual
+distance greater than $\delta$, each of relative length at least
+$\exp(-\eta_q/a_q^*(b))$ with $\eta_q\to0$. Their product gives
+$m_q(\delta)\ge\exp(-2\eta_q/a_q^*(b))$. The support argument
+supplies positive lengths but gives no such rate relative to $h_q$.
+Neither the dimension estimate of \cite{BS} nor the full measure
+statement of \cite{Zak} provides this lower bound. The general
+assertion \eqref{eq:implower} under its stated premise remains open
+in this approach.
