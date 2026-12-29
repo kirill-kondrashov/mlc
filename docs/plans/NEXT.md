@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 92.** Proved the inverse square estimate in Section 16.8 using the one-sided discrete maximal inequality and diam_extZ_band. Searched Tau Ceti (MaximalFunction and Hyperbolic), Mathlib and GitHub for discrete one-sided bounds. Found continuous estimates and discrete harmonic analysis work, no matching cost series. Reviewed Beardon--Carne and Bober et al. The Jordan example shows the growth law needs more than local connectivity. Next seek divergence on a positive proportion of scales for the exceptional Mandelbrot angles. Paper only.
+
 **Version 91.** Measured the minimum sum of hyperbolic distances for pairs at moving fractions of sampled diameter. Section 16.7 records the sensitivity of the power fit to the sampling depth. The main and deeper searches have 336 rows. Reused the existing trace. Tau Ceti Conformal/Hyperbolic has distance and closed form modules. Next prove an inverse square series criterion using the maximal inequality, keeping the growth conjecture separate. Paper only.
 
 **Version 90.** Section 16.6 proves (16.3) under local Hölder regularity and (16.4) by Harnack for separated interior points. Reviewed Smith--Stegenga, Graczyk--Świątek, harmonic measure bounds and shadow criteria. Searched Tau Ceti, Mathlib and GitHub for Harnack, harmonic measure and hyperbolic costs. Tau Ceti Analysis/PDE/Harnack/Planar has the centre inequality. No ready pair estimate for exceptional angles found. Next control the cost in Corollary 16.11 using parameter dynamics, or exclude the remaining impressions independently. Paper only. The numerical data do not establish a boundary rate.

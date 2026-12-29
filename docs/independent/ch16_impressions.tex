@@ -500,3 +500,116 @@ $1/2$ as the depth increases. The data therefore do not decide
 even which side of $1/2$ a limiting exponent would occupy.
 The grids, code and data are described in
 \texttt{docs/experiments/impression\_cost.md}.
+
+\subsection{An inverse square series for the cost}\label{ssec:costseries}
+The finite-area estimate of Keogh reviewed in
+\cite[Theorem A]{BC} bounds Euclidean radial length in terms of
+hyperbolic length. Here we need bounds for pairs whose angles and
+depths can both change with $q$. We apply the discrete one-sided
+Hardy--Littlewood maximal inequality to the band estimates of
+Section~14. For background on discrete maximal operators see
+\cite{BCHP}. We give the short proof needed for this particular
+one-sided operator.
+
+\begin{lemma}[One-sided maximal inequality, \stP]\label{lem:costmax}
+For $v_j\ge0$, $j\ge2$, put
+$Mv(q)=\sup_{n\ge1}n^{-1}\sum_{j=q}^{q+n-1}v_j$.
+Then $\sum_{q\ge2}Mv(q)^2\le4\sum_{j\ge2}v_j^2$.
+\end{lemma}
+\begin{proof}
+First truncate at $N$, extending by zero. Fix $s>0$. Each maximal
+run $[a,b]$ of indices where $Mv>s$ satisfies
+$\sum_{j=a}^b v_j>s(b-a+1)$. Indeed start at $a$ and take a
+witnessing interval of average greater than $s$. If it extends
+past $b$, remove the part starting at $b+1$, whose average is at
+most $s$. If it ends before $b$, repeat at the next index until
+the run is exhausted. Summing gives
+$s\#\{Mv>s\}\le\sum_{\{Mv>s\}}v_j$. Multiply by $2$ and integrate in $s$ from zero to infinity. The result is
+$\sum (Mv)^2\le2\sum v_j Mv(j)$, so Cauchy--Schwarz proves the
+bound. Increase $N$ and apply monotone convergence.
+\end{proof}
+
+\begin{theorem}[Uniform estimate for minimum costs, \stP]\label{thm:costenergy}
+With $1/(1+\infty)=0$, for each $Q\ge2$,
+\begin{equation}\label{eq:costenergy}
+ \sum_{q\ge Q}\sup_{b,\ 0<\lambda<1}
+ \left(\frac{\lambda d_q(b)}{1+T_q(b,\lambda)}\right)^2
+ \le C\sum_{j\ge Q}e_j .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $v_j=\sqrt{e_j}$. For a feasible pair take
+$n_i=\lceil\log_2(h_q/t_i)\rceil$ and $n=\max(n_1,n_2)$.
+A path from the first point to the second runs at their respective
+angles to potential $h_q$ and connects those angles at that potential.
+Each radial part meets at most the $n$ bands of potentials
+$[h_{j+1},h_j]$, $q\le j<q+n$, up to endpoints. The angular part
+has length at most $h_q$ in source coordinates. Apply
+Lemma~\ref{lem:one_escape_band} to the endpoints on each part,
+with $L=1$, and add chord distances. This gives
+\[
+ \lambda d_q(b)\le |Z(w_1)-Z(w_2)|
+ \le 3 C_1\sum_{j=q}^{q+n-1}v_j
+ \le 3 C_1 n\,Mv(q).
+\]
+Since $R_q(w_i)\ge\log(h_q/t_i)$, we have
+$n\le1+(R_q(w_1)+R_q(w_2))/\log2$. Divide by one plus the
+distance sum and take the infimum of the costs by approximation.
+The resulting bound by $C'Mv(q)$ is independent of the angle and
+of the threshold fraction. Apply Lemma~\ref{lem:costmax} to the
+sequence with entries before $Q$ set to zero.
+\end{proof}
+
+\begin{corollary}[Divergence test, \stP{} using \stD{} inputs]\label{cor:costseries}
+MLC follows if for each $\theta\in E$ some fixed $\lambda_b\in(0,1)$
+satisfies
+\begin{equation}\label{eq:costseries}
+ \sum_{q\ge2}\frac{1}{(1+T_q(b,\lambda_b))^2}=\infty .
+\end{equation}
+In particular it suffices to have
+$T_q(b,\lambda_b)=O_b(\sqrt{q\log q})$ on all sufficiently large
+integer scales.
+\end{corollary}
+\begin{proof}
+If the impression has diameter $d>0$, then $d_q(b)\ge d$ for all
+$q$ by Theorem~\ref{thm:impsupport}. Equation~\eqref{eq:costenergy}
+bounds the series by $C\sum e_j/(\lambda_b d)^2$, a contradiction.
+Apply Theorem~\ref{thm:corefibers}. The growth condition implies
+divergence by comparison with $\sum 1/(q\log q)$.
+\end{proof}
+
+The estimate need only hold on sufficiently many scales.
+For instance suppose that in each large block $2^m\le q<2^{m+1}$
+at least $\eta_b 2^m$ indices satisfy
+$T_q(b,\lambda_b)\le C_b\sqrt{q\log q}$, where $\eta_b>0$.
+These terms alone contribute at least $c_b/m$ per block, proving
+\eqref{eq:costseries}. This positive proportion at arbitrarily deep
+boundary resolution is unproved for the remaining angles. A fit at
+a fixed finite depth cannot establish it.
+
+\begin{example}[A locally connected boundary with at least linear cost, \stP]\label{ex:costcusp}
+For a Jordan exterior the series in \eqref{eq:costseries} can
+converge at an angle for every fixed $\lambda\in(0,1)$.
+\end{example}
+\begin{proof}
+On the disc set $f(z)=1/\log(4/(1-z))$ with the principal logarithm.
+This is univalent and extends injectively to the closed disc with
+$f(1)=0$, since the logarithm has positive real part away from $1$
+and its real part tends to infinity at $1$. Thus
+$Z(w)=1/(f(e^{-w})-f(0))$ represents a Jordan exterior, with a
+simple pole in the exterior coordinate at infinity. Work at $b=0$.
+Near $w=0$ the last inversion is bi-Lipschitz in the $f$ coordinate.
+Put $L=\log(1/h_q)$. Uniformly for $\Ree w\ge0$, $0<|w|\le h_q$,
+\[
+ \log(4/(1-e^{-w}))=\log(1/|w|)+O(1)
+\]
+with bounded imaginary part. Comparing the boundary points at $0$
+and $ih_q/2$ gives $d_q(0)\ge c/L$. If $R_q(w)\le\varepsilon L$
+in $V_q(0)$, then $h_q e^{-\varepsilon L}\le |w|\le h_q$.
+Consequently $|f(e^{-w})-1/L|\le C(\varepsilon/L+1/L^2)$
+for $0<\varepsilon<1$. Choose $\varepsilon$ sufficiently small
+depending on $\lambda$. For large $q$ no two such points can
+realize separation $\lambda d_q(0)$. Hence $T_q(0,\lambda)\ge
+\varepsilon L$, proving convergence. This example concerns a
+general exterior. It supplies no counterexample for $M$.
+\end{proof}
