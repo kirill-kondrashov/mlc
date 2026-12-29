@@ -40,6 +40,8 @@ MAIN = {
     "MLC.Necklace.locallyConnectedAt_of_rings": "rings of divergent moduli around copies by rays ⇒ l.c.",
     "MLC.Necklace.locallyConnectedSpace_iff_links": "bounded types + the rest of the core ⇔ MLC, without the external project",
     "MLC.Necklace.locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
+    "MLC.Necklace.half_diam_le_escapeSup": "three escaping parameters detect half the diameter",
+    "MLC.Necklace.sepThree_sq_le": "area bound for a triple of escaping parameters",
     "MLC.Necklace.diam_extZ_band": "one band in logarithmic exterior coordinates",
     "MLC.Necklace.side_tail_comparison": "tail comparison for a family of side rays",
     "MLC.Necklace.diam_sq_mul_areaProduct_le": "diameter bound from relative area losses",

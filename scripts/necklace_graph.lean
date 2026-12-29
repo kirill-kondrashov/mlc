@@ -247,6 +247,8 @@ def roots : List Name := [
   `MLC.Necklace.locallyConnectedAt_of_fast,
   `MLC.Necklace.locallyConnectedSpace_iff_rayCoreLink,
   `MLC.Necklace.locallyConnectedAt_of_room,
+  `MLC.Necklace.half_diam_le_escapeSup,
+  `MLC.Necklace.sepThree_sq_le,
   `MLC.Necklace.diam_extZ_band,
   `MLC.Necklace.side_tail_comparison,
   `MLC.Necklace.diam_sq_mul_areaProduct_le,

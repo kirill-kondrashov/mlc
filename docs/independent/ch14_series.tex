@@ -158,7 +158,11 @@ if there is no triple. Let $F_m(x)=f_x^m(0)$. Define
  b_q(U)=\sup_{m\ge q} s_3(S_m(U)).
 \]
 The following two estimates concern the same test domain.
-\begin{theorem}[Escape and area, \stP]\label{thm:escape_area}
+In Lean, the proofs of the lower and upper bounds
+use only boundedness, the finite intersection of the boundary with $M$,
+connectedness of $K\subset\overline U$ and the two exterior arcs with
+height at most $h_q$. The choice of such a domain above is separate.
+\begin{theorem}[Escape and area, \stL]\label{thm:escape_area}
 For $m\ge q$,
 \begin{align}
  \tfrac12\diam K &\le b_q(U), \label{eq:three_limit}\\

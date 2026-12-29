@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 78.** EscapeTriples proves both estimates for the same test domain in Theorem 14.5. The construction of a test domain from a puzzle piece is separate. The searches for the block theorem in v73 apply. Reused exists_frontier_on_line, green_ge_log_of_norm, Yoccoz escape_lemma and Mathlib Ioo_infinite and sq_sum_le_card_mul_sum_sq. Next sum disjoint blocks and formalize the common threshold and first crossing time.
+
 **Version 77.** EscapeBand proves the one-band lemma for every height in (0,1] and every nonnegative width factor. The earlier searches for block energy found no exact match. Reused Tau Ceti norm_le_ball_integral and integral_norm_deriv_sq_eq_toReal_volume_image, Mathlib convex derivative bounds and the local exterior inverse. Next prove the two estimates on escaping triples.
 
 **Version 76.** Formalize all nine paper results of Section 14, preserving their statements. SideTails proves Proposition 14.11 for arbitrary nonnegative arrays with the two finite bounds used in the paper. It does not assume summability of the individual rows. The finiteness inputs for the actual rays belong to Theorems 14.8 and 14.10. Next: the one-band lemma, then the block and derivative estimates. Searches in Tau Ceti, Mathlib and GitHub for inverse-square tail interpolation and parabolic transit found no exact match. Reused Mathlib's sq_sum_le_card_mul_sum_sq, sum_range_sub', summable_of_sum_range_le and Real.rpow_inv_natCast_pow. No Kapiamba transit theorem found in Lean.

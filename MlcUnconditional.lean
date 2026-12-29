@@ -1,3 +1,4 @@
+import MlcUnconditional.EscapeTriples
 import MlcUnconditional.EscapeBand
 import MlcUnconditional.SideTails
 import MlcUnconditional.Transversality
@@ -253,3 +254,5 @@ end MLC
 #print axioms MLC.Necklace.locallyConnectedAt_of_areaProduct
 #print axioms MLC.Necklace.side_tail_comparison
 #print axioms MLC.Necklace.diam_extZ_band
+#print axioms MLC.Necklace.sepThree_sq_le
+#print axioms MLC.Necklace.half_diam_le_escapeSup
