@@ -428,3 +428,50 @@ only $\lceil 6\log_2 q\rceil$ scales provided the sides avoid a set
 of length at most $C h_q H_q/q^2$. The unresolved issue is simultaneous
 avoidance by actual side sets and control on this finite window.
 A length bound gives no such avoidance for a countable family of angles.
+
+\subsection{Finite samples on periodic rays}\label{ssec:samples}
+We tested the location and size of the maximum in the preceding
+window. The experiment uses two specified angles per period.
+Start with the binary words $A=0$, $B=1$. For each successive
+denominator $d$ in a list replace the pair simultaneously by
+$(A^{d-1}B,A^{d-2}BA)$, with powers denoting concatenation.
+Repeat each final word periodically to obtain the two angles in turns,
+then multiply by $2\pi$. Their word length is $q=\prod d$.
+For a single denominator the two turns are $1/(2^q-1)$ and $2/(2^q-1)$.
+
+For this pair let $M(J)=\max_{y,\,k\in J} k^2a_k(y)$, where $y$
+ranges over the pair. The two columns below give rounded values of
+$10^9 M(J)/(q-1)$ for $J=[q,q+\lceil6\log_2 q\rceil)$ and
+$J=[q,4q]$, respectively. The last column locates the second maximum.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Denominators & $q$ & Short window & Through $4q$ & $k$\\
+\midrule
+$32$ & 32 & 0.05093 & 0.05093 & 61\\
+$64$ & 64 & 0.00837 & 0.01281 & 125\\
+$128$ & 128 & 0.00209 & 0.00321 & 253\\
+Seven twos & 128 & 0.00709 & 0.00709 & 128\\
+$5,5,5$ & 125 & 0.00656 & 0.01106 & 197\\
+$2,3,4,5$ & 120 & 0.01003 & 0.01472 & 187\\
+$2,4,16$ & 128 & 0.02031 & 0.03165 & 243\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the six single denominators $24,32,48,64,96,128$ the maximum
+through $4q$ occurs at $2q-3$. The values of $10^9 q M([q,4q])$
+lie between $49$ and $53$ there. For $2,4,16$ the value exceeds
+$514$. This suggests testing dependence on the preceding periods.
+In particular, at the single denominator $128$ the later maximum
+exceeds the early one by more than $53\%$.
+
+The calculation uses ball arithmetic for the critical orbit and its
+parameter derivative. At each step we bound the error in
+$F_n(c)\approx\exp(2^{n-1}w)$ and check the displacement from the
+preceding point by Koebe growth to distinguish the possible lifts of
+the angle. The error argument and all $8574$ enclosures are in
+\texttt{docs/experiments/side\_window.md} and the accompanying CSV.
+The script is \texttt{scripts/side\_window.py}.
+These observations concern finite maxima. They do not bound later
+peaks or identify the pairs with the full side sets $Y(U)$.
+They are not used in the proof of any implication.
