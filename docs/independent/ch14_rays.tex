@@ -475,3 +475,225 @@ The script is \texttt{scripts/side\_window.py}.
 These observations concern finite maxima. They do not bound later
 peaks or identify the pairs with the full side sets $Y(U)$.
 They are not used in the proof of any implication.
+
+\subsection{The initial satellite windows}\label{ssec:firstwake}
+Here we can explain the order of the finite maxima in the single
+denominator experiment. Use the two angles
+\[
+ Y_q^0=\{2\pi/(2^q-1),4\pi/(2^q-1)\},\quad I_q=[\min Y_q^0,\max Y_q^0],\quad q\ge3.
+\]
+We use the multiplier plane of \cite{KapPLY}, specifically version 2
+of that preprint. The normalization is
+\[
+ p_\lambda(z)=\lambda z+z^2,\quad c=P(\lambda)=\lambda/2-\lambda^2/4,
+ \quad u(\lambda)=2\pi i/\log\lambda,\quad
+ \sigma=q-u(\lambda).
+\]
+The translation by $\lambda/2$ conjugates $p_\lambda$ to $f_c$.
+For $c=Z(t+iy)$ use the upper half-plane lift $\lambda$, with
+$0<\Imm\log\lambda<\pi$. For the angles here the critical value
+$v_\lambda=-\lambda^2/4$ of $p_\lambda$ has dynamic logarithmic
+coordinate $t+iy$ and the critical point has potential $t/2$.
+These are the conventions of \cite[\S1]{KapPLY}.
+
+\begin{lemma}[Finite multiples of the period, \stP{} using \stD{} inputs]\label{lem:firstmiddle}
+For every fixed $D>1$ and all $y\in I_q$,
+\[
+ a_q(y)\asymp q^{-3},\qquad
+ \max_{q\le k\le Dq} k^2a_k(y)\asymp_D q^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+First, on the real parameter ray at the cusp,
+\[
+ Z(h_q)=\tfrac14+\pi^2/q^2+C_0/q^3+o(q^{-3}).
+\]
+Indeed in the proof of Theorem~\ref{thm:individual} take $P=1$
+for the ray period, fix one $s'\in[s,2s]$ that is a power of two,
+and use $h_q=2^{-\ell-n}s'$. Then $n-q$ is constant and the
+phase tends to $\delta(s')$. The multiplier is
+$\exp(\pm2\pi i/(n+O(1)))$ with the bounded shift converging
+(the fractional linear change at rotation zero has derivative
+of modulus one and real sign). Taylor expansion of
+$P(\lambda)=1/4-(\lambda-1)^2/4$ gives the assertion.
+In particular $Z(h_q)-Z(h_q/2)\sim2\pi^2/q^3$.
+Koebe distortion on the real segment gives
+$h_q|Z'(h_q)|\asymp q^{-3}$. A bounded chain of discs at height
+$h_q$ gives the same estimate up to angle $4\pi/(2^q-1)$,
+since the angular distance divided by $h_q$ stays bounded.
+This proves the first assertion by Lemma~\ref{lem:escape_derivative},
+and also gives $Z(h_q+iy)=1/4+\pi^2/q^2+O(q^{-3})$.
+Thus $u=q+O(1)$ there by the upper half-plane choice.
+
+We claim that $|u-q|=O_D(1)$ uniformly for $y\in I_q$ and
+$2^{-(D+1)q}\le t\le h_q$. We give the compactness argument
+because a bound at a single equipotential with a constant depending
+on its depth would not suffice. If the claim fails, follow a ray
+from the top until $|u-q|=R_q$ along a subsequence, where
+$R_q\to\infty$ and $R_q\le\sqrt q$. Such intermediate values
+exist by continuity. Then $\lambda\to1$ and $\Imm u$ is bounded.
+Indeed both fixed points repel, so $|\lambda|,|2-\lambda|>1$,
+whence $|\Ree(\lambda-1)|\le|\lambda-1|^2/2$.
+Expand $1/\log\lambda$ at $1$.
+
+Let $m$ be the nearest integer to $\Ree u$. Then $m/q\to1$,
+$|m-q|\to\infty$, and we can suppose $m-u\to\delta$.
+By \cite[Theorem 3.1]{KapPLY}, $p_\lambda^m$ tends to the
+Lavaurs map $L_\delta$ on the parabolic basin of $p_1$.
+In particular $2^m t$ stays bounded by continuity of the dynamical
+potential at the image of the critical value.
+
+After extraction there is an integer $d\ge1$ with
+$2^{dm}t/2\to g<\infty$ and $2^{(d+1)m}t\to\infty$.
+Indeed $2^m t$ is bounded and any fixed integer greater than $D+2$
+gives divergence. We now use the enriched-ray argument of
+\cite[Proposition 3.9 and the proof of Proposition 3.11, pp.~29--30]{KapPLY}.
+Here are the details of its application. Some first iterate $r\le d$
+of the limiting critical point under $L_\delta$ leaves the open
+parabolic basin. Otherwise $p_\lambda^{(d+1)m}$ at the critical
+point would have a finite limit, contrary to the last divergence.
+The same exit time holds for $v_1=p_1(-1/2)$ by commutation and
+complete invariance. If the exit is to the exterior, $r=d$ by
+boundedness of $2^{dm}t$, and the potential of $L_\delta^r(v_1)$
+is $2g>g$. For exit to the Julia set the potential is zero.
+Thus $v_1$ belongs to the depth $r$ escape or Julia--Lavaurs set,
+as required by Proposition 3.9. Applied to $t+iy$ it gives
+\[
+ t+iy=2^{-rm}(w+o(1))+
+       2\pi i\sum_{j=1}^{r-1}2^{-jm}\theta_j .
+\]
+The constant angle is zero modulo one since $y\to0$. In particular
+$2^m y$ is bounded, excluding $m-q\to+\infty$.
+
+If $m-q\to-\infty$, then $2^m(t+iy)\to0$. We spell out the
+exclusion of this limit in the terminology of \cite{KapPLY}.
+The first component is $C_{\delta,(0)}$, with potential threshold
+zero and pinch point $0$. For $r=1$ the formula forces $w=0$.
+The two alternatives of Proposition 3.9 would place $v_1$ at
+$\Psi_{\delta,(0)}(0)=0$ or at the zero parameter of the next
+component attached there, also $0$ by Theorem 2.5(5) and
+Proposition 2.10. For $r>1$ it forces $\theta_1=0$.
+The first two components then share the pinch point $0$.
+As in the last paragraph of the proof of Proposition 3.11,
+Proposition 2.7 places the entire subsequent chain, including the
+optional last component of Proposition 3.9, in the filled first
+component. The critical value cannot be in its interior by
+Proposition 2.12, or on its boundary since $L_\delta(v_1)$ is
+still in the open basin. Both signs are excluded. This proves
+the claim. In this application the variable height enters only
+through the finite depth extraction and $t\le2^{-q}$.
+
+Finally set $Q(u)=P(\exp(2\pi i/u))$. On $|u-q|\le C_D$ one has
+$|Q'(u)|=O_D(q^{-3})$. Both $x_y(h_k)$ and $x_y(h_k/2)$
+therefore lie within $O_D(q^{-3})$ of $Q(q)$ for $q\le k\le Dq$.
+Use \eqref{eq:ray_difference} for the upper bound and $k=q$
+for the lower bound.
+\end{proof}
+
+\paragraph{The deep part of a ray.}
+The estimate on the multiplier in \cite[Proposition 5.9]{KapPLY}
+alone loses the factor depending on $k/q$. We specify the additional
+information used from the construction, to separate the two issues.
+For a sign $\epsilon$ use the corresponding transit construction in
+\cite[Propositions 5.2, 5.7 and 5.8]{KapPLY}.
+The input is that the solution obtained by the orbit correspondence
+in the indicated sector gives the critical value on the specified ray.
+The positive sector corresponds to numerator $2$, the negative sector
+to numerator $1$. The argument for the negative sector is only sketched
+in that version. We make dependence on this identification explicit.
+
+\begin{proposition}[Full tail for the initial pair, \stP{} conditional on the
+two transit identifications above]\label{prop:firsttail}
+With those identifications, for each $y\in Y_q^0$,
+\[
+             \sup_{k\ge q} k^2a_k(y)\asymp 1/q .
+\]
+\end{proposition}
+\begin{proof}
+Write $t=2^{-k}$. In the construction of
+\cite[proof of Proposition 5.7]{KapPLY} write
+$t=2^{(s-d_1-n)q+1}$ with $0\le s<1$. Thus
+$n=k/q+O(1)$. The return count used in the orbit correspondence
+is $N=n-m_0$, with $d_1,m_0$ fixed. The factor $2$ in $t$
+accounts for one application of $p_\lambda$ in passing to the
+ray of numerator $2$. Omitting this application for numerator $1$
+changes the logarithmic height by one, immaterial to $N=k/q+O(1)$.
+
+In the proof of \cite[Proposition 5.2]{KapPLY} the zero is obtained
+in the inverse image of the disc $|1/a-N-\zeta|<2R$, with
+$a=\epsilon\sigma$. The constants are independent of $q$ and
+$s$ because the incoming and outgoing points range over the fixed
+compact sets in the orbit correspondence. Indeed on the boundary
+the model function $N+\zeta-1/a$ has modulus $2R$ and the
+perturbation has modulus at most $R$. By the stipulated ray
+identification and uniqueness of the upper lift, this is the
+parameter at our prescribed height. Consequently, with $D$ a
+sufficiently large absolute constant, for $k\ge Dq$ we have
+\[
+  \frac1{\epsilon\sigma_k}=\frac{k}{q}+O(1),\qquad
+  \sigma_k=\epsilon\frac qk+O(q^2/k^2).
+\]
+Here the sign stays fixed along the given ray. Subtract the expansions
+at consecutive integers. The leading terms differ by $q/(k(k+1))$
+in modulus, and the two errors together are $O(q^2/k^2)$.
+Since $x_y(h_k)=Q(q-\sigma_k)$ and $|Q'|=O(q^{-3})$ there,
+\[
+ |x_y(h_k)-x_y(h_{k+1})|\le C/(q k^2).
+\]
+Now apply \eqref{eq:ray_difference} and
+Lemma~\ref{lem:firstmiddle} with this fixed $D$. Finitely many small
+periods are covered by Theorem~\ref{thm:individual} and positivity.
+\end{proof}
+
+For the initial pairs the proposition would give the product in
+\eqref{eq:movingtarget} of order at most $q^{-2}$. These pairs belong
+to different first wakes. They do not form a sequence of test domains
+at a single core parameter. No uniformity under repeated tuning, or
+control of the additional cut angles, follows from this calculation.
+
+
+\begin{corollary}[The full angular interval, \stP{} using \stD{} inputs]\label{cor:firstsector}
+There is an absolute $C$ such that
+\[
+  \sup_{y\in I_q}\sup_{k\ge q} a_k(y)\le C q^{-3}.
+\]
+In particular, for any integers $q\le N_q=o(q^2)$,
+\[
+ d_q\sup_{y\in I_q}\max_{q\le k\le N_q} k^2a_k(y)
+ \le \frac{C N_q^2}{(q-1)q^3}\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+This uses no identification beyond the stated bounds on the rays
+and limb in \cite[Proposition 5.9 and Main Theorem]{KapPLY}.
+Choose a fixed integer $D$ larger than the depth constant in that
+proposition and larger than two. We bound $|Z(t+iy)-Q(q)|$
+on the sector $0<t\le2^{-Dq}$, $y\in I_q$.
+On the cap the proof of Lemma~\ref{lem:firstmiddle} gives $O(q^{-3})$.
+On the two radial sides the quoted proposition puts $\lambda$ within
+$O(q^{-2})$ of $\lambda_q=\exp(2\pi i/q)$. Since
+\[
+ P(\lambda)-P(\lambda_q)
+  =(\lambda-\lambda_q)(2-\lambda-\lambda_q)/4 ,
+\]
+this gives the same $O(q^{-3})$ bound in the $c$-plane.
+
+Every cluster point of the multiplier lift as $t\downarrow0$ lies
+in the closed $1/q$-wake and in the connectedness locus, by the
+wake description in \cite[\S1]{KapPLY} and continuity of the potential.
+Thus it is the root or belongs to the $1/q$-limb. The Main Theorem
+cited above gives the same multiplier bound there. The lifts stay
+bounded since the potential sublevels are compact and $P$ is proper.
+For each fixed $q$ the limsup over the entire bottom edge is therefore
+bounded by $C q^{-3}$, with the same absolute $C$ for all $q$.
+Apply the maximum modulus principle on $\varepsilon\le t\le2^{-Dq}$
+and let $\varepsilon\downarrow0$. This needs no continuity of $Z$
+at zero potential. Together with the preceding cap argument for
+$2^{-Dq}\le t\le h_q$, this bounds the entire sector. Apply
+\eqref{eq:ray_difference} at the two consecutive heights.
+The second assertion uses $d_q\le 1/(q-1)$.
+\end{proof}
+The unweighted estimate is sharp at $k=q$. It leaves the factor
+$k^2$ uncontrolled at arbitrarily large depths in the interior
+of $I_q$. In particular it cannot by itself replace the transit
+estimate in Proposition~\ref{prop:firsttail}.
