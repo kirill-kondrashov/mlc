@@ -307,3 +307,141 @@ nor the true support diameter is controlled by this comparison.
 The results motivate allowing small probabilities. They do not
 determine the exponent in \eqref{eq:adaptive}. The protocol and
 both tables are in \texttt{docs/experiments/impression\_pairs.md}.
+
+\subsection{Geometric sources of a lower estimate}\label{ssec:pairgeometry}
+The distribution in \eqref{eq:adaptive} is conditioned on a shrinking
+source arc at a prescribed angle. Results about typical parameters
+for harmonic measure, such as \cite[Theorem 1]{Zak} and the
+parameter--phase similarity results of \cite{GS19}, do not give
+this estimate at every exceptional angle. We give two geometric
+conditions under which the required control follows. Continue to
+write $A_q=a_q^*(b)$ and $d_q(b)=\diam K_{q,b}$.
+
+\paragraph{A comparison class.}
+Smith and Stegenga \cite{SS91} discuss the characterization of
+simply connected planar H\"older domains by H\"older continuity of
+the Riemann map and prove exponential integrability of the
+quasihyperbolic distance there. The next argument uses only local
+H\"older continuity. It supplies examples satisfying the proposed
+probability law without assuming it for the Mandelbrot exterior.
+
+\begin{proposition}[A power lower bound on regular arcs, \stP]\label{prop:holderpairs}
+Assume the omitted compact set has nonempty interior.
+Suppose $Z$ extends with exponent $0<\alpha\le1$ and H\"older
+constant $H$ to a closed half-disc about $ib$. For any fixed
+$0<\lambda<1$, for all sufficiently large $q$,
+\[
+ P_q(\lambda)\ge
+ \frac14\min\left\{1,\frac{1}{h_q}
+ \left(\frac{(1-\lambda)d_q(b)}{4H}\right)^{1/\alpha}\right\}^{2}
+ \ge c h_q^B
+\]
+for some $c,B>0$. In particular \eqref{eq:adaptive} holds.
+\end{proposition}
+\begin{proof}
+Write $h=h_q$ and $d=d_q(b)$. Continuity identifies the support
+with the image of the closed arc, since every relative neighbourhood
+of a source point has positive length. Take preimages of diameter
+endpoints. Around each take the part of the arc within angular
+distance $r=\min\{h,((1-\lambda)d/(4H))^{1/\alpha}\}$.
+Each part has length at least $r$ and the two images are at distance
+at least $(1+\lambda)d/2$. This gives the first bound for $d>0$.
+
+Here is a polynomial lower bound for $d$ that does not require
+injectivity on the boundary. Choose $p$ in the interior of the
+omitted compact set (for $M$ take $p=0$). For an exterior map
+$\Psi$ with $Z(w)=\Psi(e^w)$, the function
+$F(\zeta)=1/(\Psi(1/\zeta)-p)$ is bounded and univalent on the
+disc, with a removable singularity at zero. Put
+$z=(1-h)e^{-ib}$ and let $v$ be a boundary value of $F$ on the
+reflected arc. Koebe's quarter and distortion theorems give
+\[
+ |F(z)-v|\ge \dist(F(z),\partial F(\Dd))
+ \ge \tfrac14(1-|z|^2)|F'(z)|\ge c_0 h^2 .
+\]
+Indeed a radial limit cannot be interior by continuity of the
+inverse. On the reflected arc $|F-v|\le C d$ since inversion about
+$p$ is Lipschitz away from $p$. This also rules out $d=0$ by
+Schwarz reflection of the constant boundary value and uniqueness.
+The Poisson mass $\omega$ of the arc from $z$ is bounded below
+by an absolute positive constant, since the kernel is at least
+$c_1/h$ there. Apply the Poisson formula to the harmonic function
+$\log|F-v|$ on concentric discs with radii tending to one.
+It is bounded above, so reverse Fatou and the arc bound give
+\[
+ 2\log h+\log c_0\le \log|F(z)-v|
+ \le \omega\log(Cd)+(1-\omega)\log(2\|F\|_\infty).
+\]
+Thus $d\ge c_2 h^{B_0}$ for some $B_0>0$, proving the second
+bound. Finally the image of $D_q(b)$ lies in a ball of radius
+$H(2h)^\alpha$ about $Z(ib)$, so
+$\sqrt{A_q}\log(1/P_q(\lambda))=O(h^\alpha\log(1/h))\to0$.
+\end{proof}
+
+\paragraph{A local condition using hyperbolic distance.}
+Take the right half-plane with line element $|dw|/\Ree w$ and
+distance $\rho$. For $w=t+iy$ define
+$R_q(w)=\rho(h_q+ib,w)$. The following version of Harnack's
+inequality measures the loss in transferring a landing event from
+$w$ to the centre of the angular window.
+
+\begin{lemma}[Two interior points, \stP]\label{lem:twopoints}
+There are absolute constants $C,c>0$ with the following property.
+Let $w_j=t_j+iy_j$ satisfy $0<t_j\le h_q/2$ and
+$|y_j-b|<h_q/2$, $j=1,2$. If
+\[
+ |Z(w_1)-Z(w_2)|>\delta+C\sqrt{A_q},
+\]
+then
+\begin{equation}\label{eq:harnackpair}
+ m_q(\delta)\ge c\exp\bigl(-R_q(w_1)-R_q(w_2)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in Corollary~\ref{cor:impdepth}, the rectangle at $w_j$ lies
+inside $D_q(b)$. There is a set $B_j$ of length at least $t_j$
+within $|y-y_j|<t_j$ whose landings lie within $C_0\sqrt{A_q}$
+of $Z(w_j)$. Use $C=2C_0$. These sets lie in $J_q(b)$ and every
+cross pair of landings is separated by more than $\delta$.
+
+In the real lift of the angle interval put
+\[
+ u_j(t+iy)=\frac1\pi\int_{B_j}\frac{t\,ds}{t^2+(y-s)^2}.
+\]
+This positive harmonic function satisfies $u_j(w_j)\ge1/(2\pi)$.
+By Harnack's inequality
+$u_j(h_q+ib)\ge e^{-R_q(w_j)}u_j(w_j)$.
+Indeed send $w_j$ to zero in the disc. At radius $r$ the minimum
+Poisson kernel is $(1-r)/(1+r)=e^{-\rho(0,r)}$ in the disc
+metric of curvature $-1$, giving the inequality by exhaustion.
+Since $u_j(h_q+ib)\le |B_j|/(\pi h_q)$, the normalized length of
+$B_j$ is at least $e^{-R_q(w_j)}/4$. Multiply the two lower bounds.
+\end{proof}
+
+\begin{corollary}[A geometric test, \stP{} using a \stD{} input]\label{cor:hyperpair}
+Suppose that for every $\theta\in E$ there is $0<\lambda_b<1$
+and a sequence $q\to\infty$ with points as in
+Lemma~\ref{lem:twopoints} such that
+\[
+ |Z(w_1)-Z(w_2)|\ge\lambda_b d_q(b),\qquad
+ A_q\bigl(R_q(w_1)+R_q(w_2)\bigr)\longrightarrow0 .
+\]
+Then MLC holds. It suffices to impose this condition when
+$\inf_q d_q(b)>0$.
+\end{corollary}
+\begin{proof}
+If the infimum is positive, eventually $C\sqrt{A_q}<\lambda_b d_q(b)/2$.
+Use \eqref{eq:harnackpair} at $\delta=\lambda_b d_q(b)/2$.
+This gives the weaker test in Proposition~\ref{prop:adaptive}.
+A distance sum $O_b(A_q^{-1/2})$ would give \eqref{eq:adaptive}
+itself with threshold fraction $\lambda_b/2$.
+\end{proof}
+
+When $I(\theta)$ is nondegenerate, the two separated points alone
+are available for any fixed fraction below one by approaching
+diameter endpoints, since $d_q(b)\to\diam I(\theta)$. The cost
+of reaching them is the unresolved part. In this window
+$R_q(w)=\log(h_q/t)+O(1)$ by the geodesic at fixed angle and a segment
+at potential $h_q$. Neither mere existence of the two sequences
+nor ordinary local connectivity gives a quantitative rate in this
+argument.
