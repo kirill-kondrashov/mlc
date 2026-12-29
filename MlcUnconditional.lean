@@ -1,3 +1,4 @@
+import MlcUnconditional.SideTails
 import MlcUnconditional.Transversality
 import Mlc.Core
 import Mlc.Research.MissingPart
@@ -249,3 +250,4 @@ end MLC
 #print axioms MLC.Qc.locallyConnectedAt_of_finite_classes
 #print axioms MLC.boundedOrbitMLC_iff_summableCopies
 #print axioms MLC.Necklace.locallyConnectedAt_of_areaProduct
+#print axioms MLC.Necklace.side_tail_comparison

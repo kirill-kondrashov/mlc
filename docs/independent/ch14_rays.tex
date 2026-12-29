@@ -184,7 +184,7 @@ This follows from Theorem~\ref{thm:individual} for the first quantity and
 \eqref{eq:side_squares} for the second. In particular $E_q\to0$.
 Define $T(U,q)=\max_{y\in Y(U)}\sum_{k\ge q}a_k(y)$.
 
-\begin{proposition}[Tail comparison, \stP]\label{prop:changing}
+\begin{proposition}[Tail comparison, \stL{} \lean{side_tail_comparison}]\label{prop:changing}
 For $B=B(U,q)$ one has
 \[
  T(U,q)\le \min\left\{\frac{B}{q-1},\
@@ -192,16 +192,20 @@ For $B=B(U,q)$ one has
 \]
 \end{proposition}
 \begin{proof}
+The comparison holds for any nonnegative array with bounded weighted
+entries on the selected sides and summable squared suprema. The Lean
+proof derives individual summability from the weighted bound.
 The first estimate follows by summing $B/k^2$ and using
 $\sum_{k\ge q} k^{-2}\le\int_{q-1}^{\infty}t^{-2}\,dt$.
-For any integer $L\ge1$ split after the first $L$ terms.
+For any integer $L\ge0$ split after the first $L$ terms.
 Cauchy--Schwarz on these terms and the same integral on the rest give
 \[
                  T(U,q)\le \sqrt{L E_q}+\frac{B}{q+L-1}.
 \]
-For $B^2\le E_q$ the first estimate already gives $T(U,q)\le(BE_q)^{1/3}$.
-Otherwise take $L=\lceil(B^2/E_q)^{1/3}\rceil$, at most twice the quantity
-being rounded. This gives the second estimate. If $E_q=0$ all terms vanish.
+If $E_q=0$ all terms vanish. Otherwise put $t=(BE_q)^{1/3}$ and
+$L=\lfloor t^2/E_q\rfloor$. Then $LE_q\le t^2$ and
+$B=t^3/E_q\le (L+1)t$. Since $q\ge2$, each term on the right is
+at most $t$. This gives the stronger constant $2\le1+\sqrt2$.
 \end{proof}
 
 \begin{corollary}[Sufficient growth control, \stP]\label{cor:changing}
