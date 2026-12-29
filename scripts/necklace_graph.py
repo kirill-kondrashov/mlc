@@ -231,6 +231,8 @@ MAIN = {
     "MLC.Qc.exists_join": "the joining on a ring",
     "MLC.Qc.exists_disc_solution": "the solution that keeps a disc",
     "MLC.Qc.exists_disc_extension": "embeddings of discs extend from smaller discs",
+    "MLC.Qc.Htpy.lift": "homotopies of paths lift",
+    "MLC.Qc.exists_lifts_of_paths": "many lifts by comparing paths",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",

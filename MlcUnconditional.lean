@@ -157,6 +157,7 @@ import MlcUnconditional.JoinTools
 import MlcUnconditional.JoinInner
 import MlcUnconditional.Joining
 import MlcUnconditional.DiscEmbedding
+import MlcUnconditional.PathCriterion
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -302,6 +303,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `ExpLift.lean` | the lift of a quasiconformal map with `f 0 = 0` under the exponential function is quasiconformal with the same bound and commutes with the translation by `2πi`, by a winding number argument; conversely every quasiconformal map that commutes with this translation is such a lift; imports the package for the Beltrami equation |
 | `QcConj.lean`, `SymmetricSolution.lean`, `JoinTools.lean`, `JoinInner.lean`, `Joining.lean` | **the joining**: for `k < 1` and `R > 1` there are `δ > 0` and `Q` such that every quasiconformal map with a coefficient of norm at most `k` that is the identity on the unit disc agrees on `|ζ| ≥ R` with a `Q`-quasiconformal map that is the identity on `|ζ| ≤ 1 + δ`; so two conjugacies on a ring can be joined with a bounded loss; imports the package for the Beltrami equation |
 | `DiscEmbedding.lean` | a quasiconformal embedding of a disc agrees on a smaller disc with a quasiconformal map of the plane, with a constant that depends on the bound of the dilatation and the radii only; imports the package for the Beltrami equation |
+| `PathCriterion.lean` | homotopies of paths lift under a quadratic polynomial, and a criterion for a quasiconformal map to have many lifts: it is enough to compare the images of paths off the filled Julia set under the map and its first lift; the idea to lift homotopies is that of Thurston; imports the package for the Beltrami equation |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -644,6 +646,8 @@ end MLC
 #print axioms MLC.Qc.exists_join
 #print axioms MLC.Qc.exists_disc_solution
 #print axioms MLC.Qc.exists_disc_extension
+#print axioms MLC.Qc.Htpy.lift
+#print axioms MLC.Qc.exists_lifts_of_paths
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
