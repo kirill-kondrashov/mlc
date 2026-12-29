@@ -389,15 +389,15 @@ theorem exists_eq_of_quarter {m : ℂ → ℂ} (hm : DifferentiableOn ℂ m (Met
   exact ⟨z, hz, by simpa [div_left_inj₀ ha] using e⟩
 
 /-- **A univalent map of a disc of radius `R > 1` agrees on the unit disc with a diffeomorphism of the plane that is affine outside every disc `|w| < r` that contains the image.** The bound of its dilatation depends only on `R`. -/
-theorem exists_extension {R : ℝ} (hR : 1 < R) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ m : ℂ → ℂ, DifferentiableOn ℂ m (Metric.ball 0 R) → InjOn m (Metric.ball 0 R) →
-    ∃ Ω : ℂ → ℂ, IsDiffeo Ω k ∧ (∀ z, ‖z‖ ≤ 1 → Ω z = m z) ∧ ∃ a : ℂ, a ≠ 0 ∧ ∀ r, MapsTo m (Metric.ball 0 R) (Metric.ball 0 r) → ∀ w, r ≤ ‖w‖ → Ω ((w - m 0) / a) = w := by
+theorem exists_extension_deriv {R : ℝ} (hR : 1 < R) : ∃ k l : ℝ, 0 ≤ k ∧ k < 1 ∧ 0 < l ∧ ∀ m : ℂ → ℂ, DifferentiableOn ℂ m (Metric.ball 0 R) → InjOn m (Metric.ball 0 R) →
+    ∃ Ω : ℂ → ℂ, IsDiffeo Ω k ∧ (∀ z, ‖z‖ ≤ 1 → Ω z = m z) ∧ ∀ r, MapsTo m (Metric.ball 0 R) (Metric.ball 0 r) → ∀ w, r ≤ ‖w‖ → Ω ((w - m 0) / (deriv m 0 * l)) = w := by
   obtain ⟨C, hC, hext⟩ := exists_affine_extension
   set l : ℝ := min (1 / 12) (1 / (4 * (1 + 2 * C)) / 48) with hldef
   have hl : 0 < l := lt_min (by norm_num) (by positivity)
   have hl12 : l ≤ 1 / 12 := min_le_left _ _
   have hl1 : l ≤ 1 := by linarith
   obtain ⟨κ, kκ, hκ, hκ1, hκ2, hκ3⟩ := exists_shrink (ρ := (1 + R) / 2) hl hl1 (by linarith)
-  refine ⟨compBound 0 (compBound (1 / 3) kκ), Real.sqrt_nonneg _, compBound_lt le_rfl one_pos (Real.sqrt_nonneg _) (compBound_lt (by norm_num) (by norm_num) hκ.nonneg hκ.lt_one), fun m hm hmi => ?_⟩
+  refine ⟨compBound 0 (compBound (1 / 3) kκ), l, Real.sqrt_nonneg _, compBound_lt le_rfl one_pos (Real.sqrt_nonneg _) (compBound_lt (by norm_num) (by norm_num) hκ.nonneg hκ.lt_one), hl, fun m hm hmi => ?_⟩
   set a := deriv m 0 with ha
   have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) R := Metric.mem_ball_self (by linarith)
   have ha0 : a ≠ 0 := TauCeti.deriv_ne_zero_of_injOn hm Metric.isOpen_ball hmi h0
@@ -424,7 +424,7 @@ theorem exists_extension {R : ℝ} (hR : 1 < R) : ∃ k : ℝ, 0 ≤ k ∧ k < 1
   obtain ⟨θ, hθ⟩ : ∃ θ : ℂ → ℂ, ∀ w, Θ (θ w) = w := ⟨_, fun w => (hΘ.homeo.surjective w).choose_spec⟩
   have hθΘ : ∀ z, θ (Θ z) = z := fun z => hΘ.homeo.injective (hθ (Θ z))
   have hl0 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne'
-  refine ⟨(θ ∘ H) ∘ fun z => l * z, ((hΘ.inverse hθ).comp hHd).comp (isDiffeo_mul hl0), fun z hz => ?_, a * l, mul_ne_zero ha0 hl0, fun r hr w hw => ?_⟩
+  refine ⟨(θ ∘ H) ∘ fun z => l * z, ((hΘ.inverse hθ).comp hHd).comp (isDiffeo_mul hl0), fun z hz => ?_, fun r hr w hw => ?_⟩
   · have hz' : z ∈ Metric.ball (0 : ℂ) R := by rw [mem_ball_zero_iff]; linarith
     have hlz : ‖(l : ℂ) * z‖ ≤ l := by rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hl.le]; exact mul_le_of_le_one_right hl.le hz
     simp only [Function.comp_apply]
@@ -449,5 +449,14 @@ theorem exists_extension {R : ℝ} (hR : 1 < R) : ∃ k : ℝ, 0 ≤ k ∧ k < 1
     rw [e1, hH3 _ h2, hAv, mul_div_cancel₀ _ ha0, add_sub_cancel]
     conv_lhs => rw [← hΘ2 _ hnot]
     exact hθΘ _
+
+/-- The same without the value of the factor. -/
+theorem exists_extension {R : ℝ} (hR : 1 < R) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ m : ℂ → ℂ, DifferentiableOn ℂ m (Metric.ball 0 R) → InjOn m (Metric.ball 0 R) →
+    ∃ Ω : ℂ → ℂ, IsDiffeo Ω k ∧ (∀ z, ‖z‖ ≤ 1 → Ω z = m z) ∧ ∃ a : ℂ, a ≠ 0 ∧ ∀ r, MapsTo m (Metric.ball 0 R) (Metric.ball 0 r) → ∀ w, r ≤ ‖w‖ → Ω ((w - m 0) / a) = w := by
+  obtain ⟨k, l, h1, h2, h3, h⟩ := exists_extension_deriv hR
+  refine ⟨k, h1, h2, fun m hm hmi => ?_⟩
+  obtain ⟨Ω, a1, a2, a3⟩ := h m hm hmi
+  have hl0 : (l : ℂ) ≠ 0 := by exact_mod_cast h3.ne'
+  exact ⟨Ω, a1, a2, _, mul_ne_zero (TauCeti.deriv_ne_zero_of_injOn hm Metric.isOpen_ball hmi (Metric.mem_ball_self (by linarith))) hl0, a3⟩
 
 end MLC.Qc

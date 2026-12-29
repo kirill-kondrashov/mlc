@@ -151,6 +151,11 @@ import MlcUnconditional.StripMap
 import MlcUnconditional.QcQuasisym
 import MlcUnconditional.QcLocal
 import MlcUnconditional.ExpLift
+import MlcUnconditional.QcConj
+import MlcUnconditional.SymmetricSolution
+import MlcUnconditional.JoinTools
+import MlcUnconditional.JoinInner
+import MlcUnconditional.Joining
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -294,6 +299,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `FlatExtension.lean`, `StripMap.lean` | **the lemma on the strip**: two quasisymmetric functions of the line at a bounded distance that commute with translations are the boundary values of one quasiconformal map between strips that commutes with them, with a constant that depends on the data only; for the joining of two conjugacies on a ring; imports the package for the Beltrami equation |
 | `QcQuasisym.lean`, `QcLocal.lean` | a quasiconformal map that is increasing on the real line is quasisymmetric there, with a bound that depends on its constant only; **quasiconformality is a local property**: a homeomorphism that near every point agrees with some quasiconformal map, with one bound of the dilatation almost everywhere, is quasiconformal with this bound; both are known; import the package for the Beltrami equation |
 | `ExpLift.lean` | the lift of a quasiconformal map with `f 0 = 0` under the exponential function is quasiconformal with the same bound and commutes with the translation by `2πi`, by a winding number argument; conversely every quasiconformal map that commutes with this translation is such a lift; imports the package for the Beltrami equation |
+| `QcConj.lean`, `SymmetricSolution.lean`, `JoinTools.lean`, `JoinInner.lean`, `Joining.lean` | **the joining**: for `k < 1` and `R > 1` there are `δ > 0` and `Q` such that every quasiconformal map with a coefficient of norm at most `k` that is the identity on the unit disc agrees on `|ζ| ≥ R` with a `Q`-quasiconformal map that is the identity on `|ζ| ≤ 1 + δ`; so two conjugacies on a ring can be joined with a bounded loss; imports the package for the Beltrami equation |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -631,6 +637,9 @@ end MLC
 #print axioms MLC.Qc.exp_lift_qc
 #print axioms MLC.Qc.exp_lift_add
 #print axioms MLC.Qc.exists_exp_push
+#print axioms MLC.Qc.exists_symmetric_solution
+#print axioms MLC.Qc.exists_join_radius
+#print axioms MLC.Qc.exists_join
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
