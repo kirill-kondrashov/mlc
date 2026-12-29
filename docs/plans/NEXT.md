@@ -25,7 +25,7 @@ The rest of the way for primitive levels, on paper in Section 12, "Primitive lev
 
 Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.lean`, `PrimCycle.horizontal_le`): the sum of the widths of the classes at every bush is at most `42 V + C(p)`.
 
-1. `lem:smallloops`: among `n` disjoint continua there is one, `K_i`, such that a continuum `T` that meets it and encloses with it another `K_j` has diameter at least `diam K_i / (n + 1)`. Plane topology only: a cycle of the map `i ↦ j(i)`, the boundary of the outer component.
+1. `lem:smallloops`: done (version 21), `SmallLoops.lean`, `exists_large_loops`.
 2. `lem:disc` for this one bush: the continuous metric `|∇u| + 1 / (4 δ)`, with a smooth test function `u` for the condenser of `K_i` and the other holes. No regularization of metrics and no simple arcs are needed. For Lean: 1-Lipschitz curves `γ` on `[0, Λ]` and `∫ ρ (γ t) dt`; the logarithm along the curves (`OuterLogs.lean`, `mem_outer_of_graph`); the disc is the filled open set `V`.
 3. `cor:discs`: the annular widths `w_a` of all bushes are comparable (`lem:widths` (a), from the coverings), and the collar `{Re z > 0}` of a mark embeds, because different marks over one hole are disjoint. So all bushes get discs. The width from one hole to the others is `width_hole_le` and `exists_linear_classes`.
 4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
