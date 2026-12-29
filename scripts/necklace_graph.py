@@ -213,6 +213,8 @@ MAIN = {
     "MLC.Qc.exists_lift": "the lift of a quasiconformal map",
     "MLC.Qc.qcConj_of_lifts": "conjugacy by lifting",
     "MLC.Qc.eq_id_of_doubling": "rigidity of the doubling",
+    "MLC.Qc.baExt_dilatation": "the extension of Beurling and Ahlfors",
+    "MLC.Qc.tendsto_baExt": "its boundary values",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
