@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 81.** For the Mandelbrot exterior, failure of local connectivity forces every admissible side set to meet a common open set at each sufficiently large period q. Its angular length relative to the cap scale is exponentially small in 1/E_q. For (14.9) itself, outside a second exceptional set it suffices to check a logarithmic window. Neither length estimate proves avoidance for the rational sides. Next prove a dynamical restriction on side locations or a direct bound for them. The independent proof of MLC remains open.
+
 **Version 80.** The paper proves an angular mean estimate and gives a Jordan exterior where small tails on selected rational pairs do not imply (14.9) on those pairs. The example uses no Mandelbrot dynamics. The independent implication to MLC remains conditional. Next investigate selection among admissible side sets, since the measure estimate does not control prescribed rational sides. Literature search on parameter ray estimates, bounded type and primitive renormalization yielded no uniform side bound for the core.
 
 **Version 79.** Priority is now an independent paper proof of (14.9) and MLC. EscapeBlocks completes Corollary 14.6 including the common threshold, least crossing and summable reciprocal lengths. Applied the v73 searches for block energy, Mathlib measureReal_sdiff, Finset.sum_biUnion, sum_range_sub' and Nat.find. The formal bound holds for arbitrary index types.

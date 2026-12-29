@@ -360,3 +360,71 @@ a counterexample for the Mandelbrot set. In particular the free angles
 in Lemma~\ref{lem:freeangle} need not bound a puzzle piece. Positive
 angular measure alone cannot ensure even one periodic or preperiodic
 angle in a measurable set.
+
+\subsection{How small the exceptional set would have to be}\label{ssec:exceptional}
+Return to the actual Mandelbrot exterior and the actual $a_k$. On the
+angle circle use length in radians, denoted by $|\cdot|$. Write
+\[
+ H_n=\sum_{k\ge n}e_k,\quad
+ S_n(y)=\sum_{k\ge n}a_k(y),\quad
+ W_n(y)=\sup_{k\ge n} k^2a_k(y),\quad
+ d_q=\min\{1/(q-1),E_q\}.
+\]
+These functions of the angle may take the value $+\infty$.
+By the integral estimate in the proof of Lemma~\ref{lem:freeangle}
+and Lemma~\ref{lem:escape_derivative},
+$\int a_k^2\le C h_k e_k$. Hence
+\begin{equation}\label{eq:angularL2}
+ \int S_n^2\le C h_n H_n,\qquad
+ \int W_n^2\le C n^4 h_n H_n.
+\end{equation}
+Indeed, for the first bound sum the $L^2$ norms and apply
+Cauchy--Schwarz to $\sum_{k\ge n}\sqrt{h_k e_k}$, passing from finite
+sums by monotone convergence. For the second use
+$W_n^2\le\sum_{k\ge n} k^4a_k^2$ and
+$\sup_{k\ge n}k^4 h_k\le C n^4 h_n$ by geometric decay.
+
+\begin{proposition}[A necessary concentration of sides, \stP]\label{prop:concentration}
+If local connectivity fails at a parameter with arbitrarily large
+puzzle periods, there are $\eta>0$ and open sets $G_q$ of angles such
+that every test domain at that parameter of sufficiently large period
+$q$ satisfies
+\[
+ Y(U)\cap G_q\ne\varnothing,\qquad
+ |G_q|\le C\eta^{-2}h_q H_q\,2^{-\eta^2/(4E_q)} .
+\]
+The same $G_q$ works for all the copies and all the choices of domain
+at that period.
+\end{proposition}
+\begin{proof}
+The small-copy criterion gives a common positive lower bound on
+the diameters. As $e_q\to0$, \eqref{eq:side_bound} gives
+$\max_{y\in Y(U)}S_q(y)>\eta$ with a common $\eta>0$.
+Take $G_q=\{S_q>\eta\}$, open by continuity of the finite sums.
+Put $L=\lfloor\eta^2/(4E_q)\rfloor$, where $E_q>0$ by
+Lemma~\ref{lem:escape_derivative}. For every angle the first $L$
+terms sum to at most $\sqrt{L E_q}\le\eta/2$. Consequently
+$G_q\subset\{S_{q+L}>\eta/2\}$. Apply \eqref{eq:angularL2} at $q+L$
+and use $2^{-L}\le 2\cdot 2^{-\eta^2/(4E_q)}$.
+\end{proof}
+
+There is also a finite window for testing \eqref{eq:movingtarget}
+away from an explicit exceptional set. For $p>0$ put
+$N=q+\lceil(p+2)\log_2 q\rceil$. Given $\tau>0$, set
+$F_q=\{y:d_q W_N(y)>\tau\}$. Then
+\[
+ |F_q|\le C_p\tau^{-2} h_q q^{-p}H_q .
+\]
+Indeed $d_q\le2/q$, $N\le C_p q$ and $h_N\le h_q q^{-p-2}$,
+so this follows from the second bound of \eqref{eq:angularL2}.
+For every finite nonempty $Y$ avoiding $F_q$ we therefore have
+\[
+ d_q B(Y,q)\le
+ \max\left\{\tau,\ d_q\max_{y\in Y,\ q\le k<N} k^2a_k(y)\right\},
+\]
+where $B(Y,q)=\max_{y\in Y} W_q(y)$ here.
+Thus one can take, for instance, $p=4$, $\tau=1/q$, and check
+only $\lceil 6\log_2 q\rceil$ scales provided the sides avoid a set
+of length at most $C h_q H_q/q^2$. The unresolved issue is simultaneous
+avoidance by actual side sets and control on this finite window.
+A length bound gives no such avoidance for a countable family of angles.
