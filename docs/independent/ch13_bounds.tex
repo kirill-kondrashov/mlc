@@ -283,11 +283,18 @@ where the $b_i$ are the $b_y$, the $b_y^r$ and $B$, and the $\lambda_i$ are smoo
 
 On $V^r\setminus J^r(y_0)$, $1\le r<p$, let $T$ be the transported map; near $\partial V^r$ it is $b_y^r$, because $T$ is the identity near $\partial V$. By Lemma~\ref{lem:glue} $T$ is quasiconformal with the constant of $\Theta$. So $T$ is a marking.
 
-\emph{The lift and the paths} are \stL{} \lean{near_mark}. There the lift is written down: it is $T$ in $U_{y_0}$ and in the discs $V^r$, $z\mapsto-T(-z)$ in the $-V^r$, and elsewhere the root of $\Theta(f_{y_0}(z))-y$ near $z$. Then the connectedness of $\Omega$ is not needed.
+\emph{Uniform margins.} Write $L_r$ for the union of the closed sublevel
+$\{G_\eta\circ\chi_{y_0}\le r\}$ in the original straightening disc and its images under the $p-1$ inverse branches defining the other discs. For $r\le b$ this is a finite union of compact sets. The critical value $y_0$ is interior to $L_b$, so there is $m>0$ with $|z|\ge m$ whenever $f_{y_0}(z)\notin L_b$. Also $L_{b/2}$ lies in the open union of $U_{y_0}$ and the $V^r$, $1\le r<p$, since $b<a$. Choose $0<2d<m$ so that the $3d$-neighbourhood of $L_{b/2}$ lies in this union. Let $\delta>0$ be such that the $\delta$-neighbourhood of the central closed sublevel at $b$ lies in $V$. Fix
+\[
+  0<e<\min\{\delta,d,md/2,m^2/2\}.
+\]
+Shrink the parameter neighbourhood until $|y-y_0|<e$ and $\sup|\Theta-\mathrm{id}|\le e$. Then $\Theta^{-1}(V)\subset V$. Indeed, if $\Theta(z)$ is below level $b$, use $\delta$. Otherwise $\Theta$ fixes $\Theta(z)$ and injectivity gives $z=\Theta(z)$.
 
-\emph{The lift.} Let $\Omega$ be the plane without $U_{y_0}$ and the $\pm V^r$, $1\le r<p$. If $z\in\Omega$, then $f_{y_0}(z)$ is in no $V^r$, $1\le r<p$, and not in $f_{y_0}(U_{y_0})=V^1$ either; if it is in $V$, it is in $V\setminus U_{y_0}$ or $z\in\pm V^{p-1}$. So $T$ is close to the identity at $f_{y_0}(z)$, and
-\[\hat T(z)^2-z^2=\big(T(f_{y_0}(z))-f_{y_0}(z)\big)-(y-y_0)\]
-is uniformly small on $\Omega$. As $0\notin\overline\Omega$, $\hat T(z)$ is close to $z$ or to $-z$. The set $\Omega$ is connected, and $\hat T=B$ far out. So $\hat T$ is uniformly close to the identity on $\Omega$. On $U_{y_0}\setminus J^0$ and on $V^r\setminus J^r$ we have $\hat T=\pm T$, and at the boundaries of these discs both maps are close to the identity; so $\hat T=T$ on the zone.
+\emph{The lift and the paths} are \stL{} \lean{near_mark}. Put $\hat T=T$ on $U_{y_0}$ and the $V^r$, $1\le r<p$, and $\hat T(z)=-T(-z)$ on the $-V^r$. On the remaining set $\Omega$, $f_{y_0}(z)$ is outside $L_b$ by the definition of the inverse branches, and $T(f_{y_0}(z))=\Theta(f_{y_0}(z))$. Take
+\[
+ \hat T(z)=z\sqrt{1+\frac{\Theta(f_{y_0}(z))-f_{y_0}(z)-(y-y_0)}{z^2}} .
+\]
+The fraction has modulus below $2e/m^2<1$. The root with positive real part satisfies $|\sqrt{1+u}-1|\le |u|$, hence $|\hat T(z)-z|\le 2e/m<d$. The formulas agree at the seams by the conjugacy there and uniqueness of the root within $d$ of $z$ (the other root is at distance at least $2m-d$). This also selects $B$ in the far zone, where $B$ is within $e$ of the identity.
 
 \emph{Paths.} Let $\gamma$ be a path in $\C\setminus f_{y_0}^{-1}(P(y_0))$ with ends in the zone. The discs $-V^r$, $1\le r<p$, and slightly larger ones do not meet the zone, $T$ maps them to discs off $P(y)$, and $\hat T$ maps $-(V^r\setminus J^r)$ into $-V_y^r$. By Lemma~\ref{lem:push}, for discs slightly larger than $-V^r$ and $X_1=-\overline{V^r}$, we may suppose that $\gamma$ is in the union of $\Omega$ and the zone. For $z$ in this union let $h_\tau(z)=(1-\tau)\hat T(z)+\tau T(z)$. In the zone this is constant and not in $P(y)$. At a point $z\in\Omega$ off the zone both $\hat T(z)$ and $T(z)$ are close to $z$, and $z$ has a distance from $P(y)$ that is bounded below, because $z$ is off $U_{y_0}$ and the $V^r$. So $h$ is a homotopy off $P(y)$.
 
