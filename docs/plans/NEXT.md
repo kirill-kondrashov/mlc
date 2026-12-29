@@ -40,6 +40,8 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
 
 **Vertical arcs at satellite levels (version 39).** The step from `C_1` to `C_0` in Theorem `thm:reach` is false for satellite levels: `prop:blocked` has an invariant system that encloses `C_0` (period doubling of the real parameter of period 3, three bushes). What is true: classes that share a lift with a periodic class are narrow, `lem:sharing`. **Open:** after a time `L p` the classes of width at least `δ₁ K` leave every bush accessible. A class that passes `C_0` on `-C_0 ∖ C_0` uses two lifts of classes at `C_1`; one needs a count of these lifts, or a planar argument.
 
+**Which bounded types are left (version 40):** the theorems on primitive levels need only that the small Julia sets of the levels in use are disjoint, and this holds after every primitive step (`lem:afterprimitive`). So `cor:boundedgaps` covers all bounded types with a primitive level among any `m` consecutive ones; `PrimTower.a_priori_bounds` in Lean applies to them as it is. Left: arbitrarily long runs of satellite levels.
+
 After that: the satellite levels (Theorem `thm:dichotomy`) and the horizontal part of linear amplification.
 
 ## The next steps, in this order

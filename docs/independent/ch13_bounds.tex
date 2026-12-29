@@ -199,7 +199,20 @@ transport it to the $D_n^r(t)$, and let $T_{n+1}=T_n$ elsewhere. On $\{\frac t2\
 
 Suppose that $Q$ has more than one point. It is connected, so it is uncountable, and $Q^*$ has at least two points. By the first two parts of the proof of Proposition~\ref{prop:openclosed} every point of $Q^*$ is an inner point of $Q$. So the frontier of the bounded open set $\operatorname{int}Q\ne\emptyset$ is in the countable set $Q\setminus Q^*$. But the frontier of a bounded non-empty open set in the plane is uncountable, as every line through an inner point meets it on both sides. This is a contradiction. So $Q=\{c\}$, and $M$ is locally connected at $c$ as in the proof of Proposition~\ref{prop:openclosed}.
 \end{proof}
-The hypothesis $q_{n+1}/q_n\ge3$ is no restriction: a primitive level has at least three bushes. For the satellite types the sets $J^r_n$ of one level touch, and then there are no rings $A_n$; this case is not covered.
+The $q_n$ in the theorem need not be all periods of $c$. This gives more than the types with primitive levels only.
+\begin{lemma}[\stP]\label{lem:afterprimitive}
+Let $q\mid qp$ be consecutive periods of simple renormalizations of $f_c$, and let the renormalization of period $p$ of $f_c^q$ be primitive, that is, let its small Julia sets be pairwise disjoint. Then all small Julia sets of the period $qp$ of $f_c$ are pairwise disjoint, whether the level $q$ is primitive or satellite.
+\end{lemma}
+\begin{proof}
+Let $J^r$ and $J^s$ be two of them, $r\not\equiv s$ modulo $qp$. If $r\equiv s$ modulo $q$, they are small Julia sets of one renormalization of $f_c^q$, up to an iterate of $f_c$ that is injective near them, and disjoint by hypothesis. If not, they are in two different small Julia sets of the period $q$. These have at most one common point, and it is a fixed point $\beta$ of $f_c^q$~\cite{McM94}. If $\beta\in J^r$, then $\beta\in f_c^q(J^r)=J^{r+q}$, but $J^r\cap J^{r+q}=\emptyset$ by the first case, as $p\ge2$.
+\end{proof}
+\begin{corollary}[\stP]\label{cor:boundedgaps}
+Let $c\in M$ be of bounded type, and suppose that there is $m$ such that among any $m$ consecutive levels of $c$ at least one is primitive. Then $M$ is locally connected at $c$.
+\end{corollary}
+\begin{proof}
+Let the quotients of consecutive periods be at most $b$. Choose a subsequence $q_{n_0}<q_{n_1}<\cdots$ of the periods of the primitive levels with $m\le n_{i+1}-n_i\le2m$, and $m\ge2$. The small Julia sets of these periods are pairwise disjoint by the lemma, and $3\le q_{n_{i+1}}/q_{n_i}\le b^{2m}$. Apply Theorem~\ref{thm:primitivelc}.
+\end{proof}
+So among the bounded types those are left that have arbitrarily long runs of satellite levels, in particular the types that are satellite from some level on. The hypothesis $q_{n+1}/q_n\ge3$ is no restriction. For the satellite types the sets $J^r_n$ of one level touch, and then there are no rings $A_n$; this case is not covered.
 
 \begin{hypothesis}[Conjugacy from bounds; \stD{} for quadratic-like bounds, \cite{Sul92,Lyu97,McM94}]\label{hyp:transfer}
 Let $x,x'\in M$ be in the same copies by rays for infinitely many puzzle periods, and let both have bounded widths $w_n\le K$ at all levels, in the sense of Theorem~\ref{thm:apriori}. Then $f_x$ and $f_{x'}$ are qc conjugate.
