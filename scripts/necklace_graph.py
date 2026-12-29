@@ -246,6 +246,8 @@ MAIN = {
     "MLC.Qc.Tube.ring_mark": "changes of a marking in the rings",
     "MLC.Qc.Mark.exists_lifts": "a marking with caps has many lifts",
     "MLC.Qc.Mark.next": "from one level to the next",
+    "MLC.Qc.geometric_of_qcAt": "quasiconformality near every point",
+    "MLC.Qc.exists_conj_extension": "the extension of a conjugacy by the identity",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
