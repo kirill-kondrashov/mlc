@@ -90,10 +90,35 @@ Let $\mathcal A$ be invariant, with disjoint embedded perpendiculars, and let $F
 
 \emph{The conclusion.} Let $F_a$ be the union of the bushes $C_b$, $b\ne a$, and of the perpendiculars that do not end at $C_a$. By the claim $z-x$ has a continuous logarithm on the compact set $F_a$. By Eilenberg's criterion $x$ is in the unbounded component $V$ of $\C\setminus F_a$. So $C_a\subset V$. Suppose that $C_a$ cannot be reached. Then $U$ does not come near an inner point of a perpendicular $\varepsilon$ at $C_a$, since otherwise one could follow $\varepsilon$ to $C_a$ (proof of Theorem~\ref{thm:vertical}). So $U$ is open and closed in $V$. Hence $C_a\subset V=U$, a contradiction.
 \end{proof}
-\begin{remark}[The critical bush of a satellite level]\label{rem:trivial}
-If $a\ne0$, then $C_a$ is an island. The island of $C_0$ is $Z_0=C_0\cup(-C_0)$. At a primitive level $C_0=-C_0$. At a satellite level $Z_0\ne C_0$, and a piece may go from $-C_0\setminus C_0$ to $-C_0\setminus C_0$ around a part of $C_0$. So here (b) does not apply to $a=0$. From a bush $C_\kappa$, $1\le\kappa\le p$, that can be reached the theorem gives $C_\kappa,C_{\kappa-1},\dots,C_1$. An earlier version of this text excluded such pieces under the assumption that $C_0\setminus(-C_0)$ is connected. For a flower with $q\ge3$ petals this is false: it consists of $q-1$ petals without their common point. So the step $a=0$ at satellite levels is open in this text.
-\end{remark}
-At a primitive level this gives one vertical arc at every bush, all disjoint from the perpendiculars of $\mathcal A$. At a satellite level we assume this from now on (see the remark).
+\subsubsection*{The critical bush of a satellite level}
+If $a\ne0$, then $C_a$ is an island. The island of $C_0$ is $Z_0=C_0\cup(-C_0)$. At a primitive level $C_0=-C_0$. At a satellite level $Z_0\ne C_0$, and an arc in $D_0\setminus\mathcal C$ may visit $Z_0$ at points of $-C_0\setminus C_0$ and pass $C_0$ on either side. So (b) does not apply to $a=0$. From a bush $C_\kappa$, $1\le\kappa\le p$, that can be reached the theorem gives $C_\kappa,C_{\kappa-1},\dots,C_1$. Earlier versions of this text had the step from $C_1$ to $C_0$ as an open point. It is false: invariance of the system is not enough.
+\begin{proposition}[\stP]\label{prop:blocked}
+There are a satellite level with three bushes and an invariant system $\mathcal A$ of four classes with disjoint embedded perpendiculars for which $C_0$ cannot be reached.
+\end{proposition}
+\begin{proof}
+Let $c=-1.7728\dots$ be the real parameter with $f_c^6(0)=0$ that is the period doubling of the real parameter of period $3$. The level of period $6$ has three bushes $C_0,C_1,C_2$, each with two petals that have a common point. They are symmetric with respect to the real line and meet it in the intervals
+\[C_1\colon[-1.773,-1.761],\qquad C_0\colon[-0.065,0.105],\qquad C_2\colon[1.331,1.371]\]
+(rounded). The islands of the time $1$ are $C_1,\,-C_2,\,Z_0,\,C_2,\,-C_1$, in this order on the real line. The left part of $Z_0$ is in $-C_0\setminus C_0$. Let $e_{01}$, $e_{02}$ be the classes of the real segments between $C_1$ and $C_0$, and between $C_0$ and $C_2$, and let $\varepsilon^+$, $\varepsilon^-$ be the classes of arcs from $C_1$ to $C_2$ that pass $C_0$ in the upper and in the lower half plane, close to the real line. These four classes have disjoint embedded representatives, and $C_1,\varepsilon^+,C_2,\varepsilon^-$ enclose $C_0$. So $C_0$ cannot be reached.
+
+The system is invariant. The segment between $C_1$ and $-C_2$ is mapped onto the segment between $C_2$ and $C_0$, so its image is in $e_{02}$. The segments between $-C_2$ and $Z_0$, and between $Z_0$ and $C_2$, are mapped onto the segment between $C_0$ and $C_1$; their images are in $e_{01}$. So the representative of $e_{02}$ is one piece. The representative of $e_{01}$ goes from $C_1$ to $-C_2$, through $-C_2$, to $Z_0$, and in $-C_0$ to the common points of $-C_0$ and $C_0$. The representative of $\varepsilon^+$ goes from $C_1$ to $-C_2$, through $-C_2$, and to the left end of $Z_0$, which is not in $C_0$. From there it leaves $Z_0$ in the upper half plane and goes close to $Z_0$ and then to the real line to $C_2$. The last piece is homotopic in $D_1\setminus f^{-1}(\mathcal C)$ to the segment between $Z_0$ and $C_2$, with a beginning that slides on $Z_0$, so its image is in $e_{01}$. In the same way for $\varepsilon^-$.
+\end{proof}
+So the vertical arcs have to be found with the help of the widths. In the example $\varepsilon^\pm$ can not be wide for a long time. The reason is general.
+\begin{lemma}[Classes that share a lift, \stP]\label{lem:sharing}
+Let $\mathcal A$ and $t_0$ be as in Theorem~\ref{thm:stable}, $\alpha,\alpha_1,\dots,\alpha_m\in\mathcal A$ different classes, $n\ge1$, and let $\beta$ be a class of paths between two islands of the time $n$ whose image under $g^n$ is $\alpha$. Suppose that every arc of $\alpha$ and of the $\alpha_i$ that is good at the time $n$ has a piece in $\beta$. Then for $t\ge t_0$
+\[w_{t+n}(\alpha)+\sum_iw_{t+n}(\alpha_i)\le w_t(\alpha)+C(p,n),\]
+and for $h\ge1$
+\[\sum_iw_{t+hn}(\alpha_i)\le\frac{w_t(\alpha)}h+C(p,n).\]
+\end{lemma}
+\begin{proof}
+The half circles of the classes $\alpha,\alpha_1,\dots,\alpha_m$ in the surface $D_{t+n}\setminus\mathcal C$ are mapped to families of arcs in disjoint open sets, as in Corollary~\ref{cor:super}, with the widths $w_{t+n}$ up to a constant. The arcs that are not good have width $C(p,n)$ by Lemma~\ref{lem:good}. Every other arc contains an arc of $\beta$, and these have width at most $w_t(\alpha)+C$ by Lemma~\ref{lem:pieces}(b). The first inequality follows from Theorem~\ref{thm:supply} with all $n_i=1$. Add it for the times $t,t+n,\dots,t+(h-1)n$: the terms with $\alpha$ cancel, and
+\[\sum_{k=1}^h\sum_iw_{t+kn}(\alpha_i)\le w_t(\alpha)+h\,C(p,n).\]
+As the $w_t$ decrease with $t$, the last of the $h$ summands is at most their mean.
+\end{proof}
+In the example take $n=1$, $\alpha=e_{01}$, $\{\alpha_i\}=\{\varepsilon^+,\varepsilon^-\}$ and for $\beta$ the class of the segment between $-C_2$ and $Z_0$. So after $h$ steps the two classes have together width at most $K/h+C(p)$, and without them every bush can be reached.
+
+What is needed at satellite levels is therefore the following statement, which we can not prove yet: \emph{after a time $Lp$ the classes of $\mathcal A$ of width at least $\delta_1K$ leave every bush accessible, with $L=L(\delta_1)$.} The other classes have together width at most $27p\,\delta_1K$, which is an admissible loss in Section~\ref{sec:dichotomy}. Lemma~\ref{lem:sharing} is not enough for a proof: a class that passes $C_0$ on $-C_0\setminus C_0$ uses two lifts of classes at $C_1$, but we do not know whether one of these lifts is also used by a class that returns to itself.
+
+At a primitive level Theorem~\ref{thm:reach} gives one vertical arc at every bush, all disjoint from the perpendiculars of $\mathcal A$. At a satellite level we assume this from now on for the system $\mathcal A$ after the narrow classes are left out; this is the statement above.
 \begin{corollary}[\stP]\label{cor:outer}
 $\mathcal A$ contains no class of arcs from a bush to itself, and at most one class for every pair of bushes. If $a,b,x$ are different, the class from $C_a$ to $C_b$ passes $C_x$ on the side that does not contain the vertical arc at $C_x$.
 \end{corollary}
