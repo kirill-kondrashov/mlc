@@ -25,13 +25,11 @@ The rest of the way for primitive levels, on paper in Section 12, "Primitive lev
 
 Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.lean`, `PrimCycle.horizontal_le`): the sum of the widths of the classes at every bush is at most `42 V + C(p)`.
 
-1. `lem:disc`: a disc around a bush from a metric (length and area, no hyperbolic geometry). A plan for Lean that avoids continuous metrics and simple arcs:
-   * Take a lower semicontinuous metric `ρ ≥ η > 0` in the domain, `0` on the holes (Vitali and Carathéodory, in Mathlib). Let `C` be the set of the ends of the 1-Lipschitz curves `[0, Λ] → ℂ` from the bush with `∫ ρ (γ t) dt ≤ 1/8`. It is compact (Arzelà and Ascoli, and Fatou for the integral) and connected. Every arc from the bush that leaves `C` has length at least `1/8`.
-   * `C` does not separate another hole from outside: otherwise the logarithm along the curves is not well defined, and there is a path `σ` from the bush to itself of length less than `1` with a turn (`noTurn_of_pieces`).
-   * Such a path need not be simple, and need not contain a simple arc that is not trivial (a lasso). So the bound for the local width has to be proved for images of paths, not only for simple arcs: check whether `card_wideLoops_le` (`LocalWidth.lean`; `IsLoop` is a statement on sets) and `HoledDomain.width_narrow_le` can be proved without injectivity.
-   * Then a ring around the filled `C` inside the domain (`exists_ringCov`) and its test function.
-2. `prop:primitive` with `Covering.exists_tests_domains`.
-3. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
+1. `lem:smallloops`: among `n` disjoint continua there is one, `K_i`, such that a continuum `T` that meets it and encloses with it another `K_j` has diameter at least `diam K_i / (n + 1)`. Plane topology only: a cycle of the map `i ↦ j(i)`, the boundary of the outer component.
+2. `lem:disc` for this one bush: the continuous metric `|∇u| + 1 / (4 δ)`, with a smooth test function `u` for the condenser of `K_i` and the other holes. No regularization of metrics and no simple arcs are needed. For Lean: 1-Lipschitz curves `γ` on `[0, Λ]` and `∫ ρ (γ t) dt`; the logarithm along the curves (`OuterLogs.lean`, `mem_outer_of_graph`); the disc is the filled open set `V`.
+3. `cor:discs`: the annular widths `w_a` of all bushes are comparable (`lem:widths` (a), from the coverings), and the collar `{Re z > 0}` of a mark embeds, because different marks over one hole are disjoint. So all bushes get discs. The width from one hole to the others is `width_hole_le` and `exists_linear_classes`.
+4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
+5. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
 
 After that: the satellite levels (Theorem `thm:dichotomy`, the gap in Remark `rem:trivial`) and the horizontal part of linear amplification.
 
