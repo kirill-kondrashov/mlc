@@ -27,10 +27,7 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
 
 1. `lem:smallloops`: done (version 21), `SmallLoops.lean`, `exists_large_loops`.
 2. **The width of the annular cover of this one bush** (`prop:annular`; the full proof is in Section 12 of the preprint since version 24, and comes before the Lean code). To formalize, in this order:
-   * `lem:exterior`: the exterior coordinate `E` (`ExteriorMap.lean`, begun).
-   * `lem:nocompact`: done, `Preimages.lean`.
-   * `lem:enclosenothing`: a path from a hole to itself is trivial, if closed connected non-compact sets off the hole and the path cover the rest of the complement. The component `X` of the preimage is simply connected, and the covering map lifts to it.
-   * `lem:shorttrivial`: for the chosen bush every path to itself of diameter less than `diam / p` is trivial (`exists_large_loops`, `exists_compact_link`).
+   * Done (version 25): `lem:exterior` (`ExteriorMap.lean`), `lem:nocompact` (`Preimages.lean`), `lem:enclosenothing` and `lem:shorttrivial` (`EnclosedPaths.lean`, `trivial_of_enclosing`, `trivial_of_small`).
    * `prop:annular`: half circles in the annular cover, with the averaged metric (`AverageMetric.lean`), length and area.
    `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
 3. `cor:discs`: the annular widths `w_a` of all bushes are comparable (`lem:widths` (a), from the coverings), and the collar `{Re z > 0}` of a mark embeds, because different marks over one hole are disjoint. So all bushes get discs. The width from one hole to the others is `width_hole_le` and `exists_linear_classes`.

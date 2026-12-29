@@ -184,7 +184,7 @@ Let $Y\subset\C$ be open, not the whole plane, and $\rho$ a Borel metric of fini
 The function $r$ is Lipschitz with the constant $\frac14$, and $r=0$ off $Y$. For $|w|<1$ let $\gamma_w=\gamma+r(\gamma)w$. This is a curve in $Y$ with the same ends, and its speed is at most $\frac54$ times that of $\gamma$. The mean value over $w$ of $\int\rho(\gamma_w)|d\gamma|$ is $\int\hat\rho(\gamma)|d\gamma|$. So for some $w$ the length of $\gamma_w$ is at most $\frac54$ times this. By Cauchy and Schwarz $\hat\rho(z)^2$ is at most the mean value of $\rho^2$ in the same disc; this gives the bound near a point. If $|y-z|<r(z)$, then $\frac45r(y)\le r(z)\le\frac43r(y)$. So $\int_Y\hat\rho^2\le\int\rho(y)^2\frac{\pi(\frac43r(y))^2}{\pi(\frac45r(y))^2}dy=\frac{25}9\int\rho^2$.
 \end{proof}
 
-\begin{lemma}[Exterior coordinate, \stP]\label{lem:exterior}
+\begin{lemma}[Exterior coordinate, \stL{} \lean{exists_exterior}]\label{lem:exterior}
 Let $K$ be a compact connected set with connected complement, not a point. There is a holomorphic map $E\colon\Hp\to\C\setminus K$ onto $\C\setminus K$, open, with $E(\zeta)=E(\zeta')$ if and only if $\zeta-\zeta'\in\Z$, such that $\dist(E(\zeta),K)\to0$ uniformly for $\Imm\zeta\to0$, and $\Imm\zeta\to0$ uniformly for $\dist(E(\zeta),K)\to0$.
 \end{lemma}
 \begin{proof}
@@ -196,7 +196,7 @@ Let $E$ be an open continuous map on an open set $O\subset\C$, and $H$ a closed 
 \begin{proof}
 Suppose that the component $Z$ is compact. It has a compact neighbourhood $M$ in $O$. In the compact set $M\cap E^{-1}(H)$ the component $Z$ is an intersection of relatively open and closed sets, so one of them, $Z'\supset Z$, is in the interior of $M$. Then $Z'$ is compact, and it is relatively open in $O\cap E^{-1}(H)$. As $E$ is open, $E(Z')$ is open in $H$; it is also compact. So $E(Z')=H$, a contradiction.
 \end{proof}
-\begin{lemma}[Paths that enclose nothing, \stP]\label{lem:enclosenothing}
+\begin{lemma}[Paths that enclose nothing, \stL{} \lean{trivial_of_enclosing}]\label{lem:enclosenothing}
 Let $Y$ be a domain with holes as in Section~\ref{sec:holes}, $K$ one of them, and $\sigma\colon(0,1)\to Y$ a path from $K$ to itself with the image $T$. Suppose that there are finitely many closed connected sets $H_1,\dots,H_m$, not compact, disjoint from $K\cup T$, with $\C\setminus Y\subset K\cup\bigcup_jH_j$. Then $\sigma$ is trivial in $Y$: its lifts to the covering of Theorem~\ref{thm:marks} begin and end at one mark.
 \end{lemma}
 \begin{proof}
@@ -209,7 +209,7 @@ Let $E$ be the map of Lemma~\ref{lem:exterior}. The sets $H_j$ are at a positive
 As $X$ is simply connected, there is a continuous $\Theta\colon X\to\Hp$ with $Q\circ\Theta=E$. Then $\Theta\circ\hat\sigma$ is a lift of $\sigma$ under $Q$. Let a collar of the marks over $K$ be given (Lemma~\ref{lem:collars}). For small $\delta'$ the set $\Theta(\{0<\Imm\zeta<\delta'\})$ is connected and over points close to $K$, so it belongs to one mark. It contains $\Theta(\hat\sigma(t))$ for $t$ near $0$ and near $1$. So the lift begins and ends at this mark.
 \end{proof}
 Now let $i$ be as in Lemma~\ref{lem:smallloops} for the bushes, $n=p$, and $\Delta=\diam C_i$. Let $E_i$ be the width of all paths in $Y$ from $C_i$ to other bushes and to $\partial D_0$.
-\begin{lemma}[\stP]\label{lem:shorttrivial}
+\begin{lemma}[\stL{} \lean{trivial_of_small}]\label{lem:shorttrivial}
 Let $\sigma$ be a path in $Y$ from $C_i$ to itself, and $\diam\sigma<\frac1p\Delta$. Then $\sigma$ is trivial.
 \end{lemma}
 \begin{proof}
