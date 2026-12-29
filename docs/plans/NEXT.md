@@ -30,11 +30,7 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
    * Done (version 25): `lem:exterior` (`ExteriorMap.lean`), `lem:nocompact` (`Preimages.lean`), `lem:enclosenothing` and `lem:shorttrivial` (`EnclosedPaths.lean`, `trivial_of_enclosing`, `trivial_of_small`).
    * Done (version 26): `prop:annular` (`AnnularTheorem.lean`, `annular_width_le`, `exists_narrow`), with the generator of the dilations (`exists_generator`). The hypotheses are those of `HoledDomain`; the width of the arcs that leave the bush is `width (leaving Y E₀ K i)`.
    `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
-3. `cor:discs`, full proof in Section 12 of the preprint since version 27. To formalize, in this order:
-   * Done (version 27): `lem:leaving` (`BushArcs.lean`, `PrimLevel.leaving_le`): the arcs that leave a bush.
-   * `lem:compare`: a map `S` of the half plane to `Y` with `S (λ z) = S z` that goes to the hole near `(0, ∞)` gives `l ≤ λ`; the proof integrates `arg` over a segment (Cauchy's theorem in a rectangle).
-   * `lem:neighbours`: the square root of `Q - c`, and `w_a ≤ 2 w_b` for all bushes.
-   * the discs `B_a`: half discs over disjoint marks, open and simply connected, and the test function of `arg`.
+3. Done (version 28): **`cor:discs`** (`PrimitiveDiscs.lean`, `PrimCycle.exists_discs`), with `lem:leaving` (`BushArcs.lean`), `lem:compare` (`CompareCovers.lean`, `gen_le`), `lem:neighbours` (`NeighbourWidths.lean`, `gen_all`), the half discs (`HalfDiscs.lean`, `quad_meet`), simple connectivity by square roots (`BushDiscs.lean`) and the capacity (`DiscCapacity.lean`).
 4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
 5. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
 

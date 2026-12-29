@@ -240,7 +240,7 @@ For a primitive level and $t_1\ge t_0$, $t_1\ge1$, every bush satisfies $E_i\le 
 A path of finite length contains a simple arc with the same ends. If a simple arc in $Y$ from $C_i$ to another bush or to $\partial D_0$ is not in $D_{t_1}$, its part up to the first point off $D_{t_1}$ is a vertical arc in $D_{t_1}$. The other arcs join $C_i$ in $D_{t_1}\subset D_{t_0}$ with another bush. If the class of such an arc in $D_{t_0}$ has width at most $M_{t_0}$, the arc is in a family of width $C(p)$, because there are at most $27p$ such classes up to a family of width $C(p)$. Otherwise its class belongs to $\mathcal A$ and ends at $C_i$, and the arcs of a class have at most the width of the class.
 \end{proof}
 For the other bushes we use the dynamics. The inequality $\frac12w_0\le w_a\le w_0$ is Lemma~\ref{lem:widths}(a). Here is a proof that needs no covering of the preimages.
-\begin{lemma}[Comparison of annular covers, \stP]\label{lem:compare}
+\begin{lemma}[Comparison of annular covers, \stL{} \lean{gen_le}]\label{lem:compare}
 Let $Q_1\colon\Hp\to Y$ be the annular covering at a hole $C$ of $Y$, with $C$ over $(0,\infty)$, and let $l$ generate its dilations. Let $S\colon\Hp\to Y$ be holomorphic, $\lambda>1$, $S(\lambda z)=S(z)$, and $\dist(S(z),C)\to0$ uniformly for $\arg z\to0$. Then $l\le\lambda$.
 \end{lemma}
 \begin{proof}
@@ -252,7 +252,7 @@ Let $Q_1\colon\Hp\to Y$ be the annular covering at a hole $C$ of $Y$, with $C$ o
 \[I(y)=\int_0^\Lambda\Imm H(x+iy)\,dx\quad\text{satisfies}\quad I(y_2)-I(y_1)=(y_2-y_1)\log\mu.\]
 We have $I(y)\to0$ for $y\to0$, so $I(y)=y\log\mu$. As $0<I(y)<\pi\Lambda$ for all $y<\pi$, it follows that $0<\log\mu\le\Lambda$. So $\mu=l^n$ with $n\ge1$, and $l\le\mu\le\lambda$.
 \end{proof}
-\begin{lemma}[\stP]\label{lem:neighbours}
+\begin{lemma}[\stL{} \lean{gen_all}]\label{lem:neighbours}
 For a primitive level $w_a\le w_{a+1}$ if $C_{a+1}$ does not contain the critical value $c$, and $w_a\le2w_{a+1}$ for the other $a$. So $w_a\le2w_b$ for all $a,b$.
 \end{lemma}
 \begin{proof}
@@ -264,7 +264,7 @@ If $c\notin C_{a+1}$, then $C_a$ and $-C_a$ are disjoint: they are the two compo
 
 Going from $C_a$ to $C_b$ along the cycle one passes the critical value at most once.
 \end{proof}
-\begin{corollary}[\stP]\label{cor:discs}
+\begin{corollary}[\stL{} \lean{PrimCycle.exists_discs}]\label{cor:discs}
 For a primitive level and $t_1\ge t_0+Lp$ there are discs $B_a\subset D_0$, $a\in\Z/p$, such that $B_a$ contains $C_a$ and no other bush and
 \[\capa(C_a,B_a)\le C_2\max_iV_{t_1}(i)+C(p),\qquad C_2\text{ absolute.}\]
 \end{corollary}
@@ -275,11 +275,11 @@ Let $Q_a$ be the annular covering at $C_a$ with the generator $l_a$, and let $B_
 
 \emph{Disjoint half discs.} Let $Q$ be the universal covering of Theorem~\ref{thm:marks} and $m$ a real Möbius map with $Q\circ m=Q_a$, such that the mark $m((0,\infty))=(u,v)$ is a bounded interval. Then $m(\{\Ree z>0\}\cap\Hp)$ is the half disc with the diameter $(u,v)$. Different marks are disjoint intervals, so their half discs are disjoint. If $Q_a(z)=Q_b(w)$ with $\Ree z,\Ree w>0$, then a half disc of a mark over $C_a$ and one of a mark over $C_b$ have a common point over this value. So the two marks are equal and $a=b$; and for $a=b$ the points $z,w$ differ by a dilation. So the $B_a$ are disjoint, and $Q_a$ is injective in $\{\Ree z>0\}\cap\Hp$ modulo the dilation.
 
-\emph{$B_a$ is a disc.} It is open, because the points near $C_a$ are images of points of small argument, and it is connected. For $0<\theta\le\frac\pi2$ let $B_a^\theta$ be the union of $C_a$ and the image of $\{\arg z<\theta\}$. Moving the points along the arcs $|z|=\text{const}$ one deforms every loop of $B_a$ in $B_a$ into $B_a^\theta$, for every $\theta>0$. Suppose that $\C\setminus B_a$ has a bounded component $F$. It is disjoint from $C_a$, and $\C\setminus C_a$ is connected, so there is a disc that contains $C_a$ and does not meet $F$; it contains $B_a^\theta$ for small $\theta$. So every loop in $B_a$ has winding number $0$ around the points of $F$, a contradiction.
+\emph{$B_a$ is a disc.} For $0<\theta\le\frac\pi2$ let $B_a^\theta$ be the union of $C_a$ and the image of $\{\arg z<\theta\}$. This set is open, because the points near $C_a$ are images of points of small argument, and it is connected. We show that every holomorphic function $u$ without zeros on $B_a=B_a^{\pi/2}$ has a holomorphic square root; then $B_a$ is simply connected. As the quarter plane $\{\Ree z>0\}\cap\Hp$ is convex, there is a square root $q$ of $u\circ Q_a$ on it. Since $C_a$ is connected and $\C\setminus C_a$ is connected, $C_a$ has a simply connected neighbourhood $U\subset B_a$, and $u$ has a square root $s$ on $U$. For small $\theta$ the image of $\{\arg z<\theta\}$ is in $U$, and $s\circ Q_a=\pm q$ on this sector with one sign; we may assume that it is $+$. So $q(l_az)=q(z)$ for small arguments, and then everywhere, because $q(l_az)=\pm q(z)$ with one sign. Hence $q$ is a function on $Q_a(\{\Ree z>0\}\cap\Hp)$, and with $s$ on $B_a^\theta$ it gives the square root of $u$ on $B_a$.
 
 \emph{Its capacity.} The function $h=1-\frac2\pi\arg z$ on $\{\Ree z>0\}\cap\Hp$, transported by $Q_a$, with the value $1$ on $C_a$, is continuous and $0$ on $\partial B_a$, and its Dirichlet integral is
 \[\frac4{\pi^2}\int_1^{l_a}\int_0^{\pi/2}\frac{d\theta\,dr}r=\frac2\pi\log l_a=2w_a .\]
-A smooth function of $\arg z$ that is $1$ for small arguments and $0$ for arguments near $\frac\pi2$ gives $\capa(C_a,B_a)\le3w_a$ with smooth test functions of compact support.
+A smooth function of $\arg z$ that is $1$ for small arguments and $0$ for arguments near $\frac\pi2$ gives $\capa(C_a,B_a)\le C\,w_a$ with an absolute constant and with smooth test functions of compact support (\lean{cap_bushDisc_le}).
 \end{proof}
 \begin{proposition}[\stP]\label{prop:primitive}
 There is an absolute constant $c>0$, and for every $p$ a number $V_0(p)$, such that for a primitive level with $p\ge3$ bushes and $V=\max_iV_{t_1}(i)\ge V_0(p)$, $t_1=t_0+Lp$, one has $\capa(\mathcal C,D_0)\ge c\,pV$.
