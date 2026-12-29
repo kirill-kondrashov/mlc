@@ -244,6 +244,8 @@ MAIN = {
     "MLC.Qc.ringMap_htpy": "homotopies in the logarithmic coordinate",
     "MLC.Qc.Tube.subst": "substitution in the straightened coordinate",
     "MLC.Qc.Tube.ring_mark": "changes of a marking in the rings",
+    "MLC.Qc.Mark.exists_lifts": "a marking with caps has many lifts",
+    "MLC.Qc.Mark.next": "from one level to the next",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
