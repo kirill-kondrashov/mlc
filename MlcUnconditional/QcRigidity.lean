@@ -92,19 +92,19 @@ theorem exists_open_of_qcConj {x y : ℂ} (hx : x ∈ MandelbrotSet) (hxy : x �
     rw [horb]
     exact hA' _ ⟨_, mem_closedBall_zero_iff.2 (hA n), rfl⟩
 
-/-- Even without connectedness of the intersection there is at most one
-nonexceptional point. The conjugacy family may pass through exceptional points. -/
-theorem subsingleton_of_qcConj_off_countable {ι : Type*} {P : ι → Set ℂ} (hP : ∀ i, IsOpen (P i)) (hfin : ∀ i, (MandelbrotSet ∩ frontier (P i)).Finite) {Q : Set ℂ} (hQ : Q = ⋂ i, closure (P i)) (hQc : IsCompact Q) (hQM : Q ⊆ MandelbrotSet) {E : Set ℂ} (hE : E.Countable) (h : ∀ x ∈ Q \ E, ∀ y ∈ Q \ E, x ≠ y → QcConj x y) : (Q \ E).Subsingleton := by
+/-- The open and closed argument uses only interior membership. -/
+theorem subsingleton_of_interior_off_countable {ι : Type*} {P : ι → Set ℂ} (hP : ∀ i, IsOpen (P i)) (hfin : ∀ i, (MandelbrotSet ∩ frontier (P i)).Finite) {Q : Set ℂ} (hQ : Q = ⋂ i, closure (P i)) (hQc : IsCompact Q) {E : Set ℂ} (hE : E.Countable) (h : ∀ x ∈ Q \ E, ∀ y ∈ Q \ E, x ≠ y → x ∈ interior MandelbrotSet) : (Q \ E).Subsingleton := by
   by_contra hne
   rw [not_subsingleton_iff] at hne
   have hint : Q \ E ⊆ interior Q := by
     intro x hx
     obtain ⟨y, hy, hyx⟩ := hne.exists_ne x
-    obtain ⟨V, v1, v2, v3, v4⟩ := exists_open_of_qcConj (hQM hx.1) hyx.symm (h x hx y hy hyx.symm)
-    refine mem_interior_iff_mem_nhds.2 (mem_of_superset (v1.mem_nhds v4) fun z hz => ?_)
+    obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 (h x hx y hy hyx.symm))
+    have v4 := mem_ball_self (x := x) hr
+    refine mem_interior_iff_mem_nhds.2 (mem_of_superset (ball_mem_nhds x hr) fun z hz => ?_)
     have hxQ := hx.1
     rw [hQ] at hxQ ⊢
-    exact mem_iInter.2 fun i => subset_closure_of_finite v1 v2 v3 (hP i) (hfin i)
+    exact mem_iInter.2 fun i => subset_closure_of_finite isOpen_ball (convex_ball x r).isPreconnected hball (hP i) (hfin i)
       ⟨x, v4, mem_iInter.1 hxQ i⟩ hz
   have hconn := hE.isConnected_compl_of_one_lt_rank (by rw [Complex.rank_real_complex]; norm_num)
   obtain ⟨x,hx⟩ := hne.nonempty
@@ -119,13 +119,19 @@ theorem subsingleton_of_qcConj_off_countable {ι : Type*} {P : ι → Set ℂ} (
   rw [(hE.dense_compl ℝ).closure_eq, univ_subset_iff] at hfull
   exact noncompact_univ ℂ (hfull ▸ hQc)
 
+/-- Even without connectedness of the intersection there is at most one
+nonexceptional point. The conjugacy family may pass through exceptional points. -/
+theorem subsingleton_of_qcConj_off_countable {ι : Type*} {P : ι → Set ℂ} (hP : ∀ i, IsOpen (P i)) (hfin : ∀ i, (MandelbrotSet ∩ frontier (P i)).Finite) {Q : Set ℂ} (hQ : Q = ⋂ i, closure (P i)) (hQc : IsCompact Q) (hQM : Q ⊆ MandelbrotSet) {E : Set ℂ} (hE : E.Countable) (h : ∀ x ∈ Q \ E, ∀ y ∈ Q \ E, x ≠ y → QcConj x y) : (Q \ E).Subsingleton := by
+  refine subsingleton_of_interior_off_countable hP hfin hQ hQc hE fun x hx y hy hxy => ?_
+  obtain ⟨V,ho,_,hs,hv⟩ := exists_open_of_qcConj (hQM hx.1) hxy (h x hx y hy hxy)
+  exact interior_maximal hs ho hv
+
 /-- **Open and closed.** -/
 theorem subsingleton_of_qcConj {ι : Type*} {P : ι → Set ℂ} (hP : ∀ i, IsOpen (P i)) (hfin : ∀ i, (MandelbrotSet ∩ frontier (P i)).Finite) {Q : Set ℂ} (hQ : Q = ⋂ i, closure (P i)) (hQc : IsCompact Q) (hQM : Q ⊆ MandelbrotSet) (h : ∀ x ∈ Q, ∀ y ∈ Q, x ≠ y → QcConj x y) : Q.Subsingleton := by
   simpa using subsingleton_of_qcConj_off_countable hP hfin hQ hQc hQM countable_empty
     (fun x hx y hy => h x hx.1 y hy.1)
 
-/-- **Local connectivity from conjugacies.** `c` has puzzle periods without a bound, and outside a countable set any two parameters that are in all copies at `c` are conjugate by a quasiconformal map that is conformal near infinity. -/
-theorem locallyConnectedAt_of_qcConj_off_countable {c : ℂ} (hc : c ∈ MandelbrotSet) (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q) {E : Set ℂ} (hE : E.Countable) (h : ∀ x y : ℂ, x ∉ E → y ∉ E → (∀ (q : ℕ) (C : RayCopy c q), x ∈ C.carrier ∧ y ∈ C.carrier) → x ≠ y → QcConj x y) : Research.LocallyConnectedAtSet MandelbrotSet ⟨c, hc⟩ := by
+private theorem locallyConnectedAt_of_interior_off_countable {c : ℂ} (hc : c ∈ MandelbrotSet) (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q) {E : Set ℂ} (hE : E.Countable) (h : ∀ x y : ℂ, x ∉ E → y ∉ E → (∀ (q : ℕ) (C : RayCopy c q), x ∈ C.carrier ∧ y ∈ C.carrier) → x ≠ y → x ∈ interior MandelbrotSet) : Research.LocallyConnectedAtSet MandelbrotSet ⟨c, hc⟩ := by
   classical
   set ι := (Σ q : ℕ, RayCopy c q) × ℕ with hι
   set P : ι → Set ℂ := fun i => i.1.2.para i.2 with hP
@@ -151,8 +157,8 @@ theorem locallyConnectedAt_of_qcConj_off_countable {c : ℂ} (hc : c ∈ Mandelb
     obtain ⟨q,hq,hper⟩ := hunb (max a b)
     obtain ⟨C⟩ := exists_rayCopy hc hper
     exact ⟨⟨q,C⟩, ha q C ((le_max_left _ _).trans_lt hq), hb q C ((le_max_right _ _).trans_lt hq)⟩
-  have hsmall := subsingleton_of_qcConj_off_countable (P := P) (fun i => i.1.2.isOpen_para i.2)
-    (fun i => i.1.2.finite_frontier i.2) hQ hQc (hQ0.trans C₀.subset_mandelbrot) hE
+  have hsmall := subsingleton_of_interior_off_countable (P := P) (fun i => i.1.2.isOpen_para i.2)
+    (fun i => i.1.2.finite_frontier i.2) hQ hQc hE
     fun x hx y hy => h x y hx.2 hy.2 (fun q C => ⟨(hmem x).1 hx.1 q C, (hmem y).1 hy.1 q C⟩)
   have hsub := (hsmall.countable.union hE).isTotallyDisconnected Q (by grind) hp
   have hcQ : c ∈ Q := (hmem c).2 fun q C => C.self_mem
@@ -174,6 +180,26 @@ theorem locallyConnectedAt_of_qcConj_off_countable {c : ℂ} (hc : c ∈ Mandelb
   calc diam C.carrier ≤ diam (ball c (ε / 3)) := diam_mono hCb isBounded_ball
     _ ≤ 2 * (ε / 3) := diam_ball (by positivity)
     _ < ε := by linarith
+
+/-- **Local connectivity from conjugacies.** `c` has puzzle periods without a bound, and outside a countable set any two parameters that are in all copies at `c` are conjugate by a quasiconformal map that is conformal near infinity. -/
+theorem locallyConnectedAt_of_qcConj_off_countable {c : ℂ} (hc : c ∈ MandelbrotSet) (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q) {E : Set ℂ} (hE : E.Countable) (h : ∀ x y : ℂ, x ∉ E → y ∉ E → (∀ (q : ℕ) (C : RayCopy c q), x ∈ C.carrier ∧ y ∈ C.carrier) → x ≠ y → QcConj x y) : Research.LocallyConnectedAtSet MandelbrotSet ⟨c, hc⟩ := by
+  refine locallyConnectedAt_of_interior_off_countable hc hunb hE fun x y hx hy hxy hne => ?_
+  obtain ⟨q,_,hp⟩ := hunb 0
+  obtain ⟨C⟩ := exists_rayCopy hc hp
+  obtain ⟨V,ho,_,hs,hv⟩ := exists_open_of_qcConj (C.subset_mandelbrot (hxy q C).1)
+    hne (h x y hx hy hxy hne)
+  exact interior_maximal hs ho hv
+
+/-- Countably many common boundary points suffice. -/
+theorem locallyConnectedAt_of_countable_boundary {c : ℂ} (hc : c ∈ MandelbrotSet)
+    (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q)
+    (h : {x ∈ frontier MandelbrotSet | ∀ q, ∀ C : RayCopy c q, x ∈ C.carrier}.Countable) :
+    Research.LocallyConnectedAtSet MandelbrotSet ⟨c, hc⟩ := by
+  refine locallyConnectedAt_of_interior_off_countable hc hunb h fun x y hx _ hxy _ => ?_
+  obtain ⟨q,_,hp⟩ := hunb 0
+  obtain ⟨C⟩ := exists_rayCopy hc hp
+  by_contra hi
+  exact hx ⟨⟨subset_closure (C.subset_mandelbrot (hxy q C).1),hi⟩,fun i D => (hxy i D).1⟩
 
 /-- The version with no exceptional parameters. -/
 theorem locallyConnectedAt_of_qcConj {c : ℂ} (hc : c ∈ MandelbrotSet) (hunb : ∀ D, ∃ q, D < q ∧ PuzzlePeriod c q) (h : ∀ x y : ℂ, (∀ (q : ℕ) (C : RayCopy c q), x ∈ C.carrier ∧ y ∈ C.carrier) → x ≠ y → QcConj x y) : Research.LocallyConnectedAtSet MandelbrotSet ⟨c, hc⟩ := by

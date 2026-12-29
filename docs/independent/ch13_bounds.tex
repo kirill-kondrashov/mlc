@@ -75,6 +75,23 @@ Let $x,x'\in M$, let $K_x$ have no interior points, and let $K\ge1$. Suppose tha
 \begin{proof}
 Let $h_n=h_{1/n}$, $n\ge1$, and let $p\ne q$ be two points with $G_x\ge1$. Then $h_n(p)=B(p)$ and $h_n(q)=B(q)$ for all $n$, and these are two different points. The $K$-quasiconformal maps of the plane with two given values at two given points are a compact family. So a subsequence of the $h_n$ converges locally uniformly to a $K$-quasiconformal map $h$. On $\C\setminus K_x$ we have $h=B$, so $h\circ f_x=f_{x'}\circ h$ there. The set $\C\setminus K_x$ is dense and both sides are continuous, so this holds everywhere. Near infinity $h=B$ is conformal.
 \end{proof}
+\begin{proposition}[Finite sets of boundary parameters, \stL]\label{prop:packing}
+Let $c\in M$ have arbitrarily large puzzle periods. Let $Q$ be the intersection of all copies by rays at $c$, and let $E$ be countable. If $M$ fails to be locally connected at $c$, then
+\[
+  S=(Q\cap\partial M)\setminus E
+\]
+is uncountable. For every finite $F\subset S$ and every $A\ge1$ there is $t>0$ with the following property. For distinct $x,y\in F$ with $\operatorname{int}K_x=\emptyset$ no $A$-quasiconformal plane map agrees with $B_{x,y}$ on $\{G_x\ge t\}$.
+\end{proposition}
+\begin{proof}
+Suppose $S$ is countable. Then $Q\cap\partial M$ is countable. Every other point of $Q$ lies in an open disc contained in $M$. The argument of Proposition~\ref{prop:openclosed}, with this disc in place of $V$, puts the disc in $Q$. The rest of that proof applies with $Q\cap\partial M$ as exceptional set, giving local connectivity.
+
+For each eligible ordered pair, extensions for every $t>0$ would give a qc conjugacy by Proposition~\ref{prop:extensions}. The family of conjugacies would then put $x$ in the interior of $M$, contrary to $x\in\partial M$. For each pair choose a positive height at which extension fails. Failure persists at all smaller heights. Take the minimum of the chosen heights and $1$.
+\end{proof}
+The full statement is \lean{boundary_packing_of_not_locallyConnectedAt}.
+
+\emph{Application} (\stL{} \lean{locallyConnectedAt_of_finite_classes}). To deduce local connectivity, suppose that for arbitrarily small $t>0$ the set $S$ can be covered by at most $N$ classes, and within each class every distinct pair admits such an extension with a common bound $A$ and with $\operatorname{int}K_x=\emptyset$ for the source. If local connectivity fails, we can fix $N+1$ distinct points of $S$. At each such height two of them belong to one class, contradicting the proposition for small enough $t$. Neither the classes nor the pair need be fixed as $t$ varies. Finding such bounds remains open.
+
+
 The maps $h_\varepsilon$ can be found by lifting.
 \begin{lemma}[\stL{} \lean{exists_lift}, \lean{lift_eq}]\label{lem:lifts}
 Let $x,x'\in M$, and let $H$ be a $K$-quasiconformal map of the plane with $H=B$ on $\{G_x\ge s\}$, $s>0$, and $H(x)=x'$. Then there is exactly one homeomorphism $\hat H$ of the plane with $f_{x'}\circ\hat H=H\circ f_x$ and $\hat H=B$ on $\{G_x\ge s\}$. It is $K$-quasiconformal, $\hat H=B$ on $\{G_x\ge s/2\}$, and $\hat H(0)=0$.

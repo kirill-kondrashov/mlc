@@ -12,6 +12,7 @@ import MlcUnconditional.RayCore
 import MlcUnconditional.RayRings
 import MlcUnconditional.QcFamily
 import MlcUnconditional.QcRigidity
+import MlcUnconditional.BoundaryPacking
 import MlcUnconditional.Lemniscates
 import MlcUnconditional.RecordArgument
 import MlcUnconditional.WavePlane
@@ -237,3 +238,5 @@ end MLC
 #print axioms MLC.external_iff_missingPart
 #print axioms MLC.boundedOrbitMLC_iff_links
 #print axioms MLC.Qc.locallyConnectedAt_of_qcConj_on_pieces
+#print axioms MLC.Qc.boundary_packing_of_not_locallyConnectedAt
+#print axioms MLC.Qc.locallyConnectedAt_of_finite_classes

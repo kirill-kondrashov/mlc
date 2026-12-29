@@ -72,7 +72,7 @@ Let $C$ be a compact connected set with connected complement, not a point, and $
 \begin{proof}
 Let $a\in C$. In the coordinate $v=1/(z-a)$ the complement of $C$ with infinity is a domain $\Omega\ni0$. It is simply connected: every component of $C\setminus\{a\}$ comes near $a$, so every component of $\C\setminus\Omega$ is unbounded. The conformal map $G\colon\Dd\to\Omega$ with $G(0)=0$ gives the ring $w\mapsto a+1/G(e^{2\pi iw})$, $0<\Imm w<h$. Its logarithm at a point $c\in C$ changes by $-2\pi i$ along the ring. Suppose that the annular cover is the half plane, $P(w+1)=P(w)$. As $Y$ is bounded, $P(w)$ has a limit $y_0$ for $\Imm w\to\infty$. If $y_0\ne c$, the loops $P(x+iH)$, $0\le x\le1$, do not go around $c$ for large $H$. But they are homotopic in $Y$ to the ring or its reverse. So $y_0=c$ for all $c\in C$, and $C$ is a point.
 \end{proof}
-\begin{theorem}[Stable system, \stL; after~{\cite[5.2]{Kahn06}}, \cite{Kur26}]\label{thm:stable}
+\begin{theorem}[Stable system, \stL; after~{\cite[Proposition 5.2]{Kahn06}}]\label{thm:stable}
 Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as above, with $p\ge3$, there is $t_0\le27p$ such that the set $\mathcal A$ of the nontrivial classes with $\hat\W_{D_{t_0}\setminus\mathcal C}>M_{t_0}$ has these properties.
 \begin{enumerate}
 \item[(i)] It has at most $27p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
@@ -81,6 +81,8 @@ Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as ab
 \end{enumerate}
 \end{theorem}
 \begin{proof}
+Kahn obtains an invariant diagram when two successive supports coincide in a decreasing sequence of diagrams with at most $3p$ arcs. Here we compare classes in different domains using the thresholds $M_t$ and the bound $27p$. We give the argument below. For comparison with the other formalization see~\cite{Kur26}.
+
 (i) and (iii) are Lemma~\ref{lem:hatw} and Theorem~\ref{thm:noncross}. Write $Y_t=D_t\setminus\mathcal C$.
 
 \emph{The time $t_0$.} We look for $t\le27p$ such that every nontrivial class of $Y_t$ with $\hat\W_{Y_t}>M_t$ contains a path in $Y_{t+1}$ with $\hat\W_{Y_{t+1}}>M_{t+1}$. Suppose that there is none. Then for every $t\le27p$ there is a path $\delta_t$ in $Y_t$ with $\hat\W_{Y_t}(\delta_t)>M_t$, and no path of its class in $Y_{t+1}$ has $\hat\W_{Y_{t+1}}>M_{t+1}$. Let $s<t$. The path $\delta_t$ is in $Y_{s+1}$, and by Lemma~\ref{lem:pieces}(a) $\hat\W_{Y_{s+1}}(\delta_t)\ge\hat\W_{Y_t}(\delta_t)>M_t\ge M_{s+1}$. So $\delta_t$ is not of the class of $\delta_s$. Hence the $27p+1$ classes of the $\delta_t$ are different, and in $Y_0$ all have width more than $M_0$. This contradicts Lemma~\ref{lem:hatw}(c).

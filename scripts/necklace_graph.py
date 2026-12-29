@@ -227,6 +227,8 @@ MAIN = {
     "MLC.Qc.exists_family": "the family of an invariant coefficient",
     "MLC.Qc.locallyConnectedAt_of_qcConj": "conjugate parameters in all copies: local connectivity",
     "MLC.Qc.locallyConnectedAt_of_qcConj_on_pieces": "conjugacies on open pieces suffice for local connectivity",
+    "MLC.Qc.boundary_packing_of_not_locallyConnectedAt": "finite sets of common boundary parameters obstruct uniform extensions",
+    "MLC.Qc.locallyConnectedAt_of_finite_classes": "uniformly finitely many classes of extensions suffice",
     "MLC.Covering.amplification_fc": "the vertical part of linear amplification",
     "MLC.Waves.MarkedCover.sum_classArcs_le": "the widths of different classes add",
     "MLC.Tiles.visits_growth": "many bushes separate two that are not in one flower",
