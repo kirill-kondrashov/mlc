@@ -217,6 +217,8 @@ MAIN = {
     "MLC.Qc.tendsto_baExt": "its boundary values",
     "MLC.Qc.isQCAnalytic_glue": "gluing of quasiconformal maps",
     "MLC.Qc.isQCGeometric_glue": "gluing with one constant",
+    "MLC.Qc.isQCAnalytic_of_off_lines": "quasiconformal maps that are smooth off lines",
+    "MLC.Qc.exists_qc_extension": "the theorem of Beurling and Ahlfors",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",

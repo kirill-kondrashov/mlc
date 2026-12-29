@@ -101,7 +101,13 @@ Let $h_1,h_2$ be $K$-quasiconformal maps of the plane, $W$ an open set, and let 
 \begin{proof}
 By continuity $h_1=h_2$ on $\partial W$. On almost every horizontal and vertical line $h_1$ and $h_2$ are absolutely continuous. Let $u=h_1-h_2$ on such a line and $O$ its intersection with $W$. Between a point of $O$ and one off $O$ there is a zero of $u$ on the frontier of $O$. So the increments of $u\mathbf 1_O$ are at most the integral of $|u'|$, and $u\mathbf1_O$ is absolutely continuous. Its derivative is $u'\mathbf1_O$ almost everywhere: the points of $\partial O$ that are isolated in $\partial O$ from the right are countable, and at the others $u'=0$ and $|u\mathbf1_O|\le|u|$. So $h=h_2+u\mathbf1_W$ is absolutely continuous on almost all lines, its partial derivatives are those of $h_1$ on $W$ and those of $h_2$ off $W$, and they are locally square integrable. Hence $h$ is in $W^{1,2}_{\mathrm{loc}}$ and differentiable almost everywhere, with the Beltrami coefficient of $h_1$ on $W$ and of $h_2$ off $W$.
 \end{proof}
-Nothing is assumed about the frontier of $W$; it may have positive area.
+Nothing is assumed about the frontier of $W$; it may have positive area. For maps that are given by formulas we use this criterion.
+\begin{lemma}[\stL{} \lean{isQCAnalytic_of_off_lines}]\label{lem:offlines}
+Let $h$ be a homeomorphism of the plane that is differentiable off finitely many horizontal lines, with $\partial h\ne0$ and $|\bar\partial h|\le k|\partial h|$ there, $k<1$. Then $h$ is quasiconformal, with a Beltrami coefficient of norm at most $k$.
+\end{lemma}
+\begin{proof}
+$|Dh|^2\le\frac{1+k}{1-k}\det Dh$, and the integral of the Jacobian over a compact set without the lines is the area of the image. So the partial derivatives are locally square integrable. On almost every line parallel to an axis $h$ is continuous and differentiable off a finite set, with an integrable derivative; so it is absolutely continuous there.
+\end{proof}
 \begin{lemma}[\stP]\label{lem:strip}
 Let $u_0,u_1\colon\R\to\R$ be increasing homeomorphisms with $u_i(x+\lambda)=u_i(x)+\lambda'$, where $\lambda,\lambda'\in[1/L,L]$, such that
 \[\frac1M\le\frac{u_i(x+t)-u_i(x)}{u_i(x)-u_i(x-t)}\le M\qquad(x\in\R,\ t>0),\]
@@ -110,7 +116,7 @@ and $|u_0-u_1|\le C$. For $h,h'\in[1/L,L]$ there is a homeomorphism $F$ from $\R
 \begin{proof}
 Constants in this proof depend on $L,M,C$ only. For an increasing homeomorphism $u$ with the first two properties and $t>0$ let
 \[p(x,t)=\frac12\int_0^1\bigl(u(x+ts)+u(x-ts)\bigr)ds,\qquad v(x,t)=\frac12\int_0^1\bigl(u(x+ts)-u(x-ts)\bigr)ds .\]
-The map $(x,t)\mapsto(p,v)$ is the extension of Beurling and Ahlfors~\cite{Ahl66}; it is quasiconformal on the upper half plane with a constant that depends on $M$ and has the boundary values $u$ (\stL, \lean{baExt_dilatation}, \lean{tendsto_baExt}). For fixed $t$ we have $\partial_xp=\frac1{2t}(u(x+t)-u(x-t))$. For $t$ in a compact part of $(0,\infty)$ this is between two positive constants, because $u$ grows by $\lambda'$ on an interval of length $\lambda$ and is $M$-quasisymmetric. For the same reason $\partial_xv$ is bounded, and $v$ is bounded above and below by positive constants.
+The map $(x,t)\mapsto(p,v)$ is the extension of Beurling and Ahlfors~\cite{Ahl66}; it is quasiconformal on the upper half plane with a constant that depends on $M$ and has the boundary values $u$ (\stL, \lean{baExt_dilatation}, \lean{tendsto_baExt}). With its mirror image in the lower half plane it is a quasiconformal map of the plane (\lean{exists_qc_extension}). It is injective, because on a curve $\{p=\mathrm{const}\}$ the second component increases with $t$ (\lean{baExt_lt}): the means of $u$ over $[x-t,x]$ and $[x,x+t]$ increase when both ends of the interval move to the right. For fixed $t$ we have $\partial_xp=\frac1{2t}(u(x+t)-u(x-t))$. For $t$ in a compact part of $(0,\infty)$ this is between two positive constants, because $u$ grows by $\lambda'$ on an interval of length $\lambda$ and is $M$-quasisymmetric. For the same reason $\partial_xv$ is bounded, and $v$ is bounded above and below by positive constants.
 
 Let $\varepsilon\le h/8$ be such that $v(x,\varepsilon)\le h'/8$ for $u=u_0$ and $u=u_1$; since $u_i(x+\varepsilon)-u_i(x-\varepsilon)$ is small with $\varepsilon$, uniformly by the condition of quasisymmetry, $\varepsilon$ can be chosen as a constant. We define $F$ on five strips.
 \begin{enumerate}
