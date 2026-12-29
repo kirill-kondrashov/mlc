@@ -42,7 +42,7 @@ lemma exists_leaving_point (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hc : c ∈ 
     linarith
 
 /-- The bushes are isolated in their preimages. -/
-lemma PrimCycle.exists_isolated (H : PrimCycle c K next) (i : Fin k) (q : ℕ) : ∃ O, IsOpen O ∧ K i ⊆ O ∧ ∀ y ∈ O, (fc c)^[q] y ∈ K i → y ∈ K i := by
+lemma PrimCycle.exists_isolated (H : PrimCycle (Homeomorph.refl ℂ) c K next) (i : Fin k) (q : ℕ) : ∃ O, IsOpen O ∧ K i ⊆ O ∧ ∀ y ∈ O, (fc c)^[q] y ∈ K i → y ∈ K i := by
   obtain ⟨k', I, b, -, -, hI, hId, hfib⟩ := exists_islands_iterate (c := c) H.compact H.conn H.full H.nontrivial H.disj q
   have hinv : MapsTo (fc c)^[q] (⋃ i, K i) (⋃ i, K i) := H.mapsTo.iterate q
   have hsub : K i ⊆ ⋃ a, I a := fun z hz => by
@@ -63,7 +63,7 @@ lemma PrimCycle.exists_isolated (H : PrimCycle c K next) (i : Fin k) (q : ℕ) :
     · exact absurd (mem_iUnion.2 ⟨⟨a, had⟩, ha⟩) hy
 
 /-- **The return map** of the bush of `0`. -/
-theorem PrimCycle.isReturn (H : PrimCycle c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) {i₀ : Fin k} (h0 : (0 : ℂ) ∈ K i₀) (hret : next^[k] i₀ = i₀) {P₀ P₁ : ℂ → ℂ} {Pa : Fin k → ℂ → ℂ} {l : Fin (k + 1) → ℝ}
+theorem PrimCycle.isReturn (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) {i₀ : Fin k} (h0 : (0 : ℂ) ∈ K i₀) (hret : next^[k] i₀ = i₀) {P₀ P₁ : ℂ → ℂ} {Pa : Fin k → ℂ → ℂ} {l : Fin (k + 1) → ℝ}
     (S : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀) {g : ℝ} (hcov : IsDiscCov (Pa i₀) (ball 0 1) (surface c K 1)) (hg : RingEnd (Pa i₀ ∘ uncayley) (surface c K 1) (K i₀) g) (hgen : IsGen (Pa i₀ ∘ uncayley) g) :
     Return c k (Pa i₀) (surface c K 1) (K i₀) g := by
   have hs : ∀ i, K i ⊆ {z | green_function c z < 1} := fun i z hz => by show green_function c z < 1; rw [(green_function_eq_zero_iff_mem_K c z).2 (hKJ i hz)]; exact one_pos
@@ -99,7 +99,7 @@ theorem PrimCycle.isReturn (H : PrimCycle c K next) (hc : c ∈ MandelbrotSet) (
   · have := himg k i₀ hz; rwa [hret] at this
 
 /-- **The return map of a bush is quadratic-like.** -/
-theorem PrimCycle.exists_return : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
+theorem PrimCycle.exists_return : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle (Homeomorph.refl ℂ) c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
     ∀ i₀, (0 : ℂ) ∈ K i₀ → ∃ (P₁ : ℂ → ℂ) (g : ℝ), RingEnd (P₁ ∘ uncayley) (surface c K 1) (K i₀) g ∧ IsGen (P₁ ∘ uncayley) g ∧ IsDiscCov P₁ (ball 0 1) (surface c K 1) ∧
       ∃ F : Research.WDY.QuadraticLike, F.toFun = (fc c)^[k] ∧ K i₀ ⊆ F.dom ∧ closure F.dom ⊆ F.cod ∧ F.cod ⊆ {z | green_function c z < 1} ∧ (∀ j ≠ i₀, Disjoint (K j) F.cod) ∧ cap (K i₀) F.cod ≤ ENNReal.ofReal (A * Real.log g) := by
   obtain ⟨A, hA, hcap⟩ := cap_bushDisc_le

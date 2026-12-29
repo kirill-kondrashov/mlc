@@ -40,12 +40,12 @@ namespace PrimLevel
 variable (D : PrimLevel c K next P₀ P₁ Pa l t M q L N xs ys N₀ E U e)
 include D
 
-lemma exists_levels (T : ℕ) : ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k), k' ≤ 2 ^ T * k ∧ ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level c (surface c K s) P K T I b P' Pa' :=
+lemma exists_levels (T : ℕ) : ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k), k' ≤ 2 ^ T * k ∧ ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level (Homeomorph.refl ℂ) c (surface c K s) P K T I b P' Pa' :=
   exists_level D.mem D.three D.cyc.compact D.cyc.conn D.cyc.full D.cyc.nontrivial D.cyc.disj D.inJ D.cyc.mapsTo D.cyc.crit T
 
 omit D in
 /-- Off the islands `f ^ T` maps the small surface into the first one. -/
-lemma off_islands {T t₁ : ℕ} (ht : T ≤ t₁) {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (Lv : Level c (surface c K 1) P₀ K T I b P' Pa') : ∀ y ∈ surf c K t₁, y ∉ ⋃ d, I d → (fc c)^[T] y ∈ surface c K 1 := fun y hy hyI => by
+lemma off_islands {T t₁ : ℕ} (ht : T ≤ t₁) {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (Lv : Level (Homeomorph.refl ℂ) c (surface c K 1) P₀ K T I b P' Pa') : ∀ y ∈ surf c K t₁, y ∉ ⋃ d, I d → (fc c)^[T] y ∈ surface c K 1 := fun y hy hyI => by
   refine ⟨?_, fun h => ?_⟩
   · show green_function c ((fc c)^[T] y) < 1
     rw [green_iterate]
@@ -87,7 +87,7 @@ theorem first_le [NeZero k] {t₁ : ℕ} (ht : t + k ≤ t₁) (hN : t₁ ≤ N�
         rintro _ ⟨a, -, i, j, γ, hi, g1, g2, rfl⟩
         obtain rfl := Finset.mem_singleton.1 hi
         obtain ⟨z, rfl⟩ := D.frame.bij.2 j
-        by_cases hg : GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) r I b γ
+        by_cases hg : GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) r I b γ
         · exact .inl ⟨z, γ, fun h => D.ends_ne g2 (by rw [h]), g1, hg, rfl⟩
         · exact .inr ⟨_, _, γ, g1, hg, rfl⟩
     _ = 2 * atBush c K P₀ q xs ys (e y) + V + primError k r M := by unfold primError; ring
@@ -121,11 +121,11 @@ theorem outside_le [NeZero k] {s : ZMod k → Bool} (hs : TwoSides (fc c) (K ∘
   refine (D.loss t₁ _ Finset.univ fun _ _ => .inl (Finset.mem_univ _)).trans ?_
   have h2 := D.width_notGood_le (T := h * (k + k)) (t₁ := t₁) (by omega) hk' hlev
   -- the good arcs of one class
-  set 𝒢 : Fin n → Set (Set ℂ) := fun a => {R | ∃ (x y : ZMod k) (γ : ℝ → ℂ), SysClass P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) a (e x) (e y) γ ∧ y - x ∉ (treeDist_visits (steady s) k).nextTo ∧ Bridge (surf c K t₁) (K (e x)) (K (e y)) γ ∧ GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ ∧ R = γ '' Icc 0 1} with h𝒢
+  set 𝒢 : Fin n → Set (Set ℂ) := fun a => {R | ∃ (x y : ZMod k) (γ : ℝ → ℂ), SysClass P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) a (e x) (e y) γ ∧ y - x ∉ (treeDist_visits (steady s) k).nextTo ∧ Bridge (surf c K t₁) (K (e x)) (K (e y)) γ ∧ GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ ∧ R = γ '' Icc 0 1} with h𝒢
   have hone : ∀ a, width (𝒢 a) ≤ 2 * (m / (h + 1)) := fun a => by
     obtain ⟨x₀, hx₀⟩ := D.frame.bij.2 (q a).1
     obtain ⟨y₀, hy₀⟩ := D.frame.bij.2 (q a).2.1
-    have hpair : ∀ x y : ZMod k, width {R | y - x ∉ (treeDist_visits (steady s) k).nextTo ∧ ∃ γ, Bridge (surf c K t₁) (K (e x)) (K (e y)) γ ∧ GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ ∧ R = γ '' Icc 0 1} ≤ m / (h + 1) := fun x y => by
+    have hpair : ∀ x y : ZMod k, width {R | y - x ∉ (treeDist_visits (steady s) k).nextTo ∧ ∃ γ, Bridge (surf c K t₁) (K (e x)) (K (e y)) γ ∧ GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ ∧ R = γ '' Icc 0 1} ≤ m / (h + 1) := fun x y => by
       by_cases hxy : y - x ∈ (treeDist_visits (steady s) k).nextTo
       · have h0 : ∀ {A : Set (Set ℂ)}, A = ∅ → width A = 0 := fun h => by rw [h]; simpa using width_biUnion_le (∅ : Finset ℕ) fun _ => (∅ : Set (Set ℂ))
         rw [h0 (eq_empty_of_forall_notMem (by rintro R ⟨h, -⟩; exact h hxy))]; exact zero_le
@@ -151,7 +151,7 @@ theorem outside_le [NeZero k] {s : ZMod k → Bool} (hs : TwoSides (fc c) (K ∘
         · rintro _ ⟨a, ha, i, j, γ, -, g1, g2, rfl⟩
           obtain ⟨x, rfl⟩ := D.frame.bij.2 i
           obtain ⟨y, rfl⟩ := D.frame.bij.2 j
-          by_cases hg : GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ
+          by_cases hg : GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) (h * (k + k)) I b γ
           · refine .inl (mem_iUnion₂.2 ⟨a, Finset.mem_univ _, x, y, γ, g2, fun h => ?_, g1, hg, rfl⟩)
             exact (Finset.mem_filter.1 ha).2 ((D.inFlower_iff (sysClass_ends g2)).2 h)
           · exact .inr ⟨_, _, γ, g1, hg, rfl⟩
@@ -241,7 +241,7 @@ theorem inside_le [NeZero k] {s : ZMod k → Bool} (hs : TwoSides (fc c) (K ∘ 
         · rintro _ ⟨a, ha, i, j, γ, -, g1, g2, rfl⟩
           obtain ⟨x, rfl⟩ := D.frame.bij.2 i
           obtain ⟨y, rfl⟩ := D.frame.bij.2 j
-          by_cases hg : GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) k I b γ
+          by_cases hg : GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) k I b γ
           · exact .inl ⟨x, y, γ, fun h => D.ends_ne g2 (by rw [h]), (D.inFlower_iff (sysClass_ends g2)).1 (Finset.mem_filter.1 ha).2, g1, hg, rfl⟩
           · exact .inr ⟨_, _, γ, g1, hg, rfl⟩
         · refine (Finset.sum_le_sum fun i _ => hV i).trans ?_
@@ -346,7 +346,7 @@ lemma primM_ne_top (k t : ℕ) : primM k t ≠ ⊤ := by
   | succ t ih => exact ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) (ENNReal.add_ne_top.2 ⟨ih, ENNReal.ofReal_ne_top⟩), ENNReal.ofReal_ne_top⟩
 
 /-- **The horizontal and the vertical widths of a primitive level.** There is a finite constant `C k` such that for every primitive cycle of `k` small Julia sets of `z² + c`, `c ∈ M`, there is a time `t ≤ 27 k` and a system of classes that contains all classes that are wide at the time `t`, for which the sum of the widths at every bush is at most `42 V + C k`, if `V` is a bound for the widths of the vertical arcs in `D_{t₁}`, `t₁ ≥ t + 3166 k`. -/
-theorem PrimCycle.horizontal_le (k : ℕ) (h3 : 3 ≤ k) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
+theorem PrimCycle.horizontal_le (k : ℕ) (h3 : 3 ≤ k) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle (Homeomorph.refl ℂ) c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
     ∃ (P₀ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (t n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), Dom (surface c K 1) P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧ t ≤ 27 * k ∧ IsWideSystem c K P₀ Pa t (primM k t) q L N xs ys ∧
       ∀ (t₁ : ℕ) (V : ℝ≥0∞), t + 3166 * k ≤ t₁ → (∀ i, width (vertical (surface c K 1) (surf c K t₁) (K i)) ≤ V) → ∀ i, atBush c K P₀ q xs ys i ≤ 42 * V + C := by
   refine ⟨100 * primError k (3166 * k) (primM k (27 * k)), ?_, fun c K next H hc hKJ horb => ?_⟩

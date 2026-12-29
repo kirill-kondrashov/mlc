@@ -24,10 +24,10 @@ def WideAt (c : ℂ) (K : Fin k → Set ℂ) (t : ℕ) (M : ℝ≥0∞) (q : Fin
   IsPath (surface c K ((1 / 2) ^ t)) (K q.1) (K q.2.1) q.2.2 ∧ (q.1 = q.2.1 → ¬ Trivial (surface c K ((1 / 2) ^ t)) (K q.1) q.2.2) ∧ M < pathWidth (surface c K ((1 / 2) ^ t)) (K q.1) (K q.2.1) q.2.2
 
 /-- **The system is invariant**: each class contains a simple closed arc such that the image of each piece between visits of the preimages of the bushes is trivial, or is in a class of the system, in one of the two directions. -/
-def InvariantSystem {α : Type*} (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) : Prop :=
-  ∀ a, ∃ γ, Bridge Y (K (h a)) (K (h' a)) γ ∧ SameLifts P (Pa (h a)) (Pa (h' a)) γ (arcPath P xs ys a) ∧ (∀ x ∈ Ioo (0 : ℝ) 1, fc c (γ x) ∉ ⋃ i, K i → fc c (γ x) ∈ Y) ∧
-    ∀ (s v : ℝ) (i j : Fin k), 0 ≤ s → s < v → v ≤ 1 → fc c (γ s) ∈ K i → fc c (γ v) ∈ K j → MapsTo (fc c ∘ γ) (Ioo s v) Y → (i = j ∧ Trivial Y (K i) (fc c ∘ piece γ s v)) ∨
-      ∃ a', (h a' = i ∧ h' a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = i ∧ h a' = j ∧ SameLifts P (Pa i) (Pa j) (fc c ∘ piece γ s v) (rev (arcPath P xs ys a')))
+def InvariantSystem {α : Type*} (ω : ℂ ≃ₜ ℂ) (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) : Prop :=
+  ∀ a, ∃ γ, Bridge Y (K (h a)) (K (h' a)) γ ∧ SameLifts P (Pa (h a)) (Pa (h' a)) γ (arcPath P xs ys a) ∧ (∀ x ∈ Ioo (0 : ℝ) 1, fold ω c (γ x) ∉ ⋃ i, K i → fold ω c (γ x) ∈ Y) ∧
+    ∀ (s v : ℝ) (i j : Fin k), 0 ≤ s → s < v → v ≤ 1 → fold ω c (γ s) ∈ K i → fold ω c (γ v) ∈ K j → MapsTo (fold ω c ∘ γ) (Ioo s v) Y → (i = j ∧ Trivial Y (K i) (fold ω c ∘ piece γ s v)) ∨
+      ∃ a', (h a' = i ∧ h' a' = j ∧ SameLifts P (Pa i) (Pa j) (fold ω c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = i ∧ h a' = j ∧ SameLifts P (Pa i) (Pa j) (fold ω c ∘ piece γ s v) (rev (arcPath P xs ys a')))
 
 /-- The path `γ` from `K i` to `K j` is in the class `a` of the system, in one of the two directions. -/
 def SysClass {α : Type*} (P : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (a : α) (i j : Fin k) (γ : ℝ → ℂ) : Prop :=
@@ -44,7 +44,7 @@ structure IsWideSystem (c : ℂ) (K : Fin k → Set ℂ) (P₀ : ℂ → ℂ) (P
   same : ∀ a, SameLifts P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (q a).2.2
   distinct : ∀ a b, a ≠ b → ((q a).1 = (q b).1 → (q a).2.1 = (q b).2.1 → ¬ SameLifts P₀ (Pa (q b).1) (Pa (q b).2.1) (q a).2.2 (q b).2.2) ∧ ((q a).1 = (q b).2.1 → (q a).2.1 = (q b).1 → ¬ SameLifts P₀ (Pa (q b).2.1) (Pa (q b).1) (q a).2.2 (rev (q b).2.2))
   all : ∀ i j δ, WideAt c K t M (i, j, δ) → ∃ a, SysClass P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) a i j δ
-  inv : InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1)
+  inv : InvariantSystem (Homeomorph.refl ℂ) c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1)
 
 /-- **The stable system of a primitive level, with vertical arcs.** -/
 theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
@@ -190,7 +190,7 @@ theorem exists_stable_reach (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ 
       · exact ⟨a', .inl h5⟩
       · exact ⟨a', .inr h5⟩
   -- the same without the islands
-  have hInv : InvariantSystem c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) := by
+  have hInv : InvariantSystem (Homeomorph.refl ℂ) c (surface c K 1) P₀ K Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) := by
     intro a
     obtain ⟨u, hu1, hu2⟩ := H.exists_third (q a).1 (q a).2.1
     obtain ⟨γ, g1, g2, g3, g4⟩ := hinvar _ a hu1 hu2

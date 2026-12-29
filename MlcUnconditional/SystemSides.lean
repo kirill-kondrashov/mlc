@@ -68,7 +68,7 @@ theorem const_of_gaps {A : Set ℝ} (hA : IsClosed A) (h0 : (0 : ℝ) ∈ A) (h1
         rw [le_antisymm h7 h9, ← h5, hgm]⟩
     exact absurd (le_csSup hSb this) (not_le.2 h4)
 
-variable {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N n : ℕ}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N n : ℕ}
 
 lemma IsPath.reverse {A B : Set ℂ} {γ : ℝ → ℂ} (h : IsPath Y A B γ) : IsPath Y B A (rev γ) := ⟨h.cont.comp (by fun_prop) fun _ ht => mem_rev ht, fun _ ht => h.maps (mem_rev ht), h.last, by rw [rev_rev]; exact h.first⟩
 
@@ -98,25 +98,25 @@ lemma isPath_piece {Z A B : Set ℂ} {β : ℝ → ℂ} {s v : ℝ} (hβ : Conti
   exact ⟨hβ.comp hcp.continuousOn fun t ht => hsub (hmem t ht), fun t ht => hm (hmem t ht), l1.comp t1, l2.comp t2⟩
 
 /-- The image of a path between islands. -/
-lemma Level.image_path {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (L : Level c Y P K n I b P' Pa') {d d' : Fin k'} {β : ℝ → ℂ} (hβ : IsPath ((fc c)^[n] ⁻¹' Y) (I d) (I d') β) : IsPath Y (K (b d)) (K (b d')) ((fc c)^[n] ∘ β) := by
-  have hf : Continuous (fc c)^[n] := (continuous_fc' c).iterate n
+lemma Level.image_path {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} (L : Level ω c Y P K n I b P' Pa') {d d' : Fin k'} {β : ℝ → ℂ} (hβ : IsPath ((fold ω c)^[n] ⁻¹' Y) (I d) (I d') β) : IsPath Y (K (b d)) (K (b d')) ((fold ω c)^[n] ∘ β) := by
+  have hf : Continuous (fold ω c)^[n] := (continuous_fold (ω := ω) (c := c)).iterate n
   obtain ⟨E', z', H'⟩ := L.holed
-  have key : ∀ {d : Fin k'} {β : ℝ → ℂ}, Tendsto (fun t => infDist (β t) (I d)) (𝓝[>] 0) (𝓝 0) → Tendsto (fun t => infDist (((fc c)^[n] ∘ β) t) (K (b d))) (𝓝[>] 0) (𝓝 0) := by
+  have key : ∀ {d : Fin k'} {β : ℝ → ℂ}, Tendsto (fun t => infDist (β t) (I d)) (𝓝[>] 0) (𝓝 0) → Tendsto (fun t => infDist (((fold ω c)^[n] ∘ β) t) (K (b d))) (𝓝[>] 0) (𝓝 0) := by
     intro d β h1
     rw [Metric.tendsto_nhds]
     intro ε hε
-    have hU : IsOpen {y | infDist ((fc c)^[n] y) (K (b d)) < ε} := isOpen_lt ((continuous_infDist_pt _).comp hf) continuous_const
-    obtain ⟨δ, hδ, h2⟩ := (H'.compact d).exists_thickening_subset_open hU fun y hy => by show infDist ((fc c)^[n] y) (K (b d)) < ε; rw [infDist_zero_of_mem (L.maps d hy)]; exact hε
+    have hU : IsOpen {y | infDist ((fold ω c)^[n] y) (K (b d)) < ε} := isOpen_lt ((continuous_infDist_pt _).comp hf) continuous_const
+    obtain ⟨δ, hδ, h2⟩ := (H'.compact d).exists_thickening_subset_open hU fun y hy => by show infDist ((fold ω c)^[n] y) (K (b d)) < ε; rw [infDist_zero_of_mem (L.maps d hy)]; exact hε
     filter_upwards [h1.eventually (gt_mem_nhds hδ)] with t ht
     rw [Real.dist_eq, sub_zero, abs_of_nonneg infDist_nonneg]
     exact h2 ((mem_thickening_iff_infDist_lt (H'.nonempty d)).2 ht)
   exact ⟨hf.comp_continuousOn hβ.cont, fun t ht => hβ.maps ht, key hβ.first, key hβ.last⟩
 
 /-- **The arcs of the system do not change the side.** `β` is a path between two islands of the time `n`, and its image is in a class of the system. If the islands are on sides of the cut, these are equal. -/
-theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next) (hP : Dom Y P) (hKY : ∀ i, Disjoint (K i) Y) (hR : ∀ i, RingCov Y (K i) (Pa i)) (hinv : InvariantSystem c Y P K Pa xs ys h h') (hne : ∀ a, xs a ≠ ys a)
-    (D : Cut c K (sysSet (P ∘ uncayley) K xs ys) E N U) (hL : ∀ n, ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level c Y P K n I b P' Pa') (m : ℕ) :
-    ∀ (n : ℕ), n + m = N + 1 → ∀ {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ}, Level c Y P K n I b P' Pa' → ∀ (a : α) (d d' : Fin k') (β : ℝ → ℂ), IsPath ((fc c)^[n] ⁻¹' Y) (I d) (I d') β → b d = h a → b d' = h' a →
-      SameLifts P (Pa (h a)) (Pa (h' a)) ((fc c)^[n] ∘ β) (arcPath P xs ys a) → ∀ σ τ, I d ⊆ U σ → I d' ⊆ U τ → σ = τ := by
+theorem Level.same_side (H : PrimCycle ω c K next) (hs : Function.Surjective next) (hP : Dom Y P) (hKY : ∀ i, Disjoint (K i) Y) (hR : ∀ i, RingCov Y (K i) (Pa i)) (hinv : InvariantSystem ω c Y P K Pa xs ys h h') (hne : ∀ a, xs a ≠ ys a)
+    (D : Cut ω c K (sysSet (P ∘ uncayley) K xs ys) E N U) (hL : ∀ n, ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level ω c Y P K n I b P' Pa') (m : ℕ) :
+    ∀ (n : ℕ), n + m = N + 1 → ∀ {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ}, Level ω c Y P K n I b P' Pa' → ∀ (a : α) (d d' : Fin k') (β : ℝ → ℂ), IsPath ((fold ω c)^[n] ⁻¹' Y) (I d) (I d') β → b d = h a → b d' = h' a →
+      SameLifts P (Pa (h a)) (Pa (h' a)) ((fold ω c)^[n] ∘ β) (arcPath P xs ys a) → ∀ σ τ, I d ⊆ U σ → I d' ⊆ U τ → σ = τ := by
   have hKF : ⋃ i, K i ⊆ sysSet (P ∘ uncayley) K xs ys := subset_union_left
   have hYK : ∀ y ∈ Y, y ∉ ⋃ i, K i := fun y hy h1 => by
     obtain ⟨i, hi⟩ := mem_iUnion.1 h1; exact disjoint_left.1 (hKY i) hi hy
@@ -131,7 +131,7 @@ theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next)
   | zero =>
     rintro n hn k' I b P' Pa' L a d d' β hβ hd hd' hsame σ τ hσ hτ
     obtain rfl : n = N + 1 := by omega
-    have hf : Continuous (fc c)^[N + 1] := (continuous_fc' c).iterate _
+    have hf : Continuous (fold ω c)^[N + 1] := (continuous_fold (ω := ω) (c := c)).iterate _
     obtain ⟨E', z', H'⟩ := L.holed
     -- the lift of the perpendicular
     have hfβ := L.image_path hβ
@@ -139,9 +139,9 @@ theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next)
     obtain ⟨β', p1, -, p3⟩ := exists_lifted_path (b := b) hP H' L.dom hR H.compact H.nonempty hf L.eq L.fib hβ hfβ hsame
     obtain ⟨ρ, hρ⟩ := D.one_side (A := β' '' Ioo 0 1) (isPreconnected_Ioo.image _ p1.cont) (by
       rintro _ ⟨t, ht, rfl⟩ hE
-      have h1 : (fc c)^[N] (fc c (β' t)) = arcPath P xs ys a t := by rw [← p3 t ht, Function.iterate_succ_apply]
+      have h1 : (fold ω c)^[N] (fold ω c (β' t)) = arcPath P xs ys a t := by rw [← p3 t ht, Function.iterate_succ_apply]
       obtain ⟨i, -, hi⟩ := D.off _ hE (by rw [h1]; exact .inr (mem_iUnion.2 ⟨a, _, geodPath_mem (hne a) ht, rfl⟩))
-      have h2 : (fc c)^[N + 1] (β' t) ∈ Y := p1.maps ht
+      have h2 : (fold ω c)^[N + 1] (β' t) ∈ Y := p1.maps ht
       rw [Function.iterate_succ_apply] at h2
       exact hYK _ h2 (H.mapsTo.iterate N (mem_iUnion.2 ⟨i, hi⟩)))
     obtain ⟨t, t1, t2⟩ := ((hnear (H'.compact d) (H'.nonempty d) hσ p1.first).and hI).exists
@@ -149,29 +149,29 @@ theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next)
     exact (D.unique t1 (hρ ⟨t, t2, rfl⟩)).trans (D.unique s1 (hρ ⟨_, mem_rev s2, rfl⟩)).symm
   | succ m ih =>
     rintro n hn k' I b P' Pa' L a d d' β hβ hd hd' hsame σ τ hσ hτ
-    have hf : Continuous (fc c)^[n] := (continuous_fc' c).iterate _
-    have hf1 : Continuous (fc c)^[n + 1] := (continuous_fc' c).iterate _
+    have hf : Continuous (fold ω c)^[n] := (continuous_fold (ω := ω) (c := c)).iterate _
+    have hf1 : Continuous (fold ω c)^[n + 1] := (continuous_fold (ω := ω) (c := c)).iterate _
     obtain ⟨E', z', H'⟩ := L.holed
     obtain ⟨γ, g1, g2, g3, g4⟩ := hinv a
     -- the lift of the good arc
-    obtain ⟨β', p1, -, p3⟩ : ∃ β', IsPath ((fc c)^[n] ⁻¹' Y) (I d) (I d') β' ∧ True ∧ ∀ t ∈ Ioo (0 : ℝ) 1, (fc c)^[n] (β' t) = γ t := by
+    obtain ⟨β', p1, -, p3⟩ : ∃ β', IsPath ((fold ω c)^[n] ⁻¹' Y) (I d) (I d') β' ∧ True ∧ ∀ t ∈ Ioo (0 : ℝ) 1, (fold ω c)^[n] (β' t) = γ t := by
       have h1 := hsame.trans hP.cov (hR _) (hR _) g2.symm
       rw [← hd, ← hd'] at h1
       obtain ⟨β', p1, -, p3⟩ := exists_lifted_path (b := b) hP H' L.dom hR H.compact H.nonempty hf L.eq L.fib hβ (L.image_path hβ) h1
       exact ⟨β', p1, trivial, p3⟩
     obtain ⟨k₁, I₁, b₁, P₁, Pa₁, L₁⟩ := hL (n + 1)
     obtain ⟨E₁, z₁, H₁⟩ := L₁.holed
-    have p4 : ∀ t ∈ Ioo (0 : ℝ) 1, (fc c)^[n + 1] (β' t) = fc c (γ t) := fun t ht => by rw [Function.iterate_succ_apply', p3 t ht]
+    have p4 : ∀ t ∈ Ioo (0 : ℝ) 1, (fold ω c)^[n + 1] (β' t) = fold ω c (γ t) := fun t ht => by rw [Function.iterate_succ_apply', p3 t ht]
     -- the visits
-    set A : Set ℝ := Icc (0 : ℝ) 1 ∩ γ ⁻¹' (fc c ⁻¹' ⋃ i, K i) with hA
-    have hAc : IsClosed A := g1.cont.preimage_isClosed_of_isClosed isClosed_Icc ((isCompact_iUnion H.compact).isClosed.preimage (continuous_fc' c))
-    have hmA : ∀ {t : ℝ}, t ∈ Icc (0 : ℝ) 1 → fc c (γ t) ∈ ⋃ i, K i → t ∈ A := fun h1 h2 => ⟨h1, h2⟩
+    set A : Set ℝ := Icc (0 : ℝ) 1 ∩ γ ⁻¹' (fold ω c ⁻¹' ⋃ i, K i) with hA
+    have hAc : IsClosed A := g1.cont.preimage_isClosed_of_isClosed isClosed_Icc ((isCompact_iUnion H.compact).isClosed.preimage (continuous_fold (ω := ω) (c := c)))
+    have hmA : ∀ {t : ℝ}, t ∈ Icc (0 : ℝ) 1 → fold ω c (γ t) ∈ ⋃ i, K i → t ∈ A := fun h1 h2 => ⟨h1, h2⟩
     have h0A : (0 : ℝ) ∈ A := hmA ⟨le_rfl, zero_le_one⟩ (H.mapsTo (mem_iUnion.2 ⟨_, g1.first⟩))
     have h1A : (1 : ℝ) ∈ A := hmA ⟨zero_le_one, le_rfl⟩ (H.mapsTo (mem_iUnion.2 ⟨_, g1.last⟩))
     -- an island of the time `n` is in one of the time `n + 1`
     have hup : ∀ d, ∃ e, I d ⊆ I₁ e := fun d => by
       obtain ⟨w, hw⟩ := H'.nonempty d
-      have hm : ∀ z ∈ I d, (fc c)^[n + 1] z ∈ ⋃ i, K i := fun z hz => by
+      have hm : ∀ z ∈ I d, (fold ω c)^[n + 1] z ∈ ⋃ i, K i := fun z hz => by
         rw [Function.iterate_succ_apply']; exact H.mapsTo (mem_iUnion.2 ⟨_, L.maps d hz⟩)
       have hm' : ∀ z ∈ I d, z ∈ ⋃ e, I₁ e := fun z hz => by
         obtain ⟨i, hi⟩ := mem_iUnion.1 (hm z hz)
@@ -211,7 +211,7 @@ theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next)
         show infDist (rev β' (1 - u)) (I₁ e) = _
         rw [rev, sub_sub_cancel]
       · have htI : t ∈ Ioo (0 : ℝ) 1 := ⟨h0, h1⟩
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (show fc c (γ t) ∈ ⋃ i, K i from ht.2)
+        obtain ⟨i, hi⟩ := mem_iUnion.1 (show fold ω c (γ t) ∈ ⋃ i, K i from ht.2)
         obtain ⟨e, -, he⟩ := L₁.fib i (β' t) (by rw [p4 t htI]; exact hi)
         refine ⟨e, ?_, fun _ => he, fun h2 => absurd h0 (by rw [h2]; exact lt_irrefl _), fun h2 => absurd h1 (by rw [h2]; exact lt_irrefl _), hside e ⟨_, he, fun i _ hz => ?_⟩⟩
         · have h2 := ((continuous_infDist_pt (I₁ e)).tendsto (β' t)).comp (p1.cont t htI)
@@ -243,19 +243,19 @@ theorem Level.same_side (H : PrimCycle c K next) (hs : Function.Surjective next)
       have hd0 : 0 < v - s := sub_pos.2 hsv
       have hmem : ∀ t ∈ Ioo (0 : ℝ) 1, s + (v - s) * t ∈ Ioo s v := fun t ht => ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩
       have hsub : Ioo s v ⊆ Ioo (0 : ℝ) 1 := fun t ht => ⟨h0.trans_lt ht.1, ht.2.trans_le hv1⟩
-      have hY1 : ∀ t ∈ Ioo s v, fc c (γ t) ∈ Y := fun t ht => g3 t (hsub ht) fun h1 => hgap t ht (hmA ⟨(hsub ht).1.le, (hsub ht).2.le⟩ h1)
-      have hpp : IsPath ((fc c)^[n + 1] ⁻¹' Y) (I₁ (lab s)) (I₁ (lab v)) (piece β' s v) := isPath_piece p1.cont h0 hsv hv1 (l1 s hs') (l1 v hv) fun t ht => by
-        show (fc c)^[n + 1] (β' t) ∈ Y
+      have hY1 : ∀ t ∈ Ioo s v, fold ω c (γ t) ∈ Y := fun t ht => g3 t (hsub ht) fun h1 => hgap t ht (hmA ⟨(hsub ht).1.le, (hsub ht).2.le⟩ h1)
+      have hpp : IsPath ((fold ω c)^[n + 1] ⁻¹' Y) (I₁ (lab s)) (I₁ (lab v)) (piece β' s v) := isPath_piece p1.cont h0 hsv hv1 (l1 s hs') (l1 v hv) fun t ht => by
+        show (fold ω c)^[n + 1] (β' t) ∈ Y
         rw [p4 t (hsub ht)]; exact hY1 t ht
-      have heq : EqOn (fc c ∘ piece γ s v) ((fc c)^[n + 1] ∘ piece β' s v) (Ioo 0 1) := fun t ht => (p4 _ (hsub (hmem t ht))).symm
+      have heq : EqOn (fold ω c ∘ piece γ s v) ((fold ω c)^[n + 1] ∘ piece β' s v) (Ioo 0 1) := fun t ht => (p4 _ (hsub (hmem t ht))).symm
       -- the labels of the two islands
-      have hfs : ∀ t ∈ A, fc c (γ t) ∈ K (b₁ (lab t)) := by
+      have hfs : ∀ t ∈ A, fold ω c (γ t) ∈ K (b₁ (lab t)) := by
         intro t ht
-        have hfix : ∀ {w : ℂ} {d₀ : Fin k'} {i : Fin k}, w ∈ K i → b d₀ = i → I d₀ ⊆ I₁ (lab t) → fc c w ∈ K (b₁ (lab t)) := by
+        have hfix : ∀ {w : ℂ} {d₀ : Fin k'} {i : Fin k}, w ∈ K i → b d₀ = i → I d₀ ⊆ I₁ (lab t) → fold ω c w ∈ K (b₁ (lab t)) := by
           intro w d₀ i hw hdi hsubI
           obtain ⟨z, hz⟩ := H'.nonempty d₀
           have h2 := L₁.maps _ (hsubI hz)
-          have h3 : (fc c)^[n + 1] z ∈ K (next i) := by
+          have h3 : (fold ω c)^[n + 1] z ∈ K (next i) := by
             rw [Function.iterate_succ_apply']; exact H.image i ▸ mem_image_of_mem _ (hdi ▸ L.maps d₀ hz)
           have h4 : next i = b₁ (lab t) := by
             by_contra hne'; exact disjoint_left.1 (H.disj _ _ hne') h3 h2

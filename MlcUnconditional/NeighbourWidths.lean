@@ -53,7 +53,7 @@ lemma near_preimage {C : Set ℂ} (hC : IsCompact C) (hCn : C.Nonempty) {ε : �
     exact absurd (hmin h1) (not_le.2 (hw.trans_le (min_le_right _ _)))
 
 /-- The preimages of the surface are in the surface. -/
-lemma PrimCycle.mem_surface (H : PrimCycle c K next) {w : ℂ} (hw : fc c w ∈ surface c K 1) : w ∈ surface c K 1 := by
+lemma PrimCycle.mem_surface (H : PrimCycle (Homeomorph.refl ℂ) c K next) {w : ℂ} (hw : fc c w ∈ surface c K 1) : w ∈ surface c K 1 := by
   refine ⟨?_, fun h => hw.2 (H.mapsTo h)⟩
   have h1 : green_function c (fc c w) < 1 := hw.1
   rw [green_function_functional_eq] at h1
@@ -69,11 +69,15 @@ lemma low_nonempty {θ : ℝ} (hθ : 0 < θ) : ∃ z ∈ upper, arg z < θ := by
   obtain ⟨_, ⟨z, hz, -⟩⟩ := sector_nonempty (dilation (one_pos : (0 : ℝ) < 1)) hθ
   exact ⟨z, hz⟩
 
+/-- The preimage of a bush under the polynomial. -/
+lemma PrimCycle.preimage_fc (H : PrimCycle (Homeomorph.refl ℂ) c K next) (i : Fin k) : fc c ⁻¹' K (next i) = K i ∪ (fun z => -z) '' K i := H.preimage i
+
 /-- If the critical value is not in the bush `K (next i)`, the bush `K i` and its negative are disjoint. -/
-lemma PrimCycle.disjoint_neg (H : PrimCycle c K next) {i : Fin k} (hc : c ∉ K (next i)) : Disjoint (K i) ((fun z => -z) '' K i) := by
-  refine (H.neg_or i).resolve_left fun h => ?_
+lemma PrimCycle.disjoint_neg (H : PrimCycle (Homeomorph.refl ℂ) c K next) {i : Fin k} (hc : c ∉ K (next i)) : Disjoint (K i) ((fun z => -z) '' K i) := by
+  have hng : (fun z => -z) '' K i = K i ∨ Disjoint (K i) ((fun z => -z) '' K i) := H.neg_or i
+  refine hng.resolve_left fun h => ?_
   obtain ⟨I, h1, h2, h3⟩ := exists_two_islands (H.compact (next i)) (H.conn _) (H.full _) hc
-  have h4 := H.preimage i
+  have h4 := H.preimage_fc i
   rw [h, union_self, h3] at h4
   have hne : ∀ σ, (I σ).Nonempty := fun σ => by
     have : (fc c '' I σ).Nonempty := (h1 σ).2.2.2.1 ▸ H.nonempty _
@@ -86,7 +90,7 @@ lemma PrimCycle.disjoint_neg (H : PrimCycle c K next) {i : Fin k} (hc : c ∉ K 
 variable {Q : ℂ → ℂ} {l : ℝ}
 
 /-- **The square root of the annular covering.** -/
-theorem exists_root_cover (H : PrimCycle c K next) {i : Fin k} (hQ : IsDiscCov Q (ball 0 1) (surface c K 1)) (hl : RingEnd (Q ∘ uncayley) (surface c K 1) (K (next i)) l) :
+theorem exists_root_cover (H : PrimCycle (Homeomorph.refl ℂ) c K next) {i : Fin k} (hQ : IsDiscCov Q (ball 0 1) (surface c K 1)) (hl : RingEnd (Q ∘ uncayley) (surface c K 1) (K (next i)) l) :
     ∃ S : ℂ → ℂ, DifferentiableOn ℂ S upper ∧ MapsTo S upper (surface c K 1) ∧ (∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) (K i) < ε) ∧ (∀ z ∈ upper, S (((l ^ 2 : ℝ) : ℂ) * z) = S z) ∧ (c ∉ K (next i) → ∀ z ∈ upper, S (l * z) = S z) := by
   have hl0 : 0 < l := one_pos.trans hl.one_lt
   have hRd : DifferentiableOn ℂ (Q ∘ uncayley) upper := hQ.halfPlane.1
@@ -141,7 +145,7 @@ theorem exists_root_cover (H : PrimCycle c K next) {i : Fin k} (hQ : IsDiscCov Q
   have hKn' : K'.Nonempty := (H.nonempty i).image _
   obtain ⟨d, hd0, hdd⟩ := hd.exists_thickenings (H.compact i) hKc'.isClosed
   have hu : ∀ {ε : ℝ} {w : ℂ}, infDist w (fc c ⁻¹' K (next i)) < ε → infDist w (K i) < ε ∨ infDist w K' < ε := fun {ε w} h => by
-    rw [H.preimage i] at h
+    rw [H.preimage_fc i] at h
     obtain ⟨y, hy, hyw⟩ := (infDist_lt_iff ((H.nonempty i).mono subset_union_left)).1 h
     rcases hy with hy | hy
     · exact .inl ((infDist_le_dist_of_mem hy).trans_lt hyw)
@@ -174,7 +178,7 @@ theorem exists_root_cover (H : PrimCycle c K next) {i : Fin k} (hQ : IsDiscCov Q
   · refine key (fun z => -S z) s1.neg (fun z hz => by rw [fc_neg]; exact s3 z hz) (fun ε hε => ?_) (fun z hz => by rw [s6 z hz]) (s5.imp (fun h z hz => by rw [h z hz]) fun h z hz => by rw [h z hz]) ?_
     · obtain ⟨θ, hθ, h2⟩ := s7 ε hε
       refine ⟨θ, hθ, fun z hz hza => ?_⟩
-      obtain ⟨y, hy, hyw⟩ := (infDist_lt_iff (by rw [H.preimage i]; exact (H.nonempty i).mono subset_union_left)).1 (h2 z hz hza)
+      obtain ⟨y, hy, hyw⟩ := (infDist_lt_iff (by rw [H.preimage_fc i]; exact (H.nonempty i).mono subset_union_left)).1 (h2 z hz hza)
       refine (infDist_le_dist_of_mem (x := -S z) (y := -y) ?_).trans_lt (by rw [dist_neg_neg]; exact hyw)
       show fc c (-y) ∈ K (next i)
       rw [fc_neg]; exact hy
@@ -185,14 +189,14 @@ theorem exists_root_cover (H : PrimCycle c K next) {i : Fin k} (hQ : IsDiscCov Q
 variable {Pa : Fin k → ℂ → ℂ} {g : Fin k → ℝ}
 
 /-- **The annular widths of a bush and its image.** -/
-theorem gen_next (H : PrimCycle c K next) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i : Fin k) :
+theorem gen_next (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i : Fin k) :
     g i ≤ g (next i) ^ 2 ∧ (c ∉ K (next i) → g i ≤ g (next i)) := by
   obtain ⟨S, s1, s2, s3, s4, s5⟩ := exists_root_cover H (hcov _) (hl (next i))
   have hY := isOpen_surface (c := c) H.compact 1
   exact ⟨gen_le (hcov i) hY hYc (hl i) (hgen i) s1 s2 (one_lt_pow₀ (hl _).one_lt two_ne_zero) s4 s3, fun hc => gen_le (hcov i) hY hYc (hl i) (hgen i) s1 s2 (hl _).one_lt (s5 hc) s3⟩
 
 /-- **The annular widths of all bushes are comparable.** -/
-theorem gen_all (H : PrimCycle c K next) (horb : ∀ i j, ∃ n, next^[n] i = j) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i j : Fin k) :
+theorem gen_all (H : PrimCycle (Homeomorph.refl ℂ) c K next) (horb : ∀ i j, ∃ n, next^[n] i = j) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i j : Fin k) :
     g i ≤ g j ^ 2 := by
   classical
   have hstep := gen_next H hYc hcov hl hgen

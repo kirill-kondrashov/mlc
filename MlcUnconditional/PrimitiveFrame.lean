@@ -51,12 +51,12 @@ theorem exists_enum {k : ℕ} {next : Fin k → Fin k} (horb : ∀ i j, ∃ n, n
 variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
 
 /-- **The frame of a primitive level.** At some time `t ≤ 27 k` the wide classes are represented by finitely many disjoint perpendiculars; this system is invariant, and for every `N` there is a cut of order `N`. -/
-theorem PrimCycle.exists_frame (H : PrimCycle c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (horb : ∀ i j, ∃ n, next^[n] i = j) :
+theorem PrimCycle.exists_frame (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (horb : ∀ i j, ∃ n, next^[n] i = j) :
     ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
       ∀ M : ℕ → ℝ≥0∞, (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError ≤ M 0 → (∀ t, (54 * k : ℕ) * (M t + ENNReal.ofReal (81 * Real.pi)) + ENNReal.ofReal classError ≤ M (t + 1)) → Monotone M →
         ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), IsWideSystem c K P₀ Pa t (M t) q L N xs ys ∧
           (∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R) ∧
-          ∀ N₀ : ℕ, ∃ (E : Set ℂ) (U : Bool → Set ℂ) (e : ZMod k → Fin k), Frame c (surface c K 1) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e := by
+          ∀ N₀ : ℕ, ∃ (E : Set ℂ) (U : Bool → Set ℂ) (e : ZMod k → Fin k), Frame (Homeomorph.refl ℂ) c (surface c K 1) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e := by
   obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := exists_stable_rays hc h3 H.compact H.conn H.full H.nontrivial H.disj hKJ H.crit H.image horb H.prim
   refine ⟨P₀, P₁, Pa, l, S, hR, fun M h0 h1 h2 => ?_⟩
   obtain ⟨t, ht, n, q, L, N, xs, ys, a1, a7⟩ := h M h0 h1 h2

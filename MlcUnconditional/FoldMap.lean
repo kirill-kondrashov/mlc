@@ -39,6 +39,11 @@ lemma foldNeg_foldNeg (z : ℂ) : foldNeg ω (foldNeg ω z) = z := by simp [fold
 
 lemma fold_foldNeg (z : ℂ) : fold ω c (foldNeg ω z) = fold ω c z := by simp only [fold, foldNeg, ω.apply_symm_apply]; rw [fc_eq, fc_eq]; ring
 
+/-- The only fixed point of the involution is the critical point. -/
+lemma eq_crit_of_foldNeg {z : ℂ} (h : z = foldNeg ω z) : z = ω.symm 0 := by
+  have h1 : ω z = -(ω z) := by nth_rw 1 [h]; rw [foldNeg, ω.apply_symm_apply]
+  rw [← self_eq_neg.1 h1, ω.symm_apply_apply]
+
 lemma fold_eq_iff {z w : ℂ} : fold ω c z = fold ω c w ↔ z = w ∨ z = foldNeg ω w := by
   constructor
   · intro h

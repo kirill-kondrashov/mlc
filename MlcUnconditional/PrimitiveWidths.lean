@@ -35,7 +35,7 @@ structure PrimLevel (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k) (
   sys : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀
   wide : IsWideSystem c K P₀ Pa t M q L N xs ys
   rays : ∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R
-  frame : Frame c (surface c K 1) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e
+  frame : Frame (Homeomorph.refl ℂ) c (surface c K 1) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e
 
 /-- The surface at the time `r`. -/
 abbrev surf (c : ℂ) (K : Fin k → Set ℂ) (r : ℕ) : Set ℂ := surface c K ((1 / 2) ^ r)
@@ -66,7 +66,7 @@ namespace PrimLevel
 variable (D : PrimLevel c K next P₀ P₁ Pa l t M q L N xs ys N₀ E U e)
 include D
 
-lemma cyc : PrimCycle c K next := D.frame.cyc
+lemma cyc : PrimCycle (Homeomorph.refl ℂ) c K next := D.frame.cyc
 
 lemma sub_level {s : ℝ} (hs : 0 < s) (i : Fin k) : K i ⊆ {z | green_function c z < s} := fun z hz => by
   show green_function c z < s
@@ -99,8 +99,8 @@ lemma exists_dom {s : ℝ} (hs : 0 < s) : ∃ Q, Dom (surface c K s) Q := by
 
 /-- **The arcs that are not good.** -/
 theorem width_notGood_le {T t₁ : ℕ} (ht : t + T ≤ t₁) {k' : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} (hk' : k' ≤ 2 ^ T * k)
-    (hlev : ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level c (surface c K s) P K T I b P' Pa') :
-    width {R | ∃ (i j : Fin k) (γ : ℝ → ℂ), Bridge (surf c K t₁) (K i) (K j) γ ∧ ¬ GoodAt c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) T I b γ ∧ R = γ '' Icc 0 1} ≤ (27 * (2 ^ T * k) : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) := by
+    (hlev : ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level (Homeomorph.refl ℂ) c (surface c K s) P K T I b P' Pa') :
+    width {R | ∃ (i j : Fin k) (γ : ℝ → ℂ), Bridge (surf c K t₁) (K i) (K j) γ ∧ ¬ GoodAt (Homeomorph.refl ℂ) c (surface c K 1) P₀ Pa xs ys (fun a => (q a).1) (fun a => (q a).2.1) T I b γ ∧ R = γ '' Icc 0 1} ≤ (27 * (2 ^ T * k) : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) := by
   have hs : (0 : ℝ) < (1 / 2) ^ t := by positivity
   have hs1 : ((1 : ℝ) / 2) ^ t ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
   obtain ⟨Q, hQ⟩ := D.exists_dom hs
@@ -144,7 +144,7 @@ theorem width_notGood_le {T t₁ : ℕ} (ht : t + T ≤ t₁) {k' : ℕ} {I : Fi
     · obtain ⟨a, ha⟩ := mem_iUnion.1 h
       exact mem_iUnion.2 ⟨_, L₁.maps a ha⟩
   have hIJ : ∀ a, I a ⊆ MLC.Quadratic.K c := fun a z hz => by
-    have h1 := (green_function_eq_zero_iff_mem_K c _).2 (D.inJ _ (L₁.maps a hz))
+    have h1 : green_function c ((fc c)^[T] z) = 0 := (green_function_eq_zero_iff_mem_K c _).2 (D.inJ _ (L₁.maps a hz))
     rw [green_iterate] at h1
     exact (green_function_eq_zero_iff_mem_K c z).1 ((mul_eq_zero.1 h1).resolve_left (by positivity))
   have hesc : Escapes ((fc c)^[T] ⁻¹' surface c K 1) ((fc c)^[T] ⁻¹' surf c K t) := by

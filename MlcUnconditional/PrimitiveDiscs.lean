@@ -31,7 +31,7 @@ lemma discError_ne_top (k : ℕ) : discError k ≠ ⊤ := by
   exact ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) h1, ENNReal.mul_ne_top (by norm_num) h2⟩), ENNReal.ofReal_ne_top⟩
 
 /-- **Discs around the bushes of a primitive level.** -/
-theorem PrimCycle.exists_discs : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
+theorem PrimCycle.exists_discs : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle (Homeomorph.refl ℂ) c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
     ∃ O : Fin k → Set ℂ, (∀ i, IsOpen (O i) ∧ IsSimplyConnected (O i) ∧ K i ⊆ O i ∧ O i ⊆ {z | green_function c z < 1}) ∧ (∀ i j, i ≠ j → Disjoint (O i) (O j)) ∧
       ∃ t ≤ 27 * k, ∀ (t₁ : ℕ) (V : ℝ≥0∞), t + 3166 * k ≤ t₁ → (∀ i, width (vertical (surface c K 1) (surf c K t₁) (K i)) ≤ V) → ∀ i, cap (K i) (O i) ≤ ENNReal.ofReal A * V + C := by
   obtain ⟨A, hA, hcap⟩ := cap_bushDisc_le

@@ -152,7 +152,7 @@ theorem no_loop_of_reach (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set �
 
 namespace IsWideSystem
 
-variable {c : ℂ} {t n : ℕ} {M : ℝ≥0∞} {q : Fin n → Fin k × Fin k × (ℝ → ℂ)} {L N : Fin n → Seg} {xs ys : Fin n → ℝ} (W : IsWideSystem c K P₀ Pa t M q L N xs ys) (S : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀)
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {t n : ℕ} {M : ℝ≥0∞} {q : Fin n → Fin k × Fin k × (ℝ → ℂ)} {L N : Fin n → Seg} {xs ys : Fin n → ℝ} (W : IsWideSystem c K P₀ Pa t M q L N xs ys) (S : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀)
 include W S
 
 /-- The marks of the perpendiculars. -/

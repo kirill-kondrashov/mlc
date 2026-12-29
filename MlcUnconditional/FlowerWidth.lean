@@ -22,15 +22,15 @@ open MLC.Tiles MLC.Quadratic
 
 noncomputable section
 
-variable {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ} {p : ℕ} {e : ZMod p → Fin k} {k' T : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {s : ZMod p → Bool}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ} {p : ℕ} {e : ZMod p → Fin k} {k' T : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {s : ZMod p → Bool}
 
 namespace Frame
 
-variable (X : Frame c Y P K Pa next xs ys h h' E N U e)
+variable (X : Frame ω c Y P K Pa next xs ys h h' E N U e)
 include X
 
 /-- **An island with the address of a bush in a tile is this bush.** -/
-theorem start_of_tile (hs : TwoSides (fc c) (K ∘ e) U s) (T : ℕ) : ∀ {a b' : ZMod p} {A A' : Set ℂ} {w : Address p}, visits (steady s) T a b' = 1 → HasAddr (fc c) (K ∘ e) U T (A, A') w → w.1 = tileOf (steady s) T a b' → w.2.1 = a + T → A ⊆ K (e a) := by
+theorem start_of_tile (hs : TwoSides (fold ω c) (K ∘ e) U s) (T : ℕ) : ∀ {a b' : ZMod p} {A A' : Set ℂ} {w : Address p}, visits (steady s) T a b' = 1 → HasAddr (fold ω c) (K ∘ e) U T (A, A') w → w.1 = tileOf (steady s) T a b' → w.2.1 = a + T → A ⊆ K (e a) := by
   induction T with
   | zero =>
     intro a b' A A' w _ hw _ h2
@@ -40,7 +40,7 @@ theorem start_of_tile (hs : TwoSides (fc c) (K ∘ e) U s) (T : ℕ) : ∀ {a b'
     rintro a b' A A' w hv ⟨σ, w', rfl, ⟨h1, -⟩, h3⟩ h4 h5
     obtain ⟨-, hv'⟩ := visits_one_succ hv
     obtain ⟨h6, h7⟩ : σ = (if a = 0 then s b' else s a) ∧ w'.1 = tileOf (steady s) T (a + 1) (b' + 1) := List.cons.inj h4
-    have h8 : fc c '' A ⊆ K (e (a + 1)) := ih hv' h3 h7 (by
+    have h8 : fold ω c '' A ⊆ K (e (a + 1)) := ih hv' h3 h7 (by
       have h9 : w'.2.1 = a + ((T + 1 : ℕ) : ZMod p) := h5
       rw [h9]; push_cast; ring)
     intro z hz
@@ -51,7 +51,7 @@ theorem start_of_tile (hs : TwoSides (fc c) (K ∘ e) U s) (T : ℕ) : ∀ {a b'
       rw [X.step, ha, zero_add]; exact X.base
     · -- both are on one side
       rw [ite_eq_right ha] at h6
-      have h9 : ¬ fc c '' A ⊆ K (e 1) := fun h => by
+      have h9 : ¬ fold ω c '' A ⊆ K (e 1) := fun h => by
         have h10 := h (mem_image_of_mem _ hz)
         rw [X.step] at hfz
         exact disjoint_left.1 (hs.bushes (a + 1) 1 fun h => ha (by simpa using h)) hfz h10
@@ -61,15 +61,15 @@ theorem start_of_tile (hs : TwoSides (fc c) (K ∘ e) U s) (T : ℕ) : ∀ {a b'
       rwa [← X.cut.inj σ (by rw [h6]; exact hs.side a ha hy) (h10 hz) hyz]
 
 /-- The same for the other end. -/
-theorem end_of_tile (hs : TwoSides (fc c) (K ∘ e) U s) {T : ℕ} {a b' : ZMod p} (hab : a ≠ b') {A A' : Set ℂ} {w : Address p} (hv : visits (steady s) T a b' = 1) (hw : HasAddr (fc c) (K ∘ e) U T (A, A') w) (h1 : w.1 = tileOf (steady s) T a b') (h2 : w.2.2 = b' + T) : A' ⊆ K (e b') :=
+theorem end_of_tile (hs : TwoSides (fold ω c) (K ∘ e) U s) {T : ℕ} {a b' : ZMod p} (hab : a ≠ b') {A A' : Set ℂ} {w : Address p} (hv : visits (steady s) T a b' = 1) (hw : HasAddr (fold ω c) (K ∘ e) U T (A, A') w) (h1 : w.1 = tileOf (steady s) T a b') (h2 : w.2.2 = b' + T) : A' ⊆ K (e b') :=
   X.start_of_tile hs T (a := b') (b' := a) (by rw [(treeDist_visits (steady s) T).symm]; exact hv) hw.swap (by rw [← tileOf_comm hab hv]; exact h1) h2
 
 /-- **The arcs that contain a piece from one bush to the other are few**, if no class of the system is its own lift. `Y₂` is the surface in which the classes that are wide for the threshold `M` belong to the system. -/
-theorem width_own_le (hs : TwoSides (fc c) (K ∘ e) U s) (hT : (T : ZMod p) = 0) (L : Level c Y P K T I b P' Pa') {Y₁ Y₂ E₂ : Set ℂ} {z₂ : ℂ} {Pa₂ : Fin k → ℂ → ℂ} (H₂ : HoledDomain Y₂ E₂ K z₂ Pa₂) (hY : Y₁ ⊆ Y₂) {M : ℝ≥0∞}
+theorem width_own_le (hs : TwoSides (fold ω c) (K ∘ e) U s) (hT : (T : ZMod p) = 0) (L : Level ω c Y P K T I b P' Pa') {Y₁ Y₂ E₂ : Set ℂ} {z₂ : ℂ} {Pa₂ : Fin k → ℂ → ℂ} (H₂ : HoledDomain Y₂ E₂ K z₂ Pa₂) (hY : Y₁ ⊆ Y₂) {M : ℝ≥0∞}
     (hwide : ∀ i j δ, i ≠ j → IsPath Y₂ (K i) (K j) δ → M < pathWidth Y₂ (K i) (K j) δ → ∃ a, SysClass P Pa xs ys h h' a i j δ)
     (huniq : ∀ a a' i j γ γ', i ≠ j → SysClass P Pa xs ys h h' a i j γ → SysClass P Pa xs ys h h' a' i j γ' → SameLifts P (Pa i) (Pa j) γ γ')
-    (hown : ∀ i j β, i ≠ j → IsPath ((fc c)^[T] ⁻¹' Y) (K i) (K j) β → IsPath Y (K i) (K j) ((fc c)^[T] ∘ β) → ¬ SameLifts P (Pa i) (Pa j) β ((fc c)^[T] ∘ β)) :
-    width {R | ∃ (a b' : ZMod p) (γ : ℝ → ℂ) (S : Set ℂ), a ≠ b' ∧ visits (steady s) T a b' = 1 ∧ Bridge Y₁ (K (e a)) (K (e b')) γ ∧ R = γ '' Icc 0 1 ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T a b', a, b') ∧ S ⊆ R} ≤ (27 * k : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) := by
+    (hown : ∀ i j β, i ≠ j → IsPath ((fold ω c)^[T] ⁻¹' Y) (K i) (K j) β → IsPath Y (K i) (K j) ((fold ω c)^[T] ∘ β) → ¬ SameLifts P (Pa i) (Pa j) β ((fold ω c)^[T] ∘ β)) :
+    width {R | ∃ (a b' : ZMod p) (γ : ℝ → ℂ) (S : Set ℂ), a ≠ b' ∧ visits (steady s) T a b' = 1 ∧ Bridge Y₁ (K (e a)) (K (e b')) γ ∧ R = γ '' Icc 0 1 ∧ S ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T a b', a, b') ∧ S ⊆ R} ≤ (27 * k : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) := by
   refine (width_le_of_overflow ?_).trans (H₂.width_narrow_le M)
   rintro _ ⟨a, b', γ, S, hab, hv, hγ, rfl, ⟨d, d', β, a', hβ, rfl, hcl, had⟩, hS⟩ hA
   obtain ⟨E', z', H'⟩ := L.holed
@@ -77,7 +77,7 @@ theorem width_own_le (hs : TwoSides (fc c) (K ∘ e) U s) (hT : (T : ZMod p) = 0
   -- the piece goes from one bush to the other
   have h1 : I d ⊆ K (e a) := X.start_of_tile hs T hv had rfl (by rw [hT, add_zero])
   have h2 : I d' ⊆ K (e b') := X.end_of_tile hs hab hv had rfl (by rw [hT, add_zero])
-  have hlab : ∀ {d : Fin k'} {i : Fin k}, MapsTo (fc c)^[T] (I d) (K i) → b d = i := fun {d i} hm => by
+  have hlab : ∀ {d : Fin k'} {i : Fin k}, MapsTo (fold ω c)^[T] (I d) (K i) → b d = i := fun {d i} hm => by
     obtain ⟨z, hz⟩ := H'.nonempty d
     by_contra hne; exact disjoint_left.1 (X.cyc.disj _ _ hne) (L.maps d hz) (hm hz)
   obtain ⟨m1, m2⟩ := had.labels
@@ -87,12 +87,12 @@ theorem width_own_le (hs : TwoSides (fc c) (K ∘ e) U s) (hT : (T : ZMod p) = 0
     have h3 : β '' closure (Ioo 0 1) ⊆ closure (β '' Ioo 0 1) := ContinuousOn.image_closure (by rw [closure_Ioo zero_ne_one]; exact hβ.cont)
     rw [closure_Ioo zero_ne_one] at h3
     exact h3.trans (closure_minimal hS (isCompact_Icc.image_of_continuousOn hγ.cont).isClosed)
-  have hoff : ∀ y, (fc c)^[T] y ∈ Y → ∀ i, y ∉ K i := fun y hy i hi => by
+  have hoff : ∀ y, (fold ω c)^[T] y ∈ Y → ∀ i, y ∉ K i := fun y hy i hi => by
     obtain ⟨j, hj⟩ := mem_iUnion.1 (X.cyc.mapsTo.iterate T (mem_iUnion.2 ⟨i, hi⟩))
     exact disjoint_left.1 (X.off j) hj hy
   have hb : Bridge Y₂ (K (e a)) (K (e b')) β := by
     refine ⟨hβ.cont, h1 hβ.first, h2 hβ.last, fun t ht => ?_, hβ.inj⟩
-    have h3 : (fc c)^[T] (β t) ∈ Y := hβ.maps ht
+    have h3 : (fold ω c)^[T] (β t) ∈ Y := hβ.maps ht
     obtain ⟨u, hu, he⟩ := hS ⟨t, ht, rfl⟩
     rcases eq_or_lt_of_le hu.1 with h4 | h4
     · exact absurd (by rw [← he, ← h4]; exact hγ.first) (hoff _ h3 (e a))
@@ -110,8 +110,8 @@ theorem width_own_le (hs : TwoSides (fc c) (K ∘ e) U s) (hT : (T : ZMod p) = 0
     exact Measure.sigmaFinite_of_le _ (Measure.restrict_mono hcl' le_rfl)
 
 /-- **The arcs with two pieces in the tile.** The classes between bushes of one flower are counted once, with the factor `1 / 4`. -/
-theorem width_two_le [Fintype α] [NeZero p] (L : Level c Y P K T I b P' Pa') (g : α → Prop) [DecidablePred g] (hg : ∀ a, g a ↔ ∃ x y : ZMod p, h a = e x ∧ h' a = e y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo) (hloop : ∀ a, h a ≠ h' a) :
-    width {R | ∃ (x y j j' : ZMod p) (S S' : Set ℂ), x ≠ y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo ∧ j ≠ x ∧ j' ≠ j ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, x, j) ∧ S' ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, j, j') ∧ IsArc S ∧ IsArc S' ∧ S ⊆ R ∧ S' ⊆ R ∧ Disjoint S S'} ≤
+theorem width_two_le [Fintype α] [NeZero p] (L : Level ω c Y P K T I b P' Pa') (g : α → Prop) [DecidablePred g] (hg : ∀ a, g a ↔ ∃ x y : ZMod p, h a = e x ∧ h' a = e y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo) (hloop : ∀ a, h a ≠ h' a) :
+    width {R | ∃ (x y j j' : ZMod p) (S S' : Set ℂ), x ≠ y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo ∧ j ≠ x ∧ j' ≠ j ∧ S ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, x, j) ∧ S' ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, j, j') ∧ IsArc S ∧ IsArc S' ∧ S ⊆ R ∧ S' ⊆ R ∧ Disjoint S S'} ≤
       (∑ a with g a, pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a)) / 4 + 2 * ∑ a with ¬ g a, pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a) := by
   classical
   set D := treeDist_visits (steady s) T with hD
@@ -148,8 +148,8 @@ theorem width_two_le [Fintype α] [NeZero p] (L : Level c Y P K T I b P' Pa') (g
     · rintro ⟨x, y, h1, h2, h3⟩; rw [h1, h2, hre, hre]; exact h3
     · exact fun h3 => ⟨_, _, (hr _).symm, (hr _).symm, h3⟩
   -- the families of lifts
-  set F : List Bool → α → Set (Set ℂ) := fun v a => liftFam c Y P K Pa xs ys h h' U e T I b a v with hF
-  have hin : ∀ {x j : ZMod p} {S : Set ℂ} {v : List Bool}, x ≠ j → v = Ω x → S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (v, x, j) → (j - x ∈ G ∧ ∃ a, g a ∧ S ∈ F (Ω (r (h a))) a) ∨ ∃ a, ¬ g a ∧ (S ∈ F (Ω (r (h a))) a ∨ S ∈ F (Ω (r (h' a))) a) := by
+  set F : List Bool → α → Set (Set ℂ) := fun v a => liftFam ω c Y P K Pa xs ys h h' U e T I b a v with hF
+  have hin : ∀ {x j : ZMod p} {S : Set ℂ} {v : List Bool}, x ≠ j → v = Ω x → S ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (v, x, j) → (j - x ∈ G ∧ ∃ a, g a ∧ S ∈ F (Ω (r (h a))) a) ∨ ∃ a, ¬ g a ∧ (S ∈ F (Ω (r (h a))) a ∨ S ∈ F (Ω (r (h' a))) a) := by
     rintro x j S v hxj rfl hS
     obtain ⟨a, h1, ⟨h2, h3⟩ | ⟨h2, h3⟩⟩ := X.exists_liftFam L hS
     · have e1 : r (h a) = x := by rw [h2]; exact hre x
@@ -169,7 +169,7 @@ theorem width_two_le [Fintype α] [NeZero p] (L : Level c Y P K T I b P' Pa') (g
       · exact .inr ⟨a, hga, .inr (by rw [e1]; exact h1)⟩
   set 𝒜 : Set (Set ℂ) := {R | ∃ S S' : Set ℂ, (∃ a : {a // g a}, S ∈ F (Ω (r (h a))) a) ∧ (∃ a : {a // g a}, S' ∈ F (Ω (r (h a))) a) ∧ IsArc S ∧ IsArc S' ∧ S ⊆ R ∧ S' ⊆ R ∧ Disjoint S S'} with h𝒜
   set ℬ : Set (Set ℂ) := (⋃ a ∈ Finset.univ.filter fun a => ¬ g a, F (Ω (r (h a))) a) ∪ ⋃ a ∈ Finset.univ.filter fun a => ¬ g a, F (Ω (r (h' a))) a with hℬ
-  have hcov : ∀ R ∈ {R | ∃ (x y j j' : ZMod p) (S S' : Set ℂ), x ≠ y ∧ y - x ∈ G ∧ j ≠ x ∧ j' ≠ j ∧ S ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, x, j) ∧ S' ∈ pieceFam c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, j, j') ∧ IsArc S ∧ IsArc S' ∧ S ⊆ R ∧ S' ⊆ R ∧ Disjoint S S'}, IsArc R → ∃ S ∈ 𝒜 ∪ ℬ, IsArc S ∧ S ⊆ R := by
+  have hcov : ∀ R ∈ {R | ∃ (x y j j' : ZMod p) (S S' : Set ℂ), x ≠ y ∧ y - x ∈ G ∧ j ≠ x ∧ j' ≠ j ∧ S ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, x, j) ∧ S' ∈ pieceFam ω c Y P K Pa xs ys h h' U e T I b (tileOf (steady s) T x y, j, j') ∧ IsArc S ∧ IsArc S' ∧ S ⊆ R ∧ S' ⊆ R ∧ Disjoint S S'}, IsArc R → ∃ S ∈ 𝒜 ∪ ℬ, IsArc S ∧ S ⊆ R := by
     rintro R ⟨x, y, j, j', S, S', hxy, hyG, hjx, hjj, hS, hS', a1, a2, a3, a4, a5⟩ hR
     rcases hin hjx.symm (hΩe hxy hyG) hS with ⟨hjG, a, ha, hSa⟩ | ⟨a, ha, hSa⟩
     · rcases hin hjj.symm ((hΩe hxy hyG).trans (hΩs hjx.symm hjG)) hS' with ⟨-, a', ha', hSa'⟩ | ⟨a', ha', hSa'⟩
@@ -197,12 +197,12 @@ theorem width_two_le [Fintype α] [NeZero p] (L : Level c Y P K T I b P' Pa') (g
     exact add_le_add ((width_biUnion_le _ _).trans (Finset.sum_le_sum fun a _ => X.width_lift_le L (hloop a) _)) ((width_biUnion_le _ _).trans (Finset.sum_le_sum fun a _ => X.width_lift_le L (hloop a) _))
 
 /-- **Good arcs inside the flowers.** -/
-theorem width_flower_le [Fintype α] [NeZero p] (hs : TwoSides (fc c) (K ∘ e) U s) (hTN : T ≤ N + 1) (hT : (T : ZMod p) = 0) (L : Level c Y P K T I b P' Pa') (g : α → Prop) [DecidablePred g] (hg : ∀ a, g a ↔ ∃ x y : ZMod p, h a = e x ∧ h' a = e y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo) (hloop : ∀ a, h a ≠ h' a)
-    {Y₁ Y₂ E₂ : Set ℂ} {z₂ : ℂ} {Pa₂ : Fin k → ℂ → ℂ} (H₂ : HoledDomain Y₂ E₂ K z₂ Pa₂) (hY : Y₁ ⊆ Y₂) (hY₁ : ∀ y ∈ Y₁, y ∉ ⋃ d, I d → (fc c)^[T] y ∈ Y) {M : ℝ≥0∞}
+theorem width_flower_le [Fintype α] [NeZero p] (hs : TwoSides (fold ω c) (K ∘ e) U s) (hTN : T ≤ N + 1) (hT : (T : ZMod p) = 0) (L : Level ω c Y P K T I b P' Pa') (g : α → Prop) [DecidablePred g] (hg : ∀ a, g a ↔ ∃ x y : ZMod p, h a = e x ∧ h' a = e y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo) (hloop : ∀ a, h a ≠ h' a)
+    {Y₁ Y₂ E₂ : Set ℂ} {z₂ : ℂ} {Pa₂ : Fin k → ℂ → ℂ} (H₂ : HoledDomain Y₂ E₂ K z₂ Pa₂) (hY : Y₁ ⊆ Y₂) (hY₁ : ∀ y ∈ Y₁, y ∉ ⋃ d, I d → (fold ω c)^[T] y ∈ Y) {M : ℝ≥0∞}
     (hwide : ∀ i j δ, i ≠ j → IsPath Y₂ (K i) (K j) δ → M < pathWidth Y₂ (K i) (K j) δ → ∃ a, SysClass P Pa xs ys h h' a i j δ)
     (huniq : ∀ a a' i j γ γ', i ≠ j → SysClass P Pa xs ys h h' a i j γ → SysClass P Pa xs ys h h' a' i j γ' → SameLifts P (Pa i) (Pa j) γ γ')
-    (hown : ∀ i j β, i ≠ j → IsPath ((fc c)^[T] ⁻¹' Y) (K i) (K j) β → IsPath Y (K i) (K j) ((fc c)^[T] ∘ β) → ¬ SameLifts P (Pa i) (Pa j) β ((fc c)^[T] ∘ β)) :
-    width {R | ∃ (x y : ZMod p) (γ : ℝ → ℂ), x ≠ y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo ∧ Bridge Y₁ (K (e x)) (K (e y)) γ ∧ GoodAt c Y P Pa xs ys h h' T I b γ ∧ R = γ '' Icc 0 1} ≤
+    (hown : ∀ i j β, i ≠ j → IsPath ((fold ω c)^[T] ⁻¹' Y) (K i) (K j) β → IsPath Y (K i) (K j) ((fold ω c)^[T] ∘ β) → ¬ SameLifts P (Pa i) (Pa j) β ((fold ω c)^[T] ∘ β)) :
+    width {R | ∃ (x y : ZMod p) (γ : ℝ → ℂ), x ≠ y ∧ y - x ∈ (treeDist_visits (steady s) T).nextTo ∧ Bridge Y₁ (K (e x)) (K (e y)) γ ∧ GoodAt ω c Y P Pa xs ys h h' T I b γ ∧ R = γ '' Icc 0 1} ≤
       (27 * k : ℕ) * (M + ENNReal.ofReal (81 * Real.pi)) + ((∑ a with g a, pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a)) / 4 + 2 * ∑ a with ¬ g a, pathWidth Y (K (h a)) (K (h' a)) (arcPath P xs ys a)) := by
   refine le_trans ?_ ((width_union_le _ _).trans (add_le_add (X.width_own_le hs hT L H₂ hY hwide huniq hown) (X.width_two_le (s := s) L g hg hloop)))
   refine width_le_of_overflow ?_

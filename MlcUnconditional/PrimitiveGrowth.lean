@@ -34,7 +34,7 @@ lemma isSimplyConnected_green {c : ℂ} (hc : c ∈ MandelbrotSet) {s : ℝ} (hs
 variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
 
 /-- The width of the vertical arcs at a bush is not more than at its preimages, at later times. -/
-lemma PrimCycle.width_vertical_lifts (H : PrimCycle c K next) (r : ℕ) : ∀ (t : ℕ) (i : Fin k), width (vertical (surface c K 1) (surf c K t) (K (next^[r] i))) ≤ width (vertical (surface c K 1) (surf c K (t + r)) (K i)) := by
+lemma PrimCycle.width_vertical_lifts (H : PrimCycle (Homeomorph.refl ℂ) c K next) (r : ℕ) : ∀ (t : ℕ) (i : Fin k), width (vertical (surface c K 1) (surf c K t) (K (next^[r] i))) ≤ width (vertical (surface c K 1) (surf c K (t + r)) (K i)) := by
   induction r with
   | zero => exact fun t i => le_rfl
   | succ r ih =>
@@ -44,7 +44,7 @@ lemma PrimCycle.width_vertical_lifts (H : PrimCycle c K next) (r : ℕ) : ∀ (t
     exact H.width_vertical_lift (t + r) i
 
 /-- The widths of the vertical arcs are finite. -/
-lemma PrimCycle.width_vertical_ne_top (H : PrimCycle c K next) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (t : ℕ) (i : Fin k) : width (vertical (surface c K 1) (surf c K t) (K i)) ≠ ⊤ := by
+lemma PrimCycle.width_vertical_ne_top (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (t : ℕ) (i : Fin k) : width (vertical (surface c K 1) (surf c K t) (K i)) ≠ ⊤ := by
   obtain ⟨R, hR⟩ := (isBounded_sublevel (c := c) 1).closure.subset_closedBall 0
   have hs : (0 : ℝ) < (1 / 2) ^ t := by positivity
   have hG : Continuous (green_function c) := continuous_green_function c
@@ -68,7 +68,7 @@ lemma exists_pow_bound {B : ℝ} (hB : 0 < B) (N : ℕ) : ∃ Q : ℝ, 0 < Q ∧
   ⟨B * 4 ^ N, by positivity, fun n hn => mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hn) hB.le⟩
 
 /-- **The capacity of a primitive level.** -/
-theorem PrimCycle.capacity_growth : ∃ a : ℝ, 0 < a ∧ ∀ (k : ℕ), 3 ≤ k → ∃ V₀ : ℝ, ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
+theorem PrimCycle.capacity_growth : ∃ a : ℝ, 0 < a ∧ ∀ (k : ℕ), 3 ≤ k → ∃ V₀ : ℝ, ∀ (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), PrimCycle (Homeomorph.refl ℂ) c K next → c ∈ MandelbrotSet → (∀ i, K i ⊆ MLC.Quadratic.K c) → (∀ i j, ∃ n, next^[n] i = j) →
     ∃ t₁ ≤ 3193 * k, ∀ (V : ℝ), V₀ ≤ V → (∃ i, ENNReal.ofReal V ≤ width (vertical (surface c K 1) (surf c K t₁) (K i))) → ENNReal.ofReal (a * (k * V)) ≤ cap (⋃ i, K i) {z | green_function c z < 1} := by
   obtain ⟨A₀, hA₀, hdisc⟩ := PrimCycle.exists_discs
   obtain ⟨B, hB, hamp⟩ := amplification_fc

@@ -52,7 +52,7 @@ lemma hasDerivAt_fc' (z : ℂ) : HasDerivAt (fc c) (2 * z) z := by
   exact h
 
 /-- **Vertical arcs lift to vertical arcs.** -/
-theorem PrimCycle.width_vertical_lift (H : PrimCycle c K next) (t : ℕ) (i : Fin k) : width (vertical (surface c K 1) (surf c K t) (K (next i))) ≤ width (vertical (surface c K 1) (surf c K (t + 1)) (K i)) := by
+theorem PrimCycle.width_vertical_lift (H : PrimCycle (Homeomorph.refl ℂ) c K next) (t : ℕ) (i : Fin k) : width (vertical (surface c K 1) (surf c K t) (K (next i))) ≤ width (vertical (surface c K 1) (surf c K (t + 1)) (K i)) := by
   set 𝒮 : Set (Set ℂ) := {S | ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ σ 0 ∈ K i ∧ MapsTo σ (Ioo 0 1) (surf c K (t + 1)) ∧ σ 1 ∈ surface c K 1 \ surf c K (t + 1) ∧ InjOn σ (Ioo 0 1) ∧ S = σ '' Ioo 0 1} with h𝒮
   have hpow : ((1 : ℝ) / 2) ^ (t + 1) = (1 / 2) ^ t / 2 := by rw [pow_succ]; ring
   have hg : ∀ z, green_function c (fc c z) = 2 * green_function c z := fun z => green_function_functional_eq c z
@@ -70,7 +70,7 @@ theorem PrimCycle.width_vertical_lift (H : PrimCycle c K next) (t : ℕ) (i : Fi
     -- the lift from the bush `K i`
     obtain ⟨σ, s1, s2, s3⟩ : ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ (∀ x ∈ Icc (0 : ℝ) 1, fc c (σ x) = γ x) ∧ σ 0 ∈ K i := by
       have h1 : σ₀ 0 ∈ fc c ⁻¹' K (next i) := by show fc c (σ₀ 0) ∈ K (next i); rw [s2 0 m0]; exact g2
-      rw [H.preimage i] at h1
+      rw [H.preimage_fc i] at h1
       rcases h1 with h1 | ⟨y, hy, e⟩
       · exact ⟨σ₀, s1, s2, h1⟩
       · refine ⟨fun x => -σ₀ x, s1.neg, fun x hx => by rw [fc_neg]; exact s2 x hx, ?_⟩

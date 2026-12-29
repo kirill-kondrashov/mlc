@@ -111,13 +111,13 @@ open MLC.Tiles MLC.Quadratic
 
 noncomputable section
 
-variable {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ} {p : ℕ} {e : ZMod p → Fin k} {k' T : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {s : ZMod p → Bool}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {k : ℕ} {Y : Set ℂ} {P : ℂ → ℂ} {K : Fin k → Set ℂ} {Pa : Fin k → ℂ → ℂ} {next : Fin k → Fin k} {α : Type*} {xs ys : α → ℝ} {h h' : α → Fin k} {E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ} {p : ℕ} {e : ZMod p → Fin k} {k' T : ℕ} {I : Fin k' → Set ℂ} {b : Fin k' → Fin k} {P' : ℂ → ℂ} {Pa' : Fin k' → ℂ → ℂ} {s : ZMod p → Bool}
 
 /-- **The good arcs that start at one bush.** -/
-theorem Frame.width_first_le [Fintype α] (X : Frame c Y P K Pa next xs ys h h' E N U e) (hs : TwoSides (fc c) (K ∘ e) U s) (hT : T ≤ N + 1) (hTp : T ≤ p) (L : Level c Y P K T I b P' Pa') (hloop : ∀ a, h a ≠ h' a) {Y₁ : Set ℂ} (hY : ∀ y ∈ Y₁, y ∉ ⋃ d, I d → (fc c)^[T] y ∈ Y) (a : ZMod p) :
-    width {R | ∃ (b' : ZMod p) (γ : ℝ → ℂ), a ≠ b' ∧ Bridge Y₁ (K (e a)) (K (e b')) γ ∧ GoodAt c Y P Pa xs ys h h' T I b γ ∧ R = γ '' Icc 0 1} ≤ 2 * ∑ a' with h a' = e (a + T) ∨ h' a' = e (a + T), pathWidth Y (K (h a')) (K (h' a')) (arcPath P xs ys a') := by
+theorem Frame.width_first_le [Fintype α] (X : Frame ω c Y P K Pa next xs ys h h' E N U e) (hs : TwoSides (fold ω c) (K ∘ e) U s) (hT : T ≤ N + 1) (hTp : T ≤ p) (L : Level ω c Y P K T I b P' Pa') (hloop : ∀ a, h a ≠ h' a) {Y₁ : Set ℂ} (hY : ∀ y ∈ Y₁, y ∉ ⋃ d, I d → (fold ω c)^[T] y ∈ Y) (a : ZMod p) :
+    width {R | ∃ (b' : ZMod p) (γ : ℝ → ℂ), a ≠ b' ∧ Bridge Y₁ (K (e a)) (K (e b')) γ ∧ GoodAt ω c Y P Pa xs ys h h' T I b γ ∧ R = γ '' Icc 0 1} ≤ 2 * ∑ a' with h a' = e (a + T) ∨ h' a' = e (a + T), pathWidth Y (K (h a')) (K (h' a')) (arcPath P xs ys a') := by
   classical
-  set 𝒮 : Set (Set ℂ) := ⋃ a' ∈ Finset.univ.filter fun a' => h a' = e (a + T) ∨ h' a' = e (a + T), (liftFam c Y P K Pa xs ys h h' U e T I b a' (startSides s true T a) ∪ liftFam c Y P K Pa xs ys h h' U e T I b a' (startSides s false T a)) with h𝒮
+  set 𝒮 : Set (Set ℂ) := ⋃ a' ∈ Finset.univ.filter fun a' => h a' = e (a + T) ∨ h' a' = e (a + T), (liftFam ω c Y P K Pa xs ys h h' U e T I b a' (startSides s true T a) ∪ liftFam ω c Y P K Pa xs ys h h' U e T I b a' (startSides s false T a)) with h𝒮
   refine (width_le_of_overflow (𝒮 := 𝒮) ?_).trans ?_
   · rintro _ ⟨b', γ, hab, hγ, hg, rfl⟩ hA
     obtain ⟨l, h1, -, h3⟩ := X.exists_walk hs hT L hY hγ hA hg
