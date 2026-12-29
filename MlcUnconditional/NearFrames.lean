@@ -130,6 +130,44 @@ lemma continuousOn_branch (hVc : IsCompact (closure V)) (hVF : closure V ⊆ F.D
 
 lemma branch_inj {j : ℕ} (hj : j < p) {y : ℂ} : InjOn (branch F j y) (F.D 0) := fun a ha b hb e => by rw [← iter_branch F hj (y := y) ha, e, iter_branch F hj hb]
 
+/-- **The pull back for a near parameter** is near that for `y₀`. -/
+lemma near_pull (hVc : IsCompact (closure V)) (hVF : closure V ⊆ F.D 0) {O : Set ℂ} (hO : IsOpen O) (hE : ∀ z, fc y₀ z ∈ F.g (p - 1) '' closure V → z ∈ O) : ∀ᶠ y in 𝓝 y₀, ∀ z, fc y z ∈ branch F (p - 1) y '' V → z ∈ O := by
+  have hp := F.two_le
+  have hK1 : IsCompact (F.g (p - 1) '' closure V) := hVc.image_of_continuousOn ((F.g_cont _ (by omega)).mono hVF)
+  obtain ⟨M, hM⟩ := hK1.isBounded.exists_norm_le
+  set r : ℝ := |M| + ‖y₀‖ + 3 with hr
+  have hr1 : 1 ≤ r := by rw [hr]; linarith [abs_nonneg M, norm_nonneg y₀]
+  have hC : IsCompact (closedBall (0 : ℂ) r \ O) := (isCompact_closedBall _ _).diff hO
+  have h1 : Disjoint (fc y₀ '' (closedBall (0 : ℂ) r \ O)) (F.g (p - 1) '' closure V) := disjoint_left.2 fun w => by
+    rintro ⟨z, hz, rfl⟩ h; exact hz.2 (hE z h)
+  obtain ⟨d, hd, hdis⟩ := h1.exists_thickenings (hC.image (continuous_fc' y₀)) hK1.isClosed
+  filter_upwards [(Metric.tendstoUniformlyOn_iff.1 (tendsto_branch F hVc hVF (show p - 1 < p by omega)) _ (lt_min hd one_pos)), ball_mem_nhds y₀ (lt_min hd one_pos)] with y h2 h3 z hz
+  obtain ⟨w, hw, e⟩ := hz
+  have h4 := h2 w (subset_closure hw)
+  rw [dist_comm] at h4
+  have h5 : dist (fc y z) (fc y₀ z) < min d 1 := by
+    rw [dist_eq_norm, fc_eq, fc_eq, show z ^ 2 + y - (z ^ 2 + y₀) = y - y₀ by ring, ← dist_eq_norm]; exact h3
+  by_contra hzO
+  have hzr : ‖z‖ ≤ r := by
+    by_contra hno
+    have h6 : ‖branch F (p - 1) y w‖ ≤ |M| + 1 := by
+      have h7 : ‖F.g (p - 1) w‖ ≤ M := hM _ (mem_image_of_mem _ (subset_closure hw))
+      have h8 := norm_le_norm_add_norm_sub' (branch F (p - 1) y w) (F.g (p - 1) w)
+      rw [← dist_eq_norm] at h8
+      linarith [le_abs_self M, min_le_right d 1]
+    have h7 : ‖y‖ ≤ ‖y₀‖ + 1 := by
+      have h8 := norm_le_norm_add_norm_sub' y y₀
+      rw [← dist_eq_norm] at h8
+      have h9 : dist y y₀ < min d 1 := h3
+      linarith [min_le_right d 1]
+    rw [e, fc_eq] at h6
+    have h8 : ‖z‖ ^ 2 ≤ ‖z ^ 2 + y‖ + ‖y‖ := by
+      rw [← norm_pow]; have := norm_sub_le (z ^ 2 + y) y; rwa [add_sub_cancel_right] at this
+    have h9 := not_le.1 hno
+    nlinarith
+  refine disjoint_left.1 hdis (mem_thickening_iff.2 ⟨_, mem_image_of_mem _ ⟨mem_closedBall_zero_iff.2 hzr, hzO⟩, h5.trans_le (min_le_left _ _)⟩) ?_
+  rw [← e]; exact mem_thickening_iff.2 ⟨_, mem_image_of_mem _ (subset_closure hw), h4.trans_le (min_le_left _ _)⟩
+
 /-- **Frames for near parameters.** -/
 theorem exists_near_frames (hVo : IsOpen V) (hVc : IsCompact (closure V)) (hVF : closure V ⊆ F.D 0) (hy : (fc y₀)^[p - 1] y₀ ∈ V) (hE : ∀ z, fc y₀ z ∈ F.g (p - 1) '' closure V → z ∈ V) :
     ∀ᶠ y in 𝓝 y₀, ContinuousOn (branch F (p - 1) y) (closure V) ∧ ∃ G : LevelFrame y p, G.D 0 = V ∧ ∀ j, G.g j = branch F j y := by
@@ -201,41 +239,7 @@ theorem exists_near_frames (hVo : IsOpen V) (hVc : IsCompact (closure V)) (hVF :
       rcases fc_eq_iff.1 h4 with h | h
       · exact h
       · exact absurd (by rw [h]; ring) (h1 j (show j < p - 1 by omega))
-  -- the pull back is in `V`
-  have hsub : ∀ᶠ y in 𝓝 y₀, ∀ z, fc y z ∈ branch F (p - 1) y '' V → z ∈ V := by
-    have hK1 := hK (p - 1) (by omega)
-    obtain ⟨M, hM⟩ := hK1.isBounded.exists_norm_le
-    set r : ℝ := |M| + ‖y₀‖ + 3 with hr
-    have hr1 : 1 ≤ r := by rw [hr]; linarith [abs_nonneg M, norm_nonneg y₀]
-    have hC : IsCompact (closedBall (0 : ℂ) r \ V) := (isCompact_closedBall _ _).diff hVo
-    have h1 : Disjoint (fc y₀ '' (closedBall (0 : ℂ) r \ V)) (F.g (p - 1) '' closure V) := disjoint_left.2 fun w => by
-      rintro ⟨z, hz, rfl⟩ h; exact hz.2 (hE z h)
-    obtain ⟨d, hd, hdis⟩ := h1.exists_thickenings (hC.image (continuous_fc' y₀)) hK1.isClosed
-    filter_upwards [hnear (min d 1) (lt_min hd one_pos), ball_mem_nhds y₀ (lt_min hd one_pos)] with y h2 h3 z hz
-    obtain ⟨w, hw, e⟩ := hz
-    have h4 := h2 (p - 1) (show p - 1 < p by omega) w (subset_closure hw)
-    have h5 : dist (fc y z) (fc y₀ z) < min d 1 := by
-      rw [dist_eq_norm, fc_eq, fc_eq, show z ^ 2 + y - (z ^ 2 + y₀) = y - y₀ by ring, ← dist_eq_norm]; exact h3
-    by_contra hzV
-    have hzr : ‖z‖ ≤ r := by
-      by_contra hno
-      have h6 : ‖branch F (p - 1) y w‖ ≤ |M| + 1 := by
-        have h7 : ‖F.g (p - 1) w‖ ≤ M := hM _ (mem_image_of_mem _ (subset_closure hw))
-        have h8 := norm_le_norm_add_norm_sub' (branch F (p - 1) y w) (F.g (p - 1) w)
-        rw [← dist_eq_norm] at h8
-        linarith [le_abs_self M, min_le_right d 1]
-      have h7 : ‖y‖ ≤ ‖y₀‖ + 1 := by
-        have h8 := norm_le_norm_add_norm_sub' y y₀
-        rw [← dist_eq_norm] at h8
-        have h9 : dist y y₀ < min d 1 := h3
-        linarith [min_le_right d 1]
-      rw [e, fc_eq] at h6
-      have h8 : ‖z‖ ^ 2 ≤ ‖z ^ 2 + y‖ + ‖y‖ := by
-        rw [← norm_pow]; have := norm_sub_le (z ^ 2 + y) y; rwa [add_sub_cancel_right] at this
-      have h9 := not_le.1 hno
-      nlinarith
-    refine disjoint_left.1 hdis (mem_thickening_iff.2 ⟨_, mem_image_of_mem _ ⟨mem_closedBall_zero_iff.2 hzr, hzV⟩, h5.trans_le (min_le_left _ _)⟩) ?_
-    rw [← e]; exact mem_thickening_iff.2 ⟨_, mem_image_of_mem _ (subset_closure hw), h4.trans_le (min_le_left _ _)⟩
+  have hsub := near_pull F hVc hVF hVo hE
   filter_upwards [hcont, hdisj, hval0, hval, hsub] with y k1 k2 k3 k4 k5
   have im0 : branch F 0 y '' V = V := by ext z; simp [branch]
   refine ⟨k1 (p - 1) (show p - 1 < p by omega), ⟨fun j => branch F j y '' V, fun j => branch F j y, hp, fun j hj => ?_, fun i hi j hj hij => k2 i hi j hj hij, fun j hj => ?_, fun j hj z hz => ?_, fun j hj => ?_, fun j hj z hz => ?_, fun j hj z hz => ?_, ?_, fun z hz => ?_⟩, im0, fun j => rfl⟩

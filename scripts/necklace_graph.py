@@ -257,6 +257,7 @@ MAIN = {
     "MLC.Qc.exists_near_frames": "frames for near parameters",
     "MLC.Qc.exists_near_base": "the map near the identity for a near parameter",
     "MLC.Qc.exists_scale_cover": "a conjugacy on a ring extends by scaling",
+    "MLC.Qc.exists_near_cover": "the conjugacy for a near parameter",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",

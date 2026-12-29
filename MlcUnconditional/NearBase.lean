@@ -41,6 +41,11 @@ structure NearBase (F : LevelFrame y₀ p) (η : ℂ) (χ : ℂ → ℂ) (a b s 
   id_near : ∀ z ∈ F.D 0, green_function η (χ z) < a → b ≤ green_function η (χ z) → Θ z = z
   conj : ∀ z ∈ F.E, b ≤ 2 * green_function η (χ z) → 2 * green_function η (χ z) < a → Θ z ∈ G.E ∧ (fc y)^[p] (Θ z) = (fc y₀)^[p] z
   val : Θ ((fc y₀)^[p - 1] y₀) = (fc y)^[p - 1] y
+  E_low : ∀ z ∈ G.E, z ∈ lowD F η χ b
+  deep : ∀ z ∈ G.E, (fc y)^[p] z ∈ G.E → z ∈ lowD F η χ (b / 2)
+  gap : ∀ z ∈ F.D 0, a / 2 ≤ green_function η (χ z) → green_function η (χ z) ≤ b → Θ z ∈ F.D 0 ∧ b / 2 < green_function η (χ (Θ z)) ∧ green_function η (χ (Θ z)) < a
+  core : ∀ z ∈ F.D 0, green_function η (χ z) ≤ (a + b) / 4 → Θ z ∈ G.E
+  core' : ∀ z, Θ z ∈ lowD F η χ (b / 2) → z ∈ lowD F η χ ((a + b) / 4)
 
 /-- **It exists for all near parameters.** -/
 theorem exists_near_base (hy₀ : y₀ ∈ MandelbrotSet) (F : LevelFrame y₀ p) (X : Tube F η χ χi {w | green_function η w < t}) {a b s s' : ℝ} (hb : 0 < b) (hba : b < a) (hab : a < 2 * b) (hat : a < t) (hs' : 0 < s') (hss : s' < s) (hD : ∀ j < p, ∀ z ∈ F.D j, green_function y₀ z < s') {e : ℝ} (he : 0 < e) :
@@ -226,7 +231,41 @@ theorem exists_near_base (hy₀ : y₀ ∈ MandelbrotSet) (F : LevelFrame y₀ p
         have h5 := h4 _ (subset_closure hz.2)
         rw [F.g_iter _ j.2 z hz.1] at h5
         rw [eu]; exact h5.le
-  have main := eventually_near_identity hl hu1 hu0 he
+  -- the pull backs
+  have pull : ∀ c c' : ℝ, 0 < c → c < t → c / 2 < c' → ∀ᶠ y in 𝓝 y₀, ∀ z, fc y z ∈ branch F (p - 1) y '' lowD F η χ c → z ∈ lowD F η χ c' := fun c c' h0 hc hcc => by
+    have hs1 : closure (lowD F η χ c) ⊆ {z ∈ F.D 0 | green_function η (χ z) ≤ c} := closure_minimal (fun z hz => ⟨hz.1, (le_of_lt hz.2)⟩) (lowC c hc).isClosed
+    refine near_pull F ((lowC c hc).of_isClosed_subset isClosed_closure hs1) (fun z hz => (hs1 hz).1) (lowO c') fun z ⟨w, hw, h⟩ => ?_
+    have h4 : z ∈ F.E := by show fc y₀ z ∈ F.D (p - 1); rw [← h]; exact F.g_map _ (by omega) (hs1 hw).1
+    have h5 : (fc y₀)^[p] z = w := by rw [← F.return_eq, ← h, F.iter_g _ (by omega) w (hs1 hw).1]
+    have h6 := ret z h4
+    rw [h5] at h6
+    exact ⟨F.E_sub h4, by linarith [(hs1 hw).2]⟩
+  have h2a : a / 2 < b := by linarith
+  -- the sizes
+  obtain ⟨d₁, hd₁, hD₁⟩ : ∃ d > 0, thickening d {z ∈ F.D 0 | a / 2 ≤ green_function η (χ z) ∧ green_function η (χ z) ≤ b} ⊆ {z ∈ F.D 0 | b / 2 < green_function η (χ z) ∧ green_function η (χ z) < a} := by
+    have hc := lowC b (by linarith)
+    have hc' : IsCompact {z ∈ F.D 0 | a / 2 ≤ green_function η (χ z) ∧ green_function η (χ z) ≤ b} := by
+      have e : {z ∈ F.D 0 | a / 2 ≤ green_function η (χ z) ∧ green_function η (χ z) ≤ b} = {z ∈ {z ∈ F.D 0 | green_function η (χ z) ≤ b} | a / 2 ≤ green_function η (χ z)} := by
+        ext z; exact ⟨fun h => ⟨⟨h.1, h.2.2⟩, h.2.1⟩, fun h => ⟨h.1.1, h.2, h.1.2⟩⟩
+      rw [e]; exact hc.of_isClosed_subset ((cχ.mono (lsub _)).preimage_isClosed_of_isClosed hc.isClosed isClosed_Ici) fun z hz => hz.1
+    exact hc'.exists_thickening_subset_open (cχ.isOpen_inter_preimage (F.isOpen 0 F.pos) isOpen_Ioo) fun z hz => ⟨hz.1, by show b / 2 < _; linarith [hz.2.1], by show _ < a; linarith [hz.2.2]⟩
+  obtain ⟨d₂, hd₂, hD₂⟩ := (lowC (b / 2) (by linarith)).exists_thickening_subset_open (lowO ((a + b) / 4)) fun z hz => ⟨hz.1, by linarith [hz.2]⟩
+  have partC : IsCompact (F.part {z ∈ F.D 0 | green_function η (χ z) ≤ (a + b) / 2} (p - 1)) := by
+    have e : F.part {z ∈ F.D 0 | green_function η (χ z) ≤ (a + b) / 2} (p - 1) = F.g (p - 1) '' {z ∈ F.D 0 | green_function η (χ z) ≤ (a + b) / 2} := by
+      ext z; constructor
+      · exact fun h => ⟨_, h.2, F.g_iter _ (by omega) z h.1⟩
+      · rintro ⟨w, hw, rfl⟩; exact (F.g_mem_part (by omega) hw.1).2 hw
+    rw [e]; exact (lowC _ (by linarith)).image_of_continuousOn ((F.g_cont _ (by omega)).mono (lsub _))
+  obtain ⟨d₃, hd₃, hD₃⟩ := partC.exists_thickening_subset_open (t := F.part (lowD F η χ a) (p - 1)) ((F.isOpen _ (by omega)).inter ((continuous_iter_fc y₀ _).isOpen_preimage _ (lowO a))) fun z hz => ⟨hz.1, hz.2.1, by linarith [hz.2.2]⟩
+  obtain ⟨R, hR⟩ := (lowC ((a + b) / 4) (by linarith)).isBounded.exists_norm_le
+  set e₁ : ℝ := min e (min (d₁ / 2) (min (d₂ / 2) (min 1 (d₃ / (2 * (2 * |R| + 3)))))) with he₁
+  have he₁0 : 0 < e₁ := by have := abs_nonneg R; positivity
+  have e₁e : e₁ ≤ e := min_le_left _ _
+  have e₁1 : e₁ ≤ d₁ / 2 := (min_le_right _ _).trans (min_le_left _ _)
+  have e₁2 : e₁ ≤ d₂ / 2 := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have e₁3 : e₁ ≤ 1 := (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have e₁4 : e₁ ≤ d₃ / (2 * (2 * |R| + 3)) := (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have main := eventually_near_identity hl hu1 hu0 he₁0
   -- the sets are disjoint
   have W0 : ∀ z ∈ W none, ∀ j < p, z ∉ F.D j := fun z (hz : s' < green_function y₀ z) j hj h => lt_asymm hz (hD j hj z h)
   have Wj : ∀ (j : Fin p), ∀ z ∈ W (some (some j)), z ∈ F.D j.1 ∧ (j.1 = 0 → b / 2 < 2 * green_function η (χ z) ∧ 2 * green_function η (χ z) < a') := fun j z hz => by
@@ -260,7 +299,8 @@ theorem exists_near_base (hy₀ : y₀ ∈ MandelbrotSet) (F : LevelFrame y₀ p
     have h4 := (hl i).zero h
     rw [(hl i).one z hz] at h4; exact one_ne_zero h4
   rw [← eventually_nhdsWithin_iff]
-  filter_upwards [main, mem_nhdsWithin_of_mem_nhds hframes₁, self_mem_nhdsWithin] with y hm12 hG12 hy
+  filter_upwards [main, mem_nhdsWithin_of_mem_nhds hframes₁, self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (pull a ((a / 2 + b) / 2) (by linarith) hat (by linarith)), mem_nhdsWithin_of_mem_nhds (pull ((a / 2 + b) / 2) (b / 2) (by linarith) (by linarith) (by linarith)),
+    mem_nhdsWithin_of_mem_nhds (ball_mem_nhds y₀ (show 0 < d₃ / 2 by positivity))] with y hm12 hG12 hy pl1 pl2 hyd
   obtain ⟨m1, m2⟩ := hm12
   obtain ⟨-, G, G1, G2⟩ := hG12
   set Θ : ℂ → ℂ := fun z => z + ∑ i, (l i z : ℂ) * u i y z with hΘ
@@ -270,13 +310,19 @@ theorem exists_near_base (hy₀ : y₀ ∈ MandelbrotSet) (F : LevelFrame y₀ p
   have non : ∀ z, (∀ i, z ∉ W i) → Θ z = z := fun z hz => by
     show z + ∑ i, (l i z : ℂ) * u i y z = _
     rw [Finset.sum_eq_zero fun k _ => by rw [(hl k).zero (hz k), ofReal_zero, zero_mul], add_zero]
-  refine ⟨G, Θ, G1, m1, fun z => by show ‖z + _ - z‖ ≤ e; rw [add_sub_cancel_left]; exact m2 z, fun z hz => ?_, fun j hj z hz => ?_, fun z hz hza hzb => ?_, fun z hz hzb hza => ?_, ?_⟩
-  · rw [col none z hz]; show z + (bconj y₀ y z - z) = _; ring
-  · have hA : z ∈ A (some (some ⟨j + 1, hj⟩)) := by
+  have near₁ : ∀ z, ‖Θ z - z‖ ≤ e₁ := fun z => by show ‖z + _ - z‖ ≤ e₁; rw [add_sub_cancel_left]; exact m2 z
+  have GEb : ∀ z ∈ G.E, fc y z ∈ branch F (p - 1) y '' lowD F η χ a := fun z hz => by
+    have h4 : fc y z ∈ G.D (p - 1) := hz
+    exact ⟨_, by rw [← G1]; exact G.iter_map (by omega) h4, by rw [← G2]; exact G.g_iter _ (by omega) _ h4⟩
+  have discs : ∀ j, j + 1 < p → ∀ z ∈ F.part (lowD F η χ a) (j + 1), Θ z = G.g (j + 1) ((fc y₀)^[j + 1] z) := fun j hj z hz => by
+    have hA : z ∈ A (some (some ⟨j + 1, hj⟩)) := by
       have eA : A (some (some ⟨j + 1, hj⟩)) = F.part {z ∈ F.D 0 | green_function η (χ z) ≤ a} (j + 1) := ite_eq_right (Nat.succ_ne_zero j)
       rw [eA]; exact ⟨hz.1, hz.2.1, le_of_lt hz.2.2⟩
     have eu : u (some (some ⟨j + 1, hj⟩)) y z = branch F (j + 1) y ((fc y₀)^[j + 1] z) - z := ite_eq_right (Nat.succ_ne_zero j)
     rw [col (some (some ⟨j + 1, hj⟩)) z hA, eu, G2]; ring
+  refine ⟨G, Θ, G1, m1, fun z => by show ‖z + _ - z‖ ≤ e; rw [add_sub_cancel_left]; exact (m2 z).trans e₁e, fun z hz => ?_, fun j hj z hz => ?_, fun z hz hza hzb => ?_, fun z hz hzb hza => ?_, ?_, fun z hz => ?_, fun z hz hz' => ?_, fun z hz h4 h5 => ?_, fun z hz h4 => ?_, fun z hz => ?_⟩
+  · rw [col none z hz]; show z + (bconj y₀ y z - z) = _; ring
+  · exact discs j hj z hz
   · refine non z fun i h => ?_
     rcases i with - | (- | j)
     · exact W0 z h 0 F.pos hz
@@ -298,6 +344,50 @@ theorem exists_near_base (hy₀ : y₀ ∈ MandelbrotSet) (F : LevelFrame y₀ p
   · rw [col (some none) _ rfl]
     show (fc y₀)^[p - 1] y₀ + ((fc y)^[p - 1] y - (fc y₀)^[p - 1] y₀) = _
     ring
+  · obtain ⟨h4, h5⟩ := pl1 z (GEb z hz)
+    exact ⟨h4, by linarith⟩
+  · -- two steps
+    have h4 := pl1 _ (GEb _ hz')
+    refine pl2 z ⟨(fc y)^[p] z, h4, ?_⟩
+    have h5 := G.g_iter (p - 1) (by omega) _ (show fc y z ∈ G.D (p - 1) from hz)
+    rwa [G.return_eq, G2] at h5
+  · exact hD₁ (mem_thickening_iff.2 ⟨z, ⟨hz, h4, h5⟩, by rw [dist_eq_norm]; linarith [near₁ z]⟩)
+  · -- the critical value of `y` is near that of `y₀`
+    obtain ⟨u, hu⟩ := m1.homeo.surjective (fc y (Θ z))
+    have h5 : fc y₀ z ∈ F.part {z ∈ F.D 0 | green_function η (χ z) ≤ (a + b) / 2} (p - 1) := by
+      have h6 : z ∈ F.E := X.mem_E z hz (by show green_function η _ < t; rw [green_function_functional_eq]; linarith)
+      exact ⟨h6, by rw [F.return_eq]; exact F.return_E h6, by rw [F.return_eq, ret z h6]; linarith⟩
+    have h6 : dist u (fc y₀ z) < d₃ := by
+      have g1 := near₁ u
+      have g2 := near₁ z
+      have g3 : dist y y₀ < d₃ / 2 := hyd
+      have g4 : ‖z‖ ≤ |R| := (hR z ⟨hz, h4⟩).trans (le_abs_self R)
+      have g5 : ‖Θ z + z‖ ≤ 2 * |R| + 1 := by
+        have : Θ z + z = (Θ z - z) + (z + z) := by ring
+        rw [this]
+        calc _ ≤ ‖Θ z - z‖ + (‖z‖ + ‖z‖) := (norm_add_le _ _).trans (by gcongr; exact norm_add_le _ _)
+          _ ≤ _ := by linarith
+      rw [hu] at g1
+      rw [dist_eq_norm] at g3 ⊢
+      have g6 : u - fc y₀ z = -(fc y (Θ z) - u) + ((Θ z - z) * (Θ z + z) + (y - y₀)) := by rw [fc_eq, fc_eq]; ring
+      have hR0 := abs_nonneg R
+      rw [g6]
+      calc _ ≤ ‖fc y (Θ z) - u‖ + (‖Θ z - z‖ * ‖Θ z + z‖ + ‖y - y₀‖) := (norm_add_le _ _).trans (by rw [norm_neg]; gcongr; exact (norm_add_le _ _).trans (by rw [norm_mul]))
+        _ < e₁ + (e₁ * (2 * |R| + 1) + d₃ / 2) := by
+          have : ‖Θ z - z‖ * ‖Θ z + z‖ ≤ e₁ * (2 * |R| + 1) := mul_le_mul g2 g5 (norm_nonneg _) he₁0.le
+          linarith
+        _ ≤ e₁ * (2 * |R| + 3) + d₃ / 2 := by nlinarith
+        _ ≤ d₃ / (2 * (2 * |R| + 3)) * (2 * |R| + 3) + d₃ / 2 := by gcongr
+        _ = d₃ := by field_simp; ring
+    have h7 := hD₃ (mem_thickening_iff.2 ⟨_, h5, h6⟩)
+    show fc y (Θ z) ∈ G.D (p - 1)
+    rw [← hu]
+    obtain ⟨q, hq⟩ : ∃ q, p - 1 = q + 1 := ⟨p - 2, by omega⟩
+    rw [hq] at h7 ⊢
+    rw [discs q (by omega) u h7]
+    exact G.g_map _ (by omega) (by rw [G1]; exact h7.2)
+  · refine hD₂ (mem_thickening_iff.2 ⟨Θ z, ⟨hz.1, le_of_lt hz.2⟩, ?_⟩)
+    rw [dist_comm, dist_eq_norm]; linarith [near₁ z]
 
 end
 
