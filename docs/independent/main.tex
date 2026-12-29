@@ -42,16 +42,34 @@
 \begin{document}
 \title[Toward another proof of MLC]{Toward another proof of the local connectivity of the Mandelbrot set}
 \author{Kirill Kondrashov}
-\date{Version 83, December 29, 2026}
+\date{Version 84, December 29, 2026}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, a priori bounds, extremal width, formal proof, Lean}
 \begin{abstract}
-The local connectivity of the Mandelbrot set (MLC) was proved by Jaswal, and the proof was formalized in Lean by Kurik. This text collects the parts of another proof that uses neither. \stL{} In Lean we prove two criteria for MLC. One asks for rings of divergent total modulus around copies defined by rays. The other asks for copies with summable diameters at each parameter in the core. We bound these diameters by a product of relative area losses.
+We seek a proof of local connectivity of the Mandelbrot set (MLC)
+independent of Jaswal's proof and Kurik's formalization.
+\stL{} We prove in Lean that MLC is equivalent to the existence,
+at every parameter in the core, of a sequence of copies defined by
+rays with summable diameters. We bound the diameters by a product
+of relative area losses. We also bound the separation of three
+escaping parameters by the area of exterior bands and prove a
+comparison for tails of nonnegative series.
 
-For the bounded types we follow the plan of Dudko and Lyubich, with other proofs of most of its tools: extremal widths of families of sets, a thin--thick decomposition without hyperbolic geometry, the Covering Lemma and the Quasi-Additivity Law by hyperbolic area, a Wave Lemma with one estimate in place of an iteration, and the growth of energies. The main new part concerns the arcs between the $p$ bushes of one level. A recursion over one step of the map counts the islands that such an arc has to visit; the bushes that are never separated form the cosets of a subgroup of $\Z/p$, and all other arcs are narrow by the series law. With a conservation law for the widths inside a coset this gives, under the accessibility hypotheses of Section~\ref{sec:dichotomy}, the dichotomy of Dudko and Lyubich: a large width at a deep level forces a width twice as large at an earlier level, or an almost periodic wide rectangle between two neighbouring bushes of a satellite flower.
+\stP{} Using rational landing, multiplier coordinates and parabolic
+transit from the literature (\stD), we derive a summable majorant
+for reciprocal parameter derivatives on each fixed rational ray.
+Throughout the angular interval of the first $1/q$-wake we obtain
+$a_k(y)=O(q^{-3})$ for $k\ge q$. For each fixed $D>1$ the maximum
+of $k^2a_k(y)$ over $q\le k\le Dq$ has order $1/q$.
+An estimate for the infinite weighted tail on the two bounding
+rays is conditional on the transit identifications specified below.
+The remaining problem for this approach is to control all sides
+of suitable copies at each fixed core parameter as their periods grow.
 
-\stD{} We use rational ray landing, local multiplier coordinates and parabolic transit from the literature.
-\stP{} On paper we obtain a summable majorant $B_y/k^2$ for the reciprocal parameter derivatives sampled along each fixed rational ray. To complete this approach to MLC we still need control as the angles vary. Section~\ref{ssec:changing} gives a sufficient bound on the growth of the constants.
+A separate approach for bounded types follows Dudko and Lyubich.
+We study how arcs travel between bushes and derive a width dichotomy
+under an accessibility hypothesis at satellite levels.
+Neither approach yet gives a complete independent proof of MLC.
 \end{abstract}
 \maketitle
 \tableofcontents
