@@ -206,6 +206,7 @@ def roots : List Name := [
   `MLC.Qc.NearDisc.near_mark,
   `MLC.Qc.exists_near_margins,
   `MLC.Qc.NearDisc.marking_qc,
+  `MLC.Qc.exists_near_sizes,
   `MLC.Qc.exists_uniform_near_mark,
   `MLC.Qc.exists_strip_height,
   `MLC.Waves.FoldTower.isSimplyConnected,

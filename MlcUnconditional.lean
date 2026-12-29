@@ -175,6 +175,7 @@ import MlcUnconditional.NearMark
 import MlcUnconditional.NearMargins
 import MlcUnconditional.NearDilatation
 import MlcUnconditional.HeightBound
+import MlcUnconditional.NearHeights
 import MlcUnconditional.NearUniform
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
@@ -206,6 +207,7 @@ The two inputs of locallyConnectedSpace_iff_links remain open here.
 #print axioms MLC.Necklace.locallyConnectedSpace_iff_links
 #print axioms MLC.Qc.exists_near_margins
 #print axioms MLC.Qc.NearDisc.marking_qc
+#print axioms MLC.Qc.exists_near_sizes
 #print axioms MLC.Qc.exists_uniform_near_mark
 #print axioms MLC.Qc.exists_strip_height
 

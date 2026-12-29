@@ -47,9 +47,9 @@ lemma NearBase.off (N : NearBase F η χ a b s e y G Θ) (X : Tube F η χ χi {
     linarith
 
 /-- **The conjugacy in the logarithmic coordinate.** `H`, `H₁` are quasiconformal maps of the plane that agree with the straightenings on the discs. -/
-theorem exists_near_cover (N : NearBase F η χ a b s e y G Θ) (X : Tube F η χ χi {w | green_function η w < t}) (X₁ : Tube G η₁ χ₁ χ₁i V₁) (hK₁ : K η₁ ⊆ V₁) (hb : 0 < b) (hab : a < 2 * b) (hat : a < t) {c : ℝ} (hbc : b < c) (hca : c < a)
+theorem exists_near_cover_qc (N : NearBase F η χ a b s e y G Θ) (X : Tube F η χ χi {w | green_function η w < t}) (X₁ : Tube G η₁ χ₁ χ₁i V₁) (hK₁ : K η₁ ⊆ V₁) (hb : 0 < b) (hab : a < 2 * b) (hat : a < t) {c : ℝ} (hbc : b < c) (hca : c < a)
     {H H₁ : ℂ → ℂ} {Q Q₁ : ℝ} (hH : IsQCGeometric H Q) (hH₁ : IsQCGeometric H₁ Q₁) (eH : ∀ z ∈ F.D 0, χ z = H z) (eH₁ : ∀ z ∈ G.D 0, χ₁ z = H₁ z) :
-    ∃ Φ : ℂ → ℂ, PlaneCover Φ ∧ (∀ v : ℂ, 0 ≤ v.im → 2 * v.im ≤ c → Φ (2 * v) = 2 * Φ v) ∧ ∀ v : ℂ, b / 2 ≤ v.im → v.im ≤ c → pt η₁ (Φ v) = χ₁ (Θ (χi (pt η v))) := by
+    ∃ Φ : ℂ → ℂ, PlaneCover Φ ∧ (∃ Q, IsQCGeometric Φ Q) ∧ (∀ v : ℂ, 0 ≤ v.im → 2 * v.im ≤ c → Φ (2 * v) = 2 * Φ v) ∧ ∀ v : ℂ, b / 2 ≤ v.im → v.im ≤ c → pt η₁ (Φ v) = χ₁ (Θ (χi (pt η v))) := by
   have hη := X.mem
   have hη₁ := X₁.mem
   have hba : b < a := hbc.trans hca
@@ -179,7 +179,7 @@ theorem exists_near_cover (N : NearBase F η χ a b s e y G Θ) (X : Tube F η �
     rw [g2 _ h1 (by rw [norm_ex, Real.exp_le_exp]; linarith), ← ex_two_mul, g2 _ (by rw [norm_ex, Real.one_lt_exp_iff, im_two_mul]; positivity) (by rw [norm_ex, Real.exp_le_exp, im_two_mul]; exact h2'),
       push_ex r1.period, push_ex r1.period, r2 v hv h2', ex_two_mul]
   have Φc := p1.2.1.isHomeomorph.continuous
-  refine ⟨Φ, ⟨p1.2.1.isHomeomorph, p3, fun v hv => ?_⟩, p4, fun v h1 h2 => ?_⟩
+  refine ⟨Φ, ⟨p1.2.1.isHomeomorph, p3, fun v hv => ?_⟩, ⟨_, p1⟩, p4, fun v h1 h2 => ?_⟩
   · obtain ⟨n, hn⟩ := lifts_differ Φc continuous_id (S := {v : ℂ | v.im ≤ 0}) (convex_halfSpace_im_le 0).isPreconnected fun v hv => by
       rw [p2, g4 _ (by rw [norm_ex]; exact Real.exp_le_one_iff.2 hv)]; rfl
     have h3 := hn 0 (by simp)
@@ -193,6 +193,13 @@ theorem exists_near_cover (N : NearBase F η χ a b s e y G Θ) (X : Tube F η �
     show psiU η₁ (ex (Φ v)) = _
     rw [p2, g2 _ (by rw [norm_ex]; exact Real.one_lt_exp_iff.2 hv) (by rw [norm_ex]; exact Real.exp_le_exp.2 h2), push_ex r1.period, r3 v h1 h2, νex, (h₀v v h1 h2).1, ← q1]
     exact bconj_self hη₁ q3
+
+/-- **The conjugacy in the logarithmic coordinate.** `H`, `H₁` are quasiconformal maps of the plane that agree with the straightenings on the discs. -/
+theorem exists_near_cover (N : NearBase F η χ a b s e y G Θ) (X : Tube F η χ χi {w | green_function η w < t}) (X₁ : Tube G η₁ χ₁ χ₁i V₁) (hK₁ : K η₁ ⊆ V₁) (hb : 0 < b) (hab : a < 2 * b) (hat : a < t) {c : ℝ} (hbc : b < c) (hca : c < a)
+    {H H₁ : ℂ → ℂ} {Q Q₁ : ℝ} (hH : IsQCGeometric H Q) (hH₁ : IsQCGeometric H₁ Q₁) (eH : ∀ z ∈ F.D 0, χ z = H z) (eH₁ : ∀ z ∈ G.D 0, χ₁ z = H₁ z) :
+    ∃ Φ : ℂ → ℂ, PlaneCover Φ ∧ (∀ v : ℂ, 0 ≤ v.im → 2 * v.im ≤ c → Φ (2 * v) = 2 * Φ v) ∧ ∀ v : ℂ, b / 2 ≤ v.im → v.im ≤ c → pt η₁ (Φ v) = χ₁ (Θ (χi (pt η v))) := by
+  obtain ⟨Φ,P,_,two,eq⟩ := exists_near_cover_qc N X X₁ hK₁ hb hab hat hbc hca hH hH₁ eH eH₁
+  exact ⟨Φ,P,two,eq⟩
 
 end
 
