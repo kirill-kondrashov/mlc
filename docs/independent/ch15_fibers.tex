@@ -1,0 +1,182 @@
+\section{Fibers and the intersection of copies by rays}\label{sec:fibers}
+
+The classical rigidity question asks whether every strictly nested
+sequence of little Mandelbrot sets has a singleton intersection
+\cite[\S2, (2.1)]{Dud25}. We relate this question to the copies
+defined in Section~\ref{sec:reduction}. Throughout this section angles
+are in turns. We use no continuity of the exterior map on the circle.
+
+\subsection{Separation and impressions}
+Following \cite[Definitions 3.1 and 3.2]{SchF}, a \emph{separation line}
+consists of two distinct rational parameter rays and their common
+landing point, or of two rational parameter rays with their landing
+points joined by a simple arc whose interior lies in one component
+of $\operatorname{int}M$. The fiber $F(c)$ consists of those $x\in M$
+for which no such line disjoint from $\{c,x\}$ puts $c$ and $x$ in
+different components of its complement. It is trivial if $F(c)=\{c\}$.
+
+Write $I(\theta)$ for the impression of angle $\theta$, the set of
+limits of $Z(t_j+2\pi i\theta_j)$ as $t_j\downarrow0$ and
+$\theta_j\to\theta$ in $\R/\Z$. Allowing the angles to vary is
+important even if the ray itself lands. Each impression is a nonempty
+compact subset of $\partial M$ by compactness of potential sublevels
+and continuity of the potential. Every boundary point lies in an
+impression, by taking exterior points tending to it and extracting
+a convergent subsequence of their angles.
+
+\paragraph{Inputs from the literature (\stD).}
+Fibers are compact, connected and full. Two fibers are equal or
+disjoint. The landing points of rational parameter rays and all
+Misiurewicz parameters have trivial fibers
+\cite[Lemma 3.4, Corollary 5.3, Theorems 6.4 and 7.1]{SchF},
+\cite[Theorem 1.1]{Sch00}. Each impression lies in one fiber
+\cite[proof of Proposition 3.5]{SchF}. For completeness, when $\theta$ is
+irrational, every separation line misses a sufficiently narrow open
+exterior sector about $\theta$. Any two impression points off the line
+are then on the same side, by connectedness of the sector. For
+rational $\theta$, compare each impression point with the landing
+point of that ray. A line avoiding the landing point cannot use
+the ray of angle $\theta$, so the same sector argument applies.
+Thus the entire impression belongs to the trivial fiber of the
+landing point in this case.
+
+\subsection{The pointwise identity}
+Let $\mathcal K(c)$ be the family of all copies by rays at $c$,
+allowing every defining graph and domain. We write $q(K)$ for the
+period attached to the choice of copy and put
+\[
+ H(c)=\bigcap_{K\in\mathcal K(c)} K .
+\]
+
+\begin{lemma}[Containment in each copy, \stP{} using \stD{} inputs]\label{lem:fiberinside}
+For every $K\in\mathcal K(c)$ we have $F(c)\subset K$.
+\end{lemma}
+\begin{proof}
+For each defining parameter piece $P_n(c)$ every point of
+$M\cap\partial P_n(c)$ has trivial fiber. To see this, recall
+the two cases in Lemma~\ref{lem:finitefrontier}. On the boundary
+of $W$ the points in $M$ are landing points of periodic parameter
+rays. Equivalently, in the formulation \lean{RayConvex}, a small
+disc missing all rays fixed by $2^p$ and their landing points cannot
+meet both $W$ and its complement. There are finitely many such rays.
+Inside $W$ the critical orbit hits a repelling periodic point of
+the graph. It cannot itself be periodic from the critical point,
+since a cycle containing the critical point is superattracting.
+Thus the parameter is Misiurewicz.
+
+If $F(c)$ is nontrivial, disjointness of distinct fibers now gives
+$F(c)\cap\partial P_n(c)=\varnothing$. Since $F(c)$ is connected
+and $c\in P_n(c)$, we get $F(c)\subset P_n(c)$ for every $n$.
+For a trivial fiber the same inclusion follows from $c\in P_n(c)$.
+Intersecting the closures proves the lemma.
+\end{proof}
+
+\begin{theorem}[Intersection and limiting diameter, \stP{} using \stD{} inputs]\label{thm:fiberidentity}
+Suppose $c\in M$ has arbitrarily large puzzle periods. Then
+\[
+ F(c)=H(c),\qquad
+ \diam F(c)=\inf_{K\in\mathcal K(c)}\diam K
+           =\lim_{q(K)\to\infty}\diam K .
+\]
+The limit is uniform over the choices of copy at this fixed $c$.
+\end{theorem}
+\begin{proof}
+\emph{A nested sequence.}
+By \lean{RayCopy.exists_carrier_subset}, for every fixed $K$
+there is a threshold beyond which every copy at $c$ lies in $K$.
+Choose copies $K_j$ successively with strictly increasing periods,
+each beyond the threshold of its predecessor. Existence follows
+from the definition of puzzle period and \lean{exists_rayCopy}.
+Their intersection is $H(c)$, since eventually they lie in each
+prescribed copy. Thus $H(c)$ is a continuum containing $c$.
+
+\emph{The boundary.}
+Every component $V$ of $\operatorname{int}M$ meeting $H(c)$
+is contained in each $K_j$. Indeed, $\partial K_j\subset\partial M$
+by \lean{RayCopy.frontier_subset}, so $V\cap K_j$ is both open and
+closed in $V$. Consequently $\partial H(c)\subset\partial M$.
+
+For each $K_j$ take a defining open piece $P_j$ as in
+Theorem~\ref{thm:centers}, with centers $\alpha_j,\beta_j$.
+Pass to a subsequence on which the two centers tend to
+$\alpha,\beta$, respectively. We claim, if $H(c)$ is nondegenerate,
+that
+\begin{equation}\label{eq:fiberboundary}
+ \partial H(c)\subset I(\alpha)\cup I(\beta).
+\end{equation}
+First take $x\in\partial H(c)$ outside the countable set
+$\bigcup_j(M\cap\partial P_j)$. Since $H(c)\subset\overline{P_j}$,
+we have $x\in P_j$ for all $j$. Choose $x_j\in P_j\setminus M$
+within $1/j$ of $x$, using $x\in\partial M$. Their potentials tend
+to zero. Their angles are within $2^{1-q(K_j)}$ of one of the two
+centers. Along a subsequence they therefore tend to $\alpha$ or
+$\beta$, proving the inclusion for $x$.
+
+The boundary of a nondegenerate plane continuum has no isolated
+points. Otherwise a punctured disc about such a point would lie
+entirely in the interior or entirely in the complement by connectedness.
+The first case makes the point interior and the second isolates it
+in the continuum. By the Baire theorem deleting a countable set
+from this compact boundary leaves a dense subset. Both impressions
+are closed, proving \eqref{eq:fiberboundary}.
+
+\emph{From the boundary to the continuum.}
+Let $A,B$ be the fibers containing the two impressions. Their union
+has connected complement. If they agree this is fullness. If they
+are disjoint it follows from Janiszewski's theorem
+(\lean{janiszewski}), since neither compact set separates any two
+points of the common complement and their intersection is empty.
+By \eqref{eq:fiberboundary} this complement misses $\partial H(c)$
+and contains all sufficiently distant points, so it misses $H(c)$.
+Thus $H(c)\subset A\cup B$. Connectedness puts $H(c)$ in a single
+fiber, necessarily $F(c)$. For a singleton $H(c)$ the inclusion is
+immediate. The other inclusion is Lemma~\ref{lem:fiberinside}.
+
+\emph{Diameters.}
+The diameters of the nested compact sets $K_j$ decrease to
+$\diam H(c)$ by taking a convergent subsequence of pairs realizing
+their diameters. Every copy contains $H(c)$ and for each $j$
+every sufficiently large period gives copies inside $K_j$.
+These two bounds prove both diameter equalities.
+\end{proof}
+
+\begin{corollary}[The angles of a fiber, \stP{} using \stD{} inputs]\label{cor:fiberangles}
+Under the hypotheses of Theorem~\ref{thm:fiberidentity}, at most two
+angles have impressions meeting $F(c)$. If $F(c)$ is nontrivial,
+at least one of these angles is irrational with a nondegenerate
+impression.
+\end{corollary}
+\begin{proof}
+For $x\in I(\theta)\cap F(c)$ the proof of
+Lemma~\ref{lem:fiberinside} gives $x\in P_j$ for every $j$.
+By openness, points realizing the impression eventually enter each
+fixed $P_j$. Passing to the limit in the two closed angular arcs
+shows that $\theta$ lies in their union for every $j$. Hence
+$\theta\in\{\alpha,\beta\}$. Every point of $\partial F(c)$ lies
+in an impression since $\partial F(c)\subset\partial M$.
+For a nondegenerate fiber this boundary is infinite, so one of the
+two impressions must be nondegenerate. A rational impression
+contains its landing point, whose fiber is trivial.
+\end{proof}
+
+\subsection{The precise rigidity assertion}
+The condition needed only on the core is
+\begin{equation}\label{eq:corefibers}
+       F(c)=\{c\}\qquad\text{for every }c\text{ in the core}.
+\end{equation}
+
+\begin{theorem}[Core fiber criterion, \stP{} using \stD{} inputs]\label{thm:corefibers}
+MLC is equivalent to \eqref{eq:corefibers}. Equivalently, at each
+core parameter every impression meeting its fiber is a singleton.
+\end{theorem}
+\begin{proof}
+If \eqref{eq:corefibers} holds, the diameter identity gives arbitrarily
+small copies at each core parameter. Apply
+\lean{locallyConnectedAt_of_small} there and the gap result
+of Section~\ref{sec:reduction} elsewhere. Conversely, MLC gives
+shrinking by Theorem~\ref{thm:necklace}, hence \eqref{eq:corefibers}
+by Theorem~\ref{thm:fiberidentity}. Alternatively the global
+implication follows from \cite[Corollary 3.6]{SchF}.
+The impression formulation follows from Corollary~\ref{cor:fiberangles}
+and the containment of each impression in a fiber.
+\end{proof}

@@ -42,7 +42,7 @@
 \begin{document}
 \title[Toward another proof of MLC]{Toward another proof of the local connectivity of the Mandelbrot set}
 \author{Kirill Kondrashov}
-\date{Version 85, December 29, 2026}
+\date{Version 86, December 29, 2026}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, a priori bounds, extremal width, formal proof, Lean}
 \begin{abstract}
@@ -66,6 +66,11 @@ rays is conditional on the transit identifications specified below.
 The remaining problem for this approach is to control all sides
 of suitable copies at each fixed core parameter as their periods grow.
 
+For a parameter with unbounded puzzle periods we identify
+Schleicher's fiber with the intersection of all its copies defined
+by rays. The diameters tend to the diameter of that fiber.
+Thus it suffices to prove triviality of the fibers on the core.
+
 A separate approach for bounded types follows Dudko and Lyubich.
 We study how arcs travel between bushes and derive a width dichotomy
 under an accessibility hypothesis at satellite levels.
@@ -88,6 +93,7 @@ Neither approach yet gives a complete independent proof of MLC.
 \input{ch13_bounds}
 \input{ch14_series}
 \input{ch14_rays}
+\input{ch15_fibers}
 \appendix
 \input{app_lean}
 \input{bib}

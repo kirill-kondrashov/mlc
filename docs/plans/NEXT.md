@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 86.** Section 15 identifies the Schleicher fiber with the intersection of all copies by rays at an individual parameter with arbitrarily large puzzle periods. The paper uses the two centers, RayCopy.exists_carrier_subset, RayCopy.frontier_subset and Janiszewski. The criterion is proved, triviality throughout the core is open. Searched Tau Ceti, Mathlib, Ray and GitHub for Mandelbrot fibers and impressions. Found no such Lean identification. The separation lemma janiszewski is in Mlc/Foundations/FWindSep.lean. Reviewed Schleicher math/9902155 and math/9902156, and Dudko (2.1). Next transfer shrinking of classical nests to these fibers for the classes in the literature. Paper first.
+
 **Version 85.** Section 14.2 now gives the exact telescoping area identity and bounds every tail of the relative losses when the limiting diameter is positive. This is the elementary direction of a contradiction argument. The independent dynamical implication giving (14.1) on at least one chain under failure of local connectivity remains open. The identity uses the same cancellation as AreaProduct, with measureReal_sdiff and sum_range_sub' already used in the project. Paper first.
 
 **Version 84.** Aligned the abstract and Section 1.5 with the actual series criterion and the scope of the initial satellite estimates. Made the satellite accessibility assumption explicit in the two conditional statements of Section 13 that use the dichotomy. Priority remains the analytic estimate for all sides along admissible sequences at fixed core parameters. Paper first.
