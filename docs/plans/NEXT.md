@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 94.** Optimized the empirical threshold and proved a square sum for the corresponding boundary statistic. Reviewed Vershynin 5.2.4. Searched Tau Ceti, Mathlib and GitHub for John--Nirenberg and sub-exponential tail estimates. Reused the band and maximal lemmas. Next test how much apparent divergence comes from finite grids.
+
 **Version 93.** The abstract opens with a bold project status and links the proved criterion to the outstanding divergence estimate. Update when the status changes. Next mathematical step unchanged from v92.
 
 **Version 92.** Proved the inverse square estimate in Section 16.8 using the one-sided discrete maximal inequality and diam_extZ_band. Searched Tau Ceti (MaximalFunction and Hyperbolic), Mathlib and GitHub for discrete one-sided bounds. Found continuous estimates and discrete harmonic analysis work, no matching cost series. Reviewed Beardon--Carne and Bober et al. The Jordan example shows the growth law needs more than local connectivity. Next seek divergence on a positive proportion of scales for the exceptional Mandelbrot angles. Paper only.

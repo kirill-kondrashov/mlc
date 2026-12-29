@@ -1,0 +1,86 @@
+\section{Tests at varying angular resolution}\label{sec:tests}
+Keep the notation $d_q(b)=\diam K_{q,b}$, $P_q(\lambda)=
+m_q(\lambda d_q(b))$ of Section~\ref{ssec:adaptive}. The next tests
+concern the exceptional angles $E$ of Section~\ref{sec:imeans}.
+A numerical calculation always replaces the boundary by a finite
+equipotential. In particular it cannot certify a lower bound for
+the dimensionless quantities below without control of the denominator.
+
+\subsection{Optimizing the distance fraction}
+The tail description of sub-exponential random variables
+\cite[\S5.2.4]{Ver} suggests using
+\[
+ S_q(b)=\sup_{0<\lambda<1}\frac{\lambda}{1+\log(1/P_q(\lambda))},
+\]
+with zero contribution for zero probability. This quantity is
+dimensionless. The corresponding distance scale is $d_q(b)S_q(b)$.
+
+\paragraph{Experiment.}
+On the centrally refined mesh of Section~\ref{ssec:adaptive}, sort all
+positive distances in descending order. At each distinct distance use
+the cumulative mass including ties, taking the threshold from below.
+This computes the exact supremum for the empirical distribution up to
+roundoff. At $q=8,16,24,32$ over all six centres, with 32 midpoints
+per interval, the following are the extrema. The gain is relative
+to the value of the quotient at $\lambda=1/2$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & Fraction at supremum & Range of scores & Largest gain\\
+\midrule
+8 & .431--.791 & .267--.381 & 1.23\\
+16 & .306--.782 & .179--.343 & 1.94\\
+24 & .256--.781 & .150--.327 & 2.23\\
+\bottomrule
+\end{tabular}
+\end{center}
+The score changed by less than $0.014$ between 16 and 32 midpoints
+on this sample. See \texttt{scripts/impression\_score.py} and
+\texttt{docs/experiments/impression\_score.csv}.
+
+\begin{theorem}[A square sum for optimized tails, \stP]\label{thm:score}
+For every $Q\ge2$,
+\[
+ \sum_{q\ge Q}\sup_b (d_q(b) S_q(b))^2\le C\sum_{j\ge Q}e_j .
+\]
+\end{theorem}
+\begin{proof}
+Let $v_j=\sqrt{e_j}$ and take independent uniform $y,y'$ in
+$J_q(b)$. Write $U_j(y)=|Z(h_j+iy)-Z(h_{j+1}+iy)|$.
+Lemma~\ref{lem:one_escape_band} gives $U_j\le Cv_j$ and
+\[
+ \mathbb E U_j^2\le C 2^{q-j}v_j^2 .
+\]
+Indeed Cauchy--Schwarz along a radial segment gives
+$U_j^2\le h_j\int_{h_{j+1}}^{h_j}|Z'(t+iy)|^2\,dt$.
+Integrate in $y$, divide by $2h_q$ and use the area formula.
+For any event $B$ of pair probability $p>0$, Cauchy--Schwarz
+with its indicator gives
+\[
+ \mathbb E(U_j(y)\mid B)\le C v_j\min(1,2^{(q-j)/2}/\sqrt p).
+\]
+The same holds for $y'$. At height $h_q$ the distance between
+the two images is at most $Cv_q$ by the same band lemma.
+Telescope to the landing points almost surely and bound the
+conditional expectation by the sum of these bounds using monotone
+convergence for the nonnegative majorants.
+
+Put $n=\lceil\log_2(1/p)\rceil+1$. The first $n$ terms from
+$j=q$ sum to at most $Cn Mv(q)$ with the maximal operator of
+Lemma~\ref{lem:costmax}. For $j=q+n+l$, $l\ge0$, use
+$v_j\le(n+l+1)Mv(q)$ and the factor $2^{-l/2}$.
+The entire bound is $Cn Mv(q)$. Choose $B$ to be the event of
+distance greater than $\lambda d_q(b)$. Its conditional mean is
+at least $\lambda d_q(b)$. Dividing by $1+\log(1/p)$ and taking
+both suprema gives the result by Lemma~\ref{lem:costmax}.
+\end{proof}
+
+\begin{corollary}[Optimized divergence test, \stP{} using \stD{} inputs]\label{cor:score}
+If for each $\theta\in E$ either some $d_q(b)=0$ or
+$\sum_q S_q(b)^2=\infty$, then MLC holds.
+\end{corollary}
+\begin{proof}
+A positive impression diameter is a positive lower bound for all
+$d_q(b)$, contradicting Theorem~\ref{thm:score} under the divergence
+hypothesis. Apply Theorem~\ref{thm:corefibers}.
+\end{proof}
