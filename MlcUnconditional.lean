@@ -1,3 +1,4 @@
+import MlcUnconditional.EscapeBand
 import MlcUnconditional.SideTails
 import MlcUnconditional.Transversality
 import Mlc.Core
@@ -251,3 +252,4 @@ end MLC
 #print axioms MLC.boundedOrbitMLC_iff_summableCopies
 #print axioms MLC.Necklace.locallyConnectedAt_of_areaProduct
 #print axioms MLC.Necklace.side_tail_comparison
+#print axioms MLC.Necklace.diam_extZ_band
