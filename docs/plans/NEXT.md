@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 79.** Priority is now an independent paper proof of (14.9) and MLC. EscapeBlocks completes Corollary 14.6 including the common threshold, least crossing and summable reciprocal lengths. Applied the v73 searches for block energy, Mathlib measureReal_sdiff, Finset.sum_biUnion, sum_range_sub' and Nat.find. The formal bound holds for arbitrary index types.
+
 **Version 78.** EscapeTriples proves both estimates for the same test domain in Theorem 14.5. The construction of a test domain from a puzzle piece is separate. The searches for the block theorem in v73 apply. Reused exists_frontier_on_line, green_ge_log_of_norm, Yoccoz escape_lemma and Mathlib Ioo_infinite and sq_sum_le_card_mul_sum_sq. Next sum disjoint blocks and formalize the common threshold and first crossing time.
 
 **Version 77.** EscapeBand proves the one-band lemma for every height in (0,1] and every nonnegative width factor. The earlier searches for block energy found no exact match. Reused Tau Ceti norm_le_ball_integral and integral_norm_deriv_sq_eq_toReal_volume_image, Mathlib convex derivative bounds and the local exterior inverse. Next prove the two estimates on escaping triples.

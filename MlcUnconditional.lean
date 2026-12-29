@@ -1,3 +1,4 @@
+import MlcUnconditional.EscapeBlocks
 import MlcUnconditional.EscapeTriples
 import MlcUnconditional.EscapeBand
 import MlcUnconditional.SideTails
@@ -256,3 +257,6 @@ end MLC
 #print axioms MLC.Necklace.diam_extZ_band
 #print axioms MLC.Necklace.sepThree_sq_le
 #print axioms MLC.Necklace.half_diam_le_escapeSup
+#print axioms MLC.Necklace.disjoint_blocks
+#print axioms MLC.Necklace.common_crossing
+#print axioms MLC.Necklace.summable_crossing_reciprocals
