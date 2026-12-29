@@ -134,6 +134,9 @@ import MlcUnconditional.BushReturn
 import MlcUnconditional.FoldMap
 import MlcUnconditional.RoundOuter
 import MlcUnconditional.Folds
+import MlcUnconditional.TowerCovers
+import MlcUnconditional.FoldAmplification
+import MlcUnconditional.GreenNest
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -252,7 +255,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CutWalks.lean`, `PieceAddresses.lean`, `GoodWalks.lean`, `PrimitiveFrame.lean` | so the pieces of a good arc form a walk with steady sides, a lift is determined by the sides in its address, and **the good arcs between bushes of different flowers are narrow**; all hypotheses hold for the stable system of a primitive level of `z² + c`; import nothing of the external project |
 | `UniqueClass.lean`, `OwnLift.lean` | at a primitive level the system of wide classes contains **no loops and at most one class for two bushes**, since every bush can be reached; and **no class of arcs is its own lift**: a holomorphic self-map of the half plane that does not decrease the angles at which two disjoint intervals are seen is the identity; import nothing of the external project |
 | `FlowerWidth.lean` | **the series law inside the flowers**: a good arc between two bushes of one flower contains a narrow arc between them or two disjoint pieces in one tile, so all these arcs together have at most a quarter of the width of the classes in the flowers, up to twice the width of the other classes and a constant; imports nothing of the external project |
-| `PrimitiveWidths.lean`, `FirstPieces.lean`, `PrimitiveTheorem.lean` | **at a primitive level of `z² + c` the horizontal classes are not wider than the vertical arcs**: the sum of the widths of the wide classes at every bush is at most `42 V + C(p)`, where `V` bounds the widths of the vertical arcs in a disc `D_{t₁}`, `t₁` linear in the number `p` of the bushes, and `C(p)` depends only on `p` (`PrimCycle.horizontal_le`); import nothing of the external project |
+| `PrimitiveWidths.lean`, `FirstPieces.lean`, `PrimitiveTheorem.lean` | **at a primitive level of a quadratic-like map the horizontal classes are not wider than the vertical arcs**: the sum of the widths of the wide classes at every bush is at most `42 V + C(p)`, where `V` bounds the widths of the vertical arcs in a disc `D_{t₁}`, `t₁` linear in the number `p` of the bushes, and `C(p)` depends only on `p` (`Nest.horizontal_le`); import nothing of the external project |
 | `SmallLoops.lean` | among `n` disjoint continua there is one such that a set that together with it separates another one from infinity has at least the `n`-th part of its diameter; plane topology; imports nothing of the external project |
 | `BushDisc.lean` | an open set whose points are joined with a continuum by small sets does not separate a hole from infinity, if small sets together with the continuum do not; imports nothing of the external project |
 | `BushRegion.lean` | **the region of short curves around a continuum**, for the metric of the gradient of a test function plus a constant, is open and connected and does not enclose the sets where the test function is `0`; no hyperbolic geometry; imports nothing of the external project |
@@ -267,6 +270,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `IterateLifts.lean`, `NestedCollars.lean`, `BushReturn.lean` | lifts of functions on the half plane under the iterates of `z² + c`; **the half collar of a bush contains the closure of its preimage under the return map**, by the lemma of Schwarz for the angle; so the return map of a bush of a primitive level is quadratic-like on the half collar; import nothing of the external project |
 | `DiscDomains.lean` | a bounded simply connected domain without finitely many disjoint full continua has the properties that the theorems on classes of arcs need, and arcs in a smaller disc can be compared with those in a larger one; for the generalization to quadratic-like maps; import nothing of the external project |
 | `FoldMap.lean`, `RoundOuter.lean`, `Folds.lean` | quadratic-like maps as folds `f_c ∘ ω` with a homeomorphism `ω` of the plane, their islands, the outer component of a preimage; the unit circle as a hole of the surface in the unit disc; the tower of simply connected discs of a fold; for the generalization to quadratic-like maps; import nothing of the external project |
+| `TowerCovers.lean`, `FoldAmplification.lean`, `GreenNest.lean` | the coverings and levels over the discs of a quadratic-like map, and the structure `Nest` of a primitive cycle of bushes; linear amplification for a quadratic-like map; **a primitive level of `z² + c`, `c ∈ M`, is a special case**; import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -519,9 +523,8 @@ end MLC
 #print axioms MLC.Waves.reach_step
 #print axioms MLC.Waves.reach_all
 #print axioms MLC.Waves.exists_wide_system
-#print axioms MLC.Waves.exists_stable_reach
 #print axioms MLC.Waves.exists_slide
-#print axioms MLC.Waves.exists_stable_rays
+#print axioms MLC.Waves.Nest.exists_stable_rays
 #print axioms MLC.Waves.RayTo.lift
 #print axioms MLC.Waves.PrimCycle.island
 #print axioms MLC.Waves.PrimCycle.exists_cut
@@ -531,7 +534,7 @@ end MLC
 #print axioms MLC.Waves.Frame.width_fits_le
 #print axioms MLC.Waves.Frame.exists_walk
 #print axioms MLC.Waves.Frame.width_good_le
-#print axioms MLC.Waves.PrimCycle.exists_frame
+#print axioms MLC.Waves.Nest.exists_frame
 #print axioms MLC.Waves.same_of_reach
 #print axioms MLC.Waves.no_loop_of_reach
 #print axioms MLC.Waves.IsWideSystem.unique
@@ -544,7 +547,7 @@ end MLC
 #print axioms MLC.Waves.PrimLevel.loss
 #print axioms MLC.Waves.PrimLevel.outside_le
 #print axioms MLC.Waves.PrimLevel.inside_le
-#print axioms MLC.Waves.PrimCycle.horizontal_le
+#print axioms MLC.Waves.Nest.horizontal_le
 #print axioms MLC.Tiles.exists_large_loops
 #print axioms MLC.Waves.subset_outer_of_pieces
 #print axioms MLC.Waves.exists_region
@@ -567,10 +570,10 @@ end MLC
 #print axioms MLC.Waves.quad_meet
 #print axioms MLC.Waves.isSimplyConnected_bushDisc
 #print axioms MLC.Waves.cap_bushDisc_le
-#print axioms MLC.Waves.PrimCycle.exists_discs
-#print axioms MLC.Waves.PrimCycle.width_vertical_lift
+#print axioms MLC.Waves.Nest.exists_discs
+#print axioms MLC.Waves.Nest.width_vertical_lift
 #print axioms MLC.Waves.width_vertical_le_cap
-#print axioms MLC.Waves.PrimCycle.capacity_growth
+#print axioms MLC.Waves.Nest.capacity_growth
 #print axioms MLC.Waves.arg_lt_of_lift
 #print axioms MLC.Waves.Return.closure_subset
 #print axioms MLC.Waves.PrimCycle.exists_return
@@ -580,6 +583,9 @@ end MLC
 #print axioms MLC.Waves.exists_islands_fold
 #print axioms MLC.Waves.touches_preimage_fold
 #print axioms MLC.Waves.RayTo.lift_fold
+#print axioms MLC.Waves.Nest.exists_level
+#print axioms MLC.Covering.amplification_fold
+#print axioms MLC.Waves.nest_green
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains

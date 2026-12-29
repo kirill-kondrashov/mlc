@@ -102,13 +102,13 @@ There are at most $p2^r$ islands of the time $r$. The images of the pieces are i
 We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
 
 \subsection{Vertical arcs}
-\begin{corollary}[\stL{} \lean{exists_stable_reach}]\label{cor:stablereach}
+\begin{corollary}[\stL{} \lean{Nest.exists_stable_rays}]\label{cor:stablereach}
 Let $C_a$, $a\in\Z/p$, $p\ge3$, be the small Julia sets of a primitive level of $f_c$, and $t_0$, $\mathcal A$ as in Theorem~\ref{thm:stable}, for $D_t=\{G_c<2^{-t}\}$. The classes of $\mathcal A$ have pairwise disjoint embedded perpendiculars $\varepsilon_\alpha$ in $D_0\setminus\mathcal C$. The unbounded component of the complement of $\mathcal C\cup\bigcup_\alpha\varepsilon_\alpha$ has points of every $C_a$ in its closure.
 \end{corollary}
 \begin{proof}
 There are at most $27p$ classes in $\mathcal A$, and each has width more than $81\pi(27p+1)$. So by Theorem~\ref{thm:disjoint} they have pairwise disjoint simple closed representatives, and then disjoint embedded perpendiculars. By Theorem~\ref{thm:stable}(ii) the system is invariant. At a primitive level every $C_a$ is an island: for $a\ne0$ because $f_c$ is injective on the islands over $C_{a+1}$, and for $a=0$ because $f_c^{-1}(C_1)=C_0$. So Theorem~\ref{thm:reach} applies.
 \end{proof}
-\begin{lemma}[\stL{} \lean{exists_slide}, \lean{exists_rayTo}, \lean{exists_stable_rays}]\label{lem:rayto}
+\begin{lemma}[\stL{} \lean{exists_slide}, \lean{exists_rayTo}, \lean{Nest.exists_stable_rays}]\label{lem:rayto}
 Let $F$ be the union of the bushes and of finitely many disjoint embedded perpendiculars between them, $U$ the unbounded component of $\C\setminus F$, and let $C_a$ have a point in the closure of $U$. Then there is a ray in $U$ from $C_a$ to infinity, that is, a path $R\colon(0,1)\to U$ with $\dist(R(t),C_a)\to0$ for $t\to0$ and $|R(t)|\to\infty$ for $t\to1$.
 \end{lemma}
 \begin{proof}

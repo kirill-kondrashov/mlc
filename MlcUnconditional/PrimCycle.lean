@@ -10,7 +10,7 @@ For stage 7 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 1
 * `PrimCycle.island`: each `K i` is a component of `f^{-n} (⋃ K i)` for every `n`.
 * `Cut`: a set `E` through the bush of `c` with the two sides `U` of its preimage. `f^N` maps no point of `E` outside of this bush into the compact set `F`, the system.
 * **`PrimCycle.exists_cut`**: if there are rays in the outer component of `F` at all bushes, there is a cut for every `N`: the bush of `c` with a lift of order `N` of a ray.
-* `Level`, **`exists_level`**: the covering `f^n` over a surface, with the islands of the time `n`.
+* `Level`: the covering `f^n` over a surface, with the islands of the time `n`.
 -/
 
 open Set Filter Topology Metric Complex
@@ -166,55 +166,6 @@ structure Level (ω : ℂ ≃ₜ ℂ) (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) 
   eq : ∀ z ∈ ball (0 : ℂ) 1, (fold ω c)^[n] (P' z) = P z
   maps : ∀ d, MapsTo (fold ω c)^[n] (I d) (K (b d))
   fib : ∀ i y, (fold ω c)^[n] y ∈ K i → ∃ d, b d = i ∧ y ∈ I d
-
-/-- **The levels over the surfaces `{G < s}` without the bushes.** The islands do not depend on `s`. -/
-theorem exists_level (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hinv : MapsTo (fc c) (⋃ i, K i) (⋃ i, K i)) (hcv : c ∈ ⋃ i, K i) (n : ℕ) :
-    ∃ (k' : ℕ) (I : Fin k' → Set ℂ) (b : Fin k' → Fin k), k' ≤ 2 ^ n * k ∧ ∀ (s : ℝ) (P : ℂ → ℂ), 0 < s → Dom (surface c K s) P → ∃ (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ), Level (Homeomorph.refl ℂ) c (surface c K s) P K n I b P' Pa' := by
-  classical
-  obtain ⟨k', I, b, hk, hk', hI, hId, hfib⟩ := exists_islands_iterate (c := c) hK hKc hKf hKn hKd n
-  refine ⟨k', I, b, hk', fun s P hs hP => ?_⟩
-  have hG0 : ∀ z ∈ MLC.Quadratic.K c, green_function c z = 0 := fun z hz => (green_function_eq_zero_iff_mem_K c z).2 hz
-  have h2r : (0 : ℝ) < 2 ^ n := by positivity
-  have hs' : 0 < s / 2 ^ n := div_pos hs h2r
-  have hIs : ∀ a, I a ⊆ {z | green_function c z < s / 2 ^ n} := fun a z hz => by
-    have h1 := hG0 _ (hKJ _ ((hI a).2.2.2.2 hz))
-    rw [green_iterate] at h1
-    show green_function c z < s / 2 ^ n
-    rw [(mul_eq_zero.1 h1).resolve_left h2r.ne']; exact hs'
-  have hIU : ∀ z, (fc c)^[n] z ∈ ⋃ i, K i ↔ z ∈ ⋃ a, I a := fun z => by
-    constructor
-    · intro h
-      obtain ⟨i, hi⟩ := mem_iUnion.1 h
-      obtain ⟨a, -, ha⟩ := hfib i z hi
-      exact mem_iUnion.2 ⟨a, ha⟩
-    · intro h
-      obtain ⟨a, ha⟩ := mem_iUnion.1 h
-      exact mem_iUnion.2 ⟨b a, (hI a).2.2.2.2 ha⟩
-  have hpre : (fc c)^[n] ⁻¹' surface c K s = surface c I (s / 2 ^ n) := by
-    ext z
-    show (green_function c ((fc c)^[n] z) < s ∧ (fc c)^[n] z ∉ ⋃ i, K i) ↔ (green_function c z < s / 2 ^ n ∧ z ∉ ⋃ a, I a)
-    rw [hIU, green_iterate, lt_div_iff₀' h2r]
-  obtain ⟨z₀', Pa', H'⟩ := holedDomain_green hc (h3.trans hk) (fun a => (hI a).1) (fun a => (hI a).2.1) (fun a => (hI a).2.2.1) (fun a => (hI a).2.2.2.1) hId hs' hIs
-  have hinvn : ∀ n, MapsTo (fc c)^[n] (⋃ i, K i) (⋃ i, K i) := fun n => hinv.iterate n
-  obtain ⟨e1, e2, e3, e4⟩ : Differentiable ℂ (fc c)^[n] ∧ (∀ y, (fc c)^[n] y ∈ surface c K s → deriv (fc c)^[n] y ≠ 0) ∧ IsCoveringMapOn (fc c)^[n] (surface c K s) ∧ (fc c)^[n] ⁻¹' surface c K s ⊆ surface c K s := by
-    have hfc0 : fc c 0 = c := by rw [fc_eq]; ring
-    have horb : ∀ j, 1 ≤ j → (fc c)^[j] 0 ∈ ⋃ i, K i := fun j hj => by
-      obtain ⟨n, rfl⟩ : ∃ n, j = n + 1 := ⟨j - 1, by omega⟩
-      rw [Function.iterate_succ_apply, hfc0]; exact hinvn n hcv
-    refine ⟨(differentiable_fc c).iterate n, fun y hy h0 => ?_, isCoveringMapOn_iterate c n (isOpen_surface (c := c) hK s) fun j hj _ h => h.2 (horb j hj), fun z hz => ⟨?_, fun h => hz.2 (hinvn n h)⟩⟩
-    · obtain ⟨j, hj, h1⟩ := (Research.WDY.deriv_iterate_fc_eq_zero_iff c n y).1 h0
-      have h2 : (fc c)^[n] y = (fc c)^[n - j] 0 := by rw [← h1, ← Function.iterate_add_apply]; congr 2; omega
-      exact hy.2 (h2 ▸ horb (n - j) (by omega))
-    · have h1 : green_function c ((fc c)^[n] z) < s := hz.1
-      rw [green_iterate] at h1
-      have h2 : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
-      show green_function c z < s
-      nlinarith [green_function_nonneg c z]
-  have hsurj : Function.Surjective (fc c)^[n] := (show Function.Surjective (fc c) from fun w => exists_fc_eq c w).iterate n
-  obtain ⟨P', h1, h2⟩ := exists_cover_preimage hP e1 hsurj e2 e3 e4
-  rw [← hpre] at H'
-  exact ⟨P', Pa', ⟨_, _, H'⟩, ⟨H'.isOpen, H'.connY, h1⟩, h2, fun a => (hI a).2.2.2.2, hfib⟩
 
 end
 

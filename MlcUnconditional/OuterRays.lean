@@ -391,24 +391,6 @@ theorem exists_rayTo [Finite α] (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) �
     · filter_upwards [Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with s hs using hsu ⟨hs.1, hs.2.le⟩
   exact (show Tendsto _ _ _ from hrt.lim x hx).comp h1
 
-/-- **The stable system of a primitive level, with a ray at every small Julia set.** -/
-theorem exists_stable_rays {c : ℂ} (hc : c ∈ MLC.Quadratic.MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i, IsCompact (K i)) (hKc : ∀ i, IsPreconnected (K i)) (hKf : ∀ i, IsPreconnected (K i)ᶜ) (hKn : ∀ i, (K i).Nontrivial) (hKd : ∀ i j, i ≠ j → Disjoint (K i) (K j))
-    (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (hcv : c ∈ ⋃ i, K i) {next : Fin k → Fin k} (himg : ∀ i, MLC.Quadratic.fc c '' K i = K (next i)) (horb : ∀ i j, ∃ n, next^[n] i = j) (hprim : ∀ i, c ∈ K (next i) → MLC.Quadratic.fc c ⁻¹' K (next i) ⊆ K i) :
-    ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
-      ∀ M : ℕ → ENNReal, (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError ≤ M 0 → (∀ t, (54 * k : ℕ) * (M t + ENNReal.ofReal (81 * Real.pi)) + ENNReal.ofReal classError ≤ M (t + 1)) → Monotone M →
-        ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), IsWideSystem c K P₀ Pa t (M t) q L N xs ys ∧
-          ∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R := by
-  obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := exists_stable_reach hc h3 hK hKc hKf hKn hKd hKJ hcv himg horb hprim
-  refine ⟨P₀, P₁, Pa, l, S, hR, fun M h0 h1 h2 => ?_⟩
-  obtain ⟨t, ht, n, q, L, N, xs, ys, a1, a6⟩ := h M h0 h1 h2
-  refine ⟨t, ht, n, q, L, N, xs, ys, a1, fun i => ?_⟩
-  -- the points near a small Julia set are in the surface
-  have hsub : K i ⊆ {z | green_function c z < 1} := fun z hz => by
-    show green_function c z < 1
-    rw [(green_function_eq_zero_iff_mem_K c z).2 (hKJ i hz)]; exact one_pos
-  obtain ⟨ε, hε, h3⟩ := (hK i).exists_thickening_subset_open (isOpen_lt (MLC.Quadratic.continuous_green_function c) continuous_const) hsub
-  exact exists_rayTo S a1.arcs a1.marks i hε (fun y hy hyK => ⟨h3 ((mem_thickening_iff_infDist_lt (hKn i).nonempty).2 hy), hyK⟩) (a6 i)
-
 end
 
 end MLC.Waves

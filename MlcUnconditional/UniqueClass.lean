@@ -1,3 +1,4 @@
+import MlcUnconditional.StableReach
 import MlcUnconditional.OuterRays
 import MlcUnconditional.LoopCount
 
@@ -152,14 +153,14 @@ theorem no_loop_of_reach (S : HoleSystem Y (Fin.cons B K : Fin (k + 1) → Set �
 
 namespace IsWideSystem
 
-variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {t n : ℕ} {M : ℝ≥0∞} {q : Fin n → Fin k × Fin k × (ℝ → ℂ)} {L N : Fin n → Seg} {xs ys : Fin n → ℝ} (W : IsWideSystem c K P₀ Pa t M q L N xs ys) (S : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀)
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {Δ Γ : Set ℂ} {t n : ℕ} {M : ℝ≥0∞} {q : Fin n → Fin k × Fin k × (ℝ → ℂ)} {L N : Fin n → Seg} {xs ys : Fin n → ℝ} (W : IsWideSystem ω c Δ Γ K P₀ Pa t M q L N xs ys) (S : HoleSystem (tsurf ω c Δ K 0) (Fin.cons Γ K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀)
 include W S
 
 /-- The marks of the perpendiculars. -/
-theorem marksOf (a : Fin n) : L a ∈ over₁ (P₀ ∘ uncayley) (withOuter c K 1) (q a).1.succ ∧ N a ∈ over₁ (P₀ ∘ uncayley) (withOuter c K 1) (q a).2.1.succ ∧ MarksOf P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (L a) (N a) := by
+theorem marksOf (a : Fin n) : L a ∈ over₁ (P₀ ∘ uncayley) (Fin.cons Γ K : Fin (k + 1) → Set ℂ) (q a).1.succ ∧ N a ∈ over₁ (P₀ ∘ uncayley) (Fin.cons Γ K : Fin (k + 1) → Set ℂ) (q a).2.1.succ ∧ MarksOf P₀ (Pa (q a).1) (Pa (q a).2.1) (arcPath P₀ xs ys a) (L a) (N a) := by
   have hI := Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)
   have hxy := (W.arcs.perp a).ne
-  have key : ∀ {i : Fin k} {x : ℝ} {A : Seg}, InMark P₀ (Pa i) x → A ∈ MLC.Waves.marks (P₀ ∘ uncayley) (range (withOuter c K 1)) → x ∈ Ioo A.a A.b → ∃ m : Moebius, Coord P₀ (Pa i) m ∧ 0 < m.r * m.s ∧ x ∈ Ioo (m.onLine 0) (m.p / m.r) ∧ A ∈ over₁ (P₀ ∘ uncayley) (withOuter c K 1) i.succ ∧ A.a = m.onLine 0 ∧ A.b = m.p / m.r := by
+  have key : ∀ {i : Fin k} {x : ℝ} {A : Seg}, InMark P₀ (Pa i) x → A ∈ MLC.Waves.marks (P₀ ∘ uncayley) (range (Fin.cons Γ K : Fin (k + 1) → Set ℂ)) → x ∈ Ioo A.a A.b → ∃ m : Moebius, Coord P₀ (Pa i) m ∧ 0 < m.r * m.s ∧ x ∈ Ioo (m.onLine 0) (m.p / m.r) ∧ A ∈ over₁ (P₀ ∘ uncayley) (Fin.cons Γ K : Fin (k + 1) → Set ℂ) i.succ ∧ A.a = m.onLine 0 ∧ A.b = m.p / m.r := by
     rintro i x A ⟨m, hm, hrs, hx⟩ hA hxA
     obtain ⟨A', hA', h1, h2⟩ := S.exists_seg (i := i.succ) (Fin.succ_ne_zero i) hm
     rw [← h1, ← h2] at hx
@@ -177,7 +178,7 @@ theorem marksOf (a : Fin n) : L a ∈ over₁ (P₀ ∘ uncayley) (withOuter c K
   · rw [rev_geodPath]
     exact begins_of_tendsto r2 (by filter_upwards [hI] with t ht using geodPath_upper hxy.symm ht) y1 ((tendsto_geodPath_zero hxy.symm).mono_right nhdsWithin_le_nhds)
 
-variable (H : HoledDomain (surface c K 1) E₀ K z₀ Pa) (hr : ∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R)
+variable (H : HoledDomain (tsurf ω c Δ K 0) E₀ K z₀ Pa) (hr : ∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R)
 include H hr
 
 /-- **The system contains no loops.** -/

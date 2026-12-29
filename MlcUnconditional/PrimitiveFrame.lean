@@ -1,4 +1,5 @@
 import MlcUnconditional.GoodWalks
+import MlcUnconditional.StableReach
 
 /-!
 # The frame of a primitive level
@@ -6,7 +7,7 @@ import MlcUnconditional.GoodWalks
 For stage 7 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 11. No code of Kurik, no result of Jaswal.
 
 * `exists_enum`: a transitive permutation of `k` elements, numbered by `ℤ / k`.
-* **`PrimCycle.exists_frame`**: the stable system of wide classes of a primitive level is invariant, and there is a cut of every order for it.
+* **`Nest.exists_frame`**: the stable system of wide classes of a primitive level is invariant, and there is a cut of every order for it.
 -/
 
 open Set Filter Topology Metric Complex MeasureTheory
@@ -48,28 +49,28 @@ theorem exists_enum {k : ℕ} {next : Fin k → Fin k} (horb : ∀ i j, ∃ n, n
     rw [zero_add, ZMod.val_zero, Function.iterate_zero_apply, hi₀] at h1
     exact h1.symm
 
-variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {Δ Γ : Set ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
 
 /-- **The frame of a primitive level.** At some time `t ≤ 27 k` the wide classes are represented by finitely many disjoint perpendiculars; this system is invariant, and for every `N` there is a cut of order `N`. -/
-theorem PrimCycle.exists_frame (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) (horb : ∀ i j, ∃ n, next^[n] i = j) :
-    ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (surface c K 1) (K i) (Pa i)) ∧
+theorem Nest.exists_frame (H : Nest ω c Δ Γ K next) :
+    ∃ (P₀ P₁ : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (l : Fin (k + 1) → ℝ), HoleSystem (tsurf ω c Δ K 0) (Fin.cons Γ K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀ ∧ (∀ i, RingCov (tsurf ω c Δ K 0) (K i) (Pa i)) ∧
       ∀ M : ℕ → ℝ≥0∞, (27 * k + 1 : ℕ) * ENNReal.ofReal (81 * Real.pi) + ENNReal.ofReal classError ≤ M 0 → (∀ t, (54 * k : ℕ) * (M t + ENNReal.ofReal (81 * Real.pi)) + ENNReal.ofReal classError ≤ M (t + 1)) → Monotone M →
-        ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), IsWideSystem c K P₀ Pa t (M t) q L N xs ys ∧
+        ∃ t ≤ 27 * k, ∃ (n : ℕ) (q : Fin n → Fin k × Fin k × (ℝ → ℂ)) (L N : Fin n → Seg) (xs ys : Fin n → ℝ), IsWideSystem ω c Δ Γ K P₀ Pa t (M t) q L N xs ys ∧
           (∀ i, ∃ R, RayTo (K i) (outer (sysSet (P₀ ∘ uncayley) K xs ys)) R) ∧
-          ∀ N₀ : ℕ, ∃ (E : Set ℂ) (U : Bool → Set ℂ) (e : ZMod k → Fin k), Frame (Homeomorph.refl ℂ) c (surface c K 1) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e := by
-  obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := exists_stable_rays hc h3 H.compact H.conn H.full H.nontrivial H.disj hKJ H.crit H.image horb H.prim
+          ∀ N₀ : ℕ, ∃ (E : Set ℂ) (U : Bool → Set ℂ) (e : ZMod k → Fin k), Frame ω c (tsurf ω c Δ K 0) P₀ K Pa next xs ys (fun a => (q a).1) (fun a => (q a).2.1) E N₀ U e := by
+  obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := H.exists_stable_rays
   refine ⟨P₀, P₁, Pa, l, S, hR, fun M h0 h1 h2 => ?_⟩
   obtain ⟨t, ht, n, q, L, N, xs, ys, a1, a7⟩ := h M h0 h1 h2
   refine ⟨t, ht, n, q, L, N, xs, ys, a1, a7, fun N₀ => ?_⟩
   have a2 := a1.arcs
-  obtain ⟨E, U, D⟩ := H.exists_cut (F := sysSet (P₀ ∘ uncayley) K xs ys) subset_union_left a7 N₀
-  obtain ⟨i₁, hi₁⟩ := mem_iUnion.1 H.crit
-  obtain ⟨e, e1, e2, e3⟩ := exists_enum horb i₁
-  have hP : Dom (surface c K 1) P₀ := S.dom
+  obtain ⟨E, U, D⟩ := H.cyc.exists_cut (F := sysSet (P₀ ∘ uncayley) K xs ys) subset_union_left a7 N₀
+  obtain ⟨i₁, hi₁⟩ := mem_iUnion.1 H.cyc.crit
+  obtain ⟨e, e1, e2, e3⟩ := exists_enum H.orb i₁
+  have hP : Dom (tsurf ω c Δ K 0) P₀ := S.dom
   obtain ⟨q1, q2, -, -⟩ := hP.cov.halfPlane
-  refine ⟨E, U, e, H, hP, fun i => disjoint_left.2 fun z hz hz' => hz'.2 (mem_iUnion.2 ⟨i, hz⟩), hR, a1.inv, fun a => (a2.perp a).ne, fun a => isPath_geodPath q1.continuousOn q2 (a2.perp a).ne (a2.first a) (a2.second a), D, fun m => ?_, e1, e2, by rw [e3]; exact hi₁⟩
-  obtain ⟨k', I, b, -, hL⟩ := exists_level hc h3 H.compact H.conn H.full H.nontrivial H.disj hKJ H.mapsTo H.crit m
-  obtain ⟨P', Pa', hL⟩ := hL 1 P₀ one_pos hP
+  refine ⟨E, U, e, H.cyc, hP, fun i => disjoint_left.2 fun z hz hz' => hz'.2 (mem_iUnion.2 ⟨i, hz⟩), hR, a1.inv, fun a => (a2.perp a).ne, fun a => isPath_geodPath q1.continuousOn q2 (a2.perp a).ne (a2.first a) (a2.second a), D, fun m => ?_, e1, e2, by rw [e3]; exact hi₁⟩
+  obtain ⟨k', I, b, -, -, -, -, -, -, -, hL⟩ := H.exists_level m
+  obtain ⟨P', Pa', hL⟩ := hL 0 P₀ hP
   exact ⟨k', I, b, P', Pa', hL⟩
 
 end

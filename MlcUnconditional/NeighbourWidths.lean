@@ -1,6 +1,5 @@
 import MlcUnconditional.CompareCovers
 import MlcUnconditional.PrimitiveTheorem
-import MlcUnconditional.AmplificationDynamics
 
 /-!
 # The annular widths of the bushes of a primitive level
@@ -8,7 +7,7 @@ import MlcUnconditional.AmplificationDynamics
 For stage 7 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 12, "Comparison of annular covers". No code of Kurik, no result of Jaswal.
 
 * `near_preimage`: points whose images are near a compact set are near its preimage.
-* `exists_root_cover`: the square root `S` of `Q - c`, where `Q` is the annular covering at the bush `K (next i)`; near `(0, ∞)` its values are near `K i`.
+* `Nest.exists_root_cover`: the lift `S` of `Q` under the fold, where `Q` is the annular covering at the bush `K (next i)`; near `(0, ∞)` its values are near `K i`.
 * `gen_next`: `l i ≤ l (next i)`, or `l i ≤ l (next i) ^ 2` if `c` is in `K (next i)`; here `l i` generates the dilations of the annular covering at `K i`.
 * **`gen_all`**: `l i ≤ l j ^ 2` for all `i`, `j`.
 -/
@@ -22,43 +21,35 @@ open MLC.Tiles MLC.Quadratic
 
 noncomputable section
 
-variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {Δ Γ : Set ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
 
 /-- **Points whose images are near a compact set are near its preimage.** -/
-lemma near_preimage {C : Set ℂ} (hC : IsCompact C) (hCn : C.Nonempty) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ w, infDist (fc c w) C < δ → infDist w (fc c ⁻¹' C) < ε := by
-  have hfc := continuous_fc' c
-  have hpn : (fc c ⁻¹' C).Nonempty := by
+lemma near_preimage {C : Set ℂ} (hC : IsCompact C) (hCn : C.Nonempty) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ w, infDist (fold ω c w) C < δ → infDist w (fold ω c ⁻¹' C) < ε := by
+  have hfc := continuous_fold (ω := ω) (c := c)
+  have hpn : (fold ω c ⁻¹' C).Nonempty := by
     obtain ⟨y, hy⟩ := hCn
-    obtain ⟨z, rfl⟩ := exists_fc_eq c y
+    obtain ⟨z, rfl⟩ := exists_fold_eq (ω := ω) (c := c) y
     exact ⟨z, hy⟩
   have hcth : IsCompact (cthickening 1 C) := hC.cthickening
   have hth : ∀ {y : ℂ}, infDist y C ≤ 1 → y ∈ cthickening 1 C := fun h => by
     rw [mem_cthickening_iff, ENNReal.le_ofReal_iff_toReal_le (infEDist_ne_top hCn) zero_le_one]; exact h
-  set A : Set ℂ := fc c ⁻¹' cthickening 1 C ∩ {w | ε ≤ infDist w (fc c ⁻¹' C)} with hA
-  have hAc : IsCompact A := (MLC.Covering.isCompact_preimage_fc hcth).inter_right (isClosed_le continuous_const (continuous_infDist_pt _))
+  set A : Set ℂ := fold ω c ⁻¹' cthickening 1 C ∩ {w | ε ≤ infDist w (fold ω c ⁻¹' C)} with hA
+  have hAc : IsCompact A := (isCompact_preimage_fold hcth).inter_right (isClosed_le continuous_const (continuous_infDist_pt _))
   rcases A.eq_empty_or_nonempty with h0 | h0
   · refine ⟨1, one_pos, fun w hw => ?_⟩
     by_contra h
     have : w ∈ A := ⟨hth hw.le, not_lt.1 h⟩
     rw [h0] at this; exact this
   · obtain ⟨a, ha, hmin⟩ := hAc.exists_isMinOn h0 ((continuous_infDist_pt C).comp hfc).continuousOn
-    have hpos : 0 < infDist (fc c a) C := by
+    have hpos : 0 < infDist (fold ω c a) C := by
       refine lt_of_le_of_ne infDist_nonneg fun h => ?_
-      have h1 : fc c a ∈ C := (hC.isClosed.mem_iff_infDist_zero hCn).2 h.symm
-      have h2 : ε ≤ infDist a (fc c ⁻¹' C) := ha.2
-      rw [infDist_zero_of_mem (show a ∈ fc c ⁻¹' C from h1)] at h2; linarith
-    refine ⟨min 1 (infDist (fc c a) C), lt_min one_pos hpos, fun w hw => ?_⟩
+      have h1 : fold ω c a ∈ C := (hC.isClosed.mem_iff_infDist_zero hCn).2 h.symm
+      have h2 : ε ≤ infDist a (fold ω c ⁻¹' C) := ha.2
+      rw [infDist_zero_of_mem (show a ∈ fold ω c ⁻¹' C from h1)] at h2; linarith
+    refine ⟨min 1 (infDist (fold ω c a) C), lt_min one_pos hpos, fun w hw => ?_⟩
     by_contra h
     have h1 : w ∈ A := ⟨hth (hw.trans_le (min_le_left _ _)).le, not_lt.1 h⟩
     exact absurd (hmin h1) (not_le.2 (hw.trans_le (min_le_right _ _)))
-
-/-- The preimages of the surface are in the surface. -/
-lemma PrimCycle.mem_surface (H : PrimCycle (Homeomorph.refl ℂ) c K next) {w : ℂ} (hw : fc c w ∈ surface c K 1) : w ∈ surface c K 1 := by
-  refine ⟨?_, fun h => hw.2 (H.mapsTo h)⟩
-  have h1 : green_function c (fc c w) < 1 := hw.1
-  rw [green_function_functional_eq] at h1
-  show green_function c w < 1
-  linarith
 
 lemma low_preconnected {θ : ℝ} : IsPreconnected {z | z ∈ upper ∧ arg z < θ} := by
   have e : (dilation (one_pos : (0 : ℝ) < 1)).onPlane = fun z => z := funext fun z => by rw [dilation_onPlane, ofReal_one, one_mul]
@@ -69,134 +60,132 @@ lemma low_nonempty {θ : ℝ} (hθ : 0 < θ) : ∃ z ∈ upper, arg z < θ := by
   obtain ⟨_, ⟨z, hz, -⟩⟩ := sector_nonempty (dilation (one_pos : (0 : ℝ) < 1)) hθ
   exact ⟨z, hz⟩
 
-/-- The preimage of a bush under the polynomial. -/
-lemma PrimCycle.preimage_fc (H : PrimCycle (Homeomorph.refl ℂ) c K next) (i : Fin k) : fc c ⁻¹' K (next i) = K i ∪ (fun z => -z) '' K i := H.preimage i
-
-/-- If the critical value is not in the bush `K (next i)`, the bush `K i` and its negative are disjoint. -/
-lemma PrimCycle.disjoint_neg (H : PrimCycle (Homeomorph.refl ℂ) c K next) {i : Fin k} (hc : c ∉ K (next i)) : Disjoint (K i) ((fun z => -z) '' K i) := by
-  have hng : (fun z => -z) '' K i = K i ∨ Disjoint (K i) ((fun z => -z) '' K i) := H.neg_or i
-  refine hng.resolve_left fun h => ?_
+/-- If the critical value is not in the bush `K (next i)`, the bush `K i` and its image under the involution are disjoint. -/
+lemma PrimCycle.disjoint_neg (H : PrimCycle ω c K next) {i : Fin k} (hc : c ∉ K (next i)) : Disjoint (K i) (foldNeg ω '' K i) := by
+  refine (H.neg_or i).resolve_left fun h => ?_
   obtain ⟨I, h1, h2, h3⟩ := exists_two_islands (H.compact (next i)) (H.conn _) (H.full _) hc
-  have h4 := H.preimage_fc i
-  rw [h, union_self, h3] at h4
+  have h4 : fc c ⁻¹' K (next i) = ω '' K i := by
+    have h5 := H.preimage i
+    rw [h, union_self, preimage_fold] at h5
+    rw [← h5, image_image]; simp
+  rw [h3] at h4
   have hne : ∀ σ, (I σ).Nonempty := fun σ => by
     have : (fc c '' I σ).Nonempty := (h1 σ).2.2.2.1 ▸ H.nonempty _
     exact this.of_image
-  have h5 : IsPreconnected (I true ∪ I false) := h4 ▸ H.conn i
+  have h5 : IsPreconnected (I true ∪ I false) := h4 ▸ (H.conn i).image _ ω.continuous.continuousOn
   obtain ⟨z, -, hz⟩ := isPreconnected_closed_iff.1 h5 _ _ (h1 true).1.isClosed (h1 false).1.isClosed subset_rfl (by
     obtain ⟨x, hx⟩ := hne true; exact ⟨x, .inl hx, hx⟩) (by obtain ⟨x, hx⟩ := hne false; exact ⟨x, .inr hx, hx⟩)
   exact disjoint_left.1 h2 hz.1 hz.2
 
+/-- `S` goes to the set `A` near the positive half line. -/
+def NearAt (S : ℂ → ℂ) (A : Set ℂ) : Prop := ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) A < ε
+
+/-- A continuous map of `A` to `B` takes maps that go to `A` to maps that go to `B`. -/
+lemma NearAt.comp {S g : ℂ → ℂ} {A B : Set ℂ} (h : NearAt S A) (hA : IsCompact A) (hAn : A.Nonempty) (hg : Continuous g) (hAB : g '' A ⊆ B) (hBn : B.Nonempty) : NearAt (fun z => g (S z)) B := fun ε hε => by
+  obtain ⟨δ, hδ, h1⟩ := hA.exists_thickening_subset_open ((isOpen_thickening (δ := ε) (E := B)).preimage hg) fun x hx => self_subset_thickening hε _ (hAB ⟨x, hx, rfl⟩)
+  obtain ⟨θ, hθ, h2⟩ := h δ hδ
+  exact ⟨θ, hθ, fun z hz hza => (mem_thickening_iff_infDist_lt hBn).1 (h1 ((mem_thickening_iff_infDist_lt hAn).2 (h2 z hz hza)))⟩
+
+lemma NearAt.not_both {S : ℂ → ℂ} {A B : Set ℂ} (h : NearAt S A) (h' : NearAt S B) (hA : IsCompact A) (hAn : A.Nonempty) (hB : IsCompact B) (hBn : B.Nonempty) : ¬ Disjoint A B := fun hd => by
+  obtain ⟨d, hd0, hdd⟩ := hd.exists_thickenings hA hB.isClosed
+  obtain ⟨θ, hθ, h1⟩ := h d hd0
+  obtain ⟨θ', hθ', h2⟩ := h' d hd0
+  obtain ⟨z, hz, hza⟩ := low_nonempty (lt_min hθ hθ')
+  exact disjoint_left.1 hdd ((mem_thickening_iff_infDist_lt hAn).2 (h1 z hz (hza.trans_le (min_le_left _ _)))) ((mem_thickening_iff_infDist_lt hBn).2 (h2 z hz (hza.trans_le (min_le_right _ _))))
+
+/-- A continuous map that goes to the union of two disjoint compact sets goes to one of them. -/
+lemma NearAt.or {S : ℂ → ℂ} {A B : Set ℂ} (hS : ContinuousOn S upper) (h : NearAt S (A ∪ B)) (hA : IsCompact A) (hAn : A.Nonempty) (hB : IsCompact B) (hBn : B.Nonempty) (hd : Disjoint A B) : NearAt S A ∨ NearAt S B := by
+  obtain ⟨d, hd0, hdd⟩ := hd.exists_thickenings hA hB.isClosed
+  have hu : ∀ {ε : ℝ} {w : ℂ}, infDist w (A ∪ B) < ε → w ∈ thickening ε A ∨ w ∈ thickening ε B := fun {ε w} h => by
+    have h1 : w ∈ thickening ε (A ∪ B) := (mem_thickening_iff_infDist_lt (hAn.mono subset_union_left)).2 h
+    rw [thickening_union] at h1; exact h1
+  obtain ⟨θ₁, hθ₁, h1⟩ := h d hd0
+  have hside := (low_preconnected.image S (hS.mono fun z hz => hz.1)).subset_or_subset isOpen_thickening isOpen_thickening hdd (by
+    rintro _ ⟨z, hz, rfl⟩; exact hu (h1 z hz.1 hz.2))
+  refine hside.imp (fun hs ε hε => ?_) fun hs ε hε => ?_ <;> obtain ⟨θ, hθ, h2⟩ := h (min ε d) (lt_min hε hd0) <;> refine ⟨min θ θ₁, lt_min hθ hθ₁, fun z hz hza => ?_⟩ <;> have h3 := hs ⟨z, ⟨hz, hza.trans_le (min_le_right _ _)⟩, rfl⟩ <;> have h4 := hu (h2 z hz (hza.trans_le (min_le_left _ _)))
+  · exact ((mem_thickening_iff_infDist_lt hAn).1 (h4.resolve_right fun h5 => disjoint_left.1 hdd h3 (thickening_mono (min_le_right _ _) _ h5))).trans_le (min_le_left _ _)
+  · exact ((mem_thickening_iff_infDist_lt hBn).1 (h4.resolve_left fun h5 => disjoint_left.1 hdd (thickening_mono (min_le_right _ _) _ h5) h3)).trans_le (min_le_left _ _)
+
 variable {Q : ℂ → ℂ} {l : ℝ}
 
+/-- Two lifts of the annular covering that differ by a dilation: the involution is constant. -/
+lemma lift_dil_or {S : ℂ → ℂ} (hS : ContinuousOn S upper) {R : ℂ → ℂ} (hfS : ∀ z ∈ upper, fold ω c (S z) = R z) (hRc : ∀ z ∈ upper, R z ≠ c) (hl0 : 0 < l) (hRl : ∀ z ∈ upper, R (l * z) = R z) : (∀ z ∈ upper, S (l * z) = S z) ∨ ∀ z ∈ upper, S (l * z) = foldNeg ω (S z) := by
+  have hdm : ∀ z ∈ upper, (l : ℂ) * z ∈ upper := fun z hz => dil_mem hl0 hz
+  have h1 := (convex_halfSpace_im_gt 0).isPreconnected.eq_or_eq_neg_of_sq_eq (S := upper) (f := fun z => ω (S (l * z))) (g := fun z => ω (S z)) (ω.continuous.comp_continuousOn (hS.comp (by fun_prop) hdm)) (ω.continuous.comp_continuousOn hS) (fun z hz => by
+    have h2 : fold ω c (S (l * z)) = fold ω c (S z) := by rw [hfS _ (hdm z hz), hfS z hz, hRl z hz]
+    rw [fold, fold, fc_eq, fc_eq, add_left_inj] at h2; exact h2) (fun {z} hz h => hRc z hz (by rw [← hfS z hz, fold, h, fc_eq]; ring))
+  refine h1.imp (fun h z hz => ω.injective (h hz)) fun h z hz => ?_
+  have h3 : ω (S (l * z)) = -ω (S z) := h hz
+  rw [foldNeg, ← h3, ω.symm_apply_apply]
+
 /-- **The square root of the annular covering.** -/
-theorem exists_root_cover (H : PrimCycle (Homeomorph.refl ℂ) c K next) {i : Fin k} (hQ : IsDiscCov Q (ball 0 1) (surface c K 1)) (hl : RingEnd (Q ∘ uncayley) (surface c K 1) (K (next i)) l) :
-    ∃ S : ℂ → ℂ, DifferentiableOn ℂ S upper ∧ MapsTo S upper (surface c K 1) ∧ (∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) (K i) < ε) ∧ (∀ z ∈ upper, S (((l ^ 2 : ℝ) : ℂ) * z) = S z) ∧ (c ∉ K (next i) → ∀ z ∈ upper, S (l * z) = S z) := by
+theorem Nest.exists_root_cover (H : Nest ω c Δ Γ K next) {i : Fin k} (hQ : IsDiscCov Q (ball 0 1) (tsurf ω c Δ K 0)) (hl : RingEnd (Q ∘ uncayley) (tsurf ω c Δ K 0) (K (next i)) l) :
+    ∃ S : ℂ → ℂ, DifferentiableOn ℂ S upper ∧ MapsTo S upper (tsurf ω c Δ K 0) ∧ NearAt S (K i) ∧ (∀ z ∈ upper, S (((l ^ 2 : ℝ) : ℂ) * z) = S z) ∧ (c ∉ K (next i) → ∀ z ∈ upper, S (l * z) = S z) := by
   have hl0 : 0 < l := one_pos.trans hl.one_lt
   have hRd : DifferentiableOn ℂ (Q ∘ uncayley) upper := hQ.halfPlane.1
-  have hRm : MapsTo (Q ∘ uncayley) upper (surface c K 1) := hQ.halfPlane.2.1
+  have hRm : MapsTo (Q ∘ uncayley) upper (tsurf ω c Δ K 0) := hQ.halfPlane.2.1
+  have hRc : ∀ z ∈ upper, (Q ∘ uncayley) z ≠ c := fun z hz h => (hRm hz).2 (h ▸ H.cyc.crit)
   have hsc : IsSimplyConnected upper := MLC.Foundations.Riem.isSimplyConnected_of_convex (convex_halfSpace_im_gt 0) ⟨I, by simp [upper]⟩
-  have hne0 : ∀ z ∈ upper, (Q ∘ uncayley) z - c ≠ 0 := fun z hz h => (hRm hz).2 (by rw [sub_eq_zero.1 h]; exact H.crit)
-  obtain ⟨S, s1, s2⟩ := MLC.Foundations.Riem.exists_sqrt_of_isSimplyConnected isOpen_upper hsc (hRd.sub_const c) hne0
-  have s3 : ∀ z ∈ upper, fc c (S z) = (Q ∘ uncayley) z := fun z hz => by rw [fc_eq, s2 z hz]; ring
-  have s4 : ∀ z ∈ upper, S z ≠ 0 := fun z hz h => hne0 z hz (by rw [← s2 z hz, h]; ring)
+  have hWo : IsOpen (fold ω c ⁻¹' tsurf ω c Δ K 0) := (H.isOpen_surf 0).preimage continuous_fold
+  have hωW : DifferentiableOn ℂ ω (fold ω c ⁻¹' tsurf ω c Δ K 0) := H.holo_pre 0 0
+  have hWY : fold ω c ⁻¹' tsurf ω c Δ K 0 ⊆ tsurf ω c Δ K 0 := fun z hz => ⟨H.tower.sub hz.1, fun h => hz.2 (H.cyc.mapsTo h)⟩
   have hdm : ∀ {z : ℂ}, z ∈ upper → (l : ℂ) * z ∈ upper := fun hz => dil_mem hl0 hz
-  -- the sign is constant
-  have s5 : (∀ z ∈ upper, S (l * z) = S z) ∨ ∀ z ∈ upper, S (l * z) = -S z := by
-    have h1 : ∀ z ∈ upper, S (l * z) = S z ∨ S (l * z) = -S z := fun z hz => sq_eq_sq_iff_eq_or_eq_neg.1 (by rw [s2 _ (hdm hz), s2 z hz]; exact congrArg (· - c) (hl.dil z hz))
-    set f : ℂ → ℂ := fun z => S (l * z) / S z with hf
-    have hfc : ContinuousOn f upper := (s1.continuousOn.comp (by fun_prop) fun z hz => hdm hz).div s1.continuousOn s4
-    have hconn : IsPreconnected (f '' upper) := (convex_halfSpace_im_gt 0).isPreconnected.image f hfc
-    have hsub : f '' upper ⊆ {1} ∪ {-1} := by
-      rintro _ ⟨z, hz, rfl⟩
-      rcases h1 z hz with h | h
-      · exact .inl (by show S (l * z) / S z = 1; rw [h, div_self (s4 z hz)])
-      · exact .inr (by show S (l * z) / S z = -1; rw [h, neg_div, div_self (s4 z hz)])
-    have hd : Disjoint ({1} : Set ℂ) {-1} := by rw [disjoint_singleton]; norm_num
-    have hd' := isPreconnected_closed_iff.1 hconn {1} {-1} isClosed_singleton isClosed_singleton hsub
-    by_cases h2 : (f '' upper ∩ {1}).Nonempty
-    · left; intro z hz
-      rcases hsub ⟨z, hz, rfl⟩ with h | h
-      · exact (div_eq_one_iff_eq (s4 z hz)).1 h
-      · obtain ⟨y, -, hy⟩ := hd' h2 ⟨_, ⟨z, hz, rfl⟩, h⟩
-        exact absurd hy.2 (disjoint_left.1 hd hy.1)
-    · right; intro z hz
-      exact (h1 z hz).resolve_left fun h => h2 ⟨1, ⟨z, hz, by show S (l * z) / S z = 1; rw [h, div_self (s4 z hz)]⟩, rfl⟩
-  have s6 : ∀ z ∈ upper, S (((l ^ 2 : ℝ) : ℂ) * z) = S z := fun z hz => by
-    have e : ((l ^ 2 : ℝ) : ℂ) * z = l * (l * z) := by push_cast; ring
-    rw [e]
-    rcases s5 with h | h
-    · rw [h _ (hdm hz), h z hz]
-    · rw [h _ (hdm hz), h z hz, neg_neg]
-  -- near the ray the values are near the preimage of the bush
-  have s7 : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) (fc c ⁻¹' K (next i)) < ε := fun ε hε => by
-    obtain ⟨δ, hδ, h1⟩ := near_preimage (c := c) (H.compact (next i)) (H.nonempty _) hε
+  -- every root is a holomorphic lift
+  have hroot : ∀ s : ℂ → ℂ, DifferentiableOn ℂ s upper → (∀ z ∈ upper, s z ^ 2 = (Q ∘ uncayley) z - c) → DifferentiableOn ℂ (fun z => ω.symm (s z)) upper ∧ ∀ z ∈ upper, fold ω c (ω.symm (s z)) = (Q ∘ uncayley) z := fun s s1 s2 => by
+    have h1 : ∀ z ∈ upper, fold ω c (ω.symm (s z)) = (Q ∘ uncayley) z := fun z hz => by rw [fold, ω.apply_symm_apply, fc_eq, s2 z hz]; ring
+    refine ⟨fun z hz => ?_, h1⟩
+    have h3 := (hasDerivAt_symm hWo hωW (show ω.symm (s z) ∈ fold ω c ⁻¹' tsurf ω c Δ K 0 by show fold ω c (ω.symm (s z)) ∈ tsurf ω c Δ K 0; rw [h1 z hz]; exact hRm hz)).2
+    rw [ω.apply_symm_apply] at h3
+    exact (h3.comp z (s1.differentiableAt (isOpen_upper.mem_nhds hz)).hasDerivAt).differentiableAt.differentiableWithinAt
+  have hnear : ∀ S : ℂ → ℂ, (∀ z ∈ upper, fold ω c (S z) = (Q ∘ uncayley) z) → NearAt S (fold ω c ⁻¹' K (next i)) := fun S h ε hε => by
+    obtain ⟨δ, hδ, h1⟩ := near_preimage (ω := ω) (c := c) (H.cyc.compact (next i)) (H.cyc.nonempty _) hε
     obtain ⟨θ, hθ, h2⟩ := exists_low_near hl hδ
-    exact ⟨θ, hθ, fun z hz hza => h1 _ (by rw [s3 z hz]; exact h2 z hz hza)⟩
-  have hmem : ∀ {S' : ℂ → ℂ}, (∀ z ∈ upper, fc c (S' z) = (Q ∘ uncayley) z) → MapsTo S' upper (surface c K 1) := fun h z hz => H.mem_surface (by rw [h z hz]; exact hRm hz)
-  by_cases hc : c ∈ K (next i)
-  · have e : fc c ⁻¹' K (next i) = K i := (H.prim i hc).antisymm fun z hz => H.image i ▸ mem_image_of_mem _ hz
-    rw [e] at s7
-    exact ⟨S, s1, hmem s3, s7, s6, fun h => absurd hc h⟩
-  -- two islands
-  have hd := H.disjoint_neg hc
-  set K' : Set ℂ := (fun z => -z) '' K i with hK'
-  have hKc' : IsCompact K' := (H.compact i).image continuous_neg
-  have hKn' : K'.Nonempty := (H.nonempty i).image _
-  obtain ⟨d, hd0, hdd⟩ := hd.exists_thickenings (H.compact i) hKc'.isClosed
-  have hu : ∀ {ε : ℝ} {w : ℂ}, infDist w (fc c ⁻¹' K (next i)) < ε → infDist w (K i) < ε ∨ infDist w K' < ε := fun {ε w} h => by
-    rw [H.preimage_fc i] at h
-    obtain ⟨y, hy, hyw⟩ := (infDist_lt_iff ((H.nonempty i).mono subset_union_left)).1 h
-    rcases hy with hy | hy
-    · exact .inl ((infDist_le_dist_of_mem hy).trans_lt hyw)
-    · exact .inr ((infDist_le_dist_of_mem hy).trans_lt hyw)
-  obtain ⟨θ₁, hθ₁, h1⟩ := s7 d hd0
-  have hside : S '' {z | z ∈ upper ∧ arg z < θ₁} ⊆ thickening d (K i) ∨ S '' {z | z ∈ upper ∧ arg z < θ₁} ⊆ thickening d K' := by
-    refine (low_preconnected.image S (s1.continuousOn.mono fun z hz => hz.1)).subset_or_subset isOpen_thickening isOpen_thickening hdd ?_
-    rintro _ ⟨z, hz, rfl⟩
-    exact (hu (h1 z hz.1 hz.2)).imp (fun h => (mem_thickening_iff_infDist_lt (H.nonempty i)).2 h) fun h => (mem_thickening_iff_infDist_lt hKn').2 h
-  -- a root with values near `K i`
-  have key : ∀ S' : ℂ → ℂ, DifferentiableOn ℂ S' upper → (∀ z ∈ upper, fc c (S' z) = (Q ∘ uncayley) z) → (∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S' z) (fc c ⁻¹' K (next i)) < ε) → (∀ z ∈ upper, S' (((l ^ 2 : ℝ) : ℂ) * z) = S' z) →
-      ((∀ z ∈ upper, S' (l * z) = S' z) ∨ ∀ z ∈ upper, S' (l * z) = -S' z) → S' '' {z | z ∈ upper ∧ arg z < θ₁} ⊆ thickening d (K i) →
-      ∃ S : ℂ → ℂ, DifferentiableOn ℂ S upper ∧ MapsTo S upper (surface c K 1) ∧ (∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) (K i) < ε) ∧ (∀ z ∈ upper, S (((l ^ 2 : ℝ) : ℂ) * z) = S z) ∧ (c ∉ K (next i) → ∀ z ∈ upper, S (l * z) = S z) := by
-    intro S' t1 t2 t3 t4 t5 t6
-    refine ⟨S', t1, hmem t2, fun ε hε => ?_, t4, fun _ => t5.resolve_right fun h => ?_⟩
-    · obtain ⟨θ, hθ, h2⟩ := t3 (min ε d) (lt_min hε hd0)
-      refine ⟨min θ θ₁, lt_min hθ hθ₁, fun z hz hza => ?_⟩
-      rcases hu (h2 z hz (hza.trans_le (min_le_left _ _))) with h3 | h3
-      · exact h3.trans_le (min_le_left _ _)
-      · exact absurd ((mem_thickening_iff_infDist_lt hKn').2 (h3.trans_le (min_le_right _ _))) (disjoint_left.1 hdd (t6 ⟨z, ⟨hz, hza.trans_le (min_le_right _ _)⟩, rfl⟩))
-    · obtain ⟨z, hz, hza⟩ := low_nonempty hθ₁
-      have h3 := t6 ⟨z, ⟨hz, hza⟩, rfl⟩
-      have h4 := t6 ⟨l * z, ⟨hdm hz, by rw [arg_real_mul _ hl0]; exact hza⟩, rfl⟩
-      rw [h z hz] at h4
-      refine disjoint_left.1 hdd h4 ?_
-      obtain ⟨y, hy, hyd⟩ := mem_thickening_iff.1 h3
-      exact mem_thickening_iff.2 ⟨-y, ⟨y, hy, rfl⟩, by rw [dist_neg_neg]; exact hyd⟩
-  rcases hside with h | h
-  · exact key S s1 s3 s7 s6 s5 h
-  · refine key (fun z => -S z) s1.neg (fun z hz => by rw [fc_neg]; exact s3 z hz) (fun ε hε => ?_) (fun z hz => by rw [s6 z hz]) (s5.imp (fun h z hz => by rw [h z hz]) fun h z hz => by rw [h z hz]) ?_
-    · obtain ⟨θ, hθ, h2⟩ := s7 ε hε
-      refine ⟨θ, hθ, fun z hz hza => ?_⟩
-      obtain ⟨y, hy, hyw⟩ := (infDist_lt_iff (by rw [H.preimage_fc i]; exact (H.nonempty i).mono subset_union_left)).1 (h2 z hz hza)
-      refine (infDist_le_dist_of_mem (x := -S z) (y := -y) ?_).trans_lt (by rw [dist_neg_neg]; exact hyw)
-      show fc c (-y) ∈ K (next i)
-      rw [fc_neg]; exact hy
-    · rintro _ ⟨z, hz, rfl⟩
-      obtain ⟨_, ⟨y, hy, rfl⟩, hyd⟩ := mem_thickening_iff.1 (h ⟨z, hz, rfl⟩)
-      exact mem_thickening_iff.2 ⟨y, hy, by rw [← dist_neg_neg, neg_neg]; exact hyd⟩
+    exact ⟨θ, hθ, fun z hz hza => h1 _ (by rw [h z hz]; exact h2 z hz hza)⟩
+  obtain ⟨s, s1, s2⟩ := MLC.Foundations.Riem.exists_sqrt_of_isSimplyConnected isOpen_upper hsc (hRd.sub_const c) fun z hz => sub_ne_zero.2 (hRc z hz)
+  obtain ⟨S, t1, t2, t3⟩ : ∃ S : ℂ → ℂ, DifferentiableOn ℂ S upper ∧ (∀ z ∈ upper, fold ω c (S z) = (Q ∘ uncayley) z) ∧ NearAt S (K i) := by
+    obtain ⟨a1, a2⟩ := hroot s s1 s2
+    have hKc' : IsCompact (foldNeg ω '' K i) := (H.cyc.compact i).image continuous_foldNeg
+    have hKn' : (foldNeg ω '' K i).Nonempty := (H.cyc.nonempty i).image _
+    have h1 := hnear _ a2
+    rw [H.cyc.preimage i] at h1
+    rcases H.cyc.neg_or i with he | hd
+    · rw [he, union_self] at h1; exact ⟨_, a1, a2, h1⟩
+    rcases NearAt.or a1.continuousOn h1 (H.cyc.compact i) (H.cyc.nonempty i) hKc' hKn' hd with h2 | h2
+    · exact ⟨_, a1, a2, h2⟩
+    · obtain ⟨b1, b2⟩ := hroot (fun z => -s z) s1.neg fun z hz => by rw [neg_sq]; exact s2 z hz
+      have h3 := h2.comp (g := foldNeg ω) hKc' hKn' continuous_foldNeg (B := K i) (by rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩; rw [foldNeg_foldNeg]; exact hz) (H.cyc.nonempty i)
+      refine ⟨_, b1, b2, ?_⟩
+      have e : (fun z => foldNeg ω (ω.symm (s z))) = fun z => ω.symm (-s z) := funext fun z => by rw [foldNeg, ω.apply_symm_apply]
+      rw [e] at h3; exact h3
+  have hsign := lift_dil_or t1.continuousOn t2 hRc hl0 hl.dil
+  refine ⟨S, t1, fun z hz => hWY (by show fold ω c (S z) ∈ tsurf ω c Δ K 0; rw [t2 z hz]; exact hRm hz), t3, fun z hz => ?_, fun hc => hsign.resolve_right fun h => ?_⟩
+  · have e : ((l ^ 2 : ℝ) : ℂ) * z = l * (l * z) := by push_cast; ring
+    rw [e]
+    rcases hsign with h | h
+    · rw [h _ (hdm hz), h z hz]
+    · rw [h _ (hdm hz), h z hz, foldNeg_foldNeg]
+  · -- the two signs go to disjoint bushes
+    have hKc' : IsCompact (foldNeg ω '' K i) := (H.cyc.compact i).image continuous_foldNeg
+    have hKn' : (foldNeg ω '' K i).Nonempty := (H.cyc.nonempty i).image _
+    have h1 : NearAt (fun z => S (l * z)) (K i) := fun ε hε => by
+      obtain ⟨θ, hθ, h2⟩ := t3 ε hε
+      exact ⟨θ, hθ, fun z hz hza => h2 _ (hdm hz) (by rw [arg_real_mul _ hl0]; exact hza)⟩
+    have h2 : NearAt (fun z => S (l * z)) (foldNeg ω '' K i) := fun ε hε => by
+      obtain ⟨θ, hθ, h3⟩ := t3.comp (g := foldNeg ω) (H.cyc.compact i) (H.cyc.nonempty i) continuous_foldNeg subset_rfl hKn' ε hε
+      exact ⟨θ, hθ, fun z hz hza => by have := h3 z hz hza; dsimp only at this ⊢; rw [h z hz]; exact this⟩
+    exact h1.not_both h2 (H.cyc.compact i) (H.cyc.nonempty i) hKc' hKn' (H.cyc.disjoint_neg hc)
 
 variable {Pa : Fin k → ℂ → ℂ} {g : Fin k → ℝ}
 
 /-- **The annular widths of a bush and its image.** -/
-theorem gen_next (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i : Fin k) :
+theorem gen_next (H : Nest ω c Δ Γ K next) (hYc : IsPreconnected (tsurf ω c Δ K 0)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (tsurf ω c Δ K 0)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (tsurf ω c Δ K 0) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i : Fin k) :
     g i ≤ g (next i) ^ 2 ∧ (c ∉ K (next i) → g i ≤ g (next i)) := by
-  obtain ⟨S, s1, s2, s3, s4, s5⟩ := exists_root_cover H (hcov _) (hl (next i))
-  have hY := isOpen_surface (c := c) H.compact 1
+  obtain ⟨S, s1, s2, s3, s4, s5⟩ := H.exists_root_cover (hcov _) (hl (next i))
+  have hY := H.isOpen_surf 0
   exact ⟨gen_le (hcov i) hY hYc (hl i) (hgen i) s1 s2 (one_lt_pow₀ (hl _).one_lt two_ne_zero) s4 s3, fun hc => gen_le (hcov i) hY hYc (hl i) (hgen i) s1 s2 (hl _).one_lt (s5 hc) s3⟩
 
 /-- **The annular widths of all bushes are comparable.** -/
-theorem gen_all (H : PrimCycle (Homeomorph.refl ℂ) c K next) (horb : ∀ i j, ∃ n, next^[n] i = j) (hYc : IsPreconnected (surface c K 1)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (surface c K 1)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (surface c K 1) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i j : Fin k) :
+theorem gen_all (H : Nest ω c Δ Γ K next) (hYc : IsPreconnected (tsurf ω c Δ K 0)) (hcov : ∀ i, IsDiscCov (Pa i) (ball 0 1) (tsurf ω c Δ K 0)) (hl : ∀ i, RingEnd (Pa i ∘ uncayley) (tsurf ω c Δ K 0) (K i) (g i)) (hgen : ∀ i, IsGen (Pa i ∘ uncayley) (g i)) (i j : Fin k) :
     g i ≤ g j ^ 2 := by
   classical
   have hstep := gen_next H hYc hcov hl hgen
@@ -211,18 +200,18 @@ theorem gen_all (H : PrimCycle (Homeomorph.refl ℂ) c K next) (horb : ∀ i j, 
       rw [Function.iterate_succ_apply]
       exact ((hstep i).2 (h 1 le_rfl (by omega))).trans (ih (next i) fun m hm hmn => by
         have := h (m + 1) (by omega) (by omega); rwa [Function.iterate_succ_apply] at this)
-  set n := Nat.find (horb i j) with hn
-  have hnj : next^[n] i = j := Nat.find_spec (horb i j)
+  set n := Nat.find (H.orb i j) with hn
+  have hnj : next^[n] i = j := Nat.find_spec (H.orb i j)
   by_cases hhit : ∃ m, 1 ≤ m ∧ m ≤ n ∧ c ∈ K (next^[m] i)
   · obtain ⟨m, hm1, hmn, hm⟩ := hhit
     -- the critical value is met only once
     have huniq : ∀ m', 1 ≤ m' → m' ≤ n → c ∈ K (next^[m'] i) → m' = m := by
       have key : ∀ a b, a < b → b ≤ n → next^[a] i ≠ next^[b] i := fun a b hab hbn e => by
         have h2 : next^[n - b + a] i = j := by rw [Function.iterate_add_apply, e, ← Function.iterate_add_apply, Nat.sub_add_cancel hbn, hnj]
-        exact absurd (Nat.find_min' (horb i j) h2) (not_le.2 (by omega))
+        exact absurd (Nat.find_min' (H.orb i j) h2) (not_le.2 (by omega))
       intro m' h1' h2' h3'
       have e : next^[m'] i = next^[m] i := by
-        by_contra h; exact disjoint_left.1 (H.disj _ _ h) h3' hm
+        by_contra h; exact disjoint_left.1 (H.cyc.disj _ _ h) h3' hm
       rcases lt_trichotomy m' m with h | h | h
       · exact absurd e (key _ _ h hmn)
       · exact h

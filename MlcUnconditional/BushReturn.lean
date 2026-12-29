@@ -1,5 +1,6 @@
 import MlcUnconditional.NestedCollars
 import MlcUnconditional.PrimitiveFrame
+import MlcUnconditional.GreenNest
 import Mlc.Research.RenormalizationPeriod
 
 /-!
@@ -64,7 +65,7 @@ lemma PrimCycle.exists_isolated (H : PrimCycle (Homeomorph.refl ℂ) c K next) (
 
 /-- **The return map** of the bush of `0`. -/
 theorem PrimCycle.isReturn (H : PrimCycle (Homeomorph.refl ℂ) c K next) (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) {i₀ : Fin k} (h0 : (0 : ℂ) ∈ K i₀) (hret : next^[k] i₀ = i₀) {P₀ P₁ : ℂ → ℂ} {Pa : Fin k → ℂ → ℂ} {l : Fin (k + 1) → ℝ}
-    (S : HoleSystem (surface c K 1) (withOuter c K 1) (Fin.cons P₁ Pa) l 0 P₀) {g : ℝ} (hcov : IsDiscCov (Pa i₀) (ball 0 1) (surface c K 1)) (hg : RingEnd (Pa i₀ ∘ uncayley) (surface c K 1) (K i₀) g) (hgen : IsGen (Pa i₀ ∘ uncayley) g) :
+    (S : HoleSystem (surface c K 1) (Fin.cons (levelSet c 1) K : Fin (k + 1) → Set ℂ) (Fin.cons P₁ Pa) l 0 P₀) {g : ℝ} (hcov : IsDiscCov (Pa i₀) (ball 0 1) (surface c K 1)) (hg : RingEnd (Pa i₀ ∘ uncayley) (surface c K 1) (K i₀) g) (hgen : IsGen (Pa i₀ ∘ uncayley) g) :
     Return c k (Pa i₀) (surface c K 1) (K i₀) g := by
   have hs : ∀ i, K i ⊆ {z | green_function c z < 1} := fun i z hz => by show green_function c z < 1; rw [(green_function_eq_zero_iff_mem_K c z).2 (hKJ i hz)]; exact one_pos
   obtain ⟨z₀, Pa', HD⟩ := holedDomain_green hc h3 H.compact H.conn H.full H.nontrivial H.disj one_pos hs
@@ -104,7 +105,8 @@ theorem PrimCycle.exists_return : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k 
       ∃ F : Research.WDY.QuadraticLike, F.toFun = (fc c)^[k] ∧ K i₀ ⊆ F.dom ∧ closure F.dom ⊆ F.cod ∧ F.cod ⊆ {z | green_function c z < 1} ∧ (∀ j ≠ i₀, Disjoint (K j) F.cod) ∧ cap (K i₀) F.cod ≤ ENNReal.ofReal (A * Real.log g) := by
   obtain ⟨A, hA, hcap⟩ := cap_bushDisc_le
   refine ⟨A, hA, fun k h3 c K next H hc hKJ horb i₀ h0 => ?_⟩
-  obtain ⟨P₀, P₁, Pa, l, S, hR, -⟩ := H.exists_frame hc h3 hKJ horb
+  obtain ⟨P₀, P₁, Pa, l, S, hR, -⟩ := (nest_green H hc h3 hKJ horb).exists_frame
+  rw [tsurf_green_zero] at S hR
   obtain ⟨l', hl'⟩ := (hR i₀).ring
   obtain ⟨g, hg, hgen⟩ := exists_generator (hR i₀).cov hl'
   -- the bushes in their cyclic order

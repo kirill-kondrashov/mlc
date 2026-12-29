@@ -33,7 +33,7 @@ lemma near_iter_preimage {c : ℂ} (q : ℕ) : ∀ {C : Set ℂ}, IsCompact C �
       obtain ⟨y, hy⟩ := hCn
       obtain ⟨z, rfl⟩ := (show Function.Surjective (fc c) from fun w => exists_fc_eq c w).iterate q y
       exact ⟨z, hy⟩
-    obtain ⟨δ, hδ, h1⟩ := near_preimage (c := c) (hcpt q) hne hε
+    obtain ⟨δ, hδ, h1⟩ := near_preimage (ω := Homeomorph.refl ℂ) (c := c) (hcpt q) hne hε
     obtain ⟨δ', hδ', h2⟩ := ih hC hCn hδ
     refine ⟨δ', hδ', fun w hw => ?_⟩
     rw [Function.iterate_succ, preimage_comp]

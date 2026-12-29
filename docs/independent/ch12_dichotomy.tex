@@ -149,7 +149,7 @@ Let $t_1\ge t_0+p$. Then $m_i\le2m_j+V+C(p)$ for all $i,j$.
 \begin{proof}
 Let $j=i+r$, $0\le r<p$. The classes of $\mathcal A$ at $C_i$ are different, so by Lemma~\ref{lem:mono}(b) their arcs in $D_{t_1}\setminus\mathcal C$ have together width at least $m_i-V-C(p)$. By Lemma~\ref{lem:good} we may take those that are good at the time $r$. The first piece of such an arc that is not trivial starts at the island $C_i$. Its image is in a class of $\mathcal A$ at $C_{i+r}=C_j$. The map $f^r$ has degree at most $2$ near $C_i$, because $C_i,\dots,C_{i+r-1}$ contain $0$ at most once. So every class at $C_j$ has at most two lifts that start at $C_i$, and the first pieces have together width at most $2m_j$.
 \end{proof}
-\begin{theorem}[\stL{} \lean{PrimCycle.horizontal_le}]\label{thm:primitive}
+\begin{theorem}[\stL{} \lean{Nest.horizontal_le}]\label{thm:primitive}
 There are absolute constants $C_1$ and $L$ such that for a primitive level with $p\ge3$ bushes and $t_1\ge t_0+Lp$
 \[\max_im_i\le C_1\max_iV_{t_1}(i)+C(p).\]
 \end{theorem}
@@ -166,7 +166,7 @@ Let $T=p$ and $T'=2hp$ with an absolute number $h$, and $L=2h$; we may take $C_1
 \begin{align*}p\,m&\le2\sum_im_i+pV+C(p)=4(W_G+R)+pV+C(p)\\&\le\tfrac{44}3R+\tfrac{19}3pV+C(p)\le\tfrac{792}{h+1}\,p\,m+21\,pV+C(p),\end{align*}
 and $\frac{792}{h+1}=\frac12$.
 \end{proof}
-In Lean this is proved for the cycles of $p$ disjoint full continua $C_i\subset K_c$, $c\in M$, that are permuted by $f_c$, such that the one with $c$ has only one preimage among all continua, and for $D_t=\{G_c<2^{-t}\}$. The constant $C(p)$ depends on nothing else.
+In Lean this is proved for quadratic-like maps $g$ in the form $f_c\circ\omega$, where $\omega$ is a homeomorphism of the plane that is holomorphic on $D_1=g^{-1}(D_0)$, $\overline{D_1}\subset D_0$, and for the cycles of $p$ disjoint full continua $C_i$ that are permuted by $g$, such that the one with the critical value has only one preimage among all continua (\lean{Nest}). For $\omega=\mathrm{id}$ and $D_t=\{G_c<2^{-t}\}$ this is a polynomial $f_c$, $c\in M$ (\lean{nest_green}). Every quadratic-like map has this form near its filled Julia set. The constant $C(p)$ depends on nothing else.
 
 So the horizontal classes of a primitive level are at most as wide as its vertical arcs, up to an absolute factor. To use this in the Covering Lemma we need a disc around every bush, that is, a bound for the widths $w_a$ of the annular covers. We find it first for one bush, where the arcs from the bush to itself do not matter. We say that a set $S$ \emph{encloses} a set $A$ if $A$ is in a bounded component of $\C\setminus S$.
 \begin{lemma}[\stL{} \lean{exists_large_loops}]\label{lem:smallloops}
@@ -264,7 +264,7 @@ If $c\notin C_{a+1}$, then $C_a$ and $-C_a$ are disjoint: they are the two compo
 
 Going from $C_a$ to $C_b$ along the cycle one passes the critical value at most once.
 \end{proof}
-\begin{corollary}[\stL{} \lean{PrimCycle.exists_discs}]\label{cor:discs}
+\begin{corollary}[\stL{} \lean{Nest.exists_discs}]\label{cor:discs}
 For a primitive level and $t_1\ge t_0+Lp$ there are discs $B_a\subset D_0$, $a\in\Z/p$, such that $B_a$ contains $C_a$ and no other bush and
 \[\capa(C_a,B_a)\le C_2\max_iV_{t_1}(i)+C(p),\qquad C_2\text{ absolute.}\]
 \end{corollary}
@@ -281,11 +281,11 @@ Let $Q_a$ be the annular covering at $C_a$ with the generator $l_a$, and let $B_
 \[\frac4{\pi^2}\int_1^{l_a}\int_0^{\pi/2}\frac{d\theta\,dr}r=\frac2\pi\log l_a=2w_a .\]
 A smooth function of $\arg z$ that is $1$ for small arguments and $0$ for arguments near $\frac\pi2$ gives $\capa(C_a,B_a)\le C\,w_a$ with an absolute constant and with smooth test functions of compact support (\lean{cap_bushDisc_le}).
 \end{proof}
-\begin{proposition}[\stL{} \lean{PrimCycle.capacity_growth}]\label{prop:primitive}
+\begin{proposition}[\stL{} \lean{Nest.capacity_growth}]\label{prop:primitive}
 There is an absolute constant $c>0$, and for every $p$ a number $V_0(p)$, such that for a primitive level with $p\ge3$ bushes and $V=\max_iV_{t_1}(i)\ge V_0(p)$, $t_1=t_0+Lp$, one has $\capa(\mathcal C,D_0)\ge c\,pV$.
 \end{proposition}
 \begin{proof}
-Let $V=V_{t_1}(\kappa)$. We have $V_{t_1+r}(\kappa-r)\ge V$ for $r\ge0$: the vertical arcs at $C_\kappa$ in $D_{t_1}$ have lifts under $g^r$ that start at $C_{\kappa-r}$, and these are vertical arcs in $D_{t_1+r}$; if $\rho'$ is admissible for the lifts, then $\rho(w)=\bigl(\sum_{g^r(z)=w}(\rho'(z)/|(g^r)'(z)|)^2\bigr)^{1/2}$ is admissible for the arcs and has the same area (\lean{PrimCycle.width_vertical_lift}). A test function of $C_a$ in $D_t$ changes from $1$ to $0$ along a vertical arc, so its gradient is an admissible metric and $V_t(a)\le\capa(C_a,D_t)$ (\lean{width_vertical_le_cap}). So $\capa(C_a,D_{t_1+p})\ge V$ for all $a$. The discs $B_a$ of Corollary~\ref{cor:discs} are pairwise disjoint, because different marks are disjoint intervals. For $V\ge V_0(p)$ we have $\capa(C_a,B_a)<w$ with $w=2C_2V$. So Corollary~\ref{cor:amplify} applies with $O_a=B_a$, $\varepsilon=\frac1{2C_2}$ and $m=t_1+p\le(28+L)p$. It gives $\varepsilon^2pw\le C\,4^{28+L}(W+m)$ for all $W>\capa(\mathcal C,D_0)$. For $V\ge V_0(p)$ this is the claim.
+Let $V=V_{t_1}(\kappa)$. We have $V_{t_1+r}(\kappa-r)\ge V$ for $r\ge0$: the vertical arcs at $C_\kappa$ in $D_{t_1}$ have lifts under $g^r$ that start at $C_{\kappa-r}$, and these are vertical arcs in $D_{t_1+r}$; if $\rho'$ is admissible for the lifts, then $\rho(w)=\bigl(\sum_{g^r(z)=w}(\rho'(z)/|(g^r)'(z)|)^2\bigr)^{1/2}$ is admissible for the arcs and has the same area (\lean{Nest.width_vertical_lift}). A test function of $C_a$ in $D_t$ changes from $1$ to $0$ along a vertical arc, so its gradient is an admissible metric and $V_t(a)\le\capa(C_a,D_t)$ (\lean{width_vertical_le_cap}). So $\capa(C_a,D_{t_1+p})\ge V$ for all $a$. The discs $B_a$ of Corollary~\ref{cor:discs} are pairwise disjoint, because different marks are disjoint intervals. For $V\ge V_0(p)$ we have $\capa(C_a,B_a)<w$ with $w=2C_2V$. So Corollary~\ref{cor:amplify} applies with $O_a=B_a$, $\varepsilon=\frac1{2C_2}$ and $m=t_1+p\le(28+L)p$. It gives $\varepsilon^2pw\le C\,4^{28+L}(W+m)$ for all $W>\capa(\mathcal C,D_0)$. For $V\ge V_0(p)$ this is the claim.
 \end{proof}
 \begin{corollary}[\stP]\label{cor:firstprimitive}
 For every $p\ge3$ there is $\mu(p)>0$ such that for every primitive level of $f_c$, $c\in M$, with $p$ small Julia sets each of them has a ring of modulus at least $\mu(p)$ around it that does not meet the others.
@@ -329,7 +329,7 @@ Let $0<\theta\le\frac\pi2$, and let $U_\theta$ be the component of $f^{-q}(V_\th
 In Lean the inclusion $\overline{U_\theta}\subset V_\theta$ is proved from the properties (a) and (b), and the quadratic-like map is constructed for the bushes of a primitive level. So all statements of Sections~\ref{sec:stable} and~\ref{sec:dichotomy} on quadratic-like maps apply to $g=f^q\colon U_\theta\to V_\theta$, and no immersed domain is needed. For instance, let $\theta=\frac\pi3$, so $\capa(B,V_\theta)=3w$.
 
 \subsection{Primitive levels inside a bush}
-The proofs of Section~\ref{ssec:onecut} and of the part on primitive levels of this section use only $g\colon D_1\to D_0$ and the discs $D_t=g^{-t}(D_0)$; the map $z\mapsto-z$ is replaced by the involution of $D_1$ over $D_0$, and the ray of Lemma~\ref{lem:cut} by a path to $\partial D_0$, whose lifts are paths to $\partial D_1,\partial D_2,\dots$ All islands of all times are in all $D_t$, and the sides are used for islands only. In Lemma~\ref{lem:neighbours} the function $S$ is the lift of $Q$ under $g$, with values in $D_1\setminus g^{-1}(\mathcal C)\subset D_0\setminus\mathcal C$. So Theorem~\ref{thm:primitive}, Corollary~\ref{cor:discs} and Proposition~\ref{prop:primitive} hold for quadratic-like maps, with the same constants.
+The proofs of Section~\ref{ssec:onecut} and of the part on primitive levels of this section use only $g\colon D_1\to D_0$ and the discs $D_t=g^{-t}(D_0)$; the map $z\mapsto-z$ is replaced by the involution of $D_1$ over $D_0$, and the ray of Lemma~\ref{lem:cut} by a path to $\partial D_0$, whose lifts are paths to $\partial D_1,\partial D_2,\dots$ All islands of all times are in all $D_t$, and the sides are used for islands only. In Lemma~\ref{lem:neighbours} the function $S$ is the lift of $Q$ under $g$, with values in $D_1\setminus g^{-1}(\mathcal C)\subset D_0\setminus\mathcal C$. So Theorem~\ref{thm:primitive}, Corollary~\ref{cor:discs} and Proposition~\ref{prop:primitive} hold for quadratic-like maps, with the same constants, and in this generality they are proved in Lean.
 \begin{theorem}[\stP]\label{thm:inside}
 There are an absolute constant $C_4$ and constants $C(p)$ with the following property. Let $q\ge2$ and $qp$, $p\ge3$, be periods of simple renormalizations of $f_c$, $c\in M$, such that the small Julia sets of the period $q$ are pairwise disjoint, and those of the period $qp$ too. Let $w_q$ be the width of the annular cover of $\{G_c<1\}\setminus\bigcup_jf_c^j(J_q)$ around $J_q\ni0$, and $w_{qp}$ the same for the period $qp$. Then
 \[w_{qp}\le\frac{C_4}pw_q+C(p).\]

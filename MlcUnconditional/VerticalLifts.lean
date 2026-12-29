@@ -5,7 +5,7 @@ import MlcUnconditional.PrimitiveDiscs
 
 For stage 7 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 12, the first part of the proof of the proposition on primitive levels. No code of Kurik, no result of Jaswal.
 
-* **`PrimCycle.width_vertical_lift`**: the width of the vertical arcs at the bush `K (next i)` in `{G < 2 ^ (-t)}` is at most that at `K i` in `{G < 2 ^ (-t - 1)}`.
+* **`Nest.width_vertical_lift`**: the width of the vertical arcs at the bush `K (next i)` in the disc `g⁻ᵗ Δ` is at most that at `K i` in the next disc.
 * **`width_vertical_le_cap`**: the width of the vertical arcs is at most the capacity.
 -/
 
@@ -18,7 +18,7 @@ open MLC.Tiles MLC.Quadratic MLC.Covering
 
 noncomputable section
 
-variable {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {Δ Γ : Set ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k}
 
 /-- **A square root along a path** that meets the critical value at most at its beginning. -/
 lemma exists_root_path {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hne : ∀ t ∈ Ioc (0 : ℝ) 1, γ t ≠ c) : ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ ∀ t ∈ Icc (0 : ℝ) 1, fc c (σ t) = γ t := by
@@ -47,55 +47,64 @@ lemma exists_root_path {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hne
     have h2 : exp (g t / 2) ^ 2 = exp (g t) := by rw [← exp_nat_mul]; congr 1; push_cast; ring
     rw [fc_eq, h2, g2 t ht]; ring
 
-lemma hasDerivAt_fc' (z : ℂ) : HasDerivAt (fc c) (2 * z) z := by
-  have h : HasDerivAt (fun z : ℂ => z ^ 2 + c) (2 * z) z := by simpa using (hasDerivAt_pow 2 z).add_const c
-  exact h
+/-- The same for a fold. -/
+lemma exists_root_path_fold {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hne : ∀ t ∈ Ioc (0 : ℝ) 1, γ t ≠ c) : ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ ∀ t ∈ Icc (0 : ℝ) 1, fold ω c (σ t) = γ t := by
+  obtain ⟨σ, h1, h2⟩ := exists_root_path hγ hne
+  exact ⟨fun t => ω.symm (σ t), ω.symm.continuous.comp_continuousOn h1, fun t ht => by rw [fold, ω.apply_symm_apply]; exact h2 t ht⟩
 
 /-- **Vertical arcs lift to vertical arcs.** -/
-theorem PrimCycle.width_vertical_lift (H : PrimCycle (Homeomorph.refl ℂ) c K next) (t : ℕ) (i : Fin k) : width (vertical (surface c K 1) (surf c K t) (K (next i))) ≤ width (vertical (surface c K 1) (surf c K (t + 1)) (K i)) := by
-  set 𝒮 : Set (Set ℂ) := {S | ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ σ 0 ∈ K i ∧ MapsTo σ (Ioo 0 1) (surf c K (t + 1)) ∧ σ 1 ∈ surface c K 1 \ surf c K (t + 1) ∧ InjOn σ (Ioo 0 1) ∧ S = σ '' Ioo 0 1} with h𝒮
-  have hpow : ((1 : ℝ) / 2) ^ (t + 1) = (1 / 2) ^ t / 2 := by rw [pow_succ]; ring
-  have hg : ∀ z, green_function c (fc c z) = 2 * green_function c z := fun z => green_function_functional_eq c z
-  refine le_trans (width_le_of_push (U := {0}ᶜ) isOpen_compl_singleton (Q := fc c) (𝒮 := 𝒮) (fun z _ => (hasDerivAt_fc' z).differentiableAt.differentiableWithinAt) (fun z hz => by rw [(hasDerivAt_fc' z).deriv]; exact mul_ne_zero two_ne_zero hz) ?_) (width_le_of_null ?_)
+theorem Nest.width_vertical_lift (N : Nest ω c Δ Γ K next) (t : ℕ) (i : Fin k) : width (vertical (tsurf ω c Δ K 0) (tsurf ω c Δ K t) (K (next i))) ≤ width (vertical (tsurf ω c Δ K 0) (tsurf ω c Δ K (t + 1)) (K i)) := by
+  set 𝒮 : Set (Set ℂ) := {S | ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ σ 0 ∈ K i ∧ MapsTo σ (Ioo 0 1) (tsurf ω c Δ K (t + 1)) ∧ σ 1 ∈ tsurf ω c Δ K 0 \ tsurf ω c Δ K (t + 1) ∧ InjOn σ (Ioo 0 1) ∧ S = σ '' Ioo 0 1} with h𝒮
+  have H := N.cyc
+  -- the fold is a local isomorphism off the critical point, on its domain
+  set W : Set ℂ := fold ω c ⁻¹' Δ ∩ {ω.symm 0}ᶜ with hW
+  have hWo : IsOpen W := (N.tower.isOpen.preimage continuous_fold).inter isOpen_compl_singleton
+  have hωW : DifferentiableOn ℂ ω W := N.tower.holo.mono inter_subset_left
+  have hfW : DifferentiableOn ℂ (fold ω c) W := (differentiable_fc c).comp_differentiableOn hωW
+  have hfn : ∀ z ∈ W, deriv (fold ω c) z ≠ 0 := fun z hz => by
+    have h1 := (hωW.differentiableAt (hWo.mem_nhds hz)).hasDerivAt
+    have h2 : HasDerivAt (fc c) (2 * ω z) (ω z) := by
+      have h : HasDerivAt (fun z : ℂ => z ^ 2 + c) (2 * ω z) (ω z) := by simpa using (hasDerivAt_pow 2 (ω z)).add_const c
+      exact h
+    have h3 : HasDerivAt (fold ω c) (2 * ω z * deriv ω z) z := h2.comp z h1
+    rw [h3.deriv]
+    exact mul_ne_zero (mul_ne_zero two_ne_zero fun h => hz.2 (by rw [mem_singleton_iff, ← h, ω.symm_apply_apply])) (hasDerivAt_symm hWo hωW hz).1
+  have hsucc : ∀ z, fold ω c z ∈ foldDisc ω c Δ t ↔ z ∈ foldDisc ω c Δ (t + 1) := fun z => by rw [FoldTower.disc_succ]; rfl
+  refine le_trans (width_le_of_push (U := W) hWo (Q := fold ω c) (𝒮 := 𝒮) hfW hfn ?_) (width_le_of_null ?_)
   · rintro _ ⟨γ, g1, g2, g3, g4, g5, rfl⟩ hTa
-    have hoff : ∀ z ∈ surface c K 1, z ≠ c := fun z hz h => hz.2 (h ▸ H.crit)
-    have hp1 : ((1 : ℝ) / 2) ^ t ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    have hs1 : surf c K t ⊆ surface c K 1 := fun z hz => ⟨lt_of_lt_of_le hz.1 hp1, hz.2⟩
-    obtain ⟨σ₀, s1, s2⟩ := exists_root_path (c := c) g1 fun x hx => by
+    have hoff : ∀ z ∈ tsurf ω c Δ K 0, z ≠ c := fun z hz h => hz.2 (h ▸ H.crit)
+    have hs1 : tsurf ω c Δ K t ⊆ tsurf ω c Δ K 0 := N.surf_anti (Nat.zero_le t)
+    obtain ⟨σ₀, s1, s2⟩ := exists_root_path_fold (ω := ω) (c := c) g1 fun x hx => by
       rcases eq_or_lt_of_le hx.2 with h | h
       · rw [h]; exact hoff _ g4.1
       · exact hoff _ (hs1 (g3 ⟨hx.1, h⟩))
     have m0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
     have m1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
     -- the lift from the bush `K i`
-    obtain ⟨σ, s1, s2, s3⟩ : ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ (∀ x ∈ Icc (0 : ℝ) 1, fc c (σ x) = γ x) ∧ σ 0 ∈ K i := by
-      have h1 : σ₀ 0 ∈ fc c ⁻¹' K (next i) := by show fc c (σ₀ 0) ∈ K (next i); rw [s2 0 m0]; exact g2
-      rw [H.preimage_fc i] at h1
+    obtain ⟨σ, s1, s2, s3⟩ : ∃ σ : ℝ → ℂ, ContinuousOn σ (Icc 0 1) ∧ (∀ x ∈ Icc (0 : ℝ) 1, fold ω c (σ x) = γ x) ∧ σ 0 ∈ K i := by
+      have h1 : σ₀ 0 ∈ fold ω c ⁻¹' K (next i) := by show fold ω c (σ₀ 0) ∈ K (next i); rw [s2 0 m0]; exact g2
+      rw [H.preimage i] at h1
       rcases h1 with h1 | ⟨y, hy, e⟩
       · exact ⟨σ₀, s1, s2, h1⟩
-      · refine ⟨fun x => -σ₀ x, s1.neg, fun x hx => by rw [fc_neg]; exact s2 x hx, ?_⟩
-        show -σ₀ 0 ∈ K i
-        rw [← e, neg_neg]; exact hy
+      · refine ⟨fun x => foldNeg ω (σ₀ x), continuous_foldNeg.comp_continuousOn s1, fun x hx => by rw [fold_foldNeg]; exact s2 x hx, ?_⟩
+        show foldNeg ω (σ₀ 0) ∈ K i
+        rw [← e, foldNeg_foldNeg]; exact hy
     have hI : Ioo (0 : ℝ) 1 ⊆ Icc 0 1 := Ioo_subset_Icc_self
-    have himg : fc c '' (σ '' Ioo 0 1) = γ '' Ioo 0 1 := by rw [image_image]; exact image_congr fun x hx => s2 x (hI hx)
-    have hU : σ '' Ioo 0 1 ⊆ {0}ᶜ := by
-      rintro _ ⟨x, hx, rfl⟩ h
+    have himg : fold ω c '' (σ '' Ioo 0 1) = γ '' Ioo 0 1 := by rw [image_image]; exact image_congr fun x hx => s2 x (hI hx)
+    have hU : σ '' Ioo 0 1 ⊆ W := by
+      rintro _ ⟨x, hx, rfl⟩
       have h1 := s2 x (hI hx)
-      rw [show σ x = 0 from h, fc_eq] at h1
-      exact hoff _ (hs1 (g3 hx)) (by rw [← h1]; ring)
+      refine ⟨by show fold ω c (σ x) ∈ Δ; rw [h1]; exact (hs1 (g3 hx)).1, fun h => ?_⟩
+      rw [show σ x = ω.symm 0 from h, fold_crit] at h1
+      exact hoff _ (hs1 (g3 hx)) h1.symm
+    have hmem : ∀ x ∈ Icc (0 : ℝ) 1, γ x ∈ tsurf ω c Δ K 0 → σ x ∈ tsurf ω c Δ K 0 := fun x hx h => by
+      rw [← s2 x hx] at h
+      exact ⟨N.tower.sub h.1, fun h' => h.2 (H.mapsTo h')⟩
     have hinj : InjOn σ (Ioo 0 1) := fun x hx y hy e => g5 hx hy (by rw [← s2 x (hI hx), ← s2 y (hI hy), e])
     have hpiece := isArc_piece g1 hTa le_rfl le_rfl
-    refine ⟨σ '' Ioo 0 1, ⟨σ, s1, s3, fun x hx => ?_, ⟨H.mem_surface (by rw [s2 1 m1]; exact g4.1), fun h => g4.2 ⟨?_, g4.1.2⟩⟩, hinj, rfl⟩, ?_, hU, ?_, by rw [himg]; exact image_mono hI⟩
-    · have h1 := g3 hx
-      refine ⟨?_, (H.mem_surface (by rw [s2 x (hI hx)]; exact hs1 h1)).2⟩
-      have h2 : green_function c (γ x) < (1 / 2) ^ t := h1.1
-      rw [← s2 x (hI hx), hg] at h2
-      show green_function c (σ x) < (1 / 2) ^ (t + 1)
-      rw [hpow]; linarith
-    · have h2 : green_function c (σ 1) < (1 / 2) ^ (t + 1) := h.1
-      show green_function c (γ 1) < (1 / 2) ^ t
-      rw [← s2 1 m1, hg]; rw [hpow] at h2; linarith
-    · refine isArc_of_image isOpen_compl_singleton (Q := fc c) (fun z _ => (hasDerivAt_fc' z).differentiableAt.differentiableWithinAt) (fun z hz => by rw [(hasDerivAt_fc' z).deriv]; exact mul_ne_zero two_ne_zero hz) ?_ (isPreconnected_Ioo.image _ (s1.mono hI)) hU (by rw [himg]; exact hpiece.sigmaFinite)
+    refine ⟨σ '' Ioo 0 1, ⟨σ, s1, s3, fun x hx => ?_, ⟨hmem 1 m1 g4.1, fun h => g4.2 ⟨by rw [← s2 1 m1]; exact (hsucc _).2 h.1, g4.1.2⟩⟩, hinj, rfl⟩, ?_, hU, ?_, by rw [himg]; exact image_mono hI⟩
+    · exact ⟨(hsucc _).1 (by rw [s2 x (hI hx)]; exact (g3 hx).1), (hmem x (hI hx) (hs1 (g3 hx))).2⟩
+    · refine isArc_of_image hWo (Q := fold ω c) hfW hfn ?_ (isPreconnected_Ioo.image _ (s1.mono hI)) hU (by rw [himg]; exact hpiece.sigmaFinite)
       have : LocallyCompactSpace (Ioo (0 : ℝ) 1) := isOpen_Ioo.locallyCompactSpace
       have h2 : IsSigmaCompact (Ioo (0 : ℝ) 1) := isSigmaCompact_iff_sigmaCompactSpace.2 inferInstance
       exact h2.image_of_continuousOn (s1.mono hI)
@@ -119,7 +128,7 @@ theorem PrimCycle.width_vertical_lift (H : PrimCycle (Homeomorph.refl ℂ) c K n
     rw [e]; exact hSa.sigmaFinite
 
 /-- **The width of the vertical arcs is at most the capacity.** -/
-theorem width_vertical_le_cap {s : ℝ} {A : Set ℂ} : width (vertical (surface c K 1) (surface c K s) A) ≤ cap A {z | green_function c z < s} := by
+theorem width_vertical_le_cap {s : ℕ} {A : Set ℂ} : width (vertical (tsurf ω c Δ K 0) (tsurf ω c Δ K s) A) ≤ cap A (foldDisc ω c Δ s) := by
   refine le_iInf₂ fun h ⟨hT, h1⟩ => ?_
   have hd : Measurable fun z => ENNReal.ofReal ‖fderiv ℝ h z‖ := (measurable_fderiv ℝ h).norm.ennreal_ofReal
   refine (width_le_rhoArea hd ?_).trans (le_of_eq ?_)

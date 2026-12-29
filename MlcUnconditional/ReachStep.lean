@@ -54,6 +54,20 @@ lemma subset_one {κ : Type*} [Finite κ] {I : κ → Set ℂ} (hI : ∀ d, IsCl
   · have h2 : w ∈ I d ∩ ⋃ e ∈ {e | e ≠ d}, I e := ⟨hwd, h1 hw⟩
     rw [hdis] at h2; exact absurd h2 (notMem_empty w)
 
+/-! ### Invariant systems without the islands -/
+
+/-- **The system is invariant**: each class contains a simple closed arc such that the image of each piece between visits of the preimages of the bushes is trivial, or is in a class of the system, in one of the two directions. -/
+def InvariantSystem (ω : ℂ ≃ₜ ℂ) (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) : Prop :=
+  ∀ a, ∃ γ, Bridge Y (K (h a)) (K (h' a)) γ ∧ SameLifts P (Pa (h a)) (Pa (h' a)) γ (arcPath P xs ys a) ∧ (∀ x ∈ Ioo (0 : ℝ) 1, fold ω c (γ x) ∉ ⋃ i, K i → fold ω c (γ x) ∈ Y) ∧
+    ∀ (s v : ℝ) (i j : Fin k), 0 ≤ s → s < v → v ≤ 1 → fold ω c (γ s) ∈ K i → fold ω c (γ v) ∈ K j → MapsTo (fold ω c ∘ γ) (Ioo s v) Y → (i = j ∧ Trivial Y (K i) (fold ω c ∘ piece γ s v)) ∨
+      ∃ a', (h a' = i ∧ h' a' = j ∧ SameLifts P (Pa i) (Pa j) (fold ω c ∘ piece γ s v) (arcPath P xs ys a')) ∨ (h' a' = i ∧ h a' = j ∧ SameLifts P (Pa i) (Pa j) (fold ω c ∘ piece γ s v) (rev (arcPath P xs ys a')))
+
+/-- The path `γ` from `K i` to `K j` is in the class `a` of the system, in one of the two directions. -/
+def SysClass (P : ℂ → ℂ) (Pa : Fin k → ℂ → ℂ) (xs ys : α → ℝ) (h h' : α → Fin k) (a : α) (i j : Fin k) (γ : ℝ → ℂ) : Prop :=
+  (h a = i ∧ h' a = j ∧ SameLifts P (Pa i) (Pa j) γ (arcPath P xs ys a)) ∨ (h' a = i ∧ h a = j ∧ SameLifts P (Pa i) (Pa j) γ (rev (arcPath P xs ys a)))
+
+/-! ### The step -/
+
 /-- Two lifts of one path under a fold differ by the involution. -/
 lemma eq_or_foldNeg_of_lifts {β e : ℝ → ℂ} (h1 : ContinuousOn β (Ioo 0 1)) (h2 : ContinuousOn e (Ioo 0 1)) (h0 : ∀ t ∈ Ioo (0 : ℝ) 1, e t ≠ ω.symm 0) (h : ∀ t ∈ Ioo (0 : ℝ) 1, fold ω c (β t) = fold ω c (e t)) : (∀ t ∈ Ioo (0 : ℝ) 1, β t = e t) ∨ ∀ t ∈ Ioo (0 : ℝ) 1, β t = foldNeg ω (e t) := by
   have h3 := eq_or_neg_of_lifts (c := c) (β := fun t => ω (β t)) (e := fun t => ω (e t)) (ω.continuous.comp_continuousOn h1) (ω.continuous.comp_continuousOn h2) (fun t ht h4 => h0 t ht (by rw [← h4, ω.symm_apply_apply])) h

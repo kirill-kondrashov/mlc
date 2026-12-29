@@ -1,4 +1,4 @@
-import MlcUnconditional.StableReach
+import MlcUnconditional.WideSystem
 
 /-!
 # A ray in the corner between two arcs
