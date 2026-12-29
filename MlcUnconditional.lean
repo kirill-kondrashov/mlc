@@ -177,10 +177,10 @@ import MlcUnconditional.JoinCover
 import MlcUnconditional.Recoord
 import MlcUnconditional.LevelStep
 import MlcUnconditional.LevelsConj
-import MlcUnconditional.PointPush
 import MlcUnconditional.NearFrames
 import MlcUnconditional.NearSum
 import MlcUnconditional.NearBase
+import MlcUnconditional.ScaleCover
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -337,8 +337,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `QcAt.lean`, `ConjExtension.lean` | quasiconformality near a point with a bound of the dilatation, for maps that are put together from pieces; a quasiconformal conjugacy near the unit disc extends by the identity with the same constant; imports the package for the Beltrami equation |
 | `Transition.lean`, `JoinCover.lean`, `Recoord.lean` | the change of the straightening of the small Julia sets for an invariant marking, with one constant for all sizes; imports the package for the Beltrami equation |
 | `LevelStep.lean`, `LevelsConj.lean` | the induction over the levels of renormalization with one bound of the dilatation, and the quasiconformal conjugacy of two polynomials from a tower of renormalizations with uniform data; imports the package for the Beltrami equation |
-| `PointPush.lean` | a quasiconformal diffeomorphism that moves a point in a connected open set and is the identity off a compact subset |
 | `NearFrames.lean`, `NearSum.lean`, `NearBase.lean` | for near parameters: the frames with the same disc, and a quasiconformal diffeomorphism near the identity that respects the basins, the discs and the return maps near the boundary of the pull back; imports the package for the Beltrami equation |
+| `ScaleCover.lean` | in the logarithmic coordinate a conjugacy on a fundamental ring extends to the whole ring by scaling |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -704,9 +704,9 @@ end MLC
 #print axioms MLC.Qc.exists_level_step
 #print axioms MLC.Qc.qcConj_of_levels
 #print axioms MLC.Qc.qcConj_of_tower
-#print axioms MLC.Qc.exists_point_push
 #print axioms MLC.Qc.exists_near_frames
 #print axioms MLC.Qc.exists_near_base
+#print axioms MLC.Qc.exists_scale_cover
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
