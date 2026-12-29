@@ -37,13 +37,13 @@ theorem exists_clopen_near {S V : Set ℂ} (hS : IsCompact S) {w : ℂ} (hw : w 
     · rintro ⟨h2, h3⟩; exact ⟨⟨y, h2⟩, by rw [← hUZ]; exact h3, rfl⟩
   · rintro _ ⟨z, hz, rfl⟩; exact hZV hz
 
-/-- **The preimage of a connected set that is not compact has no compact components.** -/
-theorem no_compact_component {E : ℂ → ℂ} {O H : Set ℂ} (hO : IsOpen O) (hEc : ContinuousOn E O) (hEo : ∀ U ⊆ O, IsOpen U → IsOpen (E '' U)) (hH : IsClosed H) (hHc : IsPreconnected H) (hHn : ¬ IsCompact H) {w : ℂ} (hw : w ∈ O ∩ E ⁻¹' H) : ¬ IsCompact (connectedComponentIn (O ∩ E ⁻¹' H) w) := by
-  intro hC
+/-- **A connected set whose preimage has a compact component is in a compact part of the image.** -/
+theorem subset_image_of_compact {E : ℂ → ℂ} {O H : Set ℂ} (hO : IsOpen O) (hEc : ContinuousOn E O) (hEo : ∀ U ⊆ O, IsOpen U → IsOpen (E '' U)) (hH : ∀ M ⊆ O, IsCompact M → IsClosed (M ∩ E ⁻¹' H)) (hHc : IsPreconnected H) {w : ℂ} (hw : w ∈ O ∩ E ⁻¹' H) (hC : IsCompact (connectedComponentIn (O ∩ E ⁻¹' H) w)) :
+    ∃ Z ⊆ O, IsCompact Z ∧ H ⊆ E '' Z := by
   have hCO : connectedComponentIn (O ∩ E ⁻¹' H) w ⊆ O := (connectedComponentIn_subset _ _).trans inter_subset_left
   -- a compact neighbourhood of the component in `O`
   obtain ⟨M, hM, hCM, hMO⟩ := exists_compact_between hC hO hCO
-  have hS : IsCompact (M ∩ E ⁻¹' H) := (hEc.mono hMO).preimage_isClosed_of_isClosed hM.isClosed hH |> fun h => hM.of_isClosed_subset h inter_subset_left
+  have hS : IsCompact (M ∩ E ⁻¹' H) := hM.of_isClosed_subset (hH M hMO hM) inter_subset_left
   have hwC : w ∈ connectedComponentIn (O ∩ E ⁻¹' H) w := mem_connectedComponentIn hw
   have hwS : w ∈ M ∩ E ⁻¹' H := ⟨interior_subset (hCM hwC), hw.2⟩
   have hsub : connectedComponentIn (M ∩ E ⁻¹' H) w ⊆ interior M := (connectedComponentIn_mono w (inter_subset_inter_left _ hMO)).trans hCM
@@ -72,8 +72,12 @@ theorem no_compact_component {E : ℂ → ℂ} {O H : Set ℂ} (hO : IsOpen O) (
     have h2 : (H ∩ E '' (U ∩ interior M)).Nonempty := ⟨E w, by rw [hZe] at hwE; exact hwE⟩
     obtain ⟨y, hyH, hy1, hy2⟩ := hHc _ _ (hEo _ hU'O hU') hEZ.isClosed.isOpen_compl h1 h2 ⟨h, hh, hhZ⟩
     exact hy2 (by rw [hZe]; exact ⟨hyH, hy1⟩)
-  refine hHn ?_
-  rw [show H = E '' Z from hall.antisymm (by rw [hZe]; exact inter_subset_left)]
-  exact hEZ
+  exact ⟨Z, hZO, hZ, hall⟩
+
+/-- **The preimage of a connected set that is not compact has no compact components.** -/
+theorem no_compact_component {E : ℂ → ℂ} {O H : Set ℂ} (hO : IsOpen O) (hEc : ContinuousOn E O) (hEo : ∀ U ⊆ O, IsOpen U → IsOpen (E '' U)) (hH : IsClosed H) (hHc : IsPreconnected H) (hHn : ¬ IsCompact H) {w : ℂ} (hw : w ∈ O ∩ E ⁻¹' H) : ¬ IsCompact (connectedComponentIn (O ∩ E ⁻¹' H) w) := by
+  intro hC
+  obtain ⟨Z, h1, h2, h3⟩ := subset_image_of_compact hO hEc hEo (fun M hM hMc => (hEc.mono hM).preimage_isClosed_of_isClosed hMc.isClosed hH) hHc hw hC
+  exact hHn ((h2.image_of_continuousOn (hEc.mono h1)).of_isClosed_subset hH h3)
 
 end MLC.Waves

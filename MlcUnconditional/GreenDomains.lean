@@ -116,6 +116,7 @@ theorem holedDomain_green (hc : c ∈ MandelbrotSet) (h3 : 3 ≤ k) (hK : ∀ i,
 
 /-- **Rays go to the boundary.** -/
 theorem escapes_green (hc : c ∈ MandelbrotSet) (hKJ : ∀ i, K i ⊆ MLC.Quadratic.K c) {s s' : ℝ} (hs' : 0 < s') : Escapes (surface c K s) (surface c K s') := by
+  refine Escapes.of_path ?_
   obtain ⟨ψ, h⟩ := exists_isInvBottcher hc
   rintro w ⟨⟨hw1, hw2⟩, hw3⟩
   have hw1' : green_function c w < s := hw1

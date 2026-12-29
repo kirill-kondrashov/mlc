@@ -196,6 +196,8 @@ MAIN = {
     "MLC.Waves.arg_lt_of_lift": "the lift to the annular covering decreases the angle",
     "MLC.Waves.Return.closure_subset": "half collars are nested",
     "MLC.Waves.PrimCycle.exists_return": "the return map of a bush is quadratic-like",
+    "MLC.Waves.escapes_disc": "points of a disc off a smaller one escape to the boundary",
+    "MLC.Waves.holedDomain_disc": "a disc without full continua",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
     "MLC.Covering.sum_cap_le": "the same for capacities",
