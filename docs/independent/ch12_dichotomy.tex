@@ -215,13 +215,13 @@ Let $\sigma$ be a path in $Y$ from $C_i$ to itself, and $\diam\sigma<\frac1p\Del
 \begin{proof}
 Let $T$ be the closure of the image of $\sigma$. By the choice of $i$ the set $C_i\cup T$ encloses no $C_j$, $j\ne i$. So $C_j$ is in the unbounded component $U$ of the complement of $C_i\cup T$. As $U$ is connected and open, there is a compact connected set $L_j\subset U$ that contains $C_j$ and a point of large modulus. Let $R$ be such that $\{|z|\ge R\}\subset U$, and $H_j=L_j\cup\{|z|\ge R\}$. These sets and $H_0=\C\setminus D_0$ satisfy the hypotheses of Lemma~\ref{lem:enclosenothing}.
 \end{proof}
-\begin{proposition}[Width of the annular cover, \stP]\label{prop:annular}
+\begin{proposition}[Width of the annular cover, \stL{} \lean{annular_width_le}, \lean{exists_narrow}]\label{prop:annular}
 For this $i$ the width $w_i$ of the annular cover of $Y$ around $C_i$ satisfies $w_i\le96\,E_i+C(p)$.
 \end{proposition}
 \begin{proof}
 Let $\rho$ be a Borel metric in which all paths from $C_i$ to the other bushes and to $\partial D_0$ have length at least $1$, with $\int\rho^2\le E_i+1$. Let $\hat\rho$ be its average (Lemma~\ref{lem:average}) and $\rho_1=\hat\rho+\frac{4p}\Delta$. For $\rho_1$ these paths have length at least $\frac45$. A curve of $\rho_1$-length less than $\frac14$ has Euclidean length less than $\frac\Delta{16p}$.
 
-Let $Q_1\colon\Hp\to Y$ be the annular covering, with $C_i$ over $(0,\infty)$ and $Q_1(lz)=Q_1(z)$; so $w_i=\frac1\pi\log l$. For $x>0$ and $0<\theta<\pi$ let $\lambda(x,\theta)$ be the $\rho_1$-length of the image under $Q_1$ of the arc $xe^{i\tau}$, $0<\tau\le\theta$, and let
+Let $Q_1\colon\Hp\to Y$ be the annular covering, with $C_i$ over $(0,\infty)$ where $l>1$ generates the group of the dilations $z\mapsto cz$ with $Q_1(cz)=Q_1(z)$. This group is cyclic, because $Q_1$ is locally injective. So $w_i=\frac1\pi\log l$. For $x>0$ and $0<\theta<\pi$ let $\lambda(x,\theta)$ be the $\rho_1$-length of the image under $Q_1$ of the arc $xe^{i\tau}$, $0<\tau\le\theta$, and let
 \[\Omega=\{xe^{i\theta}:\lambda(x,\theta)<\tfrac14\}.\]
 
 \emph{The arcs leave $\Omega$.} We show $\sup_\theta\lambda(x,\theta)\ge\frac14$ for every $x$. Suppose not. Then the path $\eta(\theta)=Q_1(xe^{i\theta})$ has finite length, and it converges for $\theta\to\pi$ to a point $y$. If $y\in Y$, then a disc around $y$ is evenly covered, and $xe^{i\theta}$ converges in $\Hp$ for $\theta\to\pi$, which is false. If $y$ is in another bush or in $\partial D_0$, then $\eta$ has length at least $\frac45$, a contradiction. If $y\in C_i$, then $\eta$ is a path from $C_i$ to itself of diameter less than $\frac\Delta p$. By Lemma~\ref{lem:shorttrivial} it is trivial, so its lift $xe^{i\theta}$, which begins at the mark $(0,\infty)$, ends there. But it converges to $-x$.

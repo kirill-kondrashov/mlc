@@ -113,6 +113,11 @@ import MlcUnconditional.AverageMetric
 import MlcUnconditional.Preimages
 import MlcUnconditional.ExteriorMap
 import MlcUnconditional.EnclosedPaths
+import MlcUnconditional.RayCurves
+import MlcUnconditional.RayInjective
+import MlcUnconditional.AnnularWidth
+import MlcUnconditional.AnnularBound
+import MlcUnconditional.AnnularTheorem
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -238,6 +243,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `CurveLength.lean`, `AverageMetric.lean` | the integral of a Borel metric along the image of a curve is at most its integral over the time; **the mean values of a metric in small discs** give a metric that is bounded near every point, with at most three times the area, and for which curves are not much shorter; import nothing of the external project |
 | `Preimages.lean` | the preimage of a closed connected set that is not compact, under an open continuous map, has no compact components; imports nothing of the external project |
 | `ExteriorMap.lean`, `EnclosedPaths.lean` | the exterior of a continuum covered by the half plane; **a path from a hole to itself that together with the hole encloses no other hole is trivial**, so small paths at a bush whose loops around the others are not small are trivial; import nothing of the external project |
+| `RayCurves.lean`, `RayInjective.lean`, `AnnularWidth.lean`, `AnnularBound.lean`, `AnnularTheorem.lean` | the half circles of the annular covering at a bush are long in the averaged metric; the covering is injective modulo dilations on short initial arcs; length and area; **at one of `k` bushes the width of the annular covering is at most `96` times the width of the arcs that leave the bush, plus `128 π k²`**; import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -526,6 +532,12 @@ end MLC
 #print axioms MLC.Waves.exists_exterior
 #print axioms MLC.Waves.trivial_of_enclosing
 #print axioms MLC.Waves.trivial_of_small
+#print axioms MLC.Waves.ray_long
+#print axioms MLC.Waves.ray_inj
+#print axioms MLC.Waves.log_le_area
+#print axioms MLC.Waves.exists_generator
+#print axioms MLC.Waves.annular_width_le
+#print axioms MLC.Waves.exists_narrow
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
 #print axioms MLC.Covering.sum_cap_le

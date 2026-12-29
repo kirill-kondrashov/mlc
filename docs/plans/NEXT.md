@@ -28,7 +28,7 @@ Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.
 1. `lem:smallloops`: done (version 21), `SmallLoops.lean`, `exists_large_loops`.
 2. **The width of the annular cover of this one bush** (`prop:annular`; the full proof is in Section 12 of the preprint since version 24, and comes before the Lean code). To formalize, in this order:
    * Done (version 25): `lem:exterior` (`ExteriorMap.lean`), `lem:nocompact` (`Preimages.lean`), `lem:enclosenothing` and `lem:shorttrivial` (`EnclosedPaths.lean`, `trivial_of_enclosing`, `trivial_of_small`).
-   * `prop:annular`: half circles in the annular cover, with the averaged metric (`AverageMetric.lean`), length and area.
+   * Done (version 26): `prop:annular` (`AnnularTheorem.lean`, `annular_width_le`, `exists_narrow`), with the generator of the dilations (`exists_generator`). The hypotheses are those of `HoledDomain`; the width of the arcs that leave the bush is `width (leaving Y E₀ K i)`.
    `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
 3. `cor:discs`: the annular widths `w_a` of all bushes are comparable (`lem:widths` (a), from the coverings), and the collar `{Re z > 0}` of a mark embeds, because different marks over one hole are disjoint. So all bushes get discs. The width from one hole to the others is `width_hole_le` and `exists_linear_classes`.
 4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
