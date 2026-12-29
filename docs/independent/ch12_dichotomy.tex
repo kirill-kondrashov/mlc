@@ -19,7 +19,7 @@ Let $\delta>0$ and let $\Theta$ be a multiple of $p$. A class $e\in\mathcal A$ f
 \end{definition}
 So the arc goes from $C_a$ through its island $I_a$ of the time $r$, then it follows the lift of the class $e$ from $I_a$ to $I_b$, and then it goes through $I_b$ to $C_b$.
 \begin{theorem}[Dichotomy, \stP]\label{thm:dichotomy}
-For every $\delta>0$ and $\vartheta\in\N$ there are $p_0=p_0(\delta,\vartheta)$ and for every $p$ a number $K_0(p,\delta,\vartheta)$ with the following property. Let $g$ be as in Section~\ref{ssec:setting}, with $p\ge p_0$ bushes and $K\ge K_0$. Then
+For every $\delta>0$ and $\vartheta\in\N$ there are $p_0=p_0(\delta,\vartheta)$ and for every $p$ a number $K_0(p,\delta,\vartheta)$ with the following property. Let $g$ be as in Section~\ref{ssec:setting}, with $p\ge p_0$ bushes and $K\ge K_0$. At a satellite level assume the accessibility condition stated after Proposition~\ref{prop:blocked}, with the vertical arcs for the retained system as in Section~\ref{sec:stable}. Then
 \begin{enumerate}
 \item[\textup{(P)}] $\capa(K(g),D_0)\ge6K$, or
 \item[\textup{(S)}] there are a nontrivial subgroup $G\subset\Z/p$ and a class $e\in\mathcal A$ from $C_a$ to $C_b$, $b-a\in G$, neighbours in the cyclic order of the bushes $C_x$, $x\in a+G$, such that for some $t\le Lp$, with $L=L(\delta,\vartheta)$, one has $w_t(e)\ge K/6$ and $e$ is $\delta$-almost periodic up to the time $\vartheta p$ in $D_t$.
@@ -264,7 +264,11 @@ Let $Q_1\colon\Hp\to Y$ be the annular covering, with $C_i$ over $(0,\infty)$ wh
 
 \emph{$Q_1$ is injective on $\Omega$ modulo the dilation.} Let $Q_1(z)=Q_1(z')$, $z,z'\in\Omega$. The images of the two arcs that end at $z$ and $z'$ form a path from $C_i$ to itself of diameter less than $\frac\Delta p$, so it is trivial. It has a lift that begins at $(0,\infty)$, goes to $z$, and from there along the image of the second arc under the covering transformation $g$ of $Q_1$ with values in the universal covering that takes $z'$ to $z$; it ends at $g(0,\infty)$. So $g(0,\infty)=(0,\infty)$, and $g$ is a dilation by a power of $l$.
 
-\emph{Length and area.} Near $C_i$ the covering $Q_1$ is injective modulo the dilation, so $\int\rho_1(Q_1)^2|Q_1'|^2$ over $\{1\le|z|<l,\ \arg z<\theta_0\}$ is finite for a small $\theta_0$. Hence $\lambda(x,\theta)\to0$ for $\theta\to0$ for almost all $x$, and for these $x$ the part of the half circle in $\Omega$ has length at least $\frac14$. By Cauchy and Schwarz, with the area element $x\,dx\,d\theta$,
+\emph{Length and area.} Near $C_i$, $Q_1$ is injective modulo dilation. For some $\theta_0>0$ this gives
+\[
+\int_{\{1\le |z|<l,\ 0<\arg z<\theta_0\}}\rho_1(Q_1(z))^2|Q_1'(z)|^2\,d\area(z)<\infty.
+\]
+Hence $\lambda(x,\theta)\to0$ for $\theta\to0$ for almost all $x$, and for these $x$ the part of the half circle in $\Omega$ has length at least $\frac14$. By Cauchy and Schwarz, with the area element $x\,dx\,d\theta$,
 \[\frac{\log l}4\le\int_1^l\frac{dx}x\int_{xe^{i\theta}\in\Omega}\rho_1(Q_1)|Q_1'|\,x\,d\theta\le\Bigl(\int_{Q_1(\Omega)}\rho_1^2\Bigr)^{1/2}\Bigl(\pi\log l\Bigr)^{1/2} .\]
 So \[w_i=\tfrac1\pi\log l\le16\int_{Q_1(\Omega)}\rho_1^2\le32\Bigl(3(E_i+1)+\frac{16p^2}{\Delta^2}\area Q_1(\Omega)\Bigr).\] The points of $Q_1(\Omega)$ have distance less than $\Delta$ from $C_i$, so the area is at most $4\pi\Delta^2$.
 \end{proof}

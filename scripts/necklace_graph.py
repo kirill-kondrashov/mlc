@@ -20,71 +20,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = "https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/"
-KURIK = "https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/"
 
 N = "MLC.Necklace."
 Q = "MLC.Quadratic."
 # Lean name -> the label of the main view. The existence of each name is checked.
 MAIN = {
-    N + "mandelbrot_locallyConnected": "M is locally connected (MLC)",
-    N + "statement": "Necklace statement (NS)",
-    N + "necklace_iff_locallyConnected": "NS ⇔ MLC",
-    N + "locallyConnected_of_necklace": "NS ⇒ MLC",
-    N + "necklace_of_locallyConnected": "MLC ⇒ NS",
-    N + "dist_root_le": "distance to the root ≤ ω(2⁻ⁿ)",
-    Q + "exists_landing_map": "rays land continuously if M is l.c.",
-    "MLC.Dictionary.psiM_eq": "the two exterior maps agree",
-    N + "locallyConnectedAt_or_infRen": "dichotomy at c",
-    "MLC.Bridge.renorm_of_puzzlePeriod": "puzzle period = renormalization",
-    Q + "nonempty_parameterRealization_of_puzzlePeriods_le": "Yoccoz's theorem by ray graphs",
-    Q + "exists_pair_of_critical": "rays separate 0 from its orbit",
-    Q + "exists_thickening_in": "thickening of critical pieces",
-    "MLC.McL.almost": "McMullen, Theorem 7.3",
-    N + "litRen": "renormalizations = copies at c",
-    N + "fiber": "fiber criterion",
-    N + "statement_of_fat_of_rigid": "fat levels + rigidity ⇒ NS",
-    N + "tuning": "main components are discs",
-    N + "fat_primitive": "primitive levels are fat",
-    N + "fat_record": "satellite records are fat",
-    "MLC.Bd.primitive_sizes₁": "Jaswal: size of primitive copies",
-    "MLC.Wr.sizeW": "Jaswal: size of satellite copies",
-    N + "rigidity_of_satellite": "rigidity, bounded satellite types",
-    N + "shrinks_of_bounded_satellite": "bounded satellite nests shrink",
-    N + "locallyConnectedAt_or_hard": "MLC outside the hard nests",
-    N + "locallyConnected_of_divergentFat": "divergent constants ⇒ MLC",
-    N + "DivergentFat": "OPEN: hard nests are fat, ∑κ = ∞",
-    N + "shrinks_of_windows": "long bounded windows ⇒ shrinks",
-    N + "exists_slow_growth": "slow growth ⇒ shrinks",
-    N + "shrinks_of_fast": "fast satellite levels ⇒ shrinks",
-    N + "diam_satellite_le": "satellite copy of period q: ≤ 9/q",
-    N + "shrinks_of_den": "levels in limbs of large denominator ⇒ shrinks",
-    N + "diam_le_den": "prime copy in a p/q-limb: ≤ 9/q",
-    N + "accumulation_at": "large copies accumulate on a bad nest",
-    N + "shrinks_of_tame": "fast levels of a tame family ⇒ shrinks",
-    N + "shrinks_of_fast_levels": "fast levels of any type ⇒ shrinks",
-    N + "shrinks_of_level_bound": "one bound for each level ⇒ shrinks",
-    N + "statement_iff_finite": "NS ⇔ finitely many large copies of all levels",
-    N + "exists_extremal": "not NS ⇒ an extremal nest",
-    N + "satellite_iff_uniform": "satellite nests shrink ⇔ uniform estimate",
-    N + "statement_iff_uniform": "NS ⇔ uniform estimate + bounded periods",
-    N + "Uniform": "OPEN: small copies, uniformly in the word",
-    N + "shrinks_of_charts": "univalent discs at infinitely many levels ⇒ shrinks",
-    N + "shrinks_of_energy": "functions of bounded energy ⇒ shrinks",
-    N + "statement_of_links": "two weak links ⇒ NS",
-    N + "statement_of_coreLink": "ONE statement on the core ⇒ NS",
-    N + "coreLink": "the one statement (by the estimates)",
-    N + "statement_iff_core": "NS ⇔ NS for the core",
+    "MLC.boundedOrbitMLC_iff_links": "MLC for bounded orbits ⇔ both ring conditions",
+    "MLC.Quadratic.exists_landing_map": "rays land continuously if M is l.c.",
+    "MLC.Quadratic.nonempty_parameterRealization_of_puzzlePeriods_le": "Yoccoz's theorem by ray graphs",
+    "MLC.Quadratic.exists_pair_of_critical": "rays separate 0 from its orbit",
+    "MLC.Quadratic.exists_thickening_in": "thickening of critical pieces",
     "MLC.Quadratic.locallyConnectedSpace_of_rayNecklace": "NS by rays ⇒ MLC, without the external project",
     "MLC.Quadratic.rayNecklace_iff_locallyConnected": "NS by rays ⇔ MLC, without the external project",
-    N + "small_of_gap": "large gap in the periods ⇒ small copy, without the external project",
-    N + "locallyConnectedAt_of_fast": "fast levels ⇒ l.c., without the external project",
-    N + "locallyConnectedSpace_iff_rayCoreLink": "what is left, by rays ⇔ MLC, without the external project",
-    N + "locallyConnectedAt_of_lemniscates": "nested lemniscates of bounded degree ⇒ l.c.",
+    "MLC.Necklace.small_of_gap": "large gap in the periods ⇒ small copy, without the external project",
+    "MLC.Necklace.locallyConnectedAt_of_fast": "fast levels ⇒ l.c., without the external project",
+    "MLC.Necklace.locallyConnectedSpace_iff_rayCoreLink": "what is left, by rays ⇔ MLC, without the external project",
+    "MLC.Necklace.locallyConnectedAt_of_lemniscates": "nested lemniscates of bounded degree ⇒ l.c.",
     "MLC.Records.eventually_le_of_records": "record argument of the a priori bounds",
-    N + "locallyConnectedAt_of_rings": "rings of divergent moduli around copies by rays ⇒ l.c.",
-    N + "locallyConnectedSpace_iff_links": "bounded types + the rest of the core ⇔ MLC, without the external project",
-    N + "locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
-    Q + "RayCopy.no_ray": "a copy does not cross rays of small period",
+    "MLC.Necklace.locallyConnectedAt_of_rings": "rings of divergent moduli around copies by rays ⇒ l.c.",
+    "MLC.Necklace.locallyConnectedSpace_iff_links": "bounded types + the rest of the core ⇔ MLC, without the external project",
+    "MLC.Necklace.locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
+    "MLC.Quadratic.RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
     "MLC.Covering.quasi_additivity_width": "Quasi-Additivity Law, half plane",
     "MLC.Blaschke.Inner.exists_blaschke": "proper self-maps of the disc are Blaschke products",
@@ -317,42 +273,23 @@ MAIN = {
     "MLC.Waves.exists_strip": "the universal cover of a ring is a strip",
     "MLC.Waves.width_above_le_of_plane": "sides of a tree in the plane have a definite size",
     "MLC.Quadratic.RayCopy.exists_two_centers": "the angles of a copy are near two angles",
-    N + "diam_sq_le_of_room": "uniform room ⇒ geometric decay",
     "MLC.Neutral.sum_ne_zero": "the multiplier of a neutral cycle moves",
     "MLC.Detached.locallyConnectedSpace_iff_detachedLink": "one statement without the external project ⇔ MLC",
-    N + "primitiveLink_of_amplification": "linear amplification ⇒ link 1",
-    N + "primitiveLink": "link 1: primitive levels",
-    N + "satelliteLink": "link 2: satellite nests",
-    N + "satellite_shrinks_of_link": "link 2 ⇒ satellite nests shrink",
-    N + "exists_core": "outside the core all nests shrink",
-    Q + "strip_inequality": "inequality of an invariant strip",
-    Q + "one_sided_inequality": "one-sided inequality (Levin)",
-    N + "finite_large": "finitely many prime copies are large",
-    N + "SeparatedAt.not_accumulate": "separated copies are not large",
-    N + "Frame.separatedAt_primitive": "separating functions of bounded energy",
-    N + "Frame.exists_time": "a time away from the graph, few returns",
-    N + "exists_frame": "two graphs of rays where M is not l.c.",
-    Q + "landing_eq_of_corners": "rays with the same corners land together",
-    N + "log_le_energy": "energy ≥ log(b/a)/2π",
-    N + "ParaFamily.exists_separator": "one energy bound for many domains",
-    N + "paraFamily_of_pieces": "parameter pieces of many centres",
-    Q + "critCount_le_of_subset": "critical returns are bounded",
-    N + "root_mem_of_meets": "a root separates two copies",
-    N + "sierpinski": "theorem of Sierpiński on continua",
-    N + "finite_large_of_statement": "NS ⇒ finitely many large copies",
-    N + "cardioidMap_eq": "the retraction is constant on a copy",
-    Q + "continuous_cardioidMap": "retraction of M onto the cardioid",
-    Q + "rayTurn_spec": "inequality of Yoccoz",
-    N + "shrinks_of_rings": "rings of divergent height ⇒ shrinks",
-    N + "divergentRings_iff": "divergent rings ⇔ NS",
-    N + "DivergentRings": "OPEN: rings around hard nests",
+    "MLC.Quadratic.strip_inequality": "inequality of an invariant strip",
+    "MLC.Quadratic.one_sided_inequality": "one-sided inequality (Levin)",
+    "MLC.Necklace.Frame.exists_time": "a time away from the graph, few returns",
+    "MLC.Necklace.exists_frame": "two graphs of rays where M is not l.c.",
+    "MLC.Quadratic.landing_eq_of_corners": "rays with the same corners land together",
+    "MLC.Necklace.log_le_energy": "energy ≥ log(b/a)/2π",
+    "MLC.Necklace.ParaFamily.exists_separator": "one energy bound for many domains",
+    "MLC.Necklace.paraFamily_of_pieces": "parameter pieces of many centres",
+    "MLC.Quadratic.critCount_le_of_subset": "critical returns are bounded",
+    "MLC.Quadratic.continuous_cardioidMap": "retraction of M onto the cardioid",
+    "MLC.Quadratic.rayTurn_spec": "inequality of Yoccoz",
     "MLC.Research.ConnectedNest.DivergentModuli.shrinking": "∑ moduli = ∞ ⇒ shrinks (Grötzsch)",
-    "MLC.Problems.nonempty_rootInput": "Problems 4.3, 4.4: operational forms",
 }
-# Statements in our files whose proof is that of Kurik's project: put together from its theorems, or rebuilt without the package of the size estimates.
-KURIK_MODULES = {"MlcUnconditional.Copies", "MlcUnconditional.Rigidity"}
-KURIK_NAMES = {N + "rigidity_of_satellite"}
-OPEN = {N + "Uniform", N + "DivergentFat", N + "DivergentRings"}
+
+OPEN = {N + "RayCoreLink", N + "BoundedLink", N + "UnboundedLink", "MLC.Quadratic.RayNecklace"}
 
 
 def load(path: str | None) -> dict:
@@ -451,18 +388,14 @@ def level_up(deps: dict[str, list[str]], h: dict[str, int]) -> dict[str, int]:
 
 
 def kind(n: dict) -> int:
-    """0 proved here, 1 uses the size estimates, 2 the proof is external, 3 open."""
     if n["name"] in OPEN:
         return 3
-    if n["size"]:
-        return 1
-    kurik = n["module"] in KURIK_MODULES or n["name"] in KURIK_NAMES
-    return 2 if kurik or n["lib"] != "here" else 0
+    return {"here": 0, "ported": 1}.get(n["lib"], 2)
 
 
 def source(n: dict) -> str:
     path = n["module"].replace(".", "/") + ".lean"
-    base = {"here": HERE, "kurik": KURIK}.get(n["lib"])
+    base = {"here": HERE, "ported": HERE + "vendor/measurable-riemann-mapping/"}.get(n["lib"])
     return f"{base}{path}#L{n['line']}" if base else ""
 
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The necklace proof</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f7f7f6;--fg:#191919;--mut:#666;--line:#d9d9d6;--edge:#b4b4ae;--c0:#257de0;--c1:#f47230;--c2:#00b894;--c3:#6a4ce2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#191919;--panel:#222221;--fg:#efefef;--mut:#9c9c9c;--line:#3a3a38;--edge:#5a5a56;--c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#9887ef}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#191919;--panel:#222221;--fg:#efefef;--mut:#9c9c9c;--line:#3a3a38;--edge:#5a5a56;--c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#9887ef}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}h1{font-size:16px;margin:0}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 10px}button{cursor:pointer}button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--c0);outline-offset:1px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.find{position:relative}.find input{width:250px}#hits{position:absolute;z-index:5;top:100%;left:0;margin:2px 0 0;padding:4px;list-style:none;width:min(460px,90vw);max-height:320px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+#hits button{display:block;width:100%;text-align:left;border:0;overflow-wrap:anywhere;padding:3px 6px}#hits button:hover,#hits button:focus{background:var(--panel)}
+.key{display:flex;flex-wrap:wrap;gap:4px 6px}.key button{display:flex;align-items:center;gap:6px;border-color:transparent;padding:3px 6px}.key button[aria-pressed=true]{background:none;color:var(--fg)}.key button[aria-pressed=false]{color:var(--mut);text-decoration:line-through}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}#stage{position:relative;min-height:320px;overflow:hidden}#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tip{position:absolute;pointer-events:none;max-width:360px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12.5px;overflow-wrap:anywhere}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto}aside h2{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}aside h3{font-size:13px;margin:14px 0 4px;color:var(--mut);font-weight:600}aside p{margin:6px 0}
+code,pre{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:4px 0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;max-height:260px;overflow:auto}
+a{color:inherit}.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}ul.l{list-style:none;margin:0;padding:0}ul.l button{display:flex;gap:7px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:2px 0;overflow-wrap:anywhere}ul.l button:hover{text-decoration:underline}
+.m{flex:none;width:11px;height:11px}.mut{color:var(--mut)}
+@media(max-width:860px){body{height:auto}main{grid-template-columns:1fr}#stage{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+<h1>The necklace proof</h1>
+<div class="seg" role="group" aria-label="View"><button id="vMain">Main statements</button><button id="vAll">All declarations</button></div>
+<div class="find"><input id="q" type="search" placeholder="Search a statement or a Lean name" aria-label="Search" autocomplete="off"><ul id="hits" hidden></ul></div>
+<div class="row" style="margin:0"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="theme">Theme</button></div>
+<div class="key" id="key" role="group" aria-label="Show or hide"></div>
+</header>
+<main><div id="stage"><canvas id="c" role="img" aria-label="Graph of the proof. Use the search field and the lists in the panel to go through it with the keyboard."></canvas><div id="tip" hidden></div></div><aside id="p" aria-live="polite"></aside></main>
+<script>
+const D=/*DATA*/null;
+const T=["proved here","uses Jaswal's size estimates","external proof (Kurik's project, Tau Ceti)","open"],$=i=>document.getElementById(i);
+const V=D.nodes.map((n,i)=>({i,name:n[0],k:n[1],kind:n[2],doc:n[3],type:n[4],src:n[5],mod:n[6],deps:n[7],use:[],p:[[n[8],n[9]],null],lab:null,md:null,mu:[]}));
+V.forEach(v=>v.deps.forEach(d=>V[d].use.push(v.i)));
+D.main.forEach(([i,l,x,y,d])=>{V[i].lab=l;V[i].p[1]=[x,y];V[i].md=d});D.main.forEach(m=>m[4].forEach(d=>V[d].mu.push(m[0])));
+const short=v=>v.lab||v.name.replace(/^MLC\.(Quadratic|Research|Necklace|Foundations)\./,"");
+let main=true,sel=null,hov=null,only=false,off=new Set,cam={x:0,y:0,s:1},down=new Set,up=new Set,C={},W=0,H=0,ptr=new Map,drag=0;
+const cv=$("c"),g=cv.getContext("2d"),st=$("stage"),pos=v=>v.p[main?1:0],deps=v=>main?v.md:v.deps,use=v=>main?v.mu:v.use;
+const vis=v=>(!main||v.lab)&&!off.has(v.k)&&!(only&&sel&&!down.has(v.i)&&!up.has(v.i));
+const colors=()=>{const s=getComputedStyle(document.documentElement);for(const k of["bg","fg","mut","edge","c0","c1","c2","c3"])C[k]=s.getPropertyValue("--"+k).trim()};
+function reach(v,f){const R=new Set([v.i]),q=[v.i];while(q.length)for(const d of f(V[q.pop()]))if(!R.has(d)){R.add(d);q.push(d)}return R}
+function shape(c,k,x,y,r){c.beginPath();if(k===1){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.25,y);c.lineTo(x,y+r*1.25);c.lineTo(x-r*1.25,y);c.closePath()}else if(k===2)c.rect(x-r*.9,y-r*.9,r*1.8,r*1.8);else c.arc(x,y,r,0,7)}
+function mark(k){const s=document.createElement("canvas");s.width=s.height=22;s.className="m";const c=s.getContext("2d");s.dataset.k=k;paint(s);return s}
+function paint(s){const k=+s.dataset.k,c=s.getContext("2d");c.clearRect(0,0,22,22);shape(c,k,11,11,7.5);if(k===3){c.lineWidth=3.5;c.strokeStyle=C.c3;c.stroke()}else{c.fillStyle=C["c"+k];c.fill()}}
+let queued=false;const draw=()=>{if(!queued){queued=true;requestAnimationFrame(render)}};
+const toX=x=>(x-cam.x)*cam.s+W/2,toY=y=>(y-cam.y)*cam.s+H/2;
+const BW=218,BH=44;
+function render(){queued=false;const r=devicePixelRatio||1;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+ const hot=sel?i=>down.has(i)||up.has(i):()=>true,L=V.filter(vis),near=new Set;if(hov){near.add(hov.i);deps(hov).forEach(d=>near.add(d));use(hov).forEach(d=>near.add(d))}
+ const line=(a,b,on)=>{const [ax,ay]=pos(a),[bx,by]=pos(b),h=main?BH/2:0,x1=toX(ax),y1=toY(ay+h),x2=toX(bx),y2=toY(by-h);if(Math.max(y1,y2)<0||Math.min(y1,y2)>H||Math.max(x1,x2)<0||Math.min(x1,x2)>W)return;
+  const m=(y1+y2)/2;g.beginPath();g.moveTo(x1,y1);g.bezierCurveTo(x1,m,x2,m,x2,y2);g.stroke();
+  if(main||on&&cam.s>.35){const z=Math.max(4,7*Math.min(1,cam.s)),e=main?0:6*Math.min(1.4,cam.s);g.beginPath();g.moveTo(x2,y2-e);g.lineTo(x2-z*.55,y2-z-e);g.lineTo(x2+z*.55,y2-z-e);g.fillStyle=g.strokeStyle;g.fill()}};
+ for(const pass of[0,1])for(const a of L)for(const d of deps(a)){const b=V[d];if(!vis(b))continue;const on=hov?(a===hov||b===hov):sel?(down.has(a.i)&&down.has(d))||(up.has(a.i)&&up.has(d)):false;if(on!==!!pass)continue;
+  g.strokeStyle=on?C.fg:C.edge;g.lineWidth=on?1.4:main?1.2:.6;g.globalAlpha=on?(main?1:.7):(sel||hov)?.12:main?.9:.28;line(a,b,on)}
+ g.globalAlpha=1;g.textBaseline="middle";
+ const lab=[];
+ for(const v of L){const [px,py]=pos(v),x=toX(px),y=toY(py),lit=hot(v.i)||near.has(v.i);if(x<-130||x>W+130||y<-40||y>H+40)continue;g.globalAlpha=lit?1:.16;
+  if(main){const w=BW*cam.s,h=BH*cam.s;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,7*cam.s);g.fillStyle=C.bg;g.fill();g.lineWidth=v===sel?3:1.6;g.strokeStyle=C["c"+v.k];g.setLineDash(v.k===3?[6,4]:[]);g.stroke();g.setLineDash([]);
+   shape(g,v.k,x-w/2+13*cam.s,y,5*cam.s);g.fillStyle=C["c"+v.k];if(v.k===3){g.lineWidth=2*cam.s;g.stroke()}else g.fill();
+   g.fillStyle=C.fg;g.textAlign="left";const f=12.5*cam.s;if(f>4){g.font=f+"px system-ui,sans-serif";const t=wrap(v.lab,(BW-34)*cam.s);t.forEach((s,i)=>g.fillText(s,x-w/2+25*cam.s,y+(i-(t.length-1)/2)*f*1.25))}}
+  else{const R=(v.lab?6.5:v.kind==="theorem"?4:3)*Math.min(1.5,Math.max(.45,cam.s));shape(g,v.k,x,y,R);if(v.k===3){g.fillStyle=C.bg;g.fill();g.lineWidth=2;g.strokeStyle=C.c3;g.stroke()}else{g.fillStyle=C["c"+v.k];g.fill()}
+   if(v===sel||v===hov){g.lineWidth=2;g.strokeStyle=C.fg;shape(g,v.k,x,y,R+3);g.stroke()}
+   if(lit)lab.push([v===sel||v===hov?0:v.lab?1:near.has(v.i)&&hov?2:3,v,x,y,R])}}
+ g.globalAlpha=1;
+ if(!main){lab.sort((a,b)=>a[0]-b[0]);const boxes=[];g.textAlign="center";
+  for(const [o,v,x,y,R] of lab){if(o===3&&cam.s<2.2||o===1&&cam.s<.28&&!sel)continue;g.font=(o<2?"600 ":"")+"11.5px system-ui,sans-serif";const s=short(v),w=g.measureText(s).width+6,b=[x-w/2,y+R+2,w,15];
+   if(boxes.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]))continue;boxes.push(b);g.fillStyle=C.bg;g.globalAlpha=.85;g.fillRect(...b);g.globalAlpha=1;g.fillStyle=C.fg;g.fillText(s,x,y+R+10)}}}
+function wrap(s,w){const o=[];let l="";for(const t of s.split(" ")){const n=l?l+" "+t:t;if(g.measureText(n).width>w&&l){o.push(l);l=t}else l=n}o.push(l);return o}
+function size(){const r=devicePixelRatio||1;W=st.clientWidth;H=st.clientHeight;cv.width=W*r;cv.height=H*r;draw()}
+function fit(S){const L=(S||V.filter(vis)).map(pos);if(!L.length)return;const xs=L.map(p=>p[0]),ys=L.map(p=>p[1]),m=main?140:40,a=Math.min(...xs)-m,b=Math.max(...xs)+m,c=Math.min(...ys)-40,d=Math.max(...ys)+40;cam.s=Math.min(main?1.3:2.5,W/(b-a),H/(d-c));cam.x=(a+b)/2;cam.y=(c+d)/2;draw()}
+function zoom(f,x=W/2,y=H/2){const s=Math.min(8,Math.max(.03,cam.s*f)),wx=(x-W/2)/cam.s+cam.x,wy=(y-H/2)/cam.s+cam.y;cam.x=wx-(x-W/2)/s;cam.y=wy-(y-H/2)/s;cam.s=s;draw()}
+function at(x,y){let best=null,bd=main?1:14;for(const v of V){if(!vis(v))continue;const [px,py]=pos(v),dx=Math.abs(toX(px)-x),dy=Math.abs(toY(py)-y);if(main){if(dx<BW/2*cam.s&&dy<BH/2*cam.s)return v}else{const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=v}}}return best}
+const xy=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,xy(e));if(ptr.size===1)drag=0};
+cv.onpointermove=e=>{const p=xy(e),o=ptr.get(e.pointerId);if(o){if(ptr.size===2){const q=[...ptr].find(([k])=>k!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(p[0]-q[0],p[1]-q[1]);if(a>0)zoom(b/a,(p[0]+q[0])/2,(p[1]+q[1])/2);drag=9}else{cam.x-=(p[0]-o[0])/cam.s;cam.y-=(p[1]-o[1])/cam.s;drag+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1])}ptr.set(e.pointerId,p);draw();return}
+ const v=at(...p),t=$("tip");if(v!==hov){hov=v;draw()}cv.style.cursor=v?"pointer":"grab";t.hidden=!v;if(v){t.textContent=(v.lab?v.lab+" · ":"")+v.name+" ("+v.kind+", "+T[v.k]+")";t.style.left=Math.min(p[0]+12,Math.max(0,W-t.offsetWidth-6))+"px";t.style.top=Math.min(p[1]+14,H-t.offsetHeight-6)+"px"}};
+cv.onpointerup=cv.onpointercancel=e=>{const h=ptr.has(e.pointerId);ptr.delete(e.pointerId);if(h&&!ptr.size&&drag<5&&e.type==="pointerup")pick(at(...xy(e)))};
+cv.onpointerleave=()=>{hov=null;$("tip").hidden=true;draw()};cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...xy(e))},{passive:false});
+function pick(v,go){if(v&&main&&!v.lab)view(false,true);if(v)off.delete(v.k),keys();sel=v;if(!v)only=false;down=v?reach(v,deps):new Set;up=v?reach(v,use):new Set;panel();if(go&&v){const [x,y]=pos(v);cam.x=x;cam.y=y;if(!main)cam.s=Math.max(cam.s,1.2)}if(only)fit();try{history.replaceState(null,"",location.href.split("#")[0]+(v?"#"+encodeURIComponent(v.name):main?"":"#all"))}catch{}draw()}
+function view(m,keep){main=m;hov=null;$("vMain").setAttribute("aria-pressed",m);$("vAll").setAttribute("aria-pressed",!m);if(!keep){const s=sel&&(!m||sel.lab)?sel:null;only=false;pick(s);fit()}}
+const el=(t,s,p)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;p.appendChild(e);return e};
+function list(P,title,ids){if(!ids.length)return;el("h3",title+" ("+ids.length+")",P);const u=el("ul",null,P);u.className="l";const S=ids.map(i=>V[i]).sort((a,b)=>(b.lab?1:0)-(a.lab?1:0)||a.name.localeCompare(b.name));const add=L=>L.forEach(v=>{const b=el("button",null,el("li",null,u));b.appendChild(mark(v.k));el("span",short(v),b);b.onclick=()=>pick(v,true)});add(S.slice(0,40));if(S.length>40){const b=el("button","Show all "+S.length,P);b.onclick=()=>{b.remove();add(S.slice(40))}}}
+function chain(v){const f=new Map([[v.i,-1]]),q=[v.i];for(let j=0;j<q.length;j++){if(D.roots.includes(q[j])){const o=[];for(let k=q[j];k>=0;k=f.get(k))o.push(k);return o}for(const u of use(V[q[j]]))if(!f.has(u)){f.set(u,q[j]);q.push(u)}}return[]}
+function panel(){const P=$("p");P.innerHTML="";const v=sel;
+ if(!v){el("h2","How to read it",P);el("p","An arrow goes from a statement to what its proof uses. All arrows are read from the Lean proof terms.",P);el("p","Orange: rests on Jaswal's estimates of the size of the copies. Blue: does not. Violet: an open statement that would replace them.",P);
+  el("p","Click a statement to see its text and everything it rests on. Drag to move, use the wheel to zoom. “All declarations” shows the "+V.length.toLocaleString("en")+" declarations behind the main statements.",P);el("p","Blue does not mean independent of Jaswal: Kurik's proofs of classical facts contain Jaswal's results on nearly neutral cycles.",P).className="mut";list(P,"Main statements",D.main.map(m=>m[0]));return}
+ el("h2",short(v),P);const s=el("p",null,P);s.appendChild(mark(v.k));el("span"," "+v.kind+", "+T[v.k],s);
+ const c=el("p",null,P);if(v.src){const a=el("a",null,c);a.href=v.src;a.target="_blank";a.rel="noopener";el("code",v.name,a)}else el("code",v.name,c);el("div",v.mod,c).className="mut";
+ if(v.doc)el("p",v.doc.replace(/\*\*/g,""),P);if(v.type){el("h3","Statement in Lean",P);el("pre",v.type,P)}
+ const r=el("div",null,P);r.className="row";const b=el("button","Show only its branch",r);b.setAttribute("aria-pressed",only);b.onclick=()=>{only=!only;b.setAttribute("aria-pressed",only);fit()};
+ if(v.lab)el("button",main?"See it among all declarations":"See it among the main statements",r).onclick=()=>{view(!main,true);pick(v,true);if(main)fit()};el("button","Close",r).onclick=()=>pick(null);
+ el("p","It rests on "+(down.size-1).toLocaleString("en")+" of the "+(main?"main statements":"declarations")+", and "+(up.size-1).toLocaleString("en")+" rest on it.",P);
+ const w=chain(v);if(w.length>1){el("h3","A way from a final theorem to it",P);const u=el("ul",null,P);u.className="l";w.forEach(i=>{const b=el("button",null,el("li",null,u));b.appendChild(mark(V[i].k));el("span",short(V[i]),b);b.onclick=()=>pick(V[i],true)})}
+ list(P,"Uses",deps(v));list(P,"Is used by",use(v))}
+function keys(){const K=$("key");K.innerHTML="";T.forEach((t,k)=>{const b=el("button",null,K);b.appendChild(mark(k));el("span",t,b);b.setAttribute("aria-pressed",!off.has(k));b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);keys();draw()}})}
+$("q").oninput=()=>{const s=$("q").value.trim().toLowerCase().split(/\s+/),h=$("hits");h.innerHTML="";if(!s[0]){h.hidden=true;return}const R=V.map(v=>{const a=((v.lab||"")+" "+v.name).toLowerCase(),b=v.doc.toLowerCase();return s.every(t=>a.includes(t))?[v.lab?0:1,v]:s.every(t=>b.includes(t))?[2,v]:null}).filter(Boolean).sort((a,b)=>a[0]-b[0]||a[1].name.length-b[1].name.length).slice(0,40);
+ for(const [,v] of R){const b=el("button",(v.lab?v.lab+" · ":"")+v.name,el("li",null,h));b.onclick=()=>{h.hidden=true;pick(v,true)}}if(!R.length)el("li","Nothing found",h);h.hidden=false};
+$("q").onkeydown=e=>{if(e.key==="Enter")$("hits").querySelector("button")?.click();if(e.key==="Escape")$("hits").hidden=true};document.addEventListener("pointerdown",e=>{if(!e.target.closest(".find"))$("hits").hidden=true});
+$("in").onclick=()=>zoom(1.4);$("out").onclick=()=>zoom(1/1.4);$("fit").onclick=()=>fit();$("vMain").onclick=()=>view(true);$("vAll").onclick=()=>view(false);
+const retheme=()=>{colors();document.querySelectorAll("canvas.m").forEach(paint);draw()};
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark";retheme()};matchMedia("(prefers-color-scheme:dark)").addEventListener("change",retheme);
+colors();keys();new ResizeObserver(size).observe(st);size();
+const h0=(()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return""}})(),v0=V.find(v=>v.name===h0);view(v0?!!v0.lab:h0!=="all");if(v0){pick(v0,true);if(main)fit()}
+</script>
+</body>
+</html>

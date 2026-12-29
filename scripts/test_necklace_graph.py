@@ -36,10 +36,11 @@ class Graph(unittest.TestCase):
         data = json.loads(re.search(r"^const D=(.*);$", PAGE.read_text(), re.M).group(1))
         nodes = data["nodes"]
         self.assertEqual({nodes[m[0]][0] for m in data["main"]}, set(G.MAIN))
-        # the colour "uses the size estimates" is closed under the arrows
         for n in nodes:
-            if any(nodes[d][1] == 1 for d in n[7]):
-                self.assertEqual(n[1], 1, n[0])
+            self.assertNotEqual(n[6].split(".")[0], "MLC", n[0])
+            if n[1] == 1:
+                self.assertIn(n[6].split(".")[0], {"Carleson", "NoWanderingDomains"})
+        self.assertIn("MLC.boundedOrbitMLC_iff_links", G.MAIN)
 
 
 if __name__ == "__main__":

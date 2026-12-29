@@ -13,7 +13,7 @@ DOC = ROOT / "docs" / "independent"
 TEXT = "\n".join(p.read_text() for p in sorted(DOC.glob("*.tex")))
 SOURCES = subprocess.run(
     ["grep", "-rhoE", r"^\s*(@\[[^]]*\] *)?(noncomputable |private |protected )*(theorem|lemma|def|structure|inductive|abbrev) [^ :({\[]+",
-     "MlcUnconditional", "Mlc", "--include=*.lean"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+     "MlcUnconditional.lean", "MlcUnconditional", "Mlc", "--include=*.lean"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 NAMES = {line.split()[-1].split(".")[-1] for line in SOURCES.splitlines()}
 
 
@@ -41,3 +41,15 @@ def test_references():
 def test_every_theorem_has_a_mark():
     heads = re.findall(r"\\begin\{(theorem|proposition|hypothesis)\}(\[.*)?", TEXT)
     assert [h for h in heads if not re.search(r"\\st[LPDK]", h[1]) and h != ("hypothesis", "[A uniform dichotomy]\\label{hyp:uniform}")] == []
+
+
+def test_active_project_has_no_external_mlc():
+    import json
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+    packages = manifest["packages"]
+    assert all(p["name"] != "MLC" and "mandelbrot-mlc" not in p.get("url", "") for p in packages)
+    assert any(p.get("type") == "path" and p["dir"] == "vendor/measurable-riemann-mapping"
+               for p in packages)
+    sources = [ROOT / "MlcUnconditional.lean", *(ROOT / "MlcUnconditional").rglob("*.lean")]
+    for path in sources:
+        assert not re.search(r"^\s*(?:public\s+)?import\s+MLC(?:\.|\s|$)", path.read_text(), re.M), path

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The necklace proof</title>
+<title>The necklace programme</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--panel:#f7f7f6;--fg:#191919;--mut:#666;--line:#d9d9d6;--edge:#b4b4ae;--c0:#257de0;--c1:#f47230;--c2:#00b894;--c3:#6a4ce2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#191919;--panel:#222221;--fg:#efefef;--mut:#9c9c9c;--line:#3a3a38;--edge:#5a5a56;--c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#9887ef}}
@@ -27,7 +27,7 @@ a{color:inherit}.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}ul.l{list-
 </head>
 <body>
 <header>
-<h1>The necklace proof</h1>
+<h1>The necklace programme</h1>
 <div class="seg" role="group" aria-label="View"><button id="vMain">Main statements</button><button id="vAll">All declarations</button></div>
 <div class="find"><input id="q" type="search" placeholder="Search a statement or a Lean name" aria-label="Search" autocomplete="off"><ul id="hits" hidden></ul></div>
 <div class="row" style="margin:0"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="theme">Theme</button></div>
@@ -36,7 +36,7 @@ a{color:inherit}.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}ul.l{list-
 <main><div id="stage"><canvas id="c" role="img" aria-label="Graph of the proof. Use the search field and the lists in the panel to go through it with the keyboard."></canvas><div id="tip" hidden></div></div><aside id="p" aria-live="polite"></aside></main>
 <script>
 const D=/*DATA*/null;
-const T=["proved here","uses Jaswal's size estimates","external proof (Kurik's project, Tau Ceti)","open"],$=i=>document.getElementById(i);
+const T=["proved here","Li–Luo and Carleson","Tau Ceti","open"],$=i=>document.getElementById(i);
 const V=D.nodes.map((n,i)=>({i,name:n[0],k:n[1],kind:n[2],doc:n[3],type:n[4],src:n[5],mod:n[6],deps:n[7],use:[],p:[[n[8],n[9]],null],lab:null,md:null,mu:[]}));
 V.forEach(v=>v.deps.forEach(d=>V[d].use.push(v.i)));
 D.main.forEach(([i,l,x,y,d])=>{V[i].lab=l;V[i].p[1]=[x,y];V[i].md=d});D.main.forEach(m=>m[4].forEach(d=>V[d].mu.push(m[0])));
@@ -89,8 +89,8 @@ const el=(t,s,p)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;
 function list(P,title,ids){if(!ids.length)return;el("h3",title+" ("+ids.length+")",P);const u=el("ul",null,P);u.className="l";const S=ids.map(i=>V[i]).sort((a,b)=>(b.lab?1:0)-(a.lab?1:0)||a.name.localeCompare(b.name));const add=L=>L.forEach(v=>{const b=el("button",null,el("li",null,u));b.appendChild(mark(v.k));el("span",short(v),b);b.onclick=()=>pick(v,true)});add(S.slice(0,40));if(S.length>40){const b=el("button","Show all "+S.length,P);b.onclick=()=>{b.remove();add(S.slice(40))}}}
 function chain(v){const f=new Map([[v.i,-1]]),q=[v.i];for(let j=0;j<q.length;j++){if(D.roots.includes(q[j])){const o=[];for(let k=q[j];k>=0;k=f.get(k))o.push(k);return o}for(const u of use(V[q[j]]))if(!f.has(u)){f.set(u,q[j]);q.push(u)}}return[]}
 function panel(){const P=$("p");P.innerHTML="";const v=sel;
- if(!v){el("h2","How to read it",P);el("p","An arrow goes from a statement to what its proof uses. All arrows are read from the Lean proof terms.",P);el("p","Orange: rests on Jaswal's estimates of the size of the copies. Blue: does not. Violet: an open statement that would replace them.",P);
-  el("p","Click a statement to see its text and everything it rests on. Drag to move, use the wheel to zoom. “All declarations” shows the "+V.length.toLocaleString("en")+" declarations behind the main statements.",P);el("p","Blue does not mean independent of Jaswal: Kurik's proofs of classical facts contain Jaswal's results on nearly neutral cycles.",P).className="mut";list(P,"Main statements",D.main.map(m=>m[0]));return}
+ if(!v){el("h2","How to read it",P);el("p","An arrow goes from a statement to what its proof uses. All arrows are read from the Lean proof terms.",P);el("p","Blue marks results proved here. Violet marks open goals.",P);
+  el("p","Click a statement to see its text and everything it rests on. Drag to move, use the wheel to zoom. “All declarations” shows the "+V.length.toLocaleString("en")+" declarations behind the main statements.",P);el("p","The earlier proof via an external MLC theorem is archived outside the build.",P).className="mut";list(P,"Main statements",D.main.map(m=>m[0]));return}
  el("h2",short(v),P);const s=el("p",null,P);s.appendChild(mark(v.k));el("span"," "+v.kind+", "+T[v.k],s);
  const c=el("p",null,P);if(v.src){const a=el("a",null,c);a.href=v.src;a.target="_blank";a.rel="noopener";el("code",v.name,a)}else el("code",v.name,c);el("div",v.mod,c).className="mut";
  if(v.doc)el("p",v.doc.replace(/\*\*/g,""),P);if(v.type){el("h3","Statement in Lean",P);el("pre",v.type,P)}

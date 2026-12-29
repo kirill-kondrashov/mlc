@@ -1,5 +1,5 @@
 \section{The state of the formalization}\label{app:lean}
-The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The files of this line import Mathlib, Tau Ceti, and our own library; the measurable Riemann mapping theorem is that of Li and Luo. A script checks that nothing of~\cite{Kur26} is under a theorem that is marked \stL{} here, and that only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} are used.
+The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
 \begin{center}
 \begin{longtable}{@{}p{0.30\textwidth}p{0.10\textwidth}p{0.52\textwidth}@{}}
 \toprule

@@ -6,10 +6,11 @@
 
 A proof of the necklace statement (NS, equivalent to MLC) without the code of Kurik and without the results of Jaswal, from general facts. Any mathematics is allowed; Mathlib and Tau Ceti wherever they have what is needed. It is open mathematics: no promise.
 
-* **What is left**, on the copies: `CoreLink`; in the words of our own library: `RayCoreLink` (copies by rays, only the core) and `DetachedLink`, both equivalent to MLC. The list of all dependencies, what was tried, the literature: [`links.md`](links.md). Pictures: [`../ns_dependencies.pdf`](../ns_dependencies.pdf), [`../ns_links.pdf`](../ns_links.pdf),
-  [`../ns_components.pdf`](../ns_components.pdf) (in Russian).
+**Version 65.** The active Lake project excludes the former MLC package. The 30 modules that imported it directly or transitively, the comparator and the old graph are in [the archive](../../archive/kurik/ARCHIVE.md). Consult the old work and Jaswal only for comparison. Prove the steps independently, including from earlier primary sources. The required result is unconditional MLC. At present the exact bounded-orbit goal is equivalent to BoundedLink and UnboundedLink (MLC.boundedOrbitMLC_iff_links), both open. The old CoreLink and [links.md](links.md) describe the archived route.
 
-The requested end result is unconditional MLC. No ideas or results from Jaswal, no Kurik code. Use primary sources directly, including those cited by Jaswal. Recheck the literature periodically. Search on 2026-12-29 for unbounded satellite and primitive renormalization found Dudko--Lyubich (2309.02107) and Kahn--Kapiamba--Lyubich (2606.27272), already cited, no general replacement. Archive the old proof outside Lake. Vendor the Li--Luo and Carleson port separately.
+Build with lake build MlcUnconditional AxiomCheck and run lake env lean --run scripts/check_independent.lean. The Li--Luo and Carleson port is vendored at 14c8d9aa (Apache 2.0, both licences checked). One private declaration avoids a collision with Tau Ceti. For the bounded orbit identity Mathlib has isBounded_iff_forall_norm_le and Set.forall_mem_range, already used in our earlier dictionary.
+
+Recheck the literature periodically. Search on 2026-12-29 for unbounded satellite and primitive renormalization found Dudko--Lyubich (2309.02107), Kahn--Kapiamba--Lyubich (2606.27272), Cheraghi--Shishikura (1509.07843, Theorem D), Levin (0710.4406, Theorem 1 and addendum). Section 14 now distinguishes quadratic growth of successive denominators from exponential growth in the absolute period. The tower outside these sufficient conditions is already in Mlc/Research/PublishedCriteria.lean. No general independent proof was found.
 
 ## The way of working (the owner, 2026-12-28, repeated on 2026-12-29: first the preprint, then the code)
 
@@ -63,11 +64,11 @@ After that: the satellite levels (Theorem `thm:dichotomy`) and the horizontal pa
 
 ## Rules that are easy to forget
 
-* New files of the independent line import only Mathlib, Tau Ceti and `Mlc`. After every change of `MlcUnconditional/` run `scripts/proof_size.lean` (what a theorem uses), `scripts/proof_path.lean` (how it comes to use it), `scripts/general_lemmas.lean` (copies of one lemma), and
+* New files use Mathlib, Tau Ceti, the vendored analysis library and the independent local modules. After every change of `MlcUnconditional/` run `scripts/proof_size.lean` (what a theorem uses), `scripts/proof_path.lean` (how it comes to use it), `scripts/general_lemmas.lean` (copies of one lemma), and
   `python3 scripts/necklace_graph.py` with its test.
 * **Not to be claimed:** that NS without hypotheses, or any theorem on the copies, is independent of Jaswal. Free of the size estimates is not independent.
 * `MLC.yoccoz_theorem` in the package `Yoccoz/` is vacuous (`WT1.not_nonRenormalizable`). Do not use it.
-* `lake comparator` (about 11 minutes) after a change of `NsChallenge.lean` or `NsSolution.lean`.
+* The archived comparator belongs to commit da473251. Keep the active proof free of external MLC imports.
 * Cores 1 to 21, never core 0.
 * Finished plans are in [`archive/`](archive/README.md); do not read them without need.
 

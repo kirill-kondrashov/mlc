@@ -4,7 +4,7 @@ import Lean
 Which of our theorems are general: their statements use only constants of Mathlib and Tau Ceti. Such a lemma belongs in one place, or should be replaced by a library lemma. Only theorems behind the given roots are listed, with the number of
 our declarations that use them directly, and pairs with the same statement are marked.
 
-  lake env lean --run scripts/general_lemmas.lean MLC.Necklace.necklace_iff_locallyConnected MLC.Necklace.statement_of_coreLink > list.tsv
+  lake env lean --run scripts/general_lemmas.lean MLC.Quadratic.rayNecklace_iff_locallyConnected MLC.boundedOrbitMLC_iff_links > list.tsv
 -/
 
 open Lean

@@ -47,6 +47,11 @@ The analogue for satellite copies with large denominators has a second difficult
 \subsection{Known partial results}
 Without Jaswal's work the following is known on paper: primitive levels whose combinatorics are bounded~\cite{Kahn06}, or satisfy conditions on decorations and molecules~\cite{KL08}, or are of elephant eye type with $p=q+O(1)$~\cite{KL26}, or have parabolic tails~\cite{KKL26}; satellite levels with bounded denominators~\cite{DL23}, or with denominators that grow at least exponentially in the period, for infinitely many levels~\cite{Lev11}. In the survey~\cite{Dud25} the case of unbounded satellite levels is stated as Problem 4.3, and the neighbourhood of the main molecule as Problem 4.4. Theorem~\ref{thm:gap} contains the types with infinitely many fast levels, of any kind, with a function that is not explicit.
 
+\paragraph{An independent satellite estimate.}
+For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets.
+
+This estimate distinguishes growth relative to the preceding denominator from growth relative to the whole period. For example take $d_{j+1}=d_j^2$ and $N_j=d_1\cdots d_{j-1}$. Then $N_j=d_j/d_1$, so $\log(d_j)/N_j\to0$. Thus the exponential test of~\cite[Theorem 1(2)]{Lev11} misses this sequence. Conversely, neither that test nor the one-entry case above treats the sequence $d_j=j+2$. These are tests of sufficient conditions only.
+
 \subsection{Ways that were tried}
 \begin{itemize}
 \item Compactness, and soft properties of the straightening maps between copies: not enough. There is a model, a nest of copies of a compact connected set with the same formal properties, whose intersection is not a point (\stL{} \lean{exists_model}).

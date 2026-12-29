@@ -3,7 +3,7 @@ import Lean
 /-!
 How a theorem comes to use a given declaration: a shortest path in the graph of constants, and all declarations through which the target is entered (the direct users of the target that the theorem needs).
 
-  lake env lean --run scripts/proof_path.lean MLC.Quad.prop_9_2 MLC.Necklace.statement_of_coreLink MLC.Necklace.necklace_iff_locallyConnected
+  lake env lean --run scripts/proof_path.lean MLC.Necklace.locallyConnectedSpace_iff_links MLC.boundedOrbitMLC_iff_links
 -/
 
 open Lean
