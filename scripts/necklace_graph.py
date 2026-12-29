@@ -217,6 +217,8 @@ MAIN = {
     "MLC.Qc.NearDisc.near_mark": "the marking for a near parameter",
     "MLC.Qc.exists_near_margins": "uniform margins for the marking",
     "MLC.Qc.NearDisc.marking_qc": "uniform dilatation of the marking off the small Julia sets",
+    "MLC.Qc.exists_uniform_near_mark": "uniform markings for near parameters with straightening data",
+    "MLC.Qc.exists_strip_height": "uniform height comparison near a fixed line",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
