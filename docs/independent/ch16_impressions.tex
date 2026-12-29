@@ -230,3 +230,80 @@ Neither the dimension estimate of \cite{BS} nor the full measure
 statement of \cite{Zak} provides this lower bound. The general
 assertion \eqref{eq:implower} under its stated premise remains open
 in this approach.
+
+\subsection{A moving threshold for the pair probability}\label{ssec:adaptive}
+Write $d_q(b)=\diam K_{q,b}$ in this subsection and put
+$A_q=a_q^*(b)$. For fixed $0<\lambda<1$ the probability
+$P_q(\lambda)=m_q(\lambda d_q(b))$ is positive whenever $d_q(b)>0$,
+by the support argument. We propose the following sufficient
+estimate. For each $\theta\in E$ there should exist $C_b<\infty$,
+$0<\lambda_b<1$ and arbitrarily large $q$ such that $d_q(b)=0$ or
+\begin{equation}\label{eq:adaptive}
+ P_q(\lambda_b)\ge \exp(-C_b/\sqrt{A_q}) .
+\end{equation}
+This is a target, with no claimed universal constant or optimal
+exponent. Its advantage is that it can be tested at finite resolution
+without assuming a positive limiting diameter.
+
+\begin{proposition}[Adaptive test, \stP{} using a \stD{} input]\label{prop:adaptive}
+Condition~\eqref{eq:adaptive} with the stated quantifiers implies
+MLC. It suffices even to have
+$\liminf_q A_q\log(1/P_q(\lambda_b))=0$ at each angle whose
+diameters stay positive.
+\end{proposition}
+\begin{proof}
+If a diameter vanishes the impression is a singleton. Otherwise
+\eqref{eq:imptail} gives
+\[
+ \lambda_b^2 d_q(b)^2\le
+ 2A_q\bigl(\log C+\log(1/P_q(\lambda_b))\bigr).
+\]
+Under \eqref{eq:adaptive} this gives $d_q(b)=O_b(A_q^{1/4})$
+on the selected subsequence. Under the weaker hypothesis it still
+gives a subsequence tending to zero. Apply
+Theorems~\ref{thm:impsupport} and~\ref{thm:corefibers}.
+\end{proof}
+
+\paragraph{Finite experiment.}
+At potential $t=h_q2^{-k}$ replace the landing distribution by
+the empirical distribution of $Z(t+iy)$ for angles in $J_q(b)$.
+Compute the diameter of that sample and count ordered pairs farther
+apart than a fraction $\lambda$ of this diameter, including the
+diagonal in the denominator. The table gives the resulting probabilities
+at $q=24$ on the grid refined towards $b$, with 32 midpoints per
+dyadic interval on each side and weights proportional to interval
+length. The last column changes only the threshold in the preceding
+column.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{3}{c}{$\lambda=1/2$} & $\lambda=1/4$\\
+Centre & $k=8$ & $k=16$ & $k=24$ & $k=24$\\
+\midrule
+$0$ & .53449 & .30846 & .02201 & .55976\\
+$1/3$ & .52829 & .04898 & .00477 & .53818\\
+Doubling & .52224 & .14447 & .02920 & .55829\\
+Linear & .53763 & .23608 & .02905 & .57689\\
+Squaring & .48271 & .03566 & .01313 & .53623\\
+Mixed & .35139 & .24075 & .19413 & .67149\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four centres use binary substitutions starting with
+$(a,b)=(0,1)$. A symbol $d$ sends the pair to
+$(a^{d-1}b,a^{d-2}ba)$ and $A$ sends it to $(abb,baa)$.
+Use the first word for the prefixes $2^9$ (nine symbols $2$),
+$(2,3,4,5,6)$, $(2,4,16,256)$ and $(A,2,A,3,A,4)$ respectively.
+The finite prefixes model the indicated itineraries. They cannot
+certify membership in the exceptional set.
+
+A separate uniform grid at $q=8,16,24,32,48,64$ used $k=4,6,8$
+and a polygonal estimate of the image area divided by $\pi$ for
+$D_q(b)\cap\{\Ree w>t\}$. At $k=8$, going from 512 to 1024
+midpoints changed the half-diameter probabilities by at most
+$0.0051$. Going from $k=6$ to $8$ on the finer grids changed one
+by more than $0.35$. Neither the missing area at smaller potentials
+nor the true support diameter is controlled by this comparison.
+The results motivate allowing small probabilities. They do not
+determine the exponent in \eqref{eq:adaptive}. The protocol and
+both tables are in \texttt{docs/experiments/impression\_pairs.md}.
