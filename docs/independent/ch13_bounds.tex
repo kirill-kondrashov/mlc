@@ -198,13 +198,13 @@ The maps $f_y\colon\C\setminus f_y^{-1}(P)\to\C\setminus P$ and the one for $y'$
 \end{enumerate}
 This does not depend on the choice of the zone. For a smaller zone it is a weaker condition. If it holds for a zone $Z_1\subset Z$, then every component of $Z$ meets $Z_1$, so (i) holds on $Z$, as the sign is constant; and a path with ends in $Z$ can be continued in $Z$, where $\hat T=T$, to a path with ends in $Z_1$.
 
-\begin{lemma}[\stP]\label{lem:push}
+\begin{lemma}[\stL{} \lean{exists_push}, for finitely many disjoint discs at once]\label{lem:push}
 Let $X_1\subset\operatorname{int}X$ be closed discs, $A\subset X_1$ closed, and let $\gamma$ be a path in $\C\setminus A$ with ends off $X_1$. Then there is a path $\gamma^*$ in $(\gamma\cup X)\setminus X_1$ with the same ends and the following property: $\Phi\circ\gamma\simeq\Phi\circ\gamma^*$ off $O$ for every continuous map $\Phi$ of $(\gamma\cup X)\setminus A$ into $\C\setminus O$ that takes $X\setminus A$ into a simply connected subset of $\C\setminus O$.
 \end{lemma}
 \begin{proof}
 The interior of $X$ and $\C\setminus X_1$ cover the plane. So $\gamma$ is a product of finitely many paths that are in $\operatorname{int}X$ or in $\C\setminus X_1$, by turns. The ends of the pieces of the first kind are in the connected set $\operatorname{int}X\setminus X_1$; replace these pieces by paths in this set. The images under $\Phi$ of the old and the new piece are paths in one simply connected set with the same ends.
 \end{proof}
-\begin{lemma}[Composition, \stP]\label{lem:composition}
+\begin{lemma}[Composition, \stL{} \lean{Inv.comp}, \lean{Inv.inverse}]\label{lem:composition}
 The inverse of an invariant marking and the composition of two invariant markings are invariant markings.
 \end{lemma}
 \begin{proof}
@@ -217,7 +217,7 @@ Let $0<\delta<\delta_1<\delta_0$, and let $w\mapsto w+u(w)$ be a homeomorphism o
 \begin{proof}
 It is a marking, with an adapted disc in $\{\Ree w\le\delta\}$. Its lift $\hat\Xi$ is given as follows: $w\mapsto w+\frac12u(2w)$ on $E$, which is $\Ree w\le\delta_0/2$; $\hat\Xi=\Xi$ on $D^r\setminus J^r$ and $\hat\Xi(z)=-\Xi(-z)$ on $-(D^r\setminus J^r)$, $1\le r<p$; and the identity elsewhere. So (i) holds. Let $\gamma$ be as in (ii). Let $X^r=-D^r$ and $X_1^r\subset X^r$ the part that belongs to $\Ree w\le\delta_1$. $\Xi$ is defined on $X^r$, and $\Xi(X^r)$ is a disc off $P$; and $\hat\Xi$ maps $X^r\setminus(-J^r)$ into $X^r$. By Lemma~\ref{lem:push} we may suppose that $\gamma$ does not meet the discs $X_1^r$. For the points off these discs and off $f_y^{-1}(P)$ let $h_\tau(z)$, $0\le\tau\le1$, be the point with the coordinate $w+(1-\tau)\frac12u(2w)+\tau u(w)$ for $z\in D^0$, where $u(2w)$ is read as $0$ for $\Ree w\ge\delta_0/2$, and $h_\tau(z)=\Xi(z)$ for $z\notin D^0$. The real part of this coordinate is positive, because it is so for $\tau=0$ and $\tau=1$. So $h$ is a homotopy off $P$ from $\hat\Xi$ to $\Xi$, and it is constant on the zone.
 \end{proof}
-\begin{lemma}[Substitution, \stP]\label{lem:substitution}
+\begin{lemma}[Substitution, \stL{} \lean{Subst.paths}, \lean{Subst.inv_new}]\label{lem:substitution}
 Let $T$ be an invariant marking from $y$ to $y'$ with adapted discs $D^0$, $D'^0$, $E\subset D^0$ as above, $E_1=f_y^{-p}(E)\cap E$, and let $D_1^r\subset D^r$ be the part that is mapped to $E_1$ by $f_y^{p-r}$; $E'$, $E_1'$, $D_1'^r$ are the images. Let $A\subset\operatorname{int}E_1$, $A'\subset\operatorname{int}E'_1$ be compact with connected complements, and let $\psi\colon D^0\setminus A\to D'^0\setminus A'$ be a homeomorphism with $\psi=T$ on $D^0\setminus E_1$. Let $R$ be $\psi$ on $D^0\setminus A$, transported to the $D^r$, and $R=T$ off the discs $D^r$. Let $\mathcal A$ be the union of $A$ and its preimages $A^r$ in the $D^r$, and suppose that $R$ has a continuous injective lift $\hat R$ on $\C\setminus f_y^{-1}(\mathcal A)$, $f_{y'}\circ\hat R=R\circ f_y$, $\hat R=B$ on $\{G_y\ge s\}$, and that $\mathcal A\subset f_y^{-1}(\mathcal A)$. Then
 \begin{enumerate}
 \item[(i)] $\hat R=R$ on $E\setminus E_1$ and on $D^r\setminus A^r$, $1\le r<p$.
@@ -229,6 +229,7 @@ Let $T$ be an invariant marking from $y$ to $y'$ with adapted discs $D^0$, $D'^0
 
 (ii) The interiors of $E$ and of the $D^r$, $1\le r<p$, and the complement of $E_1\cup\bigcup_rD_1^r$ are open and cover the plane. So $\gamma$ is a product of finitely many paths that are each in one of these sets, such that the points between them are in $E\setminus E_1$ or in a set $D^r\setminus D_1^r$. By (i) the images of the points between two pieces under $\hat R$ and $R$ agree. So we can treat the pieces separately. For the pieces in $E$ the statement is the hypothesis. For those in $D^r$ the two paths are equal. Let $\delta$ be a piece in the complement of $E_1\cup\bigcup D_1^r$; its ends are in the zone $Z$ of $T$. The disc $X=-D^r$ does not meet $E$ and the discs $D^m$, $1\le m<p$. So $R=T$ on $X$, and $T(X)$ is a disc off $O'$, because $O'\subset T(E_1\cup\bigcup_mD_1^m\setminus P)\cup P'$. And $\hat R$ maps $X\setminus f_y^{-1}(\mathcal A)$ into $-D'^r$, because $\hat R(-z)=-\hat R(z)$ and $\hat R=R$ on $D^r$; this is a disc off $O'$ for the same reason as for $y$. By Lemma~\ref{lem:push} we may suppose that $\delta$ does not meet the discs $-D_1^r$. Then $\delta$ is in $\Omega$, so $\hat R\circ\delta=\hat T\circ\delta\simeq T\circ\delta=R\circ\delta$ off $P'$. Both paths are off the interior of $E'_1\cup\bigcup_rD_1'^r$, and there is a retraction of $\C\setminus P'$ to the complement of this interior. So the homotopy can be chosen off $O'$.
 \end{proof}
+\emph{In Lean.} The discs of a level with the inverse branches are the structure \lean{LevelFrame}, an invariant marking with its lift is \lean{Inv}, and the hypotheses of the lemma are the structure \lean{Subst}. There the lift $\hat R$ is not assumed but written down: it is a given lift $\hat\psi$ of $\psi\circ f_y^p$ on $E$, the map $R$ on the $D^r$, the map $z\mapsto-R(-z)$ on the $-D^r$, and $\hat T$ elsewhere (\lean{LevelFrame.substLift}). So no covering theory is needed. If $A$ is forward invariant in the sense that $\mathcal A\subset f_y^{-1}(\mathcal A)$, and the same holds for the image, then $R$ with $\hat R$ is again an invariant marking, now off $\mathcal A$. Lemma~\ref{lem:ringchanges} is the case where $T$ is the identity.
 
 \subsection{One level}
 \begin{lemma}[Caps, \stL{} \lean{exists_caps}]\label{lem:caps}

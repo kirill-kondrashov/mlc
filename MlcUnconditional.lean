@@ -162,6 +162,9 @@ import MlcUnconditional.NearIdentity
 import MlcUnconditional.BottcherConj
 import MlcUnconditional.Caps
 import MlcUnconditional.JoinTurns
+import MlcUnconditional.PathPieces
+import MlcUnconditional.LevelFrames
+import MlcUnconditional.Substitution
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -311,6 +314,8 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `NearIdentity.lean` | cutoff functions, small perturbations of the identity by holomorphic maps, and chains in a compact connected set: a relation that holds for near points holds for all pairs with one constant |
 | `BottcherConj.lean`, `Caps.lean` | the conjugacy of the basins of infinity is near the identity for near parameters; quasiconformal maps with one constant that agree with it on `{G ≥ τ}` and take one critical value to the other; imports the package for the Beltrami equation |
 | `JoinTurns.lean` | the joining on a ring without full turns; imports the package for the Beltrami equation |
+| `PathPieces.lean` | homotopies of paths piece by piece: composition, homotopies in cells, and pushing a path out of a part of disjoint sets |
+| `LevelFrames.lean`, `Substitution.lean` | the discs of one level of renormalization with their inverse branches, invariant markings (a map is compared with its lift along paths), their composition and inverse, and the change of a marking inside the discs |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -659,6 +664,10 @@ end MLC
 #print axioms MLC.Qc.bconj_near
 #print axioms MLC.Qc.exists_caps
 #print axioms MLC.Qc.exists_join_lift
+#print axioms MLC.Qc.exists_push
+#print axioms MLC.Qc.Inv.comp
+#print axioms MLC.Qc.Inv.inverse
+#print axioms MLC.Qc.Subst.inv_new
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains
