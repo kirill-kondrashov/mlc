@@ -10,7 +10,7 @@ For stage 11 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 
 * `continuousOn_inverse`: the inverse of a continuous bijection of open sets.
 * `Subst.inverse_left`, `Subst.inverse_right`: the inverse of a map after a substitution.
 * `Mark.refl`: the identity.
-* **`Tube.ring_mark`**: a marking that is covered by `F₀` in the logarithmic coordinate can be replaced by one that is covered by `F`, if `F = F₀` for large and `F (2 v) = 2 F v` for small imaginary parts.
+* **`Tube.ring_mark_restrict`**, **`Tube.ring_mark`**: a marking that is covered by `F₀` in the logarithmic coordinate can be replaced by one that is covered by `F`, if `F = F₀` for large and `F (2 v) = 2 F v` for small imaginary parts.
 -/
 
 open Set Filter Topology Complex
@@ -182,19 +182,29 @@ lemma Tube.small_all (X : Tube F η χ χi V) {a : ℝ} (ha : 0 < a) {J : Set �
   rw [hJ] at h2
   exact ⟨h2.1, by show green_function η _ < _; rw [(green_function_eq_zero_iff_mem_K η _).2 h2.2]; positivity⟩
 
-/-- **A change of a marking in the rings.** -/
-theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {J J' Far : Set ℂ} {T Th S : ℂ → ℂ} (M : Mark F F' J J' Far T Th S) (cell : Cell (F.D 0)) (cell' : Cell (F'.D 0))
+lemma LevelFrame.restrict_all (F : LevelFrame y p) {U J : Set ℂ} (hU : IsOpen U) (hUD : U ⊆ F.D 0) (hy : (fc y)^[p - 1] y ∈ U) (hE : ∀ z ∈ F.E, (fc y)^[p] z ∈ U → z ∈ U) (hJU : J ⊆ U) : (F.restrict U hU hUD hy hE).all J = F.all J := by
+  ext z
+  rw [LevelFrame.mem_all, LevelFrame.mem_all]
+  exact exists_congr fun j => and_congr_right fun _ => ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, hJU h.2⟩, h.2⟩⟩
+
+lemma LevelFrame.restrict_E (F : LevelFrame y p) {U : Set ℂ} (hU : IsOpen U) (hUD : U ⊆ F.D 0) (hy : (fc y)^[p - 1] y ∈ U) (hE : ∀ z ∈ F.E, (fc y)^[p] z ∈ U → z ∈ U) {z : ℂ} : z ∈ (F.restrict U hU hUD hy hE).E ↔ z ∈ F.E ∧ (fc y)^[p] z ∈ U := by
+  show (fc y z ∈ F.D (p - 1) ∧ (fc y)^[p - 1] (fc y z) ∈ U) ↔ _
+  rw [F.return_eq]; rfl
+
+/-- **A change of a marking in the rings**, with new adapted discs `U`, `U'`. -/
+theorem Tube.ring_mark_restrict (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {J J' Far : Set ℂ} {T Th S : ℂ → ℂ} (M : Mark F F' J J' Far T Th S) (cell : Cell (F.D 0)) (cell' : Cell (F'.D 0))
     (hJ : J = {z ∈ F.D 0 | χ z ∈ K η}) (hJ' : J' = {z ∈ F'.D 0 | χ' z ∈ K η'}) {Φ₀ Φ Φi : ℂ → ℂ} (h0 : RingCover Φ₀) (h1 : RingCover Φ) (h2 : RingCover Φi) (left : ∀ v : ℂ, 0 < v.im → Φi (Φ v) = v) (right : ∀ v : ℂ, 0 < v.im → Φ (Φi v) = v)
-    {c c' a a' : ℝ} (ha : 0 < a) (ha' : 0 < a') (hac : a ≤ c) (hc : ∀ w, green_function η w ≤ 2 * c → w ∈ V) (hc' : ∀ w, green_function η' w < c' → w ∈ V')
+    {c c' : ℝ} (hc0 : 0 < c) (hc : ∀ w, green_function η w ≤ 2 * c → w ∈ V) (hc' : ∀ w, green_function η' w < c' → w ∈ V')
     (mV₀ : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η' (Φ₀ v) ∈ V') (mV : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η' (Φ v) ∈ V') (mVi : ∀ v : ℂ, 0 < v.im → pt η' v ∈ V' → pt η (Φi v) ∈ V)
     (hT : ∀ z ∈ F.D 0, z ∉ J → T z = χi' (ringMap η η' Φ₀ (χ z))) (conj₀ : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η (2 * v) ∈ V → Φ₀ (2 * v) = 2 * Φ₀ v)
-    (heq : ∀ v : ℂ, c < v.im → Φ v = Φ₀ v) (hlt : ∀ v : ℂ, 0 < v.im → v.im ≤ 2 * c → (Φ v).im < c') (hconj : ∀ v : ℂ, 0 < v.im → v.im < a → Φ (2 * v) = 2 * Φ v)
-    (hlev : ∀ v : ℂ, 0 < v.im → ((Φ v).im < 2 * a' ↔ v.im < 2 * a)) (hann : IsPathConnected (V \ {w | green_function η w ≤ c})) :
-    ∃ Tn Thn Sn : ℂ → ℂ, Mark (X.small a ha) (X'.small a' ha') J J' Far Tn Thn Sn ∧ (∀ z ∈ F.D 0, z ∉ J → Tn z = χi' (ringMap η η' Φ (χ z))) ∧
-      (∀ j < p, ∀ z ∈ F.D j, z ∉ F.all J → (fc y')^[j] (Tn z) = Tn ((fc y)^[j] z)) ∧ ∀ z, (∀ j < p, z ∈ F.D j → c < green_function η (χ ((fc y)^[j] z))) → Tn z = T z := by
+    (heq : ∀ v : ℂ, c < v.im → Φ v = Φ₀ v) (hlt : ∀ v : ℂ, 0 < v.im → v.im ≤ 2 * c → (Φ v).im < c')
+    {U U' : Set ℂ} (hU : IsOpen U) (hUD : U ⊆ F.D 0) (hUy : (fc y)^[p - 1] y ∈ U) (hUE : ∀ z ∈ F.E, (fc y)^[p] z ∈ U → z ∈ U) (hU' : IsOpen U') (hUD' : U' ⊆ F'.D 0) (hUy' : (fc y')^[p - 1] y' ∈ U') (hUE' : ∀ z ∈ F'.E, (fc y')^[p] z ∈ U' → z ∈ U') (hJU : J ⊆ U) (hJU' : J' ⊆ U')
+    (hUc : ∀ z ∈ F.E, (fc y)^[p] z ∈ U → green_function η (χ z) ≤ c) (hconj : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → χi (pt η v) ∈ F.E → (fc y)^[p] (χi (pt η v)) ∈ U → Φ (2 * v) = 2 * Φ v)
+    (hlev : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → (χi' (pt η' (Φ v)) ∈ U' ↔ χi (pt η v) ∈ U)) (hann : IsPathConnected (V \ {w | green_function η w ≤ c})) :
+    ∃ Tn Thn Sn : ℂ → ℂ, Mark (F.restrict U hU hUD hUy hUE) (F'.restrict U' hU' hUD' hUy' hUE') J J' Far Tn Thn Sn ∧ (∀ z ∈ F.D 0, z ∉ J → Tn z = χi' (ringMap η η' Φ (χ z))) ∧
+      (∀ j < p, ∀ z ∈ F.D j, z ∉ F.all J → (fc y')^[j] (Tn z) = Tn ((fc y)^[j] z) ∧ Tn z ∈ F'.D j) ∧ ∀ z, (∀ j < p, z ∈ F.D j → c < green_function η (χ ((fc y)^[j] z))) → Tn z = T z := by
   have hη := X.mem
   have hη' := X'.mem
-  have hc0 : 0 < c := ha.trans_le hac
   have JD : J ⊆ F.D 0 := M.J_sub.trans F.E_sub
   have JD' : J' ⊆ F'.D 0 := M.J'_sub.trans F'.E_sub
   have gK : ∀ {η w : ℂ}, w ∈ K η → green_function η w = 0 := fun {η w} h => (green_function_eq_zero_iff_mem_K η w).2 h
@@ -204,6 +214,12 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
     rw [F.mem_all_iff JD (by have := F.pos; omega) (show fc y z ∈ F.D (p - 1) from hz), F.return_eq, memJ (F.return_E hz), X.conj z hz, fc_mem_K_iff] at h
     exact hzJ ((memJ (F.E_sub hz)).2 h)
   have hEV : ∀ z ∈ F.E, χ z ∈ V ∧ fc η (χ z) ∈ V := fun z hz => ⟨X.maps (F.E_sub hz), by rw [← X.conj z hz]; exact X.maps (F.return_E hz)⟩
+  have retJ : ∀ {z}, z ∈ J → (fc y)^[p] z ∈ J := fun {z} hz => by
+    have h3 := M.J_sub hz
+    rw [memJ (F.return_E h3), X.conj z h3, fc_mem_K_iff]; exact (memJ (F.E_sub h3)).1 hz
+  have retJ' : ∀ {z}, z ∈ J' → (fc y')^[p] z ∈ J' := fun {z} hz => by
+    have h3 := M.J'_sub hz
+    rw [memJ' (F'.return_E h3), X'.conj z h3, fc_mem_K_iff]; exact (memJ' (F'.E_sub h3)).1 hz
   have im2 : ∀ {v : ℂ}, 0 < v.im → 0 < (2 * v).im := fun {v} hv => by rw [im_two_mul]; positivity
   -- the covering of the lift
   have half_eq : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η (2 * v) ∈ V → c < (2 * v).im → half Φ v = Φ₀ v := fun v hv h3 h4 h5 => by
@@ -278,29 +294,30 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
   have mψi : MapsTo ψi (F'.D 0 \ J') (F.D 0 \ J) := fun z hz => by
     obtain ⟨v, hv, e, e1, e2⟩ := dψi z hz
     exact ⟨e2, fun h => pt_notMem hη (h2.pos v hv) (by rw [← e1]; exact (memJ e2).1 h)⟩
-  have hZ₀A : ∀ z ∈ {z ∈ F.D 0 | z ∉ J ∧ green_function η (χ z) < a}, z ∈ F.E ∧ z ∈ {z ∈ F.D 0 | green_function η (χ z) ≤ c} := fun z hz => by
-    have h3 : z ∈ {z ∈ F.D 0 | green_function η (χ z) ≤ c} := ⟨hz.1, hz.2.2.le.trans hac⟩
-    exact ⟨H.C_sub h3, h3⟩
-  have key := H.inv_new (Z₀ := {z ∈ F.D 0 | z ∉ J ∧ green_function η (χ z) < a}) subset_rfl M.fwd M.fwd' (fun z hz => (hZ₀A z hz).2) (fun z hz => by
-      obtain ⟨v, hv, e, -⟩ := dψ z ⟨hz.1, hz.2.1⟩
-      have h3 := hz.2.2
-      rw [← e, green_pt hη hv] at h3
+  have hZ₀A : ∀ z ∈ {z ∈ F.E | z ∉ J ∧ (fc y)^[p] z ∈ U}, z ∈ F.E ∧ z ∈ {z ∈ F.D 0 | green_function η (χ z) ≤ c} := fun z hz => by
+    have h3 : z ∈ {z ∈ F.D 0 | green_function η (χ z) ≤ c} := ⟨F.E_sub hz.1, hUc z hz.1 hz.2.2⟩
+    exact ⟨hz.1, h3⟩
+  have hcv : ∀ z ∈ {z ∈ F.E | z ∉ J ∧ (fc y)^[p] z ∈ U}, ∀ v : ℂ, 0 < v.im → pt η v = χ z → Φ (2 * v) = 2 * Φ v := fun z hz v hv e => by
+    have h3 : χi (pt η v) = z := by rw [e]; exact X.left z (F.E_sub hz.1)
+    exact hconj v hv (by rw [e]; exact X.maps (F.E_sub hz.1)) (by rw [h3]; exact hz.1) (by rw [h3]; exact hz.2.2)
+  have key := H.inv_new (Z₀ := {z ∈ F.E | z ∉ J ∧ (fc y)^[p] z ∈ U}) subset_rfl M.fwd M.fwd' (fun z hz => (hZ₀A z hz).2) (fun z hz => by
+      obtain ⟨v, hv, e, -⟩ := dψ z ⟨F.E_sub hz.1, hz.2.1⟩
+      have h3 := hcv z hz v hv e
       show χi' (ringMap η η' (half Φ) (χ z)) = χi' (ringMap η η' Φ (χ z))
       rw [← e, ringMap_pt hη h1.half hv, ringMap_pt hη h1 hv]
       congr 2
       show Φ (2 * v) / 2 = Φ v
-      rw [hconj v hv h3]; ring) (fun z hz => nJ z (hZ₀A z hz).1 hz.2.1) fun δ hδ hδE d0 d1 => by
+      rw [h3]; ring) (fun z hz => nJ z (hZ₀A z hz).1 hz.2.1) fun δ hδ hδE d0 d1 => by
     have hδJ : ∀ t, δ t ∉ J := fun t h => (hδE t).2 (M.fwd _ ((F.mem_all_zero JD (JD h)).2 h))
     have hK : ∀ t, χ (δ t) ∉ K η := fun t h => hδJ t ((memJ (F.E_sub (hδE t).1)).2 h)
-    have hends : ∀ t, δ t ∈ F.E \ {z ∈ F.D 0 | green_function η (χ z) ≤ c} ∪ {z ∈ F.D 0 | z ∉ J ∧ green_function η (χ z) < a} → ∀ v : ℂ, 0 < v.im → pt η v = χ (δ t) → half Φ v = Φ v := fun t ht v hv e => by
+    have hends : ∀ t, δ t ∈ F.E \ {z ∈ F.D 0 | green_function η (χ z) ≤ c} ∪ {z ∈ F.E | z ∉ J ∧ (fc y)^[p] z ∈ U} → ∀ v : ℂ, 0 < v.im → pt η v = χ (δ t) → half Φ v = Φ v := fun t ht v hv e => by
       obtain ⟨g1, g2⟩ := hEV _ (hδE t).1
       rcases ht with h | h
       · have h3 : c < v.im := by
           rw [← green_pt hη hv, e]; exact not_le.1 fun h' => h.2 ⟨F.E_sub h.1, h'⟩
         rw [half_eq v hv (by rw [e]; exact g1) (by rw [← fc_pt hη hv, e]; exact g2) (by rw [im_two_mul]; linarith), heq v h3]
-      · have h3 : v.im < a := by rw [← green_pt hη hv, e]; exact h.2.2
-        show Φ (2 * v) / 2 = Φ v
-        rw [hconj v hv h3]; ring
+      · show Φ (2 * v) / 2 = Φ v
+        rw [hcv _ h v hv e]; ring
     have hout : ∀ t, ringMap η η' (half Φ) (χ (δ t)) ∉ K η' ∪ V'ᶜ := fun t h => by
       obtain ⟨g1, g2⟩ := hEV _ (hδE t).1
       rcases h with h | h
@@ -322,13 +339,13 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
     rw [subst_on F.pos hz]; exact F'.g_zero (H.ψ_maps ⟨hz, hzJ⟩).1
   have Tj : ∀ j < p, ∀ z ∈ F.D j, z ∉ F.all J → (fc y')^[j] (F.subst F' T ψ z) = ψ ((fc y)^[j] z) := fun j hj z hz hzA => by
     rw [subst_on hj hz, F'.iter_g j hj _ (H.ψ_maps ⟨F.iter_map hj hz, fun e => hzA ((F.mem_all_iff JD hj hz).2 e)⟩).1]
-  have e1 := X.small_all ha hJ
-  have e2 := X'.small_all ha' hJ'
+  have e1 := F.restrict_all hU hUD hUy hUE hJU
+  have e2 := F'.restrict_all hU' hUD' hUy' hUE' hJU'
   refine ⟨F.subst F' T ψ, F.substLift F' T Th ψ fun z => χi' (ringMap η η' (half Φ) (χ z)), F'.subst F S ψi, ?_, T0, fun j hj z hz hzA => ?_, fun z hz => ?_⟩
   · exact
     { J_comp := M.J_comp
-      J_sub := fun z hz => (X.small_E ha).2 ⟨M.J_sub hz, by rw [gK ((memJ (JD hz)).1 hz)]; exact ha⟩
-      J'_sub := fun z hz => (X'.small_E ha').2 ⟨M.J'_sub hz, by rw [gK ((memJ' (JD' hz)).1 hz)]; exact ha'⟩
+      J_sub := fun z hz => (F.restrict_E hU hUD hUy hUE).2 ⟨M.J_sub hz, hJU (retJ hz)⟩
+      J'_sub := fun z hz => (F'.restrict_E hU' hUD' hUy' hUE').2 ⟨M.J'_sub hz, hJU' (retJ' hz)⟩
       fwd := by rw [e1]; exact M.fwd
       fwd' := by rw [e2]; exact M.fwd'
       inv := by
@@ -336,8 +353,8 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
         refine key.mono fun z hz => ?_
         rcases hz with (h | h) | h
         · exact .inl (.inl (.inl h))
-        · obtain ⟨g1, g2⟩ := (X.small_E ha).1 h.1
-          exact .inl (.inr ⟨F.E_sub g1, h.2, g2⟩)
+        · obtain ⟨g1, g2⟩ := (F.restrict_E hU hUD hUy hUE).1 h.1
+          exact .inl (.inr ⟨g1, h.2, g2⟩)
         · obtain ⟨j, hj, h⟩ := mem_iUnion₂.1 h
           exact .inr (mem_iUnion₂.2 ⟨j, hj, h.1.1, fun e => h.2 ⟨h.1, e.2⟩⟩)
       far_neg := M.far_neg
@@ -345,10 +362,15 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
       D_maps := fun j hj z hz hzA => by
         rw [e1] at hzA
         have h3 := H.subst_D hj hz.1 hzA
-        refine ⟨h3, F'.iter_map hj h3, ?_⟩
+        refine ⟨h3, ?_⟩
+        show (fc y')^[j] (F.subst F' T ψ z) ∈ U'
         rw [Tj j hj z hz.1 hzA]
+        have h4 : (fc y)^[j] z ∈ U := hz.2
         obtain ⟨v, hv, e, e3⟩ := dψ _ ⟨F.iter_map hj hz.1, fun e => hzA ((F.mem_all_iff JD hj hz.1).2 e)⟩
-        rw [e3, green_pt hη' (h1.pos v hv), hlev v hv, ← green_pt hη hv, e]; exact hz.2.2
+        have h5 : ψ ((fc y)^[j] z) = χi' (pt η' (Φ v)) := by
+          show χi' (ringMap η η' Φ (χ _)) = _
+          rw [← e, ringMap_pt hη h1 hv]
+        rw [h5, hlev v hv (by rw [e]; exact X.maps (hUD h4)), e, X.left _ (hUD h4)]; exact h4
       S_cont := by rw [e2]; exact H.inverse_cont i1 mψi i2
       S_maps := by rw [e1, e2]; exact H.inverse_maps mψi
       ST := by rw [e1]; exact fun z hz => H.inverse_left i1 hz
@@ -358,13 +380,52 @@ theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {
         have h3 : F'.subst F S ψi z ∈ F.D j := Subst.inverse_D mψi hj hz.1 hzA
         have h4 : (fc y')^[j] z ∈ F'.D 0 \ J' := ⟨F'.iter_map hj hz.1, fun e => hzA ((F'.mem_all_iff JD' hj hz.1).2 e)⟩
         have h5 : (fc y)^[j] (F'.subst F S ψi z) = ψi ((fc y')^[j] z) := by rw [subst_on hj hz.1, F.iter_g j hj _ (mψi h4).1]
-        refine ⟨h3, F.iter_map hj h3, ?_⟩
+        have h6 : (fc y')^[j] z ∈ U' := hz.2
+        refine ⟨h3, ?_⟩
+        show (fc y)^[j] (F'.subst F S ψi z) ∈ U
         obtain ⟨v, hv, e, e3, -⟩ := dψi _ h4
-        rw [h5, e3, green_pt hη (h2.pos v hv), ← hlev _ (h2.pos v hv), right v hv, ← green_pt hη' hv, e]; exact hz.2.2 }
-  · rw [Tj j hj z hz hzA, T0 _ (F.iter_map hj hz) fun e => hzA ((F.mem_all_iff JD hj hz).2 e)]
+        have h7 : ψi ((fc y')^[j] z) = χi (pt η (Φi v)) := by
+          show χi (ringMap η' η Φi (χ' _)) = _
+          rw [← e, ringMap_pt hη' h2 hv]
+        rw [h5, h7, ← hlev _ (h2.pos v hv) (mVi v hv (by rw [e]; exact X'.maps h4.1)), right v hv, e, X'.left _ h4.1]; exact h6 }
+  · exact ⟨by rw [Tj j hj z hz hzA, T0 _ (F.iter_map hj hz) fun e => hzA ((F.mem_all_iff JD hj hz).2 e)], H.subst_D hj hz hzA⟩
   · refine H.subst_eq fun h => ?_
     obtain ⟨j, hj, h⟩ := F.mem_all.1 h
     exact absurd h.2.2 (not_le.2 (hz j hj h.1))
+
+/-- **A change of a marking in the rings.** -/
+theorem Tube.ring_mark (X : Tube F η χ χi V) (X' : Tube F' η' χ' χi' V') {J J' Far : Set ℂ} {T Th S : ℂ → ℂ} (M : Mark F F' J J' Far T Th S) (cell : Cell (F.D 0)) (cell' : Cell (F'.D 0))
+    (hJ : J = {z ∈ F.D 0 | χ z ∈ K η}) (hJ' : J' = {z ∈ F'.D 0 | χ' z ∈ K η'}) {Φ₀ Φ Φi : ℂ → ℂ} (h0 : RingCover Φ₀) (h1 : RingCover Φ) (h2 : RingCover Φi) (left : ∀ v : ℂ, 0 < v.im → Φi (Φ v) = v) (right : ∀ v : ℂ, 0 < v.im → Φ (Φi v) = v)
+    {c c' a a' : ℝ} (ha : 0 < a) (ha' : 0 < a') (hac : a ≤ c) (hc : ∀ w, green_function η w ≤ 2 * c → w ∈ V) (hc' : ∀ w, green_function η' w < c' → w ∈ V')
+    (mV₀ : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η' (Φ₀ v) ∈ V') (mV : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η' (Φ v) ∈ V') (mVi : ∀ v : ℂ, 0 < v.im → pt η' v ∈ V' → pt η (Φi v) ∈ V)
+    (hT : ∀ z ∈ F.D 0, z ∉ J → T z = χi' (ringMap η η' Φ₀ (χ z))) (conj₀ : ∀ v : ℂ, 0 < v.im → pt η v ∈ V → pt η (2 * v) ∈ V → Φ₀ (2 * v) = 2 * Φ₀ v)
+    (heq : ∀ v : ℂ, c < v.im → Φ v = Φ₀ v) (hlt : ∀ v : ℂ, 0 < v.im → v.im ≤ 2 * c → (Φ v).im < c') (hconj : ∀ v : ℂ, 0 < v.im → v.im < a → Φ (2 * v) = 2 * Φ v)
+    (hlev : ∀ v : ℂ, 0 < v.im → ((Φ v).im < 2 * a' ↔ v.im < 2 * a)) (hann : IsPathConnected (V \ {w | green_function η w ≤ c})) :
+    ∃ Tn Thn Sn : ℂ → ℂ, Mark (X.small a ha) (X'.small a' ha') J J' Far Tn Thn Sn ∧ (∀ z ∈ F.D 0, z ∉ J → Tn z = χi' (ringMap η η' Φ (χ z))) ∧
+      (∀ j < p, ∀ z ∈ F.D j, z ∉ F.all J → (fc y')^[j] (Tn z) = Tn ((fc y)^[j] z) ∧ Tn z ∈ F'.D j) ∧ ∀ z, (∀ j < p, z ∈ F.D j → c < green_function η (χ ((fc y)^[j] z))) → Tn z = T z := by
+  have hη := X.mem
+  have hη' := X'.mem
+  have gK : ∀ {η w : ℂ}, w ∈ K η → green_function η w = 0 := fun {η w} h => (green_function_eq_zero_iff_mem_K η w).2 h
+  have JD := M.J_sub.trans F.E_sub
+  have JD' := M.J'_sub.trans F'.E_sub
+  have small_ret : ∀ {y η : ℂ} {F : LevelFrame y p} {χ χi : ℂ → ℂ} {V : Set ℂ} (X : Tube F η χ χi V) {a : ℝ}, ∀ z ∈ F.E, (fc y)^[p] z ∈ {z ∈ F.D 0 | green_function η (χ z) < 2 * a} → green_function η (χ z) < a := fun {y η F χ χi V} X {a} z hz h => by
+    have h3 := h.2
+    rw [X.conj z hz, green_function_functional_eq] at h3; linarith
+  exact X.ring_mark_restrict X' M cell cell' hJ hJ' h0 h1 h2 left right (ha.trans_le hac) hc hc' mV₀ mV mVi hT conj₀ heq hlt _ _ _ _ _ _ _ _
+    (fun z hz => ⟨JD hz, by rw [hJ] at hz; rw [gK hz.2]; positivity⟩) (fun z hz => ⟨JD' hz, by rw [hJ'] at hz; rw [gK hz.2]; positivity⟩)
+    (fun z hz h => (small_ret X z hz h).le.trans hac)
+    (fun v hv hvV hE h => hconj v hv (by have := small_ret X _ hE h; rwa [X.right _ hvV, green_pt hη hv] at this))
+    (fun v hv hvV => by
+      have h3 := mV v hv hvV
+      constructor
+      · intro h
+        have h4 := h.2
+        rw [X'.right _ h3, green_pt hη' (h1.pos v hv), hlev v hv] at h4
+        exact ⟨X.imaps hvV, by rw [X.right _ hvV, green_pt hη hv]; exact h4⟩
+      · intro h
+        have h4 := h.2
+        rw [X.right _ hvV, green_pt hη hv, ← hlev v hv] at h4
+        exact ⟨X'.imaps h3, by rw [X'.right _ h3, green_pt hη' (h1.pos v hv)]; exact h4⟩) hann
 
 /-- **The identity** is an invariant marking. -/
 theorem Mark.refl {J Far : Set ℂ} (h1 : IsCompact J) (h2 : J ⊆ F.E) (h3 : ∀ z ∈ F.all J, fc y z ∈ F.all J) (h4 : ∀ z ∈ Far, -z ∈ Far) (h5 : ∀ j < p, Disjoint Far (F.D j)) : Mark F F J J Far id id id where
