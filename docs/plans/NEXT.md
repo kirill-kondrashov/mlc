@@ -4,6 +4,10 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 74.** Section 14 estimates reciprocal parameter derivatives on each side of the test domain. The sum of the squared suprema converges. A sufficient condition is small tails of the first powers on the selected finite families of rays. The order of maximum and summation matters. The scalar counterexample shows why the square sum is insufficient. Next look for dynamical control of these tails or cancellation along a ray. This part is on paper only, pending the complete argument.
+
+Checked local FDynPhiM and FDynRayParam for the normalized coordinate. Tau Ceti and Mathlib have complex analytic tools but no matching comparison at the sampled critical orbits was found. GitHub searches for Lean critical parameter derivative summability and dyadic rays produced no matching estimate. The proof uses the defining escape potential, the logarithmic product at infinity, Cauchy's estimate and Koebe distortion.
+
 **Version 73.** Section 14 gives a block estimate on paper for area in the exterior of M, using the two angular centres of a parameter piece. No results of Jaswal or Kurik are used. The lower bound charges squared separation of three escaping parameters divided by block length. To conclude one still needs dynamical control of escape delays. An arbitrary sequence of finite delays could have summable reciprocals. Paper first. The new estimate has not been formalized.
 
 Checked RayCopy.exists_two_centers in OwnConverse, GraphFamily.paraRay_mem_famParaDom_iff in YoccozCount, and the critical-return hypotheses of GapCopies. The latter require a missing period and do not apply to a general nested chain. Searches of Tau Ceti, Mathlib and GitHub for angular distortion, ray oscillation and parameter block energy gave no matching block theorem. The analytic input is the disc mean inequality and change of variables. Literature checked for parapuzzle bounds and the decoration theorem. The fixed-copy decoration theorem gives no rate in the changing period used here.

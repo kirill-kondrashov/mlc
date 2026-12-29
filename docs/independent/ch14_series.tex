@@ -228,3 +228,123 @@ lengths at most $Cj$ for the $j$-th selected block would suffice.
 The linear bound here is in the index of the selected block, not in its
 starting period. Finiteness of every $m(U)$ does not give such a bound.
 The proof controls the cost of escape, but does not yet control the delay.
+
+\subsection{The derivatives on the sides}\label{ssec:side_derivatives}
+The same area bound has a formulation in terms of the parameter
+derivatives of critical iterates. Here $F'_n$ is differentiation in the
+parameter, so
+\[
+ F_0=F'_0=0,\qquad F_{n+1}(x)=F_n(x)^2+x,\qquad
+ F'_{n+1}(x)=2F_n(x)F'_n(x)+1 .
+\]
+For $k\ge2$ write $h_k=2^{-k}$,
+$x_k(y)=Z(h_k+i y)$ and $a_k(y)=|F'_{k+5}(x_k(y))|^{-1}$.
+The shift by five puts the image at a fixed large dynamical potential.
+
+\begin{lemma}[Comparison at escape, \stP]\label{lem:escape_derivative}
+There are absolute constants $0<c_*<C_*$ such that for every $k\ge2$
+and every $y$,
+\[
+ c_* a_k(y)\le h_k |Z'(h_k+i y)|\le C_* a_k(y).
+\]
+In particular the derivatives in the definition of $a_k$ do not vanish.
+\end{lemma}
+\begin{proof}
+Put $h=h_k$, $w_0=h+i y$, $n=k+5$ and $D=2^{n-1}=16/h$.
+On $|w-w_0|\le h/4$ let $x=Z(w)$ and $z=F_n(x)$.
+Here $g(x)\le 5h/4<1/2$, so $|x|\le4$ by the escape estimate
+from $F_1(x)=x$. The dynamical potential satisfies
+$G_x(z)=D\Ree w\ge12$. Since
+$|f_x(u)|+3\le (|u|+3)^2$, iteration gives
+$G_x(z)\le\log(|z|+3)$. In particular $|z|>4$.
+
+For clarity, the normalized dynamical B\"ottcher coordinate $\phi_x$
+satisfies, for $|u|>4$ and $|x|\le4$,
+\[
+ \phi_x(u)=u\exp\left(\sum_{j\ge0}2^{-j-1}
+       \log(1+x/f_x^j(u)^2)\right).
+\]
+This follows by telescoping the iterates with the logarithm near $1$
+and normalization at infinity. The orbit moduli increase. The exponent
+has modulus at most $6/|u|^2$ by the power series for the logarithm,
+so $|\phi_x(u)-u|\le 4$.
+By the parameter normalization $\phi_x(x)=\Phi(x)$ on the exterior
+and the functional equation, $\phi_x(z)=\exp(Dw)$.
+Cauchy's estimate for $F_n(Z(w))-\exp(Dw)$ therefore gives
+\[
+ \big|F'_n(x_k(y))Z'(w_0)-D\exp(Dw_0)\big|\le 16/h .
+\]
+The main term has modulus $16e^{16}/h$. Take
+$c_*=16(e^{16}-1)$ and $C_*=16(e^{16}+1)$.
+\end{proof}
+
+\begin{theorem}[Two series on the rays, \stP]\label{thm:side_series}
+Unconditionally,
+\begin{equation}\label{eq:side_squares}
+ \sum_{k\ge2}\sup_y a_k(y)^2<\infty .
+\end{equation}
+For a test domain $U$ as above write $Y(U)$ for the endpoints of its
+exterior angle intervals, in radians modulo $2\pi$. Then
+\begin{equation}\label{eq:side_bound}
+ \diam K\le 4 C_{4\pi}\sqrt{e_q}
+    +90 C_*\max_{y\in Y(U)}\sum_{k\ge q} a_k(y),
+\end{equation}
+where an empty maximum is taken as zero and infinite sums are allowed.
+\end{theorem}
+\begin{proof}
+The disc estimate in Lemma~\ref{lem:one_escape_band} bounds
+$h_k|Z'(h_k+i y)|$ by $4\sqrt{e_k/\pi}$ uniformly in $y$.
+Lemma~\ref{lem:escape_derivative} and $\sum e_k<\infty$ give
+\eqref{eq:side_squares}.
+
+The set $Y(U)$ is finite. The domain $W$ is bounded in the exterior
+by finitely many rays. Inside it the only further cuts in the angle
+circle at depth $n$ are the $n$-fold preimages under doubling of the
+finite graph angles. Each intervening open sector below the cap is
+connected, hence is either included or omitted. Thus in the exterior
+the boundary consists of cap arcs and sides on the rays of $Y(U)$.
+
+On $|w-(h_k+i y)|<3h_k/4$ the function $Z$ is univalent. The Koebe
+distortion theorem on the concentric disc of relative radius $2/3$
+bounds its derivative by $(1+2/3)/(1-2/3)^3=45$ times the central
+derivative. Hence the length on the ray from height $h_k/2$ to $h_k$
+is at most $(45/2) C_* a_k(y)$. Sum these bounds along each side
+up to the cap. By Theorem~\ref{thm:centers} and
+Lemma~\ref{lem:one_escape_band} every point of the cap is within
+$C_{4\pi}\sqrt{e_q}$ of one of two points at height $h_q$. The same
+holds for the tops of the sides by continuity at positive height.
+Thus $\partial U$ outside the finite set $M\cap\partial U$ lies in
+two discs of radius
+\[
+ C_{4\pi}\sqrt{e_q}+(45/2) C_*\max_{y\in Y(U)}\sum_{k\ge q} a_k(y).
+\]
+As in \eqref{eq:three_limit}, projection onto a diameter of $K$
+covers an interval of length $\diam K$. The two discs cover at most
+four times their radius in projection and the finite set has zero
+length. This proves \eqref{eq:side_bound}.
+\end{proof}
+
+\begin{corollary}[A test using only side derivatives, \stP]\label{cor:side_derivatives}
+At a parameter $c$ with arbitrarily large puzzle periods, suppose
+there are copies with periods $q_j\to\infty$ and test domains $U_j$
+for which
+\[
+ \liminf_{j\to\infty}\max_{y\in Y(U_j)}
+       \sum_{k\ge q_j}\frac1{|F'_{k+5}(x_k(y))|}=0 .
+\]
+Then $M$ is locally connected at $c$.
+\end{corollary}
+\begin{proof}
+Since $e_{q_j}\to0$, \eqref{eq:side_bound} gives arbitrarily small
+copies at the given parameter. Local connectivity follows from the
+small-copy criterion \lean{locallyConnectedAt_of_small}.
+\end{proof}
+The maximum is taken \emph{after} summing along each individual ray.
+This distinction permits slow escape at different angles at different
+scales. The square sum \eqref{eq:side_squares} by itself cannot give
+the required tail bound. Even the numerical array for $j,k\ge2$ given by
+$a_k(j)=1/k$ for $j\le k<2j$, zero otherwise, has summable squared
+suprema and each row has finite support, while
+$\sum_{k\ge j} a_k(j)\ge1/2$. This array illustrates a gap in a
+possible comparison of series, without asserting that such an array
+is realized by critical orbits.
