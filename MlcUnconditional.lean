@@ -137,6 +137,9 @@ import MlcUnconditional.Folds
 import MlcUnconditional.TowerCovers
 import MlcUnconditional.FoldAmplification
 import MlcUnconditional.GreenNest
+import MlcUnconditional.QuadraticNest
+import MlcUnconditional.BushInside
+import MlcUnconditional.PrimitiveBounds
 import MlcUnconditional.InverseBranches
 import MlcUnconditional.CrossingPieces
 import MlcUnconditional.DeepPairs
@@ -271,6 +274,7 @@ registered commit. The first complete proof is theirs (`MLC.mlc_unconditional`).
 | `DiscDomains.lean` | a bounded simply connected domain without finitely many disjoint full continua has the properties that the theorems on classes of arcs need, and arcs in a smaller disc can be compared with those in a larger one; for the generalization to quadratic-like maps; import nothing of the external project |
 | `FoldMap.lean`, `RoundOuter.lean`, `Folds.lean` | quadratic-like maps as folds `f_c ∘ ω` with a homeomorphism `ω` of the plane, their islands, the outer component of a preimage; the unit circle as a hole of the surface in the unit disc; the tower of simply connected discs of a fold; for the generalization to quadratic-like maps; import nothing of the external project |
 | `TowerCovers.lean`, `FoldAmplification.lean`, `GreenNest.lean` | the coverings and levels over the discs of a quadratic-like map, and the structure `Nest` of a primitive cycle of bushes; linear amplification for a quadratic-like map; **a primitive level of `z² + c`, `c ∈ M`, is a special case**; import nothing of the external project |
+| `QuadraticNest.lean`, `BushInside.lean`, `PrimitiveBounds.lean` | a quadratic-like map with a primitive cycle of bushes is a `Nest` in round coordinates; the annular width at a primitive level of the period `q p` is at most `A / p` times the one of the period `q`, plus `C(p)`; **so a priori bounds for infinitely many primitive levels of bounded type** (known by J. Kahn, 2006; the proof is ours); import nothing of the external project |
 | `TrailArcs.lean`, `PieceChains.lean`, `GoodTrails.lean` | a piece of an arc between two islands can be replaced by the lift of the perpendicular of the class of its image, which joins the same islands; the essential pieces of a path form a finite chain of islands; import nothing of the external project |
 | `OneTile.lean` | an arc between two bushes that touch one tile of the time `T` has all its essential pieces in this tile; imports nothing of the external project |
 | `GoodArcs.lean` | the arcs that have at the time `r` a piece that is not trivial and whose image is in a narrow class have together a width that is linear in the number of islands; imports nothing of the external project |
@@ -586,6 +590,11 @@ end MLC
 #print axioms MLC.Waves.Nest.exists_level
 #print axioms MLC.Covering.amplification_fold
 #print axioms MLC.Waves.nest_green
+#print axioms MLC.Waves.exists_nest
+#print axioms MLC.Waves.Nest.annular_le
+#print axioms MLC.Waves.PrimCycle.width_inside
+#print axioms MLC.Waves.PrimTower.bounded
+#print axioms MLC.Waves.PrimTower.a_priori_bounds
 #print axioms MLC.Waves.FoldTower.isSimplyConnected
 #print axioms MLC.Covering.area_step
 #print axioms MLC.Covering.exists_tests_domains

@@ -33,10 +33,10 @@ lemma discError_ne_top (k : ℕ) : discError k ≠ ⊤ := by
 /-- **Discs around the bushes of a primitive level.** -/
 theorem Nest.exists_discs : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (ω : ℂ ≃ₜ ℂ) (c : ℂ) (Δ Γ : Set ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k), Nest ω c Δ Γ K next →
     ∃ O : Fin k → Set ℂ, (∀ i, IsOpen (O i) ∧ IsSimplyConnected (O i) ∧ K i ⊆ O i ∧ O i ⊆ Δ) ∧ (∀ i j, i ≠ j → Disjoint (O i) (O j)) ∧
-      ∃ t ≤ 27 * k, ∀ (t₁ : ℕ) (V : ℝ≥0∞), t + 3166 * k ≤ t₁ → (∀ i, width (vertical (tsurf ω c Δ K 0) (tsurf ω c Δ K t₁) (K i)) ≤ V) → ∀ i, cap (K i) (O i) ≤ ENNReal.ofReal A * V + C := by
+      ∃ t ≤ 27 * k, ∀ (t₁ : ℕ) (V : ℝ≥0∞), t + 3166 * k ≤ t₁ → (∀ i, width (vertical (tsurf ω c Δ K 0) (tsurf ω c Δ K t₁) (K i)) ≤ V) → ∀ i, cap (K i) (O i) ≤ ENNReal.ofReal A * V + C ∧ ∀ g, AnnGen (tsurf ω c Δ K 0) (K i) g → ENNReal.ofReal (Real.log g) ≤ ENNReal.ofReal A * V + C := by
   obtain ⟨A, hA, hcap⟩ := cap_bushDisc_le
   have hpi := Real.pi_pos
-  refine ⟨2 * A * (96 * Real.pi * 43), by positivity, fun k h3 => ⟨ENNReal.ofReal (2 * A) * discError k, ENNReal.mul_ne_top ENNReal.ofReal_ne_top (discError_ne_top k), fun ω c Δ Γ K next N' => ?_⟩⟩
+  refine ⟨2 * (A + 1) * (96 * Real.pi * 43), by positivity, fun k h3 => ⟨ENNReal.ofReal (2 * (A + 1)) * discError k, ENNReal.mul_ne_top ENNReal.ofReal_ne_top (discError_ne_top k), fun ω c Δ Γ K next N' => ?_⟩⟩
   have hmono := primM_mono (k := k) (by omega)
   have H := N'.cyc
   obtain ⟨P₀, P₁, Pa, l, S, hR, h⟩ := N'.exists_frame
@@ -113,11 +113,16 @@ theorem Nest.exists_discs : ∃ A : ℝ, 0 < A ∧ ∀ (k : ℕ), 3 ≤ k → �
     have h6 := Real.log_le_log (one_pos.trans (hg i).one_lt) h5
     rwa [Real.log_pow, Nat.cast_ofNat] at h6
   have h5 := hcap (hcov i) (hg i) (hKY i) (HD.off i) HD.pieces.bounded (H.compact i) (H.nonempty i) (fun z hz w hw he => (hmeet i i z hz w hw he).2) (hgen i)
-  calc cap (K i) (bushDisc (Pa i ∘ uncayley) (K i) (Real.pi / 2)) ≤ ENNReal.ofReal (A * Real.log (g i)) := h5
-    _ ≤ ENNReal.ofReal (2 * A * Real.log (g i₀)) := ENNReal.ofReal_le_ofReal (by nlinarith)
-    _ = ENNReal.ofReal (2 * A) * ENNReal.ofReal (Real.log (g i₀)) := ENNReal.ofReal_mul (by positivity)
-    _ ≤ ENNReal.ofReal (2 * A) * (ENNReal.ofReal (96 * Real.pi * 43) * V + discError k) := by gcongr
-    _ = _ := by rw [mul_add, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+  have h6 : 0 < Real.log (g i₀) := Real.log_pos (hg i₀).one_lt
+  -- both bounds
+  have key : ∀ x : ℝ, x ≤ 2 * (A + 1) * Real.log (g i₀) → ENNReal.ofReal x ≤ ENNReal.ofReal (2 * (A + 1) * (96 * Real.pi * 43)) * V + ENNReal.ofReal (2 * (A + 1)) * discError k := fun x hx => by
+    calc ENNReal.ofReal x ≤ ENNReal.ofReal (2 * (A + 1) * Real.log (g i₀)) := ENNReal.ofReal_le_ofReal hx
+      _ = ENNReal.ofReal (2 * (A + 1)) * ENNReal.ofReal (Real.log (g i₀)) := ENNReal.ofReal_mul (by positivity)
+      _ ≤ ENNReal.ofReal (2 * (A + 1)) * (ENNReal.ofReal (96 * Real.pi * 43) * V + discError k) := by gcongr
+      _ = _ := by rw [mul_add, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+  refine ⟨h5.trans (key _ (by nlinarith)), fun g' hg' => key _ ?_⟩
+  rw [hg'.unique ⟨Pa i, hcov i, hg i, hgen i⟩ HD.isOpen HD.connY]
+  nlinarith
 
 end
 

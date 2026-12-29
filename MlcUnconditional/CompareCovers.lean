@@ -234,6 +234,23 @@ theorem gen_le {P₁ S : ℂ → ℂ} {Y K : Set ℂ} {l lam : ℝ} (hP : IsDisc
     _ ≤ l ^ n := zpow_le_zpow_right₀ hl.one_lt.le hn
     _ ≤ lam := h7
 
+/-- `g` is the generator of the dilations of the annular covering of `Y` at the hole `K`; the annular width is `log g / π`. -/
+def AnnGen (Y K : Set ℂ) (g : ℝ) : Prop := ∃ P₁ : ℂ → ℂ, IsDiscCov P₁ (ball 0 1) Y ∧ RingEnd (P₁ ∘ uncayley) Y K g ∧ IsGen (P₁ ∘ uncayley) g
+
+lemma AnnGen.one_lt {Y K : Set ℂ} {g : ℝ} (h : AnnGen Y K g) : 1 < g := by obtain ⟨P, -, h, -⟩ := h; exact h.one_lt
+
+/-- An annular covering of a subdomain at the same hole has a larger generator. -/
+lemma AnnGen.le_of_map {Y K : Set ℂ} {g lam : ℝ} (h : AnnGen Y K g) (hY : IsOpen Y) (hYc : IsPreconnected Y) {S : ℂ → ℂ} (hS : DifferentiableOn ℂ S upper) (hSm : MapsTo S upper Y) (hlam : 1 < lam) (hSl : ∀ z ∈ upper, S (lam * z) = S z) (hnear : ∀ ε > 0, ∃ θ > 0, ∀ z ∈ upper, arg z < θ → infDist (S z) K < ε) : g ≤ lam := by
+  obtain ⟨P, h1, h2, h3⟩ := h
+  exact gen_le h1 hY hYc h2 h3 hS hSm hlam hSl hnear
+
+/-- **The generator does not depend on the covering.** -/
+lemma AnnGen.unique {Y K : Set ℂ} {g g' : ℝ} (h : AnnGen Y K g) (h' : AnnGen Y K g') (hY : IsOpen Y) (hYc : IsPreconnected Y) : g = g' := by
+  have key : ∀ {g g' : ℝ}, AnnGen Y K g → AnnGen Y K g' → g ≤ g' := fun h h' => by
+    obtain ⟨P, h1, h2, -⟩ := h'
+    exact h.le_of_map hY hYc h1.halfPlane.1 h1.halfPlane.2.1 h2.one_lt h2.dil fun ε hε => exists_low_near h2 hε
+  exact le_antisymm (key h h') (key h' h)
+
 end
 
 end MLC.Waves
