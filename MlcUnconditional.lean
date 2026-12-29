@@ -9,6 +9,7 @@ import MlcUnconditional.OwnCopies
 import MlcUnconditional.OwnConverse
 import MlcUnconditional.GapCopies
 import MlcUnconditional.RayCore
+import MlcUnconditional.AreaProduct
 import MlcUnconditional.RayRings
 import MlcUnconditional.QcFamily
 import MlcUnconditional.QcRigidity
@@ -233,6 +234,12 @@ theorem boundedOrbitMLC_iff_links :
   rw [← mandelbrotSet_eq_isBounded]
   exact Necklace.locallyConnectedSpace_iff_links
 
+theorem boundedOrbitMLC_iff_summableCopies :
+    LocallyConnectedSpace {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)} ↔
+      Necklace.SummableCopies := by
+  rw [← mandelbrotSet_eq_isBounded]
+  exact Necklace.locallyConnectedSpace_iff_summableCopies
+
 end MLC
 
 #print axioms MLC.external_iff_missingPart
@@ -240,3 +247,5 @@ end MLC
 #print axioms MLC.Qc.locallyConnectedAt_of_qcConj_on_pieces
 #print axioms MLC.Qc.boundary_packing_of_not_locallyConnectedAt
 #print axioms MLC.Qc.locallyConnectedAt_of_finite_classes
+#print axioms MLC.boundedOrbitMLC_iff_summableCopies
+#print axioms MLC.Necklace.locallyConnectedAt_of_areaProduct

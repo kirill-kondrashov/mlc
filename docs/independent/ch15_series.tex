@@ -19,7 +19,7 @@ In the remark at the end of Section~\ref{sec:reduction} the larger closed
 parameter pieces were allowed instead. Their areas need not satisfy the
 upper bound used below for the diameters of the copies.
 
-\begin{theorem}[Product estimate, \stP]\label{thm:areaproduct}
+\begin{theorem}[Product estimate, \stL]\label{thm:areaproduct}
 For every $N\ge0$,
 \[
  d_N^2 P_N\le 2d_0^2 .
@@ -49,7 +49,7 @@ Thus $P_N F_N\le F_0$. The bounds on $F$ give the assertion and comparison
 with $\sqrt2\,d_0/\sqrt{P_N}$ gives the series test.
 \end{proof}
 
-\begin{corollary}[Polynomial growth, \stP]\label{cor:areapower}
+\begin{corollary}[Polynomial growth, \stL]\label{cor:areapower}
 Suppose $a>0$ and $P_N\ge a(N+1)^4$ for every $N$.
 Then $\sum d_N<\infty$. For nested copies by rays at $c$ this gives
 local connectivity of $M$ at $c$.
@@ -64,6 +64,24 @@ For instance $\kappa_n\ge4\pi/(n+1)$ gives
 $P_N\ge(N+1)(N+2)(N+3)(N+4)/24$. The product test also allows long
 intervals of zero weights. For shrinking alone $P_N\to\infty$ suffices,
 even if the comparison series diverges.
+
+In Lean the finite estimate is \lean{diam_sq_mul_areaProduct_le}.
+The comparison with the series of reciprocal square roots is
+\lean{summable_diam_of_areaProduct}. The application to local connectivity
+is \lean{locallyConnectedAt_of_areaProduct}.
+
+\begin{theorem}[\stL{} \lean{boundedOrbitMLC_iff_summableCopies}]\label{thm:seriescriterion}
+MLC is equivalent to the following statement. For each parameter $c$ in
+the core there is a sequence of copies by rays $K_n$ at $c$ such that
+$\sum_n\diam K_n<\infty$. No nesting requirement is needed here.
+\end{theorem}
+\begin{proof}
+If $M$ is locally connected, Theorem~\ref{thm:necklace} gives a copy
+of diameter below $2^{-n}$ for each $n$, since arbitrarily large
+puzzle periods exist. Conversely the terms of a convergent series tend
+to zero. Apply \lean{locallyConnectedAt_of_summable_diam} in the core
+and the gap result of Section~\ref{sec:reduction} elsewhere.
+\end{proof}
 
 \subsection{The geometric question}
 For a nonsingleton chain take the maximal weights $A_n/d_{n+1}^2$.

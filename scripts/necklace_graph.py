@@ -40,6 +40,9 @@ MAIN = {
     "MLC.Necklace.locallyConnectedAt_of_rings": "rings of divergent moduli around copies by rays ⇒ l.c.",
     "MLC.Necklace.locallyConnectedSpace_iff_links": "bounded types + the rest of the core ⇔ MLC, without the external project",
     "MLC.Necklace.locallyConnectedAt_of_room": "room between copies by rays ⇒ l.c.",
+    "MLC.Necklace.diam_sq_mul_areaProduct_le": "diameter bound from relative area losses",
+    "MLC.Necklace.locallyConnectedAt_of_areaProduct": "polynomial growth of the area product suffices",
+    "MLC.boundedOrbitMLC_iff_summableCopies": "MLC iff a selection of copies has summable diameters",
     "MLC.Quadratic.RayCopy.no_ray": "a copy does not cross rays of small period",
     "MLC.Covering.covering": "Covering Lemma, half plane",
     "MLC.Covering.quasi_additivity_width": "Quasi-Additivity Law, half plane",
@@ -295,7 +298,7 @@ MAIN = {
     "MLC.Research.ConnectedNest.DivergentModuli.shrinking": "∑ moduli = ∞ ⇒ shrinks (Grötzsch)",
 }
 
-OPEN = {N + "RayCoreLink", N + "BoundedLink", N + "UnboundedLink", "MLC.Quadratic.RayNecklace"}
+OPEN = {N + "SummableCopies", N + "RayCoreLink", N + "BoundedLink", N + "UnboundedLink", "MLC.Quadratic.RayNecklace"}
 
 
 def load(path: str | None) -> dict:
