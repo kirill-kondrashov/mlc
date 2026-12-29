@@ -270,12 +270,10 @@ lemma dz_conj_conj {F : ℂ → ℂ} {z : ℂ} (hF : DifferentiableAt ℝ F (con
   show conj (fderiv ℝ F (conj z) (conj v)) = _
   rw [fderiv_apply_eq, map_add, map_mul, map_mul, conj_conj]
 
-/-- **The theorem of Beurling and Ahlfors**: a quasisymmetric function of the line extends to a quasiconformal map of the plane, with a constant that depends on the constant of quasisymmetry only. -/
-theorem exists_qc_extension (M : ℝ) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ u : ℝ → ℝ, QuasiSym u M → ∃ b : BeltramiCoeff, IsQCAnalytic (baGlob u) b ∧ b.normInf ≤ k := by
+/-- The dilatation of the extension off the real line. -/
+theorem baGlob_dilatation (M : ℝ) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ u : ℝ → ℝ, QuasiSym u M → ∀ z : ℂ, z.im ≠ 0 → DifferentiableAt ℝ (baGlob u) z ∧ dz (baGlob u) z ≠ 0 ∧ ‖dzbar (baGlob u) z‖ ≤ k * ‖dz (baGlob u) z‖ := by
   obtain ⟨k, hk0, hk1, hk⟩ := baExt_dilatation M
-  refine ⟨k, hk0, hk1, fun u h => ?_⟩
-  refine isQCAnalytic_of_off_lines (isHomeomorph_of_proper (continuous_baGlob h) (injective_baGlob h) (proper_baGlob h)) (finite_singleton (0 : ℝ)) hk0 hk1 fun z hz => ?_
-  have hz0 : z.im ≠ 0 := hz
+  refine ⟨k, hk0, hk1, fun u h z hz0 => ?_⟩
   rcases lt_or_gt_of_ne hz0 with h1 | h1
   · have hzc : 0 < (conj z).im := by rw [conj_im]; linarith
     obtain ⟨a1, a2, a3⟩ := hk u h (conj z) hzc
@@ -293,6 +291,11 @@ theorem exists_qc_extension (M : ℝ) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ u
     have e1 : dz (baGlob u) z = dz (baExt u) z := by rw [dz, dz, he.fderiv_eq]
     have e2 : dzbar (baGlob u) z = dzbar (baExt u) z := by rw [dzbar, dzbar, he.fderiv_eq]
     exact ⟨a1.congr_of_eventuallyEq he, by rwa [e1], by rwa [e1, e2]⟩
+
+/-- **The theorem of Beurling and Ahlfors**: a quasisymmetric function of the line extends to a quasiconformal map of the plane, with a constant that depends on the constant of quasisymmetry only. -/
+theorem exists_qc_extension (M : ℝ) : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ u : ℝ → ℝ, QuasiSym u M → ∃ b : BeltramiCoeff, IsQCAnalytic (baGlob u) b ∧ b.normInf ≤ k := by
+  obtain ⟨k, hk0, hk1, hk⟩ := baGlob_dilatation M
+  exact ⟨k, hk0, hk1, fun u h => isQCAnalytic_of_off_lines (isHomeomorph_of_proper (continuous_baGlob h) (injective_baGlob h) (proper_baGlob h)) (finite_singleton (0 : ℝ)) hk0 hk1 fun z hz => hk u h z hz⟩
 
 end
 

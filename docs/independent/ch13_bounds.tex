@@ -108,13 +108,14 @@ Let $h$ be a homeomorphism of the plane that is differentiable off finitely many
 \begin{proof}
 $|Dh|^2\le\frac{1+k}{1-k}\det Dh$, and the integral of the Jacobian over a compact set without the lines is the area of the image. So the partial derivatives are locally square integrable. On almost every line parallel to an axis $h$ is continuous and differentiable off a finite set, with an integrable derivative; so it is absolutely continuous there.
 \end{proof}
-\begin{lemma}[\stP]\label{lem:strip}
+\begin{lemma}[\stL{} \lean{exists_periodic_strip_map}]\label{lem:strip}
 Let $u_0,u_1\colon\R\to\R$ be increasing homeomorphisms with $u_i(x+\lambda)=u_i(x)+\lambda'$, where $\lambda,\lambda'\in[1/L,L]$, such that
 \[\frac1M\le\frac{u_i(x+t)-u_i(x)}{u_i(x)-u_i(x-t)}\le M\qquad(x\in\R,\ t>0),\]
-and $|u_0-u_1|\le C$. For $h,h'\in[1/L,L]$ there is a homeomorphism $F$ from $\R\times[0,h]$ to $\R\times[0,h']$ with $F(x,0)=(u_0(x),0)$, $F(x,h)=(u_1(x),h')$, $F(x+\lambda,t)=F(x,t)+(\lambda',0)$, that is quasiconformal inside with a constant that depends on $L$, $M$, $C$ only.
+and $|u_0-u_1|\le C$, and let $h,h'>0$. There is a homeomorphism $F$ from $\R\times[0,h]$ to $\R\times[0,h']$ with $F(x,0)=(u_0(x),0)$, $F(x,h)=(u_1(x),h')$, $F(x+\lambda,t)=F(x,t)+(\lambda',0)$, that is the restriction of a quasiconformal map of the plane with a constant that depends on $L$, $M$, $C$, $h$, $h'$ only.
 \end{lemma}
+For $h,h'\in[1/L,L]$ one gets a constant that depends on $L$, $M$, $C$ only: apply the lemma with the heights $1$ and compose with the maps $(x,t)\mapsto(x,t/h)$ and $(x,t)\mapsto(x,h't)$.
 \begin{proof}
-Constants in this proof depend on $L,M,C$ only. For an increasing homeomorphism $u$ with the first two properties and $t>0$ let
+Constants in this proof depend on $L,M,C,h,h'$ only. For an increasing homeomorphism $u$ with the first two properties and $t>0$ let
 \[p(x,t)=\frac12\int_0^1\bigl(u(x+ts)+u(x-ts)\bigr)ds,\qquad v(x,t)=\frac12\int_0^1\bigl(u(x+ts)-u(x-ts)\bigr)ds .\]
 The map $(x,t)\mapsto(p,v)$ is the extension of Beurling and Ahlfors~\cite{Ahl66}; it is quasiconformal on the upper half plane with a constant that depends on $M$ and has the boundary values $u$ (\stL, \lean{baExt_dilatation}, \lean{tendsto_baExt}). With its mirror image in the lower half plane it is a quasiconformal map of the plane (\lean{exists_qc_extension}). It is injective, because on a curve $\{p=\mathrm{const}\}$ the second component increases with $t$ (\lean{baExt_lt}): the means of $u$ over $[x-t,x]$ and $[x,x+t]$ increase when both ends of the interval move to the right. For fixed $t$ we have $\partial_xp=\frac1{2t}(u(x+t)-u(x-t))$. For $t$ in a compact part of $(0,\infty)$ this is between two positive constants, because $u$ grows by $\lambda'$ on an interval of length $\lambda$ and is $M$-quasisymmetric. For the same reason $\partial_xv$ is bounded, and $v$ is bounded above and below by positive constants.
 
