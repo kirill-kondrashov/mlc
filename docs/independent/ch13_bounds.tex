@@ -62,10 +62,36 @@ Suppose that $Q$ has more than one point, and let $x\in Q$. Choose $x'\in Q$, $x
 Hence $V\subset Q$. So every point of $Q$ is an inner point, and $Q$ is open, compact and not empty, which is impossible in the plane. So $Q=\{c\}$. By compactness finitely many of the sets $\overline P$ have their intersection in a given disc around $c$, and a copy of large period is contained in all of them. Lemma~\ref{lem:finitefrontier} gives small connected neighbourhoods of $c$ in $M$.
 \end{proof}
 In Lean the first statement is \lean{subsingleton_of_qcConj}. No theorem on invariant line fields is used, and nothing about the dynamics at the frontier of the pieces.
+\subsection{Conjugacy from uniform extensions}
+For $x,x'\in M$ let $B\colon\C\setminus K_x\to\C\setminus K_{x'}$ be the conformal map with $B\circ f_x=f_{x'}\circ B$ and $B(z)/z\to1$ at infinity, that is, the composition of the B\"ottcher maps. It is the only candidate for a conjugacy that is conformal near infinity.
+\begin{proposition}[\stL{} \lean{qcConj_of_extensions}]\label{prop:extensions}
+Let $x,x'\in M$, let $K_x$ have no interior points, and let $K\ge1$. Suppose that for every $\varepsilon>0$ there is a $K$-quasiconformal map $h_\varepsilon$ of the plane with $h_\varepsilon=B$ on $\{G_x\ge\varepsilon\}$. Then $f_x$ and $f_{x'}$ are qc conjugate.
+\end{proposition}
+\begin{proof}
+Let $h_n=h_{1/n}$, $n\ge1$, and let $p\ne q$ be two points with $G_x\ge1$. Then $h_n(p)=B(p)$ and $h_n(q)=B(q)$ for all $n$, and these are two different points. The $K$-quasiconformal maps of the plane with two given values at two given points are a compact family. So a subsequence of the $h_n$ converges locally uniformly to a $K$-quasiconformal map $h$. On $\C\setminus K_x$ we have $h=B$, so $h\circ f_x=f_{x'}\circ h$ there. The set $\C\setminus K_x$ is dense and both sides are continuous, so this holds everywhere. Near infinity $h=B$ is conformal.
+\end{proof}
+The maps $h_\varepsilon$ can be found by lifting.
+\begin{lemma}[\stL{} \lean{exists_lift}, \lean{lift_eq}]\label{lem:lifts}
+Let $x,x'\in M$, and let $H$ be a $K$-quasiconformal map of the plane with $H=B$ on $\{G_x\ge s\}$, $s>0$, and $H(x)=x'$. Then there is exactly one homeomorphism $\hat H$ of the plane with $f_{x'}\circ\hat H=H\circ f_x$ and $\hat H=B$ on $\{G_x\ge s\}$. It is $K$-quasiconformal, $\hat H=B$ on $\{G_x\ge s/2\}$, and $\hat H(0)=0$.
+\end{lemma}
+\begin{proof}
+The map $H\circ f_x$ from $\C\setminus\{0\}$ to $\C\setminus\{x'\}$ has a lift under the covering $f_{x'}\colon\C\setminus\{0\}\to\C\setminus\{x'\}$, because both maps take a loop around $0$ to twice a generator. The two lifts differ by the sign. Let $w$ be a point with $G_x(w)\ge s$. Then $f_{x'}(\hat H(w))=H(f_x(w))=B(f_x(w))=f_{x'}(B(w))$, so $\hat H(w)=\pm B(w)$. We choose the lift with $\hat H(w)=B(w)$ at one point. On the connected set $\{G_x\ge s/2\}$ we have $G_x(f_x(z))\ge s$, so again $\hat H=\pm B$ there, and by continuity, since $B$ has no zero, $\hat H=B$ on this set. $\hat H$ is injective: if $\hat H(z)=\hat H(z')$, then $f_x(z)=f_x(z')$, so $z'=\pm z$; and $\hat H(-z)=-\hat H(z)$, because $z\mapsto-\hat H(-z)$ is the lift with the same value at large points. It is proper, so it is a homeomorphism, with $\hat H(0)=0$. Outside of $0$ it is locally the composition of $H$ with conformal maps, so it is $K$-quasiconformal there, and a point is removable.
+\end{proof}
+So if $H$ is a $K$-quasiconformal map with $H=B$ on $\{G_x\ge1\}$ that can be lifted $N$ times, that is, if $H(x)=x'$ and the first $N-1$ lifts take $x$ to $x'$, then the last lift is an $h_\varepsilon$ with $\varepsilon=2^{-N}$. Put together:
+\begin{corollary}[\stL{} \lean{qcConj_of_lifts}]\label{cor:lifts}
+Let $x,x'\in M$, let $K_x$ have no interior points, and suppose that there are $K$ and for every $N$ a $K$-quasiconformal map $H_N$ with $H_N=B$ on $\{G_x\ge1\}$ that can be lifted $N$ times. Then $f_x$ and $f_{x'}$ are qc conjugate.
+\end{corollary}
+In Lean the lift is constructed from the measurable Riemann mapping theorem and not from the lifting property of coverings: let $\psi$ be the solution for the pulled back coefficient with $\psi(0)=0$; then $H\circ f_x\circ\psi^{-1}$ is entire and folds the plane like a square, so it is $a\zeta^2+x'$, and $\hat H=\sqrt a\,\psi$.
+
+What is left of the step from bounds to conjugacy is the construction of such maps with one constant $K$ for all $N$.
 \begin{hypothesis}[Conjugacy from bounds; \stD{} for quadratic-like bounds, \cite{Sul92,Lyu97,McM94}]\label{hyp:transfer}
 Let $x,x'\in M$ be in the same copies by rays for infinitely many puzzle periods, and let both have bounded widths $w_n\le K$ at all levels, in the sense of Theorem~\ref{thm:apriori}. Then $f_x$ and $f_{x'}$ are qc conjugate.
 \end{hypothesis}
-In the usual construction the conjugacy is the composition of the B\"ottcher maps near infinity, so it is conformal there. The known proofs start from quadratic-like restrictions with moduli bounded below around the small Julia sets. For satellite types the small Julia sets of one level touch, and one needs in addition the passage from bushes to small Julia sets,~\cite[Theorem 7.2]{DL23}. This statement is (M4). It would complete the link (B) for tame parameters: all points of $Q$ have the same puzzle periods and are of the same type, so they have the same bounds.
+By Corollary~\ref{cor:lifts} it is enough to find the maps $H_N$. At a level $n$ with bounds one would build $H$ from the quasiconformal maps between the shells $V_m\setminus\bigcup V_{m+1}$, $m<n$, of the two maps, which have bounded geometry, and any map with one prescribed value in the last discs; this $H$ can be lifted $q_n-1$ times, if it is in the right homotopy class. The dilatation of $H$ is the maximum over the shells, not the product, but on the rings between two shells one has to join two maps with a bounded loss. We have not written out this construction.
+
+\emph{Three shorter ways that do not work.} (1) One can not show that $B$ extends conformally by covering $K_x$ with small pieces of bounded shape: this uses that the area of $K_x$ is $0$, and there are infinitely renormalizable maps with stationary combinatorics given by primitive copies for which the area is positive~\cite{AL22}. (2) The moduli of the rings around the copies in the parameter plane are not equal to those around the small Julia sets: the map $B_x^{-1}\circ B_M$ takes the complement of $M$ to the complement of $K_x$, but the small copies in the decorations of a copy correspond to preimages of the small Julia set, and these are filled in a different way. (3) A deformation of $f_x$ with support in the ring $V_n\setminus J_{q_n}$ is not quasiconformal with a bound: the orbits return to this ring infinitely often.
+
+The known proofs start from quadratic-like restrictions with moduli bounded below around the small Julia sets. For satellite types the small Julia sets of one level touch, and one needs in addition the passage from bushes to small Julia sets,~\cite[Theorem 7.2]{DL23}. This statement is (M4). It would complete the link (B) for tame parameters: all points of $Q$ have the same puzzle periods and are of the same type, so they have the same bounds.
 \begin{corollary}[\stP, conditional]\label{cor:bounded}
 Assume Theorem~\ref{thm:pulloff} and Statements~\ref{hyp:tame} and~\ref{hyp:transfer}. Then $M$ is locally connected at all parameters of bounded type.
 \end{corollary}

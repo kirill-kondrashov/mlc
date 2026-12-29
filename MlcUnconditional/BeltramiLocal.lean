@@ -342,9 +342,9 @@ theorem dz_comp {f H : ℂ → ℂ} {z : ℂ} (hf : DifferentiableAt ℝ f (H z)
     simp only [map_one, map_add, map_mul, map_neg, Complex.conj_I]
     linear_combination ((1 / 2 : ℂ) * (dz f (H z) * dz H z - dz f (H z) * dzbar H z - dzbar f (H z) * conj (dz H z) + dzbar f (H z) * conj (dzbar H z))) * Complex.I_sq
 
-/-- **A map that preserves the coefficient of `f` becomes holomorphic after `f`**, near every point at which it is a local diffeomorphism. -/
-theorem differentiableAt_conj {f g G : ℂ → ℂ} {b : BeltramiCoeff} (hf : IsQCAnalytic f b) (hg : ∀ w, f (g w) = w) {z₀ : ℂ} (hG : ContDiffAt ℝ 1 G z₀) (hdet : 0 < (fderiv ℝ G z₀).det)
-    {U : Set ℂ} (hU : U ∈ 𝓝 z₀) (hinv : ∀ᵐ z, z ∈ U → Preserves G b.μ z) : DifferentiableAt ℂ (f ∘ G ∘ g) (f z₀) := by
+/-- **If `G` pulls the coefficient of `f` back to that of `ψ`, then `f ∘ G ∘ ψ⁻¹` is holomorphic**, near every point at which `G` is a local diffeomorphism. -/
+theorem differentiableAt_semiconj {f ψ g G : ℂ → ℂ} {b ν : BeltramiCoeff} (hf : IsQCAnalytic f b) (hψ : IsQCAnalytic ψ ν) (hg : ∀ w, ψ (g w) = w) {z₀ : ℂ} (hG : ContDiffAt ℝ 1 G z₀) (hdet : 0 < (fderiv ℝ G z₀).det)
+    {U : Set ℂ} (hU : U ∈ 𝓝 z₀) (hinv : ∀ᵐ z, z ∈ U → ν.μ z * (dz G z + b.μ (G z) * conj (dzbar G z)) = dzbar G z + b.μ (G z) * conj (dz G z)) : DifferentiableAt ℂ (f ∘ G ∘ g) (ψ z₀) := by
   obtain ⟨H, bH, hH, he⟩ := exists_global hG hdet
   obtain ⟨W, hWs, hW, hzW⟩ := mem_nhds_iff.mp (inter_mem hU he)
   obtain ⟨b', -, h'⟩ := isQCAnalytic_of_isQCGeometric (by nlinarith [b.one_le_K, bH.one_le_K]) ((geometric hf).comp (geometric hH))
@@ -353,7 +353,7 @@ theorem differentiableAt_conj {f g G : ℂ → ℂ} {b : BeltramiCoeff} (hf : Is
   obtain ⟨bk, -, hk'⟩ := isQCAnalytic_of_isQCGeometric bH.one_le_K (geometric_inverse hH hk)
   have hkH : ∀ z, k (H z) = z := fun z => hH.1.1.injective (hk (H z))
   have hP := ae_of_ae_inverse hk' hkH ((IsQCAnalytic.ae_differentiableAt hf).and hf.2.2)
-  have hb : ∀ᵐ z, z ∈ W → b.μ z = b'.μ z := by
+  have hb : ∀ᵐ z, z ∈ W → ν.μ z = b'.μ z := by
     filter_upwards [hP, IsQCAnalytic.ae_differentiableAt hH, h'.1.2, h'.2.2, hinv] with z ⟨a1, a2⟩ a3 a4 a5 a6 hzW'
     have hev : H =ᶠ[𝓝 z] G := by
       filter_upwards [hW.mem_nhds hzW'] with y hy using (hWs hy).2
@@ -361,7 +361,7 @@ theorem differentiableAt_conj {f g G : ℂ → ℂ} {b : BeltramiCoeff} (hf : Is
     have e0 := hev.self_of_nhds
     have e1 : dz G z = dz H z := by rw [dz, dz, hev.fderiv_eq]
     have e2 : dzbar G z = dzbar H z := by rw [dzbar, dzbar, hev.fderiv_eq]
-    rw [Preserves, e1, e2, ← e0] at hp
+    rw [e1, e2, ← e0] at hp
     obtain ⟨c1, c2⟩ := dz_comp a1 a3
     have hne : dz (f ∘ H) z ≠ 0 := by
       intro h0
@@ -370,13 +370,18 @@ theorem differentiableAt_conj {f g G : ℂ → ℂ} {b : BeltramiCoeff} (hf : Is
     apply mul_right_cancel₀ hne
     rw [← a5, c1, c2, a2]
     linear_combination dz f (H z) * hp
-  have hd := differentiableOn_comp_inverse hf h' hg hW hb
-  have hopen := hf.1.1.isOpenMap W hW
-  refine (hd.differentiableAt (hopen.mem_nhds (mem_image_of_mem f hzW))).congr_of_eventuallyEq ?_
-  filter_upwards [hopen.mem_nhds (mem_image_of_mem f hzW)] with w hw
+  have hd := differentiableOn_comp_inverse hψ h' hg hW hb
+  have hopen := hψ.1.1.isOpenMap W hW
+  refine (hd.differentiableAt (hopen.mem_nhds (mem_image_of_mem ψ hzW))).congr_of_eventuallyEq ?_
+  filter_upwards [hopen.mem_nhds (mem_image_of_mem ψ hzW)] with w hw
   obtain ⟨z, hz, rfl⟩ := hw
-  have hgz : g (f z) = z := hf.1.1.injective (hg (f z))
+  have hgz : g (ψ z) = z := hψ.1.1.injective (hg (ψ z))
   simp only [Function.comp_apply, hgz]
   rw [(hWs hz).2]
+
+/-- **A map that preserves the coefficient of `f` becomes holomorphic after `f`**, near every point at which it is a local diffeomorphism. -/
+theorem differentiableAt_conj {f g G : ℂ → ℂ} {b : BeltramiCoeff} (hf : IsQCAnalytic f b) (hg : ∀ w, f (g w) = w) {z₀ : ℂ} (hG : ContDiffAt ℝ 1 G z₀) (hdet : 0 < (fderiv ℝ G z₀).det)
+    {U : Set ℂ} (hU : U ∈ 𝓝 z₀) (hinv : ∀ᵐ z, z ∈ U → Preserves G b.μ z) : DifferentiableAt ℂ (f ∘ G ∘ g) (f z₀) :=
+  differentiableAt_semiconj hf hf hg hG hdet hU hinv
 
 end MLC.Qc
