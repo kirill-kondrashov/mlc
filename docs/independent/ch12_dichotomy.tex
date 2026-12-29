@@ -168,7 +168,7 @@ and $\frac{792}{h+1}=\frac12$.
 \end{proof}
 In Lean this is proved for the cycles of $p$ disjoint full continua $C_i\subset K_c$, $c\in M$, that are permuted by $f_c$, such that the one with $c$ has only one preimage among all continua, and for $D_t=\{G_c<2^{-t}\}$. The constant $C(p)$ depends on nothing else.
 
-So the horizontal classes of a primitive level are at most as wide as its vertical arcs, up to an absolute factor. To use this in the Covering Lemma we need a disc around every bush. We construct it first for one bush, where the arcs from the bush to itself do not matter. We say that a set $S$ \emph{encloses} a set $A$ if $A$ is in a bounded component of $\C\setminus S$.
+So the horizontal classes of a primitive level are at most as wide as its vertical arcs, up to an absolute factor. To use this in the Covering Lemma we need a disc around every bush, that is, a bound for the widths $w_a$ of the annular covers. We find it first for one bush, where the arcs from the bush to itself do not matter. We say that a set $S$ \emph{encloses} a set $A$ if $A$ is in a bounded component of $\C\setminus S$.
 \begin{lemma}[\stL{} \lean{exists_large_loops}]\label{lem:smallloops}
 Let $K_1,\dots,K_n$ be disjoint compact connected sets, not points. There is an index $i$ with this property: if $T$ is a compact set and $K_i\cup T$ encloses some $K_j$, then $\diam T\ge\frac1n\diam K_i$.
 \end{lemma}
@@ -177,31 +177,68 @@ Suppose that for every $i$ there are $T_i$ with $\diam T_i<\frac1n\diam K_i$ and
 \[\Delta\le\sum_a\diam T_{i_a}<\frac mn\Delta,\]
 a contradiction.
 \end{proof}
-Let $E_i$ be the capacity of the condenser $C_i$, $\bigcup_{j\ne i}C_j\cup(\C\setminus D_0)$, that is, the width of all paths in $Y$ from $C_i$ to the other bushes and to $\partial D_0$. That the capacity is equal to this width is a classical theorem \stD{} (Ahlfors and Beurling, Gehring, Ziemer); only the inequality that the capacity is at most the width is not elementary.
 \begin{lemma}[\stL{} \lean{exists_shifted_curve}, \lean{area_avg_le}]\label{lem:average}
 Let $Y\subset\C$ be open, not the whole plane, and $\rho$ a Borel metric of finite area $\int\rho^2$. For $z\in Y$ let $r(z)=\frac14\dist(z,\C\setminus Y)$, and let $\hat\rho(z)$ be the mean value of $\rho$ in the disc of radius $r(z)$ around $z$. Then $\hat\rho$ is bounded near every point of $Y$, $\int_Y\hat\rho^2\le3\int\rho^2$, and beside every curve $\gamma$ in $Y$ with its ends in $\C\setminus Y$ there is a curve in $Y$ with the same ends whose $\rho$-length is at most $\frac54$ times the $\hat\rho$-length of $\gamma$.
 \end{lemma}
 \begin{proof}
 The function $r$ is Lipschitz with the constant $\frac14$, and $r=0$ off $Y$. For $|w|<1$ let $\gamma_w=\gamma+r(\gamma)w$. This is a curve in $Y$ with the same ends, and its speed is at most $\frac54$ times that of $\gamma$. The mean value over $w$ of $\int\rho(\gamma_w)|d\gamma|$ is $\int\hat\rho(\gamma)|d\gamma|$. So for some $w$ the length of $\gamma_w$ is at most $\frac54$ times this. By Cauchy and Schwarz $\hat\rho(z)^2$ is at most the mean value of $\rho^2$ in the same disc; this gives the bound near a point. If $|y-z|<r(z)$, then $\frac45r(y)\le r(z)\le\frac43r(y)$. So $\int_Y\hat\rho^2\le\int\rho(y)^2\frac{\pi(\frac43r(y))^2}{\pi(\frac45r(y))^2}dy=\frac{25}9\int\rho^2$.
 \end{proof}
-In the next proof this lemma can replace the theorem on the capacity: one works with $\hat\rho$ in place of $|\nabla u|$ and with the part of $V$ in $Y$.
-\begin{lemma}[\stP; the region $V$: \stL{} \lean{exists_region}]\label{lem:disc}
-Let $i$ be as in Lemma~\ref{lem:smallloops} for the bushes, $n=p$. There is a disc $B\subset D_0$ that contains $C_i$ and no other bush, such that $\capa(C_i,B)\le C_0E_i+C(p)$ with an absolute constant $C_0$.
+
+\begin{lemma}[Exterior coordinate, \stP]\label{lem:exterior}
+Let $K$ be a compact connected set with connected complement, not a point. There is a holomorphic map $E\colon\Hp\to\C\setminus K$ onto $\C\setminus K$, open, with $E(\zeta)=E(\zeta')$ if and only if $\zeta-\zeta'\in\Z$, such that $\dist(E(\zeta),K)\to0$ uniformly for $\Imm\zeta\to0$, and $\Imm\zeta\to0$ uniformly for $\dist(E(\zeta),K)\to0$.
 \end{lemma}
 \begin{proof}
-Let $u$ be a smooth function with $0\le u\le1$, $u=1$ near $C_i$, $u=0$ near the other bushes and outside of $D_0$, and $\int|\nabla u|^2\le2E_i$. Let $\delta=\frac{\diam C_i}{16p}$ and $\rho=|\nabla u|+\frac1{4\delta}$. This is a continuous positive metric. Let $V$ be the union of $C_i$ and of all points $z$ that can be joined with $C_i$ by a path $\tau_z$ of $\rho$-length less than $\frac14$. Such a path has Euclidean length less than $\delta$, and $u>\frac34$ on it. So $V$ is a connected open set, it contains no point of the other bushes and of $\C\setminus D_0$, and it is contained in the $\delta$-neighbourhood of $C_i$, which has area at most $4\pi(\diam C_i)^2$. A path from $C_i$ that leaves $V$ has $\rho$-length at least $\frac14$ in $V$.
-
-\emph{$V$ encloses no other bush.} Let $x\in C_j$, $j\ne i$. As $C_i$ does not separate the plane, $z-x$ has a continuous logarithm $\ell$ on a neighbourhood of $C_i$. For $z\in V$ let $L(z)$ be the value at $z$ of the logarithm of $\cdot-x$ that is continued along $\tau_z$ from $\ell$. If $\tau_z'$ is another path, then $T=\tau_z\cup\tau_z'$ is connected, it meets $C_i$, $\diam T<4\delta<\frac1p\diam C_i$, and it does not meet $C_j$. By Lemma~\ref{lem:smallloops} $C_i\cup T$ does not enclose $C_j$. So $z-x$ has a continuous logarithm on $C_i\cup T$, and both paths give the same value. Hence $L$ is well defined. It is continuous, because for $z'$ near $z$ we may take the path $\tau_z$ and a short segment. By Eilenberg's criterion no compact subset of $V$ encloses $x$.
-
-Let $B$ be the union of $V$ and of the bounded components of $\C\setminus V$. It is a disc without points of other bushes, and $B\subset D_0$. Every path in $B$ from $C_i$ to $\partial B$ has $\rho$-length at least $\frac14$ in $V$. So $\capa(C_i,B)\le16\int_V\rho^2\le32\bigl(2E_i+\frac{4\pi(\diam C_i)^2}{16\delta^2}\bigr)=64E_i+C(p)$.
+Let $a\in K$. As in the proof of Lemma~\ref{lem:rings} there is a conformal map $G$ from $\Dd$ to the domain $\{0\}\cup\{1/(z-a):z\notin K\}$ with $G(0)=0$. Put $E(\zeta)=a+1/G(e^{2\pi i\zeta})$. The two uniform statements are the properness of $G$ and of $G^{-1}$: $\{|w|\le r\}$, $r<1$, is mapped onto a compact set, which corresponds to points at a positive distance from $K$, and conversely.
 \end{proof}
-No metric for the arcs from $C_i$ to itself had to be found, and no approximation of a metric by a continuous one is needed. For the other bushes we use the dynamics. Let $w_a$ be the width of the annular cover of $Y$ around $C_a$; then $\frac12w_0\le w_a\le w_0$ by Lemma~\ref{lem:widths}(a).
+\begin{lemma}[\stL{} \lean{no_compact_component}]\label{lem:nocompact}
+Let $E$ be an open continuous map on an open set $O\subset\C$, and $H$ a closed connected set that is not compact. Then no component of $O\cap E^{-1}(H)$ is compact.
+\end{lemma}
+\begin{proof}
+Suppose that the component $Z$ is compact. It has a compact neighbourhood $M$ in $O$. In the compact set $M\cap E^{-1}(H)$ the component $Z$ is an intersection of relatively open and closed sets, so one of them, $Z'\supset Z$, is in the interior of $M$. Then $Z'$ is compact, and it is relatively open in $O\cap E^{-1}(H)$. As $E$ is open, $E(Z')$ is open in $H$; it is also compact. So $E(Z')=H$, a contradiction.
+\end{proof}
+\begin{lemma}[Paths that enclose nothing, \stP]\label{lem:enclosenothing}
+Let $Y$ be a domain with holes as in Section~\ref{sec:holes}, $K$ one of them, and $\sigma\colon(0,1)\to Y$ a path from $K$ to itself with the image $T$. Suppose that there are finitely many closed connected sets $H_1,\dots,H_m$, not compact, disjoint from $K\cup T$, with $\C\setminus Y\subset K\cup\bigcup_jH_j$. Then $\sigma$ is trivial in $Y$: its lifts to the covering of Theorem~\ref{thm:marks} begin and end at one mark.
+\end{lemma}
+\begin{proof}
+Let $E$ be the map of Lemma~\ref{lem:exterior}. The sets $H_j$ are at a positive distance from $K$, so there is $\delta>0$ such that $E(\zeta)\notin\bigcup H_j$ for $0<\Imm\zeta<\delta$. Let $X$ be the component of the open set $\{\zeta\in\Hp:E(\zeta)\notin\bigcup_jH_j\}$ that contains the strip $0<\Imm\zeta<\delta$. Then $E(X)\subset Y$.
+
+\emph{$X$ is simply connected.} Otherwise $\C\setminus X$ has a bounded component $B$. As the closed lower half plane is connected, unbounded, and disjoint from $X$, we have $B\subset\Hp$, and $B$ is compact. $B$ contains a point $\zeta$ with $E(\zeta)\in H_j$ for some $j$: if a point of $B$ is not of this kind, it is in another component $X'$ of the open set above, $X'\subset B$, and a boundary point of $X'$ is in $B\subset\Hp$ and is of this kind. The component of $\Hp\cap E^{-1}(H_j)$ that contains $\zeta$ is connected and disjoint from $X$, so it is contained in $B$. It is closed in $\Hp$, so it is compact. This contradicts Lemma~\ref{lem:nocompact}.
+
+\emph{The lift.} The path $\sigma$ has a lift $\hat\sigma$ to $\Hp$ under $E$: take a lift $\tilde\sigma$ to the covering $Q\colon\Hp\to Y$ and the logarithm $\hat\sigma=\frac1{2\pi i}\log G^{-1}(1/(Q-a))\circ\tilde\sigma$, which exists because $\Hp$ is simply connected. By Lemma~\ref{lem:exterior} $\Imm\hat\sigma(t)\to0$ for $t\to0$ and for $t\to1$. The image of $\hat\sigma$ is connected and $E(\hat\sigma)=T$ does not meet the $H_j$. So $\hat\sigma$ is in $X$.
+
+As $X$ is simply connected, there is a continuous $\Theta\colon X\to\Hp$ with $Q\circ\Theta=E$. Then $\Theta\circ\hat\sigma$ is a lift of $\sigma$ under $Q$. Let a collar of the marks over $K$ be given (Lemma~\ref{lem:collars}). For small $\delta'$ the set $\Theta(\{0<\Imm\zeta<\delta'\})$ is connected and over points close to $K$, so it belongs to one mark. It contains $\Theta(\hat\sigma(t))$ for $t$ near $0$ and near $1$. So the lift begins and ends at this mark.
+\end{proof}
+Now let $i$ be as in Lemma~\ref{lem:smallloops} for the bushes, $n=p$, and $\Delta=\diam C_i$. Let $E_i$ be the width of all paths in $Y$ from $C_i$ to other bushes and to $\partial D_0$.
+\begin{lemma}[\stP]\label{lem:shorttrivial}
+Let $\sigma$ be a path in $Y$ from $C_i$ to itself, and $\diam\sigma<\frac1p\Delta$. Then $\sigma$ is trivial.
+\end{lemma}
+\begin{proof}
+Let $T$ be the closure of the image of $\sigma$. By the choice of $i$ the set $C_i\cup T$ encloses no $C_j$, $j\ne i$. So $C_j$ is in the unbounded component $U$ of the complement of $C_i\cup T$. As $U$ is connected and open, there is a compact connected set $L_j\subset U$ that contains $C_j$ and a point of large modulus. Let $R$ be such that $\{|z|\ge R\}\subset U$, and $H_j=L_j\cup\{|z|\ge R\}$. These sets and $H_0=\C\setminus D_0$ satisfy the hypotheses of Lemma~\ref{lem:enclosenothing}.
+\end{proof}
+\begin{proposition}[Width of the annular cover, \stP]\label{prop:annular}
+For this $i$ the width $w_i$ of the annular cover of $Y$ around $C_i$ satisfies $w_i\le96\,E_i+C(p)$.
+\end{proposition}
+\begin{proof}
+Let $\rho$ be a Borel metric in which all paths from $C_i$ to the other bushes and to $\partial D_0$ have length at least $1$, with $\int\rho^2\le E_i+1$. Let $\hat\rho$ be its average (Lemma~\ref{lem:average}) and $\rho_1=\hat\rho+\frac{4p}\Delta$. For $\rho_1$ these paths have length at least $\frac45$. A curve of $\rho_1$-length less than $\frac14$ has Euclidean length less than $\frac\Delta{16p}$.
+
+Let $Q_1\colon\Hp\to Y$ be the annular covering, with $C_i$ over $(0,\infty)$ and $Q_1(lz)=Q_1(z)$; so $w_i=\frac1\pi\log l$. For $x>0$ and $0<\theta<\pi$ let $\lambda(x,\theta)$ be the $\rho_1$-length of the image under $Q_1$ of the arc $xe^{i\tau}$, $0<\tau\le\theta$, and let
+\[\Omega=\{xe^{i\theta}:\lambda(x,\theta)<\tfrac14\}.\]
+
+\emph{The arcs leave $\Omega$.} We show $\sup_\theta\lambda(x,\theta)\ge\frac14$ for every $x$. Suppose not. Then the path $\eta(\theta)=Q_1(xe^{i\theta})$ has finite length, and it converges for $\theta\to\pi$ to a point $y$. If $y\in Y$, then a disc around $y$ is evenly covered, and $xe^{i\theta}$ converges in $\Hp$ for $\theta\to\pi$, which is false. If $y$ is in another bush or in $\partial D_0$, then $\eta$ has length at least $\frac45$, a contradiction. If $y\in C_i$, then $\eta$ is a path from $C_i$ to itself of diameter less than $\frac\Delta p$. By Lemma~\ref{lem:shorttrivial} it is trivial, so its lift $xe^{i\theta}$, which begins at the mark $(0,\infty)$, ends there. But it converges to $-x$.
+
+\emph{$Q_1$ is injective on $\Omega$ modulo the dilation.} Let $Q_1(z)=Q_1(z')$, $z,z'\in\Omega$. The images of the two arcs that end at $z$ and $z'$ form a path from $C_i$ to itself of diameter less than $\frac\Delta p$, so it is trivial. It has a lift that begins at $(0,\infty)$, goes to $z$, and from there along the image of the second arc under the covering transformation $g$ of $Q_1$ with values in the universal covering that takes $z'$ to $z$; it ends at $g(0,\infty)$. So $g(0,\infty)=(0,\infty)$, and $g$ is a dilation by a power of $l$.
+
+\emph{Length and area.} Near $C_i$ the covering $Q_1$ is injective modulo the dilation, so $\int\rho_1(Q_1)^2|Q_1'|^2$ over $\{1\le|z|<l,\ \arg z<\theta_0\}$ is finite for a small $\theta_0$. Hence $\lambda(x,\theta)\to0$ for $\theta\to0$ for almost all $x$, and for these $x$ the part of the half circle in $\Omega$ has length at least $\frac14$. By Cauchy and Schwarz, with the area element $x\,dx\,d\theta$,
+\[\frac{\log l}4\le\int_1^l\frac{dx}x\int_{xe^{i\theta}\in\Omega}\rho_1(Q_1)|Q_1'|\,x\,d\theta\le\Bigl(\int_{Q_1(\Omega)}\rho_1^2\Bigr)^{1/2}\Bigl(\pi\log l\Bigr)^{1/2} .\]
+So \[w_i=\tfrac1\pi\log l\le16\int_{Q_1(\Omega)}\rho_1^2\le32\Bigl(3(E_i+1)+\frac{16p^2}{\Delta^2}\area Q_1(\Omega)\Bigr).\] The points of $Q_1(\Omega)$ have distance less than $\Delta$ from $C_i$, so the area is at most $4\pi\Delta^2$.
+\end{proof}
+No metric for the arcs from $C_i$ to itself had to be found. For the other bushes we use the dynamics: $\frac12w_0\le w_a\le w_0$ by Lemma~\ref{lem:widths}(a). An earlier version of this proof constructed a disc around $C_i$ from a smooth test function; parts of it are in Lean (\lean{subset_outer_of_pieces}, \lean{exists_region}), and they are not needed any more.
 \begin{corollary}[\stP]\label{cor:discs}
 For a primitive level and $t_1\ge t_0+Lp$ there are discs $B_a\subset D_0$, $a\in\Z/p$, such that $B_a$ contains $C_a$ and no other bush and
 \[\capa(C_a,B_a)\le C_2\max_iV_{t_1}(i)+C(p),\qquad C_2\text{ absolute.}\]
 \end{corollary}
 \begin{proof}
-Let $V=\max_iV_{t_1}(i)$, and $i$, $B$ as in Lemma~\ref{lem:disc}. A path in $Y$ from $C_i$ to $\partial D_0$ contains a vertical arc in $D_{t_1}$. A path in $Y$ from $C_i$ to another bush contains a simple arc. By Theorem~\ref{thm:linear} these arcs are, up to a family of width $C(p)$, in at most $7p$ classes. Each class that is not in $\mathcal A$ has width at most $M_{t_0}$ in $D_{t_0}$, or its arcs leave $D_{t_0}$ and contain vertical arcs. So $E_i\le m_i+2V+C(p)$, and $E_i\le(C_1+2)V+C(p)$ by Theorem~\ref{thm:primitive}. The ring $B\setminus C_i$ is in $Y$ and goes around $C_i$, so it embeds in the annular cover, and $w_i\le\capa(C_i,B)$. Hence $w_a\le2w_i\le C V+C(p)$ for all $a$. Let $B_a$ be the disc that is bounded by the closed geodesic of $Y$ around $C_a$. Its ring is the lower half of the strip: in the coordinate in which a mark over $C_a$ is $(0,\infty)$ this is the image of $\{\Ree z>0\}$, and $Q$ is injective there modulo the dilation, because different marks over $C_a$ are disjoint intervals. So $\capa(C_a,B_a)=2w_a$.
+Let $V=\max_iV_{t_1}(i)$, and $i$ as in Proposition~\ref{prop:annular}. A path in $Y$ from $C_i$ to $\partial D_0$ contains a vertical arc in $D_{t_1}$. A path in $Y$ from $C_i$ to another bush contains a simple arc. By Theorem~\ref{thm:linear} these arcs are, up to a family of width $C(p)$, in at most $7p$ classes. Each class that is not in $\mathcal A$ has width at most $M_{t_0}$ in $D_{t_0}$, or its arcs leave $D_{t_0}$ and contain vertical arcs. So $E_i\le m_i+2V+C(p)$, and $E_i\le(C_1+2)V+C(p)$ by Theorem~\ref{thm:primitive}. Hence $w_a\le2w_i\le C V+C(p)$ for all $a$ by Proposition~\ref{prop:annular}. Let $B_a$ be the disc that is bounded by the closed geodesic of $Y$ around $C_a$. Its ring is the lower half of the strip: in the coordinate in which a mark over $C_a$ is $(0,\infty)$ this is the image of $\{\Ree z>0\}$, and $Q$ is injective there modulo the dilation, because different marks over $C_a$ are disjoint intervals. So $\capa(C_a,B_a)=2w_a$.
 \end{proof}
 \begin{proposition}[\stP]\label{prop:primitive}
 There is an absolute constant $c>0$, and for every $p$ a number $V_0(p)$, such that for a primitive level with $p\ge3$ bushes and $V=\max_iV_{t_1}(i)\ge V_0(p)$, $t_1=t_0+Lp$, one has $\capa(\mathcal C,D_0)\ge c\,pV$.

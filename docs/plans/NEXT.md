@@ -9,7 +9,7 @@ A proof of the necklace statement (NS, equivalent to MLC) without the code of Ku
 * **What is left**, on the copies: `CoreLink`; in the words of our own library: `RayCoreLink` (copies by rays, only the core) and `DetachedLink`, both equivalent to MLC. The list of all dependencies, what was tried, the literature: [`links.md`](links.md). Pictures: [`../ns_dependencies.pdf`](../ns_dependencies.pdf), [`../ns_links.pdf`](../ns_links.pdf),
   [`../ns_components.pdf`](../ns_components.pdf) (in Russian).
 
-## The way of working (the owner, 2026-12-28)
+## The way of working (the owner, 2026-12-28, repeated on 2026-12-29: first the preprint, then the code)
 
 The mathematics is written first in the long preprint [`../independent/main.pdf`](../independent/main.pdf) (sources `docs/independent/ch*.tex`), then formalized part by part. Every statement there has a mark: `[L]` in our Lean library, with the name; `[P]` proved there on paper only; `[D]` proved in the literature; `[K]` known only by the existing proof (Jaswal, Kurik). When a part is in Lean, change its mark and correct the text. Commit and push every version, with the PDF. `scripts/test_independent.py` checks the names and the references.
 
@@ -26,10 +26,13 @@ The rest of the way for primitive levels, on paper in Section 12, "Primitive lev
 Done (version 19): `lem:firstpieces` and **`thm:primitive`** (`PrimitiveTheorem.lean`, `PrimCycle.horizontal_le`): the sum of the widths of the classes at every bush is at most `42 V + C(p)`.
 
 1. `lem:smallloops`: done (version 21), `SmallLoops.lean`, `exists_large_loops`.
-2. `lem:disc` for this one bush. Done: the region `V` of short curves for a continuous metric (`BushDisc.lean`, `BushRegion.lean`, `exists_region`); the averaged metric (version 23: `CurveLength.lean`, `AverageMetric.lean`): `avg ρ Y` is bounded near the points of `Y`, has at most `3` times the area, and is almost admissible for the same curves (`exists_shifted_curve`, `lintegral_curve_le`). **Left:**
-   * The region for `avg ρ Y + 4 / d` in `Y` (the metric is not bounded near the bush): curves `γ : [0, T]` with `γ 0` in the bush and `γ (0, T]` in `Y`, lengths as `lintegral`; open in `Y`, since the metric is bounded near each point; `subset_outer_of_pieces` applies as it is, to compact subsets of `V` off the bush.
-   * **The crux:** a path `σ` from the bush `K` to itself in `Y`, whose image `T` together with `K` encloses no other hole, begins and ends at one mark. Proof: (i) every other hole `A j` is in `outer (K ∪ T)`; join it there with the outer piece by a path `R j`. (ii) `Y' = Y ∖ ⋃ R j` contains `T`, and `Escapes Y Y'` holds, because one can go along `R j` into the hole; so it is enough to show that `σ` is trivial in `Y'` (`Trivial.of_subdomain`). (iii) `E ζ = a + 1 / G (exp (2 π i ζ))`, with the exterior Riemann map `G` of `K` (`ContinuumRing.lean`), covers `ℂ ∖ K` by the half plane, and `E ζ = E ζ'` only if `ζ - ζ'` is an integer. The rest `H` of the plane without `Y' ∪ K` is connected, closed and unbounded, so `E⁻¹ H` has no compact components (`Preimages.lean`), and the component `X` of `E⁻¹ Y'` that contains the points of small imaginary part is simply connected. (iv) So `E` on `X` is the universal covering of `Y'`; the points near `K` are those of small imaginary part, a connected set, hence one mark.
-   * Then length and area in the annular cover: every half circle `|w| = x` starts in the lifted region, and it leaves the region or ends at another mark; so `log l ≤ C (area + C k)`.
+2. **The width of the annular cover of this one bush** (`prop:annular`; the full proof is in Section 12 of the preprint since version 24, and comes before the Lean code). To formalize, in this order:
+   * `lem:exterior`: the exterior coordinate `E` (`ExteriorMap.lean`, begun).
+   * `lem:nocompact`: done, `Preimages.lean`.
+   * `lem:enclosenothing`: a path from a hole to itself is trivial, if closed connected non-compact sets off the hole and the path cover the rest of the complement. The component `X` of the preimage is simply connected, and the covering map lifts to it.
+   * `lem:shorttrivial`: for the chosen bush every path to itself of diameter less than `diam / p` is trivial (`exists_large_loops`, `exists_compact_link`).
+   * `prop:annular`: half circles in the annular cover, with the averaged metric (`AverageMetric.lean`), length and area.
+   `BushDisc.lean` and `BushRegion.lean` (a disc around the bush) are not needed for this way.
 3. `cor:discs`: the annular widths `w_a` of all bushes are comparable (`lem:widths` (a), from the coverings), and the collar `{Re z > 0}` of a mark embeds, because different marks over one hole are disjoint. So all bushes get discs. The width from one hole to the others is `width_hole_le` and `exists_linear_classes`.
 4. `prop:primitive` with `Covering.exists_tests_domains` (Corollary `cor:amplify`); the vertical widths do not decrease under lifts.
 5. The same for quadratic-like maps, or for immersed domains (Remark 12.x): in Lean everything is for `z² + c` and `{G < 2 ^ (-t)}` so far. What is used of them: `exists_level`, `holedDomain_green`, `escapes_green`, `exists_outerSystem`, `isCoveringMapOn_iterate`.
