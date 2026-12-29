@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 93.** The abstract opens with a bold project status and links the proved criterion to the outstanding divergence estimate. Update when the status changes. Next mathematical step unchanged from v92.
+
 **Version 92.** Proved the inverse square estimate in Section 16.8 using the one-sided discrete maximal inequality and diam_extZ_band. Searched Tau Ceti (MaximalFunction and Hyperbolic), Mathlib and GitHub for discrete one-sided bounds. Found continuous estimates and discrete harmonic analysis work, no matching cost series. Reviewed Beardon--Carne and Bober et al. The Jordan example shows the growth law needs more than local connectivity. Next seek divergence on a positive proportion of scales for the exceptional Mandelbrot angles. Paper only.
 
 **Version 91.** Measured the minimum sum of hyperbolic distances for pairs at moving fractions of sampled diameter. Section 16.7 records the sensitivity of the power fit to the sampling depth. The main and deeper searches have 336 rows. Reused the existing trace. Tau Ceti Conformal/Hyperbolic has distance and closed form modules. Next prove an inverse square series criterion using the maximal inequality, keeping the growth conjecture separate. Paper only.
