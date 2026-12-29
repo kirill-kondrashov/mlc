@@ -4,18 +4,17 @@ Let $f_c(z)=z^2+c$ and let $M$ be the Mandelbrot set, the set of the $c$ for whi
 \subsection{What this text is}
 We want another proof, from general facts, that uses no result of Jaswal and no code of Kurik. The existing proof has two uses here. It tells us that the statements that are missing are true, so that a search for a proof is not a search for a counterexample. And it is a test: a consequence of our statements that contradicts it would show an error of ours. We do not use it as an argument.
 
-The text is written before the formalization, and is brought up to date when a part of it is formalized. So it has statements of four kinds, and each is marked.
+The text is written before the formalization, and is brought up to date when a part of it is formalized. We use three marks for the status of results. Unproved inputs are stated as hypotheses.
 \begin{center}
 \begin{tabular}{@{}lp{0.82\textwidth}@{}}
 \toprule
 \stL & formalized in our Lean library, with the three standard axioms, and with nothing of~\cite{Kur26} under it. The name of the theorem is given.\\
 \stP & proved in this text, not formalized. The proof has not been checked by anybody else.\\
 \stD & proved in the cited literature, on paper; we give a sketch, or only the statement.\\
-\stK & true by the existing proof of MLC~\cite{Jas26,Kur26}. We have no other proof. These are the gaps.\\
 \bottomrule
 \end{tabular}
 \end{center}
-A theorem marked \stP{} that uses a statement marked \stD{} or \stK{} says so in its hypotheses.
+A theorem marked \stP{} that uses a statement marked \stD{} says so in its hypotheses.
 
 \subsection{The plan}
 \emph{Reduction} (Section~\ref{sec:reduction}). MLC is equivalent to the statement that at every infinitely renormalizable parameter outside a set where local connectivity is already proved there are nested rings around small copies whose moduli have a divergent sum. This is formalized. It splits MLC into two links: the parameters of bounded type, and the others.
@@ -28,12 +27,28 @@ where $C$ is as large as we like and $N$ depends on $C$. But $w_n$ grows at most
 
 The parts are: the calculus of widths (Sections~\ref{sec:widths}--\ref{sec:holes}); the Covering Lemma (Section~\ref{sec:covering}); the Wave Lemma (Section~\ref{sec:waves}); the growth (Section~\ref{sec:growth}); the position of the wide arcs (Sections~\ref{sec:visits}--\ref{sec:stable}); the first two of the alternatives, which we call the dichotomy (Section~\ref{sec:dichotomy}); the last two (Section~\ref{sec:bounds}).
 
-\emph{The other types} (Section~\ref{sec:open}). Here we have only partial results. In the literature that is independent of Jaswal's work the unbounded satellite types are an open problem~\cite[Problems 4.3, 4.4]{Dud25}.
 
 \emph{The series test} (Section~\ref{sec:series}). A summable selection
 of diameters at each point of the core is equivalent to MLC. A product
 of relative area losses gives an upper bound for these diameters.
 Proving sufficient growth of the product is a separate geometric problem.
+
+\subsection{Partial results for primitive and satellite types}\label{ssec:literature}
+For primitive renormalizations, results cover bounded combinatorics~\cite{Kahn06},
+the decoration and molecule conditions~\cite{KL08}, elephant eyes with
+$p=q+O(1)$~\cite{KL26}, and parabolically bounded combinatorics~\cite{KKL26}.
+Dudko and Lyubich~\cite{DL23} cover bounded type, including satellite
+nests with bounded denominators. For the unbounded satellite case and
+the neighbourhood of the main molecule see the questions in
+\cite[Problems 4.3 and 4.4]{Dud25}. Levin~\cite[Theorem 1(2)]{Lev11}
+gives a sufficient growth condition involving the accumulated period.
+Our gap theorem (Theorem~\ref{thm:gap}) applies to sufficiently large
+jumps of puzzle periods of either type, with an implicit threshold.
+
+\paragraph{An independent satellite estimate.}
+For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets.
+
+This estimate distinguishes growth relative to the preceding denominator from growth relative to the whole period. For example take $d_{j+1}=d_j^2$ and $N_j=d_1\cdots d_{j-1}$. Then $N_j=d_j/d_1$, so $\log(d_j)/N_j\to0$. Thus the exponential test of~\cite[Theorem 1(2)]{Lev11} misses this sequence. Conversely, neither that test nor the one-entry case above treats the sequence $d_j=j+2$. These are tests of sufficient conditions only.
 
 \subsection{What is new}
 To our knowledge the following is not in the literature in this form. We have not made a complete search.
@@ -43,7 +58,7 @@ To our knowledge the following is not in the literature in this form. We have no
 \item The Quasi-Additivity Law by hyperbolic area (Theorem~\ref{thm:qal}). Drach~\cite{Dra26} expected such a proof.
 \item The Wave Lemma with one estimate of the largest width (Theorem~\ref{thm:wave}).
 \item The count of visits by a recursion over one step, the flower as a subgroup, and the theorem that arcs outside the flowers are narrow (Theorems~\ref{thm:tree}, \ref{thm:subgroup}, \ref{thm:growth}, \ref{thm:narrow}).
-\item The Covering Lemma and the Quasi-Additivity Law in one step for all bushes of a cycle, with an error that is linear in their number (Theorem~\ref{thm:onestep}). It gives the vertical part of a linear amplification with absolute constants (Corollary~\ref{cor:amplify}, Proposition~\ref{prop:reduceamp}).
+\item The Covering Lemma and the Quasi-Additivity Law in one step for all bushes of a cycle, with an error that is linear in their number (Theorem~\ref{thm:onestep}). It gives the vertical part of a linear amplification with absolute constants (Corollary~\ref{cor:amplify}).
 \item The theorem that vertical arcs settle after $p$ lifts, from the fact that a finite connected graph has a vertex that does not separate it (Theorem~\ref{thm:settle}). In~\cite{DL23,Kahn06} the corresponding step uses the convergence of lifted arcs to external rays or to the Hubbard tree.
 \item One vertical arc for all times at primitive levels (Theorem~\ref{thm:oneside}): the two islands of a piece are on one side of a cut, although the piece may cross it. So at primitive levels neither the convergence of lifted arcs nor their settling is needed; and there the dichotomy needs no diagonals (Proposition~\ref{prop:primitive}).
 \item The return map of a bush is a quadratic-like map between half collars of the bush, by the lemma of Schwarz for the angle (Lemma~\ref{lem:nested}). So the immersed domains of~\cite{Kahn06,DL23} are not needed. For primitive levels of bounded type this gives a short way from the widths of arcs to a priori bounds, by a contraction from level to level (Theorems~\ref{thm:inside}, \ref{thm:boundedprimitive}).
@@ -57,9 +72,8 @@ To our knowledge the following is not in the literature in this form. We have no
 \item[(M2)] The pull-off for periodic rectangles, \cite[Theorem 6.1]{DL23}, is used here in the form of the paper (Theorem~\ref{thm:pulloff}). Its proof has to be carried over to our setting. One of the two points of this is the position of the sides of the petals in the Wave Lemma (Statement~\ref{hyp:petals}).
 \item[(M3)] The parameters of bounded type have to be shown to be tame, that is, all first levels of their successive straightenings have moduli bounded below (Statement~\ref{hyp:tame}).
 \item[(M4)] The bounds in the dynamical plane have to be transferred to the parameter plane with a constant that does not depend on the level (Statement~\ref{hyp:transfer}). For the primitive types this is done on paper: Theorem~\ref{thm:primitivelc} gives local connectivity at the parameters of bounded type all of whose levels are primitive, a known result. It is not formalized yet. It covers all bounded types with a primitive level among any $m$ consecutive ones (Corollary~\ref{cor:boundedgaps}); what is left are long runs of satellite levels.
-\item[(M5)] The unbounded types (Statement~\ref{hyp:unbounded}). It can be reduced to two estimates of the size of copies. For the one on primitive copies a part is proved here with absolute constants, and what is left is Statement~\ref{hyp:horizontal}. We use the existing proof only to compare conclusions. Our target is a construction of the rings of Theorem~\ref{thm:rings} from independent estimates.
+\item[(M5)] For unbounded types in the core we still need the rings of Theorem~\ref{thm:rings}. Section~\ref{sec:series} gives a common alternative for both bounded and unbounded types. It suffices to find at each core parameter a sequence of copies with summable diameters. The estimate in Theorem~\ref{thm:areaproduct} leaves open the growth of the product in~\eqref{eq:seriesgap}.
 \end{enumerate}
-All five are true or expected by the literature: (M2) and (M3) are contained in~\cite{DL23}; the consequences of (M4) and (M5) for $M$ hold by~\cite{Jas26,Kur26}.
 
 \subsection{Conventions}
 A constant is \emph{absolute} if it is a number. $C(x,y)$ is a constant that depends only on $x,y$; it may change from line to line. All curves are in the plane, the measure on them is the one-dimensional Hausdorff measure $\Hm$, and $\Hp=\{\Imm z>0\}$. A compact set in $\C$ is \emph{full} if its complement is connected. Dirichlet integrals are $E(u)=\int_{\C}|\nabla u|^2\,dx\,dy$. The Green function of $f_c$ is $G_c$, so $G_c(f_c(z))=2G_c(z)$, and $K_c=\{G_c=0\}$.

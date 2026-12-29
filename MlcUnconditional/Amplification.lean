@@ -3,7 +3,7 @@ import MlcUnconditional.CoveringTowerDomains
 /-!
 # The vertical part of linear amplification
 
-For stage 11 of `docs/plans/bounded_satellites.md`; Corollary "amplify" of `docs/independent`, Section 6. No code of Kurik, no result of Jaswal; the statement of linear amplification (`docs/independent`, Section 14) is Jaswal's, and only its vertical part is proved here.
+For stage 11 of `docs/plans/bounded_satellites.md`; Corollary "amplify" of `docs/independent`, Section 6. No code of Kurik, no result of Jaswal; the statement of linear amplification (`archive/preprint/v71/ch14_open.tex`) is Jaswal's, and only its vertical part is proved here.
 
 * `cap Λ U`: the least energy of a test function in `U` that is `1` on `Λ`.
 * **`sum_cap_le`**: `∑ cap (Λ 0 a) (V 0) ≤ C (p + B √((W + ∑ cap (Λ m a) (U m a)) (W + m)))`, where `W` is the capacity of all sets of the last level together.

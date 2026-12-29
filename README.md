@@ -7,7 +7,7 @@
 
 The active project seeks an independent proof of the local connectivity of the Mandelbrot set (MLC) through shrinking nests of copies. **The unconditional proof is still open in this build.** The historical integration with the proof of Jaswal and Kurik is preserved in [the archive](archive/kurik/ARCHIVE.md) outside Lake.
 
-[Section 15 of the preprint](docs/independent/ch15_series.tex) gives a second exact criterion. At each core parameter it suffices to select copies with summable diameters. [AreaProduct.lean](MlcUnconditional/AreaProduct.lean) bounds the diameters by a product of relative area losses. The growth of that product for the required chains is open.
+[Section 14 of the preprint](docs/independent/ch14_series.tex) gives a second exact criterion. At each core parameter it suffices to select copies with summable diameters. [AreaProduct.lean](MlcUnconditional/AreaProduct.lean) bounds the diameters by a product of relative area losses. The growth of that product for the required chains is open.
 
 ## Independent results
 

@@ -4,7 +4,7 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.Isodiametric
 /-!
 # Diameter estimates from the areas of nested compact sets
 
-Section 15 of the preprint. The two areas in the potential cancel after
+The series test in Section 14 of the preprint. The two areas in the potential cancel after
 two steps and the diameter term controls thin sets. The rate hypothesis
 in the last theorem is a separate geometric problem.
 -/
