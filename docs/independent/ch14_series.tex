@@ -89,9 +89,45 @@ A sufficient condition for shrinking is
 \begin{equation}\label{eq:seriesgap}
  \sup_N\sum_{n<N}\log\left(1+\frac{A_n}{\pi d_{n+1}^2}\right)=\infty .
 \end{equation}
-It would suffice to find one such chain at each point of the core,
-or a singleton copy there. This is the remaining hypothesis in this
-approach. The convergence of the area integral alone cannot establish it.
+It suffices to find one such chain of copies by rays at each point
+of the core, or a singleton copy there.
+
+\paragraph{Positive limiting diameter forces convergence (\stP).}
+Let $X_\infty=\bigcap_{n\ge0}X_n$, $d_\infty=\diam X_\infty$
+and $v_\infty=\area(X_\infty)$. Suppose $d_\infty>0$. Then for every
+$N\ge0$,
+\[
+ \sum_{n\ge N}\frac{A_n}{d_{n+1}^2}
+ \le \frac{v_N+v_{N+1}-2v_\infty}{d_\infty^2}.
+\]
+\begin{proof}
+Nesting gives $d_{n+1}\ge d_\infty$ and $A_n=v_n-v_{n+2}$.
+For $m>N$ the areas telescope in two steps,
+\[
+ \sum_{n=N}^{m-1} A_n
+ =v_N+v_{N+1}-v_m-v_{m+1}.
+\]
+Since $v_0<\infty$, continuity of area from above gives
+$v_m\to v_\infty$. Divide by $d_\infty^2$ and let $m\to\infty$.
+\end{proof}
+In particular the sum from $N=0$ is at most $2v_0/d_\infty^2$,
+and the tail bound tends to zero. Since $\log(1+x)\le x$ for $x\ge0$,
+the supremum in \eqref{eq:seriesgap} is at most
+$2v_0/(\pi d_\infty^2)$ in this case.
+
+\paragraph{The missing implication.}
+Suppose local connectivity fails at a core parameter $c$.
+By the small-copy criterion all copies by rays at $c$ then have
+diameter at least some $\varepsilon>0$. For any nested chain of
+such copies, $d_\infty=\lim_n d_n\ge\varepsilon$.
+Indeed, pairs realizing $d_n$ have a subsequence converging in
+$X_0\times X_0$, and both limits lie in every $X_j$ by nesting
+and closedness. Thus the preceding convergence estimate applies
+to every such chain. To obtain a contradiction by this route we
+still need to deduce \eqref{eq:seriesgap} from the dynamics for
+at least one of these chains. Nesting and finite area alone cannot
+give that deduction.
+
 For example $X_n=[0,1]\times[-2^{-n},2^{-n}]$ are nested compact
 connected full sets with $d_n\ge1$. Here $A_n=3\cdot2^{-n-1}$, so
 the logarithmic sum is bounded by $3/\pi$. These rectangles are not

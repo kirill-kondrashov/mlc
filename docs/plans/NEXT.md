@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 85.** Section 14.2 now gives the exact telescoping area identity and bounds every tail of the relative losses when the limiting diameter is positive. This is the elementary direction of a contradiction argument. The independent dynamical implication giving (14.1) on at least one chain under failure of local connectivity remains open. The identity uses the same cancellation as AreaProduct, with measureReal_sdiff and sum_range_sub' already used in the project. Paper first.
+
 **Version 84.** Aligned the abstract and Section 1.5 with the actual series criterion and the scope of the initial satellite estimates. Made the satellite accessibility assumption explicit in the two conditional statements of Section 13 that use the dichotomy. Priority remains the analytic estimate for all sides along admissible sequences at fixed core parameters. Paper first.
 
 **Version 83.** Paper first until MLC has a complete independent proof on paper. No Lean work in this stage. Lemma 14.16 gives the order 1/q for finite multiples of the initial period throughout the first wake interval. Proposition 14.17 gives the full weighted tail conditional on both transit identifications. Corollary 14.18 gives an unweighted bound at all depths and a weighted test up to o(q²). Reviewed Kapiamba 2103.03211v1,v2 and 2401.00795v1, especially v2 Propositions 3.9, 3.11, 5.2, 5.7–5.9. The proof of 5.8 is a sketch. Searches of Tau Ceti, Mathlib and GitHub for formal Lavaurs or near-parabolic parameter ray estimates found no matching result. Next control changes of parent wake and cut angles at a fixed core parameter. No assertion that the first wakes provide such a sequence.
