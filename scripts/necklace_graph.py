@@ -255,6 +255,8 @@ MAIN = {
     "MLC.Qc.qcConj_of_levels": "levels with one constant give a conjugacy",
     "MLC.Qc.qcConj_of_tower": "a tower with uniform data gives a conjugacy",
     "MLC.Qc.exists_point_push": "moving a point in a connected open set",
+    "MLC.Qc.exists_near_frames": "frames for near parameters",
+    "MLC.Qc.exists_near_base": "the map near the identity for a near parameter",
     "MLC.Waves.FoldTower.isSimplyConnected": "the discs of a quadratic-like map are simply connected",
     "MLC.Covering.area_step": "areas of disjoint sets under one map",
     "MLC.Covering.exists_tests_domains": "covering and quasi-additivity in one step",
