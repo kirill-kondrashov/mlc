@@ -1268,3 +1268,69 @@ with $n\sqrt{a_{x,n}a_{y,n}}\to0$ by divergence of the harmonic
 series. On it the contribution from $r(F)\le\lfloor\log_2 n\rfloor$
 is bounded in absolute value by $2d_0 n\sqrt{a_{x,n}a_{y,n}}$.
 \end{proof}
+
+\begin{proposition}[Postcritical separation in a core fiber, \stP{} using \stD{} inputs]\label{prop:coregraph}
+If $c$ is in the core and $F(c)$ is nontrivial, every graph
+defining a puzzle period at $c$ gives the same puzzle period
+at every $b\in F(c)$. Its landing points in each such plane
+avoid the closed postcritical set there.
+\end{proposition}
+\begin{proof}
+It suffices for the first assertion to compare rational landing
+patterns. Indeed the fiber misses closures of hyperbolic components
+and Misiurewicz parameters, and the pattern is constant by
+\cite[Proposition 7.4]{SchF}. At all parameters in the fiber the
+selected periodic rays land at repelling points and the critical
+orbit misses every graph and its pullbacks. At depth $n\ge1$
+the graph is invariant under $z\mapsto-z$, acting by half a turn
+on the angles. The critical face is the unique invariant face:
+it contains zero, and any invariant face would contain zero by
+Brouwer's theorem on its closed Jordan disc since zero is off the
+boundary. Thus it is identified by the common pattern. The maps
+of faces from one depth to the preceding one are determined by
+doubling on their outer arcs, since each face has an outer arc
+and maps properly onto a face. In particular the face of $f_b^i(0)$
+at depth $n$ is obtained by mapping the critical face at depth
+$n+i$ forward $i$ times. This proves the assertion about periods.
+
+Fix $b$ and a selected vertex $z$ of period $p$. Let $r$ be the
+period of one landing angle there, so $p$ divides $r$. At most
+$2^r-1$ rational rays can land there. Indeed the return $f_b^p$
+is locally injective, so an eventually periodic ray there is
+periodic by injectivity on ray germs. On the finite union of its
+return orbit and that of the chosen ray the return preserves
+cyclic order. Its $r/p$-th power fixes the chosen ray, hence
+fixes the entire finite set. All such angles are fixed by
+multiplication by $2^r$.
+
+Choose another defining graph of period $q>p\,2^r$ at $b$,
+using the first assertion. Denote by $P_n(i)$ its depth-$n$
+face containing $f_b^i(0)$. At every depth $P_n(i+q)=P_n(i)$
+by mapping the defining equality at depth $n+i$ forward.
+At sufficiently large depth the $q$ faces for $0\le i<q$
+are distinct. Otherwise two indices $i<j$ agree at arbitrarily
+large depths, hence at all depths by nesting. Mapping forward
+$q-i$ times gives $P_n(0)=P_n(j-i)$ for every $n$, contrary
+to minimality.
+
+If $z$ were postcritical in the closure sense, a sequence of
+orbit points with indices in one residue class $i$ modulo $q$
+would approach it. Applying $f_b^{kp}$ for each $k\ge0$ shows
+that $z$ belongs to the closures of at least $q/\gcd(q,p)$
+distinct faces at a fixed sufficiently large depth. Yet at an
+interior point only one face is possible, and at a landing vertex
+the number is at most the number of incident rays. A periodic
+point cannot be on an open ray or equipotential. This contradicts
+$q/\gcd(q,p)>2^r$.
+\end{proof}
+
+Thus Corollary~\ref{cor:criticalfaces} applies to every defining
+graph at $c$ for pairs on the impression. For a fixed graph of
+period $q$, choose $n_0$ so that at all depths at least $n_0$
+the first $q$ orbit faces are distinct. Two critical visits with
+at least $n_0$ levels remaining at the later visit differ by a
+multiple of $q$, since the intervening iterate takes zero into
+that later critical face. Hence $r(F)\le n/q+1+n_0$. One may
+take $q$ arbitrarily large, but both $n_0$ and the edge estimates
+depend on the graph. The bound does not exclude more than
+$\lfloor\log_2 n\rfloor$ visits at arbitrarily large depths.
