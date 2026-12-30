@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now concerns the series of inverse squared normalized Smale gamma values in Proposition 18.57. The fixed exit and pointwise tests remain alternatives.
 
+**Version 153.** Proved a finite polynomial contraction test for one simple nonzero cycle, including a converse on a closed disc and constant trial data. Used the Banach contraction principle as in Mathlib ContractingWith. Next test scale loss in R_j/D_j and seek a dyadic lower bound. No uniform assertion for the linear itinerary. Paper only.
+
 **Version 152.** Reviewed the new expert answer. Proved a finite Taylor tail estimate on any log multiplier continuation disc by the periodic orbit resultant and Fourier coefficients. Checked Tau Ceti Log.Deriv, Mathlib Complex.borelCaratheodory_zero and GitHub Lean searches for univalent multiplier coefficients. The coefficient version uses a direct Fourier integral. Next certify a disc for the selected orbit without excluding unrelated collisions. Paper only.
 
 **Version 151.** Corrected the ICM title and page range after checking Smale’s bibliography. The public expert question now seeks divergence without a rate, in forward multiplier coordinates. Next seek an all-orders majorant from the periodic orbit equation. No proof for linear denominators yet. Paper only.

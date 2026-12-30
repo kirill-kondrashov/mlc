@@ -3152,3 +3152,83 @@ using infinity for the reciprocal of zero. Then $h_j\le1/\Gamma_j$.
 A positive lower bound on the sums of $(h_j/D_j)^2$ over infinitely
 many disjoint blocks would suffice, with uncertified levels assigned
 zero. We have no such lower bound for the linear itinerary.
+
+\subsection{A finite test for the selected orbit}\label{ssec:orbitdisc}
+The full discriminant can be avoided by checking only one cycle.
+Use $h=c-p$ and cyclic indices $i$ modulo the parent period $n$.
+For a vector $z$ set
+\[
+ G_i(h,z)=z_{i+1}-z_i^2-p-h,\qquad J(h,z)=D_zG(h,z).
+\]
+Let $z^*$ be the orbit at $p$ with multiplier $\xi$.
+The kernel equation $v_{i+1}=2z_i^*v_i$ gives
+$v_0=\xi v_0$, so $J(0,z^*)$ is invertible.
+
+For a polynomial $u(h)=\sum u_k h^k$ use
+$\|u\|_R=\sum |u_k|R^k$. For vectors take the maximum of the
+entry norms and for matrices the maximum row sum of entry norms.
+Products satisfy the corresponding norm inequalities by convolution.
+
+\begin{proposition}[A selected orbit on a disc, \stP{}]\label{prop:orbitdisc}
+Take polynomials in $h$ forming a vector $Z$ with $Z(0)=z^*$,
+a square matrix $B$ of size $n$, and scalars $V_i$. Set
+\[
+ e=\|B G(h,Z)\|_R,\quad
+ d=\|I-BJ(h,Z)\|_R,\quad b=\|B\|_R .
+\]
+If some $\tau>0$ satisfies
+\[
+ e+d\tau+b\tau^2<\tau,\qquad d+2b\tau<1,\qquad
+ \max_i\big(\|1-V_i Z_i\|_R+\tau\|V_i\|_R\big)<1 ,
+\]
+then the chosen orbit continues on a neighborhood of $|h|\le R$
+with nonzero multiplier and invertible orbit Jacobian. In particular
+Theorem~\ref{thm:taylortail} applies.
+Conversely, if such an orbit exists on a neighborhood of this
+closed disc, some finite polynomial data satisfy the inequalities.
+\end{proposition}
+\begin{proof}
+Increase $R$ slightly using strictness. For each $h$ in the
+enlarged disc solve for the correction $v$ by iteration of
+\[
+ v\longmapsto -BG(h,Z)+(I-BJ(h,Z))v+B(v_i^2)_i .
+\]
+On the closed sup norm ball of radius $\tau$ this maps the ball
+into itself and has Lipschitz constant at most $d+2b\tau$.
+The iterates starting at zero converge uniformly to a holomorphic
+correction with $v(0)=0$. Since $\|I-BJ(h,Z)\|_R<1$, the matrix
+$B(h)$ is invertible at each parameter. Thus a fixed point solves
+$G(h,Z+v)=0$. The bound on the derivative of the iteration gives
+invertibility of $BJ(h,Z+v)$ as well. Finally
+$|1-V_i(h)(Z_i(h)+v_i(h))|<1$ excludes zero coordinates.
+The product of the $2(Z_i+v_i)$ therefore admits a logarithm
+normalized after division by $\xi$.
+
+Conversely, let $z(h)$ be the given orbit. The Taylor polynomials
+of $z$, $J(h,z)^{-1}$ and $1/z_i$ converge in the indicated norms
+by Cauchy's estimates on a slightly larger disc. Use them as
+$Z,B,V_i$. Then $e,d,\|1-V_iZ_i\|_R$ tend to zero and
+$b,\|V_i\|_R$ stay bounded. Choose $\tau$ small first, then the
+degrees large enough.
+\end{proof}
+
+For example, the constant choices $Z=z^*$, $B=J(0,z^*)^{-1}$,
+$V_i=1/z_i^*$ give $d=0$ and $e=R\|B\mathbf{1}\|_\infty$, where
+$\mathbf{1}$ is the vector of ones. One may take
+\[
+ \tau=\min\{1/(4b),\tfrac12\min_i|z_i^*|\},
+ \qquad R=\tau/(2\|B\mathbf{1}\|_\infty).
+\]
+This gives a positive explicit radius at every level. For the
+low orders of Theorem~\ref{thm:taylortail}, writing the orbit as
+$\sum_{k\ge0}z^{[k]}h^k$ gives
+\[
+ J(0,z^*)z^{[k]}=\mathbf{1}_{k=1}\mathbf{1}
+ +\left(\sum_{a=1}^{k-1}z_i^{[a]}z_i^{[k-a]}\right)_i
+ \quad(k\ge1).
+\]
+Expand $\sum_i\log(z_i(h)/z_i^*)$ to the same order to recover
+the $A_k$. These finite tests do not guarantee that the radii
+are large relative to the child diameters. The converse concerns
+a simple nonzero orbit on the closed disc, which is stronger than
+mere continuation of its log multiplier.
