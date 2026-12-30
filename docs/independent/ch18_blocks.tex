@@ -176,3 +176,53 @@ $\log(1+1/x)>1/(1+x)$ for $x>0$. Also
 For $x\le1$ use $x\le\phi(x)/\log2$. Sum the two geometric series. The first two conclusions need no
 size restriction.
 \end{proof}
+
+\subsection{Power sums and the effect of grouping}
+At period $32$ the four-block upper bounds on
+$\max_y\sum_{m=0}^3 M_m(y)^{1/2}$ were $5.32\cdot10^{-6}$ for
+the single denominator, $1.49\cdot10^{-5}$ for five twos and
+$1.74\cdot10^{-5}$ for $(2,4,4)$. On the same windows the sums
+of individual square roots were bounded by $4.09\cdot10^{-5}$,
+$1.21\cdot10^{-4}$ and $1.42\cdot10^{-4}$, respectively.
+The distinction is decisive for infinite sums.
+
+\begin{corollary}[Two different critical exponents, \stP{} using \stD{} inputs]\label{cor:blockpower}
+For a fixed periodic side and $p>0$ the series
+$\sum_{k\ge q}a_k(y)^p$ converges exactly when $p>1/(d+1)$.
+For every fixed rational side $\sum_m M_m(y)^p$ converges for
+all $p>0$. For $0<p<1$ and $\eta>0$,
+\[
+ T(U,q)\le \frac{\eta^{1-p}}{1-\rho^p}
+ \max_{y\in Y(U)}\sum_{r\in J(y,q)}M_r(y)^p .
+\]
+\end{corollary}
+\begin{proof}
+The positive residue constants in Theorem~\ref{thm:blockratio}
+give two-sided comparison with $k^{-d-1}$ for fixed periodic $y$.
+The block series converges by the ratio test. For the last bound
+use $M_m\le\eta^{1-p}M_m^p$ and sum the geometric majorant
+after each retained index. Since $\phi(x)/x^p$ tends to zero
+at zero and infinity, a uniform retained power bound implies a
+uniform retained logarithmic bound for fixed $p<1$.
+\end{proof}
+
+\begin{proposition}[A bound outside a small set of angles, \stP]\label{prop:freepower}
+Let $0<p<1$, $N=2^m q$, and let $I$ be an angular interval of
+length $h_q\le|I|\le2\pi$. With $H_N=\sum_{k\ge N}e_k$ as in
+Section~\ref{ssec:exceptional}, one has
+\[
+ \frac1{|I|}\int_I\sum_{r\ge m}M_r(y)^p\,dy
+ \le C_p\left(2^{q-N} H_N\right)^{p/2}.
+\]
+\end{proposition}
+\begin{proof}
+Bound $M_r$ by the whole tail from $n=2^r q$. By
+\eqref{eq:angularL2} and Jensen's inequality for $x^{p/2}$,
+its mean $p$-th power is at most
+$C_p(h_n H_n/|I|)^{p/2}$. Now $H_n\le H_N$ and
+$n\ge N+r-m$. Sum the geometric series by monotone convergence.
+\end{proof}
+Thus even the power condition becomes small on average, with
+exponential suppression beyond the first block. The test domains
+prescribe their angles. The estimate alone gives no avoidance
+of an exceptional set by these finite families.

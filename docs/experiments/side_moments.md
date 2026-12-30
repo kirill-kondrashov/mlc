@@ -22,3 +22,7 @@ so lower and upper inputs can be processed separately. Arb performs the aggregat
 at 160 bits, and the script verifies outward decimal rounding. The resulting bounds
 refer to the finite windows only. No tail certificate or identification of all
 sides of a puzzle domain is claimed.
+
+The columns p50 and p75 sum block masses raised to powers 1/2 and 3/4.
+The column term_p50 sums the square roots before grouping. They all
+use the same outward interval convention.
