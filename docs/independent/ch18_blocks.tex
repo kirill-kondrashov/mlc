@@ -3302,3 +3302,86 @@ $(D_j\Gamma_j)^{-2}$ by the sum with $G_j$ within a factor four.
 This concerns the number of branch tests and Taylor orders at
 one fixed level. It gives no efficient complexity bound, no
 estimate of $D_j$, and no uniform lower bound on the block sums.
+
+\subsection{Collective control from the attracting side}\label{ssec:attractingside}
+The radius of convergence alone ignores loss of injectivity.
+For a logarithmic multiplier there is a second geometric test
+using only parameters on the attracting side.
+
+\begin{lemma}[One-sided valence, \stP{} using \stD{} input]\label{lem:leftvalence}
+Let $g$ be holomorphic on the unit disc with $g(0)=0$ and
+$g'(0)=1$. Suppose every value in the open left half-plane
+has at most one preimage. There is an absolute $C$ such that
+$\sup_{|z|\le1/2}|g(z)|\le C$ for all such $g$.
+\end{lemma}
+\begin{proof}
+Zero has no other preimage by the open mapping theorem applied
+in disjoint neighborhoods of two putative zeros. Suppose the
+suprema tend to infinity along a sequence. Each of $-1,-2$ has
+at most one preimage per function. Passing to a subsequence,
+each value is either always omitted or its unique preimage
+converges in the closed unit disc. Choose a circular annulus
+with both radii strictly between $1/2$ and $1$ whose closure
+avoids the at most two limit points. Eventually both values
+are omitted throughout the annulus. By Montel's omitted-values
+theorem a subsequence converges locally uniformly there to a
+holomorphic function or to infinity. In the first case a circle
+inside the annulus and the maximum principle contradict the
+assumption. In the second case $z/g(z)$, holomorphic throughout
+the disc with value one at zero, tends uniformly to zero on that
+circle. This also contradicts the maximum principle.
+\end{proof}
+
+Let $R_j$ be the Taylor radius from Proposition~\ref{prop:multsheet}.
+On $B(p_j,R_j)$ define $w_j=\xi_j\exp L_j$. Let $\sigma_j$ be
+the smaller of $R_j$ and the distance from $p_j$ to
+\[
+ \{c\in B(p_j,R_j)\setminus W_j: |w_j(c)|<1\},
+\]
+with distance to the empty set infinite. This tests the chosen
+multiplier, even when other sheets are present.
+
+\begin{theorem}[A geometric replacement for all derivative orders, \stP{} using \stD{} inputs]\label{thm:attractingside}
+There is an absolute $C_0$ such that
+\[
+ \frac1{16}\le \sigma_j\Gamma_j\le C_0 .
+\]
+In particular the dyadic block question is unchanged up to absolute
+factors if $(D_jG_j)^{-2}$ is replaced by $(\sigma_j/D_j)^2$.
+\end{theorem}
+\begin{proof}
+Suppress indices. On the Taylor disc, if $c\in W$ and $|w(c)|<1$,
+then $w(c)=\rho_W(c)$. Indeed the resultant in
+Theorem~\ref{thm:taylortail} makes $w(c)$ a multiplier of a fixed
+point of $f_c^n$. A quadratic polynomial has at most one attracting
+cycle since each attracts a finite critical point. In $W$ its
+exact period is $n$. Thus the injectivity of $\rho_W$ on $W$
+(\cite[\S2.1]{Lev11}) gives at most one preimage of each value of
+$L$ with negative real part on $B(p,\sigma)$. Near $p$ the
+attracting side belongs to $W$ by the local inverse at the
+attachment, so $\sigma>0$.
+
+For $0<r<\sigma$ choose $|\omega|=1$ making
+$\omega L'(p)=|L'(p)|$. Apply Lemma~\ref{lem:leftvalence} to
+$g(z)=L(p+r\omega z)/(r|L'(p)|)$. Cauchy's estimate on the
+half-radius circle gives
+$|A_k/A_1|\le C2^k r^{1-k}$, hence
+$\Gamma\le4\max(1,C)/r$. Let $r$ increase to $\sigma$.
+
+Conversely, on $B(p,1/(4\Gamma))$ the normalized derivative
+differs from one by at most $7/9$, as in
+Proposition~\ref{prop:forwardgamma}. For $|c-p|<1/(16\Gamma)$ the Taylor majorant gives
+$|L(c)|\le |L'(p)|/(15\Gamma)$. On $|c'-p|=1/(4\Gamma)$
+the reverse triangle inequality gives
+\[
+ |L(c')|\ge |L'(p)|\left(\frac1{4\Gamma}
+ -\frac{(1/4)^2}{\Gamma(1-1/4)}\right)
+ =\frac{|L'(p)|}{6\Gamma}.
+\]
+Thus the inverse on the larger disc's image lifts the straight
+segment from zero to $L(c)$. If $\Ree L(c)<0$, the lifted segment
+after its initial point lies in the attracting locus by the
+resultant. It starts in $W$ and hence stays in this component.
+This proves $\sigma\ge1/(16\Gamma)$. The block comparison follows
+from Proposition~\ref{prop:multsheet} with $\epsilon=1$.
+\end{proof}

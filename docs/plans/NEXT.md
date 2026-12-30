@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question asks for a dyadic lower bound using the finite comparison in Proposition 18.60. See version 154 for the next step. The fixed exit and pointwise tests remain alternatives.
 
+**Version 155.** Used Montel omitting two values to bound all normalized derivatives simultaneously from a disc with no competing attracting parameter on the chosen sheet. Proved the converse up to constants. Tau Ceti and local FRiemMontel cover bounded families. Mathlib and GitHub Lean searches found no one-sided valence estimate. Next apply the geometric test to wake distances and narrow the dyadic question. Paper only.
+
 **Version 154.** Distinguished cycle collisions from true multiplier obstructions by a period-two example. Used the squarefree multiplier resultant, monodromy and removable singularities to characterize the log radius and approximate gamma up to any fixed factor by finitely many orders per level. Tau Ceti HolomorphicSheaf and Mathlib monodromy_theorem and RemovableSingularity cover the analytic background. Next seek block control of the two finite-level quantities. Paper only.
 
 **Version 153.** Proved a finite polynomial contraction test for one simple nonzero cycle, including a converse on a closed disc and constant trial data. Used the Banach contraction principle as in Mathlib ContractingWith. Next test scale loss in R_j/D_j and seek a dyadic lower bound. No uniform assertion for the linear itinerary. Paper only.
