@@ -3080,3 +3080,75 @@ $D_j\Gamma_j\le C\sqrt j$ on levels of divergent harmonic sum.
 The supremum involves all Taylor orders. A finite list of
 derivatives alone gives a lower bound for $\Gamma_j$, whereas
 this test needs an upper bound. We have no such bound here.
+
+\subsection{A finite Taylor test on a disc of continuation}\label{ssec:taylortail}
+The block condition
+\[
+ \limsup_{k\to\infty}
+ \sum_{j=2^k}^{2^{k+1}-1}(D_j\Gamma_j)^{-2}>0
+\]
+implies divergence by disjointness. It is a stronger target for
+general nonnegative series. For example $1/(j\log j)$ has divergent
+sum but dyadic block sums tending to zero.
+
+Fix a level, omit $j$, let $n$ be the parent period and set
+$F(c,z)=f_c^n(z)-z$, $f_c(z)=z^2+c$. At $p$ the chosen orbit
+has multiplier $\xi\ne1$, hence its points are simple roots.
+Write $A_k=L^{(k)}(p)/k!$, and put
+$\Gamma^{[K]}=\max_{2\le k\le K}|A_k/A_1|^{1/(k-1)}$ for $K\ge2$.
+
+\begin{theorem}[A bound for all remaining orders, \stP{}]\label{thm:taylortail}
+Suppose the chosen log multiplier germ $L$ extends holomorphically
+to $B(p,R)$, $R>0$. No injectivity there is assumed. Put
+\[
+ U=1+\sqrt{1+|p|+R},\qquad M_R=n\log(2U),\qquad
+ A=\max\{1,2M_R/(R|A_1|)\}.
+\]
+Then
+\[
+ \Gamma^{[K]}\le\Gamma\le
+ \max\{\Gamma^{[K]}, R^{-1}A^{1/K}\}.
+\]
+In particular $2^K\ge A$ gives a tail bound $2/R$.
+\end{theorem}
+\begin{proof}
+The polynomial
+$\operatorname{Res}_z(F(c,z),\,w-(f_c^n)'(z))$ is monic in $w$
+since $F$ is monic in $z$. Its value at $w=\xi e^{L(c)}$ vanishes
+near $p$, hence throughout the disc. Thus at every $c$ the value
+$\xi e^{L(c)}$ is the multiplier of some fixed point of $f_c^n$,
+even if the individual orbit points have not been labelled globally.
+Every such periodic orbit stays in $|z|\le U$, since
+$|z|>U$ implies $|z^2+c|>|z|$ there. Consequently
+$\Ree L(c)\le M_R$ by the product of the $n$ derivatives.
+
+For $0<s<R$ the function $M_R-\Ree L(p+se^{it})$ is nonnegative
+with mean $M_R$. Its Fourier coefficient of order $k\ge1$ is
+$-A_k s^k/2$, of modulus at most $M_R$. Let $s$ increase to $R$.
+For $k>K$ we obtain
+\[
+ |A_k/A_1|^{1/(k-1)}
+ \le R^{-1}\left(\frac{2M_R}{R|A_1|}\right)^{1/(k-1)}
+ \le R^{-1}A^{1/K}.
+\]
+\end{proof}
+
+A sufficient disc can be obtained by excluding zeros of
+$\operatorname{disc}_z F$ and of $f_c^n(0)$ there. Indeed the
+simple roots then form a finite unbranched covering of the disc,
+so the chosen point continues and its multiplier never vanishes.
+The latter exclusion holds because a zero multiplier forces the
+orbit through zero. These exclusions are sufficient only. A
+collision of unrelated roots need not obstruct the chosen germ.
+Even a holomorphic logarithm on a large disc need not be injective,
+which is why the low orders still enter the bound.
+
+For each level with such an $R_j$ take $K_j\ge2$ with $2^{K_j}\ge A$
+at that level and set
+\[
+ h_j=\min\{R_j/2,1/\Gamma_j^{[K_j]}\},
+\]
+using infinity for the reciprocal of zero. Then $h_j\le1/\Gamma_j$.
+A positive lower bound on the sums of $(h_j/D_j)^2$ over infinitely
+many disjoint blocks would suffice, with uncertified levels assigned
+zero. We have no such lower bound for the linear itinerary.
