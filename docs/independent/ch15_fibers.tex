@@ -975,3 +975,148 @@ permits an estimate from single discs if their masses are small
 enough even under maximal overlap. Failure of this upper bound
 to decay would still leave open cancellation in the actual maps
 and smaller intersections in the actual dynamics.
+
+\subsection{Rigidity from bounded Sobolev energy}\label{ssec:sobrigid}
+There is a shorter target than decay of the sorted tail.
+A bounded integral already suffices. In fact one can work below
+the Dirichlet exponent and dispense with the intermediate lifts.
+
+\begin{lemma}[Invariant coefficients on the boundary, \stP{} using \stD{} inputs]\label{lem:boundarycoefficient}
+Let $x\in\partial M$ and $\operatorname{int}K_x=\varnothing$.
+If a measurable coefficient $\mu$ supported on $K_x$ satisfies
+$|\mu|\le1$ and
+\[
+ (\mu\circ f_x)\overline{f_x'}=\mu f_x'\quad\text{a.e.},
+\]
+then $\mu=0$ almost everywhere.
+\end{lemma}
+\begin{proof}
+For $|\lambda|<1$ solve the Beltrami equation with coefficient
+$\lambda\mu$ by the principal solution $L_\lambda$ normalized
+by $L_\lambda(z)=z+o(1)$ at infinity. As in the proof of
+Lemma~\ref{lem:family}, invariance makes
+$L_\lambda f_x L_\lambda^{-1}$ entire. At infinity it is
+$z^2+O(1)$ by the Laurent expansion, so it equals $f_{b(\lambda)}$.
+Its unique critical point is $L_\lambda(0)=0$, whence
+$b(\lambda)=L_\lambda(x)$ is holomorphic by \cite{AB60}.
+The critical orbit stays bounded, so $b(\lambda)\in M$.
+Since $b(0)=x\in\partial M$, the open mapping theorem gives
+$b\equiv x$. The normalized self-conjugacy is the identity on the
+exterior by uniqueness of the B\"ottcher coordinate. This exterior
+is dense. Thus $L_\lambda$ is the identity everywhere, and any
+nonzero $\lambda$ gives the claim.
+\end{proof}
+
+\begin{theorem}[Sobolev rigidity of exterior extensions, \stP{} using \stD{} inputs]\label{thm:sobrigid}
+Let $x_j,y_j\in M$ tend to $x,y$ respectively, with $x\in\partial M$
+and $\operatorname{int}K_x=\varnothing$. Suppose $t_j\downarrow0$
+and $h_j$ are orientation-preserving qc plane maps equal to
+$B_{x_j,y_j}$ on $\{G_{x_j}\ge t_j\}$. If for some fixed $1<p\le2$
+\[
+ \sup_j\int_{\{G_{x_j}<t_j\}}\|Dh_j\|_{\rm op}^p\,dA<\infty ,
+\]
+then $x=y$.
+\end{theorem}
+\begin{proof}
+The images of each fixed disc lie in a common bounded disc by
+the exterior normalization on a large enclosing circle. On the
+exterior part of each disc the squared operator norm integrates
+to the image area there by conformality. Thus the maps are locally
+bounded in $W^{1,p}$. By weak compactness and local Rellich
+compactness pass to a weak $W^{1,p}_{\rm loc}$ and strong
+$L^p_{\rm loc}$ limit $h$. It is locally essentially bounded and
+equals $B_{x,y}$ almost everywhere on the exterior of $K_x$ by
+local uniform convergence there.
+
+\emph{The conjugacy equation.}
+A $W^{1,p}_{\rm loc}$ function on an open set that vanishes a.e.
+on the exterior of $K_x$ there vanishes a.e. throughout the set.
+Indeed every sufficiently small circle about any point meets the
+exterior in an open arc: the exterior is connected and unbounded
+and meets the interior of the circle by density. On almost every
+such circle the Sobolev restriction is absolutely continuous
+and vanishes on that arc. The one-dimensional Poincar\'e estimate
+on the circle, integrated in the radius, gives for the function $u$
+\[
+ \int_{B(a,r)}|u|^p\,dA\le (2\pi r)^p
+ \int_{B(a,r)}|Du|^p\,dA .
+\]
+Lebesgue differentiation gives the assertion. Apply it away from
+zero to $h\circ f_x-f_y\circ h$, which is locally Sobolev there
+by local invertibility of $f_x$ and local boundedness of $h$.
+The conjugacy equation follows almost everywhere.
+
+\emph{Orientation of the weak limit.}
+We include the argument since weak continuity of the Jacobian
+cannot simply be assumed for $p<2$. Take a Lebesgue point $a$
+of $h$ and an $L^p$ Lebesgue point of $Dh$, and write $L=Dh(a)$.
+On the unit disc the functions
+$(h(a+r w)-h(a))/r$ converge to $Lw$ in $W^{1,p}$ as $r\to0$.
+Indeed the gradients converge by differentiation. For the values
+apply Poincar\'e to $h(z)-L(z-a)$ and telescope its averages over
+the concentric balls of radii $2^{-k}r$. The successive differences
+are bounded by $C_p2^{-k}r$ times the root mean $p$-th power of
+$|Dh-L|$ on the larger ball, giving a total $o(r)$.
+
+If $\det L<0$, choose a small fixed $r$ for which on a set of
+radii of positive measure in $(1/2,1)$ these rescaled traces are
+uniformly within $\min_{|w|=1}|Lw|/4$ of $Lw$. This follows by
+polar slicing and the one-dimensional Sobolev inequality.
+For this fixed $r$, rescale $h_j$ with the same subtraction of
+$h(a)$. After a subsequence their traces converge in $L^p$ to
+the limiting traces for almost every radius. By Fatou the lower
+limit of their tangential $p$-energies is finite for almost every
+radius. Choose one good radius and a further subsequence with
+bounded trace energies. Since $p>1$, the convergence on that circle
+is uniform by the one-dimensional H\"older estimate. The image
+circles would then wind $-1$ times about zero, impossible for
+orientation-preserving plane homeomorphisms. Thus $J_h\ge0$ a.e.
+
+\emph{Eliminating the antiholomorphic derivative.}
+Put $\mu=\bar\partial h/\partial h$ wherever $\partial h\ne0$
+and zero elsewhere. The sign of $J_h$ gives $|\mu|\le1$ and
+$\bar\partial h=\mu\partial h$ a.e. The coefficient vanishes on
+the exterior. Differentiating the conjugacy relation gives
+\[
+ ((\partial h)\circ f_x)f_x'=2h\,\partial h,\qquad
+ ((\bar\partial h)\circ f_x)\overline{f_x'}=2h\,\bar\partial h .
+\]
+Off zero, on $\{h\ne0\}$ the first equation shows that the two
+holomorphic derivatives vanish simultaneously. On $\{h=0\}$
+the derivative of $h$ vanishes almost everywhere by Sobolev
+locality, and the equations give the same conclusion at $f_x(z)$.
+Thus the coefficient satisfies Lemma~\ref{lem:boundarycoefficient},
+including on the zero-derivative set. Consequently $h$ is
+holomorphic by Weyl's lemma. Its normalization at infinity forces
+$h(z)=z$, and the conjugacy equation gives $x=y$.
+\end{proof}
+
+\begin{corollary}[Divergence of the first moment, \stP{} using \stD{} inputs]\label{cor:firstmoment}
+For the impression $I$ above and any fixed $\delta>0$,
+uniformly over $x,y\in I$ with $|x-y|\ge\delta$ and admissible
+maps of depth $N$,
+\[
+ \int K_{H_0^{-1}}\,d\nu_{y,N}\longrightarrow+\infty .
+\]
+The same conclusion holds for the integrated excess at every
+fixed threshold $A\ge1$.
+\end{corollary}
+\begin{proof}
+The lifting and change of variables in Theorem~\ref{thm:liftexcess}
+give the exact identity
+\[
+ \int K_{H_0^{-1}}\,d\nu_{y,N}
+ =\int_{\{G_x<2^{-N}\}}\|DH_N\|_{\rm op}^2\,dA .
+\]
+Indeed the final lift maps the source sublevel onto the target
+sublevel. A bounded subsequence would give distinct limiting
+parameters in $I$ by compactness, contradicting
+Theorem~\ref{thm:sobrigid} at $p=2$. Subtracting a fixed threshold
+loses at most $A\nu_{y,N}(\C)$, uniformly bounded.
+\end{proof}
+
+Thus one can seek a bounded first moment instead of a vanishing
+tail. More generally, it suffices to construct exterior extensions
+of bounded $p$-energy for any one $p>1$ as in
+Theorem~\ref{thm:sobrigid}. The theorem gives no such upper bound
+for the remaining impressions.
