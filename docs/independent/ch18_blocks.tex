@@ -2582,3 +2582,89 @@ $D/d$ suffices. The connection to $w_j$ matters. In the unit disc
 the segments $[1-2t,1-t]$ for $0<t<1/2$ have boundary distance
 equal to their diameter but escape every fixed hyperbolic ball
 about zero. This example only concerns the distance inference.
+
+\subsection{Access to individual points from the attachment}\label{ssec:pointaccess}
+Fix a sequence of distinct parent components $W_j$ and one
+attachment multiplier $\xi_j$ on the unit circle for each.
+Write $p_j=\psi_{W_j}(\xi_j)$ for the attachment in parameter space.
+An admissible chart at level $j$ is a univalent continuation
+$f(z)=\psi_{W_j}(\xi_j e^z)$ to a simply connected proper domain
+$U$ containing zero. Require agreement with the original germ
+on the left near zero and $f(0)=p_j$. In particular the left half
+of the largest open disc about zero in $U$ maps into $W_j$ by
+analytic continuation. We will allow different charts for different
+points, always with this same germ at the attachment.
+
+\begin{lemma}[A common center for different charts, \stP{} using \stD{} inputs]\label{lem:pointanchor}
+Put $t=\operatorname{dist}(0,\partial U)$ and $w=-t/2$.
+Then $d_U(0,w)\le\log 3$ and the hyperbolic ball about $w$
+of radius $a=2\operatorname{arctanh}(1/64)$ maps into $W_j$.
+For any $z\in U$,
+\[
+ |f(z)-p_j|e^{-2d_U(0,z)}
+ \le C\sqrt{\area(W_j)}
+\]
+with a numerical constant independent of the chart.
+\end{lemma}
+\begin{proof}
+Compare with $B(0,t)$ for the distance bound.
+A Riemann map $g$ of the unit disc onto $U$ centered at $w$
+has $|g'(0)|\le4\operatorname{dist}(w,\partial U)\le6t$
+by Koebe's quarter theorem. Growth on the disc of radius $1/64$
+bounds $|g-g(0)|$ there by $6t(1/64)/(1-1/64)^2<t/2$.
+Thus the ball lies in the left half of $B(0,t)$.
+As in Proposition~\ref{prop:parentdistance}, the image under $f$
+of a hyperbolic ball of radius $R$ about $w$ has diameter at most
+$32\sqrt{\area(W_j)/\pi}\,e^{2R}$, also for its closure.
+Take $R=\log 3+d_U(0,z)$ to include zero and $z$.
+\end{proof}
+
+Define
+\[
+ b_j(x)=\sup\{e^{-2d_U(0,z)}:\ (U,f)\text{ admissible at }j,\
+ z\in U,\ f(z)=x\},
+\]
+with value zero when no chart reaches $x$. This definition does
+not combine logarithms chosen at unrelated points into one branch.
+
+\begin{theorem}[A pointwise series test, \stP{} using \stD{} inputs]\label{thm:pointaccess}
+Fix thresholds $0<h_j\le1$ and weights $\gamma_j\ge0$ with
+$\sum_j\gamma_j^2<\infty$. If for each $x\in F(c)$ there exists
+a constant $c_x>0$ such that
+\[
+ \sum_{\{j:\ b_j(x)\ge c_x h_j\}}\gamma_j h_j=\infty,
+\]
+then $F(c)=\{c\}$. In particular it suffices that each $x$ admit
+a set $J_x$ of levels $j\ge2$ with
+\[
+ \sum_{j\in J_x}\frac1{j\log j}=\infty,\qquad
+ d_{U_{j,x}}(0,z_{j,x})\le\tfrac14\log j+C_x,\quad
+ f_{j,x}(z_{j,x})=x
+\]
+in admissible charts. No common set of good levels is required.
+\end{theorem}
+\begin{proof}
+If $F(c)$ is nondegenerate, project orthogonally onto the line
+through two distinct points of the fiber. Its projection contains
+a nontrivial interval $I$ by connectedness (Section~\ref{sec:fibers}).
+Write $s_j$ for the projection of $p_j$. The lemma implies
+\[
+ |x-p_j| b_j(x)\le C\sqrt{\area(W_j)}.
+\]
+For each integer $m\ge1$ all points with $b_j(x)\ge h_j/m$
+project into the closed interval $I_{j,m}$ of radius
+$mC\sqrt{\area(W_j)}/h_j$ about $s_j$. Hence
+\[
+ \int_I\sum_j\gamma_j h_j\,{\bf1}_{I_{j,m}}(s)\,ds
+ \le 2mC\sum_j\gamma_j\sqrt{\area(W_j)}<\infty
+\]
+by Cauchy--Schwarz and disjointness. Choose one $s\in I$ where
+the series is finite for every integer $m$, and a point $x$ of
+the fiber projecting to $s$. Take $m\ge1/c_x$ for a contradiction.
+For the particular case use $h_j=j^{-1/2}$ and
+$\gamma_j=1/(\sqrt j\log j)$ starting at $j=2$.
+\end{proof}
+The indices here refer to a single sequence of parents fixed before
+choosing $x$. Even and odd indices, for example, both carry divergent
+weight. The theorem does not assert that the required visits occur
+for the linear itinerary.

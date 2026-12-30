@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question links to the public progress report and preprint. Keep both links in future questions as specified in AGENTS.md. The mathematical next step remains the one in version 141.
 
+**Version 144.** Proved an automatic parent ball at the attachment and a pointwise weighted access test via projection of a connected fiber. Good levels and charts may vary with the point. Updated section 1.5 and the public expert question. Local Koebe growth and distortion available, no matching pointwise multiplier test found in Tau Ceti, Mathlib or GitHub Lean searches. Next seek individual access along levels of divergent weight in the linear itinerary. Paper only.
+
 **Version 143.** Proved a hyperbolic distance test and a sufficient Euclidean clearance condition for a connected set joining the lift to a parent ball. Updated the expert question with public report and preprint links. Next seek the correct inverse branch and a bound on the distance to the parent for the linear itinerary. These are open here. Paper only.
 
 **Version 142.** Used Levin v4 Theorem 4 and Lemma 4.4(A) on selected triples without global condition (30). Checked (35) in Claim 1(iv) and distinguished it from (C2). Constructed a family beyond the previous two-step threshold. Tau Ceti, Mathlib and GitHub Lean searches found no multiplier chart restart theorem. Next address the branch and boundary clearance question for slower growth. Paper only.
