@@ -1334,3 +1334,185 @@ that later critical face. Hence $r(F)\le n/q+1+n_0$. One may
 take $q$ arbitrarily large, but both $n_0$ and the edge estimates
 depend on the graph. The bound does not exclude more than
 $\lfloor\log_2 n\rfloor$ visits at arbitrarily large depths.
+
+\subsection{First landing on one critical face}\label{ssec:firstcharge}
+Keep the paired graphs of Proposition~\ref{prop:coregraph}. Fix
+a depth $L\ge1$ and denote the critical faces by $C_x,C_y$.
+In either plane a first landing of time $k$ is a face of depth
+$L+k$ mapping onto the critical face of depth $L$ after $k$
+iterations, whose earlier images are disjoint from that open
+critical face. Include the critical face itself at time zero.
+The angle identifications pair the two lists. Write $\mathcal L_k$
+for their common index set and $U_{b,\alpha}$ for the corresponding
+face in plane $b$, $\alpha\in\mathcal L_k$.
+
+\begin{theorem}[First landing formula, \stP]\label{thm:firstcharge}
+The inverse branches $g_{b,\alpha}\colon C_b\to U_{b,\alpha}$
+are univalent. With $w=B_{x,y}$ on the boundary arcs and its
+landing values at the vertices,
+\[
+ \pi i(x-y)=
+ \sum_{k\ge0}\sum_{\alpha\in\mathcal L_k}
+ \int_{\partial C_x}g_{y,\alpha}(w(z))\,g'_{x,\alpha}(z)\,dz .
+\]
+This series converges absolutely. Let $d_L^*$ be the largest
+edge count of any face at depth $L$, and put
+$b_n=\sqrt{a_{x,n}a_{y,n}}$. The modulus of the error after
+including times through $k=m$ is at most $2d_L^* b_{L+m}$.
+The sum of absolute values for $k>m$ is at most
+$2d(C_x)\sum_{n>L+m} b_n$.
+\end{theorem}
+\begin{proof}
+Recall the first landing argument of \cite[Corollary 31.6]{LyuBook}.
+Every earlier image is a deeper face disjoint from the target
+and thus misses zero. Each step has degree one by the disc
+preimage argument in Proposition~\ref{prop:returnarea}.
+No critical value lies on the boundary graph, so the inverse
+branches extend locally across the boundary, with the branch
+selected by the interior. First landing domains have disjoint
+interiors even at different times by nesting and the first visit
+condition. Each has $d(C_x)$ edges. Its mixed integral is exactly
+the displayed summand by positive orientation and change of
+variables: the exterior conjugacy commutes with the iterates,
+and the corresponding outer arcs select the matching inverse
+branch. Continuity along the rays gives the endpoint values.
+
+The mixed integral of a face is the sum over its descendants
+at any deeper fixed depth. Indeed the graph cuts inside the
+smaller equipotential cancel in opposite orientations. The
+remaining difference consists of the boundaries of sectors
+between the two heights inside the original face. Their integrals
+vanish by holomorphy of the exterior conjugacy. This uses forward
+invariance of the ray graph, so the older cuts persist below the
+new height.
+
+Now classify every face at depth $L+m$ by the first time through
+$m$ that its image is contained in $C_x$. This is unambiguous
+since until then all images have depth at least $L$. For first
+time $k$ its ancestor at depth $L+k$ is a first landing domain:
+the ancestor images at the earlier times lie in the same
+depth-$L$ faces as those of the descendant. Conversely all
+descendants of such a domain have that first time. Additivity
+therefore gives the partial sum. Every face left over maps
+univalently by $f_x^m$ to a depth-$L$ face, so has at most
+$d_L^*$ edges. Theorem~\ref{thm:facecharge} gives the error
+bound, tending to zero. At each fixed time $k$ the same theorem
+bounds the absolute sum by $2d(C_x)b_{L+k}$. Sum over $k$ using
+Lemma~\ref{lem:edgesquares}.
+\end{proof}
+
+\begin{corollary}[Distortion forced on the critical face, \stP]\label{cor:criticalcost}
+Put $S_b(L)=\sum_{k,\alpha}\operatorname{area}(U_{b,\alpha})$,
+where $\alpha\in\mathcal L_k$. If $H$ is a homeomorphism
+$\overline{C_x}\to\overline{C_y}$, orientation-preserving and
+$K$-qc on the interior with boundary values $w$, then
+\[
+ \pi|x-y|\le
+ (\sqrt K-1/\sqrt K)\sqrt{S_x(L)S_y(L)},\qquad
+ S_b(L)\le\operatorname{area}\{G_b<2^{-L}\}.
+\]
+\end{corollary}
+\begin{proof}
+On $U_{x,\alpha}$ use the map
+$h_\alpha=g_{y,\alpha}\circ H\circ g_{x,\alpha}^{-1}$.
+It has the prescribed boundary correspondence and dilatation
+at most $K$. Green's formula gives
+\[
+ \left|\int_{\partial U_{x,\alpha}} w\,dz\right|
+ \le 2\int_{U_{x,\alpha}}|\bar\partial h_\alpha|\,dA
+ \le(\sqrt K-1/\sqrt K)
+ \sqrt{\operatorname{area}(U_{x,\alpha})
+       \operatorname{area}(U_{y,\alpha})}.
+\]
+Indeed the difference of the singular values is at most
+$(\sqrt K-1/\sqrt K)\sqrt{J_{h_\alpha}}$. For Green's formula
+exhaust the Jordan domain by images of concentric subdiscs
+under a Riemann map. On each smaller domain use interior smooth
+approximation. The parametrizations of the exhausting curves
+converge uniformly to the boundary parametrization by the Jordan
+extension theorem. Their lengths are bounded by the boundary
+length since the parametrizations are Poisson averages of the
+boundary values and averaging does not increase total variation.
+Their differentials therefore converge weakly as measures on
+the parameter circle by integration by parts and density.
+This proves convergence of the boundary integrals by continuity
+on the closure, also with a smooth test factor. The interior
+derivatives are integrable by the preceding area bound. Sum by Cauchy--Schwarz and use
+Theorem~\ref{thm:firstcharge}. Disjointness and the heights give
+the last bound.
+\end{proof}
+
+This calculation sums all first landing times without requiring
+a bound on the number of returns inside $C_x$. It leaves the
+boundary correspondence on that one face uncontrolled as $L$
+grows. In particular a small total landing area alone cannot
+give a contradiction without control of the corresponding
+distortion or of the signed integrals.
+
+\begin{theorem}[Extension from one critical face, \stP]\label{thm:onefaceextension}
+Under the hypotheses of Corollary~\ref{cor:criticalcost} there
+is a $K$-qc plane homeomorphism agreeing with $H$ on $C_x$ and
+with $B_{x,y}$ on $\{G_x\ge2^{-L}\}$. Consequently, for separated
+pairs in $I$ the least possible dilatation on the critical face
+tends to infinity as $L\to\infty$, even if the defining graph
+varies with $L$.
+\end{theorem}
+\begin{proof}
+Fix $L$ and the graph for the construction. At stage $m$ fill
+every first landing domain of time at most $m$ by $h_\alpha$
+from the preceding proof. The remaining faces at depth $L+m$
+are those with no landing through time $m$. Use the prescribed
+boundary map on each and extend it homeomorphically inside, for
+example by Jordan uniformization and radial extension in disc
+coordinates. Use $B_{x,y}$ elsewhere with its landing values on
+the graph. This is a finite gluing: cuts inside a filled landing
+domain are discarded. Between successive heights outside the
+filled domains the paired exterior sectors correspond under
+$B_{x,y}$. The maps agree along every common edge and at each
+vertex, and the same construction in reverse gives the inverse.
+Thus each stage is a plane homeomorphism.
+
+Write $\mathcal R_m$ for the remaining faces and $p_b(U)$ for
+the perimeter in plane $b$ of the corresponding face. The edge
+count used for the remainder in Theorem~\ref{thm:firstcharge}
+gives
+\[
+ \sum_{U\in\mathcal R_m}p_b(U)^2\le 2d_L^*a_{b,L+m}\longrightarrow0 .
+\]
+In each plane both the maximum diameter and the total remaining
+area tend to zero. Later maps differ from the stage map only
+inside remaining faces and stay in the corresponding image faces.
+Uniform convergence of maps and inverses therefore gives a plane
+homeomorphism $h$.
+
+We verify that the residual set contributes no singular derivative.
+On the filled domains and exterior sectors the piecewise derivative
+is locally square integrable: its squared operator norm is bounded
+by $K$ times the Jacobian, and the images have disjoint interiors.
+The residual set and the countably many edges have area zero.
+For either real component $u$ of $h$, integrate by parts against
+a smooth compactly supported test function $\varphi$ on the finite
+collection of filled domains and exterior sectors at stage $m$.
+On a filled domain use the exhaustion in
+Corollary~\ref{cor:criticalcost}. The exterior sectors are bounded
+away from height zero at this finite stage. Common boundary terms
+cancel. On each remaining boundary subtract a constant value
+$u_U$ taken there. The nonconstant terms are bounded in total by
+\[
+ \|\varphi\|_\infty\sum_{U\in\mathcal R_m}p_x(U)p_y(U)
+ \longrightarrow0 .
+\]
+The constant terms are bounded by
+$\sup_U|u_U|\,\|\nabla\varphi\|_\infty$ times the total remaining
+source area by the divergence theorem. The constants stay bounded
+since the image faces lie below height one. Passing to the limit
+identifies the distributional derivatives with the piecewise
+ones. Hence $h$ is locally $W^{1,2}$ and $K$-qc.
+
+Finally a uniform bound along any sequence of separated pairs
+and depths tending to infinity would give exterior extensions
+contradicting Theorem~\ref{thm:sobrigid} by compactness, since
+the source sublevel energy is bounded by $K$ times the target
+sublevel area. The passage $m\to\infty$ was made separately
+for each graph, so no uniform edge constant is required.
+\end{proof}
