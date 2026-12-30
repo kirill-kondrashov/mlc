@@ -115,6 +115,32 @@ $$
 
 Вне объединения этих областей получена единая граница $C^2$. Для (★) достаточно при фиксированном $B\ge1$ получить $\int(D_j-B)_+\,d\nu_{y_j,N_j}\to0$ и взять $A=C^2B$. Непересечение колец на одном шаге не контролирует пересечения разных шагов. Если произведение завышает истинное искажение, можно использовать компенсацию в производной композиции. Препятствие для конкретной верхней оценки само по себе не опровергает (★).
 
+### Что изменилось после ответа о сумме (RG′)
+
+Сумма по всем непустым пересечениям в (RG′) в точности равна $\int(D-1)\,d\nu_{y,N}$. Она теряет порог $B$. Просим сохранить возможность отбросить ограниченное искажение.
+
+В предложении 15.16 положено $Q_\ell=F_y\circ P_\ell^{-1}$. Для $D(a,T)$ компактно в единичном диске обозначим через $m_\ell(t)$ число меток $p_i(b_\ell)$ в $D(a,t)$ и положим
+
+$$
+q_\ell(t)=\frac1{2\pi}\int_0^{2\pi}
+\frac{|DQ_\ell(a+te^{i\theta})[ie^{i\theta}]|^2}{J_{Q_\ell}(a+te^{i\theta})}\,d\theta .
+$$
+
+При $a=a_S$ и $R_S<T$ имеем явную оценку массы одного кольца, где $V=\nu_{y,N}(\mathbb C)$,
+
+$$
+\nu_{y,N}(U_{\ell S})\le M_{\ell S}
+= V\exp\left(-2\int_{R_S}^T\frac{2^{-m_\ell(t)}}{q_\ell(t)}\,\frac{dt}{t}\right).
+$$
+
+Можно взять любую более точную верхнюю оценку массы. На каждом шаге расположим значения $h_{\ell S}=1/(1-t_{\ell S})$ по убыванию на последовательных интервалах длины $M_{\ell S}$ в $(0,V)$, обрезая избыток и заполняя остаток единицами. Получим функцию $s_\ell$. Теорема 15.17 даёт при $A=C^2B$
+
+$$
+E\le C^2\int_0^V\left(\prod_\ell s_\ell(u)-B\right)_+\,du.
+$$
+
+**Какая оценка реальных возвратов даёт убывание правой части на выбранных глубинах?** Просим вывести её из динамики, включая влияние предыдущих переносов на $q_\ell(t)$. Если наихудшее перекрытие завышает вклад, достаточно доказать (★) напрямую. Повторный вывод достаточности (RG′) не требуется.
+
 ## 5. Какие данные просим включить в ответ
 
 Для проверки полного доказательства просим привести следующие данные либо объяснить, чем соответствующий шаг заменён в другом подходе.
@@ -130,9 +156,9 @@ $$
 
 ## 6. Материалы для сверки
 
-Нумерация зафиксирована по версии 161, коммит c52df5c8. Основная постановка приведена выше целиком.
+Нумерация зафиксирована по версии 162, коммит a545a173. Основная постановка приведена выше целиком.
 
-- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/c52df5c88d421158420238a079740cc3117c6136/docs/independent/main.pdf) · [Прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/c52df5c88d421158420238a079740cc3117c6136/docs/independent/main.pdf)
-- [§2. Ядро и периоды](https://raw.githubusercontent.com/kirill-kondrashov/mlc/c52df5c88d421158420238a079740cc3117c6136/docs/independent/ch02_reduction.tex) · [§13. Подъёмы и замены](https://raw.githubusercontent.com/kirill-kondrashov/mlc/c52df5c88d421158420238a079740cc3117c6136/docs/independent/ch13_bounds.tex) · [§15. Волокна и оценки](https://raw.githubusercontent.com/kirill-kondrashov/mlc/c52df5c88d421158420238a079740cc3117c6136/docs/independent/ch15_fibers.tex)
+- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/main.pdf) · [Прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/main.pdf)
+- [§2. Ядро и периоды](https://raw.githubusercontent.com/kirill-kondrashov/mlc/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/ch02_reduction.tex) · [§13. Подъёмы и замены](https://raw.githubusercontent.com/kirill-kondrashov/mlc/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/ch13_bounds.tex) · [§15. Волокна и оценки](https://raw.githubusercontent.com/kirill-kondrashov/mlc/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/ch15_fibers.tex)
 - [Отчёт о формализации на GitHub](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) · [Прямой PDF отчёта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.pdf)
-- [DL23, Dudko–Lyubich](https://arxiv.org/abs/2309.02107) · [CS, Cheraghi–Shishikura](https://arxiv.org/abs/1509.07843) · [Lev11, Levin](https://arxiv.org/abs/0710.4406) · [Библиография препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/c52df5c88d421158420238a079740cc3117c6136/docs/independent/bib.tex)
+- [DL23, Dudko–Lyubich](https://arxiv.org/abs/2309.02107) · [CS, Cheraghi–Shishikura](https://arxiv.org/abs/1509.07843) · [Lev11, Levin](https://arxiv.org/abs/0710.4406) · [Библиография препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/a545a173312fe6ca3f4793fb8ac3df0b1f6b6cc4/docs/independent/bib.tex)

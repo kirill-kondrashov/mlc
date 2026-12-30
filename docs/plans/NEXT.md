@@ -6,7 +6,7 @@
 
 **Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
 
-**Expert request (v161).** QUESTION_MLC.md now states the assumptions, target, explicit group maps, overlap product, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v162).** QUESTION_MLC.md now states the assumptions, target, explicit group maps, moving disc and sorted product estimates, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 162.** The expert RG prime sum is the integral of D minus one, losing the threshold. Proposition 15.16 controls moving discs by angular distortion and actual return counts. Theorem 15.17 retains the threshold and bounds worst-case overlap by sorting one-step masses. Searched Tau Ceti, Mathlib and GitHub Lean for rank-one perturbations, layer cake, isoperimetry and decreasing rearrangement. Found rank-one determinant, layer cake and order results, no matching transport theorem. Next seek actual decay from the return geometry or a direct rigidity argument, avoiding new sufficient criteria. MLC still open in this paper.
 
