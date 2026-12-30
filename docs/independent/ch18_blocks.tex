@@ -2355,3 +2355,57 @@ $t/(1-t/R)^2$. This tends to infinity as $t$ increases to $R$.
 Rescaling each image to diameter one preserves the ratio of
 diameter to conformal radius. This example tests the analytic
 inference alone. It does not construct satellite copies.
+
+\subsection{Local charts of distinct parents}\label{ssec:parentarea}
+For shrinking we can charge the diameter of a child to area inside
+its parent component. This does not estimate the conformal radius
+of the child. In particular it bypasses both global injectivity on
+a larger concentric disc and coverage by the child's own chart.
+
+\begin{proposition}[Local parent area test, \stP{} using \stD{} inputs]\label{prop:parentarea}
+At increasing levels $n_j$ suppose $f_j$ is univalent on
+$|z|<t_j$ with $t_j>0$, maps the left half of this disc into the
+parent component $H_{n_j-1}$, and satisfies
+\[
+ M_{n_j}\subset f_j(\{|z|\le(1-\delta_j)t_j\}),
+ \qquad 0<\delta_j<1 .
+\]
+Then
+\[
+ \sum_j\delta_j^4 D_{n_j}^2\le
+ \frac{1458}{\pi}\area(M).
+\]
+In particular $\sum_j\delta_j^4=\infty$ implies $F(c)=\{c\}$.
+The same conclusion holds if the inclusions cover only $F(c)$.
+\end{proposition}
+\begin{proof}
+Set $u_j=t_j|f_j'(0)|$. The Koebe growth bound gives
+$D_{n_j}\le 2u_j/\delta_j^2$. The lower distortion bound
+(\lean{norm_deriv_ge}) gives $|f_j'|\ge(4/27)|f_j'(0)|$
+on the concentric half-radius disc. Its left half has area
+$\pi t_j^2/8$, so
+\[
+ \area(H_{n_j-1})\ge\frac{2\pi}{729}u_j^2 .
+\]
+Sum over the distinct parent components. Divergence forces the
+limit of the nested diameters to vanish. Apply
+Proposition~\ref{prop:transfer}. For the fiber variant replace
+$D_{n_j}$ throughout by the fixed number $\diam F(c)$.
+\end{proof}
+
+For the inverse multiplier of a parent one can take
+$f_j(z)=\phi_{n_j-1}(\xi_j e^z)$ with $|\xi_j|=1$ wherever this
+is a univalent continuation. The left half lies inside the parent.
+No lower bound on $t_j$ was used. Even $\delta_j=h j^{-1/4}$
+eventually would suffice.
+
+\paragraph{Why boundary separation is a separate question.}
+Uniform local injectivity and two-sided derivative bounds alone
+do not force uniform separation of distant boundary points.
+For $1<a<\pi$ let $g_a(z)=(e^{az}-1)/a$. These normalized maps
+are injective on the unit disc and on each disc of radius $1/2$
+by their imaginary period $2\pi i/a$. Their derivative moduli
+on $|z|\le3/2$ lie between $e^{-3\pi/2}$ and $e^{3\pi/2}$.
+Yet $|g_a(i)-g_a(-i)|=2\sin(a)/a\to0$ as $a\uparrow\pi$.
+No fixed larger concentric disc works for the family since
+$g_a(i\pi/a)=g_a(-i\pi/a)$. These are analytic examples only.

@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 140.** Proved a local parent area criterion with arbitrary chart radii and a fourth-power margin, even for fiber coverage alone. Local injectivity and derivative bounds do not imply boundary separation in general. Tau Ceti and Mathlib searches for Koebe growth, distortion and conformal radius and GitHub Lean searches found no parent packing result. Reused local norm_deriv_ge and norm_le. Next apply Levin Theorem 4 and the Yoccoz disc. Paper only.
+
 **Version 139.** Corrected the inverse multiplier criterion using Koebe growth with explicit clearance. A j^(-1/4) relative margin suffices for divergence, with polynomially spaced indices giving logarithmic growth. Updated the specialist question. Next check feasibility of full disc extension and coverage for the linear satellite itinerary. No use of Jaswal as input. Primitive and mixed cases still require independent coverage. Paper only.
 
 **Version 138.** Derived an exponential diameter bound by summation by parts using disjoint component areas, following the area observation after Dudko Conjecture 1.2. Logarithmic growth with coefficient b gives exponent 2b. Checked Tau Ceti and Mathlib for Koebe growth and conformal area, GitHub Lean searches found Brennan integral means, local FKoebeDistortion has norm_le. Next quantify the clearance needed for inverse multipliers. Paper only.
