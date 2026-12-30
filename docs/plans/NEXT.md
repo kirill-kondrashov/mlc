@@ -4,9 +4,9 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
+**Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. Per owner, include previous errors in every expert question, identifying the faulty inference, its consequence and the correction. Preserve relevant earlier corrections when updating the question. The previous satellite questions remain in git.
 
-**Expert request (v167).** QUESTION_MLC.md now states the assumptions, target, first landing identity, single-face boundary data, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v168).** QUESTION_MLC.md now states the assumptions, target, first landing identity, single-face boundary data, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 168.** The expert inferred that failure of bounded fillings rules out a zero-area impression. This reverses the needed implication. Record this and earlier errors in subsequent expert questions. Lemma 15.28 gives a finite start and Theorem 15.29 an explicit hyperbolic shear and lift per return. The normalized critical value approaches the circle. Searched Tau Ceti, Mathlib and GitHub Lean for Blaschke products, conformal radii, Koebe and holomorphic motion. Found Tau Ceti Blaschke factors and project FKoebeTransform, no matching correction theorem. Next seek quantitative cancellation in composed return lifts. Paper only, both area cases remain open.
 
