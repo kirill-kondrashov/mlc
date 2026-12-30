@@ -2409,3 +2409,55 @@ on $|z|\le3/2$ lie between $e^{-3\pi/2}$ and $e^{3\pi/2}$.
 Yet $|g_a(i)-g_a(-i)|=2\sin(a)/a\to0$ as $a\uparrow\pi$.
 No fixed larger concentric disc works for the family since
 $g_a(i\pi/a)=g_a(-i\pi/a)$. These are analytic examples only.
+
+\subsection{An application of Levin's local extension}\label{ssec:levinparent}
+At a pair of successive satellite steps write $W=Z(p_0/q_0)$,
+where $Z$ is a component of period $m$ and $W$ has period $n=mq_0$.
+Let the next step have angle $p/q$ on $W$. Angles are reduced,
+nonzero and represented in $(-1/2,1/2]$. Let $K$ denote the
+classical child copy at this last step.
+
+\begin{corollary}[A test at consecutive satellites, \stP{} using \stD{} inputs]\label{cor:levinparent}
+There is an absolute $B$ such that if infinitely many such pairs
+in a classical nest satisfy
+\[
+ q\ge B(n+|p|)\max\left\{n,\frac{4^m}{n|p_0|}\right\},
+\]
+then the diameters of the corresponding children are square summable
+and the intersection of the nest has trivial fiber.
+\end{corollary}
+\begin{proof}
+Write $\psi_W$ for the inverse multiplier. By
+\cite[Theorem 4, arXiv v4]{Lev11}, for some absolute $k>0$
+the map $f(z)=\psi_W(e^z)$ extends univalently to $|z|<d$, where
+\[
+ d=k\min\{n|p_0|4^{-m},1/n\}.
+\]
+Decrease $k$ to at most one to keep the exponential injective.
+The left half maps into $W$. The closed Yoccoz disc for the parent
+log multiplier $L$ on the child limb gives
+\[
+ |L|\le (2\pi |p|+2n\log 2)/q\le d/2
+\]
+for $B\ge4\pi/k$, by \cite[(8) and \S5.2]{Lev11}.
+Here the lift takes value $2\pi i p/q$ at the attachment.
+To spell out the inverse branch, near the attachment $f(L(c))=c$
+by local inversion of the parent multiplier. The identity continues
+on the connected part of the child limb off the root since $L$
+is holomorphic in the child wake and its values on the limb stay
+in $|z|<d$. The root follows by continuity. Thus
+$K\subset f(\{|z|\le d/2\})$. Apply
+Proposition~\ref{prop:parentarea} with $\delta_j=1/2$.
+\end{proof}
+
+For $p=p_0=1$ the sufficient threshold is
+$q\ge 2B\max(n^2,4^m)$. For example, choose infinitely many
+disjoint successive pairs with $q_0=m$ and $q=5^m$, starting
+at $m\ge2$ and taking the resulting period as the next $m$.
+Then $n=m^2$ and the threshold holds eventually, even though
+$\log q_0/m$ and $\log q/n$ both tend to zero.
+For the linear itinerary the next denominator is eventually
+smaller than the parent period, so this application does not
+settle the model. The gap is to locate the fiber inside a local
+parent chart at sufficiently many levels without the large lower
+bound on $q$.
