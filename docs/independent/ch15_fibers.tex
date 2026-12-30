@@ -427,3 +427,104 @@ suffice to construct lifts of bounded dilatation at arbitrarily
 large depths for pairs allowed to vary with depth but separated
 by some fixed $\delta>0$. The construction above gives no such
 control as the orbit marks accumulate.
+
+\paragraph{Chains at a fixed depth.}
+Join two points of $I$ if a map in the definition of $d_N$ exists
+with dilatation at most $A$, where $A>1$. Every graph component
+is relatively open by Theorem~\ref{thm:finiteimpression}, since
+$d_N(x,y)<\log A$ suffices for an edge. Thus there is always
+just one component. For endpoints separated by $\delta$, the
+minimum number of edges tends uniformly to infinity by the
+triangle inequality. In fact, for any fixed $A$ the maximum
+Euclidean length of an edge (understood as a supremum) tends to
+zero. Any chain spanning $\delta$ in at most $m$ steps would
+already have a single edge spanning $\delta/m$.
+
+\subsection{An integral estimate for the last lift}
+Write $dA$ for plane area, $J_h$ for the Jacobian and
+$K_h=\|Dh\|_{\rm op}^2/J_h$ for pointwise dilatation almost
+everywhere. For $y\in I$ put
+\[
+ \nu_{y,N}=(f_y^N)_*\bigl({\bf1}_{\{G_y<2^{-N}\}}\,dA\bigr).
+\]
+This finite measure is supported on $\{G_y\le1\}$ and is absolutely
+continuous, by the local inverse branches off the finite set of
+critical values. It depends only on the target dynamics.
+
+\begin{theorem}[A lower bound for integrated excess, \stP{} using \stD{} inputs]\label{thm:liftexcess}
+Fix $A\ge1$ and $\delta>0$. For the impression of
+Theorem~\ref{thm:finiteimpression} there are $\eta>0$ and $N_0$
+such that whenever $N\ge N_0$, $x,y\in I$, $|x-y|\ge\delta$,
+every admissible initial map $H_0$ for $N$ lifts satisfies
+\[
+ \int (K_{H_0^{-1}}-A)_+\,d\nu_{y,N}\ \ge\ \eta .
+\]
+\end{theorem}
+\begin{proof}
+Write $h=H_N$ for the last lift. Inverting the iterated lifting
+equation gives $f_x^N\circ h^{-1}=H_0^{-1}\circ f_y^N$.
+Conformal changes of coordinates preserve pointwise dilatation
+off the branch points. Also $h^{-1}$ is conformal on $G_y>2^{-N}$.
+By change of variables, using $K_{h^{-1}}\circ h=K_h$ a.e.,
+\[
+ \int (K_{H_0^{-1}}-A)_+\,d\nu_{y,N}
+ =\int_{\C}(K_{h^{-1}}-A)_+\,dA
+ =\int_{\C}(\|Dh\|_{\rm op}^2-AJ_h)_+\,dA .
+\]
+Here and below we use the basic planar qc theory of \cite{Ahl66}.
+
+If the conclusion fails, choose a sequence with $N_j\to\infty$
+and these integrals tending to zero. Pass to limits $x_j\to x$,
+$y_j\to y$ in $I$, so $|x-y|\ge\delta$. Write $h_j$ for the
+last lifts. On each fixed disc their images lie in a common
+bounded set. Indeed on a sufficiently large enclosing circle
+they agree with $B_{x_j,y_j}$, which converge uniformly there
+by the exterior convergence used in Theorem~\ref{thm:finiteimpression}.
+Consequently on each such disc $D$,
+\[
+ \int_D\|Dh_j\|_{\rm op}^2\,dA
+ \le A\,\operatorname{area}(h_j(D))+o(1).
+\]
+This gives local equicontinuity. For almost every $t\in(r,R)$
+the image of $B(z,r)$ has diameter at most the length of the
+image of the circle of radius $t$ about $z$. Squaring, applying
+Cauchy--Schwarz on the circle and integrating against $dt/t$ gives
+\[
+ \operatorname{diam}(h_j(B(z,r)))^2\log(R/r)
+ \le 2\pi\int_{B(z,R)}\|Dh_j\|_{\rm op}^2\,dA .
+\]
+Extract a locally uniform and weakly $W^{1,2}_{\rm loc}$ convergent
+subsequence with limit $h$. On $\C\setminus K_x$ we have
+$h=B_{x,y}$, since on compact subsets the exterior coordinates
+converge by local inversion and the heights stay bounded away from zero.
+
+The Jacobians converge distributionally. For $h_j=(u_j,v_j)$ smooth approximation gives
+\[
+ J_{h_j}=\operatorname{div}(u_j\partial_2v_j,-u_j\partial_1v_j).
+\]
+Pass to the limit by uniform convergence
+of $u_j$ and weak convergence of the derivatives of $v_j$.
+For any nonnegative smooth compactly supported $\varphi$, convexity
+and weak lower semicontinuity give
+\[
+ \int\varphi\|Dh\|_{\rm op}^2\,dA
+ \le\liminf_j\int\varphi\|Dh_j\|_{\rm op}^2\,dA
+ \le A\int\varphi J_h\,dA .
+\]
+Thus $h$ satisfies the Beltrami equation with coefficient of norm
+at most $(A-1)/(A+1)$, taken zero where $Dh=0$. This coefficient
+vanishes near infinity. Composing with the inverse of its principal
+solution gives an entire function by the Beltrami change of variables
+and Weyl's lemma. It is $z+o(1)$ at infinity, hence the identity.
+So $h$ is a qc homeomorphism. As $\operatorname{int}K_x=\emptyset$,
+the exterior conjugacy extends by continuity, contradicting
+Corollary~\ref{cor:fiberqc}.
+\end{proof}
+
+For the reverse estimate it would suffice to find separated pairs
+and initial maps on a subsequence for which the integral tends to
+zero for one fixed $A$. For example, if the inverse dilatation is
+at most $A$ off $E_N$ and at most $L_N$ on $E_N$, it suffices that
+$L_N\nu_{y,N}(E_N)\to0$. This allows $L_N\to\infty$. The quantity
+to control is the area of $(f_y^N)^{-1}(E_N)$ below height $2^{-N}$.
+Small ordinary area of $E_N$ alone gives no uniform estimate here.
