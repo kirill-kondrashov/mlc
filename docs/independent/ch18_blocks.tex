@@ -2523,3 +2523,62 @@ positions since $v<\ell^2$, $q_0=o(4^\ell)$ and $q=o(4^m)$.
 The example distinguishes the two sufficient tests. For consecutive
 denominators $20,21,\ldots$ even the first inequality of the
 three-step test eventually fails.
+
+\subsection{Boundary distance and the choice of inverse branch}\label{ssec:parentdistance}
+Use a simply connected proper domain $U_j$ in the logarithmic plane
+on which $f_j(z)=\psi_{W_j}(\xi_j e^z)$ is univalent, with distinct
+parent components $W_j$ and $|\xi_j|=1$. If $L_j$ is a chosen lift
+of the parent multiplier divided by $\xi_j$ on $F(c)$, require
+\[
+ E_j=L_j(F(c))\subset U_j,\qquad f_j(L_j(x))=x\quad(x\in F(c)).
+\]
+Here $L_j$ takes logarithmic values. A shift of the lift requires
+the same shift of the domain. The identity follows, for instance,
+by continuation from the attachment on a connected open set where
+the lift stays in $U_j$. A distance to the boundary alone does not
+specify the branch or even select the inside of the domain.
+
+Normalize hyperbolic distance by
+$d_{\mathbb{D}}(0,r)=\log((1+r)/(1-r))$ for $0\le r<1$.
+\begin{proposition}[A distance test in a parent chart, \stP{} using \stD{} inputs]\label{prop:parentdistance}
+Suppose for some fixed $a>0$ the hyperbolic ball of radius $a$
+about $w_j\in U_j$ maps into $W_j$. Put
+$R_j=\sup_{z\in E_j} d_{U_j}(w_j,z)$. Then
+\[
+ \sum_j e^{-4R_j}=\infty\quad\Longrightarrow\quad F(c)=\{c\}.
+\]
+In particular $R_j\le\tfrac14\log j+O(1)$ suffices.
+\end{proposition}
+\begin{proof}
+Choose a Riemann map $g_j$ from the unit disc to $U_j$ taking
+zero to $w_j$, and let $s_j=|(f_j\circ g_j)'(0)|$.
+With $b=\tanh(a/2)$ the image of the disc of radius $b$ lies in
+$W_j$. The submean argument of Proposition~\ref{prop:radiusrate}
+gives $\pi b^2s_j^2\le\area(W_j)$. The preimages of $E_j$ have
+modulus at most $\tanh(R_j/2)$. Koebe growth gives
+\[
+ \diam F(c)\le 2s_j\frac{\tanh(R_j/2)}{(1-\tanh(R_j/2))^2}
+ =\tfrac12s_j(e^{2R_j}-1).
+\]
+Square, multiply by $e^{-4R_j}$ and sum over disjoint components.
+\end{proof}
+
+\paragraph{A Euclidean sufficient condition.}
+Suppose a compact connected $K_j\subset U_j$ contains both $w_j$
+and $E_j$. For $d=\operatorname{dist}(K_j,\partial U_j)$ and
+$D=\diam K_j$, one has
+\[
+ R_j\le (1+8D/d)^2\log 3 .
+\]
+Indeed take a maximal $d/4$-separated subset of $K_j$ including
+$w_j$. The disjoint open discs of radius $d/8$ fit in a disc of
+radius $D+d/8$, so there are at most $(1+8D/d)^2$ centers.
+The closed discs of radius $d/4$ cover $K_j$ and their intersection
+graph is connected. Consecutive centers at distance at most $d/2$
+have hyperbolic distance at most $\log 3$ by comparison with the
+disc of radius $d$ about the first. The same bound covers the
+last step to any point of $E_j$. In particular a uniform bound on
+$D/d$ suffices. The connection to $w_j$ matters. In the unit disc
+the segments $[1-2t,1-t]$ for $0<t<1/2$ have boundary distance
+equal to their diameter but escape every fixed hyperbolic ball
+about zero. This example only concerns the distance inference.
