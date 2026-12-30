@@ -116,3 +116,60 @@ the definition of the score.
 Thus even the continuous finite-potential scores have divergent
 square sum whenever $k(q)=O(\sqrt q)$. This calculation cannot
 certify divergence for the landing distribution.
+
+\subsection{Boundary controls with a tunable decay rate}
+To separate boundary behaviour from the resolution effect we test
+the disc maps
+\[
+ f_\alpha(z)=\exp\bigl(-[2-\log(1-z)]^\alpha\bigr),
+ \qquad 0<\alpha\le1,\qquad
+ Z_\alpha(w)=1/(f_\alpha(e^{-w})-f_\alpha(0)).
+\]
+Use principal branches. At $b=0$ set $y=\pm h_q e^{-u}$, so each
+sign has weight $1/2$ and $u$ has density $e^{-u}$ on $[0,\infty)$.
+The experiment uses midpoints on $[0,32]$ with four and eight cells
+per unit, adding the tip and the two endpoints for the diameter.
+At eight cells per unit the observed $\log_2(S_{512}/S_{256})$
+for $\alpha=1/4,1/2,3/4,1$ was respectively
+$-0.795,-0.465,-0.175,0.000$. The corresponding values at four
+cells differ by less than $0.001$. The script uses scaled
+values (\texttt{scripts/score\_control.py}).
+
+\begin{proposition}[Boundary transition, \stP]\label{prop:transition}
+The maps give Jordan exteriors and
+$S_q(0)\asymp_\alpha q^{\alpha-1}$. Thus the optimized series
+diverges exactly for $\alpha\ge1/2$ in this family.
+\end{proposition}
+\begin{proof}
+The argument $s=2-\log(1-z)$ has real part greater than one
+and imaginary part bounded by $\pi/2$ in modulus. The power is
+injective there and has derivative of modulus at most one. Integrating
+on a vertical segment shows $|\Imm s^\alpha|\le\pi/2$, so the
+exponential is injective on its image. The continuous extension
+at $z=1$ has value zero and the extension to the circle is injective.
+Inversion at $f_\alpha(0)$ is bi-Lipschitz near the tip.
+
+Put $L=2+q\log2$, $B=\exp(-L^\alpha)$ and $r=L^{\alpha-1}$.
+On the indicated rays at the boundary,
+$s=L+u\mp i\pi/2+O(h_q)$ uniformly for $u\ge0$.
+Hence $|f_\alpha|\le C B$ and on bounded $u$ it is comparable
+to $B$. Comparison with the tip gives $d_q(0)\asymp B$.
+Integrating the derivative of $\exp(-s^\alpha)$ along the segment
+from $L$ to $s$ gives
+$|f_\alpha-B|\le C B r(1+u)$, since the real part along the
+segment is at least $L-O(h_q)$ and the imaginary part stays bounded.
+Thus a normalized pair distance is bounded by $C r(2+u+u')$.
+The exponential tail of each variable gives
+$P_q(\lambda)\le C_1\exp(-c\lambda/r)$. For $\lambda\le C_2 r$
+the quotient defining $S_q$ is already $O(r)$, and for larger
+$\lambda$ the tail bound gives the same conclusion.
+
+For the reverse inequality take opposite signs and $0\le u,u'\le1$.
+For $\alpha<1$, expansion at $L$ gives imaginary parts of the two
+$f_\alpha$ values of opposite signs and magnitudes asymptotic to
+$B\alpha r\pi/2$ uniformly there. For $\alpha=1$ use
+$f_1(z)=e^{-2}(1-z)$ directly. Thus a fixed positive mass of
+pairs has normalized distance at least $c_\alpha r$. Taking half
+this threshold proves the lower bound. The last assertion is the
+power series test for $\sum q^{2\alpha-2}$.
+\end{proof}

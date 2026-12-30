@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 96.** Tested the optimized series on explicit Jordan exteriors and proved the exact transition from the exponential tail formula. Next examine the genuine parameter cusp with the transit bounds of Section 14.
+
 **Version 95.** Finite grids and continuous equipotentials both force positive scores. Checked the Koebe growth theorem and Tau Ceti Conformal/Koebe. Next test an exact conformal control with continuous boundary values.
 
 **Version 94.** Optimized the empirical threshold and proved a square sum for the corresponding boundary statistic. Reviewed Vershynin 5.2.4. Searched Tau Ceti, Mathlib and GitHub for John--Nirenberg and sub-exponential tail estimates. Reused the band and maximal lemmas. Next test how much apparent divergence comes from finite grids.
