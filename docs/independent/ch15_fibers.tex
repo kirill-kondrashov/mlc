@@ -1141,3 +1141,130 @@ in parameter and point and reverse Fatou on a common bounded disc.
 In particular lowering the exponent cannot by itself handle a
 zero-area limiting source. This restriction on the proposed
 construction does not rule out a nontrivial impression.
+
+\subsection{A boundary integral on paired dynamical puzzles}\label{ssec:pairedpuzzles}
+Here we use only the exterior maps and the landing pattern.
+The argument applies also when both filled sets have area zero.
+
+Fix distinct $x,y$ in the impression of Corollary~\ref{cor:fiberqc}.
+Choose a common nonempty finite forward invariant set of periodic
+ray angles, including at least two rays at each selected landing
+point. For this argument assume explicitly that the selected landing
+points in both planes avoid the respective closed postcritical sets
+$\overline{\{f_b^k(0):k\ge1\}}$, $b=x,y$.
+At depth zero take the equipotential of height one, subdivided
+at the rays, and the segments of the selected rays from this
+equipotential to their landing points. At depth $n$ take the full
+preimage graph under $f_b^n$. The edges are the individual lifted
+arcs and ray segments. The graphs correspond by angle and landing
+equivalence, with the same cyclic orders. Indeed the outer endpoints
+are ordered by angle, and disjoint stars of rays inside the
+equipotential have their cyclic orders determined by their endpoints.
+A face below the equipotential is thus paired with a face in the
+other plane. Count boundary edges with multiplicity.
+
+\begin{lemma}[Summability of individual edges, \stP]\label{lem:edgesquares}
+Writing $l_b(e)$ for the length of an edge in plane $b$, one has
+\[
+ a_{b,n}:=\sum_{e\text{ at depth }n}l_b(e)^2,\qquad
+ \sum_{n\ge0}a_{b,n}<\infty .
+\]
+\end{lemma}
+\begin{proof}
+The initial edges are rectifiable. At a repelling periodic landing
+point a terminal ray segment is a union of successive images of
+a compact smooth segment by a contracting inverse branch of an
+iterate fixing the ray. Their lengths are bounded by a geometric
+sequence. All initial edges avoid the closed postcritical set by
+hypothesis and escape of the exterior points.
+
+Subdivide each initial edge into finitely many arcs $\gamma$ each
+contained in a smaller concentric disc compactly inside a disc $U$
+missing the closed postcritical set. In each $U$ choose a fixed
+disc $W$ compactly inside the exterior and inside $U$, on which
+$0<\alpha<G_b<\beta<\infty$. Every inverse branch $g$ of $f_b^n$
+on $U$ is univalent there, since all critical values of the iterate
+are postcritical. Koebe distortion on a compact subdisc containing
+$\gamma$ and $W$ gives
+\[
+ \operatorname{length}(g(\gamma))^2
+ \le C_\gamma\operatorname{area}(g(W)).
+\]
+For a fixed $n$ the images of $W$ are disjoint. They lie between
+heights $2^{-n}\alpha$ and $2^{-n}\beta$, so these families have
+bounded multiplicity over all $n$ and lie in a bounded set.
+Summing gives the assertion for the subarcs. Cauchy--Schwarz
+reassembles each edge at the cost of the fixed subdivision count.
+\end{proof}
+
+\begin{theorem}[Contribution of faces with many edges, \stP]\label{thm:facecharge}
+Let $d(F)$ be the number of edges on the boundary of a bounded
+face $F$ at depth $n$, and $d_n=\max_F d(F)$. Then
+\[
+ \pi|x-y|\le 2d_n\sqrt{a_{x,n}a_{y,n}},\qquad
+ \sum_{n\ge0}\frac1{d_n}<\infty .
+\]
+More precisely, for every fixed $L$ the sum of the absolute
+mixed boundary integrals over faces with $d(F)\le L$ is summable
+over all depths. The signed sum over the other faces tends to
+$\pi i(x-y)$.
+\end{theorem}
+\begin{proof}
+On the graph in the $x$-plane let $w$ be the corresponding point
+in the $y$-plane given by $B_{x,y}$ and its limits along the
+selected rays. The common landing pattern makes $w$ continuous
+on this finite graph. Orient the boundaries positively and put
+\[
+ c(F)=\int_{\partial F}w\,dz .
+\]
+Each inner edge cancels with its reverse. The outer integral can
+be moved to a large circle by holomorphy in the exterior. The
+coefficient $(x-y)/2$ of $1/z$ in $B_{x,y}$ therefore gives
+$\sum_F c(F)=\pi i(x-y)$ at every depth.
+
+Subtracting one value of $w$ on the boundary bounds $|c(F)|$
+by the product of the two boundary lengths. Thus
+\[
+ |c(F)|\le d(F)
+ \left(\sum_{e\in\partial F}l_x(e)^2\right)^{1/2}
+ \left(\sum_{e\in\partial F}l_y(e)^2\right)^{1/2}.
+\]
+Summing over any collection with $d(F)\le L$ costs at most
+$2L\sqrt{a_{x,n}a_{y,n}}$ by Cauchy--Schwarz, since each edge
+occurs at most twice. This is summable for fixed $L$ by
+Lemma~\ref{lem:edgesquares}. Taking $L=d_n$ at each depth gives
+the displayed lower bound and summability of $1/d_n$.
+\end{proof}
+
+The obstruction here concerns faces with many edges even if every
+individual edge is short. The argument does not bound cancellation
+or accumulation within those faces. It also requires the stated
+postcritical separation for the chosen graph. No estimate for the
+area of the filled set was used.
+
+\begin{corollary}[Repeated critical visits, \stP]\label{cor:criticalfaces}
+For a face $F$ of depth $n$ write
+\[
+ r(F)=\#\{0\le j<n:0\in f_x^j(F)\}.
+\]
+For every fixed integer $s\ge0$, the signed sum of $c(F)$ over
+$r(F)>s$ tends to $\pi i(x-y)$. The same holds along a subsequence
+$n\to\infty$ with the growing cutoff $s=\lfloor\log_2 n\rfloor$.
+\end{corollary}
+\begin{proof}
+Each face maps properly onto a face one level up. The faces are
+Jordan discs, obtained by cutting the equipotential disc by disjoint
+stars with distinct endpoints on its boundary. The restriction
+has degree two precisely when the face contains zero, and otherwise
+degree one, by the disc preimage argument of
+Proposition~\ref{prop:returnarea}. No critical value of the
+iterate lies on the initial graph. Each open edge of the final
+image face therefore has exactly $2^{r(F)}$ lifts on the boundary
+of $F$, by counting preimages just inside that edge. Thus
+$d(F)=2^{r(F)}d(f_x^n(F))\le 2^{r(F)}d_0$.
+The fixed cutoff follows from Theorem~\ref{thm:facecharge}.
+Since $\sum_n\sqrt{a_{x,n}a_{y,n}}<\infty$, there is a subsequence
+with $n\sqrt{a_{x,n}a_{y,n}}\to0$ by divergence of the harmonic
+series. On it the contribution from $r(F)\le\lfloor\log_2 n\rfloor$
+is bounded in absolute value by $2d_0 n\sqrt{a_{x,n}a_{y,n}}$.
+\end{proof}
