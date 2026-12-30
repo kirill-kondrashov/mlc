@@ -1,8 +1,8 @@
 # Вопрос эксперту о локализации волокна в карте родителя
 
-На GitHub доступны [отчёт о ходе формализации](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) и [препринт с доказательствами](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf). К вопросу о локальной карте родителя относятся результаты 18.49–18.52 в конце раздела 18.
+На GitHub доступны [отчёт о ходе формализации](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) и [препринт с доказательствами](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf). К вопросу о локальной карте родителя относятся результаты 18.49–18.53 в конце раздела 18.
 
-Без просмотрщика GitHub доступны [прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/main.pdf), [прямой PDF отчёта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.pdf) и [текст доказательств в TeX](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch18_blocks.tex). В [версии 145, строки 2586–2757](https://github.com/kirill-kondrashov/mlc/blob/433c95db/docs/independent/ch18_blocks.tex#L2586-L2757) находятся точные формулировки и доказательства. Краткое изложение приведено ниже.
+Без просмотрщика GitHub доступны [прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/main.pdf), [прямой PDF отчёта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.pdf) и [текст доказательств в TeX](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch18_blocks.tex). В [версии 146, строки 2586–2837](https://github.com/kirill-kondrashov/mlc/blob/919a4cce/docs/independent/ch18_blocks.tex#L2586-L2837) находятся точные формулировки и доказательства. Краткое изложение приведено ниже.
 
 Пусть \(c\) — бесконечно ренормируемый параметр. Рассмотрим последовательные уровни классической ренормализации без пропусков. Пусть \(M_n\ni c\) — соответствующие вложенные малые копии множества Мандельброта со строго возрастающими периодами. Все величины измеряем **в исходной плоскости параметров**.
 
@@ -12,14 +12,26 @@
 
 Берём углы $1/20,1/21,\ldots$. На шаге $j$ обозначим родительскую компоненту через $W_j$, её обратную карту мультипликатора через $\psi_{W_j}$ и положим $\xi_j=\exp(2\pi i/(19+j))$. Точка прикрепления $p_j=\psi_{W_j}(\xi_j)$ фиксирована до выбора $x\in F(c)$.
 
-**Можно ли для каждого фиксированного $x\in F(c)$ вне счётного исключения выбрать уровни $J_x$ и на каждом из них цепочку локальных обратных отображений до $x$ так, чтобы**
+Продолжаем этот обратный росток из $z=0$ вдоль ломаной в логарифмической плоскости до ростка, переводящего конец пути в $x$. Здесь начальный росток равен $z\mapsto\psi_{W_j}(\xi_j e^z)$. Пусть $s$ — евклидова длина от начала пути, а $r(s)$ — супремум радиусов дисков с центром в текущей точке, на которых **текущий росток** продолжается однолистно. При повторном прохождении одной координаты ветви могут различаться.
+
+**Можно ли для каждого $x\in F(c)$ вне счётного исключения выбрать уровни $J_x\subset\{2,3,\ldots\}$ и на каждом из них такой путь длины $l$ с оценкой**
 
 $$
  \sum_{j\in J_x}\frac{1}{j\log j}=\infty,
- \qquad B\le C_x\sqrt j\quad(j\in J_x,\ j\ge2)?
+ \qquad Q=\int_0^l\frac{ds}{r(s)}\le\frac{\log j}{10}+C_x\ ?
 $$
 
-Здесь $C_x$ не зависит от уровня. Нумерация уровней исходная.
+Если $r(s)\le C'_x r(0)$ вдоль выбранных путей, достаточно коэффициента $1/8$ вместо $1/10$. Константы могут зависеть от $x$, но не от $j$.
+
+### Что даст ответ
+
+Пусть $Q_*$ и $B_*$ — инфимумы интеграла по путям и суммы по конечным цепочкам соответственно при фиксированных $j,x$. В [теореме 18.53](https://github.com/kirill-kondrashov/mlc/blob/919a4cce/docs/independent/ch18_blocks.tex#L2759-L2837) доказано
+
+$$
+ \frac{e^{2Q_*}-1}{2}\le B_*\le\frac{e^{5Q_*}-1}{5}.
+$$
+
+Поэтому положительный ответ даст $B_*=O_x(\sqrt j)$ и тривиальность волокна по теореме 18.52. Если оценка с коэффициентом $1/10$ слишком сильна, можно ли исключить даже $Q_*\le(\log j)/4+O_x(1)$ на множествах уровней с указанным расходящимся весом? Это необходимое условие для данной оценки $B_*$.
 
 ### Как считается B
 

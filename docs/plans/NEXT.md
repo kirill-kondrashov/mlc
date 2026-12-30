@@ -4,7 +4,7 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. Next investigate the quantitative bound in version 145.
+**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The question now asks for the reciprocal radius integral in Theorem 18.53. Next investigate the quantitative bound in version 146.
 
 **Version 146.** Read the shared review of v145. Proved two bounds on the optimal chain cost via the integral Q of reciprocal univalence radius. Tau Ceti PreSchwarzian handles logarithmic derivative identities. Mathlib and GitHub Lean searches for quasihyperbolic length and univalent continuation chains found no such bound. Next estimate Q for individual lifts in the linear itinerary. The logarithmic threshold is open. Paper only.
 
