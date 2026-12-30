@@ -1269,7 +1269,7 @@ bounds the mass of \emph{any} $O(q^2)$ terms there by $O(1/q)$.
 These rays approach the first cusp. They do not constitute a sequence
 of test domains at a common core parameter.
 
-\subsection{Question for a specialist in complex dynamics}\label{ssec:signed}
+\subsection{A question on signed displacement}\label{ssec:signed}
 The effective count is a sufficient test. Its divergence is unresolved
 for the required sides, and the scalar examples show why we set it
 aside. The following question keeps the directions of the displacements.
@@ -2237,3 +2237,37 @@ and supplies no estimate. An independent geometric bound on the
 display remains open. This test concerns classical nests with
 the specified satellite entries. Its applicability to every
 remaining core parameter has not been shown.
+
+\subsection{Conformal radii in the original plane}\label{ssec:radiusquestion}
+Consider successive classical copies $M_n$ containing $c$, nested
+with strictly increasing periods. In the original parameter plane
+let $D_n=\diam M_n$ and let $r_n=|\phi_n'(0)|$, where $\phi_n$
+maps the unit disc conformally onto the main hyperbolic component
+$H_n$ of $M_n$, taking zero to its center $a_n$.
+
+\begin{proposition}[A conformal radius test, \stP{} using \stD{} inputs]\label{prop:radiuspacking}
+For every $N\ge1$,
+\[
+ D_N^2\sum_{n=1}^N (r_n/D_n)^2
+ \le \sum_{n=1}^N r_n^2\le (16/\pi)\area(M).
+\]
+Thus divergence of $\sum_n(r_n/D_n)^2$ gives $F(c)=\{c\}$.
+\end{proposition}
+\begin{proof}
+Nesting gives the first inequality. Apply Koebe's quarter theorem
+(\lean{koebe_quarter}) to $(\phi_n-a_n)/\phi_n'(0)$.
+The discs centered at $a_n$ of radii $r_n/4$ lie in distinct
+hyperbolic components of $M$ by the period assumption. Adding
+their areas proves the second inequality. Under divergence
+$D_N\to0$, so apply Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\paragraph{Question for a specialist.}
+Does the series diverge along the full sequence of successive
+classical levels with unbounded satellite denominators, possibly
+interspersed with primitive levels? The first test case is the
+prescribed itinerary $1/20,1/21,\ldots$. A positive lower bound
+on $r_n/D_n$ along a subsequence would suffice. Even
+$r_{n_j}/D_{n_j}\ge b/\sqrt{j}$ for some $b>0$ would suffice
+by the harmonic series. Divergence remains open here, and convergence
+alone would not imply a nontrivial fiber.

@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 137.** Updated the specialist question and Section 1.5. Proposition 18.42 proves the finite packing inequality for conformal radii, using local MLC.Foundations.Koebe.koebe_quarter. Tau Ceti and Mathlib searches for Koebe quarter and conformalRadius and a GitHub Lean search including girving/ray yielded no tuning radius series test. Next investigate divergence on successive levels of the linear itinerary. No assertion of divergence or full core coverage. Paper only.
+
 **Version 136.** Proved a signed endpoint test with independently chosen continuation depths, using PLY for mixed classical nests and fixed-depth decay for the linear itinerary. Checked Dudko Question 3.1 and Conjecture 3.6. Tau Ceti QuasiPeriodic holonomy concerns flat bundles. Mathlib Finset.sum_range_sub handles telescoping. GitHub Lean searches for Mandelbrot tuning holonomy and diameter found no endpoint estimate. Next seek a geometric bound comparing the two endpoints, first at dyadic positions. The estimate and coverage of the full core remain open. Paper only.
 
 **Version 135.** Proved a sharp scalar distinction for separate right estimates. Every nonsummable error envelope permits unbounded products even for fixed interval maps with pointwise contraction. Numerical checks with square root increments suggested log D divided by block length squared tends to 3, now proved for the normalized construction. Next seek cancellation of the common right error in adjacent tuning planes for genuine copies. No block bound for those copies yet. Paper only.
