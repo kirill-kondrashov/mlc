@@ -333,3 +333,97 @@ impression of Corollary~\ref{cor:fiberqc} at every remaining core
 parameter. For instance, countably many qc conjugacy classes on
 each such impression would suffice. The restriction to at most
 two angles supplies no such bound on the parameters in one impression.
+
+\subsection{Finite lifts on a single impression}\label{ssec:impressionlifts}
+Let $I$ be the nondegenerate impression in Corollary~\ref{cor:fiberqc}.
+For $x,y\in I$ and $N\ge1$ put
+\[
+ d_N(x,y)=\inf_H\log K(H),
+\]
+where $K(H)$ is the maximal dilatation of a quasiconformal plane
+map agreeing with $B_{x,y}$ on $\{G_x\ge1\}$ and admitting $N$
+successive lifts as in Corollary~\ref{cor:lifts}. The infimum of
+the empty set is $+\infty$.
+
+\begin{theorem}[Finite lifts and separated pairs, \stP{} using \stD{} inputs]\label{thm:finiteimpression}
+Each $d_N$ is a finite continuous pseudometric on $I$, and
+$d_N\le d_{N+1}$. For every $0<\delta\le\operatorname{diam} I$,
+\[
+ \lim_{N\to\infty}\ \min_{\substack{x,y\in I\\|x-y|\ge\delta}}
+ d_N(x,y)=+\infty .
+\]
+\end{theorem}
+\begin{proof}
+Every $x\in I$ has infinite critical orbit. A periodic critical
+point gives an interior parameter and a strictly preperiodic
+critical point gives a Misiurewicz parameter with trivial fiber.
+Also $\operatorname{int}K_x=\emptyset$. Indeed, parabolic parameters
+have trivial fibers. At an irrationally indifferent cycle the cycle
+continues holomorphically and its multiplier is nonconstant.
+Otherwise the resultant in $z$ of $f_c^p(z)-z$ and
+$(f_c^p)'(z)-\lambda$ for its period $p$ and fixed multiplier
+$\lambda$ would vanish identically in $c$. This is impossible for
+large $|c|$, since every periodic orbit then lies in
+$|z|\le 2\sqrt{|c|}$ and hence satisfies
+$|z|^2\ge |c|-2\sqrt{|c|}$ at each point.
+In a local coordinate the multiplier has the form $\lambda+u^m$,
+so an arc of attracting parameters approaches $x$ in one hyperbolic
+component. This again contradicts triviality of fibers on its closure
+\cite{SchF}. Attracting cycles are excluded by $x\in\partial M$.
+The classification of periodic Fatou components for polynomials
+and the absence of wandering domains \cite{Sul85} now give the claim.
+
+Fix $x$ and $N$. The marks $v_i(x)=f_x^i(x)$, $0\le i<N$,
+are distinct and nonzero. For $y\in I$ near $x$ construct $H_0$
+taking these marks to $v_i(y)$ and agreeing with $B_{x,y}$ on
+$\{G_x\ge1\}$, with $K(H_0)\to1$ as $y\to x$.
+To see this, write $B_{x,y}=\Phi_y^{-1}\circ\Phi_x$ in normalized
+exterior B\"ottcher coordinates. It tends to the identity in
+$C^1$ on $\{G_x\ge1/2\}$. Indeed the normalized univalent inverse
+maps on $|w|>1$ have expansions $w+O(1/w)$ with locally uniform
+bounds by the area theorem. Every subsequential limit satisfies
+the inverse B\"ottcher equation for $x$, which determines its germ
+at infinity uniquely. Convergence of derivatives follows by Cauchy's
+formula, also in the coordinate $1/w$ for the remainder at infinity.
+Cut off $B_{x,y}(z)-z$ smoothly between heights $1/2$ and $1$.
+Add this displacement to the identity together with translations
+by $v_i(y)-v_i(x)$ cut off in disjoint small discs about the marks
+below height $1/2$. The total displacement has Lipschitz constant
+tending to zero, giving the required plane homeomorphism.
+
+Inductively $H_k(v_i(x))=v_i(y)$ for $0\le i<N-k$, after shrinking
+the neighborhood of $x$ at each step. Indeed the assertion for
+$i=0$ permits the next normalized lift by Lemma~\ref{lem:lifts}.
+The lift $H_{k+1}$ tends locally uniformly to the identity because
+its dilatation tends to one and its values at two fixed exterior
+points converge to those points, by quasiconformal compactness.
+For $i<N-k-1$ the lifting equation gives
+\[
+ H_{k+1}(v_i(x))^2=H_k(v_{i+1}(x))-y=v_i(y)^2 .
+\]
+Convergence and $v_i(x)\ne0$ force the positive choice
+$H_{k+1}(v_i(x))=v_i(y)$. This constructs all $N$ lifts and proves
+$d_N(x,y)\to0$ as $y\to x$ for fixed $N$.
+
+Inversion and composition at each lift level preserve the lifting
+equations and the exterior normalization, since $B_{x,y}$ preserves
+height. Thus $d_N$ is symmetric and satisfies the triangle inequality.
+Each class of pairs at finite distance is open in $I$, so connectedness
+gives just one class. The triangle inequality now gives joint
+continuity. Truncation gives monotonicity.
+
+For fixed distinct $x,y$, a bound $d_N(x,y)\le A$ at arbitrarily
+large depths would give initial maps of dilatation at most $e^{A+1}$
+for every depth by truncation. Corollary~\ref{cor:lifts} would make
+the pair qc conjugate, contradicting Corollary~\ref{cor:fiberqc}
+and its proof. For each $A$ the increasing open sets $\{d_N>A\}$
+therefore cover the compact set of pairs separated by at least
+$\delta$. One of them covers it, proving the limit.
+\end{proof}
+
+Thus finite markings exist for every pair, with a bound uniform
+over the impression at each fixed depth. To rule out $I$ it would
+suffice to construct lifts of bounded dilatation at arbitrarily
+large depths for pairs allowed to vary with depth but separated
+by some fixed $\delta>0$. The construction above gives no such
+control as the orbit marks accumulate.
