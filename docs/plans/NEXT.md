@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 130.** For 1/20,1/21,... proved faster than any power decay of the tail intersection in the restarted plane via fixed depth estimates. It suffices to bound the product of successive tuning expansions polynomially along a subsequence. Mathlib HolderOnWith.ediam_image_le and harmonic product bounds are compatible. No exchange of depth limits. Next test the one-step expansion question.
+
 **Version 129.** Separated choosing denominators from selecting levels. With infinitely many free positions a half contraction of classical copies can be forced by continuity after any prefix. Checked Schleicher on tuning, Kapiamba, Tau Ceti, Mathlib and GitHub. Next treat the prescribed linear itinerary by restarting at late levels. No unconditional MLC.
 
 **Version 128.** Derived the fixed-depth relative ordinary-limb estimate with constant 64 pi C^2 from Kapiamba Theorem 1.4 and a relative change-of-plane lemma. Specialist note now records the affirmative answer. Next investigate growth of constants with depth, with rotations 1/20,1/21,... as a model only. Paper only, independent MLC open.

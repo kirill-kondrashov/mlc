@@ -1791,3 +1791,79 @@ divergent sum. Infinitely many such steps alone do not suffice,
 as seen by taking $\delta_{2^j}=2^{-j}$ for $j\ge1$ and zero
 elsewhere in a scalar product. This distinction also applies
 to positive nested limb diameters.
+
+\subsection{Restarting the prescribed linear itinerary}\label{ssec:restart}
+Fix $r_i=19+i$ for $i\ge1$. After removing $n$ initial tunings
+work in the ordinary parameter plane of the remaining itinerary.
+For $m\ge1$ put
+\[
+ X_{n,m}=\tau_{r_{n+1}}\circ\cdots\circ\tau_{r_{n+m}}(M),
+ \quad X_n=\bigcap_{m\ge1}X_{n,m},\quad d_n=\diam X_n .
+\]
+These $d_n$ refer to different parameter planes. They are not the
+diameters of successively deeper copies in the original plane.
+
+\begin{theorem}[Size after removing a prefix, \stP{} using \stD{} inputs]\label{thm:restart}
+For each fixed $m$ and all sufficiently large $n$ depending on $m$,
+\[
+ d_n\le \diam X_{n,m}\le C_m(n+20)^{-2m-1}.
+\]
+In particular $n^a d_n\to0$ for every fixed $a>0$.
+\end{theorem}
+\begin{proof}
+Write $r=n+20$. The copy $X_{n,m}$ is contained in the closed
+limb of the word $(1/r,\ldots,1/(r+m-1))$ by the tuning
+description in \cite[\S5]{Kap4}. In the logarithmic plane this
+limb has diameter at most
+$C'_m\prod_{i=0}^{m-1}(r+i)^{-2}\le C'_m r^{-2m}$
+by \cite[Theorem 1.4]{Kap4}: all entries have length one and
+the smallness threshold for the fixed $m$ holds once $r$ is large.
+It lies in the first limb at $1/r$, which has diameter $O(r^{-2})$
+by \cite[Theorem 1.3]{Kap4}. On that first limb and its convex
+hull $|\alpha-1/r|=O(r^{-2})$. Hence $|1-\exp(2\pi i\alpha)|=O(1/r)$
+and $|\Pi'(\alpha)|=O(1/r)$. Integrate along chords and apply
+Lemma~\ref{lem:liftlimb}. For the final assertion choose $m$ with
+$2m+1>a$ before taking $n$ to infinity.
+\end{proof}
+
+\begin{corollary}[A test allowing one-step expansion, \stP{} using \stD{} inputs]\label{cor:restart}
+For $n,m\ge1$ define the positive ratio
+\[
+ R_{n,m}=\frac{\diam X_{n-1,m+1}}{\diam X_{n,m}}
+        =\frac{\diam\tau_{r_n}(X_{n,m})}{\diam X_{n,m}} .
+\]
+Suppose some $C>0$ satisfies
+\begin{equation}\label{eq:restart}
+ \liminf_{m\to\infty}R_{n,m}\le1+C/n
+ \quad\text{for all sufficiently large }n .
+\end{equation}
+Then $X_0$ is a singleton with trivial fiber.
+More generally, it suffices to find positive $b_n$ bounding the
+same lower limits for $n\ge n_0$ such that
+$\prod_{n=n_0}^N b_n\le C' N^a$ for some fixed $C',a>0$
+along an unbounded sequence of $N$.
+\end{corollary}
+\begin{proof}
+Continuity and injectivity of classical tuning give
+$\tau_{r_n}(X_n)=X_{n-1}$. If $X_0$ is nondegenerate then
+every $d_n>0$. At each fixed $n$, nested compactness gives
+$\diam X_{n,m}\to d_n$ as $m\to\infty$, so
+$R_{n,m}\to d_{n-1}/d_n$. The product hypothesis then gives
+\[
+ 0<d_{n_0-1}\le C'N^a d_N\longrightarrow0
+\]
+along the stated sequence by Theorem~\ref{thm:restart}, a contradiction.
+For \eqref{eq:restart} take $b_n=1+C/n$ and use
+$\prod_{n=1}^N b_n\le\exp(C\sum_{n=1}^N1/n)\le e^C N^C$.
+The fiber conclusion follows from Proposition~\ref{prop:transfer}.
+\end{proof}
+
+Consequently a nondegenerate intersection would force, for every
+$C>0$, infinitely many $n$ at which $R_{n,m}>1+C/n$ for all
+sufficiently large $m$ depending on $n$. The order of quantifiers
+is important. Theorem~\ref{thm:restart} takes $m$ fixed and $n$
+large. In \eqref{eq:restart} arbitrarily deep continuations are
+tested at one fixed $n$. We have no justification for exchanging
+these limits. The conclusion sought here concerns classical copies,
+which suffice for the fiber argument. It does not assert shrinkage
+of the full limbs.
