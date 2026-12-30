@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 109.** Translated dyadic blocks give an exact single excess sum test. On 28 windows 144 of 168 excesses are positive. Derived a sorted geometric bound from the weighted derivative supremum. Searched Tau Ceti, Mathlib (discrete_gronwall_prod_general), GitHub and renormalization literature for recurrence and uniform side estimates. Direct finite summation suffices. Next seek control of excesses without locating peaks or assuming a uniform weighted supremum. Paper only.
+
 **Version 108.** Full angular interval proof for N = 2, 3, 4 via Bieberbach and 36065 Arb cells. See side_cover.md for replay. Next derive a uniform defect criterion on actual sides. Paper only.
 
 **Version 107.** Expanded the periodic and preperiodic scan to 579 interval rows. Searched Tau Ceti, Mathlib and GitHub for dyadic side contraction and pre-Schwarzian bounds. Ray has bieberbach and the repository has the escape comparison. Reviewed recent Kapiamba and Kahn--Kapiamba--Lyubich bounds. No general onset theorem found. Next certify full angle intervals and derive a uniform defect test.

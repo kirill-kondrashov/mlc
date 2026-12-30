@@ -59,3 +59,17 @@ def test_cover_replay():
         for row in (rows[0],rows[len(rows)//2],rows[-1],max(rows,key=lambda x:int(x[1]))):
             result=subdivide(tuple(map(int,row[:3])))
             assert [list(map(str,r)) for r in result]==[row]
+
+
+def test_shifted_excess():
+    pytest.importorskip('flint')
+    from fractions import Fraction
+    from side_excess import samples
+    rows=list(samples())
+    assert len(rows)==28
+    assert sum(len(values) for _,values in rows)==168
+    for i in [1,2]:
+        assert sum(row[i]>0 for _,values in rows for row in values)==144
+        peak=max(q*2**r*v for (_,_,q),values in rows
+                 for r,v in enumerate(sorted((row[i] for row in values),reverse=True)))
+        assert Fraction('2.312e-9')<peak<Fraction('2.313e-9')

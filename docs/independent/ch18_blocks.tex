@@ -389,3 +389,90 @@ are in \path{docs/experiments/side_cover.md}.
 \end{proof}
 This verifies three starting indices. The estimate does not propagate
 from $N$ to $2N$ by inclusion of intervals.
+
+\subsection{Starting with one term}\label{ssec:shifted}
+Move the origin of the dyadic partition to $q-1$. Write
+\[
+ A_m=\sum_{q-1+2^m\le k<q-1+2^{m+1}} a_k(y),\quad
+ D_m=(A_{m+1}-\tfrac35 A_m)_+,\quad
+ D(U,q)=\max_{y\in Y(U)}\sum_{m\ge0}D_m .
+\]
+In particular $A_0=a_q(y)$. The angular cover above concerns the
+original partition only.
+
+\begin{theorem}[One excess sum, \stP]\label{thm:excess}
+For every test domain,
+\[
+ D(U,q)\le T(U,q)\le\tfrac52\bigl(\sup_y a_q(y)+D(U,q)\bigr).
+\]
+Thus along any sequence with $q\to\infty$ the vanishing of the excess
+sum is equivalent to the vanishing of the side tail. No separate
+largest-block hypothesis is required. With the \stD{} inputs of
+Theorem~\ref{thm:blockratio}, only finitely many $D_m$ are positive
+on each rational side.
+\end{theorem}
+\begin{proof}
+On one side $D_m\le A_{m+1}$. In the other direction sum
+$A_{m+1}\le(3/5)A_m+D_m$ for $0\le m<n$ to obtain
+\[
+ \tfrac25\sum_{m=0}^n A_m+\tfrac35 A_n
+ \le a_q(y)+\sum_{m=0}^{n-1}D_m .
+\]
+Pass to the limit after dropping the last nonnegative term on the
+left, then maximize. Equation~\eqref{eq:side_squares} gives
+$\sup_y a_q(y)\to0$.
+For fixed $q,y$ in the periodic case the residue asymptotic in
+Theorem~\ref{thm:blockratio} changes the ordinary block starting at
+$N=2^m$ by $O_{q,y}(N^{-d-1})$ upon translation by $q-1$.
+Hence the ratio still tends to $2^{-d}$. In the strictly preperiodic
+case the same distance argument with endpoints $N+q-1,2N+q-1$
+gives a lower bound of order $b_-^N$ for the translated block and
+an upper bound $O_{q,y}(b_+^{2N})$ for the next one.
+Both limits are strictly below $3/5$.
+\end{proof}
+
+\paragraph{Experiment.}
+Sort the excesses on each side in decreasing order $D^*_0,D^*_1,\ldots$,
+padding with zeros. On the 28 longer samples take only complete
+translated blocks through $16q$. Of 168 adjacent comparisons, 144
+have strictly positive excess. For these truncated lists,
+\[
+ 2.312\cdot10^{-9}<\max_{q,y,r}q\,2^r D^*_r<2.313\cdot10^{-9}.
+\]
+The script \path{scripts/side_excess.py} uses exact rational operations
+on the decimal enclosures in \path{docs/experiments/side_blocks.csv}.
+For a lower excess use the lower next mass and upper current mass,
+and reverse these choices for the upper excess. Sorting preserves
+coordinatewise bounds. The extremum is checked in
+\path{scripts/test_side_scan.py}. Adding later blocks can raise
+every order statistic.
+
+\begin{corollary}[A geometric majorant, \stP]\label{cor:excessmajorant}
+MLC follows if at each core parameter there are suitable domains
+$U_j$ with $q_j\to\infty$, numbers $\epsilon_j\to0$ and a fixed
+$0<\lambda<1$ such that on every side
+\begin{equation}\label{eq:excessmajorant}
+ D^*_r\le\epsilon_j\lambda^r\qquad(r\ge0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Sum the geometric series to get $D(U_j,q_j)\le\epsilon_j/(1-\lambda)$.
+Apply Theorem~\ref{thm:excess} and Corollary~\ref{cor:side_derivatives}
+and use the gap result outside the core.
+\end{proof}
+
+\paragraph{An analytic sufficient condition.}
+Put $W=\sup_{y\in Y(U),\,k\ge q} k^2a_k(y)$.
+Then
+\[
+ D^*_r\le \frac{W}{q}\,2^{-r/2}.
+\]
+Indeed, for $s=2^{m+1}$ the next block contains $s$ terms with
+$k\ge\max(q,s)$. Thus $D_m\le (W/q)2^{-|m+1-\log_2 q|}$.
+Among any $r+1$ distinct integers one has distance at least $r/2$
+from $\log_2 q$, proving the bound.
+Consequently $W=o(q)$ suffices. The experiment suggests the faster
+profile $\lambda=1/2$ with $\epsilon_j=C/q_j$ on the tested windows.
+Neither this extrapolation nor $W=o(q)$ is established on the
+required domains. Finiteness for each fixed side gives no common
+cutoff as the side varies.
