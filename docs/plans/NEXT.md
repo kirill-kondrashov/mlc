@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 126.** Narrowed the specialist question to the plus sign on one compact real arc in a fixed period-two limb. Proved its equivalence to a one-sided phase estimate. Next investigate a finite one-return obstruction on that arc. The old global cut test remains in Section 18 and needs a transfer to moving parents. No expert message sent. Paper only.
+
 **Version 125.** Fixed the parent at period two and varied only the angle 1/q. Derived explicit normal and tangential bounds from the period-two Yoccoz disc in Levin and nonattraction. Searched Tau Ceti, Mathlib, GitHub and Mlc/Research/YoccozInequality.lean. Kapiamba main-cardioid results do not directly identify this limb. Next isolate one real phase estimate for the specialist. Paper only.
 
 **Version 124.** Reframed docs/plans/QUESTION_MLC.md around one gap on a transverse strip. One copy, finite depth and common escape time suffice, with no bound on ray excursions. Next try to force a gap at a cofinal change of type by dynamical geometry. No assumption that all remaining parameters have unbounded period ratios. MLC still open here. Paper only.

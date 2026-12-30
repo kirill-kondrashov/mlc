@@ -1491,8 +1491,8 @@ In the indicated logarithmic lift it gives
 \[
  |w-2\pi i/q|^2\le (4\log 2/q)\Ree w .
 \]
-Thus $0\le\Ree w\le4\log 2/q$ and $|w|<(2\pi+4)/q$,
-in fact $|w|\le(2\pi+4\log 2)/q<10/q$.
+Thus $0\le\Ree w\le4\log 2/q$ and
+$|w|\le(2\pi+4\log 2)/q<10/q$.
 For $u=e^w-1$ integration on the segment from zero to $w$ gives
 $|u|\le e^{\Ree w}|w|<12/q<1$.
 
@@ -1542,3 +1542,45 @@ two constraints. Membership in $L_q$ is not asserted.
 A bound for this fixed parent would still require a transfer
 argument for changing parent components before it could address
 \eqref{eq:strip} in general.
+
+\paragraph{A finite test on one real arc.}
+Fix $A>0$, an integer $q>\max(20,2A)$ and a sign $\sigma=\pm1$.
+Let $\overline{W_q}$ be the closed parameter wake bounded by the
+characteristic rays landing at $c_q$, on the limb side. Thus
+$M\cap\overline{W_q}=L_q$ with the root included. Set
+\[
+ \gamma_\sigma(t)=-1+\tfrac14
+ \exp\left(\frac{2\pi i}{q+\sigma A+it}\right),
+ \qquad 0\le t\le32 .
+\]
+\begin{lemma}[One real variable, \stP{} using \stD{} input]\label{lem:phasearc}
+The bound $\sigma(\Ree(2\pi i/w)-q)<A$ throughout $L_q$
+is equivalent to the following finite-time condition for this sign:
+there is an integer $m$ such that
+\[
+ \gamma_\sigma(t)\in\overline{W_q}
+ \quad\Longrightarrow\quad |F_m(\gamma_\sigma(t))|>2
+ \qquad (0\le t\le32).
+\]
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:periodtwo} and the disc lower bound give
+\[
+ 0\le\Imm(2\pi i/w)\le
+ \frac{240\pi}{(2\pi-2\log 2)^2}<32 .
+\]
+The logarithm on the limb is principal by the disc bound. The
+exponent in the arc formula has modulus at most $4\pi/q<\pi$,
+so there is no other logarithmic lift to consider.
+The real function in the strict bound is continuous on the
+connected limb and vanishes at the root. Hence failure of the
+bound is equivalent to attainment of equality somewhere on the
+limb, precisely an intersection with this arc.
+In the absence of an intersection the compact part of the arc
+in the closed wake misses $M$. The increasing open escape sets
+$\{|F_m|>2\}$ cover that part, giving one finite $m$ by compactness.
+Conversely such escape excludes every intersection.
+\end{proof}
+This gives a single-transition question for either sign separately.
+A common $A$ for both signs and all sufficiently large $q$ would
+give the proposed phase bound. The escape time need not be uniform.
