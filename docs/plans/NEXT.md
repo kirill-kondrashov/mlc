@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 104.** Section 18 proves the logarithmic test and fixed rational side contraction by differentiating the Section 14 transit limit. Extended certified windows to four blocks for 28 periodic sides. Searched Tau Ceti, Mathlib and GitHub for de la Vallée Poussin, Orlicz, Koenigs and parameter derivative block sums. Tau Ceti DeLaValleePoussin controls large values and Mathlib has logarithm inequalities. No matching block theorem found. Used Kapiamba 2210.06647 and the local side_window implementation. Next compare power and double logarithm tests. Paper only.
+
 **Version 103.** Completed ten cycles (v94 through v103). Compared finite two-cluster transfer with the radial Dirichlet estimate and proved two-sided rate transfer at continuity thresholds. Kapiamba v4 gives the actual cusp control, where both sufficient series converge. Further fitting at fixed depth or iterating the same transfer has no asymptotic force. Next seek independent dynamics on exceptional renormalization itineraries. The abstract remains explicit that the proof is incomplete. Paper only.
 
 **Version 102.** Compared log-mass quadrature through 6q with the limiting profile. Proved matched rates for all fixed fractions, and convergence of both sufficient series at the cusp. Next test how far the match between costs and probabilities extends without cusp geometry.

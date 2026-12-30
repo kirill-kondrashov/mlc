@@ -1,0 +1,178 @@
+\section{Logarithmic sums on the sides of a test domain}\label{sec:blocks}
+Fix a test domain $U$ at period $q$ as in Section~14. For a side
+$y\in Y(U)$ put
+\[
+ N_m=2^m q,\qquad
+ M_m(y)=\sum_{k=N_m}^{2N_m-1}a_k(y),\qquad
+ \phi(x)=x\log(1+1/x)\quad(x>0),\qquad\phi(0)=0.
+\]
+We use natural logarithms and keep the side fixed while summing.
+The two quantities to control are
+\[
+ \eta(U,q)=\max_{y\in Y(U)}\sup_{m\ge0}M_m(y),\qquad
+ H(U,q)=\max_{y\in Y(U)}\sum_{m\ge0}\phi(M_m(y)).
+\]
+An empty maximum is zero. Grouping matters since splitting a mass
+increases the logarithmic sum. This is a penalty for small masses,
+whereas the usual de la Vall\'ee Poussin criterion on the original
+variables controls large values. In particular $\phi$ is concave.
+
+\begin{proposition}[Logarithmic test, \stP]\label{prop:logblocks}
+If $\eta=\eta(U,q)>0$, then
+\[
+ T(U,q)\le\frac{H(U,q)}{\log(1+1/\eta)} .
+\]
+Consequently MLC follows if at every core parameter there are
+test domains for copies with $q_j\to\infty$ such that
+$\eta(U_j,q_j)\to0$ and $\sup_j H(U_j,q_j)<\infty$.
+\end{proposition}
+\begin{proof}
+Each mass $x\le\eta$ contributes at least $x\log(1+1/\eta)$.
+Sum first on a single side, then take the maximum.
+If $\eta=0$ the tail vanishes. Use
+Corollary~\ref{cor:side_derivatives} and the gap result outside
+the core.
+\end{proof}
+
+A stronger but single condition is boundedness of
+$\max_y\sum_{k\ge q}\phi(a_k(y))$ along the selected domains.
+Indeed $a_k(y)\le\sqrt{E_q}\to0$ uniformly by
+\eqref{eq:side_squares}, so the same proof applies to individual
+terms. Boundedness of $H$ alone does not force vanishing of the
+largest block. In the scalar example at the end of
+Section~\ref{ssec:side_derivatives} all mass is in one block.
+
+\subsection{Interval experiment on periodic sides}
+The two sides in Section~\ref{ssec:samples} give 66 sequences
+through $4q$. We extended 28 sequences to $16q$ by the same
+interval method, checking overlap of all common enclosures.
+The files \path{scripts/side_blocks.py} and
+\path{scripts/side_moments.py} produce the data in
+\path{docs/experiments/side_blocks.csv} and
+\path{docs/experiments/side_moments.csv}. Each row below gives
+upper bounds for the maxima over the two sampled sides through
+four complete blocks, in units of $10^{-12}$. The last column
+applies $\phi$ before grouping.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Denominators & Largest block & Total mass & Block log sum & Term log sum\\
+\midrule
+$16$ & 41.77 & 68.52 & 1674 & 1884\\
+$24$ & 12.35 & 20.40 & 524 & 592\\
+$32$ & 5.18 & 8.60 & 228 & 258\\
+Five twos & 49.00 & 72.31 & 1755 & 2019\\
+$2,3,4$ & 107.80 & 166.12 & 3900 & 4471\\
+$2,4,4$ & 62.23 & 95.59 & 2297 & 2652\\
+\bottomrule
+\end{tabular}
+\end{center}
+On all 66 sequences the first ratio $M_1/M_0$ is below $0.593$.
+On the 28 longer sequences the three successive ratios are below
+$0.463$, $0.488$ and $0.512$, respectively. These bounds use
+upper endpoints for numerators and lower endpoints for denominators.
+They suggest looking for a contraction after the last exceptional
+block. The data concern selected pairs of periodic rays. They give
+no upper bound for the uncomputed blocks or the other sides of $U$.
+
+\subsection{The limiting ratios}
+\begin{theorem}[Fixed-side asymptotics, \stP{} using \stD{} inputs]\label{thm:blockratio}
+For every fixed rational side and starting period,
+\[
+ \lim_{m\to\infty}\frac{M_{m+1}(y)}{M_m(y)}
+ =
+ \begin{cases}
+ 0&\text{strictly preperiodic angle},\\
+ 1/2&\text{periodic angle with }d=1,\\
+ 1/4&\text{periodic angle with }d=2,
+ \end{cases}
+\]
+where $d$ is the local degree in Theorem~\ref{thm:individual}.
+\end{theorem}
+\begin{proof}
+\emph{Periodic case.}
+Use the construction of \eqref{eq:ray_transit}--\eqref{eq:ray_match}
+in Section~\ref{ssec:individual}, including the near-parabolic
+transit input from \cite{Kap22}. For each residue of $k$ modulo
+$P$ choose the fixed $u\in[s,2^P s)$ for which
+$2^{-k}=2^{-\ell-nP}u$ with integral $n$ on this residue.
+Choose the original $s$ so small that $2^P s<1$.
+Then $r=k+4-\ell-nP=4-\log_2 u$ is a fixed nonnegative integer.
+Writing $G_n(\delta)=F_{k+5}(c_n(\delta))$, we have
+\[
+ G_n(\delta)= f_{c_n(\delta)}^r
+ \left(f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))\right).
+\]
+The right hand side converges locally uniformly near $\delta(u)$
+to $f_{c_0}^r(\chi(\rho(z_0^*)+\delta))$ with
+$z_0^*=f_{c_0}^{\ell}(c_0)$. Its limiting derivative there is
+nonzero. Indeed $\chi$ is univalent on this neighbourhood and
+$R_{c_0}(u,\beta)$ escapes, so its orbit avoids the critical point
+of $f_{c_0}$, which has bounded orbit. By Cauchy's formula the
+derivatives converge also at the moving points $\delta_n(u)$.
+By the holomorphic expansion of $c(\alpha)$ in Section~14,
+\[
+ c_n'(\delta_n(u))=dA n^{-d-1}(1+o(1)),\qquad A\ne0 .
+\]
+Since $c_n(\delta_n(u))=x_k(y)$, the chain rule gives
+\[
+ a_k(y)=\bigl(C_{k\bmod P}(y)+o(1)\bigr)k^{-d-1}
+\]
+with all $P$ constants strictly positive. For $N\to\infty$,
+summing on each arithmetic progression gives
+\[
+ \sum_{N\le k<2N}a_k(y)\sim
+ \frac{1-2^{-d}}{dP}\left(\sum_{i=0}^{P-1}C_i(y)\right)N^{-d}
+\]
+by Riemann sums. Taking $N=N_m$ proves the two periodic limits.
+
+\emph{Strictly preperiodic case.}
+Use the inverse branch in Theorem~\ref{thm:individual} and write
+$r_0\in(0,1)$ for the modulus of its derivative at the limiting
+fixed point. Choose $0<r_-<r_0<r_+<1$ with $r_+^2<r_-$.
+Shrinking the common disc and the parameter neighbourhood, the
+ratio of distances to the moving fixed point after and before
+one inverse step lies in $[r_-,r_+]$ by continuity of the
+difference quotient. The initial ray segment is a positive
+distance from that fixed point by compactness, uniformly after
+shrinking the neighbourhood again. The pullback count is
+$k/P+O_y(1)$. The zero of order $d'$ of
+$f_c^\ell(c)-z(c)$ therefore gives
+\[
+ c_1 b_-^k\le |x_k(y)-c_0|\le C_1 b_+^k,\qquad
+ b_\pm=r_\pm^{1/(Pd')}.
+\]
+Equation~\eqref{eq:ray_difference} bounds the tail from $2N$
+by $O_y(b_+^{2N})$. On the other hand
+$|x_N(y)-x_{2N}(y)|\ge c_1 b_-^N-C_1 b_+^{2N}$.
+By the ray length estimate in the proof of \eqref{eq:side_bound}
+this distance is at most a constant times the block mass from
+$N$ to $2N-1$. Since $b_+^2<b_-$, the ratio tends to zero.
+\end{proof}
+
+\subsection{A finite set of exceptional blocks on each side}
+Fix $\rho=3/5$. On each side retain the indices
+\[
+ J(y,q)=\{0\}\cup\{m\ge1:M_m(y)>\rho M_{m-1}(y)\}.
+\]
+Theorem~\ref{thm:blockratio} makes this a finite set for each
+side, with no bound yet on its last index as the side varies.
+
+\begin{proposition}[Reduction to retained blocks, \stP{} using \stD{} inputs]\label{prop:retained}
+Writing $M_m=M_m(y)$, assume $M_r\le1$ for every $r\in J$. Then
+\[
+ \sup_m M_m=\max_{r\in J}M_r,\quad
+ \sum_m M_m\le\frac{1}{1-\rho}\sum_{r\in J}M_r,\quad
+ \sum_m\phi(M_m)\le C_\rho\sum_{r\in J}\phi(M_r).
+\]
+\end{proposition}
+\begin{proof}
+Until the next retained index, $M_{r+i}\le\rho^i M_r$.
+The function $\phi$ is increasing since
+$\log(1+1/x)>1/(1+x)$ for $x>0$. Also
+\[
+ \phi(\rho^i x)\le\rho^i\phi(x)+i\rho^i x\log(1/\rho).
+\]
+For $x\le1$ use $x\le\phi(x)/\log2$. Sum the two geometric series. The first two conclusions need no
+size restriction.
+\end{proof}
