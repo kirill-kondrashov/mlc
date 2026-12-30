@@ -282,3 +282,45 @@ and distortion from the next higher dyadic potential. A bounded
 chain of discs transfers the derivative bound across the gap.
 Integrating over the gap changes the value by $O(m^{-3})$.
 \end{proof}
+
+\subsection{Minimum cost at the cusp}
+For $0<s<3/4$ let $T_q^0(s)$ be the infimum in
+\eqref{eq:cost} at $b=0$ with separation $s B_q^0$ replacing
+$\lambda d_q(0)$. As a preliminary test we fixed the shallow
+point at $t=h_q/2$ and looked for the first $j$ with
+$|Z(h_{q+j})-Z(h_{q+1})|\ge |Q(q+4)-1/4|/2$.
+The ratios $j/q$ at $q=32,64,128,256$ were
+$.500,.469,.438,.426$ (\path{docs/experiments/cusp_tests.csv}).
+The depth predicted by the profile is $(\sqrt2-1)q+O(1)$.
+A second point at a different angle cannot improve the leading
+term.
+
+\begin{theorem}[Linear minimum cost, \stP{} using \stD{} inputs]\label{thm:cuspcost}
+For fixed $0<s<3/4$ put $\gamma(s)=(1-s)^{-1/2}-1$. Then
+\[
+ T_q^0(s)=(\log 2)\gamma(s)q+O_s(1).
+\]
+In particular \eqref{eq:costseries} converges at $b=0$ for every
+fixed fraction in $(0,1)$.
+\end{theorem}
+\begin{proof}
+A point below potential $h_q^2$ already costs at least $q\log2$,
+and $\gamma(s)<1$. Otherwise use Lemma~\ref{lem:cuspprofile}
+on both points. With $l$ the larger of their two depths in that
+lemma the distance is at most
+$B_q^0(1-q^2/l^2)+O(q^{-3})$. Hence $l\ge(1+\gamma(s))q-O_s(1)$
+by inversion of the increasing function $x\mapsto1-x^{-2}$ on
+$[1,2]$. That point alone costs at least $(l-q)\log2$.
+
+Conversely take real points at potentials $h_{q+1}$ and $h_{q+j}$
+with $j=\lceil\gamma(s)q\rceil+C_s$. Increasing the fixed integer
+$C_s$ compensates for both bounded errors after multiplication by
+$q^3$, since the derivative of $1-x^{-2}$ on $[1,2]$ is at least
+$1/4$. The pair costs $(1+j)\log2$. These bounds also hold with
+a threshold perturbation $O(q^{-3})$, as in the experiment.
+Finally $d_q(0)\ge |Q(q+4)-1/4|\sim B_q^0$, so for any
+$\lambda\in(0,1)$ use $s=\lambda/2$ for the lower bound. Compare
+the series with $\sum q^{-2}$.
+\end{proof}
+Thus a test based on the finite-depth fitted exponent would be
+misleading even at a familiar locally connected parameter.
