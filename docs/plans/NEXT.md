@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 98.** Tested 108 narrow-gap locations and proved the cusp profile uniformly to depth 2q by the first-sector estimate and Koebe distortion. Next minimize the hyperbolic cost using this profile.
+
 **Version 97.** Compared exact first satellite roots and finite exterior values at the cusp. Proved the window diameter using Schleicher 4.1, Kapiamba 1.2 and 1.3 and the existing Section 14 estimates. Next determine the hyperbolic cost using this scale.
 
 **Version 96.** Tested the optimized series on explicit Jordan exteriors and proved the exact transition from the exponential tail formula. Next examine the genuine parameter cusp with the transit bounds of Section 14.
