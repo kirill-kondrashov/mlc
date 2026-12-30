@@ -528,3 +528,90 @@ at most $A$ off $E_N$ and at most $L_N$ on $E_N$, it suffices that
 $L_N\nu_{y,N}(E_N)\to0$. This allows $L_N\to\infty$. The quantity
 to control is the area of $(f_y^N)^{-1}(E_N)$ below height $2^{-N}$.
 Small ordinary area of $E_N$ alone gives no uniform estimate here.
+
+\subsection{Area of deep preimages near critical values}
+For $y\in I$, write $P=f_y^N$, $D_t=D(a,t)$ and let
+$m(t)$ count the indices $1\le k\le N$ with $f_y^k(0)\in D_t$.
+The following estimate makes the loss from repeated visits explicit.
+
+\begin{proposition}[Discs with returns, \stP]\label{prop:returnarea}
+If $0<r<R$ and $D_R\subset\{G_y<1\}$, then
+\[
+ \nu_{y,N}(D_r)\le \nu_{y,N}(D_R)
+ \exp\left(-2\int_r^R 2^{-m(t)}\,\frac{dt}{t}\right)
+ \le \nu_{y,N}(D_R)(r/R)^{2^{1-m(R)}} .
+\]
+In particular the factor is at most $r/R$ for a disc containing
+only one orbit mark, independently of its index and of $N$.
+\end{proposition}
+\begin{proof}
+Since $G_y\circ P=2^NG_y$, put
+$V(t)=\nu_{y,N}(D_t)=\operatorname{area}(P^{-1}D_t)$.
+Except at finitely many radii the boundary of this preimage is
+smooth. Each component $U$ maps properly onto $D_t$ with degree
+$d_U\le 2^{m(t)}$. Indeed follow its successive images, which
+are components of the successive preimages by properness.
+All are simply connected. Starting with a disc, the preimage
+under $z^2+y$ of a simply connected domain avoiding $y$ consists
+of two conformal copies. If the domain contains $y$, take a
+Riemann map sending zero to $y$ and write it as $y+w g(w)$
+with $g$ nonvanishing. The map $z\mapsto z\sqrt{g(z^2)}$
+parametrizes its preimage conformally. A degree two step at
+$f_y^i(U)$ therefore requires $0\in f_y^i(U)$, hence
+$f_y^{N-i}(0)\in D_t$.
+
+At each regular radius the boundary covers the circle with degree
+$d_U$. By the planar isoperimetric inequality and Cauchy--Schwarz,
+\[
+ 4\pi\operatorname{area}(U)
+ \le \operatorname{length}(\partial U)^2
+ \le 2\pi t d_U\int_{\partial U}|P'|^{-1}\,ds .
+\]
+Summing and using the normal speed $1/|P'|$ of the level curves
+gives $2V(t)\le t\,2^{m(t)}V'(t)$. Integrate the logarithmic
+derivative on each interval of regular radii. The endpoint terms
+telescope because each level set has area zero, so $V$ is continuous.
+Monotonicity of $m$ gives the second inequality.
+\end{proof}
+
+In particular let $D(a_i,R_i)$ be finitely many disjoint discs
+below height one, each containing at most one mark. Suppose
+$K_{H_0^{-1}}\le A$ outside the smaller discs $D(a_i,r_i)$
+and $K_{H_0^{-1}}\le L_i$ inside them. Then
+\[
+ \int(K_{H_0^{-1}}-A)_+\,d\nu_{y,N}
+ \le \operatorname{area}\{G_y<2^{-N}\}
+       \max_i \bigl((L_i-A)_+\,r_i/R_i\bigr) ,
+\]
+where the maximum is taken over the entire product. The area
+factor is uniformly bounded since $y\in M$ and all height-one
+sublevel sets lie in a common disc by the escape estimate.
+There is no factor counting the marks. The missing construction
+would have to place the distortion in such discs with the maximum
+tending to zero, or otherwise control its integral.
+
+\paragraph{A constraint from the exterior coefficient.}
+There is a quantitative obstruction even when the target sublevel
+set has very small area. Write $V_b=\operatorname{area}\{G_b<2^{-N}\}$
+for $b=x,y$ and let $E$ denote the integral in
+Theorem~\ref{thm:liftexcess}. Then
+\[
+ E\ \ge\ \frac{\pi^2|x-y|^2}{V_x}-(A-1)V_y .
+\]
+Indeed the last lift $h$ agrees near infinity with
+$z+(x-y)/(2z)+O(z^{-2})$, by comparing constant terms in
+$f_y\circ B_{x,y}=B_{x,y}\circ f_x$. Integrating on a large circle
+gives $\int_{\C}\bar\partial h\,dA=\pi(x-y)/2$ by Green's formula
+(applied by smooth approximation since $h$ is smooth near the
+circle). The integrand vanishes above height $2^{-N}$.
+Writing $s_1\ge s_2$ for the singular values of $Dh$ gives
+$4|\bar\partial h|^2=(s_1-s_2)^2\le s_1^2-J_h$.
+Cauchy--Schwarz and the identity in Theorem~\ref{thm:liftexcess}
+therefore give
+\[
+ \pi^2|x-y|^2\le V_x\bigl(E+(A-1)V_y\bigr),
+\]
+since $h$ maps the source sublevel set onto the target one.
+Thus for separated pairs with $V_x\to0$ the excess must actually
+diverge. Shrinking preimage area alone cannot settle the problem
+without simultaneous control of the distortion.
