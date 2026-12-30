@@ -2311,3 +2311,47 @@ This proves the implication only. A logarithmic lower bound is
 stronger than divergence. Even under the proposed logarithmic
 bound, the resulting power majorant is summable only for $b>1/2$.
 No such restriction on $b$ is needed for shrinking.
+
+\subsection{How far must the inverse multiplier extend?}
+Suppose at selected levels $n$ the normalized map $\phi_n$ above
+extends univalently to $|z|<R$ for a fixed $R>1$ and the image
+contains $M_n$. Compactness then gives
+\[
+ \rho_n=\max_{c'\in M_n}|\phi_n^{-1}(c')|<R,\qquad
+ \eta_n=1-\rho_n/R .
+\]
+This hypothesis concerns the whole copy. Extension in a neighborhood
+of just one boundary multiplier does not give the stated domain.
+
+\begin{proposition}[A sufficient margin, \stP{} using \stD{} inputs]\label{prop:radiusmargin}
+At each selected level,
+\[
+ D_n\le 2r_n\rho_n/\eta_n^2,\qquad
+ (r_n/D_n)^2\ge \eta_n^4/(4R^2).
+\]
+In particular $\eta_{n_j}\ge h j^{-1/4}$ for some $h>0$ along
+increasing indices suffices for triviality of the fiber.
+If also $n_j\le L j^p$ for fixed $L,p>0$, then
+$S_N\ge (h^4/(4R^2p))\log N-O(1)$.
+\end{proposition}
+\begin{proof}
+Apply the Koebe growth bound (\lean{norm_le}) to the normalized
+univalent function
+$(\phi_n(Rz)-a_n)/(R\phi_n'(0))$ at $|z|\le\rho_n/R$.
+This bounds the distance from $a_n$ by $r_n\rho_n/\eta_n^2$.
+Double this bound and sum the resulting lower bounds for the
+squared ratios. Use Proposition~\ref{prop:radiuspacking}.
+In the last case at least $\lfloor(N/L)^{1/p}\rfloor$ terms
+are available, giving the stated harmonic sum.
+\end{proof}
+
+\paragraph{Why inclusion alone gives no uniform Koebe estimate.}
+For a fixed $R>1$ take $f(z)=z/(1-z/R)^2$ on $|z|<R$.
+It has $f'(0)=1$ and is univalent since equality of two values
+implies $(z-w)(1-zw/R^2)=0$. The compact sets
+$f(\{|z|\le t\})$ for $1<t<R$ contain $f(\mathbb{D})$ and lie
+in $f(\{|z|<R\})$, yet their diameters are at least
+$t/(1-t/R)^2$. This tends to infinity as $t$ increases to $R$.
+Rescaling each image to diameter one preserves the ratio of
+diameter to conformal radius. This example tests the analytic
+inference alone. It does not construct satellite copies.

@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 139.** Corrected the inverse multiplier criterion using Koebe growth with explicit clearance. A j^(-1/4) relative margin suffices for divergence, with polynomially spaced indices giving logarithmic growth. Updated the specialist question. Next check feasibility of full disc extension and coverage for the linear satellite itinerary. No use of Jaswal as input. Primitive and mixed cases still require independent coverage. Paper only.
+
 **Version 138.** Derived an exponential diameter bound by summation by parts using disjoint component areas, following the area observation after Dudko Conjecture 1.2. Logarithmic growth with coefficient b gives exponent 2b. Checked Tau Ceti and Mathlib for Koebe growth and conformal area, GitHub Lean searches found Brennan integral means, local FKoebeDistortion has norm_le. Next quantify the clearance needed for inverse multipliers. Paper only.
 
 **Version 137.** Updated the specialist question and Section 1.5. Proposition 18.42 proves the finite packing inequality for conformal radii, using local MLC.Foundations.Koebe.koebe_quarter. Tau Ceti and Mathlib searches for Koebe quarter and conformalRadius and a GitHub Lean search including girving/ray yielded no tuning radius series test. Next investigate divergence on successive levels of the linear itinerary. No assertion of divergence or full core coverage. Paper only.
