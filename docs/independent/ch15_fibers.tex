@@ -719,3 +719,138 @@ Thus this particular localization has exactly the strength of
 the original uniform bound. The argument does not remove a
 cluster of several marked points, whose relative positions and
 isotopy class must also be preserved.
+
+\subsection{Transporting groups of marks in a fixed disc}
+We give a construction in which the distortion outside the moving
+transition regions is bounded independently of the depth and the
+length of the parameter chain. The regions of overlap enter the
+estimate explicitly.
+
+\begin{lemma}[A common exterior normalization, \stP]\label{lem:discframe}
+Put $\lambda=e/(e^2-1)<1$ and $C=(1+\lambda)/(1-\lambda)$.
+For every $b\in M$ there is a $C$-qc plane map $F_b$ with
+$F_b(w)=\Phi_b^{-1}(ew)$ for $|w|\ge1$, taking the unit disc to
+$\{G_b<1\}$. Its lower and upper Lipschitz bounds are
+$e(1-\lambda)$ and $e(1+\lambda)$. The maps depend continuously
+on $b$ locally uniformly.
+\end{lemma}
+\begin{proof}
+Write $\Phi_b^{-1}(\zeta)=\zeta+\sum_{n\ge1}a_n\zeta^{-n}$.
+The area theorem gives $\sum n|a_n|^2\le1$. Define
+\[
+ e^{-1}F_b(w)=w+\sum_{n\ge1}a_n e^{-n-1}
+ \begin{cases}
+ \bar w^n,& |w|\le1,\\
+ w^{-n},& |w|>1 .
+ \end{cases}
+\]
+On each side the displacement has derivative norm at most
+\[
+ \sum n|a_n|e^{-n-1}\le(\sum n e^{-2n-2})^{1/2}=\lambda .
+\]
+The formulas match on the circle, so splitting line segments
+gives the same Lipschitz bound globally. The contraction principle
+gives surjectivity. The bounds and the exterior formula give the
+remaining assertions, using coefficient continuity as in
+Theorem~\ref{thm:finiteimpression} and the uniform series tails.
+\end{proof}
+
+Set $p_i(b)=F_b^{-1}(f_b^i(0))$ for $1\le i\le N$.
+We construct the inverse initial map, starting at $y$. Take a
+chain $y=b_0,\ldots,b_m=x$ in $I$. At step $\ell$ write
+$p_i=p_i(b_\ell)$ and $\Delta_i=p_i(b_{\ell+1})-p_i$.
+Choose a finite forest of groups of indices with roots partitioning
+the marks and singleton leaves. Each nonleaf has at least two
+children partitioning it.
+Each group $S$ has a disc $D(a_S,R_S)$ compactly in the unit disc
+and a core $D(a_S,r_S)$, $0<r_S<R_S$, containing its marks.
+Root discs are disjoint, and the child discs are disjoint inside
+the parent core. These choices may vary at each step. Singleton
+roots always suffice for existence.
+
+Choose a representative $i(S)\in S$. Let $d_S=\Delta_{i(S)}$
+and subtract the parent displacement to get
+$u_S=d_S-d_{\mathrm{parent}(S)}$, taking the missing parent
+displacement to be zero. Let $\chi_S$ be one on the core, zero
+outside the disc and linear in radius in between. Put
+\[
+ T_\ell(w)=w+\sum_S u_S\chi_S(w),\qquad
+ t_{\ell S}=\frac{|u_S|}{R_S-r_S},\qquad
+ k_{\ell S}=\frac{1+t_{\ell S}}{1-t_{\ell S}} .
+\]
+Use only steps with $t_{\ell S}\le1/2$. Write $W_{\ell S}$ for
+the open transition annulus. Set $P_0=\mathrm{id}$,
+$P_{\ell+1}=T_\ell\circ P_\ell$ and define in the plane of $y$
+\[
+ U_{\ell S}=F_y(P_\ell^{-1}(W_{\ell S})),\qquad
+ D(z)=\prod_{\ell,S}\bigl(1+(k_{\ell S}-1){\bf1}_{U_{\ell S}}(z)\bigr).
+\]
+
+\begin{proposition}[Group transport with overlap, \stP]\label{prop:grouptransport}
+For fixed $I,N$ there is $\epsilon_N>0$ such that for every
+chain with $|b_{\ell+1}-b_\ell|<\epsilon_N$ and the above data,
+\[
+ H_0^{-1}=F_x\circ P_m\circ F_y^{-1}
+\]
+is the inverse of an admissible map for $N$ lifts. Such data exist
+for every $x,y\in I$. Almost everywhere $K_{H_0^{-1}}(z)\le C^2D(z)$.
+For $A\ge C^2$ the excess in Theorem~\ref{thm:liftexcess} satisfies
+\[
+ E\le C^2\int (D-A/C^2)_+\,d\nu_{y,N}
+ \le C^2\sum_{\varnothing\ne J}
+ \left(\prod_{\alpha\in J}(k_\alpha-1)\right)
+ \nu_{y,N}\left(\bigcap_{\alpha\in J}U_\alpha\right),
+\]
+where $J$ ranges over subsets of the finite index set of pairs
+$\alpha=(\ell,S)$.
+\end{proposition}
+\begin{proof}
+The transition annuli at a step have disjoint interiors. The
+displacement thus has Lipschitz constant at most $1/2$ by splitting
+segments at the finitely many circles. The map is a plane
+homeomorphism, fixes the exterior of the disc and moves each mark
+by exactly $\Delta_i$ by telescoping along its ancestors. Off the
+annuli it is locally a translation away from the boundary circles.
+On each annulus the singular values lie between $1-t_{\ell S}$
+and $1+t_{\ell S}$.
+
+We verify the lift choices uniformly over the forests. For fixed
+$N$ there are at most $2N-1$ groups since each nonleaf has at
+least two children. Hence
+$\|T_\ell-\mathrm{id}\|_\infty\le 4N\max_i|\Delta_i|$.
+For $b=b_\ell$, $b'=b_{\ell+1}$ tending to the same point of $I$,
+the step $F_{b'}T_\ell F_b^{-1}$ tends locally uniformly to the
+identity, has dilatation at most $3C^2$ and agrees with $B_{b,b'}$
+above height one. It matches all $N$ marks.
+If arbitrarily close steps failed to lift, take a sequence of
+failures with a common limiting parameter by compactness of $I$.
+The first normalized lifts exist by Lemma~\ref{lem:lifts}.
+They converge locally uniformly to the identity: qc compactness
+applies by the exterior normalization, and any limit $L$ satisfies
+$f_b\circ L=f_b$ at the limiting parameter, so the exterior
+choice forces $L=\mathrm{id}$. The first $N-1$ marks therefore
+match eventually, since their two possible images differ by sign
+and no limiting mark vanishes. Iterating this argument a fixed
+$N$ times contradicts failure. This gives $\epsilon_N$.
+Inversion and composition preserve normalized lift sequences.
+For existence, the minimum separation of the $N$ marks from
+each other and the circle is positive on compact $I$. Singleton
+discs of a common sufficiently small radius with half-radius
+cores thus work for all sufficiently short steps by uniform
+continuity. Connectedness supplies a finite chain of such steps.
+
+The intermediate coordinate of $z$ is $P_\ell F_y^{-1}(z)$.
+Thus the pointwise composition inequality charges a factor
+$k_{\ell S}$ only on $U_{\ell S}$. All intermediate maps are
+bi-Lipschitz, so the boundary exceptions are null. The coordinate
+changes cancel except at the two endpoints, proving the bound.
+Expand $D-1$ and integrate to obtain the displayed sum.
+\end{proof}
+
+This construction charges relative displacements inside a group.
+For instance if several marks translate together, all differences
+below that group vanish. There is no cost proportional to the
+number of intermediate coordinate changes. What remains uncontrolled
+is the distribution of the product $D$ under $\nu_{y,N}$ as $N$
+increases. In particular disjointness at a single step does not
+give disjointness of the pulled back annuli at different steps.
