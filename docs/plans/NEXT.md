@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 127.** Solved both signs of the phase question for the fixed period-two parent via Kapiamba v4 Theorem 1.4 (depth 2, CF length 1). Checked v4 PDF Section 5, Tau Ceti, Mathlib, Mlc Yoccoz lemma and GitHub. Explicit A in terms of existence constants only. Next map the result to varying parents at bounded depth and isolate exactly what remains. Paper only.
+
 **Version 126.** Narrowed the specialist question to the plus sign on one compact real arc in a fixed period-two limb. Proved its equivalence to a one-sided phase estimate. Next investigate a finite one-return obstruction on that arc. The old global cut test remains in Section 18 and needs a transfer to moving parents. No expert message sent. Paper only.
 
 **Version 125.** Fixed the parent at period two and varied only the angle 1/q. Derived explicit normal and tangential bounds from the period-two Yoccoz disc in Levin and nonattraction. Searched Tau Ceti, Mathlib, GitHub and Mlc/Research/YoccozInequality.lean. Kapiamba main-cardioid results do not directly identify this limb. Next isolate one real phase estimate for the specialist. Paper only.
