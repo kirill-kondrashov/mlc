@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Expert questions.** The current question links to the public progress report and preprint. Keep both links in future questions as specified in AGENTS.md. The mathematical next step remains the one in version 141.
+
 **Version 141.** Used Levin v4 Theorem 4 and (8) to obtain local coverage and square summability for selected children after consecutive satellite steps. This includes pairs with q0=m and q=5^m. Updated expert question to fiber-only coverage in variable local parent charts. Next seek localization for the linear itinerary, which fails the denominator threshold. No Jaswal or Kurik input. Paper only.
 
 **Version 140.** Proved a local parent area criterion with arbitrary chart radii and a fourth-power margin, even for fiber coverage alone. Local injectivity and derivative bounds do not imply boundary separation in general. Tau Ceti and Mathlib searches for Koebe growth, distortion and conformal radius and GitHub Lean searches found no parent packing result. Reused local norm_deriv_ge and norm_le. Next apply Levin Theorem 4 and the Yoccoz disc. Paper only.
