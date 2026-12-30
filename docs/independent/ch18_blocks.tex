@@ -2027,3 +2027,60 @@ uncontrolled at that depth. Changing $N$ changes the factors.
 One unconditional range is $N-2^k\le h(2^k)$ for large $k$.
 Indeed $1\le N-i\le h(i)$ throughout that block, so $D_{k,N}=1$
 by Proposition~\ref{prop:restartlower}.
+
+\subsection{Comparing two right extensions}
+For $j>i$ put $b_{i,j}=d_i^{(j)}/d_i^{(j-1)}\in(0,1]$.
+Each quotient compares nested copies in one plane. Define
+\[
+ u_{i,m}=\log\frac{b_{i,i+m}}{b_{i+1,i+m}}\quad(m\ge2),
+ \qquad t_i=-\log R_{i,1}=2\log i+O(1).
+\]
+The last equality follows from Proposition~\ref{prop:restartlower}.
+For any $N>i$ cancellation gives
+\[
+ \log R_{i,N-i}=-t_i+\sum_{m=2}^{N-i}u_{i,m}.
+\]
+Thus only the excess of the signed sum above $t_i$ contributes
+to $\log D_{k,N}$. In particular the following sufficient test allows
+some of the right extensions to differ substantially.
+
+\begin{proposition}[A quadratic test for the blocks, \stP{}]\label{prop:dyadicenergy}
+Write $x_+=\max(x,0)$ and put
+\[
+ E_{i,N}=\sum_{m=2}^{N-i}m(1+m/i)(u_{i,m})_+^2,\qquad
+ H_i=\sum_{m=2}^{i+1}\frac1m .
+\]
+For $I=[2^k,\min(2^{k+1},N))\cap\mathbb Z$ with all $t_i>0$,
+\[
+ \log D_{k,N}\le
+ \sum_{i\in I}\frac{H_i}{2t_i}
+ \left(E_{i,N}-\frac{t_i^2}{H_i}\right)_+ .
+\]
+In particular a uniform bound $E_{i,N}\le(4-\delta)\log i+O(1)$
+for some $\delta>0$ and all large $i$ gives $D_{k,N}=1$ for
+all large $k$, independently of $N$.
+\end{proposition}
+\begin{proof}
+The reciprocal weights sum to
+$\sum_{m\ge2}(1/m-1/(m+i))=H_i$.
+Cauchy--Schwarz bounds the signed sum above by $\sqrt{H_i E_{i,N}}$.
+For $x\ge0$ and $t>0$ one has
+$(\sqrt x-t)_+\le(x-t^2)_+/(2t)$ by rationalizing.
+Sum over the block and use $H_i=\log i+O(1)$, whence
+$t_i^2/H_i=4\log i+O(1)$.
+\end{proof}
+
+The quadratic estimate for the actual copies remains open here.
+A uniform bound on the sum of the positive excesses in the display
+would suffice since $H_i/(2t_i)\to1/4$. The signed identity also
+allows cancellations which the quadratic test discards.
+
+\paragraph{Comparison of the indices.}
+For comparison only, \cite[Theorem 1.3]{JasS} concerns extension
+at the right. For this itinerary $p=19+j$ is a record,
+$p-1\ge p^\theta$ eventually for fixed $0<\theta<1$, and
+$1/p\le p^{-\theta}$. The conformal radius of the parent component
+is bounded by the parent diameter by Cauchy's estimate on a Riemann
+map after subtraction of its central value. Thus the diameter
+conclusion there would give $b_{i,j}=O_\theta(p^{-\theta/2})$.
+Two such upper bounds leave the quotient defining $u_{i,m}$ open.

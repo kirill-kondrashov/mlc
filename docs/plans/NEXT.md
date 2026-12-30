@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 134.** Derived a signed identity for two right extensions and a weighted quadratic sufficient test with leading threshold 4 log i. Compared the diameter conclusion of JasS Theorem 1.3 only. Next test the logical gap using scalar arrays and fixed interval maps. Paper only.
+
 **Version 133.** Proved the dyadic implication with B=log_2 C on powers of two, even allowing a geometric mean and discarding a fixed prefix. Tau Ceti GammaRadius does not compare tunings. Mathlib Finset.prod_Ico_consecutive and sum_Ico_consecutive cover partitioning. Searches in Mlc and GitHub Lean repositories for satellite tuning diameter products found no block bound. Next compare right extensions in adjacent planes. Paper only.
 
 **Version 132.** Both finite-window ratios contract after removing a prefix. A single finite test A_N=O(log N) along some unbounded sequence suffices for the prescribed itinerary. Added a scalar countercheck and updated QUESTION_MLC.md. Next investigate the positive expansion product under tuning. No proof of the required bound yet. Paper only.
