@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 131.** Used the extra chart level in Kapiamba Proposition 5.1 to bound diameters of fixed-length classical copies from below. Selected h(n) growing with R(n,m)<=1/n up to h(n). Still need to rule out a factor n rise at greater continuation depths. Paper only.
+
 **Version 130.** For 1/20,1/21,... proved faster than any power decay of the tail intersection in the restarted plane via fixed depth estimates. It suffices to bound the product of successive tuning expansions polynomially along a subsequence. Mathlib HolderOnWith.ediam_image_le and harmonic product bounds are compatible. No exchange of depth limits. Next test the one-step expansion question.
 
 **Version 129.** Separated choosing denominators from selecting levels. With infinitely many free positions a half contraction of classical copies can be forced by continuity after any prefix. Checked Schleicher on tuning, Kapiamba, Tau Ceti, Mathlib and GitHub. Next treat the prescribed linear itinerary by restarting at late levels. No unconditional MLC.

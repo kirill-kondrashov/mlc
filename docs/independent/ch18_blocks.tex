@@ -1867,3 +1867,68 @@ tested at one fixed $n$. We have no justification for exchanging
 these limits. The conclusion sought here concerns classical copies,
 which suffice for the fiber argument. It does not assert shrinkage
 of the full limbs.
+
+\subsection{Blocks selected directly from the construction}\label{ssec:finitewindows}
+\begin{proposition}[Finite continuations, \stP{} using \stD{} inputs]\label{prop:restartlower}
+For each fixed $m\ge1$ one has
+\[
+ \diam X_{n,m}\asymp_m (n+20)^{-2m-1},\qquad
+ R_{n,m}\asymp_m n^{-2}\quad(n\to\infty).
+\]
+In particular there is a nondecreasing integer function $h(n)\to\infty$
+such that $R_{n,m}\le1/n$ simultaneously for $1\le m\le h(n)$
+for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+The upper estimate for the copy is Theorem~\ref{thm:restart}.
+For the lower estimate we need two points in the copy itself.
+Use the finite tower charts of \cite[Proposition 5.1(2),(3)]{Kap4}.
+We use one extra level so that the component parameterized by
+the chart is the main component of the desired copy.
+
+Start with $Q_0$, take one upper renormalization at zero and
+then $m$ lower renormalizations at zero of the reflected preceding
+maps. These are the zero-rotation choices in \cite[\S\S2,5]{Kap4}.
+Put $k_i=n+19+i$ for $1\le i\le m$ and fix a further integer
+$k_{m+1}=K$ above the threshold for this fixed tower. Then
+$\sigma=(k_1,\ldots,k_m,K)$ is admissible for all large $n$.
+The first upper step gives the empty prefix and rotation $1/k_1$
+since the empty continued fraction has signature $+1$.
+At each subsequent step the last case in part (2) appends the
+current rotation to the prefix and gives the next rotation $1/k_i$.
+Thus the prefix has depth $m$, precisely the desired combinatorics,
+and weight $P=\prod_{i=1}^m k_i^2$.
+
+Let $\nu$ be the resulting chart in the logarithmic plane.
+By part (2) its attracting half-disc maps into the main hyperbolic
+component of the prefix. Choose $z$ on the imaginary axis in that
+half-disc with $|z|=1/2$. The value $\nu(0)$ is on the boundary
+by continuity, and $\nu(z)$ is inside. Both project into $X_{n,m}$.
+Part (3) and \cite[(2)]{Kap4} give
+\[
+ |\nu(z)-\nu(0)|\ge
+ \frac{2^{-m}}{P}\left|\frac{1}{K-z}-\frac1K\right|
+ \ge c_m (n+20)^{-2m},\qquad c_m>0 .
+\]
+The two points lie in the same first logarithmic limb at
+$1/r$, $r=n+20$. On the joining segment
+$\Pi'(\alpha)=\Pi'(1/r)+O(r^{-2})$ by the first-limb estimate
+and boundedness of $\Pi''$ near zero. As
+$|\Pi'(1/r)|=2\pi\sin(\pi/r)\asymp r^{-1}$,
+integration, subtracting the constant derivative first, gives
+the required lower bound after projection.
+Dividing the estimates at $(n-1,m+1)$ and $(n,m)$ proves the
+ratio assertion.
+For each $l$ choose a strictly increasing threshold $n_l$ beyond
+which $R_{n,m}\le1/n$ for $1\le m\le l$, and take
+$h(n)=\max\{l:n_l\le n\}$, with zero for the empty set.
+\end{proof}
+
+This selection is internal to the prescribed itinerary. It controls
+a growing range of finite continuations. If $X_0$ were nondegenerate,
+then for every $C>0$ there would be infinitely many $n$ with both
+$R_{n,h(n)}\le1/n$ and $R_{n,m}>1+C/n$ for all sufficiently large
+$m$ by Corollary~\ref{cor:restart}. In particular the ratio would
+have to increase by a factor exceeding $n$ between the selected
+window and the deep continuations. Nesting separately decreases the
+numerator and denominator and does not exclude such an increase.
