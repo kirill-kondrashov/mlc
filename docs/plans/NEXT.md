@@ -6,7 +6,7 @@
 
 **Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
 
-**Expert request (v162).** QUESTION_MLC.md now states the assumptions, target, explicit group maps, moving disc and sorted product estimates, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v163).** QUESTION_MLC.md now states the assumptions, target, Sobolev extension problem, energy obstruction and first moment identity, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 163.** The expert did not prove sorted tail decay. Lemma 15.18 eliminates invariant coefficients at the boundary with empty filled-set interior. Theorem 15.19 proves rigidity for exterior extensions bounded in W1p for any fixed 1 < p <= 2. Corollary 15.20 proves uniform divergence of the first moment for separated pairs. Searched Tau Ceti, Mathlib, Mlc and GitHub Lean for invariant Beltrami coefficients, Sobolev compactness, slicing and Jacobian signs. Found FIllLineField on area and WV2Rigid on conditional rigidity, no matching exterior theorem. Reused the deformation in Lemma 13.5. Seek actual subquadratic energy bounds on the shrinking equipotential interiors. No decay of sorted tails or intermediate lifts needed. Independent MLC still open here.
 
