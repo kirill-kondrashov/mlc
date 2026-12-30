@@ -3232,3 +3232,73 @@ the $A_k$. These finite tests do not guarantee that the radii
 are large relative to the child diameters. The converse concerns
 a simple nonzero orbit on the closed disc, which is stronger than
 mere continuation of its log multiplier.
+
+\subsection{Which collisions actually obstruct the multiplier?}\label{ssec:multsheet}
+Even a collision on the chosen orbit can give a false obstruction.
+For a period-two parent the orbit points solve $z^2+z+c+1=0$.
+They collide at $-3/4$, but their multiplier is $4(c+1)$.
+At $p=-1+\xi/4$ the log multiplier is $\log(1+4h/\xi)$.
+Its Taylor radius is $1/4$ and $\Gamma=4$, since the normalized
+coefficient roots are $4k^{-1/(k-1)}$. Meanwhile $|p+3/4|$
+tends to zero as $\xi\to1$ along the unit circle.
+
+Let $P(c,w)$ be the product of the distinct monic irreducible
+factors of the multiplier resultant in Theorem~\ref{thm:taylortail}
+over $\mathbb C[c,w]$. The factors can be made monic in $w$
+since their leading coefficients multiply to one. Let $E$ be the
+zero set in the parameter plane of
+\[
+ P(c,0)\operatorname{disc}_w P(c,w).
+\]
+It is finite. The discriminant is nonzero as a polynomial by
+squarefreeness in characteristic zero, and a zero multiplier
+requires $f_c^n(0)=0$, a nonzero polynomial condition.
+
+\begin{proposition}[Testing a single multiplier branch, \stP{}]\label{prop:multsheet}
+The Taylor radius $R_*$ of $L$ is the first distance from $p$
+to a point of $E$ at which the following disc test fails upon
+including that distance. For a disc $B(p,R)$ start at a regular
+base point near $p$ on the chosen germ $w=\xi e^L$.
+\begin{enumerate}
+\item In the disc punctured at $E$, continuation around each
+member of a generating system of based loops must fix this root.
+\item At each puncture the resulting branch must have nonzero
+limit.
+\end{enumerate}
+Only finitely many radii and loop permutations need be considered.
+For every $\epsilon>0$ take $R=R_*$ in Theorem~\ref{thm:taylortail}
+and choose $K\ge2$ with $(1+\epsilon)^K\ge A$. Then
+\[
+ G=\max\{1/R_*,\Gamma^{[K]}\}
+ \quad\text{satisfies}\quad
+ G\le\Gamma\le(1+\epsilon)G .
+\]
+\end{proposition}
+\begin{proof}
+Off $E$ the roots give a finite covering by the implicit function
+theorem and monicity. The punctured disc has generators given by
+loops around its finitely many punctures with suitable connecting
+arcs. The first test gives a single-valued holomorphic branch.
+Near a puncture the roots stay bounded by monicity and boundedness
+of the coefficients. Removable singularities give the limits in
+the second test. If none vanishes, a logarithm of $w/\xi$ on the
+disc exists and agrees with $L$ after normalization at $p$.
+Conversely an extension of $L$ gives both tests. This also handles
+$p\in E$ by starting in the original germ off $E$.
+Between successive distances the punctures do not change and the
+inclusion of punctured discs induces an isomorphism on fundamental
+groups. Test one radius in each interval, including the last
+unbounded interval. If all tests passed, $w$ would be entire,
+nonvanishing and of polynomial growth by the periodic orbit bound
+in Theorem~\ref{thm:taylortail}. It would be constant, contradicting
+$L'(p)\ne0$. Thus the first failure gives the stated finite radius.
+The Taylor series converges on the open disc of that radius.
+The root formula for its convergence radius gives
+$\limsup_k |A_k/A_1|^{1/(k-1)}=1/R_*$. Apply
+Theorem~\ref{thm:taylortail} for the upper estimate.
+\end{proof}
+For instance taking $\epsilon=1$ replaces every dyadic sum of
+$(D_j\Gamma_j)^{-2}$ by the sum with $G_j$ within a factor four.
+This concerns the number of branch tests and Taylor orders at
+one fixed level. It gives no efficient complexity bound, no
+estimate of $D_j$, and no uniform lower bound on the block sums.

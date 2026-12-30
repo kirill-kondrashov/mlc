@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now concerns the series of inverse squared normalized Smale gamma values in Proposition 18.57. The fixed exit and pointwise tests remain alternatives.
 
+**Version 154.** Distinguished cycle collisions from true multiplier obstructions by a period-two example. Used the squarefree multiplier resultant, monodromy and removable singularities to characterize the log radius and approximate gamma up to any fixed factor by finitely many orders per level. Tau Ceti HolomorphicSheaf and Mathlib monodromy_theorem and RemovableSingularity cover the analytic background. Next seek block control of the two finite-level quantities. Paper only.
+
 **Version 153.** Proved a finite polynomial contraction test for one simple nonzero cycle, including a converse on a closed disc and constant trial data. Used the Banach contraction principle as in Mathlib ContractingWith. Next test scale loss in R_j/D_j and seek a dyadic lower bound. No uniform assertion for the linear itinerary. Paper only.
 
 **Version 152.** Reviewed the new expert answer. Proved a finite Taylor tail estimate on any log multiplier continuation disc by the periodic orbit resultant and Fourier coefficients. Checked Tau Ceti Log.Deriv, Mathlib Complex.borelCaratheodory_zero and GitHub Lean searches for univalent multiplier coefficients. The coefficient version uses a direct Fourier integral. Next certify a disc for the selected orbit without excluding unrelated collisions. Paper only.
