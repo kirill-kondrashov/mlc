@@ -1268,3 +1268,68 @@ radians, by cross multiplication. Corollary~\ref{cor:firstsector}
 bounds the mass of \emph{any} $O(q^2)$ terms there by $O(1/q)$.
 These rays approach the first cusp. They do not constitute a sequence
 of test domains at a common core parameter.
+
+\subsection{Question for a specialist in complex dynamics}\label{ssec:signed}
+The effective count is a sufficient test. Its divergence is unresolved
+for the required sides, and the scalar examples show why we set it
+aside. The following question keeps the directions of the displacements.
+It does not require the return asymptotics of Section~\ref{ssec:passage}.
+
+Write $x_k(y)=Z(2^{-k}+iy)$ and $\Delta_k(y)=x_{k+1}(y)-x_k(y)$.
+For $k\ge4$ let $g(k)=k\log k\,(\log\log k)^2$ as before. Use a
+new set of indices $I(y)=\{k\ge4:|\Delta_k(y)|>1/g(k)\}$.
+For a test domain set
+\[
+ R(U,q)=\max_{y\in Y(U)}\sup_{m\ge q}
+ \left|\sum_{\substack{q\le k<m\\ k\in I(y)}}\Delta_k(y)\right|.
+\]
+For a fixed rational side $I(y)$ is finite by
+Theorem~\ref{thm:individual} and the length estimate in the proof
+of \eqref{eq:side_bound}. The next equivalence does not need this fact.
+
+\paragraph{Open question.}
+Can the geometry of successive dynamical returns rule out a fixed
+$\epsilon>0$ and a single remaining core parameter at which every
+sufficiently large copy and every associated test domain admit a
+side and a finite partial sum above of modulus at least $\epsilon$?
+In particular, is there a return estimate controlling these partial
+sums uniformly through changes of the satellite denominator and the
+preperiod of a graph angle?
+
+\begin{theorem}[Displacement criterion, \stP]\label{thm:signed}
+MLC is equivalent to the following assertion. At each core parameter
+there are test domains for periods $q_j\to\infty$ with
+\begin{equation}\label{eq:signed}
+ R(U_j,q_j)\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $W(U,q)=\max_{y\in Y(U)}\sup_{m\ge q}|x_m(y)-x_q(y)|$.
+Telescoping and the integral test give
+\[
+ |R(U,q)-W(U,q)|\le \sum_{k\ge q}1/g(k)
+ \le 1/g(q)+1/\log\log q .
+\]
+By \lean{psiMExtends_of_locallyConnected}, MLC gives a continuous
+extension of the inverse exterior map to the unit circle. Uniform
+continuity on the closed annulus of radii $1$ and $e$ gives
+$W(U,q)\to0$ uniformly in the choice of sides.
+
+Conversely, for $0<t\le h_q$ choose $m\ge q$ with
+$h_m/2\le t\le h_m$. Lemma~\ref{lem:one_escape_band} with $L=1$
+bounds $|Z(t+iy)-x_m(y)|$ by $C_1\sqrt{e_m}$. Hence each exterior
+side lies within $W(U,q)+C_1\sup_{m\ge q}\sqrt{e_m}$ of its top.
+Using the two cap centres and the projection argument of
+\eqref{eq:side_bound} gives
+\[
+ \diam K\le4\left(C_{4\pi}\sqrt{e_q}+W(U,q)
+             +C_1\sup_{m\ge q}\sqrt{e_m}\right).
+\]
+Since $\sum_m e_m<\infty$, \eqref{eq:signed} gives arbitrarily
+small copies at the parameter. Apply the small-copy criterion and
+the gap result outside the core.
+\end{proof}
+A bound on the final sum alone could miss a large intermediate
+excursion. The supremum over finite partial sums is essential to
+this proof. The equivalence isolates the dynamical question and
+does not establish \eqref{eq:signed}.
