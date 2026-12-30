@@ -4,7 +4,9 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now asks for one exit path at each selected level. The older pointwise test remains an alternative. Next investigate the quantitative bound in version 148.
+**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now concerns the series of inverse squared normalized Smale gamma values in Proposition 18.57. The fixed exit and pointwise tests remain alternatives.
+
+**Version 151.** Corrected the ICM title and page range after checking Smale’s bibliography. The public expert question now seeks divergence without a rate, in forward multiplier coordinates. Next seek an all-orders majorant from the periodic orbit equation. No proof for linear denominators yet. Paper only.
 
 **Version 150.** Compared the attachment scale with reciprocal Smale gamma of the forward log multiplier by Koebe quarter and Taylor estimates. No local or GitHub Lean match found for Smale gamma and univalence radii. Next estimate all Taylor orders relative to the child diameter for the linear itinerary. Divergence is open. Paper only.
 
