@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 115.** Derived the fixed-ray cancellation limit (4/pi for satellite, 1 for primitive) and unbounded ungrouped satellite cancellation. Used local Kapiamba Propositions 2.1, 2.11 and 2.20, compared Ray/Dynamics/Parabolic.lean. New count criterion J E_q -> 0. Next audit the local passage and bound marked indices uniformly for moving sides using return geometry. Paper only. No unconditional MLC.
+
 **Version 114.** Grouped derivative products by q. Cancellation below 1.17 on the short sample, above 1.188 on a deeper period-two example. Next prove the full-return cancellation limit using the local Lavaurs passage. Paper only.
 
 **Version 113.** Measured cancellation of derivative products at 1630 moving parameters. Searched Tau Ceti, Mathlib, Ray and GitHub for quadratic iterate derivatives. Avila Appendix A has the chain rule identity. Proved product transfer via Schwarz. Next group by return times and compare cancellation on the same samples. Paper only.

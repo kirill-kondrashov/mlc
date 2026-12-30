@@ -774,3 +774,196 @@ The upper bound $1.17$ fails on longer windows. For the angle
 $1/3$ in turns the interval at $k=128$ gives
 $1.188<H_2<1.205$ by the same method
 (\path{scripts/side_longreturn.py}, \path{docs/experiments/side_longreturn.csv}).
+
+\subsection{Cancellation through a parabolic passage}\label{ssec:passage}
+\begin{theorem}[Full-return cancellation, \stP{} using \stD{} inputs]\label{thm:phaseprofile}
+Fix a periodic angle of exact period $P=rb$ in the notation of
+Section~\ref{ssec:individual}. Then
+\[
+ \lim_{k\to\infty}H_P=
+ \begin{cases}4/\pi& b>1,\\ 1&b=1.\end{cases}
+ \qquad
+ H\asymp_y k^{1/b}\quad(b>1).
+\]
+In particular even on a single satellite ray the ungrouped
+cancellation factor is unbounded.
+\end{theorem}
+\begin{proof}
+\emph{Local passage.}
+Work on one residue class of $k$ modulo $P$. Write $N$ for the
+number of full returns in \eqref{eq:ray_transit}, reserving $n=k+5$
+for the escape index. Thus $n=NP+O_y(1)$ and the parameter
+$c=x_y(h_k)$ corresponds to $\alpha=(N-\delta_N)^{-1}$ with bounded
+convergent $\delta_N$. We use the local version of the transit
+input in Section~\ref{ssec:individual}. Take the germ $f_c^r$
+on a small neighbourhood of its moving fixed point where it is
+univalent. Choose the entrance deep in the attracting petal and
+the exit deep in the adjacent repelling petal by increasing $\ell$
+and reducing the outgoing potential as in that section.
+The passage stays in this local domain by
+\cite[Propositions 2.11 and 2.20]{Kap22} applied to the restricted
+maps, with the incoming compact set in section zero and the outgoing
+compact set in the local inverse coordinate. In particular the
+negative iterates from the exit use the local inverse.
+We can align the entrance index $a$ with a multiple of $P$ by
+advancing both ends by the same bounded number of steps, working
+at the corresponding point of the orbit. These steps are locally
+univalent since the cycle avoids zero. Take the exit sufficiently
+early to leave these steps before escape. The indices outside
+$[a,a+NP]$ have bounded total length. The two endpoints converge
+to noncentral points in the respective petals.
+
+Put $G_c=f_c^P$, let $z_c$ be the moving cycle point and write
+$x_j=F_{a+jP}(c)=z_c+z_j$ for $0\le j\le N$. With $A\ne0$ we have
+\[
+ G_c(z_c+z)-z_c=\lambda z+Az^{b+1}
+       +O(|z|^{b+2}+N^{-1}|z|^2),\qquad
+ \lambda=1+\frac{\omega}{bN}+O(N^{-2}),\quad
+ \omega=\pm2\pi i .
+\]
+Indeed the germ at the limit has multiplicity $b+1$, its coefficients
+vary holomorphically in $\alpha$, and the multiplier of the $r$-return
+is $\exp(2\pi i\mu^\pm_{p/b}(\alpha))$ with
+$(\mu^\pm_{p/b})'(0)=\pm1/b^2$ by \cite[Proposition 2.1]{Kap22}.
+
+\emph{Positions in the passage.}
+Set $w_j=-1/(bAz_j^b)$ and $m_j=1+\min(j,N-j)$.
+We claim
+\begin{equation}\label{eq:passageposition}
+ |w_j|\asymp_y m_j,\qquad
+ \frac{w_j}{N}=\frac{1-e^{-\omega j/N}}{\omega}+o(1)
+\end{equation}
+uniformly in $j$. For clarity the recursion while $|w_j|$ is large is
+\[
+ w_{j+1}=\lambda^{-b}w_j+1+
+ O\left(|w_j|^{-1/b}+N^{-1}(1+|w_j|^{1-1/b})\right).
+\]
+This follows by expanding the inverse $b$-th power. The inverse
+germ has the same estimate with multiplier $\lambda^b$ and step
+$-1$. The endpoints can be chosen with large positive real parts
+of $w_0,-w_N$ respectively, with imaginary parts at most half those
+real parts in modulus, by the petal asymptotics.
+For $j\le\eta N$ with $\eta>0$ small one has
+$|w_j-(w_0+j)|\le j/2$. Indeed under this bound through step $j$,
+$|w_j|\asymp |w_0|+j$, and the departure of the next increment
+from one is bounded by
+$C(|w_0|^{-1/b}+(1+|w_0|+j)/N)<1/2$
+by the choices of endpoint, $\eta$ and then $N$.
+The backward argument gives the other end.
+On the entrance segment the sum of the displayed recursion errors
+is $o(N)$ by these bounds. Powers of $\lambda^{-b}$ through $N$
+are bounded, so the geometric sum gives the second assertion there.
+On $\eta\le j/N\le1-\eta$ the proposed limit has modulus bounded
+below by some $d>0$. Up to a first deviation of $d/2$ in the scaled
+coordinate, $|w_j|\asymp N$ and the accumulated error is
+$O(N^{1-1/b}+1)=o(N)$. This excludes such a deviation.
+The inverse geometric sum at the exit gives the same limit since
+$e^{-\omega}=1$. This proves \eqref{eq:passageposition}.
+
+\emph{Displacement estimates.}
+Let $D(x)=G_c(x)-x$, $D_j=D(x_j)$ and
+$Q_j=(f_c^{n-a-jP})'(x_j)$. Then
+\[
+ |D_j|\asymp_y m_j^{-1-1/b}.
+\]
+Indeed $D_j/z_j=\lambda-1-1/(bw_j)+
+O(|z_j|^{b+1}+N^{-1}|z_j|)$. Near the ends the reciprocal term
+dominates by taking $\eta$ small and the endpoints deep. In the
+interior $N D_j/z_j$ tends uniformly, at $s=j/N$, to
+\[
+ \frac1b\left(\omega-\frac{\omega}{1-e^{-\omega s}}\right),
+\]
+which never vanishes there. Taylor's formula and local univalence give
+\[
+ \frac{Q_{j+1}D_{j+1}}{Q_jD_j}
+ =\frac{D(G_c(x_j))}{G_c'(x_j)D_j}=1+O(|D_j|).
+\]
+The bounded exit segment has derivative bounded above and away
+from zero since its limiting initial point escapes at $c_0$.
+Hence $|Q_N D_N|\asymp_y1$. All relative errors can be made
+smaller than $1/2$ and their sum is bounded since $1+1/b>1$.
+Consequently $|Q_jD_j|\asymp_y1$. With
+$C_N=Q_{\lfloor N/2\rfloor}D_{\lfloor N/2\rfloor}$,
+$Q_jD_j/C_N\to1$ uniformly on compact subintervals of $0<s<1$,
+by summing only the intervening errors.
+
+\emph{Return contributions.}
+The complex contribution at step $j$ is
+$T_j=Q_{j+1}(\partial_c G_c)(x_j)$.
+For $b>1$ the cycle point depends holomorphically on $c$.
+Differentiating $G_c(z_c)=z_c$ and $G_c'(z_c)=\lambda$ gives
+\[
+ (\partial_c G_c)(x_j)=O(N^{-1})+(B+o(1))z_j+O(z_j^2),
+ \qquad B=\lambda'(c_0)\ne0,
+\]
+since $G_{c_0}''(z_{c_0})=0$ and the multiplier is a local coordinate.
+For $b=1$ the limiting constant $B=(\partial_c G_{c_0})(z_{c_0})$
+is nonzero. Indeed $z_c-z_{c_0}$ has nonzero linear term in
+$\alpha$ by the multiplier expansion and $G_{c_0}''(z_{c_0})=2A$,
+whereas $c-c_0$ has order two. The quadratic term of the fixed
+point equation forces $B\ne0$.
+
+Thus $|T_j|\le C_y m_j^d$ with $d=1$ for $b>1$ and $d=2$ otherwise.
+Since $Q_{j+1}=Q_j/G_c'(x_j)$, substitution of
+\eqref{eq:passageposition} gives on compact interior subintervals
+\[
+ \frac{T_j}{C_N N^d}=
+ \begin{cases}
+ (bB/\omega)(1-e^{\omega s})+o(1)& b>1,\\
+ (AB/\omega^2)(2\cos(2\pi s)-2)+o(1)& b=1 .
+ \end{cases}
+\]
+The omitted entrance and exit groups are bounded since $Q_0$
+is bounded and both outside segments have bounded length.
+After division by $N^{d+1}$ the end portions of relative length
+$\eta$ cost $O_y(\eta^{d+1})$ in the limit. Hence the ratio
+of the absolute sum to the modulus of the complex sum tends to
+the integral of the modulus of the profile divided by the modulus
+of its integral. For $b>1$ this is
+$\int_0^1 2\sin(\pi s)\,ds=4/\pi$. For $b=1$ the profile has
+constant argument. Finally the ungrouped mass in each return is
+comparable to $|Q_{j+1}|$ since the last term equals $Q_{j+1}$
+and the other finitely many internal factors are bounded.
+Its sum is comparable to $N^{2+1/b}$, whereas for $b>1$ the
+modulus of the complex sum is comparable to $N^2$.
+There are only finitely many residues, which proves the assertions.
+\end{proof}
+
+\begin{corollary}[Exceptional indices for the return test, \stP{} using \stD{} inputs]\label{cor:returncount}
+For $k\ge q\ge4$ put $g(k)=k\log k\,(\log\log k)^2$.
+On a periodic side take $p=P$ equal to its exact angle period.
+On a strictly preperiodic side take $p=n-\lfloor\sqrt n\rfloor$.
+Mark $k$ if
+\[
+ H_p>13/10\qquad\text{or}\qquad V_p<g(k).
+\]
+Let $J_y(q)$ count the marked indices on a rational side. This count is finite. Taking the maximum $J$ over all sides gives
+\[
+ T(U,q)\le\sqrt{J E_q}+\frac{13}{10}
+ \left(\frac1{g(q)}+\frac1{\log\log q}\right).
+\]
+Thus $J E_q\to0$ on suitable domains at each core parameter
+would suffice for MLC.
+\end{corollary}
+\begin{proof}
+On periodic sides use Theorem~\ref{thm:phaseprofile} and
+$4/\pi<13/10$. For strictly preperiodic sides the last group has
+length $\lfloor\sqrt n\rfloor$. Its modulus is $O(\exp(C\sqrt n))$
+since the orbit up to escape is uniformly bounded as in
+Lemma~\ref{lem:prodtransfer} (the potential bound at the exact
+parameter is 16 for every $k$). The first group equals the full
+derivative minus this last contribution. The full derivative grows
+at least exponentially by Theorem~\ref{thm:individual}, so $H_p\to1$.
+On both types $V_p\ge |F'_n|\ge c_y k^2$ eventually by that theorem.
+This proves finiteness. Apply Cauchy--Schwarz to the marked terms
+on one side using \eqref{eq:side_squares}. The other terms are bounded
+by $13/(10g(k))$. Integrate the decreasing majorant from $q$ to
+infinity and include the first term. Now use
+Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+The limit of the cancellation factor has an absolute gap below
+$13/10$. The onset of the estimate, the passage neighbourhoods
+and the growth constant for $V_p$ still depend on the ray.
+The corollary permits scattered exceptional indices arbitrarily
+far along the ray. No bound on their number uniform enough to give
+$J E_q\to0$ has been proved.
