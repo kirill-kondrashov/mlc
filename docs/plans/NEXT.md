@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 138.** Derived an exponential diameter bound by summation by parts using disjoint component areas, following the area observation after Dudko Conjecture 1.2. Logarithmic growth with coefficient b gives exponent 2b. Checked Tau Ceti and Mathlib for Koebe growth and conformal area, GitHub Lean searches found Brennan integral means, local FKoebeDistortion has norm_le. Next quantify the clearance needed for inverse multipliers. Paper only.
+
 **Version 137.** Updated the specialist question and Section 1.5. Proposition 18.42 proves the finite packing inequality for conformal radii, using local MLC.Foundations.Koebe.koebe_quarter. Tau Ceti and Mathlib searches for Koebe quarter and conformalRadius and a GitHub Lean search including girving/ray yielded no tuning radius series test. Next investigate divergence on successive levels of the linear itinerary. No assertion of divergence or full core coverage. Paper only.
 
 **Version 136.** Proved a signed endpoint test with independently chosen continuation depths, using PLY for mixed classical nests and fixed-depth decay for the linear itinerary. Checked Dudko Question 3.1 and Conjecture 3.6. Tau Ceti QuasiPeriodic holonomy concerns flat bundles. Mathlib Finset.sum_range_sub handles telescoping. GitHub Lean searches for Mandelbrot tuning holonomy and diameter found no endpoint estimate. Next seek a geometric bound comparing the two endpoints, first at dyadic positions. The estimate and coverage of the full core remain open. Paper only.

@@ -2271,3 +2271,43 @@ on $r_n/D_n$ along a subsequence would suffice. Even
 $r_{n_j}/D_{n_j}\ge b/\sqrt{j}$ for some $b>0$ would suffice
 by the harmonic series. Divergence remains open here, and convergence
 alone would not imply a nontrivial fiber.
+
+\subsection{The rate from relative component areas}
+The area argument following \cite[Conjecture 1.2]{Dud25} suggests
+using the whole area of the component. This also avoids any
+assumption about the position of its center. Put
+\[
+ S_N=\sum_{n=1}^N (r_n/D_n)^2,\qquad
+ A_N^{H}=\sum_{n=1}^N\frac{\area(H_n)}{\pi D_n^2}.
+\]
+\begin{proposition}[A rate for the radius test, \stP{} using \stD{} inputs]\label{prop:radiusrate}
+For every $N$,
+\[
+ S_N\le A_N^{H}\le \frac14+\frac12\log(D_1/D_N),
+ \qquad D_N\le\sqrt e\, D_1 \exp(-2A_N^{H}).
+\]
+In particular $S_N\ge b\log N-O(1)$ for some $b>0$ implies
+$D_N=O(N^{-2b})$. Divergence of $A_N^{H}$ alone suffices for
+triviality of the fiber.
+\end{proposition}
+\begin{proof}
+Change of variables and the submean inequality for $|\phi_n'|^2$
+on discs of radii tending to one give
+$\area(H_n)=\int_{\mathbb{D}}|\phi_n'|^2\,dA\ge\pi r_n^2$.
+For fixed $N$ put $B_j=\sum_{n=j}^N\area(H_n)/\pi$.
+The components in this tail are disjoint subsets of $M_j$, hence
+$B_j\le D_j^2/4$ by the planar isodiametric inequality.
+Summation by parts gives
+\[
+ A_N^{H}=\frac{B_1}{D_1^2}
+ +\sum_{j=2}^N B_j\left(\frac1{D_j^2}-\frac1{D_{j-1}^2}\right)
+ \le\frac14\left(1+\sum_{j=2}^N
+ \left(1-\frac{D_j^2}{D_{j-1}^2}\right)\right).
+\]
+Apply $1-x\le-\log x$ and telescope. Exponentiating gives the
+diameter bound. Use Proposition~\ref{prop:transfer} as before.
+\end{proof}
+This proves the implication only. A logarithmic lower bound is
+stronger than divergence. Even under the proposed logarithmic
+bound, the resulting power majorant is summable only for $b>1/2$.
+No such restriction on $b$ is needed for shrinking.
