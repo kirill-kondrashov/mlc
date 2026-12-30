@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 125.** Fixed the parent at period two and varied only the angle 1/q. Derived explicit normal and tangential bounds from the period-two Yoccoz disc in Levin and nonattraction. Searched Tau Ceti, Mathlib, GitHub and Mlc/Research/YoccozInequality.lean. Kapiamba main-cardioid results do not directly identify this limb. Next isolate one real phase estimate for the specialist. Paper only.
+
 **Version 124.** Reframed docs/plans/QUESTION_MLC.md around one gap on a transverse strip. One copy, finite depth and common escape time suffice, with no bound on ray excursions. Next try to force a gap at a cofinal change of type by dynamical geometry. No assumption that all remaining parameters have unbounded period ratios. MLC still open here. Paper only.
 
 **Version 123.** New transverse segment criterion at unresolved core parameters. Any cofinal sequence of changes suffices. Checked Mathlib compact finite intersection, Tau Ceti, GitHub, and existing Section 15 cofinality. Large ray excursions are allowed. Next sharpen the local obstruction and update the expert question. Paper only.

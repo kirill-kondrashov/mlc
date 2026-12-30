@@ -1467,3 +1467,78 @@ There is no required lower bound on the measure of the gap.
 For each fixed graph and depth the test only asks that one transverse
 segment meet the closed piece exclusively at points escaping by a
 common finite time. This allows crossings by exterior rays.
+
+\subsection{One satellite step with one integer parameter}\label{ssec:periodtwo}
+To separate a local analytic issue from the choice of a sequence
+of cuts, fix the period-two component $H$ centred at $-1$.
+Let $L_q$ be its closed limb of internal angle $1/q$, including
+the root $c_q=-1+\exp(2\pi i/q)/4$. Only $q$ varies.
+Indeed the two-cycle solves $z^2+z+c+1=0$ and has multiplier
+$\rho=4(c+1)$. Write $w=\log\rho$ on the limb with
+$w(c_q)=2\pi i/q$.
+
+\begin{proposition}[A finite bound at period two, \stP{} using \stD{} input]\label{prop:periodtwo}
+For every integer $q\ge20$ and every $c\in L_q$,
+\[
+ 0\le \Ree w\le 120/q^2,\qquad
+ |w-2\pi i/q|\le 19/q^{3/2},\qquad |c-c_q|\le 6/q^{3/2}.
+\]
+\end{proposition}
+\begin{proof}
+Use the closed Yoccoz disc for a limb of a period-two component
+\cite[Appendix, Yoccoz circle preceding Lemma 0.2]{Lev11}.
+In the indicated logarithmic lift it gives
+\[
+ |w-2\pi i/q|^2\le (4\log 2/q)\Ree w .
+\]
+Thus $0\le\Ree w\le4\log 2/q$ and $|w|<(2\pi+4)/q$,
+in fact $|w|\le(2\pi+4\log 2)/q<10/q$.
+For $u=e^w-1$ integration on the segment from zero to $w$ gives
+$|u|\le e^{\Ree w}|w|<12/q<1$.
+
+The nearby fixed point has multiplier $-1+\delta$, where
+$\delta=2-\sqrt{4-u}$ with the square root of positive real part.
+In fact $u=4\delta-\delta^2$ by the fixed point equation.
+Since $\Ree\sqrt{4-u}\ge\sqrt3$, one has $|\delta|\le |u|/3$.
+The limb is disjoint from the open main cardioid. Thus the fixed
+point is nonattracting, giving $2\Ree\delta\le|\delta|^2$.
+Consequently
+\[
+ \Ree u\le3|\delta|^2\le |u|^2/3,\qquad
+ \Ree w=\tfrac12\log(1+2\Ree u+|u|^2)
+ \le\tfrac56|u|^2\le120/q^2 .
+\]
+The disc now gives the second bound. Integrate the exponential
+from $2\pi i/q$ to $w$ and divide by four for the last bound.
+\end{proof}
+
+\paragraph{One real quantity left to estimate.}
+For each $q\ge20$ put
+\[
+ T_q=\max_{c\in L_q}\left|\Ree\frac{2\pi i}{w(c)}-q\right|.
+\]
+Is $T_q$ bounded by a constant independent of $q$?
+The imaginary part of $2\pi i/w$ is already bounded since
+$|w|\ge(2\pi-2\log 2)/q$ by the disc and
+$\Ree w\le120/q^2$. As $|w|\asymp1/q$, the identity
+\[
+ \left|\frac{2\pi i}{w}-q\right|
+ =\frac{q}{|w|}|w-2\pi i/q|
+\]
+shows that the proposed bound is equivalent to
+$|\Imm w-2\pi/q|=O(q^{-2})$ on the limb. It would put the
+whole limb within $O(q^{-2})$ of its root in the parameter plane.
+
+\paragraph{Why the two elementary inequalities stop here.}
+For large $q$ the numbers
+$w_q=q^{-2}+i(2\pi/q+q^{-3/2})$ satisfy the displayed disc
+inequality, since $1+1/q<4\log 2$. They also give
+$\Ree(e^{w_q}-1)=(1-2\pi^2)q^{-2}+o(q^{-2})<0$,
+so the corresponding parameters have real part less than $-3/4$
+and are outside the open main cardioid. Indeed on that cardioid
+$c=\lambda/2-\lambda^2/4$ with $|\lambda|<1$.
+Yet the angular error is $q^{-3/2}$. These numbers test only the
+two constraints. Membership in $L_q$ is not asserted.
+A bound for this fixed parent would still require a transfer
+argument for changing parent components before it could address
+\eqref{eq:strip} in general.
