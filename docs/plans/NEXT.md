@@ -4,7 +4,7 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question links to the public progress report and preprint. Keep both links in future questions as specified in AGENTS.md. The mathematical next step remains the one in version 141.
+**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. Next investigate the quantitative bound in version 145.
 
 **Version 145.** Proved qualitative continuation to each fiber point outside a countable set at every level using Levin sections 2.1 and 4.2. Gave an explicit sufficient distortion sum for chains of local inverses. Tau Ceti, Mathlib and GitHub Lean searches for univalent chains and multiplier continuation found no matching theorem. Used local FKoebeDistortion norm_le and norm_deriv_le. Next provide readable proof links and ask about quantitative control of the sum for linear denominators. Paper only.
 
