@@ -2835,3 +2835,76 @@ throughout, the upper integral is at most
 $C_x(e^{4Q}-1)/4$, so $Q\le(\log j)/8+O_x(1)$ on those paths
 also suffices. None of these growth bounds is established here
 for the linear itinerary.
+
+\subsection{Direct displacement along a lifted path}\label{ssec:directlift}
+The upper estimate in Theorem~\ref{thm:liftlength} pays separately
+for growth of the disc radius and for distortion. For the projection
+argument we can instead estimate the displacement itself. Write $f$
+for the current univalent germ along the path and put
+\[
+ P=f''/f',\qquad S=P'-P^2/2,\qquad
+ \beta=\sqrt{13},\qquad b=\beta-1 .
+\]
+Here primes are complex derivatives in the logarithmic coordinate.
+The symbols $P,S$ in this subsection denote the pre-Schwarzian and
+Schwarzian derivatives.
+
+\begin{theorem}[Direct displacement, \stP{} using \stD{} inputs]\label{thm:directlift}
+For every path of Section~\ref{ssec:liftlength} at level $j$,
+\[
+ |x-p_j|\le \frac{4}{b\beta}
+ \sqrt{\frac{729}{2\pi}\area(W_j)}\,(e^{\beta Q}-1).
+\]
+Consequently it suffices for triviality of the fiber that for each
+$x\in F(c)$ outside a countable set there be levels $J_x$ with
+\[
+ \sum_{j\in J_x}\frac1{j\log j}=\infty,\qquad
+ Q_*(j,x)\le\frac{\log j}{2\sqrt{13}}+O_x(1)
+ \quad(j\in J_x,\ j\ge2).
+\]
+\end{theorem}
+\begin{proof}
+At every point of the path we have $r|P|\le4$ and $r^2|S|\le6$.
+Indeed, normalizing the current disc to the unit disc gives a
+univalent function $g(w)=w+a_2w^2+a_3w^3+\cdots$ with
+$rP=2a_2$ and $r^2 S=6(a_3-a_2^2)$ at its center.
+Use $|a_2|\le2$ (\lean{bieberbach}) and the area theorem
+(\lean{norm_coeff_one_le_one}) on the exterior univalent function
+\[
+ 1/g(1/w)=w-a_2+(a_2^2-a_3)/w+O(w^{-2}).
+\]
+
+Along the path use the positive quantity
+\[
+ H=\frac{r|f'|}{\max(1,r|P|/b)},\qquad
+ H\le r|f'|\le (4/b)H .
+\]
+Its logarithm is absolutely continuous since the continued germs
+agree locally, $f'$ never vanishes and $r$ is positive and
+Lipschitz. Use $q$ from Section~\ref{ssec:liftlength} as parameter,
+so $|dz/dq|=r$ almost everywhere. Where $r|P|\le b$, the logarithmic
+growth rate of $r|f'|$ is at most $1+r|P|\le\beta$, using
+$|d\log r/dq|\le1$. Where $u=r|P|\ge b$, we have
+$H=b|f'/P|$ and hence
+\[
+ \frac{d\log H}{dq}
+ =\Ree\left[\left(\frac P2-\frac S P\right)\frac{dz}{dq}\right]
+ \le \frac u2+\frac6u\le\beta .
+\]
+The last function is convex on $[b,4]$ with endpoint values
+$\beta$ and $7/2$. At equality of the two branches the same bound
+holds almost everywhere by absolute continuity. Thus
+$H(q)\le H(0)e^{\beta q}$. Integrate
+$|df/dq|=r|f'|\le(4/b)H$ from zero to $Q$ and bound
+$H(0)\le r(0)|f'(0)|$ by the initial half-disc area estimate
+of Proposition~\ref{prop:parentarea}.
+
+Take the infimum over paths. The stated threshold gives
+$|x-p_j|\le C_x\sqrt{j\area(W_j)}$ on the selected levels.
+The projection and weighted interval argument at the end of
+Theorem~\ref{thm:chaincost} now applies verbatim.
+\end{proof}
+This improves the sufficient coefficient for the fiber conclusion
+without an upper bound on $r(s)/r(0)$. It gives no improved estimate
+for the discrete cost $B_*$ itself. Establishing the new threshold
+for the linear itinerary remains open here.
