@@ -1932,3 +1932,54 @@ $m$ by Corollary~\ref{cor:restart}. In particular the ratio would
 have to increase by a factor exceeding $n$ between the selected
 window and the deep continuations. Nesting separately decreases the
 numerator and denominator and does not exclude such an increase.
+
+\subsection{A finite test for the cost of restoring the prefix}\label{ssec:restore}
+Write $s_{n,m}=\diam X_{n,m}$. There are two ways to enlarge
+the word. Proposition~\ref{prop:restartlower} also gives
+$s_{n,m+1}/s_{n,m}\asymp_m n^{-2}$ for each fixed $m$.
+By increasing the thresholds in its proof one can arrange that
+this ratio and $R_{n,m}$ are both at most $1/n$ for
+$1\le m\le h(n)$. This gives adjacent contractions in the plane
+after removing $n$ tunings.
+
+For the original plane define a single number for each $N\ge2$,
+using $\log^+ x=\max(0,\log x)$:
+\[
+ A_N=\sum_{i=1}^{N-1}\log^+ R_{i,N-i}.
+\]
+It counts only increases when restoring the tunings of a finite
+word, starting from the last letter.
+
+\begin{corollary}[Finite expansion test, \stP{} using \stD{} inputs]\label{cor:finiteexpansion}
+If $\liminf_{N\to\infty} A_N/\log N<\infty$ then $X_0$ is
+a singleton with trivial fiber. In particular it suffices to find
+a constant $C$ and arbitrarily large $N$ such that
+$R_{i,N-i}\le1+C/i$ for $1\le i<N$.
+\end{corollary}
+\begin{proof}
+Choose an unbounded sequence with $A_N\le B\log N$ and a fixed
+integer $m$ with $2m+1>B$. Telescoping only as far as the last
+$m$ letters gives
+\[
+ s_{0,N}=s_{N-m,m}\prod_{i=1}^{N-m}R_{i,N-i}
+ \le C_m (N-m+20)^{-2m-1}e^{A_N}\longrightarrow0 .
+\]
+Use Proposition~\ref{prop:transfer}. The particular case follows
+by summing $\log(1+C/i)\le C/i$.
+\end{proof}
+If $X_0$ has positive diameter, then $A_N/\log N$ must tend to
+infinity. The last $m$ letters are available for any fixed $m$,
+so there is no prescribed upper limit on the polynomial exponent
+$B$ in this test.
+
+\paragraph{Why the finite windows alone do not prove the test.}
+For a scalar comparison take
+\[
+ s_{n,m}=(n+20)^{-2m-1}+\exp(-(n+20)^2).
+\]
+Each row decreases, and both adjacent ratios above have order
+$n^{-2}$ at every fixed $m$ as $n$ tends to infinity. The row
+limits decay faster than every power, yet the zeroth row tends
+to $e^{-400}>0$. Thus the selection of finite windows by itself
+does not control restoration of the prefix. This array is not
+a construction of quadratic copies.
