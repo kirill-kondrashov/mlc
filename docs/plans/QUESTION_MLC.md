@@ -67,7 +67,14 @@ $$
 +\frac{\pi^2|x-y|^2}{\operatorname{area}\Omega_x(t)} .
 $$
 
-При исчезающей площади источника квадратичная энергия расходится. Эта оценка сама по себе не даёт расходимости при $1<p<2$. Нельзя предполагать, что все рассматриваемые заполненные множества имеют нулевую или положительную площадь.
+**Ограничение для всех $p>1$ (версия 164).** Формула Грина и неравенство Гёльдера дают
+
+$$
+\int_{\Omega_x(t)}\|Dh\|_{\rm op}^p\,dA
+\ge \frac{(\pi|x-y|)^p}{\operatorname{area}(\Omega_x(t))^{p-1}} .
+$$
+
+Следовательно, (E) требует положительной площади $K_x$ для любой предельной точки $x$ исходных параметров. Если все $K_x$ на впечатлении имеют нулевую площадь, требуется независимый аргумент, исключающий само невырожденное впечатление, либо прямой вывод противоречия из динамики. Отсутствие ограниченной энергии само по себе этого не доказывает. Просим разобрать этот случай явно. Нельзя заранее предполагать знак площади.
 
 - **Вариант через подъёмы (следствие 15.20).** При $t=2^{-N}$ можно использовать карты $H_0,\dots,H_N$ из предложения 15.15, где $H_k=B_{x,y}$ на $\{G_x\ge2^{-k}\}$, $f_yH_{k+1}=H_k f_x$ и $H_k(x)=y$ для $k<N$. Тогда
 
@@ -84,16 +91,16 @@ $$
 1. Выбор параметров, высот и единого показателя $p>1$. Докажите разделение и полноту охвата оставшихся типов. Если используется уровень ренормализации, укажите, как он определяет высоту.
 2. Конструкцию внутреннего отображения с заданным соответствием углов. Проверьте глобальную инъективность, сюръективность, ориентацию и квазиконформность склейки при каждой конечной высоте.
 3. Оценку энергии по областям и её суммирование. Для используемых разбиений укажите масштабы, кратности перекрытия, поведение на границах и зависимость всех констант от глубины и комбинаторики. Если применяете теорему о продолжении на диске после конформной замены координат, учтите веса обеих производных при возврате в исходные области.
-4. Динамическое обоснование равномерности оценки, включая длинные спутниковые блоки и переходы между типами. Для $p=2$ проверьте совместимость с нижней оценкой выше.
+4. Динамическое обоснование равномерности оценки, включая длинные спутниковые блоки и переходы между типами. Проверьте совместимость с нижними оценками выше для выбранного показателя.
 5. Для каждого внешнего результата укажите авторов, название, версию, ссылку, номер теоремы или страницу, точные используемые гипотезы и их проверку здесь. Новые леммы просим доказать.
 
 Если полного доказательства нет, просим указать самый сильный доказанный частный случай, первую недоказанную оценку с кванторами и конкретное препятствие. Если предлагаете контрпример, отделите сбой конкретного продолжения от невозможности (E) для всех продолжений и проверьте реализуемость в квадратичной динамике.
 
 ## 5. Материалы для сверки
 
-Нумерация зафиксирована по версии 163, коммит 4a79c8d1. Основная постановка приведена выше целиком.
+Нумерация зафиксирована по версии 164, коммит 636969f9. Основная постановка приведена выше целиком.
 
-- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/main.pdf) · [Прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/main.pdf)
-- [§2. Ядро и периоды](https://raw.githubusercontent.com/kirill-kondrashov/mlc/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/ch02_reduction.tex) · [§13. Подъёмы и замены](https://raw.githubusercontent.com/kirill-kondrashov/mlc/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/ch13_bounds.tex) · [§15. Волокна и оценки](https://raw.githubusercontent.com/kirill-kondrashov/mlc/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/ch15_fibers.tex)
+- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/main.pdf) · [Прямой PDF препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/main.pdf)
+- [§2. Ядро и периоды](https://raw.githubusercontent.com/kirill-kondrashov/mlc/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/ch02_reduction.tex) · [§13. Подъёмы и замены](https://raw.githubusercontent.com/kirill-kondrashov/mlc/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/ch13_bounds.tex) · [§15. Волокна и оценки](https://raw.githubusercontent.com/kirill-kondrashov/mlc/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/ch15_fibers.tex)
 - [Отчёт о формализации на GitHub](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) · [Прямой PDF отчёта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.pdf)
-- [DL23, Dudko–Lyubich](https://arxiv.org/abs/2309.02107) · [CS, Cheraghi–Shishikura](https://arxiv.org/abs/1509.07843) · [Lev11, Levin](https://arxiv.org/abs/0710.4406) · [Библиография препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/4a79c8d1e61d9ddd6221f16d603c60a48ad020a3/docs/independent/bib.tex)
+- [DL23, Dudko–Lyubich](https://arxiv.org/abs/2309.02107) · [CS, Cheraghi–Shishikura](https://arxiv.org/abs/1509.07843) · [Lev11, Levin](https://arxiv.org/abs/0710.4406) · [Библиография препринта](https://raw.githubusercontent.com/kirill-kondrashov/mlc/636969f9f3c8a811bfebf73b99e72ab7e41bf766/docs/independent/bib.tex)

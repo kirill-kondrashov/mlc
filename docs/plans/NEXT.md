@@ -6,7 +6,7 @@
 
 **Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
 
-**Expert request (v163).** QUESTION_MLC.md now states the assumptions, target, Sobolev extension problem, energy obstruction and first moment identity, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v164).** QUESTION_MLC.md now states the assumptions, target, Sobolev extension problem, energy obstruction and first moment identity, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 164.** Green and Holder give an explicit positive limiting source area requirement for every p above one. Reused the coefficient computation and standard Holder inequality from Mathlib. The expert question now flags the zero-area obstruction. Seek direct rigidity in that case, without assuming extension energy bounds. Paper only.
 
