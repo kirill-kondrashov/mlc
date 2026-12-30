@@ -4,7 +4,7 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now concerns the series of inverse squared normalized Smale gamma values in Proposition 18.57. The fixed exit and pointwise tests remain alternatives.
+**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question asks for a dyadic lower bound using the finite comparison in Proposition 18.60. See version 154 for the next step. The fixed exit and pointwise tests remain alternatives.
 
 **Version 154.** Distinguished cycle collisions from true multiplier obstructions by a period-two example. Used the squarefree multiplier resultant, monodromy and removable singularities to characterize the log radius and approximate gamma up to any fixed factor by finitely many orders per level. Tau Ceti HolomorphicSheaf and Mathlib monodromy_theorem and RemovableSingularity cover the analytic background. Next seek block control of the two finite-level quantities. Paper only.
 
