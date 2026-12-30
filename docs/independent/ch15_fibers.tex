@@ -854,3 +854,124 @@ number of intermediate coordinate changes. What remains uncontrolled
 is the distribution of the product $D$ under $\nu_{y,N}$ as $N$
 increases. In particular disjointness at a single step does not
 give disjointness of the pulled back annuli at different steps.
+
+\subsection{An upper bound using individual moving discs}
+The last sum in Proposition~\ref{prop:grouptransport} equals
+$\int(D-1)\,d\nu_{y,N}$. Requiring that sum to vanish loses the
+freedom to discard bounded distortion. We retain the threshold and
+give an estimate requiring no measures of multiple intersections.
+
+Write $Q_\ell=F_y\circ P_\ell^{-1}$ and $V=\nu_{y,N}(\C)$.
+For a disc $D(a,T)$ compactly in the unit disc define
+\[
+ m_\ell(t)=\#\{i:1\le i\le N,\ |p_i(b_\ell)-a|<t\},\qquad
+ q_\ell(t)=\frac1{2\pi}\int_0^{2\pi}
+ \frac{|DQ_\ell(a+te^{i\theta})[ie^{i\theta}]|^2}
+ {J_{Q_\ell}(a+te^{i\theta})}\,d\theta .
+\]
+Here $DQ_\ell$ is the real differential and the angular average
+is defined for almost every radius. It uses only the known coordinate
+map and the preceding steps.
+
+\begin{proposition}[Area in moving coordinates, \stP]\label{prop:movingarea}
+For $0<R<T$ put $V_\ell(t)=\nu_{y,N}(Q_\ell(D(a,t)))$. Then
+\[
+ V_\ell(R)\le V_\ell(T)
+ \exp\left(-2\int_R^T\frac{2^{-m_\ell(t)}}{q_\ell(t)}
+                         \,\frac{dt}{t}\right).
+\]
+\end{proposition}
+\begin{proof}
+Put $P=f_y^N$. Since $Q_\ell$ maps the unit disc onto
+$\{G_y<1\}$, $V_\ell(t)$ is the area of the full preimage
+under $P$ of the moving disc. Also $Q_\ell(p_i(b_\ell))=v_i(y)$.
+Consequently the component degree bound in
+Proposition~\ref{prop:returnarea} applies with $m_\ell(t)$:
+its proof only uses simple connectivity and the critical values
+inside the domain.
+
+On an interval without a critical value on the moving boundary,
+follow any component $U(t)$, of degree $d$. Along the circle use
+the $d$ local branches $g$ of $P^{-1}\circ Q_\ell$ belonging
+to this component, summed without regard to their permutation.
+Write $w=a+te^{i\theta}$ and $v=ie^{i\theta}$. By polar change of
+variables and the length formula, for almost every $t$,
+\[
+ \frac{d}{dt}\operatorname{area}(U(t))
+ =t\int_0^{2\pi}\sum_g J_g(w)\,d\theta,\qquad
+ |\partial U(t)|=t\int_0^{2\pi}\sum_g|Dg(w)[v]|\,d\theta ,
+\]
+where $|\partial U(t)|$ denotes length. Indeed on a compact
+subinterval the added shells are unbranched coverings, and the
+branches on sectors are locally bi-Lipschitz. This also gives local
+absolute continuity of the areas. Postcomposition by a conformal
+inverse branch cancels in $|Dg[v]|^2/J_g$. Cauchy--Schwarz gives
+\[
+ 4\pi\operatorname{area}(U(t))\le|\partial U(t)|^2
+ \le 2\pi t d\,q_\ell(t)\frac{d}{dt}\operatorname{area}(U(t)).
+\]
+Sum over components and integrate as in
+Proposition~\ref{prop:returnarea}. The finitely many exceptional
+circles give no jumps since their images are rectifiable and
+polynomial preimages of null sets are null.
+\end{proof}
+
+For each transition annulus choose a number $M_{\ell S}$ bounding
+$\nu_{y,N}(U_{\ell S})$ from above. One explicit choice is the
+preceding exponential times $V$, with $a=a_S$, $R=R_S$ and any
+$R_S<T<1-|a_S|$. At step $\ell$ order the groups by decreasing
+\[
+ h_{\ell S}=(1-t_{\ell S})^{-1}.
+\]
+On the interval $(0,V)$ place these values consecutively on
+intervals of lengths $M_{\ell S}$ in that order, truncating at $V$
+and filling any remainder with ones. Denote the resulting decreasing
+step function by $s_\ell$.
+
+\begin{theorem}[A one-dimensional bound with threshold, \stP]\label{thm:sortedtransport}
+For every $B\ge1$ the excess at $A=C^2B$ satisfies
+\[
+ E\le C^2\int_0^V\left(\prod_{\ell=0}^{m-1}s_\ell(u)-B\right)_+\,du .
+\]
+The right side is a finite sum over at most $1+\sum_\ell\#\{S
+\text{ at step }\ell\}$ intervals. For exact masses the sorting
+bound is sharp among abstract arrangements with these one-step
+distributions, before imposing dynamical constraints.
+\end{theorem}
+\begin{proof}
+On a transition annulus the nontranslation part of the derivative
+is a rank-one perturbation of the identity. More precisely, writing
+$T_\ell$ in complex coordinates, $|\bar\partial T_\ell|=t_{\ell S}/2$
+and $|\partial T_\ell-1|=t_{\ell S}/2$. Thus the ratio of the two
+singular values is at most $1/(1-t_{\ell S})$, improving the
+factor in Proposition~\ref{prop:grouptransport}. Let $X_\ell$
+take this value on $U_{\ell S}$ and one elsewhere. Disjointness
+within a step gives $K_{H_0^{-1}}\le C^2\prod_\ell X_\ell$.
+For every $a\ge1$ the measure of $\{X_\ell>a\}$ is at most
+the length of $\{s_\ell>a\}$ by construction.
+
+Put $Z=\{\prod_\ell X_\ell>B\}$ and $z=\nu_{y,N}(Z)$.
+Write each simple function $X_\ell$ as one plus a sum of positive
+increments times indicators of strict superlevel sets, using its
+successive distinct levels starting at one. Use the same levels
+for $s_\ell$, including all group values in both lists.
+Expand the product on $Z$. Each intersection has measure at most
+the minimum of $z$ and the lengths of the corresponding sorted
+superlevel sets. This minimum is attained for the sorted sets
+intersected with $(0,z)$ since they are initial intervals. Hence
+\[
+ \int_Z\prod_\ell X_\ell\,d\nu_{y,N}\le
+ \int_0^z\prod_\ell s_\ell(u)\,du .
+\]
+Subtract $Bz$ and take the positive part of the integrand on the
+right over $(0,V)$. The interval count follows by merging the lists
+of endpoints. With exact masses the functions $s_\ell$ themselves
+realize equality for the product tail on the interval.
+\end{proof}
+
+The remaining dynamical issue is to make the tail small for
+separated parameters at unbounded depths. The preceding theorem
+permits an estimate from single discs if their masses are small
+enough even under maximal overlap. Failure of this upper bound
+to decay would still leave open cancellation in the actual maps
+and smaller intersections in the actual dynamics.
