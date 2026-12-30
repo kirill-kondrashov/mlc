@@ -2461,3 +2461,65 @@ smaller than the parent period, so this application does not
 settle the model. The gap is to locate the fiber inside a local
 parent chart at sufficiently many levels without the large lower
 bound on $q$.
+
+\subsection{Restarting the local extension at selected triples}
+In \cite[Lemma 4.5, proof of Claim 1(iv)]{Lev11} the single-level
+condition is (35). The additional limsup in the statement is
+labelled (C1$'$), while (C2) concerns Julia sets. We can use
+the local step of that construction without imposing (30) along
+the entire itinerary.
+
+\begin{proposition}[Three consecutive satellites, \stP{} using \stD{} inputs]\label{prop:levintriple}
+Consider three successive satellite steps with angles
+$u/v,p_0/q_0,p/q$ and periods immediately before the steps
+$\ell,m=\ell v,n=mq_0$, respectively, with the angle conventions
+of Section~\ref{ssec:levinparent}. There is an absolute $C$ such
+that it suffices to have
+\[
+ \frac{q_0}{|p_0|}\ge C\max\{m,4^\ell/(m|u|)\},
+ \qquad
+ q\ge C(n+|p|)\max\{n,2^{m/2}/(|p_0|q_0)\}
+\]
+on infinitely many triples for the last children of those triples
+to have square summable diameters and the nest to have singleton
+intersection with trivial fiber.
+\end{proposition}
+\begin{proof}
+Let $Z,W$ be the components of periods $m,n$. By
+\cite[Theorem 4]{Lev11} the inverse multiplier of $Z$ is univalent
+on the union of the unit disc and $\exp(B(0,d))$, where
+$d=k\min\{m|u|4^{-\ell},1/m\}$ as above. Put
+\[
+ \sigma=\min\{1/(2m q_0^3),|p_0/q_0|2^{-m/2}\}.
+\]
+The first inequality ensures $2\pi|p_0/q_0|+\sigma<d$ and
+$q_0>Q_0$ of \cite[Lemma 4.4]{Lev11}, by taking $C$ large.
+Thus the entire disc required in that lemma lies in the extension
+in logarithmic coordinates. Part A gives univalence of
+$z\mapsto\psi_W(e^z)$ on the disc of radius
+\[
+ T=\tfrac12\Lambda_0 q_0^2\sigma
+ =\tfrac12\Lambda_0\min\{1/(2n), |p_0|q_0\,2^{-m/2}\}.
+\]
+Here $T<1$, so exponentiation is injective there. The second
+inequality, increasing $C$ if needed, gives
+$(2\pi|p|+2n\log 2)/q\le T/2$. Apply the same Yoccoz disc and
+inverse branch argument as in Corollary~\ref{cor:levinparent},
+then Proposition~\ref{prop:parentarea}.
+\end{proof}
+
+For example, begin at a large period $\ell$ and repeat triples
+with numerators one and
+\[
+ v=\ell,\qquad q_0=\lceil 4^\ell/\ell\rceil,\qquad q=2^m,
+ \qquad m=\ell^2 ,
+\]
+using the resulting period as the next $\ell$.
+The first ratio $q_0/\max(m,4^\ell/m)$ tends to infinity.
+Also $n^2=o(2^m)$ and $n2^{m/2}/q_0=m2^{m/2}=o(2^m)$.
+Thus the proposition applies. The two-step threshold of
+Corollary~\ref{cor:levinparent} fails eventually at all three
+positions since $v<\ell^2$, $q_0=o(4^\ell)$ and $q=o(4^m)$.
+The example distinguishes the two sufficient tests. For consecutive
+denominators $20,21,\ldots$ even the first inequality of the
+three-step test eventually fails.
