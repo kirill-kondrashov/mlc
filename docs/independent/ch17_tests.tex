@@ -441,3 +441,80 @@ $o(q^{-2})$ of the segment $[1/4,1/4+B_q^0]$, uniformly, so the
 same holds for the support. The lower bound from $Q(q+4)$ in
 Proposition~\ref{prop:cuspwindow} finishes the proof.
 \end{proof}
+
+\subsection{Thresholds above three quarters}
+For the root model we extended the quadrature to $m=6q$ and
+included the limiting tip in the diameter, with no atom there.
+All displacements from the tip have arguments in an interval of
+width below $\pi/3$, so the model diameter equals the largest
+distance to the tip. Using logarithmic weights to retain rare
+events (\path{scripts/cusp_rates.py}, \path{docs/experiments/cusp_rates.csv})
+gives the following negative base-two log probabilities divided by $q$.
+\[
+\begin{array}{c|rrrr}
+ & .50 & .80 & .90 & .95\\ \hline
+64 & .432 &1.297&2.275&3.640\\
+512 & .418 &1.245&2.177&3.495\\
+\gamma(\lambda)&.414&1.236&2.162&3.472
+\end{array}
+\]
+For the last three thresholds the total mass of the gaps can exceed
+the probability under study, so simply removing the gaps would
+not prove the next assertion.
+
+\begin{theorem}[Two rates for the actual diameter, \stP{} using \stD{} inputs]\label{thm:cuspfullrates}
+At $b=0$, for every fixed $0<\lambda<1$,
+\[
+ \lim_{q\to\infty}\frac{T_q(0,\lambda)}{q\log2}
+ =\lim_{q\to\infty}\frac{-\log P_q(\lambda)}{q\log2}
+ =\gamma(\lambda).
+\]
+\end{theorem}
+\begin{proof}
+Normalize by subtracting $1/4$ and dividing by $B_q^0$.
+Theorem~\ref{thm:allcusp} gives $(1+x)^{-2}+o(1)$ uniformly
+for $x=l/q-1\ge0$. This also holds at landings with
+$l=-\log_2|y|$ by passage to the limit, ignoring the null angle
+$y=0$. The normalized diameter tends to one.
+Fix $0<\varepsilon<\gamma(\lambda)$. Since
+$1-(1+\gamma(\lambda))^{-2}=\lambda$, a separated pair requires
+at least one $x\ge\gamma(\lambda)-\varepsilon$ for large $q$.
+For interior points this costs at least
+$q(\gamma(\lambda)-\varepsilon)\log2$.
+For uniform angles the probability of such a pair is at most
+$2\cdot 2^{-q(\gamma(\lambda)-\varepsilon)}$.
+
+Conversely choose real points at potentials $h_q/2$ and
+$h_q2^{-q(\gamma(\lambda)+\varepsilon)}$. The strict limiting
+margin guarantees separation and their total cost is
+$(1+q(\gamma(\lambda)+\varepsilon))\log2$. For the probability use
+$h_q/2<|y|<h_q$ for one angle and
+$|y'|<h_q2^{-q(\gamma(\lambda)+\varepsilon)}$ for the other.
+All landing pairs in these ranges have the required separation
+for large $q$, giving a lower bound
+$2^{-q(\gamma(\lambda)+\varepsilon)}/2$. Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{corollary}[Which tests succeed at the cusp, \stP{} using \stD{} inputs]\label{cor:cusptests}
+At $b=0$ the adaptive bound \eqref{eq:adaptive} holds for any
+fixed fraction and the product in Corollary~\ref{cor:hyperpair}
+can be made $O(q^{-3})$. But $S_q(0)\asymp1/q$, so both
+inverse square cost and optimized score series converge.
+\end{corollary}
+\begin{proof}
+The image bound of Proposition~\ref{prop:cuspwindow} gives
+$A_q=O(q^{-4})$. Apply Theorem~\ref{thm:cuspfullrates} at a fixed
+fraction, taking near-minimizers. This also gives $S_q(0)\ge c/q$.
+
+For the upper bound the moving fraction requires extra care.
+Outside the gaps, at index $m\ge q+2$, the distance from
+$1/4+B_q^0$ divided by $d_q(0)$ is at most $C(1+m-q)/q$
+by the $O(m^{-3})$ bound in Theorem~\ref{thm:cuspmass}.
+Hence separation by a fraction $\lambda$ requires some index
+$m\ge q+c\lambda q-C'$ or one of the two angles in a gap.
+The index tail is geometric, and the total relative gap length
+is $O(2^{-q})$. Therefore $P_q(\lambda)\le C''e^{-c'\lambda q}$
+uniformly. For $\lambda q$ bounded by a sufficiently large
+constant use the numerator alone in the score, and above this
+cutoff use the exponential bound. Both give $S_q(0)\le C/q$.
+\end{proof}

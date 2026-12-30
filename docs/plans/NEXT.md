@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 102.** Compared log-mass quadrature through 6q with the limiting profile. Proved matched rates for all fixed fractions, and convergence of both sufficient series at the cusp. Next test how far the match between costs and probabilities extends without cusp geometry.
+
 **Version 101.** Tested the Yoccoz envelope by numerator group. Combined Kapiamba v4 Theorems 1.2 and 1.3 with the fixed sectors to obtain the uniform cusp asymptotic. Next derive rates for every fixed fraction of the actual support diameter.
 
 **Version 100.** Compared the limb-root quadrature with the exact Kapiamba sector estimate. Proved that the negative logarithm of pair probability equals the minimum hyperbolic cost up to bounded error for fixed s below 3/4 at the cusp. Next use Kapiamba v4 to sharpen the support diameter.
