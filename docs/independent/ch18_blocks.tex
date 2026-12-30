@@ -2084,3 +2084,81 @@ is bounded by the parent diameter by Cauchy's estimate on a Riemann
 map after subtraction of its central value. Thus the diameter
 conclusion there would give $b_{i,j}=O_\theta(p^{-\theta/2})$.
 Two such upper bounds leave the quotient defining $u_{i,m}$ open.
+
+\subsection{How accurate must separate right estimates be?}
+The following sharp distinction concerns scalar data. It does
+not assert that the examples occur in the quadratic family.
+
+\begin{proposition}[Summability of separate errors, \stP{}]\label{prop:separateerrors}
+Let $\epsilon_j\ge0$ tend to zero. Suppose positive diameters satisfy
+$R_{i,1}\asymp i^{-2}$ and, for all sufficiently large $j$ and all $i<j$,
+\[
+  1\le (19+j)^2 b_{i,j}\le e^{\epsilon_j}.
+\]
+If $\sum_j\epsilon_j<\infty$, all sufficiently late blocks have
+$D_{k,N}=1$ uniformly in $N$.
+For every divergent such series there are nested intervals obtained
+by composing fixed increasing homeomorphisms onto their images
+satisfying the same estimates and the fixed-length asymptotics
+$s_{n,m}\asymp_m(n+20)^{-2m-1}$, yet
+\[
+  \log D_{k,N_k}=(3+o(1))\,4^k
+\]
+for suitable powers of two $N_k$. Moreover $R_{i,N-i}\to0$ for
+each fixed $i$ as $N\to\infty$ in these examples.
+\end{proposition}
+\begin{proof}
+In the convergent case $u_{i,m}\le\epsilon_{i+m}$ for all large
+$i$. Hence the signed sum is at most the tail starting at $i+2$,
+while $t_i\to\infty$.
+
+In the divergent case first replace $\epsilon_j$ by
+$\min(\epsilon_j,1)$ and then
+normalize each block $[2^k,2^{k+1})$ by dividing its errors by
+the maximum of one and their sum. The smaller errors still have
+divergent sum, since either infinitely many blocks now have mass
+one or only finitely many blocks changed in this normalization.
+Keep the notation $\epsilon_j$ and write $S_l=\sum_{j=1}^l\epsilon_j$.
+For $n\ge0$, $m\ge1$ put $r=n+20$, $a_r=1-r^{-3}$ and
+\[
+ P_{n,m}=\prod_{j=n+1}^{n+m}(19+j),\qquad
+ s_{n,m}=P_{n,m}^{-2}
+ \left(r^{-1}+\exp\big(-r^2+a_r(S_{n+m}-S_n)\big)\right).
+\]
+Use $d_i^{(N)}=s_{i-1,N-i+1}$. On appending letter $j$ the
+parenthesis grows by a factor between $1$ and $e^{\epsilon_j}$.
+This proves the right estimates and strict decrease to zero in
+every row. For fixed $m$ the exponential is at most $e^{-r^2+m}$,
+giving the stated asymptotics and the estimate on $R_{i,1}$.
+For fixed $i$ the exponential eventually dominates in both rows.
+The logarithm of the ratio is then
+$(a_{i+19}-a_{i+20})S_N+O_i(1)$ with negative leading coefficient,
+so the ratio tends to zero.
+
+To realize these numbers set $s_{n,0}=1$. Map $0$ to $0$ and
+$s_{i,m}$ to $s_{i-1,m+1}$ for every $m\ge0$, interpolating
+linearly between consecutive points. Since $s_{n,1}<1$ and the
+rows decrease to zero, this defines a fixed increasing homeomorphism
+$f_i$ onto its image. The interval
+$f_i\circ\cdots\circ f_N([0,1])$ has length $d_i^{(N)}$.
+
+For $L=2^k$ choose $N_k$ as the least power of two with
+$S_{N_k}\ge10L^2$. By the block normalization
+$S_{N_k}=10L^2+O(1)$. Consider $L\le i<2L$.
+Also $N_k>2L$ and $S_i\le2L$. Thus the exponent in both rows
+is at least $L^2$ for large $L$. Subtracting the two logarithms,
+with $r=i+20$, yields uniformly
+\[
+ \log R_{i,N_k-i}
+ =2r-1-2\log(r-1)
+ +(a_{r-1}-a_r)(S_{N_k}-S_i)+a_{r-1}\epsilon_i+o(1)
+ =2i+O(\log L).
+\]
+Here $a_{r-1}-a_r=O(L^{-4})$. Every term is positive for large
+$L$, and summing gives $3L^2+O(L\log L)$.
+\end{proof}
+
+In particular even a relative error $O(1/j)$ in separate right
+estimates permits unbounded block products in this class.
+The examples already shrink in every plane. They distinguish
+the proposed bound from the shrinking conclusion itself.
