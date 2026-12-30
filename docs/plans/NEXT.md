@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 128.** Derived the fixed-depth relative ordinary-limb estimate with constant 64 pi C^2 from Kapiamba Theorem 1.4 and a relative change-of-plane lemma. Specialist note now records the affirmative answer. Next investigate growth of constants with depth, with rotations 1/20,1/21,... as a model only. Paper only, independent MLC open.
+
 **Version 127.** Solved both signs of the phase question for the fixed period-two parent via Kapiamba v4 Theorem 1.4 (depth 2, CF length 1). Checked v4 PDF Section 5, Tau Ceti, Mathlib, Mlc Yoccoz lemma and GitHub. Explicit A in terms of existence constants only. Next map the result to varying parents at bounded depth and isolate exactly what remains. Paper only.
 
 **Version 126.** Narrowed the specialist question to the plus sign on one compact real arc in a fixed period-two limb. Proved its equivalence to a one-sided phase estimate. Next investigate a finite one-return obstruction on that arc. The old global cut test remains in Section 18 and needs a transfer to moving parents. No expert message sent. Paper only.

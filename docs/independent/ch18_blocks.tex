@@ -1666,3 +1666,71 @@ a bound of $3q$. Thus $A=26C+3q_0$ works. This formula depends on
 the existence constants of \cite{Kap4} and gives no numerical
 value for the threshold.
 \end{proof}
+
+\subsection{Changing parents at fixed depth}\label{ssec:relativeparents}
+The nested-limb theorem also gives a relative estimate. The change
+of plane needs care since $\Pi'$ vanishes at the cusp.
+
+\begin{lemma}[Relative change of plane, \stP]\label{lem:relativeplane}
+Let $Y\subset X$ be compact, with $X$ connected, of positive
+diameter, and $1\le|\exp(2\pi i\alpha)|\le4$ on $X$. Then
+\[
+ \frac{\diam\Pi(Y)}{\diam\Pi(X)}
+ \le 64\pi\,\frac{\diam Y}{\min(1,\diam X)} .
+\]
+\end{lemma}
+\begin{proof}
+Put $E=\exp(2\pi i X)$, $D=\diam E$ and $R=\max_{z\in E}|1-z|$.
+For $D<1/2$ fix $z_0\in E$. A logarithm on the disc
+$|z-z_0|<1/2$ has derivative bounded by two. Its composition
+with the exponential on $X$ differs from $2\pi i\alpha$ by a
+constant by connectedness. Thus $\pi\diam X\le D$. In all cases
+$D\ge\frac12\min(1,\diam X)$.
+
+Choose $z\in E$ attaining $R$. Since $R\ge D/2$ and some point
+is at distance at least $D/2$ from $z$, connectedness gives
+$z'\in E$ with $|z-z'|=D/2$. Then $|2-z-z'|\ge2R-D/2\ge R$.
+Factoring the difference of $\lambda/2-\lambda^2/4$ at these
+points yields $\diam\Pi(X)\ge DR/8$. The corresponding upper
+bound for $Y$ is $(R/2)\diam\exp(2\pi iY)\le4\pi R\diam Y$.
+Combining the estimates proves the claim.
+\end{proof}
+
+\begin{proposition}[A moving parent at bounded depth, \stP{} using \stD{} inputs]\label{prop:relativeparents}
+Fix $d\ge2$ and $s\ge1$. There are $\epsilon_{d,s}>0$ and
+$B_{d,s}<\infty$ with the following property.
+Take successive nonzero satellite rotations $p_i/q_i$,
+$1\le i\le d$, of continued fraction length at most $s$ in
+\cite[(1)]{Kap4}, with $|p_i/q_i|<\epsilon_{d,s}$ for $i\ge2$.
+For the corresponding closed ordinary limbs $L_i$ of the prefixes,
+\[
+ \frac{\diam L_d}{\diam L_{d-1}}\le\frac{B_{d,s}}{q_d^2}.
+\]
+\end{proposition}
+\begin{proof}
+Take the smaller threshold and the larger constant $C\ge1$
+from \cite[Theorem 1.4]{Kap4} for depths $d-1,d$ and length $s$.
+In the logarithmic plane let $X,Y$ be the closed limbs of these
+two prefixes on the same sheet. The successive satellite
+attachments give $Y\subset X$ by the limb decomposition and
+tuning description in \cite[\S5]{Kap4}. The selected fixed point
+is nonattracting since the first limb misses the open main
+cardioid. Thus Lemmas~\ref{lem:liftlimb} and~\ref{lem:relativeplane}
+apply. With $P=\prod_{i<d}q_i^2$ we have
+$\min(1,\diam X)\ge1/(CP)$ and $\diam Y\le C/(Pq_d^2)$.
+This gives the assertion with $B_{d,s}=64\pi C^2$.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+At a fixed depth the preceding angles can vary under the stated
+hypotheses. Along an infinite itinerary both the threshold and
+the constant can change with depth. For instance, if for infinitely
+many admissible prefixes $q_d^2\ge2 B_{d,s}$, the nested ordinary
+limbs contract by at least a factor two at those steps. The
+intersection is then a singleton and the associated fiber is trivial
+by the tuning argument of Section~\ref{sec:fibers}. This conditional
+consequence supplies no such sequence of prefixes: even the
+smallness condition on the second rotation would need to persist.
+In particular one cannot iterate the period-two estimate with a
+fixed constant at arbitrary heights. See also the discussion of
+infinite towers in \cite[Conjecture 1.5 and \S5.2]{Kap4}.
