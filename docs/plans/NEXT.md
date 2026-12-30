@@ -6,7 +6,7 @@
 
 **Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
 
-**Expert request (v160).** QUESTION_MLC.md now states the assumptions, target, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v161).** QUESTION_MLC.md now states the assumptions, target, explicit group maps, overlap product, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 161.** Lemma 15.14 and Proposition 15.15 construct admissible group transports with a universal exterior bound and an explicit product accounting for all overlaps. The expert assumed the required weighted sum in RG. Searched Tau Ceti, Mathlib and GitHub Lean for isotopy extension, braids, Lipschitz perturbations, McShane and Gronwall. Found extension, flow, inverse function and area theory, no matching group transport. Next estimate the tail of the distortion product for actual return groups or find a direct rigidity argument. No unconditional MLC claim. Paper only.
 
