@@ -1333,3 +1333,88 @@ A bound on the final sum alone could miss a large intermediate
 excursion. The supremum over finite partial sums is essential to
 this proof. The equivalence isolates the dynamical question and
 does not establish \eqref{eq:signed}.
+
+\subsection{One transverse segment at a change of type}\label{ssec:segment}
+The quantifiers in Theorem~\ref{thm:signed} matter. A counterexample
+to its global selection assertion would contradict MLC itself by
+continuity on the closed annulus. Nevertheless, controlling all the
+intermediate displacements directly may be unnecessarily difficult.
+An absolute upper bound alone gives no decay, since the inverse
+exterior map already has bounded image on $0<t\le1$. We give a
+local test that imposes no bound on excursions along individual rays.
+
+Fix a core parameter $c$ outside the cases of
+Theorem~\ref{thm:fibercases}. Choose any unbounded family of copies
+by rays at $c$, meaning that their periods are unbounded. For example,
+when the ratios of consecutive puzzle periods are unbounded, take
+only the periods immediately following strict new records of these
+ratios. They are unbounded since each bounded initial list has a
+finite maximum. More generally one can select the periods at changes
+of a specified combinatorial type whenever these changes occur at
+unbounded periods. We do not assume that one particular definition
+of change covers all remaining parameters.
+
+Start with $B_0=[-3,3]^2$ in the parameter plane. In a closed
+rectangle $B$ containing $c$ in its interior, choose the longer
+coordinate interval $[a,a+L]$, using the real coordinate in a tie.
+Of the two transverse segments across $B$ at coordinates
+$a+L/4,a+3L/4$ take the one farther from $c$, choosing the smaller
+coordinate in a tie. Call it $S(B)$. It is at distance at least
+$L/4$ from $c$. Keep the closed rectangle on its $c$-side, defining
+the next rectangle. This fixes the entire list $S_j=S(B_j)$
+independently of the puzzle graphs.
+
+\paragraph{The local question.}
+For each $j$, can one cover $S_j$ by finitely many open sets of
+the following two kinds?
+\[
+ \{x:|F_m(x)|>2\},\qquad
+ \mathbb C\setminus\overline{P_n(c)} .
+\]
+Here $F_m(x)=f_x^m(0)$ and $P_n(c)$ is a defining parameter piece
+from Section~\ref{sec:reduction} for any copy in the chosen family.
+Different points may use different transitions, depths and escape
+times. A ray can cross the segment any number of times, since
+every exterior point satisfies the first test at some finite time.
+
+\begin{theorem}[Transverse segment criterion, \stP{} using \stD{} inputs]\label{thm:segment}
+MLC is equivalent to an affirmative answer at each remaining core
+parameter for some unbounded family there. In that case every
+unbounded family works. The periods used for any given segment
+can also be required to exceed any prescribed threshold.
+\end{theorem}
+\begin{proof}
+The first open sets exhaust $\mathbb C\setminus M$ by the quadratic
+escape criterion. For $|x|>2$ the first iterate already qualifies
+and moduli increase to infinity. For $|x|\le2$, once $|z|>2$
+the inequality $|z^2+x|\ge |z|^2-2$ gives escape.
+For the second sets use the defining intersection of the closed
+pieces of a copy. The set left uncovered by all allowed open sets
+is precisely the intersection of the chosen copies. This equals
+$F(c)$ by Theorem~\ref{thm:fiberidentity} and its cofinality argument:
+every fixed copy contains every sufficiently high-period copy.
+The same reasoning applies after discarding all periods below any
+fixed threshold. Compactness of $S_j$ gives a finite subcover
+exactly when $S_j\cap F(c)=\varnothing$.
+
+Under MLC the fiber is a singleton by Theorem~\ref{thm:corefibers},
+and each segment misses $c$. Conversely the fiber is connected,
+contains $c$ and lies in $B_0$. If it lies in $B_j$ and avoids
+$S_j$, its projection onto the longer coordinate is an interval
+missing the cutting coordinate. Hence it lies in $B_{j+1}$.
+The sum of the two side lengths decreases by at least $L/4$,
+at least one eighth of that sum. Thus $\diam B_j\le12(7/8)^j$
+and $F(c)=\{c\}$. Apply Theorems~\ref{thm:fibercases}
+and~\ref{thm:corefibers}.
+\end{proof}
+
+\paragraph{What a first failure entails.}
+If the first failed segment is $S_j$, a single parameter
+$x\in S_j$ has bounded critical orbit and belongs to every closed
+piece at every allowed transition. The projection of the fiber
+then contains the interval from the coordinate of $c$ to that of
+$x$, of length at least $L/4$. Thus every intervening parallel
+segment across $B_j$ also contains a parameter surviving all
+tests. The missing dynamical step is to exclude this persistent
+intersection. No frequency or size estimate for an individual
+ray excursion is assumed.

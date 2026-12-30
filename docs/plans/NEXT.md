@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 123.** New transverse segment criterion at unresolved core parameters. Any cofinal sequence of changes suffices. Checked Mathlib compact finite intersection, Tau Ceti, GitHub, and existing Section 15 cofinality. Large ray excursions are allowed. Next sharpen the local obstruction and update the expert question. Paper only.
+
 **Version 122.** Set the effective-count route aside at the owner’s request. It is sufficient but can fail for scalar arrays with small tails. The active question is now docs/plans/QUESTION_MLC.md and (signed). The equivalent displacement criterion uses existing Mlc/Foundations/FCaraMandelbrot.lean and the band lemma. Next seek a dynamical bound for partial displacements, especially under changing satellite returns. No message sent externally. MLC remains open in this approach.
 
 **Version 121.** Tested 28593 indices on 387 actual periodic rays. Only numerator 4 had possible marks. Effective count rises while marked mass falls on the larger periods. All O(q^2) terms on that family have negligible mass by the first-sector estimate. Next discount negligible mass, and characterize what remains. Paper only.
