@@ -2668,3 +2668,90 @@ The indices here refer to a single sequence of parents fixed before
 choosing $x$. Even and odd indices, for example, both carry divergent
 weight. The theorem does not assert that the required visits occur
 for the linear itinerary.
+
+\subsection{Continuation along a path to one point}\label{ssec:chainaccess}
+Keep the parents and attachments of Section~\ref{ssec:pointaccess}.
+Assume the attachment is at a nonzero internal angle, and the fiber
+lies in the corresponding classical child copy. At one level omit
+the index $j$. Consider a finite list of univalent functions $f_i$
+on $B(z_i,t_i)$, $0\le i<L$, with $z_0=0$ and $t_i>0$.
+The initial function continues the germ of $\psi_W(\xi e^z)$
+at zero. Require $z_{i+1}\in B(z_i,t_i)$ for $0\le i<L$ and
+agreement of consecutive germs at $z_{i+1}$ when $i+1<L$.
+The endpoint condition is $f_{L-1}(z_L)=x$. Nonconsecutive discs
+may carry different branches on their overlap.
+
+\begin{proposition}[Qualitative access by local inverses, \stP{} using \stD{} inputs]\label{prop:chainaccess}
+Outside a countable subset of $F(c)$, every point admits such a
+list at every level. This includes the linear itinerary.
+\end{proposition}
+\begin{proof}
+In the open wake $W^*$ the parent multiplier $\rho_W$ is holomorphic
+and nonconstant. It is locally invertible at the attachment $p$
+with $\rho_W(p)=\xi$ by \cite[\S\S2.1,4.2]{Lev11}. The fiber
+lies in the closed parent wake by the child inclusion. The bounding
+rays off the landing point are outside $M$, so at most the parent
+root must be removed to work in $W^*$. Remove also the zeros of
+$\rho_W$ and $\rho_W'$ there. These form a relatively closed
+discrete set and do not contain $p$. Their union with the excluded
+roots over countably many levels is countable.
+
+Join $p$ to a remaining point $x$ by a path in the open wake
+avoiding the removed set. Indeed a compact polygonal path in the
+wake meets only finitely many of the removed points and can be
+detoured around them. Lift $\rho_W/\xi$ along the path by a
+continuous logarithm starting at zero. At each parameter on the
+path the corresponding local logarithm has nonzero derivative.
+Its local inverse gives a disc about the lifted value, with the
+original parameter as image of the center. For nearby times the
+same inverse recovers the path by continuity and local uniqueness.
+Shrink the time neighborhoods so the lifts lie in the concentric
+quarter discs. Subdivide by a Lebesgue number for this cover of
+the time interval. For each subinterval use the disc of half the
+original radius recentered at its initial lift. It contains the
+terminal lift and lies in the original disc. Consecutive inverses
+agree as germs by uniqueness at the common parameter. This proves
+the claim without a global choice of logarithm on the wake.
+\end{proof}
+
+\begin{theorem}[A quantitative test for local inverses, \stP{} using \stD{} inputs]\label{thm:chaincost}
+For such a list set
+\[
+ s_i=|z_{i+1}-z_i|/t_i,\quad
+ P_i=\prod_{k<i}\frac{1+s_k}{(1-s_k)^3},\qquad
+ B=\sum_{i=0}^{L-1}\frac{t_i}{t_0}P_i\frac{s_i}{(1-s_i)^2}.
+\]
+Suppose for each $x\in F(c)$ outside a countable set there is a
+set $J_x$ of levels $j\ge2$ with $\sum_{j\in J_x}1/(j\log j)=\infty$,
+and at each such level one can choose a list with
+$B\le C_x\sqrt j$ for a fixed finite $C_x$. Then $F(c)=\{c\}$.
+\end{theorem}
+\begin{proof}
+Koebe distortion (\lean{norm_deriv_le}) and agreement at switches
+give $|f_i'(z_i)|\le P_i|f_0'(0)|$. Growth on each disc and the
+triangle inequality give
+\[
+ |x-p_j|\le t_0|f_0'(0)|B
+ \le (729/(2\pi))^{1/2}\sqrt{\area(W_j)}\,B .
+\]
+The second inequality uses the left half of the first half-radius
+disc as in Proposition~\ref{prop:parentarea}. If the fiber were
+nondegenerate, project onto a line as in Theorem~\ref{thm:pointaccess}.
+For each integer $m\ge1$ the projected points with $C_x\le m$
+at their successful levels lie in intervals about the projected
+$p_j$ of radius $m(729j\area(W_j)/(2\pi))^{1/2}$. The sum of
+lengths weighted by $1/(j\log j)$ is finite since
+\[
+ \sum_{j\ge2}\frac{\sqrt{\area(W_j)}}{\sqrt j\log j}
+ \le\sqrt{\area(M)}
+ \left(\sum_{j\ge2}\frac1{j(\log j)^2}\right)^{1/2}<\infty .
+\]
+Thus almost every projected point belongs to intervals of finite
+total weight simultaneously for all $m$. Avoid also the countable
+projection of the exceptions. Any fiber point over a remaining
+point of the projected interval contradicts the hypothesis.
+\end{proof}
+When $t_i\le t_0$, the inequality
+$s/(1-s)^2\le (1+s)/(1-s)^3-1$ gives $B\le P_L-1$
+by telescoping. Qualitative continuation alone gives no bound
+on $P_L$ or $B$. The required growth control for $19+j$ remains open.
