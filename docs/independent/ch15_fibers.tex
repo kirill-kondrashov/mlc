@@ -1648,3 +1648,127 @@ Theorem~\ref{thm:onefaceextension}. The construction identifies
 a single moving point to match at each return. It gives no
 uniform control of the discrepancy in the degenerating disc
 coordinates, nor of cancellation in the composed lifts.
+
+\subsection{Local corrections and spacing along a single orbit}\label{ssec:localreturn}
+The sum in Theorem~\ref{thm:returncorrection} is an upper bound
+for the increase of log dilatation. Its boundedness is sufficient.
+The estimate gives no converse. For one fixed iteration the
+partial sums are nondecreasing, so bounding them on an unbounded
+subsequence would already bound them at every step.
+
+Keep $q,x,y$ and the graph fixed. Write $n_j=n_0+jq$,
+$R=R_y$, $v=v_y$, $\beta=R''(0)/2$, and use $s_n$ for the
+conformal radius at zero in the target face. We now change the
+correction, so the discrepancies $d_j$ below are computed anew
+from the resulting maps $H_{n_j}$.
+
+\begin{lemma}[Localized correction, \stP]\label{lem:localcorrection}
+For $d_j=\operatorname{dist}_{C_{y,n_j}}(H_{n_j}(v_x),v)$
+there is a correction $\sigma_j$ taking $H_{n_j}(v_x)$ to $v$,
+equal to the identity off a compact set $E_j\subset C_{y,n_j}$,
+with
+\[
+ \log K(\sigma_j)\le 4\log(1+4d_j),\qquad
+ E_j\subset \overline D\left(v,\,
+ |\beta|s_{n_{j+1}}^2\,e^{2d_j+4}\right).
+\]
+\end{lemma}
+\begin{proof}
+For $d=d_j>0$ use the same strip coordinates as before, and put
+$M=1+2d$. Replace the shear by
+\[
+ (u,t)\longmapsto
+ (u+d(1-|u|/M)_+(1-4|t|/\pi)_+,t).
+\]
+It sends $(0,0)$ to $(d,0)$ and is strictly increasing on every
+horizontal line. Its derivative has first row $(a,b)$ with
+$|a-1|\le d/M$, $|b|\le4d/\pi$, and second row $(0,1)$.
+Thus the operator norm is at most $1+4d$ and the determinant is
+at least $1-d/M\ge(1+4d)^{-1}$. This gives the stated bound.
+For $d=0$ use the identity with empty support.
+
+The support rectangle is within hyperbolic distance $2d+4$ of
+$(d,0)$ by moving horizontally on the axis and then vertically
+with density $1/\cos t$. The conformal radius at $v$ in the target
+face is $s_{n_j}(1-|a_{n_j}|^2)=|\beta|s_{n_{j+1}}^2$ by the
+return formula. Koebe growth at disc radius $\tanh(D/2)$ bounds
+the Euclidean displacement in a ball of hyperbolic radius $D$
+by the conformal radius times $(e^D-e^{-D})/4$.
+Take $E_j$ to be the image of the support rectangle.
+\end{proof}
+
+\begin{theorem}[Orbit estimate and return gap, \stP]\label{thm:orbitgap}
+Use these corrections in the normalized lifts of
+Theorem~\ref{thm:returncorrection}. For $z\in C_{y,n_m}$ define
+$z_m=z$, $w_j=R(z_{j+1})$, $z_j=\sigma_j^{-1}(w_j)$ in descending
+order. Then
+\[
+ \log\frac{K(H_{n_m})}{K(H_{n_0})}
+ \le 4\sup_{z\in C_{y,n_m}}\sum_{j<m}
+ {\bf1}_{E_j}(w_j)\log(1+4d_j).
+\]
+There are constants $\Lambda>1$ and $c>0$ depending only on the
+fixed target data such that whenever $j<k<m$ are consecutive
+indices with $w_j\in E_j$, $w_k\in E_k$ for the same $z$, and
+$d_j,d_k\le D$,
+\[
+ 3(k-j)\log\Lambda\ \ge\
+ 2\log(1/s_{n_{j+1}})-2D-c .
+\]
+In particular if the discrepancies stay bounded, then
+$\log K(H_{n_m})=o(m)$.
+\end{theorem}
+\begin{proof}
+Write $G_j=H_{n_j}^{-1}$ in this proof only. The inverse equation
+is $R_xG_{j+1}=G_j\sigma_j^{-1}R$. Off branch points the outside
+polynomials are conformal. At $w=R(z)$ the only additional factor
+is the pointwise dilatation of $\sigma_j^{-1}$ at $w$, but the
+previous factor is evaluated at $\sigma_j^{-1}(w)$. Thus the recursive orbit in the statement tracks the exact
+points of evaluation.
+Iteration proves the first inequality by the qc chain rule,
+since the maps involved pull back null sets to null sets.
+
+We first bound the approach of $R^h(v)$ to $v$ for $h\ge1$.
+Choose $\Lambda>1$ bounding $|R'|$ on a closed disc containing
+the initial target face and the bounded orbit of zero together
+with their unit neighborhoods. We claim
+\[
+ |R^h(0)|\ge c_1\Lambda^{-h}.
+\]
+Indeed on $|z|\le r=\epsilon\Lambda^{-h}$ we have
+$|R(z)-v|\le C r^2$ and $|R'(z)|\le Cr$ for a fixed $C$.
+The next $h-1$ steps amplify distances by at most
+$\Lambda^{h-1}$, staying within the unit neighborhoods by
+induction for small fixed $\epsilon$. Thus $R^h$ has derivative
+of modulus at most $1/4$ on this disc. If $|R^h(0)|<r/2$ it
+maps the closed disc strictly inside itself by contraction,
+giving an attracting cycle, impossible at $y\in I$.
+
+All $R^h(0)$ lie in the critical face $C_{y,n_0+q}$ by periodicity
+of the orbit faces. On its closure $(R(z)-v)/z^2$ is bounded
+away from zero: the degree-two map exhausts the preimages of
+$v$ there at zero, and the boundary maps to the boundary.
+Consequently
+\[
+ |R^h(v)-v|=|R(R^h(0))-v|\ge c_2\Lambda^{-2h}.
+\]
+For consecutive visits put $h=k-j$. As $\sigma_k$ preserves
+$E_k$, we have $z_k\in E_k$. All intervening corrections act
+trivially, so $w_j=R^h(z_k)\in E_j$. By nesting of conformal
+radii both endpoints lie within
+$\rho=|\beta|s_{n_{j+1}}^2 e^{2D+4}$ of $v$.
+All the intermediate points belong to the initial target face.
+Hence $c_2\Lambda^{-2h}\le(\Lambda^h+1)\rho$, proving the gap.
+
+For a common bound $D$ and any integer $P>0$, all consecutive
+visits after an index $J(P)$ are at least $P$ apart, since
+$s_n\to0$. There are at most $J(P)+1+m/P$ visits, uniformly in
+$z$. Divide the first estimate by $m$, let $m\to\infty$ and
+then let $P\to\infty$.
+\end{proof}
+
+The gap is a dynamical restriction on accumulation along a
+single corrected orbit. We have neither a uniform discrepancy
+bound for this construction nor a bound independent of $m$ on
+the weighted sum. Sublinear growth of the logarithm alone is
+compatible with divergence of the dilatation.
