@@ -2908,3 +2908,62 @@ This improves the sufficient coefficient for the fiber conclusion
 without an upper bound on $r(s)/r(0)$. It gives no improved estimate
 for the discrete cost $B_*$ itself. Establishing the new threshold
 for the linear itinerary remains open here.
+
+\subsection{One free endpoint at a finite level}\label{ssec:freeexit}
+The exception in the pointwise test may contain an entire singleton
+fiber. For a test with a target specified before knowing the fiber,
+use the finite child $M_j$ at the attachment $p_j$ of $W_j=H_{j-1}$.
+Take successive classical satellite steps $j\ge2$ and $D_j=\diam M_j$.
+For any polygonal continuation as in Section~\ref{ssec:liftlength}
+follow the image of the path in parameter space. Stop the first
+time its distance from $p_j$ equals $D_j/4$. Let $T_j$ be the
+infimum of $Q$ up to this first exit over all such paths. The
+direction and the endpoint are free. The path image need not stay
+in the child, and no point of the fiber is prescribed.
+
+\begin{theorem}[A finite exit test, \stP{} using \stD{} inputs]\label{thm:freeexit}
+Every $T_j$ is finite. With $\beta=\sqrt{13}$ there is an absolute
+constant $K$ such that
+\[
+ \sum_{j=2}^N e^{-2\beta T_j}
+ \le K\bigl(1+\log(D_1/D_N)\bigr).
+\]
+Thus divergence of the series implies a singleton intersection and
+trivial fiber. It suffices to have
+$T_j\le(\log j)/(2\beta)+O(1)$ on a set $J$ with
+$\sum_{j\in J}1/j=\infty$. A lower bound $b\log N-O(1)$ on the
+displayed sum gives $D_N=O(N^{-b/K})$ for $b>0$.
+\end{theorem}
+\begin{proof}
+The connected child contains $p_j$ and a point at distance at least
+$D_j/2$ from it. Its distance image contains the intervening interval.
+Choose a point at distance greater than $D_j/4$ outside the countable
+exceptional set of roots, zeros and critical points in the proof
+of Proposition~\ref{prop:chainaccess}. That proof works for this
+point because the child lies in the closed parent wake. Joining the
+successive centers and the last endpoint of the resulting list by
+segments gives a continuation. Its parameter image is continuous,
+so truncation gives a first exit of finite cost.
+
+Let $C$ be the numerical constant multiplying
+$\sqrt{\area(W_j)}(e^{\beta Q}-1)$ in Theorem~\ref{thm:directlift}.
+Its displacement estimate holds for every endpoint. Taking the
+infimum yields
+\[
+ D_j^2 e^{-2\beta T_j}\le 16 C^2\area(H_{j-1}).
+\]
+When $D_j\ge D_{j-1}/2$, the summand is therefore bounded by
+$64 C^2\area(H_{j-1})/D_{j-1}^2$. The sum of these bounds is at
+most $64\pi C^2(1/4+\tfrac12\log(D_1/D_N))$ by
+Proposition~\ref{prop:radiusrate}. On the other steps the summand
+is at most one, and their number is at most
+$\log(D_1/D_N)/\log 2$ by nesting. This proves the estimate,
+for example with $K=64\pi C^2+1/\log 2$. Rearrange and apply
+Proposition~\ref{prop:transfer}.
+\end{proof}
+
+A limitation of this approach is explicit. Divergence of the exit
+sum also forces divergence of
+$\sum_j\area(H_{j-1})/D_j^2$ by the single-step inequality.
+For the linear itinerary we have proved existence of the exits,
+but no lower bound on their total weight.
