@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 103.** Completed ten cycles (v94 through v103). Compared finite two-cluster transfer with the radial Dirichlet estimate and proved two-sided rate transfer at continuity thresholds. Kapiamba v4 gives the actual cusp control, where both sufficient series converge. Further fitting at fixed depth or iterating the same transfer has no asymptotic force. Next seek independent dynamics on exceptional renormalization itineraries. The abstract remains explicit that the proof is incomplete. Paper only.
+
 **Version 102.** Compared log-mass quadrature through 6q with the limiting profile. Proved matched rates for all fixed fractions, and convergence of both sufficient series at the cusp. Next test how far the match between costs and probabilities extends without cusp geometry.
 
 **Version 101.** Tested the Yoccoz envelope by numerator group. Combined Kapiamba v4 Theorems 1.2 and 1.3 with the fixed sectors to obtain the uniform cusp asymptotic. Next derive rates for every fixed fraction of the actual support diameter.

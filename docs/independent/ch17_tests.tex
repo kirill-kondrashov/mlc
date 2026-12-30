@@ -518,3 +518,98 @@ uniformly. For $\lambda q$ bounded by a sufficiently large
 constant use the numerator alone in the score, and above this
 cutoff use the exponential bound. Both give $S_q(0)\le C/q$.
 \end{proof}
+
+\subsection{Transferring probabilities back to distances}\label{ssec:transferback}
+We ask which part of the agreement in Theorem~\ref{thm:cuspfullrates}
+can be recovered without a parabolic expansion. The numerical test
+starts with pairs at separation greater than half the sample diameter.
+Partition the image into squares of side $1/24$ of that diameter,
+anchored at the coordinate minima. Among pairs of squares containing
+such a pair, maximize the product of their masses. In each square
+of mass $p$ move the sampled rays to potential $p h_q$ and select
+the one with least displacement. Compute the cost from $h_{q-1}+ib$
+to include the full angular window.
+
+Using the six centres and $q=16,24,32,64$ with 16 and 32 midpoints
+per dyadic interval gave the ranges below. Here $D$ is the observed
+diameter, $\Delta$ is the resulting separation, $p_*$ the original
+pair probability and $R$ the sum of the two new distances.
+\[
+\begin{array}{c|cc}
+ k&\Delta/D&R+\log p_*\\ \hline
+ 8&.402\text{--}.831&4.59\text{--}6.49\\
+ 16&.409\text{--}.580&3.63\text{--}5.72
+\end{array}
+\]
+See \path{scripts/pair_transfer.py} and
+\path{docs/experiments/pair_transfer.csv}. These numerical constants
+are not needed in the argument.
+
+\begin{theorem}[Reverse transfer, \stP]\label{thm:reversepair}
+Write $d=d_q(b)>0$ and $0<\eta<\lambda<1$. For $q\ge3$ there
+exist two points in $V_{q-1}(b)$ with
+\begin{align*}
+ |Z(w_1)-Z(w_2)|&\ge(\lambda-\eta)d-C\sqrt{A_q},\\
+ R_{q-1}(w_1)+R_{q-1}(w_2)&\le
+ \log(1/P_q(\lambda))+4\log(1/\eta)+C .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Cover the support by a disjoint grid of half-open squares of
+side $\eta d/4$. At most $C_0\eta^{-2}$ meet it since each
+coordinate range is at most $d$. Among ordered pairs of squares
+meeting the separation event choose one with maximum product of
+masses $p_1p_2$. Then $p_1p_2\ge C_0^{-2}\eta^4 P_q(\lambda)$.
+Any two points from the respective squares have distance greater
+than $(\lambda-\eta)d$ by the triangle inequality.
+
+For either square of mass $p$ take its set of source angles
+$B\subset J_q(b)$ of length $2h_qp$ and put $t=h_qp$.
+The rectangle of heights $(0,t]$ over $J_q(b)$ lies in $D_q(b)$.
+By radial integration and Cauchy--Schwarz,
+\[
+ \frac1{|B|}\int_B|L(y)-Z(t+iy)|^2\,dy
+ \le \frac{t}{|B|}\int_{D_q(b)}|Z'|^2\,dA=\frac{\pi A_q}{2}.
+\]
+Thus one ray in each set has displacement at most
+$\sqrt{\pi A_q/2}$. Its point lies in $V_{q-1}(b)$ and costs
+at most $1/2+\log(2/p)$ by changing angle at potential $2h_q$
+and then moving radially. Sum and use the product bound.
+\end{proof}
+
+\begin{corollary}[Rate comparison, \stP]\label{cor:ratetransfer}
+Suppose $d_q(b)>0$, $d_{q-1}(b)/d_q(b)\to1$ and
+$\sqrt{A_q}/d_q(b)\to0$. For fixed $0<\mu<\lambda<1$ and all
+sufficiently large $q$,
+\begin{align*}
+ T_{q-1}(b,\mu)&\le\log(1/P_q(\lambda))+O_{\mu,\lambda}(1),\\
+ \log(1/P_q(\mu))&\le T_q(b,\lambda)+O(1).
+\end{align*}
+Both hypotheses on ratios hold for every nondegenerate impression.
+For any $g_q\to\infty$ with $g_{q-1}/g_q\to1$, the lower limits
+of $T_q(b,\lambda)/g_q$ and $\log(1/P_q(\lambda))/g_q$ agree
+outside at most countably many fractions $\lambda$. The same
+holds for the upper limits.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:reversepair} with $\eta=(\lambda-\mu)/2$.
+The separation is eventually greater than $\mu d_{q-1}(b)$.
+For the other direction apply Lemma~\ref{lem:twopoints} to
+near-minimizers with $\delta=\mu d_q(b)$. If the cost is infinite
+the inequality is automatic. For a nondegenerate impression the
+diameters converge to a positive number and $A_q\to0$.
+Divide by $g_q$ and take lower limits. Each resulting function
+at $\mu$ is bounded above by the other at $\lambda$.
+Both are nondecreasing, so they agree at all common continuity
+points. Apply the same argument to upper limits, using the
+arctangent to treat infinite values if necessary.
+\end{proof}
+
+\paragraph{Limit of the method.}
+At a hypothetical nondegenerate impression, changing the threshold
+by an arbitrarily small fixed amount therefore transfers a growth
+bound in either direction. Repeating the conversion does not
+improve its order. A proof by \eqref{eq:costseries} still requires
+a dynamical estimate on the abundance of scales of low cost.
+The cusp shows why one cannot infer such abundance just from
+local connectivity.
