@@ -615,3 +615,107 @@ since $h$ maps the source sublevel set onto the target one.
 Thus for separated pairs with $V_x\to0$ the excess must actually
 diverge. Shrinking preimage area alone cannot settle the problem
 without simultaneous control of the distortion.
+
+\subsection{Removing distortion near isolated marks}
+There is a limitation to the proposed use of disjoint discs in
+Proposition~\ref{prop:returnarea}. In this geometry one can remove
+arbitrarily large distortion without estimating any preimage areas.
+The discs below are in the plane of $y$, the domain of $H_0^{-1}$.
+
+\begin{lemma}[Filling a disc with one mark, \stP]\label{lem:fillmark}
+There is an absolute $0<\tau<1/4$ with the following property.
+Let $g$ be a qc plane homeomorphism with $K_g\le A$ on
+$\tau<|z|<1$. Given at most one marked point in the unit disc,
+one can change $g$ inside $|z|<1/2$, preserving its value at the
+mark, so that the resulting map has dilatation at most $2A$
+throughout the unit disc.
+\end{lemma}
+\begin{proof}
+Solve the Beltrami equation on the plane with coefficient that of
+$g^{-1}$ on the image of the annulus and zero elsewhere.
+The solution $S$ is $A$-qc and $S\circ g$ is conformal on the
+annulus. Postcompose on the disc by a Riemann map of
+$S(g(\mathbb D))$ onto $\mathbb D$ sending $S(g(0))$ to zero.
+It suffices to fill the resulting disc homeomorphism with
+dilatation at most two, since undoing the two changes costs at most $A$.
+
+Suppose this is impossible for a sequence of inner radii
+$\tau_j\downarrow0$. Write $u_j$ for the normalized disc maps.
+They are holomorphic off the closed inner discs and omit zero there.
+For $\tau_j<t<1$ the mean of $\log|u_j|$ on $|z|=t$ equals $\log t$.
+Indeed its derivative with respect to $\log t$ is the winding
+number about zero, namely one, and the mean tends to zero as
+$t\uparrow1$ by properness. By normality a subsequence converges
+on compact subsets of the punctured disc. The mean identity
+excludes the zero limit, and Hurwitz gives a zero-free limit there.
+It extends across zero by boundedness and has a simple zero there
+by the winding number. Schwarz's lemma and the mean identity
+force a rotation. After a rotation assume the limit is the identity.
+
+Pass to a further subsequence so that the marks $p_j$ converge
+in the closed disc, using zero if no mark was prescribed.
+Choose $0<s<1/2$ so that if their limit is nonzero they eventually
+lie outside $|z|\le s$. If $p_j\to0$, then $u_j(p_j)\to0$ as well,
+by enclosing them in any fixed small circle whose images converge
+uniformly to that circle. On $s/2<|z|<s$ interpolate from the
+identity to $u_j$ by a fixed smooth radial cutoff multiplying
+$u_j(z)-z$. This tends to the identity in $C^1$ on the closed
+annulus. Inside $|z|\le s/2$ use the identity, adding in the
+case $p_j\to0$ a translation by $u_j(p_j)-p_j$ cut off smoothly
+between radii $s/4$ and $s/2$. The new map on the closed $s$-disc
+is a Lipschitz perturbation of the identity with displacement
+of Lipschitz constant tending to zero. It is injective, has the
+same boundary values as $u_j$, and maps onto the same Jordan
+domain. It has dilatation at most two for large $j$. Gluing to
+$u_j$ outside gives the contradiction.
+\end{proof}
+
+\begin{theorem}[Uniform obstruction outside isolated marks, \stP]\label{thm:isolatedmarks}
+Let $I$ be as in Theorem~\ref{thm:finiteimpression}. Fix $\delta>0$
+and $A\ge1$. For all sufficiently large $N$ and every admissible
+$H_0$ with $x,y\in I$ and $|x-y|\ge\delta$, the set
+$\{K_{H_0^{-1}}>A\}$ cannot be covered up to a null set by finitely
+many discs $D(a_i,\tau R_i)$ for which the discs $D(a_i,R_i)$
+are disjoint, lie below height one and each contain at most one
+of the marks $f_y^k(0)$, $1\le k\le N$.
+\end{theorem}
+\begin{proof}
+Given such a cover, apply Lemma~\ref{lem:fillmark} to $H_0^{-1}$
+on each rescaled outer disc. The resulting inverse map is
+$2A$-qc everywhere. It agrees with the old inverse on the
+exterior and at all target marks.
+
+We check the lift choices. The change on each outer disc,
+expressed by composing the new inverse on the left with $H_0$,
+is a self-homeomorphism fixed near the boundary and fixing the
+mark if present. It is isotopic to the identity relative to both.
+Move the mark to the center by a disc automorphism and shrink
+the support by using $tF(z/t)$ on $|z|<t$ and the identity
+elsewhere for the boundary-fixing map $F$, $0<t\le1$.
+Thus the new forward map is isotopic to $H_0$ relative to the
+exterior and all source marks, which $H_0$ maps to the corresponding
+target marks by iterating the lifting equations.
+
+At stage $k$ of this isotopy of lifts the images of the first
+$N-k$ marks stay fixed. Indeed this holds initially, and as long
+as the critical value has fixed image we can lift the isotopy
+by the covering homotopy property off zero, with the exterior
+normalization. Each lift extends over zero by the square relation.
+For each of the first $N-k-1$ marks its image under the next
+lift varies continuously among the two preimages of a fixed
+point, hence stays fixed. This proves the induction. In particular
+the new forward map admits all $N$ lifts and gives
+$d_N(x,y)\le\log(2A)$, impossible for large $N$ by
+Theorem~\ref{thm:finiteimpression}.
+\end{proof}
+
+Consequently even a \emph{bounded} maximum
+$\max_i((L_i-A)_+r_i/R_i)\le C$ in the isolated-disc proposal
+would give a uniform bound for a replacement map. Indeed on
+discs with $r_i/R_i>\tau$ the original dilatation is at most
+$A+C/\tau$, and the other discs can be filled. Conversely a
+uniformly bounded admissible map needs no exceptional discs.
+Thus this particular localization has exactly the strength of
+the original uniform bound. The argument does not remove a
+cluster of several marked points, whose relative positions and
+isotopy class must also be preserved.
