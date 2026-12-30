@@ -3030,3 +3030,53 @@ $\sum_j y_j^2<\infty$. Apply Proposition~\ref{prop:transfer}.
 This eliminates the search over paths for the variable-distance
 test. It gives no reverse comparison for the fixed distance, nor
 a lower bound on $a_j^{\rm loc}$ in terms of the whole parent area.
+
+\subsection{A derivative criterion in the parameter plane}\label{ssec:forwardgamma}
+Use the forward logarithmic multiplier germ
+$L_j(c)=\log(\rho_{W_j}(c)/\xi_j)$ with $L_j(p_j)=0$.
+It is the local inverse of $f_j$ by \cite[\S4.2]{Lev11}.
+Consider Smale's one-variable $\gamma$ quantity
+\cite{Smale86} at this simple zero,
+\[
+ \Gamma_j=\sup_{k\ge2}
+ \left|\frac{L_j^{(k)}(p_j)}{k!\,L_j'(p_j)}\right|^{1/(k-1)} .
+\]
+
+\begin{proposition}[Derivatives at the attachment, \stP{} using \stD{} inputs]\label{prop:forwardgamma}
+One has
+\[
+ \frac1{16}\le a_j^{\rm loc}\Gamma_j\le16.
+\]
+Consequently the variable exit series diverges exactly when
+$\sum_j(D_j\Gamma_j)^{-2}=\infty$. This condition implies
+triviality of the fiber.
+\end{proposition}
+\begin{proof}
+Omit the index and write $a=t|f'(0)|=t/|L'(p)|$.
+By Koebe's quarter theorem $f(B(0,t))$ contains $B(p,a/4)$.
+On the latter disc $L$ extends as the inverse with $|L|\le t$.
+Cauchy's estimate gives
+\[
+ |L^{(k)}(p)/(k!\,L'(p))|\le a(4/a)^k .
+\]
+Taking roots proves the upper bound. Also $\Gamma>0$ since
+otherwise the inverse germ would be affine.
+
+Conversely the Taylor series of $L$ converges on $B(p,1/\Gamma)$.
+On the smaller disc of radius $R=1/(4\Gamma)$ it satisfies
+\[
+ \left|L'(c)/L'(p)-1\right|
+ \le\sum_{k\ge2} k\,4^{1-k}=7/9<1 .
+\]
+Integrating on each chord gives injectivity since the normalized
+derivative has positive real part. Koebe's quarter theorem now
+puts $B(0,R|L'(p)|/4)$ in the image. Its inverse extends $f$,
+so $t\ge R|L'(p)|/4$, proving the lower bound. Apply
+Theorem~\ref{thm:adaptiveexit}.
+\end{proof}
+
+For the linear itinerary a concrete sufficient estimate is
+$D_j\Gamma_j\le C\sqrt j$ on levels of divergent harmonic sum.
+The supremum involves all Taylor orders. A finite list of
+derivatives alone gives a lower bound for $\Gamma_j$, whereas
+this test needs an upper bound. We have no such bound here.

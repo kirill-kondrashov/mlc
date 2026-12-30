@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now asks for one exit path at each selected level. The older pointwise test remains an alternative. Next investigate the quantitative bound in version 148.
 
+**Version 150.** Compared the attachment scale with reciprocal Smale gamma of the forward log multiplier by Koebe quarter and Taylor estimates. No local or GitHub Lean match found for Smale gamma and univalence radii. Next estimate all Taylor orders relative to the child diameter for the linear itinerary. Divergence is open. Paper only.
+
 **Version 149.** Reviewed expert_answer.txt. Distinguished block mass from isolated successful levels and proved a two-sided comparison for variable first exits via the initial radius times derivative. Mathlib PSeries condensation assumes monotonicity. Tau Ceti and GitHub Lean searches found no satellite exit comparison. Reused local Koebe norm_ge and the displacement theorem. Next ask for divergence of the squared relative attachment scales. Paper only.
 
 **Version 148.** The linked question matches v147. The countable exception can absorb a singleton fiber. Proved a finite exit test requiring only one free endpoint at distance D_j/4 and divergent harmonic weight. Existing area and Schwarzian estimates suffice. Searches of Tau Ceti, Mathlib and GitHub Lean for quasihyperbolic univalence and multiplier continuation found no exit test. Next study first exit costs for linear denominators. Paper only.
