@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 112.** Borderline count proved sufficient on a finite threshold interval with arbitrary fixed polynomial growth of R in reciprocal S. A scalar counterexample rules out dropping all range control. Next seek orbit-based bounds on intermediate counts and the range on selected sides. The interval still needs a certified cutoff. Paper only, MLC open.
+
 **Version 111.** Nearly harmonic majorants and equivalent counts, 28 Arb windows. Checked Tau Ceti and Mathlib (PSeries.summable_condensed_iff_of_nonneg and Layercake), GitHub and Kahn, Kapiamba, Lyubich on parabolically bounded primitive types. No moving-side estimate found. Next isolate a finite threshold interval even at exponent one. Paper only.
 
 **Version 110.** Derived the rank test for arbitrary disjoint groups and exact fixed-side count asymptotics. Compared 28 finite windows. Checked Tau Ceti WeakLpNorm (different notion), Mathlib Layercake, GitHub and weak Lp interpolation literature. Next control intermediate thresholds in (ranktest) for moving sides via dynamical returns. Stop short of MLC until the uniform estimate is proved. Paper only.

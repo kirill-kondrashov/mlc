@@ -618,3 +618,65 @@ sorts the rational endpoints separately and evaluates the logarithms
 with Arb. Both statistics can increase under extension of a window.
 Proposition~\ref{prop:countlimit} gives finiteness on every fixed
 rational side. The uniform estimate \eqref{eq:logrank} remains open.
+
+\subsection{The borderline exponent on a finite range}\label{ssec:criticalrank}
+For $0<S=S_y\le e^{-8}$ and $R=R_y<\infty$ set
+\[
+ u=\sqrt S,\qquad l=S/(1+R),\qquad
+ J^{\rm mid}=\sup_{l\le t\le u} t n_y(t)\log(1/t)L(1/t).
+\]
+The two endpoints depend on the side. The range is separated
+from zero on each side, with no uniform separation assumed.
+
+\begin{theorem}[Borderline count, \stP]\label{thm:criticalrank}
+One has
+\[
+ \sum_{k\ge q}a_k(y)
+ \le 2\sqrt S+
+ J^{\rm mid}\log\left(\frac{L((1+R)/S)}{L(1/\sqrt S)}\right).
+\]
+In particular suppose that at each core parameter there are suitable
+domains with $q_j\to\infty$ and a fixed $A>0$ such that on all sides
+\begin{equation}\label{eq:criticalrank}
+ R_y\le S_y^{-A},\qquad
+ \max_{y\in Y(U_j)}\frac{J^{\rm mid}}{L(1/S_y)}\longrightarrow0 .
+\end{equation}
+Then MLC holds. Bounded $J^{\rm mid}$ suffices for the second condition.
+\end{theorem}
+\begin{proof}
+The zero sequence can be omitted. The count vanishes above $u$.
+Below $l$ integrate $\sqrt{R/t}$ to get $2\sqrt{Rl}\le2\sqrt S$.
+Between the endpoints integrate the defining bound for $J^{\rm mid}$
+using $v=L(1/t)$, now with integrand $1/v$.
+Under the power hypothesis $(1+R)/S\le S^{-A-2}$. Hence the
+logarithmic factor is at most
+\[
+ \log\left(1+\frac{\log(2(A+2))}{L(1/S)-\log 2}\right)
+ \le\frac{\log(2(A+2))}{L(1/S)-\log 2}.
+\]
+Use $S_y\le E_{q_j}\to0$ and Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+For known bounds on $R,S$ the count condition involves only finitely
+many thresholds. Indeed $n_y(l)\le\sqrt{R/l}$ and the weight increases
+on $[l,u]$. It suffices to check left limits at the distinct values
+in $(l,u]$ and the endpoint $u$. Determining all these values from
+the orbit still requires excluding late terms above $l$. A certified
+bound $B(U,q)$ would allow truncation after $\lceil\sqrt{B(U,q)/l}\rceil$
+by Section~\ref{ssec:changing}. Finiteness of this constant alone
+does not give a numerical stopping rule.
+
+\paragraph{Why a range condition matters.}
+Consider scalar rows indexed by integers $q\ge e^4$, supported on
+$q\le k\le\lfloor\exp((\log q)^2)\rfloor$, with entries
+\[
+ f(k)=1/(k\log k\,L(k)).
+\]
+Their squared suprema are summable since $f(k)\le1/k$.
+The rank $r\ge3$ has value at most $f(r)$, so $K_1\le1$ and
+Proposition~\ref{prop:logrank} gives a common bound for $J_1$.
+Yet the integral comparison for the decreasing function $f$ gives
+row sums tending to $\log 2$, since the primitive is $\log L(x)$
+and the rounding error is $O(f(q))$. This example concerns scalar
+arrays only. It shows why the borderline bound alone cannot replace
+the missing dynamical input in \eqref{eq:criticalrank}.
