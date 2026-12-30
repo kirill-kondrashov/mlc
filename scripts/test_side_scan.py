@@ -73,3 +73,17 @@ def test_shifted_excess():
         peak=max(q*2**r*v for (_,_,q),values in rows
                  for r,v in enumerate(sorted((row[i] for row in values),reverse=True)))
         assert Fraction('2.312e-9')<peak<Fraction('2.313e-9')
+
+
+def test_rank_bound():
+    pytest.importorskip('flint')
+    from itertools import groupby
+    from fractions import Fraction
+    from side_excess import rank_bound
+    with (DATA/'side_blocks.csv').open() as stream:
+        groups=[(key,list(rows)) for key,rows in groupby(csv.DictReader(stream),
+                lambda r:(r['chain'],int(r['side']),int(r['q'])))]
+    assert len(groups)==28
+    for end in ('lower','upper'):
+        peak=max(q*rank_bound(rows,end) for (_,_,q),rows in groups)
+        assert Fraction('5.757e-8')<peak<Fraction('5.758e-8')

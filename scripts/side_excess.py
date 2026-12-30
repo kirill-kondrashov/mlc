@@ -28,3 +28,9 @@ if __name__ == '__main__':
     for key,values in samples():
         print(*key, len(values), sum(lo>0 for _,lo,_ in values),
               sum(hi>0 for _,_,hi in values), float(sum(hi for _,_,hi in values)*key[2]))
+
+
+def rank_bound(rows, endpoint):
+    values = sorted((Fraction(row['k2a_'+endpoint])/int(row['k'])**2
+                     for row in rows), reverse=True)
+    return max(r*r*v for r,v in enumerate(values,1))
