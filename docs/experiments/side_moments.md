@@ -26,3 +26,7 @@ sides of a puzzle domain is claimed.
 The columns p50 and p75 sum block masses raised to powers 1/2 and 3/4.
 The column term_p50 sums the square roots before grouping. They all
 use the same outward interval convention.
+
+Block_loglog sums x log(1+log(1+1/x)) on block masses, using monotonicity
+as proved in Section 18. The sample group with five twos means the prefix
+(2,2,2,2,2), while (32) means a single denominator.

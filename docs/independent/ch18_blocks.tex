@@ -226,3 +226,86 @@ Thus even the power condition becomes small on average, with
 exponential suppression beyond the first block. The test domains
 prescribe their angles. The estimate alone gives no avoidance
 of an exceptional set by these finite families.
+
+\subsection{Double logarithms and counts of retained blocks}
+Put $\psi(0)=0$ and
+$\psi(x)=x\log(1+\log(1+1/x))$ for $x>0$.
+This function is increasing. Indeed for $u=\log(1+1/x)$ its
+derivative is $\log(1+u)-1/((1+x)(1+u))>0$, using
+$\log(1+u)>u/(1+u)$ and $u>1/(1+x)$.
+On the four-block windows at period $32$ the upper bounds for
+the sum of $\psi$ were $2.85\cdot10^{-11}$, $2.34\cdot10^{-10}$
+and $3.08\cdot10^{-10}$ in the same order as for the power sums.
+The different normalizations preclude comparing the sizes of these
+numbers directly across tests.
+
+\begin{proposition}[A weaker sufficient condition, \stP{} using \stD{} inputs]\label{prop:doubleblocks}
+Suppose $\eta(U_j,q_j)\to0$ along a sequence as in
+Proposition~\ref{prop:logblocks}. It suffices for the side tail
+to vanish that
+\[
+ \sup_j\max_{y\in Y(U_j)}\sum_{r\in J(y,q_j)}\psi(M_r(y))<\infty .
+\]
+\end{proposition}
+\begin{proof}
+With $\eta=\eta(U,q)>0$, Proposition~\ref{prop:retained} gives
+\[
+ T(U,q)\le
+ \frac{\max_y\sum_{r\in J(y,q)}\psi(M_r(y))}
+ {(1-\rho)\log(1+\log(1+1/\eta))}.
+\]
+The right hand side tends to zero under the hypotheses.
+\end{proof}
+
+Since $\psi\le\phi$, the double logarithm requires less control.
+The distinction is strict even for finite lists. Take $n$ equal
+masses $1/(n\sqrt{\log n})$ for $n\ge3$. The sum of $\phi$ grows
+like $\sqrt{\log n}$, whereas the sum of $\psi$ tends to zero.
+With $n$ equal masses $1/(n\log n)$ the sum of $\phi$ stays
+bounded but every fixed power sum with $0<p<1$ diverges as
+$n\to\infty$. These are scalar comparisons only.
+
+\paragraph{Counting instead of locating large blocks.}
+For each side let $N_y(s)=\#\{r\in J(y,q):M_r(y)>s\}$.
+Suppose that along the chosen domains $\eta\to0$ and that for
+some $\epsilon>0$ and $C<\infty$, uniformly in the sides and in
+$0<s<e^{-e}$,
+\begin{equation}\label{eq:blockcount}
+ N_y(s)\le
+ \frac{C}{s\log(1/s)(\log\log(1/s))^{1+\epsilon}} .
+\end{equation}
+For $0<\eta<e^{-e}$ integration of the indicators gives
+\[
+ T(U,q)\le\frac{1}{1-\rho}\max_y\int_0^\eta N_y(s)\,ds
+ \le\frac{C}{(1-\rho)\epsilon(\log\log(1/\eta))^\epsilon}.
+\]
+The substitution is $v=\log\log(1/s)$. In particular this
+bound suffices even without first estimating the double logarithmic
+sum. For $\epsilon>1$ it also bounds that sum, by integrating
+$N_y(s)\psi'(s)$ and using $\psi'(s)=O(\log\log(1/s))$ near zero.
+
+\paragraph{What can be obtained by choosing the weight afterwards.}
+For a given sequence of domains the condition $T(U_j,q_j)\to0$
+is equivalent to $\eta(U_j,q_j)\to0$ and the existence of some
+positive nonincreasing $W(s)$ tending to infinity at zero such that
+\[
+ \sup_j\max_y\sum_{r\in J(y,q_j)}M_r(y)W(M_r(y))<\infty .
+\]
+For sufficiency divide the bound by $(1-\rho)W(\eta)$ for
+$\eta>0$. Conversely the retained lists are finite, and all later
+lists have uniformly small total mass by assumption. Thus
+$\sup_{j,y}\sum_{r:\,M_r\le s,\ r\in J}M_r\to0$ as $s\downarrow0$:
+first discard the later lists, then take $s$ below the smallest
+positive mass in the remaining finite collection. Choose
+$s_n\downarrow0$ making the supremum at most $2^{-n}$ and take
+$W(s)=1+\sum_{n\ge1}{\bf1}_{s\le s_n}$ for $s>0$.
+Summing the nonnegative terms proves the bound. This argument
+does not select a prescribed weight such as either logarithm.
+
+\paragraph{Open dynamical question.}
+At each remaining core parameter we need suitable domains with
+vanishing largest block and control such as \eqref{eq:blockcount}
+on every side. A bound on a single side after its own onset of
+contraction does not control earlier exceptional indices as the
+period and the graph change. The finite computations do not
+settle either uniform assertion.

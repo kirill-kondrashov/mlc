@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 106.** Section 18 now compares both logarithms and power sums on the same interval samples. A count estimate (18.1) plus vanishing largest retained mass suffices. Choosing an arbitrary weight after proving tail decay gives only an equivalence. Next seek dynamical bounds on the retained indices uniformly over actual sides, especially around the onset of parabolic transit. No independent MLC claim. Paper only.
+
 **Version 105.** Compared p=1/2 and 3/4 on the same intervals. The individual exponent threshold follows from the fixed-ray asymptotic. The free-angle estimate reuses angularL2 and Jensen. Next test double logarithms, including a count criterion for retained blocks.
 
 **Version 104.** Section 18 proves the logarithmic test and fixed rational side contraction by differentiating the Section 14 transit limit. Extended certified windows to four blocks for 28 periodic sides. Searched Tau Ceti, Mathlib and GitHub for de la Vallée Poussin, Orlicz, Koenigs and parameter derivative block sums. Tau Ceti DeLaValleePoussin controls large values and Mathlib has logarithm inequalities. No matching block theorem found. Used Kapiamba 2210.06647 and the local side_window implementation. Next compare power and double logarithm tests. Paper only.

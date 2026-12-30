@@ -29,7 +29,8 @@ def stats(a,q,count):
     return [*blocks,max(blocks),sum(blocks),sum(map(phi,blocks)),
             sum(phi(a[k]) for k in range(q,q<<count)),
             sum(x.sqrt() for x in blocks),sum(x.sqrt()*x.sqrt().sqrt() for x in blocks),
-            sum(a[k].sqrt() for k in range(q,q<<count))]
+            sum(a[k].sqrt() for k in range(q,q<<count)),
+            sum(x*(1+(1+1/x).log()).log() for x in blocks)]
 
 
 def outward(x,side):
@@ -52,7 +53,7 @@ def main():
     with (DATA/'side_moments.csv').open('w') as stream:
         writer=csv.writer(stream,lineterminator='\n')
         writer.writerow(['chain','side','q','blocks','bound','M0','M1','M2','M3',
-                         'peak','mass','block_log','term_log','p50','p75','term_p50'])
+                         'peak','mass','block_log','term_log','p50','p75','term_p50','block_loglog'])
         for source,count in [(data,2),(deep,4)]:
             for (name,side,q),rows in source.items():
                 assert (name,1-side,q) in source
