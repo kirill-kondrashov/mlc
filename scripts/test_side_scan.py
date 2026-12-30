@@ -32,3 +32,30 @@ def test_scan_replay():
         rows=list(csv.reader(stream))[1:]
     for row in rows[::67]:
         assert list(map(str,scan(tuple(map(int,row[:4])))))==row
+
+
+@pytest.mark.parametrize('q,count', [(2,460), (3,2443), (4,33162)])
+def test_cover(q,count):
+    from fractions import Fraction
+    with (DATA/f'side_cover_{q}.csv').open() as stream:
+        rows=list(csv.reader(stream))[1:]
+    assert len(rows)==count
+    end=0
+    for start,level,j,lo,hi in rows:
+        assert int(start)==q and int(level)>=4*q
+        width=Fraction(1,2**int(level))
+        assert int(j)*width==end
+        end+=width
+        assert 0<Decimal(hi)<Decimal('0.6')*Decimal(lo)
+    assert end==Fraction(1,2)
+
+
+def test_cover_replay():
+    pytest.importorskip('flint')
+    from side_cover import subdivide
+    for q in (2,3,4):
+        with (DATA/f'side_cover_{q}.csv').open() as stream:
+            rows=list(csv.reader(stream))[1:]
+        for row in (rows[0],rows[len(rows)//2],rows[-1],max(rows,key=lambda x:int(x[1]))):
+            result=subdivide(tuple(map(int,row[:3])))
+            assert [list(map(str,r)) for r in result]==[row]

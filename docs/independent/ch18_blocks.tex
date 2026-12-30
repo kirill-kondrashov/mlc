@@ -336,3 +336,56 @@ It sums the bounds on $a_k$ before taking ratios
 In particular no sampled block after the first was retained at
 threshold $3/5$. These grids do not cover the set of possible
 angles for arbitrarily deep puzzle graphs.
+
+\subsection{From a centre to a whole interval}\label{ssec:angularcover}
+\begin{lemma}[Angular distortion, \stP]\label{lem:angdist}
+For $0<t\le1/4$,
+\[
+ |\partial_y\log|Z'(t+iy)||\le \frac{4}{t(2-t/3)}<\frac{2.1}{t}.
+\]
+Thus for real angles in radians and $k\ge2$,
+\[
+ \frac{a_k(y)}{a_k(z)}\le
+ (C_*/c_*)\exp(2.1\,2^k|y-z|).
+\]
+\end{lemma}
+\begin{proof}
+The disc of radius three about $3+iy$ lies in the right half-plane
+and has vertical span less than $2\pi$, so $Z$ is univalent there.
+Put $u=(t-3)/3$ and precompose with
+$\zeta\mapsto 3+iy+3(u+\zeta)/(1+u\zeta)$.
+After affine normalization the Bieberbach second coefficient bound gives
+\[
+ |3(1-u^2)Z''(t+iy)/Z'(t+iy)-2u|\le4.
+\]
+Take imaginary parts and use $3(1-u^2)=t(2-t/3)$.
+Integrate and apply Lemma~\ref{lem:escape_derivative} at both ends.
+\end{proof}
+
+\begin{proposition}[Angular cover, \stP{} with interval arithmetic]\label{prop:anglecover}
+For $N\in\{2,3,4\}$ and every real $y$, $B_{2N}(y)<(3/5)B_N(y)$.
+\end{proposition}
+\begin{proof}
+By conjugation it suffices to cover $[0,1/2]$ in turns.
+For a closed dyadic cell of level $\ell$ and centre $z$ in radians
+we have $|y-z|\le\pi 2^{-\ell}$. Let $v_k$ enclose
+$k^2/|F'_{k+5}(c)|$ at the accepted numerical centre parameter $c$.
+By the lift and derivative estimates in \path{docs/experiments/side_window.md},
+$a_k(z)$ lies between $(1\pm10^{-5})v_k/k^2$ with outward rounding.
+Since $(C_*/c_*)/(1-10^{-5})<1.000012$, we may divide and
+multiply $v_k/k^2$ by
+\[
+ 1.000012\exp(2.1\pi 2^{k-\ell})
+\]
+to bound $a_k(y)$ below and above throughout the cell.
+Sum lower bounds for $N\le k<2N$ and upper bounds for $2N\le k<4N$.
+Starting at level $4N$, bisect whenever the upper sum is at least
+$0.59999$ times the lower sum or the comparison is undecided.
+The Arb computation in \path{scripts/side_cover.py} terminates with
+$460$, $2443$, $33162$ cells respectively, at maximum levels $15,16,19$.
+The outward decimal bounds satisfy the strict comparison with $3/5$
+on every cell. The partition checks and full regeneration procedure
+are in \path{docs/experiments/side_cover.md}.
+\end{proof}
+This verifies three starting indices. The estimate does not propagate
+from $N$ to $2N$ by inclusion of intervals.
