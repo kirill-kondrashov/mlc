@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 121.** Tested 28593 indices on 387 actual periodic rays. Only numerator 4 had possible marks. Effective count rises while marked mass falls on the larger periods. All O(q^2) terms on that family have negligible mass by the first-sector estimate. Next discount negligible mass, and characterize what remains. Paper only.
+
 **Version 120.** Proved effective-count implication and separated it from raw counts and vanishing tails by two scalar arrays. Checked Tau Ceti energy examples, Mathlib and GitHub for sq_sum_le_card_mul_sum_sq and the normalized sum of squares. Next test true periodic rays and discount negligible retained mass. Paper only.
 
 **Version 119.** Removed denominator and repetition hypotheses via nearest earlier ray and recursive period choice. The remaining paper step is (newmarks) on some selection at each unresolved parameter. Next bound the count after separation by renormalization geometry. No unconditional MLC argument yet. Expert review and Lean deferred.

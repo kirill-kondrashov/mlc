@@ -1223,3 +1223,48 @@ $\sum_m2^{-m}<\infty$. The counts $N_j$ are unchanged, whereas
 $A_j\le2s^{-1/2}$ and $Q_j\ge s^{-1}$ give $D_j\le4$.
 Thus the relaxation is strict for scalar data. Neither construction
 asserts realizability by quadratic orbits.
+
+\subsection{Searching for diffuse exceptions on periodic rays}\label{ssec:effscan}
+We tested angles in turns $m/(2^q-1)$ before any earlier-side
+exclusions. The first run uses all exact periods $4\le q\le8$
+up to conjugation and $q\le k\le8q$ (231 rays, 11865 indices).
+Only numerator 4 at period 8 has marked terms, at $20\le k\le23$.
+Following that observation, the second run uses numerators $2^r$,
+$0\le r\le q-2$, for the nine larger periods below, with
+$q\le k\le128$ (156 rays, 16728 indices).
+Again only numerator 4 can have marks. For that numerator the
+statistics restricted to the indicated windows are as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & Marked count & Effective count & Upper bound on mass\\
+\midrule
+8 & 4 & $(3.62,3.63)$ & $3.77\cdot10^{-11}$\\
+9 & 6--7 & $(5.14,5.70)$ & $4.07\cdot10^{-11}$\\
+10 & 9 & $(7.10,7.11)$ & $3.62\cdot10^{-11}$\\
+12 & 12--13 & $(8.81,9.28)$ & $2.43\cdot10^{-11}$\\
+14 & 16--17 & $(10.70,11.63)$ & $1.73\cdot10^{-11}$\\
+16 & 20--21 & $(12.72,13.31)$ & $1.22\cdot10^{-11}$\\
+20 & 28 & $(15.53,15.54)$ & $6.46\cdot10^{-12}$\\
+24 & 34--36 & $(16.39,17.69)$ & $3.90\cdot10^{-12}$\\
+28 & 42--44 & $(18.12,19.39)$ & $2.54\cdot10^{-12}$\\
+32 & 50--52 & $(19.58,20.70)$ & $1.74\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \path{scripts/side_effective.py} produces
+\path{docs/experiments/side_effective.csv} and
+\path{docs/experiments/side_effective_deep.csv} using the enclosures
+of Section~\ref{ssec:fullreturn}. Throughout, $V_q/(k+1)^2>100$,
+which excludes $V_q<g(k)$ since $\log k<5$ and $\log\log k<2$.
+For intervals straddling $13/10$ we enumerate both mark decisions.
+For each subset we divide the square of the lower mass by the upper
+square sum and conversely. The extrema enclose every possibility.
+The effective count need not be monotone under addition of terms.
+
+The rise in effective count is compatible with a small total cost.
+Indeed $4/(2^q-1)$ in turns lies in $I_{q-1}$ after conversion to
+radians, by cross multiplication. Corollary~\ref{cor:firstsector}
+bounds the mass of \emph{any} $O(q^2)$ terms there by $O(1/q)$.
+These rays approach the first cusp. They do not constitute a sequence
+of test domains at a common core parameter.
