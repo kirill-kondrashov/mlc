@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 107.** Expanded the periodic and preperiodic scan to 579 interval rows. Searched Tau Ceti, Mathlib and GitHub for dyadic side contraction and pre-Schwarzian bounds. Ray has bieberbach and the repository has the escape comparison. Reviewed recent Kapiamba and Kahn--Kapiamba--Lyubich bounds. No general onset theorem found. Next certify full angle intervals and derive a uniform defect test.
+
 **Version 106.** Section 18 now compares both logarithms and power sums on the same interval samples. A count estimate (18.1) plus vanishing largest retained mass suffices. Choosing an arbitrary weight after proving tail decay gives only an equivalence. Next seek dynamical bounds on the retained indices uniformly over actual sides, especially around the onset of parabolic transit. No independent MLC claim. Paper only.
 
 **Version 105.** Compared p=1/2 and 3/4 on the same intervals. The individual exponent threshold follows from the fixed-ray asymptotic. The free-angle estimate reuses angularL2 and Jensen. Next test double logarithms, including a count criterion for retained blocks.

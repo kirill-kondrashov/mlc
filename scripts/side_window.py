@@ -44,9 +44,12 @@ def step(c, n, target, radius):
 
 
 def trace(word, last, bits):
+    yield from trace_angle(int(word, 2), (1 << len(word)) - 1, len(word), last, bits)
+
+
+def trace_angle(numerator, denominator, first, last, bits):
+    """As in trace(), allowing an arbitrary rational angle in turns."""
     ctx.prec = bits
-    denominator = (1 << len(word)) - 1
-    numerator = int(word, 2)
     unit = lambda u: acb(arb(2*u)/denominator).exp_pi_i()
     exp16 = arb(16).exp()
     c = (exp16*unit(numerator)).mid()
@@ -66,7 +69,7 @@ def trace(word, last, bits):
             scale = min(s/16, arb(3)*(1 << (n-1))/10)
             radius = scale*modulus/abs(d)
         k = n-5
-        if k >= len(word):
+        if k >= first:
             value = arb(k*k)/abs(d)
             if not value.rad() < value.mid()/10**12:
                 raise ArithmeticError(("accuracy", k))

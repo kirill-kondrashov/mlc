@@ -309,3 +309,30 @@ on every side. A bound on a single side after its own onset of
 contraction does not control earlier exceptional indices as the
 period and the graph change. The finite computations do not
 settle either uniform assertion.
+
+\subsection{Testing the onset of contraction}\label{ssec:scan}
+Write $B_N(y)=\sum_{k=N}^{2N-1}a_k(y)$, so $M_m(y)=B_{2^m q}(y)$.
+Previously we sampled particular wakes. Now we include all angles
+in turns $j/(2^N-1)$ for $2\le N\le8$ and all
+$j/(2^N(2^N-1))$ with odd numerator for $2\le N\le5$.
+Conjugation allows restriction to $[0,1/2]$. The latter angles
+have preperiod $N$ and eventual period dividing $N$. The following
+upper bounds are over all rows in each group, including repetitions
+at different starting indices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Rows & $B_{2N}/B_N$ & $B_{4N}/B_{2N}$\\
+\midrule
+Periodic & 254 & .593 & .548\\
+Strictly preperiodic & 325 & .477 & .453\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \path{scripts/side_scan.py} uses the interval continuation
+of Section~\ref{ssec:samples} with general rational initial angle.
+It sums the bounds on $a_k$ before taking ratios
+(\path{docs/experiments/side_scan.csv}).
+In particular no sampled block after the first was retained at
+threshold $3/5$. These grids do not cover the set of possible
+angles for arbitrarily deep puzzle graphs.
