@@ -1105,3 +1105,63 @@ of marked indices across copies. A fixed-ray asymptotic gives no
 estimate on how many marks precede its onset as the ray changes,
 and rationality alone gives neither the required denominator
 bound nor bounded repetition.
+
+\subsection{Discarding indices shared with earlier sides}\label{ssec:newmarks}
+There is a way to dispense with the assumptions on the angles in
+Lemma~\ref{lem:denpacking}. For a fixed core parameter choose the
+domains recursively. Before stage $j$ let $Z_j$ be the finite union
+of the earlier side sets. Take $q_j>q_{j-1}$, with $q_1\ge4$, so that
+\begin{equation}\label{eq:oldtails}
+ \max_{z\in Z_j}\sum_{k\ge q_j}a_k(z)\le1/j .
+\end{equation}
+This choice is always possible by Theorem~\ref{thm:individual}
+and unboundedness of the puzzle periods at the parameter.
+For example it suffices to take $q_j-1$ at least $j$ times the
+largest previous constant $B_z$ of that theorem.
+
+On each current side $y$ retain only marked indices $k\ge q_j$ with
+$\operatorname{dist}(y,Z_j)\ge h_k/2$, using infinite distance
+for the empty set. Let $N_j$ be the largest retained count on a
+current side, with the usual empty convention. Repeated angles
+contribute no retained indices.
+
+\begin{theorem}[A single remaining count condition, \stP{} using \stD{} inputs]\label{thm:newmarks}
+Every recursive selection above satisfies, for
+$C=(C_*/c_*)\exp(1.05)$,
+\[
+ \sum_j
+ \frac{\big(T(U_j,q_j)-b(q_j)-C/j\big)_+^2}{1+N_j}
+ \le\frac{16}{\pi c_*^2}\area\{0<g_M<1\}.
+\]
+Thus MLC follows if at each remaining core parameter some such
+selection satisfies
+\begin{equation}\label{eq:newmarks}
+ \sum_j(1+N_j)^{-1}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each $y$ with $Z_j$ nonempty choose a nearest earlier angle $z$
+once, independently of $k$. Every discarded mark satisfies
+$2^k\operatorname{dist}(y,z)<1/2$. Apply
+Lemma~\ref{lem:angdist} using nearest lifts and sum on this one
+earlier ray. By \eqref{eq:oldtails} the total discarded mass is at
+most $C/j$, regardless of the number of earlier angles.
+For retained marks the angular arcs of radius $h_k/4$ at a common
+$k$ are disjoint across levels by construction. The proof of
+Theorem~\ref{thm:markpacking} now applies to the retained terms
+with multiplicity one, after subtracting the discarded mass.
+The two subtracted bounds tend to zero. Under \eqref{eq:newmarks}
+one therefore obtains a subsequence with vanishing side tail.
+Conclude as in Corollary~\ref{cor:packingmlc}.
+\end{proof}
+
+\paragraph{Exact point where this argument stops.}
+For a failure of local connectivity the small-copy criterion and
+\eqref{eq:side_bound} give $T(U_j,q_j)\ge\eta>0$ for all large
+$j$. The theorem then forces $\sum_j(1+N_j)^{-1}<\infty$ for
+\emph{every} recursive selection. In particular for every fixed
+$A>0$ the set of $j$ with $N_j\le A j\log(j+1)$ must have
+convergent sum of $1/(j\log(j+1))$. Proving a divergent sum on
+just one such set of indices for one selection at each remaining
+parameter would finish this route. The fixed-angle limit gives
+finiteness of each $N_j$ but leaves this assertion open.
