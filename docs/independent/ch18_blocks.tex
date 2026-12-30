@@ -1014,3 +1014,94 @@ comparison with $2\int_{q/2}^\infty f(x)\,dx$.
 These rows are not claimed to come from quadratic orbits. They
 exclude a proof of the product estimate from the scalar information
 alone and explain the benefit of keeping the scales separate.
+
+\subsection{Summing over copies even when the indices overlap}\label{ssec:acrosscopies}
+For a sequence of test domains $U_j$ at one parameter, with
+$q_j\to\infty$, write $J_j=\max_{y\in Y(U_j)}J_y(q_j)$.
+For a marked pair $(y,k)$ at level $j$ use the open circular arc
+\[
+ A(y,k)=\{z:\operatorname{dist}(z,y)<2^{-k}/4\}
+\]
+in radians. Choose weights $0\le w_j\le1$. Assume that for each
+$k$ and $z$ the sum of $w_j$ over levels having at least one
+marked pair $(y,k)$ with $z\in A(y,k)$ is at most $D<\infty$.
+Each level counts only once.
+
+\begin{theorem}[A weighted area estimate, \stP{} using \stD{} inputs]\label{thm:markpacking}
+With $b(q)=\tfrac{13}{10}(1/g(q)+1/\log\log q)$ one has
+\[
+ \sum_j\frac{w_j}{1+J_j}\big(T(U_j,q_j)-b(q_j)\big)_+^2
+ \le \frac{16D}{\pi c_*^2}\area\{0<g_M<1\},
+\]
+where $g_M$ denotes the exterior potential and $q_j\ge4$.
+In particular, local connectivity at the parameter follows if
+\begin{equation}\label{eq:markpacking}
+ \sum_j\frac{w_j}{1+J_j}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose one maximizing side $y_j$ per nonempty level.
+The unmarked terms contribute at most $b(q_j)$ as in
+Corollary~\ref{cor:returncount}. The square of the remaining sum
+is bounded by $J_j$ times the sum of the squares on that side at
+the marked indices. Empty levels contribute zero on the left.
+For each such index let $B$ be the disc of radius $h_k/4$ about
+$h_k+i y_j$. By Lemma~\ref{lem:escape_derivative} and the area
+mean inequality,
+\[
+ a_k(y_j)^2\le\frac{16}{\pi c_*^2}\area Z(B).
+\]
+The real projections $(3h_k/4,5h_k/4)$ are disjoint for different
+$k$. At fixed $k$ an image point determines a unique lifted angle
+modulo $2\pi$, so the weighted multiplicity of the chosen images
+is at most $D$. Integrating the finite sums of indicators and
+passing to the limit proves the bound. Divergence forces a
+subsequence with $T(U_j,q_j)\to0$ since $b(q_j)\to0$.
+Apply Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\begin{lemma}[Separation by denominators, \stP]\label{lem:denpacking}
+Suppose $q_{j+1}\ge2q_j$, every angle in turns at level $j$
+has reduced denominator at most $2^{Aq_j}$ with fixed $A\ge1$,
+and each angle occurs at at most $B$ levels. Then unit weights
+work with $D=B+1+\lceil\log_2(2A)\rceil$.
+\end{lemma}
+\begin{proof}
+At fixed $k$ only $q_j\le k$ contribute. Among those with
+$q_j\le k/(2A)$ the denominators are at most $2^{k/2}$.
+Two distinct fractions modulo one are then separated by at least
+$2^{-k}$ in turns, whereas angles covering a common point are
+within $2^{-k}/2$ in radians. Thus at most $B$ early levels
+contribute. The remaining periods lie in $(k/(2A),k]$ and double
+at each step, giving the stated bound.
+\end{proof}
+
+\paragraph{A proposed sufficient input for the remaining parameters.}
+At each core parameter outside the cases of Theorem~\ref{thm:fibercases},
+seek domains satisfying Lemma~\ref{lem:denpacking} and
+\begin{equation}\label{eq:markgrowth}
+ J_j\le Cj\log(j+1)\qquad(j\ge1).
+\end{equation}
+A bound $Aq_j$ on the sum of preperiod and eventual period
+suffices for the denominator condition, since a binary angle of
+type $(l,p)$ has denominator dividing $2^l(2^p-1)$.
+The index $j$ in \eqref{eq:markgrowth} counts selected copies,
+not iterates of the quadratic map.
+
+\begin{corollary}[Conditional conclusion for MLC, \stP{} using \stD{} inputs]\label{cor:packingmlc}
+If the proposed input holds, then $M$ is locally connected.
+\end{corollary}
+\begin{proof}
+For unit weights, the integral test and the assumed count bound
+give divergence in \eqref{eq:markpacking}.
+Lemma~\ref{lem:denpacking} and Theorem~\ref{thm:markpacking} give
+local connectivity at each of the remaining parameters.
+Use Theorem~\ref{thm:fibercases} and the gap result outside the
+core for the other parameters.
+\end{proof}
+
+The proposed input is open. The argument allows overlapping sets
+of marked indices across copies. A fixed-ray asymptotic gives no
+estimate on how many marks precede its onset as the ray changes,
+and rationality alone gives neither the required denominator
+bound nor bounded repetition.
