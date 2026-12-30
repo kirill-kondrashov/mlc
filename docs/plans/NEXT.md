@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 117.** Added explicit Lean and expert-review caveat. Scalar rows disprove necessity of the global count product even with a common summable bound. Localized the count by dyadic intervals via Cauchy--Schwarz (Tau Ceti energy examples, Mathlib Finset and GitHub). Next attack the actual marked set using derivative products. Paper only.
+
 **Version 116.** Added a specific disclaimer for the passage proof and the distinction between interval data and asymptotics. Independent review deferred at the owner’s request. Assess whether the product of the exceptional count and global square tail can fail.
 
 **Version 115.** Derived the fixed-ray cancellation limit (4/pi for satellite, 1 for primitive) and unbounded ungrouped satellite cancellation. Used local Kapiamba Propositions 2.1, 2.11 and 2.20, compared Ray/Dynamics/Parabolic.lean. New count criterion J E_q -> 0. Next audit the local passage and bound marked indices uniformly for moving sides using return geometry. Paper only. No unconditional MLC.

@@ -967,3 +967,50 @@ and the growth constant for $V_p$ still depend on the ray.
 The corollary permits scattered exceptional indices arbitrarily
 far along the ray. No bound on their number uniform enough to give
 $J E_q\to0$ has been proved.
+
+\subsection{How the count can overestimate the tail}\label{ssec:countloss}
+Failure of the sufficient selection criterion at a core parameter
+would require some $\delta>0$ such that \emph{every} admissible
+choice at that parameter of sufficiently large period satisfies
+$J E_q\ge\delta$. Otherwise one could choose successively larger
+periods with products below $1/j$.
+
+\begin{proposition}[A localized count, \stP]\label{prop:localcount}
+For $I_m=[2^m q,2^{m+1}q)$ let $J_m(y)$ count the marked indices
+there and $E_m'=E_{2^m q}-E_{2^{m+1}q}$. The term $\sqrt{J E_q}$
+in Corollary~\ref{cor:returncount} can be replaced by
+\[
+ L_q(U)=\max_{y\in Y(U)}\sum_{m\ge0}\sqrt{J_m(y)E_m'}
+ \le\sqrt{J E_q}.
+\]
+\end{proposition}
+\begin{proof}
+Apply Cauchy--Schwarz to the marked terms separately on each $I_m$.
+A second application across $m$ gives the displayed comparison.
+\end{proof}
+
+\paragraph{A scalar obstruction.}
+The loss can be unbounded even with the correct limiting cancellation
+and a common summable majorant. For each integer $s$ sufficiently large
+take a row indexed by $k\ge4$ with
+\[
+ a_k^{(s)}=
+ \begin{cases}
+ f(k)=1/(k\log k\,(\log\log k)^{3/2})&s\le k\le s^2,\\
+ k^{-2}&\text{otherwise}.
+ \end{cases}
+\]
+Assign $H_p=1$ and $V_p=1/a_k^{(s)}$ as scalar data. Take row $s=q$
+at period $q$, with $E_q$ formed using the supremum over all rows.
+Every fixed row eventually has the $k^{-2}$ law. For large $q$
+all indices from $q$ to $q^2$ are marked since $1/f(k)<g(k)$.
+Consequently
+\[
+ J E_q\ge(q^2-q+1)q f(2q)^2\longrightarrow\infty .
+\]
+Yet for $N=2^m q$ one has $\sqrt{J_m E_m'}\le N f(N)$, since
+$f$ eventually dominates $k^{-2}$. The sum tends to zero by
+comparison with $2\int_{q/2}^\infty f(x)\,dx$.
+These rows are not claimed to come from quadratic orbits. They
+exclude a proof of the product estimate from the scalar information
+alone and explain the benefit of keeping the scales separate.
