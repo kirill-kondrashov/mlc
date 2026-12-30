@@ -4,7 +4,9 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question asks for a dyadic lower bound using the finite comparison in Proposition 18.60. See version 154 for the next step. The fixed exit and pointwise tests remain alternatives.
+**Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
+
+**Version 156.** Refocused Section 1.5 on Theorem 15.4 and the obstruction in Corollary 15.6. The current question asks for one qc pair within a hypothetical nondegenerate impression. The latest literature search found bounded type and restricted primitive results, no independent general coverage. Next investigate actual qc rigidity for the residual impressions. Paper only.
 
 **Version 155.** Used Montel omitting two values to bound all normalized derivatives simultaneously from a disc with no competing attracting parameter on the chosen sheet. Proved the converse up to constants. Tau Ceti and local FRiemMontel cover bounded families. Mathlib and GitHub Lean searches found no one-sided valence estimate. Next apply the geometric test to wake distances and narrow the dyadic question. Paper only.
 
