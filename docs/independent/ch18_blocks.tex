@@ -2162,3 +2162,78 @@ In particular even a relative error $O(1/j)$ in separate right
 estimates permits unbounded block products in this class.
 The examples already shrink in every plane. They distinguish
 the proposed bound from the shrinking conclusion itself.
+
+\subsection{Comparing only the ends of a block}\label{ssec:endblock}
+The aim of shrinking allows cancellation inside a block. For
+instance, logarithmic increments $T,-T$ have sum zero and positive
+variation $T$. Grouping cannot conceal a single large positive
+increment from a bound on positive variation. We give a test that
+uses only the signed sum. It does not assume the simultaneous
+hyperbolicity discussed in \cite[Question 3.1 and Conjecture 3.6]{Dud25}.
+
+Let $T_1,T_2,\ldots$ be classical tunings, with primitive entries
+allowed. At selected indices $n_1<n_2<\cdots$ suppose $T_{n_r}$
+is a satellite tuning at a reduced nonzero angle $p_r/q_r$ of
+the main cardioid in its own parameter plane. Set
+\[
+ Z_{i,N}=T_i\circ\cdots\circ T_N(M),\quad
+ z_{i,N}=\diam Z_{i,N},\quad
+ W_{r,N}=q_r z_{n_r,N}\qquad(N\ge n_r).
+\]
+The Pommerenke--Levin--Yoccoz inequality
+\cite[Theorem 1.2]{Kap4} and Lemma~\ref{lem:liftlimb} give
+\[
+ W_{r,N}\le 20\log 2 .
+\]
+Indeed the entire continuation lies in the first closed limb
+in this plane, of logarithmic diameter at most $(\log 2)/(\pi q_r)$.
+
+\begin{proposition}[A signed endpoint test, \stP{} using \stD{} inputs]\label{prop:endblock}
+Suppose there are real numbers $\lambda_r$ with partial sums
+unbounded above and, for all large $r$,
+\begin{equation}\label{eq:endblock}
+ \liminf_{N\to\infty}
+ \log\frac{z_{n_r,N}}{z_{n_{r+1},N}}
+ \le \log\frac{q_{r+1}}{q_r}-\lambda_r .
+\end{equation}
+Then $\bigcap_N Z_{1,N}$ is a singleton with trivial fiber.
+The subsequence realizing the lower limit may depend on $r$.
+\end{proposition}
+\begin{proof}
+Suppose the intersection has positive diameter. Each tail
+intersection maps onto it by the corresponding fixed prefix, by
+nested compactness. Thus $W_r=\lim_N W_{r,N}$ exists and is positive
+for every $r$. Passing to the limit at each fixed pair of indices
+gives $\log W_{r+1}-\log W_r\ge\lambda_r$. Summation contradicts
+$W_r\le20\log 2$. Apply Proposition~\ref{prop:transfer}.
+\end{proof}
+
+For example $\lambda_r=1/r$ suffices. If the satellite denominators
+are unbounded, indices can first be selected with $q_r\ge e^{r^2}$.
+On this selection even an upper bound $A$ on the left side of
+\eqref{eq:endblock}, depending on the itinerary, suffices. Indeed
+the sums of $\log(q_{r+1}/q_r)-A$ tend to infinity. Selection by
+denominator alone supplies no such bound.
+
+For the prescribed linear itinerary we can instead take $n_r=2^r$
+and allow \emph{any} finite upper bound $A$ on those lower limits.
+Indeed under the same contradiction hypothesis
+$z_r=\lim_N z_{2^r,N}>0$ would satisfy
+$z_{r+1}\ge e^{-A}z_r$ eventually, whereas
+Theorem~\ref{thm:restart} gives $z_r=O_m(2^{-(2m+1)r})$ for each
+fixed $m$. Choose $(2m+1)\log 2>A$.
+
+\paragraph{A possible role for a potential.}
+For a fixed $N$ put $g_{i,N}=\log(z_{i,N}/z_{i+1,N})$.
+If $g_{i,N}\le V_{i+1,N}-V_{i,N}+e_{i,N}$, then the log ratio in
+\eqref{eq:endblock} is at most
+\[
+ V_{n_{r+1},N}-V_{n_r,N}
+       +\sum_{i=n_r}^{n_{r+1}-1} e_{i,N}.
+\]
+Thus only the endpoint difference and the signed error sum need
+control. Taking $V_{i,N}=-\log z_{i,N}$ makes this an identity
+and supplies no estimate. An independent geometric bound on the
+display remains open. This test concerns classical nests with
+the specified satellite entries. Its applicability to every
+remaining core parameter has not been shown.
