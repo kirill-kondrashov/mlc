@@ -1734,3 +1734,60 @@ smallness condition on the second rotation would need to persist.
 In particular one cannot iterate the period-two estimate with a
 fixed constant at arbitrary heights. See also the discussion of
 infinite towers in \cite[Conjecture 1.5 and \S5.2]{Kap4}.
+
+\subsection{Which sequence can be chosen?}\label{ssec:chooseangles}
+Write $\tau_r:M\to M$ for classical tuning by the component
+attached to the main cardioid at $1/r$, $r\ge2$.
+For a word $v=(r_1,\ldots,r_n)$ put
+$\tau_v=\tau_{r_1}\circ\cdots\circ\tau_{r_n}$ and $K_v=\tau_v(M)$,
+with the identity for the empty word. We distinguish these
+classical copies from the full limbs of the preceding subsection.
+
+\begin{proposition}[Choosing the next denominator, \stP{} using \stD{} inputs]\label{prop:chooseangles}
+Given any finite prefix $v$ and $0<\theta<1$, all sufficiently
+large integers $r$ satisfy
+\[
+ \diam K_{(v,r)}\le\theta\diam K_v.
+\]
+Thus every finite prefix has an infinite continuation with trivial
+fiber, even if the denominators at an infinite set of other positions
+are prescribed in advance and only infinitely many positions remain
+free.
+\end{proposition}
+\begin{proof}
+The main $1/r$ limb contains $\tau_r(M)$ and has diameter tending
+to zero by \cite[Theorem 1.3]{Kap4} and Lemma~\ref{lem:liftlimb}.
+Its root tends to $1/4$. The map $\tau_v$ is continuous at $1/4$
+by the classical tuning homeomorphism \cite[\S2]{SchR}, so all of
+$K_{(v,r)}$ tends to $\tau_v(1/4)$. As $\diam K_v>0$ this proves
+the estimate. At successive free positions choose the denominator
+using $\theta=1/2$ for the prefix already constructed. Nesting
+prevents increases at prescribed positions. The intersection is a
+singleton by compactness, and Proposition~\ref{prop:transfer}
+gives triviality of its fiber.
+\end{proof}
+
+There is also a topological genericity statement. In the product of
+the discrete alphabets $\{2,3,\ldots\}$, for each $h\ge1$ the union
+of the cylinders of words $v$ with $\diam K_v<1/h$ is open and
+dense by the proposition. Their intersection is exactly the set
+of shrinking nests and is dense by the Baire theorem. This gives
+no conclusion about any particular prescribed itinerary.
+
+\paragraph{Selecting levels instead.}
+For a fixed itinerary write $D_n=\diam K_{(r_1,\ldots,r_n)}$.
+Selecting endpoints $n_0<n_1<\cdots$ with
+$D_{n_{j+1}}\le D_{n_j}/2$ is equivalent to $D_n\to0$: one
+direction follows by iteration and the other by choosing the first
+subsequent crossing of each threshold. For adjacent steps put
+$\delta_n=1-D_n/D_{n-1}$. Then
+\[
+ D_n\to0\quad\Longleftrightarrow\quad\sum_n\delta_n=\infty .
+\]
+Indeed $1-x\le e^{-x}$, and for $0\le x\le1/2$ one has
+$-\log(1-x)\le2x$. In particular a bound $\delta_n\ge c/n$
+on selected steps suffices when their reciprocal indices have
+divergent sum. Infinitely many such steps alone do not suffice,
+as seen by taking $\delta_{2^j}=2^{-j}$ for $j\ge1$ and zero
+elsewhere in a scalar product. This distinction also applies
+to positive nested limb diameters.
