@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 100.** Compared the limb-root quadrature with the exact Kapiamba sector estimate. Proved that the negative logarithm of pair probability equals the minimum hyperbolic cost up to bounded error for fixed s below 3/4 at the cusp. Next use Kapiamba v4 to sharpen the support diameter.
+
 **Version 99.** Compared radial first-hit depth with the predicted square root expression and proved the exact minimum cost up to bounded error for fixed fractions of the cusp scale. Next measure and bound the corresponding landing probability.
 
 **Version 98.** Tested 108 narrow-gap locations and proved the cusp profile uniformly to depth 2q by the first-sector estimate and Koebe distortion. Next minimize the hyperbolic cost using this profile.

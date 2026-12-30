@@ -324,3 +324,50 @@ the series with $\sum q^{-2}$.
 \end{proof}
 Thus a test based on the finite-depth fitted exponent would be
 misleading even at a familiar locally connected parameter.
+
+\subsection{From hyperbolic cost to actual pair probabilities}
+In the next experiment we replace each landing on $I_m$ by $Q(m)$
+and use conjugate roots on the other side. The weights are arc
+lengths inside $J_q(0)$ divided by $2h_q$. We kept
+$q+3\le m\le 2q+8$ without redistributing the missing mass.
+For $s=1/2$ this gives the following normalized logarithms.
+\[
+\begin{array}{c|rrrr}
+q&64&128&256&512\\ \hline
+-q^{-1}\log_2(\text{pair mass})&.513&.463&.438&.426
+\end{array}
+\]
+An empty count in \path{docs/experiments/cusp_mass.csv} is recorded
+as infinite rate. This quadrature (\path{scripts/cusp_mass.py})
+motivates the following calculation for the true landing law.
+
+\begin{theorem}[Cusp probability at a fixed geometric scale, \stP{} using \stD{} inputs]\label{thm:cuspmass}
+For every fixed $0<s<3/4$ at $b=0$,
+\[
+ m_q(s B_q^0)\asymp_s 2^{-\gamma(s)q},
+ \qquad
+ -\log m_q(sB_q^0)=T_q^0(s)+O_s(1).
+\]
+\end{theorem}
+\begin{proof}
+The total relative length of the gaps on both sides is
+$O(2^{-q})$, by summing $O(4^{-m})$ for $m\ge q+2$ and dividing
+by $h_q$. On the remaining intervals of index $m$ the actual
+landings satisfy $L(y)=1/4+\pi^2/m^2+O(m^{-3})$ almost everywhere
+by the limb estimate of \cite[Main Theorem]{KapPLY} and the
+multiplier change in Corollary~\ref{cor:firstsector}.
+The relative mass at index $m$ is at most $C2^{q-m}$ and at least
+$c2^{q-m}$ when $m\ge q+4$, since then the entire interval lies
+inside the window.
+
+If neither angle is in a gap, separation above $sB_q^0$ requires
+at least one index to exceed $(1+\gamma(s))q-O_s(1)$ by the
+same inversion as in Theorem~\ref{thm:cuspcost}. Sum the geometric
+tail and add the gap probability. This proves the upper bound
+because $\gamma(s)<1$. For the lower bound pair the interval at
+$q+4$ with the one at $\lceil(1+\gamma(s))q\rceil+C_s$.
+For $C_s$ a sufficiently large fixed integer all pairs of landings
+there exceed the threshold, by the expansion just proved.
+The product of the interval masses gives the lower bound.
+Take logarithms and apply Theorem~\ref{thm:cuspcost}.
+\end{proof}
