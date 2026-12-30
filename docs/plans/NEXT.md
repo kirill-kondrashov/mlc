@@ -4,7 +4,7 @@
 
 ## The goal (the owner, 2026-12-27)
 
-**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The question now asks for the reciprocal radius integral with the direct displacement threshold in Theorem 18.54. Next investigate the quantitative bound in version 147.
+**Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. The primary question now asks for one exit path at each selected level. The older pointwise test remains an alternative. Next investigate the quantitative bound in version 148.
 
 **Version 148.** The linked question matches v147. The countable exception can absorb a singleton fiber. Proved a finite exit test requiring only one free endpoint at distance D_j/4 and divergent harmonic weight. Existing area and Schwarzian estimates suffice. Searches of Tau Ceti, Mathlib and GitHub Lean for quasihyperbolic univalence and multiplier continuation found no exit test. Next study first exit costs for linear denominators. Paper only.
 
