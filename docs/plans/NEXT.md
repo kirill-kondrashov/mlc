@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 116.** Added a specific disclaimer for the passage proof and the distinction between interval data and asymptotics. Independent review deferred at the owner’s request. Assess whether the product of the exceptional count and global square tail can fail.
+
 **Version 115.** Derived the fixed-ray cancellation limit (4/pi for satellite, 1 for primitive) and unbounded ungrouped satellite cancellation. Used local Kapiamba Propositions 2.1, 2.11 and 2.20, compared Ray/Dynamics/Parabolic.lean. New count criterion J E_q -> 0. Next audit the local passage and bound marked indices uniformly for moving sides using return geometry. Paper only. No unconditional MLC.
 
 **Version 114.** Grouped derivative products by q. Cancellation below 1.17 on the short sample, above 1.188 on a deeper period-two example. Next prove the full-return cancellation limit using the local Lavaurs passage. Paper only.
