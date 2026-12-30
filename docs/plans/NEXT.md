@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 114.** Grouped derivative products by q. Cancellation below 1.17 on the short sample, above 1.188 on a deeper period-two example. Next prove the full-return cancellation limit using the local Lavaurs passage. Paper only.
+
 **Version 113.** Measured cancellation of derivative products at 1630 moving parameters. Searched Tau Ceti, Mathlib, Ray and GitHub for quadratic iterate derivatives. Avila Appendix A has the chain rule identity. Proved product transfer via Schwarz. Next group by return times and compare cancellation on the same samples. Paper only.
 
 **Version 112.** Borderline count proved sufficient on a finite threshold interval with arbitrary fixed polynomial growth of R in reciprocal S. A scalar counterexample rules out dropping all range control. Next seek orbit-based bounds on intermediate counts and the range on selected sides. The interval still needs a certified cutoff. Paper only, MLC open.

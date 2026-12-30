@@ -742,3 +742,35 @@ gives relative error below $10^{-5}$. Hence factors $0.998,1.002$
 enclose all three statistics in \path{docs/experiments/side_transit.csv}.
 The different cancellation at equal periods motivates grouping
 terms before taking moduli.
+
+\subsection{Grouping the derivative by full returns}\label{ssec:fullreturn}
+For a positive integer $p$ group the indices $1,\ldots,n$ consecutively
+in groups of length $p$, shortening the last if necessary. Write
+\[
+ V_p=\sum_I\left|\sum_{i\in I}U_i\right|,\qquad
+ H_p=V_p/|F'_n| .
+\]
+Thus $1\le H_p\le H$ and $a_k=H_p/V_p$. A complete group starting
+at $j+1$ contributes the complex number
+\[
+ (f_c^{n-j-p})'(F_{j+p})\,(\partial_c f_c^p)(F_j),
+\]
+where the parameter derivative holds the input fixed. This is the
+chain rule, including $F_0=0$ for the first group.
+
+\paragraph{Return experiment.}
+On the 1630 rows above the bounds are
+\[
+ H_q<1.17,\qquad V_q>4.63\cdot10^7(k+1)^2 .
+\]
+On the five successive doublings $H_2$ exceeds 13 somewhere while
+$H_{32}<1.06$ throughout. These bounds use
+\path{scripts/side_returns.py} and \path{docs/experiments/side_returns.csv}.
+The error of $V_p$ from its centre value is bounded by $0.00081$
+times the ungrouped centre mass by Lemma~\ref{lem:prodtransfer}
+and the triangle inequality. The columns \texttt{V2lo} and
+\texttt{Vqlo} bound $V_p/(k+1)^2$ from below.
+The upper bound $1.17$ fails on longer windows. For the angle
+$1/3$ in turns the interval at $k=128$ gives
+$1.188<H_2<1.205$ by the same method
+(\path{scripts/side_longreturn.py}, \path{docs/experiments/side_longreturn.csv}).
