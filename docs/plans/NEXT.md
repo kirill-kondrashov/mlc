@@ -6,7 +6,7 @@
 
 **Priority (owner).** Take the shortest independent route to MLC [P]. Focus on the actual obstruction in Corollary 15.6 for all remaining core fibers. Do not iterate sufficient tests for the linear itinerary unless they settle a remaining class. Keep public report, preprint and direct source links in expert questions. The previous satellite questions remain in git.
 
-**Expert request (v166).** QUESTION_MLC.md now states the assumptions, target, paired puzzle boundary integrals, critical visit counts, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
+**Expert request (v167).** QUESTION_MLC.md now states the assumptions, target, first landing identity, single-face boundary data, known obstructions and required proof data in one document. On receipt check the first new dynamical estimate and its coverage before changing the paper.
 
 **Version 167.** Theorems 15.25 and 15.27 sum the first landing branches with a controlled remainder and glue a single critical face filling into a global exterior extension with no increase of dilatation. Used Lyubich Corollary 31.6. Searched Tau Ceti, Mathlib and GitHub Lean for puzzle first landing domains and univalent pullbacks. WD1Packing concerns a different degree bound. Next control the actual boundary correspondence on one critical face or its signed transfer. No need for uniform edge constants across graphs. Independent MLC still open here.
 
