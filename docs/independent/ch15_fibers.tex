@@ -1516,3 +1516,135 @@ the source sublevel energy is bounded by $K$ times the target
 sublevel area. The passage $m\to\infty$ was made separately
 for each graph, so no uniform edge constant is required.
 \end{proof}
+
+\subsection{One marked point per return}\label{ssec:pointreturn}
+We clarify the zero-area case first. If even one of $K_x,K_y$
+has area zero for a fixed distinct pair, Corollary~\ref{cor:criticalcost}
+forces the dilatations of critical face fillings to diverge.
+The other area factor stays bounded. This does not exclude the
+pair: an independent upper bound would be needed. The same
+distinction applies to the divergence in Corollary~\ref{cor:firstmoment}.
+
+Fix a defining graph of period $q$ and denote by $C_{b,n}$ the
+critical face of depth $n$. Write $R_b=f_b^q$ and $v_b=R_b(0)$.
+For fixed $x,y$ in the impression choose $n_0\ge1$ so that the
+first $q$ orbit faces are distinct in both planes at depths
+$n\ge n_0$, as in Proposition~\ref{prop:coregraph}. Then
+\[
+ R_b:C_{b,n+q}\longrightarrow C_{b,n}
+\]
+is proper of degree two, branched only at zero, with $v_b\in C_{b,n}$
+for $b=x,y$. Indeed only its first step encounters a critical face.
+
+\begin{lemma}[Finite starting depth, \stP{} using \stD{} inputs]\label{lem:fixedfill}
+For a fixed graph and fixed finite depth the prescribed boundary
+correspondence admits a qc filling for every pair in $I$, with a
+bound depending on the graph, depth and $I$.
+\end{lemma}
+\begin{proof}
+At any base parameter in $I$ the finite graph at that depth
+moves holomorphically over a small parameter disc, keeping angles
+and potentials on the open rays. Here are details about the
+endpoints. On any compact range of positive potentials the inverse
+exterior coordinate continues holomorphically in the parameter
+after shrinking the disc, since the critical escape height stays
+below that range. For a periodic ray of period $r$ landing at a
+repelling point, choose a contracting inverse branch of $f_b^r$
+on a small neighborhood of the point. A fundamental segment
+between potentials $2^{-r}s$ and $s$ for small $s$ lies there.
+The inverse branch and the segment persist on a smaller parameter
+disc. Iterating that branch continues all lower segments, with
+endpoints matching by uniqueness of the local inverse. They
+converge to the continued repelling point. The finitely many
+preperiodic tails follow by regular inverse branches, since no
+endpoint is postcritical. Shared endpoints continue together.
+All these ray points at positive potential escape by construction.
+Two such points can coincide only at equal potential and equal
+angle: iterate to the high exterior and, for angles that merge
+under doubling, use uniqueness of continuation of distinct
+regular preimages. Regularity holds on the compact upper segments
+by the escape-height bound and on the tails by the inverse branch
+construction. This gives a holomorphic motion including infinity.
+
+The holomorphic motion extension theorem \cite{Slo91} gives plane
+qc maps with bounded dilatation on a smaller concentric parameter
+disc. They map the marked faces correctly by the cyclic order
+and the exterior orientation. Cover $I$ by finitely many of
+these smaller discs. Within each one use composition through
+its base point, and join discs along a simple path in the finite
+intersection graph relative to $I$, which is connected. The
+boundary correspondences compose exactly.
+\end{proof}
+
+\begin{theorem}[A correction at the return value, \stP]\label{thm:returncorrection}
+Start with any prescribed filling $H_n$ at depth $n\ge n_0$.
+Put
+\[
+ d_n^{\rm hyp}=\operatorname{dist}_{C_{y,n}}(H_n(v_x),v_y)
+\]
+in curvature $-1$. There is a filling $H_{n+q}$ with
+\[
+ \log K(H_{n+q})\le\log K(H_n)
+        +2\operatorname{arsinh}(d_n^{\rm hyp}/\pi).
+\]
+Here $K(H)$ denotes maximal dilatation.
+\end{theorem}
+\begin{proof}
+Uniformize the target face by the strip $|\Im z|<\pi/2$ so that
+the two points have coordinates $0,d=d_n^{\rm hyp}$. This is
+possible by the exponential map to the right half-plane and a
+hyperbolic isometry. The shear
+\[
+ u+iv\longmapsto u+d(1-2|v|/\pi)+iv
+\]
+fixes both boundary lines and both ends. Its derivative on
+either half has determinant one and largest singular value
+$\sqrt{1+(d/\pi)^2}+d/\pi$. Thus its conjugate on the Jordan
+face fixes the entire boundary and takes the first point to
+the second. Postcompose $H_n$ with this correction to obtain $T$.
+
+Lift $T\circ R_x$ under $R_y$ on the punctured faces. Both
+punctured coverings have degree two and $T(v_x)=v_y$, so the lift
+is a homeomorphism, extending over the branch point. Its
+dilatation is that of $T$ by conformal changes of variables and
+removability of a point. The coverings extend locally across the
+boundary without branching. On the boundary the prescribed
+correspondence is itself a lift by the exterior conjugacy equation.
+Matching one boundary point chooses the lift on the entire
+boundary circle.
+\end{proof}
+
+\paragraph{The point approaches the circle.}
+For a fixed $b$ write $\phi_n:\mathbb D\to C_{b,n}$ for the
+Riemann map normalized by $\phi_n(0)=0$, $\phi_n'(0)=s_n>0$.
+Set $a_n=\phi_n^{-1}(v_b)$ and $\beta=R_b''(0)/2\ne0$. Then
+\[
+ \phi_n^{-1}R_b\phi_{n+q}(z)
+ =\frac{a_n+\xi_n z^2}{1+\overline{a_n}\xi_n z^2},\qquad
+ \xi_n=\beta/|\beta|,\qquad
+ 1-|a_n|^2=|\beta|s_{n+q}^2/s_n .
+\]
+Indeed sending $a_n$ to zero gives a proper disc map of degree
+two with a double zero at zero, hence a rotation times $z^2$.
+Compare the quadratic coefficients. The radii decrease to zero
+by nesting and Koebe's quarter theorem, since the intersection
+lies in $K_b$ with empty interior. Thus
+$1-|a_n|^2\le|\beta|s_n\to0$. A fixed compact subdisc cannot
+contain these marks.
+
+\paragraph{Accumulated cost.}
+Set $n_j=n_0+jq$ and iterate Theorem~\ref{thm:returncorrection}.
+With $S_b$ from Corollary~\ref{cor:criticalcost}, we obtain
+\[
+ \sum_{j<m}2\operatorname{arsinh}(d_{n_j}^{\rm hyp}/\pi)
+ \ \ge\
+ \log\frac{\pi^2|x-y|^2}
+ {K(H_{n_0})S_x(n_m)S_y(n_m)} .
+\]
+This follows by bounding $\sqrt K-1/\sqrt K$ by $\sqrt K$.
+Even for positive areas the accumulated upper cost must diverge
+for distinct parameters in a hypothetical impression by
+Theorem~\ref{thm:onefaceextension}. The construction identifies
+a single moving point to match at each return. It gives no
+uniform control of the discrepancy in the degenerating disc
+coordinates, nor of cancellation in the composed lifts.
