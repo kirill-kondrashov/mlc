@@ -2755,3 +2755,83 @@ When $t_i\le t_0$, the inequality
 $s/(1-s)^2\le (1+s)/(1-s)^3-1$ gives $B\le P_L-1$
 by telescoping. Qualitative continuation alone gives no bound
 on $P_L$ or $B$. The required growth control for $19+j$ remains open.
+
+\subsection{A length integral for the continuation cost}\label{ssec:liftlength}
+At one level consider polygonal paths in the logarithmic plane
+starting at zero, with analytic continuation of the attachment
+germ along the path by locally univalent germs. Require that the
+last germ take the endpoint to $x$. A path includes its choice of
+continuation. Parametrize by Euclidean arclength $s\in[0,l]$.
+Let $r(s)$ be the supremal radius of a disc centered at the current
+point on which the current germ extends univalently. Define
+\[
+ q(s)=\int_0^s\frac{du}{r(u)},\qquad Q=q(l).
+\]
+The radius is positive and finite. Otherwise the nested extensions
+would give an entire injective map, hence an affine map. Continuing
+back would make the initial germ affine, impossible by periodicity
+of $\psi_W(\xi e^z)$ in the left half-plane and nonconstancy.
+The radius is $1$-Lipschitz in arclength. Indeed a disc of radius
+$R<r(s)$ realizes the continuation along any following subarc of
+length $h<R$ and supplies a disc of radius $R-h$ at its end.
+Pass to the supremum and reverse the path. In particular
+\[
+ e^{-q(s)}\le r(s)/r(0)\le e^{q(s)}
+\]
+by integrating the almost everywhere bound on the derivative of
+$\log r$. These statements compare germs along the path, including
+when the same coordinate is revisited on a different sheet.
+
+\begin{theorem}[Two bounds for the optimal chain cost, \stP{}]\label{thm:liftlength}
+Fix an accessible endpoint $x$. Let $Q_*$ be the infimum of $Q$
+over the paths above and $B_*$ the infimum of $B$ over the lists
+of Theorem~\ref{thm:chaincost} at the same level. Then
+\[
+ \frac{e^{2Q_*}-1}{2}\ \le\ B_*\ \le\ \frac{e^{5Q_*}-1}{5}.
+\]
+\end{theorem}
+\begin{proof}
+Put $M(v)=(1+v)/(1-v)^3$. Each list determines a polygonal path
+by joining the successive centers to the next points by segments.
+Let $a_i$ be the arclength at the start of segment $i$.
+At $s=a_i+t_i v$ on that segment, $0\le v\le s_i$,
+the remaining disc has radius at least $t_i(1-v)$. Hence
+$q(s)-q(a_i)\le-\log(1-v)$ and, by induction over segments,
+$P_i M(v)\ge e^{3q(s)}$. Since
+$\int_0^v M(u)\,du=v/(1-v)^2$, the cost satisfies
+\[
+ B=\frac1{t_0}\sum_i\int_{a_i}^{a_{i+1}}
+ P_i M((s-a_i)/t_i)\,ds
+ \ge\int_0^l e^{3q(s)}\frac{ds}{r(0)}
+ \ge\int_0^Q e^{2v}\,dv .
+\]
+Here $t_0\le r(0)$ and $ds=r(s)\,dq(s)$.
+
+Conversely subdivide any such path, retaining its vertices, with
+mesh tending to zero. At each left endpoint use the disc of radius
+$r(a_i)$, available as the union of the nested open discs.
+The positive minimum of $r$ ensures that sufficiently fine
+subdivisions give valid lists with the prescribed continuation.
+Now $s_i=(a_{i+1}-a_i)/r(a_i)$, so $\max_i s_i\to0$ and
+$\sum_i s_i\to Q$. The expansion $\log M(v)=4v+O(v^2)$
+and $\sum_i s_i^2\to0$ give $\log P_i=4q(a_i)+o(1)$ uniformly
+by convergence of the partial Riemann sums. Thus
+\[
+ B\longrightarrow\frac1{r(0)}\int_0^l e^{4q(s)}\,ds
+ \le\int_0^Q e^{5v}\,dv .
+\]
+Take infima in the two inequalities.
+\end{proof}
+
+\paragraph{The numerical thresholds.}
+For each $x$ outside a countable set retain the level condition
+$\sum_{j\in J_x}1/(j\log j)=\infty$ of Theorem~\ref{thm:chaincost}.
+On those levels $Q_*\le(\log j)/10+O_x(1)$ suffices for the
+required lists, by choosing costs within one of the infimum.
+Conversely $B_*=O_x(\sqrt j)$ requires
+$Q_*\le(\log j)/4+O_x(1)$. The latter bound is necessary for this
+cost test alone. If paths can be chosen with $r(s)\le C_x r(0)$
+throughout, the upper integral is at most
+$C_x(e^{4Q}-1)/4$, so $Q\le(\log j)/8+O_x(1)$ on those paths
+also suffices. None of these growth bounds is established here
+for the linear itinerary.

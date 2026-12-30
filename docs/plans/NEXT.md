@@ -6,6 +6,8 @@
 
 **Expert questions.** The current question includes the projection argument, links to both public PDFs, direct downloads and the TeX source. Keep these links in future questions as specified in AGENTS.md. Next investigate the quantitative bound in version 145.
 
+**Version 146.** Read the shared review of v145. Proved two bounds on the optimal chain cost via the integral Q of reciprocal univalence radius. Tau Ceti PreSchwarzian handles logarithmic derivative identities. Mathlib and GitHub Lean searches for quasihyperbolic length and univalent continuation chains found no such bound. Next estimate Q for individual lifts in the linear itinerary. The logarithmic threshold is open. Paper only.
+
 **Version 145.** Proved qualitative continuation to each fiber point outside a countable set at every level using Levin sections 2.1 and 4.2. Gave an explicit sufficient distortion sum for chains of local inverses. Tau Ceti, Mathlib and GitHub Lean searches for univalent chains and multiplier continuation found no matching theorem. Used local FKoebeDistortion norm_le and norm_deriv_le. Next provide readable proof links and ask about quantitative control of the sum for linear denominators. Paper only.
 
 **Version 144.** Proved an automatic parent ball at the attachment and a pointwise weighted access test via projection of a connected fiber. Good levels and charts may vary with the point. Updated section 1.5 and the public expert question. Local Koebe growth and distortion available, no matching pointwise multiplier test found in Tau Ceti, Mathlib or GitHub Lean searches. Next seek individual access along levels of divergent weight in the linear itinerary. Paper only.
