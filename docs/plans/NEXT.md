@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 111.** Nearly harmonic majorants and equivalent counts, 28 Arb windows. Checked Tau Ceti and Mathlib (PSeries.summable_condensed_iff_of_nonneg and Layercake), GitHub and Kahn, Kapiamba, Lyubich on parabolically bounded primitive types. No moving-side estimate found. Next isolate a finite threshold interval even at exponent one. Paper only.
+
 **Version 110.** Derived the rank test for arbitrary disjoint groups and exact fixed-side count asymptotics. Compared 28 finite windows. Checked Tau Ceti WeakLpNorm (different notion), Mathlib Layercake, GitHub and weak Lp interpolation literature. Next control intermediate thresholds in (ranktest) for moving sides via dynamical returns. Stop short of MLC until the uniform estimate is proved. Paper only.
 
 **Version 109.** Translated dyadic blocks give an exact single excess sum test. On 28 windows 144 of 168 excesses are positive. Derived a sorted geometric bound from the weighted derivative supremum. Searched Tau Ceti, Mathlib (discrete_gronwall_prod_general), GitHub and renormalization literature for recurrence and uniform side estimates. Direct finite summation suffices. Next seek control of excesses without locating peaks or assuming a uniform weighted supremum. Paper only.

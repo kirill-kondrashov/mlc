@@ -87,3 +87,16 @@ def test_rank_bound():
     for end in ('lower','upper'):
         peak=max(q*rank_bound(rows,end) for (_,_,q),rows in groups)
         assert Fraction('5.757e-8')<peak<Fraction('5.758e-8')
+
+
+def test_logrank():
+    pytest.importorskip('flint')
+    from flint import arb
+    from side_logrank import maxima
+    limits = {1: ('1.771e-9','1.772e-9','7.888e-8','7.889e-8'),
+              2: ('2.021e-9','2.022e-9','2.436e-7','2.437e-7')}
+    rows = list(maxima())
+    assert len(rows) == 4
+    for p,end,rank,count in rows:
+        a,b,c,d = map(arb,limits[p])
+        assert a < rank < b and c < count < d

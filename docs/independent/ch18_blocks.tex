@@ -553,3 +553,68 @@ For $d=1$ the limiting contribution to $R_y$ is the square of the
 mean of $\sqrt{C_i}$, which can be much smaller than $\max_i C_i$.
 The unresolved issue in \eqref{eq:ranktest} includes intermediate
 thresholds before this asymptotic takes effect on the changing sides.
+
+\subsection{Nearly harmonic majorants}\label{ssec:logrank}
+Write $L(x)=\log\log x$ for $x>1$ and fix $p\ge1$. On a single
+side put
+\[
+ K_p=\sup_{r\ge3}r b_r\log r\,L(r)^p,\qquad
+ J_p=\sup_{0<t\le e^{-4}}t n_y(t)\log(1/t)\,L(1/t)^p .
+\]
+Here $p$ is a logarithmic exponent. Throughout this subsection
+we take $q$ large enough that $\sqrt{E_q}\le e^{-4}$.
+
+\begin{proposition}[Inverting the count, \stP]\label{prop:logrank}
+Uniform boundedness of $K_p$ is equivalent to uniform boundedness
+of $J_p$ over any such family of sides. For $p>1$ one has
+\[
+ \sum_{k\ge q}a_k(y)
+ \le \frac{J_p}{(p-1)L(1/\sqrt{E_q})^{p-1}} .
+\]
+Consequently MLC follows if at each core parameter there are
+suitable domains with $q_j\to\infty$ and, for some fixed $p>1$,
+\begin{equation}\label{eq:logrank}
+ \max_{y\in Y(U_j)}J_p=o\bigl(L(1/\sqrt{E_{q_j}})^{p-1}\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppose $K_p$ is uniformly bounded. For $r=n_y(t)<t^{-1/2}$
+the expression defining $J_p$ is at most
+$\sqrt t\log(1/t)L(1/t)^p$, bounded on the given range.
+Otherwise $r\ge t^{-1/2}$, so $\log r\ge\frac12\log(1/t)$ and
+$L(r)\ge L(1/t)-\log 2\ge\frac12 L(1/t)$.
+Use $b_r>t$ to conclude $J_p\le C_p+2^{p+1}K_p$.
+Conversely take $t\uparrow b_r$ from below for $r\ge3$.
+If $r\le1/b_r$, the resulting bound from $J_p$ dominates the
+rank expression. If $r>1/b_r$, then $r b_r\le J_p/(4(\log 4)^p)$.
+Thus under a common bound for $J_p$ we have $r\le C/b_r$ in
+both cases, with $C\ge1$ independent of the side. The ratios
+$\log(Cx)/\log x$ and $L(Cx)/L(x)$ are bounded for $x\ge e^4$,
+which gives the converse.
+Finally integrate the count up to $\sqrt{E_q}$ by layer cake.
+The change of variables $v=L(1/t)$ gives
+$J_p\int_{L(1/\sqrt{E_q})}^\infty v^{-p}\,dv$ as an upper bound.
+Apply Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\paragraph{Finite comparison.}
+On the 28 windows through $16q$ the maxima of the truncated
+constants satisfy the following interval bounds.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$p$ & $10^9\max K_p$ & $10^8\max J_p$\\
+\midrule
+1 & $(1.771,1.772)$ & $(7.888,7.889)$\\
+2 & $(2.021,2.022)$ & $(24.36,24.37)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these two exponents $e^{-x}x(\log x)^p$ decreases for $x\ge4$
+by logarithmic differentiation. Hence the count supremum is
+obtained as a one-sided limit at a ranked value, including the
+last rank of each tie. The script \path{scripts/side_logrank.py}
+sorts the rational endpoints separately and evaluates the logarithms
+with Arb. Both statistics can increase under extension of a window.
+Proposition~\ref{prop:countlimit} gives finiteness on every fixed
+rational side. The uniform estimate \eqref{eq:logrank} remains open.
