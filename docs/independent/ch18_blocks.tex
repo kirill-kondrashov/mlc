@@ -1983,3 +1983,47 @@ limits decay faster than every power, yet the zeroth row tends
 to $e^{-400}>0$. Thus the selection of finite windows by itself
 does not control restoration of the prefix. This array is not
 a construction of quadratic copies.
+
+\subsection{Dyadic blocks of a prescribed word}
+Write $Y_i^{(N)}=X_{i-1,N-i+1}$ and $d_i^{(N)}=\diam Y_i^{(N)}$
+for $1\le i\le N$. Thus $d_i^{(N)}$ uses a finite word, whereas
+$d_{i-1}$ above uses the infinite intersection. Put
+\[
+ D_{k,N}=\prod_{i=2^k}^{\min(2^{k+1},N)-1}
+ \max\left(1,\frac{d_i^{(N)}}{d_{i+1}^{(N)}}\right)
+ \qquad(2^k<N).
+\]
+
+\begin{proposition}[Dyadic test, \stP{} using \stD{} inputs]\label{prop:dyadicrestore}
+Suppose that for some fixed $k_0$ and arbitrarily large $K$,
+\[
+ \prod_{k=k_0}^{K-1}D_{k,2^K}\le C^{K-k_0},\qquad C\ge1
+\]
+with the same $C$. Then $X_0$ is a singleton with trivial fiber.
+In particular a uniform bound $D_{k,2^K}\le C$ suffices.
+For $k_0=0$ the exponent in the finite test is $B=\log_2 C$.
+\end{proposition}
+\begin{proof}
+Set $a=2^{k_0}$ and $N=2^K$. The blocks partition $[a,N)$
+on the integers, so the positive expansion product there is at most
+$(N/a)^B$. For every fixed $m$ and $N\ge a+m$ large enough,
+\[
+ d_a^{(N)}=s_{N-m,m}\prod_{i=a}^{N-m} R_{i,N-i}
+ \le C_m (N-m+20)^{-2m-1}(N/a)^B .
+\]
+Thus $d_a^{(N)}=O_p(N^{-p})$ for every $p>0$ along these depths
+by choosing $2m+1>B+p$. If all large $K$ qualify, nesting gives
+the same estimate at intervening depths using the preceding power
+of two. In either case the fixed prefix of length $a-1$ is uniformly
+continuous on the compact Mandelbrot set. Hence $d_1^{(N)}\to0$
+along the selected depths, which suffices by nesting and
+Proposition~\ref{prop:transfer}.
+\end{proof}
+
+For general $N$, bounding every block including the truncated one
+by $C$ gives $e^{A_N}\le C^{\lceil\log_2 N\rceil}\le C N^B$.
+A bound for complete blocks alone leaves the final partial block
+uncontrolled at that depth. Changing $N$ changes the factors.
+One unconditional range is $N-2^k\le h(2^k)$ for large $k$.
+Indeed $1\le N-i\le h(i)$ throughout that block, so $D_{k,N}=1$
+by Proposition~\ref{prop:restartlower}.
