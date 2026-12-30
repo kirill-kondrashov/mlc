@@ -1418,3 +1418,52 @@ segment across $B_j$ also contains a parameter surviving all
 tests. The missing dynamical step is to exclude this persistent
 intersection. No frequency or size estimate for an individual
 ray excursion is assumed.
+
+\subsection{How much of a transverse strip may survive}\label{ssec:strip}
+In a rectangle with longer interval $[a,a+L]$ let $u$ be the
+corresponding coordinate and $d=u(c)$. Use the strip of coordinates
+\[
+ J=\begin{cases}
+ [d+L/8,d+3L/8]& d\le a+L/2,\\
+ [d-3L/8,d-L/8]& d>a+L/2 .
+ \end{cases}
+\]
+The following finite test permits almost the whole strip to survive.
+
+\begin{proposition}[One gap at one transition, \stP{} using \stD{} inputs]\label{prop:strip}
+At each remaining core parameter start with $B_0$ as above.
+In the current rectangle $B$ seek a single copy at an allowed
+transition, integers $n,m$, and a strict inequality
+\begin{equation}\label{eq:strip}
+ \left|J\cap u\left(B\cap\overline{P_n(c)}
+                   \cap\{x:|F_m(x)|\le2\}\right)\right|<L/4 ,
+\end{equation}
+where the bars on the left denote one-dimensional Lebesgue measure.
+Choose any missing coordinate in $J$ and keep the closed rectangle
+on the side containing $c$. The existence of an infinite run at
+each of these parameters is equivalent to MLC. Any unbounded family
+of allowed periods may be used, with successively increasing periods.
+\end{proposition}
+\begin{proof}
+The projected set is compact and $|J|=L/4$. Thus the strict inequality
+is equivalent to a missing coordinate, which can even be chosen
+rational in the interior of $J$. The fiber is contained in the
+closed piece and in the finite orbit sublevel set. By connectedness
+it stays in the retained rectangle. Each cut removes at least $L/8$
+from the longer side, so the sum of side lengths decreases by a
+factor at most $15/16$. This proves sufficiency as in
+Theorem~\ref{thm:segment}.
+
+Under MLC choose an allowed period so large that the corresponding
+copy lies within distance $L/16$ of $c$ by Theorem~\ref{thm:necklace}.
+Fix any coordinate in the interior of $J$. Its transverse segment in
+$B$ misses this copy. By compactness and the nested defining closed
+pieces of that copy, some finite depth already misses the segment.
+This gives \eqref{eq:strip} even before imposing the orbit test.
+\end{proof}
+The open dynamical question is whether one can establish the strict
+inequality at some change of type without assuming shrinking.
+There is no required lower bound on the measure of the gap.
+For each fixed graph and depth the test only asks that one transverse
+segment meet the closed piece exclusively at points escaping by a
+common finite time. This allows crossings by exterior rays.
