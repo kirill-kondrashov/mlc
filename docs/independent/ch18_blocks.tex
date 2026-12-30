@@ -2967,3 +2967,66 @@ sum also forces divergence of
 $\sum_j\area(H_{j-1})/D_j^2$ by the single-step inequality.
 For the linear itinerary we have proved existence of the exits,
 but no lower bound on their total weight.
+
+\subsection{Block mass and the choice of exit distance}\label{ssec:adaptiveexit}
+Write $w_j=e^{-2\beta T_j}$, $\beta=\sqrt{13}$. A positive lower
+bound on $\sum_{j=m}^{2m-1}w_j$ for unbounded $m$ suffices by
+selecting disjoint blocks and applying Theorem~\ref{thm:freeexit}.
+It need not give a set of indices of divergent harmonic sum on
+which $w_j\ge c/j$ for some $c>0$. Indeed the scalar weights
+$1/2$ at powers of two and $j^{-2}$ elsewhere give positive
+mass in every dyadic block, but each such set has finite harmonic
+sum. A single term of size $1/m$ per dyadic block does not even
+force divergence of the weights, as $w_j=1/j$ at powers of two
+and $j^{-2}$ elsewhere shows. These are tests of the implications
+between series conditions, not examples of satellite geometry.
+
+There is a two-sided estimate if the exit distance can be chosen.
+For the initial logarithmic germ $f_j$ let $t_j$ be its supremal
+disc radius of univalence at zero and set
+\[
+ a_j^{\rm loc}=t_j|f_j'(0)|,\qquad
+ V_j=\sup_{0<d\le D_j/4}
+       (d/D_j)^2 e^{-2\beta T_j(d)},
+\]
+where $T_j(d)$ uses first exit at distance $d$ instead of $D_j/4$.
+Every exit in this range is available by truncation. Here
+$a_j^{\rm loc}$ measures a neighborhood of the attachment in the
+parameter plane, whereas $r_{j-1}$ measures the parent at its center.
+
+\begin{theorem}[Variable exit distance, \stP{} using \stD{} inputs]\label{thm:adaptiveexit}
+With $b=\beta-1$ and $y_j=a_j^{\rm loc}/D_j$ one has
+\[
+ \frac{4}{81}\,2^{-2\beta}\min(1,y_j^2)
+ \le V_j\le
+ \min\left\{\frac1{16},\frac{16}{b^2\beta^2}y_j^2\right\},
+ \qquad w_j\le16 V_j .
+\]
+Thus $\sum_j V_j=\infty$ is equivalent to $\sum_j y_j^2=\infty$,
+and either implies $D_j\to0$ and triviality of the fiber.
+\end{theorem}
+\begin{proof}
+Before using the area estimate, the proof of
+Theorem~\ref{thm:directlift} gives
+$d\le 4a_j^{\rm loc}(e^{\beta Q}-1)/(b\beta)$.
+Pass to the infimum, multiply by $e^{-\beta T_j(d)}/D_j$ and
+square. The other upper bound uses $d\le D_j/4$, and this last
+choice of distance gives $w_j\le16 V_j$.
+
+For the lower bound follow the segment from zero to $-t_j/2$.
+The germ is univalent on the open disc of radius $t_j$ by nesting.
+At arclength $s$ the radius is at least $t_j-s$, so the total
+cost is at most $\log 2$. Koebe's lower growth bound
+(\lean{norm_ge}) at normalized radius $1/2$ gives endpoint
+displacement at least $2a_j^{\rm loc}/9$. Stop at the first
+exit for $d=\min(D_j/4,2a_j^{\rm loc}/9)$ to get the claimed bound.
+
+Truncation at one preserves divergence of a nonnegative series.
+Finally the half-disc estimate of Proposition~\ref{prop:parentarea}
+gives $\sum_j(a_j^{\rm loc})^2\le729\area(M)/(2\pi)$.
+A positive lower bound for $D_j$ would therefore imply
+$\sum_j y_j^2<\infty$. Apply Proposition~\ref{prop:transfer}.
+\end{proof}
+This eliminates the search over paths for the variable-distance
+test. It gives no reverse comparison for the fixed distance, nor
+a lower bound on $a_j^{\rm loc}$ in terms of the whole parent area.
