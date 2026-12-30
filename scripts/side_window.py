@@ -47,7 +47,7 @@ def trace(word, last, bits):
     yield from trace_angle(int(word, 2), (1 << len(word)) - 1, len(word), last, bits)
 
 
-def trace_angle(numerator, denominator, first, last, bits):
+def trace_angle(numerator, denominator, first, last, bits, *, parameters=False):
     """As in trace(), allowing an arbitrary rational angle in turns."""
     ctx.prec = bits
     unit = lambda u: acb(arb(2*u)/denominator).exp_pi_i()
@@ -73,7 +73,7 @@ def trace_angle(numerator, denominator, first, last, bits):
             value = arb(k*k)/abs(d)
             if not value.rad() < value.mid()/10**12:
                 raise ArithmeticError(("accuracy", k))
-            yield k, value
+            yield (k, value, c) if parameters else (k, value)
 
 
 def run(task):

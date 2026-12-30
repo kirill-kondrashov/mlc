@@ -680,3 +680,65 @@ row sums tending to $\log 2$, since the primitive is $\log L(x)$
 and the rounding error is $O(f(q))$. This example concerns scalar
 arrays only. It shows why the borderline bound alone cannot replace
 the missing dynamical input in \eqref{eq:criticalrank}.
+
+\subsection{Derivative products at the moving parameter}\label{ssec:products}
+For each $k$ start afresh at $c=x_y(h_k)$ and put $n=k+5$.
+Define
+\[
+ U_i=\prod_{j=i}^{n-1}2F_j(c)\quad(1\le i\le n),\quad
+ P=\max_i|U_i|,\quad V=\sum_i|U_i|,\quad
+ H=\frac{V}{|\sum_i U_i|},\quad M=\frac VP .
+\]
+Here $U_n=1$. The recurrence $F'_{j+1}=2F_j F'_j+1$ gives
+$F'_n=\sum_i U_i$, the finite chain rule identity also used in
+\cite[Appendix A]{Avi02}. Thus
+\[
+ a_k=\frac{H}{MP},\qquad
+ n_y(t)=\#\{k\ge q:P M<H/t\}.
+\]
+The ratio $H$ measures cancellation and $M$ counts contributions
+in units of the largest product. Both change with $k$. Iterating
+the derivative recurrence from one sampled height to the next
+would use the wrong parameter.
+
+\begin{lemma}[Stability of the products, \stP]\label{lem:prodtransfer}
+Let $\widehat c=Z(w')$ be an accepted centre from
+\path{docs/experiments/side_window.md} at $2\le k\le128$,
+so $|w'-(h_k+iy)|<10^{-6}h_k/16$. If all centre products have
+modulus greater than $e^{-1000}$, then
+\[
+ |U_i(c)-U_i(\widehat c)|<0.00081\,|U_i(\widehat c)|.
+\]
+\end{lemma}
+\begin{proof}
+On the disc of radius $0.8h_k$ about $w'$ the parameter is exterior,
+with potential below $1/2$, so its modulus is at most four.
+No $F_j$ vanishes there since a periodic critical orbit is bounded.
+For $j\le n$ its dynamical potential is below $30$.
+The exterior estimate in Lemma~\ref{lem:escape_derivative} therefore
+gives $|F_j|\le e^{30}+4$, also when $|F_j|\le4$.
+Choose a holomorphic logarithm of $U_i$ on this disc in the lift.
+The function $31\cdot132-\log U_i$ has positive real part, at
+the centre less than $31\cdot132+1000$. Map the right half-plane
+to the unit disc taking the centre value to zero. Schwarz's lemma
+bounds the change of logarithm by
+$2r(31\cdot132+1000)/(1-r)$ with $r=10^{-6}/12.8$.
+Exponentiating gives the stated error.
+\end{proof}
+
+\paragraph{Experiment on 28 rays.}
+For each of the 14 chains in \path{scripts/side_blocks.py} take
+both sides and $q\le k\le4q$. All 1630 rows satisfy
+\[
+ H<30,\qquad M/H>1/4,\qquad k^2/P<3.38\cdot10^{-8}.
+\]
+For the single denominator 32 one has $H<1.2$ throughout.
+For five successive doublings, also of period 32, some $H$ exceed 29.
+The script \path{scripts/side_transit.py} verifies the product
+hypothesis of Lemma~\ref{lem:prodtransfer} with Acb and computes
+the centre statistics. Both $V$ and $P$ have relative error at most
+$0.00081$ from the centre values. For $1/|F'_n|$ the lift certificate
+gives relative error below $10^{-5}$. Hence factors $0.998,1.002$
+enclose all three statistics in \path{docs/experiments/side_transit.csv}.
+The different cancellation at equal periods motivates grouping
+terms before taking moduli.
