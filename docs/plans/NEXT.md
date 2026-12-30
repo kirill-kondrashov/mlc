@@ -4,6 +4,8 @@
 
 ## The goal (the owner, 2026-12-27)
 
+**Version 120.** Proved effective-count implication and separated it from raw counts and vanishing tails by two scalar arrays. Checked Tau Ceti energy examples, Mathlib and GitHub for sq_sum_le_card_mul_sum_sq and the normalized sum of squares. Next test true periodic rays and discount negligible retained mass. Paper only.
+
 **Version 119.** Removed denominator and repetition hypotheses via nearest earlier ray and recursive period choice. The remaining paper step is (newmarks) on some selection at each unresolved parameter. Next bound the count after separation by renormalization geometry. No unconditional MLC argument yet. Expert review and Lean deferred.
 
 **Version 118.** Weighted packing permits overlap in k across domains. Rational separation reduces the overlap bound to period growth, bit length and repetition. Checked local measure integral sum APIs and Ray area estimates. The closing MLC implication is conditional. Next derive selection and counts for actual puzzle graphs, or prove divergence of the weighted reciprocal sum directly. Expert review and Lean verification still required.

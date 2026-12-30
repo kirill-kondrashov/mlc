@@ -1165,3 +1165,61 @@ convergent sum of $1/(j\log(j+1))$. Proving a divergent sum on
 just one such set of indices for one selection at each remaining
 parameter would finish this route. The fixed-angle limit gives
 finiteness of each $N_j$ but leaves this assertion open.
+
+\subsection{Effective number of retained indices}\label{ssec:effective}
+Use the selection \eqref{eq:oldtails}. At stage $j$ choose a side
+$y_j$ attaining $T(U_j,q_j)$, breaking ties by the least effective
+number below. Let $I_j$ be its retained set from
+Section~\ref{ssec:newmarks}. Put
+\[
+ A_j=\sum_{k\in I_j}a_k(y_j),\quad
+ Q_j=\sum_{k\in I_j}a_k(y_j)^2,\quad
+ D_j=\begin{cases}A_j^2/Q_j& Q_j>0,\\0& Q_j=0.\end{cases}
+\]
+Use zeros at empty levels. The side is chosen before taking the
+ratio. A side with small ratio and small tail need not control
+the other sides.
+
+\begin{theorem}[Effective count, \stP{} using \stD{} inputs]\label{thm:effective}
+One has $D_j\le |I_j|\le N_j$ and
+\[
+ \sum_j\frac{\big(T(U_j,q_j)-b(q_j)-C/j\big)_+^2}{1+D_j}
+ \le \frac{16}{\pi c_*^2}\area\{0<g_M<1\}.
+\]
+Consequently MLC follows if at each remaining core parameter some
+recursive selection satisfies
+\begin{equation}\label{eq:effective}
+ \sum_j(1+D_j)^{-1}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz gives the count comparison. By the discarded-mass
+estimate of Theorem~\ref{thm:newmarks}, the positive part is at
+most $A_j$. Its squared contribution divided by $1+D_j$ is at
+most $Q_j$, including when $Q_j=0$. The disjoint discs in that
+proof give the stated bound on $\sum_j Q_j$. Divergence forces
+a subsequence with $T(U_j,q_j)\to0$, as required by
+Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\paragraph{Two scalar tests.}
+Take one available row at each period $s=2^m$, $m\ge4$, labelled
+by the angle $2\pi/s$. Set $a_k=k^{-2}$ except for $s\le k<2s$,
+where $a_k=s^{-3/2}$. Assign scalar statistics $H_p=1$ and
+$V_p=1/a_k$. Discard finitely many starting periods so that the
+whole exceptional interval and only that interval is marked for
+$k\ge s$, since $g(2s)=o(s^{3/2})$. Any increasing selection
+satisfies \eqref{eq:oldtails} since earlier exceptional intervals
+have ended and $\sum_{k\ge s}k^{-2}\le1/(s-1)$.
+Earlier angles are at distance at least $2\pi/s$, so all marks
+are retained. The squared suprema are summable and the row tails
+are $s^{-1/2}+O(s^{-1})$. Nevertheless $D_j=N_j=s$ at period $s$,
+so even the full reciprocal series converges. This disproves
+necessity of \eqref{eq:effective} in the scalar model.
+
+Now replace only the first entry of each exceptional interval by
+$s^{-1/2}$. The squared suprema are still summable since
+$\sum_m2^{-m}<\infty$. The counts $N_j$ are unchanged, whereas
+$A_j\le2s^{-1/2}$ and $Q_j\ge s^{-1}$ give $D_j\le4$.
+Thus the relaxation is strict for scalar data. Neither construction
+asserts realizability by quadratic orbits.
