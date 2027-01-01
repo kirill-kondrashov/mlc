@@ -42,17 +42,17 @@
 \begin{document}
 \title[Toward another proof of MLC]{Toward another proof of the local connectivity of the Mandelbrot set}
 \author{Kirill Kondrashov}
-\date{Version 171, January 1, 2027}
+\date{Version 172, January 1, 2027}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, a priori bounds, extremal width, formal proof, Lean}
 \begin{abstract}
 \textbf{Project status. The independent proof of MLC is incomplete.}
-We prove the series criterion in Corollary~\ref{cor:costseries}.
-Theorem~\ref{thm:segment} reduces MLC to a covering question on
-transverse segments at the remaining core parameters. The covering
-assertion is open. The divergence in
-\eqref{eq:costseries} remains open for the
-exceptional angles of Section~\ref{sec:imeans}.
+Our current goal is to prove that every core fiber is a singleton
+(Theorem~\ref{thm:corefibers}). For small corrections we control
+the energy contributed by a growing block of final returns
+(Theorem~\ref{thm:smallvisits}). To control all returns, it would
+suffice to bound the sum $D_m$ in Section~\ref{ssec:orbitarray}
+at fixed positive parameter separation. This bound remains open.
 
 We seek a proof of local connectivity of the Mandelbrot set (MLC)
 independent of Jaswal's proof and Kurik's formalization.
@@ -77,7 +77,10 @@ of suitable copies at each fixed core parameter as their periods grow.
 For a parameter with unbounded puzzle periods we identify
 Schleicher's fiber with the intersection of all its copies defined
 by rays. The diameters tend to the diameter of that fiber.
-Thus it suffices to prove triviality of the fibers on the core.
+Alternative criteria are the series test in
+Corollary~\ref{cor:costseries} and the transverse segment test in
+Theorem~\ref{thm:segment}. The required divergence and covering
+estimates remain open in general.
 
 A separate approach for bounded types follows Dudko and Lyubich.
 We study how arcs travel between bushes and derive a width dichotomy

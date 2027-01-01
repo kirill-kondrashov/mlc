@@ -1,9 +1,10 @@
 \section{The state of the formalization}\label{app:lean}
 The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
-\begin{center}
-\begin{longtable}{@{}p{0.30\textwidth}p{0.10\textwidth}p{0.52\textwidth}@{}}
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
 \toprule
-Part & State & Files\\
+Part & State & Files or proof status\\
 \midrule
 \endhead
 Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
@@ -90,17 +91,32 @@ Lemma~\ref{lem:firstmiddle} & \stP & Finite multiples of the first period, using
 Proposition~\ref{prop:firsttail} & \stP & Conditional on the two ray identifications\\
 Corollary~\ref{cor:firstsector} & \stP & Full first sector, using \stD{} inputs\\
 Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
+Critical face, Theorem~\ref{thm:sobrigid} and Corollary~\ref{cor:localfaceenergy} & \stP & Sobolev rigidity and reduction to one face, using \stD{} inputs. A uniform energy bound for separated pairs is missing.\\
+Returns, Sections~\ref{ssec:visitchains}--\ref{ssec:orbitarray} & \stP & Terminal block estimate for small corrections. The orbit array uses \stD{} inputs. A bound on $D_m$ at fixed separation remains open.\\
 Impressions, Section~\ref{sec:imeans} & \stP & Support formula, integral means and concentration using \stD{} input \cite{Mar}. H\"older case and Harnack bound. Estimates~\eqref{eq:implower} and~\eqref{eq:adaptive} open in general.\\
 Minimum hyperbolic costs, Section~\ref{ssec:costseries} & \stP & Maximal inequality and series test. Divergence~\eqref{eq:costseries} open for the remaining angles.\\
 Resolution tests, Section~\ref{sec:tests} & \stP & Optimized tails, cusp rates using \stD{} inputs, reverse transfer. Divergence in Corollary~\ref{cor:score} open.\\
 Blocks, Section~\ref{sec:blocks} & \stP & Fixed-side ratios using \stD{} inputs, logarithmic and retained-block tests. Interval proof for $N=2,3,4$. Theorem~\ref{thm:phaseprofile} uses the local transit input of \cite{Kap22}. Corollary~\ref{cor:packingmlc} is conditional on the open selection and count estimates.\\
 Satellite limbs, Section~\ref{ssec:phaseanswer} & \stP & Both signs at period two and relative sizes at fixed depth using \stD{} input \cite{Kap4}. No uniform estimate at growing depth.\\
+Multiplier continuation, Theorem~\ref{thm:attractingside} & \stP & Geometric estimate using \stD{} inputs. The required lower bounds on the relative radii remain open.\\
 \bottomrule
 \end{longtable}
-\end{center}
-\subsection*{Use of AI} The author directed the work. The proofs in Lean and this text were written with AI assistants (Claude, Anthropic, and Codex, OpenAI). The arguments marked \stP{} have not been independently reviewed.
-In particular, this applies to the parabolic passage in
+\endgroup
+\subsection*{Use of artificial intelligence (AI) and scope of review}
+The author directs the research. Earlier work on the manuscript
+and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
+The author currently uses GitHub Copilot to develop and check
+arguments, prepare questions for an expert, examine the replies
+and revise the manuscript. The author also checks the expert's
+replies personally.
+
+These checks concern individual arguments. They do not constitute
+independent review of the manuscript as a whole. Lean verification
+applies to the results marked \stL{}. The arguments marked \stP{},
+including the recent estimates in Section~\ref{sec:fibers}, remain
+to be formalized. The parabolic passage in
 Theorem~\ref{thm:phaseprofile} and its use in
-Corollary~\ref{cor:returncount}. These arguments still require verification in Lean and review by a specialist in complex dynamics. The interval computations concern
-finite windows and do not verify the limiting argument.
+Corollary~\ref{cor:returncount} still require specialist review.
+The interval computations concern finite windows and do not verify
+the limiting argument.
 For an example of a possible error see Example~\ref{ex:locked}.

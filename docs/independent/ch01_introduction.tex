@@ -11,7 +11,7 @@ The text is written before the formalization, and is brought up to date when a p
 \begin{tabular}{@{}lp{0.82\textwidth}@{}}
 \toprule
 \stL & formalized in our Lean library, with the three standard axioms, and with nothing of~\cite{Kur26} under it. The name of the theorem is given.\\
-\stP & proved in this text, not formalized. The proof has not been checked by anybody else.\\
+\stP & proved on paper here, pending formalization in Lean. See Appendix~\ref{app:lean} for the scope of review.\\
 \stD & proved in the cited literature, on paper; we give a sketch, or only the statement.\\
 \bottomrule
 \end{tabular}
@@ -135,12 +135,15 @@ through chains of close returns. With smaller supports, two
 successive visits force a fixed loss of conformal radius.
 For discrepancies at most $1/640$ this gives vanishing energy
 on the terminal block (Theorem~\ref{thm:smallvisits}).
-One summable maximum of the discrepancies per radius scale
-would bound the full dilatation. Proposition~\ref{prop:orbitarray}
-determines the discrepancies from the two orbits on a connected
-parameter set. The smallness and the scale sum remain open.
-The upper bound on the full energy is missing,
-including when both filled sets have area zero.
+Proposition~\ref{prop:orbitarray} determines the discrepancies
+from two orbits on a connected parameter set. The current
+question is whether the sum $D_m(x)$ of one maximum per radius
+scale in Section~\ref{ssec:orbitarray} stays bounded along
+$m\to\infty$ for some $x$ a fixed positive distance from $y$.
+This would bound the full dilatation by
+Corollary~\ref{cor:scalevisits}. Both the smallness assumption
+and the bound on the sum remain open, as does the full energy
+bound, including when both filled sets have area zero.
 
 \paragraph{Scope of the satellite estimates.}
 The tests at the end of Section~\ref{sec:blocks} concern classical

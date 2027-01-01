@@ -5,6 +5,7 @@
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
   and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
+* With every preprint revision, keep the abstract's project status, §1.5, the Appendix A status table and AI disclosure, and the corresponding README statements current. Distinguish the author's checks of expert replies from independent review of the manuscript and from Lean verification. Rebuild `docs/independent/main.pdf`.
 * When drafting or updating a question for an expert, include public GitHub links to the [progress report](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) and the [preprint](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf). Point to the relevant section or results. Include direct raw.githubusercontent.com links to both PDFs and the relevant TeX source for readers who cannot access the GitHub PDF viewer.
 
 * **Do not reinvent the wheel (the owner's rule of 2026-12-24, for all the work).** Before you prove something from scratch or formalize mathematics from a text, look whether a library has it: Tau Ceti (`.lake/packages/TauCeti/TauCeti`),

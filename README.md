@@ -7,6 +7,8 @@
 
 The active project seeks an independent proof of the local connectivity of the Mandelbrot set (MLC) through shrinking nests of copies. **The unconditional proof is still open in this build.** The historical integration with the proof of Jaswal and Kurik is preserved in [the archive](archive/kurik/ARCHIVE.md) outside Lake.
 
+**Current work on paper.** [Section 15 of the preprint](docs/independent/ch15_fibers.tex) reduces the problem to proving that every core fiber is a singleton. For small corrections, Theorem 15.40 controls the energy of a growing block of final returns. The [open question](docs/plans/QUESTION_MLC.md) is how to bound the sum $D_m$ across all radius scales while keeping the two parameters a fixed positive distance apart.
+
 [Section 14 of the preprint](docs/independent/ch14_series.tex) gives a second exact criterion. At each core parameter it suffices to select copies with summable diameters. [AreaProduct.lean](MlcUnconditional/AreaProduct.lean) bounds the diameters by a product of relative area losses. The growth of that product for the required chains is open.
 
 ## Independent results
@@ -45,7 +47,7 @@ python3 scripts/necklace_graph.py
 
 The independent audit checks the imported module names and the axioms of the theorems in the independent line and its vendored analysis package. It does not certify the provenance of mathematical ideas.
 
-The proofs were written with AI agents and checked by Lean. No human expert has reviewed them.
+The author directs the work and uses artificial intelligence (AI) assistants. Earlier work used Claude and Codex. The author currently uses GitHub Copilot to develop and check arguments and revise the preprint, and personally checks the expert's replies. Lean checks the formalized results marked [L]. The paper arguments marked [P] await formalization. See [Appendix A](docs/independent/app_lean.tex) for the scope of review.
 
 ## Sources
 
