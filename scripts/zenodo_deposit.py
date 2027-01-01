@@ -9,6 +9,7 @@ export it as ZENODO_TOKEN. A sandbox token goes to ~/.config/zenodo/sandbox_toke
     python3 scripts/zenodo_deposit.py check              # offline: metadata and files (no token)
     python3 scripts/zenodo_deposit.py draft              # draft + upload + metadata + reserved DOI
     python3 scripts/zenodo_deposit.py --sandbox draft    # the same on sandbox.zenodo.org (test)
+    python3 scripts/zenodo_deposit.py newversion ID      # draft of a new version of a published record
     python3 scripts/zenodo_deposit.py upload ID FILE...  # replace or add files of a draft
     python3 scripts/zenodo_deposit.py publish ID         # publish: permanent, cannot be undone
 
@@ -158,6 +159,8 @@ def main() -> None:
         d = sub.add_parser(name)
         d.add_argument("files", nargs="*", type=Path,
                        help="default: the paper and the source archive")
+    n = sub.add_parser("newversion")
+    n.add_argument("id", help="any published version of the record")
     u = sub.add_parser("upload")
     u.add_argument("id")
     u.add_argument("files", nargs="+", type=Path)
@@ -178,6 +181,15 @@ def main() -> None:
         doi = dep["metadata"].get("prereserve_doi", {}).get("doi")
         print(f"draft {dep['id']}: {dep['links']['html']}")
         print(f"reserved DOI: {doi}")
+    elif args.cmd == "newversion":
+        old = api(base, "POST", f"/deposit/depositions/{args.id}/actions/newversion")
+        dep = api(base, "GET", old["links"]["latest_draft"])
+        for f in dep.get("files", []):
+            api(base, "DELETE", f"/deposit/depositions/{dep['id']}/files/{f['id']}")
+        dep = api(base, "PUT", f"/deposit/depositions/{dep['id']}", data={"metadata": METADATA})
+        doi = dep["metadata"].get("prereserve_doi", {}).get("doi")
+        print(f"draft {dep['id']} (version {VERSION}): {dep['links']['html']}")
+        print(f"reserved DOI: {doi}; put it on the title page, commit, then `upload` and `publish`")
     elif args.cmd == "upload":
         dep = api(base, "GET", f"/deposit/depositions/{args.id}")
         upload(base, dep, args.files)

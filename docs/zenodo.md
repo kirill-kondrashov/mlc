@@ -23,8 +23,9 @@ Version 180 was merged into `main` by a squash merge on 2027-01-01, following
 
 ## 2. Zenodo
 
+Version 181 (running head equal to the title): record 25874016, [doi:10.5281/zenodo.25874016](https://doi.org/10.5281/zenodo.25874016).
 Version 180: record 25873872, [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872), published 2027-01-01; concept DOI (all versions) [10.5281/zenodo.25873871](https://doi.org/10.5281/zenodo.25873871).
-The steps below are for later versions (use "New version" of the record to keep the concept DOI).
+The steps below are for later versions (`newversion <ID>` makes the draft of a new version, which keeps the concept DOI).
 
 1. On a clean `main`, rebuild the paper (`cd docs/independent && pdflatex main && pdflatex main`)
    and check offline, without a token:
