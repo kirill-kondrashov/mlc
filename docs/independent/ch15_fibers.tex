@@ -1638,10 +1638,12 @@ For $n\ge1$ the critical face is invariant under negation, so
 $\phi_n$ is odd by normalization. The function $F$ given by
 $F(z^2)=\phi_n(z)^2/s_n^2$ is holomorphic and normalized at zero
 by the power series, and injective since equal squares give equal
-or opposite preimages. Koebe growth (\lean{norm_le}) gives
+or opposite preimages. Koebe growth (\lean{norm_ge},
+\lean{norm_le}) gives, with $t=\dist_{\mathbb D}(0,z)$,
 \begin{equation}\label{eq:oddgrowth}
- |\phi_n(z)|\le s_n\frac{|z|}{1-|z|^2}
- =\tfrac12 s_n\sinh\dist_{\mathbb D}(0,z).
+ \tfrac12 s_n\tanh t=s_n\frac{|z|}{1+|z|^2}
+ \le|\phi_n(z)|\le s_n\frac{|z|}{1-|z|^2}
+ =\tfrac12 s_n\sinh t .
 \end{equation}
 The radii decrease to zero by nesting and Koebe's quarter theorem,
 since the intersection lies in $K_b$ with empty interior. As
@@ -2124,3 +2126,333 @@ in Proposition~\ref{prop:signedvisits} minus one tends to zero.
 This is an absolute mass estimate. The earlier factors may be
 large on the same set, and the total mass $S_y(n_m)$ can itself
 tend to zero.
+
+\subsection{Earlier distortion on a last visit}\label{ssec:visitchains}
+Write $s_j^*=\operatorname{rad}(Y_j,0)=s_{n_j}$,
+$K_0=K(H_{n_0})$ and $T_{\varnothing,m}$ for the set with no
+visit. The largest index is encountered first in the recursion
+from $m$ downwards. In particular
+\[
+ T_{j,m}=\{z\in Y_m:R^{m-j}(z)\in E_j,\quad
+ R^{m-i}(z)\notin E_i\ \text{for }j<i<m\}.
+\]
+For the strip corrections of Lemma~\ref{lem:localcorrection}
+and a bound $D$ put $\rho=\psi^{-1}(2D+4)$ and
+\[
+ \mathcal R_l=\{h\ge1:\dist_{Y_l}(0,R^h(0))\le\rho\}.
+\]
+By \eqref{eq:oddgrowth} this set contains all positive times with
+$|R^h(0)|\le s_l^*\tanh(\rho)/2$ and is contained in the set
+with $|R^h(0)|\le s_l^*\sinh(\rho)/2$. Denote by $N(j)$ the
+largest number of steps in a decreasing chain of nonnegative
+indices starting at $j$, where a step $k\to i$ requires
+$k-i\in\mathcal R_{i+1}$. Put $N^*(m)=\max_{j<m}N(j)$.
+
+\begin{proposition}[Chains of close returns, \stP]\label{prop:visitchains}
+Suppose $d_i\le D$ for $i<m$ and put $Q=(1+4D)^3$. Then
+almost everywhere on $T_{j,m}$,
+\[
+ K_{P_m}(z)=K_{P_j\circ\sigma_j^{-1}}(R^{m-j}(z))
+ \le K_0 Q^{1+N(j)} .
+\]
+In particular, with $b_m$ as in Proposition~\ref{prop:terminalhits}
+and fixed target data,
+\begin{align*}
+ \int_{T_{m-1,m}}K_{P_m}\,dA
+ &\le \tfrac\pi4 e^{2D+4}K_0 Q^{1+N(m-1)}(s_m^*)^2,\\
+ \sum_{m-b_m\le j<m}\int_{T_{j,m}}K_{P_m}\,dA
+ &\le C_D K_0 Q^{1+N^*(m)}s_{\lfloor m/2\rfloor}^*
+ \qquad(m\text{ large}).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Until the first visit all inverse corrections act trivially.
+The inverse equation in Theorem~\ref{thm:orbitgap} gives the
+equality off a null set. Starting at $z_j\in E_j$, each further
+visit adds a step of the indicated chain by that theorem. The
+pointwise bound is $K_0$ times the product of $(1+4d_i)^3$
+over the visits, \emph{including} $j$ even for a chain of zero
+steps. On $T_{\varnothing,m}$ the bound is $K_0$.
+For $j=m-1$, \eqref{eq:foldradius} and \eqref{eq:oddgrowth}
+give $|z|\le s_m^*e^{D+2}/2$. For the block use
+Proposition~\ref{prop:terminalhits} and
+$\Lambda^{2b_m}\le 1/s_{\lfloor m/2\rfloor}^*$.
+\end{proof}
+
+The gap proof gives $N^*(m)=o(m)$ since every allowed step
+ending at $i$ has length tending uniformly to infinity with $i$.
+This alone gives no bound on the two right hand sides.
+For the earlier indices, put $\ell=m-1-j$,
+$r_j=s_{j+1}^*e^{d_j+2}/2$ and
+$n_\ell(t)=\#\{1\le k\le\ell:|R^k(0)|<t\}$.
+For $r_j<c_0$ as in Proposition~\ref{prop:terminalhits},
+\[
+ \area T_{j,m}\le \area\{G_y<1\}
+ \exp\left(-2\int_{r_j}^{c_0}2^{-n_\ell(t)}\,\frac{dt}{t}\right).
+\]
+Indeed $|R^\ell(z)|\le r_j$ there. Apply
+Proposition~\ref{prop:returnarea} to $f_y^{q\ell}$, since only
+multiples of $q$ contribute inside the outer disc, or use disc
+area for $\ell=0$. If the critical orbit returns infinitely
+often to every neighborhood of zero, the integral in the
+exponent tends to zero for fixed $j$ as $m\to\infty$.
+
+\subsection{Small corrections and loss of conformal radius}\label{ssec:smallcorrections}
+We now change the supports. For sufficiently small discrepancies
+the earlier factors on a last visit can be absorbed into a power
+of the radius at that visit, without a rate of shrinking in time.
+Write
+\[
+ p_U(a,b)=\tanh(\dist_U(a,b)/2)
+\]
+for pseudohyperbolic distance. In a Riemann coordinate centered
+at $a$ this is the modulus of the coordinate of $b$.
+
+\begin{lemma}[A close return costs radius, \stP]\label{lem:radiusdrop}
+For $l\ge0$ and $h\ge1$,
+\[
+ p_{Y_l}(0,R^h(0))\le\tfrac18
+ \quad\Longrightarrow\quad s_{l+h}^*<\tfrac45 s_l^* .
+\]
+\end{lemma}
+\begin{proof}
+In the normalized disc coordinates of $Y_{l+h}$ and $Y_l$
+write $F$ for $R^h$ and $J$ for the inclusion. The first is
+even and the second odd. Thus $F(z)=A(z^2)$ and
+$J(z)=zB(z^2)$ for holomorphic functions on the disc bounded by
+one, using Schwarz's lemma for $J$. Here $|A(0)|\le1/8$ and
+$B(0)=b=s_{l+h}^*/s_l^*$. If $b\ge4/5$, Schwarz--Pick
+(\lean{pseudoDist_le_of_mapsTo}) gives, for $t=1/4$,
+\[
+ \max_{|z|\le t}|F(z)|\le\tfrac18+t^2=\tfrac3{16},
+ \qquad
+ \min_{|z|=t}|J(z)|\ge t\frac{b-t^2}{1-bt^2}
+ \ge\tfrac{59}{304}>\tfrac3{16}.
+\]
+The same bounds hold for constant functions of modulus one
+where applicable. Since $J$ is univalent and fixes zero,
+$F(\overline D_t)\subset J(D_t)$ for $D_t=D(0,t)$.
+In the dynamical plane $R^h$ maps the corresponding closed
+subdisc of $Y_{l+h}$ into its interior. Every point there has
+bounded orbit, contradicting $\operatorname{int}K_y=\varnothing$.
+\end{proof}
+
+At step $j$ take a disc coordinate on $Y_j$ centered at $v$.
+Write $a$ for the coordinate of $H_{n_j}(v_x)$ and $r=1/128$.
+For $0<d_j\le1/640$ define the \emph{inverse} correction and
+its support in this coordinate by
+\[
+ \sigma_j^{-1}(w)=w+a(1-|w|/r)_+,\qquad E_j=\{|w|\le r\}.
+\]
+At zero discrepancy use the identity and empty support.
+All $d_j$ here are computed with these new lifts.
+Since $|a|=\tanh(d_j/2)\le d_j/2$, the displacement has
+Lipschitz constant $\tau_j=|a|/r\le1/10$. This gives a
+homeomorphism fixing the exterior of the small disc and
+carrying zero to $a$ (solve for the inverse by contraction).
+As in Theorem~\ref{thm:sortedtransport}, the two complex
+derivatives of the displacement have modulus $\tau_j/2$
+inside the support almost everywhere. Hence
+\[
+ K(\sigma_j)\le(1-\tau_j)^{-1}\le10/9 .
+\]
+Lift with the prescribed boundary as in
+Theorem~\ref{thm:returncorrection}.
+
+\begin{theorem}[Earlier distortion for small corrections, \stP]\label{thm:smallvisits}
+Suppose the disc construction has $d_i\le1/640$ for $i<m$.
+For its visit sets, consecutive indices $i<k$ on one orbit
+satisfy
+\[
+ s_{k+1}^*<\tfrac45 s_{i+1}^* .
+\]
+Almost everywhere on $T_{j,m}$,
+\[
+ K_{P_m}\le\tfrac{10}{9}K_0
+ \left(\frac{s_1^*}{s_{j+1}^*}\right)^{1/2}.
+\]
+For fixed target data and the same $b_m$ as before,
+\[
+ \sum_{m-b_m\le j<m}\int_{T_{j,m}}K_{P_m}\,dA
+ \le C K_0 (s_{\lfloor m/2\rfloor}^*)^{1/2}
+ \quad(m\text{ large}).
+\]
+\end{theorem}
+\begin{proof}
+For $h=k-i$ we have $z_k\in E_k$ and $R^h(z_k)=w_i\in E_i$.
+Schwarz--Pick and the distance triangle inequality give
+\[
+ p_{Y_i}(v,R^h(v))\le \tanh(2\operatorname{artanh}r)
+ =\frac{2r}{1+r^2}<\frac1{64}.
+\]
+By the fold formula the left side is $p_{Y_{i+1}}(0,R^h(0))^2$.
+Lemma~\ref{lem:radiusdrop} gives the radius loss.
+If there are $N$ steps after the largest index $j$, then
+$s_{j+1}^*\le(4/5)^N s_1^*$. The pointwise product has
+$N+1$ factors besides $K_0$, and $(10/9)^2(4/5)<1$.
+This gives the second assertion.
+
+The radius bound on $E_j$ is stronger than the outer inclusion
+used in Proposition~\ref{prop:terminalhits}. Its proof gives
+$\area T_{j,m}\le C(s_{j+1}^*)^2\Lambda^{2(m-1-j)}$.
+Multiplication \emph{before} summation leaves the power $3/2$
+of $s_{j+1}^*$. On the block this radius is at most
+$s_{\lfloor m/2\rfloor}^*$ and the geometric sum is bounded
+by $C/s_{\lfloor m/2\rfloor}^*$, as required.
+\end{proof}
+
+Put $\lambda=4/5$ and group indices by the target radius:
+\[
+ \mathcal B_b=\{j\ge0:\lambda^{b+1}s_1^*<s_{j+1}^*
+                    \le\lambda^b s_1^*\},\qquad b=0,1,\ldots .
+\]
+Each group is finite; take empty maxima to be zero.
+
+\begin{corollary}[One discrepancy per scale, \stP]\label{cor:scalevisits}
+Allow any finite initial segment of qc corrections and use
+the small disc corrections thereafter. If
+\begin{equation}\label{eq:scalevisits}
+ \sum_{b\ge0}\max_{j\in\mathcal B_b}d_j<\infty ,
+\end{equation}
+then $\sup_m K(H_{n_m})<\infty$.
+\end{corollary}
+\begin{proof}
+Start the estimate after the initial segment, with its final
+dilatation as the new constant. By Theorem~\ref{thm:smallvisits}
+at most one visit per group occurs on each orbit. At that visit
+the logarithmic cost is at most
+$-\log(1-\tau_j)\le(10/9)\tau_j\le(640/9)d_j$.
+Sum over the groups. This bounds all indices, including those
+outside the terminal block.
+\end{proof}
+
+\subsection{Determining the discrepancies from the two orbits}\label{ssec:orbitarray}
+Fix $y\in I$ and a defining graph. Take $n_0\ge L_0$ so large
+that $\dist_{Y_0}(v,Rv)>2$. This is possible by
+\eqref{eq:foldradius} and \eqref{eq:oddgrowth} applied to $v\ne0$
+in $Y_1$. We describe one scheme even when the discrepancies are
+large. Fix Riemann coordinates $\chi_j:Y_j\to\mathbb D$ centered
+at $v$. For $a\in\mathbb D$ set
+\[
+ r(a)=\max\{1/128,2|a|/(1+|a|)\},\qquad
+ B_a(w)=w+a(1-|w|/r(a))_+ .
+\]
+Since $|a|<r(a)<1$, these are qc homeomorphisms of the disc,
+jointly continuous with their inverses in the parameter and
+point, by the same contraction argument locally uniformly in
+$a$. For $2\operatorname{artanh}|a|\le1/640$ this is exactly
+the small inverse correction above.
+
+\begin{proposition}[An array of marked points, \stP{} using \stD{} inputs]\label{prop:orbitarray}
+Let $X\subset I$ be any sufficiently small compact connected
+set containing $y$. There is a unique array of continuous maps
+$u_{j,h}:X\to Y_j$, $j,h\ge0$, with
+\begin{align*}
+ u_{0,h}(x)&=R_x^h(v_x), \qquad u_{j,h}(y)=R^h(v),\\
+ a_j(x)&=\chi_j(u_{j,0}(x)),\qquad
+ \sigma_j^x=\chi_j^{-1}\circ B_{a_j(x)}^{-1}\circ\chi_j,\\
+ R(u_{j+1,h}(x))&=\sigma_j^x(u_{j,h+1}(x)).
+\end{align*}
+These entries are $H_{n_j}^x(R_x^h(v_x))$ for fillings from
+$x$ to $y$ lifted with the prescribed boundaries, starting
+with a uniformly bounded family. In particular the discrepancies
+are $d_j(x)=2\operatorname{artanh}|a_j(x)|$.
+\end{proposition}
+\begin{proof}
+Such $X$ can be nondegenerate in every neighborhood of $y$.
+Take the component of $y$ in the intersection of $I$ with a
+small closed disc centered at $y$ missing some point of $I$.
+It meets the circle by boundary bumping
+(\lean{subset_of_component_disjoint_frontier}).
+
+By the uniform separation argument of
+Theorem~\ref{thm:landingdensity} at depth $n_0$, all
+$R_x^h(v_x)$ for $x\in I$ near $y$ and $h\ge0$ lie in a fixed
+compact subset of $Y_0$. Indeed they lie in the moving critical
+faces and no limit as $x\to y$ lies on the limiting boundary.
+Add this compact set as fixed points to the holomorphic motion
+of the depth-$n_0$ boundary in Lemma~\ref{lem:fixedfill},
+shrinking the parameter disc to keep them disjoint. Use the
+inverse extended motion for $H_{n_0}^x$. It fixes all the
+indicated points, and at $x=y$ it is the identity.
+
+Lift successively by Theorem~\ref{thm:returncorrection}.
+At $y$ every lift is the identity. We detail continuity since
+$X$ need not be path connected. At each finite step locally
+identify the closed source faces by the motions of
+Lemma~\ref{lem:fixedfill}, now including zero as a fixed point.
+On the resulting fixed punctured closed disc, the maps
+$\sigma_j^x H_{n_j}^x R_x$ vary continuously by induction and
+avoid $v$. Lift under the fixed double covering by $R$ starting
+at a boundary point with the prescribed continuous boundary
+value. Along any fixed path from it the lifted endpoint varies
+continuously by homotopy lifting, with the parameter ranging
+over the whole local set. Short final paths in evenly covered
+charts give joint continuity. At zero use properness on the
+closed faces and the unique preimage of $v$. Evaluation on the
+orbit gives the required array.
+
+For uniqueness, given row $j$, the right hand side of the last
+equation avoids $v$ by the construction: $R_x^{h+1}(v_x)\ne v_x$
+since the critical orbit is infinite. Two continuous choices
+in the next row agreeing at $y$ agree on $X$ by connectedness
+and local uniqueness for a covering. Induct on $j$.
+\end{proof}
+
+\begin{corollary}[The next orbit point, \stP]\label{cor:regularmark}
+In Proposition~\ref{prop:orbitarray} take $X$ small enough that
+$d_0\le1/640$ throughout. Put
+$e_j(x)=\dist_{Y_j}(u_{j,1}(x),R(v))$. If for $0\le j<m$
+\[
+ \sup_{x\in X}e_j(x)\le1/1280 ,
+\]
+then throughout $X$ and for these $j$,
+\[
+ e_j(x)\le d_{j+1}(x)\le 2e_j(x).
+\]
+Consequently if the hypothesis holds for all $j$, then for
+every $x\in X\setminus\{y\}$,
+\begin{equation}\label{eq:regularmark}
+ \sum_{b\ge0}\max_{\substack{j\ge0\\ j+1\in\mathcal B_b}}
+ e_j(x)=+\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+By induction $d_j\le1/640$, so the support lies within
+$2\operatorname{artanh}(1/128)$ of $v$.
+Since $\dist_{Y_j}(v,R(v))>2$ by nesting, it fixes $u_{j,1}$.
+Thus $R(u_{j+1,0})=u_{j,1}$ and Schwarz--Pick gives the lower
+bound. The unit ball about $R(v)$ has two inverse branches into
+$Y_{j+1}$. Connectedness of $X$ and the value at $y$ select the
+branch taking $R(v)$ to $v$. Along the geodesic from $R(v)$
+to $u_{j,1}$ the distance to the critical value exceeds one.
+In the squaring coordinates the squared modulus of the lift is
+therefore at least $\tanh(1/2)>1/4$. Its inverse length factor
+$(1+|z|^2)/(2|z|)$ is less than two. This gives the upper
+bound and closes the induction. A finite sum in
+\eqref{eq:regularmark} would imply \eqref{eq:scalevisits}
+for this pair, contrary to Corollary~\ref{cor:localfaceenergy}
+since the target areas are bounded.
+\end{proof}
+
+\paragraph{A finite target in the dynamical plane.}
+For $j+h\le m$ the initial row through $h=m$ suffices.
+For fixed $X,y$ put
+\[
+ D_m(x)=\sum_{b\ge0}\max_{\substack{j<m\\j\in\mathcal B_b}}
+ \frac{|u_{j,0}(x)-v|}{|\beta|(s_{j+1}^*)^2}.
+\]
+The quotient lies between $t/(1+t)^2$ and $t/(1-t)^2$ with
+$t=|a_j(x)|$, by Koebe growth at $v$ and the radius identity
+in Section~\ref{ssec:pointreturn}. Thus $\sup_m D_m(x)<\infty$
+is equivalent to \eqref{eq:scalevisits}: either condition forces
+$t\to0$, where both the quotient and $d_j(x)$ are comparable
+to $t$. In particular the corrections are then eventually small.
+Even $D_{m_i}(x_i)\le C$ for $m_i\to\infty$, $x_i\in X$,
+$|x_i-y|\ge\delta>0$ would suffice. At a limit point $x$ of a
+subsequence every $D_m(x)\le C$ by monotonicity in $m$ and
+continuity, contradicting Corollaries~\ref{cor:scalevisits}
+and~\ref{cor:localfaceenergy}. Continuity makes each finite
+list of errors small near $y$. An independent bound at fixed
+separation remains open, as does uniform smallness of the next
+orbit errors on a nondegenerate $X$.
