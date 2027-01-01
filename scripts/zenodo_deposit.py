@@ -3,7 +3,8 @@
 
 The only step in the browser: create a personal access token at
 https://zenodo.org/account/settings/applications/tokens/new/ with the scopes
-`deposit:write` and `deposit:actions`, and export it as ZENODO_TOKEN.
+`deposit:write` and `deposit:actions`, and save it in ~/.config/zenodo/token (mode 600), or
+export it as ZENODO_TOKEN. A sandbox token goes to ~/.config/zenodo/sandbox_token.
 
     python3 scripts/zenodo_deposit.py check              # offline: metadata and files (no token)
     python3 scripts/zenodo_deposit.py draft              # draft + upload + metadata + reserved DOI
@@ -83,10 +84,20 @@ METADATA = {
 }
 
 
+TOKEN_DIR = Path.home() / ".config" / "zenodo"
+
+
+def read_token(base: str) -> str:
+    path = TOKEN_DIR / ("sandbox_token" if "sandbox" in base else "token")
+    if not path.is_file():
+        sys.exit(f"no token: set ZENODO_TOKEN or write it to {path} (chmod 600)")
+    if path.stat().st_mode & 0o077:
+        sys.exit(f"{path} is readable by others: chmod 600 {path}")
+    return path.read_text().strip()
+
+
 def api(base: str, method: str, path: str, data=None, raw: bytes | None = None):
-    token = os.environ.get("ZENODO_TOKEN")
-    if not token:
-        sys.exit("ZENODO_TOKEN is not set")
+    token = os.environ.get("ZENODO_TOKEN") or read_token(base)
     url = path if path.startswith("http") else f"{base}/api{path}"
     headers = {"Authorization": f"Bearer {token}"}
     body = raw

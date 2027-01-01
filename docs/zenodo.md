@@ -12,7 +12,9 @@ Zenodo has no official upload CLI; `scripts/zenodo_deposit.py` uses its document
 
 - **(owner)** A Zenodo token with scopes `deposit:write` and `deposit:actions`:
   <https://zenodo.org/account/settings/applications/tokens/new/>, then
-  `export ZENODO_TOKEN=...` (keep it out of the repository and out of the shell history).
+  save it locally, outside the repository:
+  `mkdir -p ~/.config/zenodo && (umask 077; cat > ~/.config/zenodo/token)`, paste, Ctrl-D.
+  `ZENODO_TOKEN` in the environment takes precedence over the file.
 
 ## 1. Merge (done)
 
