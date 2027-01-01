@@ -28,8 +28,7 @@ lean_lib Ray where
     ⟨`experimental.module, true⟩
   ]
 
-/-- The Mandelbrot set is locally connected, without hypotheses: the theorem of the dependency `MLC` for our `mandelbrotSet`.
-Not a default target and not imported by `Mlc`: it builds about 1200 more modules (`lake build MlcUnconditional`). -/
+/-- Independent results on the necklace statement. -/
 lean_lib MlcUnconditional
 
 /-- The search program of the certified grid (`scripts/grid_hints.lean`), compiled natively. -/
@@ -47,7 +46,5 @@ modules that `Mlc/Foundations/FCara*.lean`, `FWindJordanFull.lean` and
 require TauCeti from git
   "https://github.com/TauCetiProject/TauCeti" @ "v4.36.0"
 
-/-- The Lean proof of the MLC conjecture by Kaarel Kurik (Apache License 2.0), registered as PALOMAR-2026-12-25-000167. Pinned to
-the registered commit; it uses the same Lean, Mathlib and Tau Ceti as this repository. Only `MlcUnconditional.lean` imports it. -/
-require MLC from git
-  "https://github.com/KaarelKurik/mandelbrot-mlc" @ "1927e00ddc59c199d6968d699b3ab8f20c5e8296" / "lean"
+/-- The Li--Luo and Carleson port for Lean 4.36, included locally. -/
+require «measurable-riemann-mapping» from "vendor/measurable-riemann-mapping"

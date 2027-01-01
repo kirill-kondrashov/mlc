@@ -1,0 +1,615 @@
+\section{Dimension, integral means and harmonic measure of impressions}\label{sec:imeans}
+
+Let $E$ consist of the angles whose impressions meet a fiber of a
+core parameter outside the cases settled in Section~\ref{sec:fibers}.
+This definition makes no identification between puzzle periods and
+classical renormalization periods. Put $X(E)=\bigcup_{\theta\in E}I(\theta)$.
+
+\subsection{Which dimension estimate would suffice?}
+\begin{proposition}[Dimension test, \stP{} using \stD{} inputs]\label{prop:dimtest}
+MLC is equivalent to $\Hm(I(\theta))=0$ for each $\theta\in E$.
+In particular $\dim_H X(E)<1$ would suffice.
+\end{proposition}
+\begin{proof}
+For a compact connected set $K$ take a diameter endpoint $a$.
+The $1$-Lipschitz map $x\mapsto |x-a|$ takes $K$ onto
+$[0,\diam K]$, so $\Hm(K)\ge\diam K$. Impressions are continua
+by the nested intersection argument of Corollary~\ref{cor:fiberqc}.
+Apply Theorem~\ref{thm:corefibers}. The last implication follows
+from monotonicity of Hausdorff measure.
+\end{proof}
+
+Bruin and Schleicher \cite[Proposition 2.10]{BS} give dimension at
+most $1/m$ for simply $m$-renormalizable parameter angles and zero
+for infinitely renormalizable angles in their combinatorial sense.
+Even granting $\dim_H E=0$, a separate estimate in the parameter
+plane is needed. Also, singleton impressions alone give no dimension
+bound for their uncountable union without additional regularity.
+
+\begin{example}[A single exceptional angle, \stP]\label{ex:comb}
+The impression of a single irrational angle can have Hausdorff
+dimension at least one for a conformal exterior map.
+\end{example}
+\begin{proof}
+Take the full continuum
+\[
+ K=[0,1]\cup\{x+iy:x\in\{0\}\cup\{1/n:n\ge1\},\ 0\le y\le1\}.
+\]
+Indeed the complement is path connected by going above or below
+the comb and around its ends. The boundary equals $K$ and is not
+locally connected at $i/2$. In a ball of radius $1/4$ there, the
+real projection of any connected subset is a singleton, whereas
+every relative neighbourhood meets infinitely many teeth.
+If all impressions were singletons the exterior Riemann map would
+extend continuously to the circle. Indeed singleton cluster sets
+give limits from the exterior, and continuity along the circle
+follows by approximating boundary values by exterior values.
+The boundary map would be onto $K$ by compactness. This contradicts
+the Hahn--Mazurkiewicz theorem since a continuous image of a circle
+is a continuous image of an interval and hence locally connected.
+Choose one nondegenerate impression and rotate the source so its
+angle is irrational. Apply the diameter inequality above.
+\end{proof}
+
+\subsection{Recovering the full impression from landing rays}
+Use radians $y$ on the circle, put $b=2\pi\theta$, $h_q=2^{-q}$,
+$q\ge2$, and write $J_q(b)=\{y:|y-b|<h_q\}$ using circular distance.
+Let $L(y)=\lim_{t\downarrow0}Z(t+iy)$ wherever this limit exists.
+It exists almost everywhere. Indeed on a period of $0<t<1$ the
+integral of $|Z'|^2$ is finite by univalence on the cylinder and
+boundedness of its image. Fubini and Cauchy--Schwarz give finite
+radial length almost everywhere. Define the probability measure
+\[
+ \nu_{q,b}(B)=\frac{|\{y\in J_q(b): L(y)\in B\}|}{2h_q},
+ \qquad K_{q,b}=\operatorname{supp}\nu_{q,b}.
+\]
+This is harmonic measure from infinity conditioned on the
+\emph{source angle} lying in the arc, by conformal invariance.
+In particular the full harmonic measure set of
+\cite[Theorem 1]{Zak} has full $\nu_{q,b}$-measure for every $q,b$.
+
+\begin{theorem}[Support formula, \stP]\label{thm:impsupport}
+For every angle, including those at which the ray does not land,
+\[
+ I(\theta)=\bigcap_{q\ge2} K_{q,b},\qquad
+ \diam I(\theta)=\lim_{q\to\infty}\diam K_{q,b}.
+\]
+\end{theorem}
+\begin{proof}
+The supports are nested nonempty compact sets. A point common to
+all of them can be approximated within $1/q$ by $L(y_q)$ with
+$y_q\in J_q(b)$, and then within another $1/q$ by a point of the
+same ray at potential below $1/q$. This gives one inclusion.
+
+For the other, let $Z(t_j+iy_j)\to x$ with $t_j\downarrow0$ and
+$y_j\to b$. In local lifts put
+\[
+ R_j=\{t+iy:0<t<2t_j,\ |y-y_j|<2t_j\},\qquad
+ d_j=\int_{R_j}|Z'|^2\,dA\longrightarrow0 .
+\]
+The limit follows from absolute continuity of the integral.
+The submean inequality on discs of radius $t_j/2$ gives
+$|Z'(t_j+iy)|\le C\sqrt{d_j}/t_j$ for $|y-y_j|<t_j$.
+Thus movement along this level of potential costs at
+most $C\sqrt{d_j}$ in the image. Moreover
+\[
+ \int_{|y-y_j|<t_j}
+ \left(\int_0^{t_j}|Z'(t+iy)|\,dt\right)^2dy\le t_j d_j .
+\]
+On at least half the interval the inner integral is at most
+$\sqrt{d_j}$. Hence a positive length of angles lands within
+$C'\sqrt{d_j}$ of $Z(t_j+iy_j)$. For every fixed $q$ the interval
+eventually lies in $J_q(b)$, so every ball about $x$ has positive
+$\nu_{q,b}$-measure. This proves the reverse inclusion, even for
+tangential sequences. Compactness applied to pairs realizing the
+diameters proves the limit.
+\end{proof}
+
+\subsection{Integral means and the order of the limits}
+Suppress $b$ in the notation. For $p\ge1$, $\delta>0$ put
+\[
+ M_{q,p}=\left(\iint |u-v|^p\,d\nu_q(u)d\nu_q(v)\right)^{1/p},
+ \qquad m_q(\delta)=(\nu_q\times\nu_q)\{|u-v|>\delta\}.
+\]
+The means can equally be computed on equipotentials by replacing
+$L(y)$ by $Z(t+iy)$ and taking $t\downarrow0$ at fixed $q,p$,
+by bounded convergence.
+
+\begin{corollary}[Two exact tests, \stP]\label{cor:imeanstest}
+For every $\theta$,
+\[
+ \diam I(\theta)=\lim_{q\to\infty}\lim_{p\to\infty}M_{q,p}.
+\]
+The impression is nondegenerate if and only if for some rational
+$\delta>0$ one has $m_q(\delta)>0$ for every $q\ge2$.
+\end{corollary}
+\begin{proof}
+For $d=\diam K_{q,b}$ one has $M_{q,p}\le d$. For $0<\delta<d$
+two sufficiently small balls about diameter endpoints give positive
+product mass to distances exceeding $\delta$. Hence
+$M_{q,p}\ge\delta m_q(\delta)^{1/p}$. Let $p\to\infty$, then
+$\delta\uparrow d$ if $d>0$. The support formula proves both claims.
+\end{proof}
+
+\subsection{Exponential concentration and the missing lower bound}
+Use the local Dirichlet integral
+\[
+ D_q(b)=\{w:\Ree w>0,\ |w-ib|<2h_q\},\qquad
+ a_q^*(b)=\frac1\pi\int_{D_q(b)}|Z'(w)|^2\,dA(w).
+\]
+Here $a_q^*$ measures image area divided by $\pi$. It decreases to
+zero, uniformly in $b$, by integrability on a period.
+
+\begin{theorem}[Local harmonic measure estimate, \stP{} using a \stD{} input]\label{thm:implocal}
+With an absolute constant $C$, for $q\ge2$, every $b$, $\delta>0$ and $1\le p<\infty$,
+\begin{equation}\label{eq:imptail}
+ m_q(\delta)\le C\exp\left(-\frac{\delta^2}{2a_q^*(b)}\right),
+ \qquad M_{q,p}\le C\sqrt{p\,a_q^*(b)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take a fixed Riemann map $g$ of the disc onto the right half of
+the unit disc with $g(0)=1/2$. Put $G(z)=ib+2h_qg(z)$,
+$z_q=Z(G(0))$ and
+\[
+ f(z)=\frac{Z(G(z))-z_q}{\sqrt{a_q^*(b)}} .
+\]
+Then $f(0)=0$ and $\int_{\Dd}|f'|^2\,dA=\pi$ by change of variables.
+The Chang--Marshall inequality \cite[Theorem 1]{Mar} bounds
+$\int_0^{2\pi}\exp(|f(e^{is})|^2)\,ds$ by an absolute constant.
+
+On the preimage of the middle half of the straight side, $g$
+extends conformally by boundary correspondence and Schwarz
+reflection. Hence $dy/(2h_q)$ has bounded density with respect
+to $ds$ there. The radial boundary values used in the theorem
+agree almost everywhere with the limits defining $L$. Indeed at
+a point with $G(e^{is})=iy$ the image of the radius approaches
+normally, with imaginary displacement $O(t^2)$ at real part $t$
+by Taylor expansion. The derivative of $Z$ is $O(1/t)$ there by
+Cauchy's estimate and boundedness near potential zero. The resulting
+error tends to zero. Consequently
+\[
+ \int\exp\left(\frac{|u-z_q|^2}{a_q^*(b)}\right)d\nu_q(u)\le C .
+\]
+Since $|u-v|^2/2\le |u-z_q|^2+|v-z_q|^2$, integrating the
+exponential of $|u-v|^2/(2a_q^*(b))$ against the product measure
+gives at most $C^2$. Markov's inequality gives the first bound
+after enlarging the constant. For the second use
+$s^p\le(p/(2e))^{p/2}\exp(s^2)$ for $s\ge0$, then the triangle
+inequality in $L^p$ on the product space.
+\end{proof}
+
+Thus $\lim_{p\to\infty}\lim_{q\to\infty}M_{q,p}=0$ for every
+angle, even for the exterior in Example~\ref{ex:comb}, since the
+proof applies unchanged there. Corollary~\ref{cor:imeanstest}
+requires the opposite order. Even allowing $p=p_q\to\infty$
+with $p_q a_q^*(b)\to0$ still gives zero in that example.
+
+\begin{corollary}[Depth of separated points, \stP{} using a \stD{} input]\label{cor:impdepth}
+Fix $\delta>0$. Suppose $0<t\le h_q/2$, $|y_i-b|<h_q/2$ for
+$i=1,2$ and $|Z(t+iy_1)-Z(t+iy_2)|>2\delta$. For all sufficiently
+large $q$ one has
+\[
+ t\le C h_q\exp\left(-\frac{\delta^2}{4a_q^*(b)}\right).
+\]
+\end{corollary}
+\begin{proof}
+Both rectangles of the support proof, with centres $t+iy_i$ and
+scale $t$, lie in $D_q(b)$ since
+$\sqrt{1+(3/2)^2}<2$. Thus each point is approximated within
+$C\sqrt{\pi a_q^*(b)}<\delta/2$ by landings on a set of angles
+of length at least $t$ in $J_q(b)$. Consequently
+$(t/(2h_q))^2\le m_q(\delta)$. Apply \eqref{eq:imptail}.
+\end{proof}
+
+\paragraph{A sufficient estimate still to be proved for $M$.}
+For each $\theta\in E$ and each rational $\delta>0$, suppose that
+whenever $m_q(\delta)>0$ for every $q$, one has
+\begin{equation}\label{eq:implower}
+ \liminf_{q\to\infty}a_q^*(b)\log\frac1{m_q(\delta)}
+ <\frac{\delta^2}{2}.
+\end{equation}
+\begin{corollary}[Conditional conclusion, \stP{} using \stD{} inputs]\label{cor:implower}
+Under this hypothesis MLC holds.
+\end{corollary}
+\begin{proof}
+A nondegenerate impression at an angle in $E$ supplies such a
+$\delta$ by Corollary~\ref{cor:imeanstest}. Taking logarithms in
+\eqref{eq:imptail} gives a lower bound
+$\delta^2/2-a_q^*(b)\log C$ for the expression inside the limit,
+contradicting \eqref{eq:implower}. Apply Theorem~\ref{thm:corefibers}.
+\end{proof}
+
+For instance it would suffice to find, along a subsequence, two
+measurable subsets of $J_q(b)$ whose landing images have mutual
+distance greater than $\delta$, each of relative length at least
+$\exp(-\eta_q/a_q^*(b))$ with $\eta_q\to0$. Their product gives
+$m_q(\delta)\ge\exp(-2\eta_q/a_q^*(b))$. The support argument
+supplies positive lengths but gives no such rate relative to $h_q$.
+Neither the dimension estimate of \cite{BS} nor the full measure
+statement of \cite{Zak} provides this lower bound. The general
+assertion \eqref{eq:implower} under its stated premise remains open
+in this approach.
+
+\subsection{A moving threshold for the pair probability}\label{ssec:adaptive}
+Write $d_q(b)=\diam K_{q,b}$ in this subsection and put
+$A_q=a_q^*(b)$. For fixed $0<\lambda<1$ the probability
+$P_q(\lambda)=m_q(\lambda d_q(b))$ is positive whenever $d_q(b)>0$,
+by the support argument. We propose the following sufficient
+estimate. For each $\theta\in E$ there should exist $C_b<\infty$,
+$0<\lambda_b<1$ and arbitrarily large $q$ such that $d_q(b)=0$ or
+\begin{equation}\label{eq:adaptive}
+ P_q(\lambda_b)\ge \exp(-C_b/\sqrt{A_q}) .
+\end{equation}
+This is a target, with no claimed universal constant or optimal
+exponent. Its advantage is that it can be tested at finite resolution
+without assuming a positive limiting diameter.
+
+\begin{proposition}[Adaptive test, \stP{} using a \stD{} input]\label{prop:adaptive}
+Condition~\eqref{eq:adaptive} with the stated quantifiers implies
+MLC. It suffices even to have
+$\liminf_q A_q\log(1/P_q(\lambda_b))=0$ at each angle whose
+diameters stay positive.
+\end{proposition}
+\begin{proof}
+If a diameter vanishes the impression is a singleton. Otherwise
+\eqref{eq:imptail} gives
+\[
+ \lambda_b^2 d_q(b)^2\le
+ 2A_q\bigl(\log C+\log(1/P_q(\lambda_b))\bigr).
+\]
+Under \eqref{eq:adaptive} this gives $d_q(b)=O_b(A_q^{1/4})$
+on the selected subsequence. Under the weaker hypothesis it still
+gives a subsequence tending to zero. Apply
+Theorems~\ref{thm:impsupport} and~\ref{thm:corefibers}.
+\end{proof}
+
+\paragraph{Finite experiment.}
+At potential $t=h_q2^{-k}$ replace the landing distribution by
+the empirical distribution of $Z(t+iy)$ for angles in $J_q(b)$.
+Compute the diameter of that sample and count ordered pairs farther
+apart than a fraction $\lambda$ of this diameter, including the
+diagonal in the denominator. The table gives the resulting probabilities
+at $q=24$ on the grid refined towards $b$, with 32 midpoints per
+dyadic interval on each side and weights proportional to interval
+length. The last column changes only the threshold in the preceding
+column.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{3}{c}{$\lambda=1/2$} & $\lambda=1/4$\\
+Centre & $k=8$ & $k=16$ & $k=24$ & $k=24$\\
+\midrule
+$0$ & .53449 & .30846 & .02201 & .55976\\
+$1/3$ & .52829 & .04898 & .00477 & .53818\\
+Doubling & .52224 & .14447 & .02920 & .55829\\
+Linear & .53763 & .23608 & .02905 & .57689\\
+Squaring & .48271 & .03566 & .01313 & .53623\\
+Mixed & .35139 & .24075 & .19413 & .67149\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four centres use binary substitutions starting with
+$(a,b)=(0,1)$. A symbol $d$ sends the pair to
+$(a^{d-1}b,a^{d-2}ba)$ and $A$ sends it to $(abb,baa)$.
+Use the first word for the prefixes $2^9$ (nine symbols $2$),
+$(2,3,4,5,6)$, $(2,4,16,256)$ and $(A,2,A,3,A,4)$ respectively.
+The finite prefixes model the indicated itineraries. They cannot
+certify membership in the exceptional set.
+
+A separate uniform grid at $q=8,16,24,32,48,64$ used $k=4,6,8$
+and a polygonal estimate of the image area divided by $\pi$ for
+$D_q(b)\cap\{\Ree w>t\}$. At $k=8$, going from 512 to 1024
+midpoints changed the half-diameter probabilities by at most
+$0.0051$. Going from $k=6$ to $8$ on the finer grids changed one
+by more than $0.35$. Neither the missing area at smaller potentials
+nor the true support diameter is controlled by this comparison.
+The results motivate allowing small probabilities. They do not
+determine the exponent in \eqref{eq:adaptive}. The protocol and
+both tables are in \texttt{docs/experiments/impression\_pairs.md}.
+
+\subsection{Geometric sources of a lower estimate}\label{ssec:pairgeometry}
+The distribution in \eqref{eq:adaptive} is conditioned on a shrinking
+source arc at a prescribed angle. Results about typical parameters
+for harmonic measure, such as \cite[Theorem 1]{Zak} and the
+parameter--phase similarity results of \cite{GS19}, do not give
+this estimate at every exceptional angle. We give two geometric
+conditions under which the required control follows. Continue to
+write $A_q=a_q^*(b)$ and $d_q(b)=\diam K_{q,b}$.
+
+\paragraph{A comparison class.}
+Smith and Stegenga \cite{SS91} discuss the characterization of
+simply connected planar H\"older domains by H\"older continuity of
+the Riemann map and prove exponential integrability of the
+quasihyperbolic distance there. The next argument uses only local
+H\"older continuity. It supplies examples satisfying the proposed
+probability law without assuming it for the Mandelbrot exterior.
+
+\begin{proposition}[A power lower bound on regular arcs, \stP]\label{prop:holderpairs}
+Assume the omitted compact set has nonempty interior.
+Suppose $Z$ extends with exponent $0<\alpha\le1$ and H\"older
+constant $H$ to a closed half-disc about $ib$. For any fixed
+$0<\lambda<1$, for all sufficiently large $q$,
+\[
+ P_q(\lambda)\ge
+ \frac14\min\left\{1,\frac{1}{h_q}
+ \left(\frac{(1-\lambda)d_q(b)}{4H}\right)^{1/\alpha}\right\}^{2}
+ \ge c h_q^B
+\]
+for some $c,B>0$. In particular \eqref{eq:adaptive} holds.
+\end{proposition}
+\begin{proof}
+Write $h=h_q$ and $d=d_q(b)$. Continuity identifies the support
+with the image of the closed arc, since every relative neighbourhood
+of a source point has positive length. Take preimages of diameter
+endpoints. Around each take the part of the arc within angular
+distance $r=\min\{h,((1-\lambda)d/(4H))^{1/\alpha}\}$.
+Each part has length at least $r$ and the two images are at distance
+at least $(1+\lambda)d/2$. This gives the first bound for $d>0$.
+
+Here is a polynomial lower bound for $d$ that does not require
+injectivity on the boundary. Choose $p$ in the interior of the
+omitted compact set (for $M$ take $p=0$). For an exterior map
+$\Psi$ with $Z(w)=\Psi(e^w)$, the function
+$F(\zeta)=1/(\Psi(1/\zeta)-p)$ is bounded and univalent on the
+disc, with a removable singularity at zero. Put
+$z=(1-h)e^{-ib}$ and let $v$ be a boundary value of $F$ on the
+reflected arc. Koebe's quarter and distortion theorems give
+\[
+ |F(z)-v|\ge \dist(F(z),\partial F(\Dd))
+ \ge \tfrac14(1-|z|^2)|F'(z)|\ge c_0 h^2 .
+\]
+Indeed a radial limit cannot be interior by continuity of the
+inverse. On the reflected arc $|F-v|\le C d$ since inversion about
+$p$ is Lipschitz away from $p$. This also rules out $d=0$ by
+Schwarz reflection of the constant boundary value and uniqueness.
+The Poisson mass $\omega$ of the arc from $z$ is bounded below
+by an absolute positive constant, since the kernel is at least
+$c_1/h$ there. Apply the Poisson formula to the harmonic function
+$\log|F-v|$ on concentric discs with radii tending to one.
+It is bounded above, so reverse Fatou and the arc bound give
+\[
+ 2\log h+\log c_0\le \log|F(z)-v|
+ \le \omega\log(Cd)+(1-\omega)\log(2\|F\|_\infty).
+\]
+Thus $d\ge c_2 h^{B_0}$ for some $B_0>0$, proving the second
+bound. Finally the image of $D_q(b)$ lies in a ball of radius
+$H(2h)^\alpha$ about $Z(ib)$, so
+$\sqrt{A_q}\log(1/P_q(\lambda))=O(h^\alpha\log(1/h))\to0$.
+\end{proof}
+
+\paragraph{A local condition using hyperbolic distance.}
+Take the right half-plane with line element $|dw|/\Ree w$ and
+distance $\rho$. For $w=t+iy$ define
+$R_q(w)=\rho(h_q+ib,w)$. The following version of Harnack's
+inequality measures the loss in transferring a landing event from
+$w$ to the centre of the angular window.
+
+\begin{lemma}[Two interior points, \stP]\label{lem:twopoints}
+There are absolute constants $C,c>0$ with the following property.
+Let $w_j=t_j+iy_j$ satisfy $0<t_j\le h_q/2$ and
+$|y_j-b|<h_q/2$, $j=1,2$. If
+\[
+ |Z(w_1)-Z(w_2)|>\delta+C\sqrt{A_q},
+\]
+then
+\begin{equation}\label{eq:harnackpair}
+ m_q(\delta)\ge c\exp\bigl(-R_q(w_1)-R_q(w_2)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in Corollary~\ref{cor:impdepth}, the rectangle at $w_j$ lies
+inside $D_q(b)$. There is a set $B_j$ of length at least $t_j$
+within $|y-y_j|<t_j$ whose landings lie within $C_0\sqrt{A_q}$
+of $Z(w_j)$. Use $C=2C_0$. These sets lie in $J_q(b)$ and every
+cross pair of landings is separated by more than $\delta$.
+
+In the real lift of the angle interval put
+\[
+ u_j(t+iy)=\frac1\pi\int_{B_j}\frac{t\,ds}{t^2+(y-s)^2}.
+\]
+This positive harmonic function satisfies $u_j(w_j)\ge1/(2\pi)$.
+By Harnack's inequality
+$u_j(h_q+ib)\ge e^{-R_q(w_j)}u_j(w_j)$.
+Indeed send $w_j$ to zero in the disc. At radius $r$ the minimum
+Poisson kernel is $(1-r)/(1+r)=e^{-\rho(0,r)}$ in the disc
+metric of curvature $-1$, giving the inequality by exhaustion.
+Since $u_j(h_q+ib)\le |B_j|/(\pi h_q)$, the normalized length of
+$B_j$ is at least $e^{-R_q(w_j)}/4$. Multiply the two lower bounds.
+\end{proof}
+
+\begin{corollary}[A geometric test, \stP{} using a \stD{} input]\label{cor:hyperpair}
+Suppose that for every $\theta\in E$ there is $0<\lambda_b<1$
+and a sequence $q\to\infty$ with points as in
+Lemma~\ref{lem:twopoints} such that
+\[
+ |Z(w_1)-Z(w_2)|\ge\lambda_b d_q(b),\qquad
+ A_q\bigl(R_q(w_1)+R_q(w_2)\bigr)\longrightarrow0 .
+\]
+Then MLC holds. It suffices to impose this condition when
+$\inf_q d_q(b)>0$.
+\end{corollary}
+\begin{proof}
+If the infimum is positive, eventually $C\sqrt{A_q}<\lambda_b d_q(b)/2$.
+Use \eqref{eq:harnackpair} at $\delta=\lambda_b d_q(b)/2$.
+This gives the weaker test in Proposition~\ref{prop:adaptive}.
+A distance sum $O_b(A_q^{-1/2})$ would give \eqref{eq:adaptive}
+itself with threshold fraction $\lambda_b/2$.
+\end{proof}
+
+When $I(\theta)$ is nondegenerate, the two separated points alone
+are available for any fixed fraction below one by approaching
+diameter endpoints, since $d_q(b)\to\diam I(\theta)$. The cost
+of reaching them is the unresolved part. In this window
+$R_q(w)=\log(h_q/t)+O(1)$ by the geodesic at fixed angle and a segment
+at potential $h_q$. Neither mere existence of the two sequences
+nor ordinary local connectivity gives a quantitative rate in this
+argument.
+
+\subsection{Minimum hyperbolic cost of a separated pair}\label{ssec:cost}
+For $0<\lambda<1$ define
+\begin{equation}\label{eq:cost}
+ T_q(b,\lambda)=\inf\{R_q(w_1)+R_q(w_2):
+ |Z(w_1)-Z(w_2)|\ge\lambda d_q(b),\quad w_1,w_2\in V_q(b)\},
+\end{equation}
+where $d_q(b)=\diam K_{q,b}$,
+$V_q(b)=\{t+iy:0<t\le h_q/2,\ |y-b|<h_q/2\}$ and
+$\inf\varnothing=+\infty$. The formula for the half-plane metric is
+\[
+ R_q(h_q u+i(b+h_q x))
+ =\operatorname{arcosh}\frac{1+u^2+x^2}{2u}.
+\]
+It follows by sending $h_q+ib$ to zero in the disc via the
+fractional linear map $(w-ib-h_q)/(w-ib+h_q)$ and integrating
+the radial density $2/(1-r^2)$.
+
+\paragraph{Finite search.}
+Use the six centres of Section~\ref{ssec:adaptive}. At depth $k$
+replace $d_q(b)$ by the sampled image diameter at $u=2^{-k}$
+with $|x|<1$. Minimize over all pairs on the inner grid
+$|x|<1/2$, $u=2^{-j}$ for $1\le j\le k$, allowing different
+levels for the two points. Denote the result by $\widehat T_{q,k}$.
+For $\lambda=1/2$ fit $\log\widehat T_{q,k}=\log C+\beta\log q$
+by least squares on $q=8,16,24,32$ with equal weights for all
+centres. The last column gives the largest factor between prediction
+and observation in either direction at $q=48,64$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $C$ & $\beta$ & Maximum factor\\
+\midrule
+4 & 2.271 & .017 & 1.324\\
+8 & 1.437 & .302 & 1.384\\
+12 & 1.442 & .375 & 1.399\\
+16 & 1.426 & .419 & 1.627\\
+24 & 1.253 & .510 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The deepest search used only the four fitting scales.
+At $k=16$ the half-diameter cost changed by up to $0.498$ between
+angular meshes. The product of this cost with the area estimate
+at depth $8$ decreased between $q=8$ and $64$ at all six centres.
+For example at the doubling centre it fell from $0.00719$ to
+$2.24\cdot10^{-7}$. This comparison does not establish a limiting
+rate. At fixed $k$ every finite search cost is bounded by
+$2k\log 2+1$ by a path at potential $h_q$ followed by a radial
+segment. Also, the sampled diameter need not approximate the support
+diameter with small relative error. The fitted exponent crosses
+$1/2$ as the depth increases. The data therefore do not decide
+even which side of $1/2$ a limiting exponent would occupy.
+The grids, code and data are described in
+\texttt{docs/experiments/impression\_cost.md}.
+
+\subsection{An inverse square series for the cost}\label{ssec:costseries}
+The finite-area estimate of Keogh reviewed in
+\cite[Theorem A]{BC} bounds Euclidean radial length in terms of
+hyperbolic length. Here we need bounds for pairs whose angles and
+depths can both change with $q$. We apply the discrete one-sided
+Hardy--Littlewood maximal inequality to the band estimates of
+Appendix~\ref{sec:series}. For background on discrete maximal operators see
+\cite{BCHP}. We give the short proof needed for this particular
+one-sided operator.
+
+\begin{lemma}[One-sided maximal inequality, \stP]\label{lem:costmax}
+For $v_j\ge0$, $j\ge2$, put
+$Mv(q)=\sup_{n\ge1}n^{-1}\sum_{j=q}^{q+n-1}v_j$.
+Then $\sum_{q\ge2}Mv(q)^2\le4\sum_{j\ge2}v_j^2$.
+\end{lemma}
+\begin{proof}
+First truncate at $N$, extending by zero. Fix $s>0$. Each maximal
+run $[a,b]$ of indices where $Mv>s$ satisfies
+$\sum_{j=a}^b v_j>s(b-a+1)$. Indeed start at $a$ and take a
+witnessing interval of average greater than $s$. If it extends
+past $b$, remove the part starting at $b+1$, whose average is at
+most $s$. If it ends before $b$, repeat at the next index until
+the run is exhausted. Summing gives
+$s\#\{Mv>s\}\le\sum_{\{Mv>s\}}v_j$. Multiply by $2$ and integrate in $s$ from zero to infinity. The result is
+$\sum (Mv)^2\le2\sum v_j Mv(j)$, so Cauchy--Schwarz proves the
+bound. Increase $N$ and apply monotone convergence.
+\end{proof}
+
+\begin{theorem}[Uniform estimate for minimum costs, \stP]\label{thm:costenergy}
+With $1/(1+\infty)=0$, for each $Q\ge2$,
+\begin{equation}\label{eq:costenergy}
+ \sum_{q\ge Q}\sup_{b,\ 0<\lambda<1}
+ \left(\frac{\lambda d_q(b)}{1+T_q(b,\lambda)}\right)^2
+ \le C\sum_{j\ge Q}e_j .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $v_j=\sqrt{e_j}$. For a feasible pair take
+$n_i=\lceil\log_2(h_q/t_i)\rceil$ and $n=\max(n_1,n_2)$.
+A path from the first point to the second runs at their respective
+angles to potential $h_q$ and connects those angles at that potential.
+Each radial part meets at most the $n$ bands of potentials
+$[h_{j+1},h_j]$, $q\le j<q+n$, up to endpoints. The angular part
+has length at most $h_q$ in source coordinates. Apply
+Lemma~\ref{lem:one_escape_band} to the endpoints on each part,
+with $L=1$, and add chord distances. This gives
+\[
+ \lambda d_q(b)\le |Z(w_1)-Z(w_2)|
+ \le 3 C_1\sum_{j=q}^{q+n-1}v_j
+ \le 3 C_1 n\,Mv(q).
+\]
+Since $R_q(w_i)\ge\log(h_q/t_i)$, we have
+$n\le1+(R_q(w_1)+R_q(w_2))/\log2$. Divide by one plus the
+distance sum and take the infimum of the costs by approximation.
+The resulting bound by $C'Mv(q)$ is independent of the angle and
+of the threshold fraction. Apply Lemma~\ref{lem:costmax} to the
+sequence with entries before $Q$ set to zero.
+\end{proof}
+
+\begin{corollary}[Divergence test, \stP{} using \stD{} inputs]\label{cor:costseries}
+MLC follows if for each $\theta\in E$ some fixed $\lambda_b\in(0,1)$
+satisfies
+\begin{equation}\label{eq:costseries}
+ \sum_{q\ge2}\frac{1}{(1+T_q(b,\lambda_b))^2}=\infty .
+\end{equation}
+In particular it suffices to have
+$T_q(b,\lambda_b)=O_b(\sqrt{q\log q})$ on all sufficiently large
+integer scales.
+\end{corollary}
+\begin{proof}
+If the impression has diameter $d>0$, then $d_q(b)\ge d$ for all
+$q$ by Theorem~\ref{thm:impsupport}. Equation~\eqref{eq:costenergy}
+bounds the series by $C\sum e_j/(\lambda_b d)^2$, a contradiction.
+Apply Theorem~\ref{thm:corefibers}. The growth condition implies
+divergence by comparison with $\sum 1/(q\log q)$.
+\end{proof}
+
+The estimate need only hold on sufficiently many scales.
+For instance suppose that in each large block $2^m\le q<2^{m+1}$
+at least $\eta_b 2^m$ indices satisfy
+$T_q(b,\lambda_b)\le C_b\sqrt{q\log q}$, where $\eta_b>0$.
+These terms alone contribute at least $c_b/m$ per block, proving
+\eqref{eq:costseries}. This positive proportion at arbitrarily deep
+boundary resolution is unproved for the remaining angles. A fit at
+a fixed finite depth cannot establish it.
+
+\begin{example}[A locally connected boundary with at least linear cost, \stP]\label{ex:costcusp}
+For a Jordan exterior the series in \eqref{eq:costseries} can
+converge at an angle for every fixed $\lambda\in(0,1)$.
+\end{example}
+\begin{proof}
+On the disc set $f(z)=1/\log(4/(1-z))$ with the principal logarithm.
+This is univalent and extends injectively to the closed disc with
+$f(1)=0$, since the logarithm has positive real part away from $1$
+and its real part tends to infinity at $1$. Thus
+$Z(w)=1/(f(e^{-w})-f(0))$ represents a Jordan exterior, with a
+simple pole in the exterior coordinate at infinity. Work at $b=0$.
+Near $w=0$ the last inversion is bi-Lipschitz in the $f$ coordinate.
+Put $L=\log(1/h_q)$. Uniformly for $\Ree w\ge0$, $0<|w|\le h_q$,
+\[
+ \log(4/(1-e^{-w}))=\log(1/|w|)+O(1)
+\]
+with bounded imaginary part. Comparing the boundary points at $0$
+and $ih_q/2$ gives $d_q(0)\ge c/L$. If $R_q(w)\le\varepsilon L$
+in $V_q(0)$, then $h_q e^{-\varepsilon L}\le |w|\le h_q$.
+Consequently $|f(e^{-w})-1/L|\le C(\varepsilon/L+1/L^2)$
+for $0<\varepsilon<1$. Choose $\varepsilon$ sufficiently small
+depending on $\lambda$. For large $q$ no two such points can
+realize separation $\lambda d_q(0)$. Hence $T_q(0,\lambda)\ge
+\varepsilon L$, proving convergence. This example concerns a
+general exterior. It supplies no counterexample for $M$.
+\end{proof}

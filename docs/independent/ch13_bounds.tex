@@ -1,0 +1,418 @@
+\section{From the dichotomy to bounds}\label{sec:bounds}
+\subsection{The pull-off for periodic rectangles}
+Suppose that the case (S) of Theorem~\ref{thm:dichotomy} holds, with a class $e$ from $C_a$ to $C_b$ of width $w\ge K/6$. Almost every arc of $e$ consists of a part $S_a$ from $C_a$ to the last visit of its island $I_a$ of the time $r$, one arc of the lift $\tilde e$, and a part $S_b$ from $I_b$ to $C_b$.
+\begin{lemma}[\stP{} from Theorem~\ref{thm:series}]\label{lem:first}
+Let $\mathcal T$ be the family of the half circles of $e$ that follow $\tilde e$ at the time $r$, and let $\mathcal S$ be a family such that every arc of $\mathcal T$ contains an arc of $\mathcal S$ that is disjoint from the piece that follows $\tilde e$. If $\delta$ is small and $w\ge C(p,\delta)$, then $\W(\mathcal S)\ge\frac{1}{3\delta}w$.
+\end{lemma}
+\begin{proof}
+$\W(\mathcal T)\ge(1-\delta)w-C$ by the definition of $\delta$-almost periodic, and the width of the pieces that follow $\tilde e$ is at most $w_{t-r}(e)+C$. By Lemma~\ref{lem:mono}(b) and the smallness of the vertical part this is at most $(1+\delta)w$, if $\delta_1$ is small with respect to $\delta$. So $\W(\mathcal T)\ge(1-3\delta/2)\,\W(\tilde e)$ up to a constant, and Theorem~\ref{thm:series} gives a factor $\frac{1-2\delta}{2\delta}\ge\frac1{3\delta}$.
+\end{proof}
+So if the arcs need any definite detour before they reach the periodic lift, then the family of these detours is much wider than $e$. The detours take place in the limbs of $I_a$, near one bush, and are seen by the bushes of the next level or by waves.
+\begin{theorem}[Dudko and Lyubich; \stD{} {\cite[Theorem 6.1]{DL23}}]\label{thm:pulloff}
+For every bound $b$ of the relative periods there are $\vartheta$ and a function $C_\delta\to\infty$ for $\delta\to0$ with the following property. In the case \textup{(S)} of Theorem~\ref{thm:dichotomy} for the level $n$ let $K$ be large with respect to $\delta$, $p$, $b$. Then the width of the level $n+1$ or that of the level $n-1$ is at least $C_\delta K$.
+\end{theorem}
+\begin{proof}[Outline]
+Let $B'=C_a$ and $B''=C_b$ be the two neighbouring petals of the flower, and let $\Pi$ be the arc-like part of the flower between them. An arc between $B'$ and $B''$ near the flower is described by the numbers of its turns around $B'$ and around $B''$. For disjoint arcs these numbers differ by at most $1$. Under the return map $g^p$ a turn around the island of $B'$ is mapped to two turns, so a lift has at most half as many turns.
+
+\emph{No spiral.} If all numbers of turns are at most $4$, then after three lifts there are none. So for $r=\vartheta p$ the lift $\tilde e$ starts at the island $I_a$ behind one of its limbs, seen from $C_a$: the start of $\tilde e$ and the petal $C_a$ are in different components of $I_a$ without a bush of the next level. The arcs of $e$ have to pass along this limb. Let $\mathcal S$ be the family of these parts, $\W(\mathcal S)\ge\frac1{3\delta}w$ by Lemma~\ref{lem:first}. Two bushes of the next level lie on the way. If a definite part of $\mathcal S$ passes through both, it contains arcs between two bushes of the next level, and the width of the next level is at least $c\,\W(\mathcal S)$. If a definite part misses one of them, these arcs form a wave above a side of this small Julia set, and by the Wave Lemma the width of the domain without the flower is at least $c\,\W(\mathcal S)$. This is the width of the level before.
+
+\emph{Spiral.} If there is an arc with more than $4$ turns around $B'$, all have at least $4$, and their lifts have less. So the arcs of $e$ first turn around $B'$ before they follow $\tilde e$. The parts that turn form a wave above a side of $B'$, with width at least $\frac1{3\delta}w$, and the Wave Lemma gives a large width at the level before.
+\end{proof}
+To carry this over to our setting one needs, besides Lemma~\ref{lem:nested}: the numbers of turns as differences of the positions of the ends of the lifts in the annular covers at $B'$ and $B''$, where the return map is the multiplication by $2$ up to a bounded error; and Statement~\ref{hyp:petals} for the Wave Lemma. This is (M2).
+
+\subsection{The record argument}
+\begin{theorem}[\stL{} \lean{bounded_of_records}, \lean{eventually_le_of_records}]\label{thm:record}
+Let $w_n\ge0$ with $w_n\le A\Delta^n$, $\Delta\ge1$, let $C>\Delta$, $K\ge0$, $N\ge1$, and suppose that $n\ge N$ and $w_n>K$ imply
+\[w_{n-N}\ge2w_n\quad\text{or}\quad w_{n-1}\ge Cw_n\quad\text{or}\quad w_{n+1}\ge Cw_n .\]
+Then $w_n\le\max(K,w_0,\dots,w_{N-1})$ for all $n$, and $\limsup w_n\le K$.
+\end{theorem}
+\begin{proof}
+Let $B$ be the maximum and $S=\{n:w_n>B\}$, so $n\ge N$ for $n\in S$. Let $\Delta<\lambda<C$ with $\lambda\geq1$. Then $a_n=w_n\lambda^{-n}\to0$. If $S\ne\emptyset$, choose $n\in S$ with the largest $a_n$. If $w_{n-N}\ge2w_n$, then $n-N\in S$ and $a_{n-N}\ge2\lambda^Na_n>a_n$. If $w_{n-1}\ge Cw_n$, then $n-1\in S$ and $a_{n-1}\ge C\lambda a_n>a_n$. If $w_{n+1}\ge Cw_n$, then $n+1\in S$ and $a_{n+1}\ge\frac C\lambda a_n>a_n$. These are contradictions.
+
+For the second assertion let $\varepsilon>0$. The sequence is bounded, by $B$. If $w_n>K+\varepsilon$ for a large $n$, follow the alternatives: in the first case the value doubles, in the other two it is multiplied by $C>1$, and one can go on until the value exceeds $B$, unless the index falls below $N$. The number of steps before the value exceeds $B$ is bounded in terms of $B/(K+\varepsilon)$, and each step changes the index by at most $N$. So this is impossible for large $n$.
+\end{proof}
+\begin{theorem}[A priori bounds, \stP, conditional]\label{thm:apriori}
+Assume Theorem~\ref{thm:pulloff} and the satellite accessibility
+hypothesis of Theorem~\ref{thm:dichotomy} at every application below.
+Then for every $b$ and $\rho<1$ there is $K(b,\rho)$: for every tame parameter $c$ with constants $(b,\rho)$ and the separation property of Theorem~\ref{thm:levelcovers} the width $w_n$ of the level $n$ is at most $K(b,\rho)$ for all large $n$.
+\end{theorem}
+\begin{proof}
+Let $\Delta=\Delta(\rho)$ be the constant of Theorem~\ref{thm:levelcovers}. Choose $\delta$ with $C_\delta>\Delta$ and $\vartheta$ as in Theorem~\ref{thm:pulloff}. Let $p_0=p_0(\delta,\vartheta)$ be as in the dichotomy and $N$ with $2^N\ge p_0$. A bush of the level $n-N$ contains at least $2^N$ bushes of the level $n$ and at most $b^N$. Apply the dichotomy to the level $n$ and the quadratic-like map $g\colon U_\theta\to V_\theta$, $\theta=\frac\pi3$, of Lemma~\ref{lem:nested} for the level $n-N$. Let $K$ be the width of the level $n$ in $V_\theta$; then $K\ge w_n$ by Lemma~\ref{lem:compare}. If $w_n\ge K_0$, a number that depends on $b$, $N$, $\delta$, $\vartheta$, then (P) gives $3w_{n-N}=\capa(K(g),V_\theta)\ge6K$, so $w_{n-N}\ge2w_n$, and (S) with Theorem~\ref{thm:pulloff} gives $w_{n\pm1}\ge C_\delta w_n$. The widths grow at most like $\Delta^n$. Theorem~\ref{thm:record} gives the bound.
+\end{proof}
+
+\subsection{From the dynamical plane to the parameter plane}
+The bounds are in the dynamical plane of one parameter. What is needed for Theorem~\ref{thm:ringslc}, or directly for local connectivity, is a statement on $M$. There are two ways.
+
+\emph{(1) Rings in the parameter plane.} One would like to show that the ring between two parameter pieces of consecutive levels has an energy that is bounded by a function of the widths in the dynamical planes. For one compact family this is done by a holomorphic motion; the constant must not depend on the level.
+
+\emph{(2) No rings, but rigidity.} Local connectivity at $c$ follows if the intersection of the copies is a point. For this one can use quasiconformal maps, without comparing the two planes.
+We call $f_x$ and $f_{x'}$ \emph{qc conjugate} if $h\circ f_x=f_{x'}\circ h$ for a quasiconformal map $h$ of the plane that is conformal near infinity.
+\begin{lemma}[\stL{} \lean{exists_family}]\label{lem:family}
+Let $h\circ f_x=f_y\circ h$ as above, and let $k<1$ be the norm of the coefficient $\mu$ of $h$. There is a holomorphic function $\kappa$ on $\{|\lambda|<1/k\}$ with $\kappa(0)=x$, $\kappa(1)=y$, such that $f_{\kappa(\lambda)}$ is conjugate to $f_x$ by a homeomorphism that fixes $0$.
+\end{lemma}
+\begin{proof}
+From $h\circ f_x=f_y\circ h$ one gets $\mu(f_x(z))\,\overline{f_x'(z)}=\mu(z)f_x'(z)$ almost everywhere; preimages of null sets under $f_x$ are null sets. This is linear in $\mu$, so $\lambda\mu$ has the same property. Let $F_\lambda$ be the solution of the Beltrami equation with coefficient $\lambda\mu$ and $F_\lambda(z)-z\to0$ at infinity. It depends holomorphically on $\lambda$ at every point~\cite{AB60}; here it is used that $\mu$ has compact support. Put $\psi_\lambda=F_\lambda-F_\lambda(0)$. Since $f_x$ preserves $\lambda\mu$, the map $\psi_\lambda\circ f_x\circ\psi_\lambda^{-1}$ is entire. It folds the plane like a square around $0$, so it is $a\zeta^2+\psi_\lambda(x)$. The behaviour at infinity gives $a=1$. So $\kappa(\lambda)=F_\lambda(x)-F_\lambda(0)$ has the asserted property, and it is holomorphic. For $\lambda=0$, $F_0$ is the identity and $\kappa(0)=x$. For $\lambda=1$ the map $h$ has the same coefficient as $\psi_1$. As $h(-z)^2=h(z)^2$ and $h$ is injective, $h(0)=0$. So $h=\alpha\psi_1$. Comparing $h\circ f_x=f_y\circ h$ with the equation for $\psi_1$ one finds $\alpha=1$ and $y=\kappa(1)$.
+\end{proof}
+\begin{proposition}[Open and closed, \stL{}]\label{prop:openclosed}
+Let $c\in M$ have infinitely many puzzle periods, and let $Q$ be the intersection of all copies by rays at $c$. Let $E\subset\C$ be countable. Suppose that $f_x$ and $f_{x'}$ are qc conjugate for any two different points $x,x'\in Q\setminus E$. Then $Q=\{c\}$, and $M$ is locally connected at $c$.
+\end{proposition}
+\begin{proof}
+The copies form a downward directed family of compact connected sets. Indeed, each of two given copies contains every copy of sufficiently large period, and there is such a period. Hence $Q$ is connected. If it has more than one point, the distances to one of them fill a nondegenerate interval, so $Q$ is uncountable.
+
+Take any $x\in Q\setminus E$. Choose $x'\in Q\setminus E$, $x'\ne x$, and $\kappa$ as in the lemma. It is not constant, so its image $V$ is open and connected, and $x\in V$. All $f_{\kappa(\lambda)}$ are conjugate to $f_x$ with the critical point going to the critical point, so $V\subset M$.
+
+\emph{$V\subset\overline P$ for every parameter piece $P$ of a copy at $c$.} The set $V\cap\overline P$ is closed in $V$, and it contains $x$. It is open in $V$: let $z\in V\cap\partial P$. By Lemma~\ref{lem:finitefrontier} $M\cap\partial P$ is finite. So there is a disc $B\subset V$ around $z$ with $B\cap\partial P=\{z\}$. The connected set $B\setminus\{z\}$ does not meet $\partial P$ but meets $P$, so it is in $P$, and $B\subset\overline P$.
+
+Hence $V\subset Q$, even if $V$ meets $E$. Thus $Q\setminus E$ is relatively open and closed in $\C\setminus E$. This complement is dense and path connected. Indeed, given two of its points, choose an intermediate point outside the countably many lines through either endpoint and a point of $E$. The two segments avoid $E$. Thus $Q$ contains the dense complement of $E$, contrary to compactness.
+
+It follows that $Q=\{c\}$. In a fixed compact copy, finitely many of the conditions $z\in\overline P$ force $z$ into any prescribed disc around $c$, by compactness. Every copy of sufficiently large period lies in the fixed copy and satisfies these conditions. Lemma~\ref{lem:finitefrontier} gives small connected neighbourhoods of $c$ in $M$.
+\end{proof}
+The Lean theorem is \lean{locallyConnectedAt_of_qcConj_off_countable}. The case $E=\emptyset$ is \lean{locallyConnectedAt_of_qcConj}. No theorem on invariant line fields is used.
+
+\subsection{Conjugacy from uniform extensions}
+For $x,x'\in M$ let $B\colon\C\setminus K_x\to\C\setminus K_{x'}$ be the conformal map with $B\circ f_x=f_{x'}\circ B$ and $B(z)/z\to1$ at infinity, that is, the composition of the B\"ottcher maps. It is the only candidate for a conjugacy that is conformal near infinity.
+\begin{proposition}[\stL{} \lean{qcConj_of_extensions}]\label{prop:extensions}
+Let $x,x'\in M$, let $K_x$ have no interior points, and let $K\ge1$. Suppose that for every $\varepsilon>0$ there is a $K$-quasiconformal map $h_\varepsilon$ of the plane with $h_\varepsilon=B$ on $\{G_x\ge\varepsilon\}$. Then $f_x$ and $f_{x'}$ are qc conjugate.
+\end{proposition}
+\begin{proof}
+Let $h_n=h_{1/n}$, $n\ge1$, and let $p\ne q$ be two points with $G_x\ge1$. Then $h_n(p)=B(p)$ and $h_n(q)=B(q)$ for all $n$, and these are two different points. The $K$-quasiconformal maps of the plane with two given values at two given points are a compact family. So a subsequence of the $h_n$ converges locally uniformly to a $K$-quasiconformal map $h$. On $\C\setminus K_x$ we have $h=B$, so $h\circ f_x=f_{x'}\circ h$ there. The set $\C\setminus K_x$ is dense and both sides are continuous, so this holds everywhere. Near infinity $h=B$ is conformal.
+\end{proof}
+\begin{proposition}[Finite sets of boundary parameters, \stL]\label{prop:packing}
+Let $c\in M$ have arbitrarily large puzzle periods. Let $Q$ be the intersection of all copies by rays at $c$, and let $E$ be countable. If $M$ fails to be locally connected at $c$, then
+\[
+  S=(Q\cap\partial M)\setminus E
+\]
+is uncountable. For every finite $F\subset S$ and every $A\ge1$ there is $t>0$ with the following property. For distinct $x,y\in F$ with $\operatorname{int}K_x=\emptyset$ no $A$-quasiconformal plane map agrees with $B_{x,y}$ on $\{G_x\ge t\}$.
+\end{proposition}
+\begin{proof}
+Suppose $S$ is countable. Then $Q\cap\partial M$ is countable. Every other point of $Q$ lies in an open disc contained in $M$. The argument of Proposition~\ref{prop:openclosed}, with this disc in place of $V$, puts the disc in $Q$. The rest of that proof applies with $Q\cap\partial M$ as exceptional set, giving local connectivity.
+
+For each eligible ordered pair, extensions for every $t>0$ would give a qc conjugacy by Proposition~\ref{prop:extensions}. The family of conjugacies would then put $x$ in the interior of $M$, contrary to $x\in\partial M$. For each pair choose a positive height at which extension fails. Failure persists at all smaller heights. Take the minimum of the chosen heights and $1$.
+\end{proof}
+The full statement is \lean{boundary_packing_of_not_locallyConnectedAt}.
+
+\emph{Application} (\stL{} \lean{locallyConnectedAt_of_finite_classes}). To deduce local connectivity, suppose that for arbitrarily small $t>0$ the set $S$ can be covered by at most $N$ classes, and within each class every distinct pair admits such an extension with a common bound $A$ and with $\operatorname{int}K_x=\emptyset$ for the source. If local connectivity fails, we can fix $N+1$ distinct points of $S$. At each such height two of them belong to one class, contradicting the proposition for small enough $t$. Neither the classes nor the pair need be fixed as $t$ varies. Finding such bounds remains open.
+
+
+The maps $h_\varepsilon$ can be found by lifting.
+\begin{lemma}[\stL{} \lean{exists_lift}, \lean{lift_eq}]\label{lem:lifts}
+Let $x,x'\in M$, and let $H$ be a $K$-quasiconformal map of the plane with $H=B$ on $\{G_x\ge s\}$, $s>0$, and $H(x)=x'$. Then there is exactly one homeomorphism $\hat H$ of the plane with $f_{x'}\circ\hat H=H\circ f_x$ and $\hat H=B$ on $\{G_x\ge s\}$. It is $K$-quasiconformal, $\hat H=B$ on $\{G_x\ge s/2\}$, and $\hat H(0)=0$.
+\end{lemma}
+\begin{proof}
+The map $H\circ f_x$ from $\C\setminus\{0\}$ to $\C\setminus\{x'\}$ has a lift under the covering $f_{x'}\colon\C\setminus\{0\}\to\C\setminus\{x'\}$, because both maps take a loop around $0$ to twice a generator. The two lifts differ by the sign. Let $w$ be a point with $G_x(w)\ge s$. Then $f_{x'}(\hat H(w))=H(f_x(w))=B(f_x(w))=f_{x'}(B(w))$, so $\hat H(w)=\pm B(w)$. We choose the lift with $\hat H(w)=B(w)$ at one point. On the connected set $\{G_x\ge s/2\}$ we have $G_x(f_x(z))\ge s$, so again $\hat H=\pm B$ there, and by continuity, since $B$ has no zero, $\hat H=B$ on this set. $\hat H$ is injective: if $\hat H(z)=\hat H(z')$, then $f_x(z)=f_x(z')$, so $z'=\pm z$; and $\hat H(-z)=-\hat H(z)$, because $z\mapsto-\hat H(-z)$ is the lift with the same value at large points. It is proper, so it is a homeomorphism, with $\hat H(0)=0$. Outside of $0$ it is locally the composition of $H$ with conformal maps, so it is $K$-quasiconformal there, and a point is removable.
+\end{proof}
+So if $H$ is a $K$-quasiconformal map with $H=B$ on $\{G_x\ge1\}$ that can be lifted $N$ times, that is, if $H(x)=x'$ and the first $N-1$ lifts take $x$ to $x'$, then the last lift is an $h_\varepsilon$ with $\varepsilon=2^{-N}$. Put together:
+\begin{corollary}[\stL{} \lean{qcConj_of_lifts}]\label{cor:lifts}
+Let $x,x'\in M$, let $K_x$ have no interior points, and suppose that there are $K$ and for every $N$ a $K$-quasiconformal map $H_N$ with $H_N=B$ on $\{G_x\ge1\}$ that can be lifted $N$ times. Then $f_x$ and $f_{x'}$ are qc conjugate.
+\end{corollary}
+In Lean the lift is constructed from the measurable Riemann mapping theorem and not from the lifting property of coverings: let $\psi$ be the solution for the pulled back coefficient with $\psi(0)=0$; then $H\circ f_x\circ\psi^{-1}$ is entire and folds the plane like a square, so it is $a\zeta^2+x'$, and $\hat H=\sqrt a\,\psi$.
+
+What is left of the step from bounds to conjugacy is the construction of such maps with one constant $K$ for all $N$.
+
+\subsection{Joining two conjugacies on a ring}
+The maps $H_N$ have to be composed of maps between shells of different levels. On the ring between two shells one has two conjugacies of the same return map, and wants to pass from one to the other with a dilatation that depends only on the geometry of the ring. First we show that the two conjugacies have the same values at the inner boundary.
+\begin{lemma}[\stL{} \lean{eq_id_of_doubling}]\label{lem:doubling}
+Let $\tau$ be a homeomorphism of $\R/\Z$ that keeps the orientation and commutes with $x\mapsto2x$. Then $\tau$ is the identity.
+\end{lemma}
+\begin{proof}
+$0$ is the only fixed point of the doubling, so $\tau(0)=0$. Let $\tilde\tau\colon\R\to\R$ be the lift with $\tilde\tau(0)=0$. Then $\tilde\tau(x+1)=\tilde\tau(x)+1$, and $\tilde\tau(2x)-2\tilde\tau(x)$ is continuous, has integer values, and is $0$ at $x=0$; so it is $0$. The function $e(x)=\tilde\tau(x)-x$ has the period $1$, so it is bounded, and $e(2x)=2e(x)$. Hence $|e(x)|=2^{-n}|e(2^nx)|\to0$.
+\end{proof}
+Let $g\colon U\to V$ be a quadratic-like map with connected filled Julia set $J$, and $R\colon\{0<\arg z<\theta\}\to V\setminus J$ annular coordinates, with $J$ over $(0,\infty)$. The conjugacy of $g$ to a polynomial $f_y$ and the B\"ottcher map of $f_y$ show that $g$ acts on the circle $(0,\infty)/l^{\Z}$ of the ideal boundary of $V\setminus J$ at $J$, and that this action is conjugate to the doubling. A quasiconformal conjugacy of $g$ to $g'$ between neighbourhoods of the ideal boundaries extends to a homeomorphism of these circles. By Lemma~\ref{lem:doubling} any two of them that keep the orientation have the same boundary values.
+
+\begin{lemma}[Gluing, \stL{} \lean{isQCAnalytic_glue}, \lean{isQCGeometric_glue}; known]\label{lem:glue}
+Let $h_1,h_2$ be $K$-quasiconformal maps of the plane, $W$ an open set, and let a homeomorphism $h$ of the plane be equal to $h_1$ on $W$ and to $h_2$ off $W$. Then $h$ is $K$-quasiconformal.
+\end{lemma}
+\begin{proof}
+By continuity $h_1=h_2$ on $\partial W$. On almost every horizontal and vertical line $h_1$ and $h_2$ are absolutely continuous. Let $u=h_1-h_2$ on such a line and $O$ its intersection with $W$. Between a point of $O$ and one off $O$ there is a zero of $u$ on the frontier of $O$. So the increments of $u\mathbf 1_O$ are at most the integral of $|u'|$, and $u\mathbf1_O$ is absolutely continuous. Its derivative is $u'\mathbf1_O$ almost everywhere: the points of $\partial O$ that are isolated in $\partial O$ from the right are countable, and at the others $u'=0$ and $|u\mathbf1_O|\le|u|$. So $h=h_2+u\mathbf1_W$ is absolutely continuous on almost all lines, its partial derivatives are those of $h_1$ on $W$ and those of $h_2$ off $W$, and they are locally square integrable. Hence $h$ is in $W^{1,2}_{\mathrm{loc}}$ and differentiable almost everywhere, with the Beltrami coefficient of $h_1$ on $W$ and of $h_2$ off $W$.
+\end{proof}
+Nothing is assumed about the frontier of $W$; it may have positive area. For maps that are given by formulas we use this criterion.
+\begin{lemma}[\stL{} \lean{isQCAnalytic_of_off_lines}]\label{lem:offlines}
+Let $h$ be a homeomorphism of the plane that is differentiable off finitely many horizontal lines, with $\partial h\ne0$ and $|\bar\partial h|\le k|\partial h|$ there, $k<1$. Then $h$ is quasiconformal, with a Beltrami coefficient of norm at most $k$.
+\end{lemma}
+\begin{proof}
+$|Dh|^2\le\frac{1+k}{1-k}\det Dh$, and the integral of the Jacobian over a compact set without the lines is the area of the image. So the partial derivatives are locally square integrable. On almost every line parallel to an axis $h$ is continuous and differentiable off a finite set, with an integrable derivative; so it is absolutely continuous there.
+\end{proof}
+\begin{lemma}[\stL{} \lean{exists_periodic_strip_map}]\label{lem:strip}
+Let $u_0,u_1\colon\R\to\R$ be increasing homeomorphisms with $u_i(x+\lambda)=u_i(x)+\lambda'$, where $\lambda,\lambda'\in[1/L,L]$, such that
+\[\frac1M\le\frac{u_i(x+t)-u_i(x)}{u_i(x)-u_i(x-t)}\le M\qquad(x\in\R,\ t>0),\]
+and $|u_0-u_1|\le C$, and let $h,h'>0$. There is a homeomorphism $F$ from $\R\times[0,h]$ to $\R\times[0,h']$ with $F(x,0)=(u_0(x),0)$, $F(x,h)=(u_1(x),h')$, $F(x+\lambda,t)=F(x,t)+(\lambda',0)$, that is the restriction of a quasiconformal map of the plane with a constant that depends on $L$, $M$, $C$, $h$, $h'$ only.
+\end{lemma}
+For $h,h'\in[1/L,L]$ one gets a constant that depends on $L$, $M$, $C$ only: apply the lemma with the heights $1$ and compose with the maps $(x,t)\mapsto(x,t/h)$ and $(x,t)\mapsto(x,h't)$.
+\begin{proof}
+Constants in this proof depend on $L,M,C,h,h'$ only. For an increasing homeomorphism $u$ with the first two properties and $t>0$ let
+\[p(x,t)=\frac12\int_0^1\bigl(u(x+ts)+u(x-ts)\bigr)ds,\qquad v(x,t)=\frac12\int_0^1\bigl(u(x+ts)-u(x-ts)\bigr)ds .\]
+The map $(x,t)\mapsto(p,v)$ is the extension of Beurling and Ahlfors~\cite{Ahl66}; it is quasiconformal on the upper half plane with a constant that depends on $M$ and has the boundary values $u$ (\stL, \lean{baExt_dilatation}, \lean{tendsto_baExt}). With its mirror image in the lower half plane it is a quasiconformal map of the plane (\lean{exists_qc_extension}). It is injective, because on a curve $\{p=\mathrm{const}\}$ the second component increases with $t$ (\lean{baExt_lt}): the means of $u$ over $[x-t,x]$ and $[x,x+t]$ increase when both ends of the interval move to the right. For fixed $t$ we have $\partial_xp=\frac1{2t}(u(x+t)-u(x-t))$. For $t$ in a compact part of $(0,\infty)$ this is between two positive constants, because $u$ grows by $\lambda'$ on an interval of length $\lambda$ and is $M$-quasisymmetric. For the same reason $\partial_xv$ is bounded, and $v$ is bounded above and below by positive constants.
+
+Let $\varepsilon\le h/8$ be such that $v(x,\varepsilon)\le h'/8$ for $u=u_0$ and $u=u_1$; since $u_i(x+\varepsilon)-u_i(x-\varepsilon)$ is small with $\varepsilon$, uniformly by the condition of quasisymmetry, $\varepsilon$ can be chosen as a constant. We define $F$ on five strips.
+\begin{enumerate}
+\item[(1)] For $0\le t\le\varepsilon$ let $F=(p_0,v_0)$, with $p_0,v_0$ for $u_0$.
+\item[(2)] For $t=(1+\sigma)\varepsilon$, $0\le\sigma\le1$, let $F=\bigl(p_0(x,\varepsilon),(1-\sigma)v_0(x,\varepsilon)+\sigma h'/4\bigr)$.
+\item[(3)] For $2\varepsilon\le t\le h-2\varepsilon$, $t=2\varepsilon+\sigma(h-4\varepsilon)$, let $F=\bigl((1-\sigma)p_0(x,\varepsilon)+\sigma p_1(x,\varepsilon),\ (1+2\sigma)h'/4\bigr)$.
+\item[(4), (5)] In the two upper strips take the reflections of (2) and (1), with $u_1$ in place of $u_0$.
+\end{enumerate}
+The definitions agree on the common lines. In (2) the Jacobian is $\varepsilon^{-1}\,\partial_xp_0(x,\varepsilon)\,(h'/4-v_0(x,\varepsilon))$, and in (3) it is $\bigl((1-\sigma)\partial_xp_0+\sigma\partial_xp_1\bigr)\cdot\frac{h'}{2(h-4\varepsilon)}$, because there the second component does not depend on $x$. Both are bounded below by positive constants. All partial derivatives are bounded, in (3) because $|p_0-p_1|\le C$. So $F$ is a bilipschitz homeomorphism of each of the strips (2), (3), (4) onto its image, with bounded constants, and quasiconformal in (1) and (5). On every line $\{t=\mathrm{const}\}$ the first component is increasing and onto; so $F$ maps the strips homeomorphically onto the regions between the images of their boundary lines, and these fill $\R\times[0,h']$. Lines are removable for quasiconformal maps, as in Lemma~\ref{lem:glue}.
+\end{proof}
+\begin{lemma}[Lifts under the exponential function, \stL{} \lean{exp_lift_qc}, \lean{exp_lift_add}, \lean{exists_exp_push}]\label{lem:explift}
+Let $f$ be a quasiconformal map of the plane with $f(0)=0$. There is a quasiconformal map $L$ of the plane with $\exp\circ L=f\circ\exp$, with the same bound of the dilatation, and $L(w+2\pi i)=L(w)+2\pi i$. Conversely, every quasiconformal map $L$ of the plane with this property is the lift of a quasiconformal map $f$ with $f(0)=0$ and the same bound.
+\end{lemma}
+\begin{proof}
+$f\circ\exp$ has no zero, so it has a continuous logarithm $L$. The inverse of $f$ has a lift too, and the two compositions of the lifts are translations by multiples of $2\pi i$; so $L$ is a homeomorphism. Near every point $L=\log\circ f\circ\exp$ with a branch of the logarithm, so $L$ is quasiconformal near every point, with the dilatation of $f$ (\lean{isQCAnalytic_of_local}). The increment $L(w+2\pi i)-L(w)$ is $2\pi i$ times the winding number of $f(e^{i\theta})$ around $0$. The winding number of $f(z+re^{i\theta})-f(z)$ around $0$ does not depend on $z$ and $r>0$, by homotopy, and it is $1$ for small circles around almost every point, since $f$ keeps the orientation (\lean{winding_one}).
+
+For the converse let $\beta$ be the coefficient of $L$. It satisfies $\beta(w+2\pi i)=\beta(w)$ almost everywhere. Let $f_0$ be the solution of the Beltrami equation with the coefficient $\beta(\log z)\,z/\bar z$ and $f_0(0)=0$. Its lift $L_0$ has the coefficient $\beta$, so $L=aL_0+b$, and $a=1$, because both commute with the translation. So $L$ is the lift of $e^bf_0$.
+\end{proof}
+\begin{proposition}[Joining, \stL{} \lean{exists_join}]\label{prop:joining}
+For $K\ge1$ and $R>1$ there are $K'$ and $\delta>0$ with $1+\delta<R$ and the following property. Let $\Phi$ be a $K$-quasiconformal map of the plane with $\Phi(\zeta)=\zeta$ for $|\zeta|\le1$. Then there is a $K'$-quasiconformal map $\Phi'$ of the plane with $\Phi'=\Phi$ for $|\zeta|\ge R$ and $\Phi'(\zeta)=\zeta$ for $|\zeta|\le1+\delta$.
+\end{proposition}
+\begin{proof}
+Constants depend on $K$ and $R$ only.
+
+\emph{The constant $\delta$.} The $K$-quasiconformal maps of the plane that fix $0$ and $1$ are a compact family. For every $\Phi$ as above $|\Phi|>1$ on $\{|\zeta|\ge R\}$, and $\Phi$ is proper; by compactness there are $\delta>0$ and $C_1$ with $1+2\delta<R$, $|\Phi|\ge1+2\delta$ on $\{|\zeta|\ge R\}$ and $|\Phi|\le C_1$ on $\{|\zeta|\le R\}$, for all $\Phi$.
+
+\emph{A symmetric coefficient.} Let $\mu$ be the coefficient of $\Phi$ on $D_R=\{|\zeta|<R\}$, extended to $\{|\zeta|>R\}$ such that it is symmetric for the reflection $\varsigma(\zeta)=R^2/\bar\zeta$. Let $\Psi$ be the quasiconformal map with coefficient $\mu$, $\Psi(0)=0$, $\Psi(R)=R$. Then $\varsigma\circ\Psi\circ\varsigma$, continued by $0\mapsto0$, has the same coefficient and normalization, so it is $\Psi$. Hence $\Psi$ maps the circle $|\zeta|=R$ to itself and $D_R$ onto $D_R$. The map $\psi=\Psi\circ\Phi^{-1}$ is conformal on $\Phi(D_R)\supset D_{1+2\delta}$, with $\psi(0)=0$ and values in $D_R$. So by the lemma of Schwarz $|\psi(z)|\le r_0=R\,\frac{2+3\delta}{2+4\delta}<R$ for $|z|\le1+\frac32\delta$, and by the lemma of Schwarz for $\psi^{-1}$, $|\psi'(0)|\ge R/C_1$.
+
+\emph{The inner part.} The map $\psi$ is univalent on $D_{1+3\delta/2}$. By the extension lemma for univalent maps (\stL{} \lean{exists_extension}) there is a diffeomorphism $\Omega$ of the plane with a bounded dilatation, $\Omega=\psi$ on $\{|z|\le1+\delta\}$, and $\Omega(z)=\psi'(0)z$ where $|\psi'(0)z|\ge r_0$. Let $\varrho=\frac12(1+\delta+R)$ and $r_1=\frac12(r_0+R)$. Then $r_1/|\psi'(0)|>1+\delta$, because $|\psi'(0)|(1+\delta)\le R\,\frac{1+\delta}{1+2\delta}<r_0<r_1$. Let $\sigma$ be the radial map that is the identity for $|z|\le1+\delta$, maps the circle $|z|=\varrho$ to the circle $|z|=r_1/|\psi'(0)|$, and is linear in $\log|z|$ between them and with slope $1$ beyond. Its slopes are bounded above and below, because $|\psi'(0)|$ is; so $\sigma$ is quasiconformal with a bounded constant. On the circle $|z|=\varrho$ the map $\Omega\circ\sigma$ is $z\mapsto\psi'(0)\frac{r_1}{|\psi'(0)|\varrho}z$.
+
+\emph{The ring $\varrho\le|\zeta|\le R$.} In the coordinate $w$, $\zeta=e^{-iw}$, it is a strip, and the circle maps $\Omega\circ\sigma$ on $|\zeta|=\varrho$ and $\Psi$ on $|\zeta|=R$ become increasing homeomorphisms $u_0$, $u_1$ of the line that commute with the translation by $2\pi$; $u_0$ is a translation, and $|u_0-u_1|\le4\pi$ for a suitable choice of the lifts. The map $\Psi$ lifts to a quasiconformal map of the plane that commutes with this translation and keeps a horizontal line; by compactness its restriction to this line is quasisymmetric with a bounded constant (\stL{} \lean{exists_quasiSym}). By Lemma~\ref{lem:strip} there is a quasiconformal map between the strips with these boundary values. It gives a map $F$ of the ring $\varrho\le|\zeta|\le R$ onto the ring $r_1\le|w|\le R$. Put $F=\Omega\circ\sigma$ for $|\zeta|\le\varrho$ and $F=\Psi$ for $|\zeta|\ge R$. By Lemma~\ref{lem:glue} $F$ is a quasiconformal map of the plane with a bounded constant.
+
+\emph{The map.} Let $\Phi'=\Phi\circ\Psi^{-1}\circ F$. For $|\zeta|\ge R$ it is $\Phi$. For $|\zeta|\le1+\delta$ we have $F(\zeta)=\psi(\zeta)=\Psi(\Phi^{-1}(\zeta))$, so $\Phi'(\zeta)=\zeta$.
+\end{proof}
+\emph{Addition: no full turns.} For $|\zeta|>1$ let $v$ and $v'$ be the continuous branches of $\log(\Phi(\zeta)/\zeta)$ and $\log(\Phi'(\zeta)/\zeta)$ that tend to $0$ for $|\zeta|\to1$. The map $\Phi'$ can be chosen such that $v=v'$ for $|\zeta|\ge R$ (\stL{} \lean{exists_join_lift}, for the lifts under the exponential function). Indeed, there $v'-v=2\pi ik$ with an integer $k$. The maps $\Phi$ and $\Phi'$ belong to compact families, so $v$ and $v'$ are bounded on $|\zeta|=R$ by a constant, and $|k|\le k_0$. Compose $\Phi'$ with the map $\zeta\mapsto\zeta e^{-2\pi ik\ell(|\zeta|)}$ before it, where $\ell=0$ for $|\zeta|\le1+\delta$, $\ell=1$ for $|\zeta|\ge R$, and $\ell$ is linear between. This changes $\Phi'$ only in the ring, and $v'$ by $-2\pi ik$ for $|\zeta|\ge R$.
+
+This proof uses no conformal map of a ring and no boundary behaviour of conformal maps. In Lean it is done in the coordinate $w$, $\zeta=e^{-iw}$, by Lemma~\ref{lem:explift}: there the circle $|\zeta|=R$ is a horizontal line, the reflection is a complex conjugation, and the solution with the symmetric periodic coefficient keeps the line by uniqueness (\lean{exists_symmetric_solution}).
+
+\begin{lemma}[Extension by the identity, \stL{} \lean{exists_conj_extension}]\label{lem:conjextension}
+Let $0<2a\le b$, and let $B$ be a continuous map of the ring $\{1<|\zeta|\le e^b\}$ into $\{|\zeta|>1\}$ with $B(\zeta^2)=B(\zeta)^2$ for $|\zeta^2|\le e^b$. Suppose that $B$ agrees on $\{e^a\le|\zeta|\le e^b\}$ with a $Q$-quasiconformal map $h_0$ of the plane with $h_0(0)=0$. Then the map that is the identity for $|\zeta|\le1$, $B$ on the ring, and $h_0$ for $|\zeta|\ge e^{b/2}$ is $Q$-quasiconformal.
+\end{lemma}
+\begin{proof}
+Let $H$ be a $Q$-quasiconformal map with $H(0)=0$, $H=B$ on $\{e^{a'}\le|\zeta|\le e^b\}$, $a'\le a$, and $H=h_0$ for $|\zeta|\ge e^{b/2}$. By Lemma~\ref{lem:lifts} for the polynomial $\zeta^2$ there is a $Q$-quasiconformal map $L$ with $L(\zeta)^2=H(\zeta^2)$. On $\{e^{a'/2}\le|\zeta|\le e^{b/2}\}$ we have $L=B$, after a choice of the sign. Replace $H$ by $L$ inside of the circle $|\zeta|=e^{b/2}$. The two maps agree on this circle and fix $0$, so this gives a homeomorphism, and by Lemma~\ref{lem:glue} it is $Q$-quasiconformal with the same $Q$. It has the properties of $H$ with $a'/2$ in place of $a'$. A limit of these maps is a $Q$-quasiconformal map $g$ that is $B$ on the whole ring. By continuity $g(\zeta^2)=g(\zeta)^2$ on the unit circle, so $g$ is the identity there, as in Lemma~\ref{lem:doubling}. By Lemma~\ref{lem:glue} $g$ can be replaced by the identity inside.
+\end{proof}
+To have $h_0$ one can use the caps of Lemma~\ref{lem:caps} below. If $\Psi$ is a quasiconformal map of the plane that conjugates $f_\eta$ to $f_{\eta'}$ near $K_\eta$, let $h_0=c'\circ\Psi\circ c^{-1}$ with caps $c$ from $\eta$ to $0$ and $c'$ from $\eta'$ to $0$. Then $h_0(0)=0$, and $h_0$ is $\Psi$ in the B\"ottcher coordinates on a ring around the unit disc.
+
+\emph{How it is applied.} Let $\beta$ and $\beta_1$ be two quasiconformal conjugacies of $g$ to $g'$ on a ring $A$ around $J$, as before Lemma~\ref{lem:strip}, and let $\zeta$, $\zeta'$ be conformal coordinates of the rings around $J$, $J'$ outside of these sets, with $|\zeta|\to1$ at $J$. Then $\Phi=\zeta'\circ\beta\circ(\zeta'\circ\beta_1)^{-1}$ is quasiconformal on a ring $1<|\zeta|<R_1$, and it has the boundary values $\zeta$ on $|\zeta|=1$ by Lemma~\ref{lem:doubling}. With $\Phi(\zeta)=\zeta$ for $|\zeta|\le1$ it is quasiconformal on the disc $|\zeta|<R_1$, by the last lemma. A quasiconformal embedding of a disc agrees on a smaller disc with a quasiconformal map of the plane, with a constant that depends only on the constant of the embedding and the radii: solve the Beltrami equation in the plane with the coefficient of the embedding in the disc, and $0$ outside; what is left is a univalent map, and for these there is the extension lemma (\stL{} \lean{exists_disc_extension}). Now replace $\beta=\zeta'^{-1}\circ\Phi\circ\zeta'\circ\beta_1$ by $\zeta'^{-1}\circ\Phi'\circ\zeta'\circ\beta_1$. This is $\beta$ far from $J$ and $\beta_1$ near $J$.
+\begin{lemma}[Change of the straightening, \stL{} \lean{exists_join_maps}, \lean{exists_recoord}]\label{lem:recoord}
+Let $K\ge1$ and $0<4c_0\le s$. There are $\rho_0>0$ and $K'$ with the following property for all $n\ge0$. Let $\Psi$, $\Psi'$ be $K$-quasiconformal maps of the plane that conjugate $f_\eta$ to $f_\theta$ on $\{G_\eta<s\}$ and $f_{\eta'}$ to $f_{\theta'}$ on $\{G_{\eta'}<s\}$, with $\Psi(K_\eta)=K_\theta$, $\Psi(\eta)=\theta$, and in the same way for $\Psi'$. Then there is a homeomorphism $\sigma\colon\C\setminus K_\eta\to\C\setminus K_{\eta'}$, locally $K'$-quasiconformal, with $\sigma=B$ on $\{G_\eta\ge2^{-n}c_0\}$ and $\sigma=\Psi'^{-1}\circ B\circ\Psi$ on $\{G_\theta\circ\Psi<2^{1-n}\rho_0\}\setminus K_\eta$ inside of $\{G_\eta<2^{-n}c_0\}$. In the logarithmic coordinates $\sigma$ is covered by a map as in Lemma~\ref{lem:ringchanges}.
+\end{lemma}
+\begin{proof}
+\emph{One size.} As was said after Lemma~\ref{lem:conjextension}, $\Psi$ in the B\"ottcher coordinates extends by the identity to a quasiconformal map of the plane near the closed unit disc. Its constant depends on $K$ and $s$ only: the caps are used only to have some quasiconformal map; near the unit disc the dilatation is that of $\Psi$, and a map with a bounded dilatation in a disc agrees on a smaller disc with a quasiconformal map of the plane with a bounded constant. Let $g$, $g'$ be these maps for $\Psi$, $\Psi'$, and $\Theta=g'^{-1}\circ g$. Proposition~\ref{prop:joining} with the addition gives $\Theta'$ that is $\Theta$ for $|\zeta|\ge e^{c_0}$ and the identity for $|\zeta|\le e^\delta$. The map $\Theta'^{-1}\circ\Theta$ is the identity for $|\zeta|\ge e^{c_0}$, and $\Theta$ where $|\Theta(\zeta)|\le e^\delta$. This is $\sigma$ in the B\"ottcher coordinates, for $n=0$.
+
+\emph{All sizes.} Let $\Phi$ be the lift of this map in the logarithmic coordinate $w$. Then $w\mapsto2^{-n}\Phi(2^nw)$ has the period $2\pi i$, and it is the lift of the $n$-th lift of the map under $\zeta\mapsto\zeta^2$, so it has the same constant. It has the required properties, because the lifts of $\Psi$ and $\Psi'$ commute with $w\mapsto2w$ near the imaginary axis.
+\end{proof}
+It is important that the size of the disc on which $\sigma$ is the new conjugacy is proportional to $2^{-n}c_0$, and that the constant does not depend on $n$.
+
+So two conjugacies with dilatations at most $K$ on a ring of bounded geometry can be joined with a dilatation that depends only on $K$ and the geometry of the ring. It is important that the new constant is attained in the ring only; when the constructions at all levels are put together, the dilatation is the maximum over the levels.
+
+
+\subsection{A criterion by paths}
+Thurston's idea is to follow homotopies under lifting. Here it is enough to follow paths. For a set $O$ and two paths $\gamma_0,\gamma_1$ in $\C\setminus O$ with the same ends write $\gamma_0\simeq\gamma_1$ \emph{off} $O$ if they are homotopic in $\C\setminus O$ with fixed ends. For a homeomorphism $H$ of the plane with $H=B$ on $\{G_x\ge1\}$ and $H(x)=x'$ let $\hat H$ be the lift of Lemma~\ref{lem:lifts}.
+\begin{lemma}[Homotopies lift, \stL{} \lean{Htpy.lift}]\label{lem:htpylift}
+Let $x'\in O$, let $\delta_0\simeq\delta_1$ off $O$, and let $\gamma_0$, $\gamma_1$ be paths with $f_{x'}\circ\gamma_i=\delta_i$ and the same beginning. Then $\gamma_0\simeq\gamma_1$ off $f_{x'}^{-1}(O)$. In particular they have the same end.
+\end{lemma}
+\begin{proof}
+Let $F$ be the homotopy. The function $F-x'$ has no zero on the square, so it has a continuous square root $\Lambda$ there, with the sign for which $\Lambda=\gamma_0$ at the beginning. Two continuous square roots of a function without zeros on an interval agree if they agree at one point. This gives first $\Lambda=\gamma_0$ on the first side, then that $\Lambda$ is constant on the two sides that belong to the ends, and then $\Lambda=\gamma_1$ on the last side.
+\end{proof}
+\begin{proposition}[\stL{} \lean{exists_lifts_of_paths}]\label{prop:pathcriterion}
+Let $x,x'\in M$, let $K_x$ have no interior points, and let $H$ be a $K$-quasiconformal map of the plane with $H=B$ on $\{G_x\ge1\}$ and $H(x)=x'$. Let $N\ge1$, and let $D_0,\dots,D_{N-1}$ be connected open sets with $x\in D_0$, $f_x(D_j)\subset D_{j+1}$ for $j+1<N$, and $H\circ f_x=f_{x'}\circ H$ and $H\ne0$ on every $D_j$. Let $O'=\{f_{x'}^{j}(x'):0\le j<N\}$. Suppose that $\hat H\circ\gamma\simeq H\circ\gamma$ off $O'$ for every path $\gamma$ in $\C\setminus K_x$ that begins in $\{G_x\ge1\}$ and ends in one of the sets $D_j$. Then $H$ can be lifted $N$ times.
+\end{proposition}
+\begin{proof}
+Let $O'_i=\{f_{x'}^j(x'):0\le j<N-i\}$; then $O'_{i+1}\subset O'\cap f_{x'}^{-1}(O'_i)$. Let $H_0=H$. We show by induction on $i\le N-1$ that the lifts $H_1,\dots,H_i$ exist and that
+\begin{enumerate}
+\item[(a)] $H_i=H$ on $D_j$ for $j+i\le N-1$, and
+\item[(b)] $H_i\circ\gamma\simeq H\circ\gamma$ off $O'_i$ for every path $\gamma$ in $\C\setminus K_x$ from $\{G_x\ge1\}$ to a point of a set $D_j$ with $j+i\le N-1$.
+\end{enumerate}
+Then $H_{N-1}(x)=x'$ by (a), so $H_N$ exists too. For $i=0$ there is nothing to show. Let (a) and (b) hold for $i<N-1$. By (a) with $j=0$ we have $H_i(x)=x'$, so $H_{i+1}$ exists, and $H_{i+1}=B$ on $\{G_x\ge1\}$. Let $j+i+1\le N-1$.
+
+(b) Let $\gamma$ end in $D_j$. Then $f_x\circ\gamma$ is a path in $\C\setminus K_x$ from $\{G_x\ge1\}$ to a point of $D_{j+1}$, so $H_i\circ f_x\circ\gamma\simeq H\circ f_x\circ\gamma$ off $O_i'$. The paths $H_{i+1}\circ\gamma$ and $\hat H\circ\gamma$ are lifts of these two, and they have the same beginning. As $x'\in O'_i$, Lemma~\ref{lem:htpylift} gives $H_{i+1}\circ\gamma\simeq\hat H\circ\gamma$ off $f_{x'}^{-1}(O_i')$. By hypothesis $\hat H\circ\gamma\simeq H\circ\gamma$ off $O'$. Both hold off $O'_{i+1}$.
+
+(a) On $D_j$ we have $f_{x'}\circ H_{i+1}=H_i\circ f_x=H\circ f_x=f_{x'}\circ H$, by (a) on $D_{j+1}$. As $D_j$ is connected and $H$ has no zero on it, $H_{i+1}=H$ or $H_{i+1}=-H$ on $D_j$. The open set $D_j$ has a point $a\notin K_x$, and there is a path $\gamma$ from $\{G_x\ge1\}$ to $a$ in the connected open set $\C\setminus K_x$. The homotopy of (b) has fixed ends, so $H_{i+1}(a)=H(a)$, and the sign is $+$.
+\end{proof}
+
+\subsection{Invariant markings}
+Let $y,y'\in M$ and $p\ge1$. Suppose that $f_y$ has a simple renormalization $g=f_y^p$ near the small Julia set $J^0\ni0$, with small Julia sets $J^r=f_y^r(J^0)$, $r\in\Z/p$, that are pairwise disjoint; for $p=1$ this is $J^0=K_y$. Suppose the same for $y'$, with $g'$, $J'^r$. Put $P=\bigcup_rJ^r$, $P'=\bigcup_rJ'^r$; so $f_y(P)=P$ and $y\in J^1$. An \emph{adapted disc} is a closed disc $D^0$ around $J^0$ such that $g\colon E\to D^0$ is proper of degree $2$ for the component $E$ of $f_y^{-p}(D^0)$ around $J^0$, $E\subset\operatorname{int}D^0$, and such that the components $D^r$ of $f_y^{-(p-r)}(D^0)$ around $J^r$, $1\le r<p$, are pairwise disjoint, disjoint from $D^0$, and are mapped homeomorphically to $D^0$ by $f_y^{p-r}$. With $D^0$ also $E$ is an adapted disc, and by iteration one gets adapted discs in every neighbourhood of $J^0$. We have $f_y(E)=D^1$. A map that is given on a subset of $D^0$ is \emph{transported} to $D^r$, $1\le r<p$, as the lift under $f_y^{p-r}$ and $f_{y'}^{p-r}$.
+
+For $1\le r<p$ the disc $-D^r$ does not meet $E$ or a disc $D^m$, $1\le m<p$. Indeed, let $z\in-D^r$; then $f_y(z)\in D^{r+1}$. So $z\in D^m$ gives $m=r$, and $z,-z\in D^r$ with the same image, so $z=0$, but $0\in J^0$; and $z\in E$ gives $D^{r+1}\cap D^1\ne\emptyset$.
+\begin{definition}
+A \emph{marking} from $y$ to $y'$ is a homeomorphism $T\colon\C\setminus P\to\C\setminus P'$ for which there are $s>0$ and adapted discs $D^0$ for $y$, $D'^0$ for $y'$, all discs $D^r$, $D'^r$ in $\{G<s\}$, such that $T=B$ on $\{G_y\ge s\}$, $T(D^r\setminus J^r)=D'^r\setminus J'^r$ for all $r$, and $T\circ f_y=f_{y'}\circ T$ on $E\setminus J^0$ and on $D^r\setminus J^r$, $1\le r<p$. The set $Z=\{G_y\ge s\}\cup(E\setminus J^0)\cup\bigcup_{r=1}^{p-1}(D^r\setminus J^r)$ is its \emph{zone}.
+\end{definition}
+The maps $f_y\colon\C\setminus f_y^{-1}(P)\to\C\setminus P$ and the one for $y'$ are coverings of degree $2$. A loop in $\C\setminus P$ has a closed lift if and only if its winding number around $J^1$ is even. The fundamental group is generated by loops that go once around one of the sets $J^r$, and $T$ takes them to such loops, with the same $r$. So there is exactly one lift $\hat T\colon\C\setminus f_y^{-1}(P)\to\C\setminus f_{y'}^{-1}(P')$ with $f_{y'}\circ\hat T=T\circ f_y$ and $\hat T=B$ on $\{G_y\ge s\}$, and it is a homeomorphism. On each of the connected sets $E\setminus J^0$, $D^r\setminus J^r$ it is $T$ or $-T$. The marking $T$ is called \emph{invariant} if
+\begin{enumerate}
+\item[(i)] $\hat T=T$ on $Z$, and
+\item[(ii)] $\hat T\circ\gamma\simeq T\circ\gamma$ off $P'$ for all paths $\gamma$ in $\C\setminus f_y^{-1}(P)$ with both ends in $Z$.
+\end{enumerate}
+This does not depend on the choice of the zone. For a smaller zone it is a weaker condition. If it holds for a zone $Z_1\subset Z$, then every component of $Z$ meets $Z_1$, so (i) holds on $Z$, as the sign is constant; and a path with ends in $Z$ can be continued in $Z$, where $\hat T=T$, to a path with ends in $Z_1$.
+
+\begin{lemma}[\stL{} \lean{exists_push}, for finitely many disjoint discs at once]\label{lem:push}
+Let $X_1\subset\operatorname{int}X$ be closed discs, $A\subset X_1$ closed, and let $\gamma$ be a path in $\C\setminus A$ with ends off $X_1$. Then there is a path $\gamma^*$ in $(\gamma\cup X)\setminus X_1$ with the same ends and the following property: $\Phi\circ\gamma\simeq\Phi\circ\gamma^*$ off $O$ for every continuous map $\Phi$ of $(\gamma\cup X)\setminus A$ into $\C\setminus O$ that takes $X\setminus A$ into a simply connected subset of $\C\setminus O$.
+\end{lemma}
+\begin{proof}
+The interior of $X$ and $\C\setminus X_1$ cover the plane. So $\gamma$ is a product of finitely many paths that are in $\operatorname{int}X$ or in $\C\setminus X_1$, by turns. The ends of the pieces of the first kind are in the connected set $\operatorname{int}X\setminus X_1$; replace these pieces by paths in this set. The images under $\Phi$ of the old and the new piece are paths in one simply connected set with the same ends.
+\end{proof}
+\begin{lemma}[Composition, \stL{} \lean{Inv.comp}, \lean{Inv.inverse}]\label{lem:composition}
+The inverse of an invariant marking and the composition of two invariant markings are invariant markings.
+\end{lemma}
+\begin{proof}
+Let $T_1$ be an invariant marking from $y$ to $y_1$, $T_2$ one from $y_1$ to $y_2$. The conjugacy $T_1$ takes the iterated preimages of an adapted disc to iterated preimages of an adapted disc, so after such a preimage $T_1$ takes its zone into that of $T_2$. Then $T_2\circ T_1$ is a marking with this zone, and $\widehat{T_2\circ T_1}=\hat T_2\circ\hat T_1$. Let $\gamma$ be a path as in (ii). The path $\hat T_1\circ\gamma$ is in $\C\setminus f_{y_1}^{-1}(P(y_1))$ with ends in the zone of $T_2$. So $\hat T_2\circ\hat T_1\circ\gamma\simeq T_2\circ\hat T_1\circ\gamma$ off $P(y_2)$. And $\hat T_1\circ\gamma\simeq T_1\circ\gamma$ off $P(y_1)$ gives $T_2\circ\hat T_1\circ\gamma\simeq T_2\circ T_1\circ\gamma$ off $P(y_2)$. For the inverse apply (ii) to $\hat T_1^{-1}\circ\delta$, and then $T_1^{-1}$ to the homotopy.
+\end{proof}
+Let $\chi$ be a conjugacy of $g$ to $f_\eta$ near $J^0$ as in Theorem~\ref{thm:straight}. The map $w\mapsto z$ with $e^{w}=B_\eta(\chi(z))$, where $B_\eta$ is the B\"ottcher map, is a covering of a ring around $J^0$ by a strip $0<\Ree w\le\delta_0$ with the translation by $2\pi i$, and $\Ree w=G_\eta(\chi(z))$; $g$ becomes $w\mapsto2w$. We call $w$ the \emph{logarithmic coordinate}. For small $\delta_0$ the set $D^0=J^0\cup\{\Ree w\le\delta_0\}$ is an adapted disc.
+\begin{lemma}[Changes in the rings, \stL{} \lean{Tube.ring_mark}, \lean{Mark.refl}]\label{lem:ringchanges}
+Let $0<\delta<\delta_1<\delta_0$, and let $w\mapsto w+u(w)$ be a homeomorphism of the strip $0<\Ree w\le\delta_0$, with $u$ of period $2\pi i$, $u=0$ for $\Ree w\ge\delta_1$, and $u(2w)=2u(w)$ for $\Ree w\le\delta$. Let $\Xi$ be the corresponding map of $D^0\setminus J^0$, transported to the $D^r\setminus J^r$, and the identity elsewhere. Then $\Xi$ is an invariant marking from $y$ to $y$.
+\end{lemma}
+\begin{proof}
+It is a marking, with an adapted disc in $\{\Ree w\le\delta\}$. Its lift $\hat\Xi$ is given as follows: $w\mapsto w+\frac12u(2w)$ on $E$, which is $\Ree w\le\delta_0/2$; $\hat\Xi=\Xi$ on $D^r\setminus J^r$ and $\hat\Xi(z)=-\Xi(-z)$ on $-(D^r\setminus J^r)$, $1\le r<p$; and the identity elsewhere. So (i) holds. Let $\gamma$ be as in (ii). Let $X^r=-D^r$ and $X_1^r\subset X^r$ the part that belongs to $\Ree w\le\delta_1$. $\Xi$ is defined on $X^r$, and $\Xi(X^r)$ is a disc off $P$; and $\hat\Xi$ maps $X^r\setminus(-J^r)$ into $X^r$. By Lemma~\ref{lem:push} we may suppose that $\gamma$ does not meet the discs $X_1^r$. For the points off these discs and off $f_y^{-1}(P)$ let $h_\tau(z)$, $0\le\tau\le1$, be the point with the coordinate $w+(1-\tau)\frac12u(2w)+\tau u(w)$ for $z\in D^0$, where $u(2w)$ is read as $0$ for $\Ree w\ge\delta_0/2$, and $h_\tau(z)=\Xi(z)$ for $z\notin D^0$. The real part of this coordinate is positive, because it is so for $\tau=0$ and $\tau=1$. So $h$ is a homotopy off $P$ from $\hat\Xi$ to $\Xi$, and it is constant on the zone.
+\end{proof}
+\begin{lemma}[Substitution, \stL{} \lean{Subst.paths}, \lean{Subst.inv_new}]\label{lem:substitution}
+Let $T$ be an invariant marking from $y$ to $y'$ with adapted discs $D^0$, $D'^0$, $E\subset D^0$ as above, $E_1=f_y^{-p}(E)\cap E$, and let $D_1^r\subset D^r$ be the part that is mapped to $E_1$ by $f_y^{p-r}$; $E'$, $E_1'$, $D_1'^r$ are the images. Let $A\subset\operatorname{int}E_1$, $A'\subset\operatorname{int}E'_1$ be compact with connected complements, and let $\psi\colon D^0\setminus A\to D'^0\setminus A'$ be a homeomorphism with $\psi=T$ on $D^0\setminus E_1$. Let $R$ be $\psi$ on $D^0\setminus A$, transported to the $D^r$, and $R=T$ off the discs $D^r$. Let $\mathcal A$ be the union of $A$ and its preimages $A^r$ in the $D^r$, and suppose that $R$ has a continuous injective lift $\hat R$ on $\C\setminus f_y^{-1}(\mathcal A)$, $f_{y'}\circ\hat R=R\circ f_y$, $\hat R=B$ on $\{G_y\ge s\}$, and that $\mathcal A\subset f_y^{-1}(\mathcal A)$. Then
+\begin{enumerate}
+\item[(i)] $\hat R=R$ on $E\setminus E_1$ and on $D^r\setminus A^r$, $1\le r<p$.
+\item[(ii)] Let $O'$ be a subset of the interior of $E_1'\cup\bigcup_rD_1'^r$ and $Z_0$ a subset of $E_1$ with $\hat R=R$ on $Z_0$. Suppose that $\hat R\circ\delta\simeq R\circ\delta$ off $O'$ for the paths $\delta$ in $E\setminus f_y^{-1}(\mathcal A)$ with ends in $(E\setminus E_1)\cup Z_0$. Then $\hat R\circ\gamma\simeq R\circ\gamma$ off $O'$ for all paths $\gamma$ in $\C\setminus f_y^{-1}(\mathcal A)$ with ends in $\{G_y\ge s\}\cup(E\setminus E_1)\cup Z_0\cup\bigcup_{r=1}^{p-1}D^r$, for which $\hat R\circ\gamma$ and $R\circ\gamma$ are paths off $O'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $R=T$ off $E_1\cup\bigcup D_1^r$. The complement $\Omega$ of $f_y^{-1}(E_1\cup\bigcup_rD_1^r)$ is the plane without finitely many disjoint discs, so it is connected. On it $\hat R$ and $\hat T$ are lifts of the same map that agree on $\{G_y\ge s\}$, so $\hat R=\hat T$ on $\Omega$. These discs are $f_y^{-p}(E_1)\cap E\subset\operatorname{int}E_1$, the $D_1^r$ and the $-D_1^r$. So on $E\setminus E_1$ we have $\hat R=\hat T=T=R$. On $D^r\setminus A^r$ we have $f_{y'}\circ\hat R=R\circ f_y=f_{y'}\circ R$ by the transport, so $\hat R=\pm R$, and on $D^r\setminus D_1^r$ the sign is $+$, as before.
+
+(ii) The interiors of $E$ and of the $D^r$, $1\le r<p$, and the complement of $E_1\cup\bigcup_rD_1^r$ are open and cover the plane. So $\gamma$ is a product of finitely many paths that are each in one of these sets, such that the points between them are in $E\setminus E_1$ or in a set $D^r\setminus D_1^r$. By (i) the images of the points between two pieces under $\hat R$ and $R$ agree. So we can treat the pieces separately. For the pieces in $E$ the statement is the hypothesis. For those in $D^r$ the two paths are equal. Let $\delta$ be a piece in the complement of $E_1\cup\bigcup D_1^r$; its ends are in the zone $Z$ of $T$. The disc $X=-D^r$ does not meet $E$ and the discs $D^m$, $1\le m<p$. So $R=T$ on $X$, and $T(X)$ is a disc off $O'$, because $O'\subset T(E_1\cup\bigcup_mD_1^m\setminus P)\cup P'$. And $\hat R$ maps $X\setminus f_y^{-1}(\mathcal A)$ into $-D'^r$, because $\hat R(-z)=-\hat R(z)$ and $\hat R=R$ on $D^r$; this is a disc off $O'$ for the same reason as for $y$. By Lemma~\ref{lem:push} we may suppose that $\delta$ does not meet the discs $-D_1^r$. Then $\delta$ is in $\Omega$, so $\hat R\circ\delta=\hat T\circ\delta\simeq T\circ\delta=R\circ\delta$ off $P'$. Both paths are off the interior of $E'_1\cup\bigcup_rD_1'^r$, and there is a retraction of $\C\setminus P'$ to the complement of this interior. So the homotopy can be chosen off $O'$.
+\end{proof}
+\emph{In Lean.} The discs of a level with the inverse branches are the structure \lean{LevelFrame}, an invariant marking with its lift is \lean{Inv}, and the hypotheses of the lemma are the structure \lean{Subst}. There the lift $\hat R$ is not assumed but written down: it is a given lift $\hat\psi$ of $\psi\circ f_y^p$ on $E$, the map $R$ on the $D^r$, the map $z\mapsto-R(-z)$ on the $-D^r$, and $\hat T$ elsewhere (\lean{LevelFrame.substLift}). So no covering theory is needed. If $A$ is forward invariant in the sense that $\mathcal A\subset f_y^{-1}(\mathcal A)$, and the same holds for the image, then $R$ with $\hat R$ is again an invariant marking, now off $\mathcal A$. Lemma~\ref{lem:ringchanges} is the case where $T$ is the identity.
+
+The change is given in the coordinate $\chi$. This is the structure \lean{Tube}, and \lean{Tube.subst} gives the hypotheses of the lemma. If the marking is covered by $w\mapsto w+u_0(w)$ in the logarithmic coordinates of $y$ and $y'$, it can be replaced by one that is covered by $w\mapsto w+u(w)$, if $u=u_0$ for $\Ree w>c$ and $u(2w)=2u(w)$ for small $\Ree w$ (\lean{Tube.ring_mark}). The zone of the new marking is that of a smaller adapted disc. This one theorem is used for the joining and for the change of the size of the discs. The inverse maps are continuous by invariance of domain, which is in Tau Ceti.
+
+\subsection{One level}
+\begin{lemma}[Caps, \stL{} \lean{exists_caps}]\label{lem:caps}
+For every $\tau\in(0,1]$ there is $K_4=K_4(\tau)$ such that for all $\eta,\eta'\in M$ there is a $K_4$-quasiconformal map $h$ of the plane with $h=B$ on $\{G_\eta\ge\tau\}$ and $h(\eta)=\eta'$.
+\end{lemma}
+\begin{proof}
+Let $\eta_0\in M$. Let $\lambda$ be a smooth function with values in $[0,1]$ that is $1$ on $\{G_{\eta_0}\ge\tau\}$ and $0$ on $\{G_{\eta_0}\le\tau/2\}$. For $\eta\in M$ let $B$ be the map from $\eta_0$ to $\eta$, and
+\[h(z)=z+\lambda(z)(B(z)-z)+(1-\lambda(z))(\eta-\eta_0).\]
+On a neighbourhood of the support of $\lambda$ in the sphere $B(z)-z$ is holomorphic, $0$ at infinity, and it tends to $0$ uniformly as $\eta\to\eta_0$; so its derivative does it too. Hence for $\eta$ in a neighbourhood $N(\eta_0)$ of $\eta_0$ in $M$ the function $h(z)-z$ has a Lipschitz constant at most $\frac14$, and $h$ is a $2$-quasiconformal map with the two properties. The set $M$ is compact and connected. So finitely many of the $N(\eta_0)$ cover $M$, and any two points of $M$ are joined by a chain of a bounded number of these sets in which neighbours intersect. The compositions of the maps and their inverses along the chain have the two properties for any pair.
+\end{proof}
+
+Let $\sigma$ be a \emph{primitive type}: a copy $M_\sigma$ by rays of period $p\ge3$ whose parameters $y$ have pairwise disjoint small Julia sets $J^r(y)$, $r\in\Z/p$; if this holds at one parameter of the copy, it holds at all~\cite{McM94}. The set $M_\sigma$ is compact and connected. Let $g_y$ be the restriction of $f_y^p$ and $\chi_y$ a hybrid conjugacy of $g_y$ to $f_{\eta(y)}$ from Theorem~\ref{thm:straight}. As $M_\sigma$ is compact, there are $K_1$ and $t_0>0$ such that the $\chi_y$ are $K_1$-quasiconformal and defined near the discs $\{G_{\eta(y)}\circ\chi_y\le t_0\}$. For $0<\rho\le t_0$ let $D^0_\rho(y)=\{G_{\eta(y)}\circ\chi_y\le\rho\}$, a disc around $J^0(y)$. We choose $t_0$ so small that these are adapted discs; let $D^r_\rho(y)$, $1\le r<p$, be the corresponding discs around the $J^r(y)$. For $y,y'\in M_\sigma$ let
+\[\beta_{y,y'}=\chi_{y'}^{-1}\circ B_{\eta(y),\eta(y')}\circ\chi_y\qquad\text{on }D^0_{t_0}(y)\setminus J^0(y).\]
+It conjugates $g_y$ to $g_{y'}$. In the logarithmic coordinates of $y$ and $y'$ it is the identity.
+
+\emph{The size of the discs.} There is $C_\sigma$ with $G_y\le C_\sigma$ on $D^0_{t_0}(y)$. If $z\in D^0_{2^{-j}t_0}(y)$, then $g_y^j(z)\in D^0_{t_0}(y)$, so $2^{pj}G_y(z)\le C_\sigma$. Hence
+\begin{equation}\label{eq:discsize}
+G_y\le2^{-pj}C_\sigma\quad\text{on }D^0_{2^{-j}t_0}(y).
+\end{equation}
+\begin{lemma}[Near a parameter, \stP]\label{lem:nearmarking}
+Let $y_0\in M_\sigma$ and $0<s\le1$. There are a neighbourhood $N$ of $y_0$ in $M_\sigma$, $\rho_0>0$ and $K_0$ such that for every $y\in N$ there is an invariant $K_0$-quasiconformal marking $T$ from $y_0$ to $y$ with $T=B$ on $\{G_{y_0}\ge s\}$ and $T\circ f_{y_0}=f_y\circ T$ on $D^0_{\rho_0}(y_0)\setminus J^0(y_0)$ and on the $D^r_{\rho_0}(y_0)\setminus J^r(y_0)$, $1\le r<p$, and, for $0<r\le\rho_0$,
+\[
+ D_{r/C}^0(y)\setminus J^0(y)\subset
+ T(D_r^0(y_0)\setminus J^0(y_0))\subset D_{Cr}^0(y)\setminus J^0(y),
+\]
+where $C$ depends on $\sigma$ only.
+\end{lemma}
+\begin{proof}
+Let $V$ be the interior of an adapted disc for $y_0$ in $\{G_{y_0}<s\}$ that has an analytic boundary and is so small that the discs $V^r$ around the $J^r(y_0)$ are in $\{G_{y_0}<s\}$ too, $V^0=V$. Let $U_y$ be the component of $f_y^{-p}(V)$ around $0$. The renormalizations form a continuous family near $y_0$~\cite{McM94}: for $y\in M_\sigma$ near $y_0$ the map $g_y\colon U_y\to V$ is quadratic-like with filled Julia set $J^0(y)$, and $\overline V$ is an adapted disc for $y$. We write $V_y^r$ for its preimages, $1\le r<p$, and $V_y^0=V$.
+
+\emph{The map} (the frames for near $y$ and $\Theta$ are \stL{} \lean{exists_near_frames}, \lean{exists_near_base}). Near $\partial U_{y_0}$ let $b_y=g_y^{-1}\circ g_{y_0}$, with the branch that is close to the identity, and near $\partial V^r$, $1\le r<p$, let $b_y^r=(f_y^{p-r})^{-1}\circ f_{y_0}^{p-r}$ in the same way. These are holomorphic maps that tend to the identity uniformly, with their derivatives, as $y\to y_0$; the same is true for $B=B_{y_0,y}$ on $\{G_{y_0}\ge s/2\}$, as in the last lemma. Let
+\[\Theta(z)=z+\sum_i\lambda_i(z)\,(b_i(z)-z),\]
+where the $b_i$ are the $b_y$, the $b_y^r$ and $B$, and the $\lambda_i$ are smooth functions with disjoint supports, each $1$ near the curve or the set where $b_i$ is prescribed, and $0$ near $\partial V$. We add one more term, a cutoff times the constant $g_y(0)-g_{y_0}(0)$ near the critical value $g_{y_0}(0)$, so that $\Theta(g_{y_0}(0))=g_y(0)$. As before, $\Theta$ is a quasiconformal map of the plane with a constant close to $1$ if $y$ is close to $y_0$, and it is uniformly close to the identity. It takes $\partial U_{y_0}$ to $\partial U_y$, $\partial V$ to $\partial V$ and $\partial V^r$ to $\partial V_y^r$. On $V\setminus U_{y_0}$ and off the $V^r$, $0\le r<p$, put $T=\Theta$. On $\partial U_{y_0}$ we have $g_y\circ T=T\circ g_{y_0}$, so by lifting under the coverings $g_{y_0}$, $g_y$ of rings $T$ extends step by step to $V\setminus J^0(y_0)$, with $g_y\circ T=T\circ g_{y_0}$.
+
+\emph{The same without coverings of rings.} In the logarithmic coordinates of $y_0$ and $y$ the return maps are $w\mapsto2w$. Let $V=\{G_{\eta}\circ\chi_{y_0}<a\}$, let $\Theta$ be the identity for $b\le G_\eta\circ\chi_{y_0}<a$, where $b<a<2b$, and let $g_y\circ\Theta=g_{y_0}$ for $b\le2G_\eta\circ\chi_{y_0}<a$. Let $\nu$ be the lift of $\Theta$ to the coordinates $w$, for $\frac b2\le\Ree w<a$. Then $\nu(2w)-2\nu(w)$ is constant for $b\le2\Ree w<a$, and with the right choice of the lift it is $0$. So $\nu$ extends to all $w$ with $0<\Ree w<a$ by $w\mapsto2^{-n}\nu(2^nw)$, where $n\ge0$ is such that $\frac b2\le2^n\Ree w<a$; two numbers $n$ that are possible give the same value (\stL{} \lean{exists_scale_cover}). This is the lift of $T$. Locally $T$ is $\Theta$ between conformal maps, so it has the constant of $\Theta$. The period of the lift is $2\pi i$, because $\Theta$ is a homeomorphism of the plane that takes $g_{y_0}(0)$ to $g_y(0)$. By Lemma~\ref{lem:conjextension} the lift extends to a homeomorphism (\stL{} \lean{exists_near_cover}). Here one needs that $\Theta(z)\notin J^0(y)$ for $\frac b2\le G_\eta(\chi_{y_0}(z))<a$. For near $y$ a point $u$ of $J^0(y)$ satisfies $G_\eta(\chi_{y_0}(u))<\frac b2$, because $u$ and $g_y(u)$ are in $U_y$. For $b\le G_\eta(\chi_{y_0}(z))$ we have $\Theta(z)=z$; for $2G_\eta(\chi_{y_0}(z))<a$ we have $g_y(\Theta(z))=g_{y_0}(z)$, and this is a point above the level $b$; in the gap between them $\Theta(z)$ is near $z$, which is above the level $\frac a2>\frac b2$.
+
+On $V^r\setminus J^r(y_0)$, $1\le r<p$, let $T$ be the transported map; near $\partial V^r$ it is $b_y^r$, because $T$ is the identity near $\partial V$. By Lemma~\ref{lem:glue} $T$ is quasiconformal with the constant of $\Theta$. So $T$ is a marking.
+
+\emph{Dilatation} (\stL{} \lean{NearDisc.returns}, \lean{NearDisc.marking_qc}). For a point of positive level $r<a$, take the least $n\ge0$ with $2^n r>b/2$. If $n>0$, then $2^n r\le b<a$. At every earlier step the level is strictly below $a/2$, so the return conjugacy applies on a neighbourhood. Thus $B_1 T=\Theta A_1$ locally, with $A_1$ and $B_1$ the two $n$-fold returns. Their derivatives are nonzero since the only critical point of each return is in the omitted set. Use one local inverse of $B_1$ and estimate the composition only once. The same calculation with the univalent branches transports the estimate to each other disc. Off the closed sublevels at $b$, $T$ agrees locally with $\Theta$. This gives one bound for all $n$, including points on a seam.
+
+\emph{Uniform margins} (\stL{} \lean{exists_near_margins}). Write $L_r$ for the union of the closed sublevel
+$\{G_\eta\circ\chi_{y_0}\le r\}$ in the original straightening disc and its images under the $p-1$ inverse branches defining the other discs. For $r\le b$ this is a finite union of compact sets. The critical value $y_0$ is interior to $L_b$, so there is $m>0$ with $|z|\ge m$ whenever $f_{y_0}(z)\notin L_b$. Also $L_{b/2}$ lies in the open union of $U_{y_0}$ and the $V^r$, $1\le r<p$, since $b<a$. Choose $0<2d<m$ so that the $3d$-neighbourhood of $L_{b/2}$ lies in this union. Let $\delta>0$ be such that the $\delta$-neighbourhood of the central closed sublevel at $b$ lies in $V$. Fix
+\[
+  0<e<\min\{\delta,d,md/2,m^2/2\}.
+\]
+Shrink the parameter neighbourhood until $|y-y_0|<e$ and $\sup|\Theta-\mathrm{id}|\le e$. Then $\Theta^{-1}(V)\subset V$. Indeed, if $\Theta(z)$ is below level $b$, use $\delta$. Otherwise $\Theta$ fixes $\Theta(z)$ and injectivity gives $z=\Theta(z)$.
+
+\emph{The lift and the paths} are \stL{} \lean{near_mark}. Put $\hat T=T$ on $U_{y_0}$ and the $V^r$, $1\le r<p$, and $\hat T(z)=-T(-z)$ on the $-V^r$. On the remaining set $\Omega$, $f_{y_0}(z)$ is outside $L_b$ by the definition of the inverse branches, and $T(f_{y_0}(z))=\Theta(f_{y_0}(z))$. Take
+\[
+ \hat T(z)=z\sqrt{1+\frac{\Theta(f_{y_0}(z))-f_{y_0}(z)-(y-y_0)}{z^2}} .
+\]
+The fraction has modulus below $2e/m^2<1$. The root with positive real part satisfies $|\sqrt{1+u}-1|\le |u|$, hence $|\hat T(z)-z|\le 2e/m<d$. The formulas agree at the seams by the conjugacy there and uniqueness of the root within $d$ of $z$ (the other root is at distance at least $2m-d$). This also selects $B$ in the far zone, where $B$ is within $e$ of the identity.
+
+\emph{Paths.} Let $\gamma$ be a path in $\C\setminus f_{y_0}^{-1}(P(y_0))$ with ends in the zone. The discs $-V^r$, $1\le r<p$, and slightly larger ones do not meet the zone, $T$ maps them to discs off $P(y)$, and $\hat T$ maps $-(V^r\setminus J^r)$ into $-V_y^r$. By Lemma~\ref{lem:push}, for discs slightly larger than $-V^r$ and $X_1=-\overline{V^r}$, we may suppose that $\gamma$ is in the union of $\Omega$ and the zone. For $z$ in this union let $h_\tau(z)=(1-\tau)\hat T(z)+\tau T(z)$. In the zone this is constant and not in $P(y)$. At a point $z\in\Omega$ off the zone both $\hat T(z)$ and $T(z)$ are close to $z$, and $z$ has a distance from $P(y)$ that is bounded below, because $z$ is off $U_{y_0}$ and the $V^r$. So $h$ is a homotopy off $P(y)$.
+
+\emph{Uniformity of the marking} (\stL{} \lean{exists_uniform_near_mark}). The source frame and the level $a$ are fixed before the parameter varies. For each sufficiently close parameter the construction applies to every straightening of the target frame that agrees on its central disc with a quasiconformal map of the plane. The target discs also lie below the level $s$. Indeed, if $G_y(z)\ge s$, the inverse B\"ottcher conjugacy gives a point above or at level $s$ mapped by $\Theta$ to $z$. A point of a target disc has its preimage in the corresponding source disc, which lies below $s$.
+
+\emph{The discs} (\stL{} \lean{NearDisc.lift_qc}, \lean{exists_near_sizes}, given the frame and straightening data). A compactness argument must be uniform in the parameter and in the height. Fix $b<c<a$. Rotate the logarithmic coordinates so that height is imaginary part. Write $F$ for the lift of the marking between the two straightening coordinates, extended by the identity below the real axis. The straightening bounds and the dilatation estimate above bound its dilatation by a constant depending only on the type. The identity extension is quasiconformal by Lemma~\ref{lem:conjextension}. For $x\in\R$ and $0<3r<c$ put
+\[
+  F_{x,r}(u)=\frac{F(x+ru)-x}{r}\qquad (|u|<3).
+\]
+It fixes $0$ and $1$, and sends the upper half of the disc into the upper half-plane. The disc extension argument gives a plane map with a uniform quasiconformal constant agreeing on $|u|\le2$. The following estimate is \stL{} \lean{exists_strip_height}, for a lift that is quasiconformal on the plane with a prescribed bound only in the strip. For all these maps the imaginary part at $i$ has a common positive lower bound and a finite upper bound. Indeed, any sequence has a locally uniformly converging subsequence with a homeomorphism as limit. On the upper half of $|u|<2$ the limit has nonnegative imaginary part, and by openness it has strictly positive imaginary part there. This rules out convergence of the imaginary part to zero at $i$, and local uniform convergence rules out divergence. Hence $\operatorname{Im} F(x+ir)$ lies between $r/C$ and $Cr$. For a fixed $r$ the image of the horizontal line separates the real axis from all points of height greater than $Cr$, and every point with height strictly between $0$ and $r/C$ is below this image. Passing to the quotient gives the lower inclusion. The upper estimate at all smaller heights gives the other inclusion. Take $\rho_0=b/3$ and decrease it if necessary so that $C\rho_0<t_0$. Both inclusions are part of \lean{exists_uniform_near_mark}.
+\end{proof}
+\begin{proposition}[\stP]\label{prop:onelevel}
+Let $\sigma$ be a primitive type, and let $s\in(0,1]$ and $\rho\in(0,t_0/2]$ be such that $D_{2\rho}^r(y)\subset\{G_y<s\}$ for all $y\in M_\sigma$ and all $r$. Then there is $K=K(\sigma,s,\rho)$ such that for all $y,y'\in M_\sigma$ there is an invariant $K$-quasiconformal marking $T$ from $y$ to $y'$ with $T=B$ on $\{G_y\ge s\}$, $T=\beta_{y,y'}$ on $D^0_\rho(y)\setminus J^0(y)$, and equal to the transported map on $D^r_\rho(y)\setminus J^r(y)$, $1\le r<p$.
+\end{proposition}
+\begin{proof}
+\emph{Chains.} As in Lemma~\ref{lem:caps}, finitely many of the neighbourhoods of Lemma~\ref{lem:nearmarking} cover $M_\sigma$, and any two parameters $y,y'\in M_\sigma$ are joined by a chain of a bounded number of them. By Lemma~\ref{lem:composition} the composition $S_0$ of the markings and their inverses along the chain is an invariant marking from $y$ to $y'$. It is quasiconformal with a bounded constant, it is $B$ on $\{G_y\ge s\}$, and it is a conjugacy on the discs $D_{\rho_1}^r(y)$, where $\rho_1>0$ is the same for all pairs, because each step changes the level by a bounded factor.
+
+\emph{Joining.} In the logarithmic coordinates the conjugacy $S_0^{-1}\circ\beta_{y,y'}$ of $g_y$ to itself is $w\mapsto w+u(w)$, where $u$ has the period $2\pi i$. The function $u(2w)-2u(w)$ is a constant in $2\pi i\Z$, so for one choice of $u$ it is $0$. Then $u\to0$ for $\Ree w\to0$. By Proposition~\ref{prop:joining}, for the coordinate $\zeta=e^w$, there is a quasiconformal map with a bounded constant that is $S_0^{-1}\circ\beta_{y,y'}$ on $\{\Ree w\le\delta\}$ and the identity for $\Ree w\ge\delta_1$, with $\delta_1<\rho_1$ and $\delta>0$ the same for all pairs. By the addition to the proposition it is of the form $w\mapsto w+u_1(w)$ with $u_1=u$ for $\Ree w\le\delta$ and $u_1=0$ for $\Ree w\ge\delta_1$. Let $\Xi$ be the map of Lemma~\ref{lem:ringchanges} for $u_1$. Then $S=S_0\circ\Xi$ is an invariant marking, and $S=\beta_{y,y'}$ on $D_\delta^0(y)\setminus J^0(y)$.
+
+\emph{The size.} We may suppose that $\delta<\rho$. Let $\ell\colon(0,\infty)\to(0,\infty)$ be the piecewise linear function with $\ell(a)=a\rho/\delta$ for $a\le\delta$, $\ell(a)=a$ for $a\ge\frac32\rho$, and linear between. Let $\Lambda_y$ be the map of Lemma~\ref{lem:ringchanges} for $\delta_0=2\rho$ that is $a+ib\mapsto\ell(a)+ib$ in the logarithmic coordinate. It is quasiconformal with a constant that depends on $K_1$ and $\rho/\delta$. Let $T=\Lambda_{y'}\circ S\circ\Lambda_y^{-1}$. This is an invariant marking. The maps $\Lambda_y$ and $\Lambda_{y'}$ are the identity on $\{G\ge s\}$, so $T=B$ there. On $D_\rho^0(y)\setminus J^0(y)$ all three maps are given in the logarithmic coordinates, $S$ is the identity there, and $T$ is the identity in these coordinates, that is, $T=\beta_{y,y'}$.
+\end{proof}
+
+\subsection{All levels}
+\begin{theorem}[\stP; known, \cite{Lyu97,Kahn06}]\label{thm:primitivelc}
+Let $c\in M$ have periods $q_0\mid q_1\mid\cdots$ of copies by rays with $q_0\ge3$ and $3\le q_{n+1}/q_n\le b$, such that for every $n$ the small Julia sets of the period $q_n$ are pairwise disjoint. Then $M$ is locally connected at $c$.
+\end{theorem}
+\begin{proof}
+Let $Q$ be the intersection of all copies at $c$. For each $n$ choose the copy of period $q_n$ from the hypothesis, and denote its open parameter pieces by $P_{n,m}$, $m\ge0$. Put
+\[
+  E=\bigcup_{n,m\ge0}(M\cap\partial P_{n,m}),\qquad Q^*=Q\setminus E.
+\]
+Only the chosen sequence enters this union. Each term is finite by Lemma~\ref{lem:finitefrontier}, so $E$ is countable. Since $Q\subset\overline P_{n,m}$, every point of $Q^*$ belongs to every $P_{n,m}$.
+
+\emph{Two parameters.} Let $x,x'\in Q^*$. At every level and every depth the puzzles of $f_x$ and $f_{x'}$ have the same pattern, and the critical orbits are in corresponding pieces. The small Julia set $J_n^r$ is the intersection of the closed pieces around $f_x^r(0)$. A common point of two of these sets is a landing point of the graph that is in the closed pieces around two points of the orbit at every depth, and this is seen from the pattern; so the sets of a level are disjoint for $x'$, as for $c$. Both parameters satisfy the hypotheses of Theorem~\ref{thm:boundedprimitive}. So there are $n_0$ and a constant such that for $n\ge n_0$ the maps $f_x^{q_n}$, $f_{x'}^{q_n}$ have quadratic-like restrictions $U_n\to V_n$ with $\capa(J_n,V_n)$ bounded by it, where $V_n$ does not meet the other $J_n^r$, and hence hybrid conjugacies $\chi_n$, $\chi'_n$ to $f_{y_n}$ and $f_{y'_n}$ that are $K_1$-quasiconformal and defined near $\{G\circ\chi\le t_0\}$, with $K_1$ and $t_0$ independent of $n$. The parameters $y_n$ and $y'_n$ are in one copy $M_{\sigma_n}$ of a primitive type of period $q_{n+1}/q_n\le b$, so there are finitely many types $\sigma_n$. We take $K_1$, $t_0$ also as constants for these types, and $C\ge C_\sigma$ for all of them. Let $\beta_n=\chi_n'^{-1}\circ B\circ\chi_n$, for $0<\rho\le t_0$ let $W_n(\rho)=\{G_{y_n}\circ\chi_n\le\rho\}$, and let $D_n^r(\rho)$, $1\le r<q_n$, be the components of $f_x^{-(q_n-r)}(W_n(\rho))$ around $J_n^r$. For small $t_0$ the $W_n(\rho)$ are adapted discs, because the half collars of Lemma~\ref{lem:nested} are pairwise disjoint.
+
+\emph{The choice of the constant $t$.} The parameters $\eta(y_n)$ and $y_{n+1}$ are equal, as both are hybrid equivalent to $f_x^{q_{n+1}}$ near $J_{n+1}$. The map $\phi=\chi_{n+1}\circ(\chi_{y_n}\circ\chi_n)^{-1}$ commutes with $f_{y_{n+1}}$ near the small set and is quasiconformal with a constant that depends on $K_1$ only. So $G\circ\phi\le C_1G$ and $G\le C_1G\circ\phi$ for $G=G_{y_{n+1}}$, with a constant $C_1$: on a fundamental ring this holds by compactness, and both sides are multiplied by $2$ by the dynamics. Let $\rho=2^{-j}t_0$ and $t=2^{-2j}t_0$, with $j$ so large that $C\,2^{-3(j-1)}<t/4$ and $4C_1^2t\le\rho$. By~(\ref{eq:discsize}) and $p\ge3$ the discs $D^0_{2\rho}(y_n)$ are in $\{G_{y_n}<t/4\}$. The same holds for the discs $D^r_{2\rho}(y_n)$, on which $G_{y_n}$ is even smaller. So Proposition~\ref{prop:onelevel} can be applied with $s=t/4$ and $\rho$, for all types $\sigma_n$, with one constant $K_3$.
+
+\emph{The maps.} We construct for $n\ge n_0$ invariant markings $T_n$ from $x$ to $x'$ for the period $q_n$ that are $K$-quasiconformal with one $K$ for all $n$, equal to $\beta_n$ on $W_n(t)\setminus J_n$, and equal to the transported map on $D_n^r(t)\setminus J_n^r$, $1\le r<q_n$. For $n=n_0$ this is Proposition~\ref{prop:onelevel} with $s=1$, for the copy of period $q_{n_0}$ as the type, with some constant.
+
+Let $T_n$ be given, and let $S$ be the marking of Proposition~\ref{prop:onelevel} for $y_n,y_n'$, $s=t/4$, $\rho$. The sets $J^r(y_n)$ correspond under $\chi_n$ to the sets of the level $n+1$ in $J_n$. Let $A=J_n\cap\bigcup_rJ_{n+1}^r$, $\psi=\chi_n'^{-1}\circ S\circ\chi_n$ on $W_n(t)\setminus A$, transported to the $D_n^r(t)$, and let $R=T_n$ elsewhere. On $\{\frac t4\le G_{y_n}\circ\chi_n\le t\}$ we have $S=B$, so $\psi=\beta_n=T_n$, and the definitions agree. On $\chi_n^{-1}(D_\rho^0(y_n))$, a disc around $J_{n+1}$, the map $R$ is the conjugacy $\chi_n'^{-1}\circ\beta_{y_n,y_n'}\circ\chi_n$ of $f_x^{q_{n+1}}$ to $f_{x'}^{q_{n+1}}$, with a constant that depends on $K_1$ only, and on the other discs of the level $n+1$ it is the transported map. So $R$ is a marking for the period $q_{n+1}$.
+
+\emph{$R$ is invariant} (\stL{} \lean{Mark.next}). We use Lemma~\ref{lem:substitution} for $T_n$ with $D^0=W_n(t)$, $E=W_n(t/2)$, $E_1=W_n(t/4)$, and $O'=\bigcup_rJ_{n+1}'^r$. On $E$ off $f_x^{-1}(\mathcal A)$ the maps $\hat R$ and $\chi_n'^{-1}\circ\hat S\circ\chi_n$ are both lifts of $\psi\circ f_x^{q_n}$ under $f_{x'}^{q_n}$: for the first map $f_{x'}^{q_n}\circ\hat R=f_{x'}^{q_n-1}\circ R\circ f_x=R\circ f_x^{q_n}$ by the transport, and for the second $f_{x'}^{q_n}\circ\chi_n'^{-1}\circ\hat S\circ\chi_n=\chi_n'^{-1}\circ f_{y_n'}\circ\hat S\circ\chi_n=\chi_n'^{-1}\circ S\circ f_{y_n}\circ\chi_n$. They agree on $E\setminus E_1$ by (i) of the lemma, because $\hat S=B=S$ there. So they are equal. Let $Z_0$ be the part of the zone of the level $n+1$ in $E_1$; it corresponds to the discs in the zone of $S$, so $\hat R=R$ on $Z_0$. For a path $\delta$ as in (ii) of the lemma $\hat S\circ\chi_n\circ\delta\simeq S\circ\chi_n\circ\delta$ off $P(y_n')$, because $S$ is invariant. Both paths are in $\{G_{y_n'}\le t/2\}$, and there is a retraction of the plane to this disc that takes the rest to its boundary. So the homotopy can be chosen in the disc, and $\chi_n'^{-1}$ takes it to a homotopy in $W'_n(t/2)$ off $O'$. This is the hypothesis of (ii). The zone of $R$ consists of $\{G_x\ge1\}$, of $Z_0$, and of sets in the discs $D_n^r(t)$, $1\le r<q_n$. So (ii) gives the invariance of $R$.
+
+\emph{From $R$ to $T_{n+1}$} (\stL{} \lean{exists_recoord}). On $\chi_n^{-1}(D_\rho^0(y_n))$ the map $R$ is the conjugacy for the coordinates $\chi_{y_n}\circ\chi_n$ and $\chi_{y_n'}\circ\chi_n'$. We want the conjugacy for $\chi_{n+1}$ and $\chi_{n+1}'$. The transitions $\phi$ and $\phi'$ agree near the filled Julia sets with quasiconformal maps of the plane, with constants that depend on $K_1$ only, and they are conjugacies on $\{G<s\}$ with a fixed $s$ that does not depend on $j$. We use Lemma~\ref{lem:recoord} with $2^{-n}c_0$ replaced by a number that is comparable to $\rho$, and Lemma~\ref{lem:ringchanges}. This gives an invariant marking $T_{n+1}$ that is $\beta_{n+1}$ on $W_{n+1}(\kappa\rho)$, with $\kappa>0$ that does not depend on $j$. As $t=2^{-2j}t_0=2^{-j}\rho$, we have $t\le\kappa\rho$ for large $j$; this is one more condition for the choice of $j$. The map $T_{n+1}$ is $R$ off $\chi_n^{-1}(D^0_\rho(y_n))$ and the corresponding discs. In $W_n(t/4)$ its dilatation is bounded by a constant $K_5$ that depends on $K_1$, $K_3$ and $j$ only. The transport does not change this. Off the discs $D_n^r(t/4)$ we have $T_{n+1}=T_n$. So with $K$ the maximum of $K_5$ and the constant for $n_0$ the induction goes on.
+
+\emph{Lifts} (\stL{} \lean{Mark.exists_lifts}). Let $h$ be the map of Lemma~\ref{lem:caps} for $\tau=t/4$ from $y_n$ to $y_n'$, $\psi=\chi_n'^{-1}\circ h\circ\chi_n$ on $W_n(t)$, transported to the $D_n^r(t)$, and $H_n=T_n$ elsewhere. This is a quasiconformal map of the plane with a constant that does not depend on $n$. As $\chi_n(f_x^{q_n}(0))=y_n$, we have $H_n(f_x^{q_n}(0))=f_{x'}^{q_n}(0)$, so $H_n(x)=x'$ by the transport. We use Lemma~\ref{lem:substitution} once more, now with $R=H_n$, $A=A'=\emptyset$, $Z_0=\emptyset$ and $O'=\{f_{x'}^j(x'):0\le j<q_n-1\}$. These points are in the discs $D_n'^{r}(t/4)$, $1\le r<q_n$. So $W_n'(t/2)$ is a disc that does not meet $O'$, and $\hat H_n$ and $H_n$ map $W_n(t/2)$ to it. Hence the hypothesis of (ii) holds. For the paths $\gamma$ in $\C\setminus K_x$ both $H_n\circ\gamma$ and $\hat H_n\circ\gamma$ are off $O'$, since $H_n(f_x^j(x))=f_{x'}^j(x')$ for $j<q_n$. So Proposition~\ref{prop:pathcriterion} can be applied with $N=q_n-1$ and the interiors of the discs $D_n^{j+1}(t)$ as $D_j$, $0\le j<N$; there $H_n\ne0$, because $0\in W_n'(t)$. So $H_n$ can be lifted $q_n-1$ times.
+
+\emph{In Lean.} The induction includes the lifts (\stL{} \lean{exists_level_step}, \lean{qcConj_of_levels}, \lean{qcConj_of_tower}): $f_x$ and $f_{x'}$ are qc conjugate, if $K_x$ has no interior points and the following data are given with uniform constants: a marking at the first level, the straightenings $\chi_n$, $\chi_n'$, $\chi_{y_n}$, $\chi_{y_n'}$, the transitions between them, and the markings of Proposition~\ref{prop:onelevel} for the pairs $y_n$, $y_n'$. These data are not constructed in Lean yet.
+
+\emph{Conclusion.} $K_x$ has no interior points: all cycles of the infinitely renormalizable map $f_x$ are repelling~\cite{McM94}, and there are no wandering domains~\cite{Sul85}. So Corollary~\ref{cor:lifts} shows that $f_x$ and $f_{x'}$ are qc conjugate.
+
+Proposition~\ref{prop:openclosed} now gives $Q=\{c\}$ and local connectivity at $c$. The reduction to conjugacies on the chosen open pieces is \stL{} \lean{locallyConnectedAt_of_qcConj_on_pieces}.
+\end{proof}
+The $q_n$ in the theorem need not be all periods of $c$. This gives more than the types with primitive levels only.
+\begin{lemma}[\stP]\label{lem:afterprimitive}
+Let $q\mid qp$ be consecutive periods of simple renormalizations of $f_c$, and let the renormalization of period $p$ of $f_c^q$ be primitive, that is, let its small Julia sets be pairwise disjoint. Then all small Julia sets of the period $qp$ of $f_c$ are pairwise disjoint, whether the level $q$ is primitive or satellite.
+\end{lemma}
+\begin{proof}
+Let $J^r$ and $J^s$ be two of them, $r\not\equiv s$ modulo $qp$.
+If $r\equiv s$ modulo $q$, take $0\le h<q$ with $q\mid r+h$.
+Their images under $f_c^h$ are distinct phases of the primitive
+renormalization of $f_c^q$ in the critical phase. Those images
+are disjoint by hypothesis, so the original sets are disjoint.
+Otherwise the two sets are in different small Julia sets of
+period $q$. These have at most one common point, and it is a
+fixed point $\beta$ of $f_c^q$~\cite{McM94}. If $\beta\in J^r$,
+then $\beta\in f_c^q(J^r)=J^{r+q}$, but $J^r\cap J^{r+q}=\emptyset$
+by the first case, as $p\ge2$.
+\end{proof}
+\begin{corollary}[\stP]\label{cor:boundedgaps}
+Let $c\in M$ be of bounded type, and suppose that there is $m$ such that among any $m$ consecutive levels of $c$ at least one is primitive. Then $M$ is locally connected at $c$.
+\end{corollary}
+\begin{proof}
+Let the quotients of consecutive periods be at most $b$. Choose a subsequence $q_{n_0}<q_{n_1}<\cdots$ of the periods of the primitive levels with $m\le n_{i+1}-n_i\le2m$, and $m\ge2$. The small Julia sets of these periods are pairwise disjoint by the lemma, and $3\le q_{n_{i+1}}/q_{n_i}\le b^{2m}$. Apply Theorem~\ref{thm:primitivelc}.
+\end{proof}
+So among the bounded types those are left that have arbitrarily long runs of satellite levels, in particular the types that are satellite from some level on. The hypothesis $q_{n+1}/q_n\ge3$ is no restriction. For the satellite types the sets $J^r_n$ of one level touch, and then there are no rings $A_n$; this case is not covered.
+
+\begin{hypothesis}[Conjugacy from bounds; \stD{} for quadratic-like bounds, \cite{Sul92,Lyu97,McM94}]\label{hyp:transfer}
+Let $x,x'\in M$ be in the same copies by rays for infinitely many puzzle periods, and let both have bounded widths $w_n\le K$ at all levels, in the sense of Theorem~\ref{thm:apriori}. Then $f_x$ and $f_{x'}$ are qc conjugate.
+\end{hypothesis}
+For primitive types this statement is proved in Theorem~\ref{thm:primitivelc}; it is needed for the satellite types.
+
+\emph{Three shorter ways that do not work.} (1) One can not show that $B$ extends conformally by covering $K_x$ with small pieces of bounded shape: this uses that the area of $K_x$ is $0$, and there are infinitely renormalizable maps with stationary combinatorics given by primitive copies for which the area is positive~\cite{AL22}. (2) The moduli of the rings around the copies in the parameter plane are not equal to those around the small Julia sets: the map $B_x^{-1}\circ B_M$ takes the complement of $M$ to the complement of $K_x$, but the small copies in the decorations of a copy correspond to preimages of the small Julia set, and these are filled in a different way. (3) A deformation of $f_x$ with support in the ring $V_n\setminus J_{q_n}$ is not quasiconformal with a bound: the orbits return to this ring infinitely often.
+
+The known proofs start from quadratic-like restrictions with moduli bounded below around the small Julia sets. For satellite types the small Julia sets of one level touch, and one needs in addition the passage from bushes to small Julia sets,~\cite[Theorem 7.2]{DL23}. This statement is (M4). It would complete the link (B) for tame parameters: all points of $Q$ have the same puzzle periods and are of the same type, so they have the same bounds.
+\begin{corollary}[\stP, conditional]\label{cor:bounded}
+Assume Theorem~\ref{thm:pulloff}, the satellite accessibility
+hypothesis of Theorem~\ref{thm:dichotomy} at the levels used in
+Theorem~\ref{thm:apriori}, and Statements~\ref{hyp:tame} and~\ref{hyp:transfer}. Then $M$ is locally connected at all parameters of bounded type.
+\end{corollary}

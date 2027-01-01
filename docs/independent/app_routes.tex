@@ -1,0 +1,530 @@
+\section{A proof from cited sizes and a guide to the appendices}\label{app:routes}
+\input{ch_jaswal}
+
+\subsection{Two-point comparison from Levin's local extensions}\label{ssec:localrecordpair}
+Here we verify \eqref{eq:finitepair} for two ranges of
+satellite records without either input of
+Section~\ref{ssec:chartinputs}. We work in the parameter
+domain $U_j$ of \eqref{eq:satellitetestdomain}. This uses
+the same threshold as Corollary~\ref{cor:recorddegree}, but
+allows all cycles in the projection.
+
+\begin{proposition}[Rapid records, \stP{} using \stD{} inputs]\label{prop:rapidrecordpair}
+Write $p=q_j$, $k=q_{j-1}$, $n=q_1\cdots q_{j-1}$,
+$m=n/k$, $h=p t_j$ and $a=k t_{j-1}$. For an absolute
+$C$ and all sufficiently large $n$, either condition
+\begin{equation}\label{eq:rapidrecordpair}
+ |h|\ge C4^n \qquad\text{or}\qquad
+ p\ge C(n+|h|)\max\{n,4^m/(n|a|)\}
+\end{equation}
+gives \eqref{eq:finitepair} with $\eta=1$ and $L=2\log 3$.
+In particular $p\ge C'8^n/n$ suffices for all numerators.
+\end{proposition}
+\begin{proof}
+Let $H$ be the parent component and $s=2\pi i t_j$.
+Using the child portrait as in Section~\ref{ssec:satellitepair}
+and the full inequality \cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11},
+at every $c\in N_j$ the parent multiplier has a logarithm
+$l$ with $|l-s|\le 2n\log 2/p$, including
+$l=s$ at the attachment. We find a disc $D$ of radius
+less than $\log 2$ whose concentric half disc contains
+all these values and on which $F(z)=\psi_H(e^z)$ extends
+holomorphically from the left half-plane.
+
+In the first range put $A=B_0 4^n/n$ as in
+\cite[Theorem 3(b), (6)]{Lev11}. Take $D=B(s,r)$,
+$r=|t_j|/(2A)$. For large $n$, throughout $D$,
+\[
+ |e^z-1|\ge 4|t_j|-2r>A\Ree z .
+\]
+Thus $\exp D$ lies in the component specified there,
+since it meets $\Dd$. For $C>8B_0\log 2$ we have
+$2n\log 2/p<r/2$. Only holomorphic extension is used.
+
+In the second range $H$ is attached to a component of
+period $m$ at angle $a/k$. Take $D=B(0,d)$ with
+$d=b\min\{n|a|4^{-m},1/n\}$ from
+\cite[Theorem 4, arXiv v4]{Lev11}, decreasing $b>0$ if
+necessary. As in Corollary~\ref{cor:levinparent},
+$|l|\le(2\pi|h|+2n\log 2)/p<d/2$ for $C>4\pi/b$.
+
+In either case the exponential is injective on $D$ and
+$O=\exp D\subset B(0,2)$ contains $w(N_j)$. The local
+comparison of Section~\ref{ssec:satellitepair} with $Q=N_j$ gives
+$F(l(c))=c$ throughout $N_j$ and $F(D)\subset U_j$.
+Two diameter endpoints of $N_j$ lift
+to the half disc, so Schwarz--Pick bounds their distance
+in $U_j$ by $2\log 3$. Finally if $|h|<C4^n$, then
+$n+|h|\le(C+1)4^n$ and the maximum in
+\eqref{eq:rapidrecordpair} is at most $2^n/n$ for large
+$n$, since $m\le n/2$ and $|a|\ge1$. Take $C'=C(C+1)$.
+\end{proof}
+
+\begin{corollary}[One fixed prefix, \stP{} using \stD{} inputs]\label{cor:rapidprefix}
+In a satellite nest from $M$ write $n_j=q_1\cdots q_{j-1}$.
+Unless both limits
+\begin{equation}\label{eq:slowrecords}
+ \frac{\log q_j}{n_j}\longrightarrow0,\qquad
+ \frac{\log(1/|t_j|)}{n_{j-1}}\longrightarrow0
+\end{equation}
+hold over all $j\ge2$, there is a single fixed straightening
+after which \eqref{eq:finitepair} holds on infinitely many
+strict records with $\eta=1$, $L=2\log 3$, independently of
+Section~\ref{ssec:chartinputs}. Consequently the original
+copies shrink.
+\end{corollary}
+\begin{proof}
+Write $p=q_j$, $n=n_j$, $m=n_{j-1}$. If $p\ge e^{\epsilon n}$
+infinitely often for some $\epsilon>0$, fix a prefix of
+period $P$ so large that $(\log 8)/P<\epsilon$. In the
+straightened tail the parent period is $n'=n/P$, while $p$
+and $t_j$ are unchanged. Eventually on this subsequence
+$p\ge C'8^{n'}/n'$ and $p>n'$, hence these are records.
+Apply Proposition~\ref{prop:rapidrecordpair}. Compare
+\cite[Theorem 1, condition (2)]{Lev11} for local connectivity.
+
+Otherwise $\log n=\log m+\log q_{j-1}=o(m)$ by the first
+limit at the preceding step. If $1/|t_j|\ge e^{\epsilon m}$
+infinitely often, fix $P$ with $(\log 4)/P<\epsilon$.
+Now $m'=m/P$ and $n'=n/P$. Since $|h|=p|t_j|\ge1$ and
+$|a|\ge1$, eventually on this subsequence
+\[
+ C\,\frac{n'+|h|}{|h|}\max\{n',4^{m'}/(n'|a|)\}
+ \le 2C\max\{(n')^2,4^{m'}\}<1/|t_j| .
+\]
+Thus $p>n'$ and the second condition of
+\eqref{eq:rapidrecordpair} holds. In both cases
+Section~\ref{ssec:finitepair} gives shrinking in the tail.
+Only this conclusion is transferred back, by uniform
+continuity of the fixed tuning as in Lemma~\ref{lem:fixedprefix}.
+\end{proof}
+
+\subsection{What a single attachment disc controls}\label{ssec:partialdisc}
+Use the notation of Section~\ref{ssec:satellitepair}. Write
+$a_j$ for the attachment, $\xi=w(a_j)$ and $D_j=\diam N_j$.
+Here the radius need not be uniform.
+
+\begin{proposition}[The component at the attachment, \stP]\label{prop:partialdisc}
+Suppose $\psi_H$ extends holomorphically to $O=B(\xi,R_j)$,
+$0<R_j<1$. Let $Q_j$ be the component of $a_j$ in
+$N_j\cap\{|w-\xi|\le R_j/2\}$. Then
+\[
+ \dist_{U_j}(a_j,y)\le\log3\quad(y\in Q_j).
+\]
+Along any sequence of such records, $\diam Q_j\to0$.
+If $Q_j\ne N_j$, some $y_j\in Q_j$ has $|w(y_j)-\xi|=R_j/2$.
+When the extension is univalent, at such an exit, with
+$s=R_j|\psi_H'(\xi)|$, one has
+\[
+       2s/9\le |y_j-a_j|\le\diam Q_j\le4s .
+\]
+\end{proposition}
+\begin{proof}
+The local comparison of Section~\ref{ssec:satellitepair} applies
+to $Q_j$. Schwarz--Pick from the centre gives the distance bound.
+Apply Lemma~\ref{lem:onepairparameter} to the inclusion of $U_j$,
+the root $a_j\in\partial M$ and a farthest point of $Q_j$.
+Twice their separation bounds $\diam Q_j$. Existence of the
+exit follows by the compact sublevel argument of
+Section~\ref{ssec:recordexit}, applied to $|w-\xi|$.
+Finally normalize $\psi_H(\xi+R_j z)$ at zero. Koebe growth at
+$|z|=1/2$ gives the lower factor $2/9$ and the upper factor
+$2$ from the centre. Use the latter twice.
+\end{proof}
+
+Thus $\diam Q_j\ge\delta D_j$ on a subsequence would give
+\eqref{eq:finitepair} with $\eta=\delta/2$, $L=\log3$.
+At exits with $R_j\le\kappa$ from Proposition~\ref{prop:centeromit},
+$s\asymp r_{j-1}R_j$. On these records the required positive
+fraction is therefore equivalent, up to constants, to
+$D_j=O(r_{j-1}R_j)$. The local chart alone gives no such
+lower bound on the fraction. In particular if $\inf_jD_j>0$,
+the fraction tends to zero. This explains the whole-copy
+step in Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord}.
+
+\subsection{Shorter routes to the satellite comparison}\label{ssec:chartalternatives}
+The following tests all give \eqref{eq:finitepair} with
+$\eta=1$, $L=2\log3$. They distinguish the parts of the
+satellite argument needed at different records, including
+when both limits in \eqref{eq:slowrecords} hold.
+
+\paragraph{Polynomial jumps without the uniform disc.}
+At the steps of \eqref{eq:polyjump}, write $p=q_j$, $t=t_j$,
+$n=n_j$. Use the logarithmic discs of radii
+$b_1/n^3$, $b t^2/n$, $b_0/(4n)$, respectively, from
+Proposition~\ref{prop:raydisc} and Theorem~\ref{thm:polydisc}.
+These use Theorem~\ref{thm:fixedturns}, before
+Theorem~\ref{thm:uniformdisc}. As in Corollary~\ref{cor:polyjump},
+the parent logarithms lie within $2n\log 2/p$ of $2\pi i t$,
+less than half the applicable radius. Exponentiating gives
+a domain in $B(0,2)$; use Section~\ref{ssec:satellitepair}
+and Schwarz--Pick on the logarithmic disc. If a limit in
+\eqref{eq:subpoly} fails, the single prefix in the proof of
+Corollary~\ref{cor:subpoly} makes the corresponding test apply
+infinitely often. These steps are records since eventually
+$p>n$ in that plane.
+
+\paragraph{Linear jumps using only the uniform disc and the ray inequality.}
+Suppose $p\ge\epsilon n_j$ infinitely often for some $\epsilon>0$.
+Choose a fixed prefix of period $P$ with $\epsilon P>1$ and
+$\exp(2\log 2/(\epsilon P))-1\le R_*/2$. In this straightening
+$n'=n_j/P$ and $p>n'$, so the selected steps are strict records.
+The same logarithm estimate gives on the whole child copy
+\[
+       |w-\xi|\le \exp(2n'\log 2/p)-1\le R_*/2 .
+\]
+Theorem~\ref{thm:uniformdisc} suffices for the extension.
+In both tests take diameter endpoints in the chosen plane;
+only shrinking is transferred back by Lemma~\ref{lem:fixedprefix}.
+
+\paragraph{Slow records.}
+In the first range of Section~\ref{ssec:chartinputs} the
+argument stops at Theorem~\ref{thm:tworanges}. For example,
+to see why the other range matters, take
+$q_j=(j+1)^2+1$, $t_j=(-1)^j(j+1)/q_j$. These fractions
+are reduced, every $j\ge2$ is a strict record, and
+$n_j\ge (j!)^2$. Hence both limits in \eqref{eq:slowrecords}
+hold and $q_j/n_j\to0$. Since $\theta\le1/64$,
+$q_{j-1}>q_j^\theta$ and $|t_j|<q_j^{-\theta}$ eventually.
+Theorem~\ref{thm:smallrecord} applies with either sign.
+
+\paragraph{An alternative using Jaswal's charts \stD.}
+Here is a second derivation of \eqref{eq:recordchart}, independent
+of Appendices~\ref{sec:satellite}--\ref{sec:barrier}. The parent
+is satellite since $j\ge2$. Take $R_*=\kappa/2$ with $\kappa$
+from \cite[v2, Theorem 2.1]{JasS}, which gives the extension
+to $B(0,1+\kappa)$. Take $\theta$ from \cite[v2, \S13.1]{JasS},
+independently of the exponent in our proof. All earlier denominators
+are strictly below $p$. If $q_{j-1}<p^\theta$ or
+$|t_j|>p^{-\theta}$, the whole-copy argument of
+\cite[v2, \S13.2, pp.~63--64]{JasS} gives
+$|w-\xi|<p^{-1/4}/2$. Otherwise
+\cite[v2, (22.1), \S22.2]{JasS} gives
+$|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ throughout the copy,
+up to conjugation, and $|1-\xi|\le2\pi p^{-\theta}$.
+In both cases $\max_{N_j}|w-\xi|\to0$, giving
+\eqref{eq:recordchart}. Even the smaller radii $R_j=p^{-\theta/4}$
+work since $\max_{N_j}|w-\xi|=o(R_j)$. Thus the same two-point
+proof applies without invoking either diameter theorem.
+
+\subsection{Sources and organization}
+\paragraph{Methods and logical inputs.}
+The satellite appendices follow Jaswal's strategy:
+the two transversality regimes of \cite[\S\S2--7]{JasN},
+then the multiplier chart, the loop around a little filled
+Julia set and the barrier formed by a sibling ray
+\cite[Appendix A and \S\S3--22]{JasS}. We give the arguments
+here. Theorem~\ref{thm:direct} uses the primitive comparison
+from~\cite{JasP}; Theorem~\ref{thm:citedmlc} uses the size
+bounds from~\cite{JasP,JasS}. Neither uses the formalization
+in~\cite{Kur26}.
+
+For the proposed primitive replacement compare the walks,
+amplification and marked returns of \cite[\S\S3--4,6--10]{JasP}.
+Proposition~\ref{prop:markedschwarz} would suffice in
+Section~\ref{ssec:chartinputs} with its own absolute $K$;
+Theorem~\ref{thm:primitivesize} is unnecessary.
+The primitive argument uses the covering estimate in
+Appendix~\ref{sec:covering}, the annular geometry of
+Appendix~\ref{sec:dichotomy} and the steady cut in
+Appendix~\ref{sec:sides}. Appendix~\ref{sec:backwards}
+traces the dependencies starting from the conclusion.
+
+\paragraph{Conventions for the appendices.}
+An absolute constant is independent of all parameters; $C(x,y)$
+depends only on $x,y$ and may change from line to line. We use
+one-dimensional Hausdorff measure $\Hm$ on plane curves and
+write $\Hp=\{\Imm z>0\}$. A compact set in $\C$ is \emph{full}
+if its complement is connected. Write
+$E(u)=\int_\C|\nabla u|^2\,dx\,dy$ for the Dirichlet integral
+and $G_c$ for the Green function of $f_c$, with
+$G_c(f_c(z))=2G_c(z)$ and $K_c=\{G_c=0\}$.
+
+\paragraph{Locating earlier results.}
+The reduction by rays and the fiber criterion are in Appendices
+\ref{sec:reduction} and~\ref{sec:fibers}. For the area rates,
+first-passage test, center count and alternative satellite
+estimates of version 174 see Appendices~\ref{app:sizes},
+\ref{app:primitive}, \ref{sec:parameter} and~\ref{app:satellite}.
+Sections 3--14 of version 172 are Appendices~\ref{sec:widths}
+through~\ref{sec:series}; results 15.9--15.43 appear in
+Appendix~\ref{app:lifts}. Sections 16--18 are now Appendices
+\ref{sec:imeans}--\ref{sec:blocks}, except for the area tests.
+Appendix~\ref{app:charts} collects the smaller multiplier charts.
+
+\subsection{Partial results for primitive and satellite types}\label{ssec:literature}
+For primitive renormalizations, results cover bounded combinatorics~\cite{Kahn06},
+the decoration and molecule conditions~\cite{KL08}, elephant eyes with
+$p=q+O(1)$~\cite{KL26}, and parabolically bounded prime primitive types~\cite{KKL26} (see the dependency noted in Section~\ref{ssec:transfer}).
+Dudko and Lyubich~\cite{DL23} cover bounded type, including satellite
+nests with bounded denominators. For the unbounded satellite case and
+the neighbourhood of the main molecule see the questions in
+\cite[Problems 4.3 and 4.4]{Dud25}. Levin~\cite[Theorem 1(2)]{Lev11}
+gives a sufficient growth condition involving the accumulated period.
+Our gap theorem (Theorem~\ref{thm:gap}) applies to sufficiently large
+jumps of puzzle periods of either type, with an implicit threshold.
+
+\paragraph{An independent satellite estimate.}
+For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets. Theorem~\ref{thm:fibercases} transfers shrinking through the fiber without asserting a rate for copies by rays.
+
+This estimate distinguishes growth relative to the preceding denominator from growth relative to the whole period. For example take $d_{j+1}=d_j^2$ and $N_j=d_1\cdots d_{j-1}$. Then $N_j=d_j/d_1$, so $\log(d_j)/N_j\to0$. Thus the exponential test of~\cite[Theorem 1(2)]{Lev11} misses this sequence. Neither that test nor the one-entry case above treats $d_j=j+2$, but \cite[Theorem A]{Red26} does, after a fixed tuning. Appendix~\ref{app:satellite} uses two of the finite comparisons from that paper also for sequences returning infinitely often to a bounded denominator.
+
+\subsection{The route through the necklace statement (NS)}
+Fix a parameter $c$. The aim is to find arbitrarily small copies
+at this one parameter. Theorem~\ref{thm:gap} already handles large
+gaps between puzzle periods. For the remaining set, the \emph{core},
+Theorem~\ref{thm:seriescriterion} allows a summable selection of
+copies by rays. Theorem~\ref{thm:corefibers} gives a different form
+of the same problem: prove that the fiber $F(c)$ is a point.
+Proposition~\ref{prop:transfer} lets us use the geometry of
+classical copies for this last step. In particular we need no
+rate of comparison between classical and puzzle periods.
+
+\subsection{Widths and series}
+\emph{Reduction} (Section~\ref{sec:reduction}). MLC is equivalent to the statement that at every infinitely renormalizable parameter outside a set where local connectivity is already proved there are nested rings around small copies whose moduli have a divergent sum. This is formalized. It splits MLC into two links: the parameters of bounded type, and the others.
+
+\emph{Bounded types.} The paper of Dudko and Lyubich~\cite{DL23} proves a priori bounds for all bounded types. Its argument has this form. Let $w_n$ be the width of the complement of the small Julia sets of the level $n$, seen from one of them. If $w_n$ is large, then
+\begin{equation}\label{eq:alternatives}
+w_{n-N}\ge2w_n\qquad\text{or}\qquad w_{n-1}\ge Cw_n\qquad\text{or}\qquad w_{n+1}\ge Cw_n,
+\end{equation}
+where $C$ is as large as we like and $N$ depends on $C$. But $w_n$ grows at most like $\Delta^n$ with a constant $\Delta$ of the type. For $C>\Delta$ this implies that $w_n$ is bounded (Theorem~\ref{thm:record}).
+
+The parts are: the calculus of widths (Sections~\ref{sec:widths}--\ref{sec:holes}); the Covering Lemma (Section~\ref{sec:covering}); the Wave Lemma (Section~\ref{sec:waves}); the growth (Section~\ref{sec:growth}); the position of the wide arcs (Sections~\ref{sec:visits}--\ref{sec:stable}); the first two of the alternatives, which we call the dichotomy (Section~\ref{sec:dichotomy}); the last two (Section~\ref{sec:bounds}).
+
+
+\emph{The series test} (Section~\ref{sec:series}). A summable selection
+of diameters at each point of the core is equivalent to MLC. A product
+of relative area losses gives an upper bound for these diameters.
+Proving sufficient growth of the product is a separate geometric problem.
+Section~\ref{ssec:escape_blocks} gives a second estimate using area outside
+$M$. If local connectivity fails, three separated escaping parameters in
+each test domain must take a long time to escape in the precise sense of
+Corollary~\ref{cor:escape_blocks}. For each fixed rational side we
+obtain a summable majorant in Theorem~\ref{thm:individual}. The remaining
+question for this approach is the dependence on the angle in
+Section~\ref{ssec:changing}.
+
+\subsection{Contributions to these approaches}
+To our knowledge the following is not in the literature in this form. We have not made a complete search.
+\begin{enumerate}
+\item The reduction of MLC to rings around copies by rays, with a proof that does not separate primitive and satellite levels, and the shrinking of copies after a large gap in the periods (Theorems~\ref{thm:rings}, \ref{thm:gap}).
+\item The series law for families whose regions overlap (Theorem~\ref{thm:many}), and a thin--thick decomposition for holes in the plane from a greedy choice of small arcs and a bound for graphs without $K_{3,3}$ (Theorems~\ref{thm:disjoint}, \ref{thm:widepair}).
+\item The Quasi-Additivity Law by hyperbolic area (Theorem~\ref{thm:qal}). Drach~\cite{Dra26} expected such a proof.
+\item The Wave Lemma with one estimate of the largest width (Theorem~\ref{thm:wave}).
+\item The count of visits by a recursion over one step, the flower as a subgroup, and the theorem that arcs outside the flowers are narrow (Theorems~\ref{thm:tree}, \ref{thm:subgroup}, \ref{thm:growth}, \ref{thm:narrow}).
+\item The Covering Lemma and the Quasi-Additivity Law in one step for all bushes of a cycle, with an error that is linear in their number (Theorem~\ref{thm:onestep}). It gives the vertical part of a linear amplification with absolute constants (Corollary~\ref{cor:amplify}).
+\item The theorem that vertical arcs settle after $p$ lifts, from the fact that a finite connected graph has a vertex that does not separate it (Theorem~\ref{thm:settle}). In~\cite{DL23,Kahn06} the corresponding step uses the convergence of lifted arcs to external rays or to the Hubbard tree.
+\item One vertical arc for all times at primitive levels (Theorem~\ref{thm:oneside}): the two islands of a piece are on one side of a cut, although the piece may cross it. So at primitive levels neither the convergence of lifted arcs nor their settling is needed; and there the dichotomy needs no diagonals (Proposition~\ref{prop:primitive}).
+\item The return map of a bush is a quadratic-like map between half collars of the bush, by the lemma of Schwarz for the angle (Lemma~\ref{lem:nested}). So the immersed domains of~\cite{Kahn06,DL23} are not needed. For primitive levels of bounded type this gives a short way from the widths of arcs to a priori bounds, by a contraction from level to level (Theorems~\ref{thm:inside}, \ref{thm:boundedprimitive}).
+\item A short proof that the intersection of the copies at a parameter is a point if its points are quasiconformally conjugate (Proposition~\ref{prop:openclosed}). It uses only that $M$ meets the frontier of a parameter piece in finitely many points.
+\item The conservation law inside a flower (Theorem~\ref{thm:supply}, Lemma~\ref{lem:conservation}), which replaces the discussion of expansivity.
+\end{enumerate}
+
+\subsection{Open estimates in the alternative arguments}\label{ssec:missing}
+\paragraph{The rigidity question.}
+For each $c$ in the core we need to show that every $x\in M$
+different from $c$ can be separated from $c$ by a line in the
+sense of Schleicher. Equivalently, $F(c)=\{c\}$.
+Theorem~\ref{thm:fiberidentity} (\stP{} using \stD{} inputs)
+identifies its diameter with the infimum of the diameters of the
+copies by rays at $c$. Theorem~\ref{thm:corefibers} proves the
+equivalence with MLC. The assertion for every core parameter in
+\eqref{eq:corefibers} remains open in this proof. Theorem~\ref{thm:fibercases} covers bounded classical combinatorics and two growth conditions from the literature, including finite tunings. Corollary~\ref{cor:fiberqc} describes the obstruction on a single impression.
+
+The approach in Appendix~\ref{app:lifts} seeks to rule out the obstruction in
+Corollary~\ref{cor:fiberqc}. If a core fiber is nontrivial, a
+single irrational impression in it contains uncountably many
+pairwise non-quasiconformally-conjugate parameters with the same
+rational ray landing pattern. It would suffice to find just two
+distinct quasiconformally conjugate parameters in each such
+nondegenerate impression. Theorem~\ref{thm:finiteimpression}
+constructs lifts to every finite depth for all pairs. Theorem~\ref{thm:sobrigid}
+gives a shorter target. For separated pairs in the impression,
+possibly varying with depth, it suffices to extend the exterior
+conjugacies down to heights tending to zero with uniformly bounded
+Sobolev energy of one fixed exponent $1<p\le2$. No intermediate
+lifts are required. For the lift construction at $p=2$ this asks
+only for a bounded first moment of inverse dilatation
+(Corollary~\ref{cor:firstmoment}). We have no such upper bound
+in the remaining cases. For a limiting source of zero area,
+Green's formula forces these energies to diverge at fixed
+separation. Section~\ref{ssec:pairedpuzzles} instead works directly
+on paired puzzle boundaries. Proposition~\ref{prop:coregraph}
+verifies postcritical separation for the defining graphs.
+Corollary~\ref{cor:criticalfaces} isolates the
+contribution from repeated critical visits.
+Theorem~\ref{thm:firstcharge} sums the first landing branches
+on a single critical face. By Theorem~\ref{thm:onefaceextension}
+it suffices to fill just that face with uniformly bounded
+dilatation and the prescribed boundary values along a sequence
+of separated pairs at increasing depths.
+Lemma~\ref{lem:fixedfill} gives a starting map and
+Theorem~\ref{thm:returncorrection} transports it by correcting
+one critical value per return. Theorem~\ref{thm:orbitgap}
+bounds the spacing of localized corrections along each orbit.
+Bounded hyperbolic discrepancies would give sublinear growth
+of log dilatation. Such a discrepancy bound remains open.
+
+For a fixed defining graph Theorem~\ref{thm:landingdensity}
+extends the first landing branches to a common larger domain
+and bounds the sum of their squared derivatives independently
+of depth. By Corollary~\ref{cor:localfaceenergy} it now suffices
+to bound the integral of $\|DH\|_{\rm op}^p$ on the critical
+face alone for some fixed $1<p\le2$ and separated pairs at
+unbounded depths. At $p=2$ formula~\eqref{eq:signedvisits}
+tracks signed changes of distortion, and
+Propositions~\ref{prop:visitmass} and~\ref{prop:terminalhits}
+estimate the mass at the final index and in a terminal block.
+Proposition~\ref{prop:visitchains} includes earlier distortion
+through chains of close returns. With smaller supports, two
+successive visits force a fixed loss of conformal radius.
+For discrepancies at most $1/640$ this gives vanishing energy
+on the terminal block (Theorem~\ref{thm:smallvisits}).
+Proposition~\ref{prop:orbitarray} determines the discrepancies
+from two orbits on a connected parameter set. The remaining
+question is whether the sum $D_m(x)$ of one maximum per radius
+scale in Section~\ref{ssec:orbitarray} stays bounded along
+$m\to\infty$ for some $x$ a fixed positive distance from $y$.
+This would bound the full dilatation by
+Corollary~\ref{cor:scalevisits}. Both the smallness assumption
+and the bound on the sum remain open, as does the full energy
+bound, including when both filled sets have area zero.
+
+\paragraph{Scope of the satellite estimates.}
+The tests at the end of Section~\ref{sec:blocks} concern classical
+satellite steps. Theorem~\ref{thm:attractingside} controls all
+derivative orders on a disc where the log multiplier continues
+and the selected cycle is attracting only in the parent component.
+These derivative tests alone give no lower bound for the sizes
+of the discs relative to the children across all itineraries.
+For purely satellite nests, Section~\ref{ssec:chartinputs}
+instead localizes the whole copy at large records. The rotations
+$1/20,1/21,\ldots$ serve as a test of the alternative methods:
+their shrinking already follows from \cite[Theorem A]{Red26}
+after a fixed tuning.
+
+\paragraph{Other geometric criteria.}
+Section~\ref{ssec:segment} asks whether a prescribed transverse
+segment can be covered by escape tests and exclusions from closed
+parameter pieces at selected changes of type. This remains open.
+Theorem~\ref{thm:segment} gives the equivalence with MLC. Individual
+ray excursions are unrestricted. Proposition~\ref{prop:strip}
+requires just one gap in the transverse projection at each step.
+Existence of such gaps is open. For a fixed parent of period two, Theorem~\ref{thm:phaseanswer}
+settles the local phase estimate in both directions using
+\cite[Theorem 1.4]{Kap4}. Proposition~\ref{prop:relativeparents}
+allows varying satellite parents at fixed depth under the stated
+restrictions. For the prescribed rotations $1/20,1/21,\ldots$,
+Theorem~\ref{thm:restart} bounds the intersection after removing
+a prefix. This estimate alone gives no quantitative control
+of the varying inverse tunings in \eqref{eq:restart}.
+Corollary~\ref{cor:finiteexpansion}
+gives an alternative using only finite words.
+Proposition~\ref{prop:endblock} permits cancellation inside blocks
+of classical tunings with selected satellite entries. The comparison
+of their endpoints in \eqref{eq:endblock} remains open.
+The displacement criterion of
+Theorem~\ref{thm:signed} is an alternative.
+
+\paragraph{A harmonic measure test.}
+Section~\ref{sec:imeans} recovers each full impression from the
+supports of landing distributions on shrinking arcs (\stP{}).
+Theorem~\ref{thm:implocal} gives an exponential upper bound using
+\cite{Mar}. To conclude by Corollary~\ref{cor:implower} we still
+need the lower estimate on positive pair probabilities expressed
+in \eqref{eq:implower}. A sufficient alternative is the adaptive
+bound \eqref{eq:adaptive}. Lemma~\ref{lem:twopoints} gives a lower
+bound in terms of hyperbolic distances. Their control in
+Corollary~\ref{cor:hyperpair} remains open at the exceptional angles.
+Theorem~\ref{thm:costenergy} (\stP{}) gives a separate series test
+using only the areas of exterior bands and a maximal inequality.
+The divergence in \eqref{eq:costseries} would suffice and remains
+unproved for the remaining angles. Section~\ref{sec:tests} shows that the
+series can converge at a locally connected cusp.
+Corollary~\ref{cor:ratetransfer} compares the probability and
+distance formulations at a hypothetical nondegenerate impression.
+The missing dynamical estimate is not supplied by that comparison.
+
+\paragraph{Logarithmic sums.}
+Theorem~\ref{thm:blockratio} gives a limiting contraction on each
+fixed rational side. For the test in Proposition~\ref{prop:logblocks}
+we still need, on suitable domains at each core parameter, vanishing
+of the largest retained block and a uniform bound for the logarithmic
+sum over retained blocks on each side. The weaker double logarithm
+in Proposition~\ref{prop:doubleblocks} also suffices. Another option
+is to prove the count estimate \eqref{eq:blockcount} together with
+vanishing of the largest block.
+Theorem~\ref{thm:excess} gives an equivalent test for vanishing of the
+side tail using a single excess sum. Its vanishing remains open.
+Sufficient alternatives include \eqref{eq:excessmajorant}, the rank
+test \eqref{eq:ranktest} and the count test \eqref{eq:logrank}.
+At the borderline logarithmic exponent, \eqref{eq:criticalrank}
+allows polynomial growth of the rank constant in the reciprocal
+square sum. Uniform control of the intermediate counts is open.
+Theorem~\ref{thm:phaseprofile} gives the limiting cancellation after
+grouping by the full period on fixed periodic rays. A sufficient
+bound on the number of exceptions in Corollary~\ref{cor:returncount}
+remains open for moving sides. Theorem~\ref{thm:markpacking}
+bypasses the product $J E_q$ by summing areas over copies.
+For Corollary~\ref{cor:packingmlc} the missing input is the
+simultaneous choice of domains with the angle bounds of
+Lemma~\ref{lem:denpacking} and the count bound \eqref{eq:markgrowth}.
+Alternatively, Theorem~\ref{thm:newmarks} removes the angle conditions
+by discarding contributions controlled by earlier rays. The open
+step is divergence in \eqref{eq:newmarks} for one recursive selection
+at each remaining core parameter. Theorem~\ref{thm:effective}
+allows the weaker divergence condition \eqref{eq:effective}, which
+is also open.
+
+\paragraph{The series approach for all types.}
+\stL{} Theorem~\ref{thm:seriescriterion} reduces MLC to finding copies
+with summable diameters at each point of the core. The estimates on
+escaping triples and disjoint blocks are also formalized for domains
+with the stated geometric properties. The choice of such a domain
+from a puzzle piece is on paper.
+
+\stP{} Corollary~\ref{cor:changing} gives a sufficient condition.
+To use this condition, for each fixed core parameter $c$ we need copies at $c$
+of periods $q_j\to\infty$ and associated test domains $U_j$ such that
+\[
+ \liminf_j B(U_j,q_j)\min\{1/(q_j-1),E_{q_j}\}=0 .
+\]
+This is the open assertion in \eqref{eq:movingtarget}. The maximum
+in $B$ includes every side of the same domain and every $k\ge q_j$.
+A bound for each fixed angle, even with summable tails, gives no
+uniform control on changing side sets. The finite computations in
+Section~\ref{ssec:samples} locate peaks beyond the short window.
+
+Lemma~\ref{lem:firstmiddle} and Corollary~\ref{cor:firstsector}
+treat initial satellite wakes. Proposition~\ref{prop:firsttail}
+states separately what the two transit identifications would give
+on their bounding rays. These estimates concern different first
+wakes as $q$ varies. We need estimates along one sequence at $c$,
+including the dependence on earlier periods and on the additional
+angles cut out by the graph. Proving \eqref{eq:movingtarget} at
+every core parameter would complete the paper argument directly by
+Corollary~\ref{cor:changing}. The following tasks belong to a
+separate approach.
+
+\paragraph{The approach through widths and rings.}
+\begin{enumerate}
+\item[(M1)] At satellite levels prove the accessibility hypothesis
+of Theorem~\ref{thm:dichotomy} for the retained wide classes.
+Proposition~\ref{prop:blocked} explains why invariance alone does
+not supply the vertical arcs. The primitive bounds in
+Theorem~\ref{thm:boundedprimitive} are \stL.
+\item[(M2)] Adapt the pull-off argument of
+\cite[Theorem 6.1]{DL23} to our setting. This requires control of
+turns in the annular covers and the position of the petal sides
+in Statement~\ref{hyp:petals}.
+\item[(M3)] Establish the uniform first-level bound and separation
+of Statement~\ref{hyp:tame} through successive straightenings.
+\item[(M4)] Deduce quasiconformal conjugacy from bounds on the bush
+widths as in Statement~\ref{hyp:transfer}. The primitive case and
+bounded gaps between primitive levels are treated on paper in
+Theorem~\ref{thm:primitivelc} and Corollary~\ref{cor:boundedgaps}.
+Arbitrarily long runs of satellite levels remain.
+\item[(M5)] For unbounded types in the core prove the ring condition
+\textup{(U)} of Theorem~\ref{thm:rings}. An alternative sufficient
+estimate is growth of the product in \eqref{eq:seriesgap}.
+\end{enumerate}

@@ -1,0 +1,114 @@
+\section{The Covering Lemma and the Quasi-Additivity Law}\label{sec:covering}
+Both are due to Kahn and Lyubich~\cite{KL05,KL09}. The proof of the first follows Drach~\cite{Dra26}, with test functions in place of harmonic functions; the proof of the second by the same method seems to be new.
+
+\subsection{Test functions}
+A \emph{test function} in an open set $U$ is a $C^1$ function $h\colon\C\to[0,1]$ with compact support in $U$. For $\Lambda\subset U$ let
+\[\capa(\Lambda,U)=\inf\{E(h):h\text{ a test function in }U,\ h=1\text{ on }\Lambda\}.\]
+This is the width of the family of arcs from $\Lambda$ to $\partial U$, if $\Lambda$ is a continuum and $U$ a disc. In $\Hp$ we have the hyperbolic area $dA=y^{-2}dx\,dy$ and the hyperbolic length $|dz|/y$.
+\begin{lemma}[Hardy, \stL{} \lean{hardy}, \lean{area_le_energy}]\label{lem:hardy}
+For a test function $v$ in $\Hp$ one has $\int v^2y^{-2}\,dx\,dy\le4E(v)$. So $A(\{v\ge t\})\le4E(v)/t^2$.
+\end{lemma}
+\begin{proof}
+For fixed $x$, $\int_0^\infty v^2y^{-2}dy=\int_0^\infty2vv_yy^{-1}dy\le2\bigl(\int v^2y^{-2}\bigr)^{1/2}\bigl(\int v_y^2\bigr)^{1/2}$.
+\end{proof}
+\begin{lemma}[Short levels, \stL{} \lean{exists_ring}]\label{lem:ring}
+There is an absolute constant $C$: if $u$ is a $C^1$ function with compact support in $\Hp$, $0\le a<b$, and $u\ge b$ on a connected set $\Lambda$, then
+\[\capa(\Lambda,\Hp)\le C\Bigl(1+\frac1{b-a}\int_{\{a<u<b\}}\frac{|\nabla u|}y\,dx\,dy\Bigr).\]
+\end{lemma}
+\begin{proof}
+By the coarea formula the integral divided by $b-a$ is the mean over $t\in(a,b)$ of the hyperbolic length of $\{u=t\}$. Take a level $t$ whose length $\ell$ is at most the mean. Let $O$ be the component of $\{u>t\}$ that contains $\Lambda$, and $\hat O$ the union of $\bar O$ and the bounded components of its complement. The boundary of $\hat O$ is connected and lies in $\{u=t\}$, so it is covered by at most $C(1+\ell)$ hyperbolic discs of radius $1$. Let $h=1$ on $\hat O$, and outside let $h$ be a smooth function of $\sum_k\varphi_k$, where $\varphi_k$ are bump functions of these discs, equal to $1$ on the discs of radius $1$ and $0$ off the discs of radius $2$. The energy of a bump function is an absolute constant, and a point is in at most $C$ of the discs of radius $2$, if the centres are chosen at distances at least $1/2$. So $E(h)\le C(1+\ell)$.
+
+In Lean the level sets are not used as curves: that few discs meet the boundary of $O$ is derived from the values of $u$ on the circles around a disc.
+\end{proof}
+
+\subsection{The Covering Lemma}
+\begin{lemma}[\stL{} \lean{area_gain}, \lean{area_le_of_multiplicity}]\label{lem:gain}
+Let $f(z)=az+b-\sum_{j=1}^n\frac{c_j}{z-\xi_j}$ with $a,c_j\ge0$, not all zero, and $b,\xi_j\in\R$. If $f$ takes every value at most $d$ times on an open set $U\subset\Hp$ and $X\subset U$, $f(X)\subset X'$, then $A(X)\le d\,A(X')+2\pi(n+1)^2$.
+\end{lemma}
+\begin{proof}
+$f$ maps $\Hp$ into $\Hp$, and $\Imm f/\Imm z=a+\sum c_j|z-\xi_j|^{-2}=:P$. Let $g_0=\sqrt a$, $g_j=\sqrt{c_j}/(z-\xi_j)$. Then $P=\sum|g_k|^2$ and $f'=\sum g_k^2$. By Lagrange's identity $P^2-|\sum g_k^2|^2=\sum_{k<l}4\bigl(\Imm(g_k\bar g_l)\bigr)^2$. So
+\[\frac1{y^2}-\frac{|f'|^2}{(\Imm f)^2}=\frac{P^2-|f'|^2}{y^2P^2}\le\sum_{k<l}\frac{4\,(\Imm g_k\bar g_l)^2}{y^2(|g_k|^2+|g_l|^2)^2}.\]
+Let $w=g_k/g_l$. Then $w$ is a real Möbius function of $z$, and the summand is $\frac{4|w'|^2}{(1+|w|^2)^2}$ up to a factor at most $1$, because $|\Imm w|=y|w'|$. This is the spherical area density of the half plane, whose integral is at most $2\pi$. There are at most $n(n+1)/2$ pairs. The rest is the area formula: $\int_X\frac{|f'|^2}{(\Imm f)^2}\le d\,A(X')$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{covering}]\label{thm:cov}
+Let $f$ be as in the lemma. Let $\Lambda\subset\Lambda'\subset\Hp$, $\Lambda$ connected, $\Lambda'$ open, and let $f$ take every value at most $d$ times on $\Lambda'$. Let $v,\beta$ be test functions in $\Hp$ that are $1$ on $f(\Lambda)$, such that $\Lambda'\cap f^{-1}(\supp\beta)$ is compact. Then
+\[\capa(\Lambda,\Hp)\le C\Bigl(1+d\sqrt{(E(v)+E(\beta))\,(E(v)+(n+1)^2)}\Bigr)\]
+with an absolute constant $C$.
+\end{theorem}
+\begin{proof}
+Let $u=(\beta v)\circ f$ on $\Lambda'$ and $u=0$ elsewhere. This is a $C^1$ function with compact support, because $\Lambda'\cap f^{-1}(\supp\beta)$ is compact; $u=1$ on $\Lambda$; and $E(u)\le d\,E(\beta v)\le2d(E(\beta)+E(v))$. The set $X=\{u>1/2\}$ is mapped into $\{v\ge1/2\}$, whose area is at most $16E(v)$. So $A(X)\le16d\,E(v)+2\pi(n+1)^2$ by Lemma~\ref{lem:gain}. By Cauchy and Schwarz $\int_{1/2<u<1}|\nabla u|y^{-1}\le E(u)^{1/2}A(X)^{1/2}$. Apply Lemma~\ref{lem:ring} with $a=1/2$, $b=1$.
+\end{proof}
+The degree of $f$ is only in the additive term $(n+1)^2$, and the factor is the local degree $d$. This is the point of the Covering Lemma.
+\begin{theorem}[Covering Lemma, \stL{} \lean{covering_proper}]\label{thm:covproper}
+Let $U,V$ be domains conformal to the disc and $f\colon U\to V$ a proper holomorphic map with at most $D$ points in a fibre. Let $\Lambda\subset\Lambda'\subset U$ with $\Lambda$ connected and $\Lambda'$ open, let $f$ have at most $d$ points over every value on $\Lambda'$, and let $v$, $\beta$ be test functions in $V$ that are $1$ on $f(\Lambda)$, with $\Lambda'\cap f^{-1}(\supp\beta)$ compact. Let $X=\capa(\Lambda,U)$, $\eta>0$ and $E(v)\le E(\beta)\le X/\eta$. If $X\ge C$ and $X\ge Cd^2(D+1)^2/\eta$, then
+\[X\le\frac{C\,d^2}\eta\,E(v).\]
+\end{theorem}
+\begin{proof}
+In coordinates of $U$ and $V$ in $\Hp$ the map is a proper holomorphic self-map of $\Hp$, that is a finite Blaschke product in the disc, and it has the form of Lemma~\ref{lem:gain} with $n\le D$: a finite Blaschke product is a rational function that is real on $\R$, and the residues at its real poles have one sign because $\Imm f>0$ in $\Hp$. Theorem~\ref{thm:cov} gives $X\le C(1+d\sqrt{\frac{2X}\eta(E(v)+(D+1)^2)})$. For large $X$ this is $X\le\frac{C'd^2}\eta(E(v)+(D+1)^2)$, and the last term is absorbed on the left.
+\end{proof}
+
+\subsection{The Quasi-Additivity Law}
+Let $A_1,\dots,A_N\subset\Hp$ be disjoint connected sets, not empty; let $v$ be a test function that is $1$ on all of them, and $b_j$ one that is $1$ on $A_j$ and $0$ on the other sets.
+\begin{theorem}[\stL{} \lean{quasi_additivity}]\label{thm:qal}
+There is an absolute constant $C$ with
+\[\sum_j\capa(A_j,\Hp)\le C\Bigl(N+\sqrt{E(v)\bigl(E(v)+\textstyle\sum_jE(b_j)\bigr)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $s=\sum_kb_k^2$ and $\psi_j=\frac{2b_j^2}{1+s}$. On $A_j$ we have $b_j=1$ and $b_k=0$ for $k\ne j$, so $\psi_j=1$. For $j\ne k$, $\psi_j+\psi_k\le\frac{2s}{1+s}<2$; more precisely, if $\psi_j>3/4$ and $\psi_k>3/4$ then $b_j^2+b_k^2>\frac34(1+s)\ge\frac34(1+b_j^2+b_k^2)$, so $b_j^2+b_k^2>3$, which is impossible as $b_j,b_k\le1$. So the sets $\{\psi_j>3/4\}$ are disjoint. Next,
+\[\nabla\psi_j=\frac{4b_j\nabla b_j}{1+s}-\frac{4b_j^2\sum_kb_k\nabla b_k}{(1+s)^2},\qquad\sum_j|\nabla\psi_j|^2\le64\sum_k|\nabla b_k|^2,\]
+where in the second term one uses $|\sum_kb_k\nabla b_k|^2\le s\sum|\nabla b_k|^2$ and $\sum_jb_j^4\le s^2$.
+
+Put $u_j=\psi_jv$. The sets $X_j=\{u_j>3/4\}$ are disjoint and lie in $\{v\ge1/2\}$, so $\sum_jA(X_j)\le16E(v)$. Moreover $|\nabla u_j|^2\le2|\nabla\psi_j|^2+2\cdot4|\nabla v|^2$ on $X_j$, so $\sum_j\int_{X_j}|\nabla u_j|^2\le C(E(v)+\sum E(b_j))$. By Cauchy and Schwarz over all $j$ together,
+\[\sum_j\int_{X_j}\frac{|\nabla u_j|}y\le\Bigl(\sum_jA(X_j)\Bigr)^{1/2}\Bigl(\sum_j\int_{X_j}|\nabla u_j|^2\Bigr)^{1/2}.\]
+Apply Lemma~\ref{lem:ring} with $a=3/4$, $b=1$ to every $u_j$ and add.
+\end{proof}
+\begin{corollary}[\stL{} \lean{quasi_additivity_domain}]\label{cor:qal}
+Let $V$ be conformal to the disc, $A_j\subset V$ as above, $Y=\sum_j\capa(A_j,V)$, $X=\capa(\bigcup A_j,V)$, and let there be test functions $b_j$ in $V$, $1$ on $A_j$ and $0$ on the others, with $\sum E(b_j)\le\xi Y$. Then $Y\le CN$ or $Y\le C(1+\xi)X$.
+\end{corollary}
+\begin{proof}
+Everything is conformally invariant. If $Y>2CN$, the theorem gives $Y^2\le4C^2X(X+\xi Y)$. If $X\ge Y$ we are done, and otherwise $Y^2\le4C^2(1+\xi)XY$.
+\end{proof}
+In the original law the error depends on the topology of the islands in a way that is not made explicit. Here it is $CN$.
+
+\subsection{Both laws in one step}\label{ssec:onestep}
+In Theorem~\ref{thm:covproper} the capacity has to be large with respect to the degree $D$ of the whole map, and $D=2^m$ for an iterate. If all bushes of a cycle are treated at the same time, and the iterate is taken one step after the other, the additional area is shared between them, and the error is linear in the number of the bushes. Let $A_V$ be the hyperbolic area of a domain $V$ conformal to the disc.
+\begin{lemma}[One step, \stL{} \lean{area_step}, \lean{hasGain_ratMap}]\label{lem:areastep}
+Let $f\colon V'\to V$ be proper holomorphic of degree at most $2$ between domains conformal to the disc. Let $X_1,\dots,X_n\subset V'$ be disjoint Borel sets in open sets on which $f$ takes every value at most $d_i$ times, $f(X_i)\subset F_i$, and let $0\le c_i\le B$. Then
+\[\sum_ic_iA_{V'}(X_i)\le\sum_ic_id_iA_V(F_i)+57B .\]
+\end{lemma}
+\begin{proof}
+By the proof of Lemma~\ref{lem:gain} the hyperbolic density of $V'$ is the pull-back of that of $V$ plus a function whose integral over all of $V'$ is at most $2\pi(2+1)^2<57$. The sets $X_i$ are disjoint, so this integral is used only once.
+\end{proof}
+
+Let $g\colon D_1\to D_0$ be a quadratic-like map, $D_t=g^{-t}(D_0)$, and $C_a$, $a\in\Z/p$, disjoint compact connected full sets with $g(C_a)=C_{a+1}$, whose union $\mathcal C$ contains the critical orbit, $0\in C_0$. Let $B_a\supset C_a$ be disjoint discs in $D_0$, and
+\[w=\max_a\capa(C_a,B_a),\qquad W=\capa(\mathcal C,D_0).\]
+\begin{theorem}[\stL{} \lean{exists_tests_domains}]\label{thm:onestep}
+There is an absolute constant $C$ such that for all $L\ge1$ and $m\le Lp$
+\[\sum_{a\in\Z/p}\capa(C_a,D_m)\le C\Bigl(p+2^{L}\sqrt{(W+Lp)\,(W+pw)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $v$ be a test function in $D_0$, $1$ on $\mathcal C$, with $E(v)\le2W$, and $\beta_a$ one in $B_a$, $1$ on $C_a$, with $E(\beta_a)\le2w$. For $a\in\Z/p$ let $j=a+m$ and let $\Lambda_a$ be the component of $g^{-m}(B_j)$ that contains $C_a$. The critical values of $g^m$ are the points $g^i(0)$, $1\le i\le m$. They are in $\mathcal C$, so those in $B_j$ are in $C_j$, and $g^m\colon\Lambda_a\to B_j$ is proper of degree $2$ to the power of the number of the $0\le i<m$ with $a+i\equiv0$. This is at most $d=2^{L+1}$. The $\Lambda_a$ are disjoint for different $a$, because the $B_j$ are.
+
+Let $u_a=(\beta_jv)\circ g^m$ on $\Lambda_a$ and $0$ elsewhere. It is a test function in $D_m$, and $u_a=1$ on $C_a$. As the $B_j$ are disjoint,
+\[\sum_aE(u_a)\le d\sum_jE(\beta_jv)\le2d\sum_j\Bigl(E(\beta_j)+\int_{B_j}|\nabla v|^2\Bigr)\le4d\,(pw+W).\]
+Let $X_a=\{u_a>1/2\}$ and $F_j=\{\beta_jv>1/2\}$. Then $g^m(X_a)\subset F_j$, the sets $F_j$ are disjoint, and they are in $\{v>1/2\}$, a set of area at most $16E(v)\le32W$ by Lemma~\ref{lem:hardy}. For $0\le i\le m$ let $X_a^i\subset g^i(\Lambda_a)\subset D_{m-i}$ be the set of the points that $g^{m-i}$ maps into $F_j$, so $X_a^0=X_a$. For fixed $i$ these sets are disjoint. Apply Lemma~\ref{lem:areastep} to $g\colon D_{m-i}\to D_{m-i-1}$ for $i=0,1,\dots,m-1$, with the product of the degrees of the steps before as $c_a$; this is at most $d$. The result is
+\[\sum_aA_{D_m}(X_a)\le d\sum_jA_{D_0}(F_j)+57\,dm\le d\,(32W+57Lp).\]
+Now apply Lemma~\ref{lem:ring} in $D_m\cong\Hp$ to every $u_a$ with the levels $1/2$ and $1$, add, and use the inequality of Cauchy and Schwarz for all $a$ together:
+\begin{align*}
+\sum_a\capa(C_a,D_m)&\le C\Bigl(p+\bigl(\textstyle\sum_aA_{D_m}(X_a)\bigr)^{1/2}\bigl(\sum_aE(u_a)\bigr)^{1/2}\Bigr)\\
+&\le C'\Bigl(p+d\sqrt{(W+Lp)(W+pw)}\Bigr).\qedhere
+\end{align*}
+\end{proof}
+In Lean the theorem is stated for a sequence of proper maps of degree at most two between domains conformal to the disc, with open pieces on which the maps are proper and the products of the degrees are at most $B$; the conclusion has $E(v)$, $\sum E(\beta_a)$, $m$ and $B$ in place of $2W$, $2pw$, $Lp$ and $2^{L+1}$ (for capacities: \lean{sum_cap_le}). The first paragraph of the proof is formalized for $f_c$.
+\begin{corollary}[Vertical part of linear amplification, \stL{} \lean{amplification_fc}]\label{cor:amplify}
+There is an absolute constant $C$ with the following property. Let $D\subset\C$ be a bounded simply connected domain, $C_a\subset O_a\subset D$, $a\in\Z/p$, where the $O_a$ are disjoint simply connected domains and the $C_a$ are connected with $f_c(C_a)\subset C_{a+1}$ and $f_c^j(0)\in C_j$ for all $j\ge0$. Let $0<\varepsilon\le1$, $\capa(C_a,O_a)<w$ for all $a$, $\capa(\bigcup C_a,D)<W$ and $w\ge C/\varepsilon$. If for some $m$
+\[\sum_a\capa(C_a,f_c^{-m}(D))\ge\varepsilon\,p\,w,\qquad\text{then}\qquad\varepsilon^2\,p\,w\le C\,4^{m/p}\,(W+m).\]
+\end{corollary}
+\begin{proof}
+\emph{The pieces.} Let $O$ be a bounded simply connected domain and $S$ a connected set with $f_c(S)\subset O$. If $c\in O$, then $f_c^{-1}(O)$ is simply connected, since an odd square root of the Riemann map of $O$ is a Riemann map of it. If $c\notin O$, there is a branch of $\sqrt{w-c}$ on $O$ whose image contains $S$, and $f_c$ is injective on this image. So we find a simply connected piece of $f_c^{-1}(O)$ that contains $S$ and on which $f_c$ is proper of degree $2$ or $1$. We start with $O_{a+m}$ and repeat this $m$ times. The degree at the step from $C_{a+k}$ to $C_{a+k+1}$ is $2$ only if the piece around $C_{a+k+1}$ contains $c$; then $f_c^{m-k-1}(c)\in O_{a+m}\cap C_{m-k}$, so $a+k\equiv0$. This happens at most $m/p+1$ times.
+
+\emph{The inequality.} If $W\ge pw$ there is nothing to prove. Otherwise the theorem gives $\varepsilon pw\le C_1(p+2^{m/p+1}\sqrt{2(W+m)pw})$. If $w\ge2C_1/\varepsilon$, the first term on the right is at most half of the left side, so $\varepsilon^2pw\le8C_1^2\,4^{m/p+1}(W+m)$.
+\end{proof}
+So for $m\le Lp$ one has $W\ge c(\varepsilon,L)\,pw-Lp$. The domain $D$ need not satisfy $f_c^{-1}(D)\subset D$. For a quadratic-like map the proof is the same.
+
+Only the linear terms depend on $p$. The other constants are uniform even when the relative periods are unbounded.

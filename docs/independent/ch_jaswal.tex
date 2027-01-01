@@ -1,0 +1,150 @@
+\subsection{A separate proof from cited size estimates}\label{ssec:quoted}
+The earlier proof of MLC is due to Manvir Jaswal
+(\cite[\S\S2--4]{Jas26}; see Section~\ref{ssec:chartinputs}
+for attribution).
+Here we take bounded type first. We use three of his size
+estimates as \stD{} inputs, without invoking his local
+connectivity conclusions. This proof uses neither
+Lemma~\ref{lem:onepairparameter} nor Section~\ref{sec:pair}
+nor any of the subsequent appendices.
+
+\paragraph{Area in one plane.}
+For the copies $M_j$ of Section~\ref{sec:sizes}, or for a nest
+$N_j$ in a single straightened plane, write $D_j$ for the
+diameter of the whole copy and $r_j=|\phi_j'(0)|$, where
+$\phi_j$ maps $\Dd$ conformally onto its main component $H_j$,
+taking zero to the center. As the periods are distinct, the
+components are pairwise disjoint. Integrating $|\phi_j'|^2$
+on concentric discs and using the submean inequality gives
+\begin{equation}\label{eq:vanishingradii}
+  \pi\sum_j r_j^2\le\sum_j\area(H_j)\le\area(M)\le4\pi,
+                    \qquad r_j\longrightarrow0 .
+\end{equation}
+
+\begin{theorem}[Local connectivity from cited estimates, \stP{} using \stD{} inputs]\label{thm:citedmlc}
+The Mandelbrot set $M$ is locally connected.
+\end{theorem}
+\begin{proof}
+Fix $c\in M$. For $f_c$ not infinitely renormalizable use
+Yoccoz's theorem \cite[Theorems I.B and III]{Hub93};
+see also \cite[Theorem 5.4 and the following remark]{SchR}.
+Otherwise take the successive levels of
+Lemma~\ref{lem:classicallevels}. Bounded relative periods
+give local connectivity by \cite[\S2.2.5 and Theorem B]{DL23}.
+There remain two cases.
+
+\emph{Infinitely many primitive copies.}
+By \cite[v3, Theorem 1.1, p.~1]{JasP}, a primitive copy
+with center $a$ and conformal radius $r$ of its main
+component at $a$ lies in $B(a,C_P r)$ for an absolute $C_P$.
+Primitivity there means that the main component is unattached
+at its root, as in Section~\ref{sec:sizes}. Apply the inclusion
+to each such $M_j$ in the original plane, regardless of
+earlier satellite blocks. Then $D_j\le2C_P r_j\to0$
+along these indices by \eqref{eq:vanishingradii}.
+Since $c$ is neither parabolic nor Misiurewicz,
+Lemma~\ref{lem:wakebasis} applies.
+
+\emph{Finitely many primitive copies.}
+Straighten once at the last primitive index, or use the
+identity if there is none. Lemma~\ref{lem:attachment} gives
+a satellite nest from $N_0=M$. Restart the indices here.
+The denominators are unbounded, so there are infinitely
+many strict records $p=q_j$, $j\ge2$, and $p\to\infty$
+along them. Fix $\theta\in(0,1)$ from
+\cite[v2, Theorem 1.2, p.~3]{JasS}, use it also in
+Theorem~1.3 there, and take $p$ above both thresholds.
+Each $N_j$ is attached at $e(t_j)$ and $p>q_i$ for all
+$1\le i<j$, as required. Both estimates use $s_H=r_{j-1}$,
+the conformal radius of the \emph{parent} in this plane.
+\begin{itemize}
+\item If $q_{j-1}<p^\theta$ or $|t_j|>p^{-\theta}$,
+Theorem~1.2 puts $N_j$ in the closed disc about its root
+of radius $p^{-1/5}r_{j-1}$, so $D_j\le2p^{-1/5}r_{j-1}$.
+\item If $q_{j-1}\ge p^\theta$ and $|t_j|\le p^{-\theta}$,
+the diameter conclusion of \cite[v2, Theorem 1.3, p.~3]{JasS}
+gives $D_j\le C_S r_{j-1}/\lfloor p^{\theta/2}\rfloor$.
+\end{itemize}
+These ranges are complementary, including equality. Thus
+$D_j\to0$ along the records by \eqref{eq:vanishingradii}.
+Lemma~\ref{lem:fixedprefix} gives local connectivity at $c$
+in the original plane.
+
+In all cases each component of a relatively open set is a
+neighbourhood of each of its points and hence is open.
+\end{proof}
+
+\subsection{Quantitative consequences}\label{ssec:sums}
+The following area test also allows nonuniform constants.
+It is separate from both proofs of local connectivity.
+
+\begin{lemma}[A subsequence in one plane, \stP]\label{lem:subsequencearea}
+Let $j_s$ increase strictly and let $i_s$ be distinct indices
+of the same nest. If $\sum_s(r_{i_s}/D_{j_s})^2=\infty$,
+then $D_n\to0$.
+\end{lemma}
+\begin{proof}
+All $D_j$ are positive since the copies contain open components.
+Nesting and \eqref{eq:vanishingradii} give, for every $m$,
+\[
+       D_{j_m}^2\sum_{s=1}^m(r_{i_s}/D_{j_s})^2
+           \le \sum_{s=1}^m r_{i_s}^2\le4 .
+\]
+Thus $D_{j_m}\to0$, and monotonicity gives the full limit.
+\end{proof}
+
+\begin{corollary}[Two divergent sums, \stP{} using \stD{} inputs]\label{cor:sizesums}
+In the notation of Section~\ref{ssec:quoted} the following hold.
+\begin{enumerate}
+\item[\textup{(P)}] For the successive copies through an infinitely
+renormalizable parameter with unbounded relative periods and
+infinitely many primitive copies, let $I=\{j\ge1:M_j\text{ is primitive}\}$.
+Then
+\[
+                  \sum_{j\in I}\left(\frac{r_j}{D_j}\right)^2=\infty .
+\]
+\item[\textup{(S)}] For a satellite nest $M=N_0\supset N_1\supset\cdots$
+with unbounded denominators, let $R$ be its strict records.
+Write $D_j=\diam N_j$ and $r_j$ for the conformal radius at the
+center of the main component of $N_j$ in this plane. Then
+\[
+                  \sum_{j\in R}\left(\frac{r_{j-1}}{D_j}\right)^2=\infty .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The bounds in the proof of Theorem~\ref{thm:citedmlc}
+give a fixed positive lower bound on every sufficiently
+late summand in each case.
+\end{proof}
+
+\paragraph{Alternative derivations from the appendices.}
+\textup{(P)} The following alternative is conditional on the
+proposed primitive estimate \stProposed{}. Keep $j\in I$ with
+$P_j\ge3$, omitting at most
+one index by Lemma~\ref{lem:classicallevels}. Apply
+Theorem~\ref{thm:primitivesize} to the \emph{absolute} copy
+$M_j$. Its proof uses the disjoint phases of $f_c^{P_j}$
+throughout that copy (Appendix~\ref{sec:primitivecharge}),
+the count of short walks (Appendix~\ref{sec:shortwalks}) and
+the marked parameter comparison (Appendix~\ref{sec:marked}).
+It gives $D_j\le C_*r_j$ in the original plane with one
+constant for all the preceding satellite blocks. Each retained
+term is at least $C_*^{-2}$, proving \textup{(P)}.
+
+\textup{(S)} For the satellite case \stP{}, the running maximum
+is unbounded, so $R$ is
+infinite and $p=q_j\to\infty$ along $R$. At such a record
+$j\ge2$ the parent $H$ has last denominator $k=q_{j-1}$,
+and \emph{all} denominators from the main cardioid to $H$
+are less than $p$. There is no bound on their product.
+Corollary~\ref{cor:allrecords} uses $r_H=r_{j-1}$ in the
+same plane for every record. With $\theta$ from
+Theorem~\ref{thm:tworanges}, $\sigma=\min(3/4,\theta/2)>0$
+and an absolute $C$ it gives
+\[
+   \left(\frac{r_{j-1}}{D_j}\right)^2
+        \ge C^{-2}q_j^{2\sigma}\longrightarrow\infty
+                  \qquad(j\in R,\ j\to\infty).
+\]
+This proves \textup{(S)}.

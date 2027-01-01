@@ -1,0 +1,699 @@
+\subsection{Summable majorants for individual sides}\label{ssec:individual}
+Write $x_y(t)=Z(t+iy)$ and $R_c(t,y)=\phi_c^{-1}(\exp(t+iy))$
+for the dynamic ray above the critical potential. Angles in this
+subsection are in radians. A rational angle means $y/(2\pi)\in\mathbb Q$.
+For fixed $t>0$ the dynamic point depends holomorphically on $c$ near
+each $c_0\in M$, locally uniformly for $t$ in a compact subinterval
+of $(0,\infty)$. Indeed one starts at large potential and takes finitely
+many unbranched inverse steps. In particular
+\[
+ f_c^\ell(c)=R_c(2^\ell t,2^\ell y)\quad\text{if }c=x_y(t).
+\]
+
+\begin{theorem}[Fixed rational angle, \stP{} using \stD{} inputs]\label{thm:individual}
+For each rational $y$ there is $B_y<\infty$ such that
+\[
+               a_k(y)\le B_y/k^2\qquad(k\ge2).
+\]
+At a strictly preperiodic angle there is a geometric majorant.
+At a periodic angle landing at the root of a primitive component
+one may replace $k^2$ by $k^3$. The constants here depend on the ray.
+\end{theorem}
+\begin{proof}
+It suffices to estimate successive differences. With $h=2^{-k}$,
+$Z$ is univalent on the disc of radius $h/2$ about $h+iy$.
+The image of $h/2+iy$ is outside the image of this open disc, by
+injectivity in the strip of imaginary width $2\pi$ centred at $y$.
+Koebe's quarter theorem and Lemma~\ref{lem:escape_derivative} give
+\begin{equation}\label{eq:ray_difference}
+ a_k(y)\le (8/c_*)\,|x_y(h)-x_y(h/2)|.
+\end{equation}
+We use the rational landing theorem~\cite[Theorem 1.1]{Sch00}.
+
+\emph{Strictly preperiodic angles.}
+Let $c_0$ be the landing parameter. Choose $\ell$ so that
+$\beta=2^\ell y\bmod 2\pi$ is periodic of period $P$ and
+$f_{c_0}^\ell(c_0)=z_0$ is repelling periodic. The dynamic ray of
+angle $\beta$ lands at $z_0$. Continue the repelling point as $z(c)$.
+A local inverse of $f_c^P$ fixing $z(c)$ contracts on a common small
+disc with constant $\lambda<1$ for $c$ near $c_0$.
+Choose $s>0$ so small that at $c_0$ the segment of potentials
+$[2^{-P}s,2^P s]$ is in this disc. This persists in a parameter
+neighbourhood. On $[s,2^P s]$ the chosen inverse takes the segment
+to the one at potentials divided by $2^P$, by local uniqueness.
+Successive inverse segments therefore join and agree with the
+dynamic ray wherever the latter is defined above the critical potential:
+continue the lift from the common endpoint using the covering there.
+For $c=x_y(t)$ the potential $2^\ell t$ is above $G_c(0)=t/2$.
+Writing $2^\ell t=2^{-mP}s'$ with $s'\in[s,2^P s]$ gives
+\[
+              |f_c^\ell(c)-z(c)|\le C\lambda^m.
+\]
+The holomorphic difference on the left has a zero of finite order
+$d$ at $c_0$, since an identity would give the polynomial identity
+$f_c^{\ell+P}(c)=f_c^\ell(c)$ between polynomials of different degrees.
+Thus $|x_y(2^{-k})-c_0|\le C'(\lambda^{1/(Pd)})^k$ for large $k$.
+Apply \eqref{eq:ray_difference}.
+
+\emph{Periodic angles. The local parameters.}
+Let $c_0$ be parabolic with orbit period $r$ and multiplier
+$\exp(2\pi i p/b)$, in lowest terms, and set $P=rb$.
+We use the following classical facts about the quadratic family
+\cite[\S4, especially Lemmas 4.2 and 4.5]{Mil00},
+\cite[Theorem 1.1 and \S2]{Sch00}.
+At a point of the orbit the return $f_{c_0}^r$ has a nondegenerate
+$p/b$-parabolic germ. Its $b$-th iterate has $b$ attracting and $b$
+repelling petals. The ray period is $P$. The orbit point and parameter
+can be written holomorphically as functions of the multiplier near
+its given value. The parameter function has local degree $d=1$ for
+$b>1$ and $d=2$ for $b=1$. At $c_0=1/4$ this follows directly from
+$c=\lambda/2-\lambda^2/4$ for the fixed point multiplier $\lambda$.
+
+Choose $\ell$ large so that $f_{c_0}^\ell(c_0)$ is in an attracting
+petal at a point $z_0$ of the orbit, labelled petal $0$. The critical
+orbit is attracted to the cycle. We may increase $\ell$ by multiples
+of $P$ to put the point arbitrarily far into this petal.
+Choose a periodic dynamic ray of angle $\beta$ landing through an
+adjacent repelling petal. For $b>1$ both neighbours are available:
+there is a landing ray at $z_0$, and $f_{c_0}^r$ permutes the
+repelling directions transitively. For $b=1$ the two characteristic
+rays, transported along the orbit to $z_0$, use the unique repelling
+petal. At $1/4$ there is just the ray of angle zero.
+We make the construction for each of the two indicated choices,
+or the single one at $1/4$.
+
+\emph{Passage through the petals.}
+For the sign of the chosen neighbour take the multiplier
+$\exp(2\pi i\mu^\pm_{p/b}(\alpha))$ in the notation of
+\cite[Proposition 2.1]{Kap22}. The fractional linear function $\mu^\pm$
+takes $0$ to $p/b$ with nonzero derivative. Write $c(\alpha)$ for
+the resulting parameter, so
+\[
+                  c(\alpha)=c_0+A\alpha^d+O(\alpha^{d+1}),\qquad A\ne0 .
+\]
+Translate the moving orbit point to zero when applying the
+near-parabolic theorem to $f_{c(\alpha)}^r$.
+Let $\rho$ be the incoming Fatou coordinate and $\chi$ the inverse
+outgoing coordinate for the chosen neighbour, in compatible
+normalizations. We write their arguments and values in the original
+dynamical plane. For $\alpha=(n-\delta)^{-1}$ and bounded complex
+$\delta$, put $c_n(\delta)=c(\alpha)$.
+The transit formula~\cite[Propositions 2.11 and 2.20]{Kap22} gives
+\begin{equation}\label{eq:ray_transit}
+ f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))
+ \longrightarrow
+ \chi\big(\rho(f_{c_0}^\ell(c_0))+\delta\big).
+\end{equation}
+Here convergence is uniform on compact phase sets where the outgoing
+coordinate is defined. Indeed $\alpha$ approaches zero in the required
+sector, $n-1/\alpha=\delta$, and the incoming point stays in a compact
+part of section zero. In Proposition 2.20 the number of iterates of
+the return is therefore $nb$. The convergence of the two coordinates
+on compact sets gives \eqref{eq:ray_transit} also for moving incoming
+points. We only need a compact part of the univalent outgoing petal.
+
+\emph{Identifying a whole parameter ray.}
+Choose $s>0$ small enough that the dynamic segment
+$R_{c_0}(u,\beta)$, $s\le u\le2^P s$, lies in that petal, with a
+neighbourhood in the image of the univalent branch of $\chi$.
+This is possible since the periodic ray approaches along the repelling
+direction, and we can take a fundamental segment arbitrarily near
+the parabolic point. Define the continuous function
+\[
+ \delta(u)=\chi^{-1}(R_{c_0}(u,\beta))-\rho(f_{c_0}^\ell(c_0)).
+\]
+The Fatou translation law gives $\delta(2^P s)=\delta(s)+1$.
+For each large $n$ solve
+\begin{equation}\label{eq:ray_match}
+ f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))
+                  =R_{c_n(\delta)}(u,\beta).
+\end{equation}
+There is a continuous solution $\delta_n(u)=\delta(u)+o(1)$ uniformly
+on this segment. Indeed the limiting equation has a simple zero at
+$\delta(u)$. Take equal small discs about these zeros in the univalent
+coordinate domain. On their boundary circles the limiting differences
+have a common positive lower bound by compactness. Uniform convergence
+and Rouch\'e's theorem give a unique zero inside each disc, and the same
+argument on smaller discs gives the uniform error. Uniqueness and
+continuity of the equation give continuity in $u$.
+
+Write $b_n(u)=c_n(\delta_n(u))$. These arcs join exactly:
+\[
+ b_n(s)=b_{n+1}(2^P s).
+\]
+Indeed applying $f_{b_n(s)}^P$ to \eqref{eq:ray_match} at $s$ gives
+the next equation at $2^P s$ with phase $\delta_n(s)+1$ since
+$c_{n+1}(\delta+1)=c_n(\delta)$. This phase is close to
+$\delta(2^P s)$, so uniqueness applies.
+
+The parameters on these arcs escape, since the right side of
+\eqref{eq:ray_match} escapes. Applying the B\"ottcher coordinate gives
+\[
+       \Phi(b_n(u))^{2^{\ell+nP}}=\exp(u+i\beta).
+\]
+Thus the parameter angle is constant along each arc by continuity
+and the finite choice of roots. Gluing makes it constant for the entire
+tail. Its potential is $2^{-\ell-nP}u$, so the arcs exhaust that
+tail. The resulting angle $y$ is rational and the ray lands at $c_0$.
+It is periodic by~\cite[Theorem 1.1]{Sch00}, since a strictly
+preperiodic angle lands at a Misiurewicz parameter. Distinct choices
+of $\beta$ give distinct parameter angles by the displayed equation.
+We have accounted for both periodic parameter rays at $c_0$, or the
+only one at $1/4$, by the same theorem.
+
+Finally, uniformly on the $n$-th arc,
+\[
+                 b_n(u)=c_0+A n^{-d}+O(n^{-d-1}).
+\]
+The potentials $2^{-k}$ and $2^{-k-1}$ are on the same or consecutive
+arcs, with $n=k/P+O_y(1)$. Their parameter difference is therefore
+$O_y(k^{-d-1})$. Equation~\eqref{eq:ray_difference} proves the assertion,
+enlarging the constant for finitely many initial terms.
+\end{proof}
+
+\subsection{Changing the angles}\label{ssec:changing}
+Each $Y(U)$ is a finite set of rational angles. Indeed the graph angles
+are periodic, their finite preimages under doubling are rational, and the
+angles bounding $W$ are periodic. Thus the following quantities are finite
+for $q\ge2$:
+\[
+ B(U,q)=\max_{y\in Y(U)}\sup_{k\ge q} k^2a_k(y),\qquad
+ E_q=\sum_{k\ge q}\sup_y a_k(y)^2 .
+\]
+This follows from Theorem~\ref{thm:individual} for the first quantity and
+\eqref{eq:side_squares} for the second. In particular $E_q\to0$.
+Define $T(U,q)=\max_{y\in Y(U)}\sum_{k\ge q}a_k(y)$.
+
+\begin{proposition}[Tail comparison, \stL{} \lean{side_tail_comparison}]\label{prop:changing}
+For $B=B(U,q)$ one has
+\[
+ T(U,q)\le \min\left\{\frac{B}{q-1},\
+             (1+\sqrt2)(B E_q)^{1/3}\right\}.
+\]
+\end{proposition}
+\begin{proof}
+The comparison holds for any nonnegative array with bounded weighted
+entries on the selected sides and summable squared suprema. The Lean
+proof derives individual summability from the weighted bound.
+The first estimate follows by summing $B/k^2$ and using
+$\sum_{k\ge q} k^{-2}\le\int_{q-1}^{\infty}t^{-2}\,dt$.
+For any integer $L\ge0$ split after the first $L$ terms.
+Cauchy--Schwarz on these terms and the same integral on the rest give
+\[
+                 T(U,q)\le \sqrt{L E_q}+\frac{B}{q+L-1}.
+\]
+If $E_q=0$ all terms vanish. Otherwise put $t=(BE_q)^{1/3}$ and
+$L=\lfloor t^2/E_q\rfloor$. Then $LE_q\le t^2$ and
+$B=t^3/E_q\le (L+1)t$. Since $q\ge2$, each term on the right is
+at most $t$. This gives the stronger constant $2\le1+\sqrt2$.
+\end{proof}
+
+\begin{corollary}[Sufficient growth control, \stP]\label{cor:changing}
+Suppose for each core parameter there are copies of periods $q_j\to\infty$
+and associated test domains $U_j$ with
+\begin{equation}\label{eq:movingtarget}
+ \liminf_j B(U_j,q_j)\min\{1/(q_j-1),E_{q_j}\}=0 .
+\end{equation}
+Then MLC holds.
+\end{corollary}
+\begin{proof}
+Along a subsequence one of the two products tends to zero.
+Proposition~\ref{prop:changing} gives $T(U_j,q_j)\to0$ there.
+Apply Corollary~\ref{cor:side_derivatives} in the core and the gap
+theorem of Section~\ref{sec:reduction} outside it.
+\end{proof}
+
+\emph{Open step.} Equation~\eqref{eq:movingtarget} is a sufficient
+condition. Its existence assertion has not been proved. A uniform
+constant in Theorem~\ref{thm:individual} would suffice, as would
+$B(U_j,q_j)=o(q_j)$. The dependence on the ray enters both through
+the onset of the local estimates and through the inverse branches or
+the parabolic transit. For instance, for the scalar array at the end
+of Section~\ref{ssec:side_derivatives}, take $q_j=j$ and the single
+row $j$ as the set of sides. Then $B=2j-1$ and $E_j\ge1/j$.
+Thus even summable majorants for each row and a vanishing square tail
+do not by themselves imply \eqref{eq:movingtarget}.
+
+\subsection{Can one reverse the tail comparison?}\label{ssec:reverse}
+There is a positive selection result for freely chosen angles. It also
+gives a way of testing the converse with an actual exterior map.
+Write $Z(w)=\Psi(e^w)$ for any conformal map $\Psi$ of the exterior
+disc onto the exterior of a compact set, fixing infinity. Put
+\[
+ A_k(y)=h_k|Z'(h_k+iy)|,\qquad
+ D_k=\area\, Z\{w:h_k/4<\Ree w<2h_k\}.
+\]
+In this subsection use $A_k$ in place of $a_k$ in $B,E,T$, writing
+$B(Y,q),E_q,T(Y,q)$ for the resulting quantities. For the Mandelbrot
+exterior these replacements change the bounds only by absolute factors
+by Lemma~\ref{lem:escape_derivative}.
+
+\begin{lemma}[Selection on an interval, \stP]\label{lem:freeangle}
+For every angular interval $I$ of length $0<|I|\le 2\pi$,
+\[
+ \frac{1}{|I|}\int_I\sum_{k\ge q} A_k(y)\,dy
+ \le C\sqrt{\frac{h_q}{|I|}\sum_{k\ge q}D_k}.
+\]
+In particular, on either half of an interval of length $h_q$ a
+positive proportion of angles have tail at most
+$C'\sqrt{\sum_{k\ge q}D_k}$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:one_escape_band},
+$A_k(y)^2\le (16/\pi)\int_{D(h_k+iy,h_k/4)}|Z'|^2\,dA$.
+Integrate in $y$ over a period, using periodicity across the seam.
+Each point of the cylinder is counted over a set of centres of length
+at most $h_k/2$. Change of variables on the cylinder gives
+$\int_0^{2\pi}A_k^2\le (8/\pi)h_kD_k$.
+Apply Cauchy--Schwarz first on $I$, then in $k$, using
+$\sum_{k\ge q}h_k=2h_q$. Markov's inequality gives the last assertion.
+The areas have finite sum by the same multiplicity-three argument as
+before, since the image of $1<|z|<e$ is bounded.
+\end{proof}
+
+\begin{example}[Failure of the converse for exterior maps, \stP]\label{ex:horn}
+There is a Jordan exterior with an angle $\theta$ and pairs of rational
+angles $Y_q$ straddling $\theta$ within $h_q$ for every $q\ge2$ such that
+\[
+ T(Y_q,q)\longrightarrow0,\qquad
+ B(Y_q,q)\min\{1/(q-1),E_q\}\longrightarrow+\infty.
+\]
+Here $\sum_{k\ge2}\sup_y A_k(y)^2<\infty$ and every fixed rational
+angle has a geometric majorant. At an unbounded sequence of indices
+$q_j$ the lower bound holds for \emph{every} nonempty choice of angles
+within $h_{q_j}$ of $\theta$.
+\end{example}
+\begin{proof}
+Let $r_j=2^{-j}$ and $x_j=1-r_j$ for $j\ge0$. Form the symmetric
+Jordan domain
+\[
+ \Omega=\{x+iv:-1<x<1,\ |v|<b(x)\}.
+\]
+Set $b=1/10$ on $[-1,0]$, $b(1)=0$ and $b(x_j)=r_j/10$.
+On the middle third of $[x_{j-1},x_j]$, $j\ge1$, set $b=r_j^5/10$
+and interpolate linearly on the two remaining thirds. The function is
+Lipschitz with constant at most one. Thus
+$\dist(x_j,\partial\Omega)\asymp r_j$, for instance the disc of
+radius $r_j/20$ about $x_j$ lies in $\Omega$.
+
+Let $f:\Dd\to\Omega$ fix zero with positive derivative.
+By symmetry $f$ takes the real diameter increasingly onto $(-1,1)$.
+Write $f(e^{-t_j})=x_j$ for $j\ge1$.
+Use the hyperbolic density $2/(1-|z|^2)$ in the disc.
+The real segment from $0$ to $x_j$ is geodesic. On the middle third
+just described the density is at least $1/(2b(x))$ by Koebe's quarter
+theorem. Consequently
+\[
+ \log\frac{1+e^{-t_j}}{1-e^{-t_j}}
+       =d_\Omega(0,x_j)\ge c r_j^{-4}.
+\]
+Take $q_j=\lfloor\log_2(1/t_j)\rfloor$. Then
+$t_j\le h_{q_j}<2t_j$ and $q_j\ge c' r_j^{-4}$ for large $j$.
+Discard finitely many indices and pass to a strictly increasing subsequence.
+
+Take $Z(w)=1/f(e^{-w+i\theta})$. This is an exterior coordinate,
+with a continuous boundary homeomorphism by Carath\'eodory's theorem.
+Choose the rotation so that no rational angle maps to a vertex or the
+tip at $1$. There are only countably many excluded rotations.
+At every rational angle Schwarz reflection across a straight edge
+before inversion gives $A_k(y)=O_y(h_k)$. The square sum follows
+from $\sup_y A_k(y)^2\le(16/\pi)D_k$.
+
+At $w=t_j+i\theta$ the conformal radius
+$(1-e^{-2t_j})|f'(e^{-t_j})|$ is at least $r_j/20$ by inclusion
+of the disc above. Differentiating $Z$ gives
+$t_j|Z'(t_j+i\theta)|\ge c_1 r_j$.
+For $|y-\theta|\le h_{q_j}$ it follows that
+\[
+                    A_{q_j}(y)\ge c_2 r_j .
+\]
+Indeed, after translation by $-i\theta$ and division by $h_{q_j}$
+both arguments lie in the fixed rectangle
+$[1/2,1]\times[-1,1]$. A fixed finite chain of overlapping discs
+inside the right half-plane compares the derivatives by Koebe
+distortion, with univalence on each disc since the original imaginary
+span can be kept below $2\pi$.
+
+For each $q$ choose the first retained $q_j\ge q$.
+In each half of the interval of length $h_{q_j}$ centred at $\theta$,
+Lemma~\ref{lem:freeangle} supplies an angle with small tail from $q_j$
+on, avoiding all vertices and the tip. On a neighbourhood of this
+angle reflection gives a uniform geometric bound, hence continuity
+of the tail. We may therefore take rational angles with at most twice
+the stated bound. Let these form $Y_q$.
+For $q\le k<q_j$ distortion gives $A_k(y)\le C A_k(\theta)$ on
+this interval. Also $A_k(\theta)$ is bounded by a constant times the
+length of $Z([h_k/2,h_k]+i\theta)$ by distortion on that segment.
+These lengths telescope on the real axis to give a tail tending to
+zero, since $1/f(e^{-t})\to1$ as $t\downarrow0$. This proves the
+claim on $T$ for the full sequence.
+
+Finally $B(Y_q,q)\ge c_2 q_j^2 r_j$ and $E_q\ge c_2^2 r_j^2$.
+Since $q\le q_j$ and $q_j r_j^2\to\infty$, the product is at least
+$c_2 q_j r_j\to\infty$ for large $j$. For $q=q_j$ only the lower
+bound on the rectangle was used.
+\end{proof}
+
+The example disproves the converse for the same selected families even
+with a Jordan boundary. It does not exclude other selections, or give
+a counterexample for the Mandelbrot set. In particular the free angles
+in Lemma~\ref{lem:freeangle} need not bound a puzzle piece. Positive
+angular measure alone cannot ensure even one periodic or preperiodic
+angle in a measurable set.
+
+\subsection{How small the exceptional set would have to be}\label{ssec:exceptional}
+Return to the actual Mandelbrot exterior and the actual $a_k$. On the
+angle circle use length in radians, denoted by $|\cdot|$. Write
+\[
+ H_n=\sum_{k\ge n}e_k,\quad
+ S_n(y)=\sum_{k\ge n}a_k(y),\quad
+ W_n(y)=\sup_{k\ge n} k^2a_k(y),\quad
+ d_q=\min\{1/(q-1),E_q\}.
+\]
+These functions of the angle may take the value $+\infty$.
+By the integral estimate in the proof of Lemma~\ref{lem:freeangle}
+and Lemma~\ref{lem:escape_derivative},
+$\int a_k^2\le C h_k e_k$. Hence
+\begin{equation}\label{eq:angularL2}
+ \int S_n^2\le C h_n H_n,\qquad
+ \int W_n^2\le C n^4 h_n H_n.
+\end{equation}
+Indeed, for the first bound sum the $L^2$ norms and apply
+Cauchy--Schwarz to $\sum_{k\ge n}\sqrt{h_k e_k}$, passing from finite
+sums by monotone convergence. For the second use
+$W_n^2\le\sum_{k\ge n} k^4a_k^2$ and
+$\sup_{k\ge n}k^4 h_k\le C n^4 h_n$ by geometric decay.
+
+\begin{proposition}[A necessary concentration of sides, \stP]\label{prop:concentration}
+If local connectivity fails at a parameter with arbitrarily large
+puzzle periods, there are $\eta>0$ and open sets $G_q$ of angles such
+that every test domain at that parameter of sufficiently large period
+$q$ satisfies
+\[
+ Y(U)\cap G_q\ne\varnothing,\qquad
+ |G_q|\le C\eta^{-2}h_q H_q\,2^{-\eta^2/(4E_q)} .
+\]
+The same $G_q$ works for all the copies and all the choices of domain
+at that period.
+\end{proposition}
+\begin{proof}
+The small-copy criterion gives a common positive lower bound on
+the diameters. As $e_q\to0$, \eqref{eq:side_bound} gives
+$\max_{y\in Y(U)}S_q(y)>\eta$ with a common $\eta>0$.
+Take $G_q=\{S_q>\eta\}$, open by continuity of the finite sums.
+Put $L=\lfloor\eta^2/(4E_q)\rfloor$, where $E_q>0$ by
+Lemma~\ref{lem:escape_derivative}. For every angle the first $L$
+terms sum to at most $\sqrt{L E_q}\le\eta/2$. Consequently
+$G_q\subset\{S_{q+L}>\eta/2\}$. Apply \eqref{eq:angularL2} at $q+L$
+and use $2^{-L}\le 2\cdot 2^{-\eta^2/(4E_q)}$.
+\end{proof}
+
+There is also a finite window for testing \eqref{eq:movingtarget}
+away from an explicit exceptional set. For $p>0$ put
+$N=q+\lceil(p+2)\log_2 q\rceil$. Given $\tau>0$, set
+$F_q=\{y:d_q W_N(y)>\tau\}$. Then
+\[
+ |F_q|\le C_p\tau^{-2} h_q q^{-p}H_q .
+\]
+Indeed $d_q\le2/q$, $N\le C_p q$ and $h_N\le h_q q^{-p-2}$,
+so this follows from the second bound of \eqref{eq:angularL2}.
+For every finite nonempty $Y$ avoiding $F_q$ we therefore have
+\[
+ d_q B(Y,q)\le
+ \max\left\{\tau,\ d_q\max_{y\in Y,\ q\le k<N} k^2a_k(y)\right\},
+\]
+where $B(Y,q)=\max_{y\in Y} W_q(y)$ here.
+Thus one can take, for instance, $p=4$, $\tau=1/q$, and check
+only $\lceil 6\log_2 q\rceil$ scales provided the sides avoid a set
+of length at most $C h_q H_q/q^2$. The unresolved issue is simultaneous
+avoidance by actual side sets and control on this finite window.
+A length bound gives no such avoidance for a countable family of angles.
+
+\subsection{Finite samples on periodic rays}\label{ssec:samples}
+We tested the location and size of the maximum in the preceding
+window. The experiment uses two specified angles per period.
+Start with the binary words $A=0$, $B=1$. For each successive
+denominator $d$ in a list replace the pair simultaneously by
+$(A^{d-1}B,A^{d-2}BA)$, with powers denoting concatenation.
+Repeat each final word periodically to obtain the two angles in turns,
+then multiply by $2\pi$. Their word length is $q=\prod d$.
+For a single denominator the two turns are $1/(2^q-1)$ and $2/(2^q-1)$.
+
+For this pair let $M(J)=\max_{y,\,k\in J} k^2a_k(y)$, where $y$
+ranges over the pair. The two columns below give rounded values of
+$10^9 M(J)/(q-1)$ for $J=[q,q+\lceil6\log_2 q\rceil)$ and
+$J=[q,4q]$, respectively. The last column locates the second maximum.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Denominators & $q$ & Short window & Through $4q$ & $k$\\
+\midrule
+$32$ & 32 & 0.05093 & 0.05093 & 61\\
+$64$ & 64 & 0.00837 & 0.01281 & 125\\
+$128$ & 128 & 0.00209 & 0.00321 & 253\\
+Seven twos & 128 & 0.00709 & 0.00709 & 128\\
+$5,5,5$ & 125 & 0.00656 & 0.01106 & 197\\
+$2,3,4,5$ & 120 & 0.01003 & 0.01472 & 187\\
+$2,4,16$ & 128 & 0.02031 & 0.03165 & 243\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the six single denominators $24,32,48,64,96,128$ the maximum
+through $4q$ occurs at $2q-3$. The values of $10^9 q M([q,4q])$
+lie between $49$ and $53$ there. For $2,4,16$ the value exceeds
+$514$. This suggests testing dependence on the preceding periods.
+In particular, at the single denominator $128$ the later maximum
+exceeds the early one by more than $53\%$.
+
+The calculation uses ball arithmetic for the critical orbit and its
+parameter derivative. At each step we bound the error in
+$F_n(c)\approx\exp(2^{n-1}w)$ and check the displacement from the
+preceding point by Koebe growth to distinguish the possible lifts of
+the angle. The error argument and all $8574$ enclosures are in
+\texttt{docs/experiments/side\_window.md} and the accompanying CSV.
+The script is \texttt{scripts/side\_window.py}.
+These observations concern finite maxima. They do not bound later
+peaks or identify the pairs with the full side sets $Y(U)$.
+They are not used in the proof of any implication.
+
+\subsection{The initial satellite windows}\label{ssec:firstwake}
+Here we can explain the order of the finite maxima in the single
+denominator experiment. Use the two angles
+\[
+ Y_q^0=\{2\pi/(2^q-1),4\pi/(2^q-1)\},\quad I_q=[\min Y_q^0,\max Y_q^0],\quad q\ge3.
+\]
+We use the multiplier plane of \cite{KapPLY}, specifically version 2
+of that preprint. The normalization is
+\[
+ p_\lambda(z)=\lambda z+z^2,\quad c=P(\lambda)=\lambda/2-\lambda^2/4,
+ \quad u(\lambda)=2\pi i/\log\lambda,\quad
+ \sigma=q-u(\lambda).
+\]
+The translation by $\lambda/2$ conjugates $p_\lambda$ to $f_c$.
+For $c=Z(t+iy)$ use the upper half-plane lift $\lambda$, with
+$0<\Imm\log\lambda<\pi$. For the angles here the critical value
+$v_\lambda=-\lambda^2/4$ of $p_\lambda$ has dynamic logarithmic
+coordinate $t+iy$ and the critical point has potential $t/2$.
+These are the conventions of \cite[\S1]{KapPLY}.
+
+\begin{lemma}[Finite multiples of the period, \stP{} using \stD{} inputs]\label{lem:firstmiddle}
+For every fixed $D>1$ and all $y\in I_q$,
+\[
+ a_q(y)\asymp q^{-3},\qquad
+ \max_{q\le k\le Dq} k^2a_k(y)\asymp_D q^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+First, on the real parameter ray at the cusp,
+\[
+ Z(h_q)=\tfrac14+\pi^2/q^2+C_0/q^3+o(q^{-3}).
+\]
+Indeed in the proof of Theorem~\ref{thm:individual} take $P=1$
+for the ray period, fix one $s'\in[s,2s]$ that is a power of two,
+and use $h_q=2^{-\ell-n}s'$. Then $n-q$ is constant and the
+phase tends to $\delta(s')$. The multiplier is
+$\exp(\pm2\pi i/(n+O(1)))$ with the bounded shift converging
+(the fractional linear change at rotation zero has derivative
+of modulus one and real sign). Taylor expansion of
+$P(\lambda)=1/4-(\lambda-1)^2/4$ gives the assertion.
+In particular $Z(h_q)-Z(h_q/2)\sim2\pi^2/q^3$.
+Koebe distortion on the real segment gives
+$h_q|Z'(h_q)|\asymp q^{-3}$. A bounded chain of discs at height
+$h_q$ gives the same estimate up to angle $4\pi/(2^q-1)$,
+since the angular distance divided by $h_q$ stays bounded.
+This proves the first assertion by Lemma~\ref{lem:escape_derivative},
+and also gives $Z(h_q+iy)=1/4+\pi^2/q^2+O(q^{-3})$.
+Thus $u=q+O(1)$ there by the upper half-plane choice.
+
+We claim that $|u-q|=O_D(1)$ uniformly for $y\in I_q$ and
+$2^{-(D+1)q}\le t\le h_q$. We give the compactness argument
+because a bound at a single equipotential with a constant depending
+on its depth would not suffice. If the claim fails, follow a ray
+from the top until $|u-q|=R_q$ along a subsequence, where
+$R_q\to\infty$ and $R_q\le\sqrt q$. Such intermediate values
+exist by continuity. Then $\lambda\to1$ and $\Imm u$ is bounded.
+Indeed both fixed points repel, so $|\lambda|,|2-\lambda|>1$,
+whence $|\Ree(\lambda-1)|\le|\lambda-1|^2/2$.
+Expand $1/\log\lambda$ at $1$.
+
+Let $m$ be the nearest integer to $\Ree u$. Then $m/q\to1$,
+$|m-q|\to\infty$, and we can suppose $m-u\to\delta$.
+By \cite[Theorem 3.1]{KapPLY}, $p_\lambda^m$ tends to the
+Lavaurs map $L_\delta$ on the parabolic basin of $p_1$.
+In particular $2^m t$ stays bounded by continuity of the dynamical
+potential at the image of the critical value.
+
+After extraction there is an integer $d\ge1$ with
+$2^{dm}t/2\to g<\infty$ and $2^{(d+1)m}t\to\infty$.
+Indeed $2^m t$ is bounded and any fixed integer greater than $D+2$
+gives divergence. We now use the enriched-ray argument of
+\cite[Proposition 3.9 and the proof of Proposition 3.11, pp.~29--30]{KapPLY}.
+Here are the details of its application. Some first iterate $r\le d$
+of the limiting critical point under $L_\delta$ leaves the open
+parabolic basin. Otherwise $p_\lambda^{(d+1)m}$ at the critical
+point would have a finite limit, contrary to the last divergence.
+The same exit time holds for $v_1=p_1(-1/2)$ by commutation and
+complete invariance. If the exit is to the exterior, $r=d$ by
+boundedness of $2^{dm}t$, and the potential of $L_\delta^r(v_1)$
+is $2g>g$. For exit to the Julia set the potential is zero.
+Thus $v_1$ belongs to the depth $r$ escape or Julia--Lavaurs set,
+as required by Proposition 3.9. Applied to $t+iy$ it gives
+\[
+ t+iy=2^{-rm}(w+o(1))+
+       2\pi i\sum_{j=1}^{r-1}2^{-jm}\theta_j .
+\]
+The constant angle is zero modulo one since $y\to0$. In particular
+$2^m y$ is bounded, excluding $m-q\to+\infty$.
+
+If $m-q\to-\infty$, then $2^m(t+iy)\to0$. We spell out the
+exclusion of this limit in the terminology of \cite{KapPLY}.
+The first component is $C_{\delta,(0)}$, with potential threshold
+zero and pinch point $0$. For $r=1$ the formula forces $w=0$.
+The two alternatives of Proposition 3.9 would place $v_1$ at
+$\Psi_{\delta,(0)}(0)=0$ or at the zero parameter of the next
+component attached there, also $0$ by Theorem 2.5(5) and
+Proposition 2.10. For $r>1$ it forces $\theta_1=0$.
+The first two components then share the pinch point $0$.
+As in the last paragraph of the proof of Proposition 3.11,
+Proposition 2.7 places the entire subsequent chain, including the
+optional last component of Proposition 3.9, in the filled first
+component. The critical value cannot be in its interior by
+Proposition 2.12, or on its boundary since $L_\delta(v_1)$ is
+still in the open basin. Both signs are excluded. This proves
+the claim. In this application the variable height enters only
+through the finite depth extraction and $t\le2^{-q}$.
+
+Finally set $Q(u)=P(\exp(2\pi i/u))$. On $|u-q|\le C_D$ one has
+$|Q'(u)|=O_D(q^{-3})$. Both $x_y(h_k)$ and $x_y(h_k/2)$
+therefore lie within $O_D(q^{-3})$ of $Q(q)$ for $q\le k\le Dq$.
+Use \eqref{eq:ray_difference} for the upper bound and $k=q$
+for the lower bound.
+\end{proof}
+
+\paragraph{The deep part of a ray.}
+The estimate on the multiplier in \cite[Proposition 5.9]{KapPLY}
+alone loses the factor depending on $k/q$. We specify the additional
+information used from the construction, to separate the two issues.
+For a sign $\epsilon$ use the corresponding transit construction in
+\cite[Propositions 5.2, 5.7 and 5.8]{KapPLY}.
+The input is that the solution obtained by the orbit correspondence
+in the indicated sector gives the critical value on the specified ray.
+The positive sector corresponds to numerator $2$, the negative sector
+to numerator $1$. The argument for the negative sector is only sketched
+in that version. We make dependence on this identification explicit.
+
+\begin{proposition}[Full tail for the initial pair, \stP{} conditional on the
+two transit identifications above]\label{prop:firsttail}
+With those identifications, for each $y\in Y_q^0$,
+\[
+             \sup_{k\ge q} k^2a_k(y)\asymp 1/q .
+\]
+\end{proposition}
+\begin{proof}
+Write $t=2^{-k}$. In the construction of
+\cite[proof of Proposition 5.7]{KapPLY} write
+$t=2^{(s-d_1-n)q+1}$ with $0\le s<1$. Thus
+$n=k/q+O(1)$. The return count used in the orbit correspondence
+is $N=n-m_0$, with $d_1,m_0$ fixed. The factor $2$ in $t$
+accounts for one application of $p_\lambda$ in passing to the
+ray of numerator $2$. Omitting this application for numerator $1$
+changes the logarithmic height by one, immaterial to $N=k/q+O(1)$.
+
+In the proof of \cite[Proposition 5.2]{KapPLY} the zero is obtained
+in the inverse image of the disc $|1/a-N-\zeta|<2R$, with
+$a=\epsilon\sigma$. The constants are independent of $q$ and
+$s$ because the incoming and outgoing points range over the fixed
+compact sets in the orbit correspondence. Indeed on the boundary
+the model function $N+\zeta-1/a$ has modulus $2R$ and the
+perturbation has modulus at most $R$. By the stipulated ray
+identification and uniqueness of the upper lift, this is the
+parameter at our prescribed height. Consequently, with $D$ a
+sufficiently large absolute constant, for $k\ge Dq$ we have
+\[
+  \frac1{\epsilon\sigma_k}=\frac{k}{q}+O(1),\qquad
+  \sigma_k=\epsilon\frac qk+O(q^2/k^2).
+\]
+Here the sign stays fixed along the given ray. Subtract the expansions
+at consecutive integers. The leading terms differ by $q/(k(k+1))$
+in modulus, and the two errors together are $O(q^2/k^2)$.
+Since $x_y(h_k)=Q(q-\sigma_k)$ and $|Q'|=O(q^{-3})$ there,
+\[
+ |x_y(h_k)-x_y(h_{k+1})|\le C/(q k^2).
+\]
+Now apply \eqref{eq:ray_difference} and
+Lemma~\ref{lem:firstmiddle} with this fixed $D$. Finitely many small
+periods are covered by Theorem~\ref{thm:individual} and positivity.
+\end{proof}
+
+For the initial pairs the proposition would give the product in
+\eqref{eq:movingtarget} of order at most $q^{-2}$. These pairs belong
+to different first wakes. They do not form a sequence of test domains
+at a single core parameter. No uniformity under repeated tuning, or
+control of the additional cut angles, follows from this calculation.
+
+
+\begin{corollary}[The full angular interval, \stP{} using \stD{} inputs]\label{cor:firstsector}
+There is an absolute $C$ such that
+\[
+  \sup_{y\in I_q}\sup_{k\ge q} a_k(y)\le C q^{-3}.
+\]
+In particular, for any integers $q\le N_q=o(q^2)$,
+\[
+ d_q\sup_{y\in I_q}\max_{q\le k\le N_q} k^2a_k(y)
+ \le \frac{C N_q^2}{(q-1)q^3}\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+This uses no identification beyond the stated bounds on the rays
+and limb in \cite[Proposition 5.9 and Main Theorem]{KapPLY}.
+Choose a fixed integer $D$ larger than the depth constant in that
+proposition and larger than two. We bound $|Z(t+iy)-Q(q)|$
+on the sector $0<t\le2^{-Dq}$, $y\in I_q$.
+On the cap the proof of Lemma~\ref{lem:firstmiddle} gives $O(q^{-3})$.
+On the two radial sides the quoted proposition puts $\lambda$ within
+$O(q^{-2})$ of $\lambda_q=\exp(2\pi i/q)$. Since
+\[
+ P(\lambda)-P(\lambda_q)
+  =(\lambda-\lambda_q)(2-\lambda-\lambda_q)/4 ,
+\]
+this gives the same $O(q^{-3})$ bound in the $c$-plane.
+
+Every cluster point of the multiplier lift as $t\downarrow0$ lies
+in the closed $1/q$-wake and in the connectedness locus, by the
+wake description in \cite[\S1]{KapPLY} and continuity of the potential.
+Thus it is the root or belongs to the $1/q$-limb. The Main Theorem
+cited above gives the same multiplier bound there. The lifts stay
+bounded since the potential sublevels are compact and $P$ is proper.
+For each fixed $q$ the limsup over the entire bottom edge is therefore
+bounded by $C q^{-3}$, with the same absolute $C$ for all $q$.
+Apply the maximum modulus principle on $\varepsilon\le t\le2^{-Dq}$
+and let $\varepsilon\downarrow0$. This needs no continuity of $Z$
+at zero potential. Together with the preceding cap argument for
+$2^{-Dq}\le t\le h_q$, this bounds the entire sector. Apply
+\eqref{eq:ray_difference} at the two consecutive heights.
+The second assertion uses $d_q\le 1/(q-1)$.
+\end{proof}
+The unweighted estimate is sharp at $k=q$. It leaves the factor
+$k^2$ uncontrolled at arbitrarily large depths in the interior
+of $I_q$. In particular it cannot by itself replace the transit
+estimate in Proposition~\ref{prop:firsttail}.

@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Deposit the working paper on Zenodo through its REST API, with as little web UI as possible.
+
+The only step in the browser: create a personal access token at
+https://zenodo.org/account/settings/applications/tokens/new/ with the scopes
+`deposit:write` and `deposit:actions`, and export it as ZENODO_TOKEN.
+
+    python3 scripts/zenodo_deposit.py check              # offline: metadata and files (no token)
+    python3 scripts/zenodo_deposit.py draft              # draft + upload + metadata + reserved DOI
+    python3 scripts/zenodo_deposit.py --sandbox draft    # the same on sandbox.zenodo.org (test)
+    python3 scripts/zenodo_deposit.py upload ID FILE...  # replace or add files of a draft
+    python3 scripts/zenodo_deposit.py publish ID         # publish: permanent, cannot be undone
+
+`draft` uploads the paper and a source archive built by `git archive HEAD` (the TeX sources
+of the preprint and the Lean project `palomar/`), so run it on a clean `main`.
+A draft can be inspected and edited on the Zenodo page before `publish`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "docs" / "independent" / "main.pdf"
+MAIN_TEX = ROOT / "docs" / "independent" / "main.tex"
+SOURCES = ("docs/independent", "palomar")
+REPO = "https://github.com/kirill-kondrashov/mlc"
+
+
+def paper_version() -> str:
+    m = re.search(r"\\date\{Working paper, version (\d+),", MAIN_TEX.read_text())
+    if not m:
+        sys.exit(f"no version in the \\date of {MAIN_TEX}")
+    return m.group(1)
+
+
+VERSION = paper_version()
+
+METADATA = {
+    "title": "Local connectivity of the Mandelbrot set by comparing two parameters",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "creators": [{"name": "Kondrashov, Kirill"}],
+    "version": VERSION,
+    "language": "eng",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "prereserve_doi": True,
+    "keywords": ["Mandelbrot set", "local connectivity", "MLC", "holomorphic dynamics", "Lean 4"],
+    "description": (
+        f"<p>Working paper, version {VERSION}, on the way to a second, independent proof of the local "
+        "connectivity of the Mandelbrot set (MLC). Manvir Jaswal gave the first proof.</p>"
+        "<p>Theorem 4.1 deduces MLC on paper [P] with cited inputs [D] through a two-point "
+        "criterion: at infinitely many levels one pair with a boundary endpoint spans a fixed "
+        "fraction of the diameter at bounded hyperbolic distance; Harnack's inequality then "
+        "gives shrinking. Lemma 2.3 and criterion (3.4) on the unit disc and the primitive test "
+        "domains of Section 3.2 are formalized in Lean 4 [L]. Appendix A gives the status of "
+        "every part and the scope of review.</p>"
+    ),
+    "related_identifiers": [
+        {"identifier": REPO, "relation": "isSupplementedBy", "resource_type": "software"},
+        {"identifier": f"{REPO}/tree/main/palomar", "relation": "isSupplementedBy",
+         "resource_type": "software"},
+        {"identifier": "10.5281/zenodo.25542974", "relation": "references"},
+        {"identifier": "10.5281/zenodo.25506930", "relation": "references"},
+    ],
+    "notes": (
+        "Acknowledgements. We thank Sergey (sergantche) for the Lean proof of the area formula "
+        "with bounded multiplicity for holomorphic maps (pull request 99) and Ilya (ilerik) for "
+        "his active participation in the discussions. We thank Dmitry Redkin for drawing our "
+        "attention to satellite copies with unbounded periods (issue 101) and for reviewing part "
+        "of the repository (pull request 102). The reply to our question on version 178 helped "
+        "us isolate the multiplier estimates needed in Section 3.1 and explain why controlling "
+        "only the component through the attachment may fall short (Proposition B.6)."
+    ),
+}
+
+
+def api(base: str, method: str, path: str, data=None, raw: bytes | None = None):
+    token = os.environ.get("ZENODO_TOKEN")
+    if not token:
+        sys.exit("ZENODO_TOKEN is not set")
+    url = path if path.startswith("http") else f"{base}/api{path}"
+    headers = {"Authorization": f"Bearer {token}"}
+    body = raw
+    if data is not None:
+        body = json.dumps(data).encode()
+        headers["Content-Type"] = "application/json"
+    elif raw is not None:
+        headers["Content-Type"] = "application/octet-stream"
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            text = resp.read().decode()
+    except urllib.error.HTTPError as err:
+        sys.exit(f"{method} {url}: {err.code} {err.read().decode()}")
+    return json.loads(text) if text else {}
+
+
+def upload(base: str, dep: dict, files: list[Path]) -> None:
+    bucket = dep["links"]["bucket"]
+    for f in files:
+        api(base, "PUT", f"{bucket}/{f.name}", raw=f.read_bytes())
+        print(f"uploaded {f.name}")
+
+
+def source_archive(ref: str) -> Path:
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", *SOURCES],
+                           capture_output=True, text=True, check=True).stdout
+    if dirty:
+        print(f"warning: uncommitted changes in {', '.join(SOURCES)}; the archive uses --ref",
+              file=sys.stderr)
+    out = ROOT / "build" / f"mlc-v{VERSION}-sources.tar.gz"
+    out.parent.mkdir(exist_ok=True)
+    res = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar.gz",
+                          f"--prefix=mlc-v{VERSION}/", "-o", str(out), ref, "--", *SOURCES],
+                         capture_output=True, text=True)
+    if res.returncode:
+        sys.exit(f"git archive {ref} failed (are {', '.join(SOURCES)} committed?): {res.stderr}")
+    return out
+
+
+def check(files: list[Path]) -> None:
+    print(json.dumps(METADATA, indent=2, ensure_ascii=False))
+    for f in files:
+        if not f.is_file():
+            sys.exit(f"missing file: {f}")
+        print(f"file {f.name}: {f.stat().st_size} bytes")
+    if PAPER.stat().st_mtime < MAIN_TEX.stat().st_mtime:
+        sys.exit(f"{PAPER.name} is older than {MAIN_TEX.name}: rebuild the paper")
+    print("ok")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sandbox", action="store_true", help="use sandbox.zenodo.org")
+    ap.add_argument("--ref", default="HEAD", help="commit or tree of the source archive")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("check", "draft"):
+        d = sub.add_parser(name)
+        d.add_argument("files", nargs="*", type=Path,
+                       help="default: the paper and the source archive")
+    u = sub.add_parser("upload")
+    u.add_argument("id")
+    u.add_argument("files", nargs="+", type=Path)
+    p = sub.add_parser("publish")
+    p.add_argument("id")
+    args = ap.parse_args()
+    base = "https://sandbox.zenodo.org" if args.sandbox else "https://zenodo.org"
+
+    if args.cmd in ("check", "draft") and not args.files:
+        args.files = [PAPER, source_archive(args.ref)]
+    if args.cmd == "check":
+        check(args.files)
+    elif args.cmd == "draft":
+        check(args.files)
+        dep = api(base, "POST", "/deposit/depositions", data={})
+        upload(base, dep, args.files)
+        dep = api(base, "PUT", f"/deposit/depositions/{dep['id']}", data={"metadata": METADATA})
+        doi = dep["metadata"].get("prereserve_doi", {}).get("doi")
+        print(f"draft {dep['id']}: {dep['links']['html']}")
+        print(f"reserved DOI: {doi}")
+    elif args.cmd == "upload":
+        dep = api(base, "GET", f"/deposit/depositions/{args.id}")
+        upload(base, dep, args.files)
+    elif args.cmd == "publish":
+        dep = api(base, "POST", f"/deposit/depositions/{args.id}/actions/publish")
+        print(f"published: https://doi.org/{dep['doi']}")
+
+
+if __name__ == "__main__":
+    main()

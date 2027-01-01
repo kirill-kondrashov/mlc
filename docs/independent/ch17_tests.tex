@@ -1,0 +1,615 @@
+\section{Tests at varying angular resolution}\label{sec:tests}
+Keep the notation $d_q(b)=\diam K_{q,b}$, $P_q(\lambda)=
+m_q(\lambda d_q(b))$ of Section~\ref{ssec:adaptive}. The next tests
+concern the exceptional angles $E$ of Section~\ref{sec:imeans}.
+A numerical calculation always replaces the boundary by a finite
+equipotential. In particular it cannot certify a lower bound for
+the dimensionless quantities below without control of the denominator.
+
+\subsection{Optimizing the distance fraction}
+The tail description of sub-exponential random variables
+\cite[\S5.2.4]{Ver} suggests using
+\[
+ S_q(b)=\sup_{0<\lambda<1}\frac{\lambda}{1+\log(1/P_q(\lambda))},
+\]
+with zero contribution for zero probability. This quantity is
+dimensionless. The corresponding distance scale is $d_q(b)S_q(b)$.
+
+\paragraph{Experiment.}
+On the centrally refined mesh of Section~\ref{ssec:adaptive}, sort all
+positive distances in descending order. At each distinct distance use
+the cumulative mass including ties, taking the threshold from below.
+This computes the exact supremum for the empirical distribution up to
+roundoff. At $q=8,16,24,32$ over all six centres, with 32 midpoints
+per interval, the following are the extrema. The gain is relative
+to the value of the quotient at $\lambda=1/2$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & Fraction at supremum & Range of scores & Largest gain\\
+\midrule
+8 & .431--.791 & .267--.381 & 1.23\\
+16 & .306--.782 & .179--.343 & 1.94\\
+24 & .256--.781 & .150--.327 & 2.23\\
+\bottomrule
+\end{tabular}
+\end{center}
+The score changed by less than $0.014$ between 16 and 32 midpoints
+on this sample. See \texttt{scripts/impression\_score.py} and
+\texttt{docs/experiments/impression\_score.csv}.
+
+\begin{theorem}[A square sum for optimized tails, \stP]\label{thm:score}
+For every $Q\ge2$,
+\[
+ \sum_{q\ge Q}\sup_b (d_q(b) S_q(b))^2\le C\sum_{j\ge Q}e_j .
+\]
+\end{theorem}
+\begin{proof}
+Let $v_j=\sqrt{e_j}$ and take independent uniform $y,y'$ in
+$J_q(b)$. Write $U_j(y)=|Z(h_j+iy)-Z(h_{j+1}+iy)|$.
+Lemma~\ref{lem:one_escape_band} gives $U_j\le Cv_j$ and
+\[
+ \mathbb E U_j^2\le C 2^{q-j}v_j^2 .
+\]
+Indeed Cauchy--Schwarz along a radial segment gives
+$U_j^2\le h_j\int_{h_{j+1}}^{h_j}|Z'(t+iy)|^2\,dt$.
+Integrate in $y$, divide by $2h_q$ and use the area formula.
+For any event $B$ of pair probability $p>0$, Cauchy--Schwarz
+with its indicator gives
+\[
+ \mathbb E(U_j(y)\mid B)\le C v_j\min(1,2^{(q-j)/2}/\sqrt p).
+\]
+The same holds for $y'$. At height $h_q$ the distance between
+the two images is at most $Cv_q$ by the same band lemma.
+Telescope to the landing points almost surely and bound the
+conditional expectation by the sum of these bounds using monotone
+convergence for the nonnegative majorants.
+
+Put $n=\lceil\log_2(1/p)\rceil+1$. The first $n$ terms from
+$j=q$ sum to at most $Cn Mv(q)$ with the maximal operator of
+Lemma~\ref{lem:costmax}. For $j=q+n+l$, $l\ge0$, use
+$v_j\le(n+l+1)Mv(q)$ and the factor $2^{-l/2}$.
+The entire bound is $Cn Mv(q)$. Choose $B$ to be the event of
+distance greater than $\lambda d_q(b)$. Its conditional mean is
+at least $\lambda d_q(b)$. Dividing by $1+\log(1/p)$ and taking
+both suprema gives the result by Lemma~\ref{lem:costmax}.
+\end{proof}
+
+\begin{corollary}[Optimized divergence test, \stP{} using \stD{} inputs]\label{cor:score}
+If for each $\theta\in E$ either some $d_q(b)=0$ or
+$\sum_q S_q(b)^2=\infty$, then MLC holds.
+\end{corollary}
+\begin{proof}
+A positive impression diameter is a positive lower bound for all
+$d_q(b)$, contradicting Theorem~\ref{thm:score} under the divergence
+hypothesis. Apply Theorem~\ref{thm:corefibers}.
+\end{proof}
+
+\subsection{The lower bound imposed by resolution}
+A positive score at fixed depth is inevitable. With 32 midpoints
+per interval the smallest atom has weight $2^{-k-6}$. The observed
+minimum scores over the available fine samples at $k=8,16,24$
+were $.2365,.1640,.1503$, respectively. Even arbitrary nonconstant
+data at these nodes give at least $.0507,.0324,.0238$, respectively,
+by the first bound below. A similar obstruction persists with
+continuous angular integration.
+
+\begin{proposition}[Finite-depth lower bounds, \stP]\label{prop:floor}
+For a nonconstant discrete sample with minimum atom weight $w$,
+its score is at least $1/(1+\log(1/(2w^2)))$. For the uniform
+angular distribution at potential $t=h_q2^{-k}$, $k\ge1$,
+normalized by its own diameter, the score is at least $c/(1+k)$.
+\end{proposition}
+\begin{proof}
+Both orders of a diameter pair contribute for every fraction below
+one. Let the fraction tend to one. For the continuous version let
+$D$ be the diameter of the image of the closed angular interval.
+At any point $w_0=t+iy$ on it one of $w_0\pm it/2$ is still on
+the interval. Koebe's growth theorem on the disc of radius $t$
+about $w_0$ gives $D\ge(2/9)t|Z'(w_0)|$.
+Consequently subintervals within $t/36$ of the preimages of
+diameter endpoints have images within $D/8$ of those endpoints.
+Their normalized lengths are at least $t/(72h_q)$, so the probability
+at fraction $1/2$ is at least $(2^{-k}/72)^2$. Substitute into
+the definition of the score.
+\end{proof}
+Thus even the continuous finite-potential scores have divergent
+square sum whenever $k(q)=O(\sqrt q)$. This calculation cannot
+certify divergence for the landing distribution.
+
+\subsection{Boundary controls with a tunable decay rate}
+To separate boundary behaviour from the resolution effect we test
+the disc maps
+\[
+ f_\alpha(z)=\exp\bigl(-[2-\log(1-z)]^\alpha\bigr),
+ \qquad 0<\alpha\le1,\qquad
+ Z_\alpha(w)=1/(f_\alpha(e^{-w})-f_\alpha(0)).
+\]
+Use principal branches. At $b=0$ set $y=\pm h_q e^{-u}$, so each
+sign has weight $1/2$ and $u$ has density $e^{-u}$ on $[0,\infty)$.
+The experiment uses midpoints on $[0,32]$ with four and eight cells
+per unit, adding the tip and the two endpoints for the diameter.
+At eight cells per unit the observed $\log_2(S_{512}/S_{256})$
+for $\alpha=1/4,1/2,3/4,1$ was respectively
+$-0.795,-0.465,-0.175,0.000$. The corresponding values at four
+cells differ by less than $0.001$. The script uses scaled
+values (\texttt{scripts/score\_control.py}).
+
+\begin{proposition}[Boundary transition, \stP]\label{prop:transition}
+The maps give Jordan exteriors and
+$S_q(0)\asymp_\alpha q^{\alpha-1}$. Thus the optimized series
+diverges exactly for $\alpha\ge1/2$ in this family.
+\end{proposition}
+\begin{proof}
+The argument $s=2-\log(1-z)$ has real part greater than one
+and imaginary part bounded by $\pi/2$ in modulus. The power is
+injective there and has derivative of modulus at most one. Integrating
+on a vertical segment shows $|\Imm s^\alpha|\le\pi/2$, so the
+exponential is injective on its image. The continuous extension
+at $z=1$ has value zero and the extension to the circle is injective.
+Inversion at $f_\alpha(0)$ is bi-Lipschitz near the tip.
+
+Put $L=2+q\log2$, $B=\exp(-L^\alpha)$ and $r=L^{\alpha-1}$.
+On the indicated rays at the boundary,
+$s=L+u\mp i\pi/2+O(h_q)$ uniformly for $u\ge0$.
+Hence $|f_\alpha|\le C B$ and on bounded $u$ it is comparable
+to $B$. Comparison with the tip gives $d_q(0)\asymp B$.
+Integrating the derivative of $\exp(-s^\alpha)$ along the segment
+from $L$ to $s$ gives
+$|f_\alpha-B|\le C B r(1+u)$, since the real part along the
+segment is at least $L-O(h_q)$ and the imaginary part stays bounded.
+Thus a normalized pair distance is bounded by $C r(2+u+u')$.
+The exponential tail of each variable gives
+$P_q(\lambda)\le C_1\exp(-c\lambda/r)$. For $\lambda\le C_2 r$
+the quotient defining $S_q$ is already $O(r)$, and for larger
+$\lambda$ the tail bound gives the same conclusion.
+
+For the reverse inequality take opposite signs and $0\le u,u'\le1$.
+For $\alpha<1$, expansion at $L$ gives imaginary parts of the two
+$f_\alpha$ values of opposite signs and magnitudes asymptotic to
+$B\alpha r\pi/2$ uniformly there. For $\alpha=1$ use
+$f_1(z)=e^{-2}(1-z)$ directly. Thus a fixed positive mass of
+pairs has normalized distance at least $c_\alpha r$. Taking half
+this threshold proves the lower bound. The last assertion is the
+power series test for $\sum q^{2\alpha-2}$.
+\end{proof}
+
+\subsection{The actual parameter cusp}\label{ssec:actualcusp}
+We now use a known singleton impression, $I(0)=\{1/4\}$, to test
+which of our sufficient conditions are necessary. This angle is
+a control and is not one of the unresolved core angles. Write
+\[
+ a_m=2\pi/(2^m-1),\qquad Q(m)=P(e^{2\pi i/m}),
+ \qquad B_q^0=\pi^2/q^2 .
+\]
+Here $a_m$ is an angle in radians, distinct from the functions
+$a_m(y)$ of Appendix~\ref{sec:series}. At $q=32,64,128,256$ the values of
+$q^2|Q(q+4)-1/4|$ were $7.778,8.736,9.279,9.568$.
+This root is inside the source window in the sense that both
+its angles are in $J_q(0)$. We use it as an exact reference
+distance instead of a sample diameter. The data in
+\path{docs/experiments/cusp_tests.csv} were generated by
+\path{scripts/cusp_tests.py} using the continuation of
+Section~\ref{ssec:adaptive} for the exterior points.
+
+\begin{proposition}[Cusp window, \stP{} using \stD{} inputs]\label{prop:cuspwindow}
+For all large $q$,
+\[
+ d_q(0)\asymp q^{-2},\qquad
+ \sup_{w\in D_q(0)}|Z(w)-1/4|\le C q^{-2}.
+\]
+\end{proposition}
+\begin{proof}
+Both $1/4$ and $Q(q+4)$ belong to $K_{q,0}$.
+Indeed a landing at an interior angle of the window lies in the
+support by Theorem~\ref{thm:impsupport} applied at that angle
+and inclusion of a smaller window. The lower bound follows from
+$|Q(m)-1/4|=\sin^2(\pi/m)$.
+
+Set $m=q+1$, so $a_m>2h_q$. The two parameter rays at angles
+$0,a_m$, their endpoints, infinity and the two internal radii
+of the main cardioid from the centre to these endpoints form a
+Jordan curve on the sphere. The component on the side of exterior
+angles $(0,a_m)$ contains the internal sector of angles in turns
+$(0,1/m)$. Indeed both sides are identified by their positive
+imaginary part near the positive real axis, since the ray $0$
+and its internal radius run on that axis, and neither sector
+crosses the curve. Use the wake description of \cite[\S1.2]{KapPLY}.
+
+Every boundary limit in $M$ on this side is on the corresponding
+closed cardioid arc or in a limb of internal angle $p/r$ between
+$0$ and $1/m$, including the endpoint limb. In fact
+\cite[Theorem 4.1]{SchF} gives the limb decomposition. Each limb
+together with its root is connected and can meet the separating
+curve only at its root, since the open internal radii are in the
+main component. This proves the asserted ordering. The Yoccoz
+inequality \cite[\S1.3]{KapPLY} gives a logarithm of the fixed
+point multiplier within $2\log(2)/r$ of $2\pi i p/r$.
+Since $r\ge m$, its distance to zero is $O(1/m)$.
+The same bound holds on the intervening cardioid arc. Applying
+$P(\lambda)=1/4-(\lambda-1)^2/4$ puts every such limit within
+$O(q^{-2})$ of the cusp. Reflection treats negative angles.
+
+For completeness extend the bound into the rectangle
+$0<t\le2h_q$, $|y|\le a_m$. On the outer edge the real-ray
+asymptotic and bounded distortion in the proof of
+Lemma~\ref{lem:firstmiddle} give the bound. On the sides use the
+same argument down to $t=h_m$ and the sector bound in the proof of
+Corollary~\ref{cor:firstsector} below that. The preceding boundary
+argument bounds the limsup uniformly along the bottom, by taking a
+convergent subsequence for each fixed $q$. Apply the maximum
+principle on rectangles truncated at $t=\varepsilon$ and let
+$\varepsilon\downarrow0$. This covers $D_q(0)$ and gives the
+support upper bound by radial limits.
+\end{proof}
+
+\subsection{The profile across angular gaps}
+The intervals $I_m=[a_m,2a_m]$ leave gaps $(2a_{m+1},a_m)$.
+We tested their midpoints at $m=q+4,5q/4+4,3q/2+4$ and potentials
+$2^{-q-jq/8}$, $0\le j\le8$. The maxima of $q^3$ times the
+absolute error in the formula below were $46.3,59.1,67.4,72.2$
+at $q=16,32,64,128$. The program \path{scripts/cusp_profile.py}
+doubles the midpoint angles as exact rationals before conversion
+to radians. See \path{docs/experiments/cusp_profile.csv}.
+The uniform bound follows from the sector estimates.
+
+\begin{lemma}[Cusp profile to twice the depth, \stP{} using \stD{} inputs]\label{lem:cuspprofile}
+For $h_q^2\le t\le h_q$, $|y|\le h_q$, set
+$l=-\log_2\max(t,|y|)$. Then uniformly
+\[
+ Z(t+iy)=1/4+\pi^2/l^2+O(q^{-3}).
+\]
+\end{lemma}
+\begin{proof}
+By reflection take $y\ge0$. If $y\le 64t$, the real-ray expansion
+and derivative bound in Lemma~\ref{lem:firstmiddle} at the nearest
+dyadic potential, followed by bounded Koebe distortion, give the
+formula. Indeed the depth changes by at most seven and the points
+are connected by a bounded number of discs of radii comparable
+to $t$.
+
+Otherwise choose $m$ with $y\in I_m$ or in the gap just below it.
+Then $m=l+O(1)$ and $t<h_m$. On $I_m$ the proof of
+Corollary~\ref{cor:firstsector} gives the bound since
+$Q(m)=1/4+\pi^2/m^2+O(m^{-3})$. For a gap,
+\[
+ a_m-2a_{m+1}=\frac{2\pi}{(2^m-1)(2^{m+1}-1)}
+ =O(y^2)=O(t).
+\]
+At $t+ia_m$ we have $t|Z'|\le C m^{-3}$ by
+Corollary~\ref{cor:firstsector}, Lemma~\ref{lem:escape_derivative}
+and distortion from the next higher dyadic potential. A bounded
+chain of discs transfers the derivative bound across the gap.
+Integrating over the gap changes the value by $O(m^{-3})$.
+\end{proof}
+
+\subsection{Minimum cost at the cusp}
+For $0<s<3/4$ let $T_q^0(s)$ be the infimum in
+\eqref{eq:cost} at $b=0$ with separation $s B_q^0$ replacing
+$\lambda d_q(0)$. As a preliminary test we fixed the shallow
+point at $t=h_q/2$ and looked for the first $j$ with
+$|Z(h_{q+j})-Z(h_{q+1})|\ge |Q(q+4)-1/4|/2$.
+The ratios $j/q$ at $q=32,64,128,256$ were
+$.500,.469,.438,.426$ (\path{docs/experiments/cusp_tests.csv}).
+The depth predicted by the profile is $(\sqrt2-1)q+O(1)$.
+A second point at a different angle cannot improve the leading
+term.
+
+\begin{theorem}[Linear minimum cost, \stP{} using \stD{} inputs]\label{thm:cuspcost}
+For fixed $0<s<3/4$ put $\gamma(s)=(1-s)^{-1/2}-1$. Then
+\[
+ T_q^0(s)=(\log 2)\gamma(s)q+O_s(1).
+\]
+In particular \eqref{eq:costseries} converges at $b=0$ for every
+fixed fraction in $(0,1)$.
+\end{theorem}
+\begin{proof}
+A point below potential $h_q^2$ already costs at least $q\log2$,
+and $\gamma(s)<1$. Otherwise use Lemma~\ref{lem:cuspprofile}
+on both points. With $l$ the larger of their two depths in that
+lemma the distance is at most
+$B_q^0(1-q^2/l^2)+O(q^{-3})$. Hence $l\ge(1+\gamma(s))q-O_s(1)$
+by inversion of the increasing function $x\mapsto1-x^{-2}$ on
+$[1,2]$. That point alone costs at least $(l-q)\log2$.
+
+Conversely take real points at potentials $h_{q+1}$ and $h_{q+j}$
+with $j=\lceil\gamma(s)q\rceil+C_s$. Increasing the fixed integer
+$C_s$ compensates for both bounded errors after multiplication by
+$q^3$, since the derivative of $1-x^{-2}$ on $[1,2]$ is at least
+$1/4$. The pair costs $(1+j)\log2$. These bounds also hold with
+a threshold perturbation $O(q^{-3})$, as in the experiment.
+Finally $d_q(0)\ge |Q(q+4)-1/4|\sim B_q^0$, so for any
+$\lambda\in(0,1)$ use $s=\lambda/2$ for the lower bound. Compare
+the series with $\sum q^{-2}$.
+\end{proof}
+Thus a test based on the finite-depth fitted exponent would be
+misleading even at a familiar locally connected parameter.
+
+\subsection{From hyperbolic cost to actual pair probabilities}
+In the next experiment we replace each landing on $I_m$ by $Q(m)$
+and use conjugate roots on the other side. The weights are arc
+lengths inside $J_q(0)$ divided by $2h_q$. We kept
+$q+3\le m\le 2q+8$ without redistributing the missing mass.
+For $s=1/2$ this gives the following normalized logarithms.
+\[
+\begin{array}{c|rrrr}
+q&64&128&256&512\\ \hline
+-q^{-1}\log_2(\text{pair mass})&.513&.463&.438&.426
+\end{array}
+\]
+An empty count in \path{docs/experiments/cusp_mass.csv} is recorded
+as infinite rate. This quadrature (\path{scripts/cusp_mass.py})
+motivates the following calculation for the true landing law.
+
+\begin{theorem}[Cusp probability at a fixed geometric scale, \stP{} using \stD{} inputs]\label{thm:cuspmass}
+For every fixed $0<s<3/4$ at $b=0$,
+\[
+ m_q(s B_q^0)\asymp_s 2^{-\gamma(s)q},
+ \qquad
+ -\log m_q(sB_q^0)=T_q^0(s)+O_s(1).
+\]
+\end{theorem}
+\begin{proof}
+The total relative length of the gaps on both sides is
+$O(2^{-q})$, by summing $O(4^{-m})$ for $m\ge q+2$ and dividing
+by $h_q$. On the remaining intervals of index $m$ the actual
+landings satisfy $L(y)=1/4+\pi^2/m^2+O(m^{-3})$ almost everywhere
+by the limb estimate of \cite[Main Theorem]{KapPLY} and the
+multiplier change in Corollary~\ref{cor:firstsector}.
+The relative mass at index $m$ is at most $C2^{q-m}$ and at least
+$c2^{q-m}$ when $m\ge q+4$, since then the entire interval lies
+inside the window.
+
+If neither angle is in a gap, separation above $sB_q^0$ requires
+at least one index to exceed $(1+\gamma(s))q-O_s(1)$ by the
+same inversion as in Theorem~\ref{thm:cuspcost}. Sum the geometric
+tail and add the gap probability. This proves the upper bound
+because $\gamma(s)<1$. For the lower bound pair the interval at
+$q+4$ with the one at $\lceil(1+\gamma(s))q\rceil+C_s$.
+For $C_s$ a sufficiently large fixed integer all pairs of landings
+there exceed the threshold, by the expansion just proved.
+The product of the interval masses gives the lower bound.
+Take logarithms and apply Theorem~\ref{thm:cuspcost}.
+\end{proof}
+
+\subsection{Closing the gaps at all depths}
+For the angular gap below $I_m$ the relevant internal angles are
+between $1/(m+1)$ and $1/m$. We sampled all reduced $p/(mp+j)$
+with $0<j<p\le256$. In units of $\pi^2/m^2$ the largest distance
+of an attachment from $1/4+\pi^2/m^2$ at $m=512$ was below $.013$.
+Adding the elementary Yoccoz bound on displacement within the limb
+gave maxima $.245,.062,.020$ in the groups $2\le p\le8$,
+$9\le p\le64$ and $65\le p\le256$, respectively
+(\path{scripts/cusp_gap_roots.py}, \path{docs/experiments/cusp_gap_roots.csv}).
+This suggests treating bounded numerators separately.
+
+\begin{theorem}[Uniform cusp asymptotic, \stP{} using \stD{} inputs]\label{thm:allcusp}
+As $w=t+iy\to0$ in the right half-plane, with
+$l=-\log_2\max(t,|y|)$,
+\[
+ Z(w)=1/4+\pi^2/l^2+o(l^{-2}),\qquad d_q(0)\sim B_q^0 .
+\]
+\end{theorem}
+\begin{proof}
+We first show that every limb of internal angle
+$p/r\in[1/(m+1),1/m]$ is within $o(m^{-2})$ of
+$1/4+\pi^2/m^2$, uniformly. Use the logarithmic multiplier
+$\alpha$ with $\lambda=e^{2\pi i\alpha}$ as in
+\cite[Theorems 1.2 and 1.3]{Kap4}. The limb is taken on the
+sheet attached at $\alpha=p/r$. Indeed the multiplier of the
+fixed point with this rotation gives that lift, and
+$P(e^{2\pi i\alpha})$ maps it back to the parameter limb.
+Equivalently one can lift the closed limb from its root using the
+two fixed points, which coincide only at the cusp. The lift with
+the specified rotation stays in the corresponding logarithmic
+multiplier limb by the wake description and the Yoccoz disc.
+The root itself differs from $1/4+\pi^2/m^2$ by $O(m^{-3})$
+by Taylor expansion.
+
+Along any sequence with $p\to\infty$ the Yoccoz bound gives
+$|\alpha-p/r|=O(1/r)=o(1/m)$ since $r\ge mp$.
+Along any sequence of bounded numerators the continued fraction
+length in \cite[(1)]{Kap4} is bounded. Indeed taking the nearest
+integer to $r/p$ leaves a remainder of modulus at most $p/2$
+after multiplication by $p$. At the next step use the absolute
+remainder as the new numerator and record its sign. All partial
+denominators are at least two, and the positive numerators at least
+halve until termination. Hence Theorem 1.3 there gives
+$|\alpha-p/r|=O(r^{-2})$ with a constant depending only on the
+numerator bound. No uniformity in continued fraction length is used.
+Every sequence has a subsequence of one of these two kinds, so
+the $o(1/m)$ estimate is uniform by contradiction. Passing to $P$
+adds a factor $O(1/m)$ to the displacement. This proves the claim.
+
+The two rays bounding the gap land at the adjacent roots. Joining
+each to the centre by its internal radius, as in
+Proposition~\ref{prop:cuspwindow}, confines the boundary limits
+to the intervening cardioid arc and the limbs just estimated.
+On the rectangle over the gap up to $t=h_{m+1}$, the two sides
+are within $O(m^{-3})$ of $1/4+\pi^2/m^2$ by the two adjacent
+sector estimates. The top has the same bound by the real-ray
+asymptotic and bounded distortion. Applying the maximum principle
+to the difference from $1/4+\pi^2/m^2$ gives $o(m^{-2})$
+throughout that rectangle, using compactness at the bottom as
+in Proposition~\ref{prop:cuspwindow}. Above it the angular distance
+to the real ray is $O(t)$. The same real-ray argument applies
+there. On $I_m$ use Corollary~\ref{cor:firstsector} and its proof,
+and reflect for negative angles. This gives the asserted profile.
+
+For $|y|\le h_q$ the boundary values are consequently within
+$o(q^{-2})$ of the segment $[1/4,1/4+B_q^0]$, uniformly, so the
+same holds for the support. The lower bound from $Q(q+4)$ in
+Proposition~\ref{prop:cuspwindow} finishes the proof.
+\end{proof}
+
+\subsection{Thresholds above three quarters}
+For the root model we extended the quadrature to $m=6q$ and
+included the limiting tip in the diameter, with no atom there.
+All displacements from the tip have arguments in an interval of
+width below $\pi/3$, so the model diameter equals the largest
+distance to the tip. Using logarithmic weights to retain rare
+events (\path{scripts/cusp_rates.py}, \path{docs/experiments/cusp_rates.csv})
+gives the following negative base-two log probabilities divided by $q$.
+\[
+\begin{array}{c|rrrr}
+ & .50 & .80 & .90 & .95\\ \hline
+64 & .432 &1.297&2.275&3.640\\
+512 & .418 &1.245&2.177&3.495\\
+\gamma(\lambda)&.414&1.236&2.162&3.472
+\end{array}
+\]
+For the last three thresholds the total mass of the gaps can exceed
+the probability under study, so simply removing the gaps would
+not prove the next assertion.
+
+\begin{theorem}[Two rates for the actual diameter, \stP{} using \stD{} inputs]\label{thm:cuspfullrates}
+At $b=0$, for every fixed $0<\lambda<1$,
+\[
+ \lim_{q\to\infty}\frac{T_q(0,\lambda)}{q\log2}
+ =\lim_{q\to\infty}\frac{-\log P_q(\lambda)}{q\log2}
+ =\gamma(\lambda).
+\]
+\end{theorem}
+\begin{proof}
+Normalize by subtracting $1/4$ and dividing by $B_q^0$.
+Theorem~\ref{thm:allcusp} gives $(1+x)^{-2}+o(1)$ uniformly
+for $x=l/q-1\ge0$. This also holds at landings with
+$l=-\log_2|y|$ by passage to the limit, ignoring the null angle
+$y=0$. The normalized diameter tends to one.
+Fix $0<\varepsilon<\gamma(\lambda)$. Since
+$1-(1+\gamma(\lambda))^{-2}=\lambda$, a separated pair requires
+at least one $x\ge\gamma(\lambda)-\varepsilon$ for large $q$.
+For interior points this costs at least
+$q(\gamma(\lambda)-\varepsilon)\log2$.
+For uniform angles the probability of such a pair is at most
+$2\cdot 2^{-q(\gamma(\lambda)-\varepsilon)}$.
+
+Conversely choose real points at potentials $h_q/2$ and
+$h_q2^{-q(\gamma(\lambda)+\varepsilon)}$. The strict limiting
+margin guarantees separation and their total cost is
+$(1+q(\gamma(\lambda)+\varepsilon))\log2$. For the probability use
+$h_q/2<|y|<h_q$ for one angle and
+$|y'|<h_q2^{-q(\gamma(\lambda)+\varepsilon)}$ for the other.
+All landing pairs in these ranges have the required separation
+for large $q$, giving a lower bound
+$2^{-q(\gamma(\lambda)+\varepsilon)}/2$. Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{corollary}[Which tests succeed at the cusp, \stP{} using \stD{} inputs]\label{cor:cusptests}
+At $b=0$ the adaptive bound \eqref{eq:adaptive} holds for any
+fixed fraction and the product in Corollary~\ref{cor:hyperpair}
+can be made $O(q^{-3})$. But $S_q(0)\asymp1/q$, so both
+inverse square cost and optimized score series converge.
+\end{corollary}
+\begin{proof}
+The image bound of Proposition~\ref{prop:cuspwindow} gives
+$A_q=O(q^{-4})$. Apply Theorem~\ref{thm:cuspfullrates} at a fixed
+fraction, taking near-minimizers. This also gives $S_q(0)\ge c/q$.
+
+For the upper bound the moving fraction requires extra care.
+Outside the gaps, at index $m\ge q+2$, the distance from
+$1/4+B_q^0$ divided by $d_q(0)$ is at most $C(1+m-q)/q$
+by the $O(m^{-3})$ bound in Theorem~\ref{thm:cuspmass}.
+Hence separation by a fraction $\lambda$ requires some index
+$m\ge q+c\lambda q-C'$ or one of the two angles in a gap.
+The index tail is geometric, and the total relative gap length
+is $O(2^{-q})$. Therefore $P_q(\lambda)\le C''e^{-c'\lambda q}$
+uniformly. For $\lambda q$ bounded by a sufficiently large
+constant use the numerator alone in the score, and above this
+cutoff use the exponential bound. Both give $S_q(0)\le C/q$.
+\end{proof}
+
+\subsection{Transferring probabilities back to distances}\label{ssec:transferback}
+We ask which part of the agreement in Theorem~\ref{thm:cuspfullrates}
+can be recovered without a parabolic expansion. The numerical test
+starts with pairs at separation greater than half the sample diameter.
+Partition the image into squares of side $1/24$ of that diameter,
+anchored at the coordinate minima. Among pairs of squares containing
+such a pair, maximize the product of their masses. In each square
+of mass $p$ move the sampled rays to potential $p h_q$ and select
+the one with least displacement. Compute the cost from $h_{q-1}+ib$
+to include the full angular window.
+
+Using the six centres and $q=16,24,32,64$ with 16 and 32 midpoints
+per dyadic interval gave the ranges below. Here $D$ is the observed
+diameter, $\Delta$ is the resulting separation, $p_*$ the original
+pair probability and $R$ the sum of the two new distances.
+\[
+\begin{array}{c|cc}
+ k&\Delta/D&R+\log p_*\\ \hline
+ 8&.402\text{--}.831&4.59\text{--}6.49\\
+ 16&.409\text{--}.580&3.63\text{--}5.72
+\end{array}
+\]
+See \path{scripts/pair_transfer.py} and
+\path{docs/experiments/pair_transfer.csv}. These numerical constants
+are not needed in the argument.
+
+\begin{theorem}[Reverse transfer, \stP]\label{thm:reversepair}
+Write $d=d_q(b)>0$ and $0<\eta<\lambda<1$. For $q\ge3$ there
+exist two points in $V_{q-1}(b)$ with
+\begin{align*}
+ |Z(w_1)-Z(w_2)|&\ge(\lambda-\eta)d-C\sqrt{A_q},\\
+ R_{q-1}(w_1)+R_{q-1}(w_2)&\le
+ \log(1/P_q(\lambda))+4\log(1/\eta)+C .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Cover the support by a disjoint grid of half-open squares of
+side $\eta d/4$. At most $C_0\eta^{-2}$ meet it since each
+coordinate range is at most $d$. Among ordered pairs of squares
+meeting the separation event choose one with maximum product of
+masses $p_1p_2$. Then $p_1p_2\ge C_0^{-2}\eta^4 P_q(\lambda)$.
+Any two points from the respective squares have distance greater
+than $(\lambda-\eta)d$ by the triangle inequality.
+
+For either square of mass $p$ take its set of source angles
+$B\subset J_q(b)$ of length $2h_qp$ and put $t=h_qp$.
+The rectangle of heights $(0,t]$ over $J_q(b)$ lies in $D_q(b)$.
+By radial integration and Cauchy--Schwarz,
+\[
+ \frac1{|B|}\int_B|L(y)-Z(t+iy)|^2\,dy
+ \le \frac{t}{|B|}\int_{D_q(b)}|Z'|^2\,dA=\frac{\pi A_q}{2}.
+\]
+Thus one ray in each set has displacement at most
+$\sqrt{\pi A_q/2}$. Its point lies in $V_{q-1}(b)$ and costs
+at most $1/2+\log(2/p)$ by changing angle at potential $2h_q$
+and then moving radially. Sum and use the product bound.
+\end{proof}
+
+\begin{corollary}[Rate comparison, \stP]\label{cor:ratetransfer}
+Suppose $d_q(b)>0$, $d_{q-1}(b)/d_q(b)\to1$ and
+$\sqrt{A_q}/d_q(b)\to0$. For fixed $0<\mu<\lambda<1$ and all
+sufficiently large $q$,
+\begin{align*}
+ T_{q-1}(b,\mu)&\le\log(1/P_q(\lambda))+O_{\mu,\lambda}(1),\\
+ \log(1/P_q(\mu))&\le T_q(b,\lambda)+O(1).
+\end{align*}
+Both hypotheses on ratios hold for every nondegenerate impression.
+For any $g_q\to\infty$ with $g_{q-1}/g_q\to1$, the lower limits
+of $T_q(b,\lambda)/g_q$ and $\log(1/P_q(\lambda))/g_q$ agree
+outside at most countably many fractions $\lambda$. The same
+holds for the upper limits.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:reversepair} with $\eta=(\lambda-\mu)/2$.
+The separation is eventually greater than $\mu d_{q-1}(b)$.
+For the other direction apply Lemma~\ref{lem:twopoints} to
+near-minimizers with $\delta=\mu d_q(b)$. If the cost is infinite
+the inequality is automatic. For a nondegenerate impression the
+diameters converge to a positive number and $A_q\to0$.
+Divide by $g_q$ and take lower limits. Each resulting function
+at $\mu$ is bounded above by the other at $\lambda$.
+Both are nondecreasing, so they agree at all common continuity
+points. Apply the same argument to upper limits, using the
+arctangent to treat infinite values if necessary.
+\end{proof}
+
+\paragraph{Limit of the method.}
+At a hypothetical nondegenerate impression, changing the threshold
+by an arbitrarily small fixed amount therefore transfers a growth
+bound in either direction. Repeating the conversion does not
+improve its order. A proof by \eqref{eq:costseries} still requires
+a dynamical estimate on the abundance of scales of low cost.
+The cusp shows why one cannot infer such abundance just from
+local connectivity.

@@ -1,0 +1,56 @@
+\section{Local connectivity at one parameter}
+\subsection{Our contribution: one pair instead of a size bound}
+Manvir Jaswal proved MLC in~\cite{Jas26}. His size estimates
+bound the diameter of a copy in terms of a conformal radius:
+that of its main component at primitive levels, or that of
+its parent at satellite records. Theorem~\ref{thm:citedmlc}
+uses area to show that these radii tend to zero.
+
+Theorem~\ref{thm:direct} bypasses both steps. Our criterion
+\eqref{eq:finitepair} asks for \emph{one pair of parameters}
+at each of infinitely many levels of a nest. The levels may
+be arbitrarily sparse and the pair may change with the level.
+
+Let $f_c(z)=z^2+c$ and $M=\{c\in\C:\sup_n|f_c^n(0)|<\infty\}$.
+We seek arbitrarily small connected neighbourhoods of each
+$c\in M$, relative to $M$.
+
+\subsection{The parameters that need an estimate}
+After Yoccoz's theorem and the bounded type theorem of Dudko
+and Lyubich, only infinite renormalization with unbounded
+relative periods remains. The classical copies through $c$
+have infinitely many primitive levels or a satellite tail
+with unbounded denominators.
+
+\subsection{Why one pair suffices}
+In a copy $N_j$ take $x_j\in\partial N_j$ and $y_j\in N_j$
+at hyperbolic distance at most $L$ in the domain
+\eqref{eq:primitivetestdomain} or~\eqref{eq:satellitetestdomain}.
+These domains eventually omit each fixed point outside $M$.
+Since $x_j\in\partial M$, Harnack's inequality
+(Lemma~\ref{lem:onepairparameter}) gives $|x_j-y_j|\to0$.
+If the pair spans at least a fraction $\eta>0$ of the diameter,
+then $\diam N_j\le |x_j-y_j|/\eta\to0$. Nesting gives the limit
+at all levels. Both $\eta$ and $L$ may depend on the nest.
+
+\subsection{What the criterion saves}
+At a primitive level, two of $m+1$ suitably spaced boundary
+points fall in one of $m$ tuned neighbourhoods. We need no
+chain joining all the neighbourhoods. At large satellite records
+we still put the \emph{whole child} in the inner half of a
+multiplier disc. Schwarz--Pick compares the diameter endpoints
+directly, without converting multiplier distances to lengths
+using the parent's radius.
+
+\subsection{Proof status}\label{ssec:status}
+Theorem~\ref{thm:direct} is a paper proof \stP{} using cited
+inputs \stD{}. Its only input from Jaswal is the primitive
+comparison in Section~\ref{ssec:chartinputs}. An independent
+proof of \eqref{eq:finitepair} for nests with infinitely many
+primitive levels would remove this reliance without having
+to recover his diameter bound. The satellite argument follows
+his methods but uses no theorem of his as a premise.
+Appendix~\ref{app:lean} records what remains to be checked.
+
+We write $\Dd=\{z\in\C:|z|<1\}$, $B(a,r)$ for a Euclidean
+disc and $\area$ for planar Lebesgue measure.

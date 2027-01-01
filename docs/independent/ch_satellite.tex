@@ -1,0 +1,537 @@
+\section{Multiplier estimates at a satellite step}\label{sec:satellite}
+
+For exact period $n$ write $\mathcal P_n$ for the smooth curve
+of cycles $\mathrm{Per}_n/\mathbb Z_n$ of
+\cite[Lemma 5.2]{Mil00}, with the parabolic points specified
+there. Write $c$ for the parameter projection and $\mu$ for
+the multiplier. Both projections are proper. The preimage of
+$|\mu|<1$ consists of discs indexed by the period-$n$ hyperbolic
+components $H$. On each disc $\mu$ is a coordinate and $c$ is
+the inverse multiplier $\psi_H$ by \cite[Theorem 6.5]{Mil00}.
+In particular $r_H=|\psi_H'(0)|$ is the conformal radius
+at the center. We will only need the part of the curve with
+$|\mu|<4^n$. There $|c|<8$: otherwise $|z|>|c|/2$ implies
+escape, so every periodic point has
+$|z|^2=|f_c(z)-c|\ge |c|/2$ and the multiplier of an exact
+cycle has modulus at least $4^n$. The exceptional parabolic
+parameters belong to $M$.
+
+At a satellite step write $n$ for the absolute period of the
+parent $H$, $q$ for the relative period, and $X$ for the child
+copy. The cycle of $H$ lifts $X$ continuously to $\mathcal P_n$.
+Indeed the associated orbit of $H$ in \cite[Corollary 9.2]{Mil00}
+is attracting on $H$ and is the repelling orbit of the child
+portrait throughout the open child wake. At the attachment
+its multiplier is a primitive $q$-th root of unity different
+from one, so the same exact period-$n$ cycle extends across
+the attachment by the implicit function theorem. This also
+applies to the main cardioid (the zero portrait of
+\cite[\S9]{Mil00}); see also \cite[\S2.1]{Lev11}.
+
+\subsection{The cost of crossing a multiplier circle}\label{ssec:crosscircle}
+To localize at one attachment we need the rotation as well
+as the real part of a logarithm. We derive the estimate from
+the strip Poisson kernel and a finite annulus calculation.
+
+\begin{lemma}[Speed at the edge of a strip, \stP]\label{lem:edgespeed}
+Let $u$ be positive harmonic on $0<\Imm z<\pi$, periodic in
+the real direction with period $l>0$, and continuously zero
+on the lower edge. Put $a(x)=\partial_y u(x,0)$. Then $a>0$,
+$|(\log a)'|\le1$ and, writing $\bar a$ for its period mean,
+\[
+               e^{-l/2}\bar a\le a(x)\le e^{l/2}\bar a .
+\]
+\end{lemma}
+\begin{proof}
+For $0<h<\pi$ the function is bounded on the closed substrip
+of height $h$. The half-plane Poisson formula after
+$z\mapsto\exp(\pi z/h)$ gives
+\[
+ a(x)=\frac{\pi}{4h^2}\int_{\R}
+   \frac{u(s+ih)}{\cosh^2(\pi(x-s)/(2h))}\,ds .
+\]
+Indeed the upper edge maps to the negative axis and the
+lower data vanish. Differentiation at the positive axis is
+justified by the integrable exponential tails in $s$.
+The logarithmic derivative of the kernel in $x$ has absolute
+value at most $\pi/h$. Integrate the two derivative inequalities
+and let $h\uparrow\pi$. Any two positions are at distance at
+most $l/2$ modulo the period.
+\end{proof}
+
+Let $F=f_c^a$ have a connected quadratic-like restriction with
+filled set $K$. Remove from $\C\setminus K$ just the critical
+values of $F$ outside $K$, obtaining $Y_K$. Write $W(K)$ for
+the reciprocal modulus of its annular cover at $K$, zero if
+the modulus is infinite. This is a width in the plane with
+finitely many points deleted, even when other filled sets
+touch $K$. Let $\varphi$ map the exterior of $K$ to
+$\{|w|>1\}$, fixing infinity. In this coordinate the germ of
+$F$ at the inner end defines a circle map $A$ of degree two.
+Indeed the source and target discs minus $K$ give an
+unbranched covering of annuli. In the exterior coordinate the
+modulus of its value tends uniformly to one at the inner end,
+by properness and preservation of that end. Reflect the harmonic
+log modulus by odd reflection across the circle and recover the
+argument locally by harmonic conjugation. The local continuations
+agree, and the inward normal derivative of the log modulus is
+positive by the boundary point lemma. Thus the map extends
+holomorphically without critical points across the circle.
+All boundary derivatives below are taken on this analytic circle;
+no derivative of $\varphi^{-1}$ on the Julia set is used.
+Reflect the two annuli as well, adjoining the circle to
+each double. The doubled source is relatively compact in
+the doubled target, and the extended map is a covering.
+Thus $A$ expands on the circle in the hyperbolic metric of
+the doubled target, by the covering isometry and strict
+Schwarz--Pick.
+
+\begin{lemma}[An exterior derivative bound, \stP]\label{lem:outerderivative}
+On the circle one has, with total variation taken over one turn,
+\[
+ \log|A'|\le\log 2+\tfrac32\pi W(K),\qquad
+ \operatorname{Var}(\log|A'|)\le4\pi W(K).
+\]
+\end{lemma}
+\begin{proof}
+For finite modulus take the universal covering $P$ of $Y_K$
+on the strip of Lemma~\ref{lem:edgespeed}, with $K$ on the
+lower edge and period $l=\pi W(K)$ for its stabilizer.
+Lift $P$ through $F$ to $P_1$, choosing the inverse component
+at $K$. This is possible because $Y_K$ avoids all the critical
+values. A small collar at $K$ lifts homeomorphically to a
+collar in the annular cover, since its fundamental group is
+exactly the defining subgroup. Over it $P_1$ uses the
+degree-two covering of the restriction, so its period is
+$2l$. Both maps avoid $K$, the latter since $F(K)=K$.
+The functions
+\[
+              u=\log|\varphi P|,\qquad u_1=\log|\varphi P_1|
+\]
+are positive harmonic and tend uniformly to zero at the
+bottom. Each exterior coordinate traverses the unit circle
+once in its own period. Thus the means of the inward normal
+derivatives are $2\pi/l$ and $\pi/l$, respectively, by the
+Cauchy--Riemann equations and reflection. The ratio of those
+derivatives is $|A'|$ at the corresponding point of the
+source circle. Apply the lemma with periods $l,2l$. The
+logarithm of the ratio has derivative bounded by two in
+the strip parameter. An interval of length $2l$ parametrizes
+the source circle once, monotonically, giving the variation
+bound.
+For infinite modulus the end at $K$ still has a finite
+collar, and the universal coordinate can be taken in the
+upper half-plane with period one. The same proof with
+arbitrary $h>0$ makes both normal derivatives constant.
+\end{proof}
+
+\begin{proposition}[Area in the accesses, \stP]\label{prop:accessarea}
+Suppose $c\in M$ and $z\in K$ is a repelling fixed point of $T=F^m$
+with multiplier $\lambda$ and $T$ cyclically permutes $q$
+distinct external rays of $f_c$ landing at $z$, with rotation
+number $p/q$ in positive circular order. There is a logarithm
+$L$ of $\lambda$ such that
+\begin{equation}\label{eq:accessheight}
+           \log|\lambda|\le
+           \frac{|L-2\pi i p/q|^2}{\log|\lambda|}\le
+           \frac{2m}{q}\left(\log 2+\tfrac32\pi W(K)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each ray has a direction in the exterior coordinate: its tail
+is a succession of inverse images under $A^{mq}$ of one
+compact fundamental segment. From some segment on, the
+intermediate images all lie in the collar where the doubled
+map expands by a fixed factor greater than one in the target
+metric. Thus the lengths are summable. The limiting directions
+are permuted by $A^m$ and are distinct. Otherwise an iterate
+fixing one direction would permute nontrivially the rays
+ending there. In a half-disc at that boundary point their
+disjoint terminal arcs are linearly ordered between the two
+boundary germs. An orientation preserving local homeomorphism
+preserving the exterior preserves this order, hence fixes
+each of the finitely many arcs as a germ.
+
+Set $D=(A^{mq})'$ in angular coordinates at any of the
+directions. This product is the same on the orbit and exceeds
+one by expansion. In a linearizing coordinate $w$ at each
+direction the exterior lies above the real axis and the
+return is multiplication by $D$; use reflection to take the
+coordinate real on the boundary. Write $h_i$ for the map
+back to the dynamical plane, including $\varphi^{-1}$.
+On disjoint small exterior half-discs in their respective
+charts,
+\[
+                     h_i(w)=T^q(h_i(w/D)).
+\]
+As $k\to\infty$, $h_i(D^{-k}w)\to z$ locally uniformly in
+the upper half-plane. Indeed the maps are locally bounded
+there for large $k$ by boundedness of the inner collar.
+On a fixed fundamental arc of the ray the assertion holds
+by landing, so every subsequential limit is $z$ by the
+identity theorem. This does not assume continuity of the
+exterior map on the whole circle.
+
+Use a local linearizing coordinate $\chi$ at $z$, with
+$\chi(z)=0$. In the logarithm of this coordinate the lifted
+ray germs at the left end can be indexed in order by $\Z$,
+with $2\pi i$ acting by $i\mapsto i+q$. Indeed the terminal
+arcs form an embedded finite star at zero. On a small
+topological disc cut out by one transverse arc across each
+arm and the intervening sectors, straighten the star to
+radii by the Jordan--Schoenflies theorem on the sectors.
+Lifting this orientation preserving homeomorphism gives the
+ordering, independently of the truncation. Translation by
+any logarithm of $\lambda$ preserves this order and permutes
+the germs, so is an integer shift congruent to $p$ modulo
+$q$. Choose $L$ to make the shift $p$. Then
+$B=qL-2\pi i p$ preserves each lifted germ.
+
+Fix $0<\epsilon<\pi/2$. On
+$1\le |w|\le D$, $\epsilon\le\arg w\le\pi-\epsilon$, for
+all sufficiently large $k$ the maps
+$v_i(w)=\chi(h_i(w))$ satisfy
+\[
+              v_i(D^{-k-1}w)=\lambda^{-q}v_i(D^{-k}w).
+\]
+In a continuous logarithm of $v_i$ the increment outwards
+over one band is exactly $B$. To see this, first decrease
+$\epsilon$ so the sector contains a compact fundamental
+segment of the ray in the linearizing $w$ coordinate and
+its inward dilates (in angle). Such a segment joins a point
+to its image under division by $D$. Its radial range need
+not be a single band. On the resulting open sector near zero
+$v_i$ is defined and nonzero by the locally uniform convergence
+on one closed band and its dilates. The logarithmic increment
+is constant there since its exponential is $\lambda^q$.
+Evaluate along a sufficiently deep dilate of the segment:
+the two endpoints lie on one lifted ray, and $B$ is the
+unique lift of multiplication by $\lambda^q$ preserving
+that germ. This proves the assertion for all smaller
+$\epsilon$ as well.
+
+Take $s$ consecutive radial bands starting at such a $k$.
+In logarithmic polar coordinates on their union the radial
+interval has length $s\log D$. The change in $\log v_i$
+along each radius is $sB$.
+By Cauchy--Schwarz the area of the image in the metric
+$|dv|/|v|$ is at least
+\[
+      (\pi-2\epsilon)\frac{s^2|B|^2}{s\log D}.
+\]
+Indeed the squared modulus of the radial derivative in log
+coordinates is the Jacobian for that metric.
+The $q$ images are disjoint by univalence near the different
+directions and of $\varphi^{-1},\chi$. They all lie between
+circles of radii $c_\epsilon|\lambda|^{-sq}$ and $C_\epsilon$,
+by the scaling and compactness of the first closed sectors,
+which miss zero. The total area is at most
+$2\pi(sq\log|\lambda|+O_\epsilon(1))$. Divide by $s$ and
+let $s\to\infty$, then $\epsilon\downarrow0$. This gives
+$q|B|^2\le2q\log|\lambda|\log D$: the lower estimate is
+summed over $q$ sectors, the upper one uses just one annulus.
+Now apply
+Lemma~\ref{lem:outerderivative} to the $mq$ factors.
+\end{proof}
+
+\subsection{The estimate on a child copy}\label{ssec:recordexit}
+Return to $H,n,X,q$ above. At $c\in X$ off the attachment,
+for each ancestor period $a$ up to and including $n$ take all
+the little filled sets $K$ of that period. Include $a=1$,
+$K=K_c$. Each is the filled set of a quadratic-like restriction
+of $f_c^a$ by \cite[(2.5)]{DL23}.
+
+We verify the intersection with the associated cycle of $H$
+separately for each $a>1$. Work on the connected set $H\cup X$:
+the attachment belongs to $X\cap\partial H$. This set misses
+the root of the period-$a$ copy. Indeed, after straightening
+that copy, $X$ lies in the first proper copy of the remaining
+tuning. Its open wake misses the closed main cardioid by the
+proof of Lemma~\ref{lem:attachment}, and its root differs
+from $1/4$ by \cite[Lemma 6.3]{Mil00}. The image of $H$
+lies in the same proper copy if $a<n$, and is the open
+main cardioid if $a=n$.
+
+Locally on this set take the critical return
+$F_c=f_c^a:U_c\to V$ with continuously varying source
+boundary. This is the local extension on the unrooted copy
+of \cite[\S\S5.1--5.3]{Lyu99}. Explicitly, at the base
+parameter choose a smooth target disc $V$ compactly inside
+the original target and containing the closure of the original
+source. Pull it back in that source. The boundary is a regular
+level and continues under small perturbations, with
+$\overline{U_c}\subset V$. The two sheets over $V$ are
+joined at zero, since the critical value remains in $V$.
+This gives a representative of the continued germ: at the
+base point the new source contains the old filled set,
+and locally the same pullback can be made inside the
+continued original restriction. Apply
+\cite[Proposition 3.1 and \S5.3]{Lyu99} on the copy.
+
+For a locally labelled point $z(c)$ of the associated cycle,
+membership in the critical little filled set is equivalent to
+\[
+      F_c^h(z(c))\in U_c\qquad(0\le h<n/a).
+\]
+This condition is open and also closed locally: in a limit
+all the points lie in $\overline{U_c}$, and the image of a
+boundary point would lie on $\partial V$, impossible even at
+the last step since $F_c^{n/a}(z(c))=z(c)$. Hence the number
+of cycle points in this phase is locally constant, including
+at the attachment. At the center it is positive since zero
+is on the cycle and the critical point does not escape the
+return. Connectedness gives the intersection on all of $X$.
+Forward images give every other phase; for $a=1$ the entire
+cycle belongs to $K_c$.
+
+Off the attachment, the cycle repels and its $q$ rays at
+each point are permuted by $f_c^n$ with rotation number
+$p/q$ by \cite[Theorem 1.2, \S6 and Corollary 9.2]{Mil00}.
+Consequently
+Proposition~\ref{prop:accessarea} gives, for the attachment
+multiplier $\xi=e^{2\pi i p/q}$ and
+$b_*(c)=\min_{\exp u=\mu(c)/\xi}|u|$,
+\begin{equation}\label{eq:bestphase}
+ \frac{q}{2}\log|\mu(c)|\le \frac q2 b_*(c)
+ \le \frac q2 \frac{b_*(c)^2}{\log|\mu(c)|}\le
+ \min_{a,K}\frac{n}{a}\left(\log 2+\tfrac32\pi W(K)\right).
+\end{equation}
+The minimum permits the choice of phase to depend on $c$.
+
+\paragraph{Passing from one component to the whole copy.}
+We use the following compactness argument for several different
+multiplier discs. If $g:X\to\R$ is continuous on a compact
+connected set, $g(x_0)<s$ and $Q$ is the component of $x_0$
+in $\{g\le s\}$, then either $Q$ meets $\{g=s\}$ or
+$Q=X\subset\{g<s\}$. Indeed in the second case of the
+alternative, if the level is missed, equality of components and
+quasi-components in the compact sublevel gives a relatively
+clopen neighbourhood of $Q$ missing the level, by a finite
+subcover of the level. This neighbourhood is also closed in
+$X$ and open in $X$ since it lies in $\{g<s\}$. It equals $X$.
+In particular no path in a classical copy will be required.
+
+\subsection{Escape and repetition in a fixed number of turns}\label{ssec:fixedturns}
+We need to know how low on a parameter ray a nearly neutral cycle
+can occur. We also want to move a finite part of the critical
+orbit without collisions. Here
+we need only a positive bound for each fixed number. We count
+separated critical values at the scales of the different points
+of the cycle. For repetitions the scale will be the common
+radius of all the inverse iterates fixing a point.
+
+\begin{lemma}[A finite packing count, \stP]\label{lem:phasepacking}
+Let $P$ be a finite set in the plane and let $B(z_i,r_i/32)$,
+$1\le i\le n$, be disjoint discs. If every $B(z_i,4r_i)$
+contains $K\ge2$ points of $P$ mutually at distance at least
+$\delta r_i$, $0<\delta<1$, then
+\[
+ (K-1)n\le 320^2\left\lceil\log_2(128/\delta)\right\rceil |P|.
+\]
+\end{lemma}
+\begin{proof}
+Let $N(t)$ be the maximum cardinality of a $t$-separated subset
+of $P$. For $R=2^l$ consider the $n_l$ indices with
+$R\le r_i<2R$. Start with a maximum $32R$-separated set and
+extend it to a maximal $\delta R/4$-separated set. The latter
+covers $P$ within distance $\delta R/4$. Each of our $K$
+points therefore needs a different representative in
+$B(z_i,9R)$, at most one of which was present at the start.
+Each new representative is used by at most $320^2$ indices:
+the disjoint discs of radius $R/32$ about the corresponding
+centers lie within distance $10R$ of it. Thus
+\[
+ (K-1)n_l\le320^2\big(N(\delta R/4)-N(32R)\big).
+\]
+Decrease the first argument to $32R\,2^{-b}$, where
+$b=\lceil\log_2(128/\delta)\rceil$, and sum over $l\in\Z$.
+The differences telescope in each residue class modulo $b$.
+\end{proof}
+
+\begin{theorem}[Finite escape and expansion, \stP{} using \stD{} inputs]\label{thm:fixedturns}
+For every integer $j\ge1$ there is $\epsilon_j>0$ independent
+of $n$ such that, if $|c|\le8$ and $G_c(0)\ge2^{-jn}$,
+every cycle of exact period $n$ has multiplier satisfying
+$\log|\mu|\ge\epsilon_j$.
+\end{theorem}
+\begin{proof}
+Write $a=G_c(0)$, $t=3a/2$, $D=\{G_c<t\}$,
+$s=j+4$, $N=sn$ and $F=f_c^N$. The set $D$ is a Jordan
+disc by the exterior coordinate above height $a$
+\cite[\S6.2]{Lev11}. It contains zero and misses every
+positive iterate of zero. Thus $F^{-1}D$ consists of disjoint
+discs mapped conformally onto $D$, all compactly contained
+in it. Write $z_i$ for the $n$ points of the cycle and $g_i$
+for the inverse branch fixing $z_i$. The discs $g_i(D)$ are
+distinct, since a holomorphic self-map of $D$ with relatively
+compact image has at most one fixed point. Put
+\[
+ r_i=\dist(z_i,\partial D),\qquad
+ P=\{f_c^k(0):1\le k\le N\}.
+\]
+These are all the finite critical values of $F$.
+
+There are two domains in the lifting argument. The path of
+\emph{values} starting at $z_i$ may leave $D$. The lift starting
+at $z_i$ under $F$ stays in $D$ for as long as the path of
+values stays in $B(z_i,4r_i)\setminus P$. Indeed
+$G_c(z)\le\log(|z|+9)$ by iteration, and
+$G_c(z)\ge\log(|z|/2)$ for $|z|\ge16$ by the reverse
+triangle inequality. Thus $D\subset B(0,64)$ and the
+indicated balls lie in $B(0,600)$. There $G_c<7<2^Nt$.
+Consequently \emph{every} preimage of every point of these
+balls lies in $D$, by $G_c(F(z))=2^N G_c(z)$. Off $P$ the
+polynomial is a covering. Over any simply connected subdisc
+missing $P$ each lift thus gives a holomorphic map into $D$,
+regardless of which sheet has been reached.
+
+We record the consequence of $|g_i'(z_i)|=|\mu|^{-s}$
+being close to one. For any fixed $L<\infty$, as soon as
+this derivative modulus is sufficiently close to one, uniformly
+in $D$ and $i$, the image $g_i(D)$ contains the hyperbolic
+ball of radius $L$ about $z_i$ in $D$. Indeed after Riemann
+normalization at $z_i$ and a rotation the disc maps tend to
+the identity on compacta by Schwarz's lemma and normality.
+Apply Rouch\'e on a circle of radius between $\tanh(L/2)$
+and one. In particular for $L>2$ the images contain
+$B(z_i,r_i/2)$ by comparison with $B(z_i,r_i)$.
+
+Choose $K$ so large that, with $\delta=1/(100K)$,
+\[
+       K-1>320^2s\lceil\log_2(128/\delta)\rceil .
+\]
+Use the preceding image inclusion with $L=100/\delta$.
+If it holds, Lemma~\ref{lem:phasepacking} and $|P|\le sn$
+give an index $i$ for which $P\cap B(z_i,4r_i)$ is covered
+by fewer than $K$ discs of radius $\delta r_i$ centered at
+points of that set. Take a maximal separated subset to see
+this. In coordinates centered at $z_i$ with unit $r_i$, all
+their centers have modulus at least one. There is a radius
+between two and three whose circle misses all doubled discs:
+the excluded radii have total length at most $4K\delta$.
+There is also a radial segment from zero to this circle
+missing the doubled discs, since the excluded angles have
+total length at most $2K\arcsin(2\delta)<2\pi$.
+
+Follow the segment and go once around the circle, calling this
+path $\gamma$ in the original units. Each disc of radius
+$\delta r_i$ centered on $\gamma$ misses $P$: for the points
+in the packing use the doubled discs, and the remaining points
+outside $B(z_i,4r_i)$ are at least $r_i$ away. Lift $\gamma$
+to $\widetilde\gamma$ as above. Schwarz--Pick for the local
+inverse on each disc, at its center, gives
+\[
+  \operatorname{length}_D(\widetilde\gamma)
+       \le 2\operatorname{length}_{\C}(\gamma)/(\delta r_i)
+       \le 2(3+6\pi)/\delta<L .
+\]
+Thus $\widetilde\gamma$ lies in the hyperbolic ball already
+contained in $g_i(D)$. Only now do we use
+$\gamma=F(\widetilde\gamma)\subset F(g_i(D))=D$. The circle
+has winding number one about a nearest boundary point of $D$,
+impossible in this simply connected domain. We did not assume
+that the lifted path closes up.
+Thus the uniform image inclusion fails, giving the asserted
+gap for $|\mu|^{-s}$ below one.
+\end{proof}
+
+\begin{theorem}[Finite postcritical sets and expansion, \stP]\label{thm:finitepost}
+For each $s\ge1$ there is $\delta_s>0$ with the following
+property. Let $f$ be a polynomial of degree at least two with
+finite postcritical set
+\[
+          P=\bigcup_{k\ge1}f^k(\{f'=0\})\subset\C .
+\]
+If a repelling cycle of exact period $n$ has multiplier $\mu$
+and $|P|\le sn$, then $\log|\mu|\ge\delta_s$.
+\end{theorem}
+\begin{proof}
+Write $F=f^n$ and let $g_{i,l}$ be the inverse germ of $F^l$
+fixing the cycle point $z_i$, $l\ge1$. Let $r_i$ be the
+supremum of radii on which \emph{all} these germs extend as
+holomorphic inverses on the disc about $z_i$. It is positive
+by local contraction of $g_{i,1}$ and finite since a nonlinear
+polynomial has no entire right inverse (an injective entire
+map is affine). The branches are univalent on the open disc
+of radius $r_i$, including when $z_i\in P$.
+
+Suppose $1<|\mu|<2$. No other cycle point $z_h$ is within
+$r_i/8$ of $z_i$: Koebe quarter puts it in the image of
+$g_{i,1}$, so $g_{i,1}(z_h)=z_h$ since $F(z_h)=z_h$.
+The image of the segment $[z_i,z_h]$ stays inside the disc
+by Koebe growth. Hence $g_{i,l+1}=g_{i,l}\circ g_{i,1}$
+along this segment by continuation, giving
+$g_{i,l}(z_h)=z_h$ for all $l$. But Koebe growth with
+derivative modulus $|\mu|^{-l}$ gives convergence to $z_i$.
+Thus the discs of radii $r_i/32$ are disjoint.
+
+Suppose now that $|\mu|\to1$ along a sequence as in the
+statement. Choose $K$ as in Theorem~\ref{thm:fixedturns}
+with the present $s$ and $\delta=1/(100K)$. At each term
+Lemma~\ref{lem:phasepacking} gives an $i$ for which, in
+coordinates $(z-z_i)/r_i$, the part of $P$ in $B(0,4)$
+is covered by fewer than $K$ discs of radius $\delta$.
+Use these coordinates also for $F$, and write $g_l=g_{i,l}$.
+There is a circle of radius $2<R<3$ at distance at least
+$\delta$ from $P$, joined to $|z|=1/2$ by a radial segment
+with the same clearance. Indeed avoid the doubled discs,
+whose radial projections have total length at most $4K\delta$.
+For the segment only centers of modulus at least $1/2-2\delta$
+matter, excluding total angle at most
+$2K\arcsin(2\delta/(1/2-2\delta))<2\pi$.
+Passing to a subsequence of radii and directions gives a
+fixed circle and segment with clearance $\delta/2$.
+
+Choose positive integers $t$ along the sequence with
+$\mu^{-t}\to1$. For example among the first
+$\lfloor(\log|\mu|)^{-1/2}\rfloor+1$ successive powers,
+starting at zero, use the difference of two exponents with
+closest arguments. We claim that $g_t\to{\rm id}$ locally
+uniformly in $\Dd$. Indeed for each polynomial the normalized
+univalent functions $\mu^l g_l$ have a subsequential limit
+$h$ on $\Dd$ as $l\to\infty$, with $h'(0)=1$. As germs,
+\[
+                      h\circ g_t=\mu^{-t} h .
+\]
+To see this directly use $g_l\circ g_t=g_t\circ g_l$ near
+zero and $g_t(w)=\mu^{-t}w+O(w^2)$, with the polynomial
+and $t$ fixed. The germ identity holds on $|z|<1/4$
+by Koebe growth for $g_t$. Now let the polynomial vary.
+Both $h$ and $g_t$ form normal families there and on $\Dd$,
+and every limit of the $h$ is univalent. The identity gives
+the claim first near zero and then on $\Dd$.
+
+Continue $g_t$ along the segment and once around the circle.
+Every critical value of $F^t$ belongs to $P$. On a fixed
+finite chain of overlapping discs avoiding $P$ along this
+path the continued branches converge locally uniformly to
+the identity. In fact each branch on a disc is univalent,
+and convergence of value and derivative at a point of overlap
+gives normality on the next disc by Koebe growth. The final
+branch agrees with the initial one at the junction with the
+circle: their images of a common small disc overlap by
+Koebe quarter, and both invert the same polynomial there.
+Thus the lifted circle is closed and simple, maps once
+positively onto the original circle, and winds once around
+zero by uniform convergence. By the argument principle $F^t$
+maps its interior conformally onto $B(0,R)$: the number of
+preimages inside is one for each value inside the circle,
+zero outside. The inverse is $g_t$ since it fixes zero.
+
+Finally fix $0<\gamma<\delta/4$. The image $g_t(B(0,R))$
+lies in $B(0,R+\gamma)$ for all sufficiently late terms by
+the boundary convergence. Any inverse of $F^l$ on $B(0,R)$
+extends to $B(0,R+\gamma)$: the intervening closed annulus
+misses $P$, so lift across it by the covering, starting on
+a slightly smaller concentric circle. The lift is single
+valued because it already closes on that circle. Inductively
+$g_{kt}$ exists on $B(0,R)$ for every $k\ge1$, by composing
+the extended $g_{(k-1)t}$ with $g_t$. This induction is for
+one fixed polynomial, with the same empty annulus at every
+step. For $kt\ge l$, $F^{kt-l}\circ g_{kt}$ supplies $g_l$
+on that disc. This contradicts the common radius one.
+\end{proof}
+
+\input{ch_transverse}
+\input{ch_orbitcost}
+\input{ch_vertex}

@@ -1,0 +1,139 @@
+\section{Area tests and the alternative through fibers}\label{app:sizes}
+
+\subsection{Conformal radii and fibers}
+Use the notation of Section~\ref{ssec:quoted}.
+For the fiber argument, the input at parameters which are not
+infinitely renormalizable is $F(c)=\{c\}$ by
+\cite[Theorem 5.4]{SchR}.
+
+\begin{proposition}[A conformal radius test, \stP{} using \stD{} inputs]\label{prop:radiuspacking}
+For every $N\ge1$,
+\[
+ D_N^2\sum_{n=1}^N (r_n/D_n)^2
+ \le \sum_{n=1}^N r_n^2\le (16/\pi)\area(M).
+\]
+Thus divergence of $\sum_n(r_n/D_n)^2$ gives $F(c)=\{c\}$.
+\end{proposition}
+\begin{proof}
+Nesting gives the first inequality. Apply Koebe's quarter theorem
+(\lean{koebe_quarter}) to $(\phi_n-a_n)/\phi_n'(0)$.
+The discs centered at $a_n$ of radii $r_n/4$ lie in distinct
+hyperbolic components of $M$ by the period assumption. Adding
+their areas proves the second inequality. Under divergence
+$D_N\to0$, so apply Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\subsection{The rate from relative component areas}
+The area argument following \cite[Conjecture 1.2]{Dud25} suggests
+using the whole area of the component. This also avoids any
+assumption about the position of its center. Put
+\[
+ S_N=\sum_{n=1}^N (r_n/D_n)^2,\qquad
+ A_N^{H}=\sum_{n=1}^N\frac{\area(H_n)}{\pi D_n^2}.
+\]
+\begin{proposition}[A rate for the radius test, \stP{} using \stD{} inputs]\label{prop:radiusrate}
+For every $N$,
+\[
+ S_N\le A_N^{H}\le \frac14+\frac12\log(D_1/D_N),
+ \qquad D_N\le\sqrt e\, D_1 \exp(-2A_N^{H}).
+\]
+In particular $S_N\ge b\log N-O(1)$ for some $b>0$ implies
+$D_N=O(N^{-2b})$. Divergence of $A_N^{H}$ alone suffices for
+triviality of the fiber.
+\end{proposition}
+\begin{proof}
+Change of variables and the submean inequality for $|\phi_n'|^2$
+on discs of radii tending to one give
+$\area(H_n)=\int_{\mathbb{D}}|\phi_n'|^2\,dA\ge\pi r_n^2$.
+For fixed $N$ put $B_j=\sum_{n=j}^N\area(H_n)/\pi$.
+The components in this tail are disjoint subsets of $M_j$, hence
+$B_j\le D_j^2/4$ by the planar isodiametric inequality.
+Summation by parts gives
+\[
+ A_N^{H}=\frac{B_1}{D_1^2}
+ +\sum_{j=2}^N B_j\left(\frac1{D_j^2}-\frac1{D_{j-1}^2}\right)
+ \le\frac14\left(1+\sum_{j=2}^N
+ \left(1-\frac{D_j^2}{D_{j-1}^2}\right)\right).
+\]
+Apply $1-x\le-\log x$ and telescope. Exponentiating gives the
+diameter bound. Use Proposition~\ref{prop:transfer} as before.
+\end{proof}
+This proves the implication only. A logarithmic lower bound is
+stronger than divergence. Even under the proposed logarithmic
+bound, the resulting power majorant is summable only for $b>1/2$.
+No such restriction on $b$ is needed for shrinking.
+
+\subsection{Two size estimates suffice}\label{ssec:twosizes}
+Use the strict records of Section~\ref{sec:sizes}. Here we
+allow variable constants depending on the nest and the level.
+
+\begin{theorem}[Alternative assembly through fibers, \stP{} using \stD{} inputs, conditional]\label{thm:twosizes}
+Suppose the following estimates hold for the indicated nests of
+successive classical levels.
+\begin{enumerate}
+\item[\textup{(P)}] If there are infinitely many primitive steps,
+there are primitive indices $j_k$ increasing to infinity with
+$D_{j_k}\le A_k r_{j_k}$.
+\item[\textup{(S)}] In every purely satellite nest starting at $M$
+with unbounded denominators there are increasing records $j_k$
+with $D_{j_k}\le A_k r_{j_k-1}$.
+\end{enumerate}
+In each case require $A_k>0$ and $\sum_k A_k^{-2}=\infty$.
+Then NS and MLC hold. It also suffices in either estimate to
+replace $D_{j_k}$ by the diameter of the fiber of the parameter
+in that nest.
+\end{theorem}
+\begin{proof}
+Suppose some core fiber is nontrivial. Take the classical levels
+above. In case \textup{(P)} use $i_k=j_k$. If there are only
+finitely many primitive steps, remove the prefix through the last
+one by straightening, or remove nothing if there are none. The
+resulting parameter still has a nontrivial fiber by
+\cite[Corollary 3.2]{SchR}. If the remaining relative periods are
+bounded, it is Feigenbaum in the sense of
+\cite[\S2.2.5]{DL23}, contrary to Theorem~\ref{thm:fibercases}.
+Otherwise use \textup{(S)} with $i_k=j_k-1$, working entirely
+in the straightened parameter plane. In particular we have
+transported no Euclidean bound through a tuning map.
+
+Write $d$ for the diameter of the fiber in the plane now in use.
+Proposition~\ref{prop:transfer} gives $d\le D_{j_k}$. The $H_{i_k}$
+have distinct periods, so by the area bound in
+Proposition~\ref{prop:radiusrate}, for every $s$,
+\[
+ d^2\sum_{k=1}^s A_k^{-2}
+ \le \sum_{k=1}^s r_{i_k}^2
+ \le \frac1\pi\sum_{k=1}^s\area(H_{i_k})
+ \le \frac{\area(M)}{\pi}.
+\]
+This contradicts $d>0$ also for the fiber version. Apply
+Theorems~\ref{thm:corefibers} and~\ref{thm:necklace}.
+\end{proof}
+
+For example $A_k=C\sqrt{k}$ suffices, with $k$ counting only the
+selected levels. In \textup{(S)} it is the \emph{parent} that
+supplies the area. An estimate in terms of the child's own
+conformal radius would impose a different requirement.
+
+\begin{corollary}[Reduction to purely satellite tails, \stP{} using \stD{} inputs]\label{cor:puretail}
+Over all primitive copies $N$ of period at least three,
+\[
+                  \sum_N(\diam N)^2\le C_*^2\area(M)/\pi .
+\]
+In particular a nontrivial core fiber gives, after at most
+one fixed straightening, a nontrivial fiber in a purely
+satellite nest from $M$ with unbounded denominators.
+\end{corollary}
+\begin{proof}
+Different primitive copies have different main components by
+tuning. Sum Theorem~\ref{thm:primitivesize} using
+$\pi r_H^2\le\area(H)$ and disjointness, including for
+components of equal period. If there are infinitely many
+primitive steps, Lemma~\ref{lem:afterprimitive} puts the
+corresponding absolute copies in this sum. They all contain
+the fiber by Proposition~\ref{prop:transfer}, so it has
+diameter zero. Otherwise straighten the copy at the last
+primitive step, if any. Triviality of the fiber is preserved
+in both directions by \cite[Corollary 3.2]{SchR}, and
+Theorem~\ref{thm:fibercases} excludes bounded relative periods.
+\end{proof}

@@ -1111,6 +1111,26 @@
     "Mlc/Foundations/FDynSelfMap.lean"
    ],
    "children": []
+  },
+  {
+   "id": "Q43",
+   "area": "F",
+   "kind": "dual",
+   "text": "MLC is proved. Which lemmas of the programme follow from it for every dictionary?",
+   "bears_on": [
+    "T",
+    "VT"
+   ],
+   "status": "closed",
+   "by": "proof",
+   "evidence": [
+    "archive/kurik/MlcUnconditional/Problems.lean (archived with the Kurik integration): realizations. The lemmas that end with a parameter nest (T, VT and the lemmas on the parameters of Yoccoz, on neutral parameters and on quadratic growth) hold for every dictionary, because a locally connected M has such a nest at every point. The proof uses the external proof of MLC (Kurik, after Jaswal).",
+    "The other six lemmas (G, D, VT1, VD1, VG2, VD2) are bounds. They do not follow from MLC, and MLC does not need them. They stay open as problems on bounds."
+   ],
+   "lean": [
+    "archive/kurik/MlcUnconditional/Problems.lean"
+   ],
+   "children": []
   }
  ]
 }

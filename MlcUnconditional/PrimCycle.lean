@@ -1,0 +1,172 @@
+import MlcUnconditional.RayLifts
+import MlcUnconditional.GoodArcs
+
+/-!
+# The bushes of a primitive level, and the cut
+
+For stage 7 of `docs/plans/bounded_satellites.md`; `docs/independent`, Section 11. No code of Kurik, no result of Jaswal.
+
+* `PrimCycle`: disjoint full continua `K i`, not points, that `f = z² + c` permutes, and one of them contains `c`; its preimage is one of the `K i`. These are the small Julia sets of a primitive level.
+* `PrimCycle.island`: each `K i` is a component of `f^{-n} (⋃ K i)` for every `n`.
+* `Cut`: a set `E` through the bush of `c` with the two sides `U` of its preimage. `f^N` maps no point of `E` outside of this bush into the compact set `F`, the system.
+* **`PrimCycle.exists_cut`**: if there are rays in the outer component of `F` at all bushes, there is a cut for every `N`: the bush of `c` with a lift of order `N` of a ray.
+* `Level`: the covering `f^n` over a surface, with the islands of the time `n`.
+-/
+
+open Set Filter Topology Metric Complex
+
+namespace MLC.Waves
+
+open MLC.Tiles MLC.Quadratic
+
+noncomputable section
+
+variable {ω : ℂ ≃ₜ ℂ} {c : ℂ} {k : ℕ} {K : Fin k → Set ℂ} {next : Fin k → Fin k} {F E : Set ℂ} {U : Bool → Set ℂ} {N : ℕ}
+
+/-- The bushes of a primitive level. -/
+structure PrimCycle (ω : ℂ ≃ₜ ℂ) (c : ℂ) (K : Fin k → Set ℂ) (next : Fin k → Fin k) : Prop where
+  compact : ∀ i, IsCompact (K i)
+  conn : ∀ i, IsPreconnected (K i)
+  full : ∀ i, IsPreconnected (K i)ᶜ
+  nontrivial : ∀ i, (K i).Nontrivial
+  disj : ∀ i j, i ≠ j → Disjoint (K i) (K j)
+  image : ∀ i, fold ω c '' K i = K (next i)
+  crit : c ∈ ⋃ i, K i
+  prim : ∀ i, c ∈ K (next i) → fold ω c ⁻¹' K (next i) ⊆ K i
+
+namespace PrimCycle
+
+variable (H : PrimCycle ω c K next)
+include H
+
+lemma nonempty (i : Fin k) : (K i).Nonempty := (H.nontrivial i).nonempty
+
+lemma mapsTo : MapsTo (fold ω c) (⋃ i, K i) (⋃ i, K i) := fun z hz => by
+  obtain ⟨i, hi⟩ := mem_iUnion.1 hz
+  exact mem_iUnion.2 ⟨next i, H.image i ▸ mem_image_of_mem _ hi⟩
+
+/-- **The bushes are islands of all times.** -/
+theorem island (n : ℕ) : ∀ {A : Set ℂ} {i : Fin k}, IsPreconnected A → MapsTo (fold ω c)^[n] A (⋃ i, K i) → (A ∩ K i).Nonempty → A ⊆ K i := by
+  induction n with
+  | zero => exact fun hA hm hi => subset_one (fun d => (H.compact d).isClosed) H.disj hA hm hi
+  | succ n ih =>
+    intro A i hA hm hi
+    obtain ⟨w, hw, hwi⟩ := hi
+    have h1 : fold ω c '' A ⊆ K (next i) := ih (hA.image _ (continuous_fold (ω := ω) (c := c)).continuousOn) (by
+      rintro _ ⟨z, hz, rfl⟩
+      have := hm hz
+      rwa [Function.iterate_succ_apply] at this) ⟨_, mem_image_of_mem _ hw, H.image i ▸ mem_image_of_mem _ hwi⟩
+    by_cases hcn : c ∈ K (next i)
+    · exact fun z hz => H.prim i hcn (h1 (mem_image_of_mem _ hz))
+    · -- one of the two islands
+      have h2 : IsPreconnected (A ∪ K i) := hA.union w hw hwi (H.conn i)
+      have h3 := island_eq_fold (H.compact _) (H.conn _) (H.full _) hcn h2 (fun z hz => by
+        rcases hz with hz | hz
+        · exact h1 (mem_image_of_mem _ hz)
+        · exact H.image i ▸ mem_image_of_mem _ hz) subset_union_right (H.nonempty i) (H.image i)
+      rw [← h3]; exact subset_union_left
+
+/-- The preimage of a bush is the bush before it, and its negative. -/
+lemma preimage (i : Fin k) : fold ω c ⁻¹' K (next i) = K i ∪ foldNeg ω '' K i := by
+  refine Subset.antisymm (fun z hz => ?_) ?_
+  · have h1 : fold ω c z ∈ fold ω c '' K i := H.image i ▸ hz
+    obtain ⟨w, hw, e⟩ := h1
+    rcases fold_eq_iff.1 e.symm with e | e
+    · exact .inl (e ▸ hw)
+    · exact .inr ⟨w, hw, e.symm⟩
+  · rintro z (hz | ⟨w, hw, rfl⟩)
+    · exact H.image i ▸ mem_image_of_mem _ hz
+    · show fold ω c (foldNeg ω w) ∈ K (next i)
+      rw [fold_foldNeg]; exact H.image i ▸ mem_image_of_mem _ hw
+
+lemma neg_or (i : Fin k) : foldNeg ω '' K i = K i ∨ Disjoint (K i) (foldNeg ω '' K i) := by
+  rcases (K i ∩ foldNeg ω '' K i).eq_empty_or_nonempty with h | ⟨w, hw, hw'⟩
+  · exact .inr (disjoint_iff_inter_eq_empty.2 h)
+  · left
+    have h1 : foldNeg ω '' K i ⊆ K i := H.island 1 ((H.conn i).image _ continuous_foldNeg.continuousOn) (by
+      rintro _ ⟨z, hz, rfl⟩
+      rw [Function.iterate_one]
+      show fold ω c (foldNeg ω z) ∈ ⋃ i, K i
+      rw [fold_foldNeg]; exact H.mapsTo (mem_iUnion.2 ⟨i, hz⟩)) ⟨w, hw', hw⟩
+    exact Subset.antisymm h1 fun z hz => ⟨foldNeg ω z, h1 ⟨z, hz, rfl⟩, foldNeg_foldNeg z⟩
+
+end PrimCycle
+
+/-- **The cut**: `E` contains the bush of `c`, and `U` are the two sides of its preimage. -/
+structure Cut (ω : ℂ ≃ₜ ℂ) (c : ℂ) (K : Fin k → Set ℂ) (F E : Set ℂ) (N : ℕ) (U : Bool → Set ℂ) : Prop where
+  isOpen : ∀ σ, IsOpen (U σ)
+  disj : Disjoint (U true) (U false)
+  cover : ∀ z, fold ω c z ∉ E ↔ ∃ σ, z ∈ U σ
+  inj : ∀ σ, InjOn (fold ω c) (U σ)
+  bush : ∀ i, c ∈ K i → K i ⊆ E
+  off : ∀ y ∈ E, (fold ω c)^[N] y ∈ F → ∃ i, c ∈ K i ∧ y ∈ K i
+
+namespace Cut
+
+variable (D : Cut ω c K F E N U)
+include D
+
+/-- A connected set whose image is off `E` is on one side. -/
+lemma one_side {A : Set ℂ} (hA : IsPreconnected A) (hd : ∀ z ∈ A, fold ω c z ∉ E) : ∃ σ, A ⊆ U σ := by
+  have hsub : A ⊆ U true ∪ U false := fun z hz => by
+    obtain ⟨σ, hσ⟩ := (D.cover z).1 (hd z hz)
+    cases σ
+    · exact .inr hσ
+    · exact .inl hσ
+  rcases hA.subset_or_subset (D.isOpen _) (D.isOpen _) D.disj hsub with h | h
+  · exact ⟨true, h⟩
+  · exact ⟨false, h⟩
+
+lemma unique {z : ℂ} {σ τ : Bool} (h : z ∈ U σ) (h' : z ∈ U τ) : σ = τ := by
+  cases σ <;> cases τ
+  · rfl
+  · exact absurd h (disjoint_left.1 D.disj h')
+  · exact absurd h' (disjoint_left.1 D.disj h)
+  · rfl
+
+/-- **An island that is not the bush over `c` is on one side.** -/
+theorem side_of_island (H : PrimCycle ω c K next) (hKF : ⋃ i, K i ⊆ F) {A : Set ℂ} (hA : IsPreconnected A) {n : ℕ} (hn : n ≤ N) (hm : MapsTo (fold ω c)^[n + 1] A (⋃ i, K i)) (h0 : ∀ i, c ∈ K (next i) → ¬ A ⊆ K i) (hs : Function.Surjective next) : ∃ σ, A ⊆ U σ := by
+  refine D.one_side hA fun z hz hzE => ?_
+  have h1 : (fold ω c)^[n] (fold ω c z) ∈ ⋃ i, K i := by have := hm hz; rwa [Function.iterate_succ_apply] at this
+  obtain ⟨j, hcj, hj⟩ := D.off _ hzE (hKF (by
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    rw [Function.iterate_add_apply]; exact H.mapsTo.iterate r h1))
+  obtain ⟨i, rfl⟩ := hs j
+  exact h0 i hcj (H.island (n + 1) hA hm ⟨z, hz, H.prim i hcj hj⟩)
+
+end Cut
+
+/-- The two sides of the preimage of an unbounded continuum through the critical value, for a fold. -/
+lemma exists_halves_fold {E : Set ℂ} (h1 : IsClosed E) (h2 : IsPreconnected E) (h3 : ¬ Bornology.IsBounded E) (h4 : c ∈ E) :
+    ∃ U : Bool → Set ℂ, (∀ σ, IsOpen (U σ)) ∧ Disjoint (U true) (U false) ∧ (∀ z, fold ω c z ∉ E ↔ ∃ σ, z ∈ U σ) ∧ ∀ σ, InjOn (fold ω c) (U σ) := by
+  obtain ⟨U, u1, u2, u3, u4⟩ := exists_halves (c := c) h1 h2 h3 h4
+  exact ⟨fun σ => ω ⁻¹' U σ, fun σ => (u1 σ).preimage ω.continuous, u2.preimage ω, fun z => u3 (ω z), fun σ z hz w hw e => ω.injective (u4 σ hz hw e)⟩
+
+/-- **There is a cut of every order.** -/
+theorem PrimCycle.exists_cut (H : PrimCycle ω c K next) (hKF : ⋃ i, K i ⊆ F) (h0 : ∀ i, ∃ R, RayTo (K i) (outer F) R) (N : ℕ) : ∃ E U, Cut ω c K F E N U := by
+  obtain ⟨i, hi⟩ := mem_iUnion.1 H.crit
+  obtain ⟨R, hR⟩ := exists_ray_iterate H.compact H.nonempty H.preimage H.neg_or H.image H.crit hKF h0 N i
+  obtain ⟨h1, h2, h3⟩ := hR.isClosed_union (H.compact i) (H.nonempty i) (H.conn i)
+  obtain ⟨U, u1, u2, u3, u4⟩ := exists_halves_fold (ω := ω) (c := c) h1 h2 h3 (.inl hi)
+  have hu : ∀ j, c ∈ K j → j = i := fun j hj => by
+    by_contra hne
+    exact disjoint_left.1 (H.disj j i hne) hj hi
+  refine ⟨rayEnd (K i) R, U, u1, u2, u3, u4, fun j hj => ?_, ?_⟩
+  · rw [hu j hj]; exact subset_union_left
+  · rintro y (hy | ⟨t, ht, rfl⟩) hyF
+    · exact ⟨i, hi, hy⟩
+    · exact absurd hyF (outer_subset F (hR.maps ht))
+
+/-! ### The levels -/
+
+/-- The covering `f^n` over the surface `Y` with the holes `K i`; the holes upstairs are the islands `I d` of the time `n`. -/
+structure Level (ω : ℂ ≃ₜ ℂ) (c : ℂ) (Y : Set ℂ) (P : ℂ → ℂ) (K : Fin k → Set ℂ) (n : ℕ) {k' : ℕ} (I : Fin k' → Set ℂ) (b : Fin k' → Fin k) (P' : ℂ → ℂ) (Pa' : Fin k' → ℂ → ℂ) : Prop where
+  holed : ∃ E' z', HoledDomain ((fold ω c)^[n] ⁻¹' Y) E' I z' Pa'
+  dom : Dom ((fold ω c)^[n] ⁻¹' Y) P'
+  eq : ∀ z ∈ ball (0 : ℂ) 1, (fold ω c)^[n] (P' z) = P z
+  maps : ∀ d, MapsTo (fold ω c)^[n] (I d) (K (b d))
+  fib : ∀ i y, (fold ω c)^[n] y ∈ K i → ∃ d, b d = i ∧ y ∈ I d
+
+end
+
+end MLC.Waves

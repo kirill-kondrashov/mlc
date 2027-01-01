@@ -1,0 +1,62 @@
+\section{The unbounded types}\label{sec:open}
+\begin{hypothesis}[\stK]\label{hyp:unbounded}
+Let $c$ be in the core and not of bounded type. Then the copies by rays at $c$ shrink to $c$.
+\end{hypothesis}
+This is true: it follows from MLC, which is proved in~\cite{Jas26,Kur26}. We do not have another proof, and this section does not contain one. It says what is known here without that proof, and what a proof along the lines of this text would have to contain.
+
+\subsection{What is left after Section~\ref{sec:reduction}}
+Let $q_0<q_1<\cdots$ be the puzzle periods of $c$. For $c$ in the core there is $k$ with $q_{n+1}<Q(q_n,k)$ for all $n$, and the quotients $q_{n+1}/q_n$ are not bounded. So the types that are left grow, along a subsequence, but not too fast in terms of the function $Q$, which is not explicit. In particular the following are left: satellite nests with denominators that tend to infinity slowly; primitive levels with periods that are unbounded and slowly growing; mixtures.
+
+\subsection{Where the argument for bounded types uses the bound}
+\begin{enumerate}
+\item \emph{Growth} (Theorem~\ref{thm:growthE}). For unbounded types the first levels have moduli that tend to $0$: if $c$ is in the satellite copy of the rotation number $a/q$ with large $q$, the parameter is close to the main cardioid at $e^{2\pi ia/q}$, and the return map $f^q$ near the small Julia set is close to a parabolic one. So there is no constant $\Delta$ for all levels. It would have to be replaced by a sequence, $w_n\le\Delta_1\cdots\Delta_n$, with $\Delta_j$ that depends on the relative period of the level $j$.
+\item \emph{The dichotomy} (Theorem~\ref{thm:dichotomy}). Here only the number $p$ of the bushes occurs, and not the type of the levels before. The constant $K_0(p)$ depends on $p$. If the relative period is not bounded, this constant is not bounded, and the conclusion holds only for widths that are large with respect to $p$. The linear bounds and the absolute factors of Sections~\ref{sec:holes} and~\ref{sec:dichotomy} do not depend on the type. The additive constants $C(p)$ do; most of them come from the thresholds $M_t$ in Theorem~\ref{thm:stable}, which grow like $(Cp)^{9p}$.
+\item \emph{The pull-off} (Theorem~\ref{thm:pulloff}). $\vartheta$ and the constants of the Wave Lemma depend on the degree of the return map on a side, which is bounded, and on the length of the sides; for flowers with $q$ petals one side of a petal has length of the order of $1$, by the position of the attaching point. So this part may have a version with constants that do not depend on $q$.
+\end{enumerate}
+\begin{hypothesis}[A uniform dichotomy]\label{hyp:uniform}
+In Theorem~\ref{thm:dichotomy} one can take $K_0\le C(\delta,\vartheta)\,p$, or at least a function of $p$ that grows more slowly than the width that the types $q_{n+1}<Q(q_n,k)$ allow.
+\end{hypothesis}
+We have no evidence for or against this. It would follow from a version of the thin--thick decomposition for homotopy classes with an additive error that is linear in $p$, which is known on paper~\cite[Theorem 3.9]{KL26}, and from a better choice of the thresholds. It would not be enough by itself, because of the growth.
+
+\subsection{Linear amplification}\label{ssec:amplification}
+In Jaswal's proof the unbounded types are treated by two estimates of the size of copies, one for primitive copies and one for satellite copies at the records of the denominators. With such estimates the areas between consecutive copies are comparable to the squares of their diameters, and the version of Theorem~\ref{thm:rings} with areas applies; no rigidity is needed. By~\cite{Kur26} both are formalized. We record the statement under the first one, because a part of it follows from Section~\ref{ssec:onestep}.
+\begin{hypothesis}[Linear amplification; \stK, {\cite[Theorem 3.1]{Jas26}}, in the version of~\cite{Kur26}]\label{hyp:amplification}
+There is an absolute constant $c_0>0$: if $\mathcal C$ is a primitive cycle of period $p$ of small Julia sets of a quadratic-like map $g\colon D_1\to D_0$, and $w$ is the width of the annular cover of $D_0\setminus\mathcal C$ around $C_0$, then
+\[\capa(\mathcal C,D_0)\ge c_0\,p\,w-p .\]
+\end{hypothesis}
+For a polynomial and $D_0=\{G_c<1\}$ the left side is at most $2\pi$, so $w\le(2\pi+p)/c_0p$ is bounded by an absolute constant. All primitive small Julia sets of the first level, of any period, then have a definite space around them.
+
+Our results give the following. By Proposition~\ref{prop:primitive}, $\capa(\mathcal C,D_0)\ge c\,p\,w$ with an absolute $c>0$ if $w\ge K_0(p)$; here one uses $w\le C V+C(p)$ from the proof of Corollary~\ref{cor:discs}. The point is to replace $K_0(p)$ by an absolute constant. In the part of the proof with a large vertical width this is now done and formalized, by Corollary~\ref{cor:amplify}. So Statement~\ref{hyp:amplification}, up to the constant in the last term, is reduced to the horizontal part:
+\begin{hypothesis}[Horizontal part; \stK{} as a consequence of~\cite{Jas26,Kur26}]\label{hyp:horizontal}
+There are absolute constants $\varepsilon>0$, $L$, $K_0$: for every primitive cycle as above with $w\ge K_0$ there is $m\le Lp$ with $\sum_a\capa(C_a,D_m)\ge\varepsilon pw$.
+\end{hypothesis}
+\begin{proposition}[\stP]\label{prop:reduceamp}
+Statement~\ref{hyp:horizontal} implies $\capa(\mathcal C,D_0)\ge c\,p\,w-C\,p$ with absolute constants $c>0$, $C$.
+\end{proposition}
+\begin{proof}
+Take for $B_a$ the discs that are bounded by the closed geodesics of $D_0\setminus\mathcal C$ around the $C_a$. They are disjoint, and $\capa(C_a,B_a)=2w_a\le2w$. If $w<K_0$ or $w<C/\varepsilon$, the assertion holds with a large $C$. Otherwise use Corollary~\ref{cor:amplify}.
+\end{proof}
+Statement~\ref{hyp:horizontal} says: it is not possible that almost the whole width at all bushes is carried by arcs between the bushes that stay in $D_{Lp}$. For $w\ge K_0(p)$ this is what Sections~\ref{sec:stable} and~\ref{sec:dichotomy} prove. Where the constants depend on $p$ in that proof, and what could be done:
+\begin{enumerate}
+\item The number of the classes at one bush. Every bush has local width between $w/2$ and $w$, and there are at most $9p$ wide classes. So the classes of width less than $\eta w$ carry together at most $9\eta pw$, and can be left out; then at most $1/\eta$ classes are left at every bush. This is absolute.
+\item The rest outside of the wide classes. In the thin--thick decomposition of~\cite[Theorem 3.9]{KL26} the error is linear in $p$ in total. \stD
+\item The stable system. The thresholds $M_t$ grow with a factor $Cp$ at each of up to $9p$ steps. This is the real obstacle. One would have to find the invariant system, or the vertical arcs, in a bounded number of steps, or to show the count of visits for classes that are invariant only on average.
+\end{enumerate}
+The analogue for satellite copies with large denominators has a second difficulty, since flowers with many petals occur, for which there are wide periodic arcs between neighbours. For it we have nothing to add to~\cite{Jas26,JasS}.
+
+\subsection{Known partial results}
+Without Jaswal's work the following is known on paper: primitive levels whose combinatorics are bounded~\cite{Kahn06}, or satisfy conditions on decorations and molecules~\cite{KL08}, or are of elephant eye type with $p=q+O(1)$~\cite{KL26}, or have parabolic tails~\cite{KKL26}; satellite levels with bounded denominators~\cite{DL23}, or with denominators that grow at least exponentially in the period, for infinitely many levels~\cite{Lev11}. In the survey~\cite{Dud25} the case of unbounded satellite levels is stated as Problem 4.3, and the neighbourhood of the main molecule as Problem 4.4. Theorem~\ref{thm:gap} contains the types with infinitely many fast levels, of any kind, with a function that is not explicit.
+
+\paragraph{An independent satellite estimate.}
+For a satellite itinerary with successive rotation numbers $\pm 1/d_j$, $d_1$ sufficiently large and $d_{j+1}\ge d_j^2$, the set of parameters realizing the first $n$ entries has diameter at most $C\lambda^n$ with $\lambda<1$ (\stD{}, \cite[Theorem D]{CS}, the case of one continued-fraction entry per rotation). The theorem gives local connectivity at the parameter. In this statement the pieces are defined by polynomial-like renormalization. To apply the diameter bound directly to copies by rays one would still have to prove the corresponding inclusion of parameter sets.
+
+This estimate distinguishes growth relative to the preceding denominator from growth relative to the whole period. For example take $d_{j+1}=d_j^2$ and $N_j=d_1\cdots d_{j-1}$. Then $N_j=d_j/d_1$, so $\log(d_j)/N_j\to0$. Thus the exponential test of~\cite[Theorem 1(2)]{Lev11} misses this sequence. Conversely, neither that test nor the one-entry case above treats the sequence $d_j=j+2$. These are tests of sufficient conditions only.
+
+\subsection{Ways that were tried}
+\begin{itemize}
+\item Compactness, and soft properties of the straightening maps between copies: not enough. There is a model, a nest of copies of a compact connected set with the same formal properties, whose intersection is not a point (\stL{} \lean{exists_model}).
+\item Topological invariants of $\bigcap_nK_{q_n}(c)$: not enough. The intersection is always connected and full.
+\item The inequality for an invariant strip at a repelling point: for every level it gives a bound for the size of the next copy by the length of a loop around the small Julia set. With external rays this length contains the period of all levels before, which is too much for slowly growing types.
+\item Rings between level sets of holomorphic functions $G_n$ of the parameter with bounded degree: this would be enough (\stL{} \lean{locallyConnectedAt_of_lemniscates}). For $G_q(x)=f_x^q(0)\,(f_x^{q-1})'(x)$ the degrees are not bounded; this was seen numerically.
+\end{itemize}
+So the unbounded types are the part of this program where a new idea is needed. As long as Statement~\ref{hyp:unbounded} has no proof here, this text proves no new case of MLC, and we do not claim one.

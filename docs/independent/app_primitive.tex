@@ -1,0 +1,291 @@
+\section{First passage, free boundary and polynomial bounds}\label{app:primitive}
+
+We continue the notation of Section~\ref{sec:primitivecharge}.
+The first-passage test is an alternative to the short walks of
+Section~\ref{sec:shortwalks}. Its hypothesis is not used there.
+
+\subsection{Isolation by a disc}
+Define
+\[
+ W_*=\inf_O\capa(C_0,O),\qquad a_k=\capa(C_0,D_{kp}),
+\]
+where $O$ runs over simply connected domains in $D_0$ containing
+$C_0$ and missing $C_1,\ldots,C_{p-1}$. Then
+\begin{equation}\label{eq:isolatedwidth}
+ w\le W_*\le2w,\qquad A(m)\le A_0(m+p).
+\end{equation}
+Indeed the annulus $O\setminus C_0$ lifts injectively into the
+annular cover around $C_0$: a generator goes once around this
+hole and no other, and the projection composed with the lift is
+the inclusion. Its image separates the two ends, so its modulus
+is at most $1/w_0$. Take reciprocals. The half collar in the proof
+of Corollary~\ref{cor:discs} has modulus $1/(2w_0)$ and gives the
+other inequality. For the last bound start at index zero in
+Lemma~\ref{lem:cyclecapacity} and go to a maximizing index.
+
+\subsection{Separating different sets, with the outer boundary free}\label{ssec:freeplates}
+For $m\ge0$ let $J_i(m)$ be the infimum of
+\[
+ \int_{D_m}|\nabla v|^2,\qquad
+ v=1\ \text{near } C_i,\qquad v=0\ \text{near }
+ \bigcup_{j\ne i}C_j .
+\]
+Take smooth functions on a neighbourhood of $\overline{D_m}$
+with values in $[0,1]$. No value is prescribed on $\partial D_m$.
+In particular restriction gives $J_i(m+1)\le J_i(m)$. Write
+$J=\max_i J_i(0)$. This problem distinguishes different sets
+only. It assigns no cost to a path starting and ending at $C_i$.
+
+\begin{lemma}[An innermost component, \stP]\label{lem:innermost}
+Let $D$ be a bounded simply connected domain containing finitely
+many pairwise disjoint nondegenerate full continua $C_i$. Put
+$E_i=\capa(C_i,D\setminus\bigcup_{j\ne i} C_j)$. For some $i$
+there is, up to arbitrarily small error, a simply connected
+$O\subset D$ containing $C_i$ and no point of the other sets
+with $\capa(C_i,O)\le 2E_i$.
+\end{lemma}
+\begin{proof}
+Fix $\varepsilon>0$. For each $i$ choose a test of energy
+$\le E_i+\varepsilon$, equal to one near $C_i$ and compactly
+supported away from the other sets and $\partial D$. Enlarge the
+sets to disjoint closed smooth Jordan discs $K_i$ in those
+neighbourhoods, on which all tests have their prescribed values.
+Such discs are bounded by level curves of the exterior Riemann
+maps, by fullness. Enclose the discs and supports in a smooth
+Jordan domain $D'\Subset D$ by an interior Riemann map.
+
+On $D'\setminus\bigcup K_j$ take the harmonic functions $h_i$
+with the same constant boundary data, zero on $\partial D'$.
+Extend by constants over the discs. By the Dirichlet principle
+$E(h_i)\le E_i+\varepsilon$: the mixed term with the difference
+of the test and $h_i$ vanishes by integration by parts. The
+maximum principle gives $0\le h_i$ and $\sum_i h_i\le1$.
+Choose a common regular value $t>1/2$ arbitrarily close to $1/2$.
+The sets $U_i=\{h_i>t\}$ have disjoint closures. Each is connected
+since every component must meet $K_i$ by the maximum principle.
+Their outer boundary curves are disjoint Jordan curves. Choose
+one innermost among them and take its interior $O$. It lies in
+$D'$ and contains no other $K_j$: otherwise the connected $U_j$
+would be inside that curve and so would its outer boundary.
+
+The energy of $h_i$ above level $s\in(t,1)$ is
+$(1-s)E(h_i)$. Indeed test harmonicity against
+$(h_i-s)_+-(1-s)h_i$, which has zero boundary values.
+Thus $(h_i-s)_+/(1-s)$ is supported compactly in $O$ and has
+energy $E(h_i)/(1-s)$. Smooth it there, preserving the plateau
+near $C_i$. Let $s,t\downarrow1/2$ and $\varepsilon\downarrow0$,
+keeping the index fixed along a subsequence.
+\end{proof}
+
+\begin{theorem}[The loss at a free boundary, \stP]\label{thm:freeloss}
+With an absolute constant $B_1$, for every $m\ge0$,
+\begin{align}
+ J&\le 2w,\qquad w\le 4(J+2\pi),\label{eq:freecompare}\\
+ 0\le J_i(0)-J_i(m)&\le A_i(m)
+ \le B_1\,2^{m/p}\sqrt{1+J}\qquad\text{for every }i .
+ \label{eq:freeloss}
+\end{align}
+\end{theorem}
+\begin{proof}
+The half collars give the first bound. In Lemma~\ref{lem:innermost}
+take $D=D_0$. For every $i$,
+\[
+ J_i(0)\le E_i\le J_i(m)+A_i(m).
+\]
+For the lower bound extend a compactly supported test by zero.
+For the upper bound take the minimum of a test for $J_i(m)$
+and one for $A_i(m)$, then extend by zero. The minimum uses the
+gradient of one of the two functions almost everywhere; its
+energy is at most the sum. Mollification gives admissible smooth
+tests, since the minimum is constant on neighbourhoods of the
+sets and zero near the outer boundary.
+For the index supplied by the lemma, the annular lift used in
+\eqref{eq:isolatedwidth} gives $w/2\le w_i\le2E_i$.
+Taking $m=0$ and using $A_i(0)\le2\pi$ proves
+\eqref{eq:freecompare}. Now apply Proposition~\ref{prop:primitiveclock}.
+\end{proof}
+
+In particular this replaces the $C(p)$ in
+Proposition~\ref{prop:annular} for the purpose of bounding the
+largest width. It does not say that at a prescribed $i$ the
+annular width is controlled by $J_i(0)+2\pi$. Filling the holes
+of an arbitrary component may swallow another $C_j$.
+
+\paragraph{The remaining dynamical estimate.}
+For a putative sequence with $J\to\infty$, can one find an index
+$i$ and an integer $m\ge1$ at each level of a subsequence so that
+\begin{equation}\label{eq:freegap}
+ \frac{J_i(0)-J_i(m)}{2^{m/p}\sqrt{J}}\longrightarrow\infty\,?
+\end{equation}
+For instance at $m=Lp$ with fixed $L$ it would suffice to lose
+$\sqrt J\log J$ at one index. Even a fixed fractional loss at a
+maximizing index is more than needed. This is a lower bound to
+be proved from the dynamics, independently of \eqref{eq:freeloss}.
+The two would contradict one another. In particular the question
+is meaningful only as a step in a proof by contradiction.
+
+\subsection{Comparison with first passage}
+For $0<\eta<1$ count complete turns:
+\[
+ T_\eta=\min\{k\in\N:a_k\ge\eta W_*\}.
+\]
+This time is finite: $a_0>0$ since $C_0$ is a nondegenerate
+continuum, and Lemma~\ref{lem:cyclecapacity} gives doubling every
+turn. For $W_*\ge2$ we obtain
+\begin{equation}\label{eq:clocklower}
+ \tfrac12\log_2 W_*-C_\eta\le T_\eta
+ \le \max\{0,\lceil\log_2(\eta W_*/a_0)\rceil\}.
+\end{equation}
+Indeed $\eta^2 W_*\le2 B^2 4^{T_\eta}$ by
+\eqref{eq:clockbound}. Doubling alone gives the upper bound
+shown, with no uniform lower bound on $a_0$.
+
+\paragraph{An alternative open estimate.}
+Find fixed $0<\eta<1$, $W_0>1$ and $b(s)\to+\infty$ such that
+at every such primitive level
+\begin{equation}\label{eq:primitivegap}
+ W_*\ge W_0\quad\Longrightarrow\quad
+ T_\eta\le \tfrac12\log_2 W_*-b(W_*) .
+\end{equation}
+It suffices to work along any putative sequence with $W_*\to\infty$
+and pass to a subsequence with fixed $\eta$ and a saving tending
+to infinity. A fixed number of turns would be stronger than needed.
+The estimate is a contradiction target: the two bounds would
+exclude the large-$W_*$ regime, rather than describe it.
+
+\begin{theorem}[Consequence for the return, \stP{} using \stD{}, conditional]\label{thm:primitivegap}
+Either \eqref{eq:freegap} on every putative unbounded sequence
+or \eqref{eq:primitivegap} would give an absolute bound for
+$w$ at all the indicated primitive levels of quadratic polynomials.
+In particular their critical little filled Julia sets would admit
+quadratic-like returns $f^p:U\to V$ with
+$\overline U\subset V$, $V$ disjoint from the other $C_i$, and
+$\modu(V\setminus\overline U)$ bounded below by an absolute positive
+constant.
+\end{theorem}
+\begin{proof}
+If $w$ were unbounded then both $J$ and $W_*$ would tend to
+infinity along a subsequence. By \eqref{eq:freeloss} the quotient
+in \eqref{eq:freegap} stays bounded, and by \eqref{eq:clocklower}
+the alternative estimate would give $b(W_*)\le C_\eta$.
+To obtain the second
+conclusion apply \cite[arXiv v3, \S8.3, Theorem 8.11]{Kahn06}.
+Here $f:D_1\to D_0$ is a proper degree-two map between discs,
+$D_1\Subset D_0$, with connected filled Julia set $K_c$.
+It is therefore semi-quadratic-like in the terminology there.
+The given primitive return can be restricted inside this domain:
+Lemma~\ref{lem:nested} supplies a return on the half collar,
+with source in $f^{-p}(D_0)\subset D_1$. Its filled set is
+$C_0$ by uniqueness of the renormalization germ
+\cite[\S2.2.3]{DL23}. The geodesic $\gamma_p$ around the
+critical set in $Y$ lifts to the imaginary axis, so its length
+is $\log l_0=\pi w_0$ in curvature $-1$. Kahn's bound depends
+only on an upper bound for this length. His proof takes the
+disc bounded by $\gamma_p$, which misses all the other $C_i$.
+\end{proof}
+The distinction between the two rings matters: the formula in
+Lemma~\ref{lem:nested} measures $V\setminus C_0$, whereas the
+restriction theorem separates $\partial U$ from $\partial V$.
+Neither statement compares two parameters. To reach
+\textup{(P)} one still has to pass to parameter space, with
+control relative to the conformal radius at the center, or give
+another estimate forcing the fiber to shrink.
+
+\subsection{What can prevent early growth?}
+Here is a geometric version which avoids choosing a stable diagram.
+Let $Q_i:\Hp\to Y$ be the universal covering in the coordinates
+above. Call $Q_i(e^{s+i\theta})$, $0<\theta<\pi$, a spoke,
+where $0\le s<\log l_i$. Consider just the following rectifiable
+paths in $D_m\setminus\mathcal C$ with limits on the bushes:
+\begin{enumerate}
+\item a whole spoke ending at a bush;
+\item two initial spoke segments joined at a common image point
+of two distinct points of the fundamental strip, traversing
+the second segment backwards.
+\end{enumerate}
+In the second case the two lifts at the joining point differ by
+a deck transformation outside the stabilizer of $(0,\infty)$.
+Thus this is a return to $C_i$ between different marks, even if
+both segments are on the same spoke. Write $H_i(m)$ for the
+width of the traces of these paths in the sense of
+Appendix~\ref{sec:widths}; the paths need not be simple.
+
+\begin{lemma}[Charging collisions as well as exits, \stP]\label{lem:collisioncharge}
+For every $i,m$,
+\[
+ w_i\le A_i(m)+4H_i(m).
+\]
+\end{lemma}
+\begin{proof}
+Let $u$ be a capacity test, $\rho$ an admissible metric for the
+traces, both of finite energy or area, and $\varepsilon>0$.
+In $Y$ use $\sigma=\max\{|\nabla u|,2\rho,\varepsilon\}$.
+For each spoke retain the initial part on which the accumulated
+$\sigma$-length is less than one. This is a measurable set in
+the strip by integration in $\theta$. Almost every spoke has
+finite length in this metric on its first half, by injectivity
+there, change of variables and Cauchy--Schwarz. Discard the
+exceptional spokes. Since $\sigma\ge\varepsilon$, the initial
+ends have limits on $C_i$.
+
+Every retained part stays in $D_m$: to exit costs at least one
+by $u$. On the retained set the projection is injective, since
+a coincidence would give a path of the second kind of
+$\sigma$-length less than two. Such a path has $\rho$-length
+at least one, even counting its trace only once. If a whole
+spoke costs less than one it has a limit by rectifiability.
+The limit cannot be interior to $Y$, since a terminal subarc
+would then lie on one sheet over an evenly covered disc and
+the lift would converge in $\Hp$. It cannot be on the outer
+boundary by $u$, so this would be a path of the first kind,
+again impossible.
+
+The pulled back density on the strip is
+$b(s,\theta)=\sigma(Q_i(z))|Q_i'(z)|\,|z|$ for $z=e^{s+i\theta}$.
+Cover the open strip by countably many relatively
+compact rectangles on which the projection is injective.
+On each rectangle $b$ is square integrable, so almost every
+vertical line is locally integrable throughout the open strip.
+Together with integrability on the first half this shows that
+the integral up to the cutoff is exactly one for almost every
+$s$. By Cauchy--Schwarz on the retained set $S$ and injectivity,
+\[
+ \frac{\log l_i}{\pi}
+ \le\int_S b^2\,ds\,d\theta
+ \le\int_Y\sigma^2
+ \le E(u)+4\int_Y\rho^2+\varepsilon^2\area(Y).
+\]
+Take the infima and let $\varepsilon\downarrow0$.
+\end{proof}
+
+In particular if $w\to\infty$ and $m\le\alpha p\log_2 w$ with
+$0<\alpha<1/2$, then \eqref{eq:clockbound} gives $A(m)=o(w)$
+uniformly. At \emph{every} bush we must then have
+$H_i(m)\ge(1-o(1))w_i/4$. It would suffice to beat $1/4$ by a
+fixed amount at just one bush: $4H_i(m)\le(1-\delta)w_i$
+gives $A_0(m+p)\ge\delta W_*/4$ by \eqref{eq:isolatedwidth},
+so $T_{\delta/4}\le\lceil m/p\rceil+1$.
+Dropping the returns to the same
+bush from the metric would invalidate the injectivity argument.
+
+\begin{theorem}[Separation in the polynomial plane, \stP{} using \stD{} inputs]\label{thm:polynomialwidth}
+For a simple renormalization of $z^2+c$, $c\in M$, of absolute
+period $p\ge3$ with pairwise disjoint little filled Julia sets,
+the widths $w_i$ in $\{G_c<1\}\setminus\mathcal C$ are bounded
+by an absolute constant. The critical return has a quadratic-like
+restriction of modulus bounded below by an absolute positive
+constant.
+\end{theorem}
+\begin{proof}
+On any sequence with $w\to\infty$, the retained initial mass
+is at least $(1/4-4\epsilon-o(1))pw$. The walk count bounds
+it above by $5R+O(p)$, and \eqref{eq:outsidecost} gives the
+contradiction above. The constants behind $O(p)$ can be large
+but are fixed before this limit; the degree of the normal
+cover has cancelled in Lemma~\ref{lem:manydiscs}. Apply the
+last part of the proof of Theorem~\ref{thm:primitivegap}.
+\end{proof}
+The proof uses neither an upper bound on the first passage time
+nor a lower bound on loss at a free boundary. It concerns the
+original polynomial, not a family of arbitrary quadratic-like
+maps. The uniformity in the absolute period is essential here.

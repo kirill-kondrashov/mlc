@@ -1,0 +1,1177 @@
+\section{Alternative satellite estimates}\label{app:satellite}
+
+First we use a comparison of repelling multipliers under
+straightening. It gives shrinking for some unbounded itineraries
+with infinitely many returns to a fixed denominator. We then
+give an argument for arbitrary numerators on the curve of cycles.
+Both arguments can give shrinking directly wherever they apply.
+Use the classical copies, periods $P_i$ and record convention of
+Section~\ref{sec:sizes}. By Lemma~\ref{lem:fixedprefix}, each
+shrinking conclusion gives local connectivity also after a
+fixed initial tuning.
+
+\subsection{Keeping a mark over several straightenings}\label{ssec:relay}
+Until the subsection on branch counts take rotations
+$\varepsilon_i/q_i$, $\varepsilon_i\in\{-1,1\}$ independently.
+Assume $q_i\ge Q$ with a sufficiently large absolute $Q$.
+We use the finite comparisons of \cite{Red26} (\stD{}).
+These are preprint inputs. The deductions for strings, pairs
+and runs depend on them; the argument for arbitrary numerators
+below is independent of them.
+In particular \cite[Theorem A and Corollary 2.5]{Red26}
+already give shrinking for $q_i\to\infty$ eventually
+nondecreasing, and for some itineraries with decreases.
+We use neither of the additional hypotheses (A), (B) of
+\cite{RedF}. The point is to pay for a group of changes of
+plane with a single later denominator, then start again with
+another denominator. The groups need not have equal lengths.
+
+For a finite word of length $n$, let $X^{[i]}$ be the full
+copy for entries $i+1,\ldots,n$ in the plane obtained by
+straightening the first $i$ entries. For $i<j\le n-2$ let
+$\mu_j^{[i]}$ be the multiplier of the cycle of period
+$P_j/P_i$ dividing at the attachment $j+1$. Set
+\[
+ R_{i,j}=\max_{c\in X^{[i]}}\min_{\exp z=\mu_j^{[i]}(c)}|z|,
+ \qquad U_{i,j}=1/R_{i,j}.
+\]
+The maximum is over a full copy and the cycle repels everywhere
+on it. In particular all reciprocals below are finite. We list
+the precise inputs; the indices of the cycles are absolute.
+\begin{enumerate}
+\item By \cite[Proposition 2.1, (2.4)]{Red26} with depth one,
+$R_{i,i+1}\le B_0/q_{i+2}$, for $Q$ above the fixed threshold
+for that depth.
+\item If $R_{i,j}\le c_*$ then \cite[Proposition 2.1,
+(2.1)--(2.3)]{Red26} gives
+\[
+ R_{i,j-1}\le \frac{2\pi}{q_j}+\frac{C R_{i,j}}{q_j^2}
+ \quad(j-1>i),\qquad
+ \diam X^{[0]}\le C 2^{-j}R_{0,j}\quad(i=0).
+\]
+For the second bound, the distance to the root at $j$ is
+at most $C s_j^{[0]}R_{0,j}$ in the notation there.
+The first scale is bounded and
+$s_{j+1}^{[0]}\le C s_j^{[0]}/q_{j+1}^2$; increase $Q$ so that
+the ratio is at most $1/2$.
+\item For $i<b<j\le n-2$, \cite[Proposition 2.2 and
+Corollary 8.1]{Red26} give
+\begin{equation}\label{eq:relaycost}
+ U_{i,j}\ge U_{b,j}-C_1 w(i,b),\qquad
+ w(i,b)=q_{b+1}\sqrt{P_b/P_i}.
+\end{equation}
+In particular the factor outside the square root is the
+first denominator \emph{after} the block. The comparison is
+made on corresponding copies, without matching independently
+chosen logarithm branches.
+\end{enumerate}
+
+Use also the following form of \cite[Lemma 2.3]{Red26}. Choose
+$B>\max(B_0,2\pi+1)$ at least as large as the output constant
+there. There is an absolute $\delta>0$ such that
+\begin{equation}\label{eq:pairrelay}
+ \left.
+ \begin{array}{c}
+   i<b<j,\quad j+1\le n-2,\\
+   R_{b,j+1}\le 2B/q_{j+2},\quad
+   w(i,b)\le\delta q_{j+1}q_{j+2}
+ \end{array}\right\}
+ \quad\Longrightarrow\quad R_{i,j}\le B/q_{j+1}.
+\end{equation}
+One may take the constant of that lemma for $B$, enlarged
+if needed: in its proof the output constant is independent
+of the input bound once $\delta B$ is small and $Q$ is large
+enough in terms of $B$. The comparison at $j$ is Proposition
+2.2 there with the entire block $i+1,\ldots,b$. Unlike
+\eqref{eq:relaycost}, this step lowers the label by one.
+The extra factor $q_{j+2}$ comes from the real part estimate
+for the parent logarithm in (2.3) there. We keep the factor
+two on the input side of (2.8) there: it permits a second
+change of plane at the output label before using another pair.
+
+Choose $Q$ also above the depth-three threshold and large enough that
+$2B/Q\le c_*$ and $2CB/Q^2\le1$. Call a bound
+$U_{i,j}\ge q_{j+1}/B$ strong and half this bound weak.
+In one plane a weak bound at $j$ gives a strong bound at
+\emph{every} $j'$ with $i<j'<j$: use the second input
+successively. There is no multiplication of the constant $B$.
+
+\begin{proposition}[Successive budgets, \stP{} using \stD{} inputs]\label{prop:relay}
+Put $\eta=1/(2BC_1)$, increasing $C_1$ to at least one.
+Start at a plane $b$ with a strong bound for $j\le n-2$.
+For any $0\le a\le b$ and partition
+$a=i_0<\cdots<i_s=b$, if
+\[
+                    \sum_{u=1}^s w(i_{u-1},i_u)\le\eta q_{j+1},
+\]
+there is a weak bound for $j$ in plane $a$. One can restart
+there at any strictly earlier label above $a$. If finitely
+many such steps end in plane zero with label $J$, then
+\[
+                    \diam X^{[0]}\le C' 2^{-J}/q_{J+1}.
+\]
+\end{proposition}
+\begin{proof}
+Sum \eqref{eq:relaycost} at fixed $j$; all the right endpoints
+are at most $b<j$. The loss is at most $q_{j+1}/(2B)$.
+The preceding observation proves the restart, and the
+second input at zero proves the diameter bound. The empty
+partition is allowed.
+\end{proof}
+
+\subsection{Repeated drops and long intervals of bounded entries}
+Write the denominators as successive strings
+\[
+       u_{i,1},\ldots,u_{i,g_i},H_i,\qquad
+       g_i\ge1,\qquad Q\le u_{i,h}\le A,\qquad H_i\ge Q .
+\]
+Here $A$ is fixed, and $H_i$ denotes a denominator, in this
+subsection only. Let $m_i$ be the position of $H_i$, with $m_0=0$.
+Set $D_i=A^{3/2}(g_i+\sqrt{H_i})$.
+
+\begin{theorem}[Two strings per later denominator, \stP{} using \stD{} inputs]\label{thm:strings}
+Suppose that for arbitrarily large integers $t$ one has
+\begin{equation}\label{eq:strings}
+                D_{2r-1}+D_{2r}\le\eta H_{t+r}
+                       \qquad(1\le r\le t).
+\end{equation}
+Then the full copies shrink, with
+$\diam M_{m_{2t}+1}\le C'2^{1-m_{t+1}}/H_{t+1}$ at these
+indices. Consequently the fiber is trivial. The qualitative
+conclusion holds after any fixed preliminary tuning.
+\end{theorem}
+\begin{proof}
+Partition a string into single entries up to its final two,
+which form one block. Each singleton costs at most $A^{3/2}$
+in \eqref{eq:relaycost}, since the next entry is still small.
+The pair costs at most $A\sqrt{A H_i}$ since the next string
+starts with a small entry. This proves the bound $D_i$.
+Any initial part ending before the pair has the same bound.
+
+Take $n=m_{2t}+1$. In plane $b=m_{2t}-2$ start with
+$j=m_{2t}-1=n-2$, using depth one. This choice leaves the
+last pair out of the partition and keeps the mark repelling
+even at the final root. For $r=t,t-1,\ldots,1$ use label
+$j_r=m_{t+r}-1$ to go to plane $m_{2r-2}$. At the first
+step $b\ge m_{2t-2}$, and the cost is bounded by that of
+strings $2t-1,2t$ since the last pair was omitted. At every
+later step the starting plane is $m_{2r}$, strictly below
+$j_r$ because $t+r\ge2r+1$ and each string has length at
+least two. The cost is at most $D_{2r-1}+D_{2r}$.
+Equation~\eqref{eq:strings} therefore gives the weak bound
+at each destination by Proposition~\ref{prop:relay}. For
+$r>1$ the next label $j_{r-1}$ is strictly between that
+destination and $j_r$, so the strong bound is restored.
+At zero the final label is $m_{t+1}-1$. Use the proposition,
+nesting, and Proposition~\ref{prop:transfer}. A fixed tuning
+is uniformly continuous on $M$.
+\end{proof}
+
+For instance, it suffices that $H_i$ be nondecreasing and
+tend to infinity and that $g_i=o(H_i)$. Indeed $D_i/H_i\to0$
+and $2r\le t+r$; handle a fixed initial segment by
+$H_{t+1}\to\infty$. More generally
+$\max_{i\le l}D_i=o(H_l)$ suffices, allowing decreases of
+the large entries as well. For example, for $h\ge1$ take
+\[
+ H_{2h-1}=Q+h^5,\qquad H_{2h}=Q+h^3,\qquad
+ g_{2h-1}=g_{2h}=h^2,\qquad u_{i,k}=Q .
+\]
+The prefix maximum is $O_Q(h^{5/2})$ while $H_l\ge h^3$
+for $l=2h-1,2h$. The denominators have finite lower limit
+and unbounded upper limit. Thus neither bounded combinatorics
+nor the assumption $q_i\to\infty$ in \cite[Corollary 2.5]{Red26}
+applies. All signs are free.
+
+\subsection{Two overlapping pairs in one block}
+Here the large entries can come in groups. Split the itinerary
+into consecutive blocks of lengths at least four, ending at
+$m_1,m_2,\ldots$, with $m_0=0$. Define
+\[
+ C_i=q_{m_i+1}\sqrt{P_{m_i}/P_{m_{i-1}}},\qquad
+ Z_i=\min(q_{v+2}q_{v+3},q_{v+3}q_{v+4}),\quad v=m_{i-1}.
+\]
+The cost $C_i$ includes the first entry of the next block
+outside the square root. A lower bound for the middle entry
+alone in $Z_i$ can be insufficient.
+
+\begin{theorem}[Overlapping pairs, \stP{} using \stD{} inputs]\label{thm:pairblocks}
+Suppose that for arbitrarily large $t$,
+\begin{equation}\label{eq:pairblocks}
+     \max(C_{2r-1},C_{2r})\le\delta Z_{t+r+1}
+                    \qquad(1\le r\le t).
+\end{equation}
+Then for $n=m_{2t}+5$ at these times
+\[
+     \diam M_n\le C'2^{-m_{t+1}-1}/q_{m_{t+1}+2}.
+\]
+In particular the copies shrink and the fiber is trivial,
+also qualitatively after any fixed initial tuning.
+\end{theorem}
+\begin{proof}
+For $r=t,t-1,\ldots,1$ put $v=m_{t+r}$.
+Start the stage in plane $m_{2r}$ with a strong bound at
+$v+3$. At $r=t$ this is (2.4) of \cite{Red26} at depth
+three; $v+3=n-2$. First use \eqref{eq:pairrelay} to cross
+block $2r$ to plane $m_{2r-1}$ with output label $v+2$.
+The available product is $q_{v+3}q_{v+4}$. Now cross block
+$2r-1$ to plane $m_{2r-2}$ with output label $v+1$ and
+product $q_{v+2}q_{v+3}$. In particular the second comparison
+uses a \emph{new} strong bound in the intermediate plane.
+Both starting planes are at most $v$ since $2r\le t+r$.
+For $r>1$ the next input label $m_{t+r-1}+3$ is above
+$m_{2r-2}$ and strictly below $v+1$. Lower the label in
+that plane. At $r=1$ use the diameter estimate in plane
+zero and then Proposition~\ref{prop:transfer}.
+\end{proof}
+
+For example take blocks
+\[
+        (u_i,H_i,H_i,H_i),\qquad Q\le u_i\le A,\quad
+        H_i\ge Q,\qquad \max_{s<i} H_s^{3/2}=o(H_i^2).
+\]
+Indeed $C_s\le A^{3/2}H_s^{3/2}$ and $Z_i=H_i^2$.
+This includes $H_{2h-1}=Q+h^5$, $H_{2h}=Q+h^4$,
+with arbitrary bounded spacers $u_i$ in the indicated range.
+The isolated large entries of Theorem~\ref{thm:strings}
+cannot represent this example with fixed $A$. The middle
+denominator is used twice, but the compared cycles are
+different.
+
+\subsection{Runs of arbitrary length}\label{ssec:runs}
+The preceding use of two pairs extends to runs of unbounded
+length. The relevant count is the excess of runs of length
+at least three over singletons. A run of length two makes
+no contribution to this difference.
+
+In the setting of Section~\ref{ssec:relay}, split the word
+into blocks ending at $m_i$, $m_0=0$. Block $i$ consists of
+a nonempty spacer of $g_i$ entries followed by a run of
+$\ell_i\ge1$ entries between $H_i$ and $J_i$, where
+$Q\le H_i\le J_i$. Only the first and last entries of each
+spacer have to be bounded above by a fixed $A$. The other
+entries can themselves include large denominators.
+Put $v_i=m_{i-1}+g_i$. For a partition of $(m_{i-1},v_i-1]$
+into intervals $(a,b]$ let $D_i$ be the sum of $w(a,b)$;
+take the least such sum, zero for the empty interval. Put
+\[
+ e_i=\ell_i-1-\max(1,\ell_i-2),\qquad E_t=\sum_{i=1}^t e_i .
+\]
+\begin{theorem}[Surplus of adjacent pairs, \stP{} using \stD{} inputs]\label{thm:runs}
+Suppose
+\begin{equation}\label{eq:runs}
+ \limsup_{t\to\infty}E_t=\infty,\qquad
+ \max_{i\le l}J_i^{3/2}=o(H_l^2),\qquad
+ \max_{i\le l}D_i=o(H_l).
+\end{equation}
+At all sufficiently late strict record highs of $E_t$,
+\[
+                 \diam M_{m_t+1}\le C\,2^{-E_t}.
+\]
+Thus the full copies shrink and the fiber is trivial, also
+qualitatively after a fixed preliminary tuning.
+\end{theorem}
+\begin{proof}
+In each run list the $\ell_i-1$ positions $s$ for which
+both $s,s+1$ are in the run. Position $s$ allows a change
+of plane from $b$ to $a<b$ with input label $s$ and output
+label $s-1$, provided
+\[
+              b<s-1,\qquad w(a,b)\le\delta q_s q_{s+1}.
+\]
+This is exactly \eqref{eq:pairrelay}. In decreasing order
+of $s$ the previous output is always at least the next input.
+If strictly greater, lower the label in the current plane.
+
+Reserve all but the last entry of each spacer. Partition
+the rest of the block into $k_i=\max(1,\ell_i-2)$ intervals.
+Use the final three entries of the run together, or the
+whole run if shorter. Take every preceding entry of the run
+separately, and include the last spacer entry in the
+first interval. Each such $(a,b]$ has $w(a,b)\le A^{3/2}J_i^{3/2}$:
+if it ends within the run it uses one run entry and has
+$q_{b+1}\le J_i$; if it ends the block it uses at most
+three and has $q_{b+1}\le A$.
+
+After the leftmost of these intervals is crossed with pair
+$s,s+1$, the bound at $s-1$ is strong. Use it immediately
+to cross the reserved part in the same block, still at $s-1$,
+by Proposition~\ref{prop:relay}, provided $D_i\le\eta q_s$.
+This uses no additional pair. The bound left at $s-1$ is
+weak, which is enough even if the next input is exactly
+$s-1$, by \eqref{eq:pairrelay}. A strictly lower input
+again has a strong bound. In particular we never add the
+cost of a spacer to that of the next spacer.
+
+Choose a strict record $t$, so $\ell_t\ge3$, and set
+$n=m_t+1$. Start in plane $b=m_t-3$ at label $m_t-1=n-2$,
+by \cite[Proposition 2.1, (2.4)]{Red26} at depth two
+(include this fixed threshold in $Q$). Truncate the partition
+at $b$. If $\ell_t>3$ this drops the last interval; if
+$\ell_t=3$ just the last spacer entry remains outside the
+reserved part, with cost at most $\sqrt A J_t$.
+
+Assign the unreserved intervals from right to left, always
+taking the rightmost unused pair. Put $E_0=0$. Before
+processing block $i<t$, the
+number of unused pairs strictly to its right is
+\[
+ h_i=E_t-E_i+\mathbf 1_{\{\ell_t>3\}}\ge1.
+\]
+Indeed the suffix has that many more pairs than intervals after
+truncation. The same count starting at $i$ is positive, so
+inductively we never need a pair to the left of the block being
+processed. A later pair has $s\ge m_i+2$ by the spacer condition.
+In particular the interval ending at $m_i$ always uses a later
+pair; a count allowing equality at a suffix would not suffice.
+
+For the strict inequality inside a block, number its intervals
+from the right by $u=1,2,\ldots$. In an untruncated block a
+same-block assignment requires $u>h_i\ge1$, so
+\[
+ b=m_i-u-1,\qquad s=m_i-(u-h_i),\qquad s-1-b=h_i\ge1.
+\]
+In the truncated block the formulas are $b=m_t-u-2$ and
+$s=m_t-u$, including the single spacer interval when $\ell_t=3$.
+Thus $s-1-b=1$ there. In particular for a final run of length
+five the two endpoints $m_t-3,m_t-4$ use $m_t-1,m_t-2$,
+respectively. No pair is spent on the omitted triple.
+
+At least the first $E_t$ pair positions are unused. Thus the
+least block number of an assigned pair tends to infinity,
+since every fixed prefix has only finitely many positions.
+For each assignment from block $i$ to a pair in block $l\ge i$,
+\eqref{eq:runs} now gives, uniformly,
+\[
+ w(a,b)\le A^{3/2}\max_{v\le l}J_v^{3/2}
+          \le\delta q_s q_{s+1},\qquad
+ D_i\le\max_{v\le l}D_v\le\eta q_s .
+\]
+All changes of plane are therefore justified. In plane zero
+the final label is at least $E_t$, so the diameter bound follows
+from the second input of Section~\ref{ssec:relay}. Use nesting,
+Proposition~\ref{prop:transfer} and uniform continuity of a fixed
+tuning.
+\end{proof}
+
+For a spacer bounded throughout by $A$, singletons give
+$D_i\le A^{3/2}(g_i-1)$. Thus if $H_i=J_i$ increase to
+infinity, $g_i=o(H_i)$ suffices for the cost conditions.
+Using a single comparison for the whole first interval
+including the spacer would instead introduce a factor
+$A^{g_i/2}$ in its upper bound.
+
+For example take $H_i=J_i=Q+i$ and $g_i=1+\lfloor i^{3/4}\rfloor$
+with every spacer entry equal to $Q$. The run lengths can all
+be two except at the squares, where they can be arbitrarily
+large, at least three. There is no positive lower density
+requirement on the longer runs. One can also allow singletons,
+for instance with successive run lengths $1,3,3$ repeated.
+
+Even the number of isolated large entries between triples can
+tend to infinity. Take a run of three $H_i=J_i=Q+i$ after the
+spacer
+\[
+                 (Q,H_i)^{\lfloor i^{1/3}\rfloor},Q ,
+\]
+where the exponent denotes repetition. Each pair in the
+reserved part costs $Q\sqrt{QH_i}$ because it is followed by
+$Q$. Hence $D_i=O_Q(i^{5/6})$ and $E_t=t$. Counting each
+isolated $H_i$ as its own run would give a surplus tending
+to minus infinity. The grouped choice gives
+$\diam M_{m_t+1}=O(2^{-t})$ with all signs independent.
+
+\paragraph{Scope of the comparison.}
+For example \cite[Theorem A]{Red26} applies to the tail
+$t_j=\pm1/(j+2)$. The large last jump of
+\cite[Proposition A.1]{RedF} uses the preceding repelling cycle
+even at the final root. It requires a last denominator at least
+a constant times $1+\sum_{b=1}^{n-k}\sqrt{q_b}\,q_{b+1}$ for
+fixed $k$, besides the height and angle hypotheses. A strict
+record alone does not imply this inequality: on the linear
+example the sum has order $n^{5/2}$. Moreover
+$t_j=2/(2j+1)$, $j\ge2$, gives strictly increasing denominators
+and eventually falls in the small-angle range of
+Theorem~\ref{thm:smallrecord}, but no tail has the required
+unit numerators. The auxiliary attachment at $1/q$ used in
+Section~\ref{sec:levels} is a sibling; shrinking copies inside
+that sibling would give no control on its external parameter ray.
+
+\subsection{The branch count for general numerators}
+We now drop the assumptions on signs, numerators and the
+lower bound $Q$. The following argument allows critical
+values of the multiplier and does not require an inverse chart on
+the repelling side. It uses the area of components of the same
+period, even when they lie outside the nest. Its conclusion,
+when the degree estimate holds, is shrinking directly rather than
+the relative estimate \textup{(S)}.
+
+Use $\mathcal P_n,\mu,\psi_H$ of Section~\ref{sec:satellite}. Set
+\[
+ r_H=|\psi_H'(0)|,\qquad
+ e_n=\max_{\operatorname{per} H=n}r_H,\qquad
+ \sum_{n\ge1} e_n^2\le\area(M)/\pi\le4 .
+\]
+The sum follows as in Proposition~\ref{prop:radiusrate}, taking
+one component per period.
+
+For $0<\beta\le n\log4$ let $U$ be a component of
+$\{|\mu|<e^\beta\}$ on $\mathcal P_n$. The restriction to $U$
+is proper onto that disc, since a component is closed relative
+to the preimage and a nonconstant proper holomorphic map has
+open and closed image. Its degree $d$ is the number of attracting
+discs in $U$, by counting over zero. In particular the count
+concerns a single connected component, not the whole algebraic
+curve.
+
+\begin{theorem}[Propagation from the attracting discs, \stP{} using \stD{} inputs]\label{thm:branchdiam}
+Let $X$ be a compact connected set of parameters. Suppose each
+point of $X$ has a lift in $U$ with $|\mu|\le e^b$, where
+$0\le b<\beta$. Then
+\begin{equation}\label{eq:branchdiam}
+ \diam X\le 20e\left(\frac{e_n}{5}\right)^{\theta/d},
+ \qquad \theta=\frac{\beta-b}{\beta+\log 2}.
+\end{equation}
+The lifts need not be chosen continuously.
+\end{theorem}
+\begin{proof}
+Throughout $U$ one has $|c|<8$. Indeed if $|c|\ge8$ then
+$|z|>|c|/2$ implies escape, by the reverse triangle inequality.
+Every periodic point therefore has $|z|\le |c|/2$ and
+$|z|^2=|f_c(z)-c|\ge |c|/2$. Hence the modulus of the
+multiplier is at least $4^n$ for an exact cycle. Parabolic
+exceptions are in $M$.
+
+Write $a_1,\ldots,a_d$ for the centers of the attracting discs
+in $U$, and put
+\[
+ Q(x)=10^{-d}\prod_{l=1}^d (x-a_l).
+\]
+Then $|Q(c)|\le1$ throughout $U$ since $|a_l|\le2$. On
+$|\mu|\le1/2$ one factor has $|c-a_l|\le2e_n$ by Koebe
+growth in the corresponding attracting disc, hence
+$|Q(c)|\le e_n/5$.
+
+On the part $1/2<|\mu|<e^\beta$ of $U$, compare
+$\log|Q(c)|$ with the harmonic function
+\[
+ \frac{\beta-\log|\mu|}{\beta+\log2}\log(e_n/5).
+\]
+The boundary inequalities hold on both circles, and the closure
+is compact by properness. The maximum principle applies on the
+surface, including at ramification points, since $\mu$ does not
+vanish on the band. Thus $|Q|\le(e_n/5)^\theta$ on $X$.
+
+To pass from a polynomial bound to a diameter, project $X$ onto
+the line through two diameter endpoints. In isometric coordinates
+the projection contains $[0,D]$, $D=\diam X$. If $D>0$ and the
+projected centers are $t_l$, then for every $s\in[0,D]$
+\[
+ \prod_l|s-t_l|\le 10^d(e_n/5)^\theta .
+\]
+The mean of $\log|s-t|$ on this interval is smallest at
+$t=D/2$ and equals $\log(D/2)-1$ there, by integration.
+Take logarithms and integrate to obtain \eqref{eq:branchdiam}.
+\end{proof}
+
+\subsection{A necessary rate in a nonshrinking nest}
+
+For the marked lift of the child $X$ at relative period $q$
+over its parent $H$ of period $n$ (Section~\ref{sec:satellite}), put
+\[
+ b=\max_X\log|\mu|,\qquad 0\le b\le\frac{2n\log 2}{q}.
+\]
+The upper bound is the real part estimate of the
+Pommerenke--Levin--Yoccoz inequality \cite[(8)]{Lev11}.
+For $0<\beta\le n\log4$ denote by $d_H(\beta)$ the degree
+on the component $U$ containing the attracting disc of $H$.
+For $\beta>b$ the whole lift lies in this component, by
+continuity at the attachment.
+
+\begin{corollary}[Record obstruction, \stP{} using \stD{} inputs]\label{cor:recorddegree}
+Use any increasing sequence of satellite records with $q_k\ge4$.
+Write $n_k,H_k,X_k$ for the corresponding parent periods,
+parents and child copies. Set
+\[
+ \beta_k=\log 2+\frac{4n_k\log2}{q_k},\qquad
+ d_k=d_{H_k}(\beta_k).
+\]
+If their intersection has diameter $\Delta>0$, then
+\begin{equation}\label{eq:recordminimum}
+ \sum_k \left(\frac{\Delta}{20e}\right)^{4d_k}
+ \le \frac4{25}.
+\end{equation}
+In particular $d_k=o(\log(k+1))$ suffices for the intersection
+to be a singleton. Bounded degrees on any infinite subsequence
+suffice as well.
+\end{corollary}
+\begin{proof}
+Here $\beta_k\le n_k\log4$ and $\theta_k\ge1/2$. Apply
+Theorem~\ref{thm:branchdiam} with $\Delta\le\diam X_k$.
+It gives $5(\Delta/(20e))^{2d_k}\le e_{n_k}$.
+Square and use distinctness of the periods. For the stated
+growth rate the summands eventually exceed $1/(k+1)$, a
+contradiction. The intersection is nonempty by compactness.
+\end{proof}
+
+The same argument permits a smaller disc if a better bound on
+$b$ is available. For example, it suffices to have $b\le\beta/2$
+on infinitely many records for a fixed $\beta>0$ with bounded
+$d_H(\beta)$ there. The factor $\theta$ then has a positive
+lower bound. In either case Proposition~\ref{prop:transfer}
+gives a trivial fiber. This can replace \textup{(S)} in
+Theorem~\ref{thm:twosizes}.
+
+What is missing is a bound on the number of attracting discs
+joined on this scale. Properness counts them but does not bound
+their number independently of $n$. At slow records the ratio
+$n/q$ can grow without bound, so continuation a fixed distance
+past the unit circle alone would not justify using $\beta_k$.
+
+Fix $0<\beta\le1$. Let $E(H,X,\beta)$ be the component
+containing the attachment in
+$X\cap\{\log|\mu|\le\beta/2\}$. Call a point of this component
+with $\log|\mu|=\beta/2$ an exit. If there is no exit then
+$E(H,X,\beta)=X$. Indeed the component, if disjoint from the
+level set, has a relatively clopen neighbourhood in the
+sublevel missing the level set: use equality of components
+and quasi-components in compact Hausdorff spaces and a finite
+subcover of the level set. This neighbourhood is then both
+open and closed in $X$. No path to an exit is required.
+
+\begin{theorem}[Area or simultaneous large widths, \stP{} using \stD{} inputs]\label{thm:recordexit}
+Take any increasing sequence of satellite steps with nested
+children $X_k$, parent periods $n_k$, and $0<\beta_k\le1$.
+Write $d_k=d_{H_k}(\beta_k)$ and
+$L_k=-\log(1-e^{-2\beta_k})$. If the intersection has
+diameter $\Delta>0$, the set $I$ of indices without exits
+satisfies
+\begin{equation}\label{eq:noexitcost}
+           \sum_{k\in I}
+           \frac{(\Delta/(20e))^{8d_k}}{L_k}
+           \le \frac{1}{25}.
+\end{equation}
+At each other index there is a single $c_k\in X_k$ such
+that simultaneously for all the above $a,K$ at $c_k$,
+\begin{equation}\label{eq:allexits}
+          \log 2+\tfrac32\pi W(K)\ \ge\
+                 \frac{a}{n_k}\frac{\beta_k q_k}{4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The second assertion follows from \eqref{eq:bestphase} at any
+exit. For the first, put $A_n=\max_{\operatorname{per} H=n}
+\area(H)/\pi$, so $\sum_n A_n\le4$. In the proof of
+Theorem~\ref{thm:branchdiam} move the inner boundary to
+$|\mu|=e^{-\beta_k}$. For any attracting disc of the component,
+write $\psi_H(z)=a_H+\sum_{j\ge1}b_jz^j$. Then
+\[
+ |\psi_H(z)-a_H|^2
+ \le\left(\sum_{j\ge1} j|b_j|^2\right)
+     \left(\sum_{j\ge1}|z|^{2j}/j\right)
+ \le A_{n_k} L_k \qquad(|z|\le e^{-\beta_k}).
+\]
+The first sum is $\area(H)/\pi$ by integration on concentric
+discs. Hence on the inner boundary $|Q(c)|$ is at most
+$v_k=\min(1,\sqrt{A_{n_k}L_k}/10)$. With no exit the whole
+lift has $\log|\mu|\le\beta_k/2$. The harmonic weight of
+the inner boundary is at least $1/4$ since the two bounding
+log radii are $-\beta_k,\beta_k$. Thus the same polynomial
+argument yields $\Delta\le20e\,v_k^{1/(4d_k)}$. Rearrange
+and sum over the distinct $n_k$.
+\end{proof}
+
+In particular suppose on some sequence of records that $d_k$
+is bounded and $L_k=O(k)$, with $k$ counting just this sequence.
+If at every proposed exit there is \emph{one} earlier phase
+violating \eqref{eq:allexits}, the copies shrink, by the harmonic
+series. One may use different heights at different records.
+For a component with no critical point of $\mu$ the degree is
+one: the proper unramified covering of a disc is trivial.
+This requires no injectivity of the projection to $c$.
+
+For a sufficiently small fixed $\beta$ we prove below that
+the degree is one. It remains to rule out
+simultaneous widths of order $q$ at the parent and $q/k'$
+one level earlier, where $k'$ is the preceding denominator.
+When $k'$ is comparable to $q$ the latter bound alone can be
+vacuous. Estimates for fixed parents alone do not suffice.
+
+\subsection{Counting only over the attachment}\label{ssec:localrecord}
+The previous count can include sheets reached by travelling
+around the entire multiplier circle. We now dispense with
+those sheets. Write $\xi$ for the multiplier at the attachment
+and choose $0<r\le1$. Let $V$ be the component over the disc
+$|\mu-\xi|<r$ on $\mathcal P_n$ containing the marked attachment.
+Put
+\[
+ w=\frac{\mu/\xi-1}{r},\qquad
+ d^{\rm loc}=\deg(w:V\to\Dd).
+\]
+This degree is finite by properness. Use the component through
+the attachment of $X\cap\{|w|\le1/8\}$, with the mark on $X$
+fixed as before. A \emph{local exit} is a point of this component
+where $|w|=1/8$.
+
+\begin{theorem}[Local count and angular exit, \stP{} using \stD{} inputs]\label{thm:localrecord}
+For the sequence of Theorem~\ref{thm:recordexit}, choose
+$0<r_k\le1$ independently.
+If the intersection has diameter $\Delta>0$, then
+\begin{equation}\label{eq:localrecord}
+ \sum_{k\ \mathrm{without\ local\ exit}}
+ (\Delta/(20e))^{8d_k^{\rm loc}}
+ \le\frac1{25}.
+\end{equation}
+At every point of $X_k$ with $|w|\ge1/8$, in particular at
+every local exit, simultaneously for all the phases of
+\eqref{eq:bestphase},
+\begin{equation}\label{eq:localwidth}
+       \log 2+\tfrac32\pi W(K)\ \ge\
+             \frac{a}{n_k}\frac{r_k q_k}{18}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $|w|\ge1/8$, $|e^u-1|\le e^{|u|}-1$ gives
+$b_*\ge\log(1+r/8)\ge r/9$. Use \eqref{eq:bestphase}.
+Without an exit, connectedness as in Section~\ref{ssec:recordexit}
+puts the whole lift over $|w|\le1/8$ in $V$.
+
+We prove a slightly more general estimate. Take \emph{any}
+component $V'$ over $|w|<1$, of degree $d'$, and any continuum
+$Y$ in the parameter plane with a lift in $V'$ over $|w|\le1/8$.
+Write $u=(w+1/2)/(1+w/2)$. For $|u|\le1/8$ one has
+$|w+1/2|\le1/10$, so $|\mu|\le1-2r/5$. Over this patch
+the $d'$ inverse branches belong to attracting
+discs, one per branch: each such disc maps bijectively onto
+the multiplier unit disc, and its part over the patch is
+connected. The count is over $u=0$, that is,
+$\mu_0=\xi(1-r/2)$, \emph{not} over $\mu=0$. In the polynomial
+$Q$ of Theorem~\ref{thm:branchdiam} replace the centers by
+the $d'$ points $\psi_H(\mu_0)$ on these branches. They have
+modulus at most two, so $|Q|\le1$ on $V'$ as before.
+
+The advantage of moving the zeros is uniformity even as
+$r\downarrow0$. The segment from $\mu_0$ to any multiplier
+in the patch has length at most $r/10$ and stays at distance
+at least $2r/5$ from the unit circle. The submean inequality
+on discs of radius $2r/5$ gives
+\[
+     |\psi_H'|\le 5\sqrt{A_n}/(2r),\qquad
+     |\psi_H(\mu)-\psi_H(\mu_0)|\le\sqrt{A_n}/4,
+\]
+since $\int_{\Dd}|\psi_H'|^2=\area(H)\le\pi A_n$.
+In particular $|Q|\le v=\sqrt{A_n}/10$ on the patch,
+with room to spare.
+Compare $\log|Q|$ on $1/8<|u|<1$ with
+$(\log|u|/\log(1/8))\log v$. For $|w|\le1/8$,
+$|u|\le10/17<8^{-1/4}$, whence $|Q|\le v^{1/4}$.
+Projection as in Theorem~\ref{thm:branchdiam} gives
+\begin{equation}\label{eq:patchdiam}
+  \diam Y\le20e\,v^{1/(4d')},\qquad
+  100(\diam Y/(20e))^{8d'}\le A_n .
+\end{equation}
+Take $V'=V$ and $Y=X$ at the indices without exits and sum
+using $\sum_n A_n\le4$ to obtain \eqref{eq:localrecord}.
+\end{proof}
+
+In particular, take $0<r_k\le1$ and infinitely many records
+on which the marked component $V$ is unramified over the disc.
+Then $d^{\rm loc}=1$ without excluding critical values on
+any other component. If at each proposed local exit just one
+phase has $(n/a)(1+W(K))=o(r_k q_k)$ uniformly along these records,
+there are eventually no exits and the intersection is a point.
+This argument requires neither a univalent projection to the
+parameter plane nor control of the return after an exit.
+The radius now enters only the exit estimate
+\eqref{eq:localwidth}, not the cost in \eqref{eq:localrecord}.
+
+\subsection{A single gap at the parent}\label{ssec:parentgap}
+For $a=n$, write the $q$ directions of the rays in the
+exterior of a parent phase $K$ in positive order, in turns.
+They have the same cyclic order as the rays: the exterior
+map takes the disjoint rays to disjoint arcs from the outer
+end to these distinct points on the inner circle, preserving
+orientation. Thus $A$ permutes consecutive gaps by their
+endpoints, by the shift $p$ modulo $q$. If the gaps have
+lengths $s_j$, an increasing lift of $A$ has increment
+$s_{j+p}+b_j$ over gap $j$, with $b_j$ a nonnegative
+integer. The sum of the increments is two, so exactly one
+$b_j$ is one. Let $s(K)$ be the length of the \emph{image}
+gap $s_{j+p}$ for that $j$, omitting the extra turn.
+
+\begin{corollary}[A quadratic scale at exits, \stP{} using \stD{} inputs]\label{cor:exitgap}
+At every point with $|w|\ge1/8$ in Theorem~\ref{thm:localrecord},
+for every parent phase,
+\begin{equation}\label{eq:exitgap}
+     \frac{r q^2}{18}\le
+         4\pi W(K)+\log(1+1/s(K)).
+\end{equation}
+In particular either $W(K)\ge rq^2/(144\pi)$ or
+$s(K)\le(\exp(rq^2/36)-1)^{-1}$.
+\end{corollary}
+\begin{proof}
+The angular derivative at the left endpoint of gap $j$
+has logarithm at most
+\[
+ \log\frac{s_{j+p}+b_j}{s_j}
+            +\operatorname{Var}_{j}(\log|A'|),
+\]
+by the mean value theorem on that gap. For $m=1$ the
+$D$ in Proposition~\ref{prop:accessarea} is the product
+over exactly these endpoints. The logarithms of the gap
+lengths cancel on summing, except for the extra turn.
+Lemma~\ref{lem:outerderivative} thus bounds $\log D$ by
+the right side of \eqref{eq:exitgap}. Before estimating the
+individual derivatives in Proposition~\ref{prop:accessarea}
+we obtained
+\[
+       2\log D\ge q^2 b_*^2/\log|\mu|
+                 \ge q^2 b_*\ge q^2 r/9 .
+\]
+This proves the assertion.
+\end{proof}
+
+For example, at fixed $r$, even a linear upper bound
+$W(K)=O(q)$ at exits would require $s(K)\le\exp(-c_r q^2)$
+for large $q$. The angles here are in the exterior of the
+little filled set. Replacing them by the original angles of
+$f_c$ would change the degree of the circle map to $2^n$,
+and the cancellation with just one extra turn would fail.
+
+\begin{corollary}[Linear jumps at every angle, \stP{} using \stD{} inputs]\label{cor:linearjump}
+For an absolute $C$ at steps with $q\ge C n$ the child copies satisfy
+$\diam X\le C(n/q)r_H$ and their squared diameters
+are summable along a nest. In a purely satellite nest with a nontrivial
+fiber one must have
+\begin{equation}\label{eq:linearjump}
+               q/n\longrightarrow0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:centeromit}. For $C$ large
+enough \cite[(8)]{Lev11} puts the marked parent multiplier
+of the entire child within $4n/q<\kappa$ of the
+attachment. The lift belongs to the component through the
+attachment by connectedness. Integrate the derivative bound
+in \eqref{eq:centeromit} and use $\pi r_H^2\le\area(H)$
+on the disjoint parents.
+If $q/n\ge b>0$ infinitely often, straighten a fixed prefix
+of period $P>C/b$. The fiber remains nontrivial by
+\cite[Corollary 3.2]{SchR} while the quotient $q/n$ is
+multiplied by $P$. The diameter conclusion in that single
+plane contradicts Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\subsection{The cost of an exit in the plane of the center}\label{ssec:centerexit}
+Keep $A,H,m,n$ as in Theorem~\ref{thm:vertexdisc}.
+Write $V(w)$ for the vertex cycle, $f_w$ here for
+$f_{\psi_H(w)}$, and $z_l(w)=f_w^l(0)$. We can put the
+following marks in one motion based at the center of $H$:
+the critical values of the first return, all the preimages
+of the vertices up to a prescribed depth, and a truncated
+exterior coordinate. In particular this marking does not
+require the external rays to move as far as their landing
+points.
+
+\begin{lemma}[Finite trees and the exterior, \stP{} using \stD{} inputs]\label{lem:treemotion}
+For every integer $J\ge2$ there is a holomorphic motion
+over $|w|<1+4r$, $r=b_1/J^2$ with absolute $b_1>0$, of
+the following data:
+\begin{enumerate}
+\item $z_1(w),\ldots,z_n(w)$;
+\item $f_w^{-Jn}(V(w))$, with every edge of the finite
+inverse tree labelled by its map to the next point
+(including the cycle);
+\item infinity and all points of fixed exterior coordinate
+of potential greater than $2^{-Jn}$.
+\end{enumerate}
+At $|w|\le1+r$ the motion from zero extends to a plane
+homeomorphism $h_w$ of dilatation at most $C J^2$.
+\end{lemma}
+\begin{proof}
+Take $4r<\min(\kappa,\sigma,b/(J+2)^2)$ with the constants
+of \eqref{eq:centeromit}, \eqref{eq:vertexdisc} and
+\eqref{eq:moveturns}. For $w\ne0$ the first $(J+2)n+1$
+orbit points starting at zero are distinct by
+Corollary~\ref{cor:moveturns}. If one of $z_0,\ldots,z_n$
+belonged to the indicated tree there would be a repetition
+by time $(J+1)n+m$. At the center the critical orbit has
+period $n$ and is disjoint from the tree since $m<n$.
+In particular all preimages in the tree are regular.
+Label them by simple connectivity, solving one step at
+a time, retaining any previous labels by uniqueness.
+At the center $z_n=z_0$, which is why we mark just
+$z_1,\ldots,z_n$.
+
+The tree has potential zero, and the first group has
+potential less than $2^{-Jn}$, also at the center. The
+exterior therefore moves as in Corollary~\ref{cor:moveturns}
+with no collisions. Apply \cite{Slo91} on the rescaled
+parameter disc: the dilatation is at most
+$(1+4r+|w|)/(1+4r-|w|)\le C J^2$.
+\end{proof}
+
+Let $X$ be the satellite copy attached to $H$ at $\zeta$
+of order $q$. For a parameter in $X$ off the attachment,
+let $K$ be any little filled set of period $n$ as in
+Section~\ref{ssec:recordexit}. Suppose we are on the
+section of $H$ with multiplier $w$ and have the preceding
+motion. At the center put
+\[
+       K^0=h_w^{-1}(K),\qquad
+       Y^0=\C\setminus\big(K^0\cup\{z_1(0),\ldots,z_n(0)\}\big).
+\]
+Let $W^0$ be the reciprocal modulus of the annular cover
+of $Y^0$ at $K^0$. The compactum $K^0$ is a transported
+set; no equality with a filled set for the center is
+assumed. It lies in $\{G_{a_H}\le2^{-Jn}\}$ since $h_w$
+respects the exterior above that height.
+
+\begin{theorem}[A necessary width at the center, \stP{} using \stD{} inputs]\label{thm:centerexit}
+Suppose a purely satellite nest has unbounded denominators
+and intersection of positive diameter. At each sufficiently
+late record $q$, for \emph{each} integer $2\le J\le q^{1/8}$
+there is a parameter in $X$ on the section of $H$ with
+$|w-\zeta|=b_1/(8J^2)$ such that, for every extension in
+Lemma~\ref{lem:treemotion} with the stated dilatation bound,
+simultaneously at all parent phases,
+\begin{equation}\label{eq:centerexit}
+                     W^0\ge c_2 q/J^4
+\end{equation}
+with absolute $c_2>0$.
+\end{theorem}
+\begin{proof}
+For late records the parent and its predecessor are satellite.
+If the entire child had marked multiplier within $r/8$
+of $\zeta$, its lift would remain on the section of $H$
+by connectedness and Theorem~\ref{thm:uniformdisc}. By
+\eqref{eq:centeromit} its diameter would be at most $2C r_H$,
+which tends to zero independently of $J$. Thus by the
+clopen argument in Section~\ref{ssec:recordexit} there is a
+local exit at radius $r/8$, still on this section. Use
+\eqref{eq:localwidth} at $a=n$:
+\[
+             \log 2+\tfrac32\pi W(K)\ge r q/18 .
+\]
+Since $rq\ge b_1 q^{3/4}$ the constant term is absorbed
+uniformly for large $q$.
+All finite critical values of $f_w^n$ are exactly
+$z_1(w),\ldots,z_n(w)$. Hence $h_w$ maps $Y^0$ onto $Y_K$
+and respects the peripheral subgroup at the compactum. Its
+lift between annular covers has the same dilatation bound,
+so $W(K)\le CJ^2 W^0$ by modulus distortion. Substitute
+$r=b_1/J^2$.
+\end{proof}
+
+In particular $J=\lfloor q^{1/8}\rfloor$ forces width at
+least $c_2\sqrt q$ at every phase. One can use any single
+phase to contradict this. A loop in $Y^0$ in the peripheral
+class of $K^0$ has hyperbolic length at least $\pi W^0$ by
+lifting to the annular cover. It would therefore suffice
+to construct one such loop of length $o(\sqrt q)$ at each
+possible exit along a subsequence. A loop merely surrounding
+the marked critical value need not surround $K^0$.
+
+If $|\zeta-1|\le s/2$ and $|w-\zeta|=s$ at a local exit
+with small $s$, Lemma~\ref{lem:rootstrip} gives
+$0<\log|w|\le C s^2$. In \eqref{eq:bestphase} we have
+$b_*\ge s/2$. Thus $W(K)\ge c q$ at every parent phase
+for large $q$, independently of $s$. In
+Theorem~\ref{thm:centerexit} this gives $W^0\ge c q/J^2$
+under the same extra condition with $s=b_1/(8J^2)$.
+This gain does not enlarge the disc on which a marking moves.
+
+\subsection{The common impression and the two sides}\label{ssec:commonwake}
+Work in a purely satellite nest from $M$. For a component $H$
+of the nest other than the main cardioid, write $W_H$ for its
+open wake, $J_H$ for the characteristic interval in radians,
+$h_H=|J_H|$, and $G$ for the parameter Green function, zero on $M$.
+Use the bounded part of the wake
+\[
+ U_H=W_H\cap\{G<h_H\}.
+\]
+Its boundary consists of two closed ray segments $\Gamma_H^\pm$
+from the root up to potential $h_H$ and an equipotential arc
+$T_H$ joining their top endpoints. Thus $U_H$ is a Jordan
+domain. Set $\Gamma_H=\Gamma_H^-\cup\Gamma_H^+$.
+
+\begin{proposition}[One angle and two short-potential tails, \stP{} using \stD{} inputs]\label{prop:commonwake}
+Suppose a nontrivial fiber $F$ lies in every copy of the nest.
+There is a unique angle $\theta$ whose impression meets $F$.
+It is irrational, and
+\begin{equation}\label{eq:commonwake}
+ I(\theta)=\partial F=F\cap\partial M,\qquad
+ F=\bigcap_H\overline{U_H}=\bigcap_j M_j .
+\end{equation}
+In particular $\diam I(\theta)=\diam F$. Along the nest,
+$\diam T_H\to0$ and $\Gamma_H$ converges in Hausdorff distance
+to $I(\theta)$.
+\end{proposition}
+\begin{proof}
+The closed wakes are strictly nested, with disjoint boundaries
+in the finite plane, by \cite[Theorem 1.2, Corollary 1.3
+and \S9]{Mil00}. By \cite[(5)]{Lev11}, passing from a component
+of period $n$ to its satellite of denominator $q$ multiplies
+the angular length by
+\[
+       \frac{(2^n-1)^2}{2^{nq}-1}\le\frac{2^n-1}{2^n+1}<1 .
+\]
+For $q\ge3$ this factor is at most $2^{-n}$; for a tail of
+twos the displayed upper bound alone would not prove shrinking.
+Here the denominators are unbounded by Theorem~\ref{thm:fibercases}.
+Hence $h_H\to0$, and the intervals close down to one angle
+$2\pi\theta$. It is interior to each interval. All sufficiently
+late terms of any sequence realizing this impression are
+therefore in each fixed $U_H$.
+
+Put $B=\bigcap_H\overline{U_H}$. It is compact, contains $F$
+and lies in $M$ since $h_H\to0$. It misses each fixed wake
+boundary by strict nesting. In particular $\partial B\subset
+\partial M$: a small disc in $\operatorname{int}M$ about a
+point of $B$ misses every bounding ray, and contains no root
+since roots belong to $\partial M$. It thus lies in every wake.
+If $x\in B\cap\partial M$, for each $H$ take exterior points
+arbitrarily close to $x$ inside $U_H$. A diagonal sequence
+gives $x\in I(\theta)$. Conversely $I(\theta)\subset B\cap
+\partial M$ by the preceding paragraph. The same angular
+argument applied to any sequence approaching such an $x$
+shows uniqueness of the angle.
+
+The fiber meets $\partial M$: if it contains an interior
+point, it contains the closure of its nonhyperbolic component
+by \cite[Proposition 3.3]{SchF}. Consequently $I(\theta)$ meets $F$ and
+lies in $F$ by Section~\ref{sec:fibers}. As $\partial B\subset F$
+and $\C\setminus F$ is connected and unbounded, $B\subset F$.
+This proves the first two equalities in \eqref{eq:commonwake}.
+The copies contain $F$ and lie in their closed wakes. The
+diameter of a compact set is attained on its boundary, and
+a rational impression belongs to a trivial fiber.
+
+For the top arc use the submean inequality on discs of radius
+$h_H/2$ about $h_H+iy$, $y\in J_H$. Univalence on a period and
+absolute continuity of the area integral give
+\[
+ \diam T_H\le h_H\sup_{y\in J_H}|Z'(h_H+iy)|
+ \le C\left(\int_0^{2h_H}\int_0^{2\pi}|Z'(t+iy)|^2\,dy\,dt
+       \right)^{1/2}=o(1).
+\]
+Every limit point of the sides belongs to $I(\theta)$, using
+exterior approximations at the roots. Conversely every point
+of $\partial F$ has distance tending to zero from $\partial U_H$:
+otherwise a fixed disc would lie in the nested closures and
+hence in $F$. This convergence is uniform by compactness.
+The two endpoints of $T_H$ lie on the sides, so the same
+holds for distance to $\Gamma_H$.
+\end{proof}
+
+\subsection{Transferring the same multiplier to two pairs of rays}\label{ssec:twowakes}
+For a record write $H$ for the parent, $H'$ for the child
+component, $a$ for the center of $H$, and $\xi$ for the
+multiplier of the parent at the attachment. We always use
+the \emph{parent} cycle, even on the two sides of $H'$.
+Put
+\[
+              v=\xi/\mu,\qquad D(z)=1-\Ree v(z).
+\]
+By \cite[Corollary 9.2]{Mil00} and \cite[\S2.1]{Lev11},
+$\mu$ is holomorphic throughout $W_H$, with a single simple
+zero at $a$, and $|\mu|>1$ off $\overline H$ in this wake.
+At its root the limiting multiplier is one. Elsewhere on
+its two rays the cycle extends locally: all cycles outside
+$M$ repel, so the roots of the periodic point equation are
+simple, and a local branch is selected on the wake side of
+the smooth arc. Thus $|v|\le1$ on both Jordan boundaries
+and on $F$. The child domain misses $a$.
+
+For $U=U_H,U_{H'}$ let $\omega_{U,x}$ be harmonic measure
+on $\partial U$ seen from $x\in I=I(\theta)$. Equivalently
+it is the image of normalized angular measure by the boundary
+extension of a Riemann map taking zero to $x$. Write
+\[
+ \sigma_U(x)^2=\int_{\partial U}|z-x|^2\,d\omega_{U,x}(z).
+\]
+This measure differs from conditioning harmonic measure from
+infinity on an interval of external angles.
+
+\begin{theorem}[Two boundary averages, \stP{} using \stD{} inputs]\label{thm:twowakes}
+Under the assumptions of Proposition~\ref{prop:commonwake},
+$\sup_{x\in I}\sigma_U(x)\to0$ for both domains. At every
+record and every $x\in I$,
+\begin{align}
+ \int_{\partial U_{H'}} v\,d\omega_{U_{H'},x}&=v(x),\nonumber\\
+ \left|\int_{\partial U_H} v\,d\omega_{U_H,x}-v(x)\right|
+       &\le \sigma_{U_H}(x)/|x-a| .\label{eq:twowakes}
+\end{align}
+Pass to any subsequence on which the centers $a$ converge
+and the two top arcs converge to points. Off these at most
+three limiting points, for each fixed $\rho>0$ and for
+both $B=H,H'$ one has
+\begin{equation}\label{eq:tworays}
+ \int_{\Gamma_B\cap B(x,\rho)} D(z)\,d\omega_{U_B,x}(z)
+                  =D(x)+o(1).
+\end{equation}
+The error tends to zero uniformly on compact subsets of $I$
+avoiding the three points. The formula holds also with $D$
+replaced by any fixed polynomial in $v$.
+\end{theorem}
+\begin{proof}
+Write a Riemann map of $U$ as $g(w)=x+\sum_{j\ge1}b_jw^j$.
+The domains lie in a common bounded set. By the area formula
+and Parseval,
+\[
+     \sum j|b_j|^2=\area(U)/\pi\le C,\qquad
+     \sigma_U(x)^2=\sum |b_j|^2 .
+\]
+The second tail after $m$ is at most $C/m$. By Koebe quarter,
+$|b_1|\le4\dist(x,\partial U)\to0$ uniformly on $I$ by
+Proposition~\ref{prop:commonwake}. Koebe growth on $|w|=1/2$
+and Cauchy's formula give $|b_j|\le2^{j+1}|b_1|$ for each
+fixed $j$. This proves uniform concentration.
+
+On the child apply the mean value formula to $v$. On the
+parent apply it instead to $(z-a)v(z)$, holomorphic across
+the center. Subtract $(x-a)\int v\,d\omega_{U_H,x}$ and
+use Cauchy--Schwarz and $|v|\le1$ on the boundary. This
+gives \eqref{eq:twowakes}. For the $l$-th power use
+$(z-a)^l v(z)^l$ and
+$|(z-a)^l-(x-a)^l|\le C_l|z-x|$ on the common bounded set.
+Finally the mass outside $B(x,\rho)$ is at most
+$\sigma_U(x)^2/\rho^2$, and the mass on the top arc is at
+most $\sigma_U(x)^2/\dist(x,T_B)^2$ when the distance is
+positive. This proves \eqref{eq:tworays}. The subsequence
+exists by compactness and the top arc estimate.
+\end{proof}
+
+The cancellation uses a single zero in the \emph{wake}.
+It does not require a degree bound on the cycle curve.
+
+\subsection{What a nontrivial fiber would force}\label{ssec:residual}
+The exit argument chooses a new parameter at each record. We
+now fix a parameter for infinitely many records. It matters
+that Theorem~\ref{thm:uniformdisc} applies to every sheet,
+including those which do not contain the attachment.
+
+Write $F$ for a nontrivial fiber contained in the record
+children $X_k$, and $\mu_k(x)$ for the multiplier on the
+marked period-$n_k$ cycle at $x\in F$. Let $\xi_k$ be the
+multiplier at the attachment. A residual set
+here contains a countable intersection of relatively open dense
+sets. Fix $0<\kappa<1/4$ as in Proposition~\ref{prop:centeromit}
+and put $\beta=\log(1+\kappa)$.
+
+\begin{theorem}[Recurrent exits, \stP{} using \stD{} inputs]\label{thm:residual}
+Suppose there is a purely satellite nest from $M$ with unbounded
+denominators and a nontrivial fiber $F$ in all the copies.
+It is outside the cases of
+Theorems~\ref{thm:fibercases}, \ref{thm:strings},
+\ref{thm:pairblocks}, \ref{thm:runs} and
+\cite[Theorem A and Corollary 2.5]{Red26}.
+Its denominators satisfy \eqref{eq:linearjump}.
+Fix \emph{any} infinite subsequence of its records, and pass to
+a subsequence as in Theorem~\ref{thm:twowakes}. On the single
+impression $I=\partial F$ a residual set of parameters $x$
+satisfies $\log|\mu_k(x)|>\beta$ infinitely often. At
+each such $k$, with $r=\kappa$,
+\eqref{eq:localwidth} holds for every ancestor phase and
+\eqref{eq:exitgap} for every parent phase at this same $x$.
+For each fixed $\rho>0$ on each of the two pairs of sides
+$\Gamma_B\cap B(x,\rho)$ the part where $|1-v|\ge r/18$
+has $\omega_{U_B,x}$-mass at least $r/40$ for all sufficiently
+late such $k$.
+\end{theorem}
+\begin{proof}
+The cited shrinking results would make $F$ trivial. Use
+Corollary~\ref{cor:linearjump} for the limit.
+By Proposition~\ref{prop:commonwake} the impression $I$ is
+nondegenerate. It is a continuum by the nested intersection
+argument of Corollary~\ref{cor:fiberqc}. We may discard the
+at most three exceptional points in the residual conclusions,
+since a nondegenerate continuum has no isolated points.
+
+In any nonempty relatively open part of $I$ choose a closed
+ball about one of its points meeting $I$ only in that part
+and missing some point of $I$. The component of the center
+in the intersection meets the sphere by the clopen argument
+of Section~\ref{ssec:recordexit}. This gives a fixed continuum
+$Y$ of positive diameter. If $|\mu_k|\le1+\kappa$ throughout
+$Y$, its marked lift belongs to a single section by
+Theorem~\ref{thm:uniformdisc}. Hence $\diam Y\le 2C e_{n_k}$
+by \eqref{eq:centeromit}. This fails eventually since
+$\sum_n e_n^2\le4$. Thus each tail union of the relatively
+open sets $\{|\mu_k|>1+\kappa\}$ is dense. Intersect them.
+
+At such an exit $|\mu_k(x)-\xi_k|>r$; apply
+Theorem~\ref{thm:localrecord} and Corollary~\ref{cor:exitgap}.
+Also $|1-v(x)|>r/(1+r)\ge r/9$. Apply \eqref{eq:tworays}
+to $1-v$. The integral of its modulus is at least $r/9-o(1)$,
+and at most $r/18$ plus twice the indicated mass.
+\end{proof}
+
+\subsection{The remaining satellite obstruction}\label{ssec:lastsatellite}
+For every step with parent period $n_j\ge3$, with the
+same absolute $\beta>0$, put
+\[
+ S_j=\{z\in I:\log|\mu_j(z)|\le\beta\}.
+\]
+
+\begin{theorem}[A necessary pattern of exits, \stP{} using \stD{} inputs]\label{thm:mesh}
+If MLC fails, there is a purely satellite nest from $M$ with
+unbounded denominators satisfying \eqref{eq:linearjump}, and
+a single nondegenerate impression $I$ as in
+Proposition~\ref{prop:commonwake}. For this nest
+\begin{equation}\label{eq:mesh}
+ \sum_j\left(\area(S_j)+
+       \sup_{Y\ \mathrm{component\ of}\ S_j}(\diam Y)^2\right)
+ \le C\area(M)
+\end{equation}
+with empty supremum zero. In every fixed infinite selection
+of steps, a residual subset of $I$ has $\log|\mu_j|>\beta$
+infinitely often in the selection. For planar almost every
+point of $I$ this strict inequality holds at all late steps.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:corefibers}, Corollary~\ref{cor:puretail},
+Corollary~\ref{cor:linearjump},
+and Proposition~\ref{prop:commonwake}.
+For every hyperbolic component $B$ put
+$Z_B=\psi_B(\{|w|\le1+\kappa\})$.
+By Theorem~\ref{thm:uniformdisc} and \eqref{eq:centeromit},
+each component of $S_j$ is contained in a single $Z_B$
+of period $n_j$, and
+\[
+       \sum_B(\diam Z_B)^2\le4C^2\sum_B r_B^2
+                        \le (4C^2/\pi)\area(M).
+\]
+This sums over all periods, without requiring disjointness
+of the projected patches. Bound the area of the union at
+period $n_j$ by the sum of $\pi(\diam Z_B)^2$. This proves
+\eqref{eq:mesh} and the almost everywhere assertion by
+summability.
+
+Each nonempty relatively open subset of $I$ contains a
+continuum of positive diameter, by the closed-ball argument
+in Theorem~\ref{thm:residual}. By \eqref{eq:mesh} this
+continuum meets $I\setminus S_j$ for every sufficiently
+large $j$. Thus the union of $I\setminus S_j$ over any
+infinite tail of the selection is relatively open and dense.
+Intersect these unions over the tails.
+\end{proof}
+
+The area conclusion alone gives no information on a zero-area
+impression. The component conclusion still applies there.
+It would suffice to find subcontinua of $S_j$ of diameters
+bounded away from zero at infinitely many steps. In particular
+one could use a single subcontinuum on which the multiplier
+bound holds uniformly along a subsequence.
+
+It would also suffice to find, in every putative
+nondegenerate impression left by \eqref{eq:linearjump}, two
+distinct points for which the sum on the left of
+\eqref{eq:tworeal} diverges. That test requires simultaneous
+visits. Alternatively, Theorem~\ref{thm:separatelevels}
+allows separate visits at the cost of a smaller weight and
+a positive-length projection. The general upper bound
+$2n_j\log 2/q_j$ does not give the required small real parts
+at slow records. We have no such divergence proof. Either
+argument would avoid bounding the whole child relative to its
+parent in \textup{(S)}.

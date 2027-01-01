@@ -1,0 +1,400 @@
+\section{The dichotomy}\label{sec:dichotomy}
+\subsection{Widths of a level}
+Let $w_a$ be the width of the annular cover of $D_0\setminus\mathcal C$ around the bush $C_a$, that is $1/h_a$, if this cover is a strip of height $h_a$ with the translation by $1$.
+\begin{lemma}[\stP{} (a), (b); \stD{} (c), {\cite[(3.23), (3.24)]{DL23}}]\label{lem:widths}
+\textup{(a)} $\frac12w_0\le w_a\le w_0$ for all $a$. \textup{(b)} Every family of arcs in $D_0\setminus\mathcal C$ that start at $C_a$ and are not trivial has width at most $w_a$. \textup{(c)} The horizontal and vertical arcs at $C_a$ in $D_0$ together have width at least $w_a-C(p)$.
+\end{lemma}
+\begin{proof}
+(a) The covering $g\colon D_1\setminus g^{-1}(\mathcal C)\to D_0\setminus\mathcal C$ maps a loop around the island of $C_{a-1}$ to a loop around $C_a$ with degree $d_a$, $d_1=2$ and $d_a=1$ for $a\ne1$. So the annular cover of $D_1\setminus g^{-1}(\mathcal C)$ around this island has width $d_aw_a$. It covers a subdomain of $D_0\setminus\mathcal C$, so $w_{a-1}\le d_aw_a$. Hence $w_1\le w_2\le\dots\le w_p=w_0\le2w_1$. (b) The lift of such an arc to the annular cover crosses the strip. The width of the arcs that cross the strip, modulo the translation, is $1/h_a$; apply Theorem~\ref{thm:push}. (c) is the statement that the canonical lamination carries all but a bounded part of the width.
+\end{proof}
+Put $K=w_0$. The theorem of this section is the analogue of~\cite[Theorem 4.1]{DL23}.
+We represent classes by half circles. For a class $e$ and $t\ge0$ let $V_e^t\subset D_t\setminus\mathcal C$ be the embedded region of Theorem~\ref{thm:class} that is filled by the images $\gamma_x$ of the half circles in the core of $e$, in the surface $D_t\setminus\mathcal C$; here $x=\frac1\pi\log(\text{radius})$ runs over an interval $J_t(e)$ of length at least $w_t(e)-C$, if $w_t(e)>C$. The $\gamma_x$ are simple arcs. We write $|A|$ for the Lebesgue measure of $A\subset J_t(e)$. By Cauchy and Schwarz, as in the proof of Theorem~\ref{thm:pair}, every metric $\rho$ satisfies
+\begin{equation}\label{eq:lower}
+\int_{V_e^t}\rho^2\,dx\,dy\ge\int_{J_t(e)}\Bigl(\int_{\gamma_x}\rho\,d\Hm\Bigr)^2dx .
+\end{equation}
+In particular $|A|\le\W\{\gamma_x:x\in A\}$. For $e\in\mathcal A$ and $r\ge0$, $t\ge t_0+r$, let
+\[\mu_r^t(e)=|\{x\in J_t(e):\gamma_x\text{ is good at the time }r\text{ and has at least two essential pieces}\}| .\]
+\begin{definition}\label{def:periodic}
+Let $\delta>0$ and let $\Theta$ be a multiple of $p$. A class $e\in\mathcal A$ from $C_a$ to $C_b$ is \emph{$\delta$-almost periodic up to the time $\Theta$ in $D_t$} if for all $x\in J_t(e)$, except a set of measure at most $\delta w_t(e)$, and all multiples $r\le\Theta$ of $p$, the arc $\gamma_x$ has exactly one essential piece at the time $r$, and this piece belongs to a lift of the class $e$ under $g^r$.
+\end{definition}
+So the arc goes from $C_a$ through its island $I_a$ of the time $r$, then it follows the lift of the class $e$ from $I_a$ to $I_b$, and then it goes through $I_b$ to $C_b$.
+\begin{theorem}[Dichotomy, \stP]\label{thm:dichotomy}
+For every $\delta>0$ and $\vartheta\in\N$ there are $p_0=p_0(\delta,\vartheta)$ and for every $p$ a number $K_0(p,\delta,\vartheta)$ with the following property. Let $g$ be as in Section~\ref{ssec:setting}, with $p\ge p_0$ bushes and $K\ge K_0$. At a satellite level assume the accessibility condition stated after Proposition~\ref{prop:blocked}, with the vertical arcs for the retained system as in Section~\ref{sec:stable}. Then
+\begin{enumerate}
+\item[\textup{(P)}] $\capa(K(g),D_0)\ge6K$, or
+\item[\textup{(S)}] there are a nontrivial subgroup $G\subset\Z/p$ and a class $e\in\mathcal A$ from $C_a$ to $C_b$, $b-a\in G$, neighbours in the cyclic order of the bushes $C_x$, $x\in a+G$, such that for some $t\le Lp$, with $L=L(\delta,\vartheta)$, one has $w_t(e)\ge K/6$ and $e$ is $\delta$-almost periodic up to the time $\vartheta p$ in $D_t$.
+\end{enumerate}
+\end{theorem}
+Lemma~\ref{lem:widths}(c) is used. The proof takes the rest of the section. Let $\delta_1>0$ be small and $h$ large, depending on $\delta$ and $\vartheta$; put $T_0=(\vartheta+1)p$, $T=h(T_0+p)$ and $t_1=t_0+T+T_0$. So $t_1\le Lp$ with $L=L(h,\vartheta)$. Constants $C(p)$ may depend on $L$ too.
+
+\subsection{The case of a large vertical part}
+\begin{proposition}[\stP]\label{prop:vertical}
+If $V_{t_1}(\kappa)\ge\delta_1K$ for some $\kappa$, then \textup{(P)} holds, if $p\ge p_0(\delta_1,L)$ and $K\ge K_0(p,\delta_1,L)$.
+\end{proposition}
+\begin{proof}
+\emph{Every bush is wide in $D_0$.} Let $j\in\Z/p$ and take $m\in[t_1,t_1+p)$ with $\kappa+m\equiv j$. We apply the Covering Lemma to $g^m\colon D_m\to D_0$, of degree $2^m$, and $\Lambda=C_\kappa$, $g^m(\Lambda)=C_j$. By Lemma~\ref{lem:mono}, $X=\capa(C_\kappa,D_m)\ge V_m(\kappa)\ge\delta_1K$.
+
+Let $B_j\supset C_j$ be the disc that is bounded by the closed geodesic of $D_0\setminus\mathcal C$ around $C_j$. The ring $B_j\setminus C_j$ is the lower half of the strip in the annular cover, which embeds. So its width is $2w_j\le2K$, and there is a test function $\beta_j$ in $B_j$, $1$ near $C_j$, with $E(\beta_j)\le3K$. Let $\Lambda'$ be the component of $g^{-m}(B_j)$ that contains $C_\kappa$. $B_j$ contains no critical value of $g^m$ off $C_j$, so $\Lambda'$ is a disc, $g^m\colon\Lambda'\to B_j$ is proper, and its degree is $2$ to the power of the number of the $i<m$ with $\kappa+i\equiv0$. So
+\[d\le2^{m/p+1}\le2^{L+2} .\]
+This does not depend on $p$, and here it is used that the number of iterates is linear in $p$. Let $v$ be a test function in $D_0$ that is $1$ on $C_j$ and has almost the least energy; $\capa(C_j,D_0)\le\capa(C_j,B_j)$. Theorem~\ref{thm:covproper} with $\eta=\delta_1/3$ gives, for $K\ge K_0(p)$,
+\begin{equation}\label{eq:each}
+\capa(C_j,D_0)\ge\frac{\eta X}{Cd^2}\ge c_1K,\qquad c_1=c_1(\delta_1,L)>0,\qquad\text{for all }j\in\Z/p.
+\end{equation}
+
+\emph{All bushes together.} The function $\beta_j$ is $1$ on $C_j$ and $0$ on the other bushes. So Corollary~\ref{cor:qal} applies to the islands $C_j$ in $D_0$ with $Y=\sum_j\capa(C_j,D_0)\ge c_1pK$ and $\sum E(\beta_j)\le3pK\le\frac3{c_1}Y$. If $K$ is large, $Y>Cp$. Hence
+\[\capa(\mathcal C,D_0)\ge\frac Y{C(1+3/c_1)}\ge c_2pK,\qquad c_2=c_2(\delta_1,L)>0 .\]
+As $\mathcal C\subset K(g)$, $\capa(K(g),D_0)\ge c_2pK\ge6K$ if $p\ge6/c_2$.
+\end{proof}
+
+From now on let $V_{t_1}(a)\le\delta_1K$ for all $a$. Then $V_t(a)\le\delta_1K$ for $t\le t_1$ by Lemma~\ref{lem:mono}. Put
+\[S_t=\sum_{\alpha\in\mathcal A}w_t(\alpha),\qquad t_0\le t\le t_1 .\]
+\begin{lemma}[\stP]\label{lem:sum}
+For $t_0\le t\le t+r\le t_1$ one has $S_t-S_{t+r}\le p\,\delta_1K+C(p)$, and $S_t\ge\frac p4K-p\,\delta_1K-C(p)$.
+\end{lemma}
+\begin{proof}
+Assign every class of $\mathcal A$ to one of its two bushes and use Lemma~\ref{lem:mono}(b) for each bush. For the second statement: by Lemma~\ref{lem:widths} the horizontal arcs at $C_a$ in $D_0$ have width at least $K/2-\delta_1K-C(p)$. Those that leave $D_t$ contain a vertical arc and have width at most $\delta_1K$. Those in $D_t$ that are not in classes of $\mathcal A$ have width $C(p)$ by Theorem~\ref{thm:stable}. So $\sum_{\alpha\text{ at }C_a}w_t(\alpha)\ge K/2-2\delta_1K-C(p)$. Sum over $a$; every class is counted twice, since $\mathcal A$ contains no loops by Corollary~\ref{cor:outer}.
+\end{proof}
+
+\subsection{Arcs between different flowers}
+Let $s$ be the side function of Lemma~\ref{lem:tiles} and $G=G_{T_0}\cap H$. Let $\mathcal A^G$ be the set of the classes of $\mathcal A$ between bushes $C_a$, $C_b$ with $b-a\in G$.
+\begin{lemma}[\stP{} from \stL{} Theorem~\ref{thm:narrow}]\label{lem:outside}
+For $\alpha\in\mathcal A\setminus\mathcal A^G$ and $t\ge t_0+T$ one has $w_t(\alpha)\le\frac{K}{h+1}+C(p)$. So
+\[R:=\sum_{\alpha\in\mathcal A\setminus\mathcal A^G}w_{t}(\alpha)\le\frac{9p}{h+1}K+C(p).\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:good} we may take the arcs of $\alpha$ that are good at the time $T=h(T_0+p)$. The pieces of such an arc $\gamma$ belong to a trail, if we replace each of them by the lift $\varepsilon$ of the perpendicular of its class: $g^r(\varepsilon)$ does not meet the set $E_{T-r}$, because $g^{T}(\varepsilon)$ is disjoint from the $v_a$. By Theorem~\ref{thm:walk} the addresses form a walk. The pieces of $\gamma$ with sides $\sigma$ that leave an island of label $i$ belong to lifts of the classes $\alpha'\in\mathcal A$ at $C_i$, one lift for each class, since $(\sigma,i)$ determines the tile and in it the island. By Lemma~\ref{lem:pieces} and Corollary~\ref{cor:super} the family of all such pieces has width at most
+\[\sum_{\alpha'\in\mathcal A\text{ at }C_i}(w_{t-T}(\alpha')+C)\le w_i+C(p)\le K+C(p).\]
+Theorem~\ref{thm:narrow} gives the bound. There are at most $9p$ classes.
+\end{proof}
+If $G=0$, this and Lemma~\ref{lem:sum} contradict each other when $\delta_1$ is small, $h$ is large (absolute numbers are enough), and $K\ge K_0(p)$. So $G\ne0$, or (P) holds.
+
+\subsection{The conservation law}
+Let $X=x+G$ be a coset, and $r\le T_0$. The bushes $C_a$, $a\in X$, have pairwise distance $1$ in the tree of the time $r$, so their islands touch one tile $\Omega_X^r$: in a tree three vertices with pairwise common neighbours have one common neighbour.
+\begin{lemma}[Conservation, \stP]\label{lem:conservation}
+Let $0\le r\le T_0$, $t\ge t_0+T$ and $t+r\le t_1$. Then
+\[\sum_{e\in\mathcal A^G}\mu^{t+r}_r(e)\le p\,\delta_1K+4R+C(p) .\]
+\end{lemma}
+\begin{proof}
+\emph{The lifts.} Let $\varepsilon\in\mathcal A$, let $X$ be a coset of $G$, and suppose that $\varepsilon$ has an end at a bush of $X+r$. Let $\tilde\varepsilon_X$ be the lift of $\varepsilon$ under $g^r$ that goes through the tile $\Omega_X^r$. A class of $\mathcal A^G$ occurs here with one coset, any other class with at most two. By Lemma~\ref{lem:pieces} the arcs of $\tilde\varepsilon_X$ in $D_{t+r}$ have width at most $w_t(\varepsilon)+C$. So the lifts with $\varepsilon\in\mathcal A^G$ have together width at most $\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p)$, and the others at most $2R+C(p)$.
+
+\emph{The arcs.} Let $e\in\mathcal A^G$ join bushes of the coset $X$, and $x\in J_{t+r}(e)$. By \eqref{eq:lower} and Lemma~\ref{lem:good} the $x$ for which $\gamma_x$ is not good at the time $r$ have measure at most $C(p)$. Let $\gamma_x$ be good. By Lemma~\ref{lem:essential} its essential pieces are in $\Omega_X^r$. The first one starts at the island of a bush of $X$. If its class is in $\mathcal A^G$, it ends at an island in $\Omega_X^r$ whose label is in $X+r$. Since $\Omega_X^r$ touches one island of each label, this is the island of a bush of $X$. So the second piece, if there is one, starts at the island of a bush of $X$. Hence each good $x$ is in one of these sets:
+\begin{itemize}
+\item $P_1(e)$: there is one essential piece, and its class is in $\mathcal A^G$ (this is so, because it joins islands of bushes of $X$);
+\item $P_2(e)$: the first two essential pieces belong to lifts $\tilde\varepsilon_X$ with $\varepsilon\in\mathcal A^G$;
+\item $P_3(e)$: one of the first two essential pieces belongs to a lift $\tilde\varepsilon_X$ with $\varepsilon\notin\mathcal A^G$.
+\end{itemize}
+Let $|P_i|=\sum_e|P_i(e)|$. The regions $V_e^{t+r}$ are disjoint for different $e$. By \eqref{eq:lower}, $|P_i(e)|$ is at most the width of the family $\{\gamma_x:x\in P_i(e)\}$. An arc with $x\in P_3(e)$ contains one arc of a lift $\tilde\varepsilon_X$ with $\varepsilon\notin\mathcal A^G$, so $|P_3|\le2R+C(p)$ by Theorem~\ref{thm:supply}. An arc with $x\in P_1(e)$ contains one arc of a lift with $\varepsilon\in\mathcal A^G$, and for $x\in P_2(e)$ it contains two disjoint ones. The families for different $e$ and for $i=1,2$ live in disjoint sets. So Theorem~\ref{thm:supply} gives
+\[|P_1|+4|P_2|\le\sum_{\varepsilon\in\mathcal A^G}w_t(\varepsilon)+C(p).\]
+On the other hand $\sum_{e\in\mathcal A^G}w_{t+r}(e)\le|P_1|+|P_2|+|P_3|+C(p)$. Subtract:
+\[3|P_2|\le\sum_{e\in\mathcal A^G}\bigl(w_t(e)-w_{t+r}(e)\bigr)+|P_3|+C(p)\le p\,\delta_1K+2R+C(p),\]
+by the proof of Lemma~\ref{lem:sum} for $\mathcal A^G$ in place of $\mathcal A$. The sum of the $\mu^{t+r}_r(e)$ is at most $|P_2|+|P_3|$.
+\end{proof}
+The factor $4=2^2$ against $1$ is the series law: an arc that uses two lifts costs twice the length, and the whole supply of width of the lifts is only as large as the demand of arcs that use one.
+
+\subsection{Diagonals}
+Let $g_X$ be the cyclic order of the bushes $C_a$, $a\in X$, around the tile $\Omega_X^{T_0}$. For $r\le T_0$ it is the same around $\Omega_X^r$, because the position of the bushes does not change. Let $p'=p/|G|$. The map $g^{p'}$ takes $\Omega_X^{T_0}$ homeomorphically to a tile of the time $T_0-p'$ that touches the islands of the bushes $C_{a+p'}$, $a\in X$, and keeps the orientation. As $p'$ generates $G$, this is a transitive action on $X$ that preserves the cyclic order, so it is a rotation. Choose $1\le j<|G|$ such that $a\mapsto a+jp'$ is the rotation to the next bush. We call a class $e\in\mathcal A^G$ a \emph{side} if its bushes are neighbours in the cyclic order, and else a \emph{diagonal}.
+\begin{lemma}[\stP]\label{lem:diagonal}
+For $t\ge t_0+T$ with $t+p\le t_1$ the sum of $w_{t+p}(e)$ over the diagonals $e$ is at most $p\,\delta_1K+4R+C(p)$.
+\end{lemma}
+\begin{proof}
+Let $e$ be a diagonal from $C_a$ to $C_b$, and $r=jp'<p$. Suppose that some arc of $e$ is good at the time $r$ and has one essential piece. This piece goes through $\Omega_X^r$ from the island of $C_a$ to that of $C_b$, and its image belongs to a class $\varepsilon\in\mathcal A$ from $C_{a+r}$ to $C_{b+r}$. By Corollary~\ref{cor:outer} there is only one class of arcs between two bushes that is unlinked with the vertical arcs. So $e$ and $\varepsilon$ are represented by the diagonals from $a$ to $b$ and from $a+r$ to $b+r$ of a polygon in $\Omega_0$ whose vertices are the bushes of $X$ in their cyclic order. A diagonal of a polygon and the same diagonal rotated by one step cross. So $e$ and $\varepsilon$ are linked, and both are in $\mathcal A$. This contradicts Theorem~\ref{thm:stable}(i). Hence all good arcs of $e$ have at least two essential pieces at the time $r$, and $w_{t+r}(e)\le\mu^{t+r}_r(e)+C(p)$. Apply Lemma~\ref{lem:conservation} and $w_{t+p}\le w_{t+r}$.
+\end{proof}
+If $|G|=2$ there are no diagonals; if $|G|=3$ neither.
+
+\subsection{End of the proof}
+Let $t=t_0+T+\vartheta p$, so $t+p\le t_1$. By Lemmas~\ref{lem:sum}, \ref{lem:outside} and~\ref{lem:diagonal} the sides carry
+\[\sum_{e\text{ side}}w_t(e)\ge\frac p4K-C\Bigl(\delta_1+\frac1{h+1}\Bigr)pK-C(p),\]
+where for the diagonals we use $t-p\ge t_0+T$. There are at most $p$ sides. For a side $e$ let $\mu(e)=\sum_r\mu_r^t(e)$ over the multiples $r\le\vartheta p$ of $p$. By Lemma~\ref{lem:conservation}, with $t-r$ in place of $t$, the sum of $\mu(e)$ over all sides is at most $C\vartheta(\delta_1+\frac1{h+1})pK+C(p)$. Let $\delta_2=\delta/12$. The number of the sides with $\mu(e)>\delta_2K$ is at most $\frac{C\vartheta}{\delta_2}(\delta_1+\frac1{h+1})p+\frac{C(p)}{\delta_2K}$, and each of them has $w_t(e)\le K+C$. If $\delta_1$ is small and $h$ is large, depending on $\delta$ and $\vartheta$, and $K\ge K_0(p)$, they carry together at most $\frac p{100}K$. So the other sides carry at least $\frac p5K$, and one of them has $w_t(e)\ge K/6$ and $\mu(e)\le\delta_2K\le\frac\delta2w_t(e)$. For this $e$ all $x\in J_t(e)$, except a set of measure at most $\frac\delta2w_t(e)+C(p)\le\delta w_t(e)$, give arcs that are good and have one essential piece at all times $r\le\vartheta p$, $p\mid r$. The image of this piece belongs to a class of $\mathcal A$ from $C_{a+r}=C_a$ to $C_{b+r}=C_b$. There is only one such class, so it is $e$. This is (S). \qed
+
+\subsection{One flower, without vertical arcs}\label{ssec:oneflower}
+The vertical arcs are an assumption at satellite levels (Section~\ref{ssec:settle}). For the simplest satellite level we show that the classes that block a bush lose their width. Nothing is assumed about vertical arcs.
+
+\emph{Setting.} Let $g$ have a repelling fixed point $\alpha$ at which $p\ge3$ rays land that are permuted cyclically, and let the bushes $C_a$, $a\in\Z/p$, be in the $p$ sectors at $\alpha$, one in each, off $\alpha$, with $0\in C_0$. This is the case if the first level of $g$ is satellite with $p$ petals and the $C_a$ are the bushes of the next level. In the sector of $C_a$ let $v_a$ be an arc from $C_a$ to $\partial D_0$; all such arcs are homotopic in the sector, with ends that slide. The set $\Omega=D_0\setminus\bigcup_a(C_a\cup v_a)$ is a disc that contains $\alpha$. For a class $e\in\mathcal A$ let $k(e)$ be the least number of intersections of its arcs with $\bigcup_av_a$. Let $x_a$ be the loop at $\alpha$ that goes once around $C_a$; it crosses $v_a$ once. An arc of $e$ gives a reduced word in the $x_a^{\pm1}$. The class $e$ has simple arcs, and a simple arc does not go twice around one $C_a$ in succession. So every syllable $x_a^m$ of the word has $m=\pm1$, and $k(e)$ is the number of its syllables. A bush $C_a$ is accessible for all classes with $k(e)=0$, by $v_a$. For $t\ge t_0$ put
+\[S_j(t)=\sum_{e\in\mathcal A}(k(e)+1)^j\,w_t(e),\quad j=0,1,2,\qquad B(t)=\sum_{k(e)\ge1}w_t(e).\]
+\begin{proposition}[\stP]\label{prop:oneflower}
+There is a constant $C_{\mathcal A}$ that depends on $p$ and the numbers $k(e)$, $e\in\mathcal A$, such that for $t\ge t_0$
+\[S_2(t+p)\le\tfrac12\bigl(S_2(t)+S_1(t)\bigr)+C_{\mathcal A} .\]
+Let $k^*$ be the largest $k(e)$. Then for $h\ge1$
+\[3B(t+hp)\le\bigl(\tfrac34\bigr)^h(k^*+1)^2S_0(t)+\sum_aV_{t+hp}(a)+5\,C_{\mathcal A}.\]
+\end{proposition}
+\begin{proof}
+\emph{The central tile.} The components of $g^{-p}(\Omega)$ are discs that $g^p$ maps homeomorphically onto $\Omega$. Let $\Omega'$ be the one that contains $\alpha$. It touches one island $I_a$ of the time $p$ of each label. Near $\alpha$ the map $g^p$ keeps every sector, so $I_a$ is the island that contains $C_a$. The orbit $C_a,\dots,C_{a+p-1}$ passes $C_0$ once, so $g^p$ has degree $2$ at $I_a$, and two different tiles meet at $I_a$. Hence a path in $D_p\setminus g^{-p}(\mathcal C)$ that leaves $\Omega'$ across a lift of $v_a$ enters another tile.
+
+\emph{Segments.} Let $e'\in\mathcal A$ have $k'=k(e')$, and let $\varepsilon'$ be an arc of $e'$ with $k'$ intersections with the $v_a$. They cut it into $k'+1$ segments in $\Omega$. For a lift $\beta$ of $\varepsilon'$ under $g^p$ let $\lambda(\beta)$ be the number of the segments of $\varepsilon'$ whose lift in $\beta$ is in $\Omega'$. Every segment has exactly one lift in $\Omega'$, so
+\[\sum_\beta\lambda(\beta)=k'+1 .\]
+Two consecutive segments of $\varepsilon'$ do not both have their lifts in $\beta$ in $\Omega'$, by what was said about $I_a$. So $\lambda(\beta)\le\frac{k'+2}2$, and
+\begin{equation}\label{eq:lambda}
+\sum_\beta\lambda(\beta)^2\le\tfrac12(k'+2)(k'+1)=\tfrac12\bigl((k'+1)^2+(k'+1)\bigr).
+\end{equation}
+
+\emph{The word of a chain.} Let $\gamma$ be an arc of $e\in\mathcal A$ that is good at the time $p$, with the pieces $\beta_1,\dots,\beta_n$ that are not trivial. Replace every $\beta_i$ by a homotopic lift of an arc $\varepsilon'$ as above, and every trivial piece by a path in its island. We get a path $\gamma'$ in the class of $e$ in $D_0\setminus\mathcal C$, not necessarily simple. Let $N=\sum_i\lambda(\beta_i)$ be the number of its segments in $\Omega'$. The components of $D_0\setminus(\Omega'\cup\bigcup_aI_a)$ that touch $\Omega'$ are behind the $I_a$. So between two consecutive segments in $\Omega'$ the path $\gamma'$ is in the union $X_a$ of one $I_a$ and what is behind it. $X_a$ contains no other bush, so this part gives a power $x_a^m$, $m\in\Z$, and so does the part of $\gamma'$ before the first and after the last segment, up to a slide of the end on the bush. Hence the word of $e$ is a product of at most $N-1$ such powers. After reduction it has at most $N-1$ syllables, that is
+\begin{equation}\label{eq:segments}
+k(e)+1\le\sum_i\lambda(\beta_i) .
+\end{equation}
+
+\emph{Supply and demand.} For every $e'\in\mathcal A$ and every lift $\beta$ of $e'$ with $\lambda(\beta)>0$ take a metric $\rho_\beta$ that is admissible for the paths of the class of $\beta$ in $D_{t+p}\setminus g^{-p}(\mathcal C)$, with $\int\rho_\beta^2\le w_t(e')+C$; this is possible by Lemma~\ref{lem:pieces}(b). Let $\rho^2=\sum_\beta\lambda(\beta)^2\rho_\beta^2$. For the good arcs $\gamma$ of $e$ we get $\int_\gamma\rho\ge\sum_i\lambda(\beta_i)\ge k(e)+1$, since the pieces are disjoint. The arcs of different $e$ live in disjoint sets, up to a bounded width. So as in Theorem~\ref{thm:supply}
+\[\sum_e(k(e)+1)^2w_{t+p}(e)\le\sum_{e'}\sum_\beta\lambda(\beta)^2\,w_t(e')+C_{\mathcal A},\]
+where the arcs that are not good are in the constant. With \eqref{eq:lambda} this is the first assertion.
+
+\emph{The conclusion.} Let $T=S_0(t)$ and $y_h=S_2(t+hp)/T$. By Cauchy and Schwarz $S_1^2\le S_0S_2\le T\,S_2$. So $y_{h+1}\le\frac12(y_h+\sqrt{y_h})+C_{\mathcal A}/T$. As $\sqrt y-1\le\frac12(y-1)$, we get $y_{h+1}-1\le\frac34(y_h-1)+C_{\mathcal A}/T$ if $y_h\geq1$; if $y_h<1$ the right side of the last inequality is replaced by $C_{\mathcal A}/T$. Hence $S_2(t+hp)-T\le(\frac34)^h(k^*+1)^2T+4C_{\mathcal A}$. On the other hand $(k+1)^2\ge1+3$ for $k\ge1$, so $S_2\ge S_0+3B$ at the time $t+hp$, and $T-S_0(t+hp)\le\sum_aV_{t+hp}(a)+C(p)$ by Lemma~\ref{lem:mono}(b).
+\end{proof}
+So for one flower either the vertical part is large, which is the case (P), or after some time almost the whole width is in classes that leave every bush accessible.
+
+\emph{What is not proved.} The time $h$ depends on $k^*$, and we have no bound of $k^*$ by a function of $p$. For the use in Theorem~\ref{thm:dichotomy} one needs $h$ smaller than a small multiple of $\log p$, because the degree $2^h$ of $g^{hp}$ enters the constant in Proposition~\ref{prop:vertical}. Classes with a large $k(e)$ are twisted with respect to the $v_a$; every period halves the twist of a piece, but the width is not lost if the piece comes from a class that is twisted twice as much. The second open point is the case of several flowers, where the path from one flower to another goes through the critical bush.
+
+\subsection{Primitive levels}\label{ssec:primitive}
+At a primitive level there is a shorter way, which does not use the tiles, the diagonals, the case (S) and Lemma~\ref{lem:widths}. Let the bushes be the small Julia sets of a primitive level, so that every $C_a$ is a component of $g^{-t}(\mathcal C)$ for all $t$. The sides are those of Section~\ref{ssec:onecut}, with $N\ge t_1$. All classes of this subsection are measured by $\hat\W_Y$ in the first surface $Y=D_0\setminus\mathcal C$, if no other surface is named.
+\begin{lemma}[Uniqueness, \stL{} \lean{IsWideSystem.no_loops}, \lean{IsWideSystem.unique}]\label{lem:onepair}
+$\mathcal A$ contains no class of arcs from a bush to itself, and at most one class for every pair of bushes.
+\end{lemma}
+\begin{proof}
+Let $\varepsilon$ be a perpendicular of $\mathcal A$ from $C_a$ to itself, or let $\varepsilon,\varepsilon'$ be two of them between $C_a$ and $C_b$. Let $B$ be their union with their bushes. By the theorem of Janiszewski $B$ separates the plane. Let $\Delta$ be a component of $\C\setminus B$ that does not contain the connected set $\C\setminus D_0$. Every bush can be reached (Theorem~\ref{thm:reach}): it is touched by the unbounded component of the complement of the whole system, which is disjoint from $\Delta$. So $\Delta$ contains no bush, and $\Delta\subset Y$. Then the two marks of $\varepsilon$ are one, or $\varepsilon$ and $\varepsilon'$ are of one class, as in the proof of Theorem~\ref{thm:linear}; both are false.
+\end{proof}
+\begin{lemma}[No class is its own lift, \stL{} \lean{no_own_lift}]\label{lem:ownlift}
+Let $a\ne b$, $T>0$, $Y'=D_T\setminus g^{-T}(\mathcal C)$, and let $\beta$ be a path in $Y'$ from $C_a$ to $C_b$ whose image under $g^T$ goes from $C_a$ to $C_b$ too. Then $\beta$ and $g^T\circ\beta$ are not of one class in $Y$.
+\end{lemma}
+\begin{proof}
+Let $Q\colon\Hp\to Y$ be the covering of Theorem~\ref{thm:marks}, and $Q'\colon\Hp\to Y'$ the covering with $g^T\circ Q'=Q$. Let $\sigma$ be a lift of $\beta$ for $Q'$; it is also a lift of $g^T\circ\beta$ for $Q$. It goes from a mark $I=(a_1,b_1)$ over $C_a$ to a mark $J=(a_2,b_2)$ over $C_b$. Let $j\colon\Hp\to\Hp$ be a lift of the inclusion, $Q\circ j=Q'$. Then $j\circ\sigma$ is a lift of $\beta$ for $Q$. Suppose that $\beta$ and $g^T\circ\beta$ are of one class. Then we can choose $j$ such that $j\circ\sigma$ goes from $I$ to $J$ too. By Lemma~\ref{lem:collars} every collar of $I$ contains the image under $j$ of a smaller collar of $I$: this image is connected, it is over points close to $C_a$, and it contains points of $j\circ\sigma$.
+
+Take a coordinate in which $I=(0,\infty)$; then the collars are the sectors $\{\arg z<\theta\}$. We claim $\arg j(z)\le\arg z$. In the coordinate $\zeta=\log z$, $0<\Imm\zeta<\pi$, the function $\Imm(\log j(e^\zeta)-\zeta)$ is harmonic and bounded. Its upper limit at the line $\Imm\zeta=0$ is at most $0$, uniformly, by what was said on the collars, and at the line $\Imm\zeta=\pi$ too, since $\arg j<\pi$. By the theorem of Phragm\'en and Lindel\"of it is at most $0$. In the original coordinate this means that the angle at which $I$ is seen does not decrease. The cotangent of this angle is $\frac1{b_1-a_1}G_1$, where for $z=x+iy$
+\[G_k(z)=\frac{(x-a_k)(x-b_k)+y^2}y,\qquad k=1,2 .\]
+So $G_1\circ j\le G_1$, and in the same way $G_2\circ j\le G_2$.
+
+For $0\le\lambda\le1$ let $s_\lambda=\lambda(a_1+b_1)+(1-\lambda)(a_2+b_2)$ and $\Delta_\lambda=4(\lambda a_1b_1+(1-\lambda)a_2b_2)-s_\lambda^2$. If $\Delta_\lambda>0$, then
+\[\lambda G_1+(1-\lambda)G_2=\frac{(x-\frac12s_\lambda)^2+(y-\frac12\sqrt{\Delta_\lambda})^2}y+\sqrt{\Delta_\lambda}\]
+has its strict minimum at the point $\zeta_\lambda=\frac12(s_\lambda+i\sqrt{\Delta_\lambda})$. As this function does not increase under $j$, we have $j(\zeta_\lambda)=\zeta_\lambda$. The intervals $I$ and $J$ have disjoint closures, say $b_1<a_2$. For $\lambda_0=\frac{b_2-a_2}{(b_1-a_1)+(b_2-a_2)}$ one computes
+\[\Delta_{\lambda_0}=\frac{4(b_1-a_1)(b_2-a_2)(b_2-a_1)(a_2-b_1)}{((b_1-a_1)+(b_2-a_2))^2}>0 .\]
+So $\Delta_\lambda>0$ for $\lambda$ near $\lambda_0$, and the points $\zeta_\lambda$ are different, since $s_\lambda$ is not constant. The holomorphic map $j$ has fixed points that accumulate in $\Hp$, so $j$ is the identity, and $Y'=Q(j(\Hp))=Y$, which is false.
+\end{proof}
+Let $T$ be a multiple of $p$, $T\le N+1$, and $G=G_T$. We say that a class of $\mathcal A$ from $C_a$ to $C_b$ is \emph{in a flower} if $b-a\in G$. Let $W_G$ be the sum of $\hat\W_Y$ over the classes of $\mathcal A$ in flowers, and $R$ the sum over the other classes of $\mathcal A$.
+\begin{proposition}[Two pieces, \stL{} \lean{Frame.width_flower_le}]\label{prop:twopieces}
+The arcs of all classes in flowers in $D_{t_0+T}\setminus\mathcal C$ that are good at the time $T$ have together width at most
+\[\tfrac14W_G+2R+27p\,(M_{t_0}+81\pi).\]
+\end{proposition}
+\begin{proof}
+Let $\gamma$ be such an arc from $C_a$ to $C_b$. Then $\visits_T(a,b)=1$. By Lemma~\ref{lem:essential} for the walk of $\gamma$ (Theorem~\ref{thm:cutwalk}) there are two cases.
+
+(A) $\gamma$ contains a piece $\beta$ whose address has the sides of the pair $(C_a,C_b)$ and the bushes $C_a,C_b$. An island is determined by its address: if $f(I)$ is in $C_{x+1}$, $x\ne0$, and $I$ and $C_x$ are on one side, then $I\subset C_x$, because $f$ is injective on the side; and if $f(I)\subset C_1$, then $I\subset C_0$. So $\beta$ goes from $C_a$ to $C_b$. Its image is in a class of $\mathcal A$ from $C_a$ to $C_b$. If the class of $\beta$ in $D_{t_0}\setminus\mathcal C$ had width more than $M_{t_0}$, it would be in $\mathcal A$ too, and the same one by Lemma~\ref{lem:onepair}. This contradicts Lemma~\ref{lem:ownlift}. So $\beta$ is in a narrow class. By Lemma~\ref{lem:hatw}(b) the arcs $\gamma$ of this kind have together width at most $27p(M_{t_0}+81\pi)$.
+
+(B) $\gamma$ contains two disjoint pieces with the sides of the pair $(C_a,C_b)$. The image of the first one goes from $C_a$ to some $C_j$, $j\ne a$, and that of the second one from $C_j$ to some $C_{j'}$, $j'\ne j$. The sides of $(C_a,C_b)$ depend only on the coset $a+G$ (\lean{tileOf_congr}). By Lemma~\ref{lem:unique} each class of $\mathcal A$ has at most one lift with given sides, up to homotopy, and the lifts have at most the width of the class. A class in a flower has ends in one coset, so its lifts that occur here have width at most $W_G$ together. Any other class has ends in at most two cosets. So the arcs $\gamma$ that contain a lift of a class that is not in a flower have together width at most $2R$. If the first piece is in a flower, then $j\in a+G$. So all the other arcs $\gamma$ contain two disjoint lifts of classes in flowers, and by Theorem~\ref{thm:supply} they have together width at most $\frac14W_G$.
+\end{proof}
+For $i\in\Z/p$ let $m_i$ be the sum of $\hat\W_Y$ over the classes of $\mathcal A$ at $C_i$, and $m=\max_im_i$. For a time $t_1$ let $V=\max_iV_{t_1}(i)$ be the largest width of the vertical arcs in $D_{t_1}$.
+\begin{lemma}[First pieces, \stL{} \lean{Frame.width_first_le}, \lean{PrimLevel.first_le}]\label{lem:firstpieces}
+Let $t_1\ge t_0+p$. Then $m_i\le2m_j+V+C(p)$ for all $i,j$.
+\end{lemma}
+\begin{proof}
+Let $j=i+r$, $0\le r<p$. The classes of $\mathcal A$ at $C_i$ are different, so by Lemma~\ref{lem:mono}(b) their arcs in $D_{t_1}\setminus\mathcal C$ have together width at least $m_i-V-C(p)$. By Lemma~\ref{lem:good} we may take those that are good at the time $r$. The first piece of such an arc that is not trivial starts at the island $C_i$. Its image is in a class of $\mathcal A$ at $C_{i+r}=C_j$. The map $f^r$ has degree at most $2$ near $C_i$, because $C_i,\dots,C_{i+r-1}$ contain $0$ at most once. So every class at $C_j$ has at most two lifts that start at $C_i$, and the first pieces have together width at most $2m_j$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{Nest.horizontal_le}]\label{thm:primitive}
+There are absolute constants $C_1$ and $L$ such that for a primitive level with $p\ge3$ bushes and $t_1\ge t_0+Lp$
+\[\max_im_i\le C_1\max_iV_{t_1}(i)+C(p).\]
+\end{theorem}
+\begin{proof}
+Let $T=p$ and $T'=2hp$ with an absolute number $h$, and $L=2h$; we may take $C_1=42$ and $h=1583$. The cut has the order $N=t_1$.
+
+\emph{Outside the flowers.} The arcs of a class of $\mathcal A$ that is not in a flower and that are good at the time $T'=h(T+p)$ have width at most $\frac{2m}{h+1}$ by Corollary~\ref{cor:goodnarrow}, applied to both directions. There are at most $27p$ classes. By Lemma~\ref{lem:mono}(b) and Lemma~\ref{lem:good}
+\[R\le\frac{54p}{h+1}m+pV+C(p).\]
+
+\emph{Inside the flowers.} In the same way, with Proposition~\ref{prop:twopieces},
+\[W_G\le\tfrac14W_G+2R+pV+C(p).\]
+
+\emph{Together.} Every class is counted in two of the $m_i$. So by Lemma~\ref{lem:firstpieces}
+\begin{align*}p\,m&\le2\sum_im_i+pV+C(p)=4(W_G+R)+pV+C(p)\\&\le\tfrac{44}3R+\tfrac{19}3pV+C(p)\le\tfrac{792}{h+1}\,p\,m+21\,pV+C(p),\end{align*}
+and $\frac{792}{h+1}=\frac12$.
+\end{proof}
+In Lean this is proved for quadratic-like maps $g$ in the form $f_c\circ\omega$, where $\omega$ is a homeomorphism of the plane that is holomorphic on $D_1=g^{-1}(D_0)$, $\overline{D_1}\subset D_0$, and for the cycles of $p$ disjoint full continua $C_i$ that are permuted by $g$, such that the one with the critical value has only one preimage among all continua (\lean{Nest}). For $\omega=\mathrm{id}$ and $D_t=\{G_c<2^{-t}\}$ this is a polynomial $f_c$, $c\in M$ (\lean{nest_green}). Every quadratic-like map has this form near its filled Julia set. The constant $C(p)$ depends on nothing else.
+
+So the horizontal classes of a primitive level are at most as wide as its vertical arcs, up to an absolute factor. To use this in the Covering Lemma we need a disc around every bush, that is, a bound for the widths $w_a$ of the annular covers. We find it first for one bush, where the arcs from the bush to itself do not matter. We say that a set $S$ \emph{encloses} a set $A$ if $A$ is in a bounded component of $\C\setminus S$.
+\begin{lemma}[\stL{} \lean{exists_large_loops}]\label{lem:smallloops}
+Let $K_1,\dots,K_n$ be disjoint compact connected sets, not points. There is an index $i$ with this property: if $T$ is a compact set and $K_i\cup T$ encloses some $K_j$, then $\diam T\ge\frac1n\diam K_i$.
+\end{lemma}
+\begin{proof}
+Suppose that for every $i$ there are $T_i$ with $\diam T_i<\frac1n\diam K_i$ and $j(i)$ such that $S_i=K_i\cup T_i$ encloses $K_{j(i)}$. The map $j$ has a cycle $i_1,\dots,i_m$, $m\le n$, $j(i_a)=i_{a+1}$. Let $Z=\bigcup_aS_{i_a}$, and let $O$ be the unbounded component of $\C\setminus Z$. No point $z$ of $K_{i_{a+1}}$ is in $\partial O$, because $z$ has a neighbourhood in a bounded component of $\C\setminus S_{i_a}$, and this component does not meet $O$. So $\partial O\subset\bigcup_aT_{i_a}$. Let $K_{i_b}$ have the largest diameter $\Delta$ in the cycle, let $x,y$ be points of it at the distance $\Delta$, and project to the line through them. As $K_{i_b}$ is connected, every point $r$ of the segment is the projection of a point $z$ of $K_{i_b}$. A ray from $z$ that is orthogonal to the line meets $\partial O$. So $r$ is in the projection of some $T_{i_a}$, and
+\[\Delta\le\sum_a\diam T_{i_a}<\frac mn\Delta,\]
+a contradiction.
+\end{proof}
+\begin{lemma}[\stL{} \lean{exists_shifted_curve}, \lean{area_avg_le}]\label{lem:average}
+Let $Y\subset\C$ be open, not the whole plane, and $\rho$ a Borel metric of finite area $\int\rho^2$. For $z\in Y$ let $r(z)=\frac14\dist(z,\C\setminus Y)$, and let $\hat\rho(z)$ be the mean value of $\rho$ in the disc of radius $r(z)$ around $z$. Then $\hat\rho$ is bounded near every point of $Y$, $\int_Y\hat\rho^2\le3\int\rho^2$, and beside every curve $\gamma$ in $Y$ with its ends in $\C\setminus Y$ there is a curve in $Y$ with the same ends whose $\rho$-length is at most $\frac54$ times the $\hat\rho$-length of $\gamma$.
+\end{lemma}
+\begin{proof}
+The function $r$ is Lipschitz with the constant $\frac14$, and $r=0$ off $Y$. For $|w|<1$ let $\gamma_w=\gamma+r(\gamma)w$. This is a curve in $Y$ with the same ends, and its speed is at most $\frac54$ times that of $\gamma$. The mean value over $w$ of $\int\rho(\gamma_w)|d\gamma|$ is $\int\hat\rho(\gamma)|d\gamma|$. So for some $w$ the length of $\gamma_w$ is at most $\frac54$ times this. By Cauchy and Schwarz $\hat\rho(z)^2$ is at most the mean value of $\rho^2$ in the same disc; this gives the bound near a point. If $|y-z|<r(z)$, then $\frac45r(y)\le r(z)\le\frac43r(y)$. So $\int_Y\hat\rho^2\le\int\rho(y)^2\frac{\pi(\frac43r(y))^2}{\pi(\frac45r(y))^2}dy=\frac{25}9\int\rho^2$.
+\end{proof}
+
+\begin{lemma}[Exterior coordinate, \stL{} \lean{exists_exterior}]\label{lem:exterior}
+Let $K$ be a compact connected set with connected complement, not a point. There is a holomorphic map $E\colon\Hp\to\C\setminus K$ onto $\C\setminus K$, open, with $E(\zeta)=E(\zeta')$ if and only if $\zeta-\zeta'\in\Z$, such that $\dist(E(\zeta),K)\to0$ uniformly for $\Imm\zeta\to0$, and $\Imm\zeta\to0$ uniformly for $\dist(E(\zeta),K)\to0$.
+\end{lemma}
+\begin{proof}
+Let $a\in K$. As in the proof of Lemma~\ref{lem:rings} there is a conformal map $G$ from $\Dd$ to the domain $\{0\}\cup\{1/(z-a):z\notin K\}$ with $G(0)=0$. Put $E(\zeta)=a+1/G(e^{2\pi i\zeta})$. The two uniform statements are the properness of $G$ and of $G^{-1}$: $\{|w|\le r\}$, $r<1$, is mapped onto a compact set, which corresponds to points at a positive distance from $K$, and conversely.
+\end{proof}
+\begin{lemma}[\stL{} \lean{no_compact_component}]\label{lem:nocompact}
+Let $E$ be an open continuous map on an open set $O\subset\C$, and $H$ a closed connected set that is not compact. Then no component of $O\cap E^{-1}(H)$ is compact.
+\end{lemma}
+\begin{proof}
+Suppose that the component $Z$ is compact. It has a compact neighbourhood $M$ in $O$. In the compact set $M\cap E^{-1}(H)$ the component $Z$ is an intersection of relatively open and closed sets, so one of them, $Z'\supset Z$, is in the interior of $M$. Then $Z'$ is compact, and it is relatively open in $O\cap E^{-1}(H)$. As $E$ is open, $E(Z')$ is open in $H$; it is also compact. So $E(Z')=H$, a contradiction.
+\end{proof}
+\begin{lemma}[Paths that enclose nothing, \stL{} \lean{trivial_of_enclosing}]\label{lem:enclosenothing}
+Let $Y$ be a domain with holes as in Section~\ref{sec:holes}, $K$ one of them, and $\sigma\colon(0,1)\to Y$ a path from $K$ to itself with the image $T$. Suppose that there are finitely many closed connected sets $H_1,\dots,H_m$, not compact, disjoint from $K\cup T$, with $\C\setminus Y\subset K\cup\bigcup_jH_j$. Then $\sigma$ is trivial in $Y$: its lifts to the covering of Theorem~\ref{thm:marks} begin and end at one mark.
+\end{lemma}
+\begin{proof}
+Let $E$ be the map of Lemma~\ref{lem:exterior}. The sets $H_j$ are at a positive distance from $K$, so there is $\delta>0$ such that $E(\zeta)\notin\bigcup H_j$ for $0<\Imm\zeta<\delta$. Let $X$ be the component of the open set $\{\zeta\in\Hp:E(\zeta)\notin\bigcup_jH_j\}$ that contains the strip $0<\Imm\zeta<\delta$. Then $E(X)\subset Y$.
+
+\emph{$X$ is simply connected.} Otherwise $\C\setminus X$ has a bounded component $B$. As the closed lower half plane is connected, unbounded, and disjoint from $X$, we have $B\subset\Hp$, and $B$ is compact. $B$ contains a point $\zeta$ with $E(\zeta)\in H_j$ for some $j$: if a point of $B$ is not of this kind, it is in another component $X'$ of the open set above, $X'\subset B$, and a boundary point of $X'$ is in $B\subset\Hp$ and is of this kind. The component of $\Hp\cap E^{-1}(H_j)$ that contains $\zeta$ is connected and disjoint from $X$, so it is contained in $B$. It is closed in $\Hp$, so it is compact. This contradicts Lemma~\ref{lem:nocompact}.
+
+\emph{The lift.} The path $\sigma$ has a lift $\hat\sigma$ to $\Hp$ under $E$: take a lift $\tilde\sigma$ to the covering $Q\colon\Hp\to Y$ and the logarithm $\hat\sigma=\frac1{2\pi i}\log G^{-1}(1/(Q-a))\circ\tilde\sigma$, which exists because $\Hp$ is simply connected. By Lemma~\ref{lem:exterior} $\Imm\hat\sigma(t)\to0$ for $t\to0$ and for $t\to1$. The image of $\hat\sigma$ is connected and $E(\hat\sigma)=T$ does not meet the $H_j$. So $\hat\sigma$ is in $X$.
+
+As $X$ is simply connected, there is a continuous $\Theta\colon X\to\Hp$ with $Q\circ\Theta=E$. Then $\Theta\circ\hat\sigma$ is a lift of $\sigma$ under $Q$. Let a collar of the marks over $K$ be given (Lemma~\ref{lem:collars}). For small $\delta'$ the set $\Theta(\{0<\Imm\zeta<\delta'\})$ is connected and over points close to $K$, so it belongs to one mark. It contains $\Theta(\hat\sigma(t))$ for $t$ near $0$ and near $1$. So the lift begins and ends at this mark.
+\end{proof}
+Now let $i$ be as in Lemma~\ref{lem:smallloops} for the bushes, $n=p$, and $\Delta=\diam C_i$. Let $E_i$ be the width of all paths in $Y$ from $C_i$ to other bushes and to $\partial D_0$.
+\begin{lemma}[\stL{} \lean{trivial_of_small}]\label{lem:shorttrivial}
+Let $\sigma$ be a path in $Y$ from $C_i$ to itself, and $\diam\sigma<\frac1p\Delta$. Then $\sigma$ is trivial.
+\end{lemma}
+\begin{proof}
+Let $T$ be the closure of the image of $\sigma$. By the choice of $i$ the set $C_i\cup T$ encloses no $C_j$, $j\ne i$. So $C_j$ is in the unbounded component $U$ of the complement of $C_i\cup T$. As $U$ is connected and open, there is a compact connected set $L_j\subset U$ that contains $C_j$ and a point of large modulus. Let $R$ be such that $\{|z|\ge R\}\subset U$, and $H_j=L_j\cup\{|z|\ge R\}$. These sets and $H_0=\C\setminus D_0$ satisfy the hypotheses of Lemma~\ref{lem:enclosenothing}.
+\end{proof}
+\begin{proposition}[Width of the annular cover, \stL{} \lean{annular_width_le}, \lean{exists_narrow}]\label{prop:annular}
+For this $i$ the width $w_i$ of the annular cover of $Y$ around $C_i$ satisfies $w_i\le96\,E_i+C(p)$.
+\end{proposition}
+\begin{proof}
+Let $\rho$ be a Borel metric in which all paths from $C_i$ to the other bushes and to $\partial D_0$ have length at least $1$, with $\int\rho^2\le E_i+1$. Let $\hat\rho$ be its average (Lemma~\ref{lem:average}) and $\rho_1=\hat\rho+\frac{4p}\Delta$. For $\rho_1$ these paths have length at least $\frac45$. A curve of $\rho_1$-length less than $\frac14$ has Euclidean length less than $\frac\Delta{16p}$.
+
+Let $Q_1\colon\Hp\to Y$ be the annular covering, with $C_i$ over $(0,\infty)$ where $l>1$ generates the group of the dilations $z\mapsto cz$ with $Q_1(cz)=Q_1(z)$. This group is cyclic, because $Q_1$ is locally injective. So $w_i=\frac1\pi\log l$. For $x>0$ and $0<\theta<\pi$ let $\lambda(x,\theta)$ be the $\rho_1$-length of the image under $Q_1$ of the arc $xe^{i\tau}$, $0<\tau\le\theta$, and let
+\[\Omega=\{xe^{i\theta}:\lambda(x,\theta)<\tfrac14\}.\]
+
+\emph{The arcs leave $\Omega$.} We show $\sup_\theta\lambda(x,\theta)\ge\frac14$ for every $x$. Suppose not. Then the path $\eta(\theta)=Q_1(xe^{i\theta})$ has finite length, and it converges for $\theta\to\pi$ to a point $y$. If $y\in Y$, then a disc around $y$ is evenly covered, and $xe^{i\theta}$ converges in $\Hp$ for $\theta\to\pi$, which is false. If $y$ is in another bush or in $\partial D_0$, then $\eta$ has length at least $\frac45$, a contradiction. If $y\in C_i$, then $\eta$ is a path from $C_i$ to itself of diameter less than $\frac\Delta p$. By Lemma~\ref{lem:shorttrivial} it is trivial, so its lift $xe^{i\theta}$, which begins at the mark $(0,\infty)$, ends there. But it converges to $-x$.
+
+\emph{$Q_1$ is injective on $\Omega$ modulo the dilation.} Let $Q_1(z)=Q_1(z')$, $z,z'\in\Omega$. The images of the two arcs that end at $z$ and $z'$ form a path from $C_i$ to itself of diameter less than $\frac\Delta p$, so it is trivial. It has a lift that begins at $(0,\infty)$, goes to $z$, and from there along the image of the second arc under the covering transformation $g$ of $Q_1$ with values in the universal covering that takes $z'$ to $z$; it ends at $g(0,\infty)$. So $g(0,\infty)=(0,\infty)$, and $g$ is a dilation by a power of $l$.
+
+\emph{Length and area.} Near $C_i$, $Q_1$ is injective modulo dilation. For some $\theta_0>0$ this gives
+\[
+\int_{\{1\le |z|<l,\ 0<\arg z<\theta_0\}}\rho_1(Q_1(z))^2|Q_1'(z)|^2\,d\area(z)<\infty.
+\]
+Hence $\lambda(x,\theta)\to0$ for $\theta\to0$ for almost all $x$, and for these $x$ the part of the half circle in $\Omega$ has length at least $\frac14$. By Cauchy and Schwarz, with the area element $x\,dx\,d\theta$,
+\[\frac{\log l}4\le\int_1^l\frac{dx}x\int_{xe^{i\theta}\in\Omega}\rho_1(Q_1)|Q_1'|\,x\,d\theta\le\Bigl(\int_{Q_1(\Omega)}\rho_1^2\Bigr)^{1/2}\Bigl(\pi\log l\Bigr)^{1/2} .\]
+So \[w_i=\tfrac1\pi\log l\le16\int_{Q_1(\Omega)}\rho_1^2\le32\Bigl(3(E_i+1)+\frac{16p^2}{\Delta^2}\area Q_1(\Omega)\Bigr).\] The points of $Q_1(\Omega)$ have distance less than $\Delta$ from $C_i$, so the area is at most $4\pi\Delta^2$.
+\end{proof}
+No metric for the arcs from $C_i$ to itself had to be found. An earlier version of this proof constructed a disc around $C_i$ from a smooth test function; parts of it are in Lean (\lean{subset_outer_of_pieces}, \lean{exists_region}), and they are not needed any more.
+\begin{lemma}[\stL{} \lean{PrimLevel.leaving_le}]\label{lem:leaving}
+For a primitive level and $t_1\ge t_0$, $t_1\ge1$, every bush satisfies $E_i\le m_i+V_{t_1}(i)+C(p)$.
+\end{lemma}
+\begin{proof}
+A path of finite length contains a simple arc with the same ends. If a simple arc in $Y$ from $C_i$ to another bush or to $\partial D_0$ is not in $D_{t_1}$, its part up to the first point off $D_{t_1}$ is a vertical arc in $D_{t_1}$. The other arcs join $C_i$ in $D_{t_1}\subset D_{t_0}$ with another bush. If the class of such an arc in $D_{t_0}$ has width at most $M_{t_0}$, the arc is in a family of width $C(p)$, because there are at most $27p$ such classes up to a family of width $C(p)$. Otherwise its class belongs to $\mathcal A$ and ends at $C_i$, and the arcs of a class have at most the width of the class.
+\end{proof}
+For the other bushes we use the dynamics. The inequality $\frac12w_0\le w_a\le w_0$ is Lemma~\ref{lem:widths}(a). Here is a proof that needs no covering of the preimages.
+\begin{lemma}[Comparison of annular covers, \stL{} \lean{gen_le}]\label{lem:compare}
+Let $Q_1\colon\Hp\to Y$ be the annular covering at a hole $C$ of $Y$, with $C$ over $(0,\infty)$, and let $l$ generate its dilations. Let $S\colon\Hp\to Y$ be holomorphic, $\lambda>1$, $S(\lambda z)=S(z)$, and $\dist(S(z),C)\to0$ uniformly for $\arg z\to0$. Then $l\le\lambda$.
+\end{lemma}
+\begin{proof}
+\emph{The lift.} The points of $Y$ near $C$ are the images of the points of small argument under $Q_1$. So there are $z_0,w_0$ of small argument with $S(z_0)=Q_1(w_0)$, and $S$ has a lift $J\colon\Hp\to\Hp$, $Q_1\circ J=S$, $J(z_0)=w_0$. A small sector $\{\arg z<\theta'\}$ is connected and $S$ takes it to points near $C$. So $J$ takes it to one of the collars of the marks over $C$, and this is the collar $\{\arg w<\theta\}$, which contains $w_0$. Hence $\arg J(z)\to0$ uniformly for $\arg z\to0$.
+
+\emph{The multiplier.} The points $J(\lambda z_0)$ and $J(z_0)$ have small arguments and the same image under $Q_1$. So $J(\lambda z_0)=\mu J(z_0)$, where $\mu$ is a power of $l$. The functions $J(\lambda z)$ and $\mu J(z)$ are lifts of $S(z)$ with a common value, so they are equal.
+
+\emph{The integral.} Let $\Lambda=\log\lambda$ and $H(\zeta)=\log J(e^\zeta)$ in the strip $0<\Imm\zeta<\pi$. Then $0<\Imm H<\pi$ and $H(\zeta+\Lambda)=H(\zeta)+\log\mu$. By Cauchy's theorem for the rectangle $[0,\Lambda]\times[y_1,y_2]$ the function
+\[I(y)=\int_0^\Lambda\Imm H(x+iy)\,dx\quad\text{satisfies}\quad I(y_2)-I(y_1)=(y_2-y_1)\log\mu.\]
+We have $I(y)\to0$ for $y\to0$, so $I(y)=y\log\mu$. As $0<I(y)<\pi\Lambda$ for all $y<\pi$, it follows that $0<\log\mu\le\Lambda$. So $\mu=l^n$ with $n\ge1$, and $l\le\mu\le\lambda$.
+\end{proof}
+\begin{lemma}[\stL{} \lean{gen_all}]\label{lem:neighbours}
+For a primitive level $w_a\le w_{a+1}$ if $C_{a+1}$ does not contain the critical value $c$, and $w_a\le2w_{a+1}$ for the other $a$. So $w_a\le2w_b$ for all $a,b$.
+\end{lemma}
+\begin{proof}
+Let $Q\colon\Hp\to Y$ be the annular covering at $C_{a+1}$, with the generator $l$. The value $c$ belongs to a bush, so $Q-c$ has no zeros, and there is a holomorphic $S$ with $S^2=Q-c$, that is $f_c\circ S=Q$. As $f_c(\bigcup C_b)\subset\bigcup C_b$ and $G_c\circ f_c=2G_c$, the values of $S$ are in $Y$. For small $\arg z$ the point $S(z)$ is near the compact set $f_c^{-1}(C_{a+1})=C_a\cup(-C_a)$. From $S(lz)^2=S(z)^2$ and the connectedness of $\Hp$ we get $S(lz)=\pm S(z)$ with one sign for all $z$.
+
+If $c\in C_{a+1}$, then $f_c^{-1}(C_{a+1})=C_a$, because the level is primitive. Now $S(l^2z)=S(z)$, and Lemma~\ref{lem:compare} with $\lambda=l^2$ gives $w_a\le2w_{a+1}$.
+
+If $c\notin C_{a+1}$, then $C_a$ and $-C_a$ are disjoint: they are the two components of $f_c^{-1}(C_{a+1})$. The image of a small sector under $S$ is connected and near $C_a\cup(-C_a)$, so it is near one of them, and we may choose the sign of $S$ so that it is near $C_a$. Then $S(lz)=-S(z)$ is impossible for small $\arg z$. So $S(lz)=S(z)$, and $w_a\le w_{a+1}$ by Lemma~\ref{lem:compare}.
+
+Going from $C_a$ to $C_b$ along the cycle one passes the critical value at most once.
+\end{proof}
+\begin{corollary}[\stL{} \lean{Nest.exists_discs}]\label{cor:discs}
+For a primitive level and $t_1\ge t_0+Lp$ there are discs $B_a\subset D_0$, $a\in\Z/p$, such that $B_a$ contains $C_a$ and no other bush and
+\[\capa(C_a,B_a)\le C_2\max_iV_{t_1}(i)+C(p),\qquad C_2\text{ absolute.}\]
+\end{corollary}
+\begin{proof}
+Let $V=\max_iV_{t_1}(i)$, and $i$ as in Proposition~\ref{prop:annular}. By Lemma~\ref{lem:leaving} and Theorem~\ref{thm:primitive} $E_i\le43V+C(p)$. Hence $w_a\le2w_i\le C V+C(p)$ for all $a$ by Proposition~\ref{prop:annular} and Lemma~\ref{lem:neighbours}.
+
+Let $Q_a$ be the annular covering at $C_a$ with the generator $l_a$, and let $B_a$ be the union of $C_a$ and $Q_a(\{\Ree z>0\}\cap\Hp)$. This is the disc that is bounded by the closed geodesic of $Y$ around $C_a$.
+
+\emph{Disjoint half discs.} Let $Q$ be the universal covering of Theorem~\ref{thm:marks} and $m$ a real Möbius map with $Q\circ m=Q_a$, such that the mark $m((0,\infty))=(u,v)$ is a bounded interval. Then $m(\{\Ree z>0\}\cap\Hp)$ is the half disc with the diameter $(u,v)$. Different marks are disjoint intervals, so their half discs are disjoint. If $Q_a(z)=Q_b(w)$ with $\Ree z,\Ree w>0$, then a half disc of a mark over $C_a$ and one of a mark over $C_b$ have a common point over this value. So the two marks are equal and $a=b$; and for $a=b$ the points $z,w$ differ by a dilation. So the $B_a$ are disjoint, and $Q_a$ is injective in $\{\Ree z>0\}\cap\Hp$ modulo the dilation.
+
+\emph{$B_a$ is a disc.} For $0<\theta\le\frac\pi2$ let $B_a^\theta$ be the union of $C_a$ and the image of $\{\arg z<\theta\}$. This set is open, because the points near $C_a$ are images of points of small argument, and it is connected. We show that every holomorphic function $u$ without zeros on $B_a=B_a^{\pi/2}$ has a holomorphic square root; then $B_a$ is simply connected. As the quarter plane $\{\Ree z>0\}\cap\Hp$ is convex, there is a square root $q$ of $u\circ Q_a$ on it. Since $C_a$ is connected and $\C\setminus C_a$ is connected, $C_a$ has a simply connected neighbourhood $U\subset B_a$, and $u$ has a square root $s$ on $U$. For small $\theta$ the image of $\{\arg z<\theta\}$ is in $U$, and $s\circ Q_a=\pm q$ on this sector with one sign; we may assume that it is $+$. So $q(l_az)=q(z)$ for small arguments, and then everywhere, because $q(l_az)=\pm q(z)$ with one sign. Hence $q$ is a function on $Q_a(\{\Ree z>0\}\cap\Hp)$, and with $s$ on $B_a^\theta$ it gives the square root of $u$ on $B_a$.
+
+\emph{Its capacity.} The function $h=1-\frac2\pi\arg z$ on $\{\Ree z>0\}\cap\Hp$, transported by $Q_a$, with the value $1$ on $C_a$, is continuous and $0$ on $\partial B_a$, and its Dirichlet integral is
+\[\frac4{\pi^2}\int_1^{l_a}\int_0^{\pi/2}\frac{d\theta\,dr}r=\frac2\pi\log l_a=2w_a .\]
+A smooth function of $\arg z$ that is $1$ for small arguments and $0$ for arguments near $\frac\pi2$ gives $\capa(C_a,B_a)\le C\,w_a$ with an absolute constant and with smooth test functions of compact support (\lean{cap_bushDisc_le}).
+\end{proof}
+\begin{proposition}[\stL{} \lean{Nest.capacity_growth}]\label{prop:primitive}
+There is an absolute constant $c>0$, and for every $p$ a number $V_0(p)$, such that for a primitive level with $p\ge3$ bushes and $V=\max_iV_{t_1}(i)\ge V_0(p)$, $t_1=t_0+Lp$, one has $\capa(\mathcal C,D_0)\ge c\,pV$.
+\end{proposition}
+\begin{proof}
+Let $V=V_{t_1}(\kappa)$. We have $V_{t_1+r}(\kappa-r)\ge V$ for $r\ge0$: the vertical arcs at $C_\kappa$ in $D_{t_1}$ have lifts under $g^r$ that start at $C_{\kappa-r}$, and these are vertical arcs in $D_{t_1+r}$; if $\rho'$ is admissible for the lifts, then $\rho(w)=\bigl(\sum_{g^r(z)=w}(\rho'(z)/|(g^r)'(z)|)^2\bigr)^{1/2}$ is admissible for the arcs and has the same area (\lean{Nest.width_vertical_lift}). A test function of $C_a$ in $D_t$ changes from $1$ to $0$ along a vertical arc, so its gradient is an admissible metric and $V_t(a)\le\capa(C_a,D_t)$ (\lean{width_vertical_le_cap}). So $\capa(C_a,D_{t_1+p})\ge V$ for all $a$. The discs $B_a$ of Corollary~\ref{cor:discs} are pairwise disjoint, because different marks are disjoint intervals. For $V\ge V_0(p)$ we have $\capa(C_a,B_a)<w$ with $w=2C_2V$. So Corollary~\ref{cor:amplify} applies with $O_a=B_a$, $\varepsilon=\frac1{2C_2}$ and $m=t_1+p\le(28+L)p$. It gives $\varepsilon^2pw\le C\,4^{28+L}(W+m)$ for all $W>\capa(\mathcal C,D_0)$. For $V\ge V_0(p)$ this is the claim.
+\end{proof}
+\begin{corollary}[\stP]\label{cor:firstprimitive}
+For every $p\ge3$ there is $\mu(p)>0$ such that for every primitive level of $f_c$, $c\in M$, with $p$ small Julia sets each of them has a ring of modulus at least $\mu(p)$ around it that does not meet the others.
+\end{corollary}
+\begin{proof}
+Let $D_t=\{G_c<2^{-t}\}$. Then $V_{t_1}(i)\le\capa(K_c,D_{t_1})=2\pi2^{t_1}$ and $t_1\le(27+L)p$. So the $\capa(C_a,B_a)$ of Corollary~\ref{cor:discs} are bounded by a function of $p$. The rings are $B_a\setminus C_a$.
+\end{proof}
+For the polynomials themselves this follows from compactness, because there are finitely many copies of $M$ of a given period. It is a test of the method; the theorem is needed for quadratic-like maps, and there the bound for $V$ has to come from Proposition~\ref{prop:primitive}.
+
+For satellite levels these arguments fail at the islands: the component of $g^{-t}(\mathcal C)$ that contains $C_a$ grows, and for two neighbouring petals of a flower the two components meet.
+
+\begin{remark}
+Where is it used that $T_0$, $h$, $\vartheta$ do not depend on $p$? Only in the bound of the local degree $d$ in Proposition~\ref{prop:vertical}. The order of the choices is: $\delta$ and $\vartheta$, then $\delta_1$ and $h$, then $L$, then $p_0$, and at last $K_0(p)$.
+\end{remark}
+\begin{remark}
+For polynomials $f_c$ and $D_0=\{G_c<1\}$ one has $\capa(K_c,D_0)=2\pi$. So (P) is impossible for $K>\pi/3$, and a level with $p\ge p_0$ bushes of width $K\ge K_0(p)$ has an almost periodic side.
+\end{remark}
+\subsection{The return map of a bush}\label{ssec:return}
+In Section~\ref{sec:bounds} these theorems are needed for the renormalizations of $f_c$. In~\cite{Kahn06,DL23} the return map of a bush $B$ is lifted to the annular cover around $B$, with $B$ glued in. This is a disc $\hat D_0$, and the domain $\hat D_1$ of the lifted map is not a subset of $\hat D_0$; there is only a holomorphic immersion $\hat D_1\to\hat D_0$. We show that one can avoid this: on the half collar of $B$ the return map is a quadratic-like map in the plane.
+
+Let $f=f_c$, $c\in M$, $q\ge1$, and let $\mathcal X\subset\{G_c<1\}$ be a compact set with finitely many components, all full and not points, such that
+\begin{enumerate}
+\item[(a)] $f^q(\mathcal X)\subset\mathcal X$, and $f^j(0)\in\mathcal X$ for $1\le j\le q$;
+\item[(b)] $B$ is a component of $\mathcal X$, $0\in B$, $f^q(B)=B$, $f^j(0)\notin B$ for $0<j<q$, and $B$ is a component of $f^{-q}(B)$.
+\end{enumerate}
+Let $Y=\{G_c<1\}\setminus\mathcal X$, let $R\colon\Hp\to Y$ be the annular covering at $B$, with $B$ over $(0,\infty)$ and the generator $l$, and $w=\frac1\pi\log l$. For $0<\theta\le\frac\pi2$ let $V_\theta$ be the union of $B$ and $R(\{\arg z<\theta\})$. By the proof of Corollary~\ref{cor:discs} the $V_\theta$ are discs, disjoint from the other components of $\mathcal X$, $R$ is injective in $\{\arg z<\theta\}$ modulo the dilation, and
+\[\capa(B,V_\theta)=\frac1{\theta^2}\int_1^l\int_0^\theta\frac{d\tau\,dr}r=\frac{\pi}{\theta}w .\]
+Two examples. At a primitive level of period $q$ let $\mathcal X$ be the union of the small Julia sets of the period $q$, and $B$ the one with $0$. At any level of a simple renormalization of period $q$ that is followed by a level of period $qp$ let $\mathcal X$ be the union of the small Julia set $B=J_q\ni0$ and of the sets $f^j(J_{qp})$, $q\nmid j$, as in Theorem~\ref{thm:levelcovers}.
+\begin{lemma}[\stL{} \lean{Return.closure_subset}, \lean{PrimCycle.exists_return}]\label{lem:nested}
+Let $0<\theta\le\frac\pi2$, and let $U_\theta$ be the component of $f^{-q}(V_\theta)$ that contains $B$. Then $U_\theta\Subset V_\theta$, and $f^q\colon U_\theta\to V_\theta$ is a quadratic-like map with critical point $0$ and connected filled Julia set.
+\end{lemma}
+\begin{proof}
+\emph{The lift.} The critical values of $f^q$ are the $f^j(0)$, $1\le j\le q$. They are in $\mathcal X$, so $f^q\colon f^{-q}(Y)\to Y$ is a covering, and $f^{-q}(Y)\subset Y$, because $f^q(\mathcal X)\subset\mathcal X$ and $G_c\circ f=2G_c$. Hence $R$ has lifts $S\colon\Hp\to f^{-q}(Y)$, $f^q\circ S=R$. For small $\arg z$ the point $S(z)$ is near $f^{-q}(B)$, and since small sectors are connected, it is near one component of $f^{-q}(B)$. We choose $S$ such that this is $B$: take a point $y$ close to $B$, a point $z_0$ of small argument with $R(z_0)=f^q(y)$, and $S(z_0)=y$. As in Lemma~\ref{lem:neighbours} $S(\lambda z)=S(z)$ for some power $\lambda$ of $l$.
+
+\emph{The angle.} As in the proof of Lemma~\ref{lem:compare} there is $J\colon\Hp\to\Hp$ with $R\circ J=S$, $J(\lambda z)=\mu J(z)$ with $\mu>1$, and $\arg J(z)\to0$ uniformly for $\arg z\to0$. The function $u=\arg J$ is harmonic, $0<u<\pi$, and invariant under $z\mapsto\lambda z$. By the maximum principle on $\{\arg z<\pi\}$ modulo $\lambda$ (or by the theorem of Phragm\'en and Lindel\"of, as in Lemma~\ref{lem:ownlift}) $\arg J(z)\le\arg z$. If there is equality at one point, it holds everywhere, $J$ is a dilation, and $S(\Hp)=R(\Hp)=Y$. But $S(\Hp)\subset f^{-q}(Y)\subset\{G_c<2^{-q}\}$, a contradiction. So $\arg J(z)<\arg z$. As $u$ is invariant, it has on $\{\arg z=\theta\}$ a maximum $\theta'<\theta$, and $\arg J\le\theta'$ on $\{\arg z\le\theta\}$ by the maximum principle.
+
+\emph{The domain.} Let $U=B\cup S(\{\arg z<\theta\})$. By what was shown, $U\subset B\cup R(\{\arg z\le\theta'\})$. This is a compact subset of $V_\theta$ (\lean{isClosed_sector_image}). We show that $U=U_\theta$. The map $R$ from the sector to $V_\theta\setminus B$ is a covering, and $S$ is a lift of it under the covering $f^q$ of $V_\theta\setminus B$; so $S(\{\arg z<\theta\})$ is a component of $f^{-q}(V_\theta\setminus B)$. The points close to $B$ and not in $B$ are in $f^{-q}(V_\theta\setminus B)$, since $B$ is a component of $f^{-q}(B)$, and they belong to one component of it, because the complement of the full set $B$ in small discs around it is connected. By the choice of $S$ this is the component above. So $U$ is open and connected. It is closed in $f^{-q}(V_\theta)$: let $y=\lim S(z_n)$ and $f^q(y)\in V_\theta$. If $f^q(y)\notin B$, then $y$ is in the same component. If $f^q(y)\in B$, then $\dist(R(z_n),B)\to0$, so $\arg z_n\to0$ and $y\in B$.
+
+\emph{The degree.} $f^q\colon U_\theta\to V_\theta$ is proper. If $z\in U_\theta$ is a critical point of $f^q$, then $f^i(z)=0$ for some $0\le i<q$, and $f^{q-i}(0)=f^q(z)\in V_\theta\cap\mathcal X=B$. So $i=0$ and $z=0$. The degree is $2$. The critical orbit stays in $B$, so the filled Julia set is connected.
+\end{proof}
+In Lean the inclusion $\overline{U_\theta}\subset V_\theta$ is proved from the properties (a) and (b), and the quadratic-like map is constructed for the bushes of a primitive level. So all statements of Sections~\ref{sec:stable} and~\ref{sec:dichotomy} on quadratic-like maps apply to $g=f^q\colon U_\theta\to V_\theta$, and no immersed domain is needed. For instance, let $\theta=\frac\pi3$, so $\capa(B,V_\theta)=3w$.
+
+\subsection{Primitive levels inside a bush}
+The proofs of Section~\ref{ssec:onecut} and of the part on primitive levels of this section use only $g\colon D_1\to D_0$ and the discs $D_t=g^{-t}(D_0)$; the map $z\mapsto-z$ is replaced by the involution of $D_1$ over $D_0$, and the ray of Lemma~\ref{lem:cut} by a path to $\partial D_0$, whose lifts are paths to $\partial D_1,\partial D_2,\dots$ All islands of all times are in all $D_t$, and the sides are used for islands only. In Lemma~\ref{lem:neighbours} the function $S$ is the lift of $Q$ under $g$, with values in $D_1\setminus g^{-1}(\mathcal C)\subset D_0\setminus\mathcal C$. So Theorem~\ref{thm:primitive}, Corollary~\ref{cor:discs} and Proposition~\ref{prop:primitive} hold for quadratic-like maps, with the same constants, and in this generality they are proved in Lean.
+\begin{lemma}[A quadratic-like map in round coordinates, \stL{} \lean{exists_fold_coordinate}, \lean{exists_nest}]\label{lem:roundcoordinates}
+Let $g\colon U\to V$ be a quadratic-like map, $V\ne\C$, with critical point $0$, and let $\mathcal C\subset U$ be a union of $p\ge3$ disjoint full continua, not points, that are permuted cyclically by $g$, such that the one with the critical value is $g(C)$ for only one component $C$ of $g^{-1}(\mathcal C)$. Let $E\subset V$ be compact. Then there are a disc $W$ with $E\cup\overline U\subset W\subset V$, a conformal map $\varphi\colon W\to\mathbb D$, and a homeomorphism $\omega$ of the plane, holomorphic on $D_1=\{|\omega^2|<1\}$, $\overline{D_1}\subset\mathbb D$, such that $\varphi\circ g=(\omega\circ\varphi)^2$ on $U\cap g^{-1}(W)$. So the sets $\varphi(C_i)$ are a primitive level of the quadratic-like map $\omega^2\colon D_1\to\mathbb D$.
+\end{lemma}
+\begin{proof}
+Let $u\colon V\to\mathbb D$ be the Riemann map with $u(g(0))=0$. The map $u\circ g$ has degree $2$ and its only zero is the double one at $0$, so there is a conformal map $h\colon U\to\mathbb D$ with $h^2=u\circ g$. Choose $r<1$ with $|u|<r$ on $E\cup\overline U$, let $W=\{|u|<r\}$ and $\varphi=u/r$. The map $m(t)=\varphi(h^{-1}(\sqrt r\,t))$ is univalent on the disc of radius $1/\sqrt r>1$. Hence its restriction to $\overline{\mathbb D}$ has an extension to a homeomorphism of the plane, and $\omega$ is the inverse of this extension. For $z\in U$, $g(z)\in W$, we get $\omega(\varphi(z))=h(z)/\sqrt r$ and $\omega(\varphi(z))^2=u(g(z))/r=\varphi(g(z))$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{PrimCycle.width_inside}]\label{thm:inside}
+There are an absolute constant $C_4$ and constants $C(p)$ with the following property. Let $q\ge3$ and $qp$, $p\ge3$, be periods of simple renormalizations of $f_c$, $c\in M$, such that the small Julia sets of the period $q$ are pairwise disjoint, and those of the period $qp$ too. Let $w_q$ be the width of the annular cover of $\{G_c<1\}\setminus\bigcup_jf_c^j(J_q)$ around $J_q\ni0$, and $w_{qp}$ the same for the period $qp$. Then
+\[w_{qp}\le\frac{C_4}pw_q+C(p).\]
+\end{theorem}
+In Lean the small Julia sets are replaced by any full continua with the same dynamics: they are disjoint, permuted cyclically by $f_c$, the critical value has only one preimage among the continua, and every continuum of the period $qp$ is in one of the period $q$. The case $q=2$ does not occur: the only component of period $2$ is a satellite, and there the two small Julia sets have a common point.
+\begin{proof}
+Let $V=V_{\pi/2}$ be the disc of Lemma~\ref{lem:nested} for $B=J_q$ and $\mathcal X=\bigcup_jf_c^j(J_q)$, and $g=f_c^q\colon U\to V$. Let $\mathcal C=\bigcup_af_c^{qa}(J_{qp})$. A set $f_c^n(J_{qp})$ is in $J_q$ if and only if $q\mid n$, so $\mathcal C$ is the union of the small Julia sets of the period $qp$ in $J_q$, and it is a primitive level of $g$ with $p$ bushes $C_a$: if $z\in U$ and $g(z)\in g(J_{qp})$, then $g(z)=g(y)$ with $y\in J_{qp}$, and $z=\pm y\in J_{qp}$, because $g$ has degree $2$ and $J_{qp}=-J_{qp}$.
+
+\emph{Coordinates.} We have $\capa(J_q,V)\le C\,w_q$ (Lemma~\ref{lem:nested} and the proof of Corollary~\ref{cor:discs}). Let $h$ be a test function for $J_q$ in $V$ with energy less than $X=C\,w_q+1$, and let $W$, $\varphi$ be as in Lemma~\ref{lem:roundcoordinates} for $E=\supp h$. Then $h\circ\varphi^{-1}$ is a test function in $\mathbb D$ with the same energy, so $\capa(\varphi(\mathcal C),\mathbb D)<X$.
+
+\emph{The widths in the disc.} Let $V^*$ be the largest vertical width $V_{t_1}(a)$ in the sense of Theorem~\ref{thm:primitive}, for $\omega^2$. By Proposition~\ref{prop:primitive} $V^*\le V_0(p)$, or $c\,p\,V^*\le X$. By Lemma~\ref{lem:leaving}, Theorem~\ref{thm:primitive}, Proposition~\ref{prop:annular} and Lemma~\ref{lem:neighbours} the annular cover of $\mathbb D\setminus\varphi(\mathcal C)$ around every $\varphi(C_a)$ has a width of at most $C'\,V^*+C(p)\le\frac{C''}pX+C(p)$ (\lean{Nest.annular_le}).
+
+\emph{Back to the plane.} Let $Y'=\{G_c<1\}\setminus\bigcup_jf_c^j(J_{qp})$. As $V$ does not meet the sets $f_c^j(J_q)$, $q\nmid j$, we have $W\setminus\mathcal C\subset Y'$. Let $Q$ be the annular covering of $\mathbb D\setminus\varphi(\mathcal C)$ at $\varphi(J_{qp})$. The map $\varphi^{-1}\circ Q$ goes to $Y'$, has the same generator, and is near $J_{qp}$ for small arguments. By Lemma~\ref{lem:compare} $w_{qp}$ is at most the width of $Q$. Hence $w_{qp}\le\frac{C''}p(C\,w_q+1)+C(p)$.
+\end{proof}
+For $q=1$ the same holds with $J_1=K_c$, $V=\{G_c<1\}$ and $\capa(K_c,V)=2\pi$.
+\begin{theorem}[A priori bounds for primitive levels of bounded type; known by~{\cite{Kahn06}}, this proof \stL{} \lean{PrimTower.bounded}, \lean{PrimTower.a_priori_bounds}]\label{thm:boundedprimitive}
+For every $b$ there is $K(b)$ with the following property. Let $c\in M$ have periods $q_0\mid q_1\mid\cdots$ of simple renormalizations with $q_0\ge3$ and $2\le q_{n+1}/q_n\le b$, such that for every $n$ the small Julia sets of the period $q_n$ are pairwise disjoint. Then $w_{q_n}\le K(b)$ for all large $n$. So for all large $n$ the map $f_c^{q_n}$ has a quadratic-like restriction $U\to V$, $\overline U\subset V$, with $J_{q_n}\subset U$, $\capa(J_{q_n},V)\le K(b)$, and $V$ does not meet the other small Julia sets of the period $q_n$.
+\end{theorem}
+\begin{proof}
+Let $N$ be such that $2^N\ge\max(3,2C_4)$. For $p=q_{n+N}/q_n$ we have $2^N\le p\le b^N$. By Theorem~\ref{thm:inside} $w_{q_{n+N}}\le\frac12w_{q_n}+C'$ with $C'=\max_{p\le b^N}C(p)$. So $\limsup w_{q_n}\le2C'$. The second statement follows from Lemma~\ref{lem:nested}.
+\end{proof}
+Here neither an upper bound for the growth of the widths nor the record argument is needed. If $w_{q_n}\le K$, then $f_c^{q_n}\colon U_\theta\to V_\theta$ is a quadratic-like map, and the ring $V_\theta\setminus J_{q_n}$ has a modulus of at least $\frac1{3K}$ for $\theta=\frac\pi3$; so there are quadratic-like restrictions with rings $V'\setminus U'$ of moduli bounded below. With Statement~\ref{hyp:transfer} it follows that $M$ is locally connected at these parameters.

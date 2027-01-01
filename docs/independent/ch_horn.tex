@@ -1,0 +1,212 @@
+\section{Horizontal control on the cylinder}\label{sec:horn}
+Keep the root parameter. Set
+\begin{align*}
+  \mathcal E&=\{y:F_*^j\Psi(y)\in D_0
+                          \text{ for some }j\ge0\},\\
+  G(y)&=y+\varphi(F_*^j\Psi(y))-j\qquad(y\in\mathcal E).
+\end{align*}
+This $G$ is the difference of the continued coordinates,
+with the sign convention of Section~\ref{sec:rootcharts};
+it is distinct from the escape potential $G_c$. By the
+two functional equations $G$ is well defined and
+holomorphic, and both its domain and its values are
+periodic of period one. We need a bound on a continuous
+lift, even when it runs close to the boundary of the
+domain. We estimate lengths by vertical sections on the cylinder.
+
+\subsection{The two ends}
+\begin{lemma}[Choice of the basin, \stP]\label{lem:hornends}
+For an absolute $Y\ge1$ and sufficiently large $k$,
+\[
+  \{\Imm y<-Y\}\subset\mathcal E\subset\{\Imm y<Y\},
+       \qquad |G(y)|\le C/|\Imm y|<1\quad(\Imm y<-Y).
+\]
+\end{lemma}
+\begin{proof}
+Reduce $\Ree y$ to $[0,1]$ and take
+$l=\lceil\Lambda|\Imm y|\rceil$ with a fixed large
+$\Lambda$. In the $l$-th chart write $W(x)=e^{-2\pi ix}$,
+so $E=1-W$. Start at $\Psi(l+y)$. By
+Proposition~\ref{prop:rootpsi} and \eqref{eq:timelimit},
+\[
+     B_l=y+O(1/l),\qquad W=-1-y/l+o(1).
+\]
+In the time unit $l$, $F_*$ has limiting field
+$g_0=-1/(2\pi i W)$ and $W'g_0=1$. Thus during $2l$
+steps the limiting segment in the $W$-plane goes from
+$-1\mp i/\Lambda$ to $1\mp i/\Lambda$, for $\Imm y$
+positive or negative respectively. At the start take
+the logarithm near $i\pi$, since $x$ is near $-1/2$.
+The segment below zero ends with argument near $2\pi$,
+the one above with argument near zero. Consequently the
+endpoints in $x$ are within $O(1/\Lambda)+o(1)$ of
+$-1$ and zero respectively. This application of discrete
+flow convergence is on a compact neighbourhood of the
+two lifted segments, for fixed $\Lambda$; all errors
+here tend to zero as $k,|\Imm y|\to\infty$.
+
+Choose $\Lambda$ so that the endpoint discs are in
+the basins of Lemma~\ref{lem:rootbasins}, and the one
+at zero is in the range of Proposition~\ref{prop:rootabel}.
+The upper end therefore goes to $D_{n-h}$ and cannot
+go to $D_0$. The lower end goes to $D_0$. For this
+second path integrate the time form along all the steps.
+There is a common primitive on a fixed rectangle
+containing the paths, zero and the defining segment
+of $A_l$: $l\Delta$ converges to the nonvanishing
+$g_0$ on that rectangle. Thus at the endpoint
+\[
+     A_l(F_*^{2l}\Psi(l+y))
+           =-2l-y+O(1/l)+2l+O_\Lambda(1/l).
+\]
+The coordinate formula for $\varphi$ now gives
+$G(l+y)=O_\Lambda(1/l)$. Use periodicity and increase
+$Y$ once.
+\end{proof}
+
+\begin{proposition}[Area of an excursion, \stP]\label{prop:hornarea}
+Each component of either of the open sets
+\[
+           \{y\in\mathcal E:\ \pm\Ree G(y)>1\}
+\]
+projects injectively to $\C/\Z$. Its Euclidean area
+is at most $2Y$.
+\end{proposition}
+\begin{proof}
+Work with either sign throughout. The component is in
+$-Y\le\Imm y<Y$. If two of its points differ by a
+nonzero integer, their joining path gives a closed path
+of nonzero winding in the projected open set. Approximate
+there by a polygon in general position and split at
+crossings. Winding numbers add, so one obtains a simple
+essential closed curve. Its full lift $\Gamma$ is a
+simple proper periodic line on which $\pm\Ree G>1$.
+Let $\Gamma_0$ be the line $\Imm y=-Y-2$.
+
+First, $\Psi$ maps each line into $D_0$. Indeed its
+connected image lies in the interior of the filled set,
+is invariant under $F_*$ by periodicity of the line,
+and eventually meets $D_0$ by the definition of
+$\mathcal E$. The latter is a component of this interior.
+We claim that the entire region between the lines lies
+in $\mathcal E$. Here it is essential to exclude other
+components of the filled-set interior intervening between
+the two accesses.
+
+Work for fixed $H$. On the far right of the closed band
+$|\Imm y|\le Y+3$, $\Psi$ is injective and avoids
+$\alpha$. In fact its values tend uniformly to $\alpha$
+by Proposition~\ref{prop:rootpsi}. There $F_*$ is locally
+univalent on one common disc, so equality of two values
+implies equality after every positive integral shift.
+Eventually both arguments are in one disc of univalence
+of Proposition~\ref{prop:rootpsi}. A value $\alpha$
+would give equality at two consecutive arguments.
+
+Thus the two right tails map to simple disjoint arcs
+tending to $\alpha$. Connect them in $D_0$ by a
+compact simple arc, truncating it between its last
+contact with one tail before its first contact with the
+other. The resulting tails, the connector and $\alpha$
+bound a Jordan disc in $D_0$: fullness puts the open
+disc in the interior of the filled set, and it meets
+$D_0$ along the connector. Still farther right the
+preimage of this Jordan boundary in the band consists
+exactly of the two lines there, since the connector
+stays away from $\alpha$. The top of the band maps
+outside the disc by Lemma~\ref{lem:hornends}. A vertical
+segment from the top to a point between the lines
+crosses $\Gamma$ an odd number of times when transverse
+and avoiding vertices. Its image changes sides at each
+crossing by local injectivity. This puts the point's
+image inside the disc, also for nongeneric segments by
+continuity and avoidance of the boundary. Translate to
+the right by integers to conclude for $\mathcal E$.
+
+It follows that everything below $\Gamma$ belongs to
+$\mathcal E$. In the coordinate $\exp(-2\pi i y)$ this
+is a punctured Jordan disc, in which $G$ descends to a
+holomorphic function extending by zero at the puncture
+by Lemma~\ref{lem:hornends}. On the boundary its signed
+real part is greater than one, contradicting the minimum
+principle. This proves injectivity. Translation of the
+pieces in successive unit strips to one strip now gives
+the area estimate.
+\end{proof}
+
+\subsection{An inverse estimate with the correct leading coefficient}
+For a real function $g$ on an interval put
+$\operatorname{osc}g=\sup g-\inf g$. On the open set
+where $F_*^j\Psi(x)\in\mathcal O_j(\delta_a j)$ use
+\[
+                  H_j(x)=\varphi(F_*^j\Psi(x))-j=G(x)-x .
+\]
+
+\begin{theorem}[Range of an inverse path, \stP]\label{thm:hornrange}
+Let $x$ be a continuous path on a compact interval in
+this set, $y=H_j(x)$, $|y|\le\delta_a j/20$.
+For $j$ sufficiently large write
+\[
+   h=1+\sup|\Imm y|,\qquad X=\operatorname{osc}\Ree y,
+               \qquad R=C(h+\sqrt{1+X}).
+\]
+For an absolute $C$, either
+$\operatorname{osc}\Ree x\le R$ or
+\begin{equation}\label{eq:hornrange}
+      -\max\Ree y-R\le\Ree x\le-\min\Ree y+R
+                       \quad\text{on the whole interval}.
+\end{equation}
+In both cases $\operatorname{osc}\Ree x\le X+2R$.
+\end{theorem}
+\begin{proof}
+Take the integer $b$ nearest to the midpoint of the
+range of $\Ree y$, and $M=\lceil X/2+h+1\rceil$.
+Then $|y-b|\le M$ and
+$|b|+M+1<\delta_a j$. Put $a=j+b$. By
+\eqref{eq:rootwindows}, $D=\mathcal O_a(M+1/2)$ lies
+in $\mathcal O_j(\delta_a j)$ and the path $F_*^j\Psi(x)$
+lies in its core $K$ of radius $M$ in $\varphi$.
+Choose a positive integer $s>|b|+M+1$. The path
+$\Psi(x+s)$ is in one component $U$ of $F_*^{-(j+s)}D$.
+This simply connected domain misses the closed
+postcritical set. Indeed the accumulation points are
+the parabolic cycle, outside the interior of the filled
+set. Of the visits only $u_t$ could be in $U$ by the
+basin labels, but $\varphi(u_{t+j+s})=t+j+s>a+M+1/2$.
+
+Lemma~\ref{lem:psilift} gives a single inverse of
+$\Psi$ on $U$ following the path $x+s$, by uniqueness
+of local lifts. Its image translated by $-s$ is a
+simply connected domain $V$ in which $x$ has hyperbolic
+diameter at most $C(M+1)$ by Proposition~\ref{prop:pullbackdiam}.
+Throughout it,
+\[
+            V\subset\mathcal E,\qquad
+                  |G(z)-z-b|<M+1/2\quad(z\in V).
+\]
+
+Join points attaining the horizontal extremes of $x$ by
+a hyperbolic geodesic in $V$. Outside the vertical band
+$|\Ree z+b|\le M+2$ each connected excursion of this
+geodesic is in a component $U'$ of Proposition~\ref{prop:hornarea}.
+At a point of the excursion with $\Ree z=t$, the
+vertical interval in $V$ through it is wholly in $U'$:
+the inequality specifying the side is independent of
+the imaginary part. Let $\ell(t)$ be the total length
+of the vertical section of $U'$. Then
+$2\dist(z,\partial V)\le\ell(t)$, so the hyperbolic
+density in $V$ is at least $1/\ell(t)$ by quarter.
+For the horizontal projection $I$ of that excursion,
+integration of this lower bound and Cauchy--Schwarz give
+\[
+       |I|^2\le\int_I\ell(t)\,dt\int_I\frac{dt}{\ell(t)}
+            \le 2Y\,\operatorname{length}_V(\text{excursion})
+            \le C'(M+1).
+\]
+Use subarcs and then limits for open ends. If the whole
+geodesic is outside the band this gives the first case.
+Otherwise the two endpoint excursions put the extrema
+within $C\sqrt{M+1}$ of the band. Its edges differ from
+the reflected extrema of $\Ree y$ by $O(h)$, proving
+\eqref{eq:hornrange}.
+\end{proof}

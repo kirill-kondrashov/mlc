@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoPointCriterion.harnack",
+    "TwoPointCriterion.one_pair",
+    "TwoPointCriterion.two_point",
+    "TwoPointCriterion.mset_subset_testDomain",
+    "TwoPointCriterion.testDomain_subset_ball",
+    "TwoPointCriterion.eventually_not_mem_testDomain",
+    "TwoPointCriterion.two_point_mandelbrot"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

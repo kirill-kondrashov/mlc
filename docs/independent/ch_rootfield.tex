@@ -1,0 +1,409 @@
+\section{The limiting return at a satellite root}\label{sec:rootfield}
+We give the local analysis needed for the small angles in
+Theorem~\ref{thm:tworanges}. We use a second attachment, with
+a smaller denominator, to cut the strip in
+Lemma~\ref{lem:rootstrip}. There are two quite different
+uses of near-parabolic dynamics. The first locates the rays
+of the vertex portrait, including the two rays at the root
+of the second attachment when applied one level later.
+The second controls the part between these two uses of the
+first estimate. Here we establish the common local model.
+No limit in this section requires a relation between the
+rate of growth of the period and that of the denominator.
+
+\paragraph{Uniformity convention.}
+A limit as $k,J\to\infty$ on a specified compact set means
+that for each tolerance there are two lower thresholds
+$k_0,J_0$ giving that accuracy for \emph{every} component
+with $k\ge k_0$ and every $J\ge J_0$. Equivalently one can
+test arbitrary sequences along which both indices diverge.
+In particular, after choosing a fixed tolerance one may
+hold the component fixed above the threshold and use the
+inequality at all subsequent turns. This does not assert
+convergence to the same limiting field at fixed $k$.
+For ray estimates in Section~\ref{sec:levels} the second
+index in this convention is $J/L$.
+
+\subsection{The successive edges}
+Keep $n=km$, $\xi=e^{2\pi i\nu/k}$, $w=e^v$, $F=f^n$
+and $V,W$ from Sections~\ref{sec:centerdiscs}
+and~\ref{sec:moveloop}. Always use $v=0$ at $w=1$.
+Choose $h=m\nu'$ with $0<\nu'<k$ and
+$\nu\nu'\equiv1\bmod k$. The letter $h$ no longer denotes
+the intermediate pullback in Section~\ref{sec:centerloop}.
+On continuing the labels of $W$ define
+\[
+       \delta_i=w_{i+h}-w_i,\qquad
+       [x]_i=w_i+\delta_i x,\qquad
+       R_i=[\,\cdot\,]_i^{-1}F[\,\cdot\,]_i .
+\]
+An edge is the ordered pair $(w_i,w_{i+h})$. Indices of
+cycle points are taken modulo $n$.
+
+\begin{lemma}[Monodromy and spacing, \stP{} using \stD{} inputs]\label{lem:rootedges}
+One positive circuit about $1$ sends $i$ to $i+h$.
+In $0<|w-1|<\epsilon_1$ with absolute $\epsilon_1$,
+\begin{equation}\label{eq:comparableedges}
+     \dist(w_i,W\setminus\{w_i\})\asymp |\delta_i|.
+\end{equation}
+On the cover $s^k=w-1$ the fields
+$V_i(x)=(R_i(x)-x)/(w-1)$ are regular at $s=0$.
+There they all have the value
+\[
+    P_k(x)=\frac{(1+(\omega-1)x)^{k+1}-(1+(\omega-1)x)}
+                 {k(\omega-1)},\qquad \omega=e^{2\pi i/k}.
+\]
+\end{lemma}
+\begin{proof}
+First fix the component. At a vertex $\alpha(w)$ use
+$y=z-\alpha(w)$. The quotient $(F(z)-z)/y$ at zero
+is $e^{Z/k}-1=-(w-1)/k+O_H((w-1)^2)$, and at the
+root its first nonzero term is $\beta y^k$ by the petal
+count of Lemma~\ref{lem:incident}. Substitute $y=sd$
+and divide by $s^k$. At $s=0$ the resulting analytic
+equation is $\beta d^k-1/k=0$. Each simple solution
+extends, and these are all the new fixed points by the
+argument principle. They are the points of $W$, since
+any limit of $W$ is parabolic for $F$ and there is only
+one such cycle for $f$ at this parameter. The step $f^m$
+acts on the leading coefficients by $\xi$, so $f^h$ acts
+by $\omega$, precisely the effect of $s\mapsto\omega s$.
+Continue on the full small punctured disc of the section
+using simplicity, so that all labels are single valued
+on its $k$-fold cover. The vertex approached by $w_i$
+is the one on the boundary of $D_i$ along the real radius:
+the $k$ attracting points approaching each vertex come
+from the local petals. For clarity, in this last
+identification one can use the fixed internal access.
+In the critical normalization of Section~\ref{ssec:basinbridge}
+the vertex is $b=-1$. On the negative radius the return
+for real $w$ tends in forward time to the attracting point,
+and this arc joins it to the vertex. To exclude a switch
+of clusters, one can also argue as follows. On a small
+circle about each limiting vertex the displacement of
+$F$ is bounded away from zero for this fixed $H$. On
+the negative radius the step length in the basin metric
+is $O(1-w)$ uniformly: for $b=-r$ the new modulus is
+$r(w+r)/(1+wr)$ and the decrease is at most
+$(1-w)r(1-r)$. The basins lie in a fixed bounded disc,
+so the Euclidean step tends uniformly to zero there.
+The arc cannot cross that circle. Transport the labels
+with $f$. Finally, in $[x]_i$ the variable $d$ at zero
+is $d_i(0)(1+(\omega-1)x)$ and $\delta_i/s$ is
+$d_i(0)(\omega-1)$. The same substitution gives $P_k$.
+
+At the center the two arms of an edge are consecutive
+at their common vertex by Lemma~\ref{lem:incident}.
+Their lifts at internal modulus $1/2$ have distance
+$O(1)$ by Proposition~\ref{prop:armnet}: both deficits
+are comparable to $1/k$ and the Euclidean distance is
+$O(1/k)$. Continue to internal modulus $10^{-3}$ at
+bounded cost in the punctured basins. In the coordinate
+$[x]_i$ the resulting two points are within $1/100$ of
+zero and one respectively, by growth and $r_j\le4\sigma_j$.
+Their distance in $\C\setminus\{0,1\}$ is bounded, so
+the first stays away from zero. Since its distance to
+zero is at most $C\sigma_i/|\delta_i|$, this proves the
+required estimate at the center.
+
+Continue the quotients $\delta_i/(w_j-w_i)$, $j\ne i,i+h$,
+from zero to the circle $|w-1|=\epsilon_1$ in the enlarged
+disc minus $1$, using paths of bounded hyperbolic length.
+The quotients omit $0,1$, so their moduli stay bounded
+by Schwarz--Pick and the cusp at infinity. This works
+for every determination, since all initial labels were
+allowed. The quotients are regular at $s=0$: points at
+one vertex have distinct leading coefficients, and at
+different vertices the denominator stays nonzero. Apply
+the maximum principle in $s$.
+\end{proof}
+
+\subsection{A translation limit and the first variation}
+We use $k\to\infty$, $v\to0$, $v\ne0$, with no restriction
+on the determinations of the labels. Convergence on
+compact sets below includes all fixed orders of derivatives
+in the space variable, by Cauchy's estimates.
+
+\begin{theorem}[The edge field, \stP]\label{thm:edgefield}
+In the indicated limit, uniformly in $i$,
+\begin{align}
+ \frac{f^a([x]_i)-w_{i+a}}{\delta_{i+a}}
+       &\longrightarrow x\quad (0\le a\le n),\label{eq:edgepartial}\\
+ \frac{\delta_{i+h}}{\delta_i}&\longrightarrow1,\qquad
+ \frac{w_{i+bh}-w_i}{\delta_i}\longrightarrow b
+                                 \quad(b\in\Z\text{ fixed}),\label{eq:edgeintegers}\\
+ V_i(x)&\longrightarrow \mathcal V(x)
+                  =\frac{e^{2\pi ix}-1}{2\pi i} .\label{eq:edgefield}
+\end{align}
+The partial iterates are eventually univalent on every
+fixed coordinate disc. For nonintegral $A>0$ the only
+fixed points of $F$ in $[B(0,A)]_i$ are the $w_{i+bh}$
+with $|b|<A$. Two such discs with indices $i,j$ can
+meet only if $j=i+bh\bmod n$, $|b|\le2A+1$. Finally
+\begin{equation}\label{eq:fewturnsfar}
+     \min_{0\le l\le (M+1)n}
+              |(z_l-w_i)/\delta_i|\longrightarrow\infty
+             \quad\text{if }(M+3)|v|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the variable $t=\log(w-1)$ on the universal cover,
+so translation by $2\pi i$ advances one edge. We give
+the argument along an arbitrary sequence. At its base
+points $t_0$ choose an index $i$ minimizing $|\delta_i|$.
+The quotient $r(t)=\delta_{i+h}/\delta_i$ is bounded
+by \eqref{eq:comparableedges}. Thus $r(t_0+z)$ tends
+along a subsequence to a constant $r_*$ on the plane,
+by normality and Liouville. At $z=0,-2\pi i$ its
+moduli are respectively at least and at most one, so
+$|r_*|=1$. The next $b$ edges in units of the first
+have sum tending to $1+r_*+\cdots+r_*^{b-1}$ for each
+fixed $b>0$. This sum has modulus bounded below by
+an absolute positive constant independently of $b$,
+by \eqref{eq:comparableedges} since $b<k$ eventually.
+Recurrence of powers on the unit circle forces $r_*=1$.
+
+Here is a useful consequence at any index where this
+ratio tends to one on the translated compact sets.
+The quotient $g=(z_l-w_i)/\delta_i$ for any $l$ in
+\eqref{eq:fewturnsfar} omits $0,1$ on the half-plane
+$\Ree t<\log(c/(M+3))$ by Corollary~\ref{cor:moveturns}
+with exponent one: hitting $W$ would give a repetition
+within the next $n$ iterates. This half-plane about $t_0$
+exhausts the plane after translation. If $g(t_0)$ stays
+bounded, Montel and Hurwitz give a finite constant limit
+on compacta, since a nonconstant entire limit omitting
+two values is impossible. But
+\[
+                g(t_0+2\pi i)=(g(t_0)-1)/r(t_0),
+\]
+a contradiction. This proves \eqref{eq:fewturnsfar} first
+at the minimizing index.
+
+In particular the inverse branch of $F$ fixing that
+point exists on discs of radii tending to infinity in
+edge units. Its derivative tends to one. Growth and
+quarter show that both this inverse and $R_i$ tend to
+the identity on compacta and are univalent on expanding
+discs. Each first factor $f^a$ is therefore univalent
+on the same source discs as $F$. The normalization
+in \eqref{eq:edgepartial} fixes zero and one, so growth
+gives the asserted convergence for all these factors.
+It holds for $a\le2n$ as well by composition once with
+$R_i$. At any other index $i+a$, $0\le a<n$, write
+the desired map as the factor through $a$ more iterates
+from the minimum composed with the inverse of the
+first $a$ steps. Both estimates are uniform on compacta.
+Also the point of coordinate $1+r(t_0)$ maps to the
+point of coordinate $1+\delta_{i+a+h}/\delta_{i+a}$.
+This gives the first limit of \eqref{eq:edgeintegers}
+everywhere and then the second by finite addition or
+subtraction. The argument with $g$ now applies at all
+indices.
+
+To divide by $w-1$, fix a compact disc in $x$ enlarged
+by two. On a circle $|w-1|=\eta$ with sufficiently
+small \emph{fixed} $\eta$, $|R_i-{\rm id}|\le1$ there
+for all large $k$, by the simultaneous limit just proved.
+The maximum principle on the $s$-cover now gives
+$|V_i|\le1/\eta$ inside, including the root. The fields
+at all indices differ by $o(1)$ on the original compact
+disc: if $T$ is the normalized partial iterate to another
+index $j$, then
+\[
+       V_j(Tx)=V_i(x)\int_0^1 T'(x+t(R_i(x)-x))\,dt .
+\]
+Use \eqref{eq:edgepartial} and the uniform derivative
+bound for $V_j$. The average over the $k$ edges at one
+vertex is single valued in $w$, bounded, and equal to
+$P_k$ at one. It differs from $P_k$ by $O_\eta(|w-1|)$.
+Since $P_k\to\mathcal V$, this proves \eqref{eq:edgefield}.
+Its simple zeros are the integers. Rouch\'e and
+\eqref{eq:edgeintegers} account for every fixed point
+on the stated discs. For the overlap assertion use the
+larger edge as unit; the other origin has modulus at
+most $2A$ in those units.
+\end{proof}
+
+\subsection{Where the critical orbit enters}
+Use the functions
+\[
+   E(x)=1-e^{-2\pi ix},\qquad
+   X(a)=-\frac{\log(1-e^a)}{2\pi i},
+     \qquad E'\mathcal V=E,\qquad E(X(a))=e^a .
+\]
+Initially take the logarithm real for negative real $a$.
+Continue it and the cycle labels together on the universal
+cover of $0<|a|<2\pi$, starting on the negative axis.
+For $w=e^{a/J}$, $J$ large, continuation of the labels
+starts at the attracting basins there. A circuit changes
+$X$ by $-1$, consistently with the change of edge.
+Use $u_{j,i}=z_{jn+i}$ for $0\le i<n$, $u_j=u_{j,0}$.
+
+We use repeatedly the elementary convergence of a discrete
+flow: maps $x\mapsto x+(\mathcal B(x)+o(1))/J$ on a
+neighbourhood of a compact family of solution arcs for
+$\dot x=\mathcal B(x)$ track those arcs with error $o(1)$
+over bounded times, at times $a/J$ for integral $a$,
+given initial error $o(1)$. Indeed the one-step error
+is $o(1/J)+O(J^{-2})$ and the Lipschitz factor at most
+$1+C/J$ on smaller neighbourhoods by Cauchy. Sum up to
+the first exit from a fixed tube; the estimate prevents
+an exit. The same proof applies to inverses with opposite
+field, since on a slightly smaller disc the maps have an
+inverse with that expansion by Rouch\'e. In using real
+$J$ we take integral parts for numbers of steps.
+
+\begin{lemma}[The starting constant, \stP]\label{lem:realstart}
+For $w=\rho\uparrow1$ real, $k\to\infty$, and $\rho^j$
+in a compact subset of $(0,1)$,
+\[
+           (u_j-w_0)/\delta_0=X(j\log\rho)+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Use the critical normalization $y$ of the disc as in
+Section~\ref{ssec:basinbridge}, so the critical point has
+coordinate $y_*=\rho/(1+\sqrt{1-\rho^2})$ and the return
+is $B_\rho(y)=y(\rho-y)/(1-\rho y)$. Put
+$t^2=(1-\rho)/(1+\rho)$ and $r=(1-y)/(1+y)$.
+On the critical orbit the real variable $r$ starts at
+$t$ and is taken to $(r+t^2/r)/(1+t^2)$. With
+$Q(y)=1-r^2=4y/(1+y)^2$ this gives the exact identity
+\[
+        \frac{Q(B_\rho(y))}{Q(y)}
+                   =\frac{1-t^4/r^2}{(1+t^2)^2}.
+\]
+The iterates $r_j$ increase towards one; while $r_j\le1/2$
+we have $r_{j+1}^2-r_j^2\ge c t^2$. Thus for $j=O(t^{-2})$
+the accumulated error in the logarithm relative to
+$j\log\rho$ is $O(t^2\log(2/t))$, by summing
+$O(t^4/r_j^2)$ and using $Q(y_*)=1-t^2$.
+In particular $Q(B_\rho^j(y_*))=\rho^j+o(1)$.
+
+The inverse basin maps $\Phi$ in edge units are normal
+by quarter and growth: they fix zero and omit one. If
+$\Phi_\infty$ is a limit, possibly constant, divide
+$R_0\Phi=\Phi B_\rho$ minus $\Phi$ by $\rho-1$.
+With $Y=E\Phi_\infty$, \eqref{eq:edgefield} gives
+\[
+          y(1+y)Y'=(1-y)Y,\qquad Y=C Q .
+\]
+We claim $C=1$. Otherwise $C[0,1]$ avoids one (the
+half-open segment already does), so it admits a lift
+$x(s)$ by $E$, $E(x(s))=Cs$, starting at zero, up to
+$1+\epsilon$ for some $\epsilon>0$. The zero constant
+gives the constant lift. For $s\le1/e$, $x(e^t s)$ is
+the solution for the field $\mathcal V$ up to time one.
+Use the discrete inverse flow for $R_0$, with step
+$1-\rho$, on a fixed neighbourhood of $x([0,1/e])$.
+For $j=\lfloor1/(1-\rho)\rfloor$ this gives a univalent
+right inverse of $R_0^j$ there fixing zero. Indeed choose
+one large disc containing all the solution arcs, use the
+single local inverse on the smaller concentric disc and
+iterate in the tube. The neighbourhood contains
+$\Phi([0,B_\rho^j(y_*)])$ eventually, by the real
+calculation and compact convergence. On this arc the
+inverse must be the increasing internal inverse in basin
+coordinates: both start at zero and the latter stays
+regular up to the final endpoint. At the endpoint it
+reaches the critical point, impossible for a holomorphic
+right inverse. Thus $E\Phi_\infty=Q$. Its unique lift
+from zero evaluated on the real orbit gives the formula.
+\end{proof}
+
+\begin{proposition}[A full turn short of resonance, \stP]\label{prop:fieldvisits}
+As $k,J\to\infty$, on compact subsets of the indicated
+cover, for $0<c\le j/J\le1$ and all $i$,
+\begin{equation}\label{eq:fieldvisits}
+             \frac{u_{j,i}-w_i}{\delta_i}=X(jv)+o(1),
+                      \qquad v=a/J.
+\end{equation}
+For every fixed $\epsilon>0$, on the entire disc
+$|Jv|\le2\pi-\epsilon$ including zero, the points
+$z_0,\ldots,z_{Jn}$ are distinct and
+$G_c(0)\le C_\epsilon 2^{-Jn}$ for large $k,J$, with
+$J$ integral. The letter $c$ in the potential is the
+parameter $\psi_H(e^v)$.
+\end{proposition}
+\begin{proof}
+For $j=J$, $i=0$ and $|a|$ sufficiently small the left
+side of \eqref{eq:fieldvisits} omits zero and one by
+Corollary~\ref{cor:moveturns} with exponent one and
+$J+2$ turns. By normality and Lemma~\ref{lem:realstart}
+it converges to $X$ on the punctured small disc with its
+labels continued. Start now at $j_0=\lceil rJ\rceil$
+with fixed $r>0$ so small that $r<c$ and $2\pi(2r)$
+lies in this range of radii. Use the assertion just
+proved at scale $j_0$, then the discrete flow of
+$a\mathcal V$ on $[j_0/J,1]$. The solutions $X(ta)$
+remain in a compact set for the stated compact parameters.
+Use \eqref{eq:edgepartial} for the remaining phases.
+Rounding $J$ or first using the integral scale $j$ gives
+the same assertion for real $J$.
+
+It suffices to verify the rest on a closed annulus away
+from zero by Corollary~\ref{cor:moveturns}. A repetition
+implies $u_J=u_{b,i}$ with $bn+i<Jn$, by applying the
+remaining iterates. Pass to a limit of $a$ on one of
+finitely many compact lifted patches and of $b/J\to d$.
+For $d=0$ this contradicts \eqref{eq:fewturnsfar}.
+Otherwise the overlap assertion of Theorem~\ref{thm:edgefield}
+gives $i\equiv lh\bmod n$ with a bounded integer $l$,
+fixed after extraction. Thus at the limit
+$X(a)=l+X(da)$. Applying $E$ forces $d=1$ since
+$|a|<2\pi$, and then $l=0$. In this case the last
+$J-b$ steps have displacements
+$(a\mathcal V(X(a))+o(1))/J$ in the same coordinate,
+uniformly and with nonzero leading coefficient.
+Their sum cannot vanish. Finally $u_J$ stays bounded
+in the original coordinate on the annulus since the
+cycle points stay bounded. Use the potential equation
+and the uniform upper bound on $G_c$ on bounded sets.
+\end{proof}
+
+\subsection{Coordinates which include the parabolic parameter}
+Replace the edge by the corresponding pair of actual visits
+at a common turn. Define
+\[
+    e_{j,i}=u_{j,(i+h)\bmod n}-u_{j,i},\quad
+    e_j=e_{j,0},\qquad [x]_{j,i}=u_{j,i}+e_{j,i}x .
+\]
+In particular there is no extra return on passing through
+index zero in this definition. Write $[x]_j=[x]_{j,0}$
+and $\langle z\rangle_j=(z-u_j)/e_j$.
+
+\begin{corollary}[Visit coordinates, \stP]\label{cor:visitchart}
+Uniformly for $|a|=|jv|\le2\pi-\epsilon$, $k,j\to\infty$,
+the return in $[\,\cdot\,]_{j,i}$ is
+\begin{equation}\label{eq:visitfield}
+       x+\frac{g_a(x)+o(1)}j,\qquad
+       g_a(x)=\frac{1}{2\pi i}
+           \left(\frac{a}{1-e^a}e^{2\pi ix}-a\right).
+\end{equation}
+The coefficient at zero is taken by continuity.
+The map $f^{i'-i}$ between these coordinates for
+$0\le i\le i'<n$ tends to the identity. Also
+$e_{j+1,i}/e_{j,i}=1+O_\epsilon(1/j)$. For $b/j$ in
+a compact subset of $(0,\infty)$ and
+$\max(b,j)|v|\le2\pi-\epsilon$,
+\begin{equation}\label{eq:visitchange}
+   \langle u_b\rangle_j =
+     -\frac{1}{2\pi i}\log\frac{1-e^{bv}}{1-e^{jv}}+o(1),
+                      \qquad e_b/e_j=1+o(1),
+\end{equation}
+with the logarithm real at zero.
+\end{corollary}
+\begin{proof}
+All these expressions are holomorphic on the respective
+closed discs by Proposition~\ref{prop:fieldvisits} with
+two extra turns and half the margin. On their boundary
+the visit origins have edge positions $X(jv)+o(1)$ and
+$e_{j,i}/\delta_i=1+o(1)$ by the same proposition and
+\eqref{eq:edgeintegers}. Thus the return displacement
+times $j$ tends there to $a\mathcal V(X(a)+x)=g_a(x)$
+and the other limits follow by subtraction or
+\eqref{eq:edgepartial}. Use the maximum principle, and
+for the one-step unit ratio subtract the two values
+of the return at one and zero.
+\end{proof}

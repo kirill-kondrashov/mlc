@@ -1,0 +1,160 @@
+\section{The stable system of wide classes}\label{sec:stable}
+\subsection{Setting}\label{ssec:setting}
+From now on $g\colon D_1\to D_0$ is a quadratic-like map, $D_1\Subset D_0$ discs, with connected filled Julia set $K(g)$, and $\mathcal C\subset K(g)$ is the union of the small Julia sets of a period of a simple renormalization of $g$. Its components are the bushes $C_a$, $a\in\Z/p$, as in Section~\ref{ssec:bushes}. We write $D_t=g^{-t}(D_0)$. Sections~\ref{sec:visits} and~\ref{sec:sides} were written for $f_c$ and $D_t=\{G_c<2^{-t}\}$; for them only the following was used: $g^t\colon D_t\setminus g^{-t}(\mathcal C)\to D_0\setminus\mathcal C$ is a covering, and $g$ is a double covering branched at one point. By the straightening theorem we may take a conjugate polynomial when only topology matters.
+
+\subsection{Classes in a smaller domain}
+For $t\ge0$ consider the surface $D_t\setminus\mathcal C\subset D_0\setminus\mathcal C$. We want to speak of the classes of arcs between bushes without mentioning $t$. Let $Q\colon\Hp\to Y=D_0\setminus\mathcal C$ be the covering of Theorem~\ref{thm:marks}, and $Y'=D_t\setminus\mathcal C$.
+\begin{lemma}[\stL{} \lean{isSimplyConnected_part}, \lean{exists_iso_part}]\label{lem:part}
+Every component $X$ of $Q^{-1}(Y')$ is simply connected.
+\end{lemma}
+\begin{proof}
+Suppose that the complement of $X$ has a bounded component $B$. It is compact. It is in $\Hp$, since otherwise it would contain the lower half plane. It contains a point $w$ with $Q(w)\notin Y'$: if $z\in B$ and $Q(z)\in Y'$, the component of $z$ in $Q^{-1}(Y')$ is in $B$, and its boundary points are in $B$ and not over $Y'$. Let $H$ be the component of $D_0\setminus D_t$ that contains $Q(w)$. It is not compact: the set $\C\setminus D_t$ is closed, connected and not compact, and no component of its intersection with the open set $D_0$ is compact (Lemma~\ref{lem:nocompact}). The component of $Q^{-1}(H)$ that contains $w$ does not meet $X$, so it is in the compact set $B\subset\Hp$, and it is compact. By the proof of Lemma~\ref{lem:nocompact} $H$ is in a compact part of $Y$. This is a contradiction.
+\end{proof}
+So $Q|_X\colon X\to Y'$ is the universal covering of $Y'$, and with a conformal map $\Hp\to X$ it is a covering $Q'$ of $Y'$ as in Theorem~\ref{thm:marks}.
+\begin{lemma}[Collars, \stL{} \lean{sector_eq_or_disjoint}, \lean{exists_sector}]\label{lem:collars}
+For every bush $C_a$ there is $\varepsilon>0$ such that the set of the points $z\in\Hp$ with $\dist(Q(z),C_a)<\varepsilon$ is contained in a union of open sets, one for each mark over $C_a$, that are pairwise disjoint. So a connected set in $\Hp$ over points close to $C_a$ belongs to one mark.
+\end{lemma}
+\begin{proof}
+In the coordinate of the annular cover the mark is $(0,\infty)$ and the points close to $C_a$ are images of points of small argument; two such points with the same image have the same argument. Let $m,m'$ be real Möbius maps from this coordinate to $\Hp$, and let the images of the sectors $\{\arg z<\theta\}$ meet. Then $m^{-1}m'$ keeps the argument on an open set. For a real Möbius map $z\mapsto\frac{pz+q}{rz+s}$ this means $pr|z|^2+2qr\Ree z+qs=0$ on an open set, so $pr=qr=qs=0$, and the map is a dilation. So the two images are equal.
+\end{proof}
+\begin{corollary}[\stL{} \lean{sameLifts_iff}]\label{cor:classes}
+Two arcs between bushes in $D_t\setminus\mathcal C$ are of one class in $D_t\setminus\mathcal C$ if and only if they are of one class in $D_0\setminus\mathcal C$.
+\end{corollary}
+Here two arcs are of one class if they have lifts to $\Hp$ that begin at one mark and end at one mark. In Lean this is proved for any domain $Y$ covered by $\Hp$, a subdomain $Y'$ that contains the points of $Y$ near the two holes in question, and such that every point of $Y\setminus Y'$ is in a connected part of $Y\setminus Y'$ that is not in a compact part of $Y$; the arcs are any paths. For two bounded simply connected domains $D_t\subset D_0$ without the bushes this holds (\stL{} \lean{escapes_disc}, \lean{holedDomain_disc}).
+\begin{proof}
+An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class in $Y$, and choose lifts to $\Hp$ that start at one mark $I$ and end at one mark $J$. By Lemma~\ref{lem:collars} their beginnings can be joined inside the collar of $I$ over $Y'$. So they are in one component $X$, and in the coordinate of $X$ they start at one mark and end at one mark, again by Lemma~\ref{lem:collars}, now for $Q'$. So they are of one class in $Y'$. For the converse lift the inclusion $Y'\to Y$ to a holomorphic map $j\colon\Hp\to\Hp$ of the coverings. By Lemma~\ref{lem:collars} it takes all paths that begin at one mark to paths that begin at one mark.
+\end{proof}
+So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\mathcal C$. (All occur, since the annulus $D_0\setminus D_t$ can be avoided; this is not used.) From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
+\begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
+\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{HoleSystem.sum_pathWidth_le_vertical}]\label{lem:mono}
+\textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
+
+\textup{(b)} Let $\mathcal K_a$ be a set of classes at $C_a$. Then $\sum_{\alpha\in\mathcal K_a}w_t(\alpha)\le\sum_{\alpha\in\mathcal K_a}w_{t+r}(\alpha)+V_{t+r}(a)+C|\mathcal K_a|$ for $r\ge0$.
+\end{lemma}
+\begin{proof}
+(a) An arc in $D_{t+1}\setminus\mathcal C$ is one in $D_t\setminus\mathcal C$, of the same class. A vertical arc in $D_t$ contains one in $D_{t+1}$. (b) An arc of a class $\alpha\in\mathcal K_a$ in $D_t$ is in $D_{t+r}$, or it leaves $D_{t+r}$ and contains a vertical arc at $C_a$ in $D_{t+r}$. So the union of these classes in $D_t$ has width at most $\sum w_{t+r}(\alpha)+V_{t+r}(a)$. By Corollary~\ref{cor:super} this width is at least $\sum w_t(\alpha)-C|\mathcal K_a|$.
+\end{proof}
+In Lean the widths are the $\hat\W$ of Section~\ref{ssec:pieces}, which differ from the $w_t$ by at most an absolute constant, and (b) is proved for any finite set of different classes, each assigned to one of its two bushes; the vertical width is then summed over these bushes. All classes of the surface have to be treated in one covering. For this infinity is put over the outer boundary $\partial D_t$; then all marks over the bushes are bounded intervals (\lean{exists_outerSystem}).
+
+\subsection{Pieces}\label{ssec:pieces}
+Let $\gamma$ be a horizontal arc in $D_t\setminus\mathcal C$ and $0\le r\le t$. The islands of the time $r$ cut $\gamma$ into pieces, which are arcs in $D_t\setminus g^{-r}(\mathcal C)$ between islands. The images under $g^r$ of the pieces lie in $D_{t-r}\setminus\mathcal C$. A piece is \emph{trivial} if it can be deformed, in $D_r\setminus g^{-r}(\mathcal C)$, into the island where it starts. Only finitely many pieces are not trivial, because different islands have a positive distance.
+To compare widths of classes in different surfaces we measure them in the half plane. Let $Y$ be a domain with the covering $Q\colon\Hp\to Y$, and $\gamma$ a path in $Y$ between two holes, simple or not. It has a lift that begins at a mark $I$ and ends at a mark $J$. Let $\hat\W_Y(\gamma)$ be the width of all paths in $\Hp$ that begin at $I$ and end at $J$. It depends only on $Y$ and on the class of $\gamma$. (In Lean, \lean{pathWidth}; a path begins at a mark if it is eventually in every collar of the mark.)
+\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{pathWidth_le_of_cover}]\label{lem:pieces}
+\textup{(a)} If $Y'\subset Y$ are as in Corollary~\ref{cor:classes} and $\gamma$ is a path in $Y'$, then $\hat\W_{Y'}(\gamma)\le\hat\W_Y(\gamma)$.
+
+\textup{(b)} Let $g\colon Y'\to Y$ be a covering, and $\beta$ a path in $Y'$ between holes that $g$ maps into holes of $Y$. Then $\hat\W_{Y'}(\beta)\le\hat\W_Y(g\circ\beta)$.
+\end{lemma}
+\begin{proof}
+(a) The lift $j\colon\Hp\to\Hp$ of the inclusion is injective, and it takes paths from $I'$ to $J'$ to paths from $I$ to $J$ by Lemma~\ref{lem:collars}. (b) Take the coverings such that $g\circ Q'=Q$. Then a lift of $\beta$ is a lift of $g\circ\beta$, and paths that begin at a mark for $Q'$ begin at a mark for $Q$, since $g$ is continuous.
+\end{proof}
+There are at most $p2^r$ islands of the time $r$. So the lemma applies to pieces, with $Y'=D_t\setminus g^{-r}(\mathcal C)$ and $Y=D_{t-r}\setminus\mathcal C$. The image of a piece need not be simple; this is why $\hat\W$ is defined for all paths.
+\begin{lemma}[\stL]\label{lem:hatw}
+Let $Y$ be a bounded domain with $k\ge3$ holes with rings around them.
+
+\textup{(a)} The simple arcs of the class of $\gamma$ have width at most $\hat\W_Y(\gamma)$, and at least $\hat\W_Y(\gamma)-C$ if $\gamma$ is not trivial. For the lower bound simple closed arcs with ends on the holes suffice.
+
+\textup{(b)} The simple closed arcs that are not trivial and whose classes have $\hat\W_Y\le M$ have together width at most $27k(M+81\pi)$.
+
+\textup{(c)} If $n$ different classes that are not trivial have $\hat\W_Y>81\pi n+C$, then $n\le27k$. Here a loop and the reversed loop count as one.
+\end{lemma}
+\begin{proof}
+(a) The upper bound is Theorem~\ref{thm:push}. For the lower bound take the images of the half circles between $I$ and $J$, as in Theorem~\ref{thm:class}. The arcs of infinite length in a bounded domain have width $0$: use a small constant metric. A simple path of finite length converges at both ends, because the length of its part near an end tends to $0$; so it can be closed, and the points that are added do not matter for the width.
+
+(b) Among pairwise disjoint arcs of different classes that avoid one of the holes there are at most $7k+2k$, by Theorem~\ref{thm:linear}. By Corollary~\ref{cor:finite} all arcs, up to a family of width $9k\cdot81\pi$, are in $9k$ of the classes, and each of these has width at most $M$. Two holes always avoid one of three given holes, which gives the factor $3$.
+
+(c) By Theorem~\ref{thm:disjoint} the $n$ classes have pairwise disjoint simple closed representatives. Count them as in (b).
+\end{proof}
+{\sloppy In Lean: (a) is \lean{width_class_le} and \lean{HoledDomain.pathWidth_le}, (b) is \lean{HoledDomain.width_narrow_le}, (c) is \lean{HoledDomain.card_wide_le}.\par}
+
+\begin{lemma}[\stL{} \lean{exists_ringCov}]\label{lem:rings}
+Let $C$ be a compact connected set with connected complement, not a point, and $Y$ a bounded domain with $C\cap Y=\emptyset$ that contains all points near $C$ that are not in $C$. Then there is a ring in $Y$ around $C$, and the annular cover of $Y$ around $C$ is a strip of finite height. So there are marks over $C$ as in Theorem~\ref{thm:marks}.
+\end{lemma}
+\begin{proof}
+Let $a\in C$. In the coordinate $v=1/(z-a)$ the complement of $C$ with infinity is a domain $\Omega\ni0$. It is simply connected: every component of $C\setminus\{a\}$ comes near $a$, so every component of $\C\setminus\Omega$ is unbounded. The conformal map $G\colon\Dd\to\Omega$ with $G(0)=0$ gives the ring $w\mapsto a+1/G(e^{2\pi iw})$, $0<\Imm w<h$. Its logarithm at a point $c\in C$ changes by $-2\pi i$ along the ring. Suppose that the annular cover is the half plane, $P(w+1)=P(w)$. As $Y$ is bounded, $P(w)$ has a limit $y_0$ for $\Imm w\to\infty$. If $y_0\ne c$, the loops $P(x+iH)$, $0\le x\le1$, do not go around $c$ for large $H$. But they are homotopic in $Y$ to the ring or its reverse. So $y_0=c$ for all $c\in C$, and $C$ is a point.
+\end{proof}
+\begin{theorem}[Stable system, \stL; after~{\cite[Proposition 5.2]{Kahn06}}]\label{thm:stable}
+Let $M_0\ge(27p+1)81\pi+C$ and $M_{t+1}\ge54p(M_t+81\pi)+C$. For every $g$ as above, with $p\ge3$, there is $t_0\le27p$ such that the set $\mathcal A$ of the nontrivial classes with $\hat\W_{D_{t_0}\setminus\mathcal C}>M_{t_0}$ has these properties.
+\begin{enumerate}
+\item[(i)] It has at most $27p$ elements, and they are pairwise unlinked, with disjoint embedded perpendiculars.
+\item[(ii)] It is invariant in the sense of Section~\ref{ssec:settle}: every class of $\mathcal A$ contains a simple closed arc in $D_{t_0+1}\setminus\mathcal C$ such that each piece of it at the time $1$ is trivial, or its image is not trivial and belongs to a class of $\mathcal A$.
+\item[(iii)] The simple closed arcs in $D_{t_0}\setminus\mathcal C$ that are not trivial and do not belong to classes of $\mathcal A$ have width at most $27p(M_{t_0}+81\pi)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Kahn obtains an invariant diagram when two successive supports coincide in a decreasing sequence of diagrams with at most $3p$ arcs. Here we compare classes in different domains using the thresholds $M_t$ and the bound $27p$. We give the argument below. For comparison with the other formalization see~\cite{Kur26}.
+
+(i) and (iii) are Lemma~\ref{lem:hatw} and Theorem~\ref{thm:noncross}. Write $Y_t=D_t\setminus\mathcal C$.
+
+\emph{The time $t_0$.} We look for $t\le27p$ such that every nontrivial class of $Y_t$ with $\hat\W_{Y_t}>M_t$ contains a path in $Y_{t+1}$ with $\hat\W_{Y_{t+1}}>M_{t+1}$. Suppose that there is none. Then for every $t\le27p$ there is a path $\delta_t$ in $Y_t$ with $\hat\W_{Y_t}(\delta_t)>M_t$, and no path of its class in $Y_{t+1}$ has $\hat\W_{Y_{t+1}}>M_{t+1}$. Let $s<t$. The path $\delta_t$ is in $Y_{s+1}$, and by Lemma~\ref{lem:pieces}(a) $\hat\W_{Y_{s+1}}(\delta_t)\ge\hat\W_{Y_t}(\delta_t)>M_t\ge M_{s+1}$. So $\delta_t$ is not of the class of $\delta_s$. Hence the $27p+1$ classes of the $\delta_t$ are different, and in $Y_0$ all have width more than $M_0$. This contradicts Lemma~\ref{lem:hatw}(c).
+
+\emph{Good arcs.} Let $\alpha\in\mathcal A$, $t=t_0$. By the choice of $t$ there is a path $\delta$ of the class $\alpha$ in $Y_{t+1}$ with $\hat\W_{Y_{t+1}}(\delta)>M_{t+1}$. Suppose that every simple closed arc of the class of $\delta$ in $Y_{t+1}$ has a piece $\beta$ at the time $1$ that is not trivial and with $\hat\W_{Y_t}(g\circ\beta)\le M_t$. The pieces are simple closed arcs in $D_{t+1}\setminus g^{-1}(\mathcal C)$, a domain with at most $2p$ holes, and $\hat\W(\beta)\le M_t$ there by Lemma~\ref{lem:pieces}(b). By Lemma~\ref{lem:hatw}(b) they have width at most $54p(M_t+81\pi)$. With Lemma~\ref{lem:hatw}(a), $\hat\W_{Y_{t+1}}(\delta)\le54p(M_t+81\pi)+C\le M_{t+1}$, a contradiction.
+
+\emph{Images are not trivial.} Let the image of the piece $\beta$ be trivial (\stL{} \lean{trivial_of_image}). Then a lift of $\beta$ begins and ends at one mark $I$ for $Q$. The points of a small collar of $I$ are mapped by $Q'$ close to $g^{-1}(C_a)$, a finite union of islands; the image of the collar is connected, so it is close to one island. So $\beta$ begins and ends at this island, and a small collar of $I$ is in one collar for $Q'$, in which $\beta$ begins and ends. So $\beta$ is trivial.
+\end{proof}
+\begin{remark}
+In Lean the theorem is \lean{exists_stable_system}. It is proved for any decreasing sequence of domains $Y_t$ with $k$ holes, and coverings $f\colon Y'_t\to Y_t$ with $k'$ holes, for a continuous map $f$ of the plane, under these hypotheses: all holes have rings; from every point of $Y_s\setminus Y_t$ one can go to the boundary of $Y_s$ in this set; $Y_t$ contains the points of $Y_s$ near the holes; the holes of $Y'_t$ are the components of the preimages of the holes. For $f_c$, $c\in M$, $D_t=\{G_c<2^{-t}\}$, and at least three disjoint full continua $C_a\subset K_c$, not points, whose union is mapped into itself and contains $c$, these hypotheses are verified (\lean{exists_stable_system_green}): by Lemma~\ref{lem:rings}, because one can go to the boundary along a ray, and because the preimage of a full continuum consists of one full continuum or of two, according to whether it contains $c$ or not (\lean{exists_islands}). For a general quadratic-like map $g$ and discs $D_0$ the verification is the same, and has not been written in Lean. An earlier version of the proof used Lemma~\ref{lem:selfcross}; it is not needed.
+\end{remark}
+Invariance is a property of the classes. It can be applied any number of times, although an individual arc of $\alpha$ need not have good pieces at all times.
+\begin{lemma}[Good arcs, \stL{} \lean{width_bad_green}]\label{lem:good}
+Let $r\ge0$ and $t\ge t_0+r$. The simple closed arcs in $D_t\setminus\mathcal C$ that have a piece at the time $r$ that is not trivial and whose image does not belong to $\mathcal A$ have width at most $27p2^r(M_{t_0}+81\pi)$.
+\end{lemma}
+\begin{proof}
+There are at most $p2^r$ islands of the time $r$. The images of the pieces are in $D_{t-r}\subset D_{t_0}$. If the class of the image is trivial, the piece is trivial, as in the last proof. If it is not in $\mathcal A$, then $\hat\W_{D_{t-r}\setminus\mathcal C}\le\hat\W_{D_{t_0}\setminus\mathcal C}\le M_{t_0}$ for it, and $\hat\W\le M_{t_0}$ for the piece, by Lemma~\ref{lem:pieces}. Apply Lemma~\ref{lem:hatw}(b) to the pieces. (In Lean, for $f_c$ and $D_t=\{G_c<2^{-t}\}$, the images are compared with any bound $M$ in $D_{t-r}\setminus\mathcal C$.)
+\end{proof}
+We call the other arcs \emph{good at the time $r$}. The numbers $r$ below are at most $Lp$ with a constant $L$ that does not depend on $p$; the constants $C(p,r)$ are then $C(p,L)$, and the width $K$ is assumed to be much larger.
+
+\subsection{Vertical arcs}
+\begin{corollary}[\stL{} \lean{Nest.exists_stable_rays}]\label{cor:stablereach}
+Let $C_a$, $a\in\Z/p$, $p\ge3$, be the small Julia sets of a primitive level of $f_c$, and $t_0$, $\mathcal A$ as in Theorem~\ref{thm:stable}, for $D_t=\{G_c<2^{-t}\}$. The classes of $\mathcal A$ have pairwise disjoint embedded perpendiculars $\varepsilon_\alpha$ in $D_0\setminus\mathcal C$. The unbounded component of the complement of $\mathcal C\cup\bigcup_\alpha\varepsilon_\alpha$ has points of every $C_a$ in its closure.
+\end{corollary}
+\begin{proof}
+There are at most $27p$ classes in $\mathcal A$, and each has width more than $81\pi(27p+1)$. So by Theorem~\ref{thm:disjoint} they have pairwise disjoint simple closed representatives, and then disjoint embedded perpendiculars. By Theorem~\ref{thm:stable}(ii) the system is invariant. At a primitive level every $C_a$ is an island: for $a\ne0$ because $f_c$ is injective on the islands over $C_{a+1}$, and for $a=0$ because $f_c^{-1}(C_1)=C_0$. So Theorem~\ref{thm:reach} applies.
+\end{proof}
+\begin{lemma}[\stL{} \lean{exists_slide}, \lean{exists_rayTo}, \lean{Nest.exists_stable_rays}]\label{lem:rayto}
+Let $F$ be the union of the bushes and of finitely many disjoint embedded perpendiculars between them, $U$ the unbounded component of $\C\setminus F$, and let $C_a$ have a point in the closure of $U$. Then there is a ray in $U$ from $C_a$ to infinity, that is, a path $R\colon(0,1)\to U$ with $\dist(R(t),C_a)\to0$ for $t\to0$ and $|R(t)|\to\infty$ for $t\to1$.
+\end{lemma}
+\begin{proof}
+Take the coordinate of the annular cover in which a mark over $C_a$ is $(0,\infty)$. The preimage of the perpendiculars is a family of geodesics, pairwise disjoint and invariant under $z\mapsto lz$. None of them has both ends in $(0,\infty)$, since a perpendicular does not join a mark with itself, and none ends at $0$ or $\infty$. Let $z_0$ be over a point of $U$ near $C_a$, with $\Ree z_0>0$. For a geodesic with the ends $u,v$ put $h_{u,v}(z)=|z|^2-(u+v)\Ree z+uv$. Its sign tells the side of $z$. For a real point $x>0$ let $w(s)$, $0\le s\le1$, be the arc from $x$ to $z_0$ with $\Ree w(s)=(1-s)x+s\Ree z_0$ and $|w(s)|^2=(1-s)x^2+s|z_0|^2$. Then $h_{u,v}(w(s))=(1-s)h_{u,v}(x)+sh_{u,v}(z_0)$. So the arc does not meet the geodesic if $h_{u,v}(x)h_{u,v}(z_0)\ge0$. If no geodesic ends in $(0,\infty)$, this holds for all $x>0$. Otherwise let $x$ be the supremum of the positive ends of the geodesics with $h(z_0)>0$ that end in $(0,\infty)$. There are such geodesics, and also such with $h(z_0)<0$, because of the dilation. Since the geodesics do not cross, the positive ends of the second kind are at least those of the first kind. So $x$ has the property for all geodesics. The image of the arc is a path from $C_a$ to a point of $U$, which can be joined to infinity in $U$.
+\end{proof}
+No discreteness of the family is used in this proof, and the ray may end at the same point as an arc.
+
+In Lean the $C_a$ are any $k\ge3$ disjoint full continua in $K_c$, not points, that are permuted transitively, such that the one that is mapped onto the continuum with $c$ is its full preimage.
+
+\emph{At a primitive level} the rest of this section is not needed, except Lemma~\ref{lem:chain}: the walks are given by Theorem~\ref{thm:cutwalk}. What follows is for satellite levels.
+
+By Theorem~\ref{thm:vertical} there is a vertical arc at some bush that is disjoint from the perpendiculars of $\mathcal A$. By Theorem~\ref{thm:reach} there is one at every bush, if the level is primitive; for satellite levels this is an assumption, see Proposition~\ref{prop:blocked} and the text after it. We lift them along the cycle. After $p$ lifts take its next $p$ lifts, and for each $a$ let $v_a$ be the geodesic of $D_0\setminus\mathcal C$ in the class of the lift at $C_a$. So every $v_a$ is, up to homotopy, a lift of order at least $p$; the $v_a$ are disjoint from the perpendiculars of $\mathcal A$. They may be chosen pairwise disjoint: by Corollary~\ref{cor:outer} and the proof of Theorem~\ref{thm:settle} only the corner of $v_a$ between the perpendiculars at $C_a$ matters, and in the unbounded component of the complement of the bushes and the perpendiculars one can join the corners to $\partial D_0$ by disjoint arcs. Put
+\[\Omega_0=D_0\setminus\bigl(\mathcal C\cup\textstyle\bigcup_av_a\bigr).\]
+This is a disc without critical values of $g^r$. So $g^{-r}(\Omega_0)$ consists of $2^r$ discs, the \emph{tiles} of the time $r$, each mapped homeomorphically onto $\Omega_0$. A tile touches exactly one island of each label.
+\begin{lemma}[\stP]\label{lem:tiles}
+\textup{(a)} The tiles and the islands of the time $r$ are the vertices of a tree, in which a tile is joined with the $p$ islands that it touches.
+
+\textup{(b)} There is a steady side function $s$ such that for $a-b\in H$ the number $\visits_r(a,b)$ is the number of tiles on the path from $C_a$ to $C_b$ in this tree.
+\end{lemma}
+\begin{proof}
+(a) The graph is connected because $D_r$ is. It has $2^r$ tiles and $p2^r$ edges. The number of islands is $(p-1)2^r+1$: going from $r$ to $r+1$ each island has two preimages, except the one that contains the critical value; $N_{r+1}=2N_r-1$, $N_0=p$. So the number of vertices is $p2^r+1$, one more than the number of edges.
+
+(b) Let $E_k$ be the union of $C_1$, the lift by $g^k$ at $C_1$ of $v_{1+k}$, and the outside. It is steady by Corollary~\ref{cor:steady}. $g^{-1}(E_{r})$ is contained in the union of the islands of the time $r+1$ and the lifts of the arcs $v_a$. On each side of it $g$ is injective, and it maps the tiles and islands of the time $r+1$ to those of the time $r$, as a map of graphs. So the tree of the time $r+1$ consists of two copies of the tree of the time $r$ that are glued at the vertex $C_1$, which becomes $Z_0$. This is the recursion of Definition~\ref{def:visits}.
+\end{proof}
+\begin{lemma}[\stL{} \lean{Bridge.exists_chain}, \lean{exists_trail_arc}]\label{lem:chain}
+Let $\gamma$ be a simple closed arc between two bushes in $D_t\setminus\mathcal C$, $t\ge r$.
+
+\textup{(a)} The pieces of $\gamma$ at the time $r$ that are not trivial form a finite sequence: the first one starts at the island of the beginning of $\gamma$, each one starts at the island where the one before ends, and the last one ends at the island of the end of $\gamma$.
+
+\textup{(b)} Let $\beta$ be a piece whose image is in the class of a perpendicular $\varepsilon$. Then there is a lift $\tilde\varepsilon$ of $\varepsilon$ under $g^r$ that joins the same two islands as $\beta$.
+\end{lemma}
+\begin{proof}
+(a) Different islands have a positive distance, and by Lemma~\ref{lem:collars} a piece that stays close to the island where it starts and ends is trivial. So the pieces that are not trivial have a definite diameter, hence a definite length in the parameter of $\gamma$. Let $\gamma(z)$ be on the island $I$, and let $w$ be the largest number such that $\gamma$ visits no other island than $I$ in $[z,w]$. If $w$ is not the end, there is no visit immediately after $w$, since the other islands are at a positive distance; the next piece starts at $w$ and is not trivial, by the choice of $w$. Continue at its end.
+
+(b) A lift of $\beta$ to $\Hp$ goes from a mark $I$ to a mark $J$, for $Q'$ and for $Q=g^r\circ Q'$. The geodesic $\tilde\varepsilon_0$ over $\varepsilon$ between inner points of $I$ and $J$ is mapped by $Q'$ to a lift of $\varepsilon$. A small collar of $I$ is over a small neighbourhood of one island, as in the proof of Theorem~\ref{thm:stable}. Since $\beta$ begins in it, this is the island where $\beta$ starts.
+\end{proof}
+So every good arc at the time $r$ gives a walk in this tree: replace its pieces by the lifts of (b), which are disjoint from the lifts of the $v_a$; each of them goes through one tile.
+\begin{definition}
+Let $\gamma$ be a good arc at the time $r$, from $C_a$ to $C_b$. Its \emph{essential pieces} are found like this: take the last visit of the island of $C_a$ and the next piece; at the island where this piece ends take the last visit and the next piece; and so on, until the island of $C_b$ is reached.
+\end{definition}
+\begin{lemma}[\stL{} \lean{exists_essential} for walks, \stP]\label{lem:essential}
+The essential pieces start at different islands, and the islands and tiles on the path from $C_a$ to $C_b$ in the tree are among those that they pass. If $C_a$ and $C_b$ touch a common tile $\Omega$, all essential pieces are in $\Omega$.
+\end{lemma}
+\begin{proof}
+The first statement is clear. A walk in a tree passes all vertices of the path. If the path is $C_a,\Omega,C_b$, then the walk after the last visit of $C_a$ is in the component of the tree without $C_a$ that contains $C_b$, so the next tile is $\Omega$. If the next island $I$ is not that of $C_b$, the path from $I$ to $C_b$ is $I,\Omega,C_b$, and the argument is repeated.
+\end{proof}
+In Lean this is a statement on the walks of Theorem~\ref{thm:walk}: if $\visits_r(a,b)=1$, every walk from $C_a$ to $C_b$ contains a piece in the tile $\Omega$ from $C_a$ to $C_b$, or two pieces in $\Omega$ one after the other, the first of which starts at $C_a$ and ends at an island other than that of $C_b$. This is what the conservation law in Section~\ref{sec:dichotomy} needs.

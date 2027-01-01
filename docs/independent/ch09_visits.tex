@@ -1,0 +1,93 @@
+\section{Counting visits}\label{sec:visits}
+This section and the next one contain the new part of the argument for the position of the wide arcs. All of Section~\ref{sec:visits} is combinatorial, and formalized.
+
+\subsection{The setting}\label{ssec:bushes}
+Let $q$ be a period of a simple renormalization of $c$, and let $\mathcal C$ be the union of the small Julia sets of this period, a compact invariant set that contains the critical orbit. It has $p$ connected components $C_a$, $a\in\Z/p$, the \emph{bushes}, with $0\in C_0$ and $f_c(C_a)=C_{a+1}$. At a primitive level $p=q$ and the bushes are the small Julia sets; at a satellite level a bush consists of the petals that are joined with each other. We write $f=f_c$, and
+\[D_t=\{G_c<2^{-t}\},\qquad Y_t=D_t\setminus f^{-t}(\mathcal C),\qquad Y=Y_0 .\]
+Then $f^t\colon Y_t\to Y$ is a covering of degree $2^t$ (\stL{} \lean{isCoveringMapOn_compl_cycle}). The components of $f^{-t}(\mathcal C)$ are the \emph{islands} of the time $t$. The label of an island $I$ is the $j\in\Z/p$ with $f^t(I)=C_j$. The bush $C_a$ is contained in an island of the time $t$ with label $a+t$, and we denote it by $C_a$ too when it is only a question of the position. The critical value $c$ is in $C_1$, and the preimage $Z_0=f^{-1}(C_1)=C_0\cup(-C_0)$ is connected.
+
+Let $v_1$ be an arc from $C_1$ to $\partial D_0$ in $Y$. Then $f^{-1}(C_1\cup v_1)$ divides $D_1$ into two parts, which are mapped homeomorphically onto $D_0\setminus(C_1\cup v_1)$. For $a\ne0$ let $s(a)$ be the part that contains $C_a$. An arc $\gamma$ from $C_a$ to $C_b$, $a,b\ne0$, that does not cross $f^{-1}(v_1)$ and has $s(a)\ne s(b)$ has to visit $Z_0$. Its image consists of an arc from $C_{a+1}$ to $C_1$ and one from $C_1$ to $C_{b+1}$, to which the argument can be applied again. This leads to the following recursion.
+
+\subsection{The recursion}
+\begin{definition}[\lean{visits}]\label{def:visits}
+Let $s_0,s_1,\dots\colon\Z/p\to\{0,1\}$ be functions. Put $\visits_0(a,b)=1$ for $a\ne b$, $\visits_0(a,a)=0$, and
+\[\visits_{t+1}(a,b)=\begin{cases}\visits_t(a+1,1)+\visits_t(1,b+1)&\text{if }a\ne0,\ b\ne0,\ s_t(a)\ne s_t(b),\\\visits_t(a+1,b+1)&\text{otherwise.}\end{cases}\]
+The sequence is \emph{steady} if all $s_t$ are equal.
+\end{definition}
+The index $t$ of $s_t$ is the time that is left. One is to think of $\visits_t(a,b)$ as the number of pieces into which the islands of the time $t$ cut an arc from $C_a$ to $C_b$, at least. The functions $s_t$ are arbitrary here; nothing is assumed about their origin.
+\begin{theorem}[\stL{} \lean{treeDist_visits}]\label{thm:tree}
+For every $t$ the function $\visits_t$ is a metric on $\Z/p$ with values in $\{0,1,2,\dots\}$, and it satisfies the four-point condition
+\begin{equation}\label{eq:four}
+\visits_t(u,v)+\visits_t(w,x)\le\max\bigl(\visits_t(u,w)+\visits_t(v,x),\ \visits_t(u,x)+\visits_t(v,w)\bigr).
+\end{equation}
+\end{theorem}
+So $(\Z/p,\visits_t)$ embeds isometrically into a tree. No tree in the plane has been constructed.
+\begin{proof}
+Induction over $t$; $t=0$ is clear. Write $d=\visits_t$, $o=1$, and $a'=a+1$. As $0'=o$ and $d(o,o)=0$, we can put the bush $0$ on any side: for all $a,b$,
+\[\visits_{t+1}(a,b)=\begin{cases}d(a',o)+d(o,b')&s_t(a)\ne s_t(b),\\d(a',b')&s_t(a)=s_t(b).\end{cases}\]
+This is the metric of two copies of the space $(\Z/p,d)$ that are glued at the point $o$. Symmetry and positivity are clear. For \eqref{eq:four} there are these cases, up to symmetry. All four points on one side: this is the assumption. $\{u,v\}$ on one side, $\{w,x\}$ on the other: $d(u',v')+d(w',x')\le d(u',o)+d(o,v')+d(w',o)+d(o,x')$ by the triangle inequality. $\{u,w\}$ and $\{v,x\}$: the left side is equal to the second term on the right. $u$ alone: subtract $d(u',o)$ from both sides; what is left is \eqref{eq:four} for $o,v',w',x'$. The triangle inequality is \eqref{eq:four} with $w=x$.
+\end{proof}
+\begin{theorem}[The flower is a subgroup, \stL{} \lean{TreeDist.nextTo}]\label{thm:subgroup}
+Let $d$ be a metric on $\Z/p$ with positive integer values off the diagonal and with \eqref{eq:four}. Then
+\[G(d)=\{0\}\cup\{\delta:\ d(a,a+\delta)=1\text{ for all }a\}\]
+is a subgroup of $\Z/p$.
+\end{theorem}
+\begin{proof}
+We say that $u,w$ are joined off $x$ if $d(u,w)<d(u,x)+d(x,w)$. This relation is transitive for fixed $x$: let $d(u,v)<d(u,x)+d(x,v)$ and $d(v,w)<d(v,x)+d(x,w)$. By \eqref{eq:four},
+$d(u,w)+d(x,v)\le\max(d(u,x)+d(w,v),\,d(u,v)+d(x,w))<d(u,x)+d(x,w)+d(x,v)$ in both cases. If $d(a,b)=1$, then $a,b$ are joined off every third point.
+
+$G=G(d)$ is symmetric. Let $\delta,\varepsilon\in G\setminus\{0\}$ with $\delta+\varepsilon\ne0$, and let $a\in\Z/p$. We have to show $d(a,a+\delta+\varepsilon)=1$. As $d(a,a+\delta)=d(a+\delta,a+\delta+\varepsilon)=1$, it is enough that $a$ and $a+\delta+\varepsilon$ are joined off $x=a+\delta$; then $d(a,a+\delta+\varepsilon)<2$.
+
+If $\delta\ne\varepsilon$, go through $a+\varepsilon$: the pairs $(a,a+\varepsilon)$ and $(a+\varepsilon,a+\varepsilon+\delta)$ have distance $1$ and do not contain $x$. If $\delta=\varepsilon$, go around the orbit: $a+2\delta,a+3\delta,\dots,a+\operatorname{ord}(\delta)\delta=a$. These points are different from $x$, and neighbours have distance $1$.
+\end{proof}
+\begin{definition}
+For a steady sequence $s$ and $T_0\ge0$ let $G_{T_0}=G(\visits_{T_0})$. The cosets of $G_{T_0}$ are the \emph{flowers} of the time $T_0$.
+\end{definition}
+
+\subsection{Linear growth}
+\begin{theorem}[\stL{} \lean{visits_growth}]\label{thm:growth}
+Let the sequence be steady, $T_0,h\ge0$, and $b-a\notin G_{T_0}$. Then
+\[\visits_t(a,b)\ge h+1\qquad\text{for }t\ge h(T_0+p).\]
+\end{theorem}
+\begin{proof}
+We need four facts. \emph{(i)} $\visits_t(a,b)$ does not decrease with $t$. For $t=0$ this is positivity; the step is the recursion, since $s$ is steady. \emph{(ii)} $\visits_{t+1}(a,b)\ge\visits_t(a+1,b+1)$, by the triangle inequality. \emph{(iii)} There is an \emph{itinerary}: for $a\ne b$ and $m=\visits_{T_0}(a,b)$ there are labels $i_0=a+T_0,i_1,\dots,i_m=b+T_0$, consecutive ones different, with
+\begin{equation}\label{eq:itinerary}
+\sum_{k<m}\visits_t(i_k,i_{k+1})=\visits_{T_0+t}(a,b)\qquad\text{for all }t.
+\end{equation}
+This is proved by induction over $T_0$: if the first step of the recursion splits the pair, put the two itineraries one after the other. \emph{(iv)} If $\delta\notin G_{T_0}$, there is $y$ with $\visits_{T_0}(y,y+\delta)\ge2$.
+
+Now let $\delta=b-a\notin G_{T_0}$, and use induction over $h$. For $h=0$ the assertion is positivity. For the step take $y$ as in (iv) and the itinerary of $(y,y+\delta)$, with $m\ge2$ steps. The sum of the differences $i_{k+1}-i_k$ is $\delta$, and $G_{T_0}$ is a subgroup. So one of the steps has a difference that is not in $G_{T_0}$. At the time $t=h(T_0+p)$ it contributes at least $h+1$ to \eqref{eq:itinerary}, by induction, and another step contributes at least $1$. So $\visits_{T_0+t}(y,y+\delta)\ge h+2$. Let $0\le r<p$ with $a+r=y$. By (ii), $\visits_{T_0+t+r}(a,b)\ge\visits_{T_0+t}(y,y+\delta)\geq h+2$, and by (i) this holds from the time $(h+1)(T_0+p)$ on.
+\end{proof}
+\begin{example}[Steadiness is necessary]\label{ex:locked}
+Let $p=3$, let $C_1$ and $C_2$ be on different sides at the times that are not divisible by $3$, and on one side at the others. At the time $36$ one finds $\visits(a,a+1)=24,\,25,\,1$ for the three values of $a$. So a difference may grow for some pairs and not for others. An earlier version of this argument overlooked this. The example is a test in our repository (\texttt{scripts/tiles.py}).
+\end{example}
+\begin{remark}[Numerical test]
+For the external rays as vertical arcs, $s$ is determined by the angle $\theta_1$ of a ray that lands at $C_1$: $s(a)$ tells whether the angle $2^{a-1}\theta_1$ is between $\theta_1/2$ and $(\theta_1+1)/2$. For all $1964$ angles of exact periods $2$ to $10$ Theorems~\ref{thm:subgroup} and~\ref{thm:growth} were tested, before they were proved. The order of $G_{2p}$ was that of the last satellite step: $3$ for the rabbit, $1$ for the airplane, $2$ for the basilica tuned by the basilica.
+\end{remark}
+\begin{proposition}[\stL{} \lean{visits_congr}]\label{prop:congr}
+Let $H\subset\Z/p$ be a subgroup and $s$ a steady side function. Let $(s_t)$ be a sequence such that for all $t$ and $a,b\ne0$ with $a-b\in H$ one has $s_t(a)=s_t(b)$ if and only if $s(a)=s(b)$, and let $s(a)\ne s(b)$, $a-b\in H$, imply $a\in H$. Then the numbers $\visits_t(a,b)$ for $a-b\in H$ are the same for $(s_t)$ and for $s$.
+\end{proposition}
+\begin{proof}
+In the recursion for a pair with $a-b\in H$ the pairs $(a+1,1)$ and $(1,b+1)$ occur only if $s(a)\ne s(b)$. Then $a,b\in H$, and these pairs again have differences in $H$.
+\end{proof}
+So the names of the two sides may be exchanged at any time, and bushes of different cosets need not be compared.
+
+\subsection{Addresses, and the width}
+\begin{definition}[\lean{IsWalk}]\label{def:walk}
+An \emph{address} at the time $t$ is a sequence $(\sigma_1,\dots,\sigma_t;i,j)$ with $\sigma_k\in\{0,1\}$ and $i,j\in\Z/p$. \emph{Walks} from $a$ to $b$ are finite sequences of addresses, defined by recursion. At the time $0$: $(i_0,i_1),(i_1,i_2),\dots$ with $i_0=a$ and last label $b$. At the time $t+1$: take a walk $\omega$ at the time $t$ from $a+1$ to $b+1$ and put a side $\sigma$ in front of every address; the side may change only when $\omega$ is at the bush $C_1$. It is $s_t(a)$ at the beginning, if $a\ne0$, and $s_t(b)$ at the end, if $b\ne0$.
+\end{definition}
+\begin{theorem}[\stL{} \lean{exists_addresses}]\label{thm:addresses}
+For $a\ne b$ there are $m=\visits_t(a,b)$ pairs $(\sigma^{(k)},i_k)$, $\sigma^{(k)}\in\{0,1\}^t$, such that every walk from $a$ to $b$ at the time $t$ contains, in this order, addresses $(\sigma^{(k)};i_k,j_k)$ with $j_k\ne i_k$, $k=1,\dots,m$.
+\end{theorem}
+\begin{proof}
+At the time $0$ take the first step that leaves $a$. For the induction let $a,b\ne0$ and $s_t(a)\ne s_t(b)$. The image $\omega$ of a walk is at $C_1$ at some time, because the side changes. Until the first such visit the side is $s_t(a)$, and after the last one it is $s_t(b)$. These two parts of $\omega$ are walks from $a+1$ to $1$ and from $1$ to $b+1$. Take the pairs that exist for them by induction, with the sides $s_t(a)$ and $s_t(b)$ in front. In the other case one side $\sigma$ belongs to both ends. If the side changes, take the part before the first visit and the part after the last one; together they are a walk from $a+1$ to $b+1$, because one ends and the other begins at $C_1$. So there is a walk from $a+1$ to $b+1$ on the side $\sigma$ inside $\omega$.
+\end{proof}
+\begin{theorem}[\stL{} \lean{width_le_visits}, \lean{width_le_of_not_flower}]\label{thm:narrow}
+Let $\mathcal S(\sigma;i,j)$ be families of arcs, and let every arc of $\mathcal T$ contain disjoint arcs $S_1,S_2,\dots$ that belong to the families of the addresses of some walk from $a$ to $b$ at the time $t$. Suppose that $\W\bigl(\bigcup_{j\ne i}\mathcal S(\sigma;i,j)\bigr)\le m$ for all $\sigma$ and $i$. Then
+\[\W(\mathcal T)\le\frac m{\visits_t(a,b)} .\]
+So for a steady sequence, $b-a\notin G_{T_0}$ and $t=h(T_0+p)$ one has $\W(\mathcal T)\le m/(h+1)$.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{thm:addresses}, \ref{thm:many} and~\ref{thm:growth}.
+\end{proof}
+The number $m$ is the width of all pieces that leave one island with a prescribed sequence of sides. Up to homotopy these are lifts of the classes of arcs at one bush. So $m$ is bounded by the local width at a bush, and the degree $2^t$ of $f^t$ does not enter.

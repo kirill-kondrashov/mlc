@@ -33,7 +33,7 @@ with rays at repelling cycles (`finitely_renormalizable.md`) avoids the straight
 
 ## 3. The trial (2026-12-24)
 
-[`external_build.py`](external_build.py) compiles a part of external repositories against our Mathlib without writing into the project. For `QC.MRMT.Uniqueness` and `QC.MRMT.AnalyticDependence` with all they import (158 files, about 122 000 lines:
+[`external_build.py`](archive/external_build.py) compiles a part of external repositories against our Mathlib without writing into the project. For `QC.MRMT.Uniqueness` and `QC.MRMT.AnalyticDependence` with all they import (158 files, about 122 000 lines:
 46 of Carleson and 112 others), **without any port, in a run stopped at 80 s per file: 34 files compile, 14 fail, 110 wait for them.** The failing files have 1 to 13 errors each. The causes seen in Carleson: `enorm_*` is now `eNorm_*` in the classes
 (13 errors in `ToMathlib/ENorm.lean`), `instSupSetPFun` is gone, `WithTop` needs an import. How many errors the 110 waiting files have is not known.
 
@@ -70,7 +70,7 @@ with rays at repelling cycles (`finitely_renormalizable.md`) avoids the straight
 ```bash
 W=/home/kir/pers/mlc-external
 # the two checkouts with the branch port-v4.36.0: $W/nwd and $W/carleson (section 3a)
-J=9 T=600 taskset -c 1-19 python3 docs/plans/external_build.py $W NoWanderingDomains=nwd,Carleson=carleson \
+J=9 T=600 taskset -c 1-19 python3 docs/plans/archive/external_build.py $W NoWanderingDomains=nwd,Carleson=carleson \
   NoWanderingDomains.QC.MRMT.Uniqueness NoWanderingDomains.QC.MRMT.AnalyticDependence
 ```
 

@@ -1,0 +1,135 @@
+\section{A series test on the copies themselves}\label{sec:series}
+The following argument uses Lebesgue area and the planar isodiametric
+inequality. It needs no estimates for multipliers, conformal radii, or the
+sizes of hyperbolic components. We distinguish the estimate, which holds
+for every nested chain, from the growth required to apply it.
+
+\subsection{An integral and a product}
+Let $X_0\supset X_1\supset\cdots$ be compact plane sets. Write
+$d_n=\diam X_n$, $v_n=\area(X_n)$, $b=\pi/2$ and
+$A_n=\area(X_n\setminus X_{n+2})$. Take any numbers $\kappa_n\ge0$
+with $\kappa_n d_{n+1}^2\le A_n$. In particular, if $d_{n+1}>0$ we
+may always take $\kappa_n=A_n/d_{n+1}^2$. If a diameter vanishes, use
+zero weights thereafter. Set
+\[
+ P_0=1,\qquad P_N=\prod_{n=0}^{N-1}(1+\kappa_n/\pi).
+\]
+Here the areas are those of the sets whose diameters occur in the test.
+In the remark at the end of Section~\ref{sec:reduction} the larger closed
+parameter pieces were allowed instead. Their areas need not satisfy the
+upper bound used below for the diameters of the copies.
+
+\begin{theorem}[Product estimate, \stL]\label{thm:areaproduct}
+For every $N\ge0$,
+\[
+ d_N^2 P_N\le 2d_0^2 .
+\]
+In particular $\sum P_N^{-1/2}<\infty$ implies $\sum d_N<\infty$.
+\end{theorem}
+\begin{proof}
+Every point lies in at most two of the differences $X_n\setminus X_{n+2}$.
+Thus monotone convergence gives
+\[
+ \sum_{n\ge0}\kappa_n d_{n+1}^2\le
+ \int_{\C}\sum_{n\ge0}{\bf1}_{X_n\setminus X_{n+2}}(z)\,dA(z)
+ \le 2v_0.
+\]
+To obtain a rate, retain the two areas still available at each step.
+The isodiametric inequality gives $v_n\le \pi d_n^2/4$. Consequently
+\[
+ F_n=b d_n^2+v_n+v_{n+1},\qquad
+ b d_n^2\le F_n\le\pi d_n^2 .
+\]
+We have the exact cancellation
+\[
+ F_n-F_{n+1}=b(d_n^2-d_{n+1}^2)+A_n
+ \ge\kappa_n d_{n+1}^2\ge(\kappa_n/\pi)F_{n+1}.
+\]
+Thus $P_N F_N\le F_0$. The bounds on $F$ give the assertion and comparison
+with $\sqrt2\,d_0/\sqrt{P_N}$ gives the series test.
+\end{proof}
+
+\begin{corollary}[Polynomial growth, \stL]\label{cor:areapower}
+Suppose $a>0$ and $P_N\ge a(N+1)^4$ for every $N$.
+Then $\sum d_N<\infty$. For nested copies by rays at $c$ this gives
+local connectivity of $M$ at $c$.
+\end{corollary}
+\begin{proof}
+Compare $d_N$ with $\sqrt{2/a}\,d_0/(N+1)^2$. Convergence implies that
+the terms tend to zero. Arbitrarily small copies suffice by
+Lemma~\ref{lem:finitefrontier} and compactness of the nested closed pieces
+of each copy.
+\end{proof}
+For instance $\kappa_n\ge4\pi/(n+1)$ gives
+$P_N\ge(N+1)(N+2)(N+3)(N+4)/24$. The product test also allows long
+intervals of zero weights. For shrinking alone $P_N\to\infty$ suffices,
+even if the comparison series diverges.
+
+In Lean the finite estimate is \lean{diam_sq_mul_areaProduct_le}.
+The comparison with the series of reciprocal square roots is
+\lean{summable_diam_of_areaProduct}. The application to local connectivity
+is \lean{locallyConnectedAt_of_areaProduct}.
+
+\begin{theorem}[\stL{} \lean{boundedOrbitMLC_iff_summableCopies}]\label{thm:seriescriterion}
+MLC is equivalent to the following statement. For each parameter $c$ in
+the core there is a sequence of copies by rays $K_n$ at $c$ such that
+$\sum_n\diam K_n<\infty$. No nesting requirement is needed here.
+\end{theorem}
+\begin{proof}
+If $M$ is locally connected, Theorem~\ref{thm:necklace} gives a copy
+of diameter below $2^{-n}$ for each $n$, since arbitrarily large
+puzzle periods exist. Conversely the terms of a convergent series tend
+to zero. Apply \lean{locallyConnectedAt_of_summable_diam} in the core
+and the gap result of Section~\ref{sec:reduction} elsewhere.
+\end{proof}
+
+\subsection{The geometric question}
+For a nonsingleton chain take the maximal weights $A_n/d_{n+1}^2$.
+A sufficient condition for shrinking is
+\begin{equation}\label{eq:seriesgap}
+ \sup_N\sum_{n<N}\log\left(1+\frac{A_n}{\pi d_{n+1}^2}\right)=\infty .
+\end{equation}
+It suffices to find one such chain of copies by rays at each point
+of the core, or a singleton copy there.
+
+\paragraph{Positive limiting diameter forces convergence (\stP).}
+Let $X_\infty=\bigcap_{n\ge0}X_n$, $d_\infty=\diam X_\infty$
+and $v_\infty=\area(X_\infty)$. Suppose $d_\infty>0$. Then for every
+$N\ge0$,
+\[
+ \sum_{n\ge N}\frac{A_n}{d_{n+1}^2}
+ \le \frac{v_N+v_{N+1}-2v_\infty}{d_\infty^2}.
+\]
+\begin{proof}
+Nesting gives $d_{n+1}\ge d_\infty$ and $A_n=v_n-v_{n+2}$.
+For $m>N$ the areas telescope in two steps,
+\[
+ \sum_{n=N}^{m-1} A_n
+ =v_N+v_{N+1}-v_m-v_{m+1}.
+\]
+Since $v_0<\infty$, continuity of area from above gives
+$v_m\to v_\infty$. Divide by $d_\infty^2$ and let $m\to\infty$.
+\end{proof}
+In particular the sum from $N=0$ is at most $2v_0/d_\infty^2$,
+and the tail bound tends to zero. Since $\log(1+x)\le x$ for $x\ge0$,
+the supremum in \eqref{eq:seriesgap} is at most
+$2v_0/(\pi d_\infty^2)$ in this case.
+
+\paragraph{The missing implication.}
+Suppose local connectivity fails at a core parameter $c$.
+By the small-copy criterion all copies by rays at $c$ then have
+diameter at least some $\varepsilon>0$. For any nested chain of
+such copies, $d_\infty=\lim_n d_n\ge\varepsilon$.
+Indeed, pairs realizing $d_n$ have a subsequence converging in
+$X_0\times X_0$, and both limits lie in every $X_j$ by nesting
+and closedness. Thus the preceding convergence estimate applies
+to every such chain. To obtain a contradiction by this route we
+still need to deduce \eqref{eq:seriesgap} from the dynamics for
+at least one of these chains. Nesting and finite area alone cannot
+give that deduction.
+
+For example $X_n=[0,1]\times[-2^{-n},2^{-n}]$ are nested compact
+connected full sets with $d_n\ge1$. Here $A_n=3\cdot2^{-n-1}$, so
+the logarithmic sum is bounded by $3/\pi$. These rectangles are not
+claimed to be parameter copies. The example isolates the need for
+information about their dynamics.

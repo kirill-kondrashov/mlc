@@ -1,0 +1,800 @@
+\section{Keeping the primitive marking in parameter space}\label{sec:marked}
+
+\subsection{Hyperbolic diameter and the normalized return}
+Use the hyperbolic metric of curvature $-1$. If $X$ is a compact
+continuum in a simply connected proper plane domain $V$, then
+\begin{equation}\label{eq:capacitydiam}
+ \diam_V X\le \frac{\pi}{4}\capa(X,V).
+\end{equation}
+Indeed send two of its points to $i$ and $i e^d$ in $\Hp$, where
+$d$ is their distance. Every semicircle about zero of radius
+$1<r<e^d$ meets the image of $X$. Along it a test rises from
+zero to one and falls to zero, so the integral of the square of
+its angular derivative is at least $4/\pi$. Integrate against
+$dr/r$ and use conformal invariance.
+
+Write $P_j(c)=f_c^j(0)$ in this section, and set
+\[
+ \lambda_p(c)=\prod_{j=1}^{p-1}2P_j(c),\qquad
+ B_p(c)=\lambda_p(c)P_p(c).
+\]
+Thus $f_c^p(z)=P_p(c)+\lambda_p(c)z^2+O(z^4)$, and $B_p$ is
+the critical value in the coordinate $Z=\lambda_p(c)z$ when
+$\lambda_p(c)\ne0$.
+
+The polynomial $B_p$ forgets which return is being followed.
+We keep this information, and use a domain of bounded $B_p$
+only at the last step. We perturb a nearly connected return and
+test the hybrid class locally. The arguments below use
+Thurston uniqueness for the marking, the steady cut for the
+perturbation, and compactness in a strip of variable period.
+We specify the analytic inputs from \cite{Lyu99}.
+All periods in this section are at least three. There is
+no assertion that the neighbourhood in the analytic extension
+theorem of \cite[\S5.3]{Lyu99} is uniform in the period.
+Instead, we first obtain a neighbourhood of fixed size in
+normalized dynamical coordinates. The parameter neighbourhoods
+in the proof are allowed to shrink. The distinction is important
+when using the local equations in Section~\ref{ssec:hybridcharts}.
+
+\subsection{A finite marking}
+Write $z_i=f_c^i(0)$ and $A=\lambda_p(c)$. A return domain
+will mean discs $U\Subset V\subset\{|z|<8\}$ with $0,z_p\in U$,
+$f_c^p:U\to V$ proper of degree two, and the $f_c^i(U)$,
+$0<i<p$, pairwise disjoint, contained in $\{|z|<8\}$ and
+disjoint from $V$. We allow disconnected filled sets.
+Continuity of these domains locally means kernel continuity
+with the indicated orbit points as base points. In particular
+each compact subset of the initial target persists locally.
+Choose an orientation preserving homeomorphism $\pi$ supported
+in $V$ taking $z_p$ to zero. The branched map
+\[
+                   \pi\circ f_c
+\]
+has critical cycle $0,z_1,\ldots,z_{p-1}$ of exact period $p$
+and fixes infinity. Use its Thurston equivalence class with
+these labels as marking. Two choices of $\pi$ differ on the
+left by a disc homeomorphism fixing zero and the boundary,
+isotopic to the identity relative to them by the Alexander
+trick. Hence the marking is unchanged. The same holds for
+two targets containing a common disc about $0,z_p$.
+
+\begin{lemma}[Identification by the marking, \stP{} using \stD{} inputs]\label{lem:markid}
+The marking is locally constant in a continuous family of return
+domains. For a primitive copy $N$ of center $a$ it equals the
+class of $f_a$ at every connected return of that copy. Two
+connected returns of period $p$ with the same marking and the
+same straightening occur at the same parameter.
+\end{lemma}
+\begin{proof}
+At $c_0$ choose the support in a compact subdisc of the
+target, containing $0,z_p$ in its interior. It still works on
+a small parameter disc: first move the new $z_p$ to its old
+position by a continuous family of homeomorphisms in the
+subdisc, then use the original push. The intermediate marked
+points stay distinct and outside this support by shrinking the
+parameter disc. Conjugate by a continuous motion of the
+labels, supported in disjoint neighbourhoods of the nonzero
+finite marks and fixing zero and infinity. This gives a
+family $P_c$ with fixed action on the fixed marked set and
+fixed critical values, the first mark after zero and infinity.
+Their entire inverse image is $\{0,\infty\}$. On the twice
+punctured source lift $P_c$ through $P_{c_0}$ starting with
+the identity along the parameter radii. The lift is a
+homeomorphism: it is a proper local homeomorphism by the
+covering charts and properness of $P_c$, of degree $2/2$.
+It extends across the two ends, continuously in the parameter
+by the unique preimages there. The other labels stay fixed
+because they move in discrete fibers. This is the required
+source isotopy relative to the marks. Working on the small
+parameter disc avoids assuming local path connectedness of
+the set of parameters admitting the original return.
+
+We use the simple renormalization and tuning theorem
+\cite[\S\S5.1--5.3]{Lyu99}, \cite[\S\S2.2.3--2.2.5]{DL23}
+and uniqueness at a given period \cite[Theorem 7.1]{McM94}.
+For a primitive copy the renormalization germ exists also at
+the root, and locally is the continued restricted iterate.
+Deep restrictions have disjoint intermediate images missing
+the target, by disjointness of the little filled sets and
+compactness. They can be continued locally with a fixed
+target, pulling back its analytic boundary. At points of the
+copy the continued germ is the renormalization there by the
+local analytic extension of \cite[\S5.3]{Lyu99}, applied to
+this representative. This only asserts persistence on the
+copy; it says nothing about connectedness off it. Two
+targets for this germ contain a common disc neighbourhood of
+its full filled set. Thus the marking is locally constant on
+the connected copy, hence is the one at the center. Conversely
+a connected return with the indicated disjointness is a simple
+primitive renormalization and belongs to its tuned copy.
+If two centers have equivalent markings they are M\"obius
+conjugate by \cite[Theorem 1]{DH93}: the orbifold has $p+1$
+punctures from the two periodic critical orbits, $p\ge3$.
+The fixed critical point and the other critical point force
+the conjugacy to fix infinity and zero; monicity makes it the
+identity. Now use injectivity of straightening on the copy.
+\end{proof}
+
+\subsection{A small change of the first step}\label{ssec:smallchange}
+Here and in the next subsection we argue along sequences; the
+periods may vary. At each term take return domains $U,V$ for
+$f_c$ as defined above. Put $D=\{|z|<8\}$. Consider smooth orientation
+preserving diffeomorphisms $\phi$ supported in $U$, fixing zero,
+with maximal dilatations tending to one, and put $F=f_c\circ\phi$.
+Suppose $F^{-1}D\Subset D$, and $F$ has a cycle of disjoint full
+nondegenerate continua $K_i$ with $0,z_p\in K_0\subset U$,
+$F(K_i)=K_{i+1}$, $F^{-1}K_1=K_0$, and $F$ holomorphic near
+the cycle, of degree two at the critical step and one on the
+other members. Assume $\bigcup K_i\subset\{|z|\le 6\}$.
+Require the marking to be that of a primitive center $a$.
+Let $w_i$ now refer to $D\setminus\bigcup K_j$.
+
+\begin{lemma}[Stability for finitely many turns, \stP{} using \stD{} inputs]\label{lem:finiteperturb}
+There is an absolute upper bound for $\limsup\max w_i$ under
+these assumptions.
+\end{lemma}
+\begin{proof}
+Pass to a sequence with $w=\max_i w_i\to\infty$ and fix
+$h=1000$, $L=2h+3$, $N=Lp$ and $d=2^L$. Every orbit
+segment of length $N$ has at most $L$ visits to $U$: after
+each visit the next $p-1$ images miss $U$, since $\phi(U)=U$.
+Put $\kappa=K(\phi)^L=1+o(1)$. We use this bound for a
+whole iterate, including for the maps between unmarked
+and marked surfaces below. In particular the bound for
+the first $p$ steps is $K(\phi)$, even for unbounded $p$.
+
+\emph{The tower.}
+Use $D_t=F^{-t}D$ with the complex structure pulled back
+from $D$ by $F^t$, denoted by $J_t$. Each domain is a disc:
+at every step the critical value is inside and the pullback
+is by a quadratic polynomial followed in inverse order by a
+homeomorphism. The structure extends over a critical point
+of $F^t$: factor off the initial local diffeomorphism up to
+the first visit to zero, after which the remaining finite
+composition is holomorphic nearby. Thus the identity from
+the plane to $(D_t,J_t)$ is smooth and $\kappa$-quasiconformal
+for $t\le N$. Each step to $(D_{t-1},J_{t-1})$ is holomorphic.
+The discs and critical values needed in the count persist:
+for $1\le i\le p$ one has $F^i(0)=z_i$, and all later critical
+orbit points of index $i$ are in $K_{i\bmod p}$. Thus there
+are at most $L$ distinct critical values in any enlarged cycle
+disc for $F^{Lp}$, and the product of the local degrees along
+an inverse component is at most $2^L$. These are the two
+bounds used in passing to the normal closure.
+In the planar structure $w_i\le (1+o(1))d_{i,t} w_{i+t}$
+for $0\le t\le p$, by inclusion of the annular cover from the
+smaller surface as in Lemma~\ref{lem:widths}(a), with
+$d_{i,t}\le2$ the degree along the orbit. In fact the cover at
+$K_i$ of $D_t\setminus F^{-t}(\bigcup K_j)$ has width
+$d_{i,t}w_{i+t}$ in $J_t$ by the covering to the base.
+In the plane its width is at most $K(\phi)$ times this number
+and at least $w_i$: inclusion induces a holomorphic map of
+annular covers of winding one, to which the strip comparison
+of Lemma~\ref{lem:compare} applies. Thus
+$w_i\ge(1-o(1))\max w_j/2$.
+Use the tower form of Theorem~\ref{thm:onestep} with the
+original half collars at the target. The round annulus of
+radii six and eight gives $\capa(\bigcup K_i,D)=O(1)$.
+Each step between successive discs is proper of degree two,
+and on the chosen inverse components the degrees multiply
+to at most $d$. In the notation of that proof the two sums,
+of energies and hyperbolic areas, are $O(d(pw+1))$ and
+$O(d(N+1))$ respectively. All changes of variables in these
+two sums are conformal off the critical points. Returning
+to the plane just once costs at most $\kappa$, so
+\[
+ \sum_i\capa(K_i,D_{Lp})=O_L(p\sqrt{1+\max w_i})
+\]
+in the planar structure. The loss to the outer boundary in
+\eqref{eq:massreserve} is now $O(1)$ by the same round annulus
+test. Thus the canonical mass in
+\eqref{eq:massreserve} is at least $(1/4-o(1))pw$, and
+leaving $D_N$ costs $o(pw)$.
+
+\emph{Accounting for distortion.}
+Keep the canonical foliation in the original plane. In
+$(D_N,J_N)$ and on its holomorphic normal cover we have
+\[
+ \int\left(\int_{\gamma_x}\rho\,|dz|_{J_N}\right)^2dx
+ \le\kappa\int_{\bigcup\gamma_x}\rho^2\,dA_{J_N},
+\]
+using the lifted metric upstairs. In a conformal coordinate
+$z=z(x,y)$ use Cauchy--Schwarz on the vertical segment and
+$|z_y|^2\le\kappa|\det Dz|$; the height is at most one.
+Lifting the paths adds copies to both integrals, without
+changing this pointwise inequality.
+
+Choose the collar factors in Section~\ref{ssec:finitecuts}
+below $3/2$ in the $J_s$ structures, using lifts of the
+base collar changes. The inverse boundaries are smooth and
+all crossings used there are transverse outside a null family.
+At full depth the covering to $D$ and its normal closure
+are holomorphic. Thus the factor in the failed-passage mass
+bound of Lemma~\ref{lem:shortprefix} is at most $3\kappa/2$
+in place of two. The repeated-letter bound only changes by
+a bounded factor. In Lemma~\ref{lem:initialfiber} the flat
+coordinates on the cover have dilatation at most $\kappa<2$,
+so both the buffer cost and the multiplicity $2de$ are
+unchanged. In the last display of the proof of
+Lemma~\ref{lem:manydiscs} multiply the right side by $\kappa$.
+In particular we can fix $m$ before taking the limit, using
+$2Cd/m<\epsilon$.
+
+At intermediate time $t$ the covering takes $(X_t,J_N)$
+to $(Y_t^*,J_{N-t})$. After undoing the collars there is
+just one further comparison, of the latter structure with
+the planar one before inclusion into $D\setminus\bigcup K_i$.
+For a selected passage of a word of mass $M'$ and projected
+class of full width $W'$ in this last surface, we obtain
+\[
+                 M'\le\kappa\,(3/2)\,\kappa W'<2W'
+\]
+eventually for $W'>0$. The same bound holds for the mass
+using any one prescribed lift. In particular the test for
+membership in $S$ and \eqref{eq:addresscost} still apply.
+There is no product of $p$ collar or inclusion factors:
+all times are read from the same trimmed paths.
+
+\emph{The marking.} The access proof
+and the side induction concern a branched double cover with a
+single finite critical value, not its derivatives. In the
+source take the two sides to be the $\phi^{-1}$ images of the
+quadratic sides. The two sheets are interchanged by
+$\phi^{-1}(-\phi)$, so the uniqueness argument of
+Lemma~\ref{lem:unique} still works. It remains to exclude a
+periodic lift between different primary sets, the only use
+of Lemma~\ref{lem:ownlift}.
+
+Choose $\pi$ supported in an arbitrarily small disc neighbourhood
+of $K_0$ in $U$. Then $\pi F$ has the same marking as $\pi f_c$,
+since $\phi$ is isotopic to the identity rel the marked orbit
+inside $U$. Replace each hole by its one marked point for
+purposes of proper arc classes. This is a bijection: a small
+disc neighbourhood minus the full continuum is a collar,
+as is the same disc minus its mark. A lift of a class between
+primary ends for $F$ becomes a lift for $\pi F$ after this
+replacement. Indeed truncate representatives outside small
+disc neighbourhoods of the target sets and join their ends to
+the marks inside the discs. The inverse components around the
+respective source sets are discs containing just their one
+mark; $\pi$ can be supported inside the chosen target disc at
+zero. Thus the outside lifts agree and the end choices are
+immaterial. More precisely, the relation between a target
+class and its possible source classes is unchanged by moving
+the target ends on the boundary circles: lift the moving
+ends along the covering circles. A finite chain of such
+relations is realized by successive lifts of one representative,
+since a homotopy to the next prescribed representative lifts
+with sliding ends as well. A periodic lift would
+therefore transport by Thurston equivalence to one for $f_a$
+relative to its critical cycle: the two homeomorphisms of
+the equivalence give the same map on arc classes by their
+relative isotopy. At $a$ use the actual disjoint little filled
+Julia sets of the primitive return. Each contains its one
+marked point. The same collar bijection commutes with taking
+all lifts between primary ends in both directions: take a
+representative outside the target discs, lift it, then extend
+its two ends inside the indicated inverse discs. Over the
+critical value both choices end in the same primary disc;
+we keep both, rather than selecting one by its endpoint.
+For an iterated lift between primaries every intermediate
+image also has primary ends. Thus a periodic lift on the
+punctured plane would give one between these filled sets
+(the outer end may be truncated at an equipotential). This contradicts
+Lemma~\ref{lem:ownlift} for $f_a$.
+
+With $\epsilon=1/1000$ the discarded mass is at most
+$(4\epsilon+o(1))pw$. The two walk estimates therefore give
+\[
+ \tfrac14-4\epsilon\le 5(9/(h+1)+4\epsilon)
+\]
+in the limit, a contradiction. A diagonal
+choice from sequences with arbitrarily large limit superior
+gives the absolute bound.
+\end{proof}
+
+The extension to the pulled-back structures matters here.
+A bound just for holomorphic polynomials in the original
+structure would not suffice here: the construction in
+Lemma~\ref{lem:closegerm} changes the first step off the copy.
+
+\subsection{A uniform neighbourhood for the polynomial}\label{ssec:uniformreturn}
+Suppose also that $\supp\phi$ lies at distance
+$o(\diam K_0)$ from $K_0$, meaning that the supremum of
+these distances is $o(\diam K_0)$. This includes $\phi={\rm id}$.
+We need control in the coordinate $Z=Az$, in which the
+\emph{polynomial} return is
+\[
+             R_c(Z)=A f_c^p(Z/A)=B_p(c)+Z^2+O(Z^4).
+\]
+
+\begin{lemma}[Recovery in the original coordinate, \stP{} using \stD{} inputs]\label{lem:recovery}
+Along any such sequence, eventually the polynomial has return
+domains $U_*,V_*$ of the same marking. In the $Z$ coordinate
+the sources contain the closed $\delta$-neighbourhood of $AK_0$
+for an absolute $\delta>0$. The pairs have subsequences converging
+in Riemann coordinates to nondegenerate quadratic-like pairs,
+with $R_c$ converging locally uniformly on the limiting source.
+The normalized sets $AK_0$ have diameter bounded above and
+away from zero.
+\end{lemma}
+\begin{proof}
+Write $P_i=\pi w_i$ for the circumference in the strip
+$0<\Imm z<\pi$, with the lower line at $K_i$. Choose a fixed
+$\eta>0$ so small that $t=\eta P_0\le\pi/8$, using
+Lemma~\ref{lem:finiteperturb}. Let $V_*$ be the disc cut
+off by height $t$ at $K_0$, and pull it back along the cycle
+under $F$ for $k=1,\ldots,p$ steps. We verify that all the
+pullbacks stay inside their respective half collars and the
+last stays below $(1-\nu)t$ at $K_0$, for an absolute $\nu>0$.
+
+In fact lift the inverse of $F^k$ on the universal strip at
+$K_0$, along $K_{-k}$, then lift the inclusion of the punctured
+preimage surface into $D\setminus\bigcup K_i$. As in
+Lemma~\ref{lem:nested}, this gives a map $J$ into the strip at
+$K_{-k}$, with
+\[
+      J(z+d_kP_0)=J(z)+P_{-k},\qquad
+      d_k=\begin{cases}1,&k<p,\\2,&k=p.\end{cases}
+\]
+Indeed the forward itinerary from $K_{-k}$ to $K_0$ uses the
+critical step from $K_0$ to $K_1$ only for $k=p$. A loop on
+the target collar traversed $d_k$ times therefore lifts to
+one loop on the source collar. Its inclusion winds once
+around $K_{-k}$. The map approaches the bottom edge at
+the bottom. It factors as $H\circ q$, where $H$ is holomorphic
+and $q$ is a $(1+o(1))$-quasiconformal homeomorphism of strips
+of height $\pi$ preserving the ends and bottom. Indeed use the
+original complex structure on the inverse surface to uniformize
+its universal cover, taking the selected boundary interval to
+the bottom. The lifted inverse covering is $q$, and the lift of
+inclusion is $H$. In these coordinates
+$q(z+d_kP_0)=q(z)+P'$ and $H(z+P')=H(z)+P_{-k}$.
+
+Uniformly for $0\le y\le t$,
+\[
+       P'/(d_kP_0)=1+o(1),\qquad \Imm q(x+iy)=y+o(t).
+\]
+The first assertion is cylinder modulus distortion. For the
+second reflect $q$ successively in the boundary lines. This
+gives a plane homeomorphism of the same dilatation. Translate
+its real value at zero to zero and use $d_kP_0$ and $P'$ as
+source and target units. The maps fix $0,1,\infty$, hence
+converge uniformly on compacta to the identity by quasiconformal
+compactness \cite{Ahl66}. Periodicity reduces $x$ to one period.
+In the source units the rectangle to check is contained in
+$[0,1]+i[0,\eta]$, and $P'/t$ stays bounded. This proves
+the uniform error even if $P_0\to0$ or the chosen $k$ varies.
+
+Now $v(z)=\Imm z-\Imm H(z)$ is nonnegative by the maximum
+principle on the periodic strip (the lower boundary value is
+zero). By Cauchy--Riemann its mean at height $y$ equals
+$(1-P_{-k}/P')y$. For $k=p$ this is at least $y/3$ eventually.
+At heights between $t/2$ and $2t$ the Harnack inequality along
+one period bounds $v$ below by a fixed positive multiple of
+$y$, since $P'/t$ is bounded and $2t\le\pi/4$. Below $t/2$
+use $\Imm H\le y$. Thus the maximum height at $k=p$ is at
+most $\max(t/2,(1-\nu_0)(t+o(t)))$ for some fixed $\nu_0>0$.
+For $k<p$ the bound $t+o(t)<\pi/2$ alone suffices. The inverse
+component over $V_*$ is a disc: the only possible critical
+value there is the one on $K_0$ at time $p$, and the
+corresponding branch on our component has degree two.
+Equivalently pull back one step at a time, using that every
+critical value of $F^k$ is among $z_1,\ldots,z_k$.
+Its part outside $K_{-k}$ is precisely the component covering
+$V_*\setminus K_0$, since the local degree on $K_{-k}$ already
+exhausts $d_k$. This proves the two pullback assertions.
+
+Write $U_*$ for the last pullback. The intermediate discs and
+$V_*$ are disjoint by the disjoint half collars. Moreover
+\[
+ \modu(V_*\setminus K_0)=\eta,\quad
+ \modu(U_*\setminus K_0)=(1+o(1))\eta/2,\quad
+ \modu(V_*\setminus\overline{U_*})\ge\nu\eta .
+\]
+The middle assertion uses the degree-two annular covering in
+the pulled-back structure. The first two moduli imply for
+either disc that the conformal radius at any point of $K_0$
+is comparable to $\diam K_0$. For the lower bound use
+\eqref{eq:capacitydiam} and Koebe growth. For the upper bound
+use the quarter disc and compare with the round ring outside
+the disc of radius $\diam K_0$ about that point, when it fits.
+In particular the support of $\phi$ lies compactly in $U_*$
+eventually. Hence $\phi(U_*)=U_*$ and the intermediate discs
+miss the support. It follows that $f_c^p:U_*\to V_*$ is proper
+of degree two with the same intermediate discs. The old and
+new targets contain a common disc neighbourhood of $K_0$,
+so the marking agrees.
+
+Map the unit disc to $AU_*,AV_*$ by $\psi,\varphi$ centered
+respectively at $0,B_p(c)$. Choose the rotations so that
+\begin{equation}\label{eq:normalizedpair}
+              R_c(\psi(z))=\varphi(z^2).
+\end{equation}
+This is the degree-two disc map with a double zero after
+uniformization. Thus $|\psi'(0)|^2=|\varphi'(0)|$. Both radii
+are comparable to $\diam(AK_0)$, so all three quantities are
+bounded above and away from zero. The quarter theorem at every
+point of $AK_0$ gives the stated neighbourhood. Also
+$|B_p(c)|\le\diam(AK_0)$. The two univalent families are normal
+with nonconstant limits. The sources stay in
+$\varphi(\{|z|\le\theta\})$ for a uniform $\theta<1$ by
+\eqref{eq:capacitydiam} applied to $\overline{U_*}$ in $V_*$.
+The limiting pair therefore has compact inclusion, and
+\eqref{eq:normalizedpair} and convergence of the inverse maps
+on compacta give the asserted convergence.
+\end{proof}
+
+\subsection{Closing up a limiting germ}\label{ssec:closegerm}
+We need the same conclusion when a limiting return is connected
+but the sequence is taken off the copy. Suppose we have marked
+return domains $U_j,V_j$ and convergence of $R_{c_j}$ to $g$
+uniformly on a fixed neighbourhood of the connected filled set
+$K(g)$ of a quadratic-like restriction, with $g(0)=B\ne0$,
+$g''(0)=2$. Assume the neighbourhood is contained in $A_jU_j$
+and can be decreased. We use only even maps. In particular
+$B_j=B_{p_j}(c_j)\to B$. Suppose the markings are those of the
+specified primitive centers.
+
+\begin{lemma}[Return near a connected limit, \stP{} using \stD{} inputs]\label{lem:closegerm}
+There are new marked return domains as in Lemma~\ref{lem:recovery}
+whose normalized sources eventually contain the closed
+$\delta/2$-neighbourhood of $K(g)$. On taking a subsequence the
+limiting pair represents the germ of $g$ near $K(g)$ and has
+the same filled set.
+\end{lemma}
+\begin{proof}
+Put $s_j=B_j/B$. In the coordinate $Z=s_j\zeta$ the maps
+$s_j^{-1}R_{c_j}(s_j\zeta)$ have critical value $B$ and tend
+to $g$. Near $K(g)$ write them as $h_j(\zeta^2)$ and
+$g=h(\zeta^2)$. We can use a symmetric neighbourhood: a
+degree-two source through zero for an even map is symmetric
+and its only identifications are opposite points. This follows
+also by continuing the nonidentity sheet involution, which
+is negation near zero. On a smaller fixed neighbourhood of
+$K(g)^2=\{z^2:z\in K(g)\}$ the $h_j$ are univalent, and
+$h_j^{-1}h$ exists and tends to the identity by local inversion
+and compactness. It fixes zero. Thus
+\[
+   \zeta\longmapsto
+   \zeta\sqrt{(h_j^{-1}h)(\zeta^2)/\zeta^2}
+\]
+is holomorphic and tends to the identity in $C^1$ near $K(g)$,
+using the removable value and the root near one. It makes
+the return exactly $g$ by precomposition. Cut off its
+difference from the identity smoothly in that neighbourhood.
+By a diagonal choice the supports shrink to $K(g)$ and the
+$C^1$ errors still tend to zero: use each fixed cutoff until
+the next one gives error below the next prescribed tolerance.
+The resulting maps are diffeomorphisms, by the Lipschitz
+bound on the differences.
+
+Conjugate back to the dynamical plane to get $\phi_j$ supported
+in $U_j$. Put $K_0=s_jK(g)/A_j$, and take its forward images
+under $F=f_{c_j}\circ\phi_j$. The next $p_j-1$ steps avoid
+$U_j$, so $F^{p_j}$ agrees with the rescaled $g$ near $K_0$.
+The intermediate sets are disjoint and full: on $f_{c_j}(U_j)$
+the remaining iterate is univalent onto $V_j$, so they are
+inverse images of $K_0$ by univalent branches there. The first
+step exhausts degree two. We have $0,z_{p_j}\in K_0$ and
+$K_0\subset U_j$; the support condition of
+Lemma~\ref{lem:recovery} follows from the scaling. Also
+$|c_j|<4$ since $c_j,c_j^2+c_j\in D$. The displacement by
+$\phi_j$ is $o(1)$ in the original plane since $K_0\subset D$.
+Thus $F^{-1}D$ lies in the disc of radius five eventually,
+and so does the cycle. All assumptions of the lemma hold.
+
+It follows that $s_j K(g)$ has the indicated uniform collar
+in the new normalized source. The limit contains the smaller
+closed neighbourhood by kernel convergence. The limiting map
+agrees with $g$ near $K(g)$ by the two convergences. Pull a
+restriction of $g$ back until it is contained there. This gives
+a common quadratic-like restriction, hence the same
+filled set by \cite[Proposition 3.1]{Lyu99}. In particular the
+component of the intersection of the sources containing zero
+maps over zero: it contains the preimages of zero in $K(g)$.
+Equality of Taylor series at zero alone would not justify
+identifying the two markings.
+\end{proof}
+
+\subsection{Local equations and a uniform comparison}\label{ssec:hybridcharts}
+We use the following facts from \cite[Theorems 4.11, 4.13,
+Lemma 4.17 and Lemma 5.3]{Lyu99}. A hybrid class consists of
+germs with the same straightening. Straightening is continuous
+on the connectedness locus. Near a normalized connected germ,
+on a sufficiently small Banach slice, its hybrid class has a
+holomorphic defining submersion $\Psi$. The restriction of
+the renormalization operator to the quadratic family is
+transverse to the class at a primitive renormalization. Here
+the Banach slice uses the uniform norm on the closure of a
+Jordan disc $W$ about the filled set, with functions holomorphic
+inside, critical at zero and with quadratic coefficient one.
+One may use arbitrarily deep analytic return domains for $W$.
+We recall two details of this use of the foliation.
+
+First, take a deep restriction with analytic target $Q\Subset W$,
+source $Q'\Subset Q$, and $0,g(0)\in Q'$. It continues over
+the same target for functions close on $\overline W$: on a
+slightly larger source the argument principle counts two
+preimages of every point of $\overline Q$, and the inverse
+boundary varies by local inversion. The branch at zero joins
+the two sheets. This defines the germ used in the equation.
+The local plaque through $g$ is the whole class there after
+shrinking. Indeed the graphs in the foliation box of
+\cite[Lemma 4.17]{Lyu99} are defined over a common ball and
+have bounded slopes. Other plaques of the same class approaching
+$g$ would meet a fixed transverse line in points of that class
+accumulating at $g$, contrary to the local submanifold property
+of \cite[Theorem 4.11]{Lyu99}.
+
+Second, suppose two limiting maps agree on a neighbourhood of
+their common filled set and have class $y$. Compare both
+equations with one on a smaller common slice. The equation
+there composed with restriction has nonzero differential:
+polynomials with the required vanishing linear and quadratic
+terms in the tangent space are dense on the smaller analytic
+Jordan disc, by polynomial approximation and Cauchy's formula.
+The continued restriction on this disc can be taken strictly
+inside each of the original ones. To check equality of zero
+sets, the filled set of the larger restriction stays inside
+the smaller source for all sufficiently close maps. Indeed at
+the limiting map a finite closed pullback of the target lies
+compactly inside that source: the nested closed pullbacks
+intersect in the filled set. The same inclusion persists by
+compactness for the finitely many iterates, since the two
+boundaries continue and the larger source is compactly inside
+its target. Points staying in the larger source therefore stay
+in the smaller one at every iterate. The converse is inclusion.
+Thus the two restrictions have the same filled set and define
+the same germ when connected. This proves equality of the
+zeros locally, including in directions off the quadratic family.
+In coordinates in which
+one equation is the last coordinate, holomorphic division
+shows that the ratio is a holomorphic unit. In particular the
+two equations are comparable in modulus along any sequence
+converging on both slices to these maps. The comparison extends
+across their common zero. More precisely, if $W_*$ is the
+smaller disc and $\Psi_*$ its equation, then in a neighbourhood
+of either limiting map $g$ in its own slice one has
+\[
+       \Psi_*(u|_{W_*})=a(u)\Psi(u),\qquad a(g)\ne0 .
+\]
+Along the sequence it is the \emph{same} normalized polynomial
+that is restricted to $W_*$ from either side. The quotient of
+the two units stays bounded above and away from zero. This
+comparison is local at the two limits and involves no bound
+on the derivative of renormalization in parameter space.
+
+Fix $y\in M\setminus\{0\}$. Take the compact family of limiting
+pairs in \eqref{eq:normalizedpair} as follows. Fix absolute
+closed bounds for the two radii, bounded away from zero,
+for $|\varphi(0)|$, and for the inclusion
+$\psi(\Dd)\subset\varphi(\{|z|\le\theta\})$, $\theta<1$,
+as supplied by Lemma~\ref{lem:recovery}, relaxing them slightly.
+These uniform bounds work for the ordinary connected returns
+as well. Indeed for any parameter on a primitive copy take
+a deep restriction with the disjointness of Lemma~\ref{lem:markid},
+$K_i=C_i$ and $\phi={\rm id}$. The cycle lies in $|z|\le2$
+and $f_c^{-1}D\Subset D$. Apply the recovery argument to the
+constant sequence. Its return contains $C_0$ and has the same
+filled set by the common restriction criterion. Use all pairs
+satisfying the bounds, $\psi(0)=0$ and
+\[
+     \psi(-z)=-\psi(z),\qquad \varphi'(0)=\psi'(0)^2,
+     \qquad g(\psi(z))=\varphi(z^2),
+\]
+with connected filled set and class $y$. Indeed for the
+polynomial returns the sheet involution is negation, so the
+first identity follows from \eqref{eq:normalizedpair}; the
+second follows by comparing quadratic terms. Both identities
+pass to limits, giving even maps with $g''(0)=2$.
+Also $g(0)\ne0$, since a fixed critical point would give
+$y=0$. Call the resulting space $\mathcal T_y$. It is compact:
+the univalent maps have subsequential limits, the inclusion
+persists, and a critical orbit remaining in the source stays
+in $\psi(\{|z|\le\sqrt\theta\})$ by \eqref{eq:normalizedpair}.
+Hence it remains in the limiting source at every finite time.
+Use continuity of straightening on a deep restriction there.
+The same reasoning applies to sequences with classes tending
+to $y$. The limiting maps from Lemma~\ref{lem:closegerm} with
+class $y$ belong to $\mathcal T_y$.
+
+About each pair with map $g_i$ take discs
+$Q_i\Subset W_i\Subset W_i^+$ as above, with $\overline{W_i^+}$
+inside the source and within distance $\delta/4$ of $K(g_i)$.
+Use deep inverse images to make this choice. Choose a small
+open norm ball about $g_i$ on $\overline W_i$ whose closed
+ball is in the equation chart with the continued restriction,
+and require also that the constant term stay away from zero
+on this ball. Take $L_i>\sup_{\overline{W_i^+}}|g_i|+1$.
+For a primitive copy $N$ let $O_i(N)$ be the open parameter
+set given by the following strict conditions:
+\begin{itemize}
+\item $A\ne0$, $R_c$ belongs to the ball and
+      $\sup_{\overline{W_i^+}}|R_c|<L_i$;
+\item the continued source and target $Q_i$ divided by $A$
+      are return domains with the marking of $N$, with
+      disjointness and containment in $D$ also on the closures
+      of the target and intermediate images.
+\end{itemize}
+The second condition concerns the target and intermediate
+images, not disjointness of source and target. The closure
+of $O_i(N)$ is compact and the equation is defined near it.
+Indeed $c,c^2+c\in D$ bound $|c|$ by four, and $Q_i/A\subset D$
+bounds $|A|$ away from zero for this chart. In the limit the
+\emph{open} images remain disjoint by the argument principle
+at an alleged common interior value. They remain inside $D$
+by openness. The marked points are still distinct and the
+marking persists, since the push to zero can be made on a
+compact subset of the open target. Thus points of the closure
+still give return domains. By Lemma~\ref{lem:markid} any zero
+of $\Psi_i(R_c)$ there is $x=\tau_N(y)$, where $\tau_N$ is
+tuning into $N$. At such a zero the continued restriction
+represents the analytic extension of the renormalization at
+$x$ from \cite[\S5.3]{Lyu99}: the normalization there is
+exactly $Z=Az$. The quadratic family is transverse before
+renormalization by Theorem 4.11 there and its renormalized
+curve is transverse by Lemma 5.3 there. Indeed the latter
+applies throughout $\mathcal T_{\widehat N}$ in the notation
+of \cite[\S\S5.1--5.4]{Lyu99}: $\widehat N=N$ for a primitive
+copy, including its root. Thus the zero is simple.
+
+At $y=1/4$ one can also check simplicity directly. In the
+slice use the discriminant $(Z_+-Z_-)^2$ of the two fixed
+points near the double one. This is holomorphic by the
+argument principle applied to their power sums. It vanishes
+on the plaque, since the straightened map has just one fixed
+point, so it is divisible by the defining submersion $\Psi_i$.
+In the quadratic family $z^2+1/4+t$ the discriminant is $-4t$.
+For the actual return use $c=x+u^2$: by the primitive case of
+\cite[Lemma 5.2]{Mil00} the two periodic points are $z(u)$
+and $z(-u)$ with $z'(0)\ne0$. Multiplying by $A(c)$ gives
+discriminant $4A(x)^2z'(0)^2(c-x)+O((c-x)^2)$. Hence
+$\Psi_i(R_c)$ has a simple zero also by this calculation,
+without differentiating the straightening. No uniform lower
+bound for the derivative is needed.
+
+\paragraph{Returning to an interior chart.}
+If $c_j\in\overline{O_i(N_j)}$ and $\Psi_i(R_{c_j})\to0$,
+take a limit on $\overline W_i$ by normality on $W_i^+$.
+It has class $y$. Its continued source contains a fixed
+neighbourhood of its filled set which eventually lies in the
+continued sources of the sequence. Lemma~\ref{lem:closegerm}
+now gives convergence to a pair in $\mathcal T_y$. For any
+chart $l$ containing this pair strictly, the parameters
+eventually lie in $O_l(N_j)$. Here membership of a pair in
+a chart means that its source contains $\overline{W_l^+}$,
+its map meets the strict norm conditions, and the closed
+continued target and source are inside the pair's source.
+The restriction in such a chart represents the pair's germ:
+its source is in the larger source, contains zero and maps
+over zero, so \cite[Proposition 3.1]{Lyu99} applies. In
+particular both limiting equations vanish. By kernel
+convergence the closed continued domains eventually lie
+inside the recovered normalized sources. After division by
+$A_j$ their intermediate images thus lie in the disjoint
+open intermediate domains of Lemma~\ref{lem:recovery}, off
+the larger target. The new target lies inside that target
+and gives the same marking. The two equations are comparable
+by the common-slice argument.
+The same entry into an interior chart holds for actual tuned
+parameters with straightenings tending to $y$, using the
+ordinary pairs of Lemma~\ref{lem:recovery}.
+
+\paragraph{Separating a chart boundary.}
+For each chart there is a finite vector $J_i$ of Taylor
+coefficients at zero, multiplied by a fixed positive number,
+such that
+\[
+       P_i(R_c):=\|J_i(R_c)-J_i(g_i)\|^2\ge 3
+       \qquad(c\in\partial O_i(N))
+\]
+uniformly in $N$. Otherwise take boundary points with the first
+$n$ coefficients within $1/n$ of those of $g_i$. Normality on
+$W_i^+$ and the identity theorem give convergence to $g_i$ on
+$\overline W_i$. The preceding argument with
+Lemma~\ref{lem:closegerm} recovers convergence on a neighbourhood
+of $\overline{W_i^+}$, by the choice of $\delta/4$. The limit
+agrees with $g_i$ there by analytic continuation. The parameters
+then enter $O_i(N)$ itself, a contradiction. Choose finitely
+many charts whose strict interiors with $P_i<1$ cover
+$\mathcal T_y$; these conditions are open in Riemann
+coordinates by kernel convergence.
+
+\begin{proposition}[Comparison with the tuning, \stP{} using \stD{} inputs]\label{prop:markedschwarz}
+There is an absolute $K>0$ such that for every $y\ne0$ in $M$
+there is a relative neighbourhood $Y_y$ of $y$ in $M$ with
+\[
+ \dist_{\Omega_N}(\tau_N(y),\tau_N(y'))\le 1
+          \quad(y'\in Y_y)
+\]
+for every primitive $N$ of period $p\ge3$, where $\Omega_N$
+is the component containing $N$ of $\{|B_p|<K\}$.
+\end{proposition}
+\begin{proof}
+The bound for $|\varphi(0)|$ in the compact family above
+is absolute. Use $K$ larger by two, shrinking the balls so
+that $|R_c(0)|\le K-1$ throughout. On the entire copy use
+Lemma~\ref{lem:recovery} with $\phi={\rm id}$, independently
+of the straightening. Since $0,z_p\in C_0$, it gives
+$|B_p(c)|=|Az_p|\le\diam(AC_0)$ uniformly. Increase $K$
+if necessary. Thus $N$ is contained in one component by
+connectedness. This component is simply connected: by the
+maximum principle the interior of each Jordan curve in it
+remains in the same sublevel.
+The simply connected domain $\Omega_N$ has a Riemann map
+$h_N$ to $\Dd$ vanishing at $x=\tau_N(y)$. On the compact
+sets $Q_{i,N}=\overline{O_i(N)}\cap\Omega_N$ consider
+\[
+              H_i(c)=h_N(c)/\Psi_i(R_c).
+\]
+These functions are holomorphic near the indicated sets,
+with removable zeros of the denominator treated as above.
+Compactness uses $|B_p|=K$ at the boundary of $\Omega_N$.
+
+For some $C>1$ independent of $N$, if $|H_i(c)|>C$ on
+$Q_{i,N}$, there is a chart $l$ with $c\in O_l(N)$,
+$P_l(R_c)<1$ and $|H_l(c)|\ge |H_i(c)|/C$.
+Otherwise take counterexamples with $C\to\infty$, fixing $i$
+on a subsequence. Then $\Psi_i(R_c)\to0$. Return to an
+interior chart of the finite cover as above, using comparison
+of equations also at removable points. This contradicts the
+choice of the sequence.
+
+Set $S(R)=\sum_l\|J_l(R)\|^2$. All $S$ and $P_i$ are bounded
+on the indicated sets uniformly by Cauchy estimates in one
+small disc about zero. Over the finitely many compact sets
+maximize
+\[
+      \log|H_i(c)|+\lambda\big(S(R_c)-P_i(R_c)\big)+|c|^2,
+             \qquad 2\lambda>\log C .
+\]
+The expression is strictly subharmonic wherever finite since
+the $i$-th square in $S$ cancels the quadratic part of $P_i$.
+A finite maximum is on a chart boundary, where $P_i\ge3$.
+If $|H_i|>C$ there, changing to $l$ increases the expression,
+impossible. Boundedness of the other terms therefore gives
+a uniform bound on all $|H_i|$ (also if all sets are empty).
+
+If the assertion failed there would be $y_j\to y$ in $M$
+and copies $N_j$ with the stated distance greater than one.
+Use the ordinary pairs at $\tau_{N_j}(y_j)$ and pass to a
+limiting pair of class $y$. In one of the interior charts the
+equation tends to zero. The quotient bound forces
+$h_{N_j}(\tau_{N_j}(y_j))\to0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Size at primitive steps, \stP{} using \stD{} inputs]\label{thm:primitivesize}
+For an absolute $C_*$, every primitive copy $N$ of period
+$p\ge3$ satisfies $\diam N\le C_*r$, with $r$ the conformal
+radius at its center of its main hyperbolic component.
+\end{theorem}
+\begin{proof}
+Cover $M\setminus\{|y|<1/8\}$ by the relative interiors of
+finitely many neighbourhoods from Proposition~\ref{prop:markedschwarz}
+centered in this set, say $k$ of them. This set is connected:
+it contains the circle, and filling that circle with the disc
+cannot join a separated compact part missing the circle to
+the rest. The disc is in the main cardioid, for instance by
+the attracting fixed point parametrization. The intersection
+graph of the cover on this set is connected. In $\Omega_N$
+each tuned neighbourhood has diameter at most two, so the
+image of the set has hyperbolic diameter at most $2k$.
+The closed hyperbolic ball of radius $2k$ around any one
+image point is a closed Jordan disc. It contains the tuned
+circle and hence its bounded inside, the image of
+$\{|y|<1/8\}$ under the tuning. Thus $N$ has hyperbolic
+diameter at most $4k$.
+Let $a$ be the center. The multiplier $\rho(c)$ satisfies
+$\rho'(a)=2B_p'(a)$:
+the periodic point near zero has derivative $P_p'(a)$ at $a$
+by the fixed point equation, and the return has quadratic
+coefficient $\lambda_p(a)$. Hence $|B_p'(a)|=1/(2r)$ by
+multiplier uniformization \cite[Theorem 6.5]{Mil00}. Apply
+Schwarz's lemma to $B_p/K$ after a Riemann map onto $\Omega_N$
+centered at $a$. This map has derivative of modulus at most
+$2Kr$ at zero. The preimage of $N$ lies in the disc of radius
+$t=\tanh(2k)<1$. Koebe growth gives
+$\diam N\le4Kr t/(1-t)^2$, as required.
+\end{proof}

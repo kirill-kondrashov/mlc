@@ -1,0 +1,254 @@
+\subsection{Blocks of escape times}\label{ssec:escape_blocks}
+There is a way to charge a block to area without a lower bound for
+$\area(K_n\setminus K_{n+2})$. We use disjoint bands in the \emph{exterior}
+of $M$. The cost depends on how long one must wait for three separated
+parameters to escape. We first prove the estimate, then specify the
+quantifier about escape times that remains open.
+
+Write $\Phi$ for the normalized exterior map of $M$ onto $\{|w|>1\}$,
+$g=\log|\Phi|$, and
+\[
+ Z(t+i y)=\Phi^{-1}(\exp(t+i y)),\qquad t>0 .
+\]
+Here $y$ is in radians. Put $B_k=\{2^{-k-2}<g<2^{1-k}\}$ and
+$e_k=\area(B_k)$ for $k\ge 1$. The sum of the $e_k$ is finite since
+the bands have multiplicity at most three and $\{0<g<1\}$ is bounded.
+We will not use any boundary extension of $Z$.
+
+\begin{lemma}[One band, \stL{} \lean{diam_extZ_band}]\label{lem:one_escape_band}
+Let $h=2^{-k}$ and $L>0$. The image by $Z$ of any rectangle
+$[h/2,h]\times [y_0-Lh,y_0+Lh]$ has diameter at most
+$C_L\sqrt{e_k}$, where $C_L=4(1+2L)/\sqrt{\pi}$.
+\end{lemma}
+\begin{proof}
+For each point $w$ of the rectangle the open disc $D(w,h/4)$
+maps injectively into $B_k$. Indeed, its imaginary span is less than
+$2\pi$ and its real parts lie strictly between $h/4$ and $2h$.
+The mean inequality and change of variables give
+\[
+ |Z'(w)|^2\le\frac{16}{\pi h^2}
+       \int_{D(w,h/4)}|Z'|^2\,dA\le\frac{16 e_k}{\pi h^2}.
+\]
+Integrate along a segment in the rectangle of length at most $(1+2L)h$.
+\end{proof}
+
+For $q\ge 2$ let $h_q=2^{-q}$. For a copy $K$ by rays of period $q$
+choose a piece as in Theorem~\ref{thm:centers}. Its exterior angles
+lie in two arcs of radius $4\pi h_q$ in radians. We can arrange that
+its exterior height is exactly $h_q$ while retaining these angles.
+Indeed, in exterior coordinates its intersection with the complement of
+$M$ has the form $0<t<b$, $y\in I$, with $I$ open on the circle.
+Membership in the defining domain at depth $n$ on a parameter ray
+is given by membership in $W$, avoidance of the graph angles after $n$
+doublings, and $2^nt<\rho$; here $\rho$ is the initial height.
+Each permitted radial interval is connected, so passing to a component
+keeps it whole or removes it. Apply an increasing homeomorphism of
+$(0,\infty)$ sending $b$ to $h_q$, equal to the identity near zero
+and near infinity, and leave the angle fixed. This extends by the
+identity across $M$ because it already fixes a neighbourhood of $M$.
+Denote the resulting open set by $U$. It is bounded,
+$K\subset\overline U$, and $M\cap\partial U$ is finite by
+Lemma~\ref{lem:finitefrontier}. We only use $U$ as a test domain.
+
+For a bounded set $S$, let $s_3(S)$ be the supremum of the minimum
+of the three pairwise distances of triples in $S$, with value zero
+if there is no triple. Let $F_m(x)=f_x^m(0)$. Define
+\[
+ S_m(U)=\{x\in U:|F_m(x)|>4\},\qquad
+ b_q(U)=\sup_{m\ge q} s_3(S_m(U)).
+\]
+The following two estimates concern the same test domain.
+In Lean, the proofs of the lower and upper bounds
+use only boundedness, the finite intersection of the boundary with $M$,
+connectedness of $K\subset\overline U$ and the two exterior arcs with
+height at most $h_q$. The choice of such a domain above is separate.
+\begin{theorem}[Escape and area, \stL]\label{thm:escape_area}
+For $m\ge q$,
+\begin{align}
+ \tfrac12\diam K &\le b_q(U), \label{eq:three_limit}\\
+ s_3(S_m(U))^2 &\le C_{4\pi}^2(m-q+1)\sum_{k=q}^m e_k .
+ \label{eq:three_block}
+\end{align}
+\end{theorem}
+\begin{proof}
+Project onto a diameter of $K$. Its projection is an interval of
+length $\diam K$ by connectedness. Every point of this interval lies in
+the projection of $\partial U$: the perpendicular line meets the compact
+set $\overline U$, and an extreme point on that line belongs to the boundary.
+For positive diameter choose three projection values arbitrarily close
+to the ends and the midpoint, avoiding the finite projection of
+$M\cap\partial U$. The corresponding boundary points are exterior and
+can be approximated by points of $U\setminus M$. All three orbits
+eventually stay outside the disc of radius four. This proves
+\eqref{eq:three_limit}, including the trivial zero-diameter case.
+
+For \eqref{eq:three_block}, a parameter in $S_m(U)$ is exterior and
+has $g(x)>2^{-m}$. To check the normalization, for $|x|\le4$ and
+$|z|>4$ one has $|f_x(z)|\ge |z|^2/2$ and the iterates remain outside.
+For $|x|>4$ the same inequality holds along the orbit from $z=x$ on,
+since the moduli increase. Hence from time $m$ on,
+$\log|F_{m+j}(x)|\ge2^j\log(|F_m(x)|/2)+\log 2$.
+Use $g(x)=\lim_{j\to\infty}2^{1-m-j}\log|F_{m+j}(x)|$ and
+$2\log 2>1$. Thus each point in the triple has height in
+$(2^{-m},2^{-q})$. Two angles belong to the same arc. Lift them to
+one interval of radius $4\pi h_q$. Join the points in logarithmic
+coordinates by going to height $h_q$ on each radial line and using
+the horizontal segment there. The image of each radial portion
+in a band $[2^{-k-1},2^{-k}]$ has length at most
+$2\sqrt{e_k/\pi}$ by the derivative estimate of
+Lemma~\ref{lem:one_escape_band}. The horizontal portion costs at most
+$32\pi\sqrt{e_q/\pi}$. Together these bounds give distance at most
+$C_{4\pi}\sum_{k=q}^m\sqrt{e_k}$. Cauchy--Schwarz gives
+\eqref{eq:three_block}.
+\end{proof}
+
+\begin{corollary}[Disjoint blocks, \stL]\label{cor:escape_blocks}
+For any copies and test domains $U_j$ as above with integer intervals
+$[q_j,m_j]$ pairwise disjoint,
+\[
+ \sum_j \frac{s_3(S_{m_j}(U_j))^2}{m_j-q_j+1}
+ \le 3 C_{4\pi}^2\area\{0<g<1\}.
+\]
+If local connectivity fails at $c$ with arbitrarily large puzzle periods,
+there is $\eta>0$ such that for every such copy at $c$ the time
+\[
+ m(U)=\min\{m\ge q:s_3(S_m(U))>\eta\}
+\]
+is finite. For every disjoint selection of $[q_j,m(U_j)]$ one then has
+$\sum_j (m(U_j)-q_j+1)^{-1}<\infty$.
+\end{corollary}
+\begin{proof}
+Sum \eqref{eq:three_block}. Under failure of local connectivity,
+\lean{locallyConnectedAt_of_small} gives a common positive lower bound
+for the diameters at $c$. Take $\eta$ strictly below half that bound
+and apply \eqref{eq:three_limit} and the displayed sum.
+\end{proof}
+
+\emph{What remains.} For each core parameter and each $\eta>0$, it
+would suffice to find a copy of diameter at most $2\eta$, or test
+domains with disjoint blocks in which the three-point separation exceeds
+$\eta$ and the reciprocal block lengths have divergent sum. For example
+lengths at most $Cj$ for the $j$-th selected block would suffice.
+The linear bound here is in the index of the selected block, not in its
+starting period. Finiteness of every $m(U)$ does not give such a bound.
+The proof controls the cost of escape, but does not yet control the delay.
+
+\subsection{The derivatives on the sides}\label{ssec:side_derivatives}
+The same area bound has a formulation in terms of the parameter
+derivatives of critical iterates. Here $F'_n$ is differentiation in the
+parameter, so
+\[
+ F_0=F'_0=0,\qquad F_{n+1}(x)=F_n(x)^2+x,\qquad
+ F'_{n+1}(x)=2F_n(x)F'_n(x)+1 .
+\]
+For $k\ge2$ write $h_k=2^{-k}$,
+$x_k(y)=Z(h_k+i y)$ and $a_k(y)=|F'_{k+5}(x_k(y))|^{-1}$.
+The shift by five puts the image at a fixed large dynamical potential.
+
+\begin{lemma}[Comparison at escape, \stP]\label{lem:escape_derivative}
+There are absolute constants $0<c_*<C_*$ such that for every $k\ge2$
+and every $y$,
+\[
+ c_* a_k(y)\le h_k |Z'(h_k+i y)|\le C_* a_k(y).
+\]
+In particular the derivatives in the definition of $a_k$ do not vanish.
+\end{lemma}
+\begin{proof}
+Put $h=h_k$, $w_0=h+i y$, $n=k+5$ and $D=2^{n-1}=16/h$.
+On $|w-w_0|\le h/4$ let $x=Z(w)$ and $z=F_n(x)$.
+Here $g(x)\le 5h/4<1/2$, so $|x|\le4$ by the escape estimate
+from $F_1(x)=x$. The dynamical potential satisfies
+$G_x(z)=D\Ree w\ge12$. Since
+$|f_x(u)|+3\le (|u|+3)^2$, iteration gives
+$G_x(z)\le\log(|z|+3)$. In particular $|z|>4$.
+
+For clarity, the normalized dynamical B\"ottcher coordinate $\phi_x$
+satisfies, for $|u|>4$ and $|x|\le4$,
+\[
+ \phi_x(u)=u\exp\left(\sum_{j\ge0}2^{-j-1}
+       \log(1+x/f_x^j(u)^2)\right).
+\]
+This follows by telescoping the iterates with the logarithm near $1$
+and normalization at infinity. The orbit moduli increase. The exponent
+has modulus at most $6/|u|^2$ by the power series for the logarithm,
+so $|\phi_x(u)-u|\le 4$.
+By the parameter normalization $\phi_x(x)=\Phi(x)$ on the exterior
+and the functional equation, $\phi_x(z)=\exp(Dw)$.
+Cauchy's estimate for $F_n(Z(w))-\exp(Dw)$ therefore gives
+\[
+ \big|F'_n(x_k(y))Z'(w_0)-D\exp(Dw_0)\big|\le 16/h .
+\]
+The main term has modulus $16e^{16}/h$. Take
+$c_*=16(e^{16}-1)$ and $C_*=16(e^{16}+1)$.
+\end{proof}
+
+\begin{theorem}[Two series on the rays, \stP]\label{thm:side_series}
+Unconditionally,
+\begin{equation}\label{eq:side_squares}
+ \sum_{k\ge2}\sup_y a_k(y)^2<\infty .
+\end{equation}
+For a test domain $U$ as above write $Y(U)$ for the endpoints of its
+exterior angle intervals, in radians modulo $2\pi$. Then
+\begin{equation}\label{eq:side_bound}
+ \diam K\le 4 C_{4\pi}\sqrt{e_q}
+    +90 C_*\max_{y\in Y(U)}\sum_{k\ge q} a_k(y),
+\end{equation}
+where an empty maximum is taken as zero and infinite sums are allowed.
+\end{theorem}
+\begin{proof}
+The disc estimate in Lemma~\ref{lem:one_escape_band} bounds
+$h_k|Z'(h_k+i y)|$ by $4\sqrt{e_k/\pi}$ uniformly in $y$.
+Lemma~\ref{lem:escape_derivative} and $\sum e_k<\infty$ give
+\eqref{eq:side_squares}.
+
+The set $Y(U)$ is finite. The domain $W$ is bounded in the exterior
+by finitely many rays. Inside it the only further cuts in the angle
+circle at depth $n$ are the $n$-fold preimages under doubling of the
+finite graph angles. Each intervening open sector below the cap is
+connected, hence is either included or omitted. Thus in the exterior
+the boundary consists of cap arcs and sides on the rays of $Y(U)$.
+
+On $|w-(h_k+i y)|<3h_k/4$ the function $Z$ is univalent. The Koebe
+distortion theorem on the concentric disc of relative radius $2/3$
+bounds its derivative by $(1+2/3)/(1-2/3)^3=45$ times the central
+derivative. Hence the length on the ray from height $h_k/2$ to $h_k$
+is at most $(45/2) C_* a_k(y)$. Sum these bounds along each side
+up to the cap. By Theorem~\ref{thm:centers} and
+Lemma~\ref{lem:one_escape_band} every point of the cap is within
+$C_{4\pi}\sqrt{e_q}$ of one of two points at height $h_q$. The same
+holds for the tops of the sides by continuity at positive height.
+Thus $\partial U$ outside the finite set $M\cap\partial U$ lies in
+two discs of radius
+\[
+ C_{4\pi}\sqrt{e_q}+(45/2) C_*\max_{y\in Y(U)}\sum_{k\ge q} a_k(y).
+\]
+As in \eqref{eq:three_limit}, projection onto a diameter of $K$
+covers an interval of length $\diam K$. The two discs cover at most
+four times their radius in projection and the finite set has zero
+length. This proves \eqref{eq:side_bound}.
+\end{proof}
+
+\begin{corollary}[A test using only side derivatives, \stP]\label{cor:side_derivatives}
+At a parameter $c$ with arbitrarily large puzzle periods, suppose
+there are copies with periods $q_j\to\infty$ and test domains $U_j$
+for which
+\[
+ \liminf_{j\to\infty}\max_{y\in Y(U_j)}
+       \sum_{k\ge q_j}\frac1{|F'_{k+5}(x_k(y))|}=0 .
+\]
+Then $M$ is locally connected at $c$.
+\end{corollary}
+\begin{proof}
+Since $e_{q_j}\to0$, \eqref{eq:side_bound} gives arbitrarily small
+copies at the given parameter. Local connectivity follows from the
+small-copy criterion \lean{locallyConnectedAt_of_small}.
+\end{proof}
+The maximum is taken \emph{after} summing along each individual ray.
+This distinction permits slow escape at different angles at different
+scales. The square sum \eqref{eq:side_squares} by itself cannot give
+the required tail bound. Even the numerical array for $j,k\ge2$ given by
+$a_k(j)=1/k$ for $j\le k<2j$, zero otherwise, has summable squared
+suprema and each row has finite support, while
+$\sum_{k\ge j} a_k(j)\ge1/2$. This array illustrates a gap in a
+possible comparison of series, without asserting that such an array
+is realized by critical orbits.

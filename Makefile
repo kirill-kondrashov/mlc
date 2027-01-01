@@ -23,6 +23,7 @@ test-scripts:
 	python3 scripts/test_subsets.py
 	python3 scripts/test_problems.py
 	python3 scripts/test_repo_ref.py
+	python3 scripts/test_necklace_graph.py
 	python3 scripts/test_bibliography.py
 	python3 scripts/test_programme_questions.py
 

@@ -1,0 +1,197 @@
+\section{Proof status and scope of review}\label{app:lean}
+Theorem~\ref{thm:direct} (ending on page~\pageref{end:direct})
+deduces MLC from a comparison of two parameters. In
+Section~\ref{ssec:chartinputs} the primitive comparison is
+cited from~\cite{JasP}. For the satellite comparison we use
+Theorems~\ref{thm:uniformdisc}, \ref{thm:tworanges}
+and~\ref{thm:smallrecord}. Section~\ref{ssec:chartalternatives}
+also gives the earlier route using~\cite{JasS}.
+Theorem~\ref{thm:citedmlc} separately uses cited size estimates.
+Neither deduction uses the proposed primitive replacement in
+Appendices~\ref{sec:primitivecharge}--\ref{sec:marked}. The mark
+\stProposed{} applies to that entire argument, including uses
+of it elsewhere. The goal of independence remains open.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.82\textwidth}@{}}
+\toprule
+\stP & Paper proof here, with any external inputs indicated.\\
+\stD & Result used from a cited source, including a preprint.\\
+\stL & Formalized in Lean with the three standard axioms, in our active library or in the project \texttt{palomar}.\\
+\stProposed & Proposed replacement pending verification, unused in either proof.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The marks refer to the statements with their stated hypotheses.
+
+The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
+
+The two-point core of Theorem~\ref{thm:direct} is formalized in the
+standalone project \texttt{palomar} of~\cite{Kon26}, prepared for
+automatic verification in the Palomar registry. It uses only Mathlib and
+the Lean module system. The file \texttt{Challenge.lean} states, with
+Mathlib alone, Harnack's inequality on the unit disc,
+Lemma~\ref{lem:onepairparameter} and criterion~\eqref{eq:finitepair}
+for maps of the unit disc, the properties of the test
+domains~\eqref{eq:primitivetestdomain} and the criterion for $M$ with
+these domains. The file \texttt{Solution.lean} proves them. The tool
+Comparator checks the pair with the Lean kernel and the independent
+kernels NanoDa and con-ron. The formal criterion needs only
+$x_j\in\partial M$ and omits $y_j\in M$. The reduction from $U_j$ to the
+unit disc, the chart comparisons of Section~\ref{ssec:chartinputs} and
+the existence of the pairs~\eqref{eq:finitepair} are not formalized.
+\begingroup
+\small
+\let\vss\vfil
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+Part & State & Files or proof status\\
+\midrule
+\endhead
+Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods, attachments and connected neighbourhoods, using \stD{} inputs.\\
+Lemma~\ref{lem:onepairparameter} & \stP & Harnack comparison with eventual omission of each fixed exterior parameter.\\
+\quad on the unit disc & \stL & \texttt{palomar}: \texttt{Harnack}, \texttt{OnePair}\\
+Test domains~\eqref{eq:primitivetestdomain} & \stL & \texttt{palomar}: \texttt{Mandelbrot}, \texttt{Criterion}. Inclusion of $M$, bound $|c|<8$, omission of each $b\notin M$.\\
+Section~\ref{ssec:chartinputs}, primitive & \stD & Uniform tuning neighbourhoods from \cite[v3, (8.2) and Corollary 9.2]{JasP}.\\
+Section~\ref{ssec:chartinputs}, satellite & \stP & The whole child in a half disc in multiplier coordinates, at every sufficiently large strict record.\\
+Section~\ref{ssec:finitepair} & \stP & One pair per selected level suffices for shrinking. The constants in \eqref{eq:finitepair} may depend on the nest.\\
+\quad on the unit disc & \stL & \texttt{palomar}: \texttt{OnePair}, \texttt{Criterion}, for any set and for $M$ with the domains~\eqref{eq:primitivetestdomain}\\
+Theorem~\ref{thm:direct} & \stP & Yoccoz, Dudko--Lyubich and the two-point criterion, verified in Sections~\ref{ssec:primitivepair}--\ref{ssec:satellitepair} using Section~\ref{ssec:chartinputs}.\\
+Theorem~\ref{thm:citedmlc} & \stP & Separate proof from three \stD{} size estimates. The sums in Corollary~\ref{cor:sizesums} are consequences.\\
+Proposition~\ref{prop:rapidrecordpair}, Corollary~\ref{cor:rapidprefix} & \stP & Two ranges of satellite records and a fixed straightening using Levin's local extensions instead of Section~\ref{ssec:chartinputs}.\\
+Proposition~\ref{prop:partialdisc} & \stP & Size of the component through the attachment if the copy exits the half disc.\\
+Primitive copies, Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} & \stProposed & Short walks and marked returns for Proposition~\ref{prop:markedschwarz}.\\
+Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stP & Multiplier discs, transport of a loop and the auxiliary ray. The proof uses classical \stD{} inputs and the wake argument of Lemma~\ref{lem:attachment}.\\
+Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
+Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
+Area tests, Appendix~\ref{app:sizes} & \stP & Alternative conditional argument through fibers, Theorem~\ref{thm:twosizes}.\\
+Primitive capacity, Appendix~\ref{app:primitive} & \stP & Transport, upper bound and collision estimate. The first-passage bound \eqref{eq:primitivegap} remains open.\\
+Parameter sublevels, Section~\ref{sec:parameter} & \stP & Normalization and a center count criterion. A uniform count of centers has not been proved.\\
+Other satellite estimates, Appendix~\ref{app:satellite} & \stP & Selected runs use finite comparisons in \cite{Red26}. Theorem~\ref{thm:centerexit} gives a necessary width at the center.\\
+Smaller charts, Appendix~\ref{app:charts} & \stP & Alternative using polynomial radii and a wake identification. The visits required in Theorem~\ref{thm:separatelevels} remain open.\\
+Widths, Section~\ref{sec:widths} & \stL & \texttt{ArcWidth}, \texttt{ManyPieces}, \texttt{PushWidth}, \texttt{DisjointArcs}, \texttt{FiniteClasses}\\
+Half plane, Section~\ref{sec:halfplane} & \stL & \texttt{PairWidth}, \texttt{HalfCircles}, \texttt{MarkedLine}, \texttt{GeodesicCores}, \texttt{DeepPairs}, \texttt{SurfaceCores}, \texttt{HoleMarks}, \texttt{PathLift}, \texttt{ClassWidth}\\
+\quad Corollary~\ref{cor:super}, Theorem~\ref{thm:supply} & \stL & \texttt{ClassSums}\\
+\quad Lemma~\ref{lem:selfcross} & \stP & \\
+Holes, Section~\ref{sec:holes} & \stL & \texttt{Tripods}, \texttt{LinearCount}, \texttt{PlanarBridges}, \texttt{ThinThick}, \texttt{LocalWidth}, \texttt{OrthoArcs}, \texttt{LinearClasses}, \texttt{LinearHoleClasses}, \texttt{LoopCount}, \texttt{VerticalArc}\\
+Covering Lemma, Section~\ref{sec:covering} & \stL & \texttt{CoveringHardy}, \texttt{CoveringRing}, \texttt{CoveringGain}, \texttt{CoveringArea}, \texttt{CoveringLemma}, \texttt{QuasiAdditivity}, \texttt{CoveringDomains}\\
+\quad Theorem~\ref{thm:onestep} & \stL & \texttt{CoveringTower}, \texttt{CoveringTowerDomains}\\
+\quad Corollary~\ref{cor:amplify} & \stL & \texttt{Amplification}, \texttt{AmplificationDynamics}\\
+Waves, Section~\ref{sec:waves} & \stL & \texttt{WaveStrip}, \texttt{WaveLemma}, \texttt{WaveCovering}, \texttt{SideMap}\\
+\quad Statement~\ref{hyp:petals} & \stD & \\
+Growth, Section~\ref{sec:growth} & \stL & \texttt{Straightening}, \texttt{QuadraticModel}, \texttt{LevelGrowth}, \texttt{TameTypes}, \texttt{LevelCovers}\\
+\quad Statement~\ref{hyp:tame} & \stD & \\
+Visits, Section~\ref{sec:visits} & \stL & \texttt{Itineraries}, \texttt{VisitWidth}\\
+Sides, Section~\ref{sec:sides} & \stL & \texttt{IslandWalks}, \texttt{SteadySides}, \texttt{SettledSides}, \texttt{CrossingPieces}\\
+\quad Theorem~\ref{thm:reach} & \stL & \texttt{OuterLogs}, \texttt{LogGraphs}, \texttt{Reachable}, \texttt{LiftedArcs}, \texttt{ReachStep}\\
+\quad Section~\ref{ssec:onecut} & \stL & \texttt{RayLifts}, \texttt{PrimCycle}, \texttt{SystemSides}, \texttt{CutWalks}, \texttt{PieceAddresses}, \texttt{GoodWalks}, \texttt{PrimitiveFrame}\\
+\quad Lemmas~\ref{lem:onepair}, \ref{lem:ownlift}, Proposition~\ref{prop:twopieces} & \stL & \texttt{UniqueClass}, \texttt{OwnLift}, \texttt{FlowerWidth}\\
+\quad Lemma~\ref{lem:firstpieces}, Theorem~\ref{thm:primitive} & \stL & \texttt{FirstPieces}, \texttt{PrimitiveWidths}, \texttt{PrimitiveTheorem}\\
+\quad Lemmas~\ref{lem:smallloops}, \ref{lem:nocompact}, \ref{lem:exterior}, \ref{lem:enclosenothing}, \ref{lem:shorttrivial} & \stL & \texttt{SmallLoops}, \texttt{Preimages}, \texttt{ExteriorMap}, \texttt{EnclosedPaths}\\
+\quad Proposition~\ref{prop:annular} & \stL & \texttt{RayCurves}, \texttt{RayInjective}, \texttt{AnnularWidth}, \texttt{AnnularBound}, \texttt{AnnularTheorem}\\
+\quad Lemmas~\ref{lem:leaving}, \ref{lem:compare}, \ref{lem:neighbours} & \stL & \texttt{BushArcs}, \texttt{CompareCovers}, \texttt{NeighbourWidths}\\
+\quad Corollary~\ref{cor:discs} & \stL & \texttt{HalfDiscs}, \texttt{BushDiscs}, \texttt{DiscCapacity}, \texttt{PrimitiveDiscs}\\
+\quad Proposition~\ref{prop:primitive} & \stL & \texttt{VerticalLifts}, \texttt{PrimitiveGrowth}\\
+\quad Section~\ref{sec:dichotomy}, for quadratic-like maps & \stL & \texttt{FoldMap}, \texttt{Folds}, \texttt{TowerCovers}, \texttt{StableReach}, \texttt{FoldAmplification}, \texttt{GreenNest}\\
+\quad Lemma~\ref{lem:nested} & \stL & \texttt{IterateLifts}, \texttt{NestedCollars}, \texttt{BushReturn}\\
+\quad Theorems~\ref{thm:inside}, \ref{thm:boundedprimitive} & \stL & \texttt{QuadraticNest}, \texttt{BushInside}, \texttt{PrimitiveBounds}\\
+\quad Proposition~\ref{prop:packing} & \stL & \texttt{BoundaryPacking}\\
+\quad Proposition~\ref{prop:extensions}, Corollary~\ref{cor:lifts} & \stL & \texttt{ExtensionLimits}\\
+\quad Lemma~\ref{lem:doubling} & \stL & \texttt{CircleRigidity}\\
+\quad the extension of Beurling and Ahlfors, for Lemma~\ref{lem:strip} & \stL & \texttt{BeurlingAhlfors}\\
+\quad Lemma~\ref{lem:glue} & \stL & \texttt{QcGluing}\\
+\quad Lemma~\ref{lem:offlines} and the theorem of Beurling and Ahlfors for the plane & \stL & \texttt{QcPiecewise}, \texttt{BaGlobal}\\
+\quad Lemma~\ref{lem:strip} & \stL & \texttt{FlatExtension}, \texttt{StripMap}\\
+\quad tools for Proposition~\ref{prop:joining} & \stL & \texttt{QcQuasisym}, \texttt{QcLocal}\\
+\quad Lemma~\ref{lem:explift} & \stL & \texttt{ExpLift}\\
+\quad Proposition~\ref{prop:joining} & \stL & \texttt{QcConj}, \texttt{SymmetricSolution}, \texttt{JoinTools}, \texttt{JoinInner}, \texttt{Joining}\\
+\quad embeddings of discs, after Proposition~\ref{prop:joining} & \stL & \texttt{DiscEmbedding}\\
+\quad Lemma~\ref{lem:htpylift}, Proposition~\ref{prop:pathcriterion} & \stL & \texttt{PathCriterion}\\
+\quad Lemma~\ref{lem:caps} & \stL & \texttt{NearIdentity}, \texttt{BottcherConj}, \texttt{Caps}\\
+\quad addition to Proposition~\ref{prop:joining} & \stL & \texttt{JoinTurns}\\
+\quad Lemma~\ref{lem:conjextension} & \stL & \texttt{QcAt}, \texttt{ConjExtension}\\
+\quad Lemma~\ref{lem:recoord}, step ``From $R$ to $T_{n+1}$'' in Theorem~\ref{thm:primitivelc} & \stL & \texttt{Transition}, \texttt{JoinCover}, \texttt{Recoord}\\
+\quad the induction over the levels in Theorem~\ref{thm:primitivelc}, from the data of one level & \stL & \texttt{LevelStep}, \texttt{LevelsConj}\\
+\quad Lemmas~\ref{lem:push}, \ref{lem:composition}, \ref{lem:substitution} & \stL & \texttt{PathPieces}, \texttt{LevelFrames}, \texttt{Substitution}\\
+\quad Lemma~\ref{lem:ringchanges} & \stL & \texttt{RingMaps}, \texttt{Tubes}, \texttt{MarkChange}\\
+\quad steps ``$R$ is invariant\,'' and ``Lifts'' in the proof of Theorem~\ref{thm:primitivelc} & \stL & \texttt{NextLevel}, \texttt{CapLifts}\\
+\quad Lemma~\ref{lem:nearmarking}, the map $\Theta$ & \stL & \texttt{NearFrames}, \texttt{NearSum}, \texttt{NearBase}\\
+\quad Lemma~\ref{lem:nearmarking}, the conjugacy in the disc & \stL & \texttt{ScaleCover}, \texttt{NearCover}\\
+\quad Lemma~\ref{lem:nearmarking}, the marking & \stL & \texttt{NearMap}, \texttt{NearMark}, \texttt{NearMargins}\\
+\quad Lemma~\ref{lem:nearmarking}, the dilatation & \stL & \texttt{NearDilatation}\\
+\quad Lemma~\ref{lem:nearmarking}, uniformity & \stL & \texttt{NearUniform}, \texttt{HeightBound}, \texttt{NearHeights}\\
+\quad Lemma~\ref{lem:nearmarking}, Proposition~\ref{prop:onelevel}, Theorem~\ref{thm:primitivelc} & \stP & \\
+\quad Lemma~\ref{lem:average} & \stL & \texttt{CurveLength}, \texttt{AverageMetric}\\
+\quad Proposition~\ref{prop:blocked}, Lemma~\ref{lem:sharing}, Corollaries~\ref{cor:outer}, \ref{cor:steady}, Lemma~\ref{lem:cosets} & \stP & \\
+Stable system, Section~\ref{sec:stable} & \stP & \\
+\quad Lemmas~\ref{lem:part}, \ref{lem:collars}, Corollary~\ref{cor:classes} & \stL & \texttt{SubdomainCover}, \texttt{HoleCollars}, \texttt{ClassTransfer}\\
+\quad Lemma~\ref{lem:pieces}, Theorem~\ref{thm:stable} & \stL & \texttt{PathClasses}, \texttt{ClassBridges}, \texttt{ClassCounts}, \texttt{ClassArcsWidth}, \texttt{WideClasses}, \texttt{StableSystem}, \texttt{ContinuumRing}, \texttt{Islands}, \texttt{GreenDomains}\\
+\quad Corollary~\ref{cor:stablereach} & \stL & \texttt{WideSystem}, \texttt{StableReach}\\
+\quad Lemma~\ref{lem:rayto} & \stL & \texttt{CornerRay}, \texttt{OuterRays}\\
+\quad Lemma~\ref{lem:good} & \stL & \texttt{GoodArcs}\\
+\quad Lemma~\ref{lem:mono} & \stL & \texttt{OuterRing}, \texttt{SumWidths}\\
+\quad Lemma~\ref{lem:chain} & \stL & \texttt{TrailArcs}, \texttt{PieceChains}, \texttt{GoodTrails}\\
+\quad Lemma~\ref{lem:essential}, walks & \stL & \texttt{OneTile}\\
+Dichotomy, Section~\ref{sec:dichotomy} & \stP & (Lemma~\ref{lem:widths}(c) \stD)\\
+Record argument, Theorem~\ref{thm:record} & \stL & \texttt{RecordArgument}\\
+Theorem~\ref{thm:pulloff}, Statement~\ref{hyp:transfer} & \stD & \\
+Lemma~\ref{lem:family}, Proposition~\ref{prop:openclosed} & \stL & \texttt{QcFamily}, \texttt{QcRigidity}\\
+Theorems~\ref{thm:areaproduct}, \ref{thm:seriescriterion} & \stL & \texttt{AreaProduct} (growth in~\eqref{eq:seriesgap} open)\\
+Construction of the test domain & \stP & Theorem~\ref{thm:centers} in \texttt{OwnConverse}\\
+Side derivatives, Theorem~\ref{thm:side_series} & \stP & Square summability and diameter estimate\\
+Rational landing, multiplier coordinates, transit & \stD & \cite{Sch00,Mil00,Kap22}\\
+Theorem~\ref{thm:individual} & \stP & Summable majorants for fixed rays\\
+Lemma~\ref{lem:one_escape_band} & \stL & \texttt{EscapeBand}\\
+Theorem~\ref{thm:escape_area} & \stL & \texttt{EscapeTriples}\\
+Corollary~\ref{cor:escape_blocks} & \stL & \texttt{EscapeBlocks}\\
+Proposition~\ref{prop:changing} & \stL & \texttt{SideTails}\\
+Corollary~\ref{cor:changing} & \stP & Conditional implication. Hypothesis~\eqref{eq:movingtarget} open.\\
+Lemma~\ref{lem:freeangle}, Example~\ref{ex:horn} & \stP & Selection and failure of the converse for exterior maps\\
+Proposition~\ref{prop:concentration} & \stP & Necessary concentration under failure of local connectivity\\
+Lemma~\ref{lem:firstmiddle} & \stP & Finite multiples of the first period, using \stD{} inputs\\
+Proposition~\ref{prop:firsttail} & \stP & Conditional on the two ray identifications\\
+Corollary~\ref{cor:firstsector} & \stP & Full first sector, using \stD{} inputs\\
+Critical face, Theorem~\ref{thm:sobrigid} and Corollary~\ref{cor:localfaceenergy} & \stP & Sobolev rigidity and reduction to one face, using \stD{} inputs. A uniform energy bound for separated pairs is missing.\\
+Returns, Sections~\ref{ssec:visitchains}--\ref{ssec:foldstep} & \stP & Terminal block for small corrections, radius loss and two-sheet identity. The orbit array uses \stD{} inputs. A bound on $D_m$ at fixed separation remains open.\\
+Impressions, Section~\ref{sec:imeans} & \stP & Support formula, integral means and concentration using \stD{} input \cite{Mar}. H\"older case and Harnack bound. Estimates~\eqref{eq:implower} and~\eqref{eq:adaptive} open in general.\\
+Minimum hyperbolic costs, Section~\ref{ssec:costseries} & \stP & Maximal inequality and series test. Divergence~\eqref{eq:costseries} open for the remaining angles.\\
+Resolution tests, Section~\ref{sec:tests} & \stP & Optimized tails, cusp rates using \stD{} inputs, reverse transfer. Divergence in Corollary~\ref{cor:score} open.\\
+Blocks, Section~\ref{sec:blocks} & \stP & Fixed-side ratios using \stD{} inputs, logarithmic and retained-block tests. Interval proof for $N=2,3,4$. Theorem~\ref{thm:phaseprofile} uses the local transit input of \cite{Kap22}. Corollary~\ref{cor:packingmlc} is conditional on the open selection and count estimates.\\
+Satellite limbs, Section~\ref{ssec:phaseanswer} & \stP & Both signs at period two and relative sizes at fixed depth using \stD{} input \cite{Kap4}. No uniform estimate at growing depth.\\
+Multiplier continuation, Theorem~\ref{thm:attractingside} & \stP & Geometric estimate using \stD{} inputs. The required lower bounds on the relative radii remain open.\\
+\bottomrule
+\end{longtable}
+\endgroup
+\subsection*{Use of artificial intelligence (AI) and scope of review}
+The author directs the research. Earlier work on the manuscript
+and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
+The author currently uses GitHub Copilot to develop and check
+arguments, prepare questions for an expert, examine the replies
+and revise the manuscript. Copilot helped compare statements
+and hypotheses in the sources and draft the two-point proof.
+It helped check the implications of the reply on version 178
+(see the \hyperref[sec:thanks]{Acknowledgements}) and revise
+Section~\ref{ssec:chartinputs} and Proposition~\ref{prop:partialdisc}.
+It also assisted with the short walks, hybrid
+equations, multiplier charts, transport of a loop and
+localization of an auxiliary ray in the appendices.
+The author also checks the expert's replies personally. The
+refined radius loss and the two-sheet calculation in
+Appendix~\ref{app:lifts} draw on the reply concerning version 171.
+
+These checks concern individual arguments. They do not constitute
+independent review of the manuscript as a whole. Lean verification
+applies to the results marked \stL{}. The arguments marked \stP{}
+remain to be formalized. Copilot wrote the Lean proofs of the
+project \texttt{palomar}. Its statements in \texttt{Challenge.lean} are short and are meant to be read by the referee. For the satellite argument,
+Section~\ref{ssec:chartalternatives} distinguishes the method
+from the results used as premises. Checking the statements
+used in Sections~\ref{ssec:chartinputs} and~\ref{ssec:quoted}
+does not verify the proofs in the cited preprints.
+The finite comparisons in \cite{Red26} are cited preprint
+results, not independently verified here. The parabolic passage in
+Theorem~\ref{thm:phaseprofile} and its use in
+Corollary~\ref{cor:returncount} still require specialist review.
+The interval computations concern finite windows and do not verify
+the limiting argument.
+For an example of a possible error see Example~\ref{ex:locked}.

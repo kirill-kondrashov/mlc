@@ -2734,7 +2734,7 @@ Honest limits: the count `q` does not grow with the depth; the growth (`2^n` she
 * This is the local half of the wake lemma. What is still missing: (a) a seed, a parameter of the wake at which the rays do land together; (b) connectedness of `M ∩ wake` (or a way around it): the clopen argument lives on `M ∖ F` and `M ∩ wake` may in principle have several components. The classical proof avoids (b) by working on the whole simply connected wake, including its exterior part, which needs external rays of `f_c` for `c ∉ M` below the critical level (continuation of `ψ_c` along rays that do not crash). Not yet an improvement on the literature.
 
 **Note of 27 December 2026: this switch was the wrong turn.** With it we left the necklace statement and the size of the copies. The conjecture was then proved by estimates of
-the size of the copies, that is by a statement of the necklace kind, and without Problems 4.3 and 4.4; see [`README.md`](README.md#the-wrong-turn).
+the size of the copies, that is by a statement of the necklace kind, and without Problems 4.3 and 4.4; see [`README.md`](docs/retrospective.md).
 
 **Switch to Problems 4.3 and 4.4: what the built tools reach (2026-12-12).** The decision was taken not to formalize the snail
 lemma (cost: several bricks, step 2 the planar separation; the gain is the datum with `q ≥ 2` rays, which is Douady–Hubbard

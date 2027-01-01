@@ -1,0 +1,77 @@
+\section{Straightening and the growth of energies}\label{sec:growth}
+The third ingredient of the scheme \eqref{eq:alternatives} is an upper bound $\Delta^n$ for the widths at the level $n$, with $\Delta$ that depends on the type only.
+
+\subsection{The straightening theorem with bounds}
+\begin{theorem}[Douady and Hubbard; \stL{} \lean{exists_hybrid}]\label{thm:straight}
+For $0<\rho<1$ there are $k<1$ and $t_0>0$ with the following property. Let $g\colon U\to V$ be a quadratic-like map with critical point $z_0$ in its filled Julia set $K(g)$, $\varphi\colon V\to\Dd$ the Riemann map with $\varphi(g(z_0))=0$, and $\varphi(U)\subset\{|z|<\rho\}$. Then there are $c\in M$ and a quasiconformal map $W$ of the plane, with a coefficient that is at most $k$ everywhere and $0$ on $\varphi(K(g))$, such that $H=W\circ\varphi$ satisfies $H\circ g=f_c\circ H$ on an open set $D$, $K(g)\subset D\subset U$, $H(K(g))=K_c$ and $H(D)\supset\{G_c<t_0\}$.
+\end{theorem}
+\begin{proof}
+\emph{Coordinates.} Let $\psi\colon\Dd\to U$ be conformal with $g(\psi(t))=\varphi^{-1}(t^2)$; it exists, because $\varphi\circ g$ on $U$ is proper of degree $2$ with one zero at $z_0$, so it has a holomorphic square root, which is proper of degree one. Put $m=\varphi\circ\psi$. This is an injective holomorphic map of the disc into $\{|z|<\rho\}$, and in the coordinate $\varphi$ the map $g$ is $m(t)\mapsto t^2$.
+
+\emph{A model on the plane.} Let $\rho<s^2<s<1$. There is a diffeomorphism $\omega^{-1}$ of the plane that is $m$ on $\{|t|\le s\}$ and is the identity up to scale near infinity, with dilatation bounded by $\rho$, $s$: outside $\{|t|\le s\}$ one interpolates between $m$ and a linear map, and Koebe's distortion theorem bounds the derivatives. Then $Q(z)=(\omega(z))^2$ agrees with $g$ in the coordinate $\varphi$ on $m(\{|t|\le s\})$, it is $z^2$ up to a constant near infinity, and it is holomorphic off a ring outside $m(\{|t|\le s\})$ on which $\omega$ is not holomorphic. The constants are chosen such that $Q$ maps this ring into the region outside it, from which no orbit returns; so an orbit visits the ring at most once. (The device to arrange that there is at most one visit is taken from the notes of Kurik's project.)
+
+\emph{An invariant coefficient.} Put $\mu=0$ on the set of points whose orbits never visit the ring, and on the others pull back the standard structure by the iterate after the visit. As there is at most one visit and all other steps are holomorphic, $|\mu|\le k$. By the measurable Riemann mapping theorem~\cite{Ahl66}, used in the formalization of Li and Luo, there is a quasiconformal map $W$ with coefficient $\mu$. Then $W\circ Q\circ W^{-1}$ is entire of degree $2$, after normalization $z^2+c$. Its critical orbit is bounded, so $c\in M$.
+
+\emph{The level.} Points off $\varphi(D)$ escape under $Q$ to a fixed neighbourhood of infinity in a number of steps that is bounded by $\rho$. By equicontinuity of normalized $K$-quasiconformal maps their images under $W$ have $G_c\ge\log2$ after this number of steps, which gives $t_0$.
+\end{proof}
+
+\subsection{Energies}
+For a compact set $K$ in an open set $O$ write $e(K,O)$ for the infimum of $E(h)$ over the smooth functions $h$ with $h=1$ near $K$ and compact support in $O$.
+\begin{lemma}[\stL{} \lean{CapLt.pull}, \lean{inv_height_le_energy}]\label{lem:energyqc}
+\textup{(a)} If $H$ is a quasiconformal map of the plane with coefficient at most $k$, then $e(K,O)\le\frac{1+k}{1-k}\,e(H(K),H(O))$. For conformal $H$ on $O$ there is equality.
+
+\textup{(b)} If $g\colon O'\to O$ is proper holomorphic of degree $d$, then $e(g^{-1}(K),O')\le d\,e(K,O)$.
+
+\textup{(c)} If $K$ is connected and full and $O$ a disc, $e(K,O)$ is at least the width $1/h$ of the ring $O\setminus K$.
+\end{lemma}
+\begin{proof}
+(a) $|\nabla(h\circ H)|^2\le\frac{1+k}{1-k}J_H\,|\nabla h|^2\circ H$ almost everywhere; mollification makes $h\circ H$ smooth with almost the same energy. (b) is the area formula. (c) In the strip of height $h$ a function that is $1$ near one side and $0$ near the other has over every point of a period $\int|h_y|^2dy\ge1/h$.
+\end{proof}
+
+\subsection{The induction}
+\begin{definition}\label{def:thick}
+Let $q$ be a period of a simple renormalization of $c$. A \emph{thickening} for $q$ is a disc $V\subset\{G_c<1\}$ such that $f_c^q$, restricted to the component $U$ of $f_c^{-q}(V)$ at $0$, is a quadratic-like map $U\to V$ with filled Julia set $J_q\ni0$. Its energy is $e(J_q,V)$. A \emph{first level with bound $\rho$} is a thickening for some $q\ge2$ with $U\subset\{|\varphi|<\rho\}$, where $\varphi$ is the Riemann map of $V$ with $\varphi(f_c^q(0))=0$, such that $f_c^j(0)\notin V$ if $q\nmid j$.
+\end{definition}
+\begin{theorem}[\stL{} \lean{exists_step}]\label{thm:step}
+For $0<\rho<1$ there is $\Delta(\rho)$: let $(q,V)$ be a first level of $c$ with bound $\rho$, and $c'$ the parameter of the straightening of $f_c^q\colon U\to V$. If $c'$ has a thickening for the period $q'$ with energy less than $E$, then $c$ has one for the period $qq'$, contained in $V$, with energy less than $\Delta E$.
+\end{theorem}
+\begin{proof}
+Let $V'\subset\{G_{c'}<1\}$ be the thickening of $c'$. The component at $0$ of $f_{c'}^{-jq'}(V')$ is a thickening $V'_j$ for the same small Julia set, $V'_j\subset\{G_{c'}<2^{-j}\}$, and its energy is at most $2^jE$ by Lemma~\ref{lem:energyqc}(b). Choose $j$ with $2^{-j}\le t_0(\rho)$. Then $V'_j$ is in the image $H(D)$ of the domain of the conjugacy, and $H^{-1}(V'_j)$ is a thickening for the period $qq'$ of $c$. By (a) its energy is at most $\Delta E$ with $\Delta=2^j\frac{1+k}{1-k}$.
+\end{proof}
+Note that nothing is glued along a Julia set: the thickenings are defined by iterates of one polynomial, and only their energies are transported.
+\begin{definition}[\lean{Tame}]
+Let $0<\rho<1$ and $b\ge2$. A parameter $c$ is \emph{tame} with constants $(b,\rho)$ if it belongs to a set $S\subset M$ such that every $x\in S$ has a first level $(q,V)$ with bound $\rho$ and $q\le b$, and every parameter of its straightening is in $S$.
+\end{definition}
+\begin{theorem}[Growth, \stL{} \lean{exists_growth_of_tame}]\label{thm:growthE}
+For $0<\rho<1$ there are $\Delta$, $E_0$ such that every tame $c$ with constant $\rho$ has for every $n$ a thickening for a period $p_n\ge2^{n+1}$ with energy at most $\Delta^nE_0$.
+\end{theorem}
+\begin{proof}
+Induction over $n$ for all $c\in S$ at the same time, with Theorem~\ref{thm:step}. The first level has energy at most $E_0(\rho)$, since $U$ is in $\{|\varphi|<\rho\}$.
+\end{proof}
+At satellite levels the small Julia sets of one level touch, so a thickening cannot avoid the others. But it can avoid the images of the small Julia set of the \emph{next} level.
+\begin{theorem}[\stL{} \lean{exists_level_covers}]\label{thm:levelcovers}
+Suppose in addition that for every $x\in S$ the thickening $V$ of the first level does not meet the images $f_x^j(J)$, $q\nmid j$, of the small Julia set $J$ of the second level. Then for every $n$ the annular cover of $\{G_c<1\}\setminus\bigl(J_n\cup\bigcup_{p_n\nmid j}f_c^j(J_{n+1})\bigr)$ around $J_n$ has width at most $\Delta^nE_0$.
+\end{theorem}
+\begin{proof}
+The additional property is preserved by the induction. So the thickening of the level $n$ is a disc in the domain that contains a ring around $J_n$ of width at most $\Delta^nE_0$. A ring in a domain has at most the modulus of the annular cover for the same loop, since it lifts to the cover (\lean{mul_height_le}).
+\end{proof}
+
+\subsection{Bounded types}
+Let $c$ be of bounded type. Then it has nested thickenings for periods $p_0\mid p_1\mid\cdots$ with quotients between $2$ and $b$. We call such a sequence, with the condition that small Julia sets of one level do not cross, a \emph{chain} of type $b$. The straightening of the first level of a chain has a chain of the same type (\stL{} \lean{Chain.straighten}). So the following statement gives tameness.
+\begin{hypothesis}[Uniform first levels; \stD{} by compactness, without details, in~{\cite[Proposition 2.7]{DL23}}]\label{hyp:tame}
+For every $b$ there is $\rho<1$ such that every parameter with a chain of type $b$ has a first level with bound $\rho$ and with the separation property of Theorem~\ref{thm:levelcovers}.
+\end{hypothesis}
+\begin{proof}[Plan of a proof]
+There are finitely many periods $q\le b$. Suppose that $c_k\to c_0$ have first levels of the period $q$ whose best bounds tend to $1$. If $c_0$ is not on the boundary of the set where the period $q$ persists as a renormalization period with a thickening, then the thickening of $c_0$ works near $c_0$. The other parameters are of two kinds.
+
+\emph{Roots.} Let $c_0$ be the root of the copy of period $q$. Let $\alpha_k$ be the fixed point of $f_{c_k}^q$ in the small Julia set at which its first rotation takes place. Its rotation number has a denominator at most $b$, because the next period is bounded. At $c_0$ the multiplier of $\alpha_k$ tends to $1$. By the inequality of Pommerenke, Levin and Yoccoz (\lean{yoccoz_inequality}) a fixed point with $r$ cycles of rays of combinatorial rotation number $a/s$ and multiplier $\lambda$ satisfies
+\[\frac{\Ree\log\lambda}{|\log\lambda-2\pi ia/s|^2}\ge\frac{r\,s}{2\log2\cdot q}\]
+for the right branch of the logarithm. If $\lambda\to1$ with $s\le b$ fixed, then $\log\lambda\to0$, the left side tends to $0$ if $a/s\not\equiv0$, and this is impossible. So roots are excluded.
+
+\emph{Tips.} The remaining boundary parameters are those at which $f_{c_0}^q(0)$ falls on the repelling fixed point $\beta$ of the return map. There the small Julia set is an arc-like set up to $\beta$ and the thickening degenerates only if the critical value of the return map leaves $V$. For parameters with a next level of period at most $qb$, the critical orbit of the return map stays at a definite distance from $\beta$ in the hyperbolic metric of a fixed neighbourhood.
+
+The two steps have to be written with the thickenings of Definition~\ref{def:thick}, which are defined by quadratic-like maps, while the inequality speaks of rays. This connection is not written yet.
+\end{proof}
+\begin{remark}
+Crossed renormalizations have to be excluded in the definition of a chain. For them the first levels have probably no uniform bound, since they seem to accumulate at the cusp $1/4$.
+\end{remark}

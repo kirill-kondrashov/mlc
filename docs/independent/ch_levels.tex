@@ -1,0 +1,589 @@
+\section{Placing the external rays in the edge coordinates}\label{sec:levels}
+Here the depth of a point of potential $2^{-ns}$ is $s$
+\emph{turns}; the depth of a parameter is that of its
+critical point, so the parameter potential is $2^{1-ns}$.
+Write $y_\rho(s)$ for the point of angle $\rho$ at depth
+$s$ turns in the dynamical plane. Write $e(t)=e^{2\pi it}$
+for a real angle. The letter $E$ still denotes $1-e^{-2\pi ix}$.
+All the denominators up to $H$ are at most $p$, and
+$L=\log(10p)$ as before.
+
+We need point estimates at two sets of angles. The first
+set consists of the $n$ rays landing at the vertices in
+$H$, called the portrait rays. They form a single orbit
+and each is fixed by $F$. The second set comes from a
+nearby attachment. We handle both by the same real
+estimate, using the levels of $|E|$. In our application the initial
+error in depth will be $O(L)$ turns.
+
+\subsection{Two sets of angles}
+Write $\vartheta_0<\vartheta_1$ for the characteristic
+angles of $H$, the angles of the rays $R_-,R_+$ of
+Section~\ref{sec:centerloop} in increasing order.
+They have period $n$, so
+$\vartheta_0=A/(2^n-1)$, $\vartheta_1=D/(2^n-1)$,
+$0<A<D<2^n-1$. Use $A,D$ also as binary words of
+length $n$, including leading zeros. Then $D-A$ is
+odd. Otherwise the two predecessors in the portrait
+would be separated by half the characteristic gap,
+contradicting its minimality.
+
+For an integer $q\ge2$, $q\le p$, let $S$ be the
+component attached to $H$ at $1/q$. The smaller of
+the angles at its root and its successive shifts are
+\begin{equation}\label{eq:auxangles}
+   \gamma=0.\overline{A^{q-1}D},\qquad
+   \gamma_d=0.\overline{A^{d-1}D A^{q-d}}
+              \quad(1\le d\le q).
+\end{equation}
+Here powers denote repetition of words. Indeed at the
+main cardioid the characteristic pair of $1/q$ is
+$1/(2^q-1),2/(2^q-1)$: the successive gap lengths
+are proportional to $1,2,\ldots,2^{q-1}$ with ratio
+two, and the smaller endpoint of the shortest gap
+doubles to the larger. Their repeating words are $0^{q-1}1$
+and $0^{q-2}10$. Substitution $0\mapsto A$, $1\mapsto D$
+preserves their order since $A<D$ and the blocks have
+equal length. The first angle is therefore $\gamma$ and
+the second $\gamma_{q-1}$ by \cite[\S7, Theorem 2]{Dou86}
+and \cite[\S8, after Theorem 8.2]{Mil00}.
+
+We check the dynamical labels at the center of $H$
+(compare \cite[\S7, Proposition 1]{Dou86}). Write
+$I=[\vartheta_0,\vartheta_1]$. In the dynamical plane let
+$S'$ be Milnor's pullback of the characteristic sector
+\cite[Lemma 8.1]{Mil00}. It is bounded by the characteristic
+ray pair and the pair at $\vartheta_0+|I|/2^n$ and
+$\vartheta_1-|I|/2^n$, together with their landing points.
+The two inverse branches on angles in this sector
+are $t\mapsto(A+t)/2^n$ and $t\mapsto(D+t)/2^n$:
+their images are the two end intervals of $I$ of length
+$|I|/2^n$. Each $\gamma_d$ and every shift by a whole
+block belongs to the interior of one of these intervals.
+The corresponding ray stays in $S'$ since it enters there
+from infinity and misses the four bounding rays. Thus its
+landing point and every $F$-iterate lie in $\overline{S'}$.
+They have potential zero, so they remain in the thickened
+return domain of \cite[\S8, after Lemma 8.1]{Mil00} and
+belong to the little filled set at the critical value.
+At the center this set is
+$\overline{D_1}$: the straightening is $z^2$, its interior
+is attracted to the fixed critical value, and its boundary
+lies in the Julia set. For the last assertion, equicontinuity
+at a boundary point would keep a neighbourhood in the
+source of the restriction under every return, since the
+filled set is compactly inside that source. Hence the
+interior of the little filled set, a disc by straightening,
+is both open and closed in the immediate basin $D_1$.
+
+Thus the rays land on $\partial D_1$, away from the vertex
+since the characteristic gap contains no further ray of
+the vertex. Their landings are distinct. Otherwise two of
+these rays would be related by an iterate of $F$ fixing
+their common landing. That iterate would permute the rays
+of this finite orbit landing there nontrivially while fixing
+the unique internal radius there. Local
+conformality preserves the linear order starting at that
+radius, which rules out such a permutation. By disjointness
+of the accesses from the center to infinity, the increasing
+order $\gamma_q<\cdots<\gamma_1$ gives the same order
+$0<t_q<\cdots<t_1<1$ of internal angles, cut at the arm.
+Doubling takes $t_d$ to the larger $t_{d-1}$ for $d>1$
+and $t_1$ back to $t_q$. Thus $2t_d=t_{d-1}$ for $d>1$,
+$2t_1=1+t_q$, and $t_d=2^{q-d}/(2^q-1)$.
+
+The following relations follow by shifting the words,
+where congruences are modulo one:
+\begin{align}
+   \gamma_d-\vartheta_0
+       &=\frac{2^{n(q-d)}(D-A)}{2^{nq}-1}
+                     <2^{-n(d-1)},\label{eq:wordwidth}\\
+    2^{(q-d)n-1}\gamma
+       &\equiv 2^{n-1}\vartheta_0+
+                  (\gamma_d-\vartheta_0)/2\quad(1\le d<q),
+                                                        \label{eq:wordfirst}\\
+    2^{qn-1}\gamma
+       &\equiv 2^{n-1}\vartheta_0+
+                   1/2+(\gamma-\vartheta_0)/2.\label{eq:wordlast}
+\end{align}
+For the last two formulas the preceding digit is that
+of $A$ and $D$, respectively, hence the extra half-turn.
+The distinction matters at the critical step.
+
+\subsection{Real collars}
+Set $w=e^{-1/J}$ for real $J>0$. In the following
+geometric statements $k,J$ tend to infinity. At each
+vertex consider the $k$ edges cyclically ordered by
+$i\mapsto i+h$. For $\lambda>0$ use the periodic
+function
+\[
+  Y_\lambda(t)=\frac1{2\pi}
+     \log\left(\cos(2\pi t)+
+       \sqrt{e^{2\lambda}-\sin^2(2\pi t)}\right).
+\]
+The graph $t+iY_\lambda(t)$ is the level $|E|=e^\lambda$,
+with the larger values above it. The derivative in
+$\lambda$ is positive. On the edge $i$ use the arc
+in its coordinate
+\begin{equation}\label{eq:levelpanel}
+       x_i(t,\lambda)=t+i_{\C}Y_\lambda(t)
+            \left(1-t+t\,\frac{\delta_{i+h}}{\delta_i}\right),
+                       \qquad 0\le t\le1 ,
+\end{equation}
+where $i_{\C}=\sqrt{-1}$ distinguishes the imaginary unit
+from the index. The interpolation matches the two
+endpoint heights in the respective units exactly. Denote
+the resulting closed curve by $C_\lambda$ and its bounded
+side by $D_\lambda^\circ$, with vertex understood.
+
+\begin{lemma}[Level curves, \stP]\label{lem:levelcurve}
+On any fixed compact interval of positive levels the
+curves at each vertex form an embedded annulus with
+larger levels inside. The closed insides contain their
+own vertices and miss $W$ and each other at different
+vertices. They lie in a bounded disc depending only on
+the level interval. Write $\Lambda$ for the level on
+the annulus. Uniformly on compact intervals in its
+interior,
+\begin{equation}\label{eq:levelspeed}
+            \Lambda(Fz)=\Lambda(z)-(1+o(1))/J .
+\end{equation}
+For a fixed $\lambda>0$ every exterior point in
+$\overline{D_\lambda^\circ}$ has depth in turns at least
+$(\lambda-o(1))J$.
+\end{lemma}
+\begin{proof}
+On a fixed finite number of neighbouring edges, all
+expressed in the first edge coordinate, the panels
+\eqref{eq:levelpanel} are piecewise $C^1$ close to
+$(t,\lambda)\mapsto t+i_{\C}Y_\lambda(t)$ with $t$
+continued along the corresponding intervals. This is
+\eqref{eq:edgeintegers}. Their map is continuous across
+the joins. Compose with the inverse of the limiting
+parametrization on a slightly larger open rectangle.
+The result differs from the identity by a function of
+Lipschitz constant $o(1)$, by subdivision of chords at
+the joins. In particular it is injective. There can be
+no other overlaps: the panels lie in bounded edge discs,
+so the overlap assertion in Theorem~\ref{thm:edgefield}
+reduces any double point to a bounded number of neighbouring
+edges. This proves the annulus assertion, including
+separation of boundaries at different vertices.
+
+The winding around the vertex is that of the polygon
+joining $w_i$ to $w_{i+h}$. Indeed the bounded edge discs
+miss the vertex by the fixed point assertion in that
+theorem. Deform each arc inside its disc to the segment
+with the endpoint joins, which cancel. Holding $k$ fixed
+above the threshold, let $J$ tend to infinity. The
+polygon avoids the vertex throughout and in the limit
+after rescaling is a positively oriented regular polygon
+by Lemma~\ref{lem:rootedges}. Thus the index is one,
+so the inside is locally above the graph and increasing
+$\lambda$ goes inside. The cycle points lie outside:
+in the edge coordinate the segment up the imaginary
+axis from zero to the beginning of the arc meets the
+curve only at its end. This follows from the same
+overlap test and the strict increase of the real
+coordinate along the two incident arcs. The other
+vertices and their edges lie outside by continuation
+from large $J$ at fixed component, since at the root
+the distinct clusters are separated. The uniform
+Euclidean bound follows from the bound on all cycle
+points for $c\in M$.
+
+On the panels $\Lambda$ differs from $\log|E|$ by
+$o(1)$ with its first derivatives, taken separately on
+the two sides of a join. This holds in either chart
+since neighbouring coordinates differ by translation
+by one up to $o(1)$. A fixed smaller level interval
+has a uniform neighbourhood in the larger collar in
+these units: use the preceding rectangle argument on
+three consecutive panels. The step to $Fz$ is
+$-(\mathcal V(x)+o(1))/J$ by \eqref{eq:edgefield}.
+Integrate along the step, using $E'\mathcal V=E$
+and subdividing at a join if necessary, to obtain
+\eqref{eq:levelspeed}.
+
+The image of the whole closed inside lies in the closed
+inside for the least attained boundary level, by the
+argument principle in the unbounded complementary
+component. Apply this on any interval from a small
+fixed $\lambda_0$ to $\lambda$ with a margin at both
+ends. The first $(\lambda-\lambda_0-o(1))J$ iterates
+stay in the indicated bounded disc. The potential is
+bounded there, so use $G_c(Fz)=2^nG_c(z)$ and then let
+$\lambda_0$ decrease to zero.
+\end{proof}
+
+\begin{lemma}[Change of real scale, \stP]\label{lem:realrescale}
+Suppose a point of fixed exterior coordinate (allowed
+to vary with the example) lies on the panel of an edge
+at level $\lambda$ in a compact positive interval.
+In that edge coordinate it is within $o(1)$ of
+\[
+                   M(\lambda)=\tfrac12+
+                        \frac{i}{2\pi}\log(e^\lambda-1).
+\]
+At $w=e^{-b/J}$, for $b$ in a compact positive interval,
+it has level $b\lambda+o(1)$ and is within $o(1)$ of
+$M(b\lambda)$ on the same edge.
+\end{lemma}
+\begin{proof}
+Pass to a convergent sequence of levels with limit
+$\lambda_*$ and vary $w=e^{a/J}$ for $\Ree a<0$.
+In the moving edge coordinate the point omits zero and
+one. Its normal limits are finite holomorphic functions
+$x(a)$ since it is bounded at $a=-1$ and the limiting
+panel stays away from zero and one.
+
+For each such $a$ the curve $E(x(a))e^{at}$,
+$0\le t<\infty$, must hit one. Otherwise it lifts by
+$E$ starting at $x(a)$ and converges to an integer $l$
+at its other end, since $E$ covers $\C\setminus\{1\}$
+and is regular over zero. The lift solves
+$\dot x=a\mathcal V(x)$. By the discrete flow estimate
+the exterior point would enter an arbitrarily small
+fixed disc at $w_{i+lh}$ in the corresponding units,
+using \eqref{eq:edgeintegers}. Such a disc is trapping:
+the return there is $wx+O(|w-1||x|^2)$ uniformly by
+\eqref{eq:edgefield}, and $1-|w|\asymp_a |w-1|$.
+This contradicts escape.
+
+The hitting time is positive and unique, equal to
+$-\log|E(x(a))|/\Ree a$. It is continuous and locally
+holomorphic by taking the appropriate logarithm in
+$E(x(a))=e^{-at}$. Hence it is constant, necessarily
+$\lambda_*$. For $a<0$ the real part of $x(a)$ is
+therefore a constant half-integer, which is $1/2$ by
+the panel at $a=-1$. This gives the formula, and the
+level assertion follows by inversion in the interior
+of a slightly larger panel.
+\end{proof}
+
+\subsection{From a fixed scale to the actual depth}
+In addition to the portrait points use
+\[
+                Y_d(s)=y_{\gamma_d}(d+s-1/n),
+                     \qquad 1\le d\le q,\quad s\ge-4.
+\]
+In particular $F Y_d(s)=Y_{d-1}(s)$ for $d>1$.
+Call $b$ the available depth: it is $r$ for a portrait
+point $y_\rho(r)$ and $d$ for $Y_d(s)$. In both cases
+one forward turn subtracts one from $b$, keeping the
+type and, in the second case, $s$. The vertex meant in
+the second case is that of $w_1$.
+
+\begin{lemma}[Fixed-scale entry, \stP{} using \stD{} inputs]\label{lem:fixedentry}
+Fix $\lambda>0$ and sufficiently large $J_0$ depending
+on $\lambda$. At all real scales $J_0\le J\le2J_0$ the
+point lies inside $C_\lambda$ at its vertex if
+$k\ge k_0$ and $b\ge C L$, for constants depending
+only on $\lambda,J_0$.
+\end{lemma}
+\begin{proof}
+First work at the center. For each fixed $a$ the point
+is in the projection of $D(a)$ when $k,b/L$ are large
+enough in terms of $a$. Indeed a portrait ray maps to
+$R_-$ under some $f^j$, $0\le j<n$. Lift back along
+the ray by $I_j$ from the vertex, using
+\eqref{eq:entrydepth} and Schwarz's lemma.
+
+For the second type take $d_0=\lceil 2C_0 L\rceil+6$.
+At $Y_{d_0}(s)$ the access of Theorem~\ref{thm:earlyaccess}
+has lifted endpoint at distance $\le\log k+C\sqrt L$
+from zero. Here the internal angles
+$2^{q-d}/(2^q-1)$ for $d\ge d_0$ are in $(0,1/2)$.
+The access from the vertex at $d+1$ lifts that at $d$
+by $I$: the connecting turn on the internal circle
+halves with no wrap, the radius lifts on this sheet by
+angle substitution, and the exterior part then has a
+unique lift. The change of starting internal modulus from
+$1/2$ to $2^{-1/2}$ does not affect the class, by a
+homotopy in the punctured basin. Lemma~\ref{lem:radialmotion}
+now puts the point in $D(a)$ after $O(\sqrt L+a+1)$
+steps, as in the proof of Lemma~\ref{lem:dyadicends}.
+
+Move $W$, the vertices, infinity and the exterior over
+the unit disc. The extensions to the plane have bounded
+dilatation for the specified scales. Every point of
+$C_\lambda$ supports a loop of bounded length in
+$X=\C\setminus W$ winding once about a point of $W$.
+In the edge chart join the point to $1/4$, traverse
+$|x|=1/4$ and return. The joins can be taken with
+bounded Euclidean length and positive clearance from
+the integers, uniformly by compactness of the limiting
+panel. Theorem~\ref{thm:edgefield} gives clearance from
+all marks there. Comparison with round discs gives
+the length bound.
+
+Lift the motion to the universal discs. By the first
+uniform fact of Section~\ref{sec:moveloop}, with a
+constant depending on $J_0$, a lift of any of these
+loops pulls back into a ball of bounded radius about
+its starting point. But from any point of $D(a)$ such
+a ball lies in $D(a_0)$ for fixed sufficiently large
+$a$ and $k>2a$, by the disc distance formula.
+Lemma~\ref{lem:basedembed} excludes two distinct lifts
+of the same endpoint in that disc. Hence the moved
+projection of $D(a)$ misses the curve; it contains
+the continued vertex. This proves the assertion.
+\end{proof}
+
+\begin{proposition}[Real depths, \stP]\label{prop:realdepths}
+Suppose $k\to\infty$, $J/L\to\infty$ and $b/J\to\sigma>0$
+finite. For the second type assume also $s=o(d)$. The
+point has level $\sigma+o(1)$, in the middle
+$M(\sigma)+o(1)$ of one edge at the indicated vertex.
+For portrait rays the assignment of edges is bijective,
+independent of the depth and the scale in any fixed compact
+range of positive ratios, and commutes with the shift by
+$f$. For $Y_d(s)$ the edge is the one for $\vartheta_0$.
+\end{proposition}
+\begin{proof}
+Fix $0<\lambda<\sigma$ and $0<10\epsilon<
+\min(\lambda,\sigma-\lambda)$. We first exclude a point
+at level in $[\lambda-\epsilon,\lambda+\epsilon]$ for
+any scale $J'\in[J_0,J]$ and the given available depth
+$b$. There is no upper bound on $s$ needed here.
+Indeed if $J'\ge2J_0$, halve the scale, keeping the
+exterior coordinate. By Lemma~\ref{lem:realrescale}
+the level changes to one in
+$[2\lambda-3\epsilon,2\lambda+3\epsilon]$.
+At the new scale $J''=J'/2$, iterate to the first level
+at most $\lambda$. Equation~\eqref{eq:levelspeed} on
+$[\lambda/2,3\lambda]$ ensures that this takes at most
+$(\lambda+5\epsilon)J''$ turns and leaves a level at
+least $\lambda-\epsilon$. Here choose $J_0,k$ so that
+the relative speed error is less than
+$\epsilon/(\lambda+5\epsilon)$ and $2/J_0<\epsilon$.
+
+Iterate the operation. The sum of the reduced scales
+is at most $J$; hence all the available depths are
+at least $b-(\lambda+5\epsilon)J\gg L$, and the second
+type never goes through $d=1$. At a scale in
+$[J_0,2J_0]$ we contradict Lemma~\ref{lem:fixedentry}
+with level $\lambda+2\epsilon$, including if the initial
+scale was already in this interval. All thresholds here
+are chosen for fixed $\lambda,\epsilon$ before taking
+the sequence. The original point, at constant exterior
+coordinate, therefore stays inside $C_\lambda$ as the
+scale increases from $J_0$ to $J$ by continuity.
+It is outside every fixed higher level $\lambda'>\sigma$
+eventually by Lemma~\ref{lem:levelcurve}, since its actual
+depth divided by $J$ tends to $\sigma$. The annulus
+between these levels and Lemma~\ref{lem:realrescale}
+give the first assertion.
+
+On a compact level interval the discs of radius $1/8$
+about corresponding middles in distinct edges at any
+one level are disjoint, by \eqref{eq:edgeintegers} and
+the overlap assertion. Thus for all sufficiently large
+$k,J/L$ the label for a portrait ray is locally constant
+in $J,r$ for $r/J$ in a given compact positive interval.
+This parameter set is connected; compare different
+intervals in one larger interval containing also one.
+Equation~\eqref{eq:edgepartial} carries a label $i$
+to $i+j$ under $f^j$, $0\le j<n$, the change of depth
+being at most one. Both actions are transitive, so this
+gives a bijection.
+
+At $s=-4$ the angular difference from $\vartheta_0$
+divided by the potential is $O(2^{-3n})$ by
+\eqref{eq:wordwidth}. The distance in $X$ is bounded
+by $2\pi$ times this ratio using the exterior half-plane.
+This is $o(1)$ also in the indicated edge units by
+comparison with $\C\setminus\{0,1\}$ at the middle.
+Vary $s$ from $-4$ to the given value; the middle
+estimate holds uniformly on this interval and the
+disjoint discs keep the label constant.
+\end{proof}
+
+\subsection{Going around the origin in multiplier space}
+For $i=0$ write $R^+$ for the ray with edge $(-h,0)$
+and $R^-$ for that with edge $(0,h)$, using the indices
+of the endpoints. At phase $i$ take their images under
+$f^i$, with labels shifted by $i$. Superscripts in this
+notation refer to the sign of the imaginary part of the
+log multiplier below. Write $R^\pm_i(r)$ for the points
+at depth $r$ on the shifted rays, $R^\pm(r)=R^\pm_0(r)$.
+
+\begin{lemma}[Complex depths, \stP]\label{lem:complexdepths}
+Take $k,J/L\to\infty$, $J$ integral, $v=a/J$. Uniformly
+on compact subsets of $\sigma>0$, $|a|\max(1,\sigma)<2\pi$,
+\begin{equation}\label{eq:depthchart}
+ \frac{R^\pm_i(\sigma J)-u_{J,i}}{e_{J,i}}
+ =\mp\frac12-\frac1{2\pi i}
+         \log\frac{e^{-\sigma a}-1}{1-e^a}+o(1).
+\end{equation}
+The logarithm is real at zero, with argument there equal
+to $\sigma$. Let $i_0$ be the initial index of the edge assigned
+to $\vartheta_0$ in Proposition~\ref{prop:realdepths}. If
+$d/J=\sigma$ and $-4\le s=o(d)$, then
+\[
+       \frac{Y_d(s)-y_{\vartheta_0}(d)}{e_{J,i_0}}=o(1).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work along sequences with convergent
+$\sigma$ and in a closed disc $|a|\le A$ satisfying the
+strict inequality with a margin. Choose
+$N=\lceil(\max(1,\sigma)+\epsilon)J\rceil$, with
+$AN/J$ still bounded away from $2\pi$ on the left.
+The potential estimate in Proposition~\ref{prop:fieldvisits}
+gives existence and holomorphic dependence of the exterior
+points over a slightly larger disc; their potentials are
+strictly greater than that of the critical point. The
+denominator is nonzero there by the same proposition.
+
+Off zero normalize first in the edge of the ray.
+The exterior point omits both endpoints since they are
+periodic. Hence the normalized point is normal on the
+cover. For negative real $a$ its limit is
+$M(-\sigma a)$ by Proposition~\ref{prop:realdepths}.
+On passing to visit coordinates subtract $X(a)$ and
+also subtract one for the edge preceding $i$, by
+\eqref{eq:fieldvisits} and \eqref{eq:edgeintegers}.
+This gives \eqref{eq:depthchart} on the negative axis,
+and normality and uniqueness of analytic continuation
+give it throughout the punctured disc. The same argument
+compares $Y_d(s)$ with the portrait point on its assigned
+edge: their difference in those units tends to zero first
+on the negative axis, then off zero. Indeed a limit
+in the edge coordinate is finite there by Hurwitz at
+infinity. The quotient in the logarithm has no zeros or
+poles in the whole disc after filling in zero. The
+maximum principle in the single-valued visit coordinate
+now proves convergence through zero.
+\end{proof}
+
+\begin{theorem}[The parameter rays of the root, \stP{} using \stD{} inputs]\label{thm:rootrays}
+For $k\ge k_*$ and $d\ge C_* L$ the points of depth $d$
+on the two parameter rays of $H$ belong to the section
+of Lemma~\ref{lem:rootstrip}. With $T=2\pi i/v$ one has
+\begin{align}
+             |T-d|&\le C L &&\text{at }\vartheta_0,
+                                                \label{eq:rootsharp}\\
+             T&=-d(1+o(1)) &&\text{at }\vartheta_1
+                      \quad(k,d/L\to\infty).\label{eq:rootminus}
+\end{align}
+The angles of $R^+,R^-$ are respectively
+$2^{n-1}\vartheta_0,2^{n-1}\vartheta_1$ modulo one.
+\end{theorem}
+\begin{proof}
+First take $J=\lfloor d/2\rfloor$. Solve for $a=Jv$ in
+\[
+                         u_J=R^\pm(d-J).
+\]
+Since $(d-J)/J\to1$, the difference, right minus left,
+in the units $e_J$ is $\mp1/2+a/(2\pi i)+o(1)$ on the
+closed disc $|a\mp\pi i|\le1$. Rouch\'e gives one
+simple zero for each sign, $a=\pm\pi i+o(1)$.
+In particular absolute lower thresholds on $k,d/L$
+suffice for uniqueness in these discs and error $<1/8$.
+The potential equation gives $G_c(0)=2^{-nd}$ exactly.
+Thus the parameter is on an exterior ray and
+$T=\pm d(1+o(1))$.
+
+The parameters vary continuously with $d$: at a jump
+of $J$ the equation with $J+1$ follows from the one
+with $J$ by $F$, and $(J+1)v$ is still in the disc
+of uniqueness. On an interval of constant $J$ the
+parameter angle $\theta$ satisfies
+$2^{Jn-1}\theta=\arg_{\R/\Z} R^\pm$ by the exterior
+coordinate of the critical value, where the right
+side denotes the external angle. The angle is constant
+on such an interval by continuity, hence everywhere.
+These two rays land at the root since $v\to0$ as
+$d\to\infty$ even for fixed $k\ge k_*$. The rays are
+distinct by their opposite sectors, so they are the
+characteristic pair by \cite[\S\S6,9]{Mil00}.
+
+The positive sign gives the smaller angle. In the
+oriented local $v$-plane the two terminal arcs are in
+disjoint sectors of half-angle $\pi/4$ about $i,-i$.
+The negative real radius belongs to $H$, in the wake
+between the characteristic rays. Thus in counterclockwise
+order around the landing point the three outgoing germs
+are the positive ray, this radius, the negative ray.
+Equivalently, truncate the three disjoint arcs at their
+first exits from a sufficiently small circle; the exit
+points have that cyclic order. The wake containing $H$
+has the angle interval $(\vartheta_0,\vartheta_1)$ at
+infinity. Orientation of the two sides of the Jordan
+curve formed by the rays and their endpoints identifies
+the first ray with $\vartheta_0$. Periodicity gives the
+asserted angles of $R^\pm$ and, in particular, the edge
+of $\vartheta_0$ is $(1-h,1)$. Hence for $Y_d(s)$ we may
+use the upper sign of \eqref{eq:depthchart} at $i=1$:
+the two adjacent visit units have ratio $1+o(1)$ by
+\eqref{eq:edgeintegers} and \eqref{eq:fieldvisits} off
+zero, then by the maximum principle through zero.
+
+For the absolute error put $Q=\lfloor d\rfloor$,
+$s=d-Q$, and use the positive sign. At this very
+parameter,
+\[
+             u_{Q-j}=R^+(j+s)\qquad (1\le j<Q).
+\]
+Choose small fixed $\epsilon>0$ with
+$\epsilon<\eta_0/2$, $4\pi\epsilon<\epsilon_0$, and
+let $l=\lfloor\epsilon Q\rfloor$. The preliminary estimate
+$T/d\to1$ holds as $k,d/L\to\infty$. Increase both
+thresholds so that $|T/d-1|\le\eta_0\epsilon/4$ and
+$1\le\eta_0\epsilon Q/4$. Then $|\tau|=|T-Q|\le\eta_0 l$
+for every such component and depth, also as $d$ increases
+with the component held fixed. Theorem~\ref{thm:transit} at $q=Q$,
+$j=l$, $\beta=0$ gives
+$B_l(u_{Q-l})=\tau+O(1/l)$. On the other hand all
+$R^+(j+s)$, $\lceil C' L\rceil\le j\le l$, have
+coordinate within $1/100$ of $-1/2$ in the $j$-th
+visit units. This follows from \eqref{eq:depthchart}
+at $J=j$ by taking $\epsilon$ small and then $C',k_*$
+large. At the first index the outgoing time is $O(L)$
+by Lemma~\ref{lem:timecharts}. From one index to the
+next it changes by $O(1/j^2)$ by the outgoing subtraction
+identity following \eqref{eq:timetel}. Hence $\tau=O(L)$.
+Increase $C_*$ to meet all the requirements just used,
+including $\lceil C'L\rceil\le l$.
+\end{proof}
+
+\subsection{A short connecting arc}
+Hereafter fix the $\theta$ of Theorem~\ref{thm:tworanges},
+take $k>p^\theta$ and put $q=\lfloor p^{\theta/2}\rfloor$.
+In particular $L=O_\theta(\log q)$ and $n\ge k$.
+We work on the positive side of the strip, using complex
+conjugation for a negative attachment.
+
+\begin{corollary}[The two ends of the auxiliary ray, \stP]\label{cor:twoends}
+On the parameter equipotential of depth $q-4$ the
+arc from $\vartheta_0$ to $\gamma$ through the indicated
+angle interval lies at $T=q+O(L)$, with oscillation
+$O(2^{-3n})$ in $T$. On the parameter ray of angle
+$\gamma$ at depths $\ge C q L$, including its landing
+point, $T=q+O(1)$.
+\end{corollary}
+\begin{proof}
+At the first endpoint $T_0=q+O(L)$ by
+\eqref{eq:rootsharp}. Write
+$P(T)=\psi_H(\exp(2\pi i/T))$ and $c_0=P(T_0)$.
+The map is univalent on $B(T_0,q/3)$. By
+\eqref{eq:rootstrip} a point of $H$ is within bounded
+$T$-distance of $T_0$, so
+$\dist(c_0,M)\le C|P'(T_0)|$ by distortion.
+In the logarithm of the parameter exterior coordinate
+take the disc centered at the first endpoint of radius
+the potential $G=2^{1-n(q-4)}$. The inverse map on this
+disc is univalent; its derivative there at the center
+is at most $4\dist(c_0,M)/G$ by quarter. By
+\eqref{eq:wordwidth} the arc in this plane has length
+$O(2^{-3n}G)$. Growth, then quarter and distortion for
+$P$, give the claimed oscillation.
+
+For the far end apply Theorem~\ref{thm:rootrays} to
+$S$, with period $nq$, last denominator $q$ and depths
+divided by $q$. At these depths its log multiplier
+$v_S$ is small, and tends to zero at the landing.
+Lemma~\ref{lem:rootstrip} for the pair $H,S$ gives
+$q^2(v-2\pi i/q)=-v_S+O(|v_S|^2)$, giving the result.
+\end{proof}

@@ -1,0 +1,160 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,booktabs,longtable,array}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{
+  pdftitle={Local connectivity of the Mandelbrot set by comparing two parameters},
+  pdfauthor={Kirill Kondrashov},
+  pdfsubject={Working paper, version 180. Towards a second, independent proof of local connectivity.}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Statement to be proved}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\capa}{cap}
+\DeclareMathOperator{\modu}{mod}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hp}{\mathbb{H}}
+\newcommand{\Dd}{\mathbb{D}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Hm}{\mathcal{H}^1}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\stL}{\textup{[L]}}
+\newcommand{\stP}{\textup{[P]}}
+\newcommand{\stD}{\textup{[D]}}
+\newcommand{\stProposed}{\textup{[P?]}}
+\newcommand{\visits}{\nu}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\begin{document}
+\title[Local connectivity and classical copies]{Local connectivity of the Mandelbrot set by comparing two parameters}
+\author{Kirill Kondrashov}
+\date{Working paper, version 180, January 1, 2027}
+\subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
+\keywords{Mandelbrot set, local connectivity, renormalization, tuning, hyperbolic distance}
+\begin{abstract}
+We deduce local connectivity of the Mandelbrot set (MLC) from
+a two-point criterion. It avoids comparing the diameter of a
+classical copy with a conformal radius. At each of infinitely
+many levels of a nest, one pair suffices. One point lies on
+the boundary of the copy. The pair spans a fixed fraction of
+its diameter and stays at bounded hyperbolic distance in a
+specified parameter domain. Harnack's inequality then gives
+shrinking without a rate.
+The only input from Manvir Jaswal in Theorem~\ref{thm:direct}
+is his primitive tuning comparison. For satellite records we
+derive the comparison in Section~\ref{ssec:chartinputs} from
+Appendices~\ref{sec:satellite}--\ref{sec:barrier}, following his
+strategy. Independent review remains incomplete.
+\end{abstract}
+\maketitle
+\begin{center}
+\textbf{Working paper.} Towards a second, independent proof of MLC.
+\end{center}
+\input{ch01_introduction}
+\input{ch_sizes}
+\input{ch_pair}
+\clearpage
+\input{ch_conclusion}
+\section*{Acknowledgements}\label{sec:thanks}
+We thank Sergey (\texttt{sergantche}) for the Lean proof of the
+area formula with bounded multiplicity for holomorphic maps
+(\href{https://github.com/kirill-kondrashov/mlc/pull/99}{pull request 99}
+of~\cite{Kon26}) and Ilya (\texttt{ilerik}) for his active
+participation in the discussions.
+
+We thank Dmitry Redkin for drawing our attention to satellite
+copies with unbounded periods
+(\href{https://github.com/kirill-kondrashov/mlc/issues/101}{issue 101})
+and for reviewing part of the repository
+(\href{https://github.com/kirill-kondrashov/mlc/pull/102}{pull request 102}).
+Appendix~\ref{app:satellite} uses finite comparisons from
+his preprint~\cite{Red26} and discusses the scope of~\cite{RedF}.
+Theorem~\ref{thm:direct} uses neither preprint.
+
+The reply to our question on version 178 helped us isolate the
+multiplier estimates needed in Section~\ref{ssec:chartinputs}
+and explain why controlling only the component through the
+attachment may fall short (Proposition~\ref{prop:partialdisc}).
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\addvspace{0.6em}}
+\input{app_lean}
+\input{app_routes}
+\begingroup
+\edef\previoussection{\arabic{section}}
+\renewcommand{\theHsection}{\thesection}
+\begingroup
+\let\stP\stProposed
+\setcounter{section}{0}
+\renewcommand{\thesection}{P\arabic{section}}
+\input{ch_primitive}
+\input{ch_walks}
+\input{ch_marked}
+\endgroup
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\input{ch_satellite}
+\input{ch_centerdiscs}
+\input{ch_centerpaths}
+\input{ch_centerloop}
+\input{ch_moveloop}
+\input{ch_rootfield}
+\input{ch_passage}
+\input{ch_levels}
+\input{ch_rootcharts}
+\input{ch_horn}
+\input{ch_auxiliary}
+\input{ch_barrier}
+\setcounter{section}{\previoussection}
+\endgroup
+\input{ch02_reduction}
+\input{ch15_fibers}
+\input{app_sizes}
+\input{app_primitive}
+\input{ch_parameter}
+\input{app_satellite}
+\input{ch_backwards}
+\input{ch03_widths}
+\input{ch04_halfplane}
+\input{ch05_holes}
+\input{ch06_covering}
+\input{ch07_waves}
+\input{ch08_growth}
+\input{ch09_visits}
+\input{ch10_sides}
+\input{ch11_stable}
+\input{ch12_dichotomy}
+\input{ch13_bounds}
+\input{ch14_series}
+\input{app_escape}
+\input{ch14_rays}
+\input{app_lifts}
+\input{ch16_impressions}
+\input{ch17_tests}
+\input{ch18_blocks}
+\input{app_charts}
+\input{bib}
+\end{document}

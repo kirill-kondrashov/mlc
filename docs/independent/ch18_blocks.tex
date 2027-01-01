@@ -1,0 +1,3314 @@
+\section{Logarithmic sums on the sides of a test domain}\label{sec:blocks}
+Fix a test domain $U$ at period $q$ as in Appendix~\ref{sec:series}. For a side
+$y\in Y(U)$ put
+\[
+ N_m=2^m q,\qquad
+ M_m(y)=\sum_{k=N_m}^{2N_m-1}a_k(y),\qquad
+ \phi(x)=x\log(1+1/x)\quad(x>0),\qquad\phi(0)=0.
+\]
+We use natural logarithms and keep the side fixed while summing.
+The two quantities to control are
+\[
+ \eta(U,q)=\max_{y\in Y(U)}\sup_{m\ge0}M_m(y),\qquad
+ H(U,q)=\max_{y\in Y(U)}\sum_{m\ge0}\phi(M_m(y)).
+\]
+An empty maximum is zero. Grouping matters since splitting a mass
+increases the logarithmic sum. This is a penalty for small masses,
+whereas the usual de la Vall\'ee Poussin criterion on the original
+variables controls large values. In particular $\phi$ is concave.
+
+\begin{proposition}[Logarithmic test, \stP]\label{prop:logblocks}
+If $\eta=\eta(U,q)>0$, then
+\[
+ T(U,q)\le\frac{H(U,q)}{\log(1+1/\eta)} .
+\]
+Consequently MLC follows if at every core parameter there are
+test domains for copies with $q_j\to\infty$ such that
+$\eta(U_j,q_j)\to0$ and $\sup_j H(U_j,q_j)<\infty$.
+\end{proposition}
+\begin{proof}
+Each mass $x\le\eta$ contributes at least $x\log(1+1/\eta)$.
+Sum first on a single side, then take the maximum.
+If $\eta=0$ the tail vanishes. Use
+Corollary~\ref{cor:side_derivatives} and the gap result outside
+the core.
+\end{proof}
+
+A stronger but single condition is boundedness of
+$\max_y\sum_{k\ge q}\phi(a_k(y))$ along the selected domains.
+Indeed $a_k(y)\le\sqrt{E_q}\to0$ uniformly by
+\eqref{eq:side_squares}, so the same proof applies to individual
+terms. Boundedness of $H$ alone does not force vanishing of the
+largest block. In the scalar example at the end of
+Section~\ref{ssec:side_derivatives} all mass is in one block.
+
+\subsection{Interval experiment on periodic sides}
+The two sides in Section~\ref{ssec:samples} give 66 sequences
+through $4q$. We extended 28 sequences to $16q$ by the same
+interval method, checking overlap of all common enclosures.
+The files \path{scripts/side_blocks.py} and
+\path{scripts/side_moments.py} produce the data in
+\path{docs/experiments/side_blocks.csv} and
+\path{docs/experiments/side_moments.csv}. Each row below gives
+upper bounds for the maxima over the two sampled sides through
+four complete blocks, in units of $10^{-12}$. The last column
+applies $\phi$ before grouping.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Denominators & Largest block & Total mass & Block log sum & Term log sum\\
+\midrule
+$16$ & 41.77 & 68.52 & 1674 & 1884\\
+$24$ & 12.35 & 20.40 & 524 & 592\\
+$32$ & 5.18 & 8.60 & 228 & 258\\
+Five twos & 49.00 & 72.31 & 1755 & 2019\\
+$2,3,4$ & 107.80 & 166.12 & 3900 & 4471\\
+$2,4,4$ & 62.23 & 95.59 & 2297 & 2652\\
+\bottomrule
+\end{tabular}
+\end{center}
+On all 66 sequences the first ratio $M_1/M_0$ is below $0.593$.
+On the 28 longer sequences the three successive ratios are below
+$0.463$, $0.488$ and $0.512$, respectively. These bounds use
+upper endpoints for numerators and lower endpoints for denominators.
+They suggest looking for a contraction after the last exceptional
+block. The data concern selected pairs of periodic rays. They give
+no upper bound for the uncomputed blocks or the other sides of $U$.
+
+\subsection{The limiting ratios}
+\begin{theorem}[Fixed-side asymptotics, \stP{} using \stD{} inputs]\label{thm:blockratio}
+For every fixed rational side and starting period,
+\[
+ \lim_{m\to\infty}\frac{M_{m+1}(y)}{M_m(y)}
+ =
+ \begin{cases}
+ 0&\text{strictly preperiodic angle},\\
+ 1/2&\text{periodic angle with }d=1,\\
+ 1/4&\text{periodic angle with }d=2,
+ \end{cases}
+\]
+where $d$ is the local degree in Theorem~\ref{thm:individual}.
+\end{theorem}
+\begin{proof}
+\emph{Periodic case.}
+Use the construction of \eqref{eq:ray_transit}--\eqref{eq:ray_match}
+in Section~\ref{ssec:individual}, including the near-parabolic
+transit input from \cite{Kap22}. For each residue of $k$ modulo
+$P$ choose the fixed $u\in[s,2^P s)$ for which
+$2^{-k}=2^{-\ell-nP}u$ with integral $n$ on this residue.
+Choose the original $s$ so small that $2^P s<1$.
+Then $r=k+4-\ell-nP=4-\log_2 u$ is a fixed nonnegative integer.
+Writing $G_n(\delta)=F_{k+5}(c_n(\delta))$, we have
+\[
+ G_n(\delta)= f_{c_n(\delta)}^r
+ \left(f_{c_n(\delta)}^{\ell+nP}(c_n(\delta))\right).
+\]
+The right hand side converges locally uniformly near $\delta(u)$
+to $f_{c_0}^r(\chi(\rho(z_0^*)+\delta))$ with
+$z_0^*=f_{c_0}^{\ell}(c_0)$. Its limiting derivative there is
+nonzero. Indeed $\chi$ is univalent on this neighbourhood and
+$R_{c_0}(u,\beta)$ escapes, so its orbit avoids the critical point
+of $f_{c_0}$, which has bounded orbit. By Cauchy's formula the
+derivatives converge also at the moving points $\delta_n(u)$.
+By the holomorphic expansion of $c(\alpha)$ in Appendix~\ref{sec:series},
+\[
+ c_n'(\delta_n(u))=dA n^{-d-1}(1+o(1)),\qquad A\ne0 .
+\]
+Since $c_n(\delta_n(u))=x_k(y)$, the chain rule gives
+\[
+ a_k(y)=\bigl(C_{k\bmod P}(y)+o(1)\bigr)k^{-d-1}
+\]
+with all $P$ constants strictly positive. For $N\to\infty$,
+summing on each arithmetic progression gives
+\[
+ \sum_{N\le k<2N}a_k(y)\sim
+ \frac{1-2^{-d}}{dP}\left(\sum_{i=0}^{P-1}C_i(y)\right)N^{-d}
+\]
+by Riemann sums. Taking $N=N_m$ proves the two periodic limits.
+
+\emph{Strictly preperiodic case.}
+Use the inverse branch in Theorem~\ref{thm:individual} and write
+$r_0\in(0,1)$ for the modulus of its derivative at the limiting
+fixed point. Choose $0<r_-<r_0<r_+<1$ with $r_+^2<r_-$.
+Shrinking the common disc and the parameter neighbourhood, the
+ratio of distances to the moving fixed point after and before
+one inverse step lies in $[r_-,r_+]$ by continuity of the
+difference quotient. The initial ray segment is a positive
+distance from that fixed point by compactness, uniformly after
+shrinking the neighbourhood again. The pullback count is
+$k/P+O_y(1)$. The zero of order $d'$ of
+$f_c^\ell(c)-z(c)$ therefore gives
+\[
+ c_1 b_-^k\le |x_k(y)-c_0|\le C_1 b_+^k,\qquad
+ b_\pm=r_\pm^{1/(Pd')}.
+\]
+Equation~\eqref{eq:ray_difference} bounds the tail from $2N$
+by $O_y(b_+^{2N})$. On the other hand
+$|x_N(y)-x_{2N}(y)|\ge c_1 b_-^N-C_1 b_+^{2N}$.
+By the ray length estimate in the proof of \eqref{eq:side_bound}
+this distance is at most a constant times the block mass from
+$N$ to $2N-1$. Since $b_+^2<b_-$, the ratio tends to zero.
+\end{proof}
+
+\subsection{A finite set of exceptional blocks on each side}
+Fix $\rho=3/5$. On each side retain the indices
+\[
+ J(y,q)=\{0\}\cup\{m\ge1:M_m(y)>\rho M_{m-1}(y)\}.
+\]
+Theorem~\ref{thm:blockratio} makes this a finite set for each
+side, with no bound yet on its last index as the side varies.
+
+\begin{proposition}[Reduction to retained blocks, \stP{} using \stD{} inputs]\label{prop:retained}
+Writing $M_m=M_m(y)$, assume $M_r\le1$ for every $r\in J$. Then
+\[
+ \sup_m M_m=\max_{r\in J}M_r,\quad
+ \sum_m M_m\le\frac{1}{1-\rho}\sum_{r\in J}M_r,\quad
+ \sum_m\phi(M_m)\le C_\rho\sum_{r\in J}\phi(M_r).
+\]
+\end{proposition}
+\begin{proof}
+Until the next retained index, $M_{r+i}\le\rho^i M_r$.
+The function $\phi$ is increasing since
+$\log(1+1/x)>1/(1+x)$ for $x>0$. Also
+\[
+ \phi(\rho^i x)\le\rho^i\phi(x)+i\rho^i x\log(1/\rho).
+\]
+For $x\le1$ use $x\le\phi(x)/\log2$. Sum the two geometric series. The first two conclusions need no
+size restriction.
+\end{proof}
+
+\subsection{Power sums and the effect of grouping}
+At period $32$ the four-block upper bounds on
+$\max_y\sum_{m=0}^3 M_m(y)^{1/2}$ were $5.32\cdot10^{-6}$ for
+the single denominator, $1.49\cdot10^{-5}$ for five twos and
+$1.74\cdot10^{-5}$ for $(2,4,4)$. On the same windows the sums
+of individual square roots were bounded by $4.09\cdot10^{-5}$,
+$1.21\cdot10^{-4}$ and $1.42\cdot10^{-4}$, respectively.
+The distinction is decisive for infinite sums.
+
+\begin{corollary}[Two different critical exponents, \stP{} using \stD{} inputs]\label{cor:blockpower}
+For a fixed periodic side and $p>0$ the series
+$\sum_{k\ge q}a_k(y)^p$ converges exactly when $p>1/(d+1)$.
+For every fixed rational side $\sum_m M_m(y)^p$ converges for
+all $p>0$. For $0<p<1$ and $\eta>0$,
+\[
+ T(U,q)\le \frac{\eta^{1-p}}{1-\rho^p}
+ \max_{y\in Y(U)}\sum_{r\in J(y,q)}M_r(y)^p .
+\]
+\end{corollary}
+\begin{proof}
+The positive residue constants in Theorem~\ref{thm:blockratio}
+give two-sided comparison with $k^{-d-1}$ for fixed periodic $y$.
+The block series converges by the ratio test. For the last bound
+use $M_m\le\eta^{1-p}M_m^p$ and sum the geometric majorant
+after each retained index. Since $\phi(x)/x^p$ tends to zero
+at zero and infinity, a uniform retained power bound implies a
+uniform retained logarithmic bound for fixed $p<1$.
+\end{proof}
+
+\begin{proposition}[A bound outside a small set of angles, \stP]\label{prop:freepower}
+Let $0<p<1$, $N=2^m q$, and let $I$ be an angular interval of
+length $h_q\le|I|\le2\pi$. With $H_N=\sum_{k\ge N}e_k$ as in
+Section~\ref{ssec:exceptional}, one has
+\[
+ \frac1{|I|}\int_I\sum_{r\ge m}M_r(y)^p\,dy
+ \le C_p\left(2^{q-N} H_N\right)^{p/2}.
+\]
+\end{proposition}
+\begin{proof}
+Bound $M_r$ by the whole tail from $n=2^r q$. By
+\eqref{eq:angularL2} and Jensen's inequality for $x^{p/2}$,
+its mean $p$-th power is at most
+$C_p(h_n H_n/|I|)^{p/2}$. Now $H_n\le H_N$ and
+$n\ge N+r-m$. Sum the geometric series by monotone convergence.
+\end{proof}
+Thus even the power condition becomes small on average, with
+exponential suppression beyond the first block. The test domains
+prescribe their angles. The estimate alone gives no avoidance
+of an exceptional set by these finite families.
+
+\subsection{Double logarithms and counts of retained blocks}
+Put $\psi(0)=0$ and
+$\psi(x)=x\log(1+\log(1+1/x))$ for $x>0$.
+This function is increasing. Indeed for $u=\log(1+1/x)$ its
+derivative is $\log(1+u)-1/((1+x)(1+u))>0$, using
+$\log(1+u)>u/(1+u)$ and $u>1/(1+x)$.
+On the four-block windows at period $32$ the upper bounds for
+the sum of $\psi$ were $2.85\cdot10^{-11}$, $2.34\cdot10^{-10}$
+and $3.08\cdot10^{-10}$ in the same order as for the power sums.
+The different normalizations preclude comparing the sizes of these
+numbers directly across tests.
+
+\begin{proposition}[A weaker sufficient condition, \stP{} using \stD{} inputs]\label{prop:doubleblocks}
+Suppose $\eta(U_j,q_j)\to0$ along a sequence as in
+Proposition~\ref{prop:logblocks}. It suffices for the side tail
+to vanish that
+\[
+ \sup_j\max_{y\in Y(U_j)}\sum_{r\in J(y,q_j)}\psi(M_r(y))<\infty .
+\]
+\end{proposition}
+\begin{proof}
+With $\eta=\eta(U,q)>0$, Proposition~\ref{prop:retained} gives
+\[
+ T(U,q)\le
+ \frac{\max_y\sum_{r\in J(y,q)}\psi(M_r(y))}
+ {(1-\rho)\log(1+\log(1+1/\eta))}.
+\]
+The right hand side tends to zero under the hypotheses.
+\end{proof}
+
+Since $\psi\le\phi$, the double logarithm requires less control.
+The distinction is strict even for finite lists. Take $n$ equal
+masses $1/(n\sqrt{\log n})$ for $n\ge3$. The sum of $\phi$ grows
+like $\sqrt{\log n}$, whereas the sum of $\psi$ tends to zero.
+With $n$ equal masses $1/(n\log n)$ the sum of $\phi$ stays
+bounded but every fixed power sum with $0<p<1$ diverges as
+$n\to\infty$. These are scalar comparisons only.
+
+\paragraph{Counting instead of locating large blocks.}
+For each side let $N_y(s)=\#\{r\in J(y,q):M_r(y)>s\}$.
+Suppose that along the chosen domains $\eta\to0$ and that for
+some $\epsilon>0$ and $C<\infty$, uniformly in the sides and in
+$0<s<e^{-e}$,
+\begin{equation}\label{eq:blockcount}
+ N_y(s)\le
+ \frac{C}{s\log(1/s)(\log\log(1/s))^{1+\epsilon}} .
+\end{equation}
+For $0<\eta<e^{-e}$ integration of the indicators gives
+\[
+ T(U,q)\le\frac{1}{1-\rho}\max_y\int_0^\eta N_y(s)\,ds
+ \le\frac{C}{(1-\rho)\epsilon(\log\log(1/\eta))^\epsilon}.
+\]
+The substitution is $v=\log\log(1/s)$. In particular this
+bound suffices even without first estimating the double logarithmic
+sum. For $\epsilon>1$ it also bounds that sum, by integrating
+$N_y(s)\psi'(s)$ and using $\psi'(s)=O(\log\log(1/s))$ near zero.
+
+\paragraph{What can be obtained by choosing the weight afterwards.}
+For a given sequence of domains the condition $T(U_j,q_j)\to0$
+is equivalent to $\eta(U_j,q_j)\to0$ and the existence of some
+positive nonincreasing $W(s)$ tending to infinity at zero such that
+\[
+ \sup_j\max_y\sum_{r\in J(y,q_j)}M_r(y)W(M_r(y))<\infty .
+\]
+For sufficiency divide the bound by $(1-\rho)W(\eta)$ for
+$\eta>0$. Conversely the retained lists are finite, and all later
+lists have uniformly small total mass by assumption. Thus
+$\sup_{j,y}\sum_{r:\,M_r\le s,\ r\in J}M_r\to0$ as $s\downarrow0$:
+first discard the later lists, then take $s$ below the smallest
+positive mass in the remaining finite collection. Choose
+$s_n\downarrow0$ making the supremum at most $2^{-n}$ and take
+$W(s)=1+\sum_{n\ge1}{\bf1}_{s\le s_n}$ for $s>0$.
+Summing the nonnegative terms proves the bound. This argument
+does not select a prescribed weight such as either logarithm.
+
+\paragraph{Open dynamical question.}
+At each remaining core parameter we need suitable domains with
+vanishing largest block and control such as \eqref{eq:blockcount}
+on every side. A bound on a single side after its own onset of
+contraction does not control earlier exceptional indices as the
+period and the graph change. The finite computations do not
+settle either uniform assertion.
+
+\subsection{Testing the onset of contraction}\label{ssec:scan}
+Write $B_N(y)=\sum_{k=N}^{2N-1}a_k(y)$, so $M_m(y)=B_{2^m q}(y)$.
+Previously we sampled particular wakes. Now we include all angles
+in turns $j/(2^N-1)$ for $2\le N\le8$ and all
+$j/(2^N(2^N-1))$ with odd numerator for $2\le N\le5$.
+Conjugation allows restriction to $[0,1/2]$. The latter angles
+have preperiod $N$ and eventual period dividing $N$. The following
+upper bounds are over all rows in each group, including repetitions
+at different starting indices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Rows & $B_{2N}/B_N$ & $B_{4N}/B_{2N}$\\
+\midrule
+Periodic & 254 & .593 & .548\\
+Strictly preperiodic & 325 & .477 & .453\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \path{scripts/side_scan.py} uses the interval continuation
+of Section~\ref{ssec:samples} with general rational initial angle.
+It sums the bounds on $a_k$ before taking ratios
+(\path{docs/experiments/side_scan.csv}).
+In particular no sampled block after the first was retained at
+threshold $3/5$. These grids do not cover the set of possible
+angles for arbitrarily deep puzzle graphs.
+
+\subsection{From a centre to a whole interval}\label{ssec:angularcover}
+\begin{lemma}[Angular distortion, \stP]\label{lem:angdist}
+For $0<t\le1/4$,
+\[
+ |\partial_y\log|Z'(t+iy)||\le \frac{4}{t(2-t/3)}<\frac{2.1}{t}.
+\]
+Thus for real angles in radians and $k\ge2$,
+\[
+ \frac{a_k(y)}{a_k(z)}\le
+ (C_*/c_*)\exp(2.1\,2^k|y-z|).
+\]
+\end{lemma}
+\begin{proof}
+The disc of radius three about $3+iy$ lies in the right half-plane
+and has vertical span less than $2\pi$, so $Z$ is univalent there.
+Put $u=(t-3)/3$ and precompose with
+$\zeta\mapsto 3+iy+3(u+\zeta)/(1+u\zeta)$.
+After affine normalization the Bieberbach second coefficient bound gives
+\[
+ |3(1-u^2)Z''(t+iy)/Z'(t+iy)-2u|\le4.
+\]
+Take imaginary parts and use $3(1-u^2)=t(2-t/3)$.
+Integrate and apply Lemma~\ref{lem:escape_derivative} at both ends.
+\end{proof}
+
+\begin{proposition}[Angular cover, \stP{} with interval arithmetic]\label{prop:anglecover}
+For $N\in\{2,3,4\}$ and every real $y$, $B_{2N}(y)<(3/5)B_N(y)$.
+\end{proposition}
+\begin{proof}
+By conjugation it suffices to cover $[0,1/2]$ in turns.
+For a closed dyadic cell of level $\ell$ and centre $z$ in radians
+we have $|y-z|\le\pi 2^{-\ell}$. Let $v_k$ enclose
+$k^2/|F'_{k+5}(c)|$ at the accepted numerical centre parameter $c$.
+By the lift and derivative estimates in \path{docs/experiments/side_window.md},
+$a_k(z)$ lies between $(1\pm10^{-5})v_k/k^2$ with outward rounding.
+Since $(C_*/c_*)/(1-10^{-5})<1.000012$, we may divide and
+multiply $v_k/k^2$ by
+\[
+ 1.000012\exp(2.1\pi 2^{k-\ell})
+\]
+to bound $a_k(y)$ below and above throughout the cell.
+Sum lower bounds for $N\le k<2N$ and upper bounds for $2N\le k<4N$.
+Starting at level $4N$, bisect whenever the upper sum is at least
+$0.59999$ times the lower sum or the comparison is undecided.
+The Arb computation in \path{scripts/side_cover.py} terminates with
+$460$, $2443$, $33162$ cells respectively, at maximum levels $15,16,19$.
+The outward decimal bounds satisfy the strict comparison with $3/5$
+on every cell. The partition checks and full regeneration procedure
+are in \path{docs/experiments/side_cover.md}.
+\end{proof}
+This verifies three starting indices. The estimate does not propagate
+from $N$ to $2N$ by inclusion of intervals.
+
+\subsection{Starting with one term}\label{ssec:shifted}
+Move the origin of the dyadic partition to $q-1$. Write
+\[
+ A_m=\sum_{q-1+2^m\le k<q-1+2^{m+1}} a_k(y),\quad
+ D_m=(A_{m+1}-\tfrac35 A_m)_+,\quad
+ D(U,q)=\max_{y\in Y(U)}\sum_{m\ge0}D_m .
+\]
+In particular $A_0=a_q(y)$. The angular cover above concerns the
+original partition only.
+
+\begin{theorem}[One excess sum, \stP]\label{thm:excess}
+For every test domain,
+\[
+ D(U,q)\le T(U,q)\le\tfrac52\bigl(\sup_y a_q(y)+D(U,q)\bigr).
+\]
+Thus along any sequence with $q\to\infty$ the vanishing of the excess
+sum is equivalent to the vanishing of the side tail. No separate
+largest-block hypothesis is required. With the \stD{} inputs of
+Theorem~\ref{thm:blockratio}, only finitely many $D_m$ are positive
+on each rational side.
+\end{theorem}
+\begin{proof}
+On one side $D_m\le A_{m+1}$. In the other direction sum
+$A_{m+1}\le(3/5)A_m+D_m$ for $0\le m<n$ to obtain
+\[
+ \tfrac25\sum_{m=0}^n A_m+\tfrac35 A_n
+ \le a_q(y)+\sum_{m=0}^{n-1}D_m .
+\]
+Pass to the limit after dropping the last nonnegative term on the
+left, then maximize. Equation~\eqref{eq:side_squares} gives
+$\sup_y a_q(y)\to0$.
+For fixed $q,y$ in the periodic case the residue asymptotic in
+Theorem~\ref{thm:blockratio} changes the ordinary block starting at
+$N=2^m$ by $O_{q,y}(N^{-d-1})$ upon translation by $q-1$.
+Hence the ratio still tends to $2^{-d}$. In the strictly preperiodic
+case the same distance argument with endpoints $N+q-1,2N+q-1$
+gives a lower bound of order $b_-^N$ for the translated block and
+an upper bound $O_{q,y}(b_+^{2N})$ for the next one.
+Both limits are strictly below $3/5$.
+\end{proof}
+
+\paragraph{Experiment.}
+Sort the excesses on each side in decreasing order $D^*_0,D^*_1,\ldots$,
+padding with zeros. On the 28 longer samples take only complete
+translated blocks through $16q$. Of 168 adjacent comparisons, 144
+have strictly positive excess. For these truncated lists,
+\[
+ 2.312\cdot10^{-9}<\max_{q,y,r}q\,2^r D^*_r<2.313\cdot10^{-9}.
+\]
+The script \path{scripts/side_excess.py} uses exact rational operations
+on the decimal enclosures in \path{docs/experiments/side_blocks.csv}.
+For a lower excess use the lower next mass and upper current mass,
+and reverse these choices for the upper excess. Sorting preserves
+coordinatewise bounds. The extremum is checked in
+\path{scripts/test_side_scan.py}. Adding later blocks can raise
+every order statistic.
+
+\begin{corollary}[A geometric majorant, \stP]\label{cor:excessmajorant}
+MLC follows if at each core parameter there are suitable domains
+$U_j$ with $q_j\to\infty$, numbers $\epsilon_j\to0$ and a fixed
+$0<\lambda<1$ such that on every side
+\begin{equation}\label{eq:excessmajorant}
+ D^*_r\le\epsilon_j\lambda^r\qquad(r\ge0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Sum the geometric series to get $D(U_j,q_j)\le\epsilon_j/(1-\lambda)$.
+Apply Theorem~\ref{thm:excess} and Corollary~\ref{cor:side_derivatives}
+and use the gap result outside the core.
+\end{proof}
+
+\paragraph{An analytic sufficient condition.}
+Put $W=\sup_{y\in Y(U),\,k\ge q} k^2a_k(y)$.
+Then
+\[
+ D^*_r\le \frac{W}{q}\,2^{-r/2}.
+\]
+Indeed, for $s=2^{m+1}$ the next block contains $s$ terms with
+$k\ge\max(q,s)$. Thus $D_m\le (W/q)2^{-|m+1-\log_2 q|}$.
+Among any $r+1$ distinct integers one has distance at least $r/2$
+from $\log_2 q$, proving the bound.
+Consequently $W=o(q)$ suffices. The experiment suggests the faster
+profile $\lambda=1/2$ with $\epsilon_j=C/q_j$ on the tested windows.
+Neither this extrapolation nor $W=o(q)$ is established on the
+required domains. Finiteness for each fixed side gives no common
+cutoff as the side varies.
+
+\subsection{Counting large terms regardless of their positions}\label{ssec:rank}
+On a single side let $b_r$ be the decreasing rearrangement of
+$(a_k(y))_{k\ge q}$, now starting at rank $r=1$. Define
+\[
+ R_y=\sup_{r\ge1}r^2 b_r,\quad
+ S_y=\sum_{k\ge q}a_k(y)^2,\quad
+ n_y(t)=\#\{k\ge q:a_k(y)>t\}.
+\]
+Thus $R_y$ is the weak $\ell^{1/2}$ quasi-norm in the convention
+$R_y=\sup_{t>0}t\,n_y(t)^2$. Indeed take $t$ just below $b_r$
+for one inequality and $r=n_y(t)>0$ for the other.
+We have $R_y\le B(U,q)$ by comparison with the decreasing sequence
+$B(U,q)/(q+r-1)^2$. On the same 28 finite windows as above,
+now including every term through $16q$, the truncated ranks give
+\[
+ 5.757\cdot10^{-8}<\max_{q,y}qR_y^{\rm trunc}<5.758\cdot10^{-8}.
+\]
+The function \texttt{rank\_bound} in \path{scripts/side_excess.py}
+sorts the lower and upper endpoints separately. The infinite rank
+bound can only increase.
+
+\begin{theorem}[Position-independent test, \stP]\label{thm:rank}
+For any disjoint groups of indices $k\ge q$, write $G_r^*$ for
+their sums in decreasing order, starting at rank one. Then
+\[
+ G_r^*\le 4R_y/r^2,\qquad
+ \sum_{k\ge q}a_k(y)\le 3(R_y S_y)^{1/3}.
+\]
+In particular a sufficient condition for MLC on suitable domains
+at each core parameter is
+\begin{equation}\label{eq:ranktest}
+ \max_{y\in Y(U_j)}R_y S_y\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $t>0$ the count is bounded by both $\sqrt{R_y/t}$ and $S_y/t^2$.
+If $r$ groups have sum at least $u>0$, clipping each term at $u$
+leaves each such sum at least $u$. Hence by layer cake
+\[
+ ru\le \sum_{k\ge q}\min(a_k(y),u)=\int_0^u n_y(t)\,dt
+ \le 2\sqrt{R_y u}.
+\]
+This proves the first assertion and applies also to the excesses
+since $D_m\le A_{m+1}$. Integrate the first count bound up to
+$t_0=(S_y^2/R_y)^{1/3}$ and the second from there to infinity.
+The result is $2\sqrt{R_y t_0}+S_y/t_0$. Zero sequences are immediate.
+Apply Corollary~\ref{cor:side_derivatives} as before.
+\end{proof}
+In particular bounded $R_y$ suffices since $S_y\le E_q\to0$.
+It also gives uniform $p$-summability of arbitrary disjoint group
+masses for $1/2<p<1$ by comparison with $\sum r^{-2p}$.
+A single term $1/q$ at $k=q^3$ in a scalar row gives $R_y S_y=q^{-3}$
+while $B(U,q)=q^5$ and $E_q\ge q^{-2}$ in the corresponding array.
+Thus the rank test tolerates very late isolated peaks.
+
+\begin{proposition}[Small thresholds on one side, \stP{} using \stD{} inputs]\label{prop:countlimit}
+On a periodic side, with the constants in Theorem~\ref{thm:blockratio},
+\[
+ \lim_{t\downarrow0}t^{1/(d+1)}n_y(t)
+ =\frac1P\sum_{i=0}^{P-1}C_i(y)^{1/(d+1)} .
+\]
+On a strictly preperiodic side $n_y(t)=O_y(1+|\log t|)$ as $t\downarrow0$.
+\end{proposition}
+\begin{proof}
+For any $0<\delta<1$ and all sufficiently large $k$ in residue $i$,
+the term lies between $(1\pm\delta)C_i k^{-d-1}$.
+Count integers of that residue below
+$((1\pm\delta)C_i/t)^{1/(d+1)}$, with bounded error for the omitted
+prefix and rounding. Sum, take the scaled limits and let $\delta$
+decrease to zero. In the preperiodic case use the exponential tail
+bound in Theorem~\ref{thm:blockratio}.
+\end{proof}
+For $d=1$ the limiting contribution to $R_y$ is the square of the
+mean of $\sqrt{C_i}$, which can be much smaller than $\max_i C_i$.
+The unresolved issue in \eqref{eq:ranktest} includes intermediate
+thresholds before this asymptotic takes effect on the changing sides.
+
+\subsection{Nearly harmonic majorants}\label{ssec:logrank}
+Write $L(x)=\log\log x$ for $x>1$ and fix $p\ge1$. On a single
+side put
+\[
+ K_p=\sup_{r\ge3}r b_r\log r\,L(r)^p,\qquad
+ J_p=\sup_{0<t\le e^{-4}}t n_y(t)\log(1/t)\,L(1/t)^p .
+\]
+Here $p$ is a logarithmic exponent. Throughout this subsection
+we take $q$ large enough that $\sqrt{E_q}\le e^{-4}$.
+
+\begin{proposition}[Inverting the count, \stP]\label{prop:logrank}
+Uniform boundedness of $K_p$ is equivalent to uniform boundedness
+of $J_p$ over any such family of sides. For $p>1$ one has
+\[
+ \sum_{k\ge q}a_k(y)
+ \le \frac{J_p}{(p-1)L(1/\sqrt{E_q})^{p-1}} .
+\]
+Consequently MLC follows if at each core parameter there are
+suitable domains with $q_j\to\infty$ and, for some fixed $p>1$,
+\begin{equation}\label{eq:logrank}
+ \max_{y\in Y(U_j)}J_p=o\bigl(L(1/\sqrt{E_{q_j}})^{p-1}\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppose $K_p$ is uniformly bounded. For $r=n_y(t)<t^{-1/2}$
+the expression defining $J_p$ is at most
+$\sqrt t\log(1/t)L(1/t)^p$, bounded on the given range.
+Otherwise $r\ge t^{-1/2}$, so $\log r\ge\frac12\log(1/t)$ and
+$L(r)\ge L(1/t)-\log 2\ge\frac12 L(1/t)$.
+Use $b_r>t$ to conclude $J_p\le C_p+2^{p+1}K_p$.
+Conversely take $t\uparrow b_r$ from below for $r\ge3$.
+If $r\le1/b_r$, the resulting bound from $J_p$ dominates the
+rank expression. If $r>1/b_r$, then $r b_r\le J_p/(4(\log 4)^p)$.
+Thus under a common bound for $J_p$ we have $r\le C/b_r$ in
+both cases, with $C\ge1$ independent of the side. The ratios
+$\log(Cx)/\log x$ and $L(Cx)/L(x)$ are bounded for $x\ge e^4$,
+which gives the converse.
+Finally integrate the count up to $\sqrt{E_q}$ by layer cake.
+The change of variables $v=L(1/t)$ gives
+$J_p\int_{L(1/\sqrt{E_q})}^\infty v^{-p}\,dv$ as an upper bound.
+Apply Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\paragraph{Finite comparison.}
+On the 28 windows through $16q$ the maxima of the truncated
+constants satisfy the following interval bounds.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$p$ & $10^9\max K_p$ & $10^8\max J_p$\\
+\midrule
+1 & $(1.771,1.772)$ & $(7.888,7.889)$\\
+2 & $(2.021,2.022)$ & $(24.36,24.37)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these two exponents $e^{-x}x(\log x)^p$ decreases for $x\ge4$
+by logarithmic differentiation. Hence the count supremum is
+obtained as a one-sided limit at a ranked value, including the
+last rank of each tie. The script \path{scripts/side_logrank.py}
+sorts the rational endpoints separately and evaluates the logarithms
+with Arb. Both statistics can increase under extension of a window.
+Proposition~\ref{prop:countlimit} gives finiteness on every fixed
+rational side. The uniform estimate \eqref{eq:logrank} remains open.
+
+\subsection{The borderline exponent on a finite range}\label{ssec:criticalrank}
+For $0<S=S_y\le e^{-8}$ and $R=R_y<\infty$ set
+\[
+ u=\sqrt S,\qquad l=S/(1+R),\qquad
+ J^{\rm mid}=\sup_{l\le t\le u} t n_y(t)\log(1/t)L(1/t).
+\]
+The two endpoints depend on the side. The range is separated
+from zero on each side, with no uniform separation assumed.
+
+\begin{theorem}[Borderline count, \stP]\label{thm:criticalrank}
+One has
+\[
+ \sum_{k\ge q}a_k(y)
+ \le 2\sqrt S+
+ J^{\rm mid}\log\left(\frac{L((1+R)/S)}{L(1/\sqrt S)}\right).
+\]
+In particular suppose that at each core parameter there are suitable
+domains with $q_j\to\infty$ and a fixed $A>0$ such that on all sides
+\begin{equation}\label{eq:criticalrank}
+ R_y\le S_y^{-A},\qquad
+ \max_{y\in Y(U_j)}\frac{J^{\rm mid}}{L(1/S_y)}\longrightarrow0 .
+\end{equation}
+Then MLC holds. Bounded $J^{\rm mid}$ suffices for the second condition.
+\end{theorem}
+\begin{proof}
+The zero sequence can be omitted. The count vanishes above $u$.
+Below $l$ integrate $\sqrt{R/t}$ to get $2\sqrt{Rl}\le2\sqrt S$.
+Between the endpoints integrate the defining bound for $J^{\rm mid}$
+using $v=L(1/t)$, now with integrand $1/v$.
+Under the power hypothesis $(1+R)/S\le S^{-A-2}$. Hence the
+logarithmic factor is at most
+\[
+ \log\left(1+\frac{\log(2(A+2))}{L(1/S)-\log 2}\right)
+ \le\frac{\log(2(A+2))}{L(1/S)-\log 2}.
+\]
+Use $S_y\le E_{q_j}\to0$ and Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+For known bounds on $R,S$ the count condition involves only finitely
+many thresholds. Indeed $n_y(l)\le\sqrt{R/l}$ and the weight increases
+on $[l,u]$. It suffices to check left limits at the distinct values
+in $(l,u]$ and the endpoint $u$. Determining all these values from
+the orbit still requires excluding late terms above $l$. A certified
+bound $B(U,q)$ would allow truncation after $\lceil\sqrt{B(U,q)/l}\rceil$
+by Section~\ref{ssec:changing}. Finiteness of this constant alone
+does not give a numerical stopping rule.
+
+\paragraph{Why a range condition matters.}
+Consider scalar rows indexed by integers $q\ge e^4$, supported on
+$q\le k\le\lfloor\exp((\log q)^2)\rfloor$, with entries
+\[
+ f(k)=1/(k\log k\,L(k)).
+\]
+Their squared suprema are summable since $f(k)\le1/k$.
+The rank $r\ge3$ has value at most $f(r)$, so $K_1\le1$ and
+Proposition~\ref{prop:logrank} gives a common bound for $J_1$.
+Yet the integral comparison for the decreasing function $f$ gives
+row sums tending to $\log 2$, since the primitive is $\log L(x)$
+and the rounding error is $O(f(q))$. This example concerns scalar
+arrays only. It shows why the borderline bound alone cannot replace
+the missing dynamical input in \eqref{eq:criticalrank}.
+
+\subsection{Derivative products at the moving parameter}\label{ssec:products}
+For each $k$ start afresh at $c=x_y(h_k)$ and put $n=k+5$.
+Define
+\[
+ U_i=\prod_{j=i}^{n-1}2F_j(c)\quad(1\le i\le n),\quad
+ P=\max_i|U_i|,\quad V=\sum_i|U_i|,\quad
+ H=\frac{V}{|\sum_i U_i|},\quad M=\frac VP .
+\]
+Here $U_n=1$. The recurrence $F'_{j+1}=2F_j F'_j+1$ gives
+$F'_n=\sum_i U_i$, the finite chain rule identity also used in
+\cite[Appendix A]{Avi02}. Thus
+\[
+ a_k=\frac{H}{MP},\qquad
+ n_y(t)=\#\{k\ge q:P M<H/t\}.
+\]
+The ratio $H$ measures cancellation and $M$ counts contributions
+in units of the largest product. Both change with $k$. Iterating
+the derivative recurrence from one sampled height to the next
+would use the wrong parameter.
+
+\begin{lemma}[Stability of the products, \stP]\label{lem:prodtransfer}
+Let $\widehat c=Z(w')$ be an accepted centre from
+\path{docs/experiments/side_window.md} at $2\le k\le128$,
+so $|w'-(h_k+iy)|<10^{-6}h_k/16$. If all centre products have
+modulus greater than $e^{-1000}$, then
+\[
+ |U_i(c)-U_i(\widehat c)|<0.00081\,|U_i(\widehat c)|.
+\]
+\end{lemma}
+\begin{proof}
+On the disc of radius $0.8h_k$ about $w'$ the parameter is exterior,
+with potential below $1/2$, so its modulus is at most four.
+No $F_j$ vanishes there since a periodic critical orbit is bounded.
+For $j\le n$ its dynamical potential is below $30$.
+The exterior estimate in Lemma~\ref{lem:escape_derivative} therefore
+gives $|F_j|\le e^{30}+4$, also when $|F_j|\le4$.
+Choose a holomorphic logarithm of $U_i$ on this disc in the lift.
+The function $31\cdot132-\log U_i$ has positive real part, at
+the centre less than $31\cdot132+1000$. Map the right half-plane
+to the unit disc taking the centre value to zero. Schwarz's lemma
+bounds the change of logarithm by
+$2r(31\cdot132+1000)/(1-r)$ with $r=10^{-6}/12.8$.
+Exponentiating gives the stated error.
+\end{proof}
+
+\paragraph{Experiment on 28 rays.}
+For each of the 14 chains in \path{scripts/side_blocks.py} take
+both sides and $q\le k\le4q$. All 1630 rows satisfy
+\[
+ H<30,\qquad M/H>1/4,\qquad k^2/P<3.38\cdot10^{-8}.
+\]
+For the single denominator 32 one has $H<1.2$ throughout.
+For five successive doublings, also of period 32, some $H$ exceed 29.
+The script \path{scripts/side_transit.py} verifies the product
+hypothesis of Lemma~\ref{lem:prodtransfer} with Acb and computes
+the centre statistics. Both $V$ and $P$ have relative error at most
+$0.00081$ from the centre values. For $1/|F'_n|$ the lift certificate
+gives relative error below $10^{-5}$. Hence factors $0.998,1.002$
+enclose all three statistics in \path{docs/experiments/side_transit.csv}.
+The different cancellation at equal periods motivates grouping
+terms before taking moduli.
+
+\subsection{Grouping the derivative by full returns}\label{ssec:fullreturn}
+For a positive integer $p$ group the indices $1,\ldots,n$ consecutively
+in groups of length $p$, shortening the last if necessary. Write
+\[
+ V_p=\sum_I\left|\sum_{i\in I}U_i\right|,\qquad
+ H_p=V_p/|F'_n| .
+\]
+Thus $1\le H_p\le H$ and $a_k=H_p/V_p$. A complete group starting
+at $j+1$ contributes the complex number
+\[
+ (f_c^{n-j-p})'(F_{j+p})\,(\partial_c f_c^p)(F_j),
+\]
+where the parameter derivative holds the input fixed. This is the
+chain rule, including $F_0=0$ for the first group.
+
+\paragraph{Return experiment.}
+On the 1630 rows above the bounds are
+\[
+ H_q<1.17,\qquad V_q>4.63\cdot10^7(k+1)^2 .
+\]
+On the five successive doublings $H_2$ exceeds 13 somewhere while
+$H_{32}<1.06$ throughout. These bounds use
+\path{scripts/side_returns.py} and \path{docs/experiments/side_returns.csv}.
+The error of $V_p$ from its centre value is bounded by $0.00081$
+times the ungrouped centre mass by Lemma~\ref{lem:prodtransfer}
+and the triangle inequality. The columns \texttt{V2lo} and
+\texttt{Vqlo} bound $V_p/(k+1)^2$ from below.
+The upper bound $1.17$ fails on longer windows. For the angle
+$1/3$ in turns the interval at $k=128$ gives
+$1.188<H_2<1.205$ by the same method
+(\path{scripts/side_longreturn.py}, \path{docs/experiments/side_longreturn.csv}).
+
+\subsection{Cancellation through a parabolic passage}\label{ssec:passage}
+\begin{theorem}[Full-return cancellation, \stP{} using \stD{} inputs]\label{thm:phaseprofile}
+Fix a periodic angle of exact period $P=rb$ in the notation of
+Section~\ref{ssec:individual}. Then
+\[
+ \lim_{k\to\infty}H_P=
+ \begin{cases}4/\pi& b>1,\\ 1&b=1.\end{cases}
+ \qquad
+ H\asymp_y k^{1/b}\quad(b>1).
+\]
+In particular even on a single satellite ray the ungrouped
+cancellation factor is unbounded.
+\end{theorem}
+\begin{proof}
+\emph{Local passage.}
+Work on one residue class of $k$ modulo $P$. Write $N$ for the
+number of full returns in \eqref{eq:ray_transit}, reserving $n=k+5$
+for the escape index. Thus $n=NP+O_y(1)$ and the parameter
+$c=x_y(h_k)$ corresponds to $\alpha=(N-\delta_N)^{-1}$ with bounded
+convergent $\delta_N$. We use the local version of the transit
+input in Section~\ref{ssec:individual}. Take the germ $f_c^r$
+on a small neighbourhood of its moving fixed point where it is
+univalent. Choose the entrance deep in the attracting petal and
+the exit deep in the adjacent repelling petal by increasing $\ell$
+and reducing the outgoing potential as in that section.
+The passage stays in this local domain by
+\cite[Propositions 2.11 and 2.20]{Kap22} applied to the restricted
+maps, with the incoming compact set in section zero and the outgoing
+compact set in the local inverse coordinate. In particular the
+negative iterates from the exit use the local inverse.
+We can align the entrance index $a$ with a multiple of $P$ by
+advancing both ends by the same bounded number of steps, working
+at the corresponding point of the orbit. These steps are locally
+univalent since the cycle avoids zero. Take the exit sufficiently
+early to leave these steps before escape. The indices outside
+$[a,a+NP]$ have bounded total length. The two endpoints converge
+to noncentral points in the respective petals.
+
+Put $G_c=f_c^P$, let $z_c$ be the moving cycle point and write
+$x_j=F_{a+jP}(c)=z_c+z_j$ for $0\le j\le N$. With $A\ne0$ we have
+\[
+ G_c(z_c+z)-z_c=\lambda z+Az^{b+1}
+       +O(|z|^{b+2}+N^{-1}|z|^2),\qquad
+ \lambda=1+\frac{\omega}{bN}+O(N^{-2}),\quad
+ \omega=\pm2\pi i .
+\]
+Indeed the germ at the limit has multiplicity $b+1$, its coefficients
+vary holomorphically in $\alpha$, and the multiplier of the $r$-return
+is $\exp(2\pi i\mu^\pm_{p/b}(\alpha))$ with
+$(\mu^\pm_{p/b})'(0)=\pm1/b^2$ by \cite[Proposition 2.1]{Kap22}.
+
+\emph{Positions in the passage.}
+Set $w_j=-1/(bAz_j^b)$ and $m_j=1+\min(j,N-j)$.
+We claim
+\begin{equation}\label{eq:passageposition}
+ |w_j|\asymp_y m_j,\qquad
+ \frac{w_j}{N}=\frac{1-e^{-\omega j/N}}{\omega}+o(1)
+\end{equation}
+uniformly in $j$. For clarity the recursion while $|w_j|$ is large is
+\[
+ w_{j+1}=\lambda^{-b}w_j+1+
+ O\left(|w_j|^{-1/b}+N^{-1}(1+|w_j|^{1-1/b})\right).
+\]
+This follows by expanding the inverse $b$-th power. The inverse
+germ has the same estimate with multiplier $\lambda^b$ and step
+$-1$. The endpoints can be chosen with large positive real parts
+of $w_0,-w_N$ respectively, with imaginary parts at most half those
+real parts in modulus, by the petal asymptotics.
+For $j\le\eta N$ with $\eta>0$ small one has
+$|w_j-(w_0+j)|\le j/2$. Indeed under this bound through step $j$,
+$|w_j|\asymp |w_0|+j$, and the departure of the next increment
+from one is bounded by
+$C(|w_0|^{-1/b}+(1+|w_0|+j)/N)<1/2$
+by the choices of endpoint, $\eta$ and then $N$.
+The backward argument gives the other end.
+On the entrance segment the sum of the displayed recursion errors
+is $o(N)$ by these bounds. Powers of $\lambda^{-b}$ through $N$
+are bounded, so the geometric sum gives the second assertion there.
+On $\eta\le j/N\le1-\eta$ the proposed limit has modulus bounded
+below by some $d>0$. Up to a first deviation of $d/2$ in the scaled
+coordinate, $|w_j|\asymp N$ and the accumulated error is
+$O(N^{1-1/b}+1)=o(N)$. This excludes such a deviation.
+The inverse geometric sum at the exit gives the same limit since
+$e^{-\omega}=1$. This proves \eqref{eq:passageposition}.
+
+\emph{Displacement estimates.}
+Let $D(x)=G_c(x)-x$, $D_j=D(x_j)$ and
+$Q_j=(f_c^{n-a-jP})'(x_j)$. Then
+\[
+ |D_j|\asymp_y m_j^{-1-1/b}.
+\]
+Indeed $D_j/z_j=\lambda-1-1/(bw_j)+
+O(|z_j|^{b+1}+N^{-1}|z_j|)$. Near the ends the reciprocal term
+dominates by taking $\eta$ small and the endpoints deep. In the
+interior $N D_j/z_j$ tends uniformly, at $s=j/N$, to
+\[
+ \frac1b\left(\omega-\frac{\omega}{1-e^{-\omega s}}\right),
+\]
+which never vanishes there. Taylor's formula and local univalence give
+\[
+ \frac{Q_{j+1}D_{j+1}}{Q_jD_j}
+ =\frac{D(G_c(x_j))}{G_c'(x_j)D_j}=1+O(|D_j|).
+\]
+The bounded exit segment has derivative bounded above and away
+from zero since its limiting initial point escapes at $c_0$.
+Hence $|Q_N D_N|\asymp_y1$. All relative errors can be made
+smaller than $1/2$ and their sum is bounded since $1+1/b>1$.
+Consequently $|Q_jD_j|\asymp_y1$. With
+$C_N=Q_{\lfloor N/2\rfloor}D_{\lfloor N/2\rfloor}$,
+$Q_jD_j/C_N\to1$ uniformly on compact subintervals of $0<s<1$,
+by summing only the intervening errors.
+
+\emph{Return contributions.}
+The complex contribution at step $j$ is
+$T_j=Q_{j+1}(\partial_c G_c)(x_j)$.
+For $b>1$ the cycle point depends holomorphically on $c$.
+Differentiating $G_c(z_c)=z_c$ and $G_c'(z_c)=\lambda$ gives
+\[
+ (\partial_c G_c)(x_j)=O(N^{-1})+(B+o(1))z_j+O(z_j^2),
+ \qquad B=\lambda'(c_0)\ne0,
+\]
+since $G_{c_0}''(z_{c_0})=0$ and the multiplier is a local coordinate.
+For $b=1$ the limiting constant $B=(\partial_c G_{c_0})(z_{c_0})$
+is nonzero. Indeed $z_c-z_{c_0}$ has nonzero linear term in
+$\alpha$ by the multiplier expansion and $G_{c_0}''(z_{c_0})=2A$,
+whereas $c-c_0$ has order two. The quadratic term of the fixed
+point equation forces $B\ne0$.
+
+Thus $|T_j|\le C_y m_j^d$ with $d=1$ for $b>1$ and $d=2$ otherwise.
+Since $Q_{j+1}=Q_j/G_c'(x_j)$, substitution of
+\eqref{eq:passageposition} gives on compact interior subintervals
+\[
+ \frac{T_j}{C_N N^d}=
+ \begin{cases}
+ (bB/\omega)(1-e^{\omega s})+o(1)& b>1,\\
+ (AB/\omega^2)(2\cos(2\pi s)-2)+o(1)& b=1 .
+ \end{cases}
+\]
+The omitted entrance and exit groups are bounded since $Q_0$
+is bounded and both outside segments have bounded length.
+After division by $N^{d+1}$ the end portions of relative length
+$\eta$ cost $O_y(\eta^{d+1})$ in the limit. Hence the ratio
+of the absolute sum to the modulus of the complex sum tends to
+the integral of the modulus of the profile divided by the modulus
+of its integral. For $b>1$ this is
+$\int_0^1 2\sin(\pi s)\,ds=4/\pi$. For $b=1$ the profile has
+constant argument. Finally the ungrouped mass in each return is
+comparable to $|Q_{j+1}|$ since the last term equals $Q_{j+1}$
+and the other finitely many internal factors are bounded.
+Its sum is comparable to $N^{2+1/b}$, whereas for $b>1$ the
+modulus of the complex sum is comparable to $N^2$.
+There are only finitely many residues, which proves the assertions.
+\end{proof}
+
+\begin{corollary}[Exceptional indices for the return test, \stP{} using \stD{} inputs]\label{cor:returncount}
+For $k\ge q\ge4$ put $g(k)=k\log k\,(\log\log k)^2$.
+On a periodic side take $p=P$ equal to its exact angle period.
+On a strictly preperiodic side take $p=n-\lfloor\sqrt n\rfloor$.
+Mark $k$ if
+\[
+ H_p>13/10\qquad\text{or}\qquad V_p<g(k).
+\]
+Let $J_y(q)$ count the marked indices on a rational side. This count is finite. Taking the maximum $J$ over all sides gives
+\[
+ T(U,q)\le\sqrt{J E_q}+\frac{13}{10}
+ \left(\frac1{g(q)}+\frac1{\log\log q}\right).
+\]
+Thus $J E_q\to0$ on suitable domains at each core parameter
+would suffice for MLC.
+\end{corollary}
+\begin{proof}
+On periodic sides use Theorem~\ref{thm:phaseprofile} and
+$4/\pi<13/10$. For strictly preperiodic sides the last group has
+length $\lfloor\sqrt n\rfloor$. Its modulus is $O(\exp(C\sqrt n))$
+since the orbit up to escape is uniformly bounded as in
+Lemma~\ref{lem:prodtransfer} (the potential bound at the exact
+parameter is 16 for every $k$). The first group equals the full
+derivative minus this last contribution. The full derivative grows
+at least exponentially by Theorem~\ref{thm:individual}, so $H_p\to1$.
+On both types $V_p\ge |F'_n|\ge c_y k^2$ eventually by that theorem.
+This proves finiteness. Apply Cauchy--Schwarz to the marked terms
+on one side using \eqref{eq:side_squares}. The other terms are bounded
+by $13/(10g(k))$. Integrate the decreasing majorant from $q$ to
+infinity and include the first term. Now use
+Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+The limit of the cancellation factor has an absolute gap below
+$13/10$. The onset of the estimate, the passage neighbourhoods
+and the growth constant for $V_p$ still depend on the ray.
+The corollary permits scattered exceptional indices arbitrarily
+far along the ray. No bound on their number uniform enough to give
+$J E_q\to0$ has been proved.
+
+\subsection{How the count can overestimate the tail}\label{ssec:countloss}
+Failure of the sufficient selection criterion at a core parameter
+would require some $\delta>0$ such that \emph{every} admissible
+choice at that parameter of sufficiently large period satisfies
+$J E_q\ge\delta$. Otherwise one could choose successively larger
+periods with products below $1/j$.
+
+\begin{proposition}[A localized count, \stP]\label{prop:localcount}
+For $I_m=[2^m q,2^{m+1}q)$ let $J_m(y)$ count the marked indices
+there and $E_m'=E_{2^m q}-E_{2^{m+1}q}$. The term $\sqrt{J E_q}$
+in Corollary~\ref{cor:returncount} can be replaced by
+\[
+ L_q(U)=\max_{y\in Y(U)}\sum_{m\ge0}\sqrt{J_m(y)E_m'}
+ \le\sqrt{J E_q}.
+\]
+\end{proposition}
+\begin{proof}
+Apply Cauchy--Schwarz to the marked terms separately on each $I_m$.
+A second application across $m$ gives the displayed comparison.
+\end{proof}
+
+\paragraph{A scalar obstruction.}
+The loss can be unbounded even with the correct limiting cancellation
+and a common summable majorant. For each integer $s$ sufficiently large
+take a row indexed by $k\ge4$ with
+\[
+ a_k^{(s)}=
+ \begin{cases}
+ f(k)=1/(k\log k\,(\log\log k)^{3/2})&s\le k\le s^2,\\
+ k^{-2}&\text{otherwise}.
+ \end{cases}
+\]
+Assign $H_p=1$ and $V_p=1/a_k^{(s)}$ as scalar data. Take row $s=q$
+at period $q$, with $E_q$ formed using the supremum over all rows.
+Every fixed row eventually has the $k^{-2}$ law. For large $q$
+all indices from $q$ to $q^2$ are marked since $1/f(k)<g(k)$.
+Consequently
+\[
+ J E_q\ge(q^2-q+1)q f(2q)^2\longrightarrow\infty .
+\]
+Yet for $N=2^m q$ one has $\sqrt{J_m E_m'}\le N f(N)$, since
+$f$ eventually dominates $k^{-2}$. The sum tends to zero by
+comparison with $2\int_{q/2}^\infty f(x)\,dx$.
+These rows are not claimed to come from quadratic orbits. They
+exclude a proof of the product estimate from the scalar information
+alone and explain the benefit of keeping the scales separate.
+
+\subsection{Summing over copies even when the indices overlap}\label{ssec:acrosscopies}
+For a sequence of test domains $U_j$ at one parameter, with
+$q_j\to\infty$, write $J_j=\max_{y\in Y(U_j)}J_y(q_j)$.
+For a marked pair $(y,k)$ at level $j$ use the open circular arc
+\[
+ A(y,k)=\{z:\operatorname{dist}(z,y)<2^{-k}/4\}
+\]
+in radians. Choose weights $0\le w_j\le1$. Assume that for each
+$k$ and $z$ the sum of $w_j$ over levels having at least one
+marked pair $(y,k)$ with $z\in A(y,k)$ is at most $D<\infty$.
+Each level counts only once.
+
+\begin{theorem}[A weighted area estimate, \stP{} using \stD{} inputs]\label{thm:markpacking}
+With $b(q)=\tfrac{13}{10}(1/g(q)+1/\log\log q)$ one has
+\[
+ \sum_j\frac{w_j}{1+J_j}\big(T(U_j,q_j)-b(q_j)\big)_+^2
+ \le \frac{16D}{\pi c_*^2}\area\{0<g_M<1\},
+\]
+where $g_M$ denotes the exterior potential and $q_j\ge4$.
+In particular, local connectivity at the parameter follows if
+\begin{equation}\label{eq:markpacking}
+ \sum_j\frac{w_j}{1+J_j}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose one maximizing side $y_j$ per nonempty level.
+The unmarked terms contribute at most $b(q_j)$ as in
+Corollary~\ref{cor:returncount}. The square of the remaining sum
+is bounded by $J_j$ times the sum of the squares on that side at
+the marked indices. Empty levels contribute zero on the left.
+For each such index let $B$ be the disc of radius $h_k/4$ about
+$h_k+i y_j$. By Lemma~\ref{lem:escape_derivative} and the area
+mean inequality,
+\[
+ a_k(y_j)^2\le\frac{16}{\pi c_*^2}\area Z(B).
+\]
+The real projections $(3h_k/4,5h_k/4)$ are disjoint for different
+$k$. At fixed $k$ an image point determines a unique lifted angle
+modulo $2\pi$, so the weighted multiplicity of the chosen images
+is at most $D$. Integrating the finite sums of indicators and
+passing to the limit proves the bound. Divergence forces a
+subsequence with $T(U_j,q_j)\to0$ since $b(q_j)\to0$.
+Apply Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\begin{lemma}[Separation by denominators, \stP]\label{lem:denpacking}
+Suppose $q_{j+1}\ge2q_j$, every angle in turns at level $j$
+has reduced denominator at most $2^{Aq_j}$ with fixed $A\ge1$,
+and each angle occurs at at most $B$ levels. Then unit weights
+work with $D=B+1+\lceil\log_2(2A)\rceil$.
+\end{lemma}
+\begin{proof}
+At fixed $k$ only $q_j\le k$ contribute. Among those with
+$q_j\le k/(2A)$ the denominators are at most $2^{k/2}$.
+Two distinct fractions modulo one are then separated by at least
+$2^{-k}$ in turns, whereas angles covering a common point are
+within $2^{-k}/2$ in radians. Thus at most $B$ early levels
+contribute. The remaining periods lie in $(k/(2A),k]$ and double
+at each step, giving the stated bound.
+\end{proof}
+
+\paragraph{A proposed sufficient input for the remaining parameters.}
+At each core parameter outside the cases of Theorem~\ref{thm:fibercases},
+seek domains satisfying Lemma~\ref{lem:denpacking} and
+\begin{equation}\label{eq:markgrowth}
+ J_j\le Cj\log(j+1)\qquad(j\ge1).
+\end{equation}
+A bound $Aq_j$ on the sum of preperiod and eventual period
+suffices for the denominator condition, since a binary angle of
+type $(l,p)$ has denominator dividing $2^l(2^p-1)$.
+The index $j$ in \eqref{eq:markgrowth} counts selected copies,
+not iterates of the quadratic map.
+
+\begin{corollary}[Conditional conclusion for MLC, \stP{} using \stD{} inputs]\label{cor:packingmlc}
+If the proposed input holds, then $M$ is locally connected.
+\end{corollary}
+\begin{proof}
+For unit weights, the integral test and the assumed count bound
+give divergence in \eqref{eq:markpacking}.
+Lemma~\ref{lem:denpacking} and Theorem~\ref{thm:markpacking} give
+local connectivity at each of the remaining parameters.
+Use Theorem~\ref{thm:fibercases} and the gap result outside the
+core for the other parameters.
+\end{proof}
+
+The proposed input is open. The argument allows overlapping sets
+of marked indices across copies. A fixed-ray asymptotic gives no
+estimate on how many marks precede its onset as the ray changes,
+and rationality alone gives neither the required denominator
+bound nor bounded repetition.
+
+\subsection{Discarding indices shared with earlier sides}\label{ssec:newmarks}
+There is a way to dispense with the assumptions on the angles in
+Lemma~\ref{lem:denpacking}. For a fixed core parameter choose the
+domains recursively. Before stage $j$ let $Z_j$ be the finite union
+of the earlier side sets. Take $q_j>q_{j-1}$, with $q_1\ge4$, so that
+\begin{equation}\label{eq:oldtails}
+ \max_{z\in Z_j}\sum_{k\ge q_j}a_k(z)\le1/j .
+\end{equation}
+This choice is always possible by Theorem~\ref{thm:individual}
+and unboundedness of the puzzle periods at the parameter.
+For example it suffices to take $q_j-1$ at least $j$ times the
+largest previous constant $B_z$ of that theorem.
+
+On each current side $y$ retain only marked indices $k\ge q_j$ with
+$\operatorname{dist}(y,Z_j)\ge h_k/2$, using infinite distance
+for the empty set. Let $N_j$ be the largest retained count on a
+current side, with the usual empty convention. Repeated angles
+contribute no retained indices.
+
+\begin{theorem}[A single remaining count condition, \stP{} using \stD{} inputs]\label{thm:newmarks}
+Every recursive selection above satisfies, for
+$C=(C_*/c_*)\exp(1.05)$,
+\[
+ \sum_j
+ \frac{\big(T(U_j,q_j)-b(q_j)-C/j\big)_+^2}{1+N_j}
+ \le\frac{16}{\pi c_*^2}\area\{0<g_M<1\}.
+\]
+Thus MLC follows if at each remaining core parameter some such
+selection satisfies
+\begin{equation}\label{eq:newmarks}
+ \sum_j(1+N_j)^{-1}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each $y$ with $Z_j$ nonempty choose a nearest earlier angle $z$
+once, independently of $k$. Every discarded mark satisfies
+$2^k\operatorname{dist}(y,z)<1/2$. Apply
+Lemma~\ref{lem:angdist} using nearest lifts and sum on this one
+earlier ray. By \eqref{eq:oldtails} the total discarded mass is at
+most $C/j$, regardless of the number of earlier angles.
+For retained marks the angular arcs of radius $h_k/4$ at a common
+$k$ are disjoint across levels by construction. The proof of
+Theorem~\ref{thm:markpacking} now applies to the retained terms
+with multiplicity one, after subtracting the discarded mass.
+The two subtracted bounds tend to zero. Under \eqref{eq:newmarks}
+one therefore obtains a subsequence with vanishing side tail.
+Conclude as in Corollary~\ref{cor:packingmlc}.
+\end{proof}
+
+\paragraph{Exact point where this argument stops.}
+For a failure of local connectivity the small-copy criterion and
+\eqref{eq:side_bound} give $T(U_j,q_j)\ge\eta>0$ for all large
+$j$. The theorem then forces $\sum_j(1+N_j)^{-1}<\infty$ for
+\emph{every} recursive selection. In particular for every fixed
+$A>0$ the set of $j$ with $N_j\le A j\log(j+1)$ must have
+convergent sum of $1/(j\log(j+1))$. Proving a divergent sum on
+just one such set of indices for one selection at each remaining
+parameter would finish this route. The fixed-angle limit gives
+finiteness of each $N_j$ but leaves this assertion open.
+
+\subsection{Effective number of retained indices}\label{ssec:effective}
+Use the selection \eqref{eq:oldtails}. At stage $j$ choose a side
+$y_j$ attaining $T(U_j,q_j)$, breaking ties by the least effective
+number below. Let $I_j$ be its retained set from
+Section~\ref{ssec:newmarks}. Put
+\[
+ A_j=\sum_{k\in I_j}a_k(y_j),\quad
+ Q_j=\sum_{k\in I_j}a_k(y_j)^2,\quad
+ D_j=\begin{cases}A_j^2/Q_j& Q_j>0,\\0& Q_j=0.\end{cases}
+\]
+Use zeros at empty levels. The side is chosen before taking the
+ratio. A side with small ratio and small tail need not control
+the other sides.
+
+\begin{theorem}[Effective count, \stP{} using \stD{} inputs]\label{thm:effective}
+One has $D_j\le |I_j|\le N_j$ and
+\[
+ \sum_j\frac{\big(T(U_j,q_j)-b(q_j)-C/j\big)_+^2}{1+D_j}
+ \le \frac{16}{\pi c_*^2}\area\{0<g_M<1\}.
+\]
+Consequently MLC follows if at each remaining core parameter some
+recursive selection satisfies
+\begin{equation}\label{eq:effective}
+ \sum_j(1+D_j)^{-1}=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz gives the count comparison. By the discarded-mass
+estimate of Theorem~\ref{thm:newmarks}, the positive part is at
+most $A_j$. Its squared contribution divided by $1+D_j$ is at
+most $Q_j$, including when $Q_j=0$. The disjoint discs in that
+proof give the stated bound on $\sum_j Q_j$. Divergence forces
+a subsequence with $T(U_j,q_j)\to0$, as required by
+Corollary~\ref{cor:side_derivatives}.
+\end{proof}
+
+\paragraph{Two scalar tests.}
+Take one available row at each period $s=2^m$, $m\ge4$, labelled
+by the angle $2\pi/s$. Set $a_k=k^{-2}$ except for $s\le k<2s$,
+where $a_k=s^{-3/2}$. Assign scalar statistics $H_p=1$ and
+$V_p=1/a_k$. Discard finitely many starting periods so that the
+whole exceptional interval and only that interval is marked for
+$k\ge s$, since $g(2s)=o(s^{3/2})$. Any increasing selection
+satisfies \eqref{eq:oldtails} since earlier exceptional intervals
+have ended and $\sum_{k\ge s}k^{-2}\le1/(s-1)$.
+Earlier angles are at distance at least $2\pi/s$, so all marks
+are retained. The squared suprema are summable and the row tails
+are $s^{-1/2}+O(s^{-1})$. Nevertheless $D_j=N_j=s$ at period $s$,
+so even the full reciprocal series converges. This disproves
+necessity of \eqref{eq:effective} in the scalar model.
+
+Now replace only the first entry of each exceptional interval by
+$s^{-1/2}$. The squared suprema are still summable since
+$\sum_m2^{-m}<\infty$. The counts $N_j$ are unchanged, whereas
+$A_j\le2s^{-1/2}$ and $Q_j\ge s^{-1}$ give $D_j\le4$.
+Thus the relaxation is strict for scalar data. Neither construction
+asserts realizability by quadratic orbits.
+
+\subsection{Searching for diffuse exceptions on periodic rays}\label{ssec:effscan}
+We tested angles in turns $m/(2^q-1)$ before any earlier-side
+exclusions. The first run uses all exact periods $4\le q\le8$
+up to conjugation and $q\le k\le8q$ (231 rays, 11865 indices).
+Only numerator 4 at period 8 has marked terms, at $20\le k\le23$.
+Following that observation, the second run uses numerators $2^r$,
+$0\le r\le q-2$, for the nine larger periods below, with
+$q\le k\le128$ (156 rays, 16728 indices).
+Again only numerator 4 can have marks. For that numerator the
+statistics restricted to the indicated windows are as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & Marked count & Effective count & Upper bound on mass\\
+\midrule
+8 & 4 & $(3.62,3.63)$ & $3.77\cdot10^{-11}$\\
+9 & 6--7 & $(5.14,5.70)$ & $4.07\cdot10^{-11}$\\
+10 & 9 & $(7.10,7.11)$ & $3.62\cdot10^{-11}$\\
+12 & 12--13 & $(8.81,9.28)$ & $2.43\cdot10^{-11}$\\
+14 & 16--17 & $(10.70,11.63)$ & $1.73\cdot10^{-11}$\\
+16 & 20--21 & $(12.72,13.31)$ & $1.22\cdot10^{-11}$\\
+20 & 28 & $(15.53,15.54)$ & $6.46\cdot10^{-12}$\\
+24 & 34--36 & $(16.39,17.69)$ & $3.90\cdot10^{-12}$\\
+28 & 42--44 & $(18.12,19.39)$ & $2.54\cdot10^{-12}$\\
+32 & 50--52 & $(19.58,20.70)$ & $1.74\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \path{scripts/side_effective.py} produces
+\path{docs/experiments/side_effective.csv} and
+\path{docs/experiments/side_effective_deep.csv} using the enclosures
+of Section~\ref{ssec:fullreturn}. Throughout, $V_q/(k+1)^2>100$,
+which excludes $V_q<g(k)$ since $\log k<5$ and $\log\log k<2$.
+For intervals straddling $13/10$ we enumerate both mark decisions.
+For each subset we divide the square of the lower mass by the upper
+square sum and conversely. The extrema enclose every possibility.
+The effective count need not be monotone under addition of terms.
+
+The rise in effective count is compatible with a small total cost.
+Indeed $4/(2^q-1)$ in turns lies in $I_{q-1}$ after conversion to
+radians, by cross multiplication. Corollary~\ref{cor:firstsector}
+bounds the mass of \emph{any} $O(q^2)$ terms there by $O(1/q)$.
+These rays approach the first cusp. They do not constitute a sequence
+of test domains at a common core parameter.
+
+\subsection{A question on signed displacement}\label{ssec:signed}
+The effective count is a sufficient test. Its divergence is unresolved
+for the required sides, and the scalar examples show why we set it
+aside. The following question keeps the directions of the displacements.
+It does not require the return asymptotics of Section~\ref{ssec:passage}.
+
+Write $x_k(y)=Z(2^{-k}+iy)$ and $\Delta_k(y)=x_{k+1}(y)-x_k(y)$.
+For $k\ge4$ let $g(k)=k\log k\,(\log\log k)^2$ as before. Use a
+new set of indices $I(y)=\{k\ge4:|\Delta_k(y)|>1/g(k)\}$.
+For a test domain set
+\[
+ R(U,q)=\max_{y\in Y(U)}\sup_{m\ge q}
+ \left|\sum_{\substack{q\le k<m\\ k\in I(y)}}\Delta_k(y)\right|.
+\]
+For a fixed rational side $I(y)$ is finite by
+Theorem~\ref{thm:individual} and the length estimate in the proof
+of \eqref{eq:side_bound}. The next equivalence does not need this fact.
+
+\paragraph{Open question.}
+Can the geometry of successive dynamical returns rule out a fixed
+$\epsilon>0$ and a single remaining core parameter at which every
+sufficiently large copy and every associated test domain admit a
+side and a finite partial sum above of modulus at least $\epsilon$?
+In particular, is there a return estimate controlling these partial
+sums uniformly through changes of the satellite denominator and the
+preperiod of a graph angle?
+
+\begin{theorem}[Displacement criterion, \stP]\label{thm:signed}
+MLC is equivalent to the following assertion. At each core parameter
+there are test domains for periods $q_j\to\infty$ with
+\begin{equation}\label{eq:signed}
+ R(U_j,q_j)\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $W(U,q)=\max_{y\in Y(U)}\sup_{m\ge q}|x_m(y)-x_q(y)|$.
+Telescoping and the integral test give
+\[
+ |R(U,q)-W(U,q)|\le \sum_{k\ge q}1/g(k)
+ \le 1/g(q)+1/\log\log q .
+\]
+By \lean{psiMExtends_of_locallyConnected}, MLC gives a continuous
+extension of the inverse exterior map to the unit circle. Uniform
+continuity on the closed annulus of radii $1$ and $e$ gives
+$W(U,q)\to0$ uniformly in the choice of sides.
+
+Conversely, for $0<t\le h_q$ choose $m\ge q$ with
+$h_m/2\le t\le h_m$. Lemma~\ref{lem:one_escape_band} with $L=1$
+bounds $|Z(t+iy)-x_m(y)|$ by $C_1\sqrt{e_m}$. Hence each exterior
+side lies within $W(U,q)+C_1\sup_{m\ge q}\sqrt{e_m}$ of its top.
+Using the two cap centres and the projection argument of
+\eqref{eq:side_bound} gives
+\[
+ \diam K\le4\left(C_{4\pi}\sqrt{e_q}+W(U,q)
+             +C_1\sup_{m\ge q}\sqrt{e_m}\right).
+\]
+Since $\sum_m e_m<\infty$, \eqref{eq:signed} gives arbitrarily
+small copies at the parameter. Apply the small-copy criterion and
+the gap result outside the core.
+\end{proof}
+A bound on the final sum alone could miss a large intermediate
+excursion. The supremum over finite partial sums is essential to
+this proof. The equivalence isolates the dynamical question and
+does not establish \eqref{eq:signed}.
+
+\subsection{One transverse segment at a change of type}\label{ssec:segment}
+The quantifiers in Theorem~\ref{thm:signed} matter. A counterexample
+to its global selection assertion would contradict MLC itself by
+continuity on the closed annulus. Nevertheless, controlling all the
+intermediate displacements directly may be unnecessarily difficult.
+An absolute upper bound alone gives no decay, since the inverse
+exterior map already has bounded image on $0<t\le1$. We give a
+local test that imposes no bound on excursions along individual rays.
+
+Fix a core parameter $c$ outside the cases of
+Theorem~\ref{thm:fibercases}. Choose any unbounded family of copies
+by rays at $c$, meaning that their periods are unbounded. For example,
+when the ratios of consecutive puzzle periods are unbounded, take
+only the periods immediately following strict new records of these
+ratios. They are unbounded since each bounded initial list has a
+finite maximum. More generally one can select the periods at changes
+of a specified combinatorial type whenever these changes occur at
+unbounded periods. We do not assume that one particular definition
+of change covers all remaining parameters.
+
+Start with $B_0=[-3,3]^2$ in the parameter plane. In a closed
+rectangle $B$ containing $c$ in its interior, choose the longer
+coordinate interval $[a,a+L]$, using the real coordinate in a tie.
+Of the two transverse segments across $B$ at coordinates
+$a+L/4,a+3L/4$ take the one farther from $c$, choosing the smaller
+coordinate in a tie. Call it $S(B)$. It is at distance at least
+$L/4$ from $c$. Keep the closed rectangle on its $c$-side, defining
+the next rectangle. This fixes the entire list $S_j=S(B_j)$
+independently of the puzzle graphs.
+
+\paragraph{The local question.}
+For each $j$, can one cover $S_j$ by finitely many open sets of
+the following two kinds?
+\[
+ \{x:|F_m(x)|>2\},\qquad
+ \mathbb C\setminus\overline{P_n(c)} .
+\]
+Here $F_m(x)=f_x^m(0)$ and $P_n(c)$ is a defining parameter piece
+from Section~\ref{sec:reduction} for any copy in the chosen family.
+Different points may use different transitions, depths and escape
+times. A ray can cross the segment any number of times, since
+every exterior point satisfies the first test at some finite time.
+
+\begin{theorem}[Transverse segment criterion, \stP{} using \stD{} inputs]\label{thm:segment}
+MLC is equivalent to an affirmative answer at each remaining core
+parameter for some unbounded family there. In that case every
+unbounded family works. The periods used for any given segment
+can also be required to exceed any prescribed threshold.
+\end{theorem}
+\begin{proof}
+The first open sets exhaust $\mathbb C\setminus M$ by the quadratic
+escape criterion. For $|x|>2$ the first iterate already qualifies
+and moduli increase to infinity. For $|x|\le2$, once $|z|>2$
+the inequality $|z^2+x|\ge |z|^2-2$ gives escape.
+For the second sets use the defining intersection of the closed
+pieces of a copy. The set left uncovered by all allowed open sets
+is precisely the intersection of the chosen copies. This equals
+$F(c)$ by Theorem~\ref{thm:fiberidentity} and its cofinality argument:
+every fixed copy contains every sufficiently high-period copy.
+The same reasoning applies after discarding all periods below any
+fixed threshold. Compactness of $S_j$ gives a finite subcover
+exactly when $S_j\cap F(c)=\varnothing$.
+
+Under MLC the fiber is a singleton by Theorem~\ref{thm:corefibers},
+and each segment misses $c$. Conversely the fiber is connected,
+contains $c$ and lies in $B_0$. If it lies in $B_j$ and avoids
+$S_j$, its projection onto the longer coordinate is an interval
+missing the cutting coordinate. Hence it lies in $B_{j+1}$.
+The sum of the two side lengths decreases by at least $L/4$,
+at least one eighth of that sum. Thus $\diam B_j\le12(7/8)^j$
+and $F(c)=\{c\}$. Apply Theorems~\ref{thm:fibercases}
+and~\ref{thm:corefibers}.
+\end{proof}
+
+\paragraph{What a first failure entails.}
+If the first failed segment is $S_j$, a single parameter
+$x\in S_j$ has bounded critical orbit and belongs to every closed
+piece at every allowed transition. The projection of the fiber
+then contains the interval from the coordinate of $c$ to that of
+$x$, of length at least $L/4$. Thus every intervening parallel
+segment across $B_j$ also contains a parameter surviving all
+tests. The missing dynamical step is to exclude this persistent
+intersection. No frequency or size estimate for an individual
+ray excursion is assumed.
+
+\subsection{How much of a transverse strip may survive}\label{ssec:strip}
+In a rectangle with longer interval $[a,a+L]$ let $u$ be the
+corresponding coordinate and $d=u(c)$. Use the strip of coordinates
+\[
+ J=\begin{cases}
+ [d+L/8,d+3L/8]& d\le a+L/2,\\
+ [d-3L/8,d-L/8]& d>a+L/2 .
+ \end{cases}
+\]
+The following finite test permits almost the whole strip to survive.
+
+\begin{proposition}[One gap at one transition, \stP{} using \stD{} inputs]\label{prop:strip}
+At each remaining core parameter start with $B_0$ as above.
+In the current rectangle $B$ seek a single copy at an allowed
+transition, integers $n,m$, and a strict inequality
+\begin{equation}\label{eq:strip}
+ \left|J\cap u\left(B\cap\overline{P_n(c)}
+                   \cap\{x:|F_m(x)|\le2\}\right)\right|<L/4 ,
+\end{equation}
+where the bars on the left denote one-dimensional Lebesgue measure.
+Choose any missing coordinate in $J$ and keep the closed rectangle
+on the side containing $c$. The existence of an infinite run at
+each of these parameters is equivalent to MLC. Any unbounded family
+of allowed periods may be used, with successively increasing periods.
+\end{proposition}
+\begin{proof}
+The projected set is compact and $|J|=L/4$. Thus the strict inequality
+is equivalent to a missing coordinate, which can even be chosen
+rational in the interior of $J$. The fiber is contained in the
+closed piece and in the finite orbit sublevel set. By connectedness
+it stays in the retained rectangle. Each cut removes at least $L/8$
+from the longer side, so the sum of side lengths decreases by a
+factor at most $15/16$. This proves sufficiency as in
+Theorem~\ref{thm:segment}.
+
+Under MLC choose an allowed period so large that the corresponding
+copy lies within distance $L/16$ of $c$ by Theorem~\ref{thm:necklace}.
+Fix any coordinate in the interior of $J$. Its transverse segment in
+$B$ misses this copy. By compactness and the nested defining closed
+pieces of that copy, some finite depth already misses the segment.
+This gives \eqref{eq:strip} even before imposing the orbit test.
+\end{proof}
+The open dynamical question is whether one can establish the strict
+inequality at some change of type without assuming shrinking.
+There is no required lower bound on the measure of the gap.
+For each fixed graph and depth the test only asks that one transverse
+segment meet the closed piece exclusively at points escaping by a
+common finite time. This allows crossings by exterior rays.
+
+\subsection{One satellite step with one integer parameter}\label{ssec:periodtwo}
+To separate a local analytic issue from the choice of a sequence
+of cuts, fix the period-two component $H$ centred at $-1$.
+Let $L_q$ be its closed limb of internal angle $1/q$, including
+the root $c_q=-1+\exp(2\pi i/q)/4$. Only $q$ varies.
+Indeed the two-cycle solves $z^2+z+c+1=0$ and has multiplier
+$\rho=4(c+1)$. Write $w=\log\rho$ on the limb with
+$w(c_q)=2\pi i/q$.
+
+\begin{proposition}[A finite bound at period two, \stP{} using \stD{} input]\label{prop:periodtwo}
+For every integer $q\ge20$ and every $c\in L_q$,
+\[
+ 0\le \Ree w\le 120/q^2,\qquad
+ |w-2\pi i/q|\le 19/q^{3/2},\qquad |c-c_q|\le 6/q^{3/2}.
+\]
+\end{proposition}
+\begin{proof}
+Use the closed Yoccoz disc for a limb of a period-two component
+\cite[Appendix, Yoccoz circle preceding Lemma 0.2]{Lev11}.
+In the indicated logarithmic lift it gives
+\[
+ |w-2\pi i/q|^2\le (4\log 2/q)\Ree w .
+\]
+Thus $0\le\Ree w\le4\log 2/q$ and
+$|w|\le(2\pi+4\log 2)/q<10/q$.
+For $u=e^w-1$ integration on the segment from zero to $w$ gives
+$|u|\le e^{\Ree w}|w|<12/q<1$.
+
+The nearby fixed point has multiplier $-1+\delta$, where
+$\delta=2-\sqrt{4-u}$ with the square root of positive real part.
+In fact $u=4\delta-\delta^2$ by the fixed point equation.
+Since $\Ree\sqrt{4-u}\ge\sqrt3$, one has $|\delta|\le |u|/3$.
+The limb is disjoint from the open main cardioid. Thus the fixed
+point is nonattracting, giving $2\Ree\delta\le|\delta|^2$.
+Consequently
+\[
+ \Ree u\le3|\delta|^2\le |u|^2/3,\qquad
+ \Ree w=\tfrac12\log(1+2\Ree u+|u|^2)
+ \le\tfrac56|u|^2\le120/q^2 .
+\]
+The disc now gives the second bound. Integrate the exponential
+from $2\pi i/q$ to $w$ and divide by four for the last bound.
+\end{proof}
+
+\paragraph{One real quantity left to estimate.}
+For each $q\ge20$ put
+\[
+ T_q=\max_{c\in L_q}\left|\Ree\frac{2\pi i}{w(c)}-q\right|.
+\]
+Is $T_q$ bounded by a constant independent of $q$?
+The imaginary part of $2\pi i/w$ is already bounded since
+$|w|\ge(2\pi-2\log 2)/q$ by the disc and
+$\Ree w\le120/q^2$. As $|w|\asymp1/q$, the identity
+\[
+ \left|\frac{2\pi i}{w}-q\right|
+ =\frac{q}{|w|}|w-2\pi i/q|
+\]
+shows that the proposed bound is equivalent to
+$|\Imm w-2\pi/q|=O(q^{-2})$ on the limb. It would put the
+whole limb within $O(q^{-2})$ of its root in the parameter plane.
+
+\paragraph{Why the two elementary inequalities stop here.}
+For large $q$ the numbers
+$w_q=q^{-2}+i(2\pi/q+q^{-3/2})$ satisfy the displayed disc
+inequality, since $1+1/q<4\log 2$. They also give
+$\Ree(e^{w_q}-1)=(1-2\pi^2)q^{-2}+o(q^{-2})<0$,
+so the corresponding parameters have real part less than $-3/4$
+and are outside the open main cardioid. Indeed on that cardioid
+$c=\lambda/2-\lambda^2/4$ with $|\lambda|<1$.
+Yet the angular error is $q^{-3/2}$. These numbers test only the
+two constraints. Membership in $L_q$ is not asserted.
+A bound for this fixed parent would still require a transfer
+argument for changing parent components before it could address
+\eqref{eq:strip} in general.
+
+\paragraph{A finite test on one real arc.}
+Fix $A>0$, an integer $q>\max(20,2A)$ and a sign $\sigma=\pm1$.
+Let $\overline{W_q}$ be the closed parameter wake bounded by the
+characteristic rays landing at $c_q$, on the limb side. Thus
+$M\cap\overline{W_q}=L_q$ with the root included. Set
+\[
+ \gamma_\sigma(t)=-1+\tfrac14
+ \exp\left(\frac{2\pi i}{q+\sigma A+it}\right),
+ \qquad 0\le t\le32 .
+\]
+\begin{lemma}[One real variable, \stP{} using \stD{} input]\label{lem:phasearc}
+The bound $\sigma(\Ree(2\pi i/w)-q)<A$ throughout $L_q$
+is equivalent to the following finite-time condition for this sign:
+there is an integer $m$ such that
+\[
+ \gamma_\sigma(t)\in\overline{W_q}
+ \quad\Longrightarrow\quad |F_m(\gamma_\sigma(t))|>2
+ \qquad (0\le t\le32).
+\]
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:periodtwo} and the disc lower bound give
+\[
+ 0\le\Imm(2\pi i/w)\le
+ \frac{240\pi}{(2\pi-2\log 2)^2}<32 .
+\]
+The logarithm on the limb is principal by the disc bound. The
+exponent in the arc formula has modulus at most $4\pi/q<\pi$,
+so there is no other logarithmic lift to consider.
+The real function in the strict bound is continuous on the
+connected limb and vanishes at the root. Hence failure of the
+bound is equivalent to attainment of equality somewhere on the
+limb, precisely an intersection with this arc.
+In the absence of an intersection the compact part of the arc
+in the closed wake misses $M$. The increasing open escape sets
+$\{|F_m|>2\}$ cover that part, giving one finite $m$ by compactness.
+Conversely such escape excludes every intersection.
+\end{proof}
+This gives a single-transition question for either sign separately.
+A common $A$ for both signs and all sufficiently large $q$ would
+give the proposed phase bound. The escape time need not be uniform.
+
+\subsection{The phase bound for the period-two parent}\label{ssec:phaseanswer}
+The question after Proposition~\ref{prop:periodtwo} has an affirmative
+answer. The relevant input is the nested-limb estimate of
+\cite[Theorem 1.4 and Corollary 5.3]{Kap4}, with two satellite
+entries. The single-entry estimate in Theorem 1.3 there concerns
+a different family.
+
+\begin{lemma}[Change of parameter plane, \stP{} using \stD{} input]\label{lem:liftlimb}
+In the notation of \cite[\S5]{Kap4} let $\mathcal L_\zeta$ denote
+the bounded component at a parabolic root $\zeta$ in the logarithmic
+fixed-point multiplier plane. For satellite combinatorics starting
+with a nonzero rotation, the corresponding closed ordinary limb
+is the image of $\overline{\mathcal L_\zeta}$ under
+\[
+ \Pi(\alpha)=\lambda/2-\lambda^2/4,\qquad
+ \lambda=\exp(2\pi i\alpha).
+\]
+Its diameter is at most $20\pi\diam\mathcal L_\zeta$.
+\end{lemma}
+\begin{proof}
+Translation by $\lambda/2$ conjugates $z^2+\lambda z$ to
+$f_{\Pi(\alpha)}$. Thus the logarithmic connectedness locus is
+$\Pi^{-1}(M)$. Take the ordinary limb with its root removed, a
+connected component of $M$ minus that root. Its closure misses
+$[0,\infty)$ since $M$ meets that half-line only along the main
+cardioid up to its cusp and the first attachment is nonzero.
+On the slit plane $\C\setminus[0,\infty)$ the two functions
+$1\pm\sqrt{1-4c}$ are distinct and nonvanishing. Their logarithms
+give disjoint inverse sheets of $\Pi$, including all integer
+translates. Choose the sheet taking the root to $\zeta$.
+The root correspondence follows from the multiplier normalization
+of tuning in \cite[\S5]{Kap4}: the first entry selects the fixed
+point multiplier, and each next entry selects the boundary
+multiplier of the preceding component.
+The lift of the limb with its root removed is connected and bounded by compactness
+of the closed limb in the slit plane. It is relatively open and
+closed in the logarithmic locus minus $\zeta$: the ordinary
+component is relatively open by the two-component decomposition,
+and the only additional point of the lifted closure is $\zeta$.
+Hence it is the bounded component specified in \cite[\S5]{Kap4}.
+Finally $|\lambda|\le4$ on this lift since the fixed point
+$\lambda/2$ has bounded orbit for a parameter in $M$.
+The same bound holds on a straight segment joining any two lifts,
+since $\log|\lambda|$ is affine there. Integrate
+$|\Pi'|=\pi|\lambda||1-\lambda|\le20\pi$ along that segment.
+\end{proof}
+
+\begin{theorem}[Two-sided phase bound, \stP{} using \stD{} inputs]\label{thm:phaseanswer}
+There is an absolute $A>0$ such that for every $q\ge20$
+\[
+ \max_{c\in L_q}\left|\frac{2\pi i}{\log(4(c+1))}-q\right|<A .
+\]
+In particular Lemma~\ref{lem:phasearc} gives a finite escape time
+on the part in the closed wake for each of the two signs whenever
+$q>\max(20,2A)$.
+\end{theorem}
+\begin{proof}
+Use \cite[Theorem 1.4]{Kap4} with $N_1=2$, $N_2=1$.
+Both $1/2$ and $1/q$ are one-entry fractions in (1) there.
+Only the second is required to be small. Write $\epsilon,C$ for
+the resulting constants and take $q_0\ge20$ with $1/q_0<\epsilon$.
+For $q\ge q_0$ the logarithmic limb at
+$\zeta=\tau_{1/2}(1/q)$ has diameter at most $C/(4q^2)$.
+The component selected by $1/2$ has multiplier $4(c+1)$,
+so $\Pi(\zeta)=c_q$. Lemma~\ref{lem:liftlimb} gives
+\[
+ |c-c_q|\le 5\pi C/q^2 .
+\]
+By the disc estimate above, $|\Imm w|<10/q$ and $\Ree w\ge0$.
+Both $4(c+1)$ and $4(c_q+1)$ have real part greater than $1/2$.
+Integration of the principal logarithm on their joining segment
+gives $|w-2\pi i/q|\le8|c-c_q|$. Therefore
+\[
+ \left|\frac{2\pi i}{w}-q\right|
+ \le\frac{40\pi C}{2\pi-2\log 2}<26C .
+\]
+For $20\le q<q_0$ the lower disc bound on $|w|$ alone gives
+a bound of $3q$. Thus $A=26C+3q_0$ works. This formula depends on
+the existence constants of \cite{Kap4} and gives no numerical
+value for the threshold.
+\end{proof}
+
+\subsection{Changing parents at fixed depth}\label{ssec:relativeparents}
+The nested-limb theorem also gives a relative estimate. The change
+of plane needs care since $\Pi'$ vanishes at the cusp.
+
+\begin{lemma}[Relative change of plane, \stP]\label{lem:relativeplane}
+Let $Y\subset X$ be compact, with $X$ connected, of positive
+diameter, and $1\le|\exp(2\pi i\alpha)|\le4$ on $X$. Then
+\[
+ \frac{\diam\Pi(Y)}{\diam\Pi(X)}
+ \le 64\pi\,\frac{\diam Y}{\min(1,\diam X)} .
+\]
+\end{lemma}
+\begin{proof}
+Put $E=\exp(2\pi i X)$, $D=\diam E$ and $R=\max_{z\in E}|1-z|$.
+For $D<1/2$ fix $z_0\in E$. A logarithm on the disc
+$|z-z_0|<1/2$ has derivative bounded by two. Its composition
+with the exponential on $X$ differs from $2\pi i\alpha$ by a
+constant by connectedness. Thus $\pi\diam X\le D$. In all cases
+$D\ge\frac12\min(1,\diam X)$.
+
+Choose $z\in E$ attaining $R$. Since $R\ge D/2$ and some point
+is at distance at least $D/2$ from $z$, connectedness gives
+$z'\in E$ with $|z-z'|=D/2$. Then $|2-z-z'|\ge2R-D/2\ge R$.
+Factoring the difference of $\lambda/2-\lambda^2/4$ at these
+points yields $\diam\Pi(X)\ge DR/8$. The corresponding upper
+bound for $Y$ is $(R/2)\diam\exp(2\pi iY)\le4\pi R\diam Y$.
+Combining the estimates proves the claim.
+\end{proof}
+
+\begin{proposition}[A moving parent at bounded depth, \stP{} using \stD{} inputs]\label{prop:relativeparents}
+Fix $d\ge2$ and $s\ge1$. There are $\epsilon_{d,s}>0$ and
+$B_{d,s}<\infty$ with the following property.
+Take successive nonzero satellite rotations $p_i/q_i$,
+$1\le i\le d$, of continued fraction length at most $s$ in
+\cite[(1)]{Kap4}, with $|p_i/q_i|<\epsilon_{d,s}$ for $i\ge2$.
+For the corresponding closed ordinary limbs $L_i$ of the prefixes,
+\[
+ \frac{\diam L_d}{\diam L_{d-1}}\le\frac{B_{d,s}}{q_d^2}.
+\]
+\end{proposition}
+\begin{proof}
+Take the smaller threshold and the larger constant $C\ge1$
+from \cite[Theorem 1.4]{Kap4} for depths $d-1,d$ and length $s$.
+In the logarithmic plane let $X,Y$ be the closed limbs of these
+two prefixes on the same sheet. The successive satellite
+attachments give $Y\subset X$ by the limb decomposition and
+tuning description in \cite[\S5]{Kap4}. The selected fixed point
+is nonattracting since the first limb misses the open main
+cardioid. Thus Lemmas~\ref{lem:liftlimb} and~\ref{lem:relativeplane}
+apply. With $P=\prod_{i<d}q_i^2$ we have
+$\min(1,\diam X)\ge1/(CP)$ and $\diam Y\le C/(Pq_d^2)$.
+This gives the assertion with $B_{d,s}=64\pi C^2$.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+At a fixed depth the preceding angles can vary under the stated
+hypotheses. Along an infinite itinerary both the threshold and
+the constant can change with depth. For instance, if for infinitely
+many admissible prefixes $q_d^2\ge2 B_{d,s}$, the nested ordinary
+limbs contract by at least a factor two at those steps. The
+intersection is then a singleton and the associated fiber is trivial
+by the tuning argument of Section~\ref{sec:fibers}. This conditional
+consequence supplies no such sequence of prefixes: even the
+smallness condition on the second rotation would need to persist.
+In particular one cannot iterate the period-two estimate with a
+fixed constant at arbitrary heights. See also the discussion of
+infinite towers in \cite[Conjecture 1.5 and \S5.2]{Kap4}.
+
+\subsection{Which sequence can be chosen?}\label{ssec:chooseangles}
+Write $\tau_r:M\to M$ for classical tuning by the component
+attached to the main cardioid at $1/r$, $r\ge2$.
+For a word $v=(r_1,\ldots,r_n)$ put
+$\tau_v=\tau_{r_1}\circ\cdots\circ\tau_{r_n}$ and $K_v=\tau_v(M)$,
+with the identity for the empty word. We distinguish these
+classical copies from the full limbs of the preceding subsection.
+
+\begin{proposition}[Choosing the next denominator, \stP{} using \stD{} inputs]\label{prop:chooseangles}
+Given any finite prefix $v$ and $0<\theta<1$, all sufficiently
+large integers $r$ satisfy
+\[
+ \diam K_{(v,r)}\le\theta\diam K_v.
+\]
+Thus every finite prefix has an infinite continuation with trivial
+fiber, even if the denominators at an infinite set of other positions
+are prescribed in advance and only infinitely many positions remain
+free.
+\end{proposition}
+\begin{proof}
+The main $1/r$ limb contains $\tau_r(M)$ and has diameter tending
+to zero by \cite[Theorem 1.3]{Kap4} and Lemma~\ref{lem:liftlimb}.
+Its root tends to $1/4$. The map $\tau_v$ is continuous at $1/4$
+by the classical tuning homeomorphism \cite[\S2]{SchR}, so all of
+$K_{(v,r)}$ tends to $\tau_v(1/4)$. As $\diam K_v>0$ this proves
+the estimate. At successive free positions choose the denominator
+using $\theta=1/2$ for the prefix already constructed. Nesting
+prevents increases at prescribed positions. The intersection is a
+singleton by compactness, and Proposition~\ref{prop:transfer}
+gives triviality of its fiber.
+\end{proof}
+
+There is also a topological genericity statement. In the product of
+the discrete alphabets $\{2,3,\ldots\}$, for each $h\ge1$ the union
+of the cylinders of words $v$ with $\diam K_v<1/h$ is open and
+dense by the proposition. Their intersection is exactly the set
+of shrinking nests and is dense by the Baire theorem. This gives
+no conclusion about any particular prescribed itinerary.
+
+\paragraph{Selecting levels instead.}
+For a fixed itinerary write $D_n=\diam K_{(r_1,\ldots,r_n)}$.
+Selecting endpoints $n_0<n_1<\cdots$ with
+$D_{n_{j+1}}\le D_{n_j}/2$ is equivalent to $D_n\to0$: one
+direction follows by iteration and the other by choosing the first
+subsequent crossing of each threshold. For adjacent steps put
+$\delta_n=1-D_n/D_{n-1}$. Then
+\[
+ D_n\to0\quad\Longleftrightarrow\quad\sum_n\delta_n=\infty .
+\]
+Indeed $1-x\le e^{-x}$, and for $0\le x\le1/2$ one has
+$-\log(1-x)\le2x$. In particular a bound $\delta_n\ge c/n$
+on selected steps suffices when their reciprocal indices have
+divergent sum. Infinitely many such steps alone do not suffice,
+as seen by taking $\delta_{2^j}=2^{-j}$ for $j\ge1$ and zero
+elsewhere in a scalar product. This distinction also applies
+to positive nested limb diameters.
+
+\subsection{Restarting the prescribed linear itinerary}\label{ssec:restart}
+Fix $r_i=19+i$ for $i\ge1$. After removing $n$ initial tunings
+work in the ordinary parameter plane of the remaining itinerary.
+For $m\ge1$ put
+\[
+ X_{n,m}=\tau_{r_{n+1}}\circ\cdots\circ\tau_{r_{n+m}}(M),
+ \quad X_n=\bigcap_{m\ge1}X_{n,m},\quad d_n=\diam X_n .
+\]
+These $d_n$ refer to different parameter planes. They are not the
+diameters of successively deeper copies in the original plane.
+
+\begin{theorem}[Size after removing a prefix, \stP{} using \stD{} inputs]\label{thm:restart}
+For each fixed $m$ and all sufficiently large $n$ depending on $m$,
+\[
+ d_n\le \diam X_{n,m}\le C_m(n+20)^{-2m-1}.
+\]
+In particular $n^a d_n\to0$ for every fixed $a>0$.
+\end{theorem}
+\begin{proof}
+Write $r=n+20$. The copy $X_{n,m}$ is contained in the closed
+limb of the word $(1/r,\ldots,1/(r+m-1))$ by the tuning
+description in \cite[\S5]{Kap4}. In the logarithmic plane this
+limb has diameter at most
+$C'_m\prod_{i=0}^{m-1}(r+i)^{-2}\le C'_m r^{-2m}$
+by \cite[Theorem 1.4]{Kap4}: all entries have length one and
+the smallness threshold for the fixed $m$ holds once $r$ is large.
+It lies in the first limb at $1/r$, which has diameter $O(r^{-2})$
+by \cite[Theorem 1.3]{Kap4}. On that first limb and its convex
+hull $|\alpha-1/r|=O(r^{-2})$. Hence $|1-\exp(2\pi i\alpha)|=O(1/r)$
+and $|\Pi'(\alpha)|=O(1/r)$. Integrate along chords and apply
+Lemma~\ref{lem:liftlimb}. For the final assertion choose $m$ with
+$2m+1>a$ before taking $n$ to infinity.
+\end{proof}
+
+\begin{corollary}[A test allowing one-step expansion, \stP{} using \stD{} inputs]\label{cor:restart}
+For $n,m\ge1$ define the positive ratio
+\[
+ R_{n,m}=\frac{\diam X_{n-1,m+1}}{\diam X_{n,m}}
+        =\frac{\diam\tau_{r_n}(X_{n,m})}{\diam X_{n,m}} .
+\]
+Suppose some $C>0$ satisfies
+\begin{equation}\label{eq:restart}
+ \liminf_{m\to\infty}R_{n,m}\le1+C/n
+ \quad\text{for all sufficiently large }n .
+\end{equation}
+Then $X_0$ is a singleton with trivial fiber.
+More generally, it suffices to find positive $b_n$ bounding the
+same lower limits for $n\ge n_0$ such that
+$\prod_{n=n_0}^N b_n\le C' N^a$ for some fixed $C',a>0$
+along an unbounded sequence of $N$.
+\end{corollary}
+\begin{proof}
+Continuity and injectivity of classical tuning give
+$\tau_{r_n}(X_n)=X_{n-1}$. If $X_0$ is nondegenerate then
+every $d_n>0$. At each fixed $n$, nested compactness gives
+$\diam X_{n,m}\to d_n$ as $m\to\infty$, so
+$R_{n,m}\to d_{n-1}/d_n$. The product hypothesis then gives
+\[
+ 0<d_{n_0-1}\le C'N^a d_N\longrightarrow0
+\]
+along the stated sequence by Theorem~\ref{thm:restart}, a contradiction.
+For \eqref{eq:restart} take $b_n=1+C/n$ and use
+$\prod_{n=1}^N b_n\le\exp(C\sum_{n=1}^N1/n)\le e^C N^C$.
+The fiber conclusion follows from Proposition~\ref{prop:transfer}.
+\end{proof}
+
+Consequently a nondegenerate intersection would force, for every
+$C>0$, infinitely many $n$ at which $R_{n,m}>1+C/n$ for all
+sufficiently large $m$ depending on $n$. The order of quantifiers
+is important. Theorem~\ref{thm:restart} takes $m$ fixed and $n$
+large. In \eqref{eq:restart} arbitrarily deep continuations are
+tested at one fixed $n$. We have no justification for exchanging
+these limits. The conclusion sought here concerns classical copies,
+which suffice for the fiber argument. It does not assert shrinkage
+of the full limbs.
+
+\subsection{Blocks selected directly from the construction}\label{ssec:finitewindows}
+\begin{proposition}[Finite continuations, \stP{} using \stD{} inputs]\label{prop:restartlower}
+For each fixed $m\ge1$ one has
+\[
+ \diam X_{n,m}\asymp_m (n+20)^{-2m-1},\qquad
+ R_{n,m}\asymp_m n^{-2}\quad(n\to\infty).
+\]
+In particular there is a nondecreasing integer function $h(n)\to\infty$
+such that $R_{n,m}\le1/n$ simultaneously for $1\le m\le h(n)$
+for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+The upper estimate for the copy is Theorem~\ref{thm:restart}.
+For the lower estimate we need two points in the copy itself.
+Use the finite tower charts of \cite[Proposition 5.1(2),(3)]{Kap4}.
+We use one extra level so that the component parameterized by
+the chart is the main component of the desired copy.
+
+Start with $Q_0$, take one upper renormalization at zero and
+then $m$ lower renormalizations at zero of the reflected preceding
+maps. These are the zero-rotation choices in \cite[\S\S2,5]{Kap4}.
+Put $k_i=n+19+i$ for $1\le i\le m$ and fix a further integer
+$k_{m+1}=K$ above the threshold for this fixed tower. Then
+$\sigma=(k_1,\ldots,k_m,K)$ is admissible for all large $n$.
+The first upper step gives the empty prefix and rotation $1/k_1$
+since the empty continued fraction has signature $+1$.
+At each subsequent step the last case in part (2) appends the
+current rotation to the prefix and gives the next rotation $1/k_i$.
+Thus the prefix has depth $m$, precisely the desired combinatorics,
+and weight $P=\prod_{i=1}^m k_i^2$.
+
+Let $\nu$ be the resulting chart in the logarithmic plane.
+By part (2) its attracting half-disc maps into the main hyperbolic
+component of the prefix. Choose $z$ on the imaginary axis in that
+half-disc with $|z|=1/2$. The value $\nu(0)$ is on the boundary
+by continuity, and $\nu(z)$ is inside. Both project into $X_{n,m}$.
+Part (3) and \cite[(2)]{Kap4} give
+\[
+ |\nu(z)-\nu(0)|\ge
+ \frac{2^{-m}}{P}\left|\frac{1}{K-z}-\frac1K\right|
+ \ge c_m (n+20)^{-2m},\qquad c_m>0 .
+\]
+The two points lie in the same first logarithmic limb at
+$1/r$, $r=n+20$. On the joining segment
+$\Pi'(\alpha)=\Pi'(1/r)+O(r^{-2})$ by the first-limb estimate
+and boundedness of $\Pi''$ near zero. As
+$|\Pi'(1/r)|=2\pi\sin(\pi/r)\asymp r^{-1}$,
+integration, subtracting the constant derivative first, gives
+the required lower bound after projection.
+Dividing the estimates at $(n-1,m+1)$ and $(n,m)$ proves the
+ratio assertion.
+For each $l$ choose a strictly increasing threshold $n_l$ beyond
+which $R_{n,m}\le1/n$ for $1\le m\le l$, and take
+$h(n)=\max\{l:n_l\le n\}$, with zero for the empty set.
+\end{proof}
+
+This selection is internal to the prescribed itinerary. It controls
+a growing range of finite continuations. If $X_0$ were nondegenerate,
+then for every $C>0$ there would be infinitely many $n$ with both
+$R_{n,h(n)}\le1/n$ and $R_{n,m}>1+C/n$ for all sufficiently large
+$m$ by Corollary~\ref{cor:restart}. In particular the ratio would
+have to increase by a factor exceeding $n$ between the selected
+window and the deep continuations. Nesting separately decreases the
+numerator and denominator and does not exclude such an increase.
+
+\subsection{A finite test for the cost of restoring the prefix}\label{ssec:restore}
+Write $s_{n,m}=\diam X_{n,m}$. There are two ways to enlarge
+the word. Proposition~\ref{prop:restartlower} also gives
+$s_{n,m+1}/s_{n,m}\asymp_m n^{-2}$ for each fixed $m$.
+By increasing the thresholds in its proof one can arrange that
+this ratio and $R_{n,m}$ are both at most $1/n$ for
+$1\le m\le h(n)$. This gives adjacent contractions in the plane
+after removing $n$ tunings.
+
+For the original plane define a single number for each $N\ge2$,
+using $\log^+ x=\max(0,\log x)$:
+\[
+ A_N=\sum_{i=1}^{N-1}\log^+ R_{i,N-i}.
+\]
+It counts only increases when restoring the tunings of a finite
+word, starting from the last letter.
+
+\begin{corollary}[Finite expansion test, \stP{} using \stD{} inputs]\label{cor:finiteexpansion}
+If $\liminf_{N\to\infty} A_N/\log N<\infty$ then $X_0$ is
+a singleton with trivial fiber. In particular it suffices to find
+a constant $C$ and arbitrarily large $N$ such that
+$R_{i,N-i}\le1+C/i$ for $1\le i<N$.
+\end{corollary}
+\begin{proof}
+Choose an unbounded sequence with $A_N\le B\log N$ and a fixed
+integer $m$ with $2m+1>B$. Telescoping only as far as the last
+$m$ letters gives
+\[
+ s_{0,N}=s_{N-m,m}\prod_{i=1}^{N-m}R_{i,N-i}
+ \le C_m (N-m+20)^{-2m-1}e^{A_N}\longrightarrow0 .
+\]
+Use Proposition~\ref{prop:transfer}. The particular case follows
+by summing $\log(1+C/i)\le C/i$.
+\end{proof}
+If $X_0$ has positive diameter, then $A_N/\log N$ must tend to
+infinity. The last $m$ letters are available for any fixed $m$,
+so there is no prescribed upper limit on the polynomial exponent
+$B$ in this test.
+
+\paragraph{Why the finite windows alone do not prove the test.}
+For a scalar comparison take
+\[
+ s_{n,m}=(n+20)^{-2m-1}+\exp(-(n+20)^2).
+\]
+Each row decreases, and both adjacent ratios above have order
+$n^{-2}$ at every fixed $m$ as $n$ tends to infinity. The row
+limits decay faster than every power, yet the zeroth row tends
+to $e^{-400}>0$. Thus the selection of finite windows by itself
+does not control restoration of the prefix. This array is not
+a construction of quadratic copies.
+
+\subsection{Dyadic blocks of a prescribed word}
+Write $Y_i^{(N)}=X_{i-1,N-i+1}$ and $d_i^{(N)}=\diam Y_i^{(N)}$
+for $1\le i\le N$. Thus $d_i^{(N)}$ uses a finite word, whereas
+$d_{i-1}$ above uses the infinite intersection. Put
+\[
+ D_{k,N}=\prod_{i=2^k}^{\min(2^{k+1},N)-1}
+ \max\left(1,\frac{d_i^{(N)}}{d_{i+1}^{(N)}}\right)
+ \qquad(2^k<N).
+\]
+
+\begin{proposition}[Dyadic test, \stP{} using \stD{} inputs]\label{prop:dyadicrestore}
+Suppose that for some fixed $k_0$ and arbitrarily large $K$,
+\[
+ \prod_{k=k_0}^{K-1}D_{k,2^K}\le C^{K-k_0},\qquad C\ge1
+\]
+with the same $C$. Then $X_0$ is a singleton with trivial fiber.
+In particular a uniform bound $D_{k,2^K}\le C$ suffices.
+For $k_0=0$ the exponent in the finite test is $B=\log_2 C$.
+\end{proposition}
+\begin{proof}
+Set $a=2^{k_0}$ and $N=2^K$. The blocks partition $[a,N)$
+on the integers, so the positive expansion product there is at most
+$(N/a)^B$. For every fixed $m$ and $N\ge a+m$ large enough,
+\[
+ d_a^{(N)}=s_{N-m,m}\prod_{i=a}^{N-m} R_{i,N-i}
+ \le C_m (N-m+20)^{-2m-1}(N/a)^B .
+\]
+Thus $d_a^{(N)}=O_p(N^{-p})$ for every $p>0$ along these depths
+by choosing $2m+1>B+p$. If all large $K$ qualify, nesting gives
+the same estimate at intervening depths using the preceding power
+of two. In either case the fixed prefix of length $a-1$ is uniformly
+continuous on the compact Mandelbrot set. Hence $d_1^{(N)}\to0$
+along the selected depths, which suffices by nesting and
+Proposition~\ref{prop:transfer}.
+\end{proof}
+
+For general $N$, bounding every block including the truncated one
+by $C$ gives $e^{A_N}\le C^{\lceil\log_2 N\rceil}\le C N^B$.
+A bound for complete blocks alone leaves the final partial block
+uncontrolled at that depth. Changing $N$ changes the factors.
+One unconditional range is $N-2^k\le h(2^k)$ for large $k$.
+Indeed $1\le N-i\le h(i)$ throughout that block, so $D_{k,N}=1$
+by Proposition~\ref{prop:restartlower}.
+
+\subsection{Comparing two right extensions}
+For $j>i$ put $b_{i,j}=d_i^{(j)}/d_i^{(j-1)}\in(0,1]$.
+Each quotient compares nested copies in one plane. Define
+\[
+ u_{i,m}=\log\frac{b_{i,i+m}}{b_{i+1,i+m}}\quad(m\ge2),
+ \qquad t_i=-\log R_{i,1}=2\log i+O(1).
+\]
+The last equality follows from Proposition~\ref{prop:restartlower}.
+For any $N>i$ cancellation gives
+\[
+ \log R_{i,N-i}=-t_i+\sum_{m=2}^{N-i}u_{i,m}.
+\]
+Thus only the excess of the signed sum above $t_i$ contributes
+to $\log D_{k,N}$. In particular the following sufficient test allows
+some of the right extensions to differ substantially.
+
+\begin{proposition}[A quadratic test for the blocks, \stP{}]\label{prop:dyadicenergy}
+Write $x_+=\max(x,0)$ and put
+\[
+ E_{i,N}=\sum_{m=2}^{N-i}m(1+m/i)(u_{i,m})_+^2,\qquad
+ H_i=\sum_{m=2}^{i+1}\frac1m .
+\]
+For $I=[2^k,\min(2^{k+1},N))\cap\mathbb Z$ with all $t_i>0$,
+\[
+ \log D_{k,N}\le
+ \sum_{i\in I}\frac{H_i}{2t_i}
+ \left(E_{i,N}-\frac{t_i^2}{H_i}\right)_+ .
+\]
+In particular a uniform bound $E_{i,N}\le(4-\delta)\log i+O(1)$
+for some $\delta>0$ and all large $i$ gives $D_{k,N}=1$ for
+all large $k$, independently of $N$.
+\end{proposition}
+\begin{proof}
+The reciprocal weights sum to
+$\sum_{m\ge2}(1/m-1/(m+i))=H_i$.
+Cauchy--Schwarz bounds the signed sum above by $\sqrt{H_i E_{i,N}}$.
+For $x\ge0$ and $t>0$ one has
+$(\sqrt x-t)_+\le(x-t^2)_+/(2t)$ by rationalizing.
+Sum over the block and use $H_i=\log i+O(1)$, whence
+$t_i^2/H_i=4\log i+O(1)$.
+\end{proof}
+
+The quadratic estimate for the actual copies remains open here.
+A uniform bound on the sum of the positive excesses in the display
+would suffice since $H_i/(2t_i)\to1/4$. The signed identity also
+allows cancellations which the quadratic test discards.
+
+\paragraph{Comparison of the indices.}
+For comparison, consider the second record estimate quoted
+in Theorem~\ref{thm:citedmlc}. For this itinerary $p=19+j$ is a record,
+$p-1\ge p^\theta$ eventually for fixed $0<\theta<1$, and
+$1/p\le p^{-\theta}$. The conformal radius of the parent component
+is bounded by the parent diameter by Cauchy's estimate on a Riemann
+map after subtraction of its central value. Thus the diameter
+conclusion there would give $b_{i,j}=O_\theta(p^{-\theta/2})$.
+Two such upper bounds leave the quotient defining $u_{i,m}$ open.
+
+\subsection{How accurate must separate right estimates be?}
+The following sharp distinction concerns scalar data. It does
+not assert that the examples occur in the quadratic family.
+
+\begin{proposition}[Summability of separate errors, \stP{}]\label{prop:separateerrors}
+Let $\epsilon_j\ge0$ tend to zero. Suppose positive diameters satisfy
+$R_{i,1}\asymp i^{-2}$ and, for all sufficiently large $j$ and all $i<j$,
+\[
+  1\le (19+j)^2 b_{i,j}\le e^{\epsilon_j}.
+\]
+If $\sum_j\epsilon_j<\infty$, all sufficiently late blocks have
+$D_{k,N}=1$ uniformly in $N$.
+For every divergent such series there are nested intervals obtained
+by composing fixed increasing homeomorphisms onto their images
+satisfying the same estimates and the fixed-length asymptotics
+$s_{n,m}\asymp_m(n+20)^{-2m-1}$, yet
+\[
+  \log D_{k,N_k}=(3+o(1))\,4^k
+\]
+for suitable powers of two $N_k$. Moreover $R_{i,N-i}\to0$ for
+each fixed $i$ as $N\to\infty$ in these examples.
+\end{proposition}
+\begin{proof}
+In the convergent case $u_{i,m}\le\epsilon_{i+m}$ for all large
+$i$. Hence the signed sum is at most the tail starting at $i+2$,
+while $t_i\to\infty$.
+
+In the divergent case first replace $\epsilon_j$ by
+$\min(\epsilon_j,1)$ and then
+normalize each block $[2^k,2^{k+1})$ by dividing its errors by
+the maximum of one and their sum. The smaller errors still have
+divergent sum, since either infinitely many blocks now have mass
+one or only finitely many blocks changed in this normalization.
+Keep the notation $\epsilon_j$ and write $S_l=\sum_{j=1}^l\epsilon_j$.
+For $n\ge0$, $m\ge1$ put $r=n+20$, $a_r=1-r^{-3}$ and
+\[
+ P_{n,m}=\prod_{j=n+1}^{n+m}(19+j),\qquad
+ s_{n,m}=P_{n,m}^{-2}
+ \left(r^{-1}+\exp\big(-r^2+a_r(S_{n+m}-S_n)\big)\right).
+\]
+Use $d_i^{(N)}=s_{i-1,N-i+1}$. On appending letter $j$ the
+parenthesis grows by a factor between $1$ and $e^{\epsilon_j}$.
+This proves the right estimates and strict decrease to zero in
+every row. For fixed $m$ the exponential is at most $e^{-r^2+m}$,
+giving the stated asymptotics and the estimate on $R_{i,1}$.
+For fixed $i$ the exponential eventually dominates in both rows.
+The logarithm of the ratio is then
+$(a_{i+19}-a_{i+20})S_N+O_i(1)$ with negative leading coefficient,
+so the ratio tends to zero.
+
+To realize these numbers set $s_{n,0}=1$. Map $0$ to $0$ and
+$s_{i,m}$ to $s_{i-1,m+1}$ for every $m\ge0$, interpolating
+linearly between consecutive points. Since $s_{n,1}<1$ and the
+rows decrease to zero, this defines a fixed increasing homeomorphism
+$f_i$ onto its image. The interval
+$f_i\circ\cdots\circ f_N([0,1])$ has length $d_i^{(N)}$.
+
+For $L=2^k$ choose $N_k$ as the least power of two with
+$S_{N_k}\ge10L^2$. By the block normalization
+$S_{N_k}=10L^2+O(1)$. Consider $L\le i<2L$.
+Also $N_k>2L$ and $S_i\le2L$. Thus the exponent in both rows
+is at least $L^2$ for large $L$. Subtracting the two logarithms,
+with $r=i+20$, yields uniformly
+\[
+ \log R_{i,N_k-i}
+ =2r-1-2\log(r-1)
+ +(a_{r-1}-a_r)(S_{N_k}-S_i)+a_{r-1}\epsilon_i+o(1)
+ =2i+O(\log L).
+\]
+Here $a_{r-1}-a_r=O(L^{-4})$. Every term is positive for large
+$L$, and summing gives $3L^2+O(L\log L)$.
+\end{proof}
+
+In particular even a relative error $O(1/j)$ in separate right
+estimates permits unbounded block products in this class.
+The examples already shrink in every plane. They distinguish
+the proposed bound from the shrinking conclusion itself.
+
+\subsection{Comparing only the ends of a block}\label{ssec:endblock}
+The aim of shrinking allows cancellation inside a block. For
+instance, logarithmic increments $T,-T$ have sum zero and positive
+variation $T$. Grouping cannot conceal a single large positive
+increment from a bound on positive variation. We give a test that
+uses only the signed sum. It does not assume the simultaneous
+hyperbolicity discussed in \cite[Question 3.1 and Conjecture 3.6]{Dud25}.
+
+Let $T_1,T_2,\ldots$ be classical tunings, with primitive entries
+allowed. At selected indices $n_1<n_2<\cdots$ suppose $T_{n_r}$
+is a satellite tuning at a reduced nonzero angle $p_r/q_r$ of
+the main cardioid in its own parameter plane. Set
+\[
+ Z_{i,N}=T_i\circ\cdots\circ T_N(M),\quad
+ z_{i,N}=\diam Z_{i,N},\quad
+ W_{r,N}=q_r z_{n_r,N}\qquad(N\ge n_r).
+\]
+The Pommerenke--Levin--Yoccoz inequality
+\cite[Theorem 1.2]{Kap4} and Lemma~\ref{lem:liftlimb} give
+\[
+ W_{r,N}\le 20\log 2 .
+\]
+Indeed the entire continuation lies in the first closed limb
+in this plane, of logarithmic diameter at most $(\log 2)/(\pi q_r)$.
+
+\begin{proposition}[A signed endpoint test, \stP{} using \stD{} inputs]\label{prop:endblock}
+Suppose there are real numbers $\lambda_r$ with partial sums
+unbounded above and, for all large $r$,
+\begin{equation}\label{eq:endblock}
+ \liminf_{N\to\infty}
+ \log\frac{z_{n_r,N}}{z_{n_{r+1},N}}
+ \le \log\frac{q_{r+1}}{q_r}-\lambda_r .
+\end{equation}
+Then $\bigcap_N Z_{1,N}$ is a singleton with trivial fiber.
+The subsequence realizing the lower limit may depend on $r$.
+\end{proposition}
+\begin{proof}
+Suppose the intersection has positive diameter. Each tail
+intersection maps onto it by the corresponding fixed prefix, by
+nested compactness. Thus $W_r=\lim_N W_{r,N}$ exists and is positive
+for every $r$. Passing to the limit at each fixed pair of indices
+gives $\log W_{r+1}-\log W_r\ge\lambda_r$. Summation contradicts
+$W_r\le20\log 2$. Apply Proposition~\ref{prop:transfer}.
+\end{proof}
+
+For example $\lambda_r=1/r$ suffices. If the satellite denominators
+are unbounded, indices can first be selected with $q_r\ge e^{r^2}$.
+On this selection even an upper bound $A$ on the left side of
+\eqref{eq:endblock}, depending on the itinerary, suffices. Indeed
+the sums of $\log(q_{r+1}/q_r)-A$ tend to infinity. Selection by
+denominator alone supplies no such bound.
+
+For the prescribed linear itinerary we can instead take $n_r=2^r$
+and allow \emph{any} finite upper bound $A$ on those lower limits.
+Indeed under the same contradiction hypothesis
+$z_r=\lim_N z_{2^r,N}>0$ would satisfy
+$z_{r+1}\ge e^{-A}z_r$ eventually, whereas
+Theorem~\ref{thm:restart} gives $z_r=O_m(2^{-(2m+1)r})$ for each
+fixed $m$. Choose $(2m+1)\log 2>A$.
+
+\paragraph{A possible role for a potential.}
+For a fixed $N$ put $g_{i,N}=\log(z_{i,N}/z_{i+1,N})$.
+If $g_{i,N}\le V_{i+1,N}-V_{i,N}+e_{i,N}$, then the log ratio in
+\eqref{eq:endblock} is at most
+\[
+ V_{n_{r+1},N}-V_{n_r,N}
+       +\sum_{i=n_r}^{n_{r+1}-1} e_{i,N}.
+\]
+Thus only the endpoint difference and the signed error sum need
+control. Taking $V_{i,N}=-\log z_{i,N}$ makes this an identity
+and supplies no estimate. An independent geometric bound on the
+display remains open. This test concerns classical nests with
+the specified satellite entries. Its applicability to every
+remaining core parameter has not been shown.
+
+\subsection{How far must the inverse multiplier extend?}
+We return to the classical copies and the notation of
+Section~\ref{sec:sizes}. Suppose at selected levels $n$ the normalized map $\phi_n$
+extends univalently to $|z|<R$ for a fixed $R>1$ and the image
+contains $M_n$. Compactness then gives
+\[
+ \rho_n=\max_{c'\in M_n}|\phi_n^{-1}(c')|<R,\qquad
+ \eta_n=1-\rho_n/R .
+\]
+This hypothesis concerns the whole copy. Extension in a neighborhood
+of just one boundary multiplier does not give the stated domain.
+
+\begin{proposition}[A sufficient margin, \stP{} using \stD{} inputs]\label{prop:radiusmargin}
+At each selected level,
+\[
+ D_n\le 2r_n\rho_n/\eta_n^2,\qquad
+ (r_n/D_n)^2\ge \eta_n^4/(4R^2).
+\]
+In particular $\eta_{n_j}\ge h j^{-1/4}$ for some $h>0$ along
+increasing indices suffices for triviality of the fiber.
+If also $n_j\le L j^p$ for fixed $L,p>0$, then
+$S_N\ge (h^4/(4R^2p))\log N-O(1)$.
+\end{proposition}
+\begin{proof}
+Apply the Koebe growth bound (\lean{norm_le}) to the normalized
+univalent function
+$(\phi_n(Rz)-a_n)/(R\phi_n'(0))$ at $|z|\le\rho_n/R$.
+This bounds the distance from $a_n$ by $r_n\rho_n/\eta_n^2$.
+Double this bound and sum the resulting lower bounds for the
+squared ratios. Use Proposition~\ref{prop:radiuspacking}.
+In the last case at least $\lfloor(N/L)^{1/p}\rfloor$ terms
+are available, giving the stated harmonic sum.
+\end{proof}
+
+\paragraph{Why inclusion alone gives no uniform Koebe estimate.}
+For a fixed $R>1$ take $f(z)=z/(1-z/R)^2$ on $|z|<R$.
+It has $f'(0)=1$ and is univalent since equality of two values
+implies $(z-w)(1-zw/R^2)=0$. The compact sets
+$f(\{|z|\le t\})$ for $1<t<R$ contain $f(\mathbb{D})$ and lie
+in $f(\{|z|<R\})$, yet their diameters are at least
+$t/(1-t/R)^2$. This tends to infinity as $t$ increases to $R$.
+Rescaling each image to diameter one preserves the ratio of
+diameter to conformal radius. This example tests the analytic
+inference alone. It does not construct satellite copies.
+
+\subsection{Local charts of distinct parents}\label{ssec:parentarea}
+For shrinking we can charge the diameter of a child to area inside
+its parent component. This does not estimate the conformal radius
+of the child. In particular it bypasses both global injectivity on
+a larger concentric disc and coverage by the child's own chart.
+
+\begin{proposition}[Local parent area test, \stP{} using \stD{} inputs]\label{prop:parentarea}
+At increasing levels $n_j$ suppose $f_j$ is univalent on
+$|z|<t_j$ with $t_j>0$, maps the left half of this disc into the
+parent component $H_{n_j-1}$, and satisfies
+\[
+ M_{n_j}\subset f_j(\{|z|\le(1-\delta_j)t_j\}),
+ \qquad 0<\delta_j<1 .
+\]
+Then
+\[
+ \sum_j\delta_j^4 D_{n_j}^2\le
+ \frac{1458}{\pi}\area(M).
+\]
+In particular $\sum_j\delta_j^4=\infty$ implies $F(c)=\{c\}$.
+The same conclusion holds if the inclusions cover only $F(c)$.
+\end{proposition}
+\begin{proof}
+Set $u_j=t_j|f_j'(0)|$. The Koebe growth bound gives
+$D_{n_j}\le 2u_j/\delta_j^2$. The lower distortion bound
+(\lean{norm_deriv_ge}) gives $|f_j'|\ge(4/27)|f_j'(0)|$
+on the concentric half-radius disc. Its left half has area
+$\pi t_j^2/8$, so
+\[
+ \area(H_{n_j-1})\ge\frac{2\pi}{729}u_j^2 .
+\]
+Sum over the distinct parent components. Divergence forces the
+limit of the nested diameters to vanish. Apply
+Proposition~\ref{prop:transfer}. For the fiber variant replace
+$D_{n_j}$ throughout by the fixed number $\diam F(c)$.
+\end{proof}
+
+For the inverse multiplier of a parent one can take
+$f_j(z)=\phi_{n_j-1}(\xi_j e^z)$ with $|\xi_j|=1$ wherever this
+is a univalent continuation. The left half lies inside the parent.
+No lower bound on $t_j$ was used. Even $\delta_j=h j^{-1/4}$
+eventually would suffice.
+
+\paragraph{Why boundary separation is a separate question.}
+Uniform local injectivity and two-sided derivative bounds alone
+do not force uniform separation of distant boundary points.
+For $1<a<\pi$ let $g_a(z)=(e^{az}-1)/a$. These normalized maps
+are injective on the unit disc and on each disc of radius $1/2$
+by their imaginary period $2\pi i/a$. Their derivative moduli
+on $|z|\le3/2$ lie between $e^{-3\pi/2}$ and $e^{3\pi/2}$.
+Yet $|g_a(i)-g_a(-i)|=2\sin(a)/a\to0$ as $a\uparrow\pi$.
+No fixed larger concentric disc works for the family since
+$g_a(i\pi/a)=g_a(-i\pi/a)$. These are analytic examples only.
+
+\subsection{An application of Levin's local extension}\label{ssec:levinparent}
+At a pair of successive satellite steps write $W=Z(p_0/q_0)$,
+where $Z$ is a component of period $m$ and $W$ has period $n=mq_0$.
+Let the next step have angle $p/q$ on $W$. Angles are reduced,
+nonzero and represented in $(-1/2,1/2]$. Let $K$ denote the
+classical child copy at this last step.
+
+\begin{corollary}[A test at consecutive satellites, \stP{} using \stD{} inputs]\label{cor:levinparent}
+There is an absolute $B$ such that if infinitely many such pairs
+in a classical nest satisfy
+\[
+ q\ge B(n+|p|)\max\left\{n,\frac{4^m}{n|p_0|}\right\},
+\]
+then the diameters of the corresponding children are square summable
+and the intersection of the nest has trivial fiber.
+\end{corollary}
+\begin{proof}
+Write $\psi_W$ for the inverse multiplier. By
+\cite[Theorem 4, arXiv v4]{Lev11}, for some absolute $k>0$
+the map $f(z)=\psi_W(e^z)$ extends univalently to $|z|<d$, where
+\[
+ d=k\min\{n|p_0|4^{-m},1/n\}.
+\]
+Decrease $k$ to at most one to keep the exponential injective.
+The left half maps into $W$. The closed Yoccoz disc for the parent
+log multiplier $L$ on the child limb gives
+\[
+ |L|\le (2\pi |p|+2n\log 2)/q\le d/2
+\]
+for $B\ge4\pi/k$, by \cite[(8) and \S5.2]{Lev11}.
+Here the lift takes value $2\pi i p/q$ at the attachment.
+To spell out the inverse branch, near the attachment $f(L(c))=c$
+by local inversion of the parent multiplier. The identity continues
+on the connected part of the child limb off the root since $L$
+is holomorphic in the child wake and its values on the limb stay
+in $|z|<d$. The root follows by continuity. Thus
+$K\subset f(\{|z|\le d/2\})$. Apply
+Proposition~\ref{prop:parentarea} with $\delta_j=1/2$.
+\end{proof}
+
+For $p=p_0=1$ the sufficient threshold is
+$q\ge 2B\max(n^2,4^m)$. For example, choose infinitely many
+disjoint successive pairs with $q_0=m$ and $q=5^m$, starting
+at $m\ge2$ and taking the resulting period as the next $m$.
+Then $n=m^2$ and the threshold holds eventually, even though
+$\log q_0/m$ and $\log q/n$ both tend to zero.
+For the linear itinerary the next denominator is eventually
+smaller than the parent period, so this application does not
+settle the model. The gap is to locate the fiber inside a local
+parent chart at sufficiently many levels without the large lower
+bound on $q$.
+
+\subsection{Restarting the local extension at selected triples}
+In \cite[Lemma 4.5, proof of Claim 1(iv)]{Lev11} the single-level
+condition is (35). The additional limsup in the statement is
+labelled (C1$'$), while (C2) concerns Julia sets. We can use
+the local step of that construction without imposing (30) along
+the entire itinerary.
+
+\begin{proposition}[Three consecutive satellites, \stP{} using \stD{} inputs]\label{prop:levintriple}
+Consider three successive satellite steps with angles
+$u/v,p_0/q_0,p/q$ and periods immediately before the steps
+$\ell,m=\ell v,n=mq_0$, respectively, with the angle conventions
+of Section~\ref{ssec:levinparent}. There is an absolute $C$ such
+that it suffices to have
+\[
+ \frac{q_0}{|p_0|}\ge C\max\{m,4^\ell/(m|u|)\},
+ \qquad
+ q\ge C(n+|p|)\max\{n,2^{m/2}/(|p_0|q_0)\}
+\]
+on infinitely many triples for the last children of those triples
+to have square summable diameters and the nest to have singleton
+intersection with trivial fiber.
+\end{proposition}
+\begin{proof}
+Let $Z,W$ be the components of periods $m,n$. By
+\cite[Theorem 4]{Lev11} the inverse multiplier of $Z$ is univalent
+on the union of the unit disc and $\exp(B(0,d))$, where
+$d=k\min\{m|u|4^{-\ell},1/m\}$ as above. Put
+\[
+ \sigma=\min\{1/(2m q_0^3),|p_0/q_0|2^{-m/2}\}.
+\]
+The first inequality ensures $2\pi|p_0/q_0|+\sigma<d$ and
+$q_0>Q_0$ of \cite[Lemma 4.4]{Lev11}, by taking $C$ large.
+Thus the entire disc required in that lemma lies in the extension
+in logarithmic coordinates. Part A gives univalence of
+$z\mapsto\psi_W(e^z)$ on the disc of radius
+\[
+ T=\tfrac12\Lambda_0 q_0^2\sigma
+ =\tfrac12\Lambda_0\min\{1/(2n), |p_0|q_0\,2^{-m/2}\}.
+\]
+Here $T<1$, so exponentiation is injective there. The second
+inequality, increasing $C$ if needed, gives
+$(2\pi|p|+2n\log 2)/q\le T/2$. Apply the same Yoccoz disc and
+inverse branch argument as in Corollary~\ref{cor:levinparent},
+then Proposition~\ref{prop:parentarea}.
+\end{proof}
+
+For example, begin at a large period $\ell$ and repeat triples
+with numerators one and
+\[
+ v=\ell,\qquad q_0=\lceil 4^\ell/\ell\rceil,\qquad q=2^m,
+ \qquad m=\ell^2 ,
+\]
+using the resulting period as the next $\ell$.
+The first ratio $q_0/\max(m,4^\ell/m)$ tends to infinity.
+Also $n^2=o(2^m)$ and $n2^{m/2}/q_0=m2^{m/2}=o(2^m)$.
+Thus the proposition applies. The two-step threshold of
+Corollary~\ref{cor:levinparent} fails eventually at all three
+positions since $v<\ell^2$, $q_0=o(4^\ell)$ and $q=o(4^m)$.
+The example distinguishes the two sufficient tests. For consecutive
+denominators $20,21,\ldots$ even the first inequality of the
+three-step test eventually fails.
+
+\subsection{Boundary distance and the choice of inverse branch}\label{ssec:parentdistance}
+Use a simply connected proper domain $U_j$ in the logarithmic plane
+on which $f_j(z)=\psi_{W_j}(\xi_j e^z)$ is univalent, with distinct
+parent components $W_j$ and $|\xi_j|=1$. If $L_j$ is a chosen lift
+of the parent multiplier divided by $\xi_j$ on $F(c)$, require
+\[
+ E_j=L_j(F(c))\subset U_j,\qquad f_j(L_j(x))=x\quad(x\in F(c)).
+\]
+Here $L_j$ takes logarithmic values. A shift of the lift requires
+the same shift of the domain. The identity follows, for instance,
+by continuation from the attachment on a connected open set where
+the lift stays in $U_j$. A distance to the boundary alone does not
+specify the branch or even select the inside of the domain.
+
+Normalize hyperbolic distance by
+$d_{\mathbb{D}}(0,r)=\log((1+r)/(1-r))$ for $0\le r<1$.
+\begin{proposition}[A distance test in a parent chart, \stP{} using \stD{} inputs]\label{prop:parentdistance}
+Suppose for some fixed $a>0$ the hyperbolic ball of radius $a$
+about $w_j\in U_j$ maps into $W_j$. Put
+$R_j=\sup_{z\in E_j} d_{U_j}(w_j,z)$. Then
+\[
+ \sum_j e^{-4R_j}=\infty\quad\Longrightarrow\quad F(c)=\{c\}.
+\]
+In particular $R_j\le\tfrac14\log j+O(1)$ suffices.
+\end{proposition}
+\begin{proof}
+Choose a Riemann map $g_j$ from the unit disc to $U_j$ taking
+zero to $w_j$, and let $s_j=|(f_j\circ g_j)'(0)|$.
+With $b=\tanh(a/2)$ the image of the disc of radius $b$ lies in
+$W_j$. The submean argument of Proposition~\ref{prop:radiusrate}
+gives $\pi b^2s_j^2\le\area(W_j)$. The preimages of $E_j$ have
+modulus at most $\tanh(R_j/2)$. Koebe growth gives
+\[
+ \diam F(c)\le 2s_j\frac{\tanh(R_j/2)}{(1-\tanh(R_j/2))^2}
+ =\tfrac12s_j(e^{2R_j}-1).
+\]
+Square, multiply by $e^{-4R_j}$ and sum over disjoint components.
+\end{proof}
+
+\paragraph{A Euclidean sufficient condition.}
+Suppose a compact connected $K_j\subset U_j$ contains both $w_j$
+and $E_j$. For $d=\operatorname{dist}(K_j,\partial U_j)$ and
+$D=\diam K_j$, one has
+\[
+ R_j\le (1+8D/d)^2\log 3 .
+\]
+Indeed take a maximal $d/4$-separated subset of $K_j$ including
+$w_j$. The disjoint open discs of radius $d/8$ fit in a disc of
+radius $D+d/8$, so there are at most $(1+8D/d)^2$ centers.
+The closed discs of radius $d/4$ cover $K_j$ and their intersection
+graph is connected. Consecutive centers at distance at most $d/2$
+have hyperbolic distance at most $\log 3$ by comparison with the
+disc of radius $d$ about the first. The same bound covers the
+last step to any point of $E_j$. In particular a uniform bound on
+$D/d$ suffices. The connection to $w_j$ matters. In the unit disc
+the segments $[1-2t,1-t]$ for $0<t<1/2$ have boundary distance
+equal to their diameter but escape every fixed hyperbolic ball
+about zero. This example only concerns the distance inference.
+
+\subsection{Access to individual points from the attachment}\label{ssec:pointaccess}
+Fix a sequence of distinct parent components $W_j$ and one
+attachment multiplier $\xi_j$ on the unit circle for each.
+Write $p_j=\psi_{W_j}(\xi_j)$ for the attachment in parameter space.
+An admissible chart at level $j$ is a univalent continuation
+$f(z)=\psi_{W_j}(\xi_j e^z)$ to a simply connected proper domain
+$U$ containing zero. Require agreement with the original germ
+on the left near zero and $f(0)=p_j$. In particular the left half
+of the largest open disc about zero in $U$ maps into $W_j$ by
+analytic continuation. We will allow different charts for different
+points, always with this same germ at the attachment.
+
+\begin{lemma}[A common center for different charts, \stP{} using \stD{} inputs]\label{lem:pointanchor}
+Put $t=\operatorname{dist}(0,\partial U)$ and $w=-t/2$.
+Then $d_U(0,w)\le\log 3$ and the hyperbolic ball about $w$
+of radius $a=2\operatorname{arctanh}(1/64)$ maps into $W_j$.
+For any $z\in U$,
+\[
+ |f(z)-p_j|e^{-2d_U(0,z)}
+ \le C\sqrt{\area(W_j)}
+\]
+with a numerical constant independent of the chart.
+\end{lemma}
+\begin{proof}
+Compare with $B(0,t)$ for the distance bound.
+A Riemann map $g$ of the unit disc onto $U$ centered at $w$
+has $|g'(0)|\le4\operatorname{dist}(w,\partial U)\le6t$
+by Koebe's quarter theorem. Growth on the disc of radius $1/64$
+bounds $|g-g(0)|$ there by $6t(1/64)/(1-1/64)^2<t/2$.
+Thus the ball lies in the left half of $B(0,t)$.
+As in Proposition~\ref{prop:parentdistance}, the image under $f$
+of a hyperbolic ball of radius $R$ about $w$ has diameter at most
+$32\sqrt{\area(W_j)/\pi}\,e^{2R}$, also for its closure.
+Take $R=\log 3+d_U(0,z)$ to include zero and $z$.
+\end{proof}
+
+Define
+\[
+ b_j(x)=\sup\{e^{-2d_U(0,z)}:\ (U,f)\text{ admissible at }j,\
+ z\in U,\ f(z)=x\},
+\]
+with value zero when no chart reaches $x$. This definition does
+not combine logarithms chosen at unrelated points into one branch.
+
+\begin{theorem}[A pointwise series test, \stP{} using \stD{} inputs]\label{thm:pointaccess}
+Fix thresholds $0<h_j\le1$ and weights $\gamma_j\ge0$ with
+$\sum_j\gamma_j^2<\infty$. If for each $x\in F(c)$ there exists
+a constant $c_x>0$ such that
+\[
+ \sum_{\{j:\ b_j(x)\ge c_x h_j\}}\gamma_j h_j=\infty,
+\]
+then $F(c)=\{c\}$. In particular it suffices that each $x$ admit
+a set $J_x$ of levels $j\ge2$ with
+\[
+ \sum_{j\in J_x}\frac1{j\log j}=\infty,\qquad
+ d_{U_{j,x}}(0,z_{j,x})\le\tfrac14\log j+C_x,\quad
+ f_{j,x}(z_{j,x})=x
+\]
+in admissible charts. No common set of good levels is required.
+\end{theorem}
+\begin{proof}
+If $F(c)$ is nondegenerate, project orthogonally onto the line
+through two distinct points of the fiber. Its projection contains
+a nontrivial interval $I$ by connectedness (Section~\ref{sec:fibers}).
+Write $s_j$ for the projection of $p_j$. The lemma implies
+\[
+ |x-p_j| b_j(x)\le C\sqrt{\area(W_j)}.
+\]
+For each integer $m\ge1$ all points with $b_j(x)\ge h_j/m$
+project into the closed interval $I_{j,m}$ of radius
+$mC\sqrt{\area(W_j)}/h_j$ about $s_j$. Hence
+\[
+ \int_I\sum_j\gamma_j h_j\,{\bf1}_{I_{j,m}}(s)\,ds
+ \le 2mC\sum_j\gamma_j\sqrt{\area(W_j)}<\infty
+\]
+by Cauchy--Schwarz and disjointness. Choose one $s\in I$ where
+the series is finite for every integer $m$, and a point $x$ of
+the fiber projecting to $s$. Take $m\ge1/c_x$ for a contradiction.
+For the particular case use $h_j=j^{-1/2}$ and
+$\gamma_j=1/(\sqrt j\log j)$ starting at $j=2$.
+\end{proof}
+The indices here refer to a single sequence of parents fixed before
+choosing $x$. Even and odd indices, for example, both carry divergent
+weight. The theorem does not assert that the required visits occur
+for the linear itinerary.
+
+\subsection{Continuation along a path to one point}\label{ssec:chainaccess}
+Keep the parents and attachments of Section~\ref{ssec:pointaccess}.
+Assume the attachment is at a nonzero internal angle, and the fiber
+lies in the corresponding classical child copy. At one level omit
+the index $j$. Consider a finite list of univalent functions $f_i$
+on $B(z_i,t_i)$, $0\le i<L$, with $z_0=0$ and $t_i>0$.
+The initial function continues the germ of $\psi_W(\xi e^z)$
+at zero. Require $z_{i+1}\in B(z_i,t_i)$ for $0\le i<L$ and
+agreement of consecutive germs at $z_{i+1}$ when $i+1<L$.
+The endpoint condition is $f_{L-1}(z_L)=x$. Nonconsecutive discs
+may carry different branches on their overlap.
+
+\begin{proposition}[Qualitative access by local inverses, \stP{} using \stD{} inputs]\label{prop:chainaccess}
+Outside a countable subset of $F(c)$, every point admits such a
+list at every level. This includes the linear itinerary.
+\end{proposition}
+\begin{proof}
+In the open wake $W^*$ the parent multiplier $\rho_W$ is holomorphic
+and nonconstant. It is locally invertible at the attachment $p$
+with $\rho_W(p)=\xi$ by \cite[\S\S2.1,4.2]{Lev11}. The fiber
+lies in the closed parent wake by the child inclusion. The bounding
+rays off the landing point are outside $M$, so at most the parent
+root must be removed to work in $W^*$. Remove also the zeros of
+$\rho_W$ and $\rho_W'$ there. These form a relatively closed
+discrete set and do not contain $p$. Their union with the excluded
+roots over countably many levels is countable.
+
+Join $p$ to a remaining point $x$ by a path in the open wake
+avoiding the removed set. Indeed a compact polygonal path in the
+wake meets only finitely many of the removed points and can be
+detoured around them. Lift $\rho_W/\xi$ along the path by a
+continuous logarithm starting at zero. At each parameter on the
+path the corresponding local logarithm has nonzero derivative.
+Its local inverse gives a disc about the lifted value, with the
+original parameter as image of the center. For nearby times the
+same inverse recovers the path by continuity and local uniqueness.
+Shrink the time neighborhoods so the lifts lie in the concentric
+quarter discs. Subdivide by a Lebesgue number for this cover of
+the time interval. For each subinterval use the disc of half the
+original radius recentered at its initial lift. It contains the
+terminal lift and lies in the original disc. Consecutive inverses
+agree as germs by uniqueness at the common parameter. This proves
+the claim without a global choice of logarithm on the wake.
+\end{proof}
+
+\begin{theorem}[A quantitative test for local inverses, \stP{} using \stD{} inputs]\label{thm:chaincost}
+For such a list set
+\[
+ s_i=|z_{i+1}-z_i|/t_i,\quad
+ P_i=\prod_{k<i}\frac{1+s_k}{(1-s_k)^3},\qquad
+ B=\sum_{i=0}^{L-1}\frac{t_i}{t_0}P_i\frac{s_i}{(1-s_i)^2}.
+\]
+Suppose for each $x\in F(c)$ outside a countable set there is a
+set $J_x$ of levels $j\ge2$ with $\sum_{j\in J_x}1/(j\log j)=\infty$,
+and at each such level one can choose a list with
+$B\le C_x\sqrt j$ for a fixed finite $C_x$. Then $F(c)=\{c\}$.
+\end{theorem}
+\begin{proof}
+Koebe distortion (\lean{norm_deriv_le}) and agreement at switches
+give $|f_i'(z_i)|\le P_i|f_0'(0)|$. Growth on each disc and the
+triangle inequality give
+\[
+ |x-p_j|\le t_0|f_0'(0)|B
+ \le (729/(2\pi))^{1/2}\sqrt{\area(W_j)}\,B .
+\]
+The second inequality uses the left half of the first half-radius
+disc as in Proposition~\ref{prop:parentarea}. If the fiber were
+nondegenerate, project onto a line as in Theorem~\ref{thm:pointaccess}.
+For each integer $m\ge1$ the projected points with $C_x\le m$
+at their successful levels lie in intervals about the projected
+$p_j$ of radius $m(729j\area(W_j)/(2\pi))^{1/2}$. The sum of
+lengths weighted by $1/(j\log j)$ is finite since
+\[
+ \sum_{j\ge2}\frac{\sqrt{\area(W_j)}}{\sqrt j\log j}
+ \le\sqrt{\area(M)}
+ \left(\sum_{j\ge2}\frac1{j(\log j)^2}\right)^{1/2}<\infty .
+\]
+Thus almost every projected point belongs to intervals of finite
+total weight simultaneously for all $m$. Avoid also the countable
+projection of the exceptions. Any fiber point over a remaining
+point of the projected interval contradicts the hypothesis.
+\end{proof}
+When $t_i\le t_0$, the inequality
+$s/(1-s)^2\le (1+s)/(1-s)^3-1$ gives $B\le P_L-1$
+by telescoping. Qualitative continuation alone gives no bound
+on $P_L$ or $B$. The required growth control for $19+j$ remains open.
+
+\subsection{A length integral for the continuation cost}\label{ssec:liftlength}
+At one level consider polygonal paths in the logarithmic plane
+starting at zero, with analytic continuation of the attachment
+germ along the path by locally univalent germs. Require that the
+last germ take the endpoint to $x$. A path includes its choice of
+continuation. Parametrize by Euclidean arclength $s\in[0,l]$.
+Let $r(s)$ be the supremal radius of a disc centered at the current
+point on which the current germ extends univalently. Define
+\[
+ q(s)=\int_0^s\frac{du}{r(u)},\qquad Q=q(l).
+\]
+The radius is positive and finite. Otherwise the nested extensions
+would give an entire injective map, hence an affine map. Continuing
+back would make the initial germ affine, impossible by periodicity
+of $\psi_W(\xi e^z)$ in the left half-plane and nonconstancy.
+The radius is $1$-Lipschitz in arclength. Indeed a disc of radius
+$R<r(s)$ realizes the continuation along any following subarc of
+length $h<R$ and supplies a disc of radius $R-h$ at its end.
+Pass to the supremum and reverse the path. In particular
+\[
+ e^{-q(s)}\le r(s)/r(0)\le e^{q(s)}
+\]
+by integrating the almost everywhere bound on the derivative of
+$\log r$. These statements compare germs along the path, including
+when the same coordinate is revisited on a different sheet.
+
+\begin{theorem}[Two bounds for the optimal chain cost, \stP{}]\label{thm:liftlength}
+Fix an accessible endpoint $x$. Let $Q_*$ be the infimum of $Q$
+over the paths above and $B_*$ the infimum of $B$ over the lists
+of Theorem~\ref{thm:chaincost} at the same level. Then
+\[
+ \frac{e^{2Q_*}-1}{2}\ \le\ B_*\ \le\ \frac{e^{5Q_*}-1}{5}.
+\]
+\end{theorem}
+\begin{proof}
+Put $M(v)=(1+v)/(1-v)^3$. Each list determines a polygonal path
+by joining the successive centers to the next points by segments.
+Let $a_i$ be the arclength at the start of segment $i$.
+At $s=a_i+t_i v$ on that segment, $0\le v\le s_i$,
+the remaining disc has radius at least $t_i(1-v)$. Hence
+$q(s)-q(a_i)\le-\log(1-v)$ and, by induction over segments,
+$P_i M(v)\ge e^{3q(s)}$. Since
+$\int_0^v M(u)\,du=v/(1-v)^2$, the cost satisfies
+\[
+ B=\frac1{t_0}\sum_i\int_{a_i}^{a_{i+1}}
+ P_i M((s-a_i)/t_i)\,ds
+ \ge\int_0^l e^{3q(s)}\frac{ds}{r(0)}
+ \ge\int_0^Q e^{2v}\,dv .
+\]
+Here $t_0\le r(0)$ and $ds=r(s)\,dq(s)$.
+
+Conversely subdivide any such path, retaining its vertices, with
+mesh tending to zero. At each left endpoint use the disc of radius
+$r(a_i)$, available as the union of the nested open discs.
+The positive minimum of $r$ ensures that sufficiently fine
+subdivisions give valid lists with the prescribed continuation.
+Now $s_i=(a_{i+1}-a_i)/r(a_i)$, so $\max_i s_i\to0$ and
+$\sum_i s_i\to Q$. The expansion $\log M(v)=4v+O(v^2)$
+and $\sum_i s_i^2\to0$ give $\log P_i=4q(a_i)+o(1)$ uniformly
+by convergence of the partial Riemann sums. Thus
+\[
+ B\longrightarrow\frac1{r(0)}\int_0^l e^{4q(s)}\,ds
+ \le\int_0^Q e^{5v}\,dv .
+\]
+Take infima in the two inequalities.
+\end{proof}
+
+\paragraph{The numerical thresholds.}
+For each $x$ outside a countable set retain the level condition
+$\sum_{j\in J_x}1/(j\log j)=\infty$ of Theorem~\ref{thm:chaincost}.
+On those levels $Q_*\le(\log j)/10+O_x(1)$ suffices for the
+required lists, by choosing costs within one of the infimum.
+Conversely $B_*=O_x(\sqrt j)$ requires
+$Q_*\le(\log j)/4+O_x(1)$. The latter bound is necessary for this
+cost test alone. If paths can be chosen with $r(s)\le C_x r(0)$
+throughout, the upper integral is at most
+$C_x(e^{4Q}-1)/4$, so $Q\le(\log j)/8+O_x(1)$ on those paths
+also suffices. None of these growth bounds is established here
+for the linear itinerary.
+
+\subsection{Direct displacement along a lifted path}\label{ssec:directlift}
+The upper estimate in Theorem~\ref{thm:liftlength} pays separately
+for growth of the disc radius and for distortion. For the projection
+argument we can instead estimate the displacement itself. Write $f$
+for the current univalent germ along the path and put
+\[
+ P=f''/f',\qquad S=P'-P^2/2,\qquad
+ \beta=\sqrt{13},\qquad b=\beta-1 .
+\]
+Here primes are complex derivatives in the logarithmic coordinate.
+The symbols $P,S$ in this subsection denote the pre-Schwarzian and
+Schwarzian derivatives.
+
+\begin{theorem}[Direct displacement, \stP{} using \stD{} inputs]\label{thm:directlift}
+For every path of Section~\ref{ssec:liftlength} at level $j$,
+\[
+ |x-p_j|\le \frac{4}{b\beta}
+ \sqrt{\frac{729}{2\pi}\area(W_j)}\,(e^{\beta Q}-1).
+\]
+Consequently it suffices for triviality of the fiber that for each
+$x\in F(c)$ outside a countable set there be levels $J_x$ with
+\[
+ \sum_{j\in J_x}\frac1{j\log j}=\infty,\qquad
+ Q_*(j,x)\le\frac{\log j}{2\sqrt{13}}+O_x(1)
+ \quad(j\in J_x,\ j\ge2).
+\]
+\end{theorem}
+\begin{proof}
+At every point of the path we have $r|P|\le4$ and $r^2|S|\le6$.
+Indeed, normalizing the current disc to the unit disc gives a
+univalent function $g(w)=w+a_2w^2+a_3w^3+\cdots$ with
+$rP=2a_2$ and $r^2 S=6(a_3-a_2^2)$ at its center.
+Use $|a_2|\le2$ (\lean{bieberbach}) and the area theorem
+(\lean{norm_coeff_one_le_one}) on the exterior univalent function
+\[
+ 1/g(1/w)=w-a_2+(a_2^2-a_3)/w+O(w^{-2}).
+\]
+
+Along the path use the positive quantity
+\[
+ H=\frac{r|f'|}{\max(1,r|P|/b)},\qquad
+ H\le r|f'|\le (4/b)H .
+\]
+Its logarithm is absolutely continuous since the continued germs
+agree locally, $f'$ never vanishes and $r$ is positive and
+Lipschitz. Use $q$ from Section~\ref{ssec:liftlength} as parameter,
+so $|dz/dq|=r$ almost everywhere. Where $r|P|\le b$, the logarithmic
+growth rate of $r|f'|$ is at most $1+r|P|\le\beta$, using
+$|d\log r/dq|\le1$. Where $u=r|P|\ge b$, we have
+$H=b|f'/P|$ and hence
+\[
+ \frac{d\log H}{dq}
+ =\Ree\left[\left(\frac P2-\frac S P\right)\frac{dz}{dq}\right]
+ \le \frac u2+\frac6u\le\beta .
+\]
+The last function is convex on $[b,4]$ with endpoint values
+$\beta$ and $7/2$. At equality of the two branches the same bound
+holds almost everywhere by absolute continuity. Thus
+$H(q)\le H(0)e^{\beta q}$. Integrate
+$|df/dq|=r|f'|\le(4/b)H$ from zero to $Q$ and bound
+$H(0)\le r(0)|f'(0)|$ by the initial half-disc area estimate
+of Proposition~\ref{prop:parentarea}.
+
+Take the infimum over paths. The stated threshold gives
+$|x-p_j|\le C_x\sqrt{j\area(W_j)}$ on the selected levels.
+The projection and weighted interval argument at the end of
+Theorem~\ref{thm:chaincost} now applies verbatim.
+\end{proof}
+This improves the sufficient coefficient for the fiber conclusion
+without an upper bound on $r(s)/r(0)$. It gives no improved estimate
+for the discrete cost $B_*$ itself. Establishing the new threshold
+for the linear itinerary remains open here.
+
+\subsection{One free endpoint at a finite level}\label{ssec:freeexit}
+The exception in the pointwise test may contain an entire singleton
+fiber. For a test with a target specified before knowing the fiber,
+use the finite child $M_j$ at the attachment $p_j$ of $W_j=H_{j-1}$.
+Take successive classical satellite steps $j\ge2$ and $D_j=\diam M_j$.
+For any polygonal continuation as in Section~\ref{ssec:liftlength}
+follow the image of the path in parameter space. Stop the first
+time its distance from $p_j$ equals $D_j/4$. Let $T_j$ be the
+infimum of $Q$ up to this first exit over all such paths. The
+direction and the endpoint are free. The path image need not stay
+in the child, and no point of the fiber is prescribed.
+
+\begin{theorem}[A finite exit test, \stP{} using \stD{} inputs]\label{thm:freeexit}
+Every $T_j$ is finite. With $\beta=\sqrt{13}$ there is an absolute
+constant $K$ such that
+\[
+ \sum_{j=2}^N e^{-2\beta T_j}
+ \le K\bigl(1+\log(D_1/D_N)\bigr).
+\]
+Thus divergence of the series implies a singleton intersection and
+trivial fiber. It suffices to have
+$T_j\le(\log j)/(2\beta)+O(1)$ on a set $J$ with
+$\sum_{j\in J}1/j=\infty$. A lower bound $b\log N-O(1)$ on the
+displayed sum gives $D_N=O(N^{-b/K})$ for $b>0$.
+\end{theorem}
+\begin{proof}
+The connected child contains $p_j$ and a point at distance at least
+$D_j/2$ from it. Its distance image contains the intervening interval.
+Choose a point at distance greater than $D_j/4$ outside the countable
+exceptional set of roots, zeros and critical points in the proof
+of Proposition~\ref{prop:chainaccess}. That proof works for this
+point because the child lies in the closed parent wake. Joining the
+successive centers and the last endpoint of the resulting list by
+segments gives a continuation. Its parameter image is continuous,
+so truncation gives a first exit of finite cost.
+
+Let $C$ be the numerical constant multiplying
+$\sqrt{\area(W_j)}(e^{\beta Q}-1)$ in Theorem~\ref{thm:directlift}.
+Its displacement estimate holds for every endpoint. Taking the
+infimum yields
+\[
+ D_j^2 e^{-2\beta T_j}\le 16 C^2\area(H_{j-1}).
+\]
+When $D_j\ge D_{j-1}/2$, the summand is therefore bounded by
+$64 C^2\area(H_{j-1})/D_{j-1}^2$. The sum of these bounds is at
+most $64\pi C^2(1/4+\tfrac12\log(D_1/D_N))$ by
+Proposition~\ref{prop:radiusrate}. On the other steps the summand
+is at most one, and their number is at most
+$\log(D_1/D_N)/\log 2$ by nesting. This proves the estimate,
+for example with $K=64\pi C^2+1/\log 2$. Rearrange and apply
+Proposition~\ref{prop:transfer}.
+\end{proof}
+
+A limitation of this approach is explicit. Divergence of the exit
+sum also forces divergence of
+$\sum_j\area(H_{j-1})/D_j^2$ by the single-step inequality.
+For the linear itinerary we have proved existence of the exits,
+but no lower bound on their total weight.
+
+\subsection{Block mass and the choice of exit distance}\label{ssec:adaptiveexit}
+Write $w_j=e^{-2\beta T_j}$, $\beta=\sqrt{13}$. A positive lower
+bound on $\sum_{j=m}^{2m-1}w_j$ for unbounded $m$ suffices by
+selecting disjoint blocks and applying Theorem~\ref{thm:freeexit}.
+It need not give a set of indices of divergent harmonic sum on
+which $w_j\ge c/j$ for some $c>0$. Indeed the scalar weights
+$1/2$ at powers of two and $j^{-2}$ elsewhere give positive
+mass in every dyadic block, but each such set has finite harmonic
+sum. A single term of size $1/m$ per dyadic block does not even
+force divergence of the weights, as $w_j=1/j$ at powers of two
+and $j^{-2}$ elsewhere shows. These are tests of the implications
+between series conditions, not examples of satellite geometry.
+
+There is a two-sided estimate if the exit distance can be chosen.
+For the initial logarithmic germ $f_j$ let $t_j$ be its supremal
+disc radius of univalence at zero and set
+\[
+ a_j^{\rm loc}=t_j|f_j'(0)|,\qquad
+ V_j=\sup_{0<d\le D_j/4}
+       (d/D_j)^2 e^{-2\beta T_j(d)},
+\]
+where $T_j(d)$ uses first exit at distance $d$ instead of $D_j/4$.
+Every exit in this range is available by truncation. Here
+$a_j^{\rm loc}$ measures a neighborhood of the attachment in the
+parameter plane, whereas $r_{j-1}$ measures the parent at its center.
+
+\begin{theorem}[Variable exit distance, \stP{} using \stD{} inputs]\label{thm:adaptiveexit}
+With $b=\beta-1$ and $y_j=a_j^{\rm loc}/D_j$ one has
+\[
+ \frac{4}{81}\,2^{-2\beta}\min(1,y_j^2)
+ \le V_j\le
+ \min\left\{\frac1{16},\frac{16}{b^2\beta^2}y_j^2\right\},
+ \qquad w_j\le16 V_j .
+\]
+Thus $\sum_j V_j=\infty$ is equivalent to $\sum_j y_j^2=\infty$,
+and either implies $D_j\to0$ and triviality of the fiber.
+\end{theorem}
+\begin{proof}
+Before using the area estimate, the proof of
+Theorem~\ref{thm:directlift} gives
+$d\le 4a_j^{\rm loc}(e^{\beta Q}-1)/(b\beta)$.
+Pass to the infimum, multiply by $e^{-\beta T_j(d)}/D_j$ and
+square. The other upper bound uses $d\le D_j/4$, and this last
+choice of distance gives $w_j\le16 V_j$.
+
+For the lower bound follow the segment from zero to $-t_j/2$.
+The germ is univalent on the open disc of radius $t_j$ by nesting.
+At arclength $s$ the radius is at least $t_j-s$, so the total
+cost is at most $\log 2$. Koebe's lower growth bound
+(\lean{norm_ge}) at normalized radius $1/2$ gives endpoint
+displacement at least $2a_j^{\rm loc}/9$. Stop at the first
+exit for $d=\min(D_j/4,2a_j^{\rm loc}/9)$ to get the claimed bound.
+
+Truncation at one preserves divergence of a nonnegative series.
+Finally the half-disc estimate of Proposition~\ref{prop:parentarea}
+gives $\sum_j(a_j^{\rm loc})^2\le729\area(M)/(2\pi)$.
+A positive lower bound for $D_j$ would therefore imply
+$\sum_j y_j^2<\infty$. Apply Proposition~\ref{prop:transfer}.
+\end{proof}
+This eliminates the search over paths for the variable-distance
+test. It gives no reverse comparison for the fixed distance, nor
+a lower bound on $a_j^{\rm loc}$ in terms of the whole parent area.
+
+\subsection{A derivative criterion in the parameter plane}\label{ssec:forwardgamma}
+Use the forward logarithmic multiplier germ
+$L_j(c)=\log(\rho_{W_j}(c)/\xi_j)$ with $L_j(p_j)=0$.
+It is the local inverse of $f_j$ by \cite[\S4.2]{Lev11}.
+Consider Smale's one-variable $\gamma$ quantity
+\cite{Smale86} at this simple zero,
+\[
+ \Gamma_j=\sup_{k\ge2}
+ \left|\frac{L_j^{(k)}(p_j)}{k!\,L_j'(p_j)}\right|^{1/(k-1)} .
+\]
+
+\begin{proposition}[Derivatives at the attachment, \stP{} using \stD{} inputs]\label{prop:forwardgamma}
+One has
+\[
+ \frac1{16}\le a_j^{\rm loc}\Gamma_j\le16.
+\]
+Consequently the variable exit series diverges exactly when
+$\sum_j(D_j\Gamma_j)^{-2}=\infty$. This condition implies
+triviality of the fiber.
+\end{proposition}
+\begin{proof}
+Omit the index and write $a=t|f'(0)|=t/|L'(p)|$.
+By Koebe's quarter theorem $f(B(0,t))$ contains $B(p,a/4)$.
+On the latter disc $L$ extends as the inverse with $|L|\le t$.
+Cauchy's estimate gives
+\[
+ |L^{(k)}(p)/(k!\,L'(p))|\le a(4/a)^k .
+\]
+Taking roots proves the upper bound. Also $\Gamma>0$ since
+otherwise the inverse germ would be affine.
+
+Conversely the Taylor series of $L$ converges on $B(p,1/\Gamma)$.
+On the smaller disc of radius $R=1/(4\Gamma)$ it satisfies
+\[
+ \left|L'(c)/L'(p)-1\right|
+ \le\sum_{k\ge2} k\,4^{1-k}=7/9<1 .
+\]
+Integrating on each chord gives injectivity since the normalized
+derivative has positive real part. Koebe's quarter theorem now
+puts $B(0,R|L'(p)|/4)$ in the image. Its inverse extends $f$,
+so $t\ge R|L'(p)|/4$, proving the lower bound. Apply
+Theorem~\ref{thm:adaptiveexit}.
+\end{proof}
+
+For the linear itinerary a concrete sufficient estimate is
+$D_j\Gamma_j\le C\sqrt j$ on levels of divergent harmonic sum.
+The supremum involves all Taylor orders. A finite list of
+derivatives alone gives a lower bound for $\Gamma_j$, whereas
+this test needs an upper bound. We have no such bound here.
+
+\subsection{A finite Taylor test on a disc of continuation}\label{ssec:taylortail}
+The block condition
+\[
+ \limsup_{k\to\infty}
+ \sum_{j=2^k}^{2^{k+1}-1}(D_j\Gamma_j)^{-2}>0
+\]
+implies divergence by disjointness. It is a stronger target for
+general nonnegative series. For example $1/(j\log j)$ has divergent
+sum but dyadic block sums tending to zero.
+
+Fix a level, omit $j$, let $n$ be the parent period and set
+$F(c,z)=f_c^n(z)-z$, $f_c(z)=z^2+c$. At $p$ the chosen orbit
+has multiplier $\xi\ne1$, hence its points are simple roots.
+Write $A_k=L^{(k)}(p)/k!$, and put
+$\Gamma^{[K]}=\max_{2\le k\le K}|A_k/A_1|^{1/(k-1)}$ for $K\ge2$.
+
+\begin{theorem}[A bound for all remaining orders, \stP{}]\label{thm:taylortail}
+Suppose the chosen log multiplier germ $L$ extends holomorphically
+to $B(p,R)$, $R>0$. No injectivity there is assumed. Put
+\[
+ U=1+\sqrt{1+|p|+R},\qquad M_R=n\log(2U),\qquad
+ A=\max\{1,2M_R/(R|A_1|)\}.
+\]
+Then
+\[
+ \Gamma^{[K]}\le\Gamma\le
+ \max\{\Gamma^{[K]}, R^{-1}A^{1/K}\}.
+\]
+In particular $2^K\ge A$ gives a tail bound $2/R$.
+\end{theorem}
+\begin{proof}
+The polynomial
+$\operatorname{Res}_z(F(c,z),\,w-(f_c^n)'(z))$ is monic in $w$
+since $F$ is monic in $z$. Its value at $w=\xi e^{L(c)}$ vanishes
+near $p$, hence throughout the disc. Thus at every $c$ the value
+$\xi e^{L(c)}$ is the multiplier of some fixed point of $f_c^n$,
+even if the individual orbit points have not been labelled globally.
+Every such periodic orbit stays in $|z|\le U$, since
+$|z|>U$ implies $|z^2+c|>|z|$ there. Consequently
+$\Ree L(c)\le M_R$ by the product of the $n$ derivatives.
+
+For $0<s<R$ the function $M_R-\Ree L(p+se^{it})$ is nonnegative
+with mean $M_R$. Its Fourier coefficient of order $k\ge1$ is
+$-A_k s^k/2$, of modulus at most $M_R$. Let $s$ increase to $R$.
+For $k>K$ we obtain
+\[
+ |A_k/A_1|^{1/(k-1)}
+ \le R^{-1}\left(\frac{2M_R}{R|A_1|}\right)^{1/(k-1)}
+ \le R^{-1}A^{1/K}.
+\]
+\end{proof}
+
+A sufficient disc can be obtained by excluding zeros of
+$\operatorname{disc}_z F$ and of $f_c^n(0)$ there. Indeed the
+simple roots then form a finite unbranched covering of the disc,
+so the chosen point continues and its multiplier never vanishes.
+The latter exclusion holds because a zero multiplier forces the
+orbit through zero. These exclusions are sufficient only. A
+collision of unrelated roots need not obstruct the chosen germ.
+Even a holomorphic logarithm on a large disc need not be injective,
+which is why the low orders still enter the bound.
+
+For each level with such an $R_j$ take $K_j\ge2$ with $2^{K_j}\ge A$
+at that level and set
+\[
+ h_j=\min\{R_j/2,1/\Gamma_j^{[K_j]}\},
+\]
+using infinity for the reciprocal of zero. Then $h_j\le1/\Gamma_j$.
+A positive lower bound on the sums of $(h_j/D_j)^2$ over infinitely
+many disjoint blocks would suffice, with uncertified levels assigned
+zero. We have no such lower bound for the linear itinerary.
+
+\subsection{A finite test for the selected orbit}\label{ssec:orbitdisc}
+The full discriminant can be avoided by checking only one cycle.
+Use $h=c-p$ and cyclic indices $i$ modulo the parent period $n$.
+For a vector $z$ set
+\[
+ G_i(h,z)=z_{i+1}-z_i^2-p-h,\qquad J(h,z)=D_zG(h,z).
+\]
+Let $z^*$ be the orbit at $p$ with multiplier $\xi$.
+The kernel equation $v_{i+1}=2z_i^*v_i$ gives
+$v_0=\xi v_0$, so $J(0,z^*)$ is invertible.
+
+For a polynomial $u(h)=\sum u_k h^k$ use
+$\|u\|_R=\sum |u_k|R^k$. For vectors take the maximum of the
+entry norms and for matrices the maximum row sum of entry norms.
+Products satisfy the corresponding norm inequalities by convolution.
+
+\begin{proposition}[A selected orbit on a disc, \stP{}]\label{prop:orbitdisc}
+Take polynomials in $h$ forming a vector $Z$ with $Z(0)=z^*$,
+a square matrix $B$ of size $n$, and scalars $V_i$. Set
+\[
+ e=\|B G(h,Z)\|_R,\quad
+ d=\|I-BJ(h,Z)\|_R,\quad b=\|B\|_R .
+\]
+If some $\tau>0$ satisfies
+\[
+ e+d\tau+b\tau^2<\tau,\qquad d+2b\tau<1,\qquad
+ \max_i\big(\|1-V_i Z_i\|_R+\tau\|V_i\|_R\big)<1 ,
+\]
+then the chosen orbit continues on a neighborhood of $|h|\le R$
+with nonzero multiplier and invertible orbit Jacobian. In particular
+Theorem~\ref{thm:taylortail} applies.
+Conversely, if such an orbit exists on a neighborhood of this
+closed disc, some finite polynomial data satisfy the inequalities.
+\end{proposition}
+\begin{proof}
+Increase $R$ slightly using strictness. For each $h$ in the
+enlarged disc solve for the correction $v$ by iteration of
+\[
+ v\longmapsto -BG(h,Z)+(I-BJ(h,Z))v+B(v_i^2)_i .
+\]
+On the closed sup norm ball of radius $\tau$ this maps the ball
+into itself and has Lipschitz constant at most $d+2b\tau$.
+The iterates starting at zero converge uniformly to a holomorphic
+correction with $v(0)=0$. Since $\|I-BJ(h,Z)\|_R<1$, the matrix
+$B(h)$ is invertible at each parameter. Thus a fixed point solves
+$G(h,Z+v)=0$. The bound on the derivative of the iteration gives
+invertibility of $BJ(h,Z+v)$ as well. Finally
+$|1-V_i(h)(Z_i(h)+v_i(h))|<1$ excludes zero coordinates.
+The product of the $2(Z_i+v_i)$ therefore admits a logarithm
+normalized after division by $\xi$.
+
+Conversely, let $z(h)$ be the given orbit. The Taylor polynomials
+of $z$, $J(h,z)^{-1}$ and $1/z_i$ converge in the indicated norms
+by Cauchy's estimates on a slightly larger disc. Use them as
+$Z,B,V_i$. Then $e,d,\|1-V_iZ_i\|_R$ tend to zero and
+$b,\|V_i\|_R$ stay bounded. Choose $\tau$ small first, then the
+degrees large enough.
+\end{proof}
+
+For example, the constant choices $Z=z^*$, $B=J(0,z^*)^{-1}$,
+$V_i=1/z_i^*$ give $d=0$ and $e=R\|B\mathbf{1}\|_\infty$, where
+$\mathbf{1}$ is the vector of ones. One may take
+\[
+ \tau=\min\{1/(4b),\tfrac12\min_i|z_i^*|\},
+ \qquad R=\tau/(2\|B\mathbf{1}\|_\infty).
+\]
+This gives a positive explicit radius at every level. For the
+low orders of Theorem~\ref{thm:taylortail}, writing the orbit as
+$\sum_{k\ge0}z^{[k]}h^k$ gives
+\[
+ J(0,z^*)z^{[k]}=\mathbf{1}_{k=1}\mathbf{1}
+ +\left(\sum_{a=1}^{k-1}z_i^{[a]}z_i^{[k-a]}\right)_i
+ \quad(k\ge1).
+\]
+Expand $\sum_i\log(z_i(h)/z_i^*)$ to the same order to recover
+the $A_k$. These finite tests do not guarantee that the radii
+are large relative to the child diameters. The converse concerns
+a simple nonzero orbit on the closed disc, which is stronger than
+mere continuation of its log multiplier.
+
+\subsection{Which collisions actually obstruct the multiplier?}\label{ssec:multsheet}
+Even a collision on the chosen orbit can give a false obstruction.
+For a period-two parent the orbit points solve $z^2+z+c+1=0$.
+They collide at $-3/4$, but their multiplier is $4(c+1)$.
+At $p=-1+\xi/4$ the log multiplier is $\log(1+4h/\xi)$.
+Its Taylor radius is $1/4$ and $\Gamma=4$, since the normalized
+coefficient roots are $4k^{-1/(k-1)}$. Meanwhile $|p+3/4|$
+tends to zero as $\xi\to1$ along the unit circle.
+
+Let $P(c,w)$ be the product of the distinct monic irreducible
+factors of the multiplier resultant in Theorem~\ref{thm:taylortail}
+over $\mathbb C[c,w]$. The factors can be made monic in $w$
+since their leading coefficients multiply to one. Let $E$ be the
+zero set in the parameter plane of
+\[
+ P(c,0)\operatorname{disc}_w P(c,w).
+\]
+It is finite. The discriminant is nonzero as a polynomial by
+squarefreeness in characteristic zero, and a zero multiplier
+requires $f_c^n(0)=0$, a nonzero polynomial condition.
+
+\begin{proposition}[Testing a single multiplier branch, \stP{}]\label{prop:multsheet}
+The Taylor radius $R_*$ of $L$ is the first distance from $p$
+to a point of $E$ at which the following disc test fails upon
+including that distance. For a disc $B(p,R)$ start at a regular
+base point near $p$ on the chosen germ $w=\xi e^L$.
+\begin{enumerate}
+\item In the disc punctured at $E$, continuation around each
+member of a generating system of based loops must fix this root.
+\item At each puncture the resulting branch must have nonzero
+limit.
+\end{enumerate}
+Only finitely many radii and loop permutations need be considered.
+For every $\epsilon>0$ take $R=R_*$ in Theorem~\ref{thm:taylortail}
+and choose $K\ge2$ with $(1+\epsilon)^K\ge A$. Then
+\[
+ G=\max\{1/R_*,\Gamma^{[K]}\}
+ \quad\text{satisfies}\quad
+ G\le\Gamma\le(1+\epsilon)G .
+\]
+\end{proposition}
+\begin{proof}
+Off $E$ the roots give a finite covering by the implicit function
+theorem and monicity. The punctured disc has generators given by
+loops around its finitely many punctures with suitable connecting
+arcs. The first test gives a single-valued holomorphic branch.
+Near a puncture the roots stay bounded by monicity and boundedness
+of the coefficients. Removable singularities give the limits in
+the second test. If none vanishes, a logarithm of $w/\xi$ on the
+disc exists and agrees with $L$ after normalization at $p$.
+Conversely an extension of $L$ gives both tests. This also handles
+$p\in E$ by starting in the original germ off $E$.
+Between successive distances the punctures do not change and the
+inclusion of punctured discs induces an isomorphism on fundamental
+groups. Test one radius in each interval, including the last
+unbounded interval. If all tests passed, $w$ would be entire,
+nonvanishing and of polynomial growth by the periodic orbit bound
+in Theorem~\ref{thm:taylortail}. It would be constant, contradicting
+$L'(p)\ne0$. Thus the first failure gives the stated finite radius.
+The Taylor series converges on the open disc of that radius.
+The root formula for its convergence radius gives
+$\limsup_k |A_k/A_1|^{1/(k-1)}=1/R_*$. Apply
+Theorem~\ref{thm:taylortail} for the upper estimate.
+\end{proof}
+For instance taking $\epsilon=1$ replaces every dyadic sum of
+$(D_j\Gamma_j)^{-2}$ by the sum with $G_j$ within a factor four.
+This concerns the number of branch tests and Taylor orders at
+one fixed level. It gives no efficient complexity bound, no
+estimate of $D_j$, and no uniform lower bound on the block sums.
+
+\subsection{Collective control from the attracting side}\label{ssec:attractingside}
+The radius of convergence alone ignores loss of injectivity.
+For a logarithmic multiplier there is a second geometric test
+using only parameters on the attracting side.
+
+\begin{lemma}[One-sided valence, \stP{} using \stD{} input]\label{lem:leftvalence}
+Let $g$ be holomorphic on the unit disc with $g(0)=0$ and
+$g'(0)=1$. Suppose every value in the open left half-plane
+has at most one preimage. There is an absolute $C$ such that
+$\sup_{|z|\le1/2}|g(z)|\le C$ for all such $g$.
+\end{lemma}
+\begin{proof}
+Zero has no other preimage by the open mapping theorem applied
+in disjoint neighborhoods of two putative zeros. Suppose the
+suprema tend to infinity along a sequence. Each of $-1,-2$ has
+at most one preimage per function. Passing to a subsequence,
+each value is either always omitted or its unique preimage
+converges in the closed unit disc. Choose a circular annulus
+with both radii strictly between $1/2$ and $1$ whose closure
+avoids the at most two limit points. Eventually both values
+are omitted throughout the annulus. By Montel's omitted-values
+theorem a subsequence converges locally uniformly there to a
+holomorphic function or to infinity. In the first case a circle
+inside the annulus and the maximum principle contradict the
+assumption. In the second case $z/g(z)$, holomorphic throughout
+the disc with value one at zero, tends uniformly to zero on that
+circle. This also contradicts the maximum principle.
+\end{proof}
+
+Let $R_j$ be the Taylor radius from Proposition~\ref{prop:multsheet}.
+On $B(p_j,R_j)$ define $w_j=\xi_j\exp L_j$. Let $\sigma_j$ be
+the smaller of $R_j$ and the distance from $p_j$ to
+\[
+ \{c\in B(p_j,R_j)\setminus W_j: |w_j(c)|<1\},
+\]
+with distance to the empty set infinite. This tests the chosen
+multiplier, even when other sheets are present.
+
+\begin{theorem}[A geometric replacement for all derivative orders, \stP{} using \stD{} inputs]\label{thm:attractingside}
+There is an absolute $C_0$ such that
+\[
+ \frac1{16}\le \sigma_j\Gamma_j\le C_0 .
+\]
+In particular the dyadic block question is unchanged up to absolute
+factors if $(D_jG_j)^{-2}$ is replaced by $(\sigma_j/D_j)^2$.
+\end{theorem}
+\begin{proof}
+Suppress indices. On the Taylor disc, if $c\in W$ and $|w(c)|<1$,
+then $w(c)=\rho_W(c)$. Indeed the resultant in
+Theorem~\ref{thm:taylortail} makes $w(c)$ a multiplier of a fixed
+point of $f_c^n$. A quadratic polynomial has at most one attracting
+cycle since each attracts a finite critical point. In $W$ its
+exact period is $n$. Thus the injectivity of $\rho_W$ on $W$
+(\cite[\S2.1]{Lev11}) gives at most one preimage of each value of
+$L$ with negative real part on $B(p,\sigma)$. Near $p$ the
+attracting side belongs to $W$ by the local inverse at the
+attachment, so $\sigma>0$.
+
+For $0<r<\sigma$ choose $|\omega|=1$ making
+$\omega L'(p)=|L'(p)|$. Apply Lemma~\ref{lem:leftvalence} to
+$g(z)=L(p+r\omega z)/(r|L'(p)|)$. Cauchy's estimate on the
+half-radius circle gives
+$|A_k/A_1|\le C2^k r^{1-k}$, hence
+$\Gamma\le4\max(1,C)/r$. Let $r$ increase to $\sigma$.
+
+Conversely, on $B(p,1/(4\Gamma))$ the normalized derivative
+differs from one by at most $7/9$, as in
+Proposition~\ref{prop:forwardgamma}. For $|c-p|<1/(16\Gamma)$ the Taylor majorant gives
+$|L(c)|\le |L'(p)|/(15\Gamma)$. On $|c'-p|=1/(4\Gamma)$
+the reverse triangle inequality gives
+\[
+ |L(c')|\ge |L'(p)|\left(\frac1{4\Gamma}
+ -\frac{(1/4)^2}{\Gamma(1-1/4)}\right)
+ =\frac{|L'(p)|}{6\Gamma}.
+\]
+Thus the inverse on the larger disc's image lifts the straight
+segment from zero to $L(c)$. If $\Ree L(c)<0$, the lifted segment
+after its initial point lies in the attracting locus by the
+resultant. It starts in $W$ and hence stays in this component.
+This proves $\sigma\ge1/(16\Gamma)$. The block comparison follows
+from Proposition~\ref{prop:multsheet} with $\epsilon=1$.
+\end{proof}

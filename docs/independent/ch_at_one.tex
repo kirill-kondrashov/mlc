@@ -1,0 +1,412 @@
+\subsection{The multiplier at one}\label{ssec:atone}
+For the remaining direction we study the first displacement and
+the order of the cycle points in the limit. We obtain large
+discs by Lemma~\ref{lem:nextvalue}, work with a holomorphic
+difference of differentials on those discs, and use a single
+winding count without classifying the possible displacements.
+
+\begin{theorem}[Uniform multiplier disc, \stP{} using \stD{} inputs]\label{thm:uniformdisc}
+There is an absolute $\rho>0$ such that on every $\mathcal P_n$
+each component over $|w|<1+\rho$ maps bijectively to that
+disc by the multiplier.
+\end{theorem}
+
+It suffices to exclude a sequence of stationary multipliers
+$\mu=1+\delta$, $0<|\delta|\to0$. Indeed the remaining
+directions are covered by Theorem~\ref{thm:offone}, the
+multiplier is a local coordinate at one by
+\cite[Lemma 5.2]{Mil00}, and over the open unit disc we
+have the attracting sections. Use properness and simple
+connectivity. Assume such a sequence exists, with $n\ge2$.
+We use the preceding notation, extracting subsequences freely.
+
+\paragraph{Normalization at a closest pair.}
+The case $r'/r\to\infty$ is still impossible. In the proof
+after \eqref{eq:masspull} multiply the differential in the
+units $u_i$ by $1-\mu$ before Taylor subtraction. The
+defect is multiplied by $|\delta|$, the simple coefficients
+are bounded and the one at zero tends to one by
+\eqref{eq:quadraticlimit}. Thus the limit after subtraction
+and normalization is again nonzero, and the contradiction
+at infinity applies also for $\xi=1$.
+
+Hence $r'/r=O(1)$. Take $b_0,b_j$ realizing the smallest
+distance and use complex units
+\[
+ l=b_j-b_0,\quad l_k=l(f^k)'(b_0),\quad
+ L_k(x)=b_k+l_k x,\quad L=L_0,\quad G=L^{-1}FL.
+\]
+For $0\le k<n$ we have $|l_k|\asymp s_k$.
+Set $q=L^*Q$, writing just the coefficient for a differential,
+and denote the simple coefficients of $Q$ by $a_k$.
+Twice differentiating $F f^k=f^k F$ at $b_0$ gives
+\[
+ l_k a_k=l a_0-l\frac{(f^k)''(b_0)}{(f^k)'(b_0)}
+             =l a_0+O(1)
+\]
+by univalence on a fixed disc in the units $l$. Thus dividing
+$q$ by $\max(1,|l a_0|)$ bounds every simple coefficient and
+keeps at least one coefficient at zero of modulus one.
+Taylor subtraction as before gives
+\[
+               q/N\longrightarrow Q_*\not\equiv0
+                 \quad\text{locally off }S,
+\]
+where $N\ge\max(1,|l a_0|)$ includes the second normalization
+and $S$ is the local limit of $L^{-1}B$, containing $0,1$.
+By \eqref{eq:limitinvariance} the limiting local inverse $I$
+preserves $Q_*$, since $I'(0)=1$. If its first nonlinear
+term were $h x^{m+1}$, the coefficient of $x^m$ in
+$I^*Q_*/Q_*$ would be $(2m+2+\operatorname{ord}_0 Q_*)h$,
+nonzero since the order is at least $-2$. Thus $G\to{\rm id}$
+on a fixed neighbourhood of zero.
+
+\paragraph{Large discs at all phases.}
+We claim that $G\to{\rm id}$ on compact subsets of $\C$.
+If \eqref{eq:newsparse} holds uniformly, take arbitrarily
+large circles and segments in the complement of the closed
+countable set described there. The inverse starting near
+zero continues around each such circle and converges to the
+identity on the chain of discs, as in
+Theorem~\ref{thm:finitepost}. It therefore closes and extends
+inside. Otherwise choose $j'$ with $1\le j'\le n$ for which
+the new value $z_{j'}$ repeats an earlier value, belongs to
+$B$, or has distance to the earlier values $o(\dist(z_{j'},B))$,
+after extraction. Apply Lemma~\ref{lem:nextvalue} with the
+marking ending just before $j'$. Thus in either case there
+are phases $i$ with an inverse fixing $b_i$ on discs of radii
+$A s_i$ with $A\to\infty$ (choose the radii by a diagonal
+argument).
+
+By Koebe quarter $F$ is univalent on $B(b_i,A s_i/8)$.
+In these units it tends to the identity on compacta, by
+normalized univalence on expanding discs. Every $f^k$,
+$0\le k\le n$, is univalent on the same discs, since it
+is a first factor of $F$. Its derivative at $b_i$ has
+modulus comparable to $s_{i+k}/s_i$. Thus after centering
+and using its complex derivative as scale it too tends
+uniformly to the identity on compacta, as does its inverse.
+Conjugating $F$ by the partial iterate from $i$ to zero
+proves the claim. Repeating the first-factor argument at
+zero shows that, uniformly in $0\le k<n$,
+\[
+              T_k=L_k^{-1} f^k L\longrightarrow{\rm id}.
+\]
+Here univalence of $G$ on every fixed disc follows also
+from derivative convergence. For bounded $x$, a cycle
+point $L_k(x)$ pulls back under this branch to a cycle
+point: indeed $f^{n-k}L_k(x)$ is on the cycle and equals
+$L G T_k^{-1}(x)$; $G$ fixes all the marks in its coordinates
+and is injective on the required larger disc. Consequently
+$L_k^{-1}B$ tends locally to $S$ uniformly in $k$, with
+distinct points on compacta separated by $1-o(1)$. Also
+\begin{equation}\label{eq:phaseneighbour}
+             b_{k+j}-b_k=l_k(1+o(1)),\qquad
+             |l_k|\ge(1-o(1))|l|.
+\end{equation}
+
+For fixed $R\ge1$ put $U_R=L(B(0,R))$. If $f^k(U_R)$
+meets $U_R$, then $b_0,b_j$ have bounded coordinates in
+$L_k$ by \eqref{eq:phaseneighbour} and convergence of $T_k$.
+Their separation gives $|l_k/l|\to1$ uniformly for these $k$,
+and $|L^{-1}b_k|\le 2R+o(1)$. In particular for each $a\in S$
+the unique index $k$ with $L^{-1}b_k$ near $a$ gives, after
+extraction, a limiting motion
+\[
+            L^{-1}f^k L\ \longrightarrow\ g_a(x)=a+\eta_a x,
+                     \qquad |\eta_a|=1 .
+\]
+Use a diagonal subsequence. These motions commute and send
+$S$ onto itself by the convergence of the marked sets in
+both coordinates. They form a group: for composition reduce
+the sum of indices modulo $n$, using $G\to{\rm id}$ and its
+inverse on compacta. The resulting index is the unique one
+near the image of zero. For inverses use the complementary
+iterate, which in these coordinates equals $G$ composed
+with the local inverse on arbitrarily large discs. No
+nonidentity motion fixes a mark, by commutation and transitivity.
+
+We shall need the following overlap count:
+\begin{equation}\label{eq:phaseoverlap}
+ \sum_{k=0}^{n-1}{\bf1}_{f^k(U_R)}\le
+                   \#(S\cap B(0,2R+4))
+                    \quad\text{eventually for each }R .
+\end{equation}
+At a point of overlap let $h$ be the least index present.
+Apply $f^{n-h}$. For each index $k$ present,
+$f^{k-h}(U_{R+1})$ now meets $U_{R+1}$ since
+$F(U_R)\subset U_{R+1}$. Count the different marks just
+found for $k-h$.
+
+\paragraph{A holomorphic error.}
+On any fixed large disc let $J=G^{-1}$ be the inverse near
+the identity, defined there eventually. Set
+\[
+               D=q-J^*q,\qquad u=J-{\rm id}.
+\]
+The difference $D$ is holomorphic even at the marks. Indeed
+the branch fixes each mark, and the simple coefficient $a$
+there is $G''/(\mu(1-\mu))$. The new one is
+$a/\mu+J''/J'=a$; the double coefficient stays one.
+All preimages of marks on this disc are the marks themselves.
+
+For compact $V\subset B(0,R)$ off the marks we have
+\begin{equation}\label{eq:coneerror}
+ \int_V\big(|D|+|q-D|-|q|\big)\,dA
+ \le 2\pi\log|\mu|\ \#(S\cap B(0,2R+6)).
+\end{equation}
+In fact in the backward chain from $L(V)$ to $LJ(V)$
+pull back the differential at each node to the starting
+coordinate. The difference at a step is the contribution
+of the other preimage by $f_*Q=Q$. Its absolute integral
+is the mass of the current node minus the mass of the next
+plus $\nu$ of the current node. Sum and use the triangle
+inequality, \eqref{eq:massdefect} and \eqref{eq:phaseoverlap}
+for $R+1$, since the intermediate nodes are forward images
+of $LJ(V)\subset U_{R+1}$. The initial node may replace
+the final one in this count since it lies in $U_{R+1}$.
+The same argument works for any initial part of the chain.
+
+\begin{lemma}[First variation, \stP]\label{lem:variation}
+The normalizations $N$ are bounded. After extraction
+$(G-{\rm id})/\delta$ tends locally uniformly on the plane
+to an entire function $v$, with $v(a)=0$, $v'(a)=1$ for
+every $a\in S$.
+\end{lemma}
+\begin{proof}
+Write $p=q/N$, $D_0=D/N$. Choose an arbitrarily large
+closed round disc $K$ about zero with boundary missing
+the zeros and poles of $Q_*$ and the set $S$. Put
+\[
+                   \sigma=|\delta|+\int_K |D_0|\,dA .
+\]
+Then $\sigma\to0$ by uniform convergence of $D_0$ to zero
+on the boundary and holomorphy. The functions $D_0/\sigma$
+are locally bounded inside by the mean inequality.
+
+First $u=O(\sigma)$ locally inside $K$. Choose a concentric
+circle just inside the boundary, in a collar where $p$ stays
+bounded above and away from zero. On this circle
+\[
+ D_0=-2u'p-u p'+O((|u|+|u'|)^2).
+\]
+Thus if $e$ is the maximum of $|u|$ on the circle, then
+$|u'|\le C(e+\sigma)$ there, absorbing the quadratic term
+since $u,u'\to0$. If $e/\sigma\to\infty$ on a subsequence,
+$u/e$ has a uniform limit $w$ on the closed inner disc
+after extraction, by the derivative bound and the maximum
+principle. This limit has maximum modulus one, but
+$w(0)=w'(0)=0$ and $2w'Q_*+wQ_*'=0$ inside the collar,
+hence throughout by continuation. Then $w^2Q_*$ is constant
+and vanishes at zero, impossible.
+
+Suppose next $|\delta|/\sigma\to0$. Take limits
+$u/\sigma\to w$ and $D_0/\sigma\to h$ inside $K$. By
+\eqref{eq:coneerror} on compact sets off $S$ and the zeros,
+using $\log|\mu|\le|\delta|$,
+\[
+        |h|-\Ree(h\overline{Q_*}/|Q_*|)=0 .
+\]
+Thus $h=\gamma Q_*$ for a real constant $\gamma\ge0$.
+But $h=-2w'Q_*-w Q_*'$ with $w(0)=w'(0)=0$, forcing
+$\gamma=0$ by comparison at zero.
+
+No mass of $D_0/\sigma$ can then concentrate at the boundary.
+Indeed on a fixed closed outer collar $A$ of $K$, expansion
+of $|p-D_0|$ in \eqref{eq:coneerror} gives
+\[
+ \int_A |D_0|/\sigma\,dA
+ \le \Ree\int_A (D_0/\sigma)\overline{Q_*}/|Q_*|\,dA+o(1),
+\]
+since $D_0=o(1)$ there and its normalized integral is bounded.
+The last integral tends to zero: approximate the continuous
+factor uniformly by polynomials in $x,\bar x$. Integration
+of each monomial against a holomorphic function on the
+concentric annulus uses only a fixed Taylor coefficient at
+zero, which tends to zero. The integral of the absolute
+value on the remaining compact part tends to zero as well,
+contrary to the definition of $\sigma$.
+
+We have proved $\sigma=O(|\delta|)$ on each such disc.
+Extracting on increasing discs gives $u/\delta\to-v$ and,
+by inversion, the stated limit for $G$. Values and derivatives
+at moving marks give the assertions at $a$. In particular
+$l a_0\to-v''(0)$. If $N\to\infty$, Taylor subtraction
+therefore leaves a nonzero affine $Q_*$. Divide
+\eqref{eq:coneerror} by $N|\delta|$ and take a limit of
+$\delta/|\delta|$. The same equality of arguments forces
+$2v'Q_*+vQ_*'$ to be a constant multiple of $Q_*$. For
+constant $Q_*$ this makes $v$ affine; for degree one expand
+at the zero, where the operator after division by the slope
+is $2(x-x_0)v'+v$ and multiplies coefficient $k$ by $2k+1$.
+Again $v$ is affine, impossible since $v(0)=v(1)=0$,
+$v'(0)=1$.
+\end{proof}
+
+\paragraph{The same limits in every phase.}
+Absorb the finite normalization into the limit, so $q\to Q_*$
+off $S$. In the coordinates $L_k$ one has, uniformly in $k$,
+\begin{equation}\label{eq:allphases}
+ \frac{L_k^{-1}F L_k-{\rm id}}{\delta}\longrightarrow v,
+ \qquad L_k^*Q\longrightarrow Q_*
+\end{equation}
+locally on $\C$ and locally off $S$, respectively. The first
+follows by conjugating $G$ by $T_k$, using $T_k'\to1$.
+For the second take a closed disc $V$ missing $S$. The sum
+of the absolute integrals of the successive differences in
+the proof of \eqref{eq:coneerror} is bounded by
+\[
+          \int_V(|q|-|J^*q|)\,dA+O_V(\log|\mu|)=o(1).
+\]
+In particular $(T_k J)^*(L_k^*Q)-q$ tends to zero in
+$L^1(V)$ uniformly in $k$. Use the mean inequality on
+smaller discs and invert $T_k J\to{\rm id}$. This proves
+\eqref{eq:allphases}. Applied at the bounded marks it gives
+\[
+       v(g_a x)=\eta_a v(x),\qquad g_a^* Q_*=Q_* .
+\]
+In fact the changes of frame $L^{-1}L_k$ tend to $g_a$
+for the corresponding indices. If one motion is a nontrivial
+rotation, all fix its center by commutation, so $S$ is
+finite by discreteness. Otherwise $S$ is a discrete additive
+group of periods of $v$. Two independent periods would
+make $v$ constant by Liouville. Since $1\in S$ and the
+separation is one, the infinite case is $S=\Z$.
+
+\begin{lemma}[A constant product, \stP]\label{lem:constantproduct}
+In either case $v^2 Q_*=1$.
+\end{lemma}
+\begin{proof}
+The principal part at each $a\in S$ is
+$(x-a)^{-2}-v''(a)(x-a)^{-1}$, by the formula for $q$ at
+the moving mark. Thus
+\[
+        T=2v'Q_*+v Q_*'
+\]
+is entire by expansion. Equivalently $(v^2 Q_*)'=vT$,
+and $v^2 Q_*=1+O((x-a)^2)$ at each mark.
+Write $\theta=\lim\delta/|\delta|$ after extraction. Since
+$D/\delta\to T$ off $S$, division in \eqref{eq:coneerror}
+and exhaustion off the discrete exceptional set yield
+\begin{equation}\label{eq:conelimit}
+ E=|T|-\Ree(\theta T\overline{Q_*}/|Q_*|),\qquad
+ \int_{B(0,R)} E\,dA\le 2\pi\#(S\cap B(0,2R+6)).
+\end{equation}
+We show $T=0$ by considering the ends of the plane or
+the cylinder. We give the details since only the angular
+loss $E$, rather than $|T|$, is integrable there.
+
+If $S$ is finite then $Q_*$ is the sum of its principal
+parts and an affine polynomial by Taylor subtraction. Write
+$Q_*(x)\sim c x^m$ at infinity, $m\le1$. If $S=\Z$, the
+second derivative of $Q_*$ is that of
+\[
+       \pi^2\csc^2(\pi x)-v''(0)\pi\cot(\pi x),
+\]
+by the classical partial fractions of the cotangent:
+two derivatives remove the Taylor subtractions and give
+absolutely convergent sums on compacta off the integers.
+The difference of the functions is affine and periodic,
+hence constant. Thus in either end coordinate
+$w=\exp(\pm2\pi i x)$ tending to zero, $Q_*\sim c w^m$
+with $m\ge0$. Here $E$ is periodic and integrable on a
+vertical strip of width one. Indeed \eqref{eq:conelimit}
+is $O(R)$ and the disc contains at least $\lfloor R\rfloor$
+such translates truncated at heights $\pm R/2$, for large $R$.
+
+In each case take the circular mean in the indicated
+coordinate, of radius $s$ tending to infinity in the plane
+or zero at a cylinder end. Write $T_m$ for Laurent
+coefficient $m$ in that coordinate. Replacing the unit
+factor $\overline{Q_*}/|Q_*|$ by its leading angular term
+in \eqref{eq:conelimit} gives
+\[
+      (1-o(1))\operatorname{mean}|T|
+             \le\operatorname{mean}E+|T_m|s^m .
+\]
+Along some such circles $\operatorname{mean}E\to0$, by
+integrability with radial weights $s\,ds$ and $ds/s$
+respectively. Also $|T_k|s^k\le\operatorname{mean}|T|$.
+
+In the plane, $m<0$ gives $T=0$ since $T_m=0$. For
+$m\ge0$ this gives a polynomial of degree at most $m$.
+Along rays outside a fixed large circle integrate
+$(v\sqrt{Q_*})'=T/(2\sqrt{Q_*})=O(|x|^{m/2})$, choosing
+the square root along each ray. This gives $v=O(|x|)$
+uniformly and again the impossible affine function.
+On the cylinder the negative coefficients vanish at both
+ends. Hence $T$ is constant, zero if either $m>0$. If
+$m=0$ at an end, take a periodic square root there and
+integrate the same derivative over a horizontal period.
+The left integral vanishes and the right tends to
+$T/(2\sqrt c)$, so $T=0$ also then. Evaluate the constant
+product at zero.
+\end{proof}
+
+The finite configuration is impossible: the center of the
+nontrivial rotation is a zero of $v$, hence a mark by the
+lemma, whereas the rotation fixes no mark. It remains to
+exclude $S=\Z$.
+
+\paragraph{One winding count.}
+Draw edges $e_k=b_{k+j}-b_k$ in their indicated direction.
+They form polygons of lengths tending to infinity: for
+every fixed integer $h$,
+\[
+       (b_{k+hj}-b_k)/l_k=h+o(1),\qquad
+       e_{k+hj}/l_k=1+o(1)
+\]
+uniformly in $k$. Indeed the first relation at zero follows
+by iterating the limiting translation $g_1$ or its inverse,
+using $G\to{\rm id}$ for reductions modulo $n$. Apply
+$T_k$ and take differences. These are all the vertices
+in bounded coordinates, by local separation and $S=\Z$.
+
+The polygons are simple and pairwise disjoint for late terms.
+Indeed if two edges meet, use the frame of the longer edge.
+The other endpoints have bounded coordinates so the limiting
+segments are $[0,1]$ and $[h,h+1]$ for bounded integral $h$.
+Only equal or adjacent edges are possible, and adjacent
+edges have positive projection on the same line, meeting
+only at the joint. Choose an innermost polygon $P$.
+Its interior contains no marks of $B$. Write $\varepsilon=1$
+for positive orientation, $-1$ otherwise, passing to a fixed
+sign. Move its vertices to $b_k+\varepsilon i e_k$, keeping
+the order, to obtain $P'$. The same longer-edge comparison
+shows that $P'$ is simple and disjoint from $P$: the shifted
+segments now tend to translates of $[0,1]+\varepsilon i$,
+whereas the original segments tend to real ones. The segment
+between corresponding midpoints starts towards the interior
+and does not meet $P$ again, since in the initial frame it
+tends to $[1/2,1/2+\varepsilon i]$ and the only original
+edge it can meet is the initial one. Thus $P'$ lies inside
+$P$, with no poles of $Q$ on or inside it.
+
+On $P'$ the holomorphic function
+\[
+                       (F(z)-z)^2 Q(z)/\delta^2
+\]
+tends uniformly to one by \eqref{eq:allphases} and
+Lemma~\ref{lem:constantproduct}. Its winding number is zero.
+Both factors are holomorphic inside $P'$, so the argument
+principle gives $2N(F-{\rm id})+N(Q)=0$, counting zeros
+with multiplicity irrespective of the orientation of $P'$.
+Thus neither factor vanishes inside, and $F-{\rm id}$ itself
+has winding number zero. On the edge starting at the shifted
+vertex of index $k$, the function $(F(z)-z)/(\delta e_k)$
+tends uniformly, in the linear edge parameter $t\in[0,1]$,
+to $v(t+\varepsilon i)$. This is a nonvanishing closed loop
+of some winding number $m\in\Z$. Take a continuous argument
+of that loop and add the small principal argument of the
+ratio to it on each edge. More explicitly, let $\beta_k$
+be the small argument of the normalized value at the start
+divided by $v(\varepsilon i)$. The total change on this edge is
+\[
+           2\pi m+\beta_{k+j}-\beta_k+\arg(e_{k+j}/e_k),
+\]
+since the last three terms are small and give the endpoint
+correction modulo $2\pi$. Thus the winding of $F-{\rm id}$
+on $P'$ is $m\,\#\mathrm{edges}(P)+\varepsilon$ by the
+turning angle theorem for $P$. This integer cannot be zero.
+This completes the proof of Theorem~\ref{thm:uniformdisc}.
+\hfill$\square$

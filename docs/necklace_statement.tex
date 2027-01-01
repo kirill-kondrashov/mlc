@@ -1,0 +1,598 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The necklace statement for the Mandelbrot set},pdfauthor={Kirill Kondrashov}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{ns}{Necklace statement (NS)}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\intr}{int}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+
+\title{The necklace statement for the Mandelbrot set}
+\author{Kirill Kondrashov}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 37F46; Secondary 37F25, 68V20}
+\keywords{Mandelbrot set, local connectivity, renormalization, small copies, puzzles, formal proof, Lean}
+
+\begin{document}
+\begin{abstract}
+The small copies of the Mandelbrot set $M$ form nests. The necklace statement says that the diameters of the copies tend to zero along every nest. We prove that it is equivalent to the local
+connectivity of $M$, and neither direction uses an estimate of the size of a copy. If $M$ is locally connected and $\omega$ is the modulus of continuity of the landing map of the parameter rays, every infinitely
+renormalizable point of $\partial M$ in a copy of period $n$ is within $\omega(2^{-n})$ of the root of the copy. For the converse we show that the return time of the critical puzzle pieces of any finite graph of periodic
+rays is the period of a simple renormalization. We also reduce the necklace statement to two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are known, by estimates of Jaswal and
+by a rigidity theorem proved in Lean by Kurik; we do not give a new proof of them. Without the estimates of the size of the copies we obtain local connectivity at every parameter outside the nests that have infinitely many
+primitive levels or unbounded satellite periods. We show that for these nests constants with a divergent sum are enough, and that they shrink if they have levels of large period with respect to the levels before, or
+long windows of satellite levels with bounded periods. For copies that are defined by finite graphs of rays, without tuning maps, we prove the equivalence again; there every angle of a copy of period $q$ is within $2^{-(q-1)}$ of one of two angles, and a copy is small if there is a large gap in the periods before it.
+What is left is one inequality between the diameter of a copy and the area around it. If it holds with one constant, the diameters decrease geometrically. All the proofs are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $f_c(z)=z^2+c$, and let $M$ be the set of the $c\in\C$ for which the orbit of $0$ under $f_c$ is bounded. Douady and Hubbard conjectured that $M$ is locally connected (MLC). They also showed that $M$ contains
+infinitely many homeomorphic copies of itself, the \emph{small copies}~\cite{DH85}. Two copies are disjoint or one contains the other. A \emph{nest} is a sequence $K_1\supsetneq K_2\supsetneq\cdots$ of small copies in which each $K_{j+1}$ is
+a maximal copy in $K_j$.
+
+\begin{ns}
+For every nest, $\diam K_j\to0$.
+\end{ns}
+
+Then the copies of the nest have exactly one common point, and the centers of the copies converge to it. We think of the copies as the beads of a necklace strung along $\partial M$.
+
+That NS and MLC are equivalent goes back to Yoccoz's theorem and is well known; see~\cite{Hub93}, \cite[(2.1)]{Dud25} and, in the language of fibers, \cite{Sch04}. Here we give short proofs that separate what is soft from
+what is an estimate, and that are checked by a proof assistant.
+
+\begin{theorem}\label{thm:main}
+$M$ is locally connected if and only if the necklace statement holds.
+\end{theorem}
+
+The direction from MLC has a quantitative form. If $M$ is locally connected, the parameter ray of each angle $\theta$ lands at a point $L(\theta)$, and $L\colon\R/\Z\to\partial M$ is continuous and onto. Let
+$\omega$ be its modulus of continuity.
+
+\begin{theorem}\label{thm:dist}
+Let $M$ be locally connected, let $K$ be a small copy of period $n$ with root $r$, and let $x\in\partial M\cap K$ be infinitely renormalizable. Then $|x-r|\le\omega(2^{-n})$.
+\end{theorem}
+
+The direction to MLC rests on Yoccoz's theorem for puzzles and on the next statement, which joins two notions of renormalization.
+
+\begin{theorem}\label{thm:bridge}
+Let $c\in M$, and let $\Gamma$ be a finite forward invariant set of periodic rays of $f_c$ that land at repelling points, at least two at each point. Suppose that $q>1$ is the least number such that $f_c^q(0)$ lies in the
+critical puzzle piece of $\Gamma$ of every depth. Then $f_c$ has a simple renormalization of period $q$.
+\end{theorem}
+
+Finally we isolate what a proof of NS needs. For a nest $(K_j)$ let $H_j$ be the main hyperbolic component of $K_j$, and let $p_j$ be the period of $K_{j+1}$ relative to $K_j$. The copy $K_{j+1}$ is
+\emph{satellite} if its root is on $\partial H_j$, and \emph{primitive} otherwise.
+
+\begin{definition}\label{def:fat}
+Let $\kappa>0$. The level $j$ is \emph{$\kappa$-fat} if $\kappa\,(\diam K_{j+1})^2\le\area H_j+\area H_{j+1}$.
+\end{definition}
+
+\begin{theorem}[Criterion]\label{thm:crit}
+Suppose that for some $\kappa>0$ and $p_*\in\mathbb N$
+\begin{enumerate}
+\item[(F1)] every level with $K_{j+1}$ primitive is $\kappa$-fat;
+\item[(F2)] in every nest of satellite copies, a level $j\ge2$ with $p_j\ge p_*$ and $p_j\ge p_i$ for all $i<j$ is $\kappa$-fat;
+\item[(R)] a nest of satellite copies with $p_j\le p_*$ for all $j$ has at most one common point.
+\end{enumerate}
+Then the necklace statement holds, and $M$ is locally connected.
+\end{theorem}
+
+\subsection*{What is known, and what is not claimed}
+All three hypotheses are theorems. (F1) follows from Jaswal's theorem on primitive copies~\cite[Theorem 1.1]{JasP}. (F2) follows from Jaswal's estimates for satellite copies at records of the period~\cite{JasS}; only
+the bound $\diam K_{j+1}\le C\,r(H_j)$ is needed, where $r(H_j)$ is the conformal radius, and not its decay in the period. For (R) see Dudko and Lyubich~\cite{DL23}; Kurik gave another proof, in Lean~\cite{Kur26}. The first proof of MLC on
+paper is Jaswal's~\cite{Jas26}, and the first proof in Lean is Kurik's.
+
+So NS and MLC are true. \emph{This paper contains no new proof of (F1), (F2) or (R), and hence no proof of NS or of MLC that is independent of these works.} Theorems \ref{thm:main}--\ref{thm:crit} do not depend on (F1), (F2) or (R).
+The proofs of Theorems~\ref{thm:rays}, \ref{thm:gap}, \ref{thm:raycore} and \ref{thm:rings}, on copies defined by rays, and of Theorems~\ref{thm:cov} and \ref{thm:wave} use no part of~\cite{Kur26}, not even its classical facts.
+Section~\ref{sec:left} asks what is left if (F1) and (F2) are not used.
+
+\section{The setting}
+
+We use the following classical facts. References are \cite{DH85,Mil00,McM94}.
+
+\subsection*{Copies} Let $K$ be a small copy of period $n\ge2$, and let $r$ be its root. Exactly two parameter rays with angles $0<t<t'<1$ of period dividing $n$ bound the wake $W$ of $K$, and both land at $r$. For $c\in W$ the dynamical rays $t$, $t'$
+land at one repelling point $y$ with $f_c^n(y)=y$. Put $\ell=t'-t$. The rays $t+2^{-n}\ell$ and $t'-2^{-n}\ell$ land at one point $y'$ with $f_c^n(y')=y$. Let $S_c$ be the region between the two pairs of rays. A parameter
+$c\in M$, $c\ne r$, is in $K$ if and only if $c\in W$ and $f_c^{jn}(c)\in\overline{S_c}$ for all $j\ge0$.
+
+\subsection*{Renormalization} A \emph{simple renormalization} of period $n>1$ is a quadratic-like restriction $f_c^n\colon U\to V$ with connected filled Julia set $J\ni0$, such that the sets $J,f_c(J),\dots,f_c^{n-1}(J)$ are disjoint or
+meet only at the images of the $\beta$ fixed point of $f_c^n|_J$, the fixed point that does not disconnect $J$. If $f_c$ has a simple renormalization of period $n$, then $c$ is in a small copy of period $n$. If $c$ is in infinitely many copies,
+it is \emph{infinitely renormalizable}; then all cycles of $f_c$ are repelling and the orbit of $0$ is infinite~\cite[Theorem 8.1]{McM94}.
+
+\subsection*{Fibers} If $c$ is the only common point of a nest, $M$ is locally connected at $c$~\cite{Sch04}.
+
+\section{MLC implies NS}
+
+\begin{proof}[Proof of Theorem \ref{thm:dist}]
+Let $t,t',W,S_c$ be as above. Since $x$ is infinitely renormalizable, $x\ne r$, so $x\in W$. The critical value $x$ of $f_x$ is in $\overline{S_x}$. It is not $y$ or $y'$, because its orbit is infinite, so $x\in S_x$. All cycles of
+$f_x$ repel, so the rays that bound $S_c$ and their landing points move continuously with $c\in M$ near $x$. Hence
+\begin{equation}\label{eq:stab}
+b\in S_b\quad\text{for all }b\in M\text{ near }x.
+\end{equation}
+
+Choose $\theta$ with $L(\theta)=x$ and a dyadic angle $\vartheta$ near $\theta$. Then $b=L(\vartheta)$ is near $x$. The dynamical ray $0$ of $f_x$ lands at a repelling fixed point, so the same is true for $f_b$. As $2^k\vartheta\in\Z$ for some $k$, the
+dynamical ray $\vartheta$ of $f_b$ lands at the critical value $b$, by the theorem of Douady and Hubbard on Misiurewicz parameters. By \eqref{eq:stab} this ray lies in $S_b$, so modulo $1$
+\[
+\vartheta\in(t,\,t+2^{-n}\ell)\ \cup\ (t'-2^{-n}\ell,\,t').
+\]
+Since $L(t)=L(t')=r$ and $\ell<1$, we get $|b-r|\le\omega(2^{-n})$. Let $\vartheta\to\theta$.
+\end{proof}
+
+\begin{proof}[Proof that MLC implies NS]
+Let $F=\bigcap K_j$, let $n_j$ be the period of $K_j$ and $r_j$ its root. Suppose that $F$ has two points. We claim that $F$ has two points in $\partial M$.
+
+First, $\partial F\subset\partial M$. Indeed let $x\in F\cap\intr M$, and let $B$ be the component of $\intr M$ that contains $x$. As $x$ is infinitely renormalizable, $B$ is contained in every copy that contains $x$, so $B\subset F$. Second, $\partial F$ has two
+points: if $\intr F=\varnothing$ then $\partial F=F$, and a bounded nonempty open set has more than one boundary point.
+
+All points of $F$ are infinitely renormalizable. By Theorem \ref{thm:dist} each $x\in\partial F$ satisfies $|x-r_j|\le\omega(2^{-n_j})\to0$, so $x=\lim r_j$. This contradicts the claim. So $F$ is a point, and $\diam K_j\to0$ by compactness.
+\end{proof}
+
+\begin{remark}
+The angles $t_j$, $t'_j$ of a nest need not approach each other. For the period doubling nest they tend to the Thue--Morse angle $0.4124\ldots$ and to $0.5875\ldots$. Both rays land at the Feigenbaum point. So the wakes of a nest may have a large limit,
+and the argument has to follow the copies and not the wakes.
+\end{remark}
+
+\section{Puzzle periods are renormalization periods}
+
+Fix $c$, $\Gamma$ and $q$ as in Theorem \ref{thm:bridge}. Let $G$ be the union of the rays of $\Gamma$ and their landing points. The piece $P_N(z)$ of depth $N$ is the component of $z$ in $\{w: g_c(w)<2^{-N},\ f_c^N(w)\notin G\}$, where $g_c$ is
+the Green function. The critical orbit does not meet $G$.
+
+\begin{lemma}\label{lem:sep}
+For $0\le i<k<q$ there is $N$ with $P_N(f_c^i(0))\ne P_N(f_c^k(0))$.
+\end{lemma}
+\begin{proof}
+Otherwise apply $f_c^{q-k}$: the point $f_c^{q-k+i}(0)$ is in the piece of $f_c^q(0)$, that is in $P_N(0)$, for all $N$. But $0<q-k+i<q$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+There is a quadratic-like restriction $f_c^q\colon U\to V$ with connected filled Julia set $J\ni0$ and $J\subset\overline{P_N(0)}$ for all $N$.
+\end{lemma}
+\begin{proof}
+By the thickening of critical pieces, for arbitrarily large $m$ every neighborhood $O$ of $\overline{P_m(0)}$ contains the range of such a restriction, and $\overline{P_{m+q}(0)}$ is in its domain. Fix one of them, $U\to V$, for the depth $m$, with the filled
+Julia set $J$. Let $N$ be given and suppose $z\in J\setminus\overline{P_N(0)}$. Take $m'\ge\max(N,m+q)$ as above and $O=U\setminus\{z\}\supset\overline{P_{m'}(0)}$. We get a restriction $U'\to V'$ with $U'\subset U$ and $z\notin U'$. Two quadratic-like
+restrictions of one map, one inside the other, have the same filled Julia set~\cite[Theorem 5.11]{McM94}, so $z\in J\subset U'$, a contradiction. The set $J$ contains the critical point, so it is connected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bridge}]
+Let $J$ be as in Lemma \ref{lem:small}, $J_i=f_c^i(J)$, and $z\in J_i\cap J_k$ with $0\le i<k<q$. By Lemma \ref{lem:small}, $J_i\subset\overline{P_N(f_c^i(0))}$ for all $N$, so $J_i\ne J_k$ by Lemma \ref{lem:sep}. By~\cite[Theorem 7.3]{McM94}, $z$ is a repelling
+fixed point of $f_c^q$.
+
+\emph{$z$ is a landing point of $\Gamma$.} Take $N$ from Lemma \ref{lem:sep}. If $f_c^N(z)\notin G$, then $z$ is in the open set $\{g_c<2^{-N}\}\setminus f_c^{-N}(G)$ and in the closures of two of its components, which is impossible. So $f_c^N(z)$ is a landing point
+of $\Gamma$, and so is $z=f_c^{qN-N}(f_c^N(z))$.
+
+\emph{$f_c^q$ fixes a ray at $z$.} Let $Z$ be the union of $z$ and the rays of $\Gamma$ that land at $z$. The set $X=P_N(f_c^i(0))\cup(J_i\setminus\{z\})$ is connected, since it lies between a connected set and its closure, and it does not meet $Z$. Take $u\in J_i\setminus\{z\}$
+near $z$. Then $u$ and $f_c^q(u)$ are in $X$, so they are in one sector of $Z$. Near $z$ the map $f_c^q$ is injective and preserves the cyclic order of the rays, so it maps this sector to itself, and it fixes a ray that lands at $z$.
+
+\emph{$z$ is the image of $\beta$.} The point $f_c^{q-i}(z)$ is in $J$, and a ray fixed by $f_c^q$ lands there. The only point of $J$ with this property is $\beta$. So $z=f_c^q(z)=f_c^i(f_c^{q-i}(z))=f_c^i(\beta)$, and likewise $z=f_c^k(\beta)$.
+\end{proof}
+
+\section{NS implies MLC}
+
+\begin{theorem}[Yoccoz's theorem, by graphs of rays]\label{thm:yoc}
+Let $c\in M$. If the numbers $q$ of Theorem \ref{thm:bridge}, for all $\Gamma$, are bounded, then $M$ is locally connected at $c$.
+\end{theorem}
+
+This is a form of Yoccoz's theorem~\cite{Hub93} for parameters that are finitely renormalizable. The proof in the formal development has two parts. If all cycles repel and $0$ is not preperiodic, rational rays separate $0$ from every point $f_c^j(0)$, $j\ge1$; so if the
+return times are bounded there is one graph $\Gamma$ without a return. For such a graph the pieces shrink, and the estimate passes to the parameter plane by a comparison of length and area.
+
+\begin{proof}[Proof that NS implies MLC]
+Let $c\in M$. If the return times are bounded, use Theorem \ref{thm:yoc}. If not, $f_c$ has simple renormalizations of infinitely many periods by Theorem \ref{thm:bridge}, so $c$ is in infinitely many small copies. They form a nest, which shrinks to $c$ by NS. So $M$ is
+locally connected at $c$.
+\end{proof}
+
+\section{The criterion}
+
+\begin{lemma}\label{lem:fat}
+A nest with infinitely many $\kappa$-fat levels, for one $\kappa>0$, shrinks to a point.
+\end{lemma}
+\begin{proof}
+The components $H_j$ are disjoint and lie in the disk of radius $2$, so $\sum\area H_j<\infty$ and $\area H_j\to0$. So $\diam K_{j+1}\to0$ along the fat levels, and the copies decrease.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:crit}]
+Let $(K_j)$ be a nest. If infinitely many of its copies are primitive, it shrinks by (F1) and Lemma \ref{lem:fat}. Otherwise drop finitely many levels: by the tuning map of one copy, a homeomorphism onto its image, the nest corresponds to a nest of satellite copies, and one of
+them has a single common point if and only if the other has.
+
+Suppose that $p_j\ge p_*$ for infinitely many $j$. If $(p_j)$ is unbounded, infinitely many $j$ satisfy $p_j\ge p_*$ and $p_j>p_i$ for all $i<j$. If it is bounded, let $Q\ge p_*$ be its upper limit; after dropping more levels, $p_j\le Q$ for all $j$, with equality infinitely often. In both cases (F2) gives infinitely
+many fat levels. In the remaining case $p_j<p_*$ from some level on, and (R) applies.
+
+So every nest has one common point. By compactness the diameters tend to $0$, which is NS, and Theorem \ref{thm:main} gives MLC.
+\end{proof}
+
+\begin{remark}
+The comparison of areas is in Dudko's survey~\cite[Conjecture 1.2]{Dud25}: if the diameter of every copy is comparable to that of its main component, then $\sum(\diam K_j)^2<\infty$ along a nest, and MLC follows. Jaswal cites it there. Jaswal's proof treats infinitely many primitive levels and records of satellite levels by two arguments of this kind. The lemma above does both at once, and it shows that an estimate at the records without decay is enough.
+\end{remark}
+
+\section{Without the estimates of the size of the copies}\label{sec:left}
+
+Call a nest \emph{hard} if infinitely many of its copies are primitive, or if its copies are satellite from some level on and $(p_j)$ is unbounded.
+
+\begin{theorem}\label{thm:hard}
+$M$ is locally connected at every parameter that is not in a hard nest.
+\end{theorem}
+\begin{proof}
+A nest that is not hard is satellite with bounded periods from some level on. It shrinks by (R). At a parameter that is in no nest use Theorem \ref{thm:yoc} with Theorem \ref{thm:bridge}.
+\end{proof}
+
+The proof uses (R), but neither (F1) nor (F2). For hard nests the constant in Definition \ref{def:fat} may depend on the level.
+
+\begin{theorem}\label{thm:div}
+Let the level $j$ of a nest be $\kappa_j$-fat for all $j$, where $\kappa_j\ge0$ and $\sum\kappa_j=\infty$. Then the nest shrinks to a point. In particular it shrinks if $\diam K_{j+1}\le C_j\,r(H_j)$ and $\sum C_j^{-2}=\infty$.
+\end{theorem}
+\begin{proof}
+Let $d=\lim\diam K_j$. Then $d^2\sum\kappa_j\le\sum(\area H_j+\area H_{j+1})<\infty$, so $d=0$. For the second statement, $\area H_j\ge\pi\,r(H_j)^2$, since a univalent map of the unit disk with derivative of modulus $r$ at $0$ has an image of area at least $\pi r^2$.
+\end{proof}
+
+So constants that grow like $\sqrt j$ are enough. A proof of this weaker estimate for the hard nests would give MLC without (F1) and (F2). We do not have one. Partial results on paper are those of Kahn for primitive types of bounded period~\cite{Kah06}
+and of Kahn, Kapiamba and Lyubich for parabolically bounded primitive types~\cite{KKL26}. The satellite nests with unbounded periods are the subject of Problem~4.3 of~\cite{Dud25}, and the primitive types near the molecule of Problem~4.4.
+
+\subsection*{Slow and fast satellite levels}
+Two classes of hard nests shrink without (F1) and (F2). In both the other levels are arbitrary, primitive or satellite.
+
+\begin{theorem}\label{thm:sat}
+A satellite copy of period $q$ attached to the main cardioid has diameter at most $9/q$.
+\end{theorem}
+\begin{proof}
+Let $K$ be the copy, attached at the point $r$ of internal angle $p/q$, and let $\lambda(c)$ be the multiplier of the fixed point $\alpha$ of $f_c$, so that $c=\lambda/2-\lambda^2/4$. If $c\in K$ and $c\ne r$, then $f_c$ is renormalizable with
+period $q>1$, so its fixed points repel~\cite{McM94}, and $|\lambda(c)|>1$. Let $\sigma\colon M\to\overline{\mathbb D}$ be $\lambda$ on the closed main cardioid, and at the other points the root of unity $e^{2\pi ip'/q'}$, where $p'/q'$ is the
+combinatorial rotation number of the rays that land at $\alpha$. By the inequality of Yoccoz~\cite{Hub93} $\sigma$ is continuous. On $K$ it has countably many values, and $K$ is connected; so $\sigma$ is constant on $K$, equal to
+$\sigma(r)=\xi=e^{2\pi ip/q}$. Now the same inequality gives $|\log(\lambda(c)/\xi)|\le 2\log2/q$ on $K$ for a branch of the logarithm. Hence $|\lambda(c)-\xi|\le4\log2/q$, and $|c-r|\le 4.5/q$.
+\end{proof}
+
+\begin{theorem}\label{thm:fast}
+\textup{(a)} There is a function $Q(v,k)$ of a finite sequence $v$ of types and of $k\in\mathbb N$ such that a nest shrinks if for every $k$ it has a satellite level whose relative period is at least $Q(v,k)$, where $v$ is the sequence of the levels before it.
+
+\textup{(b)} There is a function $L(v,b,k)$ such that a nest shrinks if for every $k$ there are $b$ and a sequence of $L(v,b,k)$ successive satellite levels of relative periods at most $b$, where $v$ is the sequence of the levels before them. In particular there is
+$\varphi(n)\to\infty$ such that every satellite nest with relative periods $q_n\le\varphi(n)$ shrinks.
+\end{theorem}
+\begin{proof}
+(a) The tuning map of $v$ is uniformly continuous on $M$, and it maps the copy of type $i$ to the copy of type $vi$. By Theorem~\ref{thm:sat} the copies of type $vi$, $i$ satellite, have diameters that tend to $0$ with the period of $i$.
+
+(b) There are finitely many satellite types of period at most $b$. If the lengths $L(v,b,k)$ did not exist, compactness of the space of sequences of these types would give a nest with bounded satellite periods that does not shrink, against (R).
+\end{proof}
+
+\subsection*{Primitive levels}
+A copy is \emph{prime} if it is maximal among the copies different from $M$.
+
+\begin{theorem}\label{thm:acc}
+\textup{(a)} A prime copy, primitive or satellite, in a limb of the main cardioid of denominator $q$ has diameter at most $9/q$.
+
+\textup{(b)} Suppose that infinitely many prime copies of a family have diameter at least $\delta>0$. Then there is a nest whose intersection $F$ has diameter at least $\delta$, and every neighborhood of $F$ contains infinitely many copies of the family.
+\end{theorem}
+\begin{proof}
+(a) On a primitive copy $\alpha$ is repelling, at the root too. So $\sigma$ is constant on the copy, a root of unity of order $q$, and the proof of Theorem~\ref{thm:sat} applies.
+
+(b) \emph{A connected set $U\subset M$ that meets two prime copies contains one of the two roots.} Otherwise $U$ lies in both wakes; then each copy, which is connected and does not contain the root of the other, lies in the wake of the other, and the angles of each root are
+between those of the other, which is absurd. Let $A$ be a limit of infinitely many distinct copies of the family of diameter at least $\delta$; it is a continuum of diameter at least $\delta$. If $M$ were locally connected at two points of $A$, there would be disjoint connected neighborhoods $U_1,U_2$
+that meet three of the copies. Each contains at least two of the three roots, which is absurd. By Theorem~\ref{thm:yoc} and Theorem~\ref{thm:bridge} the other points of $A$ are infinitely renormalizable. So $A$ is covered by one point and countably many disjoint copies. By the theorem of Sierpi\'nski on
+continua $A$ lies in one of them. Inside this copy the same argument applies to the copies of the next level, and so on. Then $A\subset F$ for a nest.
+\end{proof}
+
+So Theorem~\ref{thm:fast}(a) holds for the levels of every family of prime types, primitive or not, that does not accumulate on a nest that does not shrink; and NS implies that only finitely many prime copies have diameter at least $\delta$.
+
+\begin{theorem}\label{thm:large}
+\textup{(a)} For every $\delta>0$ only finitely many prime copies have diameter at least $\delta$.
+
+\textup{(b)} Theorem~\ref{thm:fast}(a) holds with levels of any type: there is a function $Q(v,k)$ such that a nest shrinks if for every $k$ it has a level, primitive or satellite, whose relative period is at least $Q(v,k)$, where $v$ is the sequence of the levels before it.
+\end{theorem}
+\begin{proof}[Outline]
+(b) follows from (a) as in Theorem~\ref{thm:fast}, and by Theorem~\ref{thm:sat} it is enough to prove (a) for primitive copies. Suppose that infinitely many are large. As in the proof of Theorem~\ref{thm:acc}, they accumulate on a continuum $A\subset F$, and $M$ is not locally connected at some $c\in A$.
+
+\emph{Energy.} A function that is $1$ on one continuum and $0$ on another, both crossing $a<|z-c|<b$, has Dirichlet energy at least $\log(b/a)/2\pi$. So it is enough to find for the copies $K$ near $c$ functions that are $1$ on $K$ and $0$ on $A$, near $c$, with one bound for the energy.
+
+\emph{Two graphs.} There is a finite graph $G$ of periodic rays of $f_c$, landing at repelling points, that separates $0$ from $f_c(0)$. As $M$ is not locally connected at $c$, some $f_c^q(0)$, $q>1$, is in all critical puzzle pieces of $G$, by Theorem~\ref{thm:yoc}; take the least $q$. Let $p$ be the period of the rays of $G$. Add to $G$ rays that separate $0$
+from $f_c^p(0)$, and call the result $J$. Let $P$ be the rays of $J$ that land at the landing points of $G$; they are fixed by $p$ doublings. From some depth $m$ on the following holds. (i) The critical piece of $J$ is not the piece next to a ray of $P$: else $f_c^p(0)$ would be in all critical pieces. (ii) No piece of $J$ is next to a ray of $P$ and next to another ray:
+else the inverse branches of an iterate of $f_c$ on the piece would tend to two landing points. Both properties hold for the parameters near $c$ at the depth $m$.
+
+\emph{The time.} Let $x$ be a point of $K$. If the period of $K$ is large, the small Julia sets of $f_x$ are disjoint from the graphs, and $f_x^q(0)$ is in the critical piece of $G$ of a depth $h$ and not in that of depth $h+1$. Let $t\ge h+q$ be the first time at which $f_x^t(x)$ is in the critical piece of $G$ of depth $m$. If it is not next to a ray of $P$, keep $t$ and the
+graph $G$. Otherwise increase $t$ until it is not, and take the graph $J$; by (ii) the value is then not next to any ray of $J$. The number of critical returns up to $t$ is at most $2m+q+2$, for every $h$: before the time $h+q$ this is a count for the pieces of $G$, which contain those of $J$, and after it there is no return, by the choice of $t$ and by (i).
+
+\emph{The functions.} So $x\mapsto f_x^t(x)$ takes every value at most $2^{2m+q+2}$ times on the parameter piece of $K$ off $M$, in the coordinate of $\mathbb C\setminus M$. Over $K$ its values are in a compact set off the graph, the same for all $K$. This bounds the energy of a cut-off of the map, with one constant for all $K$. The cut-off is $1$ on $K$; it is $0$ on $A$ near $c$,
+because there $f^q(0)$ is in the critical pieces of all depths, and the parameter piece is defined at a depth larger than $h$.
+\end{proof}
+
+Theorem~\ref{thm:large} is close to the theorem of Dudko~\cite{Dud10} that for a given copy only finitely many decorations have diameter at least $\delta$. The two cases for the time $t$ correspond to a lemma of that paper, where a point of a renormalization domain is away from its vertices or near one of them. The proof there moves annuli to the parameter plane by holomorphic motions.
+
+\subsection*{Compactness}
+By Theorem~\ref{thm:large} and the continuity of the tuning maps, for every sequence $v$ of types only finitely many types $i$ give a copy of type $vi$ of diameter at least $\delta$. So the types of the copies of diameter at least $\delta$ form a tree with finite branching.
+
+\begin{theorem}\label{thm:comp}
+\textup{(a)} NS holds if and only if for every $\delta>0$ only finitely many copies, of all levels, have diameter at least $\delta$.
+
+\textup{(b)} There is a function $B\colon\mathbb N\to\mathbb N$ such that a nest shrinks if the relative period of its $n$-th level is at least $B(n)$ for infinitely many $n$.
+
+\textup{(c)} All nests of satellite copies shrink if and only if for every $\varepsilon>0$ there is an $N$ such that the copy of type $wi$ has diameter less than $\varepsilon$ for every finite sequence $w$ of satellite types and every satellite type $i$ of relative period at least $N$.
+\end{theorem}
+\begin{proof}
+(a) If infinitely many copies have diameter at least $\delta$, then by K\"onig's lemma the tree has an infinite branch, which is a nest that does not shrink. The converse is clear. (b) At every level the tree of $\delta$ is finite; let $b_\delta(n)$ be larger than all relative periods on its level $n$, and $B(n)=\max_{k\le n}b_{1/k}(n)$.
+(c) If the nests shrink, the tree of $\varepsilon$ for the satellite types is finite, as in (a). Conversely, a nest with unbounded relative periods has arbitrarily small copies by the condition, and a nest with bounded ones shrinks by (R).
+\end{proof}
+
+The number $N$ in (c) does not depend on $w$; this is what Theorem~\ref{thm:fast} lacks. It does not follow from the properties of the tuning maps used in this section. There are strictly increasing continuous maps $\tau_0,\tau_1,\dots$ of $[0,1]$ into itself, with disjoint images whose lengths tend to $0$, such that
+$\tau_{l_0}\cdots\tau_{l_n}[0,1]$ shrinks to a point for every bounded sequence $l$, but not for the sequence $0,1,2,\dots$: let $\tau_i$ be piecewise linear, and map the image of $\tau_{i+1}$ onto the middle part of the image of $\tau_i$ of relative length $m_i<1$, with $\prod m_i>0$.
+
+\subsection*{Deep levels}
+\begin{theorem}\label{thm:deep}
+Let $r_k$ be the root of the copy $K_k$ of a nest. Suppose that for infinitely many $n$ there is a univalent function $\chi$ from an open set $D$ onto a disc $B(\omega,R)$ such that $K_{n+1}\subset D$, $|\chi-\omega|\le R/2$ on $K_{n+1}$, and $r_1,\dots,r_n\notin D$. Then the nest shrinks.
+\end{theorem}
+\begin{proof}
+The roots of the good levels have a limit point. So for every $\varepsilon>0$ there are a good level $n$ and $k\le n$ with $|r_k-r_{n+1}|<\varepsilon$. The inverse of $\chi$ is univalent on $B(\omega,R)$ and omits $r_k$, and $r_{n+1}$ is in the image of $B(\omega,R/2)$, so by Koebe's theorem the image of this disc, which contains $K_{n+1}$, has diameter at most $C\varepsilon$.
+\end{proof}
+
+For satellite levels $\chi$ can be the logarithm of the multiplier of the cycle that attracts in the main component of $K_n$, if its inverse is univalent on a disc of twice the radius in the inequality of Yoccoz, with values in the wake. This is close to the deep rotation numbers of Levin~\cite{Lev09}.
+
+\subsection*{What is left, as one statement}
+Let $B$ be the function of Theorem~\ref{thm:comp} (b) and $L$ the one of Theorem~\ref{thm:fast} (b). We say that a nest is in the \emph{core} if neither theorem applies to it: its relative periods satisfy $p_n<B(n)$ from some level on, and there are no long windows of satellite levels with bounded periods.
+
+\begin{theorem}\label{thm:core}
+Suppose that every nest of the core has, from some level on, constants $\kappa_n\ge0$ with $\sum\kappa_n=\infty$ and
+\begin{equation}\label{eq:core}
+\kappa_n\,(\diam K_{n+1})^2\le\area(K_n\setminus K_{n+2}).
+\end{equation}
+Then the necklace statement holds.
+\end{theorem}
+\begin{proof}
+A point is in at most two of the sets $K_n\setminus K_{n+2}$, so the sum of their areas is finite. If $\diam K_n\ge\delta>0$ for all $n$, then $\delta^2\sum\kappa_n<\infty$. Nests outside of the core shrink by the theorems above, and a nest shrinks if its tail does.
+\end{proof}
+
+The hypothesis holds by (F1) and (F2), with constants that do not tend to $0$. It is weaker in three ways: only the core is concerned, the constants may depend on the nest and tend to $0$, for example $\kappa_n=1/n$, and the area is that of everything between two copies. In terms of the conformal radius $r(H)$ of
+the main component from its center, a bound $\diam K_{n+1}\le C_n\,r(H_n)$ or $C_n\,r(H_{n+1})$ with $\sum C_n^{-2}=\infty$ is enough.
+
+The same can be said without small copies. A \emph{nest of pieces} at $c$ is a sequence of bounded open sets $P_0\supset P_1\supset\cdots$ that contain $c$, with $P_n\cap M$ connected.
+
+\begin{theorem}\label{thm:pieces}
+$M$ is locally connected if and only if every $c\in M$ with an infinite tower of renormalizations has a nest of pieces and constants $\kappa_n\ge0$ with $\sum\kappa_n=\infty$ and $\kappa_n\,(\diam\overline{P_{n+1}})^2\le\area(\overline{P_n}\setminus\overline{P_{n+2}})$ for all $n$.
+\end{theorem}
+\begin{proof}
+If the constants exist, the pieces shrink to $c$ as before, and $M$ is locally connected at $c$; the other points are treated by Theorem~\ref{thm:yoc}. If $M$ is locally connected at $c$, take a nest that shrinks and pass to a subsequence in which $P_{n+1}$ is small with respect to a disc about $c$ in $P_n$; then $\kappa_n=1$ is possible.
+\end{proof}
+
+This equivalence shows that the statement is not easier than MLC. Its proof in Lean uses nothing of~\cite{Kur26}.
+
+\subsection*{Small copies by rays}
+Small copies can be defined without tuning maps. Let $\Gamma$ be a finite graph of periodic rays as in Theorem~\ref{thm:bridge}, let $q$ be the least number such that $f_c^q(0)$ is in the critical piece of every depth, and let $P_n(c)$ be the component at $c$ of the set of the parameters, in the domain where the rays of $\Gamma$ land in the
+same pattern, whose critical value is in the domain of depth $n$ of the puzzle. We call $K_q(c)=\bigcap_n\overline{P_n(c)}$ a \emph{copy by rays} of period $q$ at $c$. It is a continuum in $M$ that contains $c$.
+
+\begin{theorem}\label{thm:rays}
+$M$ is locally connected if and only if at every $c\in M$ that has copies by rays of arbitrarily large period, the diameters of the copies by rays of period $q$ at $c$ tend to $0$ for $q\to\infty$.
+\end{theorem}
+\begin{proof}
+Suppose first that the copies shrink. A parameter of $M$ on the frontier of $P_n(c)$ has a critical orbit that falls on a repelling cycle, in a bounded number of steps, or is one of finitely many points that bound the domain of the rays. So $M\cap\partial P_n(c)$ is finite. As $M$ is connected, every component of $M\cap\overline{P_n(c)}$ meets this finite set, so the component of $c$ is a
+neighborhood of $c$ in $M$. If the copy has a small diameter, some piece has one. At the other points of $M$ the periods are bounded, and Theorem~\ref{thm:yoc} applies.
+
+Now let $M$ be locally connected, and let $L$ be the landing map of the parameter rays. By Theorem~\ref{thm:two} there are two angles $a,b$ such that every angle whose parameter ray enters a deep piece $P_n(c)$ is within $2^{-(q-1)}$ of $a$ or $b$ modulo $1$. Next, $\partial K_q(c)\subset\partial M$: since $M\cap\partial P_n(c)$ is finite, a component of the
+interior of $M$ that meets $K_q(c)$ is contained in every $\overline{P_n(c)}$. So a point of $\partial K_q(c)$ that is not one of the finitely many points of $M\cap\partial P_n(c)$ is $L(\theta)$ for some $\theta$ near $a$ or $b$, and $\partial K_q(c)$ is, up to a finite set, in the discs of radius $\varepsilon_q$ about $L(a)$ and $L(b)$, where
+$\varepsilon_q\to0$ is the oscillation of $L$ at the scale $2^{-(q-1)}$. Every line that is orthogonal to a diameter of the connected set $K_q(c)$ and meets the diameter also meets $\partial K_q(c)$, so $\diam K_q(c)\le4\varepsilon_q$.
+\end{proof}
+\begin{theorem}\label{thm:two}
+Let $K_q(c)$ be a copy by rays. There are $n$ and two angles $a,b$ such that every $\theta$ whose parameter ray meets $P_n(c)$ is within $2^{-(q-1)}$ of $a$ or $b$ modulo $1$.
+\end{theorem}
+\begin{proof}
+The angles of $P_n(c)$ are angles of the puzzle piece of depth $n$ at the critical value of $f_c$. Let $A_0,\dots,A_{q-1}$ be the sets of the angles of the pieces at $f_c(0),\dots,f_c^q(0)$, with depths that fall by one at each step and with a last piece that contains $0$ and none of the points $f_c^j(0)$, $1\le j<q$. Doubling maps $A_j$ into $A_{j+1}$; the pieces
+are disjoint, so the sets are pairwise unlinked; and $A_{q-1}$ contains both halves of every angle of $A_0$.
+
+(1) Let $x,y\in A_0$ be at distance $\ell\le1/2$ on the circle. Then each $A_m$ with $m\le q-2$ has two angles at distance at least $\ell$. For if $u,v\in A_m$ have distance $s\ge\ell$, their doubles have distance $2s$ or $1-2s$, and in the second case $A_0$ is contained in an arc of length $1-2s$, because the halves of its angles are on the long side of $u,v$. Hence the short arc between
+$x$ and $y$ contains no angle of the other sets, and all the other sets are on one side of every chord of $A_0$.
+
+(2) Take three angles whose doubles are in $A_0$. If each of the three arcs between them contained an angle of some $A_j$ with $j\le q-2$, the doubles of these three angles would be in one gap of $A_0$ by (1). The preimage of a gap consists of two arcs, so two of the three angles would not be separated, a contradiction.
+
+(3) Take three angles in $A_0$ that are in $A_0$ again after $q$ doublings. An arc between two of them that contains an angle of another set keeps this property after a doubling. By (2) one of the three arcs has no such angle at the time $q-1$, so it never contained $A_{q-1}$, and its length was doubled $q-1$ times. So it is at most $2^{-(q-1)}$. A set of angles in which
+any three have two at distance at most $\delta$ is in the $\delta$-neighborhood of two angles.
+\end{proof}
+\begin{theorem}\label{thm:gap}
+For all $D\in\mathbb N$ and $\delta>0$ there is $Q$ with the following property. Let $K_q(c)$ be a copy by rays of period $q\ge Q$, and suppose that no $q'$ with $D<q'<q$ is the period of a copy by rays at $c$. Then $\diam K_q(c)<\delta$.
+\end{theorem}
+For $D=1$ these are the copies of the first level, and this is the analogue of Theorem~\ref{thm:large}(a) for copies by rays. For $D=q_m$ we see that the copies by rays at $c$ shrink, and $M$ is locally connected at $c$, if $c$ has for every $k$ two consecutive periods $q_m<q_{m+1}$ with $q_{m+1}\ge Q(q_m,1/k)$. The types of the levels do not matter.
+\begin{proof}
+\emph{No crossing.} Let $1\le p<q$, let $2^{l+p}\xi\equiv2^l\xi$ modulo $1$, and let $P_n$ be the parameter pieces of the copy. For large $n$ no point of the parameter ray $\xi$ is in $P_n$: otherwise $2^l\xi\equiv2^{l+p}\xi$ would be an angle of the puzzle pieces of a large depth at $f_c^{l+1}(0)$ and at $f_c^{l+p+1}(0)$, but the time between two visits of one deep piece is a
+multiple of $q$. In the same way $f_x^N(0)$ is not on a graph of rays of period $p$, for $x\in P_n\cap M$ and $n$ large with respect to $N$. A finite system of rays of period $p$ moves with one pattern over a component of an intersection of wakes whose rays have period $p$. So a deep $P_n$ that meets this domain is contained in it, and in one of its parameter pieces of any given
+depth. Hence a period at a point of $\bigcap P_n\cap M$, by rays of a period less than $q$, is a period at $c$.
+
+\emph{The limit.} Suppose that there are copies $K_i$ of periods $q_i\to\infty$ that satisfy the hypothesis and have diameter at least $\delta$. We may choose them so that $K_i\cap K_j$ is countable for $i\ne j$: at a common point off a countable set $q_i$ is a period, so it is one at the center of $K_j$, if $q_j$ is larger than the period of the rays of $K_i$, and $D<q_i<q_j$.
+Let $A$ be the set where the copies accumulate along an ultrafilter. It is a continuum of diameter at least $\delta$. (a) It has no interior point of $M$, because the component would be in two copies. (b) It has no parameter $a$ with an irrationally indifferent cycle. Indeed, near $a$ there is a retraction $\sigma$ of $M$ to the multipliers of modulus at most $1$, whose value is a root of
+unity where the cycle is repelling, and $\sigma=\sigma(a)$ only at $a$. The part of $K_i$ near $a$ joins a point near $a$ to a fixed circle, so $\sigma$ takes on it values from an interval of distances to $\sigma(a)$; all of them but countably many belong to indifferent parameters, and for each value these are finitely many. So two copies have uncountably many common points. If the multiplier has modulus less than $1$ somewhere
+on $K_i$ near $a$, for infinitely many $i$, two copies contain one component of the interior. (c) It has no parameter $a$, with all cycles repelling and an infinite critical orbit, for which a finite graph of periodic rays separates $0$ from its orbit: the parameter pieces of this graph shrink to $a$ by Yoccoz's theorem, and $K_i$ is in the closure of any given one of them. The parabolic
+parameters and those with a finite critical orbit are countable. So $A$ contains a point $a$ at which the construction of the two graphs $G\subset J$ in the proof of Theorem~\ref{thm:large} is possible, and the return time of $G$ can be taken larger than $D$.
+
+\emph{Energy.} As in that proof we get for the copies $K_i$ near $a$ parameter pieces $V_i\supset P_n$ and functions $u_i$ with one bound for the energy, $u_i=1$ on $K_i$ near $a$ and $u_i=0$ off $V_i$. The set $A$ does not meet $V_i$. For if $b\in A\cap V_i$, a later copy $K_j$ comes near $b$ and near $a$, and it is in one parameter piece of $J$ of any given depth. Near $a$ the return of $G$ holds at
+the depth $h+1$ at which the critical orbit escapes for the points of $K_i$; so it holds on $V_i$, a contradiction. Now $K_i$ and $A$ both cross an annulus about $a$ of large modulus, which contradicts the bound for the energy.
+\end{proof}
+
+Now we can say what is left in terms of copies by rays. Let $Q(D,k)$ be the number of Theorem~\ref{thm:gap} for $D$ and $\delta=1/(k+1)$. The \emph{core by rays} is the set of the $c\in M$ whose periods are unbounded, and for which there is $k$ such that $q<Q(D,k)$ whenever $D<q$, $q$ is the period of a copy by rays at $c$, and no such period is strictly between $D$ and $q$. At all other points $M$ is locally connected.
+\begin{theorem}\label{thm:raycore}
+$M$ is locally connected if and only if for every $c$ in the core by rays there are copies by rays $K_0\supset K_1\supset\cdots$ at $c$, a parameter piece $P_n$ of $K_n$ for every $n$, with $\overline{P_{n+1}}\subset\overline{P_n}$, and constants $\kappa_n\ge0$ with $\sum\kappa_n=\infty$ and
+\[\kappa_n\,(\diam K_{n+1})^2\le\area\bigl(\overline{P_n}\setminus\overline{P_{n+2}}\bigr).\]
+\end{theorem}
+\begin{proof}
+The areas have a finite sum, so the inequalities give $\diam K_n\to0$, and one small copy for every $\varepsilon$ is enough. Conversely, let $M$ be locally connected. By Theorem~\ref{thm:rays} the copies at $c$ shrink, and by the first part of the last proof a parameter piece of a copy contains a parameter piece of every copy of large period. So we can choose the copies one after another
+such that $\overline{P_{n+1}}$ is small with respect to a disc about $c$ in $P_n$, and $\kappa_n=1$ is possible.
+\end{proof}
+If $\kappa_n(\diam K_{n+1})^2\le\area(K_n\setminus K_{n+2})$ for nested copies by rays with $\sum\kappa_n=\infty$, then $M$ is also locally connected at $c$. The core by rays contains the satellite nests with long windows of bounded periods, which are not in the core of Theorem~\ref{thm:core}, since we do not use the rigidity theorem here.
+
+There is a second form, with moduli in place of areas. We say that $c$ has \emph{rings} if there are parameter pieces $P_0,P_1,\dots$ of copies by rays at $c$ with $\overline{P_{n+1}}\subset P_n$, and $C^1$ functions $u_n\ge0$ with $u_n=1$ on $\overline{P_{n+1}}$, $u_n=0$ off $P_n$ and $\int|\nabla u_n|^2\le E_n$, such that $\sum1/E_n=\infty$. We say that $c$ is of
+\emph{bounded type} if the periods of the copies by rays at $c$ are unbounded and the quotients of consecutive periods are bounded.
+\begin{theorem}\label{thm:rings}
+\textup{(a)} If $c\in M$ has rings, then $M$ is locally connected at $c$.
+
+\textup{(b)} $M$ is locally connected if and only if all $c\in M$ of bounded type and all other points of the core by rays have rings.
+\end{theorem}
+\begin{proof}
+(a) The gradients of the $u_n$ live on disjoint sets. So the mean of $u_0,\dots,u_{N-1}$ with weights proportional to $1/E_n$ has energy at most $1/\sum_{n<N}1/E_n$, and it is $1$ on $\bigcap\overline{P_n}$. A connected set with such functions of arbitrarily small energy is a point. (b) If $M$ is locally connected, choose the copies as in the last proof, and bump functions between the discs; their energy
+does not depend on the scale. The converse is (a).
+\end{proof}
+So at the parameters of bounded type a bound for the energies that does not depend on the level is enough, and no theorem on rigidity is needed after it. We do not prove such a bound. For satellite copies it is the main part of~\cite{DL23}, there in the dynamical plane, and we do not know a short proof. The rings can also be taken between level sets of holomorphic functions $G_n$ of the parameter, $\rho_n<|G_n|<8\rho_n$, on nested components that contain copies at $c$; then $E_n$ is a constant times the degree of $G_n$ there, and bounded degrees are
+enough (\lean{locallyConnectedAt_of_lemniscates}). We do not know functions $G_n$ with this property.
+
+The proofs in Lean use only our library, Tau Ceti and Mathlib. So in this form the equivalence of the necklace statement and MLC does not depend on~\cite{Kur26} or on Jaswal's work.
+
+\subsection*{Uniform room gives geometric decay}
+The next statement is quantitative, and it does not follow from the local connectivity of $M$.
+\begin{theorem}\label{thm:decay}
+Let $\kappa>0$, and let a nest satisfy \eqref{eq:core} with $\kappa_n=\kappa$ for all $n\ge0$, where $K_0=M$. Put $C=2\pi/\kappa$ and $\theta=C/(1+C)$. Then $(\diam K_n)^2\le(1+C)\,\theta^n(\diam M)^2$.
+\end{theorem}
+\begin{proof}
+Let $d_n=\diam K_n$. The sum of \eqref{eq:core} over the levels from $n$ on gives $\kappa\sum_{m>n}d_m^2\le2\area K_n\le2\pi d_n^2$. So $T_n=\sum_{m\ge n}d_m^2$ satisfies $T_{n+1}\le C(T_n-T_{n+1})$, that is, $T_{n+1}\le\theta T_n$, and $d_n^2\le T_n\le\theta^nT_0\le\theta^n(1+C)d_0^2$.
+\end{proof}
+By (F1) this holds with one $\kappa$ for all nests of primitive copies. Hence there are $A$ and $\lambda<1$ such that every primitive copy at level $n$ of such a nest has diameter at most $A\lambda^n$, and a nest of primitive copies has at most $O(\log(1/\delta))$ copies of diameter $\ge\delta$. For types of bounded period the geometric decay is known from the renormalization theory of Lyubich~\cite{Lyu99}. The uniform form for all nests of primitive copies is an easy consequence of Jaswal's theorem; a short search of the literature did not find it stated.
+
+\subsection*{The constant, numerically}
+For $K=M$ the largest distance of a point of $K$ from the center of the main component is $4\,r(H)$, at $c=-2$. This value is not enough for all primitive copies: for the $250$ copies of periods $3$ to $9$ that we measured in double precision, the ratio for the tip, the point that corresponds to $-2$, is between $3.70$ and $4.18$, and it
+is larger than $4$ for $68$ of them. The largest value is at the center $0.4130+0.1528i$ of period $9$. This is evidence and not a proof.
+
+\subsection*{A tool: the Covering Lemma}
+The Covering Lemma of Kahn and Lyubich~\cite{KL09} was a main tool for primitive copies before Jaswal's work. We formalized a version of it for the upper half plane $\mathbb H$, after a new proof of Drach~\cite{Dra26}. It does not give \eqref{eq:core} by itself. For a $C^1$ function $h\colon\C\to[0,1]$ with compact
+support in $\mathbb H$ let $E(h)=\int|\nabla h|^2$.
+\begin{theorem}\label{thm:cov}
+There is an absolute constant $C$ with the following property. Let $f(z)=az+b-\sum_{j=1}^nc_j/(z-\xi_j)$ with $a,c_j\ge0$, not all $0$, and $b,\xi_j\in\R$. Let $\Lambda\subset\Lambda'\subset\mathbb H$ be sets, $\Lambda$ connected and not empty, $\Lambda'$ open, and let $f$ take every value at most $d$ times on $\Lambda'$. Let $v,\beta$ be functions as above that are $1$ on $f(\Lambda)$, and let
+$\Lambda'\cap f^{-1}(\operatorname{supp}\beta)$ be compact. Then some function $h$ as above is $1$ on $\Lambda$ and has
+\[E(h)\le C\Bigl(1+d\sqrt{(E(v)+E(\beta))(E(v)+(n+1)^2)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $u=(\beta v)\circ f$ on $\Lambda'$ and $u=0$ elsewhere. This is a $C^1$ function with compact support, $u=1$ on $\Lambda$, and $E(u)\le2d(E(v)+E(\beta))$. The set $\{u>1/2\}$ is mapped into $\{v\ge1/2\}$, whose hyperbolic area is at most $16E(v)$ by Hardy's inequality $\int v^2/y^2\le4\int|\nabla v|^2$. The density $1/y^2-|f'|^2/(\operatorname{Im}f)^2$ is a sum over
+pairs of the $n+1$ poles, and each pair contributes at most $2\pi$ to its integral, so the area of $\{u>1/2\}$ is at most $16dE(v)+2\pi(n+1)^2$. By the Cauchy--Schwarz inequality this bounds $\int_{1/2<u<1}|\nabla u|/y$, the integral of the hyperbolic lengths of the levels of $u$. So some level is short. It is covered by few discs of a fixed hyperbolic size, and bump functions of these discs give $h$.
+\end{proof}
+The degree of $f$ is only in the additive term, and the factor is the local degree $d$: if $E(v)\le E(\beta)\le X/\eta$, where $X$ is the infimum of $E(h)$, and $X$ is large with respect to $n$, then $X\le C'd^2E(v)/\eta$. Every proper holomorphic self-map of $\mathbb H$ has the form of $f$, with at most as many poles as there are points in a fibre: in the disc it is a finite Blaschke product (\lean{Inner.exists_blaschke}), and the signs of the residues in $\mathbb H$ follow from the monotone argument of the numerator on $\R$ (\lean{exists_ratMap}). With the Riemann maps this gives the lemma for proper holomorphic maps $U\to V$ between domains conformal to the disc (\lean{covering_proper}).
+
+The same method gives the Quasi-Additivity Law of Kahn and Lyubich~\cite{KL09} in the half plane; Drach~\cite{Dra26} expects such a proof, but does not give it. Let $A_1,\dots,A_N\subset\mathbb H$ be connected sets, not empty, let $v$ be a function as above that is $1$ on all of them, and $b_j$ one that is $1$ on $A_j$ and $0$ on the other sets.
+\begin{theorem}\label{thm:qal}
+There is an absolute constant $C$ such that some functions $h_j$ as above are $1$ on $A_j$ and have
+\[\sum_jE(h_j)\le C\Bigl(N+\sqrt{E(v)\bigl(E(v)+\textstyle\sum_jE(b_j)\bigr)}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Let $\psi_j=2b_j^2/(1+\sum_kb_k^2)$. Then $\psi_j=1$ on $A_j$, $\sum_j|\nabla\psi_j|^2\le64\sum_k|\nabla b_k|^2$, and $\psi_j+\psi_k\le4/3$ for $j\ne k$. So the sets $\{\psi_jv>3/4\}$ are disjoint. They lie in $\{v\ge1/2\}$, whose hyperbolic area is at most $16E(v)$. By the Cauchy--Schwarz inequality this bounds the sum over $j$ of the integrals of the hyperbolic lengths of the levels of $\psi_jv$ between $3/4$ and $1$. The rest is as in Theorem~\ref{thm:cov}, for every $j$.
+\end{proof}
+In particular, let $Y$ be the infimum of $\sum_jE(h_j)$, and let $\sum_jE(b_j)\le\xi Y$. Then $Y\le C'N$ or $Y\le C'(1+\xi)E(v)$ (\lean{quasi_additivity_width}). The same holds in every domain conformal to the disc (\lean{quasi_additivity_domain}).
+
+\subsection*{A tool: the Wave Lemma}
+The bounds of Dudko and Lyubich for bounded types~\cite{DL23} have several steps. We formalized the analytic and topological part of one of them, their Lemma~5.1, with a shorter proof. A small Julia set $K$ lies in a tree-like set $T$, in a disc $V$. The universal cover of $V\setminus T$ is a strip $S_h=\{0<\operatorname{Im}z<h\}$ over the line with
+period $1$, the sides of $K$ in $T$ are intervals of the line, and $1/h$ is the width of $V\setminus T$. Let $0<\kappa<h$. An \emph{arc above} an interval $J$ is a connected set in $\{0<\operatorname{Im}z\le\kappa\}$, relatively closed in $\mathbb H$, whose closure does not meet $J$ and that separates the points near $J$ from $\{\operatorname{Im}z>\kappa\}$. Let $W(J)$
+be the extremal width of the arcs above $J$ of $\sigma$-finite length. A \emph{lift} of $J$ to $(J_1,J_2)$ is a conformal map $F$ of an open set $\Omega\subset\mathbb H$ onto $S_h$ with a continuous function $v$ on $\mathbb H$, such that $v=\operatorname{Im}F$ on $\Omega$ and $v\le0$ or $v\ge h$ off $\Omega$; $v$ tends to $0$ at the points of the line;
+$\{v>\kappa\}$ is connected and contains a point of $\{\operatorname{Im}z>\kappa\}$; $F^{-1}$ has a limit in $J$ at every point of $J_1\cup J_2$; and the convex hull of $J_1\cup J_2$ has length at least $1$. Iterates of the map give such lifts, where $J_1$ and $J_2$ are translates of sides.
+\begin{theorem}\label{thm:wave}
+Let finitely many bounded open intervals be given, each with a lift to two translates of intervals of the family. For each of them let the image under $F$ of the part of $\Omega$ over its neighbourhood of radius $3$ have area at most $A$. Then $W(J)\le2(A/\kappa^2+3\kappa)$ for all of them.
+\end{theorem}
+\begin{proof}
+Connected sets of height at most $\kappa$ over an interval of length $\ell$ have width at most $\kappa/\ell$, by the metric $1$ over this interval. So all $W(J)$ are finite, and the arcs above $J$ that cover one of the two intervals of length $1$ at distance $1$ from $J$ have width at most $2\kappa$. Let $M$ be another arc above $J$. If $v>\kappa$ somewhere on $M$, then $v$ takes
+all values in $(0,\kappa)$ on $M$, since $M$ comes near the line; the metric $|F'|$ shows that these arcs have width at most $A/\kappa^2$. If $v\le\kappa$ on $M$, then $F(M\cap\Omega)$ separates the points near $J_i$ from $\{\operatorname{Im}z>\kappa\}$ for $i=1,2$, and it contains connected sets $N_1$, $N_2$, closed in $\mathbb H$, with the same property,
+because a closed set that separates two points of the plane contains a connected closed set that separates them. If $N_1$ meets $N_2$, the union covers an interval of length $1$; such arcs have width at most $\kappa$. If not, $M$ contains two disjoint arcs that come from arcs above $J_1$ and $J_2$. For the family of these $M$ the maximum of the two extremal metrics, divided by
+$2$, gives a width of at most $(W(J_1)+W(J_2))/4$. So $W(J)\le A/\kappa^2+3\kappa+(W(J_1)+W(J_2))/4$. Take $J$ with the largest $W(J)$.
+\end{proof}
+For an iterate of degree $D$ we have $A\le7Dh$, if the intervals are shorter than $1$. With $\kappa=h/2$ the bound is $56D/h+3h$: if the waves above a side are wide, the width of $V\setminus T$ is large. In~\cite{DL23} the width grows by a factor at every step until a contradiction, and in the covering annuli an error of the size of the logarithm of the degree appears; here the
+largest width is estimated at once, and there is no such error.
+
+For a polynomial in the whole plane the lift is explicit. Let $T\ni0$ be compact, connected and full, and let $f$ be an iterate of degree $D$ with $T\subset f^{-1}(T)$, which is a covering of degree $D$ off $f^{-1}(T)$. In the coordinate $1/z$ the complements of $T$ and $f^{-1}(T)$ are conformal discs, $f$ is $s\mapsto s^D$ between them, and the inclusion is an injective holomorphic
+map $\theta$ of the unit disc into itself with $\theta(0)=0$. Then $G(w)=w/D+\frac1{2\pi i}\log(\theta(s)/s)$, $s=e^{2\pi iw/D}$, maps $\mathbb H$ injectively into $\mathbb H$, $G(w+D)=G(w)+1$, and $F=G^{-1}$ is a lift for every $h$. The map $\theta$ exists by the Riemann mapping theorem (\lean{exists_discMap_of_subset}). That $f$ is a power in these coordinates is not in Lean yet; there $D$ and $\theta$ are given. With $h=1$ and $\kappa=1/2$ all $W(J)$ are at most $56D+3$ (\lean{width_above_le_of_plane}). So the sides
+have a definite size that depends on the degree only. For a disc $V$ let $V'=f^{-1}(V)\subset V$ and $T'=f^{-1}(T)\supset T$, and let the iterate $f\colon V'\setminus T'\to V\setminus T$ be a covering of degree at most $D$ that takes points near $T'$ to points near $T$. The universal cover of a ring is a strip on which the deck transformation is $w\mapsto w+1$ (\lean{exists_strip}): it is simply connected, the deck
+transformation is an automorphism of the disc without fixed points, and it is not parabolic because the complement of $V$ is not a point. The iterate lifts to a conformal map of the covers, and the height after it extends to a continuous function $v$ on the plane, $0$ on $T'$ and $h$ off $V'$. This gives the lifts, and $W(J)\le56D/h+3h$ for all sides $J$ that contain two
+parts as above (\lean{RingSystem.width_above_le}). If each side has two parts at which nothing of $T'\setminus T$ is attached and which the iterate maps onto the side itself, the two images differ by an integer, and this holds (\lean{RingSystem.width_above_le_of_petals}). On such a part the iterate has strictly increasing continuous boundary values, by a reflection that needs only that the height tends to $0$. For a petal $Q$ with $f(Q)=Q$, where the iterate is $x\mapsto4x$ on the prime ends, the two parts exist; this last point is not formalized.
+
+For the growth of the widths with the level we have proved the straightening theorem of Douady and Hubbard with uniform bounds (\lean{exists_hybrid}). Let $g\colon U\to V$ be a quadratic-like map whose critical point does not escape, and let the Riemann map of $V$ take $U$ into $|z|<\rho$. Then $g$ is conjugate to some
+$z^2+c$, $c\in M$, by a quasiconformal map. Its coefficient is $0$ on the filled Julia set and at most $k(\rho)<1$ everywhere, and the image of the domain of the conjugacy contains $\{G_c<t_0(\rho)\}$. The proof uses the measurable Riemann mapping theorem in the formalization of Li and Luo. Cut-off functions are carried over
+by quasiconformal maps, and their energy grows at most by the factor $(1+k)/(1-k)$ (\lean{CapLt.pull}). From this we get the growth (\lean{exists_growth}). Let $S$ be a set of parameters such that the first level of every $c\in S$ has a modulus bounded below by one constant, and such that $S$ is closed under straightening. Then the small Julia set of the level $n$ of $c\in S$ has a cut-off function of energy at most $\Delta^nE_0$, with constants that do not depend on $c$ and $n$.
+Chains of nested thickenings, whose periods have quotients between $2$ and $b$ and whose small Julia sets do not cross, are preserved by the straightening of the first level (\lean{Chain.straighten}). So for the bounded types the growth follows from one uniform bound for the first levels (\lean{exists_growth_of_chains}). This bound is not formalized yet. If it is made part of the definition, we get the \emph{tame} parameters, and the growth holds for them without a further hypothesis (\lean{exists_growth_of_tame}). The width of a ring is at most the energy of every cut-off function in it (\lean{inv_height_le_energy}). If also the second levels are separated, then at every level $n$ there is a ring around the small Julia set of width at most $\Delta^nE_0$ that avoids the other small Julia sets of the next level (\lean{exists_separated_rings}), and the annular cover of the complement of these sets has width at most $\Delta^nE_0$ (\lean{exists_level_covers}). Of the thin-thick decomposition of Kahn and Lyubich (arXiv:2601.21905) we have the case of a line with $n$ marked intervals, with an error $8n^2$ (\lean{thin_thick}); for holes in the plane we have another proof, without hyperbolic geometry. Let $K_1,\dots,K_n$ be disjoint compact connected sets, let $G$ be a set off them, and let $W_{ij}$ be the width of the paths from $K_i$ to $K_j$ through $G$, and $W_i$ that of the paths from $K_i$ to all other holes. Then at most $5n$ of the $W_{ij}$ exceed $81\pi n^2$ (\lean{card_wide_le}), and $W_i\le\sum W_{ij}+81\pi n^3$ with the sum over these (\lean{width_hole_le}). So if $W_i\ge w$ for all $i$, then $w\le10W_{ij}+81\pi n^3$ for some pair (\lean{exists_wide_pair}), and the factor $10$ does not depend on $n$. The proof has two steps. An arc of almost the smallest diameter meets only arcs of a family of width at most $81\pi$, so $N$ families of width more than $81\pi N$ have pairwise disjoint representatives (\lean{exists_disjoint}). And disjoint bridges join at most $5n$ pairs of holes (\lean{Drawn.card_le}): a bridge with its two holes is a new hole, and $K_{3,3}$ cannot be drawn with connected sets as vertices (\lean{not_three_tripods}). The arcs from $K_i$ to itself that go around other holes are sorted by the set of the holes that they separate, together with $K_i$, from the outside. Disjoint arcs of this kind give a laminar family of sets, so at most $2n$ classes are wide. If all these arcs together have width at least $w$ for every hole, then one class has width at least $w/12$, up to a constant that depends on $n$ only (\lean{exists_wide_class}). The sorting is coarser than that by homotopy classes. For homotopy classes, that is pairs of intervals on the boundary of the universal cover, we have a substitute for the canonical rectangles of Thurston and Kahn. A geodesic between two intervals is deep if two cross ratios are large. Deep geodesics of different pairs do not cross (\lean{regions_disjoint}), so the regions that they fill are embedded in the surface and disjoint for different classes (\lean{MarkedCover.disjoint_image_region}), and half circles in them bound the width of the class from below (\lean{MarkedCover.le_width}). The width of all arcs between the two intervals in the half plane differs from the width of the class in the surface by at most an absolute constant (\lean{MarkedCover.width_classArcs}); in the surface we take the arcs that contain the image of an arc on which the covering is injective. A bounded plane domain is covered by the half plane, and its deck transformations are real Möbius maps without fixed points (\lean{exists_halfPlane_cover}). If the domain has at least three holes with rings around them, this covering has intervals over every hole but one chosen one, and the deck transformations keep the family of all these intervals (\lean{exists_markedCover}). So the statements on the classes hold for such domains, and every simple path between two of these holes belongs to the class of a pair of intervals over them, unless its lift returns to the interval where it starts (\lean{mem_classArcs_of_path}). If at most $N$ disjoint arcs are of pairwise different classes, then all arcs but a family of width $81\pi N$ are in at most $N$ classes (\lean{exists_finite_classes}); for arcs between two given holes such an $N$ is found as follows. Every class has a canonical representative, the common perpendicular of its two intervals, and disjoint simple paths of different classes have perpendiculars that are embedded and disjoint in the domain (\lean{orthoArcs_of_disjoint}). Two such perpendiculars of different classes between the same two holes enclose holes on both sides (\lean{sameClass_of_component}). One of them does not separate the plane, together with the two holes; two of three disjoint ones do, and three of them do not separate the same two points pairwise. So we colour every pair by two pieces of the complement of the domain that it separates, and no triangle has one colour. Hence the number of classes is bounded by a function $N$ of the number of holes (\lean{card_classes_le}), and all simple arcs between the two holes, except a family of width at most $81\pi N$, are in at most $N$ classes with disjoint perpendiculars (\lean{HoleSystem.exists_finite_classes}). For all pairs of holes together the bounds are linear: with $n$ holes, all simple arcs between different holes, except a family of width at most $81\pi\cdot7n$, are in at most $7n$ classes (\lean{HoleSystem.exists_linear_classes}). Here two disjoint arcs of different classes between the same two holes enclose a set of holes, and all these sets are nested or disjoint and different (\lean{ClassSystem.card_le}). Every component of the complement of the holes and of finitely many disjoint perpendiculars comes near a hole (\lean{exists_near_hole}); this is the first step of Kahn's argument that the wide arcs follow the Hubbard tree. For the other steps we have the inverse branches of an iterate as holomorphic self-maps of the covering half plane (\lean{exists_branch_below}); they move arcs over disjoint arcs to arcs over disjoint arcs, and do not increase hyperbolic distances. If a path crosses the lift of an arc, then one of the pieces into which the preimages of the holes cut it has an image that crosses the arc (\lean{exists_linked_piece}). So an arc that is not linked with an invariant system of arcs has lifts that are not linked with it (\lean{IsChain.not_links}), the second step; the proof uses the ends of the lifted arcs in place of homotopy classes. All arcs of a class, except a family of width bounded by an absolute constant, have ends that are not linked with the common perpendicular of any other two intervals that do not separate those of the class (\lean{Deep.not_links_ortho}, \lean{width_shallow_le}). For the later use of these arcs we have a bound for the arcs between two of $p$ cyclically permuted holes. The preimage of one hole, with an arc from it to infinity, divides the plane into two sides (\lean{exists_halves}), and the sides of the holes determine how many preimages an arc between two of them has to visit. The differences in $\Z/p$ of the holes that are never separated form a subgroup, and for all other pairs this number grows linearly with the time (\lean{visits_growth}); so the arcs between them are narrow, with no factor for the degree of the iterate (\lean{Sides.width_le}). This needs an arc to infinity that keeps its place under the iterated lifts. The place is steady after $p$ lifts if at one of the holes it is unique (\lean{settled_family}), and some hole does not separate the others (\lean{exists_not_separating}); at such a hole all arcs give the same sides (\lean{side_iff_of_trails}). Homotopic arcs give the same sides (\lean{side_iff_of_homotopy}). That the iterated lifts of an arc become external rays, the third step, is not formalized. For the arcs from a hole to itself we have: two disjoint embedded perpendiculars, at the same holes or not, are of one class if a simply connected region lies between them, on one side of each (\lean{moves_of_region}); so two disjoint loops at one hole that enclose the same holes are of one class, and with $n$ holes there are at most $2n$ classes of disjoint loops (\lean{HoleSystem.card_loops_le}).
+
+\subsection*{Remarks}
+Part (b) of Theorem~\ref{thm:fast} uses (R); Theorem~\ref{thm:sat} and part (a) do not. The functions $Q$ and $L$ are not explicit. Neither theorem treats satellite nests whose periods grow at a rate between the two, or nests with infinitely many primitive levels and no fast ones.
+Explicit conditions are known. Levin~\cite{Lev11} proved that $M$ is locally connected at $c$ if the relative periods satisfy $q_m\ge e^{\varepsilon N_m}$ for some $\varepsilon>0$ and infinitely many $m$, where $N_m$ is the period of the levels before and the levels are satellite; our function $B$ is not explicit. Cheraghi and
+Shishikura, and Kapiamba have results for some classes of rotation numbers; we make no comparison with them.
+
+\section{The formal proof}
+
+The proofs are formalized in Lean~4 with Mathlib, in the repository~\cite{Kon26}, directory \lean{MlcUnconditional}. The kernel reports the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean \\
+\midrule
+Theorem \ref{thm:main} & \lean{MLC.Necklace.necklace_iff_locallyConnected} \\
+Theorem \ref{thm:dist} & \lean{MLC.Necklace.dist_root_le} \\
+Theorem \ref{thm:bridge} & \lean{MLC.Bridge.renorm_of_puzzlePeriod} \\
+Theorem \ref{thm:yoc} & \lean{MLC.Quadratic.} \\ & \lean{nonempty_parameterRealization_of_puzzlePeriods_le} \\
+Lemma \ref{lem:fat} & \lean{MLC.Necklace.tendsto_diam_of_fat} \\
+Theorem \ref{thm:crit} & \lean{MLC.Necklace.locallyConnected_of_fat_of_rigid} \\
+Theorem \ref{thm:hard} & \lean{MLC.Necklace.locallyConnectedAt_or_hard} \\
+Theorem \ref{thm:div} & \lean{MLC.Necklace.shrinks_of_divergent} \\
+Theorem \ref{thm:sat} & \lean{MLC.Necklace.diam_satellite_le} \\
+Theorem \ref{thm:fast} (a) & \lean{MLC.Necklace.shrinks_of_fast} \\
+Theorem \ref{thm:fast} (b) & \lean{MLC.Necklace.shrinks_of_windows}, \lean{exists_slow_growth} \\
+Theorem \ref{thm:acc} & \lean{MLC.Necklace.diam_le_den}, \lean{accumulation} \\
+Theorem \ref{thm:large} & \lean{MLC.Necklace.finite_large}, \lean{shrinks_of_fast_levels} \\
+Theorem \ref{thm:comp} & \lean{MLC.Necklace.statement_iff_finite}, \lean{satellite_iff_uniform} \\
+ & \lean{MLC.Necklace.shrinks_of_level_bound}, \lean{Model.exists_model} \\
+Theorem \ref{thm:deep} & \lean{MLC.Necklace.shrinks_of_charts} \\
+Theorem \ref{thm:core} & \lean{MLC.Necklace.statement_of_coreLink} \\
+Theorem \ref{thm:rays} & \lean{MLC.Quadratic.rayNecklace_iff_locallyConnected} \\
+Theorem \ref{thm:two} & \lean{MLC.Quadratic.RayCopy.exists_two_centers} \\
+Theorem \ref{thm:gap} & \lean{MLC.Necklace.small_of_gap}, \lean{locallyConnectedAt_of_fast} \\
+Theorem \ref{thm:raycore} & \lean{MLC.Necklace.} \\ & \lean{locallyConnectedSpace_iff_rayCoreLink} \\
+Theorem \ref{thm:rings} & \lean{MLC.Necklace.locallyConnectedAt_of_rings} \\ & \lean{MLC.Necklace.locallyConnectedSpace_iff_links} \\
+Theorem \ref{thm:decay} & \lean{MLC.Necklace.diam_sq_le_of_room}, \lean{diam_sq_le_of_primitive} \\
+Theorem \ref{thm:cov} & \lean{MLC.Covering.exists_test}, \lean{covering} \\
+Theorem \ref{thm:wave} & \lean{MLC.Waves.wave_lemma} \\ & \lean{MLC.Waves.RingSystem.width_above_le} \\
+Theorem \ref{thm:pieces} & \lean{MLC.Detached.} \\ & \lean{locallyConnectedSpace_iff_detachedLink} \\
+NS without hypotheses & \lean{MLC.Necklace.necklace} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What is used from the other formal proof}
+The classical facts of Section~2 (tuning maps, small copies, straightening, the theorems of McMullen, fibers) are taken from Kurik's development~\cite{Kur26}. We checked by a traversal of the proof terms that the proofs of Theorems \ref{thm:main}--\ref{thm:crit} do not contain the
+formalizations there of the size estimates, of the rigidity theorem, or of Yoccoz's theorem. The proofs of Theorems \ref{thm:sat}, \ref{thm:fast} (a), \ref{thm:acc}, \ref{thm:large}, \ref{thm:comp} (a), (b) and \ref{thm:deep} contain none of these three either. The proofs of Theorems \ref{thm:hard}, \ref{thm:fast} (b), \ref{thm:comp} (c) and \ref{thm:core} contain the rigidity theorem and no size estimate: in~\cite{Kur26} the rigidity theorem takes structural facts from a package that also has the
+size estimates, and we rebuilt 44 theorems on these facts alone. The last line of the table contains the size estimates.
+
+In~\cite{Kur26} the classical facts rest on Jaswal's results on nearly neutral cycles. We removed this: the only thing that is needed is that the multiplier of a neutral cycle with multiplier $l\ne1$ moves with the parameter, a fact of Douady and Hubbard, for which we give a proof
+(\lean{MLC.Neutral.sum_ne_zero}, \lean{exists_chart}); then the $472$ declarations of~\cite{Kur26} that depend on it were copied with the new version by a program, and checked again by the kernel. What is still there from Jaswal's text in the proofs of Theorems \ref{thm:main}--\ref{thm:crit} are some definitions and short lemmas, and charts of
+satellite components with a margin that does not depend on the period. The proof of the rigidity theorem contains Jaswal's method of counting leaves.
+
+\subsection*{Size}
+The seven hundred lines written for Theorem \ref{thm:main} rest on about $41\,000$ lines of our library, on $132\,000$ lines from~\cite{Kur26}, of which $78\,000$ are analysis ported from other projects, and on $24\,000$ lines of the library Tau Ceti. We make no claim that the resulting proof of MLC is shorter than the known one: with our library it is longer.
+
+\section*{Declarations}
+\subsection*{Priority} The proof of MLC is due to Jaswal, and its formalization to Kurik. The equivalence of NS and MLC is known; the proofs given here and their formalization are ours.
+\subsection*{Authorship and use of AI} The necklace statement, in the form of this paper, was formulated by the author, who refined it with the help of AI assistants (Claude Sonnet and Claude Opus, Anthropic). The formal proofs and the text were written with these assistants under the direction of the author. The author
+has read and checked the whole text; the author holds a PhD and is not a specialist in dynamical systems. The formal proofs are checked by the Lean kernel. The paper has not yet been reviewed by an independent specialist in holomorphic dynamics.
+\subsection*{Data} The code is available at~\cite{Kon26}.
+
+\section*{Acknowledgements}
+The GitHub user \texttt{sergantche} contributed the Lean proof of the area formula with bounded multiplicity for holomorphic maps (pull request 99 of~\cite{Kon26}). It is used in the proof of Theorem~\ref{thm:large}, for the energy of the separating functions. Dmitry Redkin brought satellite copies with unbounded periods to our
+attention (issue 101) and reviewed a part of the repository (pull request 102); his preprints on this case and his code are separate work and are not used in the proofs here. The GitHub user \texttt{ilerik} took an active part in the discussions.
+
+\begin{thebibliography}{McM94}
+\bibitem[DH85]{DH85} A.~Douady and J.~H.~Hubbard, \emph{On the dynamics of polynomial-like mappings}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 287--343.
+\bibitem[DL23]{DL23} D.~Dudko and M.~Lyubich, \emph{MLC at Feigenbaum points}, \href{https://arxiv.org/abs/2309.02107}{arXiv:2309.02107}.
+\bibitem[Dra26]{Dra26} K.~Drach, \emph{A hyperbolic area proof of the Kahn--Lyubich Covering Lemma and its generalization}, \href{https://arxiv.org/abs/2611.17326}{arXiv:2611.17326}, 2026.
+\bibitem[Dud10]{Dud10} D.~Dudko, \emph{The decoration theorem for Mandelbrot and Multibrot sets}, \href{https://arxiv.org/abs/1004.0633}{arXiv:1004.0633}.
+\bibitem[Dud25]{Dud25} D.~Dudko, \emph{On the MLC conjecture and the renormalization theory in complex dynamics}, \href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24171}.
+\bibitem[Hub93]{Hub93} J.~H.~Hubbard, \emph{Local connectivity of Julia sets and bifurcation loci: three theorems of J.-C.~Yoccoz}, in: Topological Methods in Modern Mathematics, Publish or Perish, 1993, 467--511.
+\bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Mandelbrot set is locally connected}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25542974}{doi:10.5281/zenodo.25542974}.
+\bibitem[JasP]{JasP} M.~Jaswal, \emph{The size of primitive copies of the Mandelbrot set and local connectivity}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506930}{doi:10.5281/zenodo.25506930}.
+\bibitem[JasS]{JasS} M.~Jaswal, \emph{Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25506943}{doi:10.5281/zenodo.25506943}.
+\bibitem[Kah06]{Kah06} J.~Kahn, \emph{A priori bounds for some infinitely renormalizable quadratics: I. Bounded primitive combinatorics}, \href{https://arxiv.org/abs/math/0609045}{arXiv:math/0609045}.
+\bibitem[KL09]{KL09} J.~Kahn and M.~Lyubich, \emph{The quasi-additivity law in conformal geometry}, Ann. of Math. (2) 169 (2009), 561--593.
+\bibitem[KKL26]{KKL26} J.~Kahn, A.~Kapiamba and M.~Lyubich, \emph{MLC for parabolically bounded primitive renormalization}, \href{https://arxiv.org/abs/2606.27272}{arXiv:2606.27272}.
+\bibitem[Kon26]{Kon26} K.~Kondrashov, \emph{mlc}, Lean~4 development, 2026, \url{https://github.com/kirill-kondrashov/mlc}.
+\bibitem[Kur26]{Kur26} K.~Kurik, \emph{mandelbrot-mlc}, Lean~4 development, 2026, commit \texttt{1927e00d}, \url{https://github.com/KaarelKurik/mandelbrot-mlc}.
+\bibitem[Lyu99]{Lyu99} M.~Lyubich, \emph{Feigenbaum--Coullet--Tresser universality and Milnor's hairiness conjecture}, Ann. of Math. (2) \textbf{149} (1999), 319--420, \href{https://arxiv.org/abs/math/9903201}{arXiv:math/9903201}.
+\bibitem[Lev09]{Lev09} G.~Levin, \emph{Multipliers of periodic orbits of quadratic polynomials and the parameter plane}, Israel J. Math. (2009), \href{https://arxiv.org/abs/math/0702011}{arXiv:math/0702011}.
+\bibitem[Lev11]{Lev11} G.~Levin, \emph{Rigidity and non local connectivity of Julia sets of some quadratic polynomials}, Comm. Math. Phys. \textbf{304} (2011), 295--328, \href{https://arxiv.org/abs/0710.4406}{arXiv:0710.4406}.
+\bibitem[McM94]{McM94} C.~T.~McMullen, \emph{Complex Dynamics and Renormalization}, Ann. of Math. Stud. 135, Princeton Univ. Press, 1994.
+\bibitem[Mil00]{Mil00} J.~Milnor, \emph{Periodic orbits, external rays and the Mandelbrot set: an expository account}, Ast\'erisque \textbf{261} (2000), 277--333.
+\bibitem[Sch04]{Sch04} D.~Schleicher, \emph{On fibers and local connectivity of Mandelbrot and Multibrot sets}, in: Fractal Geometry and Applications, Proc. Sympos. Pure Math. 72, Part 1, Amer. Math. Soc., 2004, 477--517.
+\end{thebibliography}
+\end{document}

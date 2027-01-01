@@ -1,0 +1,552 @@
+\subsection{The multiplier away from one}\label{ssec:transverse}
+We first improve the radius on the \emph{cycle curve}, then
+deal with the limit at one and obtain local univalence at
+satellite components by excluding a disc about the center.
+We distinguish two regimes for the closest approaches to
+zero and use Levin's differential. We use a radial flux estimate for the change of
+metric, a nearly closed lift on a circle selected by packing,
+and allow accumulation of the rescaled critical values at
+cycle points. We need no exclusion of pairs of nearly neutral
+cycles of the same period.
+
+\begin{theorem}[Transversality off one, \stP{} using \stD{} inputs]\label{thm:offone}
+For each $d>0$ there is $\rho(d)>0$ such that on every
+$\mathcal P_n$ the multiplier has no critical value in
+\[
+       \{w:1\le |w|<1+\rho(d),\quad |w-1|\ge d\}.
+\]
+\end{theorem}
+
+We give the proof in several steps. We can assume $n\ge2$
+since the inverse for $n=1$ is explicit. In arguments along
+sequences we use $O(1)$ for a bound independent of the term
+and of the phase. We write $u\asymp v$ for two positive
+quantities when both ratios are $O(1)$.
+
+\paragraph{Measuring the effect of one extra puncture.}
+For a finite plane set $E$ with at least two points let
+$X_E=\C\setminus E$, with complete hyperbolic density
+$\lambda_E$ of curvature $-1$. At $b\in E$ put
+$s_b(E)=\dist(b,E\setminus\{b\})$. Use the cover of $X_E$
+corresponding to a loop about $b$, in the form
+\[
+       \pi_b^E:\Dd\setminus\{0\}\longrightarrow X_E,\qquad
+       \pi_b^E(0)=b,\qquad (\pi_b^E)'(0)=R_b(E)>0.
+\]
+Indeed this cyclic cover is an annulus by uniformization.
+The small punctured disc lifts with winding one, so its end
+has infinite modulus. The other end cannot also be a puncture
+since the universal cover is hyperbolic. The local lift extends
+at $b$ with a simple zero, giving the stated extension of the
+covering map by inversion. Throughout, the metric in the source
+is $|du|/(|u|\log(1/|u|))$.
+
+Inclusion on deleting $v\notin E$ induces a self-map of the
+punctured disc extending across zero, with derivative
+$R_b(E\cup\{v\})/R_b(E)$ by the covering identity. In particular
+\[
+                 s_b(E)\le R_b(E)\le C s_b(E).
+\]
+Compare with the punctured disc of that radius and the plane
+with just $b$ and its nearest neighbour removed, using Schwarz's
+lemma. The local lift on the punctured disc of radius $s_b(E)$
+is univalent with derivative $1/R_b(E)$. Koebe quarter therefore
+gives univalence of $\pi_b^E$ on a fixed disc about zero; on
+a smaller fixed disc its image is in $B(b,s_b(E)/4)$ and
+contains $B(b,c_1s_b(E))$ for some absolute $c_1>0$.
+
+Write $E'=E\cup\{v\}$,
+$a_b=\log(R_b(E)/R_b(E'))$ and
+$dm=(\lambda_{E'}^2-\lambda_E^2)dA$. Take $a_b=0$, $m=0$
+if $v\in E$. For any subset $B\subset E$ suppose
+$|v-b|\ge h s_b(E)$ for $b\in B$ when $v\notin E$, with
+$h>0$ fixed. Then
+\begin{equation}\label{eq:puncturecost}
+ \sum_{b\in B}a_b=O_h(1),\qquad
+ \sum_{b\in B}a_b=o(1)\quad\hbox{if}\quad
+ \frac{\dist(v,E)}{\dist(v,B)}\to0,\quad v\notin E .
+\end{equation}
+For the first assertion the area increment is nonnegative by
+Schwarz--Pick and has total mass $2\pi$. Indeed
+$\Delta\log\lambda_E=\lambda_E^2$ off the punctures, and
+at each puncture including infinity in a local coordinate
+$w$ the density is
+$(|w|(\log(1/|w|)+O(1)))^{-1}(1+O(|w|))$ by the chart.
+At infinity first interchange infinity with an old puncture
+by a M\"obius transformation.
+Integrate the Laplacian of $u=\log(\lambda_{E'}/\lambda_E)$
+outside small circles. The old punctures contribute zero in
+the limit and the new one contributes $2\pi$, by differentiating
+the chart formula. Equivalently $\Delta u=m-2\pi\delta_v$
+in distributions on the plane.
+
+We detail the lower bound on the area increment seen at $b$.
+The inclusion lift in the new chart has the form
+$H(w)=w\exp(-A(w))$, $\Ree A\ge0$, by the absence of further
+zeros and Schwarz's lemma. Both chart derivatives are positive,
+so $H'(0)=e^{-a_b}$ and we choose the logarithm with $A(0)=a_b$
+real. Also $a_b$ is bounded in terms of $h$. On $|w|\le1/2$
+one has
+$|A(w)-a_b|+|w A'(w)|\le C a_b|w|$ by Schwarz's lemma
+for the half-plane and Cauchy's estimate. The old density
+divided by the new one in this chart is
+\[
+             |1-w A'(w)|\,\frac{L}{L+\Ree A(w)},
+               \qquad L=\log(1/|w|).
+\]
+On a sufficiently small fixed annulus $r<|w|<2r$ this
+is at most $1-c_h a_b$: choose $r$ with $C(2r)\log(1/r)$
+small first. The new area of the annulus is an absolute
+positive constant. Its image lies in $B(b,s_b(E')/4)$.
+These discs are disjoint and stay outside
+$B(v,\dist(v,B)/2)$. Thus it suffices for the second assertion
+to show that $m$ outside this last ball tends to zero.
+
+Put $D=\dist(v,B)$ and $l=\dist(v,E)=o(D)$.
+On $|z-v|=2l$ we have $u(z)=O(1+\log\log(D/l))$.
+Indeed compare $\lambda_E$ with the plane punctured at a
+nearest point to $v$ in $E$ and one in $B$. Rescaling their
+distance to one and using the fixed cusp chart gives a lower
+bound $c/(l\log(D/l))$ throughout $l\le|z-v|\le2l$
+off $E$: distance to the first point is at most $3l$.
+Consequently the old hyperbolic distance from $z$ to $v$
+is at least $c/\log(D/l)$. A universal covering disc based
+at $z$, restricted to a hyperbolic ball of this radius, misses
+$v$. Schwarz--Pick into $X_{E'}$ bounds the density ratio
+by $\coth(c/(2\log(D/l)))$. This proves the claimed bound
+also by limits at old punctures. For the circle mean $\bar u$
+about $v$ the flux formula gives
+\[
+       -2\pi\,\frac{d\bar u(r)}{d\log r}=m(\{|z-v|>r\}).
+\]
+This holds almost everywhere by integrating the distributional
+identity against radial cutoffs; the mean is locally absolutely
+continuous away from radius zero by the integrable first
+derivatives in the cusp charts. Integrate from $2l$ to $D/2$,
+using $\bar u\ge0$.
+The outside mass is at most
+$2\pi\bar u(2l)/\log(D/(4l))=o(1)$, proving
+\eqref{eq:puncturecost}.
+
+\paragraph{Travelling along the cycle.}
+Write $B=\{b_0,\ldots,b_{n-1}\}$ in forward order,
+$f(z)=z^2+c$, $F=f^n$, $F'(b_i)=\mu$,
+$s_i=s_{b_i}(B)$. Assume $1/2<|\mu|<2$. Take $B\subset E$
+with $f(E)\cup\{c\}\subset E'=E\cup\{v\}$.
+At the step from $b_i$ to $b_{i+1}$ we have two disc maps:
+the lift $H_{i+1}$ of inclusion from the chart of $E'$ to
+that of $E$ at $b_{i+1}$, and the lift $J_i$ from the same
+chart to that of $E$ at $b_i$ by the inverse of $f$.
+Indeed $f:X_{f^{-1}E'}\to X_{E'}$ is a covering and
+$f^{-1}E'\supset E$. A small loop lifts once since
+$b_i\ne0$. Both disc maps fix zero and have no other zero.
+Put $a_i=a_{b_i}$ and $d_i=-\log|J_i'(0)|\ge0$. Then
+\begin{equation}\label{eq:travelloss}
+ |J_i'(0)|=\frac{R_{b_{i+1}}(E')}{|2b_i|R_{b_i}(E)},\qquad
+             \sum_i d_i=\log|\mu|+\sum_i a_i .
+\end{equation}
+The backward step in the $E$ charts is
+$J_i\circ H_{i+1}^{-1}$ as a germ.
+
+We record two consequences, also for a partial string of
+backward steps. If the sum of the $a_{i+1}$ along it is
+bounded, all partial inverses are univalent on a common small
+disc in the initial chart, with images in the respective
+small charts. In fact on a fixed sufficiently small disc
+the lift $H$ above satisfies $|H(w)|\ge |w|e^{-2a_b}$.
+It is univalent there after shrinking in terms of the
+bound on $a_b$, by its derivative at zero and Cauchy's
+estimate. Its inverse thus costs at most $e^{2a_b}$ in
+radius, and $J_i$ costs nothing by Schwarz's lemma.
+For univalence of the composition in the plane use that it
+inverts an iterate and all the small charts are univalent.
+If also the sum of the $d_i$ is bounded, the derivative
+moduli in these charts are bounded above and below, hence
+the forward maps too are univalent on uniform small discs
+by Koebe quarter. In plane coordinates this says that at
+each step of the string the unit is $s_{b_i}(E)$, up to
+fixed factors.
+
+If the two sums tend to zero, the backward composition on
+a smaller disc differs by $o(1)$ from its derivative times
+the coordinate. Indeed $J_i$ and $H_{i+1}$ differ from
+their linear parts by $O(d_i)$ and $O(a_{i+1})$ there by
+the same half-plane estimate, allowing a rotation in $J_i$.
+The inverse of $H_{i+1}$ has the analogous error; the
+partial products of linear factors are bounded by
+$\exp(\sum a_i)$ over the steps used. This proves the
+assertion by telescoping, even for repeated turns.
+
+\paragraph{The case of two comparable approaches to zero.}
+Suppose $|\mu|\to1$. Order the two
+smallest moduli on $B$ as $r\le r'$ and first suppose
+$r'/r=O(1)$. Thus $s_i\le C|b_i|$. Also
+$|c-b_{i+1}|=|b_i|^2\ge c_2s_{i+1}$ by comparison with
+the image of a different point of modulus at most $r'$.
+So \eqref{eq:puncturecost} and \eqref{eq:travelloss} apply
+with $E=B$, $v=c$. In particular every partial inverse
+along the cycle for at most one turn, from $b_i$ to $b_j$,
+is univalent on $B(b_i,c_3 s_i)$ and has derivative there
+of modulus comparable to $s_j/s_i$, decreasing $c_3$ by
+Koebe distortion. The corresponding forward estimates hold
+as well.
+
+\begin{lemma}[Separation or large discs, \stP]\label{lem:nextvalue}
+In this regime let $B\subset E$, $|E|\le 2n$,
+$f(E)\cup\{c\}\subset E\cup\{v\}$ and assume
+$s_{b_i}(E)\ge h s_i$ at some phase, with $h>0$ fixed.
+If $v\in E$ throughout, or $v\notin E$ and
+$\dist(v,E)/\dist(v,B)\to0$, then for every fixed $A>8$
+there is eventually a phase $i$ at which $F$ has a univalent
+inverse fixing $b_i$ on $B(b_i,A s_i)$. This forces $\mu\to1$.
+\end{lemma}
+\begin{proof}
+In the case $v\notin E$,
+$s_b(E)\le |b-v|+\dist(v,E)\le2|b-v|$ for $b\in B$.
+Thus both sums in \eqref{eq:travelloss} tend to zero.
+In fact $s_{b_i}(E)\asymp s_i$ at \emph{all} phases:
+the derivative of a partial iterate is comparable to the
+ratio of final to initial spacings for each of the two
+markings by the preceding estimates. Start at the phase
+in the hypothesis.
+
+Choose integers $t\ge1$ so that $\mu^{-t}\to1$ and
+$t\sum_i(a_i+d_i)\to0$. Use the difference of exponents
+as in Theorem~\ref{thm:finitepost}, with the number of
+powers tending to infinity sufficiently slowly. On a fixed
+small disc in the units $s_i$ at each $b_i$ the inverse
+of $F^t$ fixing it tends uniformly to the identity by
+\eqref{eq:travelloss} and the small-error estimate. Here
+passing back from the same initial and final chart costs
+bounded distortion. At all intermediate steps the images
+of that disc are in $B(b_j,s_{b_j}(E)/4)$, and at a fixed
+small positive radius in the initial units the images stay
+at distance comparable to $s_{b_j}(E)$ from $b_j$, by Koebe.
+
+In the units $s_i$ we will continue this inverse to a
+circle of radius between $A$ and $2A$. At \emph{some} phase there is such a
+circle joined to a fixed small radius in the preceding disc
+by a radial segment, with both curves at a fixed positive
+distance from $E$. Here is the packing detail. The proof
+of Lemma~\ref{lem:phasepacking} works for $B(b_i,3A s_i)$
+with $C_A$ in place of $320^2$ and $C_A/\delta$ in place
+of $128/\delta$: use initial separation $32AR$ and count
+disjoint discs of radius $R/32$ within $10AR$. Take $K$
+large and $\delta=K^{-2}$, so $K-1>2C_A\lceil
+\log_2(C_A/\delta)\rceil$. Cover by fewer than $K$ discs
+at the selected phase. Avoid the doubled discs as in
+Theorem~\ref{thm:finitepost}; the excluded lengths and
+angles are $O_A(K\delta)$ with the initial radius fixed.
+Again pass to a fixed segment and circle by extraction.
+
+We justify continuation although the hypothesis controls
+only one new point, rather than all critical values of
+$F^t$. The segment and circle, including a fixed thin tube
+in the chosen units, have bounded path lengths from the
+initial point in $X_E$ along the indicated curves and
+short radii of the tube: compare with discs missing $E$.
+Let $L$ bound those lengths. In the cusp chart at the starting image the
+lifted curve stays in a fixed compact subannulus of the
+punctured disc as long as its length is at most twice the
+initial bound, by completeness and the bounds at the
+starting images in their small univalent charts. On this
+compact subannulus the
+inclusion lift $H_j$ differs from the identity in value
+and derivative by $O_L(a_j)$, by the half-plane estimate
+on compacta. Its inverse exists throughout the
+compact subannulus in question by Rouch\'e on a slightly
+larger one, and increases hyperbolic lengths by at most
+$1+C_L a_j$. It is the same inverse as near zero, since
+$H_j$ converges to the identity on the entire larger closed
+disc. Then $J_{j-1}$ contracts lengths. Thus the product
+is at most $\exp(C_L t\sum a_j)=1+o(1)$, closing the
+length bound by induction. This argument on charts itself
+provides the continuation: lift paths to the initial cusp
+cover and compose these disc maps, with local inverses of
+the covering at the initial points of the paths. It works
+also on the chain of small overlapping discs along the
+path, using a branch of the lift on each disc. All lengths
+needed to reach any point of the next disc are bounded
+before the first backward step.
+
+By the continuation and closing argument of
+Theorem~\ref{thm:finitepost}, the inverse of $F^t$ now
+extends over the whole bounded disc. Composing with
+$F^{t-1}$ gives a univalent inverse $g$ of $F$ there,
+fixing the chosen point. In these units at zero,
+$g'(0)=1/\mu$ and $g(z)=z/\mu+O(1/A)$ on $|z|\le1$
+by Koebe growth and Cauchy's estimate. Its image contains
+the nearest other cycle point of modulus one by Koebe
+quarter for $A>8$. Thus $g$ fixes that point as well,
+so $\limsup|1-1/\mu|\le C/A$ for every such $A$.
+\end{proof}
+
+For $z_j=f^j(0)$ consider the lemma with
+$E=B\cup\{z_0,\ldots,z_{j-1}\}$, $v=z_j$, $1\le j\le n$.
+There is a phase as required: $0$ is outside all the small
+disjoint discs $B(b_i,h s_i)$ by $s_i\le C|b_i|$, and
+there are just $j-1<n$ other added points. Consequently if
+$|\mu-1|\ge d>0$ then eventually $z_j\notin E$ and for
+some $h'>0$ independent of $j$,
+\begin{equation}\label{eq:newsparse}
+       |z_j-z_l|\ge h'\dist(z_j,B)\qquad(0\le l<j\le n).
+\end{equation}
+All constants are uniform by the sequential proof. In units
+of $\min_i s_i$ the cycle is one-separated. Off the limiting
+cycle set, \eqref{eq:newsparse} gives local separation of
+the critical values of $F$. More precisely take Hausdorff
+limits on the sphere after adjoining infinity. On a compact
+disc missing the limiting cycle set the separation is
+bounded below, so the limiting critical values there are
+finite. The union of the two limiting sets in the plane is
+therefore closed and countable.
+
+\paragraph{One isolated closest approach.}
+Now let $r'/r\to\infty$, with $|b_0|=r$. In the marking
+$E=B$ add $v=c$. At $b_1$ the cost need not be bounded.
+At all other points the sum of the costs tends to zero.
+Indeed $|c-b_1|=r^2=o(s_1)$ since $s_1\ge (r')^2-r^2$.
+Use \eqref{eq:puncturecost} for the subset $B\setminus\{b_1\}$
+of the marking, with $|c-b_j|\ge s_j/2$ for $j\ne1$.
+For the backward string from $b_0$ down to $b_1$ we never
+use $H_1^{-1}$. Thus for $1\le i<n$ the inverse branch
+$G_i$ of $f^{n-i}$ taking $b_0$ to $b_i$ is univalent on
+$B(b_0,c_4s_0)$ with image in $B(b_i,s_i/4)$. Set $G_0$
+equal to the identity and put
+\[
+        u_i=b_0G_i'(b_0),\qquad l_i=|u_i|,\qquad
+        T_i(w)=\frac{G_i(b_0+b_0 w)-b_i}{u_i}.
+\]
+Then $u_1=2b_0^2/\mu$ and $l_i/s_i=O(r/s_0)=o(1)$
+uniformly, by Cauchy's estimate. The $T_i$ converge to
+the identity on each fixed disc, uniformly in $i$, by
+normalized univalence on discs of radii tending to infinity.
+So do their inverses, by Rouch\'e.
+
+Pass to $\mu\to\xi$, $|\xi|=1$.
+In the coordinates $z=b_i+u_iw$ the return $F$ converges
+on compact subsets of the entire plane to
+\begin{equation}\label{eq:quadraticlimit}
+                     P(w)=\xi(w+w^2/2).
+\end{equation}
+Indeed from phase zero the first step has coordinate
+$\mu(w+w^2/2)$ at phase one, followed by $T_1^{-1}$ to
+phase zero. Starting instead at $i\ne0$, first apply
+$T_i^{-1}$ to reach phase zero. After the quadratic step
+the map from phase one to $i$ is $T_i\circ T_1^{-1}$,
+by the branch identities, first as germs then on each
+fixed disc for large indices. In particular bounded initial
+coordinates give bounded coordinates throughout a turn.
+
+\paragraph{A mass estimate from the multiplier derivative.}
+Suppose Theorem~\ref{thm:offone} fails. Pass to a sequence of stationary
+multipliers $\mu\to\xi$ with $|\xi|=1$, $|\xi-1|\ge d$.
+Indeed $c$ is a local
+coordinate off $\mu=1$ by \cite[Lemma 5.2]{Mil00}.
+Use Levin's identity \cite[(1)--(2)]{LevMult}, dividing
+by $\mu$. With the coefficient denoting the differential
+$Q(z)\,dz^2$ it gives
+\[
+ Q(z)=\sum_i\left(\frac{1}{(z-b_i)^2}
+       +\frac{F''(b_i)}{\mu(1-\mu)(z-b_i)}\right),\qquad
+        f_*Q(z)=\sum_{f(w)=z}\frac{Q(w)}{f'(w)^2}=Q(z).
+\]
+The last equality uses $\mu'(c)=0$. This differential
+is integrable at infinity: writing $Q(z)=a/z+b/z^2+O(z^{-3})$
+and adding the terms at $\pm\sqrt{z-c}$ gives
+$f_*Q(z)=b/(2z^2)+O(z^{-3})$, so $a=b=0$.
+Put $dM=|Q|\,dA$ and let $\nu$ be the nonnegative density
+$f_*M-M$ off $B$, extended with zero mass on $B$. Then
+\begin{equation}\label{eq:massdefect}
+                  \nu(\C)=2\pi\log|\mu|=o(1).
+\end{equation}
+Indeed integrate off discs of radius $\epsilon$ about $B$,
+subtracting the mass there from the mass of the preimage.
+At $b_i$ the corresponding deleted preimage has inner
+and outer radii $(\epsilon/|2b_i|)(1+O(\epsilon))$.
+The double pole contributes $2\pi\log|2b_i|$ to the
+difference and the locally integrable error contributes
+$o(1)$ as $\epsilon\downarrow0$ with $f$ fixed. All other
+deleted preimages have mass tending to zero. Sum and use
+monotone convergence.
+
+For a small closed disc $V$ missing $B$ take one or two
+univalent inverse branches of $F$ there. Let $V_j$ be the
+union of their images after $j$ backward steps, $V_0=V$.
+Since $f(V_{j+1})\subset V_j$ we have
+\begin{equation}\label{eq:masspull}
+                M(V_n)\le M(V)+\sum_{j=0}^{n-1}\nu(V_j).
+\end{equation}
+All the sets miss $B$ by forward invariance. Thus when the
+$V_j$ have bounded overlap the error is $o(1)$, even for
+unbounded $n$.
+
+Use the following units $a_i^*$ in the two cases:
+$s_i$ when $r'/r$ stays bounded, $u_i$ when it tends to
+infinity. Choose $i$ minimizing $|a_i^*|$, and pull back
+$Q$ by $w\mapsto b_i+a_i^*w$. The resulting poles are
+at least one apart eventually, the origin is a double pole
+of coefficient one and all simple coefficients are bounded.
+Indeed $|F''(b_j)|=O(1/|a_j^*|)$ by the uniform forward
+estimates or the quadratic limit. Pass to a limiting pole
+set $S$ by compactness on the sphere with infinity adjoined.
+After division by positive numbers $N\ge1$ the differentials
+have a subsequential limit $Q_*$, locally uniformly off $S$,
+meromorphic on the plane and not identically zero. To check
+this, remove the constant and linear Taylor terms at zero
+of every summand except the pole there. On $|w|\le R$ a
+summand at $e$ with $|e|>2R+1$ now contributes at most
+$C_R/|e|^3$. The number in a disc of radius $T\ge1$ is
+$O(T^2)$ by separation, so the tails are uniformly summable.
+Take $N$ the maximum of one and the moduli of the two
+total removed coefficients, and extract limits also for
+these coefficients divided by $N$ and the finitely many
+local coefficients on each compact set. If $N$ tends to
+infinity a nonzero affine function remains; otherwise the
+double pole at zero survives.
+
+In these units let the inverse fixing zero tend to $I$
+near zero, by normality and extraction. We have
+$I(0)=0$, $I'(0)=1/\xi$. On small test discs near but
+off zero the intermediate images are in disjoint discs
+of radii $s_j/4$ at the respective phases, by the partial
+inverse bounds in the first case and the forward bounds
+from the final inverse image in the second. Divide
+\eqref{eq:masspull} by $N$ and pass to the limit by
+change of variables on each such test disc. Shrinking the
+test disc to a point gives
+\[
+              |Q_*(I(w))I'(w)^2|\le |Q_*(w)|.
+\]
+The quotient of the two complex coefficients is meromorphic
+near zero with a removable singularity there and value of
+modulus one: if $Q_*$ has order $k$ the value is
+$\xi^{-k-2}$. The maximum principle gives
+\begin{equation}\label{eq:limitinvariance}
+                I^*Q_*=\alpha Q_*,\qquad |\alpha|=1
+\end{equation}
+as germs and hence along any analytic continuation.
+
+In the isolated case $S=\{0\}$ and $Q_*$ is rational by
+the Taylor subtraction. Equation~\eqref{eq:limitinvariance}
+would give $P^*Q_*=\alpha^{-1}Q_*$ for the polynomial in
+\eqref{eq:quadraticlimit}. If $Q_*(w)\sim A w^k$ at
+infinity, comparison of orders gives $2k+2=k$, hence
+$k=-2$. Comparison of leading coefficients would give
+$|\alpha^{-1}|=4$. This excludes the isolated case.
+
+\paragraph{An open lift of a large circle.}
+It remains to treat $r'/r=O(1)$. In the units $s_i=\min s_j$
+choose a circle about zero of large radius $A$ and a radial
+segment from a small positive radius to that circle, both
+missing the closed countable set obtained after
+\eqref{eq:newsparse}. This is possible by avoiding its
+countably many radii and directions. A fixed finite chain
+of discs along the path therefore misses the rescaled
+critical values of $F$ and the cycle for all late terms.
+Continue the inverse fixing zero along the segment, around
+the circle and back along the segment.
+
+The circle lift cannot close. If it did, its simple boundary
+would map once onto the circle. Its orientation must be
+positive by the argument principle applied to the polynomial,
+and the bounded interior would map conformally onto the
+disc. The inverse there agrees with the branch on the
+segment, by local uniqueness at the junction and then
+continuation inwards. Thus it fixes zero, contradicting
+the nearest fixed point argument at the end of
+Lemma~\ref{lem:nextvalue}. In particular at the initial
+point there are two distinct inverse branches, before and
+after continuation.
+
+Each partial inverse on the chain, after $k$ backward
+steps, is univalent in each disc. With target units $s_i$
+and image units $s_{i-k}$ about $b_{i-k}$, its values are
+bounded and its derivative modulus is bounded above and
+away from zero on smaller discs covering the path. Start
+with the estimates before Lemma~\ref{lem:nextvalue} and
+apply Koebe growth and distortion successively on the
+fixed chain, independently of $k$. In particular the full
+inverse has a subsequential limit along the chain, giving
+analytic continuation of $I$. The two final germs remain
+distinct: their images of a common small disc are disjoint
+by uniqueness for a polynomial inverse and each contains
+a disc of radius bounded below at the corresponding value.
+
+Choose a small closed test disc $V$ in the initial overlap
+where the two limiting branches avoid $S$, and $Q_*$ is
+finite and nonzero on $V$. Such a disc exists by discreteness
+and nonconstancy. To check overlap in \eqref{eq:masspull},
+use the estimates on a slightly larger disc still missing
+the cycle. Every point in $V_k$, in original coordinates,
+is within $C s_{i-k}$ of $b_{i-k}$, and its distance to
+$B$ is at least $c_5 s_{i-k}$ by Koebe quarter on the
+larger disc: the image misses $B$ by forward invariance.
+At a common point the indicated scales are thus comparable.
+The discs $B(b_{i-k},s_{i-k}/4)$ are disjoint, so area
+comparison bounds the number of such indices $0\le k<n$.
+Apply \eqref{eq:masspull} to both branches together and
+divide by $N$. By \eqref{eq:limitinvariance} each branch
+separately contributes $\int_V |Q_*|\,dA$ in the limit.
+Their disjoint images give twice this positive mass, whereas
+the right side tends to just one copy. This contradiction
+proves Theorem~\ref{thm:offone}.\hfill$\square$
+
+\input{ch_at_one}
+
+\subsection{From the cycle curve to the parameter plane}\label{ssec:chartplane}
+\begin{proposition}[From a section to a parameter chart, \stP{} using \stD{} inputs]\label{prop:centeromit}
+Let $H$ have period $n$, center $a_H$ and conformal radius
+$r_H$ there. There are absolute $0<\kappa<\rho/4$ and $C$
+such that the projection $\psi_H$ of the section in
+Theorem~\ref{thm:uniformdisc} satisfies
+\begin{equation}\label{eq:centeromit}
+     |\psi_H(w)-a_H|+|\psi_H'(w)|\le C r_H
+                        \qquad (|w|\le1+2\kappa).
+\end{equation}
+For satellite $H$ one also has $|\psi_H'(w)|\ge r_H/C$
+there, and $\psi_H$ is univalent on every $B(\zeta,\kappa)$
+with $|\zeta|=1$. For general $H$ the last two conclusions
+hold away from $1$, with constants depending on the distance
+excluded.
+\end{proposition}
+\begin{proof}
+At the center every other cycle of period $n$ has
+$\log|\mu|\ge\delta_1$ by Theorem~\ref{thm:finitepost},
+since the postcritical set consists of $n$ points and all
+other cycles repel. In the simply connected component $H$
+the other cycles continue holomorphically and repel
+throughout: all periodic points are simple and the one
+critical orbit is attracted to the distinguished cycle.
+Use the standard hyperbolic component facts in
+\cite[\S6]{Mil00}. In the multiplier coordinate of $H$
+the log moduli of the other cycles are positive harmonic
+functions. Harnack gives a lower bound $\delta_1/3$ on
+the half-disc. Fix $0<R<\min(1/4,\rho)$ with
+$\log(1+R)<\delta_1/3$.
+The section over $3/4<|w|<1+R$ cannot project into
+$\psi_H(\{|w|<1/2\})$: there the distinguished multiplier
+is too small and every other multiplier too large.
+
+By Koebe quarter the omitted set contains
+$B(a_H,r_H/8)$. On this annulus the functions
+\[
+                 g(z)=\frac{\psi_H(z)-a_H}{r_H}
+\]
+therefore have bounded reciprocals. On $\Dd$ the $g$ form
+a normal family by Koebe growth, with $|g'(0)|=1$. Extract
+limits there and of the reciprocals on the annulus. The
+latter limit is nonzero on the overlap, hence zero-free
+by Hurwitz. Thus the $g$ have nonconstant subsequential
+limits on $|w|<1+R$, proving \eqref{eq:centeromit} by
+Cauchy's inequality. By \cite[Lemma 5.2, including the
+satellite parabolic case]{Mil00}, $dc\ne0$ away from one
+and also at one on the satellite sheets. Hence the limit
+derivative is zero-free on the corresponding domain by
+Hurwitz. Compactness gives the derivative lower bound on
+$|w|\le1+R/2$ for satellites, and off any fixed neighbourhood
+of one in general. It also gives the stated univalence
+after decreasing the radius: two distinct arguments tending
+to the same point with equal images would have divided
+difference tending to a nonzero derivative.
+\end{proof}

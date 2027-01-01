@@ -1,0 +1,625 @@
+\section{Accesses down to a finite potential}\label{sec:centerpaths}
+Fix $p$ large and put $L=\log(10p)$. In this section every
+denominator up to and including $H$ is at most $p$. The
+period $n$ is unrestricted. We use depth $d=-\log_2 G_c$
+in the exterior, measured also in turns $d/n$. The aim is
+to work at a depth polynomial in $L$ in turns. At infinite
+depth one loses the holomorphic motion of the exterior.
+We separate the estimates that
+use the previous levels from an area argument at one center.
+
+\subsection{Time to resolve the immediate basins}
+At the center set $\Omega_s=\{G_c<2^{-s}\}$ and
+\[
+       a_i(s)=\log(\operatorname{rad}(\Omega_s,w_i)/r_i).
+\]
+These numbers are nonnegative since $\Omega_s$ contains
+the basins and is a disc. The return from $\Omega_{s+n}$
+into $\Omega_s$ at zero has first term of modulus $1/r_0$
+in degree two. For $i\ne0$ the partial return to zero
+has derivative of modulus $r_0/r_i$. Schwarz gives
+\begin{equation}\label{eq:depthhalf}
+         a_0(s+n)\le a_0(s)/2,\qquad
+         a_i(s+n-i)\le a_0(s)\quad (0<i<n).
+\end{equation}
+
+\begin{lemma}[Uniform delay, \stP{} using \stD{} inputs]\label{lem:delay}
+At every center of the chain,
+\[
+           a_i(s)\le L^C 2^{-s/n}\quad(s\ge C n\log L).
+\]
+\end{lemma}
+\begin{proof}
+Let $t_H$ be the first integer $t\ge4$ with $a_0(tn)\le\log 2$.
+For the main cardioid take $t=4$. We will prove
+$t_H\le 3t_A/4+C\log L$.
+
+On a component chart define $V_H(w)=z_n/w$, with value
+$1/(2A_2)$ at zero, by the fixed point equation and its
+derivative near the center. For the satellite $H$ over $A$
+of period $m$, on a fixed enlarged disc we claim
+\begin{equation}\label{eq:stepvalues}
+             k^{-C}\le |V_H(w)/z_m|\le C .
+\end{equation}
+The ratio has no zeros or poles by Corollary~\ref{cor:moveturns}.
+The logarithm of $1-z_n/z_m$ starting at zero omits
+$\pm2\pi i$ there. Schwarz--Pick and division by $w$ give
+the upper bound on a smaller enlarged disc. For the lower
+bound it suffices by Harnack applied to $\log|2Cz_m/V_H|$
+to test at one $w$ near $1$. Choose $u=\xi e^{-\epsilon/k^2}$
+with a small fixed $\epsilon>0$. The local identity of
+Lemma~\ref{lem:rootstrip} gives this parameter at
+$w=1+\epsilon+O(\epsilon^2)$ by uniform inversion of $Z$.
+In the critical basin of $A$ the critical modulus is
+$x=1-\Theta(1/k)$, with $x$ bounded away from zero.
+The points $z_m,z_n$ have internal moduli at most $x^2$.
+Their pseudohyperbolic distances from zero in that basin
+are between $(x-x^2)/(1-x^3)$ and
+$(x+x^2)/(1+x^3)\le1-c/k^2$. Koebe growth in a coordinate
+centered at the critical point gives $|z_n/z_m|\ge c/k^4$.
+This proves \eqref{eq:stepvalues}.
+
+At the center of $A$ take a point $y$ of depth $t_A m$
+nearest to zero. By quarter and the definition of $t_A$
+its distance is comparable to $r_0(A)$. Keep its exterior
+coordinate fixed on both charts. With $J=t_A+2$ it moves
+over $|w|<1+b/J^2$ and misses both zero and the first
+return on each chart, by Corollary~\ref{cor:moveturns}.
+On either chart, writing $g=y/V$ in its own coordinate $w$,
+we have $g\ne0,w$. As above $\log(1-w/g)$ bounds $1/g$
+on $|w|\le3/4$. Harnack on this subdisc for
+$\log|C g|$ with $C$ sufficiently large, then Schwarz--Pick
+for $g/w$ omitting $0,1$ along each radius from modulus
+$1/2$ to $1$, show that $1+|\log|g||$ at zero and at any
+unit point are comparable within a factor $C J^C$.
+Here in the thrice punctured sphere the ratio of
+$1+|\log|z||$ at distance $s$ is at most $C e^{Cs}$ by
+the cusp charts at zero and infinity, and the radial
+distance in the enlarged annulus is $O(1+\log J)$.
+
+Compare at the common root where $V_A=z_m/\xi$, and use
+\eqref{eq:stepvalues}. At the center of $H$ this gives
+$a_0(t_A m)\le C J^C\log(2k)$ by quarter, using the same
+point $y$ on the equipotential. By \eqref{eq:depthhalf},
+\[
+    t_H\le t_A/k+C(1+\log J+\log L)
+           \le 3t_A/4+C'\log L .
+\]
+Induction gives $t_H=O(\log L)$, and \eqref{eq:depthhalf}
+gives the result at all phases.
+\end{proof}
+
+\subsection{A metric for accesses}
+At a satellite center use the notation of
+Section~\ref{ssec:based}. Choose a nonzero periodic internal
+angle $\phi$ in $D_i$ and a ray of exterior angle $\theta$
+landing at its endpoint. An access at depth $d\ge0$ runs
+along this radius from modulus $1/2$ to the landing point,
+then out to depth $d$ on the external ray. Represent its
+homotopy class in $X$, fixing the endpoints, by paths
+avoiding $G_c>1$ and all open internal half-discs.
+Call these paths trimmed, and the infimum of their
+$X$-lengths the cost. These classes have finite cost:
+the indicated closed region has smooth boundary circles
+and the original path can be approximated there.
+
+Prepend a path from the vertex: go down the arm to modulus
+$1/2$, then turn by the representative $\hat\phi$ of $\phi$
+in $(-1/2,1/2)$ on this circle. Denote the end of the
+resulting lift from zero by $u$. Then
+\begin{equation}\label{eq:angularfan}
+                |u-\eta_i|\le C(1/k+1-|u|).
+\end{equation}
+Indeed the original path after leaving the arm meets no
+arm, so its lift stays between two consecutive arms, one of
+them the chosen arm. Follow the radius from $u$ out until
+it meets an arm or the circle. Now use
+Proposition~\ref{prop:armnet} at that point. In particular,
+for a single vertex and one access per basin, the directions
+of ends of deficit at most $1/k$ have bounded multiplicity
+on arcs of size $1/k$, by the lower gap bound.
+
+\begin{lemma}[One access per basin, \stP]\label{lem:oneaccess}
+Let $K\ge2$ and let $t$ be an integer at least
+$C_*(\log K+\log L)$, with $C_*$ sufficiently large.
+Choose one access in each basin at any depth $\ge tn$.
+Suppose its image access under $F^t$ (started again at
+modulus $1/2$) has cost $\le K$. For at least one of the
+chosen accesses,
+\begin{equation}\label{eq:oneaccess}
+                d_{\Dd}(0,u)\le\log k+C(t+\sqrt K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a=tn$, $\rho_t=2^{-2^{-t}}$. In $X_a$ use the lift
+$\gamma_i$ of a trimmed representative of length $\le2K$
+under $F^t$, starting at $x_i$ of angle $\phi_i$ and
+modulus $\rho_t$. It ends over the required exterior point
+by homotopy lifting. Prepend the path $\chi_i$ from the
+vertex as before, including now the internal radius to
+$x_i$. The lift of $\chi_i\gamma_i$ to the vertex disc ends
+at the prescribed $u_i$. Denote the open unit neighbourhood
+of $\gamma_i$ in $X_a$ by $N_i$.
+
+\emph{Separation in a larger disc.}
+For $\gamma_i$ and $F\gamma_i$ take the distance-two
+neighbourhoods in $X_{a-n}$. Under $f^{a-n}$ these map
+within distance two of trimmed paths in $X$: preimages of
+trimmed paths are trimmed by the potential and internal
+modulus formulas. Hence in these image neighbourhoods
+the potential is bounded and the internal moduli in the
+immediate basins are at least $e^{-C}$, by the height
+bound of Lemma~\ref{lem:centercusps} and Schwarz in the
+cusp charts. Thus the original neighbourhoods lie in
+$\Omega_s$, $s=3a/4$, and there the internal moduli, when
+defined, are at least $1-C2^{-t}$. On the distance-one
+neighbourhoods the metric of $\Omega_s$ is at most $C$
+times that of $X_{a-n}$: use a covering disc of hyperbolic
+radius one and Schwarz.
+
+Use disc coordinates $g_j$ on $\Omega_s$ at $w_j$ with
+$(g_j b_j^{-1})'(0)>0$. For either
+$\epsilon=2^{-t/4}$ or $\epsilon=2^{-t/40}$,
+\begin{equation}\label{eq:angularcontrol}
+      |g_j b_j^{-1}(b)-b|\le\epsilon\quad (|b|\le1-2\epsilon).
+\end{equation}
+Indeed $1-g_j b_j^{-1}(b)/b$ has nonnegative real part
+and value $O(L^C2^{-3t/4})$ at zero by Lemma~\ref{lem:delay}.
+Apply Schwarz--Pick into the half-plane, increasing $C_*$.
+Outside the internal disc of this radius we therefore have
+$|g_j|\ge1-3\epsilon$ by univalence. With the first
+$\epsilon$ the neighbourhoods above are at distance $\ge t/10$
+from all $w_j$ in $\Omega_s$.
+
+We use two facts at distance at least $R\ge1$ from a point
+of a hyperbolic disc. Polar angle about it changes at rate
+at most $1/\sinh R$ per unit length. A closed path at that
+distance from every $w_j$ and of length $<e^R$ is
+null-homotopic in $X$. To see the latter, approximate by
+a transverse polygon, allowing a small loss of distance,
+and split successively at double points. Each simple loop
+surrounding a mark would require length at least
+$2\pi\sinh(R-o(1))$. Each remaining simple loop contracts
+in the disc minus the marks, so the original loop contracts.
+
+\emph{Which lift on an overlap?}
+There is a section $s_i:N_i\to\Dd$ of $\pi_{\alpha_i}$
+obtained by lifting along $\chi_i$, along $\gamma_i$ to
+a chosen point and then by a path of length $<1$ to the
+argument. Any two choices give a loop of $\Omega_s$-length
+$O(K+1)$ after cancellation, at distance $\ge t/10$ from
+$W$, so this is well defined by the two facts. Short final
+extensions show that it is a local inverse.
+
+For $y\in N_i\cap N_j$, $i\ne j$, form a path $\gamma$ from
+$x_i$ to $x_j$ by joining the two choices at $y$. Both
+$\gamma$ and $F\gamma$ have length $O(K+1)$ in $\Omega_s$
+and stay at distance at least $t/10$ from $W$, by inclusion
+and the covering onto $X_{a-n}$. We show
+\[
+        \chi_i\gamma\chi_j^{-1}
+             \simeq F(\chi_i\gamma\chi_j^{-1})
+              \quad\hbox{in }X\quad\text{rel endpoints}.
+\]
+First $|\hat\phi_i|,|\hat\phi_j|\le e^{-t/20}$. In fact
+join $x_i$ to $Fx_i$ by $\gamma$, the two radii through
+$w_j$ in $D_j$, and $F\gamma$ backwards. The radii have
+length $O(t)$ in $\Omega_s$ by comparison with $D_j$ and
+miss the internal disc of $D_i$ in \eqref{eq:angularcontrol}.
+Consequently the $g_i$-angles at the ends agree modulo a
+turn up to $O((K+t)e^{-t/10})$. On the other hand they
+are the angles $\phi_i,2\phi_i$ up to
+$O(2^{-t/4}+t e^{-t/10})$, by \eqref{eq:angularcontrol}
+and continuing radially from $1-2\cdot2^{-t/4}$, at cost
+$O(t)$. This gives the claim, and exchange $i,j$.
+
+Now connect $x_i$ to $Fx_i$ within $D_i$ by moving radially
+to modulus $1-2\cdot2^{-t/40}$, turning by $\hat\phi_i$
+there and moving radially again; similarly for $j$.
+The arcs of rotation have bounded length by the small
+angles, the links have length $O(t)$ and remain at distance
+at least $t/80$ from every mark by the second choice in
+\eqref{eq:angularcontrol}. These links close $\gamma$ and
+the reverse of $F\gamma$ to a null loop by the two facts.
+Appending the link to $\chi_i$ gives the class of $F\chi_i$
+since both turns from the arm are $2\hat\phi_i$. This proves
+the homotopy. The path on the left is in $X_n$ (its image
+misses $W$), so applying the inverse lift $I$ to the lifted
+image shows that its lifted end is fixed by $I$. It must
+be zero. Hence $\alpha_i=\alpha_j$ and $s_i(y)=s_j(y)$.
+
+\emph{The area per end.}
+For a connected open $V\subset\Dd$ and a path of intrinsic
+hyperbolic length $b$ in $V$ between two points at ambient
+distance $D$ we use
+\begin{equation}\label{eq:slicearea}
+                      D^2\le C b\,\area_{\Dd}(V).
+\end{equation}
+Take coordinates along the joining geodesic and its
+perpendiculars, with metric $\cosh^2 y\,dx^2+dy^2$.
+Put $m(x)=\int_{V_x}\cosh y\,dy$. The intrinsic density
+relative to the ambient one is at least $c/m(x)$:
+for $m\ge1$ use inclusion; otherwise the interval on this
+perpendicular has length at most $m$ with both endpoints
+missing. Send one end to zero and the other to $r\le m$
+by an isometry; the metric of the plane punctured at
+$0,r$ has density at least $c/r$ on the intervening
+interval, by scaling and the two cusps. Thus
+$b\ge c\int_0^D dx/m(x)$ and Cauchy--Schwarz gives
+\eqref{eq:slicearea}.
+
+By Proposition~\ref{prop:armnet} and the punctured basin
+metric $d_{\Dd}(0,s_i(x_i))\le\log k+C(1+t)$.
+Suppose all $u_i$ have distance at least
+$\log k+C(1+t)+R$ from zero, $R\ge2$. Use the terminal
+portion of $s_i\gamma_i$ from the last distance $R-1$
+to $u_i$. In the component $V_i$ of
+$s_i(N_i)\cap B_{\Dd}(u_i,R)$ containing it, its length
+is $O(K)$: open unit balls in $X_a$ along it lift by
+$s_i$ into $V_i$ by contraction, so again use Schwarz on
+the covering disc of radius one. Thus
+$(R-1)^2\le CK\area_{\Dd}(V_i)$.
+At a common projected point the lifts agree by the overlap
+argument. From zero each such ball subtends half-angle
+with sine $\sinh R/\sinh d_{\Dd}(0,u_i)$, at most $c/k$
+with $c$ arbitrarily small by increasing $C$. Hence only
+boundedly many can contribute by \eqref{eq:angularfan}.
+Projection preserves area on each $V_i$, so their areas
+sum to $O(n)$. Taking $R=2+C'\sqrt K$ proves the lemma.
+\end{proof}
+
+\begin{proposition}[Shortening on a depth interval, \stP]\label{prop:costdrop}
+Suppose every access has cost at most $K\ge2$ on a real
+interval of depths measured in turns. With
+$t=\lceil C_*(\log K+\log L)\rceil$ the following hold
+on what remains after dropping the indicated number of
+turns from the lower end:
+\begin{enumerate}
+\item after $t+1$, \eqref{eq:oneaccess} holds for every
+access in $D_1$; for the others one may add $C\log(2k)$;
+\item after $2t+1$, all costs are at most $C(L+\sqrt K)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:oneaccess} to the first $n$ images
+of a single access, starting with itself. The selected
+bound pulls back by Schwarz through $I_j$, since a lift
+of the image with its prepended path gives the original
+lift if one uses the actual image of the prepended path.
+From $D_1$ there is no critical step. Else a crossing of
+$D_0$ changes the prepended path by a turn of at most one
+in absolute value and the change of modulus from $1/2$
+to $1/4$. The loop based at the vertex costs $O(\log(2k))$
+in displacement: go to the lift at modulus $1/2$ by the
+geodesic in its class, use the punctured basin, and return.
+This changes the lifted endpoint by a deck transformation;
+only the displacement of zero enters its distance estimate.
+
+At the earlier depth use the geodesic representative of
+the access alone in the universal disc, of length
+$O(L+t+\sqrt K)$ by the first assertion. Its heights at
+every cusp are $O(1+K)$. Indeed a trimmed representative
+of length at most $2K$ has bounded heights, hence horizontal
+span $O(K)$ in each normalized cusp plane. The geodesic
+between its ends stays below the larger endpoint height
+plus this span, by the semicircle formula. Consequently
+on this geodesic $G_c\le C(1+K)$ and all internal moduli
+are at least $\exp(-C(1+K))$ whenever defined. Pull back
+under $F^t$ from the prescribed internal radius. The result
+is trimmed by the power formulas, and the missing radial
+part costs at most $t\log2$. This gives the second bound.
+\end{proof}
+
+\subsection{Continuation of the access class}\label{ssec:basinbridge}
+We cross the root in internal half-plane coordinates. The
+path class must be controlled also relative to the points of
+the first $k$ returns of the shorter period. We give details
+since mere continuity of a landing point would not fix that
+class.
+
+Use $-1\le s\le1$, $r=(1-s^2)/(1+s^2)$, and parameters
+$\psi_A(r\xi)$ on the negative side, $\psi_H(r)$ on the
+positive side. Write $D_s^*$ for the Fatou component of
+zero. Off $s=0$ take a coordinate $b$ in the disc with the
+attracting point at zero and critical point on the positive
+radius, using the limit normalization at the centers.
+The first return in $D_s^*$ is
+\[
+    b\longmapsto \xi_s b\,\frac{r-b}{1-rb},\qquad
+         \xi_s=\begin{cases}\xi&s<0,\\1&s>0.\end{cases}
+\]
+Thus $b(0)=(1-|s|)/(1+|s|)$. Use
+\[
+     v=\frac{i(1-b)}{|s|(1+b)},\quad
+     \chi=\frac{v-i}{v+i},\qquad
+     \Phi_s:\Hp\to D_s^* \quad\text{inverse to }v .
+\]
+In the $v$ coordinate $F$ is $g_s$ with
+\begin{equation}\label{eq:basinlimit}
+    g_s\longrightarrow g(v)=v-1/v
+\end{equation}
+locally off zero as $s\to0$ for this fixed component.
+On the positive side $g_s=g/(1+s^2)$. On the negative
+side the first step uses the same formula before rotation;
+the other $k-1$ steps follow the rotations within $O_k(s^2)$
+in $b$, since the intermediate powers of $\xi$ stay away
+from one. Changing back to $v$ costs $O(1/|s|)$.
+
+\begin{lemma}[A common access through the root, \stP{} using \stD{} inputs]\label{lem:throughroot}
+An external ray landing at a nonzero periodic internal angle
+in the critical basin at the center of $H$ lands on
+$\partial D_s^*$ for all $s$. Its landing point $x_s$
+moves continuously. The maps $\Phi_s$ converge locally in
+$\Hp$ to a conformal bijection $\Phi_0$ onto $D_0^*$ with
+$\Phi_0(i)=0$, $F\Phi_0=\Phi_0 g$ at the root.
+Near $s=0$ one can end an internal path at $x_s$
+continuously through the root, in arbitrarily small fixed
+neighbourhoods in the $v$ plane of a finite nonzero real point.
+\end{lemma}
+\begin{proof}
+At the root the immediate parabolic components have period
+$n$ and return degree two. The petals at any vertex belong
+to different components: the eventual petal for $F$ is
+locally constant in a component, and all petals are in
+one cycle as in Lemma~\ref{lem:incident}. The components
+are simply connected by fullness. With the attracting end
+at infinity and critical point at $i$ the proper return
+on $\Hp$ has form $a(v-1/v)+b_*$, $a>0$, $b_*$ real,
+by reflection and the critical point equation. The distance
+between successive iterates tends to zero by comparison
+with a Fatou petal \cite[\S7]{Mil90}. Their imaginary
+parts have successive ratios $a(1+1/|v|^2)$, giving $a=1$.
+If $b_*\ne0$, linear escape in the real direction would
+make this product converge and the step distance stay
+positive. Hence $b_*=0$. Any limit of the uniformly bounded
+$\Phi_s$ maps $i,2i$ to $0,z_n$ at the root by
+\eqref{eq:basinlimit}; these points differ. Its open image
+lies in $D_0^*$ since every orbit there is bounded, by
+passing to the limit at each fixed time. Composing with
+the inverse of the parabolic chart gives a disc map with
+two fixed points, proving convergence.
+
+The landing point at the center has period $ln>n$ by
+Lemma~\ref{lem:incident}. The external angle has period
+at least $ln$ and cannot land on the parabolic cycle at
+the root: $F$ fixes every petal there and preserves the
+linear order of the finitely many rays between petals.
+Every other cycle repels. Thus the periodic landing theorem
+and a contracting inverse at the landing point give
+continuity throughout. Explicitly two successive late
+fundamental arcs stay in the inverse chart locally by
+continuity at positive potentials. The next arcs are
+determined by lifting from their common endpoints and
+converge uniformly. The period persists by simplicity.
+
+For $s>0$ we already have $x_s\in\partial D_s^*$ by motion.
+Its $v$ coordinate has period $l$ under $g_s$. On this real
+cycle some modulus is at most one since larger ones decrease.
+Using $v^2\le(1+s^2)^2g_s(v)^2+2$ backwards bounds the
+whole cycle for fixed $l$, then excludes zero as a limit.
+At a limiting point $v_*$ the local inverse of $g^l$
+fixing it contracts since $g'(v)=1+1/v^2$ on the real
+orbit. This branch persists across $s=0$, with real fixed
+point $v_s$ agreeing with the given coordinates by continuity
+and isolation for small $s>0$.
+
+In a real linearizing chart of the limiting inverse take a
+short segment from a point on the positive imaginary radius
+to its image under the varying branch, and concatenate its
+successive inverse images towards $v_s$ (successive
+applications of the contracting branch). This gives paths
+in the closed half-plane with only their endpoints real,
+varying continuously. At zero the path is a simple radius
+in the linearizing chart. Its image under $\Phi_0$ lands:
+the successive segments have bounded hyperbolic length
+in the basin by distortion, so Euclidean diameters tend
+to zero by quarter as they leave compact subsets. Their
+connected cluster set consists of fixed points of $F^l$
+and is a singleton. This landing point is not fixed by
+$F$. Otherwise two accesses, at $v_*,g(v_*)\ne v_*$,
+would coincide at landing. Join their disjoint simple
+tails by a crosscut. The Jordan interior on the image
+side is contained in $D_0^*$ by fullness and intersection
+with the basin. One side of the crosscut thus has no
+boundary values on the intervening interval other than
+the landing point: all cluster points lie on the Jordan
+curve and outside the basin. This contradicts reflection.
+The point therefore repels. Two late consecutive image
+segments stay in its contracting chart for small $|s|$
+by compact convergence; the rest follow by uniqueness
+of lifts. Their landing point agrees with $x_s$ first
+for $s>0$, then on both sides by simplicity. Continue
+inside $A$ by motion. This proves all assertions.
+\end{proof}
+
+Put $E=\{z_0,\ldots,z_{n-1}\}$ at these parameters,
+$s_-=10^{-3}/k^2$, $s_+=1/\sqrt3$. For $-s_-\le s<0$
+or $0<s\le s_+$ use the following path in $\C\setminus E$
+from $z_n$ to the exterior point of depth $d\ge0$. In
+$\chi$ go to $1/3$ by a segment, then to $-1/3$ by the
+upper semicircle, continue radially to $-1$ and on the unit
+circle to the access, avoiding the cut $b=\bar\xi$ on the
+negative side and $b=-1$ on the positive side. Finish by
+the exterior ray. The negative cut maps to
+$(1-r\xi)/(r-\xi)$, the boundary fixed point of the short
+return. The positive cut is fixed. Neither can be the
+access by its period.
+
+Indeed, for $s<0$ in this range the marks in $D_s^*$
+other than zero are $z_{jm}$ for $0<j<k$. Set
+$b_*=[(1-|s|)/(1+|s|)]^2$. Then
+\[
+    |b(z_{jm})-\xi^j b_*|\le 2k(j-1)s^2,\qquad 1\le j\le k .
+\]
+The first value is exact. At intermediate steps
+$|1-rb|\ge2/k$ by induction and $|1-\xi^j|\ge4/k$,
+so the step before rotation changes $b$ by at most
+$2ks^2$. Thus the other marks and the cut have
+$|1-\chi|\le 2k|s|$. Also $v(b_*)=2i/(1+s^2)$ and
+the error in $v$ after $k$ steps is at most $2k^2|s|$.
+Hence $|\chi(z_n)-1/3|\le1/50$. For positive $s$ the
+only mark in this basin is zero and
+$\chi(z_n)=(1-s^2)/(3+s^2)\in[1/5,1/3]$.
+These estimates verify avoidance. Both cuts approach
+$\chi=1$. For small $|s|$ replace the part from $-1/3$
+to the access by a connection inside the disc followed
+by the last path of Lemma~\ref{lem:throughroot}. Both
+paths lie in a common simply connected closed annular
+sector $1/4\le|\chi|\le1$, $|\arg\chi|\ge\epsilon$ for
+some $\epsilon>0$ depending on the access. No mark lies
+there. This gives a continuous continuation of the class
+through zero. The size of the interval on which this
+replacement is used will not enter a length bound.
+
+\subsection{A bound independent of the chain length}
+For a finite set $E$ write $\ell_E$ for length with
+density $1/\dist(z,E)$. We use the following two rules.
+First, a 3-quasiconformal homeomorphism of the plane
+carries a class of length $b$ for $\ell_E$ to one of
+length at most $C(1+b)$ for the new marks. Subdivide
+at small constant length and straighten each image chord
+inside a round disc of radius half the distance to the
+new marks. This is possible by uniform quasisymmetry,
+comparing with the preimage of a nearest mark. Secondly,
+if the marks and the two endpoints move holomorphically
+without collisions on a disc, the rule applies to any
+continuously followed class from its center to the
+half-disc. Extend the motion including infinity by
+\cite{Slo91}, and pull back to obtain the homotopy.
+Locally continuous representatives agreeing in class on
+overlaps suffice.
+
+Within one component we can instead carry all exterior
+points and the marks and use a moving internal radius
+from modulus $1/2$ to the landing point. Suppose just
+one mark lies in this basin, of modulus $\le1/3$ at both
+ends of a step. The same rule applies, up to an additive
+constant. In internal coordinates the induced maps of
+the closed disc form a compact family, since they carry
+a point of the closed third-disc into it. The image of
+the old radius and the new one agree at landing, stay
+uniformly away from the mark, and their difference has
+bounded argument change about that mark by uniform
+subdivision. Replace this difference by a bounded number
+of turns and connections in a compact subdisc away from
+the mark. This costs $O(1)$ by quarter: an unmarked disc
+of coordinate radius $r$ gives density at most $4/r$ in
+that coordinate. The closed basin minus the mark suffices
+for this homotopy.
+
+\begin{lemma}[Change of center, \stP{} using \stD{} inputs]\label{lem:accesschange}
+For an access at depth $d\ge n$ at the center of $H$, take
+$j\in[0,n)$ steps to the critical basin. At the center of
+$A$ its new exterior angle gives an access there at depth
+$d'=d-j$ if $A$ is satellite. If its cost there is at most
+$K$, then the original cost is bounded by
+\[
+                 C(2+k+d/m)^C \exp(C K).
+\]
+For $A$ the main cardioid use $K=0$.
+\end{lemma}
+\begin{proof}
+The $j$ steps avoid the critical step. The new angle
+at the preceding center has the required landing by
+Lemma~\ref{lem:throughroot}; its internal angle is nonzero
+and periodic by the exact period. A trimmed representative
+at the new phase at the center of $H$ pulls back with no
+increase of length, with the given class, by the covering
+$X_j\to X$. Thus work in the critical basin.
+
+At the center of $A$ the length in the distance metric
+for the attracting cycle is $O(e^{C K})$ for a suitable
+representative: starting at modulus $1/2$ the injectivity
+radius after length $b$ is at least $c e^{-b}$ by
+Lemma~\ref{lem:centercusps} and its deck estimate. Use
+quarter in a lifted embedded disc of that radius, reduced
+to at most one. For the cardioid the initial path is
+radial from modulus $1/2$ to at most $e$. Move within
+$A$ to $s=-s_-$ with the attracting cycle marked.
+Halving the remaining radial distance uses $O(1+\log k)$
+steps, with the internal correction just proved.
+
+At this parameter switch to $E$. Retract every punctured
+immediate basin radially to internal modulus at least
+$R=1-s_-/2$. All new marks have modulus at most $1-s_-$
+by the critical modulus formula. Retraction thus carries
+the entire old homotopy into their complement. The cost
+increases by at most $Cs_-^{-C}$. Indeed, inside $R$ the
+old element dominates $c s_-^3 |db|/|b|$ by Koebe
+distortion about the attracting point; after projection
+to $R$ use $8|db|/(s_-|b|)$ by quarter. Outside, a nearest
+new mark with basin coordinate $b'$ has a coordinate
+disc of radius $s_-/2$ mapping inside the retracted
+region. Thus its distance is at least $s_-|(b^{-1})'(b')|/8$,
+whereas its distance to the old central mark is at most
+$Cs_-^{-C}|(b^{-1})'(b')|$ by distortion.
+
+Prepend the path from $z_n$ just constructed, stopping
+at the first $b=R$ on its outward radius, then turn on
+that circle parallel to the prescribed boundary arc to
+reach the retracted start. This realizes the required
+class since the outer collar is free of marks. The central
+pieces have bounded cost in $\chi$ by the separation
+estimates. On the radial part towards $\chi=-1$ the other
+marks stay near $1$, and in $b$ the distance to the
+boundary is at least $s_-/2$; the pseudohyperbolic
+distances to the marks are bounded below. Quarter bounds
+the total additional cost by $C/s_-$.
+
+Use the two enlarged charts to go from $-s_-$ to $s_+$,
+with $N=k+\lceil d'/m\rceil+4$. By
+Corollary~\ref{cor:moveturns} the marks, $z_n$ and the
+exterior endpoint move without collisions up to enlargement
+$b_0/N^2$ for small absolute $b_0$, omitting the centers.
+The path stays away from the centers in multiplier
+coordinates. Thus $O(\log N)$ half-disc steps suffice,
+using smaller steps down to distance $b_0/(4N^2)$ from
+the unit circle and a disc about each unit point. The
+continued class has cost $\le C N^C e^{CK}$. At $s_+$
+it differs from the usual radius and exterior ray by a
+bounded correction inside the punctured basin, since the
+mark has $b=2-\sqrt3<1/3$ and the path in $\chi$ has
+bounded turn. Carry $E$ and the exterior to the center
+of $H$ in one step based there, with the internal
+correction. Retract away from internal half-discs as
+before, now with fixed radii. Also retract potentials above
+one to one; in reciprocal exterior coordinates this is the
+same radial estimate at infinity, using that $0\in E$,
+$|dz|/|z|\ge c|d\Phi|/|\Phi|$ at $|\Phi|\ge e$ for the
+exterior map $\Phi$ by distortion in $1/z$. The original
+access is fixed by both retractions. The hyperbolic
+density is at most twice the distance density, proving
+the bound.
+\end{proof}
+
+\begin{theorem}[Uniform depth for the accesses, \stP{} using \stD{} inputs]\label{thm:earlyaccess}
+At all centers under consideration every access costs
+$O(L)$ from $C_0 L$ turns on, with an absolute $C_0$.
+In $D_1$ at depths $\ge 2C_0 n L$ the lifted end has
+distance at most $\log k+C\sqrt L$ from zero and at most
+$C\sqrt L$ from the lifted arm between zero and modulus
+$1/2$ in internal coordinates.
+\end{theorem}
+\begin{proof}
+Use the bound $D L$ with $D$ so large that the cost drop
+in Proposition~\ref{prop:costdrop} is at most
+$\max(D L,K^{3/4})$ for $K>D L$. Fix $x\ge C_0 L$.
+Inductively the parent bound and
+Lemma~\ref{lem:accesschange} give cost at most
+$(10p(2+x))^{C(D)}$ throughout $[1+C_0 L/k,x]$ in
+turns. This includes the initial step from the cardioid.
+Iterate the drop down to $D L$. The discarded part has
+length at most $C'(D)(L+\log(2+x))$, by a geometric sum
+of logarithms. Since $k\ge2$, the starting depth is at most
+$1+x/2$. Choose $C_0$ large after $D$ so that
+$C'(D)(L+\log(2+x))<x/2-1$ for every $x\ge C_0L$.
+Thus $x$ survives, proving the induction.
+One more application gives the distance bound in $D_1$.
+Move the end radially inwards to deficit $1/k$ if necessary,
+at cost $O(1+\sqrt L)$. Compare there or at the original
+modulus with the arm using \eqref{eq:angularfan} and
+\eqref{eq:stolzarm}. If that modulus exceeds the range
+covered, use the end at internal modulus $1/2$ whose
+deficit is comparable to $1/k$. The disc distance in
+this comparison is bounded.
+\end{proof}

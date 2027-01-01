@@ -1,0 +1,14 @@
+{
+  "challenge_module": "NsChallenge",
+  "solution_module": "NsSolution",
+  "theorem_names": [
+    "mandelbrot_locallyConnected",
+    "strip_inequality",
+    "exists_nest_model"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

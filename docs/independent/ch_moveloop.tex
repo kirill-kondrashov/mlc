@@ -1,0 +1,585 @@
+\section{Moving a marked curve across the circle}\label{sec:moveloop}
+Fix $\zeta$ on the unit circle and $1/p\le\delta\le1$ with
+$|1-\zeta|\ge\delta$. Use the notation of
+Section~\ref{sec:centerloop} and put
+\[
+                   D_* = B+1/\delta.
+\]
+We want the width estimate with loss at most a power of
+$D_*$. In this section $W$ denotes the cycle of period
+$n$ on the section of $H$, also when it does not attract;
+$V$ is the vertex cycle. We distinguish between
+moving discs at the vertices and moving rays. Only the first
+motion will go around the puncture $1$ outside the unit disc.
+We use an averaged coordinate for the first motion. For the
+second we will mark the entire boundary and the finite
+critical values directly, including at the center.
+
+\subsection{A disc calculation}
+Write $D(a)=\{|z|<1-a/k\}$ also for a moving covering disc.
+Suppose that $M_j:D(A)\to\Dd$, $0\le j\le k$, fix zero,
+are the germs of successive powers of $M_1$, $M_0={\rm id}$,
+and
+\[
+  \epsilon=A/k,\quad A\ge1,\quad
+  \|M_k-{\rm id}\|_\infty\le\epsilon,\qquad
+  |M_1'(0)-\omega|\le C_2/k^2
+\]
+where $\omega$ is a primitive $k$-th root. Germs of
+powers suffice; no invariant domain is required in the
+hypotheses. Constants in the calculation can depend on $C_2$.
+
+\begin{lemma}[Averaging an almost periodic germ, \stP]\label{lem:meanpower}
+If $\epsilon L$ is sufficiently small and $d=1-|z|\ge C\epsilon L$,
+then
+\begin{align}
+   |M_j(z)-\omega^j z|&\le C\epsilon L |z|,\label{eq:mpnet}\\
+   |M_k(z)-M_k'(0)z|&\le C\epsilon^2 L |z|^2/d .
+                                                \label{eq:mperror}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $d\ge8\epsilon$, Schwarz gives
+$|M_j(z)|\le |z|/(1-\epsilon)$, so the complementary
+$M_{k-j}$ applies, with composition $M_k$ by continuation.
+Applying Schwarz also to $(M_k-{\rm id})/\epsilon$ gives
+\[
+          1-C\epsilon\le |M_j(z)/z|\le1+C\epsilon .
+\]
+The real part of $\log(M_j(z)/(M_j'(0)z))$ is therefore
+$O(\epsilon)$ on this disc. Normalize the logarithm to be
+zero at zero. Its derivative on $d\ge16\epsilon$ is
+$O(\epsilon/d)$ by the harmonic gradient estimate.
+Integrate radially to obtain \eqref{eq:mpnet}, since
+$|M_j'(0)-\omega^j|=O(1/k)$.
+
+Put $E=M_k-{\rm id}$, and use
+\[
+        Q(z)=\frac1k\sum_{j=0}^{k-1}\omega^{-j}M_j(z).
+\]
+Then $Q-z=O(\epsilon L)$ and, on $d\ge C\epsilon L$,
+\[
+   Q(z+E(z))-Q(z)
+          =\frac1k\sum_{j=0}^{k-1}\omega^{-j}E(M_j(z)).
+\]
+All compositions are defined there by the preceding bounds,
+and the identity holds first as germs. The left side is
+$E(z)+O(\epsilon^2L/d)$ by Cauchy. On the right replace
+$M_j(z)$ by $\omega^j z$ at the same expense, since
+$E'=O(\epsilon/d)$ along the joins. The resulting circular
+sum differs from the circular mean of $e^{-it}E(e^{it}z)$
+by at most $C\epsilon/(kd)$ by subdivision into $k$ equal
+arcs. That mean is $E'(0)z$. Inside $|z|\le1/2$ use the
+double zero of the difference for the remaining factor.
+\end{proof}
+
+\subsection{Transporting embedded discs}
+Work in an absolute enlarged disc of the section, punctured
+at $0,1$. By Theorem~\ref{thm:uniformdisc},
+Lemma~\ref{lem:rootstrip} and Corollary~\ref{cor:moveturns},
+the points of $W,V$ and $z_1,\ldots,z_n$ are distinct
+and move holomorphically with local labels. Here we decrease
+the enlargement once so that a repetition up to time $3n$
+is excluded. Use $X=\C\setminus W$ at the current parameter
+and a based covering $\pi_\alpha$ as before. Say the
+estimate at $A$ holds if the restrictions to $D(A)$
+embed at all vertices, with disjoint images missing
+$z_1,\ldots,z_n$, and
+\begin{equation}\label{eq:movedscale}
+                  |I(z)-z|\le A/k\quad(z\in D(A)).
+\end{equation}
+Here $I_j$ for $j\le n$ is the inverse lift taking the
+vertex back $j$ steps, $I=I_n$. Indeed the indicated
+domains miss all required critical values and the inverse
+branches avoid $W$ by invariance. Their composition identities
+hold as germs. At the center an absolute $A_c$ works for
+large $k$ by Lemmas~\ref{lem:radialmotion} and~\ref{lem:basedembed}.
+
+An elementary change of parameter is made over a holomorphic
+disc in the twice punctured domain, from its center to any
+point of its half-disc. We allow also an initial change on
+$w=r_*s$, $|s|<1$, from zero, where $r_*>0$ is an absolute
+small constant. Lift an extension of the motion of
+$W,V,\infty$ to the based discs, preserving their origins.
+Call the endpoint map $h$. We record two uniform facts:
+\begin{enumerate}
+\item Both $h,h^{-1}$ take pairs at distance $d$ to pairs
+at distance at most $C(1+d)$.
+\item The lifts from any two such extensions on the same
+parameter disc differ pointwise by bounded hyperbolic
+distance.
+\end{enumerate}
+Indeed the dilatations are at most three by \cite{Slo91}.
+For the first assertion use compactness after normalization
+on a ball of radius one, then subdivide. For the second,
+the relative map lifts from an isotopy fixing the marks,
+so it commutes with every deck map. The lift fixes the
+circle pointwise. To see density of the parabolic fixed
+points, a radius either ends in a lifted cusp or returns
+at arbitrarily large distances to the lift of a fixed
+compact core. In the latter case a sequence of translates
+of the origin tends to the end, within bounded distance of
+the radius. A subsequence of the translating automorphisms
+converges on the circle to this end except possibly at one
+point, by the disc formula. Apply to two different parabolic
+fixed points. The relative lift now has bounded displacement
+by compactness for maps of dilatation at most nine fixing
+the circle, after conjugating any test point to zero.
+Use the first assertion to return to the target disc.
+We use here the compactness and boundary extension theorems
+for normalized quasiconformal maps \cite{Ahl66}.
+
+\begin{lemma}[One change of parameter, \stP{} using \stD{} inputs]\label{lem:stepdisc}
+Suppose the estimate at $A\ge A_c$ holds at the start
+and $k\ge C L A$ with $C$ sufficiently large. For an
+absolute $Q_0$, with $b=Q_0 LA/k$, all lifts $h$ as
+above satisfy
+\begin{equation}\label{eq:motionring}
+             1-|h(z)|\asymp b\qquad (|z|=1-b).
+\end{equation}
+At the endpoint the estimate at $C_3 LA$ holds.
+\end{lemma}
+\begin{proof}
+First choose one extension carrying also $z_1,\ldots,z_n$.
+On the initial change these marks split from $W$; instead
+extend the motion of $W,V,\infty$ over the whole unit
+disc and restrict. The moved embedded regions still miss
+all the new marks. Indeed in the basins the internal
+moduli of these marks are at most $|w|$. By growth and
+quarter their distances from $w_i$ are at most
+$C|w|\dist(w_i,W\setminus\{w_i\})$. Normalize by $w_i$,
+the moving label nearest to it at the start and infinity.
+Uniform continuity of the inverse normalized maps puts the
+preimages of the new marks in $B(w_i,\epsilon_0\sigma_i)$
+at the start, with $\epsilon_0$ arbitrarily small by choice
+of $r_*$. This misses $D(A_c)$ downstairs: a circle of
+relative radius $t\le\epsilon_0$ has length at most
+$2\pi/\log(1/t)$ in $X$, and is essential, whereas
+Lemma~\ref{lem:basedembed} bounds injectivity from below.
+
+Write $h$ for the chosen lift. For each $j\le n$ lift
+the motion of the embedded regions under $f^j$, taking all
+inverse images. There is no branching; add $W,\infty$,
+which remain disjoint. The vertices are already among
+the inverse images. Extend this motion, and let $h_j$
+be its lift at the preceding vertex. With tildes for the
+new inverse branches we have
+\begin{equation}\label{eq:changesection}
+              \widetilde I_j h(z)=h_j I_j(z)
+                         \qquad(z\in D(A)).
+\end{equation}
+Here $\widetilde I_j$ is defined on $h(D(A))$, and the
+identity of lifts follows at the origins and by continuation.
+
+One point on one circle $|z|=1-b$ visits a net of all the
+circles under the $I_j$, $0\le j<n$. More precisely each
+circle point is within hyperbolic distance one of some
+image. To reach a prescribed vertex use first $j<m$
+steps. They change the modulus by $O(A/k)$, by Schwarz
+and the complementary map as in Lemma~\ref{lem:meanpower}.
+Then use that lemma at the new vertex with $M_i=I_{im}$,
+$\omega=\bar\xi$, using $|Z|\le C$ for the derivative.
+The angles of the rotations have mesh $2\pi/k$.
+Thus the Euclidean errors are $O(LA/k)$, small relative
+to $b$ on choosing $Q_0$ large.
+
+Take a point $z$ realizing the least image distance $s$
+from the origins over all these circles. This distance
+is large by the first uniform fact above. Every moved
+region contains the disc of radius $s$ in its based
+cover. Go one hyperbolic unit inwards from $h(z)$ to $v$.
+Schwarz on the disc of radius $s$ shows that
+$d_{\Dd}(0,\widetilde I_j v)\le s+C$:
+the quotient $\tanh((s-1)/2)/\tanh(s/2)$ has deficit
+comparable to $e^{-s}$. The point $h^{-1}(v)$ is at
+bounded distance from $z$, so their images by $I_j$
+are at bounded distance by Schwarz--Pick on $D(A)$;
+the entire joining ball stays a fixed distance from the
+edge there by choice of $Q_0$. Apply \eqref{eq:changesection},
+the two uniform facts and the net. Every image distance
+is between $s$ and $s+C$.
+
+The annulus from such an image circle to the unit circle
+has modulus comparable to $e^{-s}$ by concentric comparison,
+and to $b$ by quasiconformal distortion. This proves
+\eqref{eq:motionring}, also for other extensions. Finally
+put $j=n$ in \eqref{eq:changesection}. The old displacement
+on the circle is bounded in the disc metric, hence so is
+the new one. The Euclidean displacement is $O(b)$ on the
+image circle and throughout its interior by the maximum
+principle. This proves the last assertion because the
+interior contains $D(C_3 LA)$ for large $C_3$.
+\end{proof}
+
+The following consequence will be used both with variable
+$\delta$ and at a \emph{fixed} interior parameter. In the
+latter use there is no need for a uniform estimate over a
+punctured neighbourhood of one.
+
+\begin{proposition}[Disc and motion estimates, \stP{} using \stD{} inputs]\label{prop:inverseregion}
+Let
+\[
+ \Pi=\{w\in\Dd:|w-1|\ge\delta/4\}\ \cup\
+                  B(\zeta,c_3\delta^2)
+\]
+with $c_3$ sufficiently small. If $k\ge D_*^{C_4}$ then:
+\begin{enumerate}
+\item At each $w\in\Pi$ the estimate at some $A\le B^{C_5}$
+holds. On $D(a)$, $a\ge D_*^{C_5}$, one has
+\begin{equation}\label{eq:disccontract}
+                  |I(z)|\le(1-c_4\delta^2/k)|z|.
+\end{equation}
+\item For any elementary change starting there, and any
+$a\ge1$, both $h$ and $h^{-1}$ take $D((D_*a)^{C_5})$
+into $D(a)$ in the respective discs.
+\end{enumerate}
+Empty smaller discs impose no condition.
+\end{proposition}
+\begin{proof}
+From $r_*/2$ one reaches such $w$ outside $B(0,r_*/2)$
+by $O(1+\log L)$ elementary changes using universal
+coverings of the twice punctured domain. Indeed away
+from the punctures one works on a compact set; near
+one the density is at most that of a fixed punctured
+disc, whose radial integral down to $c\delta$ is
+$O(1+\log\log(4/\delta))$. The initial change suffices
+near zero. Thus it costs at most
+$A_c(C_3 L)^{C(1+\log L)}\le B^{C'}$ in the estimate of
+Lemma~\ref{lem:stepdisc}. Take $C_4$ sufficiently large.
+The argument at the puncture zero itself uses an initial
+change as specified above.
+
+On $\Pi$, $\Ree Z\ge c\delta^2$ by \eqref{eq:vertexdisc}
+and Cauchy across the last disc. Therefore
+$|I'(0)|\le1-c\delta^2/k$. With $d\ge a/k$ the error
+in \eqref{eq:mperror} is at most $CA^2 L|z|^2/(ak)$,
+which gives \eqref{eq:disccontract}. Finally, on the circle
+of \eqref{eq:motionring} and its image the distance from
+zero is $\log k+O(1+\log D_*)$. A point of $\partial D(a)$
+in either disc lies within $C(1+\log(D_*a))$ of the
+respective circle, by following its radius. Thus its image
+in the other disc has distance at least
+$\log k-C(1+\log(D_*a))$ from zero. Use separation in
+both directions, increasing $C_5$.
+\end{proof}
+
+\subsection{Excluding the critical orbit before the last change}
+For $w=r\zeta$, $0\le r<1$, we need an exclusion for
+arbitrarily many marks at the cost of only a logarithm
+of the radial margin. The reason is that each piece of
+a basin deep inside an embedded disc has $k$ disjoint
+images of comparable area in a slightly larger disc.
+
+\begin{lemma}[Basin thickness in the disc, \stP]\label{lem:basinthin}
+With $k\ge D_*^{C_4}$ as above, the images of $D(a)$
+miss all $z_j$, $j\ge0$, provided
+\[
+        D_*^{C_6}(1+\log(2/(1-r)))^2\le a<k .
+\]
+\end{lemma}
+\begin{proof}
+We use $A$ from Proposition~\ref{prop:inverseregion},
+with $a/A$ larger than any required absolute constant.
+The margin of $D(a/4)$ in $D(A)$ is at least
+$\log(a/(4A))$. No internal modulus $\le1/2$ in an
+immediate basin can occur there. Otherwise a circle of
+length at most $2\pi/\log 2$ based there in the punctured
+basin gives an essential loop inside the embedded disc.
+
+At a point of $D_i$ in the projection of $D(a/2)$, take a
+small fixed $D_i$-ball. Its lift lies in $D(a/4)$: in the
+ball the internal modulus stays above $1/4$, so the
+punctured basin metric is bounded by a constant times
+the basin metric, and the intervening margin is at least
+$\log 2$. Apply $I_{jm}$, $0\le j<k$, to the lift. The
+images are in $D(a/8)$ by Schwarz on $D(A)$. They project
+disjointly, for a common point would return from $D_i$
+to $D_i$ in a positive number of steps less than $n$.
+Their hyperbolic areas in the based disc dominate a fixed
+multiple of the original area. Indeed, the complementary
+lifts $I_{(k-j)m}$ have bounded hyperbolic derivative on
+$D(a/8)$ by Schwarz--Pick on $D(A)$, and the composition
+$I$ has derivative bounded below in the disc metric on
+$D(a/4)$, by \eqref{eq:movedscale} and Cauchy on a disc
+of radius $a/(8k)$. The branches and projections here
+are injective. The area of $D(a/8)$ is $O(k/a)$, hence
+the lifted ball has area $O(1/a)$. By submean on the
+squared derivative in centered disc coordinates this gives
+\begin{equation}\label{eq:basinthin}
+             \lambda_X\le C a^{-1/2}\lambda_{D_i}
+            \quad\text{on } D_i\cap\pi_\alpha(D(a/2)).
+\end{equation}
+Now each critical image has internal modulus at most
+$r/(1+\sqrt{1-r^2})$ in its basin, including zero.
+If it lay in the projection of $D(a)$, the radius from
+it to modulus $1/2$ would have basin length at most
+$C\log(2/(1-r))$ but would have to cross an $X$-distance
+of at least $\log 2$ before leaving the larger disc.
+This contradicts \eqref{eq:basinthin}.
+\end{proof}
+
+\subsection{Two consecutive arcs determine the tail}
+Let $N\ge l+10$ be large, $N\ge C/\delta$, and write
+\[
+     \epsilon=c_5/N^2,\quad w_*=(1-\epsilon/16)\zeta,\quad
+     T_*=D_*+1+\log N .
+\]
+Choose $c_5$ so that $B(\zeta,\epsilon)\subset\Pi$ and
+Corollary~\ref{cor:moveturns} applies with $4N$. In the
+unit disc and this last disc the two points $y_\pm(d)$
+of the prescribed exterior angles on $R_\pm$ exist for
+$0\le d\le(N+2)n$ and vary holomorphically. In the
+last disc they miss $z_j$, $j\le(l+1)n$, by potential.
+Inside the unit disc they miss these marks also at all
+greater depths by hyperbolicity.
+
+For an integer $s$ we seek an open simply connected
+neighbourhood $O$ of $\alpha$, avoiding $z_1,\ldots,z_n$,
+on which the inverse $g$ of $F$ fixing $\alpha$ is defined
+and sends $O$ into itself, with iterates tending to
+$\alpha$, and such that
+\begin{equation}\label{eq:twoarcs}
+ \begin{split}
+  & y_\pm(d)\in O\quad(sn\le d\le(s+2)n),\\
+  & g(y_\pm(d))=y_\pm(d+n)\quad(sn\le d\le(s+1)n).
+ \end{split}
+\end{equation}
+Then the inverse applied to the second arc gives the
+next arc whenever that arc is defined in the exterior
+coordinate. This follows by lifting from their common
+endpoint, and iterates as long as needed.
+
+\begin{proposition}[Entry with a margin, \stP{} using \stD{} inputs]\label{prop:entrymargin}
+There is an absolute $C_7$ such that if $T_*^{C_7}\le N$,
+one integer $s\le T_*^{C_7}$ works for all
+$|w-w_*|<\epsilon/4$ in \eqref{eq:twoarcs}, with
+neighbourhoods missing $z_j$ for $1\le j\le(l+1)n$.
+\end{proposition}
+\begin{proof}
+Move along the radius to $w_*$, first to $r_*\zeta/4$,
+then in discs about $r\zeta$ of radius $r_*(1-r)/8$,
+advancing by a quarter of this radius or less at the
+last step. Use $r_*<1/4$. These radii are at most $r/2$
+and $(1-r)/8$. Thus the discs miss zero and lie in $\Pi$:
+$|1-r\zeta|^2=(1-r)^2+r|1-\zeta|^2$ gives
+$|1-r\zeta|\ge\max(1-r,\delta/2)$, considering
+$r\le1/4$ and $r\ge1/4$ separately. Finish with the disc of
+radius $\epsilon/2$ at $w_*$. There are $O(1+\log N)$
+steps. In the following estimates each use of ``a power''
+means a fixed absolute power, independent of $N,p$.
+
+\emph{Large $k$.} Use the projected discs of
+Proposition~\ref{prop:inverseregion}. Put $a=D_*^{C_5}$
+and $a'=(D_*a)^{C_5}$, increasing the exponent if needed.
+If \eqref{eq:twoarcs} holds in the projection of $D(a')$
+at the start, it holds in the projection of $D(a)$ on
+the half-disc of the change. In fact move $W,V,\infty$
+and the arcs, using the interior motion or the truncated
+one. Inclusion follows from part 2 of the proposition.
+For the equation take a path in the smaller disc from
+the vertex to the argument of $g$. Its moved image stays
+in the larger disc. Lifting along it selects a continuous
+simple preimage, so the prescribed point one turn later,
+which is also a simple preimage, agrees throughout.
+At the end of the step $C\delta^{-2}a'$ further turns
+bring both arcs back into the projection of $D(a')$ by
+\eqref{eq:disccontract}, rounding up to an integer.
+These inclusions and turn counts use $a'<k/2$. At the
+center start with \eqref{eq:entrydepth}; the lift equation
+there follows from $u(d+n)=I(u(d))$.
+
+For the final step increase $a$ to the maximum of its
+old value and $D_*^{C_6}(1+\log(32/\epsilon))^2$, and
+form $a'$ as before and $a''=(D_*a')^{C_5}$. At $w_*$
+use $C\delta^{-2}a''$ more turns to reach $D(a'')$.
+Over the last half-disc the arcs then lie in the projected
+$D(a')$ and the inverse equation persists there. Move also
+the $(l+1)n$ marks in the same motion. Any of them in
+the projected $D(a')$ would have come from the projected
+$D(a)$ by the inverse inclusion, contrary to
+Lemma~\ref{lem:basinthin}. All required sizes are bounded
+by powers of $T_*$. Fix $E$ large enough that $k\ge T_*^E$
+ensures the hypotheses on $k$, including $k>2a''$.
+
+\emph{Smaller $k$.} For $k<T_*^E$ put
+$s_0=\min_{1\le i\le n}|z_i-\alpha|$ at the current
+parameter. On the disc of radius $s_0$ the inverse branch
+is univalent. Its derivative modulus at $\alpha$ is at
+most $1-c\delta^2/k$ on $\Pi$ by \eqref{eq:vertexdisc}.
+By growth, on the disc of radius $xs_0$, $x=c'\delta^2/k$
+with $c'$ small, distances to $\alpha$ contract by a
+factor at most $1-c\delta^2/(2k)$. The same holds with
+any smaller positive $s_0$.
+
+For the change use the ratios
+$\big(y_\pm(d)-\alpha\big)/(z_i-\alpha)$. These omit
+$0,1$ on the whole step, also the initial one. By the
+cusp estimate used in Lemma~\ref{lem:delay}, a starting
+modulus less than $x'=c''x^{C'}$ suffices for modulus
+less than $x$ on the half-disc. The branch equation
+persists as above using straight segments. At the center
+an absolute disc about zero in the based disc embeds by
+Proposition~\ref{prop:armnet}; there
+$|\pi_\alpha(u)-\alpha|\le C s_0|u|$ near zero by
+quarter and growth. Thus \eqref{eq:roundentry} starts
+the process in $O(L+k\log(2/x'))$ turns, using also the
+lift equation. Each step costs at most
+$C k\delta^{-2}\log(2/x')$ extra turns.
+
+At $w_*$ replace $s_0$ by the minimum over all the
+$(l+1)n$ marks. It drops by a factor of at most
+$C\epsilon^{-C}$, since each mark is at basin distance
+at most $C\log(2/\epsilon)$ from the first one in its
+basin, by the formula for internal moduli. The basin
+density is at least $1/(2|z-\alpha|)$ by quarter. The
+additional $O(k\delta^{-2}\log(2/\epsilon))$ turns and
+the same ratio argument with all the marks therefore
+suffice for the last change.
+
+The total turn count in either case is bounded by a
+power of $T_*$, since the number of steps is itself
+at most $C T_*$. Choose $C_7$ larger than that power;
+the arcs used are then all available at the stated depths.
+\end{proof}
+
+\subsection{A single motion of the marked boundary}
+\begin{theorem}[Width near a unit direction, \stP{} using \stD{} inputs]\label{thm:nearunitwidth}
+There is an absolute $C_8\ge1$ with the following
+property. Let $H$ be a satellite in a chain from the
+main cardioid with denominators at most $p$, and let
+$|1-\zeta|\ge\delta\ge1/p$, $|\zeta|=1$, $\delta\le1$.
+If $|w-\zeta|<D_*^{-C_8}$ and $\psi_H(w)$ is in the
+copy of $H$ off its root, the period-$n$ little filled
+set $K$ at the critical value satisfies
+\[
+                         W(K)\le D_*^{C_8}.
+\]
+\end{theorem}
+\begin{proof}
+Take $N=\lceil D_*^{2C_7+10}\rceil$. Then
+$T_*\le2D_*$ for $p$ large and Proposition~\ref{prop:entrymargin}
+applies. On $B(w_*,\epsilon/4)$ continue the rays below
+the two specified arcs by the branch $g$. Each new point
+depends holomorphically on $w$. Indeed lift the preceding
+arc from its assigned starting point, subdividing into
+finitely many local inverse charts near any one parameter.
+The lifts are unique, since the arcs stay in domains missing
+the critical values. This argument uses the existence of the
+domains at individual parameters, without any regularity of
+their boundaries in $w$. The new tails tend to the vertex
+by contraction. Their potentials follow from the equation
+for $G_c$. The two arcs at equal positive potential cannot
+intersect, since iteration would give an intersection on
+the original pair. At connected parameters these are the
+ordinary rays by uniqueness of lifting in the exterior.
+
+The two rays from the vertex to potential one and the
+original cap now move without collisions or intersections
+with the first $(l+1)n$ critical images throughout
+\[
+                  \mathcal U=\Dd\cup B(w_*,\epsilon/4).
+\]
+For the new tails use the exclusion in the proposition;
+at the vertex itself use the same exclusion. The motions
+agree on the overlap by the connected-parameter assertion.
+For each point of $F^{-l}\Gamma_0$ at the center, continue
+its image mark and solve the inverse equation. There are
+no critical values on the moving curve, so all preimages
+move separately on this simply connected domain. Mark also
+$z_1,\ldots,z_n,\infty$; the extra $n$ turns in the list
+of critical images ensure disjointness after pulling back.
+These $n$ points are distinct also at zero. In particular
+one need not move the cycle $W$ together with the marks
+which split from it at the center.
+
+Extend this holomorphic motion on $\mathcal U$ from zero
+by \cite{Slo91}. Its dilatation at $|w-\zeta|<\epsilon/16$
+is at most $C\epsilon^{-C}$: the hyperbolic distance
+from zero is $O(1+\log(1/\epsilon))$ by going first
+to $w_*$ inside the unit disc. The caps of $\Gamma_l$
+have height $2^{-ln}$, above the critical height throughout;
+their exterior labels therefore persist. At connected
+parameters the sides are the true labelled rays, by
+lifting from the ends of the caps. Proposition~\ref{prop:carrypiece}
+applies. Both $16/\epsilon$ and $B^C\epsilon^{-C}$ are
+bounded by fixed powers of $D_*$, as required.
+\end{proof}
+
+\subsection{Which records can still matter?}
+Use signed turns $t_i\in(-1/2,1/2]$ for the attachments
+in a chain from $M$; write $q_i$ for their reduced
+denominators. We use $N_i$ for the copies in this
+subsection. Let $p=q_j\ge\max_{i<j}q_i$,
+$k=q_{j-1}$, and let $H$ be the main component of
+$N_{j-1}$ with parent $A$. Denote its center conformal
+radius by $r_H$. The non-strict record convention also
+allows repetitions.
+
+\begin{theorem}[Two ranges of records, \stP{} using \stD{} inputs]\label{thm:tworanges}
+There is an absolute $\theta>0$ such that for large $p$
+and $j\ge2$ the continued multiplier $w$ of the parent
+cycle satisfies
+\begin{equation}\label{eq:tworanges}
+     k\le p^\theta\quad\text{or}\quad |t_j|\ge p^{-\theta}
+     \quad\Longrightarrow\quad
+       |w-e(t_j)|\le C p^{-3/4}\quad\text{on }N_j .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $M_*=C_8$, $b=1/(16M_*)$ and $\theta=b/(4M_*)$.
+Let $\zeta=e^{2\pi i t_j}$ and use the multiplier $w$
+of the marked $H$-cycle on $N_j$. Consider the component
+at the attachment of $|w-\zeta|\le p^{-1/4}$ in $N_j$.
+Its continuous lift starts on the section of $H$ and stays
+there by Theorem~\ref{thm:uniformdisc}, since the closed test
+disc lies over $|w|<1+\rho$ for large $p$. The entire $N_j$
+misses the roots of the copies of $H$ and of $A$ when proper,
+as checked for each ancestor in Section~\ref{ssec:recordexit}.
+We will obtain the stronger bound $|w-\zeta|\le Cp^{-3/4}$
+on that component. Away from the attachment
+\eqref{eq:bestphase} gives, using either of the two
+periods $n$ and $m=n/k$,
+\[
+ \min_{e^v=w/\zeta}|v|\le
+       \frac C p\min\{1+W(K_H),\, k(1+W(K_A))\}.
+\]
+Here use the critical value phases of those periods.
+
+If $|t_j|\ge p^{-b}$ take $\delta=p^{-b}$ at $H$ in
+Theorem~\ref{thm:nearunitwidth}. We have $|1-\zeta|\ge
+4|t_j|\ge\delta$. Since $D_*^{M_*}\le
+(2p^b)^{M_*}\le p^{1/8}$ for large $p$, the test radius
+$p^{-1/4}$ is less than $D_*^{-M_*}$. This gives
+$W(K_H)\le p^{1/8}$ throughout. Otherwise $k\le p^\theta$
+by hypothesis. Then $|w-1|\le8p^{-b}$, and at our
+parameters Lemma~\ref{lem:rootstrip} gives
+\[
+    c=\psi_A(u),\qquad |u-\xi|\le C p^{-b}/k^2,
+                     \qquad \xi=e^{2\pi i t_{j-1}} .
+\]
+If $A$ is the main cardioid, $W(K_A)=0$. Otherwise apply
+Theorem~\ref{thm:nearunitwidth} at $A$ with unit point
+$\xi$ and $\delta=1/k$, since
+$(B+k)^{M_*}\le p^{b/2}$ and $|1-\xi|\ge4/k$.
+This gives $k(1+W(K_A))\le 2p^{\theta+b/2}$.
+Both estimates imply the stronger bound by exponentiation.
+
+There is thus no exit, and the compact connectedness
+argument of Section~\ref{ssec:recordexit} gives the same
+bound on the entire copy.
+\end{proof}
+
+For the quantitative consequence, integrate \eqref{eq:centeromit}
+on this multiplier disc on the section of $H$. This gives
+$\diam N_j\le C r_H p^{-3/4}$. Since $r_H$ is bounded, a
+nontrivial intersection would require $k>p^\theta$ and
+$|t_j|<p^{-\theta}$ at every sufficiently large record.
+
+The remaining angular range is precisely where applying
+the width theorem at the \emph{exit direction} instead
+of the attachment would require an extra argument.
+At distance $s$ from one, \eqref{eq:rootstrip} puts us
+within $O(s^2)$ of the circle, whereas the available
+neighbourhood in Theorem~\ref{thm:nearunitwidth} may be
+much thinner. We next work in the entire strip between
+the two components.

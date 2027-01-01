@@ -1,0 +1,17 @@
+# Notes for agents and contributors
+
+* **MLC is proved (Jaswal on paper, Kurik in Lean), and the focus here is the necklace statement.** [KaarelKurik/mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) is a dependency; only `MlcUnconditional/` imports it.
+  The current state is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md). The work on Problems 4.3 and 4.4 is closed; the notes below on its plans are kept as they were.
+
+* The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`
+  and `docs/ci.md` for the layout, the build and the checks (`make build`, `make check`).
+* **Do not reinvent the wheel (the owner's rule of 2026-12-24, for all the work).** Before you prove something from scratch or formalize mathematics from a text, look whether a library has it: Tau Ceti (`.lake/packages/TauCeti/TauCeti`),
+  Mathlib (`.lake/packages/mathlib/Mathlib`), then other Lean repositories on GitHub. Search by name and by statement, use what is there, and do not duplicate it. Write in the plan of the series what you searched for and what you found.
+  The known overlaps are in [`ROADMAP.md`](ROADMAP.md), section "Tau Ceti and Mathlib: use what exists"; the other repositories in [`docs/plans/external_libraries.md`](docs/plans/external_libraries.md).
+* **Before you include an external repository**, check the licence, read the statements, and check with `#print axioms` that every theorem that is used depends only on `propext`, `Classical.choice`, `Quot.sound`: no `sorryAx`, no new axiom.
+* **What to do next is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md)**: the current plan, the next step and the stop rule. Read it first; if the owner only says "continue", do that step.
+  Rewrite it at the end of every session, and when a plan is finished, stopped or replaced. The current plan is named only there.
+* **Finished plans are in [`docs/plans/archive/`](docs/plans/archive/README.md).** Do not read them unless the question is about that work. The rules of an update of `Mlc/` (build, registration, report) are in the Rules section of
+  [`docs/plans/archive/lemma_t_tip_neg_two.md`](docs/plans/archive/lemma_t_tip_neg_two.md).
+* `ROADMAP.md` is long and mostly history: search in it, do not read it.
+* A commit with Lean sources must add a milestone to the progress report, or the hook refuses.
