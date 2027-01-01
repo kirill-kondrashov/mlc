@@ -1,12 +1,19 @@
 \section{Local connectivity at one parameter}
-\subsection{The result}
+\subsection{Our contribution: a two-point criterion}
+Manvir Jaswal proved MLC in~\cite{Jas26}. Our contribution is
+the reduction in~\eqref{eq:finitepair}. Instead of bounding
+the size of each copy by a conformal radius, we ask for one
+pair at infinitely many levels. One point lies on the boundary
+of the copy. The pair spans a fixed fraction of its diameter
+yet stays at bounded hyperbolic distance in the parameter
+domain~\eqref{eq:primitivetestdomain} or~\eqref{eq:satellitetestdomain}.
+The pair may change with the level. We obtain it from Jaswal's
+intermediate comparisons in Section~\ref{ssec:chartinputs}.
+
 Let $f_c(z)=z^2+c$ and $M=\{c\in\C:\sup_n|f_c^n(0)|<\infty\}$.
-Theorem~\ref{thm:direct} gives a proof of the local connectivity
-conjecture of Douady and Hubbard (MLC). We work at one $c\in M$
-at a time. Our goal at $c$ is a
-connected neighbourhood of $c$ inside each relatively open set
-containing it. A neighbourhood here need only contain a relatively
-open neighbourhood.
+At each $c\in M$ we seek a connected neighbourhood inside
+each relatively open set containing $c$. The neighbourhood
+itself need not be open.
 
 \subsection{The parameters that need an estimate}
 Yoccoz's theorem deals with the parameters that are not
@@ -17,31 +24,23 @@ are primitive, or a finite prefix is followed by satellite
 attachments with unbounded denominators.
 
 \subsection{One pair suffices}
-Suppose the intersection of the copies is nontrivial.
-Its boundary contains infinitely many points of $\partial M$.
-We seek two of them at bounded hyperbolic distance in
-parameter domains that eventually omit each fixed exterior
-parameter. Along such a subsequence Harnack's inequality
-forces the two parameters
-to coincide (Lemma~\ref{lem:onepairparameter}).
+The domains eventually omit each fixed point outside $M$.
+Harnack's inequality then forces the pair's Euclidean separation
+to vanish (Lemma~\ref{lem:onepairparameter}), so the copies shrink.
 
 \subsection{Finding the pair}
 At primitive levels a finite cover in the straightened
 coordinate gives a repeated pair by the pigeonhole principle.
 For a satellite tail we straighten the prefix once and use
-the multiplier of the parent at strict records. Neither
-argument requires a comparison of diameters with conformal
-radii or a divergent sum. Section~\ref{ssec:finitepair}
-specifies how much of the comparison suffices at finite levels.
+the multiplier of the parent at strict records.
+Proposition~\ref{prop:rapidrecordpair} and Corollary~\ref{cor:rapidprefix}
+give two satellite cases directly from Levin's results.
 
 \subsection{Proof status}\label{ssec:status}
-We mark a paper proof here by \stP{} and a cited input by
-\stD{}. Theorem~\ref{thm:direct} uses the cited comparisons in
-Section~\ref{ssec:chartinputs}. Its proof ends before the
-appendices. Theorem~\ref{thm:citedmlc} gives a separate proof
-from size estimates. Neither proof assumes MLC, the necklace
-statement or the proposed replacement arguments in the
-appendices. Appendix~\ref{app:lean} distinguishes
+Theorem~\ref{thm:direct} is a paper proof \stP{} using cited
+inputs \stD{} in Section~\ref{ssec:chartinputs}. It uses neither
+the necklace statement nor the appendices.
+Appendix~\ref{app:lean} distinguishes
 the author's checks of expert replies from independent review
 and Lean verification.
 

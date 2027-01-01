@@ -2,7 +2,9 @@
 
 **Branch `necklace_unification`** (not merged into `main`; the owner decides when). Work there.
 
-## Two-point paper proof, version 178 (2027-01-01)
+## Two-point paper proof, version 179 (2027-01-01)
+
+**Contribution.** The abstract and §1.1 now distinguish our two-point reduction (3.4) from Jaswal's earlier proof of MLC and his cited chart results. Editorial revision only. The mathematics and the expert question from v178 are unchanged.
 
 **Current decision.** Preserve MLC [P] with explicit [D] inputs while reducing the dependence on Manvir Jaswal. The [preprint](../independent/main.pdf), §§1–4 (pp. 1–6), ends its main argument in [Theorem 4.1](../independent/ch_conclusion.tex). If the nested intersection had positive diameter, [§§3.2–3.3](../independent/ch_pair.tex) would give two distinct boundary points at bounded hyperbolic distance in domains eventually omitting every fixed exterior parameter. [Lemma 2.3](../independent/ch_sizes.tex) rules this out by Harnack. Lemmas 2.4–2.5 return to local connectivity. No appendix, size theorem, divergent sum or necklace statement is needed. Neither paper argument has had independent review or Lean verification.
 
