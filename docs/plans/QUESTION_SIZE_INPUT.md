@@ -1,6 +1,6 @@
 # Вопрос эксперту: две точки на спутниковых рекордах
 
-**Можно ли без результатов Ясвала доказать (3.4) из §3.4 для спутниковых цепочек с обоими пределами (B.3)?** Достаточно одной пары на бесконечной подпоследовательности. В [препринте v178](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf), с. 3–6, теорема 4.1 выводит локальную связность множества Мандельброта (MLC) через две точки. Хотим заменить только спутниковую часть §3.1, формулу (3.1). Примитивный случай пока оставляем в стороне.
+**Можно ли без результатов Ясвала доказать (3.4) из §3.4 для спутниковых цепочек с обоими пределами (B.3)?** Достаточно одной пары на бесконечной подпоследовательности. В [препринте v178](https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf), с. 3–6, теорема 4.1 выводит локальную связность множества Мандельброта (MLC) через две точки. Хотим заменить только спутниковую часть §3.1, формулу (3.1). Примитивный случай пока оставляем в стороне.
 
 ## Точная задача
 
@@ -43,7 +43,7 @@ $$
 2. Области $U_j$ лежат в $B(0,8)$. Каждый фиксированный $b\notin M$ со временем исключается: для некоторого $\lambda_b>1$ все решения $f_b^n(z)=z$ удовлетворяют $|(f_b^n)'(z)|\ge\lambda_b^n$, а $\beta_j/n\to0$. Доказательство в §3.3.
 3. Так как $\partial N_j\subset\partial M$, по лемме 2.3 второе неравенство в (3.4) даёт $|x_j-y_j|\to0$. Первое влечёт $D_j\to0$ по подпоследовательности, затем по всей цепочке. Леммы 2.4–2.5 возвращают локальную связность в исходной плоскости после одной фиксированной настройки.
 
-**Откуда взялись пределы.** Положим $k=q_{j-1}$, $m=n/k$, $h=p t_j$, $a=k t_{j-1}$. В [предложении B.4 и следствии B.5](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/app_routes.tex) из [теорем 3(b) и 4 Левина](https://arxiv.org/pdf/0710.4406v4) получено (3.4) с $\eta=1$ и $L=2\log 3$ при любом из условий
+**Откуда взялись пределы.** Положим $k=q_{j-1}$, $m=n/k$, $h=p t_j$, $a=k t_{j-1}$. В [предложении B.4 и следствии B.5](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/app_routes.tex) из [теорем 3(b) и 4 Левина](https://arxiv.org/pdf/0710.4406v4) получено (3.4) с $\eta=1$ и $L=2\log 3$ при любом из условий
 
 $$
 |h|\ge C4^n \qquad\text{или}\qquad p\ge C(n+|h|)\max\{n,4^m/(n|a|)\}
@@ -63,6 +63,6 @@ $$
 
 ## Материалы
 
-- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf) · [прямой PDF](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/main.pdf). Версия 178: [§2, леммы 2.3–2.5](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch_sizes.tex), [§3, формулы (3.3)–(3.4)](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch_pair.tex), [§4, теорема 4.1](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch_conclusion.tex).
-- [Приложение H, следствие H.6](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/app_satellite.tex) использует тот же порог на поверхности циклов. Здесь расстояние измеряется после проекции. [Отдельное доказательство B.1](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/independent/ch_jaswal.tex) через размеры копий не входит в задачу.
-- [Отчёт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/mlc_progress.pdf) · [прямой PDF](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.pdf) · [исходник](https://raw.githubusercontent.com/kirill-kondrashov/mlc/necklace_unification/docs/mlc_progress.tex). См. аннотацию о бумажном доказательстве; часть I описывает архивную формализацию.
+- [Препринт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf) · [прямой PDF](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/main.pdf). Версия 178: [§2, леммы 2.3–2.5](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/ch_sizes.tex), [§3, формулы (3.3)–(3.4)](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/ch_pair.tex), [§4, теорема 4.1](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/ch_conclusion.tex).
+- [Приложение H, следствие H.6](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/app_satellite.tex) использует тот же порог на поверхности циклов. Здесь расстояние измеряется после проекции. [Отдельное доказательство B.1](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/independent/ch_jaswal.tex) через размеры копий не входит в задачу.
+- [Отчёт на GitHub](https://github.com/kirill-kondrashov/mlc/blob/main/docs/mlc_progress.pdf) · [прямой PDF](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/mlc_progress.pdf) · [исходник](https://raw.githubusercontent.com/kirill-kondrashov/mlc/main/docs/mlc_progress.tex). См. аннотацию о бумажном доказательстве; часть I описывает архивную формализацию.

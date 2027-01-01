@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HERE = "https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/"
+HERE = "https://github.com/kirill-kondrashov/mlc/blob/main/"
 KURIK = "https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/"
 
 N = "MLC.Necklace."

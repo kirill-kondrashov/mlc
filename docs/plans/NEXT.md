@@ -1,6 +1,6 @@
 # What to do next
 
-**Branch `main`** (version 180 merged by a squash merge on 2027-01-01; the branch `necklace_unification` is kept on GitHub for its history). Start new work on a new branch. Working paper v180 on Zenodo: [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872); a later version goes in as "New version" of that record.
+**Branch `main`** (version 180 merged by a squash merge on 2027-01-01; the branch `necklace_unification` was deleted, its history is the tag `archive/necklace_unification-2027-01`). Start new work on a new branch. Working paper v180 on Zenodo: [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872); a later version goes in as "New version" of that record.
 
 ## Two-point paper proof, version 180 (2027-01-01)
 
