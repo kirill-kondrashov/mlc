@@ -1,22 +1,23 @@
 \section{Proof status and scope of review}\label{app:lean}
-Theorem~\ref{thm:direct} deduces MLC from a comparison of two
-parameters. The chart inputs in Section~\ref{ssec:chartinputs}
-come from cited preprints. Theorem~\ref{thm:citedmlc} instead
-uses the size estimates in those preprints. Neither deduction
-depends on the proposed replacements in Appendices
-\ref{sec:primitivecharge}--\ref{sec:marked} and
-\ref{sec:satellite}--\ref{sec:barrier}. We retain the citations
-until the replacements have been checked. In these two groups
-of appendices the status \stProposed{} applies to the entire
-argument, including steps with individual paper proofs.
-Uses of those proposals elsewhere are conditional.
+Theorem~\ref{thm:direct} (ending on page~\pageref{end:direct})
+deduces MLC from a comparison of two parameters. In
+Section~\ref{ssec:chartinputs} the primitive comparison is
+cited from~\cite{JasP}. For the satellite comparison we use
+Theorems~\ref{thm:uniformdisc}, \ref{thm:tworanges}
+and~\ref{thm:smallrecord}. Section~\ref{ssec:chartalternatives}
+also gives the earlier route using~\cite{JasS}.
+Theorem~\ref{thm:citedmlc} separately uses cited size estimates.
+Neither deduction uses the proposed primitive replacement in
+Appendices~\ref{sec:primitivecharge}--\ref{sec:marked}. The mark
+\stProposed{} applies to that entire argument, including uses
+of it elsewhere. The goal of independence remains open.
 
 \begin{center}
 \begin{tabular}{@{}lp{0.82\textwidth}@{}}
 \toprule
 \stP & Paper proof here, with any external inputs indicated.\\
 \stD & Result used from a cited source, including a preprint.\\
-\stL & Formalized in our active Lean library with the three standard axioms.\\
+\stL & Formalized in Lean with the three standard axioms, in our active library or in the project \texttt{palomar}.\\
 \stProposed & Proposed replacement pending verification, unused in either proof.\\
 \bottomrule
 \end{tabular}
@@ -24,6 +25,21 @@ Uses of those proposals elsewhere are conditional.
 The marks refer to the statements with their stated hypotheses.
 
 The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
+
+The two-point core of Theorem~\ref{thm:direct} is formalized in the
+standalone project \texttt{palomar} of~\cite{Kon26}, prepared for
+automatic verification in the Palomar registry. It uses only Mathlib and
+the Lean module system. The file \texttt{Challenge.lean} states, with
+Mathlib alone, Harnack's inequality on the unit disc,
+Lemma~\ref{lem:onepairparameter} and criterion~\eqref{eq:finitepair}
+for maps of the unit disc, the properties of the test
+domains~\eqref{eq:primitivetestdomain} and the criterion for $M$ with
+these domains. The file \texttt{Solution.lean} proves them. The tool
+Comparator checks the pair with the Lean kernel and the independent
+kernels NanoDa and con-ron. The formal criterion needs only
+$x_j\in\partial M$ and omits $y_j\in M$. The reduction from $U_j$ to the
+unit disc, the chart comparisons of Section~\ref{ssec:chartinputs} and
+the existence of the pairs~\eqref{eq:finitepair} are not formalized.
 \begingroup
 \small
 \let\vss\vfil
@@ -34,13 +50,18 @@ Part & State & Files or proof status\\
 \endhead
 Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods, attachments and connected neighbourhoods, using \stD{} inputs.\\
 Lemma~\ref{lem:onepairparameter} & \stP & Harnack comparison with eventual omission of each fixed exterior parameter.\\
-Section~\ref{ssec:chartinputs} & \stD & Uniform neighbourhoods for primitive tuning and a multiplier chart at satellite records.\\
-Section~\ref{ssec:finitepair} & \stP & A separated pair at infinitely many levels suffices. Its existence follows here from Section~\ref{ssec:chartinputs}.\\
-Theorem~\ref{thm:direct} & \stP & Two boundary points, using Section~\ref{ssec:chartinputs}, Yoccoz and Dudko--Lyubich.\\
+\quad on the unit disc & \stL & \texttt{palomar}: \texttt{Harnack}, \texttt{OnePair}\\
+Test domains~\eqref{eq:primitivetestdomain} & \stL & \texttt{palomar}: \texttt{Mandelbrot}, \texttt{Criterion}. Inclusion of $M$, bound $|c|<8$, omission of each $b\notin M$.\\
+Section~\ref{ssec:chartinputs}, primitive & \stD & Uniform tuning neighbourhoods from \cite[v3, (8.2) and Corollary 9.2]{JasP}.\\
+Section~\ref{ssec:chartinputs}, satellite & \stP & The whole child in a half disc in multiplier coordinates, at every sufficiently large strict record.\\
+Section~\ref{ssec:finitepair} & \stP & One pair per selected level suffices for shrinking. The constants in \eqref{eq:finitepair} may depend on the nest.\\
+\quad on the unit disc & \stL & \texttt{palomar}: \texttt{OnePair}, \texttt{Criterion}, for any set and for $M$ with the domains~\eqref{eq:primitivetestdomain}\\
+Theorem~\ref{thm:direct} & \stP & Yoccoz, Dudko--Lyubich and the two-point criterion, verified in Sections~\ref{ssec:primitivepair}--\ref{ssec:satellitepair} using Section~\ref{ssec:chartinputs}.\\
 Theorem~\ref{thm:citedmlc} & \stP & Separate proof from three \stD{} size estimates. The sums in Corollary~\ref{cor:sizesums} are consequences.\\
 Proposition~\ref{prop:rapidrecordpair}, Corollary~\ref{cor:rapidprefix} & \stP & Two ranges of satellite records and a fixed straightening using Levin's local extensions instead of Section~\ref{ssec:chartinputs}.\\
+Proposition~\ref{prop:partialdisc} & \stP & Size of the component through the attachment if the copy exits the half disc.\\
 Primitive copies, Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} & \stProposed & Short walks and marked returns for Proposition~\ref{prop:markedschwarz}.\\
-Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stProposed & Multiplier discs, transport of a loop and the auxiliary ray for Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord}.\\
+Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stP & Multiplier discs, transport of a loop and the auxiliary ray. The proof uses classical \stD{} inputs and the wake argument of Lemma~\ref{lem:attachment}.\\
 Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
 Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
 Area tests, Appendix~\ref{app:sizes} & \stP & Alternative conditional argument through fibers, Theorem~\ref{thm:twosizes}.\\
@@ -146,10 +167,12 @@ The author directs the research. Earlier work on the manuscript
 and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
 The author currently uses GitHub Copilot to develop and check
 arguments, prepare questions for an expert, examine the replies
-and revise the manuscript. In this revision Copilot helped
-compare the statements and hypotheses of the cited theorems,
-draft the two-point proof and separate the cited chart
-inputs from the proposed replacements. It also assisted with the short walks, hybrid
+and revise the manuscript. Copilot helped compare statements
+and hypotheses in the sources and draft the two-point proof.
+It helped check the implications of the reply on version 178
+(see the \hyperref[sec:thanks]{Acknowledgements}) and revise
+Section~\ref{ssec:chartinputs} and Proposition~\ref{prop:partialdisc}.
+It also assisted with the short walks, hybrid
 equations, multiplier charts, transport of a loop and
 localization of an auxiliary ray in the appendices.
 The author also checks the expert's replies personally. The
@@ -159,11 +182,12 @@ Appendix~\ref{app:lifts} draw on the reply concerning version 171.
 These checks concern individual arguments. They do not constitute
 independent review of the manuscript as a whole. Lean verification
 applies to the results marked \stL{}. The arguments marked \stP{}
-remain to be formalized. The direct proof and the proposed
-replacements have not been independently reviewed here.
-Checking the inputs in Sections~\ref{ssec:chartinputs}
-and~\ref{ssec:quoted} does
-not verify the proofs in the cited preprints.
+remain to be formalized. Copilot wrote the Lean proofs of the
+project \texttt{palomar}. Its statements in \texttt{Challenge.lean} are short and are meant to be read by the referee. For the satellite argument,
+Section~\ref{ssec:chartalternatives} distinguishes the method
+from the results used as premises. Checking the statements
+used in Sections~\ref{ssec:chartinputs} and~\ref{ssec:quoted}
+does not verify the proofs in the cited preprints.
 The finite comparisons in \cite{Red26} are cited preprint
 results, not independently verified here. The parabolic passage in
 Theorem~\ref{thm:phaseprofile} and its use in

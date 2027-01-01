@@ -1,4 +1,4 @@
-\section{A second proof of MLC and a guide to the appendices}\label{app:routes}
+\section{A proof from cited sizes and a guide to the appendices}\label{app:routes}
 \input{ch_jaswal}
 
 \subsection{Two-point comparison from Levin's local extensions}\label{ssec:localrecordpair}
@@ -99,34 +99,131 @@ Only this conclusion is transferred back, by uniform
 continuity of the fixed tuning as in Lemma~\ref{lem:fixedprefix}.
 \end{proof}
 
+\subsection{What a single attachment disc controls}\label{ssec:partialdisc}
+Use the notation of Section~\ref{ssec:satellitepair}. Write
+$a_j$ for the attachment, $\xi=w(a_j)$ and $D_j=\diam N_j$.
+Here the radius need not be uniform.
+
+\begin{proposition}[The component at the attachment, \stP]\label{prop:partialdisc}
+Suppose $\psi_H$ extends holomorphically to $O=B(\xi,R_j)$,
+$0<R_j<1$. Let $Q_j$ be the component of $a_j$ in
+$N_j\cap\{|w-\xi|\le R_j/2\}$. Then
+\[
+ \dist_{U_j}(a_j,y)\le\log3\quad(y\in Q_j).
+\]
+Along any sequence of such records, $\diam Q_j\to0$.
+If $Q_j\ne N_j$, some $y_j\in Q_j$ has $|w(y_j)-\xi|=R_j/2$.
+When the extension is univalent, at such an exit, with
+$s=R_j|\psi_H'(\xi)|$, one has
+\[
+       2s/9\le |y_j-a_j|\le\diam Q_j\le4s .
+\]
+\end{proposition}
+\begin{proof}
+The local comparison of Section~\ref{ssec:satellitepair} applies
+to $Q_j$. Schwarz--Pick from the centre gives the distance bound.
+Apply Lemma~\ref{lem:onepairparameter} to the inclusion of $U_j$,
+the root $a_j\in\partial M$ and a farthest point of $Q_j$.
+Twice their separation bounds $\diam Q_j$. Existence of the
+exit follows by the compact sublevel argument of
+Section~\ref{ssec:recordexit}, applied to $|w-\xi|$.
+Finally normalize $\psi_H(\xi+R_j z)$ at zero. Koebe growth at
+$|z|=1/2$ gives the lower factor $2/9$ and the upper factor
+$2$ from the centre. Use the latter twice.
+\end{proof}
+
+Thus $\diam Q_j\ge\delta D_j$ on a subsequence would give
+\eqref{eq:finitepair} with $\eta=\delta/2$, $L=\log3$.
+At exits with $R_j\le\kappa$ from Proposition~\ref{prop:centeromit},
+$s\asymp r_{j-1}R_j$. On these records the required positive
+fraction is therefore equivalent, up to constants, to
+$D_j=O(r_{j-1}R_j)$. The local chart alone gives no such
+lower bound on the fraction. In particular if $\inf_jD_j>0$,
+the fraction tends to zero. This explains the whole-copy
+step in Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord}.
+
+\subsection{Shorter routes to the satellite comparison}\label{ssec:chartalternatives}
+The following tests all give \eqref{eq:finitepair} with
+$\eta=1$, $L=2\log3$. They distinguish the parts of the
+satellite argument needed at different records, including
+when both limits in \eqref{eq:slowrecords} hold.
+
+\paragraph{Polynomial jumps without the uniform disc.}
+At the steps of \eqref{eq:polyjump}, write $p=q_j$, $t=t_j$,
+$n=n_j$. Use the logarithmic discs of radii
+$b_1/n^3$, $b t^2/n$, $b_0/(4n)$, respectively, from
+Proposition~\ref{prop:raydisc} and Theorem~\ref{thm:polydisc}.
+These use Theorem~\ref{thm:fixedturns}, before
+Theorem~\ref{thm:uniformdisc}. As in Corollary~\ref{cor:polyjump},
+the parent logarithms lie within $2n\log 2/p$ of $2\pi i t$,
+less than half the applicable radius. Exponentiating gives
+a domain in $B(0,2)$; use Section~\ref{ssec:satellitepair}
+and Schwarz--Pick on the logarithmic disc. If a limit in
+\eqref{eq:subpoly} fails, the single prefix in the proof of
+Corollary~\ref{cor:subpoly} makes the corresponding test apply
+infinitely often. These steps are records since eventually
+$p>n$ in that plane.
+
+\paragraph{Linear jumps using only the uniform disc and the ray inequality.}
+Suppose $p\ge\epsilon n_j$ infinitely often for some $\epsilon>0$.
+Choose a fixed prefix of period $P$ with $\epsilon P>1$ and
+$\exp(2\log 2/(\epsilon P))-1\le R_*/2$. In this straightening
+$n'=n_j/P$ and $p>n'$, so the selected steps are strict records.
+The same logarithm estimate gives on the whole child copy
+\[
+       |w-\xi|\le \exp(2n'\log 2/p)-1\le R_*/2 .
+\]
+Theorem~\ref{thm:uniformdisc} suffices for the extension.
+In both tests take diameter endpoints in the chosen plane;
+only shrinking is transferred back by Lemma~\ref{lem:fixedprefix}.
+
+\paragraph{Slow records.}
+In the first range of Section~\ref{ssec:chartinputs} the
+argument stops at Theorem~\ref{thm:tworanges}. For example,
+to see why the other range matters, take
+$q_j=(j+1)^2+1$, $t_j=(-1)^j(j+1)/q_j$. These fractions
+are reduced, every $j\ge2$ is a strict record, and
+$n_j\ge (j!)^2$. Hence both limits in \eqref{eq:slowrecords}
+hold and $q_j/n_j\to0$. Since $\theta\le1/64$,
+$q_{j-1}>q_j^\theta$ and $|t_j|<q_j^{-\theta}$ eventually.
+Theorem~\ref{thm:smallrecord} applies with either sign.
+
+\paragraph{An alternative using Jaswal's charts \stD.}
+Here is a second derivation of \eqref{eq:recordchart}, independent
+of Appendices~\ref{sec:satellite}--\ref{sec:barrier}. The parent
+is satellite since $j\ge2$. Take $R_*=\kappa/2$ with $\kappa$
+from \cite[v2, Theorem 2.1]{JasS}, which gives the extension
+to $B(0,1+\kappa)$. Take $\theta$ from \cite[v2, \S13.1]{JasS},
+independently of the exponent in our proof. All earlier denominators
+are strictly below $p$. If $q_{j-1}<p^\theta$ or
+$|t_j|>p^{-\theta}$, the whole-copy argument of
+\cite[v2, \S13.2, pp.~63--64]{JasS} gives
+$|w-\xi|<p^{-1/4}/2$. Otherwise
+\cite[v2, (22.1), \S22.2]{JasS} gives
+$|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ throughout the copy,
+up to conjugation, and $|1-\xi|\le2\pi p^{-\theta}$.
+In both cases $\max_{N_j}|w-\xi|\to0$, giving
+\eqref{eq:recordchart}. Even the smaller radii $R_j=p^{-\theta/4}$
+work since $\max_{N_j}|w-\xi|=o(R_j)$. Thus the same two-point
+proof applies without invoking either diameter theorem.
+
 \subsection{Sources and organization}
-\paragraph{Proposed replacements for the two chart inputs.}
-The following appendices draw on Jaswal's methods. For the primitive
-walks, amplification and the passage from a marked return to
-parameter size compare \cite[\S\S3--4,6--10]{JasP}. For the
-two transversality regimes compare \cite[\S\S2--7]{JasN}.
-The satellite appendices follow the strategy of
-\cite[Appendix A and \S\S3--22]{JasS}: the multiplier chart,
-the loop around a little filled Julia set and the barrier
-formed by a sibling ray. The two proofs of MLC use the cited
-inputs directly. Neither uses the formalization in~\cite{Kur26}.
+\paragraph{Methods and logical inputs.}
+The satellite appendices follow Jaswal's strategy:
+the two transversality regimes of \cite[\S\S2--7]{JasN},
+then the multiplier chart, the loop around a little filled
+Julia set and the barrier formed by a sibling ray
+\cite[Appendix A and \S\S3--22]{JasS}. We give the arguments
+here. Theorem~\ref{thm:direct} uses the primitive comparison
+from~\cite{JasP}; Theorem~\ref{thm:citedmlc} uses the size
+bounds from~\cite{JasP,JasS}. Neither uses the formalization
+in~\cite{Kur26}.
 
-Here is the precise substitution to check. For primitive levels
-Proposition~\ref{prop:markedschwarz} gives the comparison of
-Section~\ref{ssec:chartinputs} with its own absolute $K$.
-For satellite records use the section of
-Theorem~\ref{thm:uniformdisc} through $H$ and the $\theta$
-of Theorem~\ref{thm:tworanges}. That theorem gives
-$|w-e(t_j)|\le Cp^{-3/4}$ if $q_{j-1}\le p^\theta$ or
-$|t_j|\ge p^{-\theta}$. Otherwise Theorem~\ref{thm:smallrecord}
-gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$. Hence
-$|w-e(t_j)|\to0$ uniformly on $N_j$ as the records grow,
-since $|1-e(t_j)|\le2\pi p^{-\theta}$ in the latter case.
-Restrict the section over $B(0,1+\rho)$ to $B(e(t_j),\rho/2)$
-to obtain \eqref{eq:recordchart}. This
-substitution would require neither Theorem~\ref{thm:primitivesize}
-nor Corollary~\ref{cor:allrecords}.
-
+For the proposed primitive replacement compare the walks,
+amplification and marked returns of \cite[\S\S3--4,6--10]{JasP}.
+Proposition~\ref{prop:markedschwarz} would suffice in
+Section~\ref{ssec:chartinputs} with its own absolute $K$;
+Theorem~\ref{thm:primitivesize} is unnecessary.
 The primitive argument uses the covering estimate in
 Appendix~\ref{sec:covering}, the annular geometry of
 Appendix~\ref{sec:dichotomy} and the steady cut in
@@ -298,8 +395,10 @@ The tests at the end of Section~\ref{sec:blocks} concern classical
 satellite steps. Theorem~\ref{thm:attractingside} controls all
 derivative orders on a disc where the log multiplier continues
 and the selected cycle is attracting only in the parent component.
-We have no lower bound for the sizes of these discs relative to
-the children across the remaining itineraries. The rotations
+These derivative tests alone give no lower bound for the sizes
+of the discs relative to the children across all itineraries.
+For purely satellite nests, Section~\ref{ssec:chartinputs}
+instead localizes the whole copy at large records. The rotations
 $1/20,1/21,\ldots$ serve as a test of the alternative methods:
 their shrinking already follows from \cite[Theorem A]{Red26}
 after a fixed tuning.

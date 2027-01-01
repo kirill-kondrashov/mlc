@@ -64,14 +64,22 @@ nonparallel essential arcs by ideal triangulation. With the minimal
 marking $\mathcal I$ each end is a whole circle. Its local width
 in \cite[Appendix A.2.3--A.2.5]{KKL26} is the reciprocal modulus
 of the annular cover, and its canonical weight counts a loop twice.
-By (A.2) there each deficit is nonnegative. Theorem A.3, (A.4),
-bounds their \emph{sum}, including the outer circle, by
-$O(|\chi(Y)|+|\mathcal I|)=O(p)$. We use this geometric
-estimate, proved there for marked surfaces, rather than summing
-the individual error in (A.2). Removing the vertical ends costs
-at most $2\pi$ in total: apply \eqref{eq:leafmass} with the
-gradient of a test for $K_c$ in $D_0$. The last inequality uses
-$w_i\ge w/2$.
+Write $\widetilde u_i$ for the canonical weight before removing
+vertical ends. By (A.2) each deficit is nonnegative, including
+the one at the outer circle. Thus \cite[Theorem A.3, (A.4),
+pp.~60--62]{KKL26} gives
+\[
+  0\le\sum_i(w_i-\widetilde u_i)
+    \le W(Y,\mathcal I)-2\|W_{\rm can}(Y,\mathcal I)\|
+    \le C\bigl((p-1)+(p+1)\bigr).
+\]
+Here the sum runs over the $p$ inner circles. It is the
+\emph{total} estimate for marked surfaces that gives a linear
+error; summing the individual errors in (A.2) would lose a
+factor of $p$. Removing the vertical ends costs at most
+$2\pi$ in total: apply \eqref{eq:leafmass} with the gradient
+of a test for $K_c$ in $D_0$ and take the infimum.
+Finally $2\sum_{\alpha\in S}u(\alpha)=\sum_i u_i$ and $w_i\ge w/2$.
 
 Discard horizontal leaves leaving $D_N$. At a given starting
 circle the initial paths to $\partial D_N$ cost at most $A_i(N)$

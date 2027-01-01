@@ -6,6 +6,10 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{
+  pdftitle={Local connectivity of the Mandelbrot set by comparing two parameters},
+  pdfauthor={Kirill Kondrashov},
+  pdfsubject={Working paper, version 180. Towards a second, independent proof of local connectivity.}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -44,27 +48,53 @@
 \begin{document}
 \title[Local connectivity and classical copies]{Local connectivity of the Mandelbrot set by comparing two parameters}
 \author{Kirill Kondrashov}
-\date{Version 179, January 1, 2027}
+\date{Working paper, version 180, January 1, 2027}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, tuning, hyperbolic distance}
 \begin{abstract}
-Our contribution is a two-point criterion for shrinking classical
-copies of the Mandelbrot set and its use to deduce local
-connectivity (MLC). At infinitely many levels it suffices to
-compare one pair spanning a fixed fraction of the copy's diameter.
-Harnack's inequality gives shrinking. We use two chart
-comparisons from Manvir Jaswal's preprints, specified in
-Section~\ref{ssec:chartinputs}, without using his bounds on
-the diameters of copies. Theorem~\ref{thm:direct} concludes the argument
-on page~\pageref{end:direct}. Theorem~\ref{thm:citedmlc} gives
-a separate proof from Jaswal's cited size estimates.
-Independent review and Lean verification remain incomplete.
+We deduce local connectivity of the Mandelbrot set (MLC) from
+a two-point criterion. It avoids comparing the diameter of a
+classical copy with a conformal radius. At each of infinitely
+many levels of a nest, one pair suffices. One point lies on
+the boundary of the copy. The pair spans a fixed fraction of
+its diameter and stays at bounded hyperbolic distance in a
+specified parameter domain. Harnack's inequality then gives
+shrinking without a rate.
+The only input from Manvir Jaswal in Theorem~\ref{thm:direct}
+is his primitive tuning comparison. For satellite records we
+derive the comparison in Section~\ref{ssec:chartinputs} from
+Appendices~\ref{sec:satellite}--\ref{sec:barrier}, following his
+strategy. Independent review remains incomplete.
 \end{abstract}
 \maketitle
+\begin{center}
+\textbf{Working paper.} Towards a second, independent proof of MLC.
+\end{center}
 \input{ch01_introduction}
 \input{ch_sizes}
 \input{ch_pair}
+\clearpage
 \input{ch_conclusion}
+\section*{Acknowledgements}\label{sec:thanks}
+We thank Sergey (\texttt{sergantche}) for the Lean proof of the
+area formula with bounded multiplicity for holomorphic maps
+(\href{https://github.com/kirill-kondrashov/mlc/pull/99}{pull request 99}
+of~\cite{Kon26}) and Ilya (\texttt{ilerik}) for his active
+participation in the discussions.
+
+We thank Dmitry Redkin for drawing our attention to satellite
+copies with unbounded periods
+(\href{https://github.com/kirill-kondrashov/mlc/issues/101}{issue 101})
+and for reviewing part of the repository
+(\href{https://github.com/kirill-kondrashov/mlc/pull/102}{pull request 102}).
+Appendix~\ref{app:satellite} uses finite comparisons from
+his preprint~\cite{Red26} and discusses the scope of~\cite{RedF}.
+Theorem~\ref{thm:direct} uses neither preprint.
+
+The reply to our question on version 178 helped us isolate the
+multiplier estimates needed in Section~\ref{ssec:chartinputs}
+and explain why controlling only the component through the
+attachment may fall short (Proposition~\ref{prop:partialdisc}).
 \clearpage
 \pdfbookmark[1]{Contents}{contents}
 \tableofcontents
@@ -76,12 +106,14 @@ Independent review and Lean verification remain incomplete.
 \begingroup
 \edef\previoussection{\arabic{section}}
 \renewcommand{\theHsection}{\thesection}
+\begingroup
 \let\stP\stProposed
 \setcounter{section}{0}
 \renewcommand{\thesection}{P\arabic{section}}
 \input{ch_primitive}
 \input{ch_walks}
 \input{ch_marked}
+\endgroup
 \setcounter{section}{0}
 \renewcommand{\thesection}{S\arabic{section}}
 \input{ch_satellite}

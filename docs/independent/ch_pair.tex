@@ -1,29 +1,17 @@
-\section{Excluding a nontrivial intersection}\label{sec:pair}
-Write $N_j$ for the copies in the plane under consideration
-and $X=\bigcap_j N_j$. Each copy is compact and connected,
-so $X$ is a nonempty continuum. By nested compactness,
-$\diam N_j\to\diam X$: take a convergent subsequence of pairs
-realizing the diameters. Moreover $\partial X\subset\partial M$.
-Indeed a disc in $\operatorname{int}M$ meeting $X$ lies in
-every $N_j$ by the wake argument in Lemma~\ref{lem:wakebasis}.
+\section{From two parameters to shrinking}\label{sec:pair}
+Write $N_j$ for the copies in a single parameter plane.
+At the selected levels we construct domains
+$N_j\subset U_j\subset B(0,8)$ that eventually omit each
+fixed parameter outside $M$. This part does not use the
+comparisons in Section~\ref{ssec:chartinputs}. We use those
+comparisons only to find a pair in $N_j$ satisfying
+\eqref{eq:finitepair}. Section~\ref{ssec:finitepair} then
+gives shrinking in both cases.
 
-Suppose $\diam X>0$. Then $\partial X$ is infinite. The
-projection of the continuum $X$ onto a diameter fills that
-interval, and an extreme point on each perpendicular slice
-belongs to $\partial X$. We will find just two distinct
-points of $\partial X$ at bounded hyperbolic distance in
-parameter domains $U_j$ along a subsequence. In each case
-$U_j\subset B(0,8)$ eventually and each fixed exterior
-parameter is eventually omitted. Lemma~\ref{lem:onepairparameter}
-applied to the inclusions then contradicts distinctness.
-
-\subsection{The two chart inputs}\label{ssec:chartinputs}
-Here we specify the inputs from Manvir Jaswal (Independent
-researcher, Toronto, Canada, in the Zenodo records). We use
-intermediate comparisons in two preprints, before the bounds
-on the Euclidean diameters of copies. Both are \stD{} inputs.
-
-\paragraph{Primitive levels.}
+\subsection{The two chart comparisons}\label{ssec:chartinputs}
+\paragraph{Primitive levels \stD.}
+Here we use a tuning comparison of Manvir Jaswal (Independent
+researcher, Toronto, Canada, in the Zenodo record).
 For a primitive copy $N$ of absolute period $p\ge3$ put
 \[
  B_p(c)=2^{p-1}\prod_{i=1}^p f_c^i(0).
@@ -42,38 +30,40 @@ Indeed $B_p$ is the normalized critical value $B$ of
 The only excluded straightening is $0\in H_0$; in particular
 the comparison includes $1/4$.
 
-\paragraph{Satellite records.}
+\paragraph{Satellite records \stP{} using \stD{} inputs.}
 In a satellite nest from $M$, at a strict record $p=q_j$,
 let $H$ be the main component of $N_{j-1}$ and
 $n=q_1\cdots q_{j-1}$. Write $\xi=e(t_j)$ and let $w$ be
-the multiplier of the parent cycle in its wake. For all
-large records there is a radius $0<R_j<1$ such that
+the multiplier of the parent cycle in its wake, continued
+from $H$ as in \cite[Corollary 9.2]{Mil00}. There is an
+absolute $0<R_*<1$ such that at all sufficiently large records
 \begin{equation}\label{eq:recordchart}
- \psi_H\text{ extends holomorphically to }B(\xi,R_j),
- \qquad \max_{c\in N_j}|w(c)-\xi|\le R_j/2 .
+ \psi_H\text{ extends holomorphically to }B(\xi,R_*),
+ \qquad \max_{c\in N_j}|w(c)-\xi|\le R_*/2 .
 \end{equation}
-Here $\psi_H$ is the inverse multiplier on $\Dd$.
-We need only a disc at the attachment, with no uniform
-lower bound on its radius. Indeed take $\theta$ from
-\cite[v2, \S13.1]{JasS} and $R_j=p^{-\theta/4}$.
-Since $j\ge2$, $H$ is satellite, so
-\cite[v2, Theorem 2.1]{JasS} gives the extension once
-$R_j<\kappa$.
-All earlier denominators are strictly below $p$.
+Indeed, in Theorem~\ref{thm:uniformdisc} take the section
+of the period-$n$ cycle curve through the attracting cycle
+of $H$. Its parameter projection extends the inverse multiplier
+$\psi_H$ from $\Dd$ to $|w|<1+\rho$. Take
+$R_*=\min(\rho,1)/2$. Put $k=q_{j-1}$ and take $\theta$ from
+Theorem~\ref{thm:tworanges}. All preceding denominators are
+below $p$; no bound on $n$ in terms of $p$ is needed.
 \begin{itemize}
-\item If $q_{j-1}<p^\theta$ or $|t_j|>p^{-\theta}$,
-the claim and the whole-copy step in
-\cite[v2, \S13.2, pp.~63--64]{JasS} give
-$|w-e(t_j)|<p^{-1/4}/2$ throughout $N_j$.
-\item Otherwise $q_{j-1}\ge p^\theta$ and $|t_j|\le p^{-\theta}$.
-The first inequality of \cite[v2, (22.1), \S22.2]{JasS}
-gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ there,
-using complex conjugation for a negative angle.
+\item If $k\le p^\theta$ or $|t_j|\ge p^{-\theta}$,
+Theorem~\ref{thm:tworanges} gives $|w-\xi|\le Cp^{-3/4}$.
+\item Otherwise Theorem~\ref{thm:smallrecord}, conjugating for
+$t_j<0$, gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$,
+and $|1-\xi|\le2\pi p^{-\theta}$.
 \end{itemize}
-In the second case $|\xi-1|\le2\pi p^{-\theta}$.
-Thus $\max_{N_j}|w-\xi|=o(R_j)$ in both cases since
-$0<\theta<1$. We use neither injectivity of the extension
-nor a bound on its derivative.
+Both bounds hold on the whole copy: the two proofs exclude
+contact of the component through the attachment with the
+respective test circle, then use compact connectedness
+(Section~\ref{ssec:recordexit}). Thus $\max_{N_j}|w-\xi|\to0$.
+This proves \eqref{eq:recordchart} before the diameter estimate
+of Corollary~\ref{cor:allrecords}. Section~\ref{ssec:chartalternatives}
+also derives \eqref{eq:recordchart} from cited results, so that
+the deduction of MLC can be read without Appendices
+\ref{sec:satellite}--\ref{sec:barrier}.
 
 \subsection{Infinitely many primitive copies}\label{ssec:primitivepair}
 Use the original plane, $N_j=M_j$. At each primitive level
@@ -87,8 +77,10 @@ at least eight from time one on, so $U_j\subset B(0,8)$.
 At each fixed $b\notin M$ the critical orbit escapes and
 no factor vanishes. Thus $|B_p(b)|/4^p\to\infty$, since
 the successive ratios $|f_b^{p+1}(0)|/2$ tend to infinity.
+These three properties hold for the whole set~\eqref{eq:primitivetestdomain}
+and are formalized (\stL, Appendix~\ref{app:lean}).
 
-For each $z\in\partial X$, its straightening $\tau_{H_j}^{-1}(z)$
+For each $z\in\partial N_j$, its straightening $\tau_{H_j}^{-1}(z)$
 lies in $M\setminus H_0$, since $\tau_{H_j}(H_0)=H_j$ is open
 in the plane. Cover the compact set $M\setminus H_0$ by the
 relative interiors of $m$ neighbourhoods $Y_y$ from
@@ -97,12 +89,19 @@ The cover is independent of the primitive level. For $4^p>K$
 we have $\Omega_{N_j}\subset U_j$ since both meet $N_j$.
 By Schwarz--Pick each tuned neighbourhood is within
 hyperbolic distance one of its tuned center in $U_j$.
-Choose $m+1$ distinct points
-of $\partial X$. At each such level two straighten into the
-same neighbourhood. Some fixed pair does so infinitely often,
-giving $L=2$ in Lemma~\ref{lem:onepairparameter}. This excludes
-$\diam X>0$ without joining the neighbourhoods or estimating
-the diameter of the tuned image.
+
+Project $N_j$ onto a diameter. By connectedness the projection
+fills the interval, and an extreme point of each perpendicular
+slice belongs to $\partial N_j$. Choose $m+1$ such points
+whose projections divide the diameter into $m$ equal parts.
+Two of them, $x_j,y_j$, straighten into the same neighbourhood.
+Thus
+\[
+ |x_j-y_j|\ge\diam N_j/m,\qquad \dist_{U_j}(x_j,y_j)\le2 .
+\]
+Only this one neighbourhood is used to compare the points.
+There is no need to join the members of the cover or to bound
+the hyperbolic diameter of the tuned image.
 
 \subsection{Unbounded satellite denominators}\label{ssec:satellitepair}
 Now take a satellite nest from $N_0=M$. At a strict record
@@ -167,9 +166,10 @@ For the local comparison let $Q\subset N_j$ be connected
 and contain the attachment. Suppose $\psi_H$ extends to
 a domain $O\subset B(0,2)$ containing $w(Q)$, agreeing
 with the inverse on $\Dd$ near $\xi$.
-On the component of $w^{-1}(O)$ containing $Q$ we have
-$\psi_H(w(c))=c$ by the identity theorem: this component
-contains an open part of $H$ near the attachment.
+In the parent wake, the component of $w^{-1}(O)$ containing
+the attachment contains $Q$ by connectedness. It is open
+and meets $H$ near the attachment. Thus $\psi_H(w(c))=c$
+on this component by the identity theorem.
 For every $u\in O$, at $c=\psi_H(u)$ there is a root $z$
 of $f_c^n(z)-z$ with $(f_c^n)'(z)=u$.
 Indeed the resultant in $z$ of these two polynomial equations
@@ -179,39 +179,58 @@ The first polynomial is monic, so a common root exists, even
 if the exact period drops. As $2<e^{\beta_j}$, the connected
 image lies in $V_j$ and contains $Q$, so lies in $U_j$.
 
-Now choose two distinct points of $\partial X$ once and for
-all. Use \eqref{eq:recordchart} with $Q=N_j$, $O=B(\xi,R_j)$.
-Since $X\subset N_j$, their multipliers lie in its concentric
-half disc, at distance at most $2\log 3$ from one another
-in $O$ by going through $\xi$. Schwarz--Pick for $\psi_H$
-gives the same bound in $U_j$, contradicting
-Lemma~\ref{lem:onepairparameter} in the straightened plane.
-Thus in each case $X$ is a singleton and $\diam N_j\to0$.
+Apply \eqref{eq:recordchart} with $Q=N_j$, $O=B(\xi,R_*)$.
+Put $s_j=\max_{N_j}|w-\xi|/R_*$. By going through $\xi$ in
+$O$ and applying Schwarz--Pick to $\psi_H:O\to U_j$ we obtain
+\[
+ \dist_{U_j}(x,y)\le 2\log\frac{1+s_j}{1-s_j}\le2\log3
+                         \qquad(x,y\in N_j).
+\]
+Take $x_j,y_j$ to be the endpoints of a diameter of $N_j$.
+Both lie on $\partial N_j$. In fact $s_j\to0$, but $s_j\le1/2$
+alone suffices, even with varying radii $R_j$. We stop before
+the derivative estimate that converts multiplier distances
+to Euclidean lengths in Corollary~\ref{cor:allrecords}.
 
-\subsection{What would suffice in place of the charts}\label{ssec:finitepair}
-There is also a finite-level formulation. Keep $U_j$ from
-\eqref{eq:primitivetestdomain} or \eqref{eq:satellitetestdomain}.
-Its definition, containment of $N_j$ and eventual omission
-of each exterior point are independent of
-Section~\ref{ssec:chartinputs}. For the corresponding case of
-Theorem~\ref{thm:direct} it suffices that for some $\eta>0$
-and $L<\infty$, at infinitely many of the indicated levels,
+\subsection{The two-point criterion for shrinking}\label{ssec:finitepair}
+With $U_j$ as in \eqref{eq:primitivetestdomain}
+or~\eqref{eq:satellitetestdomain}, suppose there are constants
+$\eta>0$ and $L<\infty$ such that at infinitely many of the
+indicated levels
 \begin{equation}\label{eq:finitepair}
  \exists x_j\in\partial N_j,\ y_j\in N_j:\quad
  |x_j-y_j|\ge\eta\diam N_j,\qquad \dist_{U_j}(x_j,y_j)\le L .
 \end{equation}
-Indeed $\partial N_j\subset\partial M$ by the wake argument
-in Lemma~\ref{lem:wakebasis}. Lemma~\ref{lem:onepairparameter}
-forces $|x_j-y_j|\to0$ along these levels, so nesting gives
-the full limit. The constants may depend on the nest.
+Then $\diam N_j\to0$. Indeed $\partial N_j\subset\partial M$
+by the wake argument in Lemma~\ref{lem:wakebasis}.
+Apply Lemma~\ref{lem:onepairparameter}
+to the inclusions $U_j\hookrightarrow B(0,8)$. Along the selected
+levels $\diam N_j\le |x_j-y_j|/\eta\to0$. The diameters are
+nonincreasing, so the full sequence tends to zero.
+This deduction is formalized for maps of the unit disc, for
+any set in place of $M$ and, with the test
+domains~\eqref{eq:primitivetestdomain}, for $M$ itself
+(\stL, Appendix~\ref{app:lean}). The passage from $U_j$ to
+the disc through a universal covering map remains \stP.
 
-The cited comparisons imply \eqref{eq:finitepair} as well.
-In the primitive case choose $m+1$ points of $\partial N_j$
-projecting to equally spaced points of a diameter, including
-both ends, by the slice argument above. Their straightenings
-avoid $H_0$ since $H_j$ is open. The repeated neighbourhood
-gives $\eta=1/m$ and $L=2$. In the satellite case take the
-two diameter endpoints, which are boundary points, and use
-the same disc comparison as in Section~\ref{ssec:satellitepair}.
-For independent satellite subcases see
-Proposition~\ref{prop:rapidrecordpair} and Corollary~\ref{cor:rapidprefix}.
+Section~\ref{ssec:primitivepair} gives $(\eta,L)=(1/m,2)$
+at all sufficiently late primitive levels, and
+Section~\ref{ssec:satellitepair} gives $(1,2\log3)$ at every
+sufficiently large satellite record, without a growth condition
+on the records. To replace either comparison in
+Section~\ref{ssec:chartinputs}, it would suffice to prove
+\eqref{eq:finitepair} directly with constants depending on the nest.
+
+\paragraph{The fixed-pair argument.}
+One can also see the contradiction on the intersection
+$X=\bigcap_j N_j$. If $\diam X>0$, this continuum has infinitely
+many boundary points by the same projection argument.
+They lie on $\partial M$: a disc in $\operatorname{int}M$
+meeting $X$ lies in every $N_j$ by Lemma~\ref{lem:wakebasis}.
+Thus they lie on every $\partial N_j$. In the primitive case
+choose $m+1$ of them. Some fixed pair shares a tuned neighbourhood
+infinitely often. In the satellite case any two distinct ones
+work at every sufficiently large record. In either case
+Lemma~\ref{lem:onepairparameter} contradicts their distinctness.
+Thus $X$ is a singleton. Nested compactness gives $\diam N_j\to0$:
+any limit of pairs realizing the diameters belongs to $X\times X$.

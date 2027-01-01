@@ -59,23 +59,31 @@ Lean is Kaarel Kurik's (\href{https://github.com/KaarelKurik/mandelbrot-mlc}{man
 size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. The unconditional Lean proof described in Part~I used the external results and is now archived outside the active build.
 
 \medskip\noindent
-\textbf{Our two-point criterion.} Sections~1--4 of version 179 of the
-\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf}{preprint}
-derive MLC in Theorem~4.1 [P] without the necklace statement.
-A nontrivial intersection of classical copies would give two
-distinct boundary points at bounded hyperbolic distance in domains
-eventually omitting each fixed exterior parameter. Harnack's inequality
-(Lemma~2.3) precludes this. The cited inputs [D] from Jaswal are
-the primitive tuning and satellite multiplier comparisons in
-\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_pair.tex}{Section~3.1}.
-Section~3.4 isolates a weaker two-point estimate.
-\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/app_routes.tex}{Proposition~B.4 and Corollary~B.5}
-verify it from Levin's results after one fixed straightening
-unless both limits in (B.3) hold. An independent proof in
-general remains open.
+\textbf{One pair instead of a size bound.} The
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf}{working paper, version 180},
+is a step towards a second, independent proof. Theorem~4.1 deduces
+MLC on paper [P] with cited inputs [D], without comparing the
+diameter of a copy to a conformal radius. At each of infinitely
+many levels, one pair with a boundary endpoint suffices if it
+spans a fixed fraction of the diameter at bounded hyperbolic
+distance in the specified domain. Harnack's inequality (Lemma~2.3)
+forces the separation to vanish. Nesting gives shrinking at all levels.
+In \href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_pair.tex}{Section~3.1}
+we still use Jaswal's primitive tuning comparison, but one
+neighbourhood containing two of the selected points suffices.
+For satellite records, Theorems~S1.9, S5.7 and S12.3 follow his
+strategy and put the entire child copy in one multiplier chart.
+The endpoints of a diameter then give (3.4) with \(\eta=1\) and
+\(L=2\log 3\). The proposed primitive replacement (Proposition~P3.5)
+remains under review [P?].
 \href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_jaswal.tex}{Theorem~B.1}
-separately uses the diameter bounds. Neither paper argument has
-been independently reviewed or verified in Lean. GitHub Copilot
+separately uses Jaswal's diameter bounds. The analytic core is formalized:
+Lemma~2.3 and criterion (3.4) for maps of the unit disc, and the primitive
+test domains of Section~3.2, in the standalone project
+\href{https://github.com/kirill-kondrashov/mlc/tree/necklace_unification/palomar}{\texttt{palomar}},
+prepared for the Palomar registry and checked by \texttt{lake comparator}
+with the Lean, NanoDa and con-ron kernels. Independent review and
+Lean verification of the remaining deductions are incomplete. GitHub Copilot
 assisted with source comparisons and drafting. The author also
 checks expert replies personally.
 
@@ -158,6 +166,17 @@ but not independent of all of Jaswal's work. An interactive graph of the proof i
 shorter is the last step: one comparison of areas in place of separate arguments for the primitive levels and for the records.
 
 \input{docs/mlc_progress_turn.tex}
+
+\section*{Acknowledgements}
+We thank Sergey (\texttt{sergantche}) for the Lean proof of the
+area formula with bounded multiplicity for holomorphic maps
+(\href{https://github.com/kirill-kondrashov/mlc/pull/99}{pull request 99}),
+Ilya (\texttt{ilerik}) for his active participation in the discussions,
+and Dmitry Redkin for drawing our attention to satellite copies with
+unbounded periods
+(\href{https://github.com/kirill-kondrashov/mlc/issues/101}{issue 101})
+and for reviewing part of the repository
+(\href{https://github.com/kirill-kondrashov/mlc/pull/102}{pull request 102}).
 
 \part{The programme of Problems 4.3 and 4.4 (closed)}
 

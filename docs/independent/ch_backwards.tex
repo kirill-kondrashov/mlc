@@ -13,16 +13,19 @@ of the near-parabolic return separate.
 Start at Theorem~\ref{thm:direct}. Yoccoz's theorem and
 \cite[Theorem B]{DL23} leave two cases. Lemmas~\ref{lem:wakebasis}
 and~\ref{lem:fixedprefix} reduce them to shrinking along
-one subsequence. If the intersection had positive diameter,
-Lemma~\ref{lem:onepairparameter} would rule out bounded
-hyperbolic distance between lifts of any two distinct points
-of its boundary. Section~\ref{ssec:primitivepair} finds a
-repeated pair in a finite cover. Section~\ref{ssec:satellitepair}
-uses a common multiplier disc after one fixed straightening.
-The cited inputs for these steps are in Section~\ref{ssec:chartinputs}.
-Sections~\ref{ssec:backprimitive} and~\ref{ssec:backloops}
-below trace the \stProposed{} replacements and their stronger
-size conclusions. Theorem~\ref{thm:citedmlc} uses the cited
+one subsequence. By Lemma~\ref{lem:onepairparameter} and
+Section~\ref{ssec:finitepair} it suffices to find a pair as
+in \eqref{eq:finitepair} at each selected level.
+Section~\ref{ssec:primitivepair} finds two separated points in
+one member of a finite cover. Section~\ref{ssec:satellitepair}
+compares diameter endpoints in a common multiplier disc after
+one fixed straightening.
+Section~\ref{ssec:chartinputs} cites the primitive comparison
+and proves the satellite comparison. Below,
+Section~\ref{ssec:backprimitive} traces the proposed primitive
+replacement \stProposed{} and Section~\ref{ssec:backloops}
+traces the satellite proof, including its stronger size
+conclusion. Theorem~\ref{thm:citedmlc} uses the cited
 size estimates instead. Neither deduction needs the divergent
 sums of Corollary~\ref{cor:sizesums}.
 
@@ -100,8 +103,9 @@ strict records and $i_s=j_s-1$. The parent multiplier
 chart has derivative bounded by a constant times this
 parent radius; the child's radius could be smaller
 by a factor of order the square of its denominator.
-The proposed bound is therefore \eqref{eq:allrecords},
-not the primitive estimate applied to a touching cycle.
+The corresponding bound is \eqref{eq:allrecords}. The
+two-point proof stops at the multiplier estimate, before
+using the derivative to bound the diameter.
 
 \subsection{Primitive steps, from parameter size to a count}\label{ssec:backprimitive}
 \paragraph{Size $\Longleftarrow$ bounded hyperbolic diameter.}

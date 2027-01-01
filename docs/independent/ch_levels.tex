@@ -50,8 +50,12 @@ and \cite[\S8, after Theorem 8.2]{Mil00}.
 
 We check the dynamical labels at the center of $H$
 (compare \cite[\S7, Proposition 1]{Dou86}). Write
-$I=[\vartheta_0,\vartheta_1]$. The two inverse branches
-on angles in the sector construction of \cite[Lemma 8.1]{Mil00}
+$I=[\vartheta_0,\vartheta_1]$. In the dynamical plane let
+$S'$ be Milnor's pullback of the characteristic sector
+\cite[Lemma 8.1]{Mil00}. It is bounded by the characteristic
+ray pair and the pair at $\vartheta_0+|I|/2^n$ and
+$\vartheta_1-|I|/2^n$, together with their landing points.
+The two inverse branches on angles in this sector
 are $t\mapsto(A+t)/2^n$ and $t\mapsto(D+t)/2^n$:
 their images are the two end intervals of $I$ of length
 $|I|/2^n$. Each $\gamma_d$ and every shift by a whole
@@ -59,8 +63,10 @@ block belongs to the interior of one of these intervals.
 The corresponding ray stays in $S'$ since it enters there
 from infinity and misses the four bounding rays. Thus its
 landing point and every $F$-iterate lie in $\overline{S'}$.
-They are bounded, so belong to the little filled set at
-the critical value. At the center this set is
+They have potential zero, so they remain in the thickened
+return domain of \cite[\S8, after Lemma 8.1]{Mil00} and
+belong to the little filled set at the critical value.
+At the center this set is
 $\overline{D_1}$: the straightening is $z^2$, its interior
 is attracted to the fixed critical value, and its boundary
 lies in the Julia set. For the last assertion, equicontinuity
@@ -411,10 +417,12 @@ on compact subsets of $\sigma>0$, $|a|\max(1,\sigma)<2\pi$,
          \log\frac{e^{-\sigma a}-1}{1-e^a}+o(1).
 \end{equation}
 The logarithm is real at zero, with argument there equal
-to $\sigma$. The same formula holds with $Y_d(s)$ for
-the left side's ray point, $i=1$, and with the sign
-corresponding to $\vartheta_0$, if $d/J=\sigma$ and
-$-4\le s=o(d)$.
+to $\sigma$. Let $i_0$ be the initial index of the edge assigned
+to $\vartheta_0$ in Proposition~\ref{prop:realdepths}. If
+$d/J=\sigma$ and $-4\le s=o(d)$, then
+\[
+       \frac{Y_d(s)-y_{\vartheta_0}(d)}{e_{J,i_0}}=o(1).
+\]
 \end{lemma}
 \begin{proof}
 It suffices to work along sequences with convergent
@@ -438,7 +446,10 @@ also subtract one for the edge preceding $i$, by
 \eqref{eq:fieldvisits} and \eqref{eq:edgeintegers}.
 This gives \eqref{eq:depthchart} on the negative axis,
 and normality and uniqueness of analytic continuation
-give it throughout the punctured disc. Indeed a limit
+give it throughout the punctured disc. The same argument
+compares $Y_d(s)$ with the portrait point on its assigned
+edge: their difference in those units tends to zero first
+on the negative axis, then off zero. Indeed a limit
 in the edge coordinate is finite there by Hurwitz at
 infinity. The quotient in the logarithm has no zeros or
 poles in the whole disc after filling in zero. The
@@ -503,7 +514,11 @@ infinity. Orientation of the two sides of the Jordan
 curve formed by the rays and their endpoints identifies
 the first ray with $\vartheta_0$. Periodicity gives the
 asserted angles of $R^\pm$ and, in particular, the edge
-of $\vartheta_0$ is $(1-h,1)$.
+of $\vartheta_0$ is $(1-h,1)$. Hence for $Y_d(s)$ we may
+use the upper sign of \eqref{eq:depthchart} at $i=1$:
+the two adjacent visit units have ratio $1+o(1)$ by
+\eqref{eq:edgeintegers} and \eqref{eq:fieldvisits} off
+zero, then by the maximum principle through zero.
 
 For the absolute error put $Q=\lfloor d\rfloor$,
 $s=d-Q$, and use the positive sign. At this very
