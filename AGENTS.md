@@ -1,6 +1,6 @@
 # Notes for agents and contributors
 
-* **The goal is an independent proof of MLC through the necklace statement.** The previous integration with Kurik is archived outside Lake in [archive/kurik](archive/kurik/ARCHIVE.md). Keep it out of the active proof. The older proof and Jaswal's papers can be consulted for comparison. Prove the needed steps independently or use other primary sources directly.
+* **The goal is an independent proof of MLC through the necklace statement.** The previous integration with Kurik is archived outside Lake in [archive/kurik](archive/kurik/ARCHIVE.md). Keep it out of the active library `MlcUnconditional`. Exception at the owner's request (2027-01): the standalone project [`theorem41/`](theorem41/README.md) proves MLC in Lean through Theorem 4.1 and uses Kurik's library, pinned to one commit, as a Lake dependency for the cited inputs. It is not in CI (the build takes hours); check it locally with `lake build` and `lake env lean Axioms.lean`. The older proof and Jaswal's papers can be consulted for comparison. Prove the needed steps independently or use other primary sources directly.
   The current state is in [`docs/plans/NEXT.md`](docs/plans/NEXT.md). The work on Problems 4.3 and 4.4 is closed; the notes below on its plans are kept as they were.
 
 * The repository is a Lean 4 reduction of the local connectivity of the Mandelbrot set; see `README.md`, `ROADMAP.md`, `scripts/README.md`

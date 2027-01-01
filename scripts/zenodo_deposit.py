@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "docs" / "independent" / "main.pdf"
 MAIN_TEX = ROOT / "docs" / "independent" / "main.tex"
-SOURCES = ("docs/independent", "palomar")
+SOURCES = ("docs/independent", "palomar", "theorem41")
 REPO = "https://github.com/kirill-kondrashov/mlc"
 
 
@@ -59,7 +59,11 @@ METADATA = {
     "description": (
         f"<p>Working paper, version {VERSION}, on the way to a second, independent proof of the local "
         "connectivity of the Mandelbrot set (MLC). Manvir Jaswal gave the first proof.</p>"
-        "<p>Theorem 4.1 deduces MLC on paper [P] with cited inputs [D] through a two-point "
+        "<p>Theorem 4.1 (MLC) is verified in Lean 4 [L] in the project theorem41, in Jaswal's "
+        "formulation and with the axioms propext, Classical.choice and Quot.sound; the formal "
+        "proof follows its case analysis and takes the cited inputs and the shrinking of the "
+        "levels from Kaarel Kurik's Lean library mandelbrot-mlc. On paper, Theorem 4.1 "
+        "deduces MLC [P] with cited inputs [D] through a two-point "
         "criterion: at infinitely many levels one pair with a boundary endpoint spans a fixed "
         "fraction of the diameter at bounded hyperbolic distance; Harnack's inequality then "
         "gives shrinking. Lemma 2.3 and criterion (3.4) on the unit disc and the primitive test "
@@ -69,6 +73,10 @@ METADATA = {
     "related_identifiers": [
         {"identifier": REPO, "relation": "isSupplementedBy", "resource_type": "software"},
         {"identifier": f"{REPO}/tree/main/palomar", "relation": "isSupplementedBy",
+         "resource_type": "software"},
+        {"identifier": f"{REPO}/tree/main/theorem41", "relation": "isSupplementedBy",
+         "resource_type": "software"},
+        {"identifier": "https://github.com/KaarelKurik/mandelbrot-mlc", "relation": "references",
          "resource_type": "software"},
         {"identifier": "10.5281/zenodo.25542974", "relation": "references"},
         {"identifier": "10.5281/zenodo.25506930", "relation": "references"},

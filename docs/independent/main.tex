@@ -9,7 +9,7 @@
 \hypersetup{
   pdftitle={Local connectivity of the Mandelbrot set by comparing two parameters},
   pdfauthor={Kirill Kondrashov},
-  pdfsubject={Working paper, version 181. Towards a second, independent proof of local connectivity.}}
+  pdfsubject={Working paper, version 182. Towards a second, independent proof of local connectivity.}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -48,7 +48,7 @@
 \begin{document}
 \title{Local connectivity of the Mandelbrot set by comparing two parameters}
 \author{Kirill Kondrashov}
-\date{Working paper, version 181, January 1, 2027}
+\date{Working paper, version 182, January 1, 2027}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, tuning, hyperbolic distance}
 \begin{abstract}
@@ -64,12 +64,16 @@ The only input from Manvir Jaswal in Theorem~\ref{thm:direct}
 is his primitive tuning comparison. For satellite records we
 derive the comparison in Section~\ref{ssec:chartinputs} from
 Appendices~\ref{sec:satellite}--\ref{sec:barrier}, following his
-strategy. Independent review remains incomplete.
+strategy. The Lean verification of Theorem~\ref{thm:direct} is
+complete, in Jaswal's formulation and with the standard axioms. The formal
+proof follows its case analysis and takes the cited inputs and
+the shrinking of the levels from Kurik's Lean library.
+Independent review remains incomplete.
 \end{abstract}
 \maketitle
 \begin{center}
 \textbf{Working paper.} Towards a second, independent proof of MLC.\\
-Zenodo, \href{https://doi.org/10.5281/zenodo.25874016}{doi:10.5281/zenodo.25874016}.
+Zenodo, \href{https://doi.org/10.5281/zenodo.25882618}{doi:10.5281/zenodo.25882618}.
 \end{center}
 \input{ch01_introduction}
 \input{ch_sizes}

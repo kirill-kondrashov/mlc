@@ -1,6 +1,6 @@
 \section{Local connectivity}\label{sec:conclusion}
 
-\begin{theorem}[Local connectivity of the Mandelbrot set, \stP{} using \stD{} inputs]\label{thm:direct}
+\begin{theorem}[Local connectivity of the Mandelbrot set, \stL; paper proof \stP{} using \stD{} inputs]\label{thm:direct}
 The Mandelbrot set $M$ is locally connected.
 \end{theorem}
 \begin{proof}
@@ -37,4 +37,21 @@ connectivity at the original $c$.
 Thus each component of a relatively open set is a neighbourhood
 of each of its points, hence is open. This proves local connectivity.
 \end{proof}
+\paragraph{Lean proof.}
+The statement is formalized as \texttt{MLC.Theorem41.theorem\_4\_1}
+in the project \texttt{theorem41} of~\cite{Kon26}, for the set
+$\{c:\text{the orbit of }0\text{ under }z^2+c\text{ is bounded}\}$
+with the topology of $\C$, as in~\cite{JasP}. It uses only the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The formal proof follows the case analysis above: Yoccoz's theorem,
+the nest of classical levels, bounded relative periods, infinitely
+many primitive levels, satellite records, the fixed prefix of
+Lemma~\ref{lem:fixedprefix} and the closing step. It takes the
+cited inputs from the Lean library of Kurik~\cite{Kur26}, pinned to
+one commit. In the primitive and satellite cases the formal proof
+obtains shrinking from the size bounds proved there, namely
+\cite[Theorem 1.1]{JasP} and the record bounds of~\cite{JasS}, rather
+than from the two-point criterion. Section~\ref{sec:pair} and
+Appendices~\ref{sec:satellite}--\ref{sec:barrier} remain \stP{},
+apart from the parts marked \stL{} in Appendix~\ref{app:lean}.
 \phantomsection\label{end:direct}

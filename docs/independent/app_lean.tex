@@ -17,14 +17,14 @@ of it elsewhere. The goal of independence remains open.
 \toprule
 \stP & Paper proof here, with any external inputs indicated.\\
 \stD & Result used from a cited source, including a preprint.\\
-\stL & Formalized in Lean with the three standard axioms, in our active library or in the project \texttt{palomar}.\\
+\stL & Formalized in Lean with the three standard axioms, in our active library or in the projects \texttt{palomar} and \texttt{theorem41}.\\
 \stProposed & Proposed replacement pending verification, unused in either proof.\\
 \bottomrule
 \end{tabular}
 \end{center}
 The marks refer to the statements with their stated hypotheses.
 
-The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
+The library is in~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration of~\cite{Kur26} into this line is archived outside Lake. The project \texttt{theorem41} below uses that library as a pinned dependency. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
 
 The two-point core of Theorem~\ref{thm:direct} is formalized in the
 standalone project \texttt{palomar} of~\cite{Kon26}, prepared for
@@ -40,6 +40,21 @@ kernels NanoDa and con-ron. The formal criterion needs only
 $x_j\in\partial M$ and omits $y_j\in M$. The reduction from $U_j$ to the
 unit disc, the chart comparisons of Section~\ref{ssec:chartinputs} and
 the existence of the pairs~\eqref{eq:finitepair} are not formalized.
+
+Theorem~\ref{thm:direct} itself is formalized in the project
+\texttt{theorem41} of~\cite{Kon26}. Its \texttt{Theorem41Challenge.lean}
+states, with Mathlib alone, that the set of parameters with bounded
+critical orbit is a locally connected space, the formulation
+of~\cite{JasP}. The proof \texttt{Theorem41.lean} follows the case
+analysis of Theorem~\ref{thm:direct}. It depends on the Lean library
+of Kurik~\cite{Kur26} (Apache-2.0), pinned to one commit, for the
+tuning maps of Douady and Hubbard, Yoccoz's theorem, the rigidity of
+satellite nests of bounded type in place of~\cite[Theorem B]{DL23},
+and the size bounds of~\cite[Theorem 1.1]{JasP} and~\cite{JasS} for
+the shrinking of primitive and satellite levels. The command
+\texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The two-point
+criterion is therefore not on the path of the formal proof.
 \begingroup
 \small
 \let\vss\vfil
@@ -56,7 +71,8 @@ Section~\ref{ssec:chartinputs}, primitive & \stD & Uniform tuning neighbourhoods
 Section~\ref{ssec:chartinputs}, satellite & \stP & The whole child in a half disc in multiplier coordinates, at every sufficiently large strict record.\\
 Section~\ref{ssec:finitepair} & \stP & One pair per selected level suffices for shrinking. The constants in \eqref{eq:finitepair} may depend on the nest.\\
 \quad on the unit disc & \stL & \texttt{palomar}: \texttt{OnePair}, \texttt{Criterion}, for any set and for $M$ with the domains~\eqref{eq:primitivetestdomain}\\
-Theorem~\ref{thm:direct} & \stP & Yoccoz, Dudko--Lyubich and the two-point criterion, verified in Sections~\ref{ssec:primitivepair}--\ref{ssec:satellitepair} using Section~\ref{ssec:chartinputs}.\\
+Theorem~\ref{thm:direct} & \stL & \texttt{theorem41}: \texttt{Theorem41}, with the inputs and the shrinking of the levels from~\cite{Kur26}.\\
+\quad paper proof & \stP & Yoccoz, Dudko--Lyubich and the two-point criterion, verified in Sections~\ref{ssec:primitivepair}--\ref{ssec:satellitepair} using Section~\ref{ssec:chartinputs}.\\
 Theorem~\ref{thm:citedmlc} & \stP & Separate proof from three \stD{} size estimates. The sums in Corollary~\ref{cor:sizesums} are consequences.\\
 Proposition~\ref{prop:rapidrecordpair}, Corollary~\ref{cor:rapidprefix} & \stP & Two ranges of satellite records and a fixed straightening using Levin's local extensions instead of Section~\ref{ssec:chartinputs}.\\
 Proposition~\ref{prop:partialdisc} & \stP & Size of the component through the attachment if the copy exits the half disc.\\
@@ -183,7 +199,7 @@ These checks concern individual arguments. They do not constitute
 independent review of the manuscript as a whole. Lean verification
 applies to the results marked \stL{}. The arguments marked \stP{}
 remain to be formalized. Copilot wrote the Lean proofs of the
-project \texttt{palomar}. Its statements in \texttt{Challenge.lean} are short and are meant to be read by the referee. For the satellite argument,
+projects \texttt{palomar} and \texttt{theorem41}. Their statements in \texttt{Challenge.lean} and \texttt{Theorem41Challenge.lean} are short and are meant to be read by the referee. For the satellite argument,
 Section~\ref{ssec:chartalternatives} distinguishes the method
 from the results used as premises. Checking the statements
 used in Sections~\ref{ssec:chartinputs} and~\ref{ssec:quoted}

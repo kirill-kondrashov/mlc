@@ -56,11 +56,11 @@ Lean is Kaarel Kurik's (\href{https://github.com/KaarelKurik/mandelbrot-mlc}{man
 
 \medskip\noindent
 \textbf{What this project proves.} The necklace statement, that the little copies of \(M\) shrink along every nest, is equivalent to the local connectivity of \(M\). Neither direction uses an estimate of the
-size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. The unconditional Lean proof described in Part~I used the external results and is now archived outside the active build.
+size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. The unconditional Lean proof described in Part~I used the external results and is now archived outside the active build; the project \texttt{theorem41} (below) uses that library again, as a pinned dependency, for the Lean proof of Theorem~4.1.
 
 \medskip\noindent
 \textbf{One pair instead of a size bound.} The
-\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf}{working paper, version 181},
+\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf}{working paper, version 182},
 is a step towards a second, independent proof. Theorem~4.1 deduces
 MLC on paper [P] with cited inputs [D], without comparing the
 diameter of a copy to a conformal radius. At each of infinitely
@@ -82,8 +82,14 @@ Lemma~2.3 and criterion (3.4) for maps of the unit disc, and the primitive
 test domains of Section~3.2, in the standalone project
 \href{https://github.com/kirill-kondrashov/mlc/tree/main/palomar}{\texttt{palomar}},
 prepared for the Palomar registry and checked by \texttt{lake comparator}
-with the Lean, NanoDa and con-ron kernels. Independent review and
-Lean verification of the remaining deductions are incomplete. GitHub Copilot
+with the Lean, NanoDa and con-ron kernels. Theorem~4.1 itself is verified
+in Lean [L] in the standalone project
+\href{https://github.com/kirill-kondrashov/mlc/tree/main/theorem41}{\texttt{theorem41}},
+in Jaswal's formulation and with the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Its proof follows the
+case analysis of Theorem~4.1 and takes the cited inputs, and the shrinking
+in the primitive and satellite cases, from Kurik's Lean library, pinned
+to one commit as a Lake dependency. Independent review is incomplete. GitHub Copilot
 assisted with source comparisons and drafting. The author also
 checks expert replies personally.
 

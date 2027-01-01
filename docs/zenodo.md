@@ -24,6 +24,7 @@ Version 180 was merged into `main` by a squash merge on 2027-01-01, following
 ## 2. Zenodo
 
 Version 181 (running head equal to the title): record 25874016, [doi:10.5281/zenodo.25874016](https://doi.org/10.5281/zenodo.25874016).
+Version 182 (Theorem 4.1 verified in Lean, project `theorem41`): record 25882618, [doi:10.5281/zenodo.25882618](https://doi.org/10.5281/zenodo.25882618).
 Version 180: record 25873872, [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872), published 2027-01-01; concept DOI (all versions) [10.5281/zenodo.25873871](https://doi.org/10.5281/zenodo.25873871).
 The steps below are for later versions (`newversion <ID>` makes the draft of a new version, which keeps the concept DOI).
 

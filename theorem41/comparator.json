@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Theorem41Challenge",
+  "solution_module": "Theorem41Solution",
+  "theorem_names": [
+    "mandelbrot_locallyConnected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

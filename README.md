@@ -5,11 +5,11 @@
 [![axioms](https://img.shields.io/badge/axioms-propext%20%7C%20Quot.sound%20%7C%20Classical.choice-brightgreen)](#build-and-check)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**[Working paper, version 181](docs/independent/main.pdf).** Towards a second, independent proof of local connectivity of the Mandelbrot set (MLC). Zenodo: [doi:10.5281/zenodo.25874016](https://doi.org/10.5281/zenodo.25874016).
+**[Working paper, version 182](docs/independent/main.pdf).** Towards a second, independent proof of local connectivity of the Mandelbrot set (MLC). Zenodo: [doi:10.5281/zenodo.25882618](https://doi.org/10.5281/zenodo.25882618).
 
 **One pair instead of a size bound.** Our [two-point criterion](docs/independent/ch_pair.tex) avoids estimating a copy’s diameter in terms of a conformal radius. At each of infinitely many levels, one pair with a boundary endpoint suffices if it spans a fixed fraction of the diameter at bounded hyperbolic distance in the specified domain. [Harnack’s inequality](docs/independent/ch_sizes.tex) then gives shrinking.
 
-**Status.** [Theorem 4.1](docs/independent/ch_conclusion.tex) deduces MLC on paper [P] with cited inputs [D]. [Manvir Jaswal](https://doi.org/10.5281/zenodo.25542974) gave the first proof. Appendices S1–S12 follow his satellite strategy; §3.1 still cites his [primitive tuning comparison](https://doi.org/10.5281/zenodo.25506930). The [proposed replacement](docs/independent/ch_marked.tex) [P?] remains under review.
+**Status.** [Theorem 4.1](docs/independent/ch_conclusion.tex) (MLC) is **verified in Lean [L]** in [theorem41/](theorem41/README.md), in Jaswal's formulation and with the three standard axioms; the formal proof follows its case analysis and takes the cited inputs and the shrinking of the levels from [Kaarel Kurik's Lean library](https://github.com/KaarelKurik/mandelbrot-mlc). The paper proof deduces MLC [P] with cited inputs [D]. [Manvir Jaswal](https://doi.org/10.5281/zenodo.25542974) gave the first proof. Appendices S1–S12 follow his satellite strategy; §3.1 still cites his [primitive tuning comparison](https://doi.org/10.5281/zenodo.25506930). The [proposed replacement](docs/independent/ch_marked.tex) [P?] remains under review.
 
 **Acknowledgements.** Thanks to [Sergey](https://github.com/kirill-kondrashov/mlc/pull/99) for the Lean area formula, [Ilya](https://github.com/ilerik) for discussions, and Dmitry Redkin for [raising the satellite case](https://github.com/kirill-kondrashov/mlc/issues/101) and [reviewing the code](https://github.com/kirill-kondrashov/mlc/pull/102).
 
@@ -17,9 +17,11 @@
 
 ## Lean 4
 
-The active library proves that the [necklace statement (NS) for copies defined by rays is equivalent to MLC](MlcUnconditional/OwnConverse.lean). It does not yet prove MLC unconditionally. The historical integration with Kaarel Kurik’s formalization is [archived outside Lake](archive/kurik/ARCHIVE.md).
+The active library proves that the [necklace statement (NS) for copies defined by rays is equivalent to MLC](MlcUnconditional/OwnConverse.lean). It does not prove MLC by itself; the Lean proof of MLC is in [theorem41/](theorem41/README.md). The historical integration with Kaarel Kurik’s formalization is [archived outside Lake](archive/kurik/ARCHIVE.md).
 
 **Two-point criterion in Lean.** The standalone project [palomar/](palomar/README.md) formalizes Lemma 2.3 and criterion (3.4) for maps of the unit disc, and the primitive test domains $\{|B_p|<4^p\}$ of §3.2. [Challenge.lean](palomar/Challenge.lean) states them with Mathlib alone, [Solution.lean](palomar/Solution.lean) proves them, and `lake comparator` checks the pair with three kernels. The project follows the format of the [Palomar registry](https://palomar-registry.org); its submission is deferred. MLC itself is deduced from this criterion only on paper [P].
+
+**Theorem 4.1 in Lean.** The project [theorem41/](theorem41/README.md) proves [`mandelbrot_locallyConnected`](theorem41/Theorem41Challenge.lean), the statement of Jaswal's preprint, as [`MLC.Theorem41.theorem_4_1`](theorem41/Theorem41.lean). The proof runs through the cases of Theorem 4.1: Yoccoz's theorem, bounded relative periods, infinitely many primitive levels, satellite records, the fixed prefix and the closing step. The cited inputs and the shrinking in the primitive and satellite cases come from [Kurik's library](https://github.com/KaarelKurik/mandelbrot-mlc) (Apache-2.0), pinned to commit `77150622` in [lakefile.toml](theorem41/lakefile.toml); the two-point criterion is not on this path. `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`.
 
 <details>
 <summary>Independent results and Lean declarations</summary>
@@ -55,6 +57,7 @@ lake env lean --run scripts/check_independent.lean
 lake env lean --run scripts/proof_size.lean MLC.boundedOrbitMLC_iff_links
 python3 scripts/necklace_graph.py
 cd palomar && ./scripts/verify_comparator.sh
+cd theorem41 && lake exe cache get && lake build && lake env lean Axioms.lean   # several CPU hours: builds Kurik's library
 ```
 
 <details>
