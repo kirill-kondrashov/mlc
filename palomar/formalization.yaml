@@ -29,7 +29,7 @@ sources:
   - Kirill Kondrashov
   type: paper
   relationship: formalizes
-  id: https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf
+  id: https://doi.org/10.5281/zenodo.25873872
   location: https://github.com/kirill-kondrashov/mlc/tree/main/docs/independent
   note: 'Working paper, version 180, not refereed. Lemma 2.3 (one pair), Section 3.2 (primitive test
     domains) and Section 3.4, criterion (3.4). The Lean statements are on the unit disc.'

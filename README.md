@@ -5,7 +5,7 @@
 [![axioms](https://img.shields.io/badge/axioms-propext%20%7C%20Quot.sound%20%7C%20Classical.choice-brightgreen)](#build-and-check)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**[Working paper, version 180](docs/independent/main.pdf).** Towards a second, independent proof of local connectivity of the Mandelbrot set (MLC).
+**[Working paper, version 180](docs/independent/main.pdf).** Towards a second, independent proof of local connectivity of the Mandelbrot set (MLC). Zenodo: [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872).
 
 **One pair instead of a size bound.** Our [two-point criterion](docs/independent/ch_pair.tex) avoids estimating a copy’s diameter in terms of a conformal radius. At each of infinitely many levels, one pair with a boundary endpoint suffices if it spans a fixed fraction of the diameter at bounded hyperbolic distance in the specified domain. [Harnack’s inequality](docs/independent/ch_sizes.tex) then gives shrinking.
 
