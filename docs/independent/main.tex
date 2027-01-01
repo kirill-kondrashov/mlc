@@ -10,6 +10,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{hypothesis}[theorem]{Statement to be proved}
@@ -36,60 +37,74 @@
 \newcommand{\stL}{\textup{[L]}}
 \newcommand{\stP}{\textup{[P]}}
 \newcommand{\stD}{\textup{[D]}}
+\newcommand{\stProposed}{\textup{[P?]}}
 \newcommand{\visits}{\nu}
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
 \begin{document}
-\title[Toward another proof of MLC]{Toward another proof of the local connectivity of the Mandelbrot set}
+\title[Local connectivity from the sizes of copies]{Local connectivity of the Mandelbrot set from the sizes of classical copies}
 \author{Kirill Kondrashov}
-\date{Version 172, January 1, 2027}
+\date{Version 176, January 1, 2027}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
-\keywords{Mandelbrot set, local connectivity, renormalization, a priori bounds, extremal width, formal proof, Lean}
+\keywords{Mandelbrot set, local connectivity, renormalization, tuning, conformal radius}
 \begin{abstract}
-\textbf{Project status. The independent proof of MLC is incomplete.}
-Our current goal is to prove that every core fiber is a singleton
-(Theorem~\ref{thm:corefibers}). For small corrections we control
-the energy contributed by a growing block of final returns
-(Theorem~\ref{thm:smallvisits}). To control all returns, it would
-suffice to bound the sum $D_m$ in Section~\ref{ssec:orbitarray}
-at fixed positive parameter separation. This bound remains open.
-
-We seek a proof of local connectivity of the Mandelbrot set (MLC)
-independent of Jaswal's proof and Kurik's formalization.
-\stL{} We prove in Lean that MLC is equivalent to the existence,
-at every parameter in the core, of a sequence of copies defined by
-rays with summable diameters. We bound the diameters by a product
-of relative area losses. We also bound the separation of three
-escaping parameters by the area of exterior bands and prove a
-comparison for tails of nonnegative series.
-
-\stP{} Using rational landing, multiplier coordinates and parabolic
-transit from the literature (\stD), we derive a summable majorant
-for reciprocal parameter derivatives on each fixed rational ray.
-Throughout the angular interval of the first $1/q$-wake we obtain
-$a_k(y)=O(q^{-3})$ for $k\ge q$. For each fixed $D>1$ the maximum
-of $k^2a_k(y)$ over $q\le k\le Dq$ has order $1/q$.
-An estimate for the infinite weighted tail on the two bounding
-rays is conditional on the transit identifications specified below.
-The remaining problem for this approach is to control all sides
-of suitable copies at each fixed core parameter as their periods grow.
-
-For a parameter with unbounded puzzle periods we identify
-Schleicher's fiber with the intersection of all its copies defined
-by rays. The diameters tend to the diameter of that fiber.
-Alternative criteria are the series test in
-Corollary~\ref{cor:costseries} and the transverse segment test in
-Theorem~\ref{thm:segment}. The required divergence and covering
-estimates remain open in general.
-
-A separate approach for bounded types follows Dudko and Lyubich.
-We study how arcs travel between bushes and derive a width dichotomy
-under an accessibility hypothesis at satellite levels.
+We derive local connectivity of the Mandelbrot set (MLC) on
+paper from the theorems of Yoccoz and of Dudko and Lyubich,
+classical tuning theory and three size estimates of Manvir
+Jaswal. Lemma~\ref{lem:sizeinput} is the only use of those
+estimates. At primitive levels we use the area of the main
+component of the copy itself; at satellite records we use
+the area of its parent after one fixed straightening.
+The direct proof ends with Theorem~\ref{thm:direct} on
+page~\pageref{end:direct}. An independent proof and a Lean
+verification of this deduction remain open in this project.
 \end{abstract}
 \maketitle
-\tableofcontents
 \input{ch01_introduction}
+\input{ch_sizes}
+\input{ch_jaswal}
+\clearpage
+\input{ch_conclusion}
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\addvspace{0.6em}}
+\input{app_lean}
+\input{app_routes}
+\begingroup
+\edef\previoussection{\arabic{section}}
+\renewcommand{\theHsection}{\thesection}
+\let\stP\stProposed
+\setcounter{section}{0}
+\renewcommand{\thesection}{P\arabic{section}}
+\input{ch_primitive}
+\input{ch_walks}
+\input{ch_marked}
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\input{ch_satellite}
+\input{ch_centerdiscs}
+\input{ch_centerpaths}
+\input{ch_centerloop}
+\input{ch_moveloop}
+\input{ch_rootfield}
+\input{ch_passage}
+\input{ch_levels}
+\input{ch_rootcharts}
+\input{ch_horn}
+\input{ch_auxiliary}
+\input{ch_barrier}
+\setcounter{section}{\previoussection}
+\endgroup
 \input{ch02_reduction}
+\input{ch15_fibers}
+\input{app_sizes}
+\input{app_primitive}
+\input{ch_parameter}
+\input{app_satellite}
+\input{ch_backwards}
 \input{ch03_widths}
 \input{ch04_halfplane}
 \input{ch05_holes}
@@ -102,12 +117,12 @@ under an accessibility hypothesis at satellite levels.
 \input{ch12_dichotomy}
 \input{ch13_bounds}
 \input{ch14_series}
+\input{app_escape}
 \input{ch14_rays}
-\input{ch15_fibers}
+\input{app_lifts}
 \input{ch16_impressions}
 \input{ch17_tests}
 \input{ch18_blocks}
-\appendix
-\input{app_lean}
+\input{app_charts}
 \input{bib}
 \end{document}

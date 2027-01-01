@@ -5,11 +5,13 @@
 [![axioms](https://img.shields.io/badge/axioms-propext%20%7C%20Quot.sound%20%7C%20Classical.choice-brightgreen)](#build-and-check)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The active project seeks an independent proof of the local connectivity of the Mandelbrot set (MLC) through shrinking nests of copies. **The unconditional proof is still open in this build.** The historical integration with the proof of Jaswal and Kurik is preserved in [the archive](archive/kurik/ARCHIVE.md) outside Lake.
+**Paper proof.** [Preprint, version 176](docs/independent/main.pdf), §§1–4, derives local connectivity of the Mandelbrot set (MLC) directly. [Theorem 4.1](docs/independent/ch_conclusion.tex) uses Yoccoz, Dudko and Lyubich, the [classical copies and area argument](docs/independent/ch_sizes.tex), and [Lemma 3.1](docs/independent/ch_jaswal.tex). The proof ends before the appendices and does not require the necklace statement (NS).
 
-**Current work on paper.** [Section 15 of the preprint](docs/independent/ch15_fibers.tex) reduces the problem to proving that every core fiber is a singleton. For small corrections, Theorem 15.40 controls the energy of a growing block of final returns. The [open question](docs/plans/QUESTION_MLC.md) is how to bound the sum $D_m$ across all radius scales while keeping the two parameters a fixed positive distance apart.
+**Dependence on Manvir Jaswal.** Lemma 3.1 is the only step that uses his estimates: [primitive copies, v3, Theorem 1.1](https://doi.org/10.5281/zenodo.25506930) and [satellite records, v2, Theorems 1.2 and 1.3](https://doi.org/10.5281/zenodo.25506943). It extracts two divergent sums, using the radius of the copy's own component at primitive levels and the parent's radius at satellite records. The [expert question](docs/plans/QUESTION_SIZE_INPUT.md) asks for an independent replacement.
 
-[Section 14 of the preprint](docs/independent/ch14_series.tex) gives a second exact criterion. At each core parameter it suffices to select copies with summable diameters. [AreaProduct.lean](MlcUnconditional/AreaProduct.lean) bounds the diameters by a product of relative area losses. The growth of that product for the required chains is open.
+**Appendices.** [Appendix A](docs/independent/app_lean.tex) records proof status. [Appendix B](docs/independent/app_routes.tex) locates the proposed [primitive](docs/independent/ch_marked.tex) and [satellite](docs/independent/ch_barrier.tex) arguments marked [P?], the [necklace reduction](docs/independent/ch02_reduction.tex), [fibers](docs/independent/ch15_fibers.tex), [orbit lifts](docs/independent/app_lifts.tex) and other results.
+
+**Independent proof and Lean.** An independent paper proof remains open here. The active Lean build does not yet prove MLC unconditionally. The historical integration with Kurik's formalization is in [the archive](archive/kurik/ARCHIVE.md) outside Lake.
 
 ## Independent results
 
@@ -47,7 +49,7 @@ python3 scripts/necklace_graph.py
 
 The independent audit checks the imported module names and the axioms of the theorems in the independent line and its vendored analysis package. It does not certify the provenance of mathematical ideas.
 
-The author directs the work and uses artificial intelligence (AI) assistants. Earlier work used Claude and Codex. The author currently uses GitHub Copilot to develop and check arguments and revise the preprint, and personally checks the expert's replies. Lean checks the formalized results marked [L]. The paper arguments marked [P] await formalization. See [Appendix A](docs/independent/app_lean.tex) for the scope of review.
+The author directs the work and uses artificial intelligence (AI) assistants. Earlier work used Claude and Codex. GitHub Copilot helped compare source statements, draft the direct proof, organize the appendices and examine expert replies. The author also checks expert replies personally. The manuscript has not undergone independent review. Lean checks the results marked [L]. Paper proofs [P] await formalization; [D] indicates a cited input. See [Appendix A](docs/independent/app_lean.tex) for the scope of review.
 
 ## Sources
 

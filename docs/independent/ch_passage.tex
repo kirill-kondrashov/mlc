@@ -1,0 +1,225 @@
+\section{Counting turns through the nearly parabolic region}\label{sec:passage}
+In the regime of Section~\ref{sec:rootfield}, a turn is
+one application of $F$. We need the absolute error in a
+time of order $q$, not just its ratio to $q$. We use an
+integral along a polygon in the edge plane. The correction to the
+integrand below makes the residue exact. The form need
+only be defined where the derivative is close to one.
+
+\subsection{A time form and its two local inverses}
+In any affine coordinate put $\Delta(z)=F(z)-z$ and
+\begin{equation}\label{eq:timeform}
+        \Omega=\frac{H(\Delta'(z))}{\Delta(z)}\,dz,\qquad
+        H(t)=\frac{t}{\log(1+t)},\qquad H(0)=1
+               \quad(|t|<1/2).
+\end{equation}
+This is independent of the affine coordinate. At a simple
+fixed point of multiplier $e^v$ near one the residue is
+$1/v$. If $|\Delta|\le\eta r$ on a disc of radius $r$
+about $z$, $\eta$ small and $\Delta(z)\ne0$, then
+\begin{equation}\label{eq:timestep}
+                \int_{[z,Fz]}\Omega=1+O(\eta^2).
+\end{equation}
+Indeed with $d=\Delta(z)$, at $z+td$, $0\le t\le1$,
+the quotient $\Delta/d$ is $1+t\Delta'(z)+O(\eta^2)$
+and the derivative is $\Delta'(z)+O(\eta^2)$ by Cauchy.
+Thus the integrand in $dt$ is
+$1+(1/2-t)\Delta'(z)+O(\eta^2)$.
+
+Use the coordinate $[\,\cdot\,]_j$ of the preceding
+section and let $N$ be the open $1/8$-neighbourhood of
+$[-1/2,0]$. On $[N]_j$ write
+\[
+              A_j(P)=\int_{u_j}^P\Omega,\qquad
+              B_j(P)=-2j-A_j(P).
+\]
+Use the same notation in the variable $x=\langle P\rangle_j$
+when the argument is a coordinate. In particular $A_j(0)=0$
+in the latter convention. Dependence on $v$ is understood.
+
+\begin{lemma}[Local time coordinates, \stP]\label{lem:timecharts}
+There are absolute constants $\epsilon_0>0$ and
+$\epsilon_2>0$ such that for large $k,j$ and
+$|jv|\le2\epsilon_0$ the integrals exist on $N$,
+are holomorphic in $v,x$ and satisfy
+\begin{equation}\label{eq:timelimit}
+          -A_j(x)/j=E(x)+O(j|v|)+o(1)
+\end{equation}
+also with the first two space derivatives. The coordinate
+$A_j$ on $B(0,1/50)$ and $B_j$ on $B(-1/2,1/50)$
+are injective with distance ratios between $\pi j$
+and $3\pi j$. Each has a single inverse in that disc
+for values of modulus $\le\epsilon_2 j$, taking values
+within $1/200$ of its center. For fixed $x$ in $N$,
+the $v$-derivatives of both coordinates are $O(j^2)$
+when $|jv|\le\epsilon_0$.
+\end{lemma}
+\begin{proof}
+On the closed $1/4$-neighbourhood of the segment the
+limit $g_0=-e^{2\pi ix}/(2\pi i)$ has no zero, so
+\eqref{eq:visitfield} gives $j\Delta=g_0+O(j|v|)+o(1)$
+bounded away from zero and $\Delta'=O(1/j)$. Integrate
+using $1/g_0=-E'$, then apply Cauchy. On the two small
+discs the derivatives of the respective coordinates
+divided by $-2\pi i j$ differ from one by less than
+$1/2$, since $e^{2\pi/50}-1<1/5$. Integrate on chords.
+As $E(-1/2)=2$, the value $B_j(-1/2)$ can be made
+smaller than $j/200$ in modulus. Apply Rouch\'e on the
+circles of radius $1/200$, taking for instance
+$\epsilon_2=1/200$. The parameter derivative follows by
+Cauchy on the larger parameter disc.
+\end{proof}
+
+The local inverses in Lemma~\ref{lem:timecharts} will
+always be meant when prescribing a coordinate. Call them
+the incoming and outgoing charts respectively, with
+physical values denoted by $P_j^+(b),P_j^-(b)$.
+In particular $P_j^+(0)=u_j$. There is an absolute
+$c>0$ such that, for $|b|\le cj$, $|jv|\le\epsilon_0$,
+\begin{equation}\label{eq:timetel}
+ \begin{split}
+   F(P_j^+(b))&=P_{j+1}^+(b+\chi_j^+(b)),\\
+   F(P_j^-(b))&=P_{j-1}^-(b+\chi_j^-(b)),\qquad
+   |\chi_j^\pm|\le C/j^2,\quad |(\chi_j^\pm)'|\le C/j^3 .
+ \end{split}
+\end{equation}
+The inverses of $b\mapsto b+\chi_j^\pm(b)$ are defined
+on half the indicated disc with the same error and
+derivative bounds (for their differences from the identity).
+In fact the change of coordinates between turns $j$
+and $j\pm1$ is affine with translation $O(1/j)$ and
+linear part $1+O(1/j)$ by Corollary~\ref{cor:visitchart}.
+Thus the images remain in the discs of injectivity.
+For the incoming change subtract the step integral from
+$u_j$ from the one from $P_j^+(b)$; for the outgoing
+change subtract from two the sum of the step integrals
+from $u_{j-1}$ and $P_j^-(b)$. These identities use the
+same primitive on the overlapping convex neighbourhoods,
+and give the bounds by \eqref{eq:timestep}. Shrink $c$
+and apply Cauchy and Rouch\'e for the last assertions.
+The outgoing subtraction identity holds more generally
+whenever the two points and their steps are inside the
+common neighbourhood, without any smallness of $B_j$.
+
+In particular the constants and starting indices in
+\eqref{eq:timetel} are independent of the final turn.
+On a fixed enlargement of the two small discs choose the
+accuracy in \eqref{eq:visitfield} once, so $j|\Delta|$
+is bounded above and below in visit units. Cauchy gives
+an upper bound for $j|\Delta'|$ there after shrinking.
+It is \eqref{eq:timestep} with $\eta=C/j$, rather than
+the rate of convergence of the field, that gives the
+summable error even at a fixed component.
+
+\subsection{The passage formula}
+We use integers $q$ independent of the period and the
+last denominator of $H$. In the applications $q$ will
+be a denominator chosen between the access depth and a
+record denominator $p$. Write
+\[
+                         T=2\pi i/v=q+\tau .
+\]
+\begin{theorem}[One passage, \stP]\label{thm:transit}
+There is an absolute $\eta_0>0$ such that for large
+$k$ and integers $q,j,l$ with $l$ sufficiently large
+and $l\le j\le\eta_0 q$, the following holds:
+\[
+          |\tau|,\ |\beta|\le\eta_0 j,\qquad
+          |\tau-\beta|\le\eta_0 l
+       \quad\Longrightarrow\quad
+ F^{q-j-l}P_j^+(\beta)=P_l^-(\tau-\beta+O(1/l)).
+\]
+If $|\tau|\le\eta_0 j/4$ and $|b|\le\eta_0 l/4$,
+the equation with right side $P_l^-(b)$ has a unique
+solution in $|\beta-\tau|<\eta_0 l/2$, and
+$\beta=\tau-b+O(1/l)$.
+\end{theorem}
+\begin{proof}
+Fix a small absolute $\epsilon>0$ with $4\pi\epsilon<
+\epsilon_0/2$ and $\epsilon<1/2000$. Let $m_0=\lfloor\epsilon q\rfloor$
+in this proof. We first work with the unperturbed visits
+$u_b$, $m_0\le b\le q-m_0$, in the edge units at $w_0$.
+Take $\eta_0\ll\epsilon$, so $|\tau|\le\eta_0^2 q$.
+These visits have positions
+\[
+        X(2\pi i b/q)+O_\epsilon(\eta_0^2)+o(1)
+\]
+by Proposition~\ref{prop:fieldvisits}, since
+$(q-m_0+2)|v|<2\pi(1-\epsilon/2)$. Continue through
+the upper half of the $a$-plane. There
+\[
+      X(2\pi it)=\frac{1-2t}{4}
+             +\frac{i}{2\pi}\log(2\sin\pi t),\qquad 0<t<1 .
+\]
+This arc for $\epsilon\le t\le1-\epsilon$, closed by
+its chord, has index one about zero and misses all
+integers. It lies strictly inside a fixed rectangle
+$|\Ree x|<1/2$, $|\Imm x|<C_\epsilon$. The polygon
+of visits closed by the chord from $u_{q-m_0}$ to
+$u_{m_0}$ has the same indices: first take $\eta_0$
+small and then $k,q$ large and interpolate on the equal
+time intervals. The polygon stays a fixed distance from
+zero, and the only pole of \eqref{eq:timeform} in the
+rectangle is zero in these units, by \eqref{eq:edgefield}.
+In fact $F-{\rm id}=O_\epsilon(1/q)$ there also with
+derivatives, and $w_0$ is simple.
+
+Thus the polygon integral is $q+\tau$. Each of its
+$q-2m_0$ forward sides contributes $1+O_\epsilon(q^{-2})$.
+In visit coordinates at $m_0$ the endpoint has position
+$-1/2+m_0/q+O_\epsilon(\eta_0^2)+o(1)$, using
+$e_{m_0}/\delta_0\to1$. The closing chord is therefore
+in the domain of $A_{m_0}$ and contributes
+$-A_{m_0}(u_{q-m_0})$. We obtain
+\begin{equation}\label{eq:middlephase}
+               B_{m_0}(u_{q-m_0})=\tau+O_\epsilon(1/q).
+\end{equation}
+
+Now use $P_b=F^{b-j}P_j^+(\beta)$ from turn $j$ on.
+Until turn $m_0$, \eqref{eq:timetel} gives
+$A_b(P_b)=\beta+O(1/j)$ by summation. The coordinate
+ranges suffice by induction since $|\beta|\le\eta_0 j$.
+At $m_0$ the difference from the visit in edge units is
+at most $C_\epsilon(\eta_0^2+1/(jq))$. During the middle
+part the derivative of the return in the rectangle
+enlarged by a fixed margin is at most $1+C_\epsilon/q$.
+Thus throughout that part the difference is bounded by
+$C'_\epsilon(\eta_0^2+1/(jq))$. Choose $\eta_0$ so small
+that the connecting segments remain in a tube missing
+the poles, with final displacement less than $1/1000$
+in visit coordinates at $m_0$. This also justifies the
+derivative estimate by induction inside the enlargement.
+
+Integrate $\Omega$ from $u_b$ to $P_b$ on the segment.
+From one turn to the next the difference of these
+integrals is the difference of two step integrals, hence
+$O_\epsilon(q^{-2})$: the entire quadrilateral lies in a
+disc missing the poles. At $m_0$ the integral is
+$\beta+O(1/j)$, and at $q-m_0$ it is the difference
+of the two $A_{m_0}$ values. By \eqref{eq:middlephase}
+this gives
+\[
+             B_{m_0}(P_{q-m_0})=\tau-\beta+O(1/j).
+\]
+The point is in the disc of injectivity, so it is the
+prescribed outgoing inverse. From $m_0$ down to $l$
+use \eqref{eq:timetel} again. At index $b$ the error is
+$O(1/j+1/b)$, and $|\tau-\beta|\le\eta_0 l$ keeps
+all coordinates in range. More explicitly, after choosing
+$\epsilon$ and then $\eta_0$, the compact middle arc and
+its tube require only a fixed accuracy in the field and
+position estimates. Take $k,q$ above the corresponding
+thresholds, and require $l$ to exceed the starting index
+for the local transitions and the error bounds. The
+accumulated errors are bounded by
+\[
+ C\sum_{b=j}^{m_0} b^{-2} + C_\epsilon/q
+       + C\sum_{b=l}^{m_0} b^{-2} \le C'/l .
+\]
+Thus the estimate holds also if $k$ and $l=j$ are
+fixed above these thresholds while $q$ tends to infinity.
+For the last assertion the whole indicated closed disc
+in $\beta$ satisfies the direct hypotheses. The outgoing
+coordinate is holomorphic there. On the boundary
+$|\tau-\beta-b|\ge\eta_0 l/4$, so apply Rouch\'e.
+\end{proof}

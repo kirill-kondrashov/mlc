@@ -1,0 +1,212 @@
+\subsection{How many turns can be moved?}\label{ssec:orbitcost}
+For transporting the critical orbit one needs a rate in
+Theorems~\ref{thm:fixedturns} and~\ref{thm:finitepost}.
+We prove a joint estimate. We use
+the large area of the region where an inverse lift moves
+points little. We puncture at \emph{all} the cycles under
+consideration and compare lifts of different orders by
+commuting them on a small disc.
+
+\begin{theorem}[Simultaneous cost of near returns, \stP]\label{thm:orbitcost}
+Let $|c|\le8$. Suppose either the set of positive images of
+zero has cardinality $N$, or $N$ is the first positive time
+with $|f_c^N(0)|\ge 256$. For a repelling cycle $B$ put
+\[
+        d(B)=\inf_{h\ge1}|1-\mu(B)^{-h}|,
+\]
+where $\mu(B)$ is its multiplier. For absolute $a,C>0$,
+\begin{equation}\label{eq:orbitcost}
+              \sum_{d(B)<a}\frac{|B|}{d(B)}\le C N .
+\end{equation}
+The sum counts cycles once, with no common period required.
+\end{theorem}
+\begin{proof}
+Take a finite selection of the cycles, with $m$ points
+altogether. Write $D=B(0,256)$. Remove from $D$ the
+positive critical images in it and the $m$ selected points
+to form $Y$. There are at most $N+m$ punctures. We have
+$f^{-1}Y\subset Y\cap B(0,32)$ and $f:f^{-1}Y\to Y$
+is a covering. Here and below $f=f_c$.
+
+The hyperbolic area of $Y\cap B(0,128)$ is $O(N+m)$.
+Indeed the total area increment over the metric of $D$ is
+at most $2\pi$ per puncture, by the flux argument for
+\eqref{eq:puncturecost}. To see the outer boundary term,
+$u=\log(\lambda_Y/\lambda_D)$ tends uniformly to zero at
+the boundary, by comparison with any fixed concentric
+annulus outside all the punctures. For inner and outer radii
+$r,R$ its density at radius $s$ is
+\[
+    \frac{\pi}{s\log(R/r)\sin(\pi\log(R/s)/\log(R/r))}
+\]
+by the logarithm covering. On this annulus the circular
+mean of $u$ is convex in $\log s$, nonnegative with limit
+zero, so its outward flux is nonpositive. Integrate as
+before over discs of radii increasing to $256$.
+
+Use a universal cover $\pi:\Hp\to Y$, and call a map
+$I:\Hp\to\Hp$ an inverse lift of order $j$ if
+$f^j\pi I=\pi$. Fix a puncture $b$ on a selected cycle
+of period $n$. Use its cusp as infinity with primitive
+translation $z\mapsto z+1$, so that $\pi(z)=\pi_b(e^{2\pi i z})$
+in the cyclic chart. The chart construction used for
+\eqref{eq:puncturecost} applies also in $D$. For each
+multiple $j=hn$ lift the local inverse at $b$ as in
+\eqref{eq:travelloss}, this time with no extra puncture.
+It gives
+\begin{equation}\label{eq:cusptranslation}
+ I(z)=z+\frac{i}{2\pi}A(e^{2\pi i z}),\qquad
+        e^{-A(0)}=\mu(B)^{-h},\qquad \Ree A>0.
+\end{equation}
+Indeed the induced punctured-disc map divided by its
+argument is zero-free with modulus at most one, strictly
+less at zero. In particular all iterates of $I$ tend to
+this cusp, since the height increment stays bounded below
+on each half-plane $\Imm z\ge y>0$.
+
+Two such lifts that commute must belong to the same lifted
+cusp, even if their orders differ. In fact let $J$ be the
+other lift, of order $k$. For fixed $z$, both $I^l z$ and
+$J I^l z=I^l Jz$ tend to infinite height in the coordinates
+of $I$. Applying $f^k\pi J=\pi$ gives $f^k(b)=b$. Thus $k$
+is a multiple of $n$ and $J$ uses the branch fixing $b$:
+at a sufficiently late pair of these points both projections
+are in its univalent charts. More explicitly the inverse
+near $b$ lifts at large height by \eqref{eq:cusptranslation}
+for $k$, and its value and $J I^l z$ differ by an integer
+since the cyclic chart is injective near zero. Choose that
+integer and use uniqueness of lifts. Consequently $J$
+strictly increases height also at this cusp. It cannot do
+so at two distinct cusps: send them to infinity and zero,
+where the two heights are proportional to $\Imm z$ and
+$\Imm z/|z|^2$. Their product is maximal on the imaginary
+axis and cannot increase there.
+
+Here is a local test for commutation. Write $b(x)$ in this
+paragraph only for the least displacement of $x$ by a
+nonidentity deck transformation, in hyperbolic distance.
+This is continuous by proper discontinuity. If $b(x)\ge t$,
+$0<t<1$, two lifts of the \emph{same} order moving points
+of the ball of radius $t/4$ about $x$ by less than $t/10$
+are equal. Their images contain the ball of radius $t/8$
+by the winding number on the boundary (use geodesic
+interpolation). For each point in the latter ball the two
+preimages in the first ball have the same projection by
+the inverse lift equation. The projection is injective
+there, so the two lifts agree on a set with an accumulation
+point. In particular if $I,J$ move the points of the unit
+ball at $x$ by less than $t/40$, then $IJ=JI$: apply the
+test to the two compositions, both of order $j+k$.
+
+In the normalized coordinates at every selected cusp there
+is an absolute $Y_0\ge1$ above which the covering is
+injective modulo translations, with disjoint images for
+different punctures. Indeed in the chart argument at the
+start of Section~\ref{ssec:transverse} count the boundary
+of $D$ also in the nearest distance. For the upper radius
+bound when the boundary is nearest compare with $D\setminus
+\{b\}$, whose chart radius is the conformal radius of $D$
+at $b$, at most twice the boundary distance. Thus at height
+$eY_0$ every nontranslation moves a point by at least one:
+the unit ball stays in the embedded cusp modulo translations.
+At every height at most $eY_0$ nonzero integer translations
+move each point by at least $2\operatorname{arsinh}(1/(2eY_0))$.
+Fix $t$ strictly smaller than this number and $1/2$.
+
+For a selected cycle choose the power realizing $d=d(B)$,
+which exists for $d<1$ since $|\mu|>1$. In
+\eqref{eq:cusptranslation} take $|A(0)|\le2d$. For a large
+absolute $K$ consider the part of the band
+\[
+       Kd\le y\le2Kd,\qquad z=x+iy,\qquad
+                   |A(e^{2\pi i z})|\le32d .
+\]
+Assume $2Ka<1$. At each height at least half of each
+period is retained: the mean of $\Ree\sqrt A$ is at most
+$\sqrt{2d}$, while $\Ree\sqrt A\ge\sqrt{|A|/2}$.
+At a retained point $z$, on the entire vertical line above
+it and within hyperbolic distance two of that half-line,
+the displacement by $I$ is less than $t/100$ for sufficiently
+large $K$. Indeed Schwarz--Pick into the right half-plane
+increases $|A|$ by a factor at most $\exp(s)$ at distance
+$s$, so $|A(e^{2\pi i w})|/\Imm w\le32 e^4/K$ there.
+
+Descend from height $eY_0$ to $z$. At a first point $x_0$
+where the least deck displacement is $t$, the responsible
+deck map $g$ is a nontranslation. Both $I$ and $gIg^{-1}$
+move points of the unit ball at $x_0$ by less than $t/100$.
+Hence they commute, impossible since they belong to distinct
+lifts of the cusp. Here the stabilizer of a lifted cusp is
+precisely its integer translations, as is also seen in the
+embedded upper half-plane modulo translations. Thus the local
+commutation test applies at every retained point.
+
+If two retained points have the same projection, transport
+their lifts to a common base point by a deck map, allowing
+for the different choices of cusp coordinates. The lifts
+commute by the test and have the same lifted cusp. Thus
+the points belong to the same puncture and coincide modulo
+translations. The projected bands lie in $B(0,128)$ since
+each point moves by less than $t/100$ into $B(0,32)$ and
+the metric dominates that of $D$. Their areas per puncture
+are at least $1/(4Kd)$ by integration of $dx\,dy/y^2$.
+Adding gives $\sum_B |B|/d(B)\le C_0(N+m)$, with $C_0$
+independent of the finite selection. As $m\le a\sum_B
+|B|/d(B)$, decrease $a$ once more and absorb this term.
+\end{proof}
+
+\begin{corollary}[Finite orbit on the section, \stP{} using \stD{} inputs]\label{cor:moveturns}
+Let $H$ have period $n$, $c=\psi_H(w)$, $0<|w|<1+\kappa$
+and $J\ge2$ an integer. For an absolute $b>0$ either
+condition
+\begin{equation}\label{eq:moveturns}
+ |w|<1+b/J^2,\qquad\text{or}\qquad
+        |1-w^{-h}|<b/J\quad\text{for some integer }h\ge1
+\end{equation}
+implies that $G_c(0)<2^{-Jn}$ and the points
+$z_l=f_c^l(0)$, $0\le l\le Jn$, are distinct. In particular
+for $|\xi|=1$ with $\xi^h=1$ the second condition holds on
+$B(\xi,b/(4hJ))$. On this disc, for any $0\le L\le Jn$,
+the points $z_l$ with $0\le l\le L$ and all exterior points
+of fixed B\"ottcher coordinates at potentials above
+$2^{L-Jn}$ move together holomorphically.
+\end{corollary}
+\begin{proof}
+We have $|c|<8$ by the initial estimate of Section~\ref{sec:satellite}.
+If either conclusion on the orbit fails, we are in the
+setting of Theorem~\ref{thm:orbitcost} with $N\le Jn+4$.
+Indeed repetition gives at most $Jn$ positive images,
+and before a first exit from $B(0,256)$ one has
+$2^{N-1}G_c(0)=G_c(z_{N-1})\le\log(256+9)<8$.
+In either situation every cycle of nonzero multiplier is
+repelling. To check this, puncture also at its points as
+in that theorem. The lifted punctured-disc map is a strict
+Schwarz contraction at zero, since its projection misses
+the outer part of $Y$. Thus its derivative, the reciprocal
+multiplier, has modulus less than one. In particular $w=1$
+is impossible, even when the underlying cycle has smaller
+period. Otherwise the marked cycle has exact period $n$.
+Theorem~\ref{thm:orbitcost} gives $|1-w^{-h}|\ge c_1/J$
+for every $h\ge1$, with an absolute $c_1>0$.
+
+Take $M_0=\lceil4\pi J/c_1\rceil$. Two of the first
+$M_0+1$ powers of $w/|w|$ have angular distance at most
+$2\pi/M_0$. Subtract their exponents to find
+$1\le h\le M_0$ with
+\[
+       c_1/J\le |1-w^{-h}|
+          \le 2\pi/M_0+M_0\log|w| .
+\]
+This excludes both conditions in \eqref{eq:moveturns}
+for small $b$. The disc assertion follows by taking
+$|\log(w/\xi)|\le 2|w-\xi|$ and decreasing $b$ also
+to stay in the section.
+
+The critical orbit marks depend holomorphically on $w$.
+The inverse B\"ottcher coordinate is holomorphic in the
+parameter above critical height, by continuation from
+infinity through the functional equation without critical
+points \cite[\S6.2]{Lev11}. The two sets of marks remain
+disjoint for potentials above $2^{L-Jn}$ since
+$G_c(z_l)=2^l G_c(0)$.
+\end{proof}

@@ -1,0 +1,61 @@
+\section{The size input from Jaswal}\label{sec:sizeinput}
+The earlier proof is due to Manvir Jaswal (affiliation in the
+Zenodo records: Independent researcher, Toronto, Canada).
+The division into cases follows his synthesis
+\cite[\S\S2--4]{Jas26}, with bounded type taken first here.
+In the two unbounded cases we use only the following estimates
+of sizes, rather than any of his local connectivity conclusions.
+
+\begin{lemma}[Two divergent sums, \stP{} from Jaswal's \stD{} estimates]\label{lem:sizeinput}
+In the notation of Section~\ref{sec:sizes} the following hold.
+\begin{enumerate}
+\item[\textup{(P)}] For the successive copies through an infinitely
+renormalizable parameter with unbounded relative periods and
+infinitely many primitive copies, let $I=\{j\ge1:M_j\text{ is primitive}\}$.
+Then
+\[
+                  \sum_{j\in I}\left(\frac{r_j}{D_j}\right)^2=\infty .
+\]
+\item[\textup{(S)}] For a satellite nest $M=N_0\supset N_1\supset\cdots$
+with unbounded denominators, let $R$ be its strict records.
+Write $D_j=\diam N_j$ and $r_j$ for the conformal radius at the
+center of the main component of $N_j$ in this plane. Then
+\[
+                  \sum_{j\in R}\left(\frac{r_{j-1}}{D_j}\right)^2=\infty .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(P)} By \cite[v3, Theorem 1.1, p.~1]{JasP}, every
+primitive small copy with center $a$ and main component of
+conformal radius $r$ at $a$ lies in $B(a,C_P r)$ for an
+absolute $C_P$. Primitivity there means that the main component
+is unattached at its root, exactly the definition in
+Section~\ref{sec:sizes}. Apply this inclusion in the original
+plane to each $M_j$, $j\in I$, regardless of the preceding
+steps. Thus $D_j\le 2C_P r_j$, and every summand is at least
+$(2C_P)^{-2}$.
+
+\textup{(S)} The running maximum is unbounded, so $R$ is
+infinite and $p=q_j$ tends to infinity along $R$. Fix the
+absolute $\theta\in(0,1)$ of \cite[v2, Theorem 1.2, p.~3]{JasS}.
+Use the same $\theta$ in Theorem~1.3 there, and take $p$
+above both thresholds. The nest starts at $M$, each $N_j$
+is attached to $N_{j-1}$ at multiplier $e(t_j)$, and
+$j\ge2$ with $p>q_i$ for every $1\le i<j$, as required.
+Put $k=q_{j-1}$.
+\begin{itemize}
+\item If $k<p^\theta$ or $|t_j|>p^{-\theta}$, Theorem~1.2
+puts $N_j$ in the closed disc about its root of radius
+$p^{-1/5}r_{j-1}$. Thus $D_j\le 2p^{-1/5}r_{j-1}$.
+\item If $k\ge p^\theta$ and $|t_j|\le p^{-\theta}$, the
+diameter conclusion of \cite[v2, Theorem 1.3, p.~3]{JasS} gives
+$D_j\le C_S r_{j-1}/\lfloor p^{\theta/2}\rfloor$ for an
+absolute $C_S$. This is a bound on the entire child.
+\end{itemize}
+In both estimates the source's $s_H$ is $r_{j-1}$, the
+radius of the \emph{parent}. The second case is the exact
+complement of the first, including its boundary. Hence for all
+sufficiently large records $D_j\le\max(2,C_S)r_{j-1}$.
+Again the terms are bounded below by a positive constant.
+\end{proof}

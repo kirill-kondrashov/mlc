@@ -1,0 +1,440 @@
+\section{The last lift in a block of turns}\label{sec:auxiliary}
+We return to the setting of Corollary~\ref{cor:twoends}.
+Write $d$ for the parameter depth on the ray of $\gamma$
+in turns of $H$. We will continue from $d=q-4$ up to
+$CqL$, in blocks of about $q$ turns. For now suppose
+the parameter has
+\[
+              d\ge q-4,\qquad T=q+\tau,\qquad
+                       |\tau|\le q^{1/3}.
+\]
+Thus $|v|\le4\pi/q$ and $0\le\Imm\tau\le C_0$ by
+Lemma~\ref{lem:rootstrip}. Fix the following integer scales:
+\begin{equation}\label{eq:blockscales}
+ s_0=\lceil q^{1/32}\rceil,\quad l_1=\lceil q^{1/16}\rceil,
+ \quad l=\lceil q^{1/8}\rceil,\quad J=\lfloor q^{2/5}\rfloor .
+\end{equation}
+In particular $L=o(s_0)$, $J^2=o(q)$ and $q^{1/3}=o(J)$.
+The index $l$ here is independent of the pullback depth in
+Section~\ref{sec:centerloop}. To exclude
+the short critical orbits we use a comparison after a
+sublinear number of turns.
+
+\subsection{Moving the part of the orbit containing the branch}
+Write $F_v$ for the return at $\psi_H(e^v)$, so $F_0=F_*$.
+When changing parameter always use the visit coordinates
+at the same turn $K$ on both sides. A point with coordinate
+$x$ need not have the same physical position on both sides.
+
+\begin{lemma}[A finite pullback, \stP{} using \stD{} inputs]\label{lem:finitepull}
+For $K=l,J$ on $|v|<c_0/K$ there are holomorphic motions
+$h_v,\widehat h_v$ of the sphere from zero, normalized at
+$0,1,\infty$ in these coordinates, with
+\begin{equation}\label{eq:finitepull}
+                F_v^{2K}\widehat h_v=h_v F_*^{2K}
+\end{equation}
+in physical coordinates. There is also such a normalized
+motion following all the roots of $f^s(z)=0$ for
+$1\le s\le Kn$. For each motion the displacement on
+each fixed compact coordinate disc is $O(K|v|)$ when
+$K|v|\to0$, also for its inverse. In the discs of
+Lemma~\ref{lem:timecharts} a change of point of this
+size and the change of parameter cost $O(K^2|v|)$ in
+the corresponding time.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:fieldvisits} the first
+$(4K+2)n+1$ visits starting at zero are distinct
+throughout this disc for small absolute $c_0$. Move
+them and infinity and extend by \cite{Slo91} to $h_v$.
+Lift through $F_v^{2K}$. For targets other than critical
+values use the simple roots, continued on the simply
+connected parameter disc. For a critical value $z_s$,
+$1\le s\le2Kn$, the multiple roots are precisely the
+solutions of $f^{2Kn-s}(z)=0$, each of multiplicity
+two. The absence of repetitions ensures both this
+description and simplicity of the latter equation;
+the remaining roots are simple. Continuation therefore
+gives a holomorphic motion of all preimages, bijective
+on each fiber. This is $\widehat h_v$; normalization
+follows because $u_K,u_K+e_K$ and their forward images
+under $F_v^{2K}$ are among the moved visits. For the
+separate motion the indicated roots are simple, disjoint
+for different $s$, and distinct from the two visits by
+the same argument. Apply \cite{Slo91}.
+
+For a normalized motion in the scaled parameter $Kv$,
+trajectories other than the three fixed values omit them.
+By normality they stay bounded on a smaller parameter
+disc for initial points in a fixed compact disc. Indeed
+a limit taking infinity would be identically infinite,
+impossible at the base point. Cauchy gives the asserted
+displacement. Apply the bound on a slightly larger
+coordinate disc and use the winding of its boundary
+for the inverse bound. Finally use the space and
+parameter derivatives in Lemma~\ref{lem:timecharts}.
+\end{proof}
+
+For any index $i\ge0$ let
+\[
+   P_i=z_{(iq+J)n},\qquad \beta_i=A_J(P_i)
+\]
+when the point is in the incoming disc of injectivity.
+In particular $\beta_0=0$. The new notation $P_i$ in
+the remainder of this section refers to orbit points.
+
+\begin{proposition}[Comparison for one return, \stP]\label{prop:oneblock}
+Suppose $|\beta_{i-1}|,|\beta_i|\le q^{1/3}$, $i\ge1$.
+There is an $x_i$ in the domain of $H_J$ with
+\begin{equation}\label{eq:oneblock}
+     x_i=\tau-\beta_{i-1}+O(J^{-1}+J^2/q),\qquad
+     H_J(x_i)=\beta_i+O(J^{-1}+J^2/q).
+\end{equation}
+On every interval of parameters on which the assumptions
+hold, the choice can be made continuously.
+\end{proposition}
+\begin{proof}
+The first $q-2J$ turns from $P_{i-1}$ end at $Q$
+with $B_J(Q)=\tau-\beta_{i-1}+O(1/J)$ by
+Theorem~\ref{thm:transit}. In the last $2J$ turns
+$F_v^{2J}Q=P_i$. Transfer $Q$ by $\widehat h_v^{-1}$
+and $P_i$ by $h_v^{-1}$ to the root, calling the
+results $Q',P'$. They remain in the respective discs
+of injectivity, with time errors $O(J^2/q)$ by
+Lemma~\ref{lem:finitepull}. All times are $o(J)$.
+Proposition~\ref{prop:rootpsi} gives a unique small
+solution $x_i=o(J)$ of $Q'=\Psi(J+x_i)$ with the
+first estimate of \eqref{eq:oneblock}. Now
+\[
+                 P'=F_*^{2J}\Psi(J+x_i)=F_*^J\Psi(x_i).
+\]
+The incoming chart at $P'$ gives membership in
+$\mathcal O_J(\delta_a J)$ and the second estimate by
+Proposition~\ref{prop:rootabel} and \eqref{eq:rootwindows}.
+All inverses in this construction are single valued
+and continuous, using joint continuity of the extended
+motions and their inverses.
+\end{proof}
+
+\subsection{Which lifted points occur on the last return?}
+For $0\le j<q$ put
+\[
+       Z_j(s)=y_{2^{(q-j)n-1}\gamma}(j+s)
+                          \qquad(j+s<d).
+\]
+Thus $F^j Z_j(s)=Z_0(s)$ and
+$Z_j(s)=f^{n-1}Y_{j+1}(s)$ when the latter is defined.
+For $m\ge0$ the parameter condition $d=(m+1)q+s$
+gives the exact identities
+\begin{equation}\label{eq:actualangle}
+        z_{(mq+b)n}=Z_{q-b}(s)\qquad(1\le b\le q).
+\end{equation}
+Indeed $z_1$ has angle $\gamma$ and potential
+$2^{1-nd}$. Use its forward angles, the period $nq$
+and the potential equation.
+
+\begin{lemma}[First outgoing arc, \stP]\label{lem:firstout}
+For $-4\le s\le s_0$ the point $Z_l(s)$ is in the
+outgoing chart and $B_l(Z_l(s))=o(l_1)$.
+\end{lemma}
+\begin{proof}
+For $l_1\le j\le l$, Lemma~\ref{lem:complexdepths}
+at scale $j+1$ places $Y_{j+1}(s)$ at $-1/2+o(1)$
+in phase one of that visit, since $s_0=o(l_1)$ and
+$l|v|\to0$. The sign is fixed by Theorem~\ref{thm:rootrays}.
+Solve for a preimage under $f$ in phase zero at
+$-1/2+o(1)$ by Corollary~\ref{cor:visitchart}. Its
+image under $F$ is $Z_j(s)$, still at $-1/2+o(1)$,
+also after changing the index to $j$. Thus
+$B_j(Z_j(s))=o(j)$ by \eqref{eq:timelimit}.
+Since $FZ_j(s)=Z_{j-1}(s)$, the successive times
+differ by $O(j^{-2})$ by \eqref{eq:timetel}. Sum
+starting with the value at $l_1$.
+\end{proof}
+
+\subsection{The portrait just before one resonance}
+Abbreviate $R^+(s)$ to $R(s)$. Let
+\[
+      q^{1/5}\le\rho\le q^{1/4},\qquad
+                         |\tau|\le\eta\rho ,
+\]
+where $\eta>0$ will be a small fixed constant. Bounds
+below apply for every smaller $\eta$ as well.
+
+\begin{lemma}[Near the return depth, \stP]\label{lem:neardepth}
+For some fixed small $\epsilon>0$, integers
+$\rho/2\le b\le B_0=\lfloor\epsilon q\rfloor$ and
+$0\le r\le1$,
+\begin{equation}\label{eq:neardepth}
+             A_b(R(q-b+r))=\tau+O(L).
+\end{equation}
+These points are in the incoming charts.
+\end{lemma}
+\begin{proof}
+All the depths are less than $q-4$. As in the last
+part of Theorem~\ref{thm:rootrays},
+$B_{B_0}(R(B_0+r))=O(L)$. Only the bound on $|v|$
+and the ray point estimates were used for this:
+start at $\lceil C'L\rceil$, and use \eqref{eq:depthchart}
+and the outgoing subtraction identity up to $B_0$.
+Choose $\epsilon$ small enough also for the passage
+with $j=l=B_0$.
+
+In the chart at $B_0$, $R(q-B_0+r)$ has coordinate
+$o(1)$. Indeed \eqref{eq:depthchart} applies with
+$a\to2\pi i\epsilon$ and $\sigma\to(1-\epsilon)/\epsilon$.
+The logarithm tends to $-\pi i$: factor its argument
+as $e^{-(1+\sigma)a/2}\sinh(\sigma a/2)/\sinh(a/2)$,
+whose second factor is positive along the limiting
+imaginary radius. The incoming time is thus $o(B_0)$.
+After $q-2B_0$ turns the point is $R(B_0+r)$.
+Theorem~\ref{thm:transit} therefore gives
+\eqref{eq:neardepth} at $B_0$.
+
+Lift one index at a time using the inverse of the
+incoming transition in \eqref{eq:timetel}. For the
+change from $b+1$ to $b$, the starting point at $r=0$
+is precisely the already located point for $b+1,r=1$.
+Its $A_b$ differs from its $A_{b+1}$ by $1+O(b^{-2})$,
+so it is in the inverse chart and is the chosen lift
+at $r=0$. Uniqueness along the arc gives the lift for
+all $r$. At fixed $r$ the error of this change of
+index is only $O(b^{-2})$, since one also inverts
+one dynamical step. Hence the total additional error
+is $O(1/\rho)$. This induction stays in range since
+$|\tau|\le2\eta b$, $L=o(\rho)$, and $\eta$ is small
+compared with the domain constant in \eqref{eq:timetel}.
+\end{proof}
+
+\subsection{Discs along the opposite ray}
+For $s_0\le s\le q-\rho$ set
+\[
+    b(s)=
+    \begin{cases}
+       \lfloor s\rfloor & (s\le q-B_0),\\
+       \lceil q-s\rceil & (s>q-B_0).
+    \end{cases}
+\]
+At the change of regime both choices are allowed.
+For $b=b(s)$ we have $|bv|\le2\pi-\epsilon$ for large
+$q$. By \eqref{eq:depthchart} in the first regime and
+Lemma~\ref{lem:neardepth} in the second,
+\begin{equation}\label{eq:opposite}
+    \langle R(s)\rangle_b=
+    \begin{cases}
+      -1/2+b/T+o(1),\\
+      O(\eta)+o(1),
+    \end{cases}
+       \qquad |Z_0(s)+R(s)|=O(2^{-n(\rho-1)}|e_b|).
+\end{equation}
+To see the last estimate use \eqref{eq:wordlast}.
+The angle of $-Z_0(s)$ differs from that of $R$ by
+$(\gamma-\vartheta_0)/2$, since the exterior coordinate
+is odd by evenness of $f$ and normalization at infinity.
+In the logarithmic exterior plane use the disc centered
+at $R(s)$'s coordinate of radius $2^{-ns}/2$. It is
+above the critical height and the inverse is univalent
+there. The image misses $u_{\lfloor\epsilon b/4\rfloor}$
+by potential, since $d-\lfloor\epsilon b/4\rfloor>s+1$
+in both regimes. This omitted point has bounded position
+in the chart at $b$ by \eqref{eq:visitchange}. Apply
+quarter and growth with \eqref{eq:wordwidth}.
+
+\begin{lemma}[Clearance at the opposite point, \stP]\label{lem:oppositediscs}
+We have $F'(Z_0(s))=-1+o(1)$ throughout this interval.
+It can be partitioned into at most $C\log q$ closed
+subintervals, with disjoint interiors, such that on each
+one the points $Z_0(s)$ lie in the concentric half of
+a round disc containing no critical value of $F^l$.
+\end{lemma}
+\begin{proof}
+For any fixed $D$, in the physical disc
+$B(-R(s),D|e_b|)$ one has $F'=-1+O_D(1/b)$ by
+evenness and \eqref{eq:visitfield}. This proves the
+first assertion. We show that the disc with $D=1$
+contains no critical value. Such a value would be
+$P=z_{jn+i}$, $0\le i<n$, $1\le jn+i\le ln$.
+If $j\to\infty$ then $j|v|\to0$ and the derivative
+in the visit chart at $j,i$ tends to one, impossible.
+It remains to exclude a sequence with $j$ bounded.
+
+Take $t=\lfloor\sqrt b\rfloor$. Then $F^tP=F^t(-P)$,
+and $-P$ has bounded position in the chart at $b$.
+The first $t$ steps stay in a fixed compact coordinate
+disc since each step there is $O(1/b)$. Thus
+\[
+                    t\big(F'(F^t P)-1\big)=O(t/b)=o(1).
+\]
+But $F^tP$ is the origin of the visit chart at $j+t,i$.
+Since $(j+t)v\to0$, differentiation of \eqref{eq:visitfield}
+there gives
+\[
+        t\big(F'(F^t P)-1\big)=
+          \frac{t}{j+t}\left(\frac{(j+t)v}{1-e^{(j+t)v}}
+                                      +o(1)\right)\to-1 .
+\]
+This contradiction is uniform over all phases.
+
+Divide the first range geometrically in $s$ and the
+second geometrically in $q-s$, with ratio $1+\delta$
+for a small constant $\delta>0$. If $s'$ starts one
+interval, the origins for $b(s)$ have size
+$O_\epsilon(\delta)+o(1)$ in the chart of $b(s')$
+and the unit ratios are $1+o(1)$ by \eqref{eq:visitchange}.
+In the first range the main term in \eqref{eq:opposite}
+varies by $O(\delta)+o(1)$; in the second the bound
+is $O(\eta)+o(1)$. Thus $Z_0(s)$ stays within
+$|e_{b(s')}|/2$ of $-R(s')$ by choosing $\delta,\eta$
+small. This proves the subdivision assertion.
+\end{proof}
+
+\subsection{Keeping the lift on the same sheet}
+The following result concerns one fixed parameter and
+an interval of \emph{dynamical} depths. The estimates
+are uniform as that parameter varies subject to the
+stated restrictions.
+
+\begin{theorem}[The outgoing lift, \stP]\label{thm:outlift}
+For $q^{1/5}\le\rho\le q^{1/4}$, $|\tau|\le\eta\rho$
+with fixed sufficiently small $\eta$, we have
+\[
+       Z_l(s)\ \text{in the outgoing chart},\qquad
+       B_l(Z_l(s))=o(l) \qquad(-4\le s\le q-\rho).
+\]
+\end{theorem}
+\begin{proof}
+All these points exist because $l+q-\rho<q-4$.
+Lemma~\ref{lem:firstout} starts the estimate at $s_0$.
+Write $b=B_l(Z_l(s))$ while the point lies in the
+outgoing disc.
+
+\emph{Direction at large times.} For each $\delta>0$
+there exists $c_\delta>0$ such that at $s\ge s_0$,
+\begin{equation}\label{eq:direction}
+         s_0\le |b|\le c_\delta l
+              \quad\Longrightarrow\quad
+                   |b/|b|+1|<\delta .
+\end{equation}
+Otherwise pass to a sequence with $|b|/l\to0$,
+$|b|\to\infty$ and $b/|b|\to\omega\ne-1$. Take
+$a=\lceil\Lambda |b|\rceil$ for a large fixed $\Lambda$.
+The outgoing transitions down to $a$ apply by
+\eqref{eq:timetel}; the time of $Z_a(s)$ is $b+O(1/a)$.
+In this chart $W=e^{-2\pi ix}$ therefore tends to
+$-1-\omega/\Lambda$ by \eqref{eq:timelimit}, since
+$a|v|\to0$. During the next $a$ turns the limiting
+segment in $W$ adds one. This segment misses zero
+precisely for the directions under consideration.
+By the discrete flow estimate the endpoint $Z_0(s)$
+has bounded position in the chart at $a$. This gives
+$F'(Z_0(s))\to1$, contrary to Lemma~\ref{lem:oppositediscs}.
+
+\emph{Critical points near the negative integers.}
+For a fixed $c'>0$ small and every integer $1\le i\le c'l$
+there is a critical point of $F^l$ in the outgoing chart
+with time $-i+O(1)$. Indeed at the root take
+$\Psi(l+y_*-i)$ from Proposition~\ref{prop:rootpsi}.
+It maps to zero after $l-i$ turns, and is in the local
+disc with time $y_*-i+O(1/l)$. Follow the root of
+$f^{(l-i)n}(z)=0$ by Lemma~\ref{lem:finitepull} at
+$K=l$. The time changes by $O(l^2/q)=o(1)$, and at
+least one further turn is taken in $F^l$.
+
+\emph{Growth from disc to disc.} On one of the intervals
+in Lemma~\ref{lem:oppositediscs}, write $b'$ for the
+starting time. Suppose $|b'|\le c_\delta l$, decreasing
+$c_\delta$ below $c'/4$ and the inverse chart constant.
+If $|b'|\ge s_0$ choose $i$ nearest to $|b'|$ and use
+\eqref{eq:direction}; otherwise choose $i=1$. A critical
+point just constructed is within
+\[
+             C(\delta |b'|+s_0)/l
+\]
+of the starting lift in the visit units, by the distance
+ratios of Lemma~\ref{lem:timecharts}. Over the round
+disc of Lemma~\ref{lem:oppositediscs} the inverse of
+$F^l$ taking the initial point to its lift is univalent.
+Its image omits this critical point. By quarter and
+growth the diameter of the image of the concentric
+half-disc is at most an absolute constant times the
+same bound: recenter the source disc by a disc
+automorphism at the initial point, which lies in the
+half-disc. The inverse follows the given $Z_l$ on
+the entire interval by uniqueness of path lifting.
+For small $\delta$ and large $q$ the lift remains in
+the disc of injectivity, and throughout this interval
+\[
+                    |b|\le(1+C_1\delta)|b'|+C_1s_0 .
+\]
+Here $C_1$ is independent of $\delta$.
+
+Choose $\delta$ so small that over the $C\log q$
+intervals the product of these factors is at most
+$q^{1/32}$. Starting at $o(l_1)$ gives an upper bound
+$q^{1/32}(o(l_1)+O(s_0\log q))=o(l)$. In particular
+the condition $|b'|\le c_\delta l$ is maintained by
+induction, proving the result.
+\end{proof}
+
+\subsection{Returning to parameter depth}
+The result needed from the last lift has a real error
+of order the incoming margin, but a much smaller imaginary
+error. We keep these two estimates separate.
+
+\begin{proposition}[The last incoming time, \stP]\label{prop:lastincoming}
+Let $m\ge1$, $q^{1/5}\le\rho'\le\rho\le q^{1/4}$.
+Run along the parameter ray at depths $d=(m+1)q+s$
+for $s$ in a closed interval starting at $-\rho'$ and
+ending at most at $q-\rho$. Suppose $|\tau|\le\eta\rho$
+throughout. Then $\beta_m$ exists on this interval and
+\begin{equation}\label{eq:lastincoming}
+   \beta_m-\tau=
+    \begin{cases}
+       \lceil-s\rceil+O(L) &(-\rho'\le s\le-4),\\
+       o(l) &(-4\le s\le q-\rho)
+    \end{cases}
+\end{equation}
+wherever the indicated ranges are reached. In particular
+$|\beta_m-\tau|\le 2\rho'$ and
+$|\Imm(\beta_m-\tau)|\le l$ for large $q$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:actualangle} the point in question is
+$P_m=Z_{q-J}(s)$. First take $s\le-4$, and compare
+with $R(q-J+s)$ at the same parameter. With
+$a=J+\lceil-s\rceil$ and $r=s+\lceil-s\rceil$
+we have $q-J+s=q-a+r$. Thus \eqref{eq:neardepth}
+gives its time in the chart at $a$. All visit charts
+at turns $J,\ldots,a$ have origins at $o(1)$ and
+unit ratios $1+o(1)$ relative to the $J$-th one by
+\eqref{eq:visitchange}, since $\rho=o(J)$.
+The point itself is at $o(1)$ in these charts. Changing
+the integral's origin from $u_a$ to $u_J$ adds
+$a-J+O(\rho/J^2)$ by \eqref{eq:timestep}.
+
+By \eqref{eq:wordfirst} the difference of the two angles
+divided by their common potential is $O(2^{-3n})$.
+Use the logarithmic exterior disc of half that potential
+as in \eqref{eq:opposite}. Its image misses $u_J$ by
+potential since $m\ge1$, giving distance $O(2^{-3n})$
+between the points in the $J$-th visit units. The time
+error $O(J2^{-3n})$ tends to zero since $n\ge k>p^\theta$.
+This proves the first line of \eqref{eq:lastincoming}.
+
+From $s=-4$ on,
+\[
+                 F^{q-J-l} P_m=Z_l(s).
+\]
+By Theorem~\ref{thm:outlift} the right side has outgoing
+time $o(l)$ uniformly. The inverse assertion of
+Theorem~\ref{thm:transit}, with $j=J$, gives a continuous
+solution in the incoming chart of time $\tau+o(l)$:
+the zero in that theorem is unique with multiplicity
+one. At $s=-4$ the first line already puts $P_m$ in
+the uniqueness disc, as $L=o(l)$. Along this parameter
+interval the actual orbit points are simple preimages
+because the critical point escapes and is never revisited.
+Equality with the selected solution is therefore open
+as well as closed. This proves the second line and
+the two bounds.
+\end{proof}

@@ -1,13 +1,46 @@
-\section{The state of the formalization}\label{app:lean}
+\section{Proof status and scope of review}\label{app:lean}
+Theorem~\ref{thm:direct} gives MLC on paper using the three
+preprint estimates identified in Lemma~\ref{lem:sizeinput}.
+The direct proof uses no appendix. We have neither an independent
+replacement for that lemma nor a Lean verification of this proof.
+The primitive and satellite arguments marked \stProposed{} are
+proposals for replacing the estimates. Any use of them in a
+later appendix is conditional on the indicated proposal.
+Open problems in the table refer to these alternative approaches.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.82\textwidth}@{}}
+\toprule
+\stP & Paper proof here, with any external inputs indicated.\\
+\stD & Result used from a cited source, including a preprint.\\
+\stL & Formalized in our active Lean library with the three standard axioms.\\
+\stProposed & Proposed argument pending verification, unused in Theorem~\ref{thm:direct}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The marks refer to the statements with their stated hypotheses.
+
 The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration with~\cite{Kur26} is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
 \begingroup
 \small
+\let\vss\vfil
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
 \toprule
 Part & State & Files or proof status\\
 \midrule
 \endhead
+Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods and attachments, comparison of areas and connected neighbourhoods, using \stD{} inputs.\\
+Lemma~\ref{lem:sizeinput} & \stP & Both divergences from three \stD{} size estimates. This is the only step to replace for independence from these preprints.\\
+Theorem~\ref{thm:direct} & \stP & Pointwise proof using Lemma~\ref{lem:sizeinput}, Yoccoz and Dudko--Lyubich.\\
+Primitive copies, Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} & \stProposed & Short walks, marked returns and the proposed diameter estimate in Theorem~\ref{thm:primitivesize}.\\
+Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stProposed & Multiplier discs, transport of a loop and the auxiliary ray. Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord} lead to Corollary~\ref{cor:allrecords}.\\
 Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
+Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
+Area tests, Appendix~\ref{app:sizes} & \stP & Alternative conditional argument through fibers, Theorem~\ref{thm:twosizes}.\\
+Primitive capacity, Appendix~\ref{app:primitive} & \stP & Transport, upper bound and collision estimate. The first-passage bound \eqref{eq:primitivegap} remains open.\\
+Parameter sublevels, Section~\ref{sec:parameter} & \stP & Normalization and a center count criterion. A uniform count of centers has not been proved.\\
+Other satellite estimates, Appendix~\ref{app:satellite} & \stP & Selected runs use finite comparisons in \cite{Red26}. Theorem~\ref{thm:centerexit} gives a necessary width at the center.\\
+Smaller charts, Appendix~\ref{app:charts} & \stP & Alternative using polynomial radii and a wake identification. The visits required in Theorem~\ref{thm:separatelevels} remain open.\\
 Widths, Section~\ref{sec:widths} & \stL & \texttt{ArcWidth}, \texttt{ManyPieces}, \texttt{PushWidth}, \texttt{DisjointArcs}, \texttt{FiniteClasses}\\
 Half plane, Section~\ref{sec:halfplane} & \stL & \texttt{PairWidth}, \texttt{HalfCircles}, \texttt{MarkedLine}, \texttt{GeodesicCores}, \texttt{DeepPairs}, \texttt{SurfaceCores}, \texttt{HoleMarks}, \texttt{PathLift}, \texttt{ClassWidth}\\
 \quad Corollary~\ref{cor:super}, Theorem~\ref{thm:supply} & \stL & \texttt{ClassSums}\\
@@ -90,9 +123,8 @@ Proposition~\ref{prop:concentration} & \stP & Necessary concentration under fail
 Lemma~\ref{lem:firstmiddle} & \stP & Finite multiples of the first period, using \stD{} inputs\\
 Proposition~\ref{prop:firsttail} & \stP & Conditional on the two ray identifications\\
 Corollary~\ref{cor:firstsector} & \stP & Full first sector, using \stD{} inputs\\
-Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
 Critical face, Theorem~\ref{thm:sobrigid} and Corollary~\ref{cor:localfaceenergy} & \stP & Sobolev rigidity and reduction to one face, using \stD{} inputs. A uniform energy bound for separated pairs is missing.\\
-Returns, Sections~\ref{ssec:visitchains}--\ref{ssec:orbitarray} & \stP & Terminal block estimate for small corrections. The orbit array uses \stD{} inputs. A bound on $D_m$ at fixed separation remains open.\\
+Returns, Sections~\ref{ssec:visitchains}--\ref{ssec:foldstep} & \stP & Terminal block for small corrections, radius loss and two-sheet identity. The orbit array uses \stD{} inputs. A bound on $D_m$ at fixed separation remains open.\\
 Impressions, Section~\ref{sec:imeans} & \stP & Support formula, integral means and concentration using \stD{} input \cite{Mar}. H\"older case and Harnack bound. Estimates~\eqref{eq:implower} and~\eqref{eq:adaptive} open in general.\\
 Minimum hyperbolic costs, Section~\ref{ssec:costseries} & \stP & Maximal inequality and series test. Divergence~\eqref{eq:costseries} open for the remaining angles.\\
 Resolution tests, Section~\ref{sec:tests} & \stP & Optimized tails, cusp rates using \stD{} inputs, reverse transfer. Divergence in Corollary~\ref{cor:score} open.\\
@@ -107,14 +139,25 @@ The author directs the research. Earlier work on the manuscript
 and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
 The author currently uses GitHub Copilot to develop and check
 arguments, prepare questions for an expert, examine the replies
-and revise the manuscript. The author also checks the expert's
-replies personally.
+and revise the manuscript. In this revision Copilot helped
+compare the statements and hypotheses of the cited theorems,
+draft the direct proof and separate it from the proposed
+replacements. It also assisted with the short walks, hybrid
+equations, multiplier charts, transport of a loop and
+localization of an auxiliary ray in the appendices.
+The author also checks the expert's replies personally. The
+refined radius loss and the two-sheet calculation in
+Appendix~\ref{app:lifts} draw on the reply concerning version 171.
 
 These checks concern individual arguments. They do not constitute
 independent review of the manuscript as a whole. Lean verification
-applies to the results marked \stL{}. The arguments marked \stP{},
-including the recent estimates in Section~\ref{sec:fibers}, remain
-to be formalized. The parabolic passage in
+applies to the results marked \stL{}. The arguments marked \stP{}
+remain to be formalized. The direct proof and the proposed
+replacements have not been independently reviewed here.
+Checking the statements in Section~\ref{sec:sizeinput} does
+not verify the proofs in the cited preprints.
+The finite comparisons in \cite{Red26} are cited preprint
+results, not independently verified here. The parabolic passage in
 Theorem~\ref{thm:phaseprofile} and its use in
 Corollary~\ref{cor:returncount} still require specialist review.
 The interval computations concern finite windows and do not verify

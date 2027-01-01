@@ -1,0 +1,110 @@
+\section{A single primitive level: the cost of separation}\label{sec:primitivecharge}
+
+We work in the dynamical plane of the original polynomial, without
+a bound on any earlier relative period. We need to discard paths
+leaving a deep equipotential before counting the other paths in
+Section~\ref{sec:shortwalks}. The cost must be small compared
+with the total initial width even as the absolute period grows.
+
+\subsection{The sets and the two widths}
+Let $f=f_c$, $c\in M$. Take a simple renormalization of
+\emph{absolute} period $p\ge3$ with pairwise disjoint little
+filled Julia sets $C_i=f^i(C_0)$, $0\in C_0$, $i\in\Z/p$.
+Thus $f(C_i)=C_{i+1}$ and $f^{-1}(C_1)=C_0$: the critical
+step has both sheets in the cycle. Indeed the restriction of
+$f^p$ has degree two with critical point zero, and its two
+preimages of a regular value in $C_0$ are opposite, since the
+two local inverse germs near the critical value are opposite
+and continue along paths avoiding that value. Hence $C_0=-C_0$.
+This is the setting at a primitive step even after satellite
+steps, by Lemma~\ref{lem:afterprimitive}.
+
+Write $\mathcal C=\bigcup_i C_i$, $D_m=\{G_c<2^{-m}\}$ and
+$Y=D_0\setminus\mathcal C$. In the annular cover of $Y$ around
+$C_i$ use the upper half-plane with the identification
+$z\sim l_i z$, $l_i>1$, and $(0,\infty)$ over $C_i$.
+Put
+\[
+ w_i=\frac{\log l_i}{\pi},\qquad
+ w=\max_i w_i,\qquad A_i(m)=\capa(C_i,D_m),\qquad
+ A(m)=\max_i A_i(m).
+\]
+Thus $w=w_0$ and $w/2\le w_i\le w$ by Lemma~\ref{lem:neighbours}.
+Capacity is the infimum of $\int|\nabla u|^2$ for smooth
+compactly supported tests in $D_m$ equal to one near $C_i$.
+This agrees with Appendix~\ref{sec:covering}: truncate at
+$1-\varepsilon$, rescale and smooth inside the domain. In
+$A_i(m)$ all the other sets are left in the domain. In $w_i$
+they are removed. This distinction is the point of the estimate.
+
+\begin{lemma}[Transport without loss at regular steps, \stP]\label{lem:cyclecapacity}
+For $m\ge0$,
+\[
+ A_i(m+1)\ge d_i A_{i+1}(m),\qquad
+ d_0=2,\quad d_i=1\quad(i\ne0).
+\]
+Consequently $A_i(m+p)\ge2A_i(m)$ and
+$pA(m)\le\sum_i A_i(m+p)$.
+\end{lemma}
+\begin{proof}
+For a test $u$ at $C_i$ in $D_{m+1}$ push its values to $D_m$ by
+\[
+ v(z)=\min\left\{1,\left(d_i^{-1}
+       \sum_{f(\zeta)=z}u(\zeta)^2\right)^{1/2}\right\},
+\]
+counting multiplicity. The proper map $f:D_{m+1}\to D_m$ makes
+$v$ continuous with compact support. It is one near $C_{i+1}$:
+each point has at least one preimage in $C_i$, both when $i=0$,
+and the same number stay in the plateau near that point. Off
+the critical value the Euclidean norm is $1$-Lipschitz, so
+integrating on inverse charts and changing variables gives
+$E(v)\le E(u)/d_i$. The point omitted in this computation is
+removable for this bounded finite-energy function: in integration
+by parts the boundary term on a circle of radius $r$ is $O(r)$.
+Mollification preserves the plateau for sufficiently small radii
+and approximates the energy. Take the infimum. Going once around
+the cycle gives the factor two. From each index one can reach a
+maximizer at time $m$ in at most $p$ steps; capacity is increasing
+as the domain decreases. This proves the last inequality.
+\end{proof}
+
+\begin{proposition}[A bound at every bush, \stP]\label{prop:primitiveclock}
+There is an absolute $B$ such that for every integer $m\ge0$,
+\begin{equation}\label{eq:clockbound}
+ A(m)\le B\,2^{m/p}\sqrt{1+w} .
+\end{equation}
+In particular, for each $i$ the sequence $2^{-k}A_i(kp)$
+is nondecreasing with a finite positive limit.
+\end{proposition}
+\begin{proof}
+The half collars in the proof of Corollary~\ref{cor:discs} give
+disjoint discs $B_i$ about the $C_i$ with
+$\capa(C_i,B_i)\le Cw_i$. We use only the half-disc construction
+and the integral there, before any comparison with vertical arcs.
+Also $\capa(\mathcal C,D_0)\le\capa(K_c,D_0)=2\pi$, by the
+exterior coordinate. Use the proof of Theorem~\ref{thm:onestep}
+at time $n=m+p$, keeping the degree at each intermediate step.
+
+In the notation of that proof the coefficient of $X_a^i$ is
+the product of the degrees at steps $0,\ldots,i-1$. A step $s$
+can have degree two only when $a+s=0$ modulo $p$: otherwise
+the critical point in $f^s(\Lambda_a)$ would give
+$f^{n-s}(0)\in B_{a+n}\cap C_{n-s}$, impossible by disjointness.
+Thus the maximum coefficient at time $i$ is at most
+$2^{\lceil i/p\rceil}$. Set $d=2^{\lceil n/p\rceil}$. The
+additive area error from Lemma~\ref{lem:areastep} is at most
+\[
+ 57\sum_{i=0}^{n-1}2^{\lceil i/p\rceil}
+ \le 57p\sum_{j=1}^{\lceil n/p\rceil}2^j\le114pd .
+\]
+The end term is at most $32dW$ for $W=\capa(\mathcal C,D_0)$.
+The energy sum is still at most $4d(Cpw+W)$. The same ring
+estimate and Cauchy--Schwarz, then Lemma~\ref{lem:cyclecapacity},
+give
+\[
+ p A(m)\le\sum_i A_i(n)
+ \le C'\left(p+d\sqrt{(2\pi+p)(2\pi+Cpw)}\right).
+\]
+Divide by $p$ and use $d\le4\cdot 2^{m/p}$. The last assertion
+follows from Lemma~\ref{lem:cyclecapacity} and \eqref{eq:clockbound}.
+\end{proof}

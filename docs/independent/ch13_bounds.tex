@@ -384,7 +384,16 @@ The $q_n$ in the theorem need not be all periods of $c$. This gives more than th
 Let $q\mid qp$ be consecutive periods of simple renormalizations of $f_c$, and let the renormalization of period $p$ of $f_c^q$ be primitive, that is, let its small Julia sets be pairwise disjoint. Then all small Julia sets of the period $qp$ of $f_c$ are pairwise disjoint, whether the level $q$ is primitive or satellite.
 \end{lemma}
 \begin{proof}
-Let $J^r$ and $J^s$ be two of them, $r\not\equiv s$ modulo $qp$. If $r\equiv s$ modulo $q$, they are small Julia sets of one renormalization of $f_c^q$, up to an iterate of $f_c$ that is injective near them, and disjoint by hypothesis. If not, they are in two different small Julia sets of the period $q$. These have at most one common point, and it is a fixed point $\beta$ of $f_c^q$~\cite{McM94}. If $\beta\in J^r$, then $\beta\in f_c^q(J^r)=J^{r+q}$, but $J^r\cap J^{r+q}=\emptyset$ by the first case, as $p\ge2$.
+Let $J^r$ and $J^s$ be two of them, $r\not\equiv s$ modulo $qp$.
+If $r\equiv s$ modulo $q$, take $0\le h<q$ with $q\mid r+h$.
+Their images under $f_c^h$ are distinct phases of the primitive
+renormalization of $f_c^q$ in the critical phase. Those images
+are disjoint by hypothesis, so the original sets are disjoint.
+Otherwise the two sets are in different small Julia sets of
+period $q$. These have at most one common point, and it is a
+fixed point $\beta$ of $f_c^q$~\cite{McM94}. If $\beta\in J^r$,
+then $\beta\in f_c^q(J^r)=J^{r+q}$, but $J^r\cap J^{r+q}=\emptyset$
+by the first case, as $p\ge2$.
 \end{proof}
 \begin{corollary}[\stP]\label{cor:boundedgaps}
 Let $c\in M$ be of bounded type, and suppose that there is $m$ such that among any $m$ consecutive levels of $c$ at least one is primitive. Then $M$ is locally connected at $c$.

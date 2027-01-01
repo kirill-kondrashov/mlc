@@ -1,0 +1,198 @@
+\subsection{Separation from shorter cycles}\label{ssec:shortercycles}
+Here we use the parameter geometry of all the sections.
+By a vertex cycle of a satellite component $H$ we mean the
+cycle attracting in its parent, continued to $H$ through
+the attachment.
+We use tangency of limiting components to handle bounded
+period ratios, without a differential inequality for
+multivalued functions.
+
+Write $H'$ for the satellite attached to $H$ at a primitive
+$q$-th root $\xi$, $q\ge2$. By \cite[Lemma 5.2, (7)]{Mil00},
+\begin{equation}\label{eq:radiusderivative}
+ \psi_{H'}'(1)=-\xi\psi_H'(\xi)/q^2,\qquad
+       r_{H'}\asymp |\psi_H'(\xi)|/q^2 .
+\end{equation}
+Indeed the child multiplier has derivative $-q$ with respect
+to the $q$-th power of the parent multiplier at the root,
+and Proposition~\ref{prop:centeromit} applies to the child.
+For satellite $H$ this gives $r_{H'}\asymp r_H/q^2$ and
+uniformly for small positive $x$,
+\begin{equation}\label{eq:outward}
+ \psi_{H'}(1-x)=\psi_H(\xi)
+      +\frac{x\xi\psi_H'(\xi)+O(x^2 r_H)}{q^2}
+\end{equation}
+by Cauchy's inequality. This controls the component, not
+the diameter of its copy.
+
+\begin{proposition}[A gap at comparable periods, \stP{} using \stD{} inputs]\label{prop:shortergap}
+For $D>1$ and $\tau>0$ there is $\epsilon>0$ such that
+for every satellite component $H$ of period $n$ and
+\[
+       |w|\le 1+\epsilon,\qquad |w-1|\ge\tau ,
+\]
+every cycle of exact period $n/D\le m<n$ at $\psi_H(w)$
+has multiplier of modulus at least $1+\epsilon$.
+\end{proposition}
+\begin{proof}
+First take $|w|<1$. The shorter cycles repel and vary
+holomorphically. At the center their log moduli are at
+least $\delta_{\lceil D\rceil}$ by Theorem~\ref{thm:finitepost}.
+By Harnack they stay bounded below on compact subdiscs.
+Suppose some such multipliers $u$ tend to $\eta$ of modulus
+one along a sequence with $w\to\zeta$, $|\zeta|=1$,
+$\zeta\ne1$. By Theorem~\ref{thm:uniformdisc} write
+\[
+                 \psi_H(w)=\psi_B(u)
+\]
+for the corresponding period-$m$ component $B$.
+
+We claim $r_B\asymp r_H$. Indeed a disc of radius $c r_H$
+about $\psi_H(w)$ lies in the image of a small fixed disc
+about $w$ by Proposition~\ref{prop:centeromit} and Koebe
+quarter. Choose the latter disc inside $0<|w|<1+b/4$
+and the chart, with $b$ from Corollary~\ref{cor:moveturns}.
+The former disc contains no center of period $m$, by that
+corollary with $J=2$. Hence \eqref{eq:centeromit} at $B$
+gives the lower bound.
+
+If $r_H/r_B\to0$, normalize $\psi_B$ at its center by $r_B$
+and take a nonconstant limit on a neighbourhood of the
+closed disc. Choose an arbitrarily small circle about $\eta$
+inside that neighbourhood on which the limit omits its value
+at $\eta$. Follow the period-$m$ cycle along the image by
+$\psi_H$ of the radius from $w$ to zero. As long as its
+multiplier stays inside the circle the parameter is given by
+the same section of $B$, by continuity on the cycle curve.
+It cannot reach the circle: the parameter varies by $O(r_H)$
+whereas reaching the circle requires at least $c' r_B$ by
+the limiting separation. This contradicts the center gap
+for a sufficiently small circle.
+
+Now use the same parameter frame for both components,
+subtracting $a_H$ and dividing by $r_H$. The two charts
+have nonconstant limits $g,h$ by normality and the radius
+comparison; the normalized centers stay bounded. We have
+$g(\zeta)=h(\eta)=p$ and $g'(\zeta)\ne0$. The open images
+of $\Dd$ under $g,h$ are disjoint: each compact subdisc
+of either image is eventually in the corresponding moving
+image by local inversion and compactness. In particular
+$h'(\eta)\ne0$. Indeed if the local degree there were at
+least two, the image of any sufficiently small inward sector
+of aperture close to $\pi$ would contain directions strictly
+inside the half-plane tangent to $g(\Dd)$ at $p$, giving
+overlap. Thus the two smooth local boundaries are tangent
+with opposite inward normals.
+
+Use the coordinate $(z-p)/(\zeta g'(\zeta))$. In this frame
+the $h$-side contains the region $\Ree z>C_1(\Imm z)^2$
+in a sufficiently small neighbourhood of zero. Every child
+of $H$ is distinct from $B$ by period. Therefore, for
+each fixed primitive root $\xi$ of order $q\ge2$, the
+points in \eqref{eq:outward} can have no limit point in
+the open $h$-side. If $\zeta$ is such a root, take
+$\xi=\zeta$ and small $x$: the normalized displacement is
+$(x+O(x^2))/q^2$, a contradiction. Otherwise use Dirichlet
+approximation to take $\xi=\zeta e^{i\alpha}$ with
+$|\alpha|\le2\pi/q^2$ for arbitrarily large $q$. In the
+limit of charts for each fixed $q$ the points have coordinates
+\[
+    i\alpha+O(\alpha^2)
+       +q^{-2}\big(x+O(x|\alpha|+x^2)\big).
+\]
+Fix $x>0$ small, then $q$ large. Their real parts are
+at least $x/(2q^2)$ and their imaginary parts $O(q^{-2})$,
+again impossible. All remainders are uniform in $q$.
+
+Finally, if the extension to $|w|\le1+\epsilon$ fails as
+$\epsilon\downarrow0$, move radially inwards to the open
+disc over a distance $o(1)$, keeping $|w-1|\ge\tau/2$.
+Lift the parameter path on $\mathcal P_m$ from the offending
+cycle, using properness and the local power map at branch
+points. At the interior endpoint the multiplier has the
+gap just proved. Hence somewhere on this path its modulus
+tends to one, passing to a subsequence. From there repeat
+the small-circle argument about its limiting unit value:
+the lower bound $r_B\ge c r_H$ holds exactly as before,
+and the remaining parameter displacement is $o(r_H)$.
+The multiplier cannot leave that circle, contradicting
+the interior gap. This argument allows the lifted path to
+pass through parabolic points; all its points at the
+interior endpoint have exact period $m$.
+\end{proof}
+
+\begin{theorem}[The vertex on a fixed disc, \stP{} using \stD{} inputs]\label{thm:vertexdisc}
+Let $H$ of period $n$ be attached to a satellite component
+$A$ of period $m=n/k$ at a primitive $k$-th root $\xi$.
+There are absolute $\sigma,c_0,C>0$ such that on
+$|w|<1+\sigma$ the vertex cycle at $\psi_H(w)$ continues
+holomorphically with exact period $m$ and multiplier $u$
+avoiding zero and one. For $Z=k^2\log(u/\xi)$ we have
+\begin{equation}\label{eq:vertexdisc}
+ Z(1)=0,\quad Z'(1)=-1,\quad
+ |Z|\le C,\qquad \Ree Z\ge c_0(1-\Ree w)\quad (|w|\le1),
+\end{equation}
+where the absolute value bound holds on the extended disc.
+\end{theorem}
+\begin{proof}
+Near $1$ solve $\psi_A(u)=\psi_H(w)$ in the chart about
+$\xi$. By Koebe quarter and \eqref{eq:radiusderivative},
+the inverse at $A$ has a disc of radius $c r_A$ and on
+half that disc derivative bounded by $C/r_A$. Thus
+$|u-\xi|\le C|w-1|/k^2$ for $|w-1|\le d$ with absolute
+$d>0$, using \eqref{eq:centeromit} along the straight
+segment. Take $d$ small so $|u-\xi|<|1-\xi|/2$, since
+$|1-\xi|\ge4/k$. The section at $A$ therefore gives
+simple cycle points throughout that disc. The derivative
+at one is given by \eqref{eq:radiusderivative}. The argument
+works on $|w|<1+\kappa$ for all sufficiently large $k$,
+since the entire image has diameter $O(r_A/k^2)$. In this
+case it also gives the bound on $Z$.
+
+For the remaining bounded $k$, apply Proposition~\ref{prop:shortergap}
+with $\tau=d/2$ and $D$ larger than the cutoff. Continue
+from inside $\Dd$ along the radii outside $B(1,d/2)$ by
+a sufficiently small absolute amount. Along these segments
+the multiplier stays separated from the unit circle, so
+the points remain simple and distinct, by the implicit
+function theorem, boundedness of periodic points and
+\cite[Lemma 5.2]{Mil00}. To be precise, use the radial
+continuations for directions $|\zeta-1|>2d/3$ in a thin
+annulus about the circle. They vary holomorphically by
+uniqueness on overlapping neighbourhoods of the radial
+segments and agree with the disc at one wherever both
+apply: the segment back to the unit circle stays in that
+disc, and the germs agree from inside. This covers a
+fixed enlarged disc. There $\log |u|$ is bounded below,
+including near one by the local estimate. Thus the branch
+$Z$ fixed at one has uniformly bounded modulus after
+shrinking the enlargement: map a common right half-plane
+containing its range to the unit disc and apply Schwarz--Pick
+from $w=1$. In all cases individual points may be labelled
+by simple connectivity. Inside $\Dd$ the cycle repels
+by uniqueness of the attracting cycle and hyperbolicity.
+
+To see the lower bound, pass to any limit of the bounded
+$Z$ on a slightly smaller enlarged disc. Its real part $P$
+is positive in $\Dd$ by the derivative at one. At every
+primitive root $\eta$ of order $l\ge2$, \eqref{eq:outward}
+and local inversion at $H$ place a point of the child at
+\[
+             w=\eta\big(1+(x+O(x^2))/l^2\big)
+\]
+for each fixed small $x>0$. The vertex repels there since
+the attracting period is $nl$. Thus $P\ge0$ at some point
+of this form by compactness, with uniform error. If $P$
+vanished at $\zeta\ne1$ on the circle, its tangential
+derivative would vanish and its outward derivative would
+be negative by the boundary point lemma. Taking $\eta=\zeta$
+when rational and $|\eta-\zeta|=O(l^{-2})$ otherwise gives
+a negative value by Taylor expansion, just as in the
+tangency argument above. At one the coefficient of $t^2$
+in $P(e^{it})$ must be positive: otherwise $\eta=e^{2\pi i/l}$
+would give $O(l^{-3})-(x+O(x^2)+O(x/l))/l^2<0$ for small
+fixed $x$ and large $l$, since the outward derivative is
+$-1$. Compactness and uniform third derivative bounds now
+give the stated lower bound on the circle, and harmonic
+comparison gives it inside.
+\end{proof}

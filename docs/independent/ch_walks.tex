@@ -1,0 +1,816 @@
+\section{Primitive separation by short walks}\label{sec:shortwalks}
+We continue in the plane of $f_c$ with the notation of
+Section~\ref{sec:primitivecharge}. The aim is a bound for $w$
+independent of the absolute period. We use the rectangles of
+\cite[\S2]{KL05}, the thick--thin estimate and the idea of counting
+first visits on a normal cover from \cite[Appendices A, D]{KKL26}.
+The error in Theorem D.1 there depends on the full degree. It
+cannot be used as an $O(p)$ error here.
+
+We separate the count of records from the comparison after
+deck translations. The latter uses only the starting island.
+We charge repeated
+passages \emph{before} sorting the first visits, count short paths
+by the intervals available to their ends, and use the steady cut
+of Appendix~\ref{sec:sides}. We give the count for a polynomial
+first. Lemma~\ref{lem:finiteperturb} specifies the changes needed
+for the return to parameter space.
+
+\subsection{The initial mass}
+Suppose along a sequence that $w\to\infty$. All little-oh estimates
+below refer to this sequence; $p$ is allowed to vary. Fix an integer
+$L$ and set $N=Lp$, $g=f^N:D_N\to D_0$, $d=2^L$. Constants in
+$O_L$ may depend on $L$ but never on $p$. A second fixed parameter
+will be the permitted loss $\epsilon>0$.
+
+On $Y=D_0\setminus\mathcal C$ use the ideal boundary circles,
+including the outer one. In the universal disc, two distinct
+boundary intervals define a quadrilateral. Denote its full width
+by $u+2$ when this exceeds two, and put $u=0$ otherwise. The
+arcs of positive weight $u$ form the canonical diagram
+\cite[\S2.3, Lemma 2.3]{Kahn06}. Its rectangles, with two unit
+end buffers removed in the transverse direction, are disjoint
+and embedded. In fact the stabilizer of a pair of different
+intervals is trivial: its square would fix at least three
+boundary points, and the deck group is torsion free. Thus
+disjointness upstairs for different pairs implies injectivity
+on each open rectangle, even for two ends over the same hole.
+Use coordinates $(x,y)\in(0,u)\times(0,1)$, and give the vertical
+leaves mass $dx$. We count a rectangle once, orienting it once
+and for all. For any measurable subfamily of mass $M'$ and any
+conformal metric $\rho$,
+\begin{equation}\label{eq:leafmass}
+ \int\left(\int_{\gamma_x}\rho\,|dz|\right)^2 dx
+ \le\int_{\bigcup\gamma_x}\rho^2\,dA .
+\end{equation}
+This remains true for subarcs, and for all their copies under a
+branched covering with mass counted on each copy: omit leaves
+through branch values, then change variables on inverse charts.
+
+Let $S$ be the horizontal support, including possible loops.
+Write $u_i$ for the sum of weights of horizontal ends at $C_i$,
+counting a loop twice. We have
+\begin{equation}\label{eq:massreserve}
+ |S|\le 3p,\qquad u_i\le w_i,\qquad
+ \sum_i(w_i-u_i)=O(p),\qquad
+ \sum_{\alpha\in S}u(\alpha)\ge pw/4-O(p).
+\end{equation}
+Indeed the surface has Euler characteristic $1-p$ and $p+1$
+circle ends with the minimal marking. Collapsing the boundary
+circles to punctures gives at most $3(p+1)-6$ disjoint
+nonparallel essential arcs by ideal triangulation. The local widths in
+\cite[Appendix A.2, (A.2) and Theorem A.3]{KKL26} are precisely
+the reciprocal moduli of the annular covers. Since each local
+deficit is nonnegative, the sum over the inner circles is at
+most the total deficit $O(p)$. Removing the vertical ends costs
+at most $2\pi$ in total: apply \eqref{eq:leafmass} with the
+gradient of a test for $K_c$ in $D_0$. The last inequality uses
+$w_i\ge w/2$.
+
+Discard horizontal leaves leaving $D_N$. At a given starting
+circle the initial paths to $\partial D_N$ cost at most $A_i(N)$
+by \eqref{eq:leafmass}. By Proposition~\ref{prop:primitiveclock}
+the loss is $O_L(p\sqrt{1+w})=o(pw)$. This use of the simultaneous
+capacity estimate allows us to work inside an actual plane domain.
+
+\subsection{Finite discs and the strip estimate}\label{ssec:finitecuts}
+Enlarge the $C_i$ slightly to disjoint closed analytic Jordan
+discs $B_i$ in $D_0$. Use circles in analytic annular coordinates
+at the ends of $Y$. The components of $g^{-1}(\bigcup_i B_i)$
+will be called discs at time $N$; those containing a $C_i$ are
+primary. Each maps properly to one $B_j$ with degree at most
+$d$, and there is one primary over each $B_j$. In fact at each
+inverse step the inverse of a disc consists of two discs or of
+one disc of degree two, according as it misses or contains the
+critical value. If a component at step $s$ of the forward orbit
+contains zero then $j=N-s\bmod p$, as in the proof of
+Proposition~\ref{prop:primitiveclock}. The same argument works
+at all shorter times. The preimage of the continuum in a disc
+is connected in each component: induct on the inverse steps,
+using that a continuum containing the critical value lifts to
+a connected set under squaring. For the latter fact intersect
+decreasing closed disc neighbourhoods. The primary continua are
+the $C_i$ themselves by primitivity.
+
+At time $t\le N$ mark just the time-$N$ discs containing a
+component of $f^{-t}(\mathcal C)$. These lists increase with
+$t$. Equivalently they are the pullbacks by $f^t$ of the
+primary discs for $f^{N-t}$. Indeed the latter discs shrink to
+the $C_i$, and each inverse component contains a preimage of
+the corresponding continuum. More explicitly, let $B_i^{[s]}$
+be the primary component of $f^{-s}B_{i+s}$, with
+$B_i^{[0]}=B_i$. Then
+\[
+ f(B_i^{[s+1]})=B_{i+1}^{[s]},\qquad
+ \mathcal B(t)=f^{-t}\Big(\bigcup_i B_i^{[N-t]}\Big)
+\]
+is a union of whole time-$N$ discs. A component maps onto
+one of the indicated targets and contains a preimage of $C_i$.
+Conversely such a preimage forces membership in $\mathcal B(t)$.
+This proves nesting without any inclusion assumption between
+$B_i^{[s]}$ for different $s$. Each disc unmarked at $t$ and
+marked at $t+1$ maps by $f^t$ to a nonprimary component over
+a $B_j^{[N-t-1]}$. The discs $B_i^{[s]}$ shrink to $C_i$ as
+the original collars decrease: the nested compact intersection
+is connected and lies in the component of $f^{-s}C_{i+s}$
+containing $C_i$, which is $C_i$. The same argument works for
+each inverse component. We can thus meet finitely many collar
+requirements for the fixed map and $N$, without a uniform radius.
+
+We detail two conventions about this approximation.
+\begin{enumerate}
+\item Removing any of the enlarged systems instead of its
+continua changes the widths of marked quadrilaterals by a factor
+between $1/2$ and $2$. To see this in a collar
+$0<s<a$ in logarithmic coordinates, send $s$ to
+$b+(1-b/a)s$, fixing $s=a$, to remove $s\le b$.
+On inverse collars lift this change: outside the continua the
+collars cover the original annuli, since the critical values are
+on the continua. Choose the collars disjoint and inside the
+required domains, decreasing $a$ first for the finitely many
+surfaces. Then take $b/a<1/2$. The maps lift to the universal
+covers and the modulus inequalities follow by change of variables.
+The topological identifications commute with lifting and forgetting
+holes: shrinking a boundary within its collar leaves the class
+of a path with sliding ends unchanged.
+\item Trim each remaining leaf from its last departure at the
+initial end to its first arrival at the final end, using primary
+discs. This can be done at a cost of at most $p$ in mass, with
+no intermediate primary contact, even for a loop. First restrict
+each rectangle to a compact transverse subinterval, losing at most
+$p$ in all. Its two end strips are in the prescribed prime-end
+collars, and its compact middle misses all sufficiently small
+primary discs. Use the last departure in the first strip and the
+first arrival in the last strip. The paths retain their original
+classes. In the case of a loop the two strips are treated
+separately. Almost every trimmed path meets the disc boundaries
+transversely and finitely often: apply Sard's theorem to the
+transverse coordinate along the analytic boundaries in the
+rectangle, then use compactness of the trimmed path. On sets
+with transverse intersections the finite lists of crossings
+and their classes are locally constant before any mass cut;
+the selections below are measurable.
+\end{enumerate}
+
+The following estimate applies also to classes whose projected
+representatives have self-intersections. At an end $i$ retain
+$r_i$ oriented classes of positive weight. All nontrivial
+passages from a disc over $B_i$ whose projections miss this
+list have width at most
+\begin{equation}\label{eq:omittedstrip}
+ 2d\left(w_i-\sum_{\rm retained} u+2r_i\right).
+\end{equation}
+Here and below a passage lies outside all the marked discs and
+has its ends on their boundaries. A trivial one deforms into
+its starting boundary, with ends free there.
+
+To prove the estimate before enlargement, write the annular
+cover as the strip of height one with translation $w_i$.
+The other intervals on its upper line, modulo translation,
+are disjoint and label the oriented classes. Indeed lifts
+from the chosen bottom interval differ by its stabilizer;
+their target intervals determine the class since the universal
+cover is a disc. This includes the other lifts of the same
+end. No top interval can meet a nontrivial translate of
+itself: it would then equal that translate and its endpoint
+pair would be fixed by a translation of the line. An interval of
+length $\ell$ has $u\le\ell$: density one on its vertical band
+extended by one on either side tests its full quadrilateral.
+Use density one above the closed unit neighbourhood of the
+complement of the retained intervals on the upper circle.
+A passage to an omitted interval either crosses the height
+in this band or travels horizontally at least one inside it.
+The area is at most $w_i-\sum u+2r_i$: within a retained
+interval the band uses at most one unit at either end. The
+annular cover at
+the chosen preimage disc covers this cylinder with degree
+at most $d$. Pull back there and push to the surface by the
+square root of the sum of squared densities over the sheets
+(Theorem~\ref{thm:push}). Each passage has a lift tested by
+this metric. Enlargement gives the factor two. Likewise an
+individual lifted class of weight $u$ has a testing metric of
+area at most $2(u+2)+1$, by lifting to its quadrilateral and
+pushing down. These assertions concern path length with
+multiplicity; we apply them to embedded subarcs.
+
+\subsection{Stopping after a bounded number of passages}
+Read a trimmed leaf at time $N$, ignoring trivial passages.
+Its word lists the oriented passage classes \emph{upstairs},
+including the discs they join. Stop at the first visit to the
+$m$-th distinct disc other than the initial one, or at the end
+if earlier. Fix $m$ for now. It will depend only on $d,\epsilon$.
+
+\begin{lemma}[Short prefixes, \stP]\label{lem:shortprefix}
+Except for mass at most $\epsilon pw+o(pw)$, every stopped
+word has at most $r$ letters and projects to classes in $S$
+of weights at least $aw$. Here $r<\infty$, $a>0$ depend only
+on $d,m,\epsilon$. The number of possible such words is at
+most $C(d,m,\epsilon)p$.
+\end{lemma}
+\begin{proof}
+With $s$ distinct discs seen including the start, require the
+next passage to project to a horizontal class of weight at least
+$a_s w$, where $1=a_0\ge a_1\ge\cdots\ge a_m>0$. At the first
+failure discard the leaf. A possible departure disc over $B_i$
+at this failure can be reached from a primary by at most $s-1$
+earlier first arrivals, following the parents in the tree of
+discoveries. For $s>1$ their weights are at least $a_{s-1}w$.
+Read the projected path backwards from $i$, then lift it
+forwards from the unique primary over its start. At each end
+there are at most $1/a_{s-1}$ choices of oriented class by
+\eqref{eq:massreserve}, and at most $d$ choices of lift from a
+specified disc. Thus there are at most
+$M_s=\sum_{k=0}^{s-1}(d/a_{s-1})^k$ possible departure discs
+over each $B_i$. In particular $M_1=1$.
+
+Sum \eqref{eq:omittedstrip} over those discs, using
+\eqref{eq:leafmass} on the failed passages. Over all $i$ the
+omitted horizontal ends have total weight at most $6pa_sw$;
+the retained ends number at most $6p$. The loss at stage $s$
+is at most $2dM_s(O(p)+6pa_sw)$. Choose $a_s$ successively
+so that $12dM_sa_s\le\epsilon/(2m)$.
+
+Put $a=a_m$. All remaining passages occur within $m$ edges of
+a primary in a graph of degree at most $d/a$, counting both
+ends of loops. This includes repetitions: a previously visited
+disc has a short discovery path even if the actual word is long.
+There are at most $C(d,a,m)p$ possible oriented letters.
+Take the maximum of their testing metrics. Its area is at most
+$C'(d,a,m)p(w+1)$. On a leaf with more than $r$ letters the
+length exceeds $r$ since the passages have disjoint interiors.
+By \eqref{eq:leafmass} the mass is at most
+$C'p(w+1)/r^2$. Choose $r$ so that $C'/r^2\le\epsilon/2$.
+The bound for words follows by walking at most $r$ steps from
+one of $p$ starts.
+\end{proof}
+
+\subsection{A count on boundary intervals}\label{ssec:gates}
+We give the topological detail needed to use the first-visit
+argument with this stopping rule. On a bordered surface let
+islands be disjoint compact connected subsurfaces in the
+interior with smooth boundary. Suppose each complementary
+component meets the exterior boundary and has negative Euler
+characteristic. Consider disjoint embedded paths starting at
+one island $R$, never returning to it, and cut at their $m$-th
+distinct new island. Assume finite transverse crossings.
+For the $j$-th discovery, record the initial path $P_j$ up to
+that hit and its last outside passage $Q_j$. For $P_j$ remove
+the interiors of $R$ and all islands except the first $j-1$
+discoveries; for $Q_j$ remove all island interiors. On each
+boundary circle fix one point to be avoided by the ends in
+homotopies. Omit paths hitting those marks. Record the ordered
+islands and these two relative classes for every $j$.
+
+\begin{lemma}[Counting by gates, \stP{} using \stD{} inputs]\label{lem:gatecount}
+Suppose that the genus and number of boundary circles of each
+island are bounded by $b$, there are at most $b$ available
+oriented nontrivial passage classes out of each island
+(including the reversals of arrivals), and each
+path uses at most $r$ nontrivial passages. The number of records
+from $R$ is bounded in terms of $b,r,m$ alone.
+\end{lemma}
+\begin{proof}
+It suffices to bound a finite sample, with the same forbidden
+points throughout. There are boundedly many lists of oriented
+nontrivial passages starting at $R$, and the list determines
+the discoveries. Fix one list and $j$, and use only its prefixes
+ending at discovery $j$. The first and last islands are different,
+and neither is visited in the interior of a prefix.
+
+In this sample push trivial excursions into their intermediate
+islands. Indeed each cuts off a disc against its boundary circle
+in the complement of island interiors. Outside pieces inside
+that disc are themselves trivial, since they have both ends on
+its boundary interval. Start with an innermost disc, pushing its
+arc through the interval into a small empty collar on the other
+side. This preserves disjointness, fixes the nontrivial pieces
+and changes no prefix class. These moves are only for counting
+the big prefixes, where the intermediate islands are filled.
+
+Include the reverse of each passage when counting types of
+departures; this distinguishes which end we are reading.
+On each boundary circle the ends of the remaining passages of
+one oriented type form a consecutive block in cyclic order.
+In fact two such passages bound a rectangle by
+\cite[Lemma 2.1]{KL05}. Any end on its base must go to its roof:
+it cannot cross a side and a return to the base would be
+trivial. This applies also when base and roof belong to the
+same boundary circle, distinguishing the two orientations.
+Cut the blocks into intervals, called gates, separating consecutive
+types and splitting at the forbidden point. There are boundedly
+many gates per circle. For a fixed pair of gates any two
+passages of the same oriented type are homotopic with ends
+moving in those gates: the intervening parallel strips give
+the homotopy. More explicitly, for the two extreme members of
+a parallel family take the rectangle containing the whole
+family, using Lemma 2.1(iii) there, and place the cuts just
+outside its base and roof as well. Such extreme members exist:
+among pairs choose one whose rectangle contains the most
+members. A further member outside gives, by the tiling of
+the three rectangles, a larger choice. Inside the extreme
+rectangle the two orders agree up to reversal, so any two
+members with ends in the same respective gates have the
+intervening base and roof inside those gates. This also deals with a circle
+carrying just one type or a family of one member.
+
+Inside a filled intermediate island the connecting arcs are
+disjoint simple proper arcs with ends in these gates. There are
+boundedly many classes relative to the gates. For clarity, shrink
+each gate to a marked vertex preserving the order of incident
+ends. Keep one arc of each class. Apart from the constant and
+boundary-edge classes these give a graph without empty monogons
+or bigons. Adding the boundary edges and triangulating bounds
+the number of interior edges by $6g_0-6+3b_0+v$ for genus
+$g_0$, $b_0$ boundary circles and $v$ boundary vertices; add
+vertices on empty circles and up to three per circle if needed,
+outside the gates. A loop homotopic to the constant at its
+gate and an arc homotopic to an edge of the subdivided boundary
+have already been removed. Two edges of an empty bigon would
+give the same unoriented gate class: one can restore each
+contracted interval by inserting a boundary arc in its collar.
+This is Euler's formula, with $3F=2E-v$ for the completed
+triangulation. The omitted boundary and constant classes number
+at most $2v$ up to orientation.
+
+Recording gates and the inside classes between consecutive
+passages now determines the prefix class, since each gate is
+contractible. The last passage class with its end restrictions
+is recorded by the same data. There are at most $r$ passages,
+and the product of the bounds for $j=1,\ldots,m$ is independent
+of the sample and of the surrounding surface.
+\end{proof}
+
+\subsection{Comparison with different starting islands}
+For two disjoint paths of one record, the two $P_j$ bound
+a big rectangle and the two $Q_j$ a small rectangle, on the
+respective surfaces used to define the record. Each component
+with the islands removed meets the outer boundary. Filling
+intermediate islands preserves this property, so a component
+carrying a prefix has at least three boundary circles: the start,
+the destination and an outer circle. Thus \cite[Lemma 2.1]{KL05}
+applies to both rectangles. By part (ii) there, each end interval
+is the arc between the corresponding endpoints missing the chosen
+mark: the other arc is not homotopic to it with endpoints fixed
+on the circle. In particular all big rectangles have the same
+base, and the big and small rectangles at $j$ have the same roof.
+
+\begin{lemma}[The starting island, \stP{} using \stD{} inputs]\label{lem:startisland}
+Take two pairs as above, with possibly different records, marks
+and starts. Suppose the four paths are pairwise disjoint and the
+small rectangles at the same discovery number $j$ overlap in
+their interiors. Their vertical passages have the same unoriented
+class. If their orientations agree, the starts of the two records
+are the same island.
+\end{lemma}
+\begin{proof}
+Write $R$ for the start and $I_1,\ldots,I_j$ for the discoveries
+of the first pair. The big rectangle at $j$ can meet only these
+islands and $R$: the others are removed. Any arc from its open
+base to its open roof with interior in the open rectangle meets
+$I_1,\ldots,I_{j-1}$. Indeed it starts inside the big rectangle
+at $i<j$, and its destination $I_j$ is absent from that rectangle.
+It cannot leave through either side, since these sides are
+initial parts of the sides at $j$. Nor can it leave through the
+common base. Thus it crosses the roof at $I_i$. This is the
+crossing argument of \cite[Lemma 2.9]{KL05}.
+
+One vertical side of one small rectangle runs inside the other.
+Indeed, in the surface interior an arc from an overlap point to
+a point of either open rectangle outside the other must cross a
+vertical side of the latter. Such a side, once inside, cannot
+leave in its interior. The rectangles cannot coincide since
+their sides are disjoint. The side joins distinct islands, so
+it cannot have both ends on the same horizontal edge. This
+proves the assertion on classes, as in
+\cite[Proposition 2.12]{KL05}.
+
+Interchange the pairs if necessary so that this side belongs
+to the second pair. With matching orientations it ends on the
+open roof at $I_j$. Trace its \emph{whole prefix} backwards.
+It starts backwards inside the first big rectangle at $j$,
+since the big and small roofs of the first pair agree there.
+It cannot cross a side or hit $I_j$ again. If it never hits
+the base, the entire prefix including its start uses at most
+the $j$ islands $I_1,\ldots,I_j$. But the prefix uses exactly
+$j+1$ distinct islands including its start. Thus it hits the
+base. From the last base hit in forward time to the roof it
+meets every $I_i$ by the crossing argument. These together
+with $R$ already account for all $j+1$ islands. The original
+start cannot be one of the $I_i$, since it would be revisited
+after the base hit. Hence it is $R$.
+\end{proof}
+
+\subsection{First discoveries on a normal cover}
+Here is the multiplicity calculation separately from the
+count of records. It works also when the original foliation
+is quasiconformal in the structure making the cover holomorphic.
+
+\begin{lemma}[Counting by the initial fiber, \stP]\label{lem:initialfiber}
+Let $G:\Sigma\to D_0$ be a finite connected normal branched
+cover, with islands the components over the $B_i$ as above.
+Designate a collection of starting islands on which $G$ is
+in total at most $D_*$ to one over regular values. Consider
+disjoint embedded paths from those islands, with the stopping
+and marking conventions of Section~\ref{ssec:gates}. Suppose
+they are measurably parametrized with transverse measure $dx$
+in countably many labelled charts $(x,y)$, as subarcs of
+vertical lines of height at most one. The coordinate maps
+are smooth of dilatation at most two on neighbourhoods of
+the paths; only the paths themselves must be disjoint.
+Discard sixteen units of mass at \emph{each} end of
+each record in the order on the marked starting circle,
+discarding the whole record if its mass is at most 32.
+For fixed $j$ the union $T_j$ of the open $Q_j$ of the
+remaining paths has multiplicity at most $2D_*$ under $G$
+over regular values.
+\end{lemma}
+\begin{proof}
+Use exactly sixteen units at either end when the record
+survives. The measure has no atoms since the paths are
+disjoint. Any two paths chosen one in each buffer enclose
+the surviving $Q_j$ in their small rectangle. Indeed a middle
+prefix starts on the open base of their big rectangle by
+the ordering at the cut. It cannot cross a side or return
+to the base, and first hits the terminal island at its end.
+It therefore finishes on the open roof. Following its last
+outside passage backwards from there in the small rectangle,
+it cannot exit except at the base: the sides are disjoint
+from it and the roof belongs to its first hit of the island.
+This argument persists under any deck translation, translating
+the marks with the record.
+
+Fix a regular value and one point $z$ above it. For each
+$u\in T_j$ in this fiber choose its passage and translate
+the entire family by the unique deck transformation $\tau_u$
+carrying $u$ to $z$. Existence and uniqueness use normality
+and connectedness off the finite branch locus. For any two
+of these choices we can pick four pairwise disjoint buffer
+paths, two enclosing each passage. To see this, in any one
+translated buffer of mass $b=16$ the transverse coordinate
+satisfies
+\[
+                 \int |\nabla x|^2\,dA\le 2b .
+\]
+Indeed in conformal coordinates the squared operator norm
+of the coordinate differential is at most twice the absolute
+Jacobian. Integrate just over the paths of this buffer and
+use height at most one. Translation is conformal. If the
+buffer uses several rectangles, keep the rectangle label in
+the transverse space, adding the integrals.
+
+For two buffers from different choices the product measure
+of intersecting pairs is at most
+\[
+        \int_{\rm overlap}|\nabla x_1|\,|\nabla x_2|\,dA
+        \le 2b .
+\]
+In fact on each pair of labelled charts the image of the
+overlap by $(x_1,x_2)$ contains the intersecting pairs there.
+Use the area formula, partitioning into countably many charts
+without counting any area twice. End contacts contribute zero:
+the ends lie on the finite collection of smooth island
+boundaries, whose images have planar measure zero. The estimate
+also applies when the two choices use translates of the same
+record. Thus independent choices in the four buffers have
+probability at most $4(2/b)<1$ of a cross intersection;
+the two paths from either one family are already disjoint.
+
+The two small rectangles overlap at the interior point $z$.
+By Lemma~\ref{lem:startisland} the translated passages all
+have the same unoriented class, and two with the same
+orientation have the same translated start. This is a pairwise
+conclusion, so the side paths need not work for a third choice.
+There are at most two translated starts. For each such start
+$R$ choose one $y_R$ in its interior above a regular value.
+On the group of choices having this start the map
+\[
+                     u\longmapsto\tau_u^{-1}(y_R)
+\]
+is injective: equality forces equality of the deck maps by
+freeness, and then $u=\tau_u^{-1}(z)$. Its range lies in
+the designated starting islands over $G(y_R)$, so has at
+most $D_*$ points. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Many different discs, \stP{} using \stD{} inputs]\label{lem:manydiscs}
+Among the paths left by Lemma~\ref{lem:shortprefix}, the mass
+of those reaching $m$ distinct new discs is at most
+\[
+ \frac{C d}{m}pw+O_{d,m,\epsilon}(p),
+\]
+where $C$ is absolute.
+\end{lemma}
+\begin{proof}
+Take the connected normal closure $G=g\circ h:\Sigma\to D_0$
+of $g$, and write $e=\deg h$. One can take the covering
+corresponding to the kernel of monodromy off the critical
+values and complete it by power maps at the punctures
+\cite[\S3]{KL05}. Use the inverse components of the $B_i$
+under $G$ as islands. The degree of an island over $B_i$ is
+bounded in terms of $L$ alone. Indeed at most $L$ critical
+values of $g$ lie there. The subgroup generated by the local
+monodromies acts on the original fiber with orbits of size at
+most $d$. Its restriction to one orbit of each isomorphism
+type is faithful, since a word trivial on these is trivial
+everywhere. There are at most $\sum_{k=1}^d(k!)^L$ types of
+labelled actions of $L$ generators. On the normal cover the
+orbit size is the order of this subgroup: the monodromy group
+acts regularly on the fiber of the normal closure. If that
+order is $b'$, the boundary has at most $b'$ components and
+the Euler characteristic is at least $b'-L(b'-1)$ by
+Riemann--Hurwitz. This bound is used for counting records only,
+never as a replacement for $d$ in the leading term. Each component outside
+the islands covers the base with all $p$ discs removed, so
+meets the outer boundary and has negative Euler characteristic.
+
+Lift the stopped paths by $h$, omitting a null family through
+branch values, and count all $e$ copies. Stop again at the
+$m$-th new \emph{island}, possibly earlier. Distinct original
+discs require distinct islands. A trivial passage lifts to a
+trivial one and conversely, by covering off the discs. The
+lifted paths do not revisit their starting island, since their
+originals do not revisit their primary starting disc before
+the indicated stop. At most $1/a$ oriented types are available
+at a base end, and each has at most the local degree many lifts
+from an island. Lemma~\ref{lem:gatecount} therefore gives a
+bounded number of records per starting island. There are at
+most $ep$ starts, since each is a component of the inverse
+image by $h$ of one of the $p$ primary discs. Fixed forbidden
+points cost zero mass. Notice that the stop was moved only
+on paths that reached $m$ distinct new discs downstairs.
+We make no assertion about the number of islands above a
+single visited disc if all paths are allowed.
+
+Apply Lemma~\ref{lem:initialfiber} with the starting islands
+over the primary discs. One can take $D_*=de$: above a regular
+value in $B_i$ just one primary disc contributes to the fiber
+of $g$, with at most $d$ points, each having $e$ lifts by $h$.
+For the coordinates label the lifts of a trimmed path by
+the sheet at its starting point. Each compact path misses
+the branch values of $h$, so has a thin simply connected
+rectangle neighbourhood in $D_N$ over which the lifts are
+separate. These choices work locally in the transverse
+parameter by transversality; use a countable subcover and
+partition the parameters by first membership. The
+buffer cost is $O_{d,m,\epsilon}(ep)$, independently of the
+number of such coordinate charts, since we cut by record only.
+The multiplicity bound $2de$ applies separately on each $T_j$.
+
+In the base with the $B_i$ removed take the maximum $\rho$ of
+metrics testing all classes in $S$. By the individual estimate
+after \eqref{eq:omittedstrip} its area is at most $C_0pw$
+for $w\ge1$, with $C_0$ absolute. Use $G^*\rho$ on
+$\bigcup_j T_j$ and zero elsewhere. Its area is at most
+$2dem C_0pw$, whereas the length of each remaining path is at
+least $m$. If $M$ was the mass reaching $m$ new discs before
+lifting, \eqref{eq:leafmass} gives
+\[
+   m^2\bigl(e M-O_{d,m,\epsilon}(ep)\bigr)
+                  \le 2dem C_0pw .
+\]
+Dividing by $em^2$ proves the lemma with $C=2C_0$.
+\end{proof}
+
+\subsection{Reading one word at all depths}
+The full degree $2^N$ has dropped out of the leading term.
+Take $m$ so large that $Cd/m<\epsilon$. By
+Lemmas~\ref{lem:shortprefix} and~\ref{lem:manydiscs}
+we can keep \emph{complete} words of bounded length, losing at
+most $2\epsilon pw+o(pw)$. There are at most $C_1p$ such words.
+Discard those of mass less than $\epsilon w/C_1$. Let $M_\alpha$
+be the retained mass in the initial rectangle $\alpha\in S$.
+For all sufficiently large $w$,
+\begin{equation}\label{eq:retainedmass}
+ 0\le M_\alpha\le u(\alpha),\qquad
+ \sum_{\alpha\in S}(u(\alpha)-M_\alpha)\le4\epsilon pw .
+\end{equation}
+
+The time-$t$ list of nontrivial passages is determined by the
+complete word. Forget the discs unmarked at time $t$, joining
+consecutive passages across them and deleting trivial passages.
+The forgotten discs are simply connected; the joining through
+one is unique up to homotopy with the prescribed incident
+ends. Sliding an end only adds an arc inside that filled disc.
+A trivial excursion into the complement can first be pushed
+into its disc. At a still marked disc, contacts split the path,
+even when successive contacts are with the same disc. This
+explains why deleting the trivial passages at full depth loses
+no information. In particular each word has a single initial
+class.
+
+More explicitly, for a run between two still marked discs,
+replace each intervening passage by a homotopic one with
+sliding ends. The tracks of its ends on the forgotten discs
+can be absorbed into the connections there; on the two
+retained discs they are allowed endpoint motions. Any two
+connections with the adjusted ends are homotopic relative
+to their ends in the filled disc. At a retained disc a
+trivial excursion makes no new nontrivial letter, but we
+keep the break between the runs on its two sides. This
+construction uses the ordered word with the actual discs
+upstairs, not just their labels in the base.
+
+For a retained word, project the nontrivial time-$t$ passages
+by $f^t$ and identify their classes on $Y$, undoing the collars.
+All belong to $S$ once $w$ is large. Indeed every passage in
+the list carries the entire mass of that word in the sense of
+\eqref{eq:leafmass}. More precisely put
+\[
+ X_t=D_N\setminus\mathcal B(t),\qquad
+ Y_t^*=D_{N-t}\setminus\bigcup_i B_i^{[N-t]} .
+\]
+The map $f^t:X_t\to Y_t^*$ is a covering. A universal disc
+for $X_t$ therefore serves also for $Y_t^*$ with the same
+pair of marked intervals. Push a testing metric from this
+quadrilateral to $X_t$ by the square sum over sheets. On
+each leaf of the word a selected occurrence of this passage
+has length at least one, even if its projection crosses
+itself. Thus \eqref{eq:leafmass} bounds the mass of the word
+by the area upstairs. Taking the infimum gives full width at
+least $\epsilon w/C_1$ for the projected quadrilateral.
+Undoing the collars loses at most a factor two. Inclusion
+in $Y$ only increases the width by Lemma~\ref{lem:pieces}.
+Here the inclusion removes only an outer annulus disjoint
+from all holes, so it cannot trivialize the class.
+It eventually exceeds two, uniformly in $t$. In particular
+the projected class has a simple representative, whether or
+not the projected path was simple.
+
+Let $S_t'$ consist of all projected classes so obtained at
+time $t$. A class of $S_t'$ can be represented by a chain of
+lifts under $f$ of classes in $S_{t+1}'$, joined through
+components of $f^{-1}(\mathcal C)$ other than primary ones.
+Indeed insert the additional cuts of time $t+1$ and project
+by $f^t$. The new removed discs downstairs are exactly the
+one-step inverse discs, by Section~\ref{ssec:finitecuts}.
+Trivial portions can be pushed into the joining discs. This
+argument is in homotopy classes: the paths through a filled
+continuum can equivalently be joined in arbitrarily small
+disc neighbourhoods. No path connectedness of a Julia set is
+required.
+
+Define $S^{(0)}=S$ and delete at each round every class not
+representable in this way from the classes still present.
+Precisely, use the covering from $D_1\setminus f^{-1}\mathcal C$
+to $Y$. Take a finite sequence of lifted classes with primary
+outer ends, with the two ends at each join on a common
+nonprimary hole. Fill those holes and concatenate. Require
+the result to be the proposed class in $Y$. Both directions
+of each class are allowed. A choice of the connecting arcs
+inside a filled disc makes no difference. The preceding
+passages give just such a sequence: removing the extra outer
+annulus and shrinking the inverse collars commutes with
+lifting the downstairs classes, by the homotopy lifting
+property on the collars.
+The rule is monotone, so $S_t'\subset S^{(k)}$ if $t+k\le N$,
+by induction. There are at most $3p$ deletions. The final set
+$E$ thus contains $S_t'$ for $0\le t\le N-3p$, and every
+element of $E$ is represented by a chain from $E$.
+
+\subsection{The steady cut and one compulsory departure}
+We spell out how to apply Appendix~\ref{sec:sides} to this
+chain condition. Choose disjoint representatives of $E$ on
+the surface with ideal boundary, for example one leaf in each
+canonical rectangle. Some end is accessible from the outer
+circle off these arcs, by the outer face of the diagram.
+If an access at $C_{i+1}$ misses $E$, a lift to $C_i$ misses
+the lifted diagram. Work first on the bordered surface with
+all the one-step holes. The lift has one end on the outer
+circle and the other on a primary circle. Each chain can be
+represented by lifted arcs of the diagram joined through
+the auxiliary discs. At a join both ends are on an auxiliary
+circle, so the connecting arc lies in a filled disc disjoint
+from the lift, even at the ends. There is no join at the
+primary circle where the access ends. This gives zero
+intersection number after forgetting the auxiliary discs,
+without requiring the chain to be simple. Passing to
+geodesic representatives realizes these zero intersection
+numbers simultaneously. In detail, extend the lifted access
+out through $D_0\setminus D_1$ before straightening. On the
+bordered surface we can use the common perpendiculars of
+the geodesics bounding the convex core, extended across
+the end collars. A crossing would give two pairs of
+alternating boundary intervals upstairs, forcing a crossing
+of every pair of representatives, including the lifted
+access and the concatenation just constructed. Intervals
+shared by two pairs present no difficulty: perpendiculars
+to the same geodesic are disjoint. The same test applied to
+translates of the access gives an embedded representative.
+The extension at each end stays in its own half collar.
+Iterating
+gives access at every bush. Consequently $E$ has no loops and
+at most one class per unordered pair, by
+Corollary~\ref{cor:outer}.
+
+Take $h=1000$, $T=2hp$, $L=2h+3$ in the preceding construction.
+Use the cut of Lemma~\ref{lem:cut} of order $T$ for $E$.
+We give the downward induction of Theorem~\ref{thm:oneside}
+for this weaker chain condition. The assertion at depth $n$
+is that both end islands of a lift of a class of $E$ are on
+the same side if neither is $C_0$. At $n=T+1$ lift its
+perpendicular: the image after the first step avoids the
+cut, by its construction. For the induction lift the chain
+representative by $f^n$. Its end islands are unchanged by
+homotopy lifting, with ends sliding on the collars. These
+islands are still entire components at depth $n+1$: over a
+primary $C_i$ the component of $f^{-1}\mathcal C$ containing
+$C_i$ equals $C_i$ itself. At every intermediate join the
+two incident ends are also on one depth-$(n+1)$ island:
+lift the joining disc, on which $f^n$ has no critical value
+since the disc is off $\mathcal C$. This island differs from
+$C_0$, whose forward images are primary. The two ends of
+each lifted link are on one side by the assertion at depth
+$n+1$, and the common island propagates the side across the
+join. All these tests concern the islands themselves; the
+discs may be shrunk after choosing the cut. This proves the
+endpoint assertion used in
+Theorem~\ref{thm:cutwalk}. We use the resulting \emph{same}
+side function $s$ at every time.
+
+For $t=p,T$ the retained leaves now give walks of
+Definition~\ref{def:walk}: their nontrivial time-$t$ passages
+have images in $E$ since $t\le N-3p$. Give the discs the
+addresses of the corresponding continua. To see the recursion
+directly, list the endpoint islands of the passages in order;
+trivial intervening passages have equal endpoint islands.
+Applying $f$ drops the first side from each address and
+takes equal islands to equal islands. The dropped side can
+change at a joint only if its island is $C_0$, whose image
+is $C_1$. If the initial or final island differs from $C_0$,
+its side is prescribed. Induction down to the list of labels
+at time zero gives the walk, without moving the leaf into
+the continua. The walks start and end at primaries and have
+no intermediate primary visit. At time zero the retained
+word has just its original class, so this class also lies
+in $E$. In particular a retained leaf cannot be a loop.
+For a prescribed string of sides and initial label $i$ there
+is at most one lift of each oriented class out of $i$, by
+Lemma~\ref{lem:unique}. If $F\subset E$, the mass of leaves
+using a passage of this description with projected class in
+$F$ is at most
+\begin{equation}\label{eq:addresscost}
+ 2\sum_{\substack{\alpha\in F\\\alpha\ {\rm at}\ i}}(u(\alpha)+2).
+\end{equation}
+In fact the individual testing estimate uses the full width
+$u+2$ in $Y$ by Lemma~\ref{lem:pieces}, with at most a factor
+two for enlargement. Take infima in \eqref{eq:leafmass}.
+For a uniform bound per end restrict $F$ to classes actually
+used at this time. Each has $u+2\ge\epsilon w/(2C_1)$, hence the
+sum in \eqref{eq:addresscost} is at most $(2+o(1))w_i$ including
+the factor two. We use $3w$ below.
+
+Put $G=G_p$ for this cut, as in Theorem~\ref{thm:subgroup}.
+Let $R$ be the total canonical weight in $E$ of pairs in
+different cosets of $G$. At time $T$, for each such initial
+class every retained walk contains at least $h+1$ prescribed
+departures in order by Theorems~\ref{thm:growth}
+and~\ref{thm:addresses}. Its retained mass is at most
+$3w/(h+1)$. Indeed, for each departure take a metric of area
+at most $3w$ as above, restricting it to the union of the
+chosen passages for that departure. These unions are disjoint
+up to endpoints: choose the prescribed occurrences in order,
+and distinct leaves are disjoint. The sum metric has area at
+most $3(h+1)w$ and gives length at least $h+1$ on each leaf.
+Use \eqref{eq:leafmass}. Thus by \eqref{eq:retainedmass}
+\begin{equation}\label{eq:outsidecost}
+ R\le (9/(h+1)+4\epsilon)pw .
+\end{equation}
+
+For two different labels $a,b$ in the same coset $X$, use
+time $p$. At each step all nonzero labels in the corresponding
+translate of $X$ are on the same side. Otherwise the recursion
+for a translated pair would split into two positive terms and
+its distance at time $p$ would exceed one. Each translate has
+at least two labels, so this prescribes a word of sides
+$\sigma_X$, independent of the pair. In the no-split case of
+the proof of Theorem~\ref{thm:addresses}, retaining that common
+side at each step gives an address $(\sigma_X;a,j)$ with
+$j\ne a$ in every walk. Here we used $a+p=a$.
+
+The island of label $a$ with those sides is the primary $C_a$.
+Indeed read the inverse choices backwards: over $C_1$ there is
+just $C_0$, and otherwise the two inverse components are on
+opposite sides. If $j\in X$, the other island would likewise
+be primary. As there is no intermediate primary contact, the
+passage would be the whole leaf between its trimmed ends.
+It would project to the unique class of $E$ between $a$ and
+$b$, its own initial class. Undoing the end collars gives
+exactly the situation ruled out by Lemma~\ref{lem:ownlift}.
+Hence $j\notin X$.
+
+For each oriented pair leaving its coset this selects just one
+string $\sigma_X$ and hence at most one lift, even when the
+initial leaves have many different destinations $b$. Group
+all those leaves before applying the metric for that lift.
+There are at most $2|E|\le6p$ oriented pairs. Summing
+\eqref{eq:addresscost} over these pairs gives mass at most
+$4R+O(p)$ for all retained leaves within cosets. Outside the
+cosets it is at most $R$. Equations \eqref{eq:massreserve},
+\eqref{eq:retainedmass} and \eqref{eq:outsidecost} now give
+\[
+ \tfrac14-4\epsilon-o(1)\le 5(9/(h+1)+4\epsilon)+o(1),
+\]
+impossible for $\epsilon=1/1000$. The choices were $h,L$,
+then $\epsilon,m$, then the cutoffs and word bound, all before
+letting $w$ grow. This proves the absolute bound on $w$ and
+finishes the counting argument needed in the next section.

@@ -1,0 +1,549 @@
+\section{Smaller charts and pointwise tests}\label{app:charts}
+This alternative does not use Theorem~\ref{thm:uniformdisc}.
+Its smaller discs give a different conclusion in the wake:
+\eqref{eq:wakeinverse} identifies the sheet even at disconnected
+sets of parameters. We keep the argument for the pointwise
+tests at the end of this appendix. We use the notation of
+Section~\ref{sec:satellite}.
+
+\subsection{Inverse discs of polynomial radius}\label{ssec:polydiscs}
+In the proof of \cite[Lemma 4.3]{Lev11} the angular aperture
+on a bounding ray involves $(2^n-1)G_c(0)$. We first bound
+this product, before applying the angle estimate. We can then
+construct the inverse inside the wake by properness.
+
+\begin{proposition}[Away from the root, \stP{} using \stD{} inputs]\label{prop:raydisc}
+Let $H$ have period $n$, and let $0<|t|\le1/2$. For an absolute
+$b>0$ the inverse multiplier $\psi_H$ extends univalently to
+\[
+       \Dd\ \cup\ \exp B(2\pi i t,b t^2/n)
+\]
+with image in the open wake $W_H$. For the main cardioid
+take the plane slit along $[1/4,\infty)$ as wake.
+\end{proposition}
+\begin{proof}
+For the main cardioid use $\psi_H(u)=u/2-u^2/4$. The indicated
+domain lies in $\Ree u<1$ for $b$ sufficiently small, since
+$1-\cos(2\pi t)\ge8t^2$. Suppose $n>1$. Write $\mu$ for the
+multiplier continued in the wake as in \cite[Corollary 9.2]{Mil00}.
+It tends to one at the root and extends locally from the wake
+to each bounding ray away from the root. Indeed all cycles
+outside $M$ repel and the periodic point equation has simple
+roots there.
+
+At such a ray point the orbit of $H$ receives a one-sided
+dynamical ray of the same angle and period, as in
+\cite[proof of Lemma 4.3, pp.~20--21]{Lev11}. If
+$x=\log|\mu|<\min(\epsilon_1,\log 2)$, the parameter has
+$|c|<8$ by the estimate in Theorem~\ref{thm:branchdiam}.
+Thus $G_c(0)<2^{-n}$ by Theorem~\ref{thm:fixedturns}.
+In \cite[Theorem 10 and (60)--(61)]{Lev11} the aperture is
+therefore at least
+$\arctan(\pi/((2^n-1)G_c(0)))>\pi/4$. The rotation is zero
+for the period-$n$ return. For some logarithm $L$ of $\mu$
+we obtain
+\[
+                  |L|^2\le 8n(\log 2)x .
+\]
+This uses the aperture before the further substitution in
+(62) there. If $\mu\in\exp B(2\pi i t,b t^2/n)$,
+then $x<b t^2/n$ while $|L|\ge 2\pi|t|-b t^2/n$ for
+\emph{every} logarithm. Choose $0<b<\min(1,\epsilon_1,\log 2)$.
+This excludes both rays; the root is excluded as well.
+
+Denote the stated multiplier domain by $O$. The preimage of
+$O$ in $W_H$ maps properly to $O$: a sequence over a compact
+subset cannot tend to a wake boundary by the preceding argument
+or to infinity by the multiplier bound. Both pieces of $O$
+meet and $O$ is connected. Each component of the preimage maps
+onto $O$, with constant finite degree counted with multiplicity.
+Over zero in the entire wake there is just the simple center
+of $H$, by \cite[Theorem 6.5 and Corollary 9.2]{Mil00}.
+Thus the \emph{whole} preimage in $W_H$ consists of one
+component, of degree one. In particular
+\begin{equation}\label{eq:wakeinverse}
+       c\in W_H,\quad \mu(c)\in O
+       \quad\Longrightarrow\quad c=\psi_H(\mu(c)).
+\end{equation}
+This last assertion for the wake uses $n>1$.
+\end{proof}
+
+\begin{theorem}[At a satellite root, \stP{} using \stD{} inputs]\label{thm:polydisc}
+For any satellite component $H$ of period $n$, $\psi_H$
+extends univalently to $\Dd\cup B(1,b_0/n)$ for an absolute
+$b_0>0$. In particular at every angle $t$ there is a univalent
+logarithmic chart $z\mapsto\psi_H(\exp(2\pi i t+z))$
+on $|z|<b_1/n^3$ with absolute $b_1>0$.
+\end{theorem}
+\begin{proof}
+Write $H=Z(u/k)$ with $Z$ of period $m$, $n=mk$, $k\ge2$,
+$0<|u/k|\le1/2$ in lowest terms. In Proposition~\ref{prop:raydisc}
+at $Z$ take the smaller logarithmic radius $r=b/(2mk^3)$.
+Its image lies in $W_Z$ and therefore misses both $M\setminus W_Z$
+and the parameter ray of angle zero. It misses the other limbs
+of $Z$ of denominator $l\le k+1$ as well. Indeed the angular
+separation modulo one is at least $1/(kl)$. A logarithm in our
+disc differs from every determination of the other attachment
+logarithm by at least $2\pi/(kl)-r$. In the other limb the
+square of this distance for a suitable determination is at
+most $2m(\log 2)r/l$ by \cite[(8)]{Lev11}, which is smaller
+than $(2\pi/(kl)-r)^2$ since $l\le k+1$.
+
+These are all the disjointness hypotheses of
+\cite[Lemma 4.1]{Lev11}, with $rk^2<1$. Its last conclusion
+gives radius $2k^2\Lambda_0 r/3=b\Lambda_0/(3n)$ at one.
+Decrease $b_0$ to at most one. For $|t|\le b_0/(8\pi n)$,
+the exponential sends $B(2\pi i t,b_0/(4n))$ into
+$B(1,b_0/n)$. At the other angles in $(-1/2,1/2]$ use
+Proposition~\ref{prop:raydisc}. Reduce general angles modulo one.
+\end{proof}
+
+\begin{corollary}[Polynomial jumps with arbitrary numerators, \stP{} using \stD{} inputs]\label{cor:polyjump}
+At steps with satellite parent of absolute period $n$ write
+$t=p/q\in(-1/2,1/2]$ for the next rotation. There are absolute
+$C,c_0>0$ such that each of the following suffices on infinitely
+many steps for the selected child diameters to be square summable
+and the fiber to be trivial:
+\begin{equation}\label{eq:polyjump}
+ q\ge C n^4,\qquad
+ q t^2\ge C n^2,\qquad
+ |t|\le c_0/n\ \text{ and }\ q\ge C n^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use respectively the charts of radii $b_1/n^3$, $b t^2/n$
+and $b_0/(4n)$ above, centered in logarithmic coordinates at
+$2\pi i t$, with $c_0=b_0/(8\pi)$. Increase $C$ so that
+$2n(\log 2)/q$ is less than half the available radius.
+The parent logarithm on the entire child limb lies within
+this distance of the attachment by \cite[(8)]{Lev11}.
+For clarity, remove the root from the limb as in
+\cite[\S2.1]{Lev11}. This connected set lies in the child
+wake, where the logarithm is holomorphic with the specified
+limit at the root. It is therefore in one component of the
+preimage of the chart disc. The identity between the original
+parameter and the inverse evaluated at this logarithm holds
+there near the attachment by local inversion, hence throughout
+the component. Include the root by continuity.
+The left half of the chart maps into $H$. Apply
+Proposition~\ref{prop:parentarea} with margin $1/2$.
+\end{proof}
+
+For example take $q=n^3+1$ and $p=1$ at successive steps
+after an arbitrary satellite parent, or alternate these steps
+with denominator two. In the latter example the parent at a
+large jump is itself a doubling. No restriction on its own
+parent period is imposed. At a nontrivial purely satellite
+fiber all three alternatives in \eqref{eq:polyjump} must
+eventually fail, including after every fixed straightening.
+
+\begin{corollary}[Removing the constants, \stP{} using \stD{} inputs]\label{cor:subpoly}
+In any purely satellite nest from $M$ carrying a nontrivial
+fiber, necessarily
+\begin{equation}\label{eq:subpoly}
+ \frac{q}{n^4}\longrightarrow0,\qquad
+ \frac{qt^2}{n^2}\longrightarrow0,\qquad
+ \frac{q}{n^2}\longrightarrow0
+       \quad\text{on every subsequence with }n|t|=O(1).
+\end{equation}
+These limits concern all steps, including nonrecords.
+\end{corollary}
+\begin{proof}
+If one ratio is bounded below by $\eta>0$ infinitely often,
+straighten a \emph{fixed} prefix of period $P$. The tail has
+a nontrivial fiber by \cite[Corollary 3.2]{SchR}, and after
+its first step the parents are satellite, of period $n/P$.
+The ratios are now multiplied by $P^4,P^2,P^2$, respectively.
+Take $P$ large enough that $P^2\eta\ge C$ and in the third
+case also $(n/P)|t|\le c_0$ on the chosen subsequence.
+Corollary~\ref{cor:polyjump} gives the contradiction in this
+one plane. We do not transfer a rate back through the tuning.
+\end{proof}
+
+\subsection{A collar on the cycle curve}\label{ssec:cyclecollar}
+Distinguish the parameter projection $c$ from the multiplier
+projection $\mu$ on $\mathcal P_n$. At a primitive root the
+first has a critical point and the second is a local coordinate.
+We first isolate what is available without any primitive bound.
+
+\begin{proposition}[Which sheets can join, \stP{} using \stD{} inputs]\label{prop:satcollar}
+For absolute $a,d>0$, $n\ge3$ and $|t|\le1/2$, put
+\[
+ R_n(t)=
+ \begin{cases}
+ a/n & (n|t|\le d),\\
+ a t^2/n & (n|t|>d),
+ \end{cases}
+ \qquad
+ O_n=\Dd\ \cup\!\!\bigcup_{|t|\le1/2}B(e^{2\pi i t},R_n(t)).
+\]
+Every component of $\mu^{-1}(O_n)$ containing the attracting
+disc of a satellite component has degree one. The same holds
+for a single displayed ball if the component over it contains
+even one attracting point of satellite type. A component of
+higher degree over either domain therefore meets only primitive
+attracting discs.
+\end{proposition}
+\begin{proof}
+Take $d=b_0/(8\pi)$ and $0<a<\min(b_0/4,b/2,1/4)$.
+For a satellite $H$, its parameter inverse extends to each
+ball by Theorem~\ref{thm:polydisc} in the first range and
+Proposition~\ref{prop:raydisc} in the second, since
+$|\log(1+z)|\le2|z|$ for $|z|\le1/2$. These functions agree
+on overlaps. Indeed intersecting balls with distinct centers
+on the unit circle intersect inside $\Dd$, by considering
+the chord between their centers, and the intersection is
+connected. Thus $\psi_H$ is holomorphic on $O_n$.
+
+Let $V$ be the component over $O_n$ containing this attracting
+disc. The identity $c=\psi_H\circ\mu$ holds on the disc,
+hence on $V$. If $\mu\ne1$, then $dc\ne0$ by
+\cite[Lemma 5.2]{Mil00}, so $d\mu\ne0$. Over one, $\mu$
+itself is a local coordinate by the same lemma. Thus the
+proper map $V\to O_n$ is an unramified covering. The base
+is star-shaped about zero: the part of a radius outside
+$\Dd$ has nondecreasing distance to every point of the
+unit circle. This proves degree one. A component over a
+single ball meeting the same attracting disc is contained
+in $V$ and maps onto the ball by properness. Finally every
+component over either domain meets $|\mu|<1$, again by
+properness. The argument works for every smaller $a>0$.
+\end{proof}
+
+For the other components we use the stability assertion
+of Lemma~\ref{lem:finiteperturb} and its consequences for
+return domains; no equation for a hybrid class
+or transversality in parameter space enters this argument.
+
+\begin{proposition}[Primitive sheets, \stP{} using \stD{} inputs]\label{prop:primsheet}
+There is an absolute $\epsilon>0$ such that the attracting
+disc of each primitive component $H$ of period $n\ge3$ extends
+to a holomorphic section of $\mu$ over $|\mu|<1+\epsilon$
+on $\mathcal P_n$. On $|\mu|\le 1+\epsilon/2$ its projection
+has diameter at most $C r_H$ for an absolute $C$.
+\end{proposition}
+\begin{proof}
+Use the bounds on the normalized pairs in
+\eqref{eq:normalizedpair} from Lemma~\ref{lem:recovery}.
+In place of one $\mathcal T_y$ take all such pairs with $\psi$
+odd and with a fixed point of multiplier of modulus one in the
+source. The normalized pairs of the even polynomial returns
+have this symmetry: negation acts on the source disc as its
+nonidentity involution fixing zero, hence as $z\mapsto-z$.
+The symmetry persists in the limit.
+We recall why this gives a compact family with connected
+filled sets. A fixed point belongs to
+$\psi(\{|z|\le\sqrt\theta\})$, by the inclusion of the source
+in $\varphi(\{|z|\le\theta\})$. Hence it persists in a
+subsequential limit, with convergence of the derivatives.
+If the critical point escaped, write $V_0$ for the target
+and $V_{l+1}=g^{-1}V_l$ in the source. All components are
+discs by successive pullback under the proper degree-two
+map, and $V_{l+1}\Subset V_l$. For large $l$, $V_l$ misses
+the critical value. The component of $V_{l+1}$ at the fixed
+point therefore maps conformally onto the component of $V_l$
+there. The inverse is strictly contracting at the fixed point
+by Schwarz's lemma. This excludes every nonrepelling fixed
+point in the escaping case. Thus the critical orbit
+stays in the source and the filled set is connected. The
+critical value is nonzero: otherwise the source punctured
+at zero covers the target punctured at zero. At any other
+fixed point the multiplier modulus is the ratio of their
+hyperbolic densities, strictly greater than one by proper
+inclusion and Schwarz--Pick.
+
+Use finitely many strict charts covering this compact family
+as in Section~\ref{ssec:hybridcharts}. Only the norm bounds,
+continued restrictions and markings in the definition of
+$O_i(N)$ are needed, without the equations or Taylor tests.
+Here $N$ is the primitive copy with main component $H$.
+Whenever a pair is in a chart the restriction there has the
+same filled set as the pair: its source is inside the larger
+source and maps over zero, so use \cite[Proposition 3.1]{Lyu99}.
+
+On $\mathcal P_n$ let $E_N$ consist of the cycles with
+$c\in O_i(N)$ for some chart and with one point, in the
+coordinate $Z=Az$, fixed in its continued source. This is
+open, also at multiplier one: a point of the cycle stays in
+the open source under small motions on the periodic point
+curve, and we take the union over the choices of point.
+The disjoint intermediate images force exact period $n$.
+Every cycle over $\partial H$ continued from $H$ belongs to
+$E_N$. Indeed at a boundary parameter the ordinary return
+gives a pair by recovery with $\phi={\rm id}$. A deep
+restriction persists locally on the copy by
+Lemma~\ref{lem:markid}. On approach from $H$ this restriction
+contains the attracting fixed point: the straightening is
+in the main cardioid and the attracting orbit is unique.
+Any limit is still in the source, since the boundary maps
+to the boundary of the strictly larger target. Its multiplier
+is the boundary value, and the continued cycle is unique
+by \cite[Theorem 6.5]{Mil00}. This gives a pair of our
+family, and a strict chart containing it.
+Conversely an attracting cycle in $E_N$ belongs to
+$H$. Indeed the same escape argument shows that the return
+is connected, and its straightening has an attracting fixed
+point, since hybrid conjugacy is conformal on the attracting
+basin. Apply Lemma~\ref{lem:markid}.
+
+We claim that $\partial E_N$ stays uniformly away from
+$|\mu|=1$. Otherwise take boundary cycles with $|\mu|\to1$,
+allowing $n,N$ to vary. Pass to a single chart witnessing
+membership in the closure. This is possible since for each
+fixed $N$ there are finitely many charts and the cycle has
+finitely many points, and the chart list is independent of
+$N$. The return domains persist on
+$\overline{O_i(N)}$ as in Section~\ref{ssec:hybridcharts};
+the chosen periodic point is still in the continued source,
+since a boundary point of that source maps to the target
+boundary and cannot be fixed. Pass to a limit on
+$\overline W_i$ by normality on $W_i^+$. The chosen points
+in normalized coordinates have a subsequential limit fixed
+in the limiting restriction, again by compact inclusion and
+the boundary argument. Its multiplier has modulus one.
+Thus the limiting restriction is connected with nonzero
+critical value, as above.
+
+Lemma~\ref{lem:closegerm} recovers a pair in the compact family
+with this same filled set and germ. Choose a strict chart of
+the finite cover at that pair. As in the return to an interior
+chart in Section~\ref{ssec:hybridcharts}, the parameters
+eventually satisfy all its strict conditions. Moreover the
+limiting fixed point is in its source, since this source
+contains the common filled set. The chosen points therefore
+belong to the new sources too. The boundary cycles are in
+$E_N$, a contradiction.
+
+Take the annulus $1-\epsilon<|\mu|<1+\epsilon$ missing
+these boundaries in the sense just proved. The component of
+its inverse image meeting the attracting sheet of $H$ lies
+entirely in $E_N$, since it meets $E_N$ over the unit circle.
+Properness gives a constant degree. Count at $1-\epsilon/2$:
+there is just the one simple preimage belonging to $H$.
+The inverse on the annulus agrees with the attracting section
+on their overlap, as desired.
+
+To bound the projection, the finitely many norm balls above
+give a common bound for $|R_c(0)|=|B_n(c)|$ on $E_N$.
+On $H$ use Lemma~\ref{lem:recovery} with $\phi={\rm id}$.
+Choose an absolute $K$ larger than both bounds. The projected
+section maps the disc of radius $1+\epsilon$ into the single
+component $\Omega$ of $\{|B_n|<K\}$ containing the center
+$a_H$. The conformal radius there is at most $2Kr_H$ by
+Schwarz's lemma applied to $B_n/K$ as in
+Theorem~\ref{thm:centercount}. In Riemann coordinates of
+$\Omega$ at $a_H$ the smaller disc therefore maps inside
+$|z|\le (1+\epsilon/2)/(1+\epsilon)$ by Schwarz's lemma.
+Apply Koebe growth to the inverse Riemann map. This does
+not require univalence of the parameter projection at one.
+\end{proof}
+
+\begin{theorem}[All sheets, \stP{} using \stD{} inputs]\label{thm:allcollars}
+After decreasing $a$ in Proposition~\ref{prop:satcollar},
+every component over $O_n$ on $\mathcal P_n$ has degree one.
+In particular every critical value of $\mu$ has modulus at
+least $1+c/n^3$ for an absolute $c>0$.
+Over any connected open subset of $|\mu|<1+\epsilon$ meeting
+the unit disc, a component of degree greater than one meets
+only satellite attracting discs.
+\end{theorem}
+\begin{proof}
+Take $a<\epsilon$ from Proposition~\ref{prop:primsheet}.
+By Proposition~\ref{prop:satcollar} any remaining component
+contains a primitive attracting disc. Its section extends to
+$O_n$ by Proposition~\ref{prop:primsheet}. The image of the
+section is open by local inversion and relatively closed by
+continuity over the base, so fills the component. This last
+argument works for a primitive sheet over any of the stated
+open subsets, by restricting its section. Finally
+$R_n(t)\ge a\min(1,d^2)/n^3$ in every direction.
+\end{proof}
+
+\begin{corollary}[Total area cost of the sheets, \stP{} using \stD{} inputs]\label{cor:sheetcost}
+Choose one $|t_n|\le1/2$ for each $n\ge3$, set $\xi_n=e^{2\pi i t_n}$
+and $R=R_n(t_n)$, with $a\le\epsilon/2$. For each component
+$V$ over $B(\xi_n,R)$ put
+\[
+              Z_{n,V}=c\big(V\cap\{|\mu-\xi_n|\le R/8\}\big).
+\]
+Then
+\begin{equation}\label{eq:sheetcost}
+ \sum_{n\ge3}\sum_V(\diam Z_{n,V})^2\le C\area(M).
+\end{equation}
+The sum includes components unrelated to the given nest.
+\end{corollary}
+\begin{proof}
+For fixed $n$ each $V$ meets exactly one attracting disc,
+and these discs are different: the intersection of the
+multiplier ball with $\Dd$ is connected and nonempty, and
+the degree over the ball is one. Write $B$ for the associated
+hyperbolic component. For primitive $B$ use
+Proposition~\ref{prop:primsheet} and $\pi r_B^2\le\area(B)$.
+For satellite $B$ the parameter projection is univalent as
+a function of the multiplier on this single ball by the proof
+of Proposition~\ref{prop:satcollar}. Koebe growth bounds the
+diameter by $C R|\psi'_B(\xi_n)|$. The disc of radius $R/8$
+about $(1-R/4)\xi_n$ is inside both $\Dd$ and the concentric
+half-ball. On it Koebe distortion gives
+$|\psi'_B|\ge (4/27)|\psi'_B(\xi_n)|$. Integrating the
+square gives $R^2|\psi'_B(\xi_n)|^2\le C'\area(B)$.
+Add over disjoint hyperbolic components, without requiring
+disjointness of the $Z_{n,V}$.
+\end{proof}
+
+\begin{theorem}[Radial bounds on a continuum, \stP{} using \stD{} inputs]\label{thm:radialpatch}
+Let $X$ be the child copy at $t=p/q$ of a satellite parent
+$H$ of period $n\ge3$, and let $Y\subset X$ be a continuum.
+Write $R=R_n(t)$, $\xi=e^{2\pi i t}$ and
+$x=\max_Y\log|\mu|$ for the marked parent multiplier.
+There are absolute constants $\eta,C>0$ with the following
+properties:
+\begin{align}
+ x\le\eta\min(R,qR^2/n)
+ &\quad\Longrightarrow\quad
+ (\diam Y)^2\le C A_n ,
+ \label{eq:radialpatch}\\
+ x\le\eta t^2/n
+ &\quad\Longrightarrow\quad
+ (\diam Y)^2\le C\area(H)
+ \left(1+\log\left(1+\frac{n^3 x}{qt^4}\right)\right).
+ \label{eq:radialarc}
+\end{align}
+Here $A_n=\max_{\operatorname{per} B=n}\area(B)/\pi$.
+In \eqref{eq:radialarc} any compact subset $Y$ suffices,
+even just two points.
+\end{theorem}
+\begin{proof}
+At every point of $Y$, \cite[(8)]{Lev11} gives
+\[
+       |L-2\pi i t|^2\le(2n\log 2)x/q
+\]
+for the parent logarithm $L$, including its limiting value.
+Under the first hypothesis the right hand side is at most
+$2(\log 2)\eta R^2$. Thus $|\mu-\xi|\le R/8$ for small
+enough $\eta$. Connectedness puts the marked lift in a
+single component. Apply the individual estimate in the proof
+of Corollary~\ref{cor:sheetcost} to that component.
+
+For the second bound we need no primitive input. Write
+$L=u+2\pi i s$. Then $|s-t|\le C_1\sqrt\eta\,|t|/\sqrt q$.
+In particular $\dist(s,\Z)\ge |t|/2$, also when $s$ crosses
+a half-integer. For $h=b t^2/(8n)$ the map
+$z\mapsto\psi_H(\exp(2\pi i s+z))$ is univalent on $|z|<h$
+by Proposition~\ref{prop:raydisc}. Take $\eta$ small enough
+that $0\le u\le h/4$. By \eqref{eq:wakeinverse} the value
+at $u$ is the given parameter. The left half maps into $H$.
+The half-disc area and growth estimates in the proof of
+Proposition~\ref{prop:parentarea} put this parameter within
+$C_2\sqrt{\area(H)}$ of $\psi_H(e^{-h/4+2\pi i s})$.
+
+For any two of the latter arguments $z,w$ the Taylor series
+on the attracting disc and Cauchy--Schwarz give
+\[
+ |\psi_H(z)-\psi_H(w)|^2
+ \le\frac{\area(H)}{\pi}\sum_{j\ge1}\frac{|z^j-w^j|^2}{j}
+ =\frac{\area(H)}{\pi}\log\left(
+ 1+\frac{|z-w|^2}{(1-|z|^2)(1-|w|^2)}\right).
+\]
+The equality follows by summing the three logarithmic series.
+Now $|z-w|\le C_3\sqrt{nx/q}$ by the logarithm bound and
+$1-|z|^2=1-e^{-h/2}$ is comparable to $h$. This proves
+\eqref{eq:radialarc}. The two points may use different charts
+since \eqref{eq:wakeinverse} identifies both with the same
+inverse on the attracting side.
+\end{proof}
+
+\begin{corollary}[Two points and multiplier moduli, \stP{} using \stD{} inputs]\label{cor:tworeal}
+Let $z,z'$ belong to all the copies of a purely satellite nest.
+At each step after the first two use the notation of
+Theorem~\ref{thm:radialpatch} and write
+$x_j=\max(\log|\mu_j(z)|,\log|\mu_j(z')|)$, where $\mu_j$
+is the marked parent multiplier. If $z\ne z'$ then
+\begin{equation}\label{eq:tworeal}
+ \sum_{\{j:\ x_j\le\eta t_j^2/n_j\}}
+ \frac{1}{1+\log(1+n_j^3 x_j/(q_j t_j^4))}
+ \le \frac{C\area(M)}{|z-z'|^2}.
+\end{equation}
+In particular, eventually
+\[
+ x_j>\eta\min\{t_j^2/n_j,\ q_j t_j^4/n_j^3\}.
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:radialarc} to the two points and add over
+disjoint parents. Failure of the last inequality contributes
+at least $1/(1+\log(1+\eta))$ to the sum.
+\end{proof}
+
+\subsection{Two fixed points or separate sets of levels}\label{ssec:twopoint}
+Keep the marked parent cycle at \emph{two fixed parameters}
+of the common impression. The only multiplier data needed
+in \eqref{eq:tworeal} are moduli. For instance for a fixed
+$z$ put
+\[
+    L_j=1+\log(1+n_j^2/(q_j t_j^2)),\qquad
+    B(z)=\{j:\log|\mu_j(z)|>\eta t_j^2/n_j\}.
+\]
+On any set $J$ of steps with $\sum_{j\in J}1/L_j=\infty$,
+at most one point of the impression can have
+$\sum_{j\in J\cap B(z)}1/L_j<\infty$. Indeed two such points
+would violate \eqref{eq:tworeal} on the complement of their
+two exceptional sets, taking $\eta\le1$. For example if
+$q_j=O(j^b)$ for some fixed $b$ then $\log n_j=O(j\log j)$
+and $|t_j|\ge1/q_j$, so one can take all steps.
+
+There is a way to dispense with simultaneous visits. Use
+the projection argument of Theorem~\ref{thm:pointaccess},
+but apply it to multiplier moduli alone, without a choice
+of inverse chains. In particular the points below need not
+be accessible by arcs in the impression.
+
+\begin{theorem}[Separate sets of levels, \stP{} using \stD{} inputs]\label{thm:separatelevels}
+Let $I$ be the impression of Proposition~\ref{prop:commonwake}.
+Fix thresholds $0<h_j\le\eta t_j^2/n_j$ and put
+\[
+ E_j=\{z\in I:\log|\mu_j(z)|\le h_j\},\qquad
+ L_j(h_j)=1+\log\left(1+\frac{n_j^3 h_j}{q_j t_j^4}\right).
+\]
+For any orthogonal projection $\pi_0$ onto a line and
+any fixed nonnegative weights $\omega_j$,
+\begin{equation}\label{eq:separatelevels}
+ \sum_j\omega_j^2 L_j(h_j)<\infty
+ \quad\Longrightarrow\quad
+ \sum_{\{j:\ z\in E_j\}}\omega_j<\infty .
+\end{equation}
+The conclusion holds for every $z\in I$ above almost every
+$s\in\pi_0(I)$, with a single Lebesgue null exception on the line.
+In particular, to exclude a nondegenerate $I$ it suffices
+to prove divergence for points projecting onto a set of
+positive length, allowing a different set of levels at each
+point.
+\end{theorem}
+\begin{proof}
+Omit the first two steps and the empty $E_j$. The remaining
+sets are compact. Take $Y=E_j$ in \eqref{eq:radialarc} and
+enclose $\pi_0(E_j)$ in its interval hull $J_j$. Then
+\[
+ \sum_j\frac{|J_j|^2}{L_j(h_j)}
+ \le C\sum_j\area(H_j^{\rm par})\le C\area(M),
+\]
+where $H_j^{\rm par}$ is the parent at step $j$.
+Consequently $\sum_j\omega_j{\bf1}_{J_j}$ is integrable by
+Cauchy--Schwarz and monotone convergence. At each point of
+finiteness it majorizes the series for every point above it.
+Projecting along a diameter gives an interval of length
+$\diam I$, by connectedness.
+\end{proof}
+
+For example take $h_j=\eta t_j^2/n_j$ and $q_j=O(j^b)$.
+Then $L_j(h_j)=O(j\log j)$, so one can take, for $j\ge3$,
+\[
+                \omega_j=\frac1{j\log j\log\log j}.
+\]
+The sum of these weights diverges, while the series on the
+left of \eqref{eq:separatelevels} is dominated in the tail
+by a constant times $\sum 1/(j\log j(\log\log j)^2)$.
+With no growth restriction at all one may instead use
+$h_j=\eta\min(t_j^2/n_j,q_jt_j^4/n_j^3)$ and
+$\omega_j=1/(\sqrt j\log j)$, since $L_j(h_j)$ is then bounded.
+Both conclusions use only the satellite part of the chart argument.

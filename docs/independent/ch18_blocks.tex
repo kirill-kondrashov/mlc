@@ -1,5 +1,5 @@
 \section{Logarithmic sums on the sides of a test domain}\label{sec:blocks}
-Fix a test domain $U$ at period $q$ as in Section~14. For a side
+Fix a test domain $U$ at period $q$ as in Appendix~\ref{sec:series}. For a side
 $y\in Y(U)$ put
 \[
  N_m=2^m q,\qquad
@@ -110,7 +110,7 @@ nonzero. Indeed $\chi$ is univalent on this neighbourhood and
 $R_{c_0}(u,\beta)$ escapes, so its orbit avoids the critical point
 of $f_{c_0}$, which has bounded orbit. By Cauchy's formula the
 derivatives converge also at the moving points $\delta_n(u)$.
-By the holomorphic expansion of $c(\alpha)$ in Section~14,
+By the holomorphic expansion of $c(\alpha)$ in Appendix~\ref{sec:series},
 \[
  c_n'(\delta_n(u))=dA n^{-d-1}(1+o(1)),\qquad A\ne0 .
 \]
@@ -2076,8 +2076,8 @@ would suffice since $H_i/(2t_i)\to1/4$. The signed identity also
 allows cancellations which the quadratic test discards.
 
 \paragraph{Comparison of the indices.}
-For comparison only, \cite[Theorem 1.3]{JasS} concerns extension
-at the right. For this itinerary $p=19+j$ is a record,
+For comparison, consider the second record estimate quoted
+in Section~\ref{sec:sizeinput}. For this itinerary $p=19+j$ is a record,
 $p-1\ge p^\theta$ eventually for fixed $0<\theta<1$, and
 $1/p\le p^{-\theta}$. The conformal radius of the parent component
 is bounded by the parent diameter by Cauchy's estimate on a Riemann
@@ -2238,82 +2238,9 @@ display remains open. This test concerns classical nests with
 the specified satellite entries. Its applicability to every
 remaining core parameter has not been shown.
 
-\subsection{Conformal radii in the original plane}\label{ssec:radiusquestion}
-Consider successive classical copies $M_n$ containing $c$, nested
-with strictly increasing periods. In the original parameter plane
-let $D_n=\diam M_n$ and let $r_n=|\phi_n'(0)|$, where $\phi_n$
-maps the unit disc conformally onto the main hyperbolic component
-$H_n$ of $M_n$, taking zero to its center $a_n$.
-
-\begin{proposition}[A conformal radius test, \stP{} using \stD{} inputs]\label{prop:radiuspacking}
-For every $N\ge1$,
-\[
- D_N^2\sum_{n=1}^N (r_n/D_n)^2
- \le \sum_{n=1}^N r_n^2\le (16/\pi)\area(M).
-\]
-Thus divergence of $\sum_n(r_n/D_n)^2$ gives $F(c)=\{c\}$.
-\end{proposition}
-\begin{proof}
-Nesting gives the first inequality. Apply Koebe's quarter theorem
-(\lean{koebe_quarter}) to $(\phi_n-a_n)/\phi_n'(0)$.
-The discs centered at $a_n$ of radii $r_n/4$ lie in distinct
-hyperbolic components of $M$ by the period assumption. Adding
-their areas proves the second inequality. Under divergence
-$D_N\to0$, so apply Proposition~\ref{prop:transfer}.
-\end{proof}
-
-\paragraph{Question for a specialist.}
-Does the series diverge along the full sequence of successive
-classical levels with unbounded satellite denominators, possibly
-interspersed with primitive levels? The first test case is the
-prescribed itinerary $1/20,1/21,\ldots$. A positive lower bound
-on $r_n/D_n$ along a subsequence would suffice. Even
-$r_{n_j}/D_{n_j}\ge b/\sqrt{j}$ for some $b>0$ would suffice
-by the harmonic series. Divergence remains open here, and convergence
-alone would not imply a nontrivial fiber.
-
-\subsection{The rate from relative component areas}
-The area argument following \cite[Conjecture 1.2]{Dud25} suggests
-using the whole area of the component. This also avoids any
-assumption about the position of its center. Put
-\[
- S_N=\sum_{n=1}^N (r_n/D_n)^2,\qquad
- A_N^{H}=\sum_{n=1}^N\frac{\area(H_n)}{\pi D_n^2}.
-\]
-\begin{proposition}[A rate for the radius test, \stP{} using \stD{} inputs]\label{prop:radiusrate}
-For every $N$,
-\[
- S_N\le A_N^{H}\le \frac14+\frac12\log(D_1/D_N),
- \qquad D_N\le\sqrt e\, D_1 \exp(-2A_N^{H}).
-\]
-In particular $S_N\ge b\log N-O(1)$ for some $b>0$ implies
-$D_N=O(N^{-2b})$. Divergence of $A_N^{H}$ alone suffices for
-triviality of the fiber.
-\end{proposition}
-\begin{proof}
-Change of variables and the submean inequality for $|\phi_n'|^2$
-on discs of radii tending to one give
-$\area(H_n)=\int_{\mathbb{D}}|\phi_n'|^2\,dA\ge\pi r_n^2$.
-For fixed $N$ put $B_j=\sum_{n=j}^N\area(H_n)/\pi$.
-The components in this tail are disjoint subsets of $M_j$, hence
-$B_j\le D_j^2/4$ by the planar isodiametric inequality.
-Summation by parts gives
-\[
- A_N^{H}=\frac{B_1}{D_1^2}
- +\sum_{j=2}^N B_j\left(\frac1{D_j^2}-\frac1{D_{j-1}^2}\right)
- \le\frac14\left(1+\sum_{j=2}^N
- \left(1-\frac{D_j^2}{D_{j-1}^2}\right)\right).
-\]
-Apply $1-x\le-\log x$ and telescope. Exponentiating gives the
-diameter bound. Use Proposition~\ref{prop:transfer} as before.
-\end{proof}
-This proves the implication only. A logarithmic lower bound is
-stronger than divergence. Even under the proposed logarithmic
-bound, the resulting power majorant is summable only for $b>1/2$.
-No such restriction on $b$ is needed for shrinking.
-
 \subsection{How far must the inverse multiplier extend?}
-Suppose at selected levels $n$ the normalized map $\phi_n$ above
+We return to the classical copies and the notation of
+Section~\ref{sec:sizes}. Suppose at selected levels $n$ the normalized map $\phi_n$
 extends univalently to $|z|<R$ for a fixed $R>1$ and the image
 contains $M_n$. Compactness then gives
 \[

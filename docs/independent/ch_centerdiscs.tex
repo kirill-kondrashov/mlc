@@ -1,0 +1,391 @@
+\section{Geometry at the center of a satellite}\label{sec:centerdiscs}
+We seek an upper bound for the critical value phase in
+\eqref{eq:bestphase}, starting at the center. We will
+measure the size of a family of internal arcs by a covering
+number; the arcs themselves need not have a length estimate.
+
+\subsection{The two multiplier scales}
+Let $H$ be a satellite of $A$, of periods $n=km$ and $m$,
+respectively, with attachment at $\xi=e^{2\pi i\nu/k}$.
+Here and below we start the chain at the main cardioid.
+Use $w$ for the multiplier coordinate of $H$, $u$ for the
+multiplier of the vertex cycle, and $Z=k^2\log(u/\xi)$
+as in Theorem~\ref{thm:vertexdisc}. Write $f=f_{\psi_H(w)}$,
+$F=f^n$, $z_i=f^i(0)$.
+
+\begin{lemma}[Two sides of the root, \stP{} using \stD{} inputs]\label{lem:rootstrip}
+Theorem~\ref{thm:vertexdisc} holds also for $A$ the main
+cardioid. On an absolute neighbourhood of $w=1$ we have
+\[
+       \psi_H(w)=\psi_A(u),\qquad
+       Z=-v+O(|v|^2),\qquad v=\log w,\quad \log1=0 .
+\]
+For $|T|>C$ the map $T\mapsto\psi_H(\exp(2\pi i/T))$
+is injective. The part $\Imm T<0$ is in $H$ and the part
+$\Imm T>C_0$ is in $A$, outside the closed wake of $H$,
+with absolute constants. In between, off the two components,
+\begin{equation}\label{eq:rootstrip}
+      0\le \Ree v\le C_1(\Imm v)^2,\qquad
+      0\le \Imm T\le C_0,\qquad \Ree T\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the cardioid $\psi_A(u)=u/2-u^2/4$. In this case
+\eqref{eq:radiusderivative} gives $r_H\asymp |1-\xi|/k^2$.
+Inversion at $\xi$ works on a parameter disc of radius
+$c|1-\xi|^2$ with derivative at most $C/|1-\xi|$.
+Since $k^2|1-\xi|\ge4k$, this gives exactly the local
+estimate and the large-$k$ continuation in the proof of
+Theorem~\ref{thm:vertexdisc}. Its bounded-$k$ argument only
+requires $H$ to be satellite. The same proof of the lower
+bound applies, using children of $H$.
+
+The identity of sections is the local inversion in that
+proof. The expansion follows from \eqref{eq:vertexdisc}
+and Cauchy's estimate; use Proposition~\ref{prop:centeromit}
+for injectivity. Now $\Imm T=2\pi\Ree v/|v|^2$.
+If this exceeds a sufficiently large constant then
+$\Ree Z<0$. The parameter is in $A$, which misses the
+closed wake by the orbit portrait theorem
+\cite[Theorem 1.2 and Corollary 9.2]{Mil00}.
+Otherwise, off $H$, $0\le\Ree v\le C|v|^2$; absorb the
+term $C(\Ree v)^2$ by taking $|T|$ large.
+\end{proof}
+
+\subsection{Basins and the finite star}
+For $w\in\Dd$ denote the attracting cycle by $W=\{w_i\}$
+and its immediate basins by $D_i$ in order, $0\in D_0$,
+indices modulo $n$. We recall the inputs on landing.
+The $D_i$ are Jordan domains, and the exterior map extends
+continuously to the circle, by \cite[Lemma 4.6]{Mil00}
+and \cite[\S17]{Mil90}. Repelling periodic points are
+accessible by periodic rays, and the rays there are periodic
+\cite[\S18]{Mil90}. Over $H$ the exterior moves holomorphically
+at constant B\"ottcher coordinates. Extension by \cite{Slo91},
+including $W$ and infinity, transports the Julia set with
+its dynamics, by continuity, and the labelled basins. In
+particular the boundary correspondences in internal Riemann
+coordinates normalized at the attracting point and a moving
+boundary point vary continuously. Indeed the induced disc
+homeomorphisms are quasiconformal, fix zero and one and
+tend uniformly to the identity as the parameter change
+tends to zero, by compactness.
+
+Choose $b_i:D_i\to\Dd$ carrying $w_i$ to zero. Since the
+only critical step is from $D_0$, we can take all the other
+steps to be identities in these coordinates. The critical
+step, thus also every return, is a Blaschke product
+\[
+    B(b)=\lambda b\,\frac{b-a}{1-\bar a b},\qquad
+    |\lambda|=1,\qquad -\lambda a=w,\qquad B(1)=1 .
+\]
+The last normalization fixes the rotation: there is just
+one fixed point on the circle since the angular derivative
+is $1+(1-|a|^2)/|b-a|^2>1$ and the degree is two.
+Differentiation gives critical modulus
+$x=|w|/(1+\sqrt{1-|w|^2})$ and critical value modulus
+$x^2$. Hence $|b_i(z_j)|\le x^2$ for $j>0$, $j\equiv i$.
+At the center $B(b)=b^2$.
+
+\begin{lemma}[Incidence, \stP{} using \stD{} inputs]\label{lem:incident}
+The points $b_i^{-1}(1)$ are the vertices of
+Theorem~\ref{thm:vertexdisc}. At the center the internal
+radii ending there, called arms, alternate with the exterior
+rays, $k$ of each at a vertex, in the order in which $f^m$
+acts by the shift $\nu$. Two distinct closed basins meet
+at most at their common vertex. A nonzero internal angle
+of exact doubling period $l$ at the center lands at a point
+of exact period $ln$.
+\end{lemma}
+\begin{proof}
+Take real $w\uparrow1$. The derivative of $B$ at one is
+$2/(1+w)$. The multiplier of $F$ at $b_i^{-1}(1)$ has
+modulus at most $(2/(1+w))^2$: follow an inverse orbit on
+the radius tending to one. Its distance to the landing point
+has exponential rate the reciprocal of the multiplier modulus
+by linearization. It is at least $c_w(1-|b|)^2$ by Koebe
+distortion and quarter, giving the assertion. At the root
+every other cycle repels and the parabolic return has
+exactly $k$ petals. Indeed the petals are permuted in cycles
+of length $k$, each cycle attracting a critical orbit
+\cite[\S7]{Mil90}. The $k+1$ local fixed points counted
+with multiplicity split into the vertex and $k$ attracting
+points. The boundary point must therefore be the vertex.
+Transport inside $H$. At the center the $k$ arms are permuted
+transitively, and so are the $k$ rays of the portrait
+\cite[Theorem 1.2]{Mil00}. Preservation of cyclic order gives
+alternation and the stated rotation.
+
+Two common boundary points would give a Jordan curve made of
+one crosscut of each basin, enclosing an open boundary arc
+of one of them. Fullness puts the interior in the filled set,
+impossible for Julia points. A unique common point is fixed
+by $F$. The last claim follows since a shorter return either
+puts the point on a second boundary or shortens its internal
+period.
+\end{proof}
+
+\subsection{The universal covers at the vertices}\label{ssec:based}
+Until further notice $w=0$. Thus $w_i=z_i$. Use
+$X=\C\setminus W$, $X_s=f^{-s}X\subset X$ for integral
+$s\ge0$; $f^s:X_s\to X$ is a covering. Use curvature $-1$,
+so $\area_X(X)=2\pi(n-1)$. At a lift of a puncture use the
+upper half-plane with positive generator $z\mapsto z+1$;
+call $\Imm z$ the height there. The height is well defined
+once the lift of the puncture is specified. Its logarithm
+is 1-Lipschitz. The Green potential will always be called
+potential, even near infinity.
+
+\begin{lemma}[Uniform cores, \stP]\label{lem:centercusps}
+Write $\sigma_i=\dist(w_i,W\setminus\{w_i\})$ and
+$r_i=\operatorname{rad}(D_i,w_i)$. Then $r_i\asymp\sigma_i$.
+The discs $B(w_i,c\sigma_i)$ lie in $|b_i|<1/2$. At
+internal modulus $1/2$ the injectivity radius in $X$ has
+an absolute positive lower bound. All heights are bounded
+by an absolute $Y_*$ outside the internal half-discs and
+$\{G_c>1\}$.
+\end{lemma}
+\begin{proof}
+Write $F(z)=A_2 z^2+O(z^3)$, so $|A_2|=1/r_0$. If
+$\sigma_0\ge128r_0$, the branches $g_i$ of $f^{-(n-i)}$
+at zero with value $w_i$, $0<i<n$, are univalent on
+$B(0,\sigma_0)$ and omit zero. Quarter and growth give
+$g_i(\overline{B(0,4r_0)})\subset B(w_i,|w_i|/2)$.
+Also $|g_1'(0)|=r_0$, so the inverse component of
+$B(0,4r_0)$ at zero for $F$ lies strictly inside it:
+take both square roots of $g_1(z)-c$. Pulling back small
+internal discs by $F$ now puts $D_0$ in this ball. Since
+$D_i=g_i(D_0)$ this contradicts incidence at the vertex.
+Hence $\sigma_0<128r_0$.
+
+The cyclic chart radius $R_i$ of Section~\ref{ssec:transverse}
+is comparable to $\sigma_i$ and dominates $r_i$ by lifting
+the punctured basin. For local degree $e_i$ and leading
+coefficient $a_i$ of the step at $w_i$,
+$r_{i+1}=|a_i|r_i^{e_i}$ and $R_{i+1}\le|a_i|R_i^{e_i}$:
+the second formula has equality with the source radius for
+$X_1$ by the power covering, and inclusion increases this
+radius. Thus $R_i/r_i\le(R_0/r_0)^2$. Quarter gives the
+inner discs. In the cyclic chart the lifted basin map from
+$\Dd$ fixes zero with derivative of modulus $r_i/R_i$.
+It contains a fixed round disc already on the half-disc.
+At infinity use the reciprocal exterior coordinate in
+$1/z$; its derivative has modulus one and the nearest
+other puncture has distance comparable to one since
+$1/4\le\max|w_i|\le2$ (the smaller disc cannot contain
+a nontrivial cycle by contraction). This proves the uniform
+height bound and embeds the higher horoballs modulo their
+translations, with disjoint projections for different ends.
+At modulus $1/2$ the corresponding height is bounded below
+by $\log 2/(2\pi)$ by Schwarz. A bounded vertical distance
+reaches height $2Y_*$, where the deck displacement is
+bounded below by the embedded horoball and the translation
+formula. For a deck map $g$ the quantity
+$\sinh(d(z,gz)/2)$ changes by at most a factor $e^s$ over
+distance $s$, by the hyperbolic and parabolic normal forms.
+This proves the assertion at modulus $1/2$.
+\end{proof}
+
+At each vertex $\alpha$ fix a covering $\pi_\alpha:\Dd\to X$
+with $\pi_\alpha(0)=\alpha$. For $f^j(\alpha')=\alpha$
+on the cycle, let $I_j$ be the disc map fixing zero with
+$f^j\pi_{\alpha'} I_j=\pi_\alpha$. These exist by the two
+coverings, and compose in backward order. In a single disc
+write $P=I_m$, $I=P^k=I_n$. Thus
+\begin{equation}\label{eq:centerrotation}
+       P'(0)=\bar\xi\exp(-Z(0)/k^2),\qquad
+           \Ree Z(0)\asymp1,\quad |Z(0)|\le C .
+\end{equation}
+The arms lift from zero to $k$ distinct parabolic ends $\eta_i$
+on the circle, in the order of the arms. Indeed near $w_i$
+the radius runs into the corresponding cusp. Each $I_j$
+takes a lifted arm to the preceding one $j$ steps back,
+by uniqueness of lifts. Write $y_i$ for the height of the
+origin at its end.
+
+\begin{lemma}[Spacing and radial motion, \stP]\label{lem:radialmotion}
+Successive ends cut arcs of length $O(1/k)$ on the circle,
+and $y_i\le C/k$. Write $D(a)=\{|u|<1-a/k\}$ and
+$d(u)=1-|u|$. Then
+\begin{equation}\label{eq:radialmotion}
+ |I(u)-u|\le C/k,\qquad |I(u)|\le(1-c/k)|u|
+                       \quad (u\in D(1)).
+\end{equation}
+For fixed $a\ge1$ and $k\ge 2a$ the distance from zero
+drops by at least $c(a)>0$ under $I$ when $d(u)\le a/k$.
+\end{lemma}
+\begin{proof}
+In the two half-planes of corresponding ends $I_j$ has
+the form $z/e+O(1)$ at infinity, $e$ the local degree,
+by lifting the local power series through the exponential.
+For $0\le j\le n$ its angular derivative at the end has
+modulus $\beta=e y_{i-j}/y_i$ by the Cayley map
+$u=\eta_i(z-iy_i)/(z+iy_i)$. Schwarz gives $\beta\ge1$;
+the complementary lift gives $\beta\le2$ since the full
+product is two. In particular all $y_i$ are comparable.
+Julia's inequality, or the radial limit in Schwarz--Pick,
+gives
+\begin{equation}\label{eq:horocompare}
+ \frac{|\eta_{i-j}-I_j u|^2}{1-|I_j u|^2}
+       \le 2\frac{|\eta_i-u|^2}{1-|u|^2}.
+\end{equation}
+At a second end this compares the chord lengths under
+each power $P^l$, $0\le l<k$, within a factor two in
+both directions. So successive chords are $O(1/k)$.
+If the remaining large arc existed for arbitrarily large
+$k$, the ends would cluster at a single point $\eta$.
+Choose $l<k$ with $\bar\xi^l\to-1$; by
+\eqref{eq:centerrotation} and Schwarz--Pick applied to
+$P^l(u)/u$, $P^l(\eta/2)\to-\eta/2$, contradicting
+\eqref{eq:horocompare}. The disjoint horoballs of height
+$2Y_*$ at two ends have radii $y_i/(2Y_*+y_i)$, so
+the chord is at least $c\sqrt{y_i y_j}$. This proves the
+upper bound for the heights. At $d(u)=1/k$ use a nearest
+end in \eqref{eq:horocompare} for $I$, which fixes it:
+$|\eta_i-Iu|^2\le(C/k)|\eta_i-Iu|$. The maximum principle
+gives the first bound in \eqref{eq:radialmotion}.
+
+To estimate the radial motion start at $(1-a/k)\eta_i$.
+The first $k$ iterates $u_j$ by $P$ have deficit at least
+$a/k$ and lie within $4a/k$ of their respective ends, by
+\eqref{eq:horocompare}. Thus at every circle point the sum
+of their Poisson kernels is at least $c k/a$: one point
+of this orbit is sufficiently near. For $k$ large the function
+\[
+        h(u)=\frac{\bar\xi-P(u)/u}{\bar\xi+P(u)/u}
+\]
+has positive real part with mean $\Ree h(0)\asymp k^{-2}$
+and $|h(0)|\le C/k^2$. Its values at $u_j$ are bounded by
+$C/(ak)$ by Schwarz--Pick. Integrating the kernel sum
+against the representing measure of $\Ree h$ gives
+$\sum_j\Ree h(u_j)\ge c/(ak)$. Since
+$1-|P(u)/u|^2=4\Ree h(u)/|1+h(u)|^2$, multiplication
+gives $1-|I(u_0)/u_0|\ge c/(ak)$. All points of the
+same circle are within bounded hyperbolic distance of one
+of these starts. Schwarz--Pick for $I(u)/u$ gives the
+same estimate with a smaller constant. Bounded $k$ follow
+directly from that inequality at zero and
+\eqref{eq:centerrotation}. Use the maximum principle for
+$a=1$. On the circle of deficit $a/k$ the distance gain
+is bounded below by the disc formula. Along a radius
+this gain is nondecreasing by Schwarz--Pick.
+\end{proof}
+
+\begin{lemma}[An embedded region, \stP]\label{lem:basedembed}
+For an absolute $a_0$ and $k>2a_0$, the discs $D(a_0)$
+project injectively, with mutually disjoint images for
+different vertices. At their points the injectivity radius
+in $X$ is bounded below by an absolute constant.
+\end{lemma}
+\begin{proof}
+Use the local commutation test of Theorem~\ref{thm:orbitcost}
+for lifts of order $n$. In this case each has a unique fixed
+point in the covering disc. Commuting maps of this kind have
+the same fixed point. First, the least nonidentity deck
+displacement at zero is bounded below. Otherwise let $g0$
+realize this displacement $t\to0$, with $k\to\infty$.
+On a fixed disc about zero $I(u)-u=O(|u|/k)$.
+Thus $I$ takes a point within $o(t)$ of $g0$ to $g0$,
+by Rouch\'e. This point projects to $\alpha$ and so equals
+$g0$ by minimality of $t$, impossible.
+
+Fix a small absolute $t_0$ below the resulting bound.
+By \eqref{eq:radialmotion}, $I$ moves points within distance
+two of $D(a_0)$ by less than $t_0/100$ for large $a_0$.
+At a first displacement $t_0$ along a radius the responsible
+deck transformation conjugates $I$ to a lift commuting with
+$I$ by the test. It would fix zero. Thus displacement stays
+above $t_0$; if two of the indicated points projected to the
+same point, identify the universal covers there. The test
+again identifies the fixed points, hence the vertices and
+the lifts of the common point.
+\end{proof}
+
+\subsection{A net along an arm}
+The following estimates include an absolute bound on the
+thickness of the surface along the part we need.
+
+\begin{proposition}[Position of the lifted radii, \stP]\label{prop:armnet}
+All heights $y_i$ and all consecutive gaps are comparable to
+$1/k$. On each lifted arm with end $\eta_i$,
+\begin{equation}\label{eq:stolzarm}
+                  |u-\eta_i|\le C d(u).
+\end{equation}
+The point over $b_i=1/2$ has distance $\log k+O(1)$
+from zero. Between it and zero the injectivity radius
+downstairs is bounded below, and for each fixed $\epsilon>0$
+this part has an $\epsilon$-net of $O_\epsilon(1+\log k)$
+points in the covering metric. The change of a continuous
+argument about any $w_j$ on any subarc of this part is
+$O(1+\log k)$.
+\end{proposition}
+\begin{proof}
+First consider all $n$ arms. Split each at moduli
+$2^{-2^{-h}}$, $h=0,1,\ldots$, and write $s_{ih}$ for
+the $X$-lengths of the successive parts. Then
+\[
+                 s_{ih}\le\log2,\qquad
+                 \sum_{i,h}s_{ih}^2\le Cn .
+\]
+In the upper half-plane covering the punctured basin these
+are vertical intervals of length $\log 2$. At a point
+where the metric derivative of inclusion is at least
+$s_{ih}/\log 2$, a fixed small hyperbolic disc has image
+area at least $c s_{ih}^2$. Lift to the universal disc,
+center both coordinates there and apply the submean
+inequality to the derivative. Projection to the basin on
+these small discs is one-to-one, since their heights are
+at most $\log2/(2\pi)$ at the centers. Within a basin the
+discs have bounded overlap by the dyadic heights. Sum the
+areas in $X$.
+
+Choose $i$ with sum of squares bounded. If the distance to
+zero of its starting point is $\log(2k-1)+D$, $D>0$, then
+at most $1+C D$ applications of $I$ take it into $D(1)$
+by Lemma~\ref{lem:radialmotion} (increase the bound by one
+for equality). These steps traverse consecutive parts of
+the arm. Hence $D^2\le C(2+C D)$ by Cauchy--Schwarz.
+The lower bound on height there in Lemma~\ref{lem:centercusps}
+gives $y_i\ge c/k$. Use comparability and the disjoint
+horoballs again for all heights and gaps.
+
+We give the horizontal control in the cusp plane as well.
+With $0$ in the disc at $iy_i$, the arm point at
+$b_i=e^{-2\pi s}$ has coordinate
+$z(s)=is+\tau+O(e^{-2\pi s})$ for $s\ge\log2/(2\pi)$,
+and $\Imm z(s)\ge s$. Indeed the inclusion in the cyclic
+chart has derivative comparable to one at zero. Apply
+distortion to the analytic logarithm of its quotient by
+its linear term (or integrate the logarithmic derivative).
+In the same plane $I(z)=z/2+h(e^{\pi i z})$, by inversion
+at the cusp and continuation under translation by two.
+The imaginary part of $h$ is nonnegative by Julia's inequality.
+Since $h(e^{-\pi y_i})=iy_i/2$, Schwarz--Pick gives
+$|h(0)|\le C$. From $I z(s)=z(s/2)$, $\tau=2h(0)$.
+The Cayley map now gives \eqref{eq:stolzarm} for this
+range of $s$ and deficit comparable to $1/k$ at its start.
+
+For large $k$, a bounded number of the first parts takes
+the whole next part inside $D(2a_0)$ by the radial gain.
+Up to there use their bounded length. Afterwards each
+step moves a point by at most $C/k$ in Euclidean distance
+and increases its deficit by at least $c/k$ until modulus
+$1/2$. This gives \eqref{eq:stolzarm} on the rest. Use
+Lemmas~\ref{lem:centercusps} and~\ref{lem:basedembed} for
+the injectivity radius. For bounded $k$ the arm from
+modulus $1/2$ out stays at bounded disc distance from zero
+by Schwarz, so the same conclusions hold.
+
+Each dyadic range of deficits on this last part lies in a
+disc of bounded hyperbolic radius by \eqref{eq:stolzarm}.
+There are $O(1+\log k)$ ranges since the deficit never
+falls below $c/k$. This proves the net bound, with centers
+on the arc. For the argument one can join the ends of any
+subarc by a chain through this net, using balls of twice
+the radius that meet the subarc and deleting repetitions.
+Choose $\epsilon$ small in terms of the lower injectivity
+bound. The joining path, made of short geodesics, gives the
+same change of argument by simple connectivity upstairs.
+Its image has change bounded by a constant per edge by
+Koebe quarter on the embedded balls, as required.
+\end{proof}

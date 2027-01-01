@@ -56,8 +56,21 @@ Lean is Kaarel Kurik's (\href{https://github.com/KaarelKurik/mandelbrot-mlc}{man
 
 \medskip\noindent
 \textbf{What this project proves.} The necklace statement, that the little copies of \(M\) shrink along every nest, is equivalent to the local connectivity of \(M\). Neither direction uses an estimate of the
-size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. Both hypotheses are theorems of Jaswal and Kurik; this project has no proof of them that is
-independent of theirs.
+size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. The unconditional Lean proof described in Part~I used the external results and is now archived outside the active build.
+
+\medskip\noindent
+\textbf{Direct paper proof.} Sections~1--4 of version 176 of the
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf}{preprint}
+derive MLC in Theorem~4.1 without the necklace statement.
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_jaswal.tex}{Lemma~3.1}
+is the sole use of Jaswal's size estimates: the primitive bound
+(v3, Theorem~1.1) and the two satellite bounds (v2, Theorems~1.2 and~1.3).
+It gives divergent sums using the component of the copy itself at
+primitive levels and the parent component at satellite records.
+All alternative arguments are in the appendices. The independent
+proof remains open. This deduction has neither been independently
+reviewed nor verified in Lean. GitHub Copilot assisted with source
+comparisons and drafting. The author also checks expert replies personally.
 
 \medskip\noindent
 \textbf{How the report is ordered.} Part~I has the result, the graph of the proof, and an account of where the project turned away from the necklace statement. Part~II is the record of the programme of Problems~4.3
@@ -70,7 +83,7 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
 
 \section{The result}\label{sec:result}
 
-\textbf{Conclusion.} The necklace statement (NS) is equivalent to MLC, and both hold. All theorems of this section are checked by Lean with the axioms \texttt{propext}, \texttt{Classical.choice} and
+\textbf{Historical integration.} The necklace statement (NS) is equivalent to MLC, and both hold. The results of this section refer to the archived integration with Kurik's project. They were checked by Lean with the axioms \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound} only. A self-contained text is \texttt{docs/necklace\_statement.pdf}.
 
 \medskip\noindent

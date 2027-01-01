@@ -1,0 +1,310 @@
+\section{Two coordinates for the return at the root}\label{sec:rootcharts}
+We now fix the parameter at the root of $H$. Denote its
+return by $F_*$, and use $u_j,e_j,A_j,B_j$ there unless
+a parameter is specified. The lower bound on $k$ in
+this section is absolute; neither $p$ nor $q$ enters
+the estimates. The order of two operations will be
+important. We can first fix any component above the
+threshold and let the turn tend to infinity. All bounds
+asserted with absolute constants apply also as we vary
+the component.
+
+\subsection{The incoming coordinate}
+Write $D_i$ for the immediate parabolic basin containing
+$z_i$, $0\le i<n$. By the argument at the start of
+Lemma~\ref{lem:throughroot} there are $n$ such basins.
+Indeed the critical orbit visits the cycle of all the
+petals, a different one in each of these components,
+and $F_*$ maps each component onto itself. The limit
+of the iterates there is its vertex. The basins of
+$z_0,z_h,z_{n-h}$ have the same vertex $\alpha$ since
+$h$ is a multiple of $m$. Thus for fixed component
+$u_j\to\alpha$ and $e_j\to0$. Use $\Phi=\Phi_0:\Hp\to
+D_0$ of Lemma~\ref{lem:throughroot} and $g(t)=t-1/t$;
+$\Phi(i)=0$ and $F_*\Phi=\Phi g$.
+
+\begin{lemma}[Discs in the basins, \stP]\label{lem:rootbasins}
+At all sufficiently large turns $j$, in the coordinates
+$[\,\cdot\,]_{j,i}$, the discs of some absolute radius
+$r_b>0$ about $0,1,-1$ lie in $D_i,D_{i+h},D_{i-h}$,
+respectively. Indices of basins are taken modulo $n$.
+\end{lemma}
+\begin{proof}
+Use the incoming part of \eqref{eq:timetel} with $v=0$
+first at $i=0$. On $|A_j|\le cj/2$ in the local inverse,
+the successive incoming times differ from the first
+by $O(1/j)$, by summing the errors. Hence all subsequent
+points have bounded coordinates in their visit charts;
+their orbits converge to $\alpha$ locally uniformly.
+This puts an absolute disc about zero in $D_0$ by
+Lemma~\ref{lem:timecharts}. Its images at all phases
+contain uniform discs about the corresponding origins
+by Corollary~\ref{cor:visitchart}. The coordinate changes
+from phase $i+h$ to $i$ tend to $x\mapsto1+x$, and
+from phase $i-h$ to $i$ to $x\mapsto-1+x$. For the units
+this follows by the same maximum principle as in that
+corollary, using the quotients of consecutive edges on
+$|jv|=1$. Shrink the radius once.
+\end{proof}
+
+\begin{proposition}[An Abel coordinate, \stP]\label{prop:rootabel}
+There is a holomorphic function $\varphi$ on $D_0$
+with
+\[
+       \varphi F_*=\varphi+1,\qquad
+       \varphi(0)=0,\qquad
+       \varphi(P_j^+(b))=j+b+O(1/j)
+                         \quad (|b|\le c_a j).
+\]
+Here and below juxtaposition of maps on points means
+composition. The constant $c_a>0$ is absolute. On each
+compact $K\subset\Hp$ the functions $\varphi\Phi$ are
+bounded in terms of $K$ only. On the segment
+$\{it:1\le t\le2\}$ their values lie in $[0,1]$.
+\end{proposition}
+\begin{proof}
+Put $g^j(i)=i y_j$. Then $y_{j+1}=y_j+1/y_j$ and
+$y_j\sim\sqrt{2j}$. For $t\in K$, the imaginary parts
+of $g^j(t)$ increase and the real parts stay bounded:
+outside the unit circle the absolute real part cannot
+increase, and inside it the imaginary part is bounded
+below by $\min_K\Imm t$. The square of the imaginary
+part therefore grows by at least a positive constant
+per turn and ultimately by $2+o(1)$, uniformly on $K$.
+It follows that $d_{\Hp}(g^j(t),iy_j)=o(1)$. The conformal
+radius of $D_0$ at $u_j$ is at most $4|e_j|$, since
+$u_j+e_j\in D_h$. Growth puts $F_*^j\Phi(K)$ in a disc
+of radius $o(1)$ about zero in visit coordinates, uniformly
+in the component.
+
+Define
+\[
+               \varphi(z)=\lim_{j\to\infty}A_j(F_*^j z).
+\]
+Once in the smaller incoming disc the successive
+differences are $O(j^{-2})$ by \eqref{eq:timetel}.
+This proves local uniform convergence and the compact
+bound, using a common starting turn for $K$. It gives
+the estimate from $P_j^+(b)$ by summing from $j$, with
+$c_a$ sufficiently small. The normalizing value is
+immediate, and the change of the origin of integration
+from $u_j$ to $u_{j+1}$ costs $1+O(j^{-2})$. This gives
+the functional equation.
+
+The map $g^j$ takes the indicated segment monotonically
+onto $[iy_j,iy_{j+1}]$. Linear interpolation between
+the endpoints there, in the variable $t\in[0,1]$, maps
+under $\Phi$ to
+\[
+             u_j+(t+O(j^{-1}))(u_{j+1}-u_j).
+\]
+Indeed the segment has length $1/y_j$ in a disc of
+univalence of radius $y_j$; use normalized distortion
+there. The step in visit units is $O(1/j)$, so the
+derivative bounds for $A_j$ and \eqref{eq:timestep}
+give $t+O(1/j)$ for the resulting integral. This proves
+the real interval assertion.
+\end{proof}
+
+Choose an absolute $\delta_a>0$ sufficiently small.
+For large integers $j$ and $0<r\le 2\delta_a j$ denote by
+$\mathcal O_j(r)$ the component of
+$\varphi^{-1}B(j,r)$ at $u_j$. Then
+\begin{equation}\label{eq:rootwindows}
+ \begin{split}
+ &\varphi:\mathcal O_j(r)\longrightarrow B(j,r)
+                  \quad\text{is conformal},\\
+ &u_l\in\mathcal O_j(r)\qquad(|l-j|<r),\\
+ &B(l,r')\subset B(j,r)\quad\Longrightarrow\quad
+           \mathcal O_l(r')\subset\mathcal O_j(r)
+                    \qquad(r'\le2\delta_a l).
+ \end{split}
+\end{equation}
+For the first assertion use Proposition~\ref{prop:rootabel}
+in $b$, Cauchy on the disc of half the radius and
+Rouch\'e; the boundary of that disc maps outside the
+target. For the second, \eqref{eq:visitchange} at zero
+gives $\langle u_l\rangle_j=i\log(l/j)/(2\pi)+o(1)$,
+so all these points are in the same larger disc of
+injectivity after decreasing $\delta_a$. Their values
+are $l$. The third assertion follows by connectedness.
+
+\subsection{The outgoing parametrization}
+Since $B_j$ decreases its index under a forward turn,
+we use the sign of the outgoing variable for which
+translation by one corresponds to a backward turn.
+
+\begin{proposition}[Outgoing function, \stP]\label{prop:rootpsi}
+There is an entire $\Psi$ such that
+\begin{gather*}
+   F_*\Psi(y+1)=\Psi(y),\qquad
+   \Psi(l+y)=P_l^-(y+\epsilon_l(y)),\\
+   |\epsilon_l(y)|\le C/l,\quad
+          |\epsilon_l'(y)|\le C/l^2
+                       \quad(|y|\le c_r l)
+\end{gather*}
+for large integers $l$ and some absolute $c_r>0$.
+It is univalent on these discs and for fixed component
+tends to $\alpha$ uniformly on them as $l\to\infty$.
+It has a zero $y_*$ with $|y_*|\le C$.
+\end{proposition}
+\begin{proof}
+For $|y|\le 4c_r l$ take the limit as $N\to\infty$ of
+$F_*^{N-l}P_N^-(y)$. In outgoing times the changes from
+one index to the preceding one are $O(j^{-2})$ and
+the Lipschitz factors are $1+O(j^{-3})$, by
+\eqref{eq:timetel}. Choose $c_r$ small so this remains
+in range by induction. Increasing $N$ by one changes
+the final time by $O(N^{-2})$ times a bounded product.
+Thus the limit $Q_l(y)$ exists and the estimates for its
+time follow by summation and Cauchy. In particular the
+time map is univalent on the indicated smaller disc.
+We have $F_* Q_{l+1}(y)=Q_l(y)$ by construction.
+Set $\Psi(y)=F_*^l Q_l(y)$ for any sufficiently large
+$l$; this defines an entire function.
+
+We check the shift of the argument, which is needed
+in addition to the preceding identity of limits.
+On overlapping outgoing charts, for the same point $P$,
+\[
+                B_{j+1}(P)-B_j(P)=-1+O(j^{-2}).
+\]
+This follows by integrating from $u_j$ to $u_{j+1}$,
+with both primitives taken on the common neighbourhood.
+Consequently $P_N^-(y+1)=P_{N+1}^-(y+O(N^{-2}))$
+for bounded $y$ and large $N$. Propagating the error
+down to any fixed sufficiently large $l+1$ as above
+gives $Q_l(y+1)=Q_{l+1}(y)$. The identity holds on
+the common smaller discs by continuation, with the
+same comparison for any fixed $l,y$ in that range.
+It gives $F_*\Psi(y+1)=\Psi(y)$, and
+$\Psi(l+y)=Q_l(y)$ by increasing the starting index
+in the definition of $\Psi$ and applying the shift
+identity $l$ times. Convergence to $\alpha$ follows
+from $u_l\to\alpha$, $e_l\to0$.
+
+For the zero keep $H$ fixed above the uniform thresholds
+of Theorem~\ref{thm:transit} and take centers of
+components attached at $1/N$, $N\to\infty$. By
+Theorem~\ref{thm:vertexdisc} applied to these components,
+their centers have $T=N+O(1)$ in the section of $H$:
+the parameter identity on the whole attracting disc
+for large $N$ follows in the proof of that theorem.
+The centers tend to the root of $H$. Write $C_v$ for
+the absolute bound on $|T-N|$. Fix one $l$ above the
+starting indices with $\eta_0 l> C_v+1$ and
+$c_r l> C_v+2$, increasing $l$ to make both time errors
+less than $1/2$. Now let $N$ increase, so
+Theorem~\ref{thm:transit} applies with $q=N$, $j=l$,
+$\beta=0$. At each center the point
+$u_{N-l}$ has bounded outgoing time at $l$ and maps
+to zero in $l$ turns. Pass to a limit of the times.
+By continuity of the local inverse at $v=0$ the limit
+point is $P_l^-(b)$ at the root, $|b|\le C_v+1/2$, and
+$F_*^l P_l^-(b)=0$. Solve $y+\epsilon_l(y)=b$ by
+Rouch\'e on $|y-b|=1$. This gives $\Psi(y)=0$ with the
+required bound. Only the polynomial of the fixed iterate
+$F^l$ is passed to the limit.
+\end{proof}
+
+\begin{lemma}[Lifting through $\Psi$, \stP]\label{lem:psilift}
+Let $U$ be a simply connected plane domain missing the
+closure of $\{z_s:s\ge1\}$. Every solution $\Psi(y)=z$
+with $z\in U$ is simple and extends to a holomorphic
+inverse branch on $U$.
+\end{lemma}
+\begin{proof}
+Take the inverse of $F_*^N$ on $U$ with value $\Psi(y+N)$
+at $z$. This is possible since the critical values are
+in the excluded set. Simplicity follows at once from
+$F_*^N\Psi(y+N)=\Psi(y)$ and univalence near $y+N$.
+In the $N$-th visit units the derivative of the inverse
+of $F_*^N$ at $z$ is
+\[
+              \frac{\Psi'(y+N)}{e_N\Psi'(y)}=O_z(1/N).
+\]
+On each compact subset of $U$ the image therefore
+stays within $O(1/N)$ of its value at $z$ in these
+units by growth in a Riemann coordinate of $U$.
+The image of $B(N,c_r N)$ by $\Psi$ contains a disc
+of fixed positive radius about that value in the same
+units: apply quarter at $y+N$, using also the lower
+bound $|\Psi'(y+N)/e_N|\ge c/N$ from
+Lemma~\ref{lem:timecharts} and Proposition~\ref{prop:rootpsi}.
+Composing the two
+inverses and subtracting $N$ gives the desired branch
+on each member of a simply connected exhaustion.
+They agree by uniqueness at $z$.
+\end{proof}
+
+\subsection{One unit of margin at a branch}
+For an integer $M\ge1$ consider the pair
+\[
+ D=\mathcal O_a(M+1/2),\qquad
+ K=\{z\in D:|\varphi(z)-a|\le M\},\qquad
+ M+1/2\le2\delta_a a .
+\]
+The width $1/2$ left between these radii will allow
+a bounded cost at every branch, independent of how
+many further turns are pulled back.
+
+\begin{proposition}[Pullback diameter, \stP]\label{prop:pullbackdiam}
+For large $a$, if $U$ is any component of $F_*^{-t}D$
+then the hyperbolic diameter in $U$ of
+$U\cap F_*^{-t}K$ is at most $C(M+1)$.
+\end{proposition}
+\begin{proof}
+Use the chain $U_0=D,\ldots,U_t=U$ with
+$F_* U_j=U_{j-1}$ and put $K_j=U_j\cap F_*^{-j}K$.
+All these maps are proper. Each $U_j$ is simply
+connected, since the image of the inside of a Jordan
+curve under $F_*^j$ stays in the hull of the image of
+the curve. Only zero can be a critical point in one
+of the $U_j$: a critical point reaching zero in $s$
+steps, $0<s<n$, has its next return in $D_{n-s}$ and
+stays there. At zero the degree is two. Thus each step
+is conformal or a degree-two map branched at zero, by
+Riemann--Hurwitz. A branching index must be in
+$[a-M,a+M]$ by $\varphi(u_j)=j$.
+
+Here is a uniform connection between successive critical
+images. Take the compact arc $I=\Phi([i,2i])$ between
+zero and $u_1$. There is one fixed open neighbourhood
+$N$ of $[i,2i]$ compactly contained in $\Hp$ such that
+$\varphi\Phi(N)$ stays within $1/4$ of $[0,1]$. Indeed
+use the compact bound and Cauchy in
+Proposition~\ref{prop:rootabel}. Take $N$ connected.
+If both $b,b+1$ are in $[a-M,a+M]$, then
+\begin{equation}\label{eq:rootconnect}
+                        F_*^b\Phi(N)\subset D .
+\end{equation}
+The values under $\varphi$ are in the required disc,
+and $u_b\in D$ by \eqref{eq:rootwindows}.
+
+If any step branches, let $d$ be the last such index.
+For $a-M\le j<d$, $U_j$ contains $u_{d-j}$, the
+forward image of $0\in U_d$. The arcs
+$F_*^r I$, $0\le r<d-j$, join it to zero in
+$F_*^{-j}D$ by \eqref{eq:rootconnect}. Thus every
+step from $a-M$ to $d$ branches. Moreover each
+$U_j$ in this last range with $j<d$ contains
+$\Phi(N)$ and therefore
+\[
+                          d_{U_j}(0,u_1)\le C .
+\]
+
+Before the first branch the diameter is its initial
+value $2\log(4M+1)$ from the round disc formula. At
+a branch measure instead the maximum distance of
+$K_j$ from zero. In disc coordinates taking the branch
+point and its image to zero the map is a square up to
+rotation. The distance to zero increases in a lift by
+at most $\log 4$, since
+$(1+\sqrt r)^2/(1+r)\le 4$ for $0\le r<1$.
+At the first branch $u_1\in K_{j-1}$ since $u_j\in K$;
+at every subsequent branch the change of base point
+from zero to $u_1$ in $U_{j-1}$ costs at most $C$.
+The number of branches is at most $2M+1$, and all
+remaining maps preserve distances. Doubling the final
+radius proves the bound.
+\end{proof}

@@ -1,0 +1,127 @@
+\section{An alternative by counting centers}\label{sec:parameter}
+Use $P_j(c),\lambda_p(c),B_p(c)$ and \eqref{eq:capacitydiam}
+from Section~\ref{sec:marked}.
+There are two issues: how large the normalized critical value can
+be on a copy, and what else lies in the same polynomial sublevel
+component. We give separate estimates. The use of the normalized
+return and a parameter sublevel domain is suggested by the
+primitive argument cited in Section~\ref{sec:sizeinput}. Here we estimate the intervening
+rings by counting centers, without using the chart estimates there.
+
+\begin{proposition}[The dynamical estimate, \stP]\label{prop:normalizedreturn}
+At each parameter of the setting of Section~\ref{sec:primitivecharge},
+\[
+ |B_p(c)|\le 2\exp(\pi w).
+\]
+\end{proposition}
+\begin{proof}
+Take $V=V_{\pi/2}$ and $U=U_{\pi/2}$ in Lemma~\ref{lem:nested}.
+By \eqref{eq:capacitydiam} and $\capa(C_0,V)=2w$ we have
+$\diam_V C_0\le\pi w/2$. The map $f_c:U\to f_c(U)$ is proper
+of degree two: $U$ is the component containing zero of the
+preimage under the even return and hence is symmetric. The
+remaining map $f_c^{p-1}:f_c(U)\to V$ is conformal, since their
+composition is proper of degree two. Write $k$ for its inverse,
+$b=P_p(c)$. Then $k(b)=c$ and $k'(b)=1/\lambda_p(c)$.
+
+Choose $z\in C_0$ with $|z|=R=\max_{C_0}|\cdot|>0$ and put
+$y=f_c^p(z)\in C_0$. We have $k(y)-k(b)=z^2$, so $y\ne b$.
+Apply Koebe growth to a Riemann map onto $V$ centered at $b$
+and to its composition with $k$. At the preimage of $y$ of
+modulus $t=\tanh(\dist_V(b,y)/2)$ this gives
+\[
+ \frac{R^2}{|y-b|}
+ \le |k'(b)|\left(\frac{1+t}{1-t}\right)^2
+ \le \frac{\exp(\pi w)}{|\lambda_p(c)|}.
+\]
+Use $|y-b|\le2R$ and $|b|\le R$.
+\end{proof}
+
+\subsection{The component containing the center}\label{ssec:centercount}
+Let $a$ be a center of exact period $p$ and $r$ the conformal
+radius of its hyperbolic component at $a$. We will allow any
+compact continuum $X$ in the parameter plane containing $a$.
+Take $K>0$ with $|B_p|\le K$ on $X$. For $s>0$ let $\Omega_s$
+be the component containing $a$ of $\{|B_p|<K e^s\}$. Put
+\[
+ d(s)=\sum_{\substack{x\in\Omega_s\\ x\ {\rm center}\\
+                  q(x)\le p}}\left\lfloor\frac{p}{q(x)}\right\rfloor,
+ \qquad
+ R(T)=\int_0^T\frac{ds}{d(s)},
+\]
+where $q(x)$ is the exact period of zero at $x$.
+
+\begin{theorem}[Counting centers across levels, \stP{} using \stD{} input]\label{thm:centercount}
+For every $T>0$,
+\begin{equation}\label{eq:centercount}
+ \diam X\le rK e^T\bigl(\exp(\pi^2/R(T))-1\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{The derivative and the zeros.}
+At a center $x$ of period $q$ let $z(c)$ be the continuation of
+the periodic point $z(x)=0$ and $\rho(c)$ its multiplier.
+The fixed point equation for $f_c^q$ gives $z'(x)=P_q'(x)$.
+Differentiating the expansion at zero gives
+$\rho'(x)=2\lambda_q(x)P_q'(x)=2B_q'(x)$.
+The multiplier uniformizes the component
+\cite[Theorem 6.5]{Mil00}, so $P_q'(x)\ne0$ and
+$|B_p'(a)|=1/(2r)$. For each $l\ge1$, $P_{lq}'(x)=P_q'(x)$
+by the chain rule, since $(f_x^q)'(0)=0$. Thus each factor
+$P_j$ vanishing at $x$ has a simple zero there, and these are
+exactly the multiples of $q$. This proves the multiplicity in
+$d(s)$ and accounts for all zeros.
+
+\emph{A test on successive components.}
+The domains $\Omega_s$ are bounded and simply connected:
+the interior of every Jordan curve in one of them stays in
+the sublevel by the maximum principle. Also $X\subset\Omega_s$
+by connectedness. The restriction of $B_p$ to $\Omega_s$ is
+proper onto the disc of radius $K e^s$, since its modulus is
+$K e^s$ on the boundary. Its degree is $d(s)$.
+
+For $0<u<v<T$ take a function zero outside $\Omega_v$ and
+inside it use
+\[
+ \min\left\{1,\frac{\log(K e^v/|B_p|)}{v-u}\right\},
+\]
+with value one at zeros. It is one on $\overline{\Omega_u}$
+and near $X$. Its energy is $2\pi d(v)/(v-u)$ by change of
+variables on the round annulus. The extension by zero is
+locally Lipschitz, since the truncated function vanishes on the
+boundary. For successive intervals of a partition of
+$[\varepsilon,T-\varepsilon]$ the gradients are supported on
+disjoint open bands up to null sets. Add the tests with weights
+proportional to $(v-u)/d(v)$, normalized to sum to one. This gives
+a test compactly supported in $\Omega_T$, of energy
+\[
+ 2\pi\left(\sum_{[u,v]}\frac{v-u}{d(v)}\right)^{-1}.
+\]
+Smooth as before. Since $d$ is nondecreasing, refinement and
+$\varepsilon\downarrow0$ give $\capa(X,\Omega_T)\le2\pi/R(T)$.
+
+\emph{Back to the original parameter plane.}
+By \eqref{eq:capacitydiam} the hyperbolic diameter of $X$ in
+$\Omega_T$ is at most $D=\pi^2/(2R(T))$. Schwarz's lemma for
+$B_p/(K e^T)$ bounds the conformal radius of $\Omega_T$ at
+$a$ by $2rK e^T$. Koebe growth at $\tanh(D/2)$ now puts $X$
+in the closed disc about $a$ of radius $2rK e^T(e^{2D}-1)/4$.
+\end{proof}
+
+\paragraph{Application to the two size estimates.}
+For \textup{(P)} take $X=M_j$, $p=P_j$ in the notation of
+Section~\ref{sec:sizes}. If $w\le W$ throughout a dense subset of
+the copy with the indicated primitive return, continuity of the
+polynomial gives $K=2e^{\pi W}$ by
+Proposition~\ref{prop:normalizedreturn}. No return at an omitted
+root is needed. A uniform bound for $d(1)$ would then suffice,
+since $R(1)\ge1/d(1)$. More generally the factors multiplying
+$r$ in \eqref{eq:centercount}, with $T$ chosen separately at
+each level, may be used as the $A_k$ in Theorem~\ref{thm:twosizes}.
+
+For \textup{(S)} the same counting theorem is available with
+$a$ the parent center and $X$ the parent copy. This would bound
+more than the required child diameter. The primitive estimate
+for $K$ does not apply to a satellite parent. Even for primitive
+copies we have no uniform control of $R(T)$: excluding other
+centers from the copy does not exclude them from $\Omega_s$.

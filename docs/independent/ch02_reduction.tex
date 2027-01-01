@@ -1,5 +1,7 @@
-\section{Reduction to rings around copies}\label{sec:reduction}
-All theorems of this section are formalized. We give the proofs because the later sections aim at their hypotheses.
+\section{Copies by rays, the necklace and the core}\label{sec:reduction}
+The necklace statement (NS) and the large-gap theorem give an
+alternative reduction. The ring formulation records a further
+variant. The theorems of this appendix are formalized.
 
 \subsection{Rays, puzzles, periods}
 For $c\in M$ the external rays of $f_c$ of rational angle land. Let $\Gamma=\Gamma(c)$ be a finite union of rays with periodic angles, closed under $f_c$, with their landing points, such that at least two rays land at every landing point and the landing points are repelling. The components of $\{G_c<2^{-n}\}\setminus f_c^{-n}(\Gamma)$ are the \emph{puzzle pieces} of depth $n$. The piece that contains $0$ is the critical piece.
@@ -98,7 +100,9 @@ MLC is equivalent to the conjunction of
 \begin{proof}
 If (B) and (U) hold, $M$ is locally connected at the points of the core by Theorem~\ref{thm:ringslc}, and at all others by the corollary. Conversely, let $M$ be locally connected and let $c$ have infinitely many puzzle periods. By Theorem~\ref{thm:necklace} the copies at $c$ shrink. A parameter piece of one copy at $c$ contains a parameter piece of every copy at $c$ of a large period. So we can choose pieces $P_0,P_1,\dots$ one after another such that $\overline{P_{n+1}}$ is in a disc $B(c,r_n)$ with $B(c,2r_n)\subset P_n$. Bump functions between these discs have an energy that does not depend on $r_n$, so $\sum1/E_n=\infty$.
 \end{proof}
-The theorem is an equivalence, so (B) and (U) together are not easier than MLC. What is gained is the form: one has to find functions of bounded energy, or of energies $E_n$ with $\sum1/E_n=\infty$, and nothing about rigidity is left to prove.
+The value of the equivalence is the form of the estimate: one can
+look for functions of energies $E_n$ with $\sum1/E_n=\infty$,
+without a separate rigidity argument.
 
 \begin{remark}
 There is a version with areas in place of energies: $M$ is locally connected if and only if at every $c$ of the core there are copies $K_0\supset K_1\supset\cdots$ with parameter pieces $P_n$ and constants $\kappa_n\ge0$ of divergent sum such that $\kappa_n(\diam K_{n+1})^2\le\area(\overline{P_n}\setminus\overline{P_{n+2}})$ (\lean{locallyConnectedSpace_iff_rayCoreLink}). If $\kappa_n=\kappa$ for all $n$, the diameters decrease geometrically: with $d_n=\diam K_n$ and $T_n=\sum_{m\ge n}d_m^2$ one has $\kappa T_{n+1}\le2\pi d_n^2$, so $T_{n+1}\le\theta T_n$ with $\theta=C/(1+C)$, $C=2\pi/\kappa$.

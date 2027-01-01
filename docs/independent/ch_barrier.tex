@@ -1,0 +1,295 @@
+\section{A barrier for small attachment angles}\label{sec:barrier}
+Keep the notation of Section~\ref{sec:auxiliary}. An
+error bounded in each return would be harmless if one
+could replace $H_J(x)$ by $-x$ everywhere. The estimate
+we have is for the \emph{range} on every subinterval.
+We first explain why this version still permits the
+number of returns to grow.
+
+\subsection{Propagation on subintervals}
+Suppose a closed interval of the ray has $|\tau|\le q^{1/4}$
+and $|\beta_i|\le q^{1/3}$, $0\le i\le m$, where
+$1\le m\le C_2 L$ for a fixed constant $C_2$. Let
+\[
+   x_i\ \text{be as in Proposition~\ref{prop:oneblock}},
+   \qquad y_i=H_J(x_i)\quad (1\le i\le m),
+   \qquad x_{m+1}=\tau-\beta_m .
+\]
+Thus $|x_i-\tau+\beta_{i-1}|\le1$ and
+$|y_i-\beta_i|\le1$ for $i\le m$.
+
+\begin{lemma}[An interval estimate, \stP]\label{lem:intervalgain}
+If $|\Imm x_{m+1}|\le l$ then all $|\Imm\beta_i|\le 2l$.
+For $R=C_3 q^{1/6}$ with an absolute $C_3$ one has
+\begin{align}
+ \operatorname{osc}\Ree\tau
+ &\le\frac{\operatorname{osc}\Ree x_{m+1}}{m+1}
+                                              +8(m+1)R,\label{eq:gain}\\
+ \operatorname{osc}\Ree\beta_{i-1}
+ &\le\operatorname{osc}\Ree\tau+
+        \operatorname{osc}\Ree\beta_i+4R
+                                      \qquad(1\le i\le m).\label{eq:backosc}
+\end{align}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:hornends}, either $|\Imm x_i|\le Y$
+or $|x_i+y_i|\le1$. Thus
+$|\Imm\beta_{i-1}|\le|\Imm\beta_i|+Y+C_0+3$ since
+$0\le\Imm\tau\le C_0$. Start at $|\Imm\beta_m|\le l+C_0$
+and use $m=O(\log q)=o(l)$. This yields the first
+assertion. Now $|y_i|\le q^{1/3}+1=o(J)$ and
+$|\Imm y_i|\le2l+1$. Hence the same $R=C_3 q^{1/6}$
+works in Theorem~\ref{thm:hornrange} simultaneously on
+every closed subinterval for every $i$. Its last assertion
+and the two errors imply \eqref{eq:backosc}, taking $R\ge2$.
+
+Write $t=\Ree\tau$, $X_i=\Ree x_i$, $Y_i=\Ree y_i$.
+We claim that on each closed subinterval on which
+$\operatorname{osc} t\ge8iR$ one has
+\begin{equation}\label{eq:extremeind}
+      \max X_i\ge i\max t-E_i,\qquad
+      \min X_i\le i\min t+E_i,\qquad
+                        E_i=(4i^2-2i)R .
+\end{equation}
+The claim at $i=1$ follows from $\beta_0=0$. To take
+the next step, start at a maximum $t_+$ in an interval
+with oscillation at least $8(i+1)R$. Move towards a
+minimum and stop on first reaching $t_+-8iR$. On this
+smaller interval \eqref{eq:extremeind} gives
+$\operatorname{osc}X_i\ge8i^2 R-2E_i=4iR>R$.
+Thus the second alternative in Theorem~\ref{thm:hornrange}
+holds there, giving
+\[
+                  -\min Y_i\ge i t_+-E_i-R .
+\]
+Where this minimum is attained,
+$X_{i+1}\ge t_+-8iR-\min Y_i-2$.
+Since $E_{i+1}-E_i=(8i+2)R$, this proves the maximum
+bound. Starting at a minimum and stopping on the first
+rise by $8iR$ gives $\max Y_i\ge-i\min t-E_i-R$
+and the other bound. This proves the claim. Use it
+for $i=m+1$, unless the oscillation is already less
+than $8(m+1)R$. Subtraction and division by $m+1$ give
+\eqref{eq:gain}.
+\end{proof}
+
+\subsection{The entire ray between the two ends}
+\begin{theorem}[Localization of the auxiliary ray, \stP]\label{thm:auxray}
+For large $p$, the portion of the ray of $\gamma$
+at all parameter depths $d\ge q-4$ and its landing point
+satisfy
+\[
+                            |T-q|<q^{1/4}.
+\]
+\end{theorem}
+\begin{proof}
+The two ends are covered by Corollary~\ref{cor:twoends}.
+Choose $m_*=\lceil C_* L\rceil+2$ large enough for
+the far end there, and choose $C_2$ in the preceding
+lemma to exceed $m_*/L$. Define
+\[
+   \rho_1=q^{1/5},\qquad
+   \rho_{m+1}=\rho_m\left(1+\frac{D}{m+1}\right)
+                        \qquad(1\le m\le m_*),
+\]
+where $D>40/\eta$ is fixed, and take $\eta<1/10$.
+These numbers are at most
+$q^{1/5}(m_*+1)^D<q^{1/4}$ eventually. Also, uniformly
+in these indices,
+\begin{equation}\label{eq:smallerrors}
+       (m_*+1)^2 R=o(\rho_1),\qquad
+       (m_*+1)\rho_{m_*+1}=o(q^{1/3}).
+\end{equation}
+
+The continuation tests below concern a compact ray
+segment. The closed parameter disc specified by
+$|T-q|\le b\le q^{1/4}$ maps homeomorphically to its
+image and its interior maps to an open set by
+Lemma~\ref{lem:rootstrip}. Thus a strict improvement
+of the bound on an initial closed interval prevents
+first exit. The same holds for $|\beta_i|\le q^{1/3}$
+in the local chart: its inverse on this closed time
+disc stays strictly inside the disc of injectivity.
+
+In the first block $d=q+s$, $-4\le s\le q-\rho_1$,
+start with $\tau=O(L)$. While $|\tau|\le\eta_0 l/2$,
+Theorem~\ref{thm:transit} with $j=l$ and $\beta=0$
+gives $B_l(u_{q-l})=\tau+O(1/l)$. By \eqref{eq:actualangle}
+this point is $Z_l(s)$. Theorem~\ref{thm:outlift}
+applies since $\eta_0 l/2<\eta\rho_1$; it gives
+$|\tau|=o(l)$. There is no exit and at the end
+$|\tau|\le\eta\rho_1/2$.
+
+The remaining blocks have
+\[
+      d=(m+1)q+s,\qquad -\rho_m\le s\le q-\rho_{m+1},
+                      \qquad 1\le m\le m_* .
+\]
+They have common endpoints successively. At the start
+assume $|\tau|\le\eta\rho_m/2$ and
+$|\beta_i|\le 20m\rho_m$ for $0\le i<m$.
+This holds for $m=1$. Work on the maximal closed
+initial interval where $|\tau|\le\eta\rho_{m+1}$
+and $|\beta_i|\le q^{1/3}$ for $i<m$. By
+Proposition~\ref{prop:lastincoming}, $\beta_m$ exists,
+$|x_{m+1}|\le2\rho_m$ and $|\Imm x_{m+1}|\le l$.
+Thus $|\beta_m|<q^{1/3}$, and Lemma~\ref{lem:intervalgain}
+gives
+\[
+    \operatorname{osc}\Ree\tau
+          \le \frac{4\rho_m}{m+1}+8(m+1)R
+          \le \frac{5\rho_m}{m+1}.
+\]
+Together with the starting value and $0\le\Imm\tau\le C_0$
+this gives $|\tau|\le\eta\rho_{m+1}/2$ by the choice
+of $D$. In particular the first exit test improves
+strictly.
+
+For the other tests $\operatorname{osc}\Ree\beta_m\le
+\operatorname{osc}\Ree\tau+4\rho_m$. Applying
+\eqref{eq:backosc} at most $m$ times gives
+\[
+      \operatorname{osc}\Ree\beta_i
+         \le 4\rho_m+(m+1)\operatorname{osc}\Ree\tau+4mR
+         \le 10\rho_m .
+\]
+All imaginary parts are bounded by $2l$. Hence the
+earlier $\beta_i$ have modulus at most $20m\rho_m+
+10\rho_m+4l<20(m+1)\rho_{m+1}$, and the last satisfies
+this bound too. By \eqref{eq:smallerrors} these tests
+also improve strictly. The entire block is covered and
+the induction continues. Its last endpoint is beyond
+the beginning of the far end, as required.
+\end{proof}
+
+\subsection{From the desired diameter back to a crossing}\label{ssec:crossingsketch}
+We spell out the reduction in reverse order. For the
+diameter bound at a record we need the whole child copy
+in a multiplier disc of radius $O(1/q)$ about one:
+the derivative estimate \eqref{eq:centeromit} will then
+give the factor $r_H$. To keep the whole copy in that
+disc it suffices to prevent a connected set through
+its attachment from reaching the circle. In the $T$-plane
+such a set would have to pass from the right of $2q$
+to the left of $q/2$ in a strip of bounded height.
+
+Thus the geometric object to construct is a path from
+below to above the strip, disjoint from the copy. The
+lower end is easy to reach from the root of the
+auxiliary component $S$. For the upper end we must
+leave the wake of $H$. The two parts fit together if
+the ray from $S$ reaches the connector without leaving
+the middle of the rectangle. This is exactly the use
+of Theorem~\ref{thm:auxray}; localization of its two
+endpoints alone would leave a gap.
+
+\begin{theorem}[The small-angle records, \stP{} using \stD{} inputs]\label{thm:smallrecord}
+Let $p=q_j$ be a record with $j\ge2$,
+$k=q_{j-1}>p^\theta$ and $0<|t_j|\le p^{-\theta}$.
+Let $H$ be the main component immediately before this
+step, $N_j$ its child copy and $w$ the continued
+multiplier of the cycle of $H$. For all sufficiently
+large $p$ and $q=\lfloor p^{\theta/2}\rfloor$,
+\[
+          |w-1|<20\pi/q\quad\text{on }N_j,\qquad
+                    \diam N_j\le C r_H/q .
+\]
+\end{theorem}
+\begin{proof}
+By conjugation take $t=t_j>0$. Write $\widehat c$
+for the attachment. The lift of $N_j$ is the one in
+Section~\ref{sec:satellite}, with $w=e(t)$ at $\widehat c$
+and $|w|>1$ elsewhere on $N_j$. In particular $w\ne1$
+and $N_j$ misses $\overline H$ except at $\widehat c$:
+on the open child wake the dividing orbit repels with
+the child portrait, whereas $\overline H$ meets that
+wake only at its boundary attachment, by the orbit
+portrait theorem \cite[Theorem 1.2 and \S9]{Mil00}.
+Equivalently, $H$ is on the other side of the ray pair
+of this child, and that pair meets $M$ only at
+$\widehat c$. Also $N_j$ is inside the open wake
+$\mathcal W_H$ of $H$. Indeed $\widehat c$ belongs to
+this wake and the connected copy misses its boundary,
+whose only point in $M$ is the root of $H$.
+
+Consider the component $Q$ through $\widehat c$ of
+$N_j\cap\{|w-1|\le20\pi/q\}$. Its lift is on the section
+of $H$ by Theorem~\ref{thm:uniformdisc}, since it is
+connected and starts there. Hence $c=P(T)$ on $Q$,
+where $P(T)=\psi_H(\exp(2\pi i/T))$ as before. We have
+$0\le\Imm T\le C_0$ and $\Ree T>0$ by
+Lemma~\ref{lem:rootstrip} and continuity from
+$T(\widehat c)=1/t\ge q^2$. If $Q$ meets the bounding
+circle, there $|T|=(1+o(1))q/10$. We will rule out
+this possibility.
+
+Use the rectangle
+\[
+        \mathcal R=[q/2,2q]+i[-1,C_0+1].
+\]
+An exit would give a subcontinuum of $T(Q)$ in
+$\mathcal R$ meeting both vertical sides. To see this,
+take the component at $1/t$ where $\Ree T\ge q/2$,
+then the component at a point of its left edge where
+$\Ree T\le2q$. Each cut reaches the cutting line
+by the compact connectedness argument in
+Section~\ref{ssec:recordexit}. No path in $N_j$ has
+been assumed.
+
+Identify $\mathcal R$ with its image by the injective
+map $P$. Go from $q-i$ to $q$ along a straight segment.
+Its open part is in $H$ and $q$ corresponds to the
+root of $S$, different from $\widehat c$ since
+$t\le1/q^2<1/q$. Follow the ray of $\gamma$ from there
+to depth $q-4$, then the connector to the ray of
+$\vartheta_0$ at the same depth. By
+Theorem~\ref{thm:auxray} and Corollary~\ref{cor:twoends}
+these arcs are interior to the rectangle, and, after
+the landing point, exterior to $M$.
+
+Call the last point $T_1$. On the vertical segment
+in $\mathcal R$ at $\Ree T_1$ take the highest point
+$T_2$ of $\partial\mathcal W_H$. It exists by closedness,
+and is on one of the two rays, since the root does
+not occur in the rectangle. At $T_2$ we have
+$|T_2|=q+O(L)$. Proposition~\ref{prop:fieldvisits}
+at $\lfloor q/2\rfloor$ gives depth at least $q/3$,
+since $|\lfloor q/2\rfloor v|\to\pi$. By
+\eqref{eq:rootminus} this cannot be the $\vartheta_1$
+ray. By \eqref{eq:rootsharp} its depth is $q+O(L)$.
+Follow the $\vartheta_0$ ray from $T_1$ to $T_2$;
+the same estimate keeps the entire intermediate arc
+at $q+O(L)$. Finally go vertically to the upper edge.
+Above $T_2$ this segment misses the wake boundary
+and ends in the parent of $H$, outside the closed wake
+by Lemma~\ref{lem:rootstrip}. Thus the entire path
+misses $N_j$.
+
+This is incompatible with the horizontal subcontinuum.
+Indeed the two compact sets would have positive
+distance. Approximate the path within that distance
+by a polygonal path with the same endpoints and
+otherwise interior, and erase loops. The resulting
+crosscut separates the two vertical sides by the
+Jordan curve theorem, contradicting connectedness.
+Thus $Q$ has no exit and equals $N_j$, by the same
+compact connectedness argument. The diameter bound
+now follows by integration of \eqref{eq:centeromit}
+on the multiplier disc.
+\end{proof}
+
+\begin{corollary}[All large records, \stP{} using \stD{} inputs]\label{cor:allrecords}
+For absolute constants $C,\sigma>0$, at every sufficiently
+large record in a purely satellite nest starting at $M$,
+\begin{equation}\label{eq:allrecords}
+                   D_j\le C p^{-\sigma}r_{j-1},
+                     \qquad p=q_j .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:tworanges} when $k\le p^\theta$
+or $|t_j|\ge p^{-\theta}$. Otherwise apply
+Theorem~\ref{thm:smallrecord}. Take
+$\sigma=\min(3/4,\theta/2)$, increasing $C$ to account for
+$\lfloor p^{\theta/2}\rfloor\ge p^{\theta/2}/2$.
+\end{proof}

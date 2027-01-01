@@ -1,0 +1,203 @@
+\section{Classical copies at a fixed parameter}\label{sec:sizes}
+\subsection{Successive levels}
+We use the classical small copies of Douady and Hubbard
+(\stD{}, \cite[Theorems 6.5 and 8.2]{Mil00},
+\cite[\S\S5.1--5.2]{Lyu99}). A copy with main hyperbolic
+component $H$ is the image of a tuning homeomorphism
+$\tau_H:M\to\tau_H(M)$. Its period is the period of $H$,
+its center is $\tau_H(0)$ and its root is $\tau_H(1/4)$.
+The main cardioid $H_0$ gives the identity. A proper copy
+is \emph{satellite} if $H$ is attached at its root to another
+hyperbolic component, and \emph{primitive} otherwise. These
+definitions refer to the actual copy in the plane in use.
+
+By infinite renormalizability we mean the existence, for
+arbitrarily large $P$, of a quadratic-like restriction of
+$f_c^P$ about zero with connected filled Julia set $K$.
+The renormalization is \emph{simple} if its phases
+$f_c^i(K)$, $0\le i<P$, are pairwise disjoint except for
+possible contacts at their $\beta$-fixed points, as in
+\cite[\S2.2.3]{DL23}. For an infinitely renormalizable
+$f_c$ there are infinitely many simple renormalizations,
+all periodic orbits repel and the critical orbit is infinite
+(\stD{}, \cite[Theorems 8.1 and 8.4]{McM94}). In particular
+$c$ is neither parabolic nor Misiurewicz (strictly preperiodic
+critical point).
+
+\begin{lemma}[Levels and periods, \stP{} using \stD{} inputs]\label{lem:classicallevels}
+For infinitely renormalizable $f_c$, all the proper copies
+through $c$ form a sequence $M_0=M\supsetneq M_1\supsetneq
+M_2\supsetneq\cdots$ after the initial $M_0$. Their periods
+$P_1<P_2<\cdots$ are exactly the successive simple renormalization
+periods greater than one. With $P_0=1$, each $M_j$ is obtained
+from $M_{j-1}$ by one maximal tuning of period $q_j=P_j/P_{j-1}\ge2$.
+\end{lemma}
+\begin{proof}
+A maximal copy is a proper copy in no larger proper copy.
+Maximal copies are disjoint and every proper copy factors into
+finitely many maximal tunings \cite[\S5.1, (5.1)]{Lyu99}.
+Tunings compose \cite[Theorem 8.2]{Mil00}. For two such
+factorizations through $c$ the first factors agree by
+disjointness. Apply their common inverse and repeat until one
+word ends. Thus one word is a prefix of the other, and every
+prefix is itself a copy through $c$.
+
+To check periods, compose a tuning of period $P>1$ with one
+of period $q>1$. At the center $b$ of the composite the first
+straightening gives the second center. In particular the first
+restriction exists: the second center differs from $1/4$
+\cite[\S5.2, (5.2)]{Lyu99}. Under $f_b^P$ the critical point
+has exact period $q$ by the hybrid conjugacy. A return of zero
+under $f_b$ at a time $mP+i$, $0<i<P$, would put zero in
+both $K$ and $f_b^i(K)$ for the first restriction. Every
+contact is fixed by $f_b^P$, contrary to $q>1$. Thus the
+exact period is $Pq$.
+For the identity tuning the same formula is immediate.
+
+Every simple period gives a copy through $c$ of that period
+\cite[\S2.2.4]{DL23}. Conversely each such copy gives the
+simple restriction by \cite[\S5.2]{Lyu99}, since $c$ is
+never a satellite root. There are therefore infinitely many
+prefixes, and the product formula orders them by strictly
+increasing period, without skipping a simple period.
+\end{proof}
+
+\subsection{Satellite attachments}
+Write $e(t)=e^{2\pi it}$. Let $t\in(-1/2,1/2]$ be rational
+with reduced denominator $q\ge2$. Denote by $T_t$ the tuning
+of the component attached to the main cardioid at multiplier
+$e(t)$. Its period is $q$ \cite[Remark 6.4]{Mil00}.
+A \emph{satellite nest} is a sequence of nested copies in
+which every step attaches the child's main component to the
+preceding main component at such a multiplier.
+
+\begin{lemma}[The immediate parent, \stP{} using \stD{} inputs]\label{lem:attachment}
+In the sequence of Lemma~\ref{lem:classicallevels}, write $H_j$
+for the main component of $M_j$. If $M_j$ is satellite, $H_j$ is attached
+to $H_{j-1}$ at an angle $t_j$ of denominator $q_j$ and
+its tuning is $\tau_{H_{j-1}}\circ T_{t_j}$.
+Consequently, if all levels after $a$ are satellite,
+$N_i=\tau_{H_a}^{-1}(M_{a+i})$ form a satellite nest
+starting at $N_0=M$, with angles $t_{a+i}$.
+\end{lemma}
+\begin{proof}
+First $T_t(M)$ is maximal. Indeed any proper copy lies in
+its closed parabolic wake and, except at its root, in the
+open wake \cite[\S4.4]{CS}. The open wake misses $H_0$:
+it misses $0$ by the nontrivial ray portrait in
+\cite[Theorem 1.2]{Mil00} (the rays of $z^2$ land at
+distinct points), and its boundary misses $H_0$.
+It therefore misses $\overline H_0$ as well. A proper
+copy containing $T_t(M)$ would have to have the same
+root, since that root lies on $\partial H_0$. A parabolic
+root determines its component uniquely
+\cite[Lemma 6.3 and Remark 6.4]{Mil00}, hence also its copy.
+
+For any $H$, the map $\tau_H$ carries the main cardioid
+onto $H$ by \cite[\S5.1]{Lyu99}. It preserves the attracting
+multiplier: the hybrid conjugacy for the return is conformal
+on the attracting basin inside the little filled set.
+By continuity and
+multiplier uniformization \cite[Theorem 6.5]{Mil00}, it
+carries the boundary point of angle $t$ to that of angle
+$t$ on $\partial H$. The composite $\tau_H\circ T_t$
+has this point as its root. Its component is therefore
+precisely the satellite of $H$ there, of period $q$ times
+the period of $H$ \cite[Remark 6.4 and Theorem 8.2]{Mil00}.
+
+Now apply this description to the component to which
+$H_j$ is attached. Factoring its tuning into maximal
+tunings and appending $T_t$ gives the word of $M_j$.
+By Lemma~\ref{lem:classicallevels} deleting the last
+letter gives exactly $M_{j-1}$, including the empty
+word for $j=1$. Cancelling the fixed prefix through $a$
+leaves $N_i=T_{t_{a+1}}\circ\cdots\circ T_{t_{a+i}}(M)$.
+\end{proof}
+
+In a satellite nest from $M$ we restart the indices at one.
+A \emph{record} is $j\ge2$ with $q_j>\max_{1\le i<j}q_i$.
+Records are taken only after choosing the plane of the nest.
+
+\subsection{The area available in one plane}\label{ssec:radiusquestion}
+For a nest $M_n$ as above, or for a nest in a fixed
+straightened plane with its own components, set
+$D_n=\diam M_n$ and $r_n=|\phi_n'(0)|$, where $\phi_n$
+maps the unit disc conformally onto the main hyperbolic component
+$H_n$ of $M_n$, taking zero to its center $a_n$.
+As the periods are distinct, the components are pairwise
+disjoint. Integrating $|\phi_n'|^2$ over concentric discs
+of radii tending to one and using the submean inequality
+gives $\area(H_n)\ge\pi r_n^2$. Since $M$ is a compact
+connected subset of $\overline{B(0,2)}$
+(\stD{}, \cite[\S4.4]{CS}), we have
+\begin{equation}\label{eq:vanishingradii}
+           \pi\sum_n r_n^2\le\sum_n\area(H_n)\le\area(M)\le4\pi,
+                     \qquad r_n\longrightarrow0 .
+\end{equation}
+
+\begin{lemma}[A subsequence in one plane, \stP]\label{lem:subsequencearea}
+Let $j_s$ increase strictly and let $i_s$ be distinct indices
+of the same nest. If $\sum_s(r_{i_s}/D_{j_s})^2=\infty$,
+then $D_n\to0$.
+\end{lemma}
+\begin{proof}
+All $D_j$ are positive since the copies contain open components.
+Nesting and \eqref{eq:vanishingradii} give, for every $m$,
+\[
+       D_{j_m}^2\sum_{s=1}^m(r_{i_s}/D_{j_s})^2
+           \le \sum_{s=1}^m r_{i_s}^2\le4 .
+\]
+Thus $D_{j_m}\to0$, and monotonicity gives the full limit.
+\end{proof}
+
+\subsection{A direct test for local connectivity}\label{ssec:directtest}
+We give the finite separation step of
+\cite[Proposition 4.3]{CS} explicitly, including the side
+outside the parabolic wake.
+
+\begin{lemma}[Small classical copies at one point, \stP{} using \stD{} inputs]\label{lem:wakebasis}
+Let $c\in M$ be neither parabolic nor Misiurewicz. If $c$
+belongs to classical copies of arbitrarily small diameter, then
+every relative neighbourhood of $c$ in $M$ contains a connected
+relative neighbourhood of $c$.
+\end{lemma}
+\begin{proof}
+Given a relatively open $U\ni c$, take a proper classical copy
+$N$ with $c\in N\subset U$. By \cite[Propositions 4.4--4.5]{CS},
+$M\setminus N$ is covered by the open side outside the closed
+parabolic wake of $N$ and the open Misiurewicz wakes deleted
+inside it. Each of these open sides misses $N$ and its boundary
+meets $M$ only at its landing point. In particular its closure
+misses $c$. Choose finitely many of the sides covering the compact
+set $M\setminus U$.
+
+Delete these finitely many \emph{open} sides one at a time,
+starting with $X=M$. Each deletion preserves connectedness.
+Indeed, for a side $V$ the frontier of $X\cap V$ relative to
+$X$ lies in $X\cap\partial V$, which has at most one point.
+If $X\setminus V$ split into two nonempty relatively clopen
+sets, one would miss this frontier. That set is closed in
+$X$, since $X\setminus V$ is closed, and open in $X$, since
+it lies in the relative interior of $X\setminus V$. This
+contradicts connectedness of $X$.
+
+The final remainder lies in $U$ and contains the relative
+neighbourhood of $c$ obtained by avoiding the finitely many
+closures. Thus it is itself a connected neighbourhood in $M$.
+\end{proof}
+
+\begin{lemma}[One change of parameter plane, \stP{} using \stD{} inputs]\label{lem:fixedprefix}
+Suppose $c$ is infinitely renormalizable and $a\ge0$ is fixed.
+Write $N_j=\chi_a(M_{a+j})$ with $\chi_a:M_a\to M$ the
+straightening, $\chi_0=\mathrm{id}$. If $\diam N_{j_s}\to0$
+along $j_s\to\infty$, then $\diam M_n\to0$ and $M$ is locally
+connected at $c$.
+\end{lemma}
+\begin{proof}
+The tuning $\chi_a^{-1}=\tau_{H_a}$ is uniformly continuous on the
+compact set $M$. Thus $\diam M_{a+j_s}\to0$ in the original plane.
+Use nesting for the intervening indices and apply
+Lemma~\ref{lem:wakebasis}. This argument requires neither a
+modulus of continuity uniform in $a$ nor an implication from
+local connectivity of a subspace to that of the ambient space.
+\end{proof}

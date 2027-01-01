@@ -1,0 +1,514 @@
+\section{Reading the proof backwards}\label{sec:backwards}
+Here are proof sketches in the order in which one can
+check the dependencies, starting with the conclusion.
+At each step the assertion on the left of $\Longleftarrow$
+is the goal and the right side gives sufficient input.
+The proofs of the inputs must be read independently of
+the goal. We keep the two notions of copy, the two
+parameter planes at a straightening, and the two uses
+of the near-parabolic return separate.
+
+\subsection{The direct deduction}
+\paragraph{MLC $\Longleftarrow$ shrinking at one parameter.}
+Start at Theorem~\ref{thm:direct}. Yoccoz's theorem and
+\cite[Theorem B]{DL23} leave two cases. Lemmas~\ref{lem:wakebasis}
+and~\ref{lem:fixedprefix} reduce them to shrinking along
+one subsequence. By Lemma~\ref{lem:subsequencearea} it
+suffices that the squared ratios of conformal radii to
+diameters have divergent sum in one fixed plane. For
+infinitely many primitive steps, use the components of the
+copies themselves. Otherwise straighten once through the
+last primitive step and use the parents of the record
+copies. Both sums are supplied by Lemma~\ref{lem:sizeinput}.
+The direct proof stops there. Sections~\ref{ssec:backprimitive}
+and~\ref{ssec:backloops} below trace the respective
+\stProposed{} alternatives.
+
+\subsection{An alternative through a single fiber}
+\paragraph{MLC $\Longleftarrow$ the necklace statement.}
+Fix $c\in M$. At a parameter with arbitrarily large
+puzzle periods, small copies by rays give small
+\emph{finite-depth} parameter pieces by nested
+compactness. Finiteness of the frontier in $M$ gives
+a connected neighbourhood in such a piece
+(Lemma~\ref{lem:finitefrontier}). The finite-period
+case is already included in Theorem~\ref{thm:necklace}.
+Only the implication from shrinking is needed here.
+In particular the continuity of a landing map on the
+whole circle is unavailable as an input.
+
+\paragraph{Shrinking $\Longleftarrow$ triviality of the fiber.}
+For every choice of graph at the same parameter the
+quantity that must tend to zero has the same limit:
+\[
+           \lim_{q(K)\to\infty}\diam K=\diam F(c)
+              \qquad\text{(Theorem~\ref{thm:fiberidentity}).}
+\]
+Why can the left side be recovered without a uniform
+comparison of periods? A cofinal nested sequence of
+copies has intersection $H(c)$; eventually every copy
+of large period lies in each fixed member. Two angular
+windows for that member (Theorem~\ref{thm:centers})
+put the boundary of the intersection in at most two
+impressions in the limit. These lie in full fibers.
+Connectedness and separation put $H(c)$ in just one
+fiber, while Lemma~\ref{lem:fiberinside} gives the
+opposite inclusion. One may restrict the argument to
+the core by Theorem~\ref{thm:corefibers}; for the
+direct proof of the necklace statement one may instead
+keep all parameters of unbounded puzzle period.
+
+\paragraph{Triviality $\Longleftarrow$ one sequence of diameters.}
+Suppose $\Delta=\diam F(c)>0$. Yoccoz's theorem in
+the fiber formulation and the simple-renormalization
+theorem give the successive classical levels of
+Section~\ref{sec:sizes}. Proposition~\ref{prop:transfer}
+puts the entire fiber in each level, so $D_j\ge\Delta$.
+This is the only comparison with the sets defined by
+straightening. If $D_{j_s}\le A_s r_{i_s}$ at distinct
+component indices $i_s$, the area of their disjoint
+interiors has to pay for
+\[
+         \pi\Delta^2\sum_s A_s^{-2}
+            \le \pi\sum_s r_{i_s}^2\le\area(M).
+\]
+Thus even bounded $A_s$ on an infinite subsequence
+suffice. The choice of $i_s$ is the point of
+Theorem~\ref{thm:twosizes}.
+
+\subsection{Which diameter to estimate}
+If there are infinitely many primitive steps, take
+$i_s=j_s$ at those steps. A primitive return relative
+to the preceding level gives disjoint little filled
+sets in the original plane: a possible contact at the
+preceding level would be fixed by its return and would
+occur in two new phases of the same relative cycle
+(Lemma~\ref{lem:afterprimitive}). Thus the estimate
+proposed here is the absolute primitive bound of
+Theorem~\ref{thm:primitivesize}.
+
+Otherwise straighten through the last primitive step
+once, if there is one. By \cite[Corollary 3.2]{SchR}
+the new fiber is still nontrivial. Restart the area
+argument with its own $\Delta>0$. For bounded relative
+periods Theorem~\ref{thm:fibercases}(1) uses
+\cite{DL23}. This is the bounded-combinatorics input
+in this proof. For unbounded relative periods take
+strict records and $i_s=j_s-1$. The parent multiplier
+chart has derivative bounded by a constant times this
+parent radius; the child's radius could be smaller
+by a factor of order the square of its denominator.
+The proposed bound is therefore \eqref{eq:allrecords},
+not the primitive estimate applied to a touching cycle.
+
+\subsection{Primitive steps, from parameter size to a count}\label{ssec:backprimitive}
+\paragraph{Size $\Longleftarrow$ bounded hyperbolic diameter.}
+At a center $a$ of exact period $p$, the polynomial
+$B_p=\lambda_p P_p$ has $|B_p'(a)|=1/(2r)$ by the
+multiplier identity in Theorem~\ref{thm:centercount}.
+In the component of $|B_p|<K$ containing the copy,
+Schwarz bounds the conformal radius by $2Kr$. Koebe
+growth now needs only a bounded hyperbolic diameter
+there. A bound on $|B_p|$ on the copy by itself would
+not give this diameter.
+
+\paragraph{Diameter $\Longleftarrow$ a local comparison at each
+straightening.}
+It suffices to reach every point of the tuned image
+of $M\setminus B(0,1/8)$ by a bounded chain in that
+component. The finite cover argument of
+Theorem~\ref{thm:primitivesize} fills the remaining
+disc. The key quantifier in
+Proposition~\ref{prop:markedschwarz} is that the relative
+neighbourhood of $y\ne0$ works for \emph{all} primitive
+copies. A separate neighbourhood for each period would
+give no uniform bound.
+
+\paragraph{Local comparison $\Longleftarrow$ recovery with a marking.}
+Divide a Riemann coordinate vanishing at the tuned
+parameter by a local equation for its hybrid class.
+The only possible zero of the denominator is that
+parameter, by Lemma~\ref{lem:markid}, and transversality
+makes the quotient removable. The maximum argument of
+Section~\ref{ssec:hybridcharts} moves a large quotient
+on a chart boundary back to an interior chart. For this
+one needs compactness even for sequences \emph{off}
+the copy. Lemma~\ref{lem:closegerm} changes the first
+step near the limiting filled set; Lemma~\ref{lem:recovery}
+then gives a neighbourhood of fixed normalized size for
+the original polynomial. The local equations are compared
+on a common restriction, with the same marking. The
+analytic inputs here are the hybrid lamination and
+transversality results of \cite{Lyu99}.
+
+\paragraph{Recovery $\Longleftarrow$ a width bound stable for finitely
+many turns.}
+A uniform upper bound on the local annular widths makes
+a half collar available at a fixed fraction of its
+circumference. On a return the degree two at the critical
+step improves the height bound strictly by harmonic
+comparison, which gives a compact inclusion. The needed
+width estimate is Lemma~\ref{lem:finiteperturb}. The
+polynomial estimate alone would cover only the parameters
+already on the copy. In $Lp$ steps the change of complex
+structure costs at most $K(\phi)^L$, since a visit to
+its support excludes the next $p-1$ visits. Here $L$
+is fixed before the limiting argument.
+
+\paragraph{Width $\Longleftarrow$ few expensive walks.}
+If the maximum width $w$ diverges, the horizontal
+rectangles carry at least $(1/4-o(1))pw$ by
+\eqref{eq:massreserve}. The steady cut forces many
+departures for pairs in different cosets. For pairs
+in the same coset it forces a departure from that coset:
+otherwise the primary passage would be its own lift
+(Lemma~\ref{lem:ownlift}). The two counts contradict
+the initial mass by \eqref{eq:outsidecost}. What lets
+one use the same cut on so many leaves? Their complete
+words can be kept short at a loss of arbitrarily small
+relative mass. The large number of sheets is removed
+in Lemma~\ref{lem:manydiscs} by counting over the
+\emph{starting} fiber in Lemma~\ref{lem:initialfiber}.
+Repetitions were already charged in
+Lemma~\ref{lem:shortprefix}; leaves escaping the domain
+of the iterate are paid for by Theorem~\ref{thm:onestep}.
+The first-passage assumption \eqref{eq:primitivegap}
+and a uniform count of all centers in a sublevel are
+not used.
+
+\subsection{Satellite steps, from a record to one good phase}\label{ssec:backloops}
+Write $p=q_j$, $k=q_{j-1}$ and $n=P_{j-1}$. The component
+$H$ of period $n$ has parent $A$ of period $n/k$. The
+attachment of the desired child of $H$ is $\zeta=e(t_j)$
+in the $H$-coordinate. We know that $p$ dominates all the
+preceding denominators. We have no upper bound for $n$
+in terms of $p$.
+
+\paragraph{Size $\Longleftarrow$ no first exit.}
+Use the continuous lift of the child to the cycle curve
+of period $n$. Inside the disc of Theorem~\ref{thm:uniformdisc}
+the connected part through the attachment stays on one
+section. Proposition~\ref{prop:centeromit} turns a bound
+on its multiplier diameter into a parameter bound at
+cost $Cr_H$. It suffices to exclude contact with the
+boundary of a smaller closed test disc: if the copy
+extended beyond it without such contact, a
+relatively clopen neighbourhood of the component of the
+attachment, disjoint from that boundary, would disconnect
+the copy. The disc may be centred at $\zeta$ or at $1$.
+
+\paragraph{No exit near $\zeta$ $\Longleftarrow$ a width bound.}
+Test at $|w-\zeta|=p^{-1/4}$. By \eqref{eq:bestphase},
+an exit here requires \emph{both}
+\[
+          1+W(K_H)\ge c p^{3/4},\qquad
+          k(1+W(K_A))\ge c p^{3/4}.
+\]
+The logarithmic area calculation of
+Proposition~\ref{prop:accessarea} uses the same $p$
+permuted rays in the two planes of return. This accounts
+for the extra factor $k$ at the earlier level.
+Theorem~\ref{thm:tworanges} contradicts the first bound
+away from $1$. Near $1$ and for small $k$, it contradicts
+the second: the multiplier of $A$ is then near its
+attachment to $H$, at distance at least $4/k$ from $1$
+at the attachment. At the main cardioid the earlier
+width is zero. For large $k$ this second test can be
+ineffective; Section~\ref{sec:barrier} changes the test disc.
+
+\paragraph{Width $\Longleftarrow$ a moving boundary.}
+To bound one width, Theorem~\ref{thm:nearunitwidth}
+needs a marked disc containing the whole little filled
+set at the critical value. Its boundary at the center is
+a pullback of the two characteristic rays and a cap.
+At the new parameter, detours at the finitely many landing
+points prove containment by winding numbers
+(Proposition~\ref{prop:carrypiece}). Thus we only need to
+move this curve and the finite critical marks with
+dilatation at most a power of
+$D_*=\exp\sqrt{\log(10p)}+1/\delta$, where $\delta$
+is the exclusion distance from $1$. Passing to the annular
+cover multiplies the length infimum by at most this
+dilatation. The actual image of a short curve could have
+infinite length.
+
+\paragraph{Motion $\Longleftarrow$ two labelled arcs at finite depth.}
+An extension of the motion on the unit disc alone would
+give a loss depending on the distance to its boundary.
+Proposition~\ref{prop:entrymargin} adds a disc across it.
+It puts two consecutive arcs in a contracting inverse
+domain avoiding a prescribed finite orbit. The equation
+between the arcs selects the branch for the remaining
+tail. Corollary~\ref{cor:moveturns} supplies all the marks
+up to the chosen finite depth. The exclusion for later
+arcs uses Lemma~\ref{lem:basinthin} for large $k$ and
+ordinary univalent growth for smaller $k$. Only after
+extending the rays is the boundary pulled back, so there
+is one motion for all its sides.
+
+\paragraph{Short curve $\Longleftarrow$ short accesses.}
+At the center, Theorem~\ref{thm:piececurve} must bound
+the length infimum by $\exp(O(\sqrt L))$, $L=\log(10p)$.
+Covering each of the $2^l$ sides separately at the
+required depth $l\asymp L$ would be too expensive.
+Go forward $h\asymp\sqrt L$ turns, shorten each access
+in its class, and lift the short joins back. Only
+$2^h$ spokes are needed to cover their ends. A regular
+level of distance from the spokes gives the curve by
+coarea. A wrong puncture inside it would force winding
+at least $2^h$ under the return, larger than the total
+allowed argument change (Lemma~\ref{lem:spokewind}).
+The constant in $h$ is chosen \emph{after} the radius
+constant in Lemma~\ref{lem:spokecover}.
+
+\paragraph{Short accesses $\Longleftarrow$ a recursion with a delay.}
+Theorem~\ref{thm:earlyaccess} gives the required distance
+$O(\sqrt L)$ to the lifted arm already at a depth of
+$O(L)$ turns. At a change of center,
+Lemma~\ref{lem:accesschange} gives only an exponential
+bound in the preceding cost. The access class through
+the intermediate root is fixed using the internal
+half-plane of Lemma~\ref{lem:throughroot}. A cost bound
+$K$ then improves to $C(L+\sqrt K)$ upon spending
+$O(\log K+\log L)$ turns by Proposition~\ref{prop:costdrop}.
+The first delay of $C_0 L$ at the parent costs only
+$C_0 L/k$ at the child. The remaining budget covers
+all the improvements even in an arbitrarily long chain.
+
+The square root comes from area in Lemma~\ref{lem:oneaccess}.
+One takes one access per basin. A short path far from the
+marks in the equipotential disc has little angular variation
+about any of them. On an overlap this identifies the lifts
+by comparison with one return. The sectors for their ends
+then have bounded multiplicity. Summing the transverse
+area estimate \eqref{eq:slicearea} costs $O(n)$ for $n$
+basins. This is where the factor depending on the absolute
+period disappears.
+
+The common starting geometry is
+Proposition~\ref{prop:armnet}. The adjacent lifted ends
+are spaced like $1/k$. The part of the arm up to internal
+modulus $1/2$ has a net of size $O(1+\log k)$ at fixed
+resolution. One uses here the inverse lift at the vertex,
+whose derivative is given by \eqref{eq:centerrotation}.
+For the change of parameter, the averages in
+Lemma~\ref{lem:meanpower} keep the error in the full
+inverse return smaller than its radial contraction on a
+slightly smaller disc. This is the other use of the
+vertex multiplier estimate, Theorem~\ref{thm:vertexdisc}.
+
+\subsection{Small angles, from a forbidden crossing to the local model}\label{ssec:backsmall}
+Now $k>p^\theta$, $0<t_j\le p^{-\theta}$ after conjugation.
+Use $q=\lfloor p^{\theta/2}\rfloor$; this is an
+\emph{auxiliary} denominator, different from the record
+$p$. In particular $L=O(\log q)$ and $n\ge k>q^2$.
+
+\paragraph{No exit near $1$ $\Longleftarrow$ one vertical crossing.}
+By Lemma~\ref{lem:rootstrip} the part of the copy in
+the test disc, connected to the attachment, lifts into
+$0\le\Imm T\le C_0$, where $T=2\pi i/\log w$.
+An exit from $|w-1|\le20\pi/q$ takes $\Ree T$ from
+at least $q^2$ down past $q/2$. To contradict this,
+Theorem~\ref{thm:smallrecord} joins the two components
+on opposite sides of the strip between $q/2$ and $2q$.
+It starts in $H$, goes through the root at $1/q$,
+then along an exterior ray, a short equipotential and
+a root ray of $H$. The final vertical segment starts
+at the last wake boundary point on its vertical line.
+The argument uses connectedness of the copy, even if
+its lift contains no arc making the horizontal crossing.
+
+\paragraph{Vertical crossing $\Longleftarrow$ the middle of a ray.}
+The part still to locate is on the parameter ray
+$\gamma=0.\overline{A^{q-1}D}$ of \eqref{eq:auxangles}.
+Corollary~\ref{cor:twoends} gives $T=q+O(L)$ at depth
+$q-4$ and $T=q+O(1)$ beyond $CqL$, by applying
+Theorem~\ref{thm:rootrays} at two different levels.
+Neither estimate controls an excursion between them.
+For this interval Theorem~\ref{thm:auxray} aims at the
+weaker $|\tau|<q^{1/4}$ for $\tau=T-q$. All depths
+here count turns of the period-$n$ return.
+
+\paragraph{Middle of the ray $\Longleftarrow$ a gain on intervals.}
+In block $m$ the last incoming time gives
+$|\tau-\beta_m|\le2\rho_m$ with imaginary part
+$O(q^{1/8})$ by Proposition~\ref{prop:lastincoming}.
+The earlier incoming times start at $\beta_0=0$.
+If they satisfied $\beta_i=\beta_{i-1}-\tau$ exactly,
+the last difference would be $(m+1)\tau$. Instead
+Lemma~\ref{lem:intervalgain} yields
+\[
+     \operatorname{osc}\Ree\tau
+          \le \frac{4\rho_m}{m+1}+O((m+1)q^{1/6}).
+\]
+This suffices: a relative increase $1+D/(m+1)$ of the
+allowed radius covers the next block. The product up to
+$O(L)$ blocks is polynomial in $L$, so a starting
+radius $q^{1/5}$ stays below $q^{1/4}$. A fixed factor
+greater than one per block would lose this conclusion.
+First-exit tests for \emph{all} earlier $\beta_i$ are
+needed because the comparison is local in these variables.
+
+\paragraph{Earlier blocks $\Longleftarrow$ area on a cylinder.}
+Proposition~\ref{prop:oneblock} compares a pair of times
+to the graph $y=H_J(x)$ at the \emph{root}, with
+$J=\lfloor q^{2/5}\rfloor$:
+\[
+    x=\tau-\beta_{i-1}+O(J^{-1}+J^2/q),\qquad
+    y=\beta_i+O(J^{-1}+J^2/q).
+\]
+The error tends to zero and the time cutoff $q^{1/3}$
+is $o(J)$. The comparison comes from moving only the
+last $2J$ turns back to the parabolic parameter
+(Lemma~\ref{lem:finitepull}). There the function
+$G(x)=x+H_J(x)$ is periodic. An inverse path can have
+large horizontal range only within the reflected range
+of $\Ree y$, up to $O(1+\sup|\Imm y|+
+\sqrt{1+\operatorname{osc}\Ree y})$ by
+Theorem~\ref{thm:hornrange}. Applying this on intervals
+trimmed at successive extrema supplies the gain even
+without a pointwise bound on $G$.
+
+To see the square root, lift a window about the path of
+$y$ through the incoming coordinate and back through
+the outgoing parametrization. The lift costs at most
+linear hyperbolic diameter in the window radius by
+Proposition~\ref{prop:pullbackdiam} and
+Lemma~\ref{lem:psilift}. Outside the reflected window,
+each excursion lies in one component of
+$\{\pm\Ree G>1\}$ of bounded area, by
+Proposition~\ref{prop:hornarea}. Integration on vertical
+sections bounds the square of its horizontal displacement
+by that area times the length. The area bound uses the
+two different basins at the ends of the cylinder. An
+essential loop on the cylinder would bound a region
+on the lower side where $G$ extends over the end by zero,
+contradicting the minimum principle.
+
+\paragraph{Last block $\Longleftarrow$ the correct inverse branch.}
+This time the input comes from the actual angle of the
+critical value. The two binary shifts in
+\eqref{eq:wordfirst} and \eqref{eq:wordlast} differ by
+a half-turn. The first fixes the incoming lift for
+$s\le-4$ by comparison at the same depth with the
+portrait ray. The second puts the final image near
+the \emph{negative} of that ray. To apply the inverse
+part of Theorem~\ref{thm:transit} one needs its prescribed
+lift at $l=\lceil q^{1/8}\rceil$ in the outgoing chart
+with time $o(l)$, throughout the interval in $s$.
+Theorem~\ref{thm:outlift} obtains this on $O(\log q)$
+discs avoiding critical values. Critical \emph{points}
+near the negative integers in outgoing time limit the
+growth of the lift by Koebe. The lift agrees with the
+actual orbit at $s=-4$; simplicity propagates equality
+along the escaping parameters. Selecting a new solution
+of the inverse equation at every depth would lose the
+marking.
+
+\paragraph{Both comparisons $\Longleftarrow$ a clock with an
+absolute error.}
+For one passage the estimate needed in the two directions
+is
+\[
+       B_l(F^{q-j-l}P_j^+(\beta))=\tau-\beta+O(1/l)
+\]
+in the range of Theorem~\ref{thm:transit}. The time form
+\eqref{eq:timeform} has residue $1/v$ and hence integral
+$T$ around the polygon of visits closed by its chord.
+The error on each short step is quadratic in its relative
+size. Summing at the two ends gives $O(1/l)$, including
+when the starting and ending indices differ. At $v=0$
+the same summation to infinity defines the two coordinates
+of Propositions~\ref{prop:rootabel} and~\ref{prop:rootpsi}.
+The zero of $\Psi$ needed in the lift estimate is obtained
+by taking centers with increasing denominators at this
+fixed root. This uses the vertex multiplier and one
+passage, before using any bound for their rays or copies.
+
+\paragraph{Clock and angles $\Longleftarrow$ a common field.}
+In the units of adjacent visits the limiting step times
+the turn index is $g_a$ in \eqref{eq:visitfield}. The
+orbit positions follow from Proposition~\ref{prop:fieldvisits};
+the exterior positions require Lemma~\ref{lem:complexdepths}.
+Both calculations start at real attracting multipliers.
+For the orbit, the first critical value of a long inverse
+in basin coordinates fixes the integration constant
+(Lemma~\ref{lem:realstart}). For the rays, fixed-scale
+entry comes from the same accesses as for the short
+curve. Changing the real scale by a factor of two and
+then advancing by the lost depth gives
+Proposition~\ref{prop:realdepths}. The difference of
+the two positions is single valued at the root in visit
+coordinates. Its two simple zeros in the rescaled
+parameter, one for each sign, determine which edges
+carry the characteristic angles. In particular the
+sign at the outgoing end is fixed by order in parameter
+space, independently of the auxiliary ray estimate.
+
+Both calculations use Theorem~\ref{thm:edgefield}.
+In units of one edge of the splitting cycle, partial
+iterates tend to the identity. The return displacement
+divided by $w-1$ tends to
+$(e^{2\pi ix}-1)/(2\pi i)$. To divide safely, average
+over the $k$ determinations in Lemma~\ref{lem:rootedges};
+the average is regular in $w$ and the fields differ by
+$o(1)$ by conjugation. The spacing for this argument
+comes from the arms at the center. The cycle continues
+on the punctured parameter disc by the common multiplier
+estimate below.
+
+\subsection{What the two satellite arguments have in common}\label{ssec:backmult}
+\paragraph{Moving marks $\Longleftarrow$ a cost for a near return.}
+To move $J$ turns over a disc crossing the circle we
+exclude collisions and bound the escape potential, in
+Corollary~\ref{cor:moveturns}. Either failure gives a
+finite orbit or escape in at most $Jn+4$ iterates.
+For the marked period-$n$ cycle this would force
+$|1-w^{-h}|\ge c/J$ for all $h\ge1$ by
+Theorem~\ref{thm:orbitcost}. One uses $h=1$ near $1$;
+at arbitrary arguments a difference of exponents up to
+$O(J)$ gives the radial margin of order $J^{-2}$.
+The cost theorem puts a band of area at least $c/d$
+at each of the $n$ lifted cusps for a near return of
+size $d$. Overlap of two bands would imply commutation
+of two inverse lifts, forcing the same lifted cusp.
+The area available after puncturing is $O(Jn)$.
+
+\paragraph{Parameter charts $\Longleftarrow$ no stationary
+multiplier.}
+The upper bound for $\psi_H'$ uses the exclusion of a
+disc at the center, whereas the local inverse needs also
+a lower bound, including at $1$ on satellite sections.
+For the vertex one compares two such sections near
+their common root. Away from it a shorter cycle of
+comparable period stays separated from the unit circle
+by Proposition~\ref{prop:shortergap}: two limiting
+components tangent at the offending direction would
+leave no room for the nearby children.
+
+These uses require a \emph{single} enlargement independent
+of period. On the cycle curve it suffices to exclude
+stationary multipliers tending to the unit circle, by
+properness. At such a multiplier, Levin's differential
+has total mass defect $2\pi\log|\mu|$ in
+\eqref{eq:massdefect}. An isolated closest approach of
+the cycle to zero would give a quadratic limiting return
+preserving the limiting differential up to a unit factor,
+impossible at infinity. With two comparable approaches
+use the cusp estimates \eqref{eq:puncturecost} and
+\eqref{eq:travelloss}. Away from multiplier one, continuing
+an inverse round a large circle then produces two disjoint
+copies of the same positive limiting mass
+(Theorem~\ref{thm:offone}).
+
+At one, the inverse instead tends to the identity.
+The first variation and constant product
+(Lemmas~\ref{lem:variation} and~\ref{lem:constantproduct})
+leave only a line of equally spaced marks in the limit.
+Shift an innermost polygon of actual marks slightly
+inwards. The product forces zero winding for the return
+displacement on the shifted polygon, whereas the winding
+per edge times the edge count differs from the total
+by one full turn. This is the last contradiction in
+Theorem~\ref{thm:uniformdisc}. It uses no size estimate
+for a renormalization.

@@ -1,0 +1,325 @@
+\section{A short curve around the whole piece}\label{sec:centerloop}
+We continue with a chain starting at the main cardioid and
+ending at a satellite $H$ of period $n=km$. The upper bound
+on all its denominators is $p$, and
+\[
+                 L=\log(10p),\qquad B=\exp\sqrt L .
+\]
+All statements with these scales are for sufficiently large $p$,
+with absolute threshold. First we stay at the center of $H$.
+We will enclose a disc about $w_1=c$ cut out by a large
+number of rays. Instead of lengths of the internal radii
+we use a covering number, followed by coarea on a punctured
+plane. The number of turns in the definition of the disc
+will be linear in $L$.
+
+\subsection{Passing to the sides of a radius}
+Write $\alpha$ for the vertex on $\partial D_1$. In the
+covering disc based there, let $\Upsilon$ be the part of the
+lifted arm from zero to $b_1=1/2$. Write $x(t)=b_1^{-1}(e^{2\pi it})$
+on the boundary. For dyadic $t$, $F^j x(t)=\alpha$ when
+$2^jt$ is integral, and no critical point of $F^j$ lies on
+the Julia set. Hence there are two exterior rays next to
+the radius at $x(t)$, one on either side. At $t=0$ these
+are the two rays of the characteristic sector; denote them
+by $R_-,R_+$. We justify the sector identification below.
+
+Use the path of Section~\ref{sec:centerpaths} from the vertex,
+with one of the adjacent rays after $x(t)$. Allow either
+representative for the half-turn, as long as it belongs to
+$[-1/2,1/2]$. Denote the lifted endpoint at depth $d$ by
+$u$, allowing $d=\infty$ for the landing point.
+
+\begin{lemma}[The sides, \stP{} using \stD{} inputs]\label{lem:dyadicends}
+For each side one can choose the representative so that
+\begin{equation}\label{eq:dyadicends}
+   d_{\Dd}(u,\Upsilon)\le C\sqrt L,\qquad
+   d_{\Dd}(u,0)\le\log k+C\sqrt L
+   \quad(2C_0 n L\le d\le\infty).
+\end{equation}
+On $R_\pm$ use just the lift starting at $\alpha$.
+With $d$ in units of iterates, for $1\le a<k/2$ and
+$0<x\le1/4$ the following bounds hold on these two rays:
+\begin{align}
+     u\in D(a)&\qquad(d/n\ge C(L+a)),\label{eq:entrydepth}\\
+     |u|\le x&\qquad(d/n\ge C(L+k\log(2/x))).\label{eq:roundentry}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take periodic internal angles tending to $t$ on the chosen
+side, and at their endpoints take any exterior rays. In
+the limit their angles must give a ray landing at $x(t)$,
+by continuity of both boundary maps. To see which ray,
+cut from the center of the basin to infinity through $x(t)$
+along the specified pair, and also through one fixed
+nearby periodic point on that side. The two cuts form a
+Jordan curve on the sphere. Intermediate pairs lie between
+them by disjointness, in the component containing no other
+ray at $x(t)$: this follows from the local order of the
+finite star there. Thus only the adjacent ray is possible.
+The internal turns have the corresponding one-sided limit.
+At each prescribed depth, including the landing point, the
+paths converge uniformly by continuity on the two closed
+coordinate annuli. Apply path lifting and
+Theorem~\ref{thm:earlyaccess}.
+
+For $t=0$ the internal paths cancel. Each of the rays is
+fixed by $F$, and lifting its terminal segment gives
+$u(d+n)=I(u(d))$. By Lemma~\ref{lem:radialmotion}, after
+$O(1+\sqrt L)$ more turns the lift is in $D(1)$, starting
+at any real depth in $[2C_0nL,2C_0nL+n]$. The decrease in
+modulus thereafter is at least $c/k$ until modulus $1/2$;
+use $|I(u)|\le(1-c/k)|u|$ for the rest.
+\end{proof}
+
+\subsection{The disc to enclose}
+At each vertex consider the sectors between consecutive
+exterior rays, measured by their intervals of angles at
+infinity. A narrowest sector contains no further vertex,
+since otherwise it contains a smaller sector. It contains
+exactly one cycle point: one arm is in it by alternation,
+and every other arm entering it would have to end at the
+same vertex. This point must be $w_1$. Indeed, if the
+sector misses the critical value, it lifts by a single
+inverse of $f$ at the preceding vertex to a sector of
+half the angular size, possibly further subdivided. The
+lift exists by simple connectivity, using the local
+inverse across the finite boundary, and its angular size
+follows from doubling. Thus the sector is the one between
+$R_-,R_+$ containing $D_1$. This is the characteristic
+sector of the portrait by \cite[\S2]{Mil00}.
+
+Cut the sector at potential one and take its bounded part
+$P_0$. Write $P_j$ for the component of $F^{-j}P_0$ at
+$w_1$, $\Gamma_j=\partial P_j$. These are Jordan discs
+and their boundaries. In fact enlarge $P_0$ across its
+boundary to a slightly larger Jordan disc missing all
+other points of $W$. Off $w_1$ the preimage of the enlarged
+disc, with the fiber of $w_1$ removed, is a finite covering.
+The component in question is connected also after removal
+of finitely many points. By the classification of connected
+covers of a punctured disc there is only one point to put
+back in it; the degree is the local degree $2^j$ there.
+This proves the Jordan assertion by the power map model.
+Also $D_1\subset P_j$ by invariance. The preimages of
+$\alpha$ on $\Gamma_j$ are exactly the points $x(l/2^j)$:
+they are in the closure by this inclusion and already
+account for the degree. The adjacent sides there lift
+the sides at $\alpha$ by local conformality, up to depth
+$jn$. The intervening equipotential arcs have angular
+sizes at most $2^{-jn}$ by the exterior coordinate.
+
+\subsection{Two very different numbers of pullbacks}
+Put
+\[
+          l=\lceil 4C_0 L\rceil,\qquad
+          h=\lceil M\sqrt L\rceil,\qquad Y=X_{hn},
+\]
+where $M$ is a large absolute constant to be fixed. In
+$D_1$ take the circle of internal modulus $\rho_h=2^{-2^{-h}}$,
+and adjoin the $2^h$ closed parts of the internal radii
+of angles $j/2^h$ from that circle to the Julia set.
+Write $S_h$ for their union with the circle, $T_h$ for
+the same set with the central disc filled in. Thus
+$F^h S_h=S_0$ and $S_h\subset Y$. The sets $T_h$ will
+be used only for closing paths, with the point $w_1$
+allowed.
+
+\begin{lemma}[A small covering number, \stP]\label{lem:spokecover}
+For large $p$ depending on $M$,
+\[
+ \Gamma_l\subset\{d_Y(\,\cdot\,,S_h)\le R\},\qquad
+ R=C_1\sqrt L ,
+\]
+with $C_1$ independent of $M$. The set $S_h$ has a unit
+net in $Y$ of cardinality at most $C 2^h(1+\log k)$.
+\end{lemma}
+\begin{proof}
+The map $F^h:Y\to X$ is a covering isometry locally.
+For a point $z$ of a ray side, $F^h z$ is at depth
+at least $(l-h)n$ on the corresponding side at angle
+$t=j/2^{l-h}$ in internal coordinates. Use
+\eqref{eq:dyadicends} to join its lift to $\Upsilon$ by
+a geodesic of length at most $C\sqrt L$. Project and
+lift back by $F^h$ starting at $z$. The endpoint is on
+$S_h$, as one sees by following the same class in $X$:
+reverse the side to its landing, go down the internal
+radius to modulus $1/2$, turn by $-\hat t$ there, then
+follow the arm to the selected point. Under the lift
+the radius ends at $\rho_h$ and the turn ends at a
+multiple of $2^{-h}$, irrespective of the representative.
+For a cap first go to an end of the cap. Its image under
+$F^h$ has angular size at most its potential, so costs
+at most $2\pi$ in $X$ by comparison with the right
+half-plane covering the exterior in logarithmic coordinates.
+
+On $\Upsilon$ use the net of Proposition~\ref{prop:armnet}.
+Short joins to its points upstairs are homotopic to the
+corresponding subarcs with endpoints fixed. Consequently
+they lift under $F^h$ to joins on the correct sheets, with
+endpoints on the same lifted radius. The circle at
+modulus $1/2$ has bounded length in the punctured basin.
+Use its $2^h$-fold lift for the remaining part of the net.
+\end{proof}
+
+\begin{lemma}[No extra puncture, \stP]\label{lem:spokewind}
+If $M$ is large enough, every closed curve in the
+$(R+6)$-neighbourhood of $S_h$ in $Y$ has index zero
+about each $w_i$, $i\ne1$.
+\end{lemma}
+\begin{proof}
+Fix $i\ne1$. There is a continuous argument about $w_i$
+on $T_h$. Thus a path with ends on $S_h$ can be assigned
+an integer by closing in $T_h$, additively on subdivision
+at $S_h$. We claim that a path of $Y$-length at most
+$2R+15$ has integer zero.
+
+First, on the image by $F^h$ of such a path, the argument
+increment about $w_i$ on \emph{any} subinterval is bounded
+by $C\exp(2R+15)$. Indeed the starting point is in $S_0$
+where the injectivity radius in $X$ is bounded below by
+Lemmas~\ref{lem:centercusps}, \ref{prop:armnet}. At distance
+$s$ along the image it is at least $c e^{-s}$ by the deck
+estimate there. On a disc of that radius in the cover the
+projection is univalent and omits $w_i$. Quarter bounds
+the argument speed by $C e^s$ per unit of hyperbolic
+length. For a closing path made of at most two radii,
+the image contributes at most $C(1+\log k)$, by
+Proposition~\ref{prop:armnet} on the outer parts and by
+quarter in the internal coordinate on the inner ones.
+
+If the claim fails, minimize length among paths with
+nonzero integer. The endpoints range over a compact set,
+closed bounded neighbourhoods in $Y$ are compact and
+the integer is locally constant under uniform perturbation
+with endpoints in $S_h$. Thus a minimum exists and is
+positive. A minimizing path parametrized by length is a
+geodesic on each open subinterval, by local shortening.
+If there is a repeated point, take a shortest interval
+between repetitions; its length is bounded below by local
+injectivity on the compact path. We have a simple loop
+of nonzero index, since otherwise it could be deleted.
+Without a repetition the arc meets $S_h$ only at its ends
+by minimality. It cannot be in the central disc, so closing
+by one radial segment or by two radii through $w_1$ gives
+a simple curve with nonzero index. In either case the
+curve encloses $w_i$.
+
+By the argument principle the absolute index of its
+$F^h$-image at $w_i$ is at least $2^h$, just from the
+local degree at $w_i$. The principle here needs only
+continuity of the curve: factor $F^h-w_i$ into linear
+factors and add indices. The preceding bounds give
+\[
+               2^h\le C(e^{2R+15}+1+\log k),
+\]
+impossible on fixing $M\log 2>2C_1+1$ and taking $p$
+large. This proves the claim. Now subdivide any rectifiable
+loop of the lemma into arcs shorter than one and join
+each subdivision point to $S_h$ at cost at most $R+7$.
+In the sum the joins cancel and the closings have total
+index zero by the argument on $T_h$. General loops follow
+by approximation in the open neighbourhood.
+\end{proof}
+
+\begin{theorem}[The center loop, \stP{} using \stD{} inputs]\label{thm:piececurve}
+In the domain
+\[
+             U_l=\C\setminus
+               \big(\overline{P_l}\cup(W\setminus\{w_1\})\big)
+\]
+there is a smooth Jordan curve enclosing $\overline{P_l}$
+and no other mark, of $U_l$-length at most $B^C$.
+\end{theorem}
+\begin{proof}
+Write $r=d_Y(\cdot,S_h)$. The area of $\{r<R+6\}$ in
+$Y$ is at most
+\[
+          C 2^h(1+\log k)e^{R+7}\le B^C
+\]
+by Lemma~\ref{lem:spokecover}, using the area of discs in
+the universal cover. On this compactly contained region
+smooth $r$ to within $1/4$ with gradient at most two in
+the metric of $Y$. For example, in the plane convolve on
+a slightly larger compact neighbourhood: almost everywhere
+the Euclidean gradient is at most the metric density and
+the convolution of the density converges uniformly there.
+By coarea and Sard's theorem there is a regular level
+between $R+3$ and $R+4$ of total length at most $B^C$.
+The sublevel component containing $S_h$ contains also
+$\Gamma_l$, by the paths of Lemma~\ref{lem:spokecover}.
+It is relatively compact, with boundary a finite union of
+smooth circles. Its outer circle encloses $\Gamma_l$,
+hence $\overline{P_l}$, and Lemma~\ref{lem:spokewind}
+puts every other mark outside.
+
+Along the outer circle the open $Y$-balls of radius one
+miss $\Gamma_l$, so by connectedness they lie in $U_l$.
+Lift each ball from the universal disc and apply Schwarz
+on the disc of hyperbolic radius one. The density of $U_l$
+on the circle is at most $\coth(1/2)$ times that of $Y$.
+\end{proof}
+
+\subsection{How much of the boundary has to move?}
+Consider now a parameter in the copy of $H$ other than
+its root. Use the little filled set $K$ for $F$ at the
+critical value $z_1$. Assume a plane homeomorphism carries
+$w_1,\ldots,w_n$ at the center to $z_1,\ldots,z_n$,
+respectively, and $\Gamma_l$ to a curve made of the
+corresponding rays and caps. In particular $F^l$ maps
+the ray pairs locally conformally at their landings to
+the pair $R_-,R_+$, with the original labels.
+
+\begin{proposition}[Inclusion without boundary regularity, \stP{} using \stD{} inputs]\label{prop:carrypiece}
+Under these assumptions, writing $h$ for the homeomorphism,
+\[
+       K\subset h(\overline{P_l}),\qquad
+       \pi W(K)\le B^C\,\operatorname{Dil}(h)
+\]
+if $h$ is quasiconformal. Here $W(K)$ is the width of
+Section~\ref{ssec:crosscircle} and $\operatorname{Dil}$
+is maximal dilatation.
+\end{proposition}
+\begin{proof}
+The only possible intersections of $K$ with the curve
+are its finitely many landings. If any belong to $K$,
+the common image vertex belongs to $K$ by invariance.
+In the exterior coordinate of $K$ the two rays there
+approach the same point of the circle. Indeed they are
+fixed by $F$. As in Proposition~\ref{prop:accessarea}
+their tails contract in this coordinate under inverse
+iteration in the collar. The degree-two map of the
+circle has just one fixed point: each fixed point is
+expanding, so the lift minus the identity crosses each
+integer only upwards and has increment one in a period.
+
+At that point take the arcs in the exterior of circles
+of radius $s$ about the point. The lengths $a(s)$ of
+their images back in the polynomial plane satisfy
+$\int_0^{s_0}a(s)^2\,ds/s<\infty$ by Cauchy--Schwarz
+and finite area of the bounded image. Thus arbitrarily
+short arcs join the two rays off $K$, arbitrarily close
+to the vertex, by intersection on their terminal parts.
+The local inverses of $F^l$ give the same detours at
+every intersection, still off $K$ by forward invariance.
+If there were a point of $K$ outside, take the detours
+in discs missing both this point and $z_1$; they preserve
+the two distinct indices. The resulting closed curve
+misses the connected set $K$ containing both points,
+a contradiction.
+
+The infimum of the lengths in the peripheral class in
+$U_l$ is at most $B^C$ by Theorem~\ref{thm:piececurve}.
+The infimum is $\pi$ times the reciprocal modulus of the
+cyclic cover: in a strip of height $\pi$ the horizontal
+midline realizes the translation length, and all other
+representatives have at least this length. The homeomorphism
+lifts to the corresponding covers with unchanged dilatation.
+Modulus distortion therefore multiplies the infimum by at
+most $\operatorname{Dil}(h)$.
+Inclusion of $h(U_l)$ in $Y_K$ decreases lengths and
+preserves the peripheral class: the Jordan disc contains
+$K$ and no other critical value. Indeed $z_1\in K$ and
+the other $z_i$ are outside even the larger disc. This
+gives the asserted bound.
+\end{proof}
