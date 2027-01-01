@@ -610,8 +610,10 @@ $(10p(2+x))^{C(D)}$ throughout $[1+C_0 L/k,x]$ in
 turns. This includes the initial step from the cardioid.
 Iterate the drop down to $D L$. The discarded part has
 length at most $C'(D)(L+\log(2+x))$, by a geometric sum
-of logarithms. Choose $C_0$ large after $D$; then $x$
-survives for all $x\ge C_0 L$. This proves the induction.
+of logarithms. Since $k\ge2$, the starting depth is at most
+$1+x/2$. Choose $C_0$ large after $D$ so that
+$C'(D)(L+\log(2+x))<x/2-1$ for every $x\ge C_0L$.
+Thus $x$ survives, proving the induction.
 One more application gives the distance bound in $D_1$.
 Move the end radially inwards to deficit $1/k$ if necessary,
 at cost $O(1+\sqrt L)$. Compare there or at the original

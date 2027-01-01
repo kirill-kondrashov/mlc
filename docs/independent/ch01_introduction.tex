@@ -16,26 +16,34 @@ classical copies through $c$. Either infinitely many of them
 are primitive, or a finite prefix is followed by satellite
 attachments with unbounded denominators.
 
-\subsection{The area argument}
-Section~\ref{sec:sizes} explains why shrinking along a
-subsequence suffices in the ambient set $M$. If the diameters
-stay bounded below, the squares of the conformal radii of
-distinct main components, divided by the corresponding squared
-diameters, have finite sum. In the satellite case we pair a
-child's diameter with its parent's radius. We do this in a
-single parameter plane throughout the sum.
+\subsection{One pair suffices}
+Suppose the intersection of the copies is nontrivial.
+Its boundary contains infinitely many points of $\partial M$.
+We seek two of them at bounded hyperbolic distance in
+parameter domains that eventually omit each fixed exterior
+parameter. Along such a subsequence Harnack's inequality
+forces the two parameters
+to coincide (Lemma~\ref{lem:onepairparameter}).
 
-\subsection{The input to be replaced}
-Lemma~\ref{lem:sizeinput} shows that the appropriate sum diverges
-in each case. For this step the estimates in the literature give
-more than we need. The proof in Section~\ref{sec:conclusion}
-needs neither a rate of shrinking nor a bound at every level.
+\subsection{Finding the pair}
+At primitive levels a finite cover in the straightened
+coordinate gives a repeated pair by the pigeonhole principle.
+For a satellite tail we straighten the prefix once and use
+the multiplier of the parent at strict records. Neither
+argument requires a comparison of diameters with conformal
+radii or a divergent sum. Section~\ref{ssec:finitepair}
+specifies how much of the comparison suffices at finite levels.
 
 \subsection{Proof status}\label{ssec:status}
 We mark a paper proof here by \stP{} and a cited input by
-\stD{}. Theorem~\ref{thm:direct} uses the attributed preprint
-estimates in Lemma~\ref{lem:sizeinput}. No part of its proof
-depends on the appendices.
+\stD{}. Theorem~\ref{thm:direct} uses the cited comparisons in
+Section~\ref{ssec:chartinputs}. Its proof ends before the
+appendices. Theorem~\ref{thm:citedmlc} gives a separate proof
+from size estimates. Neither proof assumes MLC, the necklace
+statement or the proposed replacement arguments in the
+appendices. Appendix~\ref{app:lean} distinguishes
+the author's checks of expert replies from independent review
+and Lean verification.
 
 We write $\Dd=\{z\in\C:|z|<1\}$, $B(a,r)$ for a Euclidean
 disc and $\area$ for planar Lebesgue measure.

@@ -41,14 +41,50 @@ main cardioid the characteristic pair of $1/q$ is
 $1/(2^q-1),2/(2^q-1)$: the successive gap lengths
 are proportional to $1,2,\ldots,2^{q-1}$ with ratio
 two, and the smaller endpoint of the shortest gap
-doubles to the larger. Apply the angle substitution of
-\cite[\S7, Theorem 2]{Dou86}. At the center of $H$ the
-ray of angle $\gamma_d$ lands with the radius of $D_1$
-of angle $2^{q-d}/(2^q-1)$ by the dynamical form of
-the substitution \cite[\S7, Proposition 1]{Dou86}.
-In particular this is a nonzero periodic angle. We use
-only these standard tuning facts about the substituted
-words.
+doubles to the larger. Their repeating words are $0^{q-1}1$
+and $0^{q-2}10$. Substitution $0\mapsto A$, $1\mapsto D$
+preserves their order since $A<D$ and the blocks have
+equal length. The first angle is therefore $\gamma$ and
+the second $\gamma_{q-1}$ by \cite[\S7, Theorem 2]{Dou86}
+and \cite[\S8, after Theorem 8.2]{Mil00}.
+
+We check the dynamical labels at the center of $H$
+(compare \cite[\S7, Proposition 1]{Dou86}). Write
+$I=[\vartheta_0,\vartheta_1]$. The two inverse branches
+on angles in the sector construction of \cite[Lemma 8.1]{Mil00}
+are $t\mapsto(A+t)/2^n$ and $t\mapsto(D+t)/2^n$:
+their images are the two end intervals of $I$ of length
+$|I|/2^n$. Each $\gamma_d$ and every shift by a whole
+block belongs to the interior of one of these intervals.
+The corresponding ray stays in $S'$ since it enters there
+from infinity and misses the four bounding rays. Thus its
+landing point and every $F$-iterate lie in $\overline{S'}$.
+They are bounded, so belong to the little filled set at
+the critical value. At the center this set is
+$\overline{D_1}$: the straightening is $z^2$, its interior
+is attracted to the fixed critical value, and its boundary
+lies in the Julia set. For the last assertion, equicontinuity
+at a boundary point would keep a neighbourhood in the
+source of the restriction under every return, since the
+filled set is compactly inside that source. Hence the
+interior of the little filled set, a disc by straightening,
+is both open and closed in the immediate basin $D_1$.
+
+Thus the rays land on $\partial D_1$, away from the vertex
+since the characteristic gap contains no further ray of
+the vertex. Their landings are distinct. Otherwise two of
+these rays would be related by an iterate of $F$ fixing
+their common landing. That iterate would permute the rays
+of this finite orbit landing there nontrivially while fixing
+the unique internal radius there. Local
+conformality preserves the linear order starting at that
+radius, which rules out such a permutation. By disjointness
+of the accesses from the center to infinity, the increasing
+order $\gamma_q<\cdots<\gamma_1$ gives the same order
+$0<t_q<\cdots<t_1<1$ of internal angles, cut at the arm.
+Doubling takes $t_d$ to the larger $t_{d-1}$ for $d>1$
+and $t_1$ back to $t_q$. Thus $2t_d=t_{d-1}$ for $d>1$,
+$2t_1=1+t_q$, and $t_d=2^{q-d}/(2^q-1)$.
 
 The following relations follow by shifting the words,
 where congruences are modulo one:

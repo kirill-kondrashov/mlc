@@ -1,12 +1,15 @@
 \section{Proof status and scope of review}\label{app:lean}
-Theorem~\ref{thm:direct} gives MLC on paper using the three
-preprint estimates identified in Lemma~\ref{lem:sizeinput}.
-The direct proof uses no appendix. We have neither an independent
-replacement for that lemma nor a Lean verification of this proof.
-The primitive and satellite arguments marked \stProposed{} are
-proposals for replacing the estimates. Any use of them in a
-later appendix is conditional on the indicated proposal.
-Open problems in the table refer to these alternative approaches.
+Theorem~\ref{thm:direct} deduces MLC from a comparison of two
+parameters. The chart inputs in Section~\ref{ssec:chartinputs}
+come from cited preprints. Theorem~\ref{thm:citedmlc} instead
+uses the size estimates in those preprints. Neither deduction
+depends on the proposed replacements in Appendices
+\ref{sec:primitivecharge}--\ref{sec:marked} and
+\ref{sec:satellite}--\ref{sec:barrier}. We retain the citations
+until the replacements have been checked. In these two groups
+of appendices the status \stProposed{} applies to the entire
+argument, including steps with individual paper proofs.
+Uses of those proposals elsewhere are conditional.
 
 \begin{center}
 \begin{tabular}{@{}lp{0.82\textwidth}@{}}
@@ -14,7 +17,7 @@ Open problems in the table refer to these alternative approaches.
 \stP & Paper proof here, with any external inputs indicated.\\
 \stD & Result used from a cited source, including a preprint.\\
 \stL & Formalized in our active Lean library with the three standard axioms.\\
-\stProposed & Proposed argument pending verification, unused in Theorem~\ref{thm:direct}.\\
+\stProposed & Proposed replacement pending verification, unused in either proof.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -29,11 +32,15 @@ The library is on the branch \texttt{necklace\_unification} of~\cite{Kon26}, in 
 Part & State & Files or proof status\\
 \midrule
 \endhead
-Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods and attachments, comparison of areas and connected neighbourhoods, using \stD{} inputs.\\
-Lemma~\ref{lem:sizeinput} & \stP & Both divergences from three \stD{} size estimates. This is the only step to replace for independence from these preprints.\\
-Theorem~\ref{thm:direct} & \stP & Pointwise proof using Lemma~\ref{lem:sizeinput}, Yoccoz and Dudko--Lyubich.\\
-Primitive copies, Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} & \stProposed & Short walks, marked returns and the proposed diameter estimate in Theorem~\ref{thm:primitivesize}.\\
-Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stProposed & Multiplier discs, transport of a loop and the auxiliary ray. Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord} lead to Corollary~\ref{cor:allrecords}.\\
+Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods, attachments and connected neighbourhoods, using \stD{} inputs.\\
+Lemma~\ref{lem:onepairparameter} & \stP & Harnack comparison with eventual omission of each fixed exterior parameter.\\
+Section~\ref{ssec:chartinputs} & \stD & Uniform neighbourhoods for primitive tuning and a multiplier chart at satellite records.\\
+Section~\ref{ssec:finitepair} & \stP & A separated pair at infinitely many levels suffices. Its existence follows here from Section~\ref{ssec:chartinputs}.\\
+Theorem~\ref{thm:direct} & \stP & Two boundary points, using Section~\ref{ssec:chartinputs}, Yoccoz and Dudko--Lyubich.\\
+Theorem~\ref{thm:citedmlc} & \stP & Separate proof from three \stD{} size estimates. The sums in Corollary~\ref{cor:sizesums} are consequences.\\
+Proposition~\ref{prop:rapidrecordpair}, Corollary~\ref{cor:rapidprefix} & \stP & Two ranges of satellite records and a fixed straightening using Levin's local extensions instead of Section~\ref{ssec:chartinputs}.\\
+Primitive copies, Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} & \stProposed & Short walks and marked returns for Proposition~\ref{prop:markedschwarz}.\\
+Satellite records, Appendices~\ref{sec:satellite}--\ref{sec:barrier} & \stProposed & Multiplier discs, transport of a loop and the auxiliary ray for Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord}.\\
 Reduction, Section~\ref{sec:reduction} & \stL & \texttt{OwnCopies}, \texttt{OwnConverse}, \texttt{Doubling}, \texttt{GapCopies}, \texttt{RayCore}, \texttt{RayRings}\\
 Fibers, Section~\ref{sec:fibers} & \stP & Identity, criterion and special cases using \stD{} inputs from \cite{SchF,Sch00,SchR}. Assertion~\eqref{eq:corefibers} open.\\
 Area tests, Appendix~\ref{app:sizes} & \stP & Alternative conditional argument through fibers, Theorem~\ref{thm:twosizes}.\\
@@ -141,8 +148,8 @@ The author currently uses GitHub Copilot to develop and check
 arguments, prepare questions for an expert, examine the replies
 and revise the manuscript. In this revision Copilot helped
 compare the statements and hypotheses of the cited theorems,
-draft the direct proof and separate it from the proposed
-replacements. It also assisted with the short walks, hybrid
+draft the two-point proof and separate the cited chart
+inputs from the proposed replacements. It also assisted with the short walks, hybrid
 equations, multiplier charts, transport of a loop and
 localization of an auxiliary ray in the appendices.
 The author also checks the expert's replies personally. The
@@ -154,7 +161,8 @@ independent review of the manuscript as a whole. Lean verification
 applies to the results marked \stL{}. The arguments marked \stP{}
 remain to be formalized. The direct proof and the proposed
 replacements have not been independently reviewed here.
-Checking the statements in Section~\ref{sec:sizeinput} does
+Checking the inputs in Sections~\ref{ssec:chartinputs}
+and~\ref{ssec:quoted} does
 not verify the proofs in the cited preprints.
 The finite comparisons in \cite{Red26} are cited preprint
 results, not independently verified here. The parabolic passage in

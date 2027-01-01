@@ -59,18 +59,25 @@ Lean is Kaarel Kurik's (\href{https://github.com/KaarelKurik/mandelbrot-mlc}{man
 size of a copy. The necklace statement follows from two hypotheses, fat levels and rigidity, by one comparison of areas. The unconditional Lean proof described in Part~I used the external results and is now archived outside the active build.
 
 \medskip\noindent
-\textbf{Direct paper proof.} Sections~1--4 of version 176 of the
+\textbf{Direct paper proof.} Sections~1--4 of version 178 of the
 \href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/main.pdf}{preprint}
-derive MLC in Theorem~4.1 without the necklace statement.
-\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_jaswal.tex}{Lemma~3.1}
-is the sole use of Jaswal's size estimates: the primitive bound
-(v3, Theorem~1.1) and the two satellite bounds (v2, Theorems~1.2 and~1.3).
-It gives divergent sums using the component of the copy itself at
-primitive levels and the parent component at satellite records.
-All alternative arguments are in the appendices. The independent
-proof remains open. This deduction has neither been independently
-reviewed nor verified in Lean. GitHub Copilot assisted with source
-comparisons and drafting. The author also checks expert replies personally.
+derive MLC in Theorem~4.1 [P] without the necklace statement.
+A nontrivial intersection of classical copies would give two
+distinct boundary points at bounded hyperbolic distance in domains
+eventually omitting each fixed exterior parameter. Harnack's inequality
+(Lemma~2.3) precludes this. The cited inputs [D] from Jaswal are
+the primitive tuning and satellite multiplier comparisons in
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_pair.tex}{Section~3.1}.
+Section~3.4 isolates a weaker two-point estimate.
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/app_routes.tex}{Proposition~B.4 and Corollary~B.5}
+verify it from Levin's results after one fixed straightening
+unless both limits in (B.3) hold. An independent proof in
+general remains open.
+\href{https://github.com/kirill-kondrashov/mlc/blob/necklace_unification/docs/independent/ch_jaswal.tex}{Theorem~B.1}
+separately uses the diameter bounds. Neither paper argument has
+been independently reviewed or verified in Lean. GitHub Copilot
+assisted with source comparisons and drafting. The author also
+checks expert replies personally.
 
 \medskip\noindent
 \textbf{How the report is ordered.} Part~I has the result, the graph of the proof, and an account of where the project turned away from the necklace statement. Part~II is the record of the programme of Problems~4.3

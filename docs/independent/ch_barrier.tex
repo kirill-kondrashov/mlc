@@ -191,8 +191,7 @@ step, $N_j$ its child copy and $w$ the continued
 multiplier of the cycle of $H$. For all sufficiently
 large $p$ and $q=\lfloor p^{\theta/2}\rfloor$,
 \[
-          |w-1|<20\pi/q\quad\text{on }N_j,\qquad
-                    \diam N_j\le C r_H/q .
+          |w-1|<20\pi/q\quad\text{on }N_j .
 \]
 \end{theorem}
 \begin{proof}
@@ -201,24 +200,30 @@ for the attachment. The lift of $N_j$ is the one in
 Section~\ref{sec:satellite}, with $w=e(t)$ at $\widehat c$
 and $|w|>1$ elsewhere on $N_j$. In particular $w\ne1$
 and $N_j$ misses $\overline H$ except at $\widehat c$:
-on the open child wake the dividing orbit repels with
-the child portrait, whereas $\overline H$ meets that
-wake only at its boundary attachment, by the orbit
-portrait theorem \cite[Theorem 1.2 and \S9]{Mil00}.
-Equivalently, $H$ is on the other side of the ray pair
-of this child, and that pair meets $M$ only at
-$\widehat c$. Also $N_j$ is inside the open wake
-$\mathcal W_H$ of $H$. Indeed $\widehat c$ belongs to
-this wake and the connected copy misses its boundary,
-whose only point in $M$ is the root of $H$.
+the same orbit is nonrepelling on $\overline H$ and
+repelling throughout the open child wake
+\cite[Corollary 9.2]{Mil00}. The child copy except for
+$\widehat c$ lies in that open wake. Also $N_j$ is inside
+the open wake $\mathcal W_H$ of $H$. Indeed the only point
+of $\partial\mathcal W_H$ in $M$ is the root of $H$.
+It differs from $\widehat c$ and belongs to $\overline H$,
+so the connected copy misses it. The attachment itself
+is in $\mathcal W_H$ since it belongs to $\overline H$
+and differs from the root.
 
 Consider the component $Q$ through $\widehat c$ of
 $N_j\cap\{|w-1|\le20\pi/q\}$. Its lift is on the section
-of $H$ by Theorem~\ref{thm:uniformdisc}, since it is
-connected and starts there. Hence $c=P(T)$ on $Q$,
-where $P(T)=\psi_H(\exp(2\pi i/T))$ as before. We have
-$0\le\Imm T\le C_0$ and $\Ree T>0$ by
-Lemma~\ref{lem:rootstrip} and continuity from
+of $H$: for large $q$ the closed multiplier disc lies
+inside the enlarged disc of Theorem~\ref{thm:uniformdisc},
+and the continuous lift is connected and starts on that
+section. Use the single logarithm on this disc with
+$\log 1=0$. Thus $T=2\pi i/\log w$ is finite and continuous
+on $Q$, $|T|\ge(1-o(1))q/10$, and $c=P(T)$ there,
+where $P(T)=\psi_H(\exp(2\pi i/T))$. We have
+$0\le\Imm T\le C_0$ by Lemma~\ref{lem:rootstrip}:
+$Q$ misses $H$ and lies in $\mathcal W_H$, disjoint
+from the parent component of $H$. Since $|T|>C_0$,
+$\Ree T$ cannot vanish and is positive by connectedness and
 $T(\widehat c)=1/t\ge q^2$. If $Q$ meets the bounding
 circle, there $|T|=(1+o(1))q/10$. We will rule out
 this possibility.
@@ -229,37 +234,46 @@ Use the rectangle
 \]
 An exit would give a subcontinuum of $T(Q)$ in
 $\mathcal R$ meeting both vertical sides. To see this,
-take the component at $1/t$ where $\Ree T\ge q/2$,
-then the component at a point of its left edge where
-$\Ree T\le2q$. Each cut reaches the cutting line
-by the compact connectedness argument in
-Section~\ref{ssec:recordexit}. No path in $N_j$ has
-been assumed.
+take the component $K$ of $1/t$ in
+$T(Q)\cap\{\Ree T\ge q/2\}$. Since the exit has
+$\Ree T<q/2$, the compact connectedness argument of
+Section~\ref{ssec:recordexit} gives $T_0\in K$ with
+$\Ree T_0=q/2$. Apply the same argument inside $K$ to
+the component of $T_0$ in $K\cap\{\Ree T\le2q\}$:
+it meets $\Ree T=2q$ since $1/t>2q$. This is the
+required continuum. No path in $N_j$ has been assumed.
 
 Identify $\mathcal R$ with its image by the injective
 map $P$. Go from $q-i$ to $q$ along a straight segment.
 Its open part is in $H$ and $q$ corresponds to the
 root of $S$, different from $\widehat c$ since
-$t\le1/q^2<1/q$. Follow the ray of $\gamma$ from there
+$t\le1/q^2<1/q$. Thus even the upper endpoint of this
+segment misses $N_j$. Follow the ray of $\gamma$ from there
 to depth $q-4$, then the connector to the ray of
 $\vartheta_0$ at the same depth. By
 Theorem~\ref{thm:auxray} and Corollary~\ref{cor:twoends}
-these arcs are interior to the rectangle, and, after
-the landing point, exterior to $M$.
+their real parts are $q+o(q)$. After the landing point
+they are exterior to $M$, so their heights are in
+$[0,C_0]$ by Lemma~\ref{lem:rootstrip}.
 
 Call the last point $T_1$. On the vertical segment
 in $\mathcal R$ at $\Ree T_1$ take the highest point
-$T_2$ of $\partial\mathcal W_H$. It exists by closedness,
-and is on one of the two rays, since the root does
-not occur in the rectangle. At $T_2$ we have
+$T_2$ of $P^{-1}(\partial\mathcal W_H)$. The intersection
+is compact and contains $T_1$. Its image lies on the two
+rays, since the root does not occur in the rectangle.
+At $T_2$ we have
 $|T_2|=q+O(L)$. Proposition~\ref{prop:fieldvisits}
-at $\lfloor q/2\rfloor$ gives depth at least $q/3$,
-since $|\lfloor q/2\rfloor v|\to\pi$. By
-\eqref{eq:rootminus} this cannot be the $\vartheta_1$
+at $J=\lfloor q/2\rfloor$ applies since $|Jv|\to\pi$.
+Writing $d_2$ for the depth, we get
+$2^{-nd_2}=G_{P(T_2)}(0)\le C2^{-nJ}$, so $d_2\ge q/3$.
+By \eqref{eq:rootminus} this cannot be the $\vartheta_1$
 ray. By \eqref{eq:rootsharp} its depth is $q+O(L)$.
-Follow the $\vartheta_0$ ray from $T_1$ to $T_2$;
-the same estimate keeps the entire intermediate arc
-at $q+O(L)$. Finally go vertically to the upper edge.
+Follow the $\vartheta_0$ ray from $T_1$ to $T_2$.
+Every intermediate depth is $q+O(L)$, hence exceeds
+$C_*L$ for large $p$. Thus \eqref{eq:rootsharp} and
+Lemma~\ref{lem:rootstrip} put the entire arc at
+$T=q+O(L)$ and height in $[0,C_0]$ on the same chart.
+Finally go vertically to the upper edge.
 Above $T_2$ this segment misses the wake boundary
 and ends in the parent of $H$, outside the closed wake
 by Lemma~\ref{lem:rootstrip}. Thus the entire path
@@ -273,9 +287,7 @@ otherwise interior, and erase loops. The resulting
 crosscut separates the two vertical sides by the
 Jordan curve theorem, contradicting connectedness.
 Thus $Q$ has no exit and equals $N_j$, by the same
-compact connectedness argument. The diameter bound
-now follows by integration of \eqref{eq:centeromit}
-on the multiplier disc.
+compact connectedness argument.
 \end{proof}
 
 \begin{corollary}[All large records, \stP{} using \stD{} inputs]\label{cor:allrecords}
@@ -289,7 +301,10 @@ large record in a purely satellite nest starting at $M$,
 \begin{proof}
 Use Theorem~\ref{thm:tworanges} when $k\le p^\theta$
 or $|t_j|\ge p^{-\theta}$. Otherwise apply
-Theorem~\ref{thm:smallrecord}. Take
+Theorem~\ref{thm:smallrecord}. Integrate \eqref{eq:centeromit}
+on the respective multiplier discs on the parent section:
+the diameters are at most $C r_H p^{-3/4}$ and $C r_H/q$,
+respectively, where $r_H=r_{j-1}$. Take
 $\sigma=\min(3/4,\theta/2)$, increasing $C$ to account for
 $\lfloor p^{\theta/2}\rfloor\ge p^{\theta/2}/2$.
 \end{proof}

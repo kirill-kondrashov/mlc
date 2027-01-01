@@ -55,14 +55,20 @@ counting a loop twice. We have
  \sum_i(w_i-u_i)=O(p),\qquad
  \sum_{\alpha\in S}u(\alpha)\ge pw/4-O(p).
 \end{equation}
-Indeed the surface has Euler characteristic $1-p$ and $p+1$
-circle ends with the minimal marking. Collapsing the boundary
+Indeed the full nondegenerate continua have disjoint annular
+end neighbourhoods and hence ideal boundary circles. Together
+with the outer circle they give $p+1$ ends on a surface of
+genus zero and Euler characteristic $1-p$. Collapsing the boundary
 circles to punctures gives at most $3(p+1)-6$ disjoint
-nonparallel essential arcs by ideal triangulation. The local widths in
-\cite[Appendix A.2, (A.2) and Theorem A.3]{KKL26} are precisely
-the reciprocal moduli of the annular covers. Since each local
-deficit is nonnegative, the sum over the inner circles is at
-most the total deficit $O(p)$. Removing the vertical ends costs
+nonparallel essential arcs by ideal triangulation. With the minimal
+marking $\mathcal I$ each end is a whole circle. Its local width
+in \cite[Appendix A.2.3--A.2.5]{KKL26} is the reciprocal modulus
+of the annular cover, and its canonical weight counts a loop twice.
+By (A.2) there each deficit is nonnegative. Theorem A.3, (A.4),
+bounds their \emph{sum}, including the outer circle, by
+$O(|\chi(Y)|+|\mathcal I|)=O(p)$. We use this geometric
+estimate, proved there for marked surfaces, rather than summing
+the individual error in (A.2). Removing the vertical ends costs
 at most $2\pi$ in total: apply \eqref{eq:leafmass} with the
 gradient of a test for $K_c$ in $D_0$. The last inequality uses
 $w_i\ge w/2$.
@@ -114,7 +120,12 @@ a $B_j^{[N-t-1]}$. The discs $B_i^{[s]}$ shrink to $C_i$ as
 the original collars decrease: the nested compact intersection
 is connected and lies in the component of $f^{-s}C_{i+s}$
 containing $C_i$, which is $C_i$. The same argument works for
-each inverse component. We can thus meet finitely many collar
+each inverse component. Here one uses that $C_1$ has just
+the one inverse component $C_0$; every other $C_i$ has a
+simply connected neighbourhood missing the critical value,
+with two separate inverse branches. This also proves by
+induction that an island at any time remains a whole island
+at the next time. We can thus meet finitely many collar
 requirements for the fixed map and $N$, without a uniform radius.
 
 We detail two conventions about this approximation.
@@ -790,9 +801,12 @@ $j\ne a$ in every walk. Here we used $a+p=a$.
 The island of label $a$ with those sides is the primary $C_a$.
 Indeed read the inverse choices backwards: over $C_1$ there is
 just $C_0$, and otherwise the two inverse components are on
-opposite sides. If $j\in X$, the other island would likewise
-be primary. As there is no intermediate primary contact, the
-passage would be the whole leaf between its trimmed ends.
+opposite sides. At the step returning to $C_0$ either side
+is allowed, and at every other step the prescribed side is
+that of the corresponding primary. If $j\in X$, the other
+island would likewise be primary. As there is no intermediate
+primary contact, the passage would be the whole leaf between
+its trimmed ends.
 It would project to the unique class of $E$ between $a$ and
 $b$, its own initial class. Undoing the end collars gives
 exactly the situation ruled out by Lemma~\ref{lem:ownlift}.

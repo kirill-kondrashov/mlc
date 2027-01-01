@@ -1,4 +1,4 @@
-\section{From the size estimates to local connectivity}\label{sec:conclusion}
+\section{Local connectivity}\label{sec:conclusion}
 
 \begin{theorem}[Local connectivity of the Mandelbrot set, \stP{} using \stD{} inputs]\label{thm:direct}
 The Mandelbrot set $M$ is locally connected.
@@ -9,19 +9,13 @@ local connectivity at $c$ is Yoccoz's theorem
 \cite[Theorems I.B and III]{Hub93}; see also
 \cite[Theorem 5.4 and the following remark]{SchR} for the
 finitely renormalizable case.
-Otherwise take the successive copies and relative periods
-$q_j$ of Lemma~\ref{lem:classicallevels}. If $\sup_j q_j<\infty$,
-then $c$ is a Feigenbaum parameter in the sense of
-\cite[\S2.2.5]{DL23}. Theorem~B of Dudko and Lyubich there
-gives local connectivity at $c$.
-
-Suppose then that the relative periods are unbounded.
+Otherwise use Lemma~\ref{lem:classicallevels}. Bounded relative
+periods give local connectivity by Dudko and Lyubich
+\cite[\S2.2.5 and Theorem B]{DL23}. Assume they are unbounded.
 
 \emph{Infinitely many primitive copies.}
-List their indices as $j_1<j_2<\cdots$. By
-Lemma~\ref{lem:sizeinput}\textup{(P)}, the hypothesis of
-Lemma~\ref{lem:subsequencearea} holds in the original plane
-with $i_s=j_s$. Hence $\diam M_n\to0$.
+Their periods tend to infinity. Section~\ref{ssec:primitivepair}
+gives $\diam M_j\to0$ in the original plane.
 Lemma~\ref{lem:wakebasis} applies since $c$ is neither
 parabolic nor Misiurewicz.
 
@@ -30,16 +24,12 @@ Let $a$ be the last primitive index, or zero if there is
 none. By Lemma~\ref{lem:attachment}, straightening $M_a$
 once gives a satellite nest $N_j=\tau_{H_a}^{-1}(M_{a+j})$
 from $N_0=M$. Its denominators $q_{a+j}$ are still unbounded.
-List the records of this new sequence as $j_1<j_2<\cdots$.
-Lemma~\ref{lem:sizeinput}\textup{(S)} gives the hypothesis of
-Lemma~\ref{lem:subsequencearea} in this plane with $i_s=j_s-1$:
-the parent indices are distinct even for consecutive records.
-Thus $\diam N_j\to0$. Lemma~\ref{lem:fixedprefix} gives local
+There are infinitely many strict records in this new sequence.
+Section~\ref{ssec:satellitepair} gives $\diam N_j\to0$ in
+this one plane. Lemma~\ref{lem:fixedprefix} gives local
 connectivity at the original $c$.
 
-Thus at each point every relatively open neighbourhood contains
-a connected neighbourhood of the point. In any relatively open
-set each component is therefore a neighbourhood of every one
-of its points, hence is open. This proves local connectivity.
+Thus each component of a relatively open set is a neighbourhood
+of each of its points, hence is open. This proves local connectivity.
 \end{proof}
 \phantomsection\label{end:direct}

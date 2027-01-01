@@ -19,12 +19,14 @@ parameters belong to $M$.
 At a satellite step write $n$ for the absolute period of the
 parent $H$, $q$ for the relative period, and $X$ for the child
 copy. The cycle of $H$ lifts $X$ continuously to $\mathcal P_n$.
-Indeed on the open child wake it is the repelling orbit of the
-characteristic portrait \cite[Theorem 1.2 and \S9]{Mil00}.
-At the attachment its multiplier is a primitive $q$-th root of
-unity different from one, so it extends there as an exact
-period-$n$ cycle by the implicit function theorem. This is the
-branch continued from $H$ \cite[\S2.1]{Lev11}.
+Indeed the associated orbit of $H$ in \cite[Corollary 9.2]{Mil00}
+is attracting on $H$ and is the repelling orbit of the child
+portrait throughout the open child wake. At the attachment
+its multiplier is a primitive $q$-th root of unity different
+from one, so the same exact period-$n$ cycle extends across
+the attachment by the implicit function theorem. This also
+applies to the main cardioid (the zero portrait of
+\cite[\S9]{Mil00}); see also \cite[\S2.1]{Lev11}.
 
 \subsection{The cost of crossing a multiplier circle}\label{ssec:crosscircle}
 To localize at one attachment we need the rotation as well
@@ -77,9 +79,12 @@ positive by the boundary point lemma. Thus the map extends
 holomorphically without critical points across the circle.
 All boundary derivatives below are taken on this analytic circle;
 no derivative of $\varphi^{-1}$ on the Julia set is used.
-The resulting source annulus is relatively compact in the
-target annulus, so $A$ expands in the hyperbolic metric of
-the latter, by the covering isometry and strict Schwarz--Pick.
+Reflect the two annuli as well, adjoining the circle to
+each double. The doubled source is relatively compact in
+the doubled target, and the extended map is a covering.
+Thus $A$ expands on the circle in the hyperbolic metric of
+the doubled target, by the covering isometry and strict
+Schwarz--Pick.
 
 \begin{lemma}[An exterior derivative bound, \stP]\label{lem:outerderivative}
 On the circle one has, with total variation taken over one turn,
@@ -235,16 +240,54 @@ for each ancestor period $a$ up to and including $n$ take all
 the little filled sets $K$ of that period. Include $a=1$,
 $K=K_c$. Each is the filled set of a quadratic-like restriction
 of $f_c^a$ by \cite[(2.5)]{DL23}.
-There is no satellite root of one of these ancestors on $X$,
-by tuning. The characteristic cycle of $H$ meets every such
-$K$. Indeed in the period-$n$ return the child is a satellite:
-its phases touch at the dividing fixed point, the point of
-this cycle in the critical phase by the orbit portrait
-\cite[\S\S2,8,9]{Mil00}. Its forward images give the other
-phases. Each earlier phase contains a phase of period $n$
-by composition of the simple renormalizations
-\cite[\S5.2]{Lyu99}. At these points the $q$ rays of the
-portrait are permuted transitively by $f_c^n$. Consequently
+
+We verify the intersection with the associated cycle of $H$
+separately for each $a>1$. Work on the connected set $H\cup X$:
+the attachment belongs to $X\cap\partial H$. This set misses
+the root of the period-$a$ copy. Indeed, after straightening
+that copy, $X$ lies in the first proper copy of the remaining
+tuning. Its open wake misses the closed main cardioid by the
+proof of Lemma~\ref{lem:attachment}, and its root differs
+from $1/4$ by \cite[Lemma 6.3]{Mil00}. The image of $H$
+lies in the same proper copy if $a<n$, and is the open
+main cardioid if $a=n$.
+
+Locally on this set take the critical return
+$F_c=f_c^a:U_c\to V$ with continuously varying source
+boundary. This is the local extension on the unrooted copy
+of \cite[\S\S5.1--5.3]{Lyu99}. Explicitly, at the base
+parameter choose a smooth target disc $V$ compactly inside
+the original target and containing the closure of the original
+source. Pull it back in that source. The boundary is a regular
+level and continues under small perturbations, with
+$\overline{U_c}\subset V$. The two sheets over $V$ are
+joined at zero, since the critical value remains in $V$.
+This gives a representative of the continued germ: at the
+base point the new source contains the old filled set,
+and locally the same pullback can be made inside the
+continued original restriction. Apply
+\cite[Proposition 3.1 and \S5.3]{Lyu99} on the copy.
+
+For a locally labelled point $z(c)$ of the associated cycle,
+membership in the critical little filled set is equivalent to
+\[
+      F_c^h(z(c))\in U_c\qquad(0\le h<n/a).
+\]
+This condition is open and also closed locally: in a limit
+all the points lie in $\overline{U_c}$, and the image of a
+boundary point would lie on $\partial V$, impossible even at
+the last step since $F_c^{n/a}(z(c))=z(c)$. Hence the number
+of cycle points in this phase is locally constant, including
+at the attachment. At the center it is positive since zero
+is on the cycle and the critical point does not escape the
+return. Connectedness gives the intersection on all of $X$.
+Forward images give every other phase; for $a=1$ the entire
+cycle belongs to $K_c$.
+
+Off the attachment, the cycle repels and its $q$ rays at
+each point are permuted by $f_c^n$ with rotation number
+$p/q$ by \cite[Theorem 1.2, \S6 and Corollary 9.2]{Mil00}.
+Consequently
 Proposition~\ref{prop:accessarea} gives, for the attachment
 multiplier $\xi=e^{2\pi i p/q}$ and
 $b_*(c)=\min_{\exp u=\mu(c)/\xi}|u|$,

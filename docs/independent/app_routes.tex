@@ -1,33 +1,137 @@
-\section{Guide to the alternative arguments}\label{app:routes}
-The proof of Theorem~\ref{thm:direct} ends in
-Section~\ref{sec:conclusion}. Appendices~\ref{sec:primitivecharge}--\ref{sec:marked}
-and~\ref{sec:satellite}--\ref{sec:barrier} propose stronger
-estimates than the two divergences of Lemma~\ref{lem:sizeinput}.
-Their status is \stProposed{}. The primitive argument uses the covering estimate in
-Appendix~\ref{sec:covering}, the annular geometry of
-Appendix~\ref{sec:dichotomy}, and Lemma~\ref{lem:afterprimitive}.
-The steady cut is in Appendix~\ref{sec:sides}. To check the dependencies
-starting from the conclusion, see Appendix~\ref{sec:backwards}.
+\section{A second proof of MLC and a guide to the appendices}\label{app:routes}
+\input{ch_jaswal}
 
-\paragraph{What would replace Lemma~\ref{lem:sizeinput}.}
-For either sum it would suffice to have
-$D_{j_s}\le A_s r_{i_s}$ on an increasing subsequence of
-the indicated indices, with $i_s=j_s$ in \textup{(P)} and
-$i_s=j_s-1$ in \textup{(S)}, and $\sum_s A_s^{-2}=\infty$.
-For example $A_s=C\sqrt{s}$ works, with $C$ depending on the
-nest and $s$ counting only the chosen levels.
+\subsection{Two-point comparison from Levin's local extensions}\label{ssec:localrecordpair}
+Here we verify \eqref{eq:finitepair} for two ranges of
+satellite records without either input of
+Section~\ref{ssec:chartinputs}. We work in the parameter
+domain $U_j$ of \eqref{eq:satellitetestdomain}. This uses
+the same threshold as Corollary~\ref{cor:recorddegree}, but
+allows all cycles in the projection.
 
-\paragraph{Attribution for the proposed alternatives.}
-The appendices also draw on Jaswal's methods. For the primitive
+\begin{proposition}[Rapid records, \stP{} using \stD{} inputs]\label{prop:rapidrecordpair}
+Write $p=q_j$, $k=q_{j-1}$, $n=q_1\cdots q_{j-1}$,
+$m=n/k$, $h=p t_j$ and $a=k t_{j-1}$. For an absolute
+$C$ and all sufficiently large $n$, either condition
+\begin{equation}\label{eq:rapidrecordpair}
+ |h|\ge C4^n \qquad\text{or}\qquad
+ p\ge C(n+|h|)\max\{n,4^m/(n|a|)\}
+\end{equation}
+gives \eqref{eq:finitepair} with $\eta=1$ and $L=2\log 3$.
+In particular $p\ge C'8^n/n$ suffices for all numerators.
+\end{proposition}
+\begin{proof}
+Let $H$ be the parent component and $s=2\pi i t_j$.
+Using the child portrait as in Section~\ref{ssec:satellitepair}
+and the full inequality \cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11},
+at every $c\in N_j$ the parent multiplier has a logarithm
+$l$ with $|l-s|\le 2n\log 2/p$, including
+$l=s$ at the attachment. We find a disc $D$ of radius
+less than $\log 2$ whose concentric half disc contains
+all these values and on which $F(z)=\psi_H(e^z)$ extends
+holomorphically from the left half-plane.
+
+In the first range put $A=B_0 4^n/n$ as in
+\cite[Theorem 3(b), (6)]{Lev11}. Take $D=B(s,r)$,
+$r=|t_j|/(2A)$. For large $n$, throughout $D$,
+\[
+ |e^z-1|\ge 4|t_j|-2r>A\Ree z .
+\]
+Thus $\exp D$ lies in the component specified there,
+since it meets $\Dd$. For $C>8B_0\log 2$ we have
+$2n\log 2/p<r/2$. Only holomorphic extension is used.
+
+In the second range $H$ is attached to a component of
+period $m$ at angle $a/k$. Take $D=B(0,d)$ with
+$d=b\min\{n|a|4^{-m},1/n\}$ from
+\cite[Theorem 4, arXiv v4]{Lev11}, decreasing $b>0$ if
+necessary. As in Corollary~\ref{cor:levinparent},
+$|l|\le(2\pi|h|+2n\log 2)/p<d/2$ for $C>4\pi/b$.
+
+In either case the exponential is injective on $D$ and
+$O=\exp D\subset B(0,2)$ contains $w(N_j)$. The local
+comparison of Section~\ref{ssec:satellitepair} with $Q=N_j$ gives
+$F(l(c))=c$ throughout $N_j$ and $F(D)\subset U_j$.
+Two diameter endpoints of $N_j$ lift
+to the half disc, so Schwarz--Pick bounds their distance
+in $U_j$ by $2\log 3$. Finally if $|h|<C4^n$, then
+$n+|h|\le(C+1)4^n$ and the maximum in
+\eqref{eq:rapidrecordpair} is at most $2^n/n$ for large
+$n$, since $m\le n/2$ and $|a|\ge1$. Take $C'=C(C+1)$.
+\end{proof}
+
+\begin{corollary}[One fixed prefix, \stP{} using \stD{} inputs]\label{cor:rapidprefix}
+In a satellite nest from $M$ write $n_j=q_1\cdots q_{j-1}$.
+Unless both limits
+\begin{equation}\label{eq:slowrecords}
+ \frac{\log q_j}{n_j}\longrightarrow0,\qquad
+ \frac{\log(1/|t_j|)}{n_{j-1}}\longrightarrow0
+\end{equation}
+hold over all $j\ge2$, there is a single fixed straightening
+after which \eqref{eq:finitepair} holds on infinitely many
+strict records with $\eta=1$, $L=2\log 3$, independently of
+Section~\ref{ssec:chartinputs}. Consequently the original
+copies shrink.
+\end{corollary}
+\begin{proof}
+Write $p=q_j$, $n=n_j$, $m=n_{j-1}$. If $p\ge e^{\epsilon n}$
+infinitely often for some $\epsilon>0$, fix a prefix of
+period $P$ so large that $(\log 8)/P<\epsilon$. In the
+straightened tail the parent period is $n'=n/P$, while $p$
+and $t_j$ are unchanged. Eventually on this subsequence
+$p\ge C'8^{n'}/n'$ and $p>n'$, hence these are records.
+Apply Proposition~\ref{prop:rapidrecordpair}. Compare
+\cite[Theorem 1, condition (2)]{Lev11} for local connectivity.
+
+Otherwise $\log n=\log m+\log q_{j-1}=o(m)$ by the first
+limit at the preceding step. If $1/|t_j|\ge e^{\epsilon m}$
+infinitely often, fix $P$ with $(\log 4)/P<\epsilon$.
+Now $m'=m/P$ and $n'=n/P$. Since $|h|=p|t_j|\ge1$ and
+$|a|\ge1$, eventually on this subsequence
+\[
+ C\,\frac{n'+|h|}{|h|}\max\{n',4^{m'}/(n'|a|)\}
+ \le 2C\max\{(n')^2,4^{m'}\}<1/|t_j| .
+\]
+Thus $p>n'$ and the second condition of
+\eqref{eq:rapidrecordpair} holds. In both cases
+Section~\ref{ssec:finitepair} gives shrinking in the tail.
+Only this conclusion is transferred back, by uniform
+continuity of the fixed tuning as in Lemma~\ref{lem:fixedprefix}.
+\end{proof}
+
+\subsection{Sources and organization}
+\paragraph{Proposed replacements for the two chart inputs.}
+The following appendices draw on Jaswal's methods. For the primitive
 walks, amplification and the passage from a marked return to
 parameter size compare \cite[\S\S3--4,6--10]{JasP}. For the
 two transversality regimes compare \cite[\S\S2--7]{JasN}.
 The satellite appendices follow the strategy of
 \cite[Appendix A and \S\S3--22]{JasS}: the multiplier chart,
 the loop around a little filled Julia set and the barrier
-formed by a sibling ray. These comparisons are distinct from
-the use of the three estimates in Section~\ref{sec:sizeinput}.
-The formalization in~\cite{Kur26} is outside the direct proof.
+formed by a sibling ray. The two proofs of MLC use the cited
+inputs directly. Neither uses the formalization in~\cite{Kur26}.
+
+Here is the precise substitution to check. For primitive levels
+Proposition~\ref{prop:markedschwarz} gives the comparison of
+Section~\ref{ssec:chartinputs} with its own absolute $K$.
+For satellite records use the section of
+Theorem~\ref{thm:uniformdisc} through $H$ and the $\theta$
+of Theorem~\ref{thm:tworanges}. That theorem gives
+$|w-e(t_j)|\le Cp^{-3/4}$ if $q_{j-1}\le p^\theta$ or
+$|t_j|\ge p^{-\theta}$. Otherwise Theorem~\ref{thm:smallrecord}
+gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$. Hence
+$|w-e(t_j)|\to0$ uniformly on $N_j$ as the records grow,
+since $|1-e(t_j)|\le2\pi p^{-\theta}$ in the latter case.
+Restrict the section over $B(0,1+\rho)$ to $B(e(t_j),\rho/2)$
+to obtain \eqref{eq:recordchart}. This
+substitution would require neither Theorem~\ref{thm:primitivesize}
+nor Corollary~\ref{cor:allrecords}.
+
+The primitive argument uses the covering estimate in
+Appendix~\ref{sec:covering}, the annular geometry of
+Appendix~\ref{sec:dichotomy} and the steady cut in
+Appendix~\ref{sec:sides}. Appendix~\ref{sec:backwards}
+traces the dependencies starting from the conclusion.
 
 \paragraph{Conventions for the appendices.}
 An absolute constant is independent of all parameters; $C(x,y)$

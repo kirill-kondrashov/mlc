@@ -141,7 +141,8 @@ segment of length $N$ has at most $L$ visits to $U$: after
 each visit the next $p-1$ images miss $U$, since $\phi(U)=U$.
 Put $\kappa=K(\phi)^L=1+o(1)$. We use this bound for a
 whole iterate, including for the maps between unmarked
-and marked surfaces below.
+and marked surfaces below. In particular the bound for
+the first $p$ steps is $K(\phi)$, even for unbounded $p$.
 
 \emph{The tower.}
 Use $D_t=F^{-t}D$ with the complex structure pulled back
@@ -164,9 +165,14 @@ bounds used in passing to the normal closure.
 In the planar structure $w_i\le (1+o(1))d_{i,t} w_{i+t}$
 for $0\le t\le p$, by inclusion of the annular cover from the
 smaller surface as in Lemma~\ref{lem:widths}(a), with
-$d_{i,t}\le2$ the degree along the orbit. Here inclusion means
-the induced holomorphic map of annular covers of winding one;
-injectivity is unnecessary. Thus $w_i\ge(1-o(1))\max w_j/2$.
+$d_{i,t}\le2$ the degree along the orbit. In fact the cover at
+$K_i$ of $D_t\setminus F^{-t}(\bigcup K_j)$ has width
+$d_{i,t}w_{i+t}$ in $J_t$ by the covering to the base.
+In the plane its width is at most $K(\phi)$ times this number
+and at least $w_i$: inclusion induces a holomorphic map of
+annular covers of winding one, to which the strip comparison
+of Lemma~\ref{lem:compare} applies. Thus
+$w_i\ge(1-o(1))\max w_j/2$.
 Use the tower form of Theorem~\ref{thm:onestep} with the
 original half collars at the target. The round annulus of
 radii six and eight gives $\capa(\bigcup K_i,D)=O(1)$.
@@ -180,7 +186,9 @@ to the plane just once costs at most $\kappa$, so
 \[
  \sum_i\capa(K_i,D_{Lp})=O_L(p\sqrt{1+\max w_i})
 \]
-in the planar structure. Thus the canonical mass in
+in the planar structure. The loss to the outer boundary in
+\eqref{eq:massreserve} is now $O(1)$ by the same round annulus
+test. Thus the canonical mass in
 \eqref{eq:massreserve} is at least $(1/4-o(1))pw$, and
 leaving $D_N$ costs $o(pw)$.
 
@@ -252,8 +260,13 @@ the marks inside the discs. The inverse components around the
 respective source sets are discs containing just their one
 mark; $\pi$ can be supported inside the chosen target disc at
 zero. Thus the outside lifts agree and the end choices are
-immaterial. This works for one step and hence for any finite
-chain of lifts with primary ends. A periodic lift would
+immaterial. More precisely, the relation between a target
+class and its possible source classes is unchanged by moving
+the target ends on the boundary circles: lift the moving
+ends along the covering circles. A finite chain of such
+relations is realized by successive lifts of one representative,
+since a homotopy to the next prescribed representative lifts
+with sliding ends as well. A periodic lift would
 therefore transport by Thurston equivalence to one for $f_a$
 relative to its critical cycle: the two homeomorphisms of
 the equivalence give the same map on arc classes by their
@@ -565,10 +578,19 @@ a deep restriction with the disjointness of Lemma~\ref{lem:markid},
 $K_i=C_i$ and $\phi={\rm id}$. The cycle lies in $|z|\le2$
 and $f_c^{-1}D\Subset D$. Apply the recovery argument to the
 constant sequence. Its return contains $C_0$ and has the same
-filled set by the common restriction criterion. Use all pairs satisfying
-the bounds, $\psi(0)=0$ and the normalization in
-\eqref{eq:normalizedpair}, with connected filled set and class
-$y$. Call the resulting space $\mathcal T_y$. It is compact:
+filled set by the common restriction criterion. Use all pairs
+satisfying the bounds, $\psi(0)=0$ and
+\[
+     \psi(-z)=-\psi(z),\qquad \varphi'(0)=\psi'(0)^2,
+     \qquad g(\psi(z))=\varphi(z^2),
+\]
+with connected filled set and class $y$. Indeed for the
+polynomial returns the sheet involution is negation, so the
+first identity follows from \eqref{eq:normalizedpair}; the
+second follows by comparing quadratic terms. Both identities
+pass to limits, giving even maps with $g''(0)=2$.
+Also $g(0)\ne0$, since a fixed critical point would give
+$y=0$. Call the resulting space $\mathcal T_y$. It is compact:
 the univalent maps have subsequential limits, the inclusion
 persists, and a critical orbit remaining in the source stays
 in $\psi(\{|z|\le\sqrt\theta\})$ by \eqref{eq:normalizedpair}.
@@ -613,9 +635,25 @@ represents the analytic extension of the renormalization at
 $x$ from \cite[\S5.3]{Lyu99}: the normalization there is
 exactly $Z=Az$. The quadratic family is transverse before
 renormalization by Theorem 4.11 there and its renormalized
-curve is transverse by Lemma 5.3 there. This applies also
-at the root because the copy is primitive. Thus the zero is
-simple. No lower bound for its derivative enters the argument.
+curve is transverse by Lemma 5.3 there. Indeed the latter
+applies throughout $\mathcal T_{\widehat N}$ in the notation
+of \cite[\S\S5.1--5.4]{Lyu99}: $\widehat N=N$ for a primitive
+copy, including its root. Thus the zero is simple.
+
+At $y=1/4$ one can also check simplicity directly. In the
+slice use the discriminant $(Z_+-Z_-)^2$ of the two fixed
+points near the double one. This is holomorphic by the
+argument principle applied to their power sums. It vanishes
+on the plaque, since the straightened map has just one fixed
+point, so it is divisible by the defining submersion $\Psi_i$.
+In the quadratic family $z^2+1/4+t$ the discriminant is $-4t$.
+For the actual return use $c=x+u^2$: by the primitive case of
+\cite[Lemma 5.2]{Mil00} the two periodic points are $z(u)$
+and $z(-u)$ with $z'(0)\ne0$. Multiplying by $A(c)$ gives
+discriminant $4A(x)^2z'(0)^2(c-x)+O((c-x)^2)$. Hence
+$\Psi_i(R_c)$ has a simple zero also by this calculation,
+without differentiating the straightening. No uniform lower
+bound for the derivative is needed.
 
 \paragraph{Returning to an interior chart.}
 If $c_j\in\overline{O_i(N_j)}$ and $\Psi_i(R_{c_j})\to0$,
@@ -629,10 +667,17 @@ eventually lie in $O_l(N_j)$. Here membership of a pair in
 a chart means that its source contains $\overline{W_l^+}$,
 its map meets the strict norm conditions, and the closed
 continued target and source are inside the pair's source.
-Indeed the recovered larger domains ensure the intermediate
-disjointness for the smaller closed domains. The new target
-lies inside the recovered one and gives the same marking.
-The two equations are comparable by the common-slice argument.
+The restriction in such a chart represents the pair's germ:
+its source is in the larger source, contains zero and maps
+over zero, so \cite[Proposition 3.1]{Lyu99} applies. In
+particular both limiting equations vanish. By kernel
+convergence the closed continued domains eventually lie
+inside the recovered normalized sources. After division by
+$A_j$ their intermediate images thus lie in the disjoint
+open intermediate domains of Lemma~\ref{lem:recovery}, off
+the larger target. The new target lies inside that target
+and gives the same marking. The two equations are comparable
+by the common-slice argument.
 The same entry into an interior chart holds for actual tuned
 parameters with straightenings tending to $y$, using the
 ordinary pairs of Lemma~\ref{lem:recovery}.
@@ -733,14 +778,16 @@ it contains the circle, and filling that circle with the disc
 cannot join a separated compact part missing the circle to
 the rest. The disc is in the main cardioid, for instance by
 the attracting fixed point parametrization. The intersection
-graph of the cover on this set is connected, hence the image
-has hyperbolic diameter at most $2k$. A hyperbolic ball in
-$\Omega_N$ containing that image also contains the Jordan
-disc bounded by the tuned circle, by simple connectivity of
-the ball. Thus $N$ has hyperbolic diameter at most $4k$.
-Let $a$ be the center. As in the derivative calculation of
-Theorem~\ref{thm:centercount} in Appendix~\ref{sec:parameter},
-the multiplier $\rho(c)$ satisfies $\rho'(a)=2B_p'(a)$:
+graph of the cover on this set is connected. In $\Omega_N$
+each tuned neighbourhood has diameter at most two, so the
+image of the set has hyperbolic diameter at most $2k$.
+The closed hyperbolic ball of radius $2k$ around any one
+image point is a closed Jordan disc. It contains the tuned
+circle and hence its bounded inside, the image of
+$\{|y|<1/8\}$ under the tuning. Thus $N$ has hyperbolic
+diameter at most $4k$.
+Let $a$ be the center. The multiplier $\rho(c)$ satisfies
+$\rho'(a)=2B_p'(a)$:
 the periodic point near zero has derivative $P_p'(a)$ at $a$
 by the fixed point equation, and the return has quadratic
 coefficient $\lambda_p(a)$. Hence $|B_p'(a)|=1/(2r)$ by

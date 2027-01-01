@@ -1,0 +1,217 @@
+\section{Excluding a nontrivial intersection}\label{sec:pair}
+Write $N_j$ for the copies in the plane under consideration
+and $X=\bigcap_j N_j$. Each copy is compact and connected,
+so $X$ is a nonempty continuum. By nested compactness,
+$\diam N_j\to\diam X$: take a convergent subsequence of pairs
+realizing the diameters. Moreover $\partial X\subset\partial M$.
+Indeed a disc in $\operatorname{int}M$ meeting $X$ lies in
+every $N_j$ by the wake argument in Lemma~\ref{lem:wakebasis}.
+
+Suppose $\diam X>0$. Then $\partial X$ is infinite. The
+projection of the continuum $X$ onto a diameter fills that
+interval, and an extreme point on each perpendicular slice
+belongs to $\partial X$. We will find just two distinct
+points of $\partial X$ at bounded hyperbolic distance in
+parameter domains $U_j$ along a subsequence. In each case
+$U_j\subset B(0,8)$ eventually and each fixed exterior
+parameter is eventually omitted. Lemma~\ref{lem:onepairparameter}
+applied to the inclusions then contradicts distinctness.
+
+\subsection{The two chart inputs}\label{ssec:chartinputs}
+Here we specify the inputs from Manvir Jaswal (Independent
+researcher, Toronto, Canada, in the Zenodo records). We use
+intermediate comparisons in two preprints, before the bounds
+on the Euclidean diameters of copies. Both are \stD{} inputs.
+
+\paragraph{Primitive levels.}
+For a primitive copy $N$ of absolute period $p\ge3$ put
+\[
+ B_p(c)=2^{p-1}\prod_{i=1}^p f_c^i(0).
+\]
+There is a fixed $K$ such that $N$ lies in one component
+$\Omega_N$ of $\{|B_p|<K\}$. For each $y\in M\setminus H_0$
+there is a relative neighbourhood $Y_y$ in $M$ such that
+\[
+ \dist_{\Omega_N}\big(\tau_N(y),\tau_N(y')\big)\le 1
+                \qquad (y'\in Y_y)
+\]
+for every such $N$, where $\tau_N$ denotes its tuning.
+Indeed $B_p$ is the normalized critical value $B$ of
+\cite[v3, \S8, (8.2)]{JasP}. Take $K=L$ there and apply
+\cite[v3, \S9, Corollary 9.2]{JasP} with $\varepsilon=1$.
+The only excluded straightening is $0\in H_0$; in particular
+the comparison includes $1/4$.
+
+\paragraph{Satellite records.}
+In a satellite nest from $M$, at a strict record $p=q_j$,
+let $H$ be the main component of $N_{j-1}$ and
+$n=q_1\cdots q_{j-1}$. Write $\xi=e(t_j)$ and let $w$ be
+the multiplier of the parent cycle in its wake. For all
+large records there is a radius $0<R_j<1$ such that
+\begin{equation}\label{eq:recordchart}
+ \psi_H\text{ extends holomorphically to }B(\xi,R_j),
+ \qquad \max_{c\in N_j}|w(c)-\xi|\le R_j/2 .
+\end{equation}
+Here $\psi_H$ is the inverse multiplier on $\Dd$.
+We need only a disc at the attachment, with no uniform
+lower bound on its radius. Indeed take $\theta$ from
+\cite[v2, \S13.1]{JasS} and $R_j=p^{-\theta/4}$.
+Since $j\ge2$, $H$ is satellite, so
+\cite[v2, Theorem 2.1]{JasS} gives the extension once
+$R_j<\kappa$.
+All earlier denominators are strictly below $p$.
+\begin{itemize}
+\item If $q_{j-1}<p^\theta$ or $|t_j|>p^{-\theta}$,
+the claim and the whole-copy step in
+\cite[v2, \S13.2, pp.~63--64]{JasS} give
+$|w-e(t_j)|<p^{-1/4}/2$ throughout $N_j$.
+\item Otherwise $q_{j-1}\ge p^\theta$ and $|t_j|\le p^{-\theta}$.
+The first inequality of \cite[v2, (22.1), \S22.2]{JasS}
+gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ there,
+using complex conjugation for a negative angle.
+\end{itemize}
+In the second case $|\xi-1|\le2\pi p^{-\theta}$.
+Thus $\max_{N_j}|w-\xi|=o(R_j)$ in both cases since
+$0<\theta<1$. We use neither injectivity of the extension
+nor a bound on its derivative.
+
+\subsection{Infinitely many primitive copies}\label{ssec:primitivepair}
+Use the original plane, $N_j=M_j$. At each primitive level
+of period $p=P_j\ge3$ take $U_j$ to be the component of
+\begin{equation}\label{eq:primitivetestdomain}
+                         \{c:|B_p(c)|<4^p\}
+\end{equation}
+containing $M$. Indeed on $M$ all critical orbit moduli are
+at most two, so $|B_p|\le4^p/2$. For $|c|\ge8$ they are
+at least eight from time one on, so $U_j\subset B(0,8)$.
+At each fixed $b\notin M$ the critical orbit escapes and
+no factor vanishes. Thus $|B_p(b)|/4^p\to\infty$, since
+the successive ratios $|f_b^{p+1}(0)|/2$ tend to infinity.
+
+For each $z\in\partial X$, its straightening $\tau_{H_j}^{-1}(z)$
+lies in $M\setminus H_0$, since $\tau_{H_j}(H_0)=H_j$ is open
+in the plane. Cover the compact set $M\setminus H_0$ by the
+relative interiors of $m$ neighbourhoods $Y_y$ from
+Section~\ref{ssec:chartinputs}.
+The cover is independent of the primitive level. For $4^p>K$
+we have $\Omega_{N_j}\subset U_j$ since both meet $N_j$.
+By Schwarz--Pick each tuned neighbourhood is within
+hyperbolic distance one of its tuned center in $U_j$.
+Choose $m+1$ distinct points
+of $\partial X$. At each such level two straighten into the
+same neighbourhood. Some fixed pair does so infinitely often,
+giving $L=2$ in Lemma~\ref{lem:onepairparameter}. This excludes
+$\diam X>0$ without joining the neighbourhoods or estimating
+the diameter of the tuned image.
+
+\subsection{Unbounded satellite denominators}\label{ssec:satellitepair}
+Now take a satellite nest from $N_0=M$. At a strict record
+$p=q_j\ge4$, write $H$ for the main component of $N_{j-1}$ and
+$n=q_1\cdots q_{j-1}$ for its period. Both $p$ and $n$ tend
+to infinity along the records. Put
+\begin{equation}\label{eq:satellitetestdomain}
+ \beta_j=\log 2+\frac{4n\log 2}{p},\qquad
+ V_j=\{c:\exists z,\ f_c^n(z)=z,\ |(f_c^n)'(z)|<e^{\beta_j}\}.
+\end{equation}
+This set is open: a small circle around a witnessing root,
+free of other roots, still encloses a root after a small
+parameter change, and the strict inequality persists nearby.
+No choice of one cycle on $V_j$ is required.
+
+The open parent wake contains $N_j$: its boundary meets
+$M$ only at the parent root, whereas $N_j$ is connected,
+contains the attachment in the wake and misses this root.
+Indeed straightening $N_{j-1}$ sends $N_j$ to $T_{t_j}(M)$,
+which misses $1/4$ by Lemma~\ref{lem:attachment}. The parent multiplier
+$w$ is holomorphic on this wake \cite[Corollary 9.2]{Mil00}.
+At the attachment $w=\xi=e(t_j)$. Elsewhere $N_j$ lies in
+the child wake, where the parent orbit repels with period $n$ and
+$p$ cyclically permuted rays per point
+\cite[Theorem 1.2, Lemma 2.7 and Remark 6.4]{Mil00}.
+Since $c\in M$, the Pommerenke--Levin--Yoccoz inequality
+\cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11} gives
+$\log|w(c)|\le 2n\log 2/p<\beta_j$. Thus $N_j$ lies in one
+component $U_j$ of $V_j$ without Section~\ref{ssec:chartinputs}.
+
+For $|c|\ge8$ every point
+on a periodic orbit satisfies $|z|\le |c|/2$, since larger
+moduli escape. Thus $|z|^2=|f_c(z)-c|\ge |c|/2$ at each
+step and $|(f_c^n)'(z)|\ge4^n>e^{\beta_j}$ since $p\ge4$
+and $n\ge2$. Hence $U_j\subset B(0,8)$.
+
+To check omission fix $b\notin M$. The positive critical orbit
+$E=\{f_b^i(0):i\ge1\}$ is closed and discrete since the
+orbit escapes. For
+$V=\C\setminus E$ the map $f_b:f_b^{-1}V\to V$ is an
+unbranched covering since $b\in E$. We have $f_b^{-1}V
+\subsetneq V$ since $f_b(E)\subset E$ and $0\in V\setminus
+f_b^{-1}V$. Both domains are planes punctured at infinite
+closed discrete sets, hence connected and hyperbolic. The
+covering is a local isometry, while the proper inclusion
+strictly decreases the hyperbolic metric by Schwarz--Pick.
+Writing $\sigma$ for hyperbolic density, on the compact
+filled Julia set $K_b$ of points with bounded orbit we have
+\[
+ \frac{\sigma_V(f_b(z))|f_b'(z)|}{\sigma_V(z)}
+ =\frac{\sigma_{f_b^{-1}V}(z)}{\sigma_V(z)}
+ \ge \lambda_b>1 .
+\]
+Indeed $K_b\subset f_b^{-1}V$ since its orbits miss $E$,
+and the continuous ratio attains its minimum there. On a
+periodic orbit the densities telescope, so
+$|(f_b^n)'(z)|\ge\lambda_b^n$ whenever $f_b^n(z)=z$.
+Since $\beta_j/n\to0$, this eventually exceeds $e^{\beta_j}$,
+excluding $b$ from $V_j$.
+
+For the local comparison let $Q\subset N_j$ be connected
+and contain the attachment. Suppose $\psi_H$ extends to
+a domain $O\subset B(0,2)$ containing $w(Q)$, agreeing
+with the inverse on $\Dd$ near $\xi$.
+On the component of $w^{-1}(O)$ containing $Q$ we have
+$\psi_H(w(c))=c$ by the identity theorem: this component
+contains an open part of $H$ near the attachment.
+For every $u\in O$, at $c=\psi_H(u)$ there is a root $z$
+of $f_c^n(z)-z$ with $(f_c^n)'(z)=u$.
+Indeed the resultant in $z$ of these two polynomial equations
+is holomorphic in $u$ after substitution. It vanishes on
+the open part near $\xi$ in $\Dd$ and hence on $O$.
+The first polynomial is monic, so a common root exists, even
+if the exact period drops. As $2<e^{\beta_j}$, the connected
+image lies in $V_j$ and contains $Q$, so lies in $U_j$.
+
+Now choose two distinct points of $\partial X$ once and for
+all. Use \eqref{eq:recordchart} with $Q=N_j$, $O=B(\xi,R_j)$.
+Since $X\subset N_j$, their multipliers lie in its concentric
+half disc, at distance at most $2\log 3$ from one another
+in $O$ by going through $\xi$. Schwarz--Pick for $\psi_H$
+gives the same bound in $U_j$, contradicting
+Lemma~\ref{lem:onepairparameter} in the straightened plane.
+Thus in each case $X$ is a singleton and $\diam N_j\to0$.
+
+\subsection{What would suffice in place of the charts}\label{ssec:finitepair}
+There is also a finite-level formulation. Keep $U_j$ from
+\eqref{eq:primitivetestdomain} or \eqref{eq:satellitetestdomain}.
+Its definition, containment of $N_j$ and eventual omission
+of each exterior point are independent of
+Section~\ref{ssec:chartinputs}. For the corresponding case of
+Theorem~\ref{thm:direct} it suffices that for some $\eta>0$
+and $L<\infty$, at infinitely many of the indicated levels,
+\begin{equation}\label{eq:finitepair}
+ \exists x_j\in\partial N_j,\ y_j\in N_j:\quad
+ |x_j-y_j|\ge\eta\diam N_j,\qquad \dist_{U_j}(x_j,y_j)\le L .
+\end{equation}
+Indeed $\partial N_j\subset\partial M$ by the wake argument
+in Lemma~\ref{lem:wakebasis}. Lemma~\ref{lem:onepairparameter}
+forces $|x_j-y_j|\to0$ along these levels, so nesting gives
+the full limit. The constants may depend on the nest.
+
+The cited comparisons imply \eqref{eq:finitepair} as well.
+In the primitive case choose $m+1$ points of $\partial N_j$
+projecting to equally spaced points of a diameter, including
+both ends, by the slice argument above. Their straightenings
+avoid $H_0$ since $H_j$ is open. The repeated neighbourhood
+gives $\eta=1/m$ and $L=2$. In the satellite case take the
+two diameter endpoints, which are boundary points, and use
+the same disc comparison as in Section~\ref{ssec:satellitepair}.
+For independent satellite subcases see
+Proposition~\ref{prop:rapidrecordpair} and Corollary~\ref{cor:rapidprefix}.

@@ -357,12 +357,13 @@ neighbourhoods missing $z_j$ for $1\le j\le(l+1)n$.
 \end{proposition}
 \begin{proof}
 Move along the radius to $w_*$, first to $r_*\zeta/4$,
-then in steps based at $r\zeta$ of radius at most
-$r_*(1-r)/2$, advancing by a quarter of this radius
-or less at the last step. Use $r_*<1/4$. These discs
-after the initial one miss zero and lie in $\Pi$ by
-$|1-r\zeta|^2=(1-r)^2+r|1-\zeta|^2$ (decrease the
-fixed step radius if needed). Finish with the disc of
+then in discs about $r\zeta$ of radius $r_*(1-r)/8$,
+advancing by a quarter of this radius or less at the
+last step. Use $r_*<1/4$. These radii are at most $r/2$
+and $(1-r)/8$. Thus the discs miss zero and lie in $\Pi$:
+$|1-r\zeta|^2=(1-r)^2+r|1-\zeta|^2$ gives
+$|1-r\zeta|\ge\max(1-r,\delta/2)$, considering
+$r\le1/4$ and $r\ge1/4$ separately. Finish with the disc of
 radius $\epsilon/2$ at $w_*$. There are $O(1+\log N)$
 steps. In the following estimates each use of ``a power''
 means a fixed absolute power, independent of $N,p$.
@@ -516,22 +517,24 @@ allows repetitions.
 
 \begin{theorem}[Two ranges of records, \stP{} using \stD{} inputs]\label{thm:tworanges}
 There is an absolute $\theta>0$ such that for large $p$
-and $j\ge2$,
+and $j\ge2$ the continued multiplier $w$ of the parent
+cycle satisfies
 \begin{equation}\label{eq:tworanges}
      k\le p^\theta\quad\text{or}\quad |t_j|\ge p^{-\theta}
      \quad\Longrightarrow\quad
-            \diam N_j\le C r_H p^{-3/4}.
+       |w-e(t_j)|\le C p^{-3/4}\quad\text{on }N_j .
 \end{equation}
-In particular, for a nontrivial intersection all
-sufficiently large records satisfy
-$k>p^\theta$ and $|t_j|<p^{-\theta}$.
 \end{theorem}
 \begin{proof}
 Write $M_*=C_8$, $b=1/(16M_*)$ and $\theta=b/(4M_*)$.
 Let $\zeta=e^{2\pi i t_j}$ and use the multiplier $w$
 of the marked $H$-cycle on $N_j$. Consider the component
 at the attachment of $|w-\zeta|\le p^{-1/4}$ in $N_j$.
-It lies on the section of $H$ by Theorem~\ref{thm:uniformdisc}.
+Its continuous lift starts on the section of $H$ and stays
+there by Theorem~\ref{thm:uniformdisc}, since the closed test
+disc lies over $|w|<1+\rho$ for large $p$. The entire $N_j$
+misses the roots of the copies of $H$ and of $A$ when proper,
+as checked for each ancestor in Section~\ref{ssec:recordexit}.
 We will obtain the stronger bound $|w-\zeta|\le Cp^{-3/4}$
 on that component. Away from the attachment
 \eqref{eq:bestphase} gives, using either of the two
@@ -543,8 +546,10 @@ periods $n$ and $m=n/k$,
 Here use the critical value phases of those periods.
 
 If $|t_j|\ge p^{-b}$ take $\delta=p^{-b}$ at $H$ in
-Theorem~\ref{thm:nearunitwidth}. Since $D_*^{M_*}\le
-(2p^b)^{M_*}\le p^{1/8}$ for large $p$, this gives
+Theorem~\ref{thm:nearunitwidth}. We have $|1-\zeta|\ge
+4|t_j|\ge\delta$. Since $D_*^{M_*}\le
+(2p^b)^{M_*}\le p^{1/8}$ for large $p$, the test radius
+$p^{-1/4}$ is less than $D_*^{-M_*}$. This gives
 $W(K_H)\le p^{1/8}$ throughout. Otherwise $k\le p^\theta$
 by hypothesis. Then $|w-1|\le8p^{-b}$, and at our
 parameters Lemma~\ref{lem:rootstrip} gives
@@ -561,10 +566,14 @@ Both estimates imply the stronger bound by exponentiation.
 
 There is thus no exit, and the compact connectedness
 argument of Section~\ref{ssec:recordexit} gives the same
-bound on the entire copy. Apply \eqref{eq:centeromit}
-to its multiplier image. The radii $r_H$ are bounded
-since $M$ is bounded, proving the last assertion.
+bound on the entire copy.
 \end{proof}
+
+For the quantitative consequence, integrate \eqref{eq:centeromit}
+on this multiplier disc on the section of $H$. This gives
+$\diam N_j\le C r_H p^{-3/4}$. Since $r_H$ is bounded, a
+nontrivial intersection would require $k>p^\theta$ and
+$|t_j|<p^{-\theta}$ at every sufficiently large record.
 
 The remaining angular range is precisely where applying
 the width theorem at the \emph{exit direction} instead

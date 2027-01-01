@@ -118,36 +118,37 @@ In a satellite nest from $M$ we restart the indices at one.
 A \emph{record} is $j\ge2$ with $q_j>\max_{1\le i<j}q_i$.
 Records are taken only after choosing the plane of the nest.
 
-\subsection{The area available in one plane}\label{ssec:radiusquestion}
-For a nest $M_n$ as above, or for a nest in a fixed
-straightened plane with its own components, set
-$D_n=\diam M_n$ and $r_n=|\phi_n'(0)|$, where $\phi_n$
-maps the unit disc conformally onto the main hyperbolic component
-$H_n$ of $M_n$, taking zero to its center $a_n$.
-As the periods are distinct, the components are pairwise
-disjoint. Integrating $|\phi_n'|^2$ over concentric discs
-of radii tending to one and using the submean inequality
-gives $\area(H_n)\ge\pi r_n^2$. Since $M$ is a compact
-connected subset of $\overline{B(0,2)}$
-(\stD{}, \cite[\S4.4]{CS}), we have
-\begin{equation}\label{eq:vanishingradii}
-           \pi\sum_n r_n^2\le\sum_n\area(H_n)\le\area(M)\le4\pi,
-                     \qquad r_n\longrightarrow0 .
-\end{equation}
+\subsection{Comparing two parameters}\label{ssec:pair}
+We use the hyperbolic distance of curvature $-1$. Recall that
+$M$ is a compact connected subset of $\overline{B(0,2)}$
+(\stD{}, \cite[\S4.4]{CS}).
 
-\begin{lemma}[A subsequence in one plane, \stP]\label{lem:subsequencearea}
-Let $j_s$ increase strictly and let $i_s$ be distinct indices
-of the same nest. If $\sum_s(r_{i_s}/D_{j_s})^2=\infty$,
-then $D_n\to0$.
+\begin{lemma}[One pair, \stP]\label{lem:onepairparameter}
+Let $U_s$ be hyperbolic plane domains and
+$\Phi_s:U_s\to B(0,8)$ holomorphic. Suppose each fixed
+$b\notin M$ is omitted by $\Phi_s$ for all sufficiently large
+$s$, with the threshold allowed to depend on $b$. If
+\[
+ x_s=\Phi_s(u_s)\in\partial M,\qquad
+ y_s=\Phi_s(v_s)\in M,\qquad \dist_{U_s}(u_s,v_s)\le L
+\]
+with $L$ independent of $s$, then $|x_s-y_s|\to0$.
 \end{lemma}
 \begin{proof}
-All $D_j$ are positive since the copies contain open components.
-Nesting and \eqref{eq:vanishingradii} give, for every $m$,
-\[
-       D_{j_m}^2\sum_{s=1}^m(r_{i_s}/D_{j_s})^2
-           \le \sum_{s=1}^m r_{i_s}^2\le4 .
-\]
-Thus $D_{j_m}\to0$, and monotonicity gives the full limit.
+Pass to any subsequence with $x_s\to x$, $y_s\to y$.
+Fix $b\in B(0,3)\setminus M$. Eventually
+$h_s=\log(12/|\Phi_s-b|)$ is positive and harmonic on $U_s$.
+Harnack's inequality gives
+\begin{equation}\label{eq:pairharnack}
+ \log\frac{12}{|y_s-b|}\ge e^{-L}\log\frac{12}{|x_s-b|}.
+\end{equation}
+Indeed on the covering disc based at $u_s$ the lower
+Harnack factor at radius $r$ is $(1-r)/(1+r)$, the exponential
+of minus the distance from zero. Take the infimum of the
+distances to lifts of $v_s$. First let $s\to\infty$ for this
+fixed $b$. Then let $b\to x$ from outside $M$, possible since
+$x\in\partial M$. The right side diverges, so $y=x$.
+Compactness proves the assertion.
 \end{proof}
 
 \subsection{A direct test for local connectivity}\label{ssec:directtest}
@@ -168,7 +169,11 @@ $M\setminus N$ is covered by the open side outside the closed
 parabolic wake of $N$ and the open Misiurewicz wakes deleted
 inside it. Each of these open sides misses $N$ and its boundary
 meets $M$ only at its landing point. In particular its closure
-misses $c$. Choose finitely many of the sides covering the compact
+misses $c$. Also $\partial N\subset\partial M$: a disc in
+$\operatorname{int}M$ meeting $N$ misses the boundary of
+every such side, since the rays are exterior and their landing
+points are in $\partial M$. The disc therefore lies in $N$.
+Choose finitely many of the sides covering the compact
 set $M\setminus U$.
 
 Delete these finitely many \emph{open} sides one at a time,
