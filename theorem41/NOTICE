@@ -1,0 +1,13 @@
+theorem41
+Copyright (c) 2027 Kirill Kondrashov, MIT License (../LICENSE).
+
+`Theorem41/Inputs.lean` contains code adapted from mandelbrot-mlc by Kaarel Kurik,
+https://github.com/KaarelKurik/mandelbrot-mlc, commit 771506228137ae50064b4b6cfd1c060eb10723b5,
+licensed under the Apache License, Version 2.0 (LICENSE-Apache-2.0.txt). Changes:
+
+* `recordInputs'`, from `lean/MLC/WrA.lean` (`recordInputsW`): the conclusion keeps the multiplier
+  charts and multipliers that the original hides behind existential quantifiers;
+* `data`, from `lean/MLC/BdG.lean` (`sizes₁` and `primitive_sizes₁`): the conclusion keeps the test
+  domains, the charts and the facts on the nest instead of the size bounds.
+
+The library itself is a Lake dependency, pinned in `lakefile.toml`, and is not copied.

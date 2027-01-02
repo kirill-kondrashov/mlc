@@ -11,6 +11,17 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
+# Tau Ceti: the general complex analysis and topology used by our argument.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# The two-point criterion of the preprint (Mathlib only).
+[[require]]
+name = "mlc_two_point"
+path = "../palomar"
+
 # K. Kurik, "The Mandelbrot set is locally connected, in Lean 4", Apache-2.0.
 # Source of the cited inputs of Theorem 4.1 (see README.md).
 [[require]]
