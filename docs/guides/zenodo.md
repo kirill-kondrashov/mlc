@@ -18,10 +18,9 @@ Zenodo has no official upload CLI; `scripts/zenodo_deposit.py` uses its document
 
 ## 1. Merge
 
-Version 180 was merged into `main` by a squash merge on 2027-01-01, following
-`scripts/repo_ref.py`; the links of the README, the report and the proof graph point to `main`.
-Version 183 is on the branch `two-point-formalization` and is merged only on the owner's command,
-in the same way.
+Merges into `main` are squash merges made by hand on the owner's command, following
+`scripts/repo_ref.py`; the links of the README, the report and the preprint point to `main`.
+Version 180 was merged on 2027-01-01, version 183 on 2027-01-02 (`72a661cd`).
 
 ## 2. Zenodo
 
@@ -30,27 +29,30 @@ Published records, all under the concept DOI [10.5281/zenodo.25873871](https://d
 
 * version 180: record 25873872, [doi:10.5281/zenodo.25873872](https://doi.org/10.5281/zenodo.25873872), published 2027-01-01;
 * version 181 (running head equal to the title): record 25874016, [doi:10.5281/zenodo.25874016](https://doi.org/10.5281/zenodo.25874016);
-* version 182 (Theorem 4.1 verified in Lean): record 25882618, [doi:10.5281/zenodo.25882618](https://doi.org/10.5281/zenodo.25882618).
+* version 182 (Theorem 4.1 verified in Lean): record 25882618, [doi:10.5281/zenodo.25882618](https://doi.org/10.5281/zenodo.25882618);
+* version 183 (two-point proof in Part 1): record 25894743, [doi:10.5281/zenodo.25894743](https://doi.org/10.5281/zenodo.25894743), published 2027-01-02 from `72a661cd`.
 
-Steps for version 183 (`newversion` keeps the concept DOI and replaces the files):
+Steps for a later version (`newversion` keeps the concept DOI and replaces the files; give it the
+latest record):
 
-1. On a clean `main`, rebuild the paper (`cd docs/independent && pdflatex main && pdflatex main && pdflatex main`)
-   and check offline, without a token:
+1. Merge first. On a clean, pushed `main`, rebuild the paper
+   (`cd docs/independent && pdflatex main && pdflatex main && pdflatex main`), commit it, check that
+   the links of the PDF open, and check offline, without a token:
    ```sh
    python3 scripts/zenodo_deposit.py check
    ```
-   It prints the metadata and builds `build/mlc-v183-sources.tar.gz` by `git archive HEAD`
+   It prints the metadata and builds `build/mlc-v<version>-sources.tar.gz` by `git archive HEAD`
    (the TeX sources of the preprint and the Lean projects `palomar/` and `theorem41/`). The version
    is read from the `\date` of `main.tex`.
 2. **(owner)** Review the metadata in the script: title, creator (add an ORCID or affiliation
    if wanted), licence CC BY 4.0 (`METADATA["license"]`), description, acknowledgements.
 3. Make the draft of the new version:
    ```sh
-   python3 scripts/zenodo_deposit.py newversion 25882618   # prints the draft URL, ID and reserved DOI
-   python3 scripts/zenodo_deposit.py upload <ID> docs/independent/main.pdf build/mlc-v183-sources.tar.gz
+   python3 scripts/zenodo_deposit.py newversion 25894743   # prints the draft URL, ID and reserved DOI
+   python3 scripts/zenodo_deposit.py upload <ID> docs/independent/main.pdf build/mlc-v<version>-sources.tar.gz
    ```
 4. **(owner)** Publish (permanent): `python3 scripts/zenodo_deposit.py publish <ID>`.
-5. Add the DOI to `README.md` and to the `id` of the source in `palomar/formalization.yaml`.
+5. Record the new record here. `README.md` and `palomar/formalization.yaml` use the concept DOI.
 
 ## 3. Palomar (deferred)
 
