@@ -12,7 +12,7 @@ questions with their status. This script validates the file and writes
     the programme that are closed, and
   * the table of the questions grouped by area.
 
-    python3 scripts/programme_questions.py --tex docs/mlc_progress_programme.tex
+    python3 scripts/programme_questions.py --tex docs/report/generated/programme.tex
     python3 scripts/programme_questions.py --check
 
 The report updates when the file changes: a question moves from `posed` to `answered` when the

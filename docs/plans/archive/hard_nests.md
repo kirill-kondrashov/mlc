@@ -93,7 +93,7 @@ multiplier of the cycle of period `n` in a disc of radius `n log 2 / q`. This is
 * A copy is a full continuum, so its K-theory is that of a point, for every copy. A homeomorphism of the plane that fixes the main component changes `diam/r` to any value `≥` its own, so no bound follows from the topology of the copy.
 * What topology gives: along a loop around the copy the value `f_c^p(0)` turns once around `0`. This is why the copy is full and has one center.
 * **The extra dimension is the height** of the annulus around the copy in the coordinate `log f_c^p(0)`. Measured on 250 primitive copies of the periods 3 to 9, the deviation of `diam/r` from its value for `M` (4.99) is at most 1.13, 0.35, 0.14, 0.01 for heights in `[1,2]`, `[2,3]`, `[3,5]`, `> 5`.
-  Double precision, a crude height; evidence only. See [`../../archive/ns_gap.pdf`](../../archive/ns_gap.pdf), pages 5 to 7.
+  Double precision, a crude height; evidence only. See [`../../archive/necklace_gap.pdf`](../../archive/necklace_gap.pdf), pages 5 to 7.
 
 ## 6. Rings: a second form of the open statement, not a weaker one
 

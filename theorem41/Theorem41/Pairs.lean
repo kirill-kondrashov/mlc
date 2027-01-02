@@ -7,7 +7,7 @@ public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Triangle
 public import TauCeti.Analysis.Complex.Conformal.Moebius
 
-/-! # The two pairs of Section 3 and criterion (3.4)
+/-! # The two pairs of Section 3 and criterion (3.5)
 
 * `tendsto_diam_primitive` (Section 3.2): a cover of `∂M` by finitely many neighbourhoods on which
   the tunings move points a bounded hyperbolic distance, independent of the level, gives by the
@@ -224,7 +224,7 @@ structure IsRiemannMap (ω : ℂ → ℂ) (H : Set ℂ) (a : ℂ) : Prop where
   image : ω '' ball 0 1 = H
   zero : ω 0 = a
 
-/-- **Primitive copies shrink** (Section 3.2 and criterion (3.4)). The copies `τ i '' M` lie in
+/-- **Primitive copies shrink** (Section 3.2 and criterion (3.5)). The copies `τ i '' M` lie in
 domains `Ω i` of `{‖B_{p i}‖ ≤ L}` with `p i → ∞`, and near each point of `∂M` all tunings move
 points a hyperbolic distance in `Ω i` bounded independently of `i`. -/
 theorem tendsto_diam_primitive (hMc : IsPreconnected Mset) {ι : Type*} {l : Filter ι}
@@ -397,7 +397,7 @@ lemma four_pow_le_norm_deriv {c z : ℂ} {n : ℕ} (hn : 1 ≤ n) (h : (quad c)^
       exact mul_le_mul (by linarith [big k]) ih (by positivity) (by positivity)
   exact key n
 
-/-- **Satellite copies shrink** (Section 3.3 and criterion (3.4)). The copy `N i` is covered by the
+/-- **Satellite copies shrink** (Section 3.3 and criterion (3.5)). The copy `N i` is covered by the
 half disc of a chart `Ψ i` whose values are parameters with an orbit of period dividing `n i` and
 multiplier below `e ^ (β i)`, where `n i → ∞` and `β i = o(n i)`. -/
 theorem tendsto_diam_satellite {ι : Type*} {l : Filter ι} (n : ι → ℕ) (hn : Tendsto n l atTop)

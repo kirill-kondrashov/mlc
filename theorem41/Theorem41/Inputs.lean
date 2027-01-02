@@ -127,7 +127,7 @@ section RecordData
 
 open MLC.SatFam MLC.SatRoot MLC.FinOrb
 
-/-- [Jas26b, Section 22]: the data at a large record with small positive rotation number, for
+/-- [JasS, Section 22]: the data at a large record with small positive rotation number, for
 the given charts `ψ` and multipliers `μ`. -/
 def RecordData (T : TuningData) (rot : T.P → ℝ) (θ : ℝ) (ψ : List T.P → ℂ → ℂ)
     (μ : List T.P → T.P → ℂ → ℂ) (Φ : ℂ → ℂ) : Prop :=

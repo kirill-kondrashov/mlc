@@ -1,6 +1,6 @@
 # Retrospective
 
-What this project was, how near it came, and why it turned away. The dates are those of the commits and of [`ROADMAP.md`](../ROADMAP.md). The records of the working sessions before 22 December 2026 are not
+What this project was, how near it came, and why it turned away. The dates are those of the commits and of [`ROADMAP.md`](../../ROADMAP.md). The records of the working sessions before 22 December 2026 are not
 kept, so for the decisions of 30 November and 12 December the roadmap is the only witness.
 
 ## What it was for
@@ -19,14 +19,14 @@ The aim was a proof in Lean 4 that the Mandelbrot set M is locally connected (ML
 
 ## How near we were
 
-On 30 November the repository had, in one file ([`CopyChains.lean`](../Mlc/Research/CopyChains.lean)) and one paragraph of the roadmap:
+On 30 November the repository had, in one file ([`CopyChains.lean`](../../Mlc/Research/CopyChains.lean)) and one paragraph of the roadmap:
 
 * the statement: every nest of little copies of M shrinks to a point;
 * the remark that it is equivalent to MLC, with the right idea for the direction from MLC: "the tuned angles of a window of period p lie within 2⁻ᵖ of the two root angles";
 * the area argument: if the area of the main component is comparable to the square of the diameter of the copy, only finitely many copies are large, and nests shrink.
 
 **What was original.** The necklace itself, and the decision to work with it. The copies of M are beads, enumerated by period and ordered by angle along the boundary of M; along every nest the centers converge. On this object the owner's line had, by 10
-December, the figure Z of the limit points, its symmetries, the shrinking of fast and of generic words, and a law of zero or one (statements N0 to N6 in the [report](mlc_progress.pdf)). This is not in the survey.
+December, the figure Z of the limit points, its symmetries, the shrinking of fast and of generic words, and a law of zero or one (statements N0 to N6 in the [report](../report/progress.pdf)). This is not in the survey.
 
 **What was known.** That the shrinking of all nests is equivalent to MLC (Yoccoz's reduction), and the comparison of sizes: Conjecture 1.2 of [Dudko's survey](https://arxiv.org/abs/2512.24171), on arXiv since 30 December 2025, says that the
 diameter of a copy is comparable to that of its main component, and derives MLC by adding areas. Our notes used it from the start, and Jaswal cites it. We found no reference to this repository in Jaswal's preprints.
@@ -55,7 +55,7 @@ followed gave no bound of the kind that the problems ask for.
 
 **Who decided.** The necklace was the owner's line, and the assistant led the work away from it. This follows from the documents:
 
-* [`scripts/necklace.py`](../scripts/necklace.py) of 2 December starts from the statement in its first words, "traverse the boundary of M, record the little copies met, and take the limits of the sequences of their centers"; the work was to make it precise.
+* [`scripts/necklace.py`](../../scripts/necklace.py) of 2 December starts from the statement in its first words, "traverse the boundary of M, record the little copies met, and take the limits of the sequences of their centers"; the work was to make it precise.
 * The verdict "no shortcut" and the switch to Problems 4.3 and 4.4 are in the words of the AI assistant that wrote the roadmap. The assistant is a co-author of the commit of the switch, `9b690771`.
 
 <u>**The advice was wrong.**</u>

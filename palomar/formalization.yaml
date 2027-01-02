@@ -2,13 +2,13 @@ version: v0.4
 project:
   name: Two-point criterion for shrinking of Mandelbrot parameter nests
   description: A Lean 4 formalization of the analytic core of the working paper "Local connectivity
-    of the Mandelbrot set by comparing two parameters" (K. Kondrashov, version 180). It proves Harnack's
-    inequality on the unit disc, the one-pair lemma (Lemma 2.3) for holomorphic maps of the unit disc
-    into B(0,8) that eventually omit each fixed point outside a set M, the two-point criterion (3.4) for
-    the shrinking of nested sets, the properties of the primitive test domains {|B_p| < 4^p} of Section
-    3.2, and the criterion for the Mandelbrot set with these domains. The local connectivity of the
-    Mandelbrot set itself is not formalized and is not claimed by these statements; in the paper it
-    follows from the criterion together with cited inputs listed under fidelity.divergences.
+    of the Mandelbrot set by comparing two parameters, and prospective routes" (K. Kondrashov, version
+    183). It proves Harnack's inequality on the unit disc, the one-pair lemma (Lemma 2.3) for holomorphic
+    maps of the unit disc into B(0,8) that eventually omit each fixed point outside a set M, the
+    two-point criterion (3.5) for the shrinking of nested sets, the properties of the primitive test
+    domains {|B_p| < 4^p} of Section 3.2, and the criterion for the Mandelbrot set with these domains.
+    The local connectivity of the Mandelbrot set itself is not formalized in this project and is not
+    claimed by these statements; the project theorem41 of the same repository proves it.
   authors:
   - Kirill Kondrashov
   license: MIT
@@ -24,15 +24,15 @@ classification:
   - 30C80
   - 68V20
 sources:
-- title: Local connectivity of the Mandelbrot set by comparing two parameters
+- title: Local connectivity of the Mandelbrot set by comparing two parameters, and prospective routes
   authors:
   - Kirill Kondrashov
   type: paper
   relationship: formalizes
-  id: https://doi.org/10.5281/zenodo.25873872
+  id: https://doi.org/10.5281/zenodo.25873871
   location: https://github.com/kirill-kondrashov/mlc/tree/main/docs/independent
-  note: 'Working paper, version 180, not refereed. Lemma 2.3 (one pair), Section 3.2 (primitive test
-    domains) and Section 3.4, criterion (3.4). The Lean statements are on the unit disc.'
+  note: 'Working paper, version 183, not refereed. Lemma 2.3 (one pair), Section 3.2 (primitive test
+    domains) and Section 3.4, criterion (3.5). The Lean statements are on the unit disc.'
 - title: Harnack's inequality for positive harmonic functions
   type: folklore
   relationship: background
@@ -43,7 +43,8 @@ sources:
   type: paper
   relationship: background
   location: Topological methods in modern mathematics, Publish or Perish, 1993, 467-511.
-  note: Yoccoz puzzle, used by the paper together with the criterion; not formalized here.
+  note: Theorem of Yoccoz, used by the paper together with the criterion; not formalized in this
+    project.
 - title: MLC at Feigenbaum points
   authors:
   - D. Dudko
@@ -51,7 +52,7 @@ sources:
   type: paper
   relationship: background
   id: https://arxiv.org/abs/2309.02107
-  note: Infinitely renormalizable case in the paper; not formalized here.
+  note: Infinitely renormalizable case in the paper; not formalized in this project.
 status:
   scope: Harnack's inequality on the unit disc, the one-pair lemma and the two-point criterion for maps
     of the unit disc, the properties of the primitive test domains, and the criterion for the Mandelbrot
@@ -70,8 +71,8 @@ automation:
     framework: GitHub Copilot CLI
     tool_setup: Lean statements, proofs, packaging and documentation, directed by the author, with
       Mathlib search before proving.
-  notes: The mathematics of the paper is the author's work with AI assistance disclosed in its appendix
-    "Proof status and scope of review".
+  notes: The mathematics of the paper is the author's work with AI assistance disclosed in its section
+    "The Lean proof".
 fidelity:
   divergences:
   - The paper states Lemma 2.3 on hyperbolic plane domains U_s. The Lean statement is on the unit disc;
@@ -80,14 +81,15 @@ fidelity:
     log((1 + |v|) / (1 - |v|)).
   - The Lean one-pair lemma needs only g 0 in the frontier of M; the paper's hypothesis y_s in M is
     not used. The lemma is stated along an arbitrary filter.
-  - In criterion (3.4) the paper derives x_j in the boundary of N_j inside the boundary of M from a wake
+  - In criterion (3.5) the paper derives x_j in the boundary of N_j inside the boundary of M from a wake
     argument (Lemma 2.4 of the paper); the Lean criterion takes g j 0 in the frontier of M as a hypothesis.
   - The test domain in the paper is the component of {|B_p| < 4^p} containing M; the Lean statements
     concern the whole sublevel set, which contains that component.
   - The Mandelbrot set is defined as the set of parameters with bounded critical orbit.
-  - Not formalized - the chart comparisons of Section 3.1 of the paper, the existence of the pairs in
-    (3.4), the satellite test domains, the Yoccoz puzzle and the Dudko-Lyubich theorem, which the paper
-    combines with the criterion to prove local connectivity.
+  - Not formalized in this project - the comparisons of Section 3.1 of the paper, the existence of the
+    pairs in (3.5), the satellite test domains, the theorem of Yoccoz and the Dudko-Lyubich theorem,
+    which the paper combines with the criterion to prove local connectivity. The project theorem41 of
+    the same repository formalizes the pairs and the satellite test domains and proves Theorem 4.1.
 review:
   status: unreviewed
   notes: The statements in Challenge.lean have not yet been reviewed by a person other than the author.
@@ -102,7 +104,7 @@ alignment:
     lean: TwoPointCriterion.one_pair
     module: Solution
     status: proved
-  - source: Section 3.4, criterion (3.4), for an arbitrary set M
+  - source: Section 3.4, criterion (3.5), for an arbitrary set M
     lean: TwoPointCriterion.two_point
     module: Solution
     status: proved
@@ -118,7 +120,7 @@ alignment:
     lean: TwoPointCriterion.eventually_not_mem_testDomain
     module: Solution
     status: proved
-  - source: Section 3.4, criterion (3.4) for the Mandelbrot set with the primitive test domains
+  - source: Section 3.4, criterion (3.5) for the Mandelbrot set with the primitive test domains
     lean: TwoPointCriterion.two_point_mandelbrot
     module: Solution
     status: proved

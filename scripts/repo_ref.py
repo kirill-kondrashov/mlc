@@ -3,7 +3,7 @@
 
 The report links its statements to lines of the sources. While the work is on a branch the links
 point to a commit of the branch (a permalink, so that the line numbers stay valid when the branch
-moves on); on `main` they point to `main`. `docs/mlc_progress_ref.tex`, which the report inputs,
+moves on); on `main` they point to `main`. `docs/report/ref.tex`, which the report inputs,
 holds the reference, and it is tracked, so that the report compiles without a generation step and
 the hook can check it.
 
@@ -12,8 +12,8 @@ the hook can check it.
     python3 scripts/repo_ref.py --check      # the hook: on main the reference has to be main
 
 Procedure of a merge to `main` (squash merge made by hand): after `git merge --squash`, run
-`make report-pdf` on `main` (the reference becomes `main`), stage `docs/mlc_progress_ref.tex` and
-`docs/mlc_progress.pdf`, commit and push. The hook refuses a commit on `main` whose reference is a
+`make report-pdf` on `main` (the reference becomes `main`), stage `docs/report/ref.tex` and
+`docs/report/progress.pdf`, commit and push. The hook refuses a commit on `main` whose reference is a
 commit.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ import sys
 
 REPO = "kirill-kondrashov/mlc"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REF_FILE = os.path.join(ROOT, "docs", "mlc_progress_ref.tex")
+REF_FILE = os.path.join(ROOT, "docs", "report", "ref.tex")
 LINKED = ("Mlc", "Yoccoz", "check_axioms.lean", "Mlc.lean")  # sources that the report links to
 
 
@@ -60,11 +60,11 @@ def read_ref(path: str = REF_FILE) -> str | None:
 def check(ref: str | None, branch: str, commit_exists) -> list[str]:
     """The problems of the reference for the commit on `branch`."""
     if ref is None:
-        return ["docs/mlc_progress_ref.tex is missing or has no \\repoRef; run scripts/repo_ref.py"]
+        return ["docs/report/ref.tex is missing or has no \\repoRef; run scripts/repo_ref.py"]
     if branch == "main" and ref != "main":
         return [f"the report links point to {ref[:10]} on the branch main; rebuild the report "
                 "(make report-pdf, which sets the reference main) and stage "
-                "docs/mlc_progress_ref.tex and docs/mlc_progress.pdf"]
+                "docs/report/ref.tex and docs/report/progress.pdf"]
     if ref != "main" and not commit_exists(ref):
         return [f"the report links point to {ref[:10]}, which is not a commit of this repository"]
     return []

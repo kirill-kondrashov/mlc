@@ -25,17 +25,20 @@ $c$ is neither parabolic nor Misiurewicz (strictly preperiodic
 critical point).
 
 \begin{lemma}[Levels and periods, \stP{} using \stD{} inputs]\label{lem:classicallevels}
-For infinitely renormalizable $f_c$, all the proper copies
-through $c$ form a sequence $M_0=M\supsetneq M_1\supsetneq
-M_2\supsetneq\cdots$ after the initial $M_0$. Their periods
-$P_1<P_2<\cdots$ are exactly the successive simple renormalization
-periods greater than one. With $P_0=1$, each $M_j$ is obtained
-from $M_{j-1}$ by one maximal tuning of period $q_j=P_j/P_{j-1}\ge2$.
+For infinitely renormalizable $f_c$, the classical copies through
+$c$ form a strictly decreasing sequence
+$M=M_0\supsetneq M_1\supsetneq M_2\supsetneq\cdots$, the
+\emph{levels}. The periods $P_1<P_2<\cdots$ of $M_1,M_2,\dots$
+are exactly the successive simple renormalization periods greater
+than one. With $P_0=1$, each $M_j$ is obtained from $M_{j-1}$ by
+one maximal tuning of period $q_j=P_j/P_{j-1}\ge2$, the
+\emph{relative period}; $P_j$ is the \emph{absolute period}.
 \end{lemma}
 \begin{proof}
 A maximal copy is a proper copy in no larger proper copy.
 Maximal copies are disjoint and every proper copy factors into
-finitely many maximal tunings \cite[\S5.1, (5.1)]{Lyu99}.
+finitely many maximal tunings \cite[\S5.1, (5.1)]{Lyu99}, its
+\emph{word}.
 Tunings compose \cite[Theorem 8.2]{Mil00}. For two such
 factorizations through $c$ the first factors agree by
 disjointness. Apply their common inverse and repeat until one
@@ -67,9 +70,10 @@ Write $e(t)=e^{2\pi it}$. Let $t\in(-1/2,1/2]$ be rational
 with reduced denominator $q\ge2$. Denote by $T_t$ the tuning
 of the component attached to the main cardioid at multiplier
 $e(t)$. Its period is $q$ \cite[Remark 6.4]{Mil00}.
-A \emph{satellite nest} is a sequence of nested copies in
-which every step attaches the child's main component to the
-preceding main component at such a multiplier.
+A \emph{satellite nest} is a sequence of nested copies in which
+the main component of each copy is attached to that of the
+preceding one at such a multiplier. Of two consecutive levels the
+earlier is the \emph{parent} and the later the \emph{child}.
 
 \begin{lemma}[The immediate parent, \stP{} using \stD{} inputs]\label{lem:attachment}
 In the sequence of Lemma~\ref{lem:classicallevels}, write $H_j$
@@ -114,9 +118,10 @@ word for $j=1$. Cancelling the fixed prefix through $a$
 leaves $N_i=T_{t_{a+1}}\circ\cdots\circ T_{t_{a+i}}(M)$.
 \end{proof}
 
-In a satellite nest from $M$ we restart the indices at one.
-A \emph{record} is $j\ge2$ with $q_j>\max_{1\le i<j}q_i$.
-Records are taken only after choosing the plane of the nest.
+In a satellite nest from $M$ we restart the indices at one. The
+main component of the parent is the \emph{parent component}. A
+\emph{record} is $j\ge2$ with $q_j>\max_{1\le i<j}q_i$. Records
+are taken only after choosing the plane of the nest.
 
 \subsection{Comparing two parameters}\label{ssec:pair}
 We use the hyperbolic distance of curvature $-1$. Recall that
@@ -130,7 +135,7 @@ $b\notin M$ is omitted by $\Phi_s$ for all sufficiently large
 $s$, with the threshold allowed to depend on $b$. If
 \[
  x_s=\Phi_s(u_s)\in\partial M,\qquad
- y_s=\Phi_s(v_s)\in M,\qquad \dist_{U_s}(u_s,v_s)\le L
+ y_s=\Phi_s(v_s),\qquad \dist_{U_s}(u_s,v_s)\le L
 \]
 with $L$ independent of $s$, then $|x_s-y_s|\to0$.
 \end{lemma}
@@ -145,13 +150,23 @@ Harnack's inequality gives
 Indeed on the covering disc based at $u_s$ the lower
 Harnack factor at radius $r$ is $(1-r)/(1+r)$, the exponential
 of minus the distance from zero. Take the infimum of the
-distances to lifts of $v_s$. On the unit disc this estimate and
-the lemma are formalized (\stL, Appendix~\ref{app:lean}).
+distances to lifts of $v_s$. The Lean proof uses the case
+$U_s=\Dd$, which Section~\ref{sec:pair} applies
+(\stL, Section~\ref{sec:lean}).
 First let $s\to\infty$ for this
 fixed $b$. Then let $b\to x$ from outside $M$, possible since
 $x\in\partial M$. The right side diverges, so $y=x$.
 Compactness proves the assertion.
 \end{proof}
+
+\paragraph{Another proof}
+The convergence also follows from the theorems of Montel and
+Hurwitz. A limit $g$ of the maps lifted to $\Dd$ has
+$g(0)=x\in\partial M$ and omits every $b\notin M$, so it is
+constant by the open mapping theorem. Harnack's inequality gives
+the explicit estimate~\eqref{eq:pairharnack}. The content of
+Theorem~\ref{thm:direct} is in the choice of the domains and of
+the pairs.
 
 \subsection{A direct test for local connectivity}\label{ssec:directtest}
 We give the finite separation step of
@@ -161,8 +176,9 @@ outside the parabolic wake.
 \begin{lemma}[Small classical copies at one point, \stP{} using \stD{} inputs]\label{lem:wakebasis}
 Let $c\in M$ be neither parabolic nor Misiurewicz. If $c$
 belongs to classical copies of arbitrarily small diameter, then
-every relative neighbourhood of $c$ in $M$ contains a connected
-relative neighbourhood of $c$.
+every relative neighborhood of $c$ in $M$ contains a connected
+relative neighborhood of $c$. Moreover
+$\partial N\subset\partial M$ for every classical copy $N$.
 \end{lemma}
 \begin{proof}
 Given a relatively open $U\ni c$, take a proper classical copy
@@ -189,8 +205,8 @@ it lies in the relative interior of $X\setminus V$. This
 contradicts connectedness of $X$.
 
 The final remainder lies in $U$ and contains the relative
-neighbourhood of $c$ obtained by avoiding the finitely many
-closures. Thus it is itself a connected neighbourhood in $M$.
+neighborhood of $c$ obtained by avoiding the finitely many
+closures. Thus it is itself a connected neighborhood in $M$.
 \end{proof}
 
 \begin{lemma}[One change of parameter plane, \stP{} using \stD{} inputs]\label{lem:fixedprefix}

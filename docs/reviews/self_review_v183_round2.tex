@@ -1,0 +1,86 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xurl}
+\usepackage[colorlinks=true]{hyperref}
+\title{Second referee report on\\ \emph{Local connectivity of the
+Mandelbrot set by comparing two parameters, and prospective routes},\\
+working paper, version 183}
+\author{Self-check by the author with GitHub Copilot}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+This is the second round of the three passes of J.~Shallit's talk of
+December 22, 2026, on the revised text. It covers Part~I, the parts of
+Part~II that refer to the main theorem, and the layout of the PDF. It is
+not an independent review. Numbers refer to the revised text.
+
+\section{Mistakes in claims or reasoning}
+Findings. All are addressed.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Numbering.} A numbered remark after Lemma~2.3 moved
+Lemmas 2.4 and 2.5 to 2.5 and 2.6, while the Lean docstrings, READMEs
+and \texttt{formalization.yaml} cite 2.4 and 2.5. \emph{Fixed}: the
+remark is an unnumbered paragraph.
+\item \textbf{Yoccoz's theorem.} The text cited [Hub93, Theorems I.B and
+III]. Theorem I.B is Yoccoz's inequality; Theorem III gives local
+connectivity at every parameter that is not infinitely renormalizable.
+\emph{Now cited as Theorem III}, checked in Hubbard's text.
+\item \textbf{Bounded relative periods.} Kurik's library reports an
+example which, as he reads the definitions, contradicts Lemma~2.2 of
+[DL23]. In arXiv:2309.02107 that lemma is used in the proof of their
+Theorem~4.1, which enters Theorem~A and hence Theorem~B, on which the
+paper proof relies. The Lean proof uses Kurik's different argument and
+is unaffected. We have not checked the example. \emph{Stated in \S4}.
+\item \textbf{\S5.1.} The formulation of the theorem was credited to
+[JasP]; it is that of [Jas26]. \emph{Fixed}.
+\item \textbf{\S5.3 and the AI disclosure.} Jargon (``wiring'', ``record''
+for a Lean structure), a vague sentence on what a referee must read, and
+``prove them again'' for a derivation that follows Jaswal's method.
+\emph{Fixed}.
+\item \textbf{Part II, ``About this part''.} It said that the two
+conditions on rings remain to be proved. The library does not prove
+them; by Theorem~4.1 they hold. \emph{Fixed}.
+\item \textbf{Undefined terms.} ``Word'' in Lemma~2.1 and ``child'' in
+\S2.2 were used before their definitions. \emph{Fixed}.
+\item \textbf{Rechecked without finding a gap:} Lemma~2.3 and its variant
+by normal families; $V_j\subset B(0,8)$ for the test domains (3.4); the
+recentering in \S\S3.2 and 3.3 with the bound $\log 9$; the inclusions
+of the chart in \S3.3.
+\end{enumerate}
+Cited statements compared with the texts: [Mil00, Theorems 1.2, 6.5 and
+8.2, Lemma 6.3, Remark 6.4], [Lyu99, \S\S5.1--5.2], [SchR, Theorem 5.4],
+[CS, \S4.4] and [DL23, \S2.2]. The numbers of [McM94, Theorems 8.1 and
+8.4] agree with their use in other works; the book was not consulted.
+
+\section{Novelty and importance}
+Checked again on January 2, 2027. Jaswal's preprints on Zenodo have no
+versions newer than those recorded in the bibliography, and Kurik's
+repository is at the pinned commit 77150622. A web search found no
+two-point criterion of this kind; the search was short.
+
+Kurik's library at that commit also proves exponential shrinking along
+nests of primitive tunings, with absolute constants, and along nests of
+bounded relative periods. In those cases it says more than our criterion,
+which gives no rate. \emph{Added to \S1.4}. What remains of the
+contribution is a short last step that treats every nest with infinitely
+many primitive levels and every satellite nest with unbounded relative
+periods in the same way, and its formalization. Importance remains
+\textbf{modest}.
+
+\section{Presentation}
+\begin{itemize}[leftmargin=*]
+\item Part~I was reread in the built PDF. Headings run into the text no
+longer end in two periods.
+\item A table of Appendix~XXXV moved to the next page and left a page
+78\% full. \emph{The table may now break}. All 314 pages are at least
+80\% full; there are no overfull boxes and no undefined or repeated
+labels.
+\end{itemize}
+
+\section*{Open points before a journal submission}
+Independent review by a specialist, including the report on [DL23,
+Lemma~2.2]; a human check of the statements in the two
+\texttt{Challenge} files; the status of Jaswal's and Kurik's work; an
+ORCID for the Zenodo record.
+\end{document}

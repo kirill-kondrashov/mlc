@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""docs/ns_links.pdf: the two links of the necklace statement to Jaswal's estimates of the size of the copies (thirteen pages, in Russian).
+"""docs/necklace/links.pdf: the two links of the necklace statement to Jaswal's estimates of the size of the copies (thirteen pages, in Russian).
 
-    python3 scripts/ns_links_figure.py docs/necklace/gap_ratios.json docs/ns_links.pdf
+    python3 scripts/ns_links_figure.py docs/necklace/gap_ratios.json docs/necklace/links.pdf
 
 Page 1: what is left, as one statement (CoreLink in MlcUnconditional/Links.lean). Page 2: which nests need which estimate. Page 3: the estimate for primitive copies. Page 4: the estimate for satellite copies at records.
 Pages 5 and 6: the objects of the inequality in dimensions 2 and 3. Page 7: the deepest statement behind the first link (Height.Theorem31 of the external project).

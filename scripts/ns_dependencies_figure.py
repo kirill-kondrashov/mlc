@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""docs/ns_dependencies.pdf: on what the theorems of the necklace line still depend (three pages, in Russian).
+"""docs/necklace/dependencies.pdf: on what the theorems of the necklace line still depend (three pages, in Russian).
 
     lake env lean --run scripts/proof_size.lean NAMES > sizes.txt
-    python3 scripts/ns_dependencies_figure.py sizes.txt docs/ns_dependencies.pdf
+    python3 scripts/ns_dependencies_figure.py sizes.txt docs/necklace/dependencies.pdf
 
 NAMES are the keys of ROWS below, with the prefix MLC. The paths of page 3 are from scripts/proof_path.lean."""
 import sys

@@ -6,10 +6,16 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\usepackage{needspace}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\DeclareUnicodeCharacter{2102}{\makebox[0.525em][c]{\ensuremath{\mathbb{C}}}}
+\DeclareUnicodeCharacter{2115}{\makebox[0.525em][c]{\ensuremath{\mathbb{N}}}}
+\newcommand{\ghfile}[2]{\href{https://github.com/kirill-kondrashov/mlc/blob/main/#1}{\texttt{#2}}}
 \hypersetup{
-  pdftitle={Local connectivity of the Mandelbrot set by comparing two parameters},
+  pdftitle={Local connectivity of the Mandelbrot set by comparing two parameters, and prospective routes},
   pdfauthor={Kirill Kondrashov},
-  pdfsubject={Working paper, version 182. Towards a second, independent proof of local connectivity.}}
+  pdfsubject={Working paper, version 183. A two-point proof of local connectivity, verified in Lean.}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -37,7 +43,9 @@
 \newcommand{\Dd}{\mathbb{D}}
 \newcommand{\W}{\mathcal{W}}
 \newcommand{\Hm}{\mathcal{H}^1}
-\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\DeclareUrlCommand\leanpath{\urlstyle{tt}%
+  \def\UrlBreaks{\do\_\do\.}\def\UrlBigBreaks{}\def\UrlNoBreaks{}}
+\newcommand{\lean}[1]{{\small\leanpath{#1}}}
 \newcommand{\stL}{\textup{[L]}}
 \newcommand{\stP}{\textup{[P]}}
 \newcommand{\stD}{\textup{[D]}}
@@ -46,41 +54,47 @@
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
 \begin{document}
-\title{Local connectivity of the Mandelbrot set by comparing two parameters}
+\title[Local connectivity of the Mandelbrot set by comparing two parameters]{Local connectivity of the Mandelbrot set by comparing two parameters, and prospective routes}
 \author{Kirill Kondrashov}
-\date{Working paper, version 182, January 1, 2027}
+\date{Working paper, version 183, January 2, 2027}
 \subjclass[2020]{Primary 37F46; Secondary 37F25, 30C62, 68V20}
 \keywords{Mandelbrot set, local connectivity, renormalization, tuning, hyperbolic distance}
 \begin{abstract}
-We deduce local connectivity of the Mandelbrot set (MLC) from
-a two-point criterion. It avoids comparing the diameter of a
-classical copy with a conformal radius. At each of infinitely
-many levels of a nest, one pair suffices. One point lies on
-the boundary of the copy. The pair spans a fixed fraction of
-its diameter and stays at bounded hyperbolic distance in a
-specified parameter domain. Harnack's inequality then gives
-shrinking without a rate.
-The only input from Manvir Jaswal in Theorem~\ref{thm:direct}
-is his primitive tuning comparison. For satellite records we
-derive the comparison in Section~\ref{ssec:chartinputs} from
-Appendices~\ref{sec:satellite}--\ref{sec:barrier}, following his
-strategy. The Lean verification of Theorem~\ref{thm:direct} is
-complete, in Jaswal's formulation and with the standard axioms. The formal
-proof follows its case analysis and takes the cited inputs and
-the shrinking of the levels from Kurik's Lean library.
-Independent review remains incomplete.
+We deduce local connectivity of the Mandelbrot set (MLC) from a
+two-point criterion. At each of infinitely many levels of a
+nest of small copies one pair of parameters suffices: one point
+lies on the boundary of the copy, and the pair spans a fixed
+fraction of its diameter and stays at bounded hyperbolic distance
+in an explicit test domain. Harnack's inequality then gives
+shrinking without a rate, and no comparison of a diameter with a
+conformal radius is needed. Manvir Jaswal has announced a proof of
+MLC in preprints that have not been refereed, and Kaarel Kurik
+has published a Lean proof that follows them. Our argument keeps
+two of Jaswal's comparisons, for primitive tunings and for
+satellite multipliers, together with the theorems of Yoccoz and
+of Dudko and Lyubich, and replaces his size bounds. The result is
+verified in Lean~4 without hypotheses and with the standard
+axioms: the two-point argument, our contribution, is formalized
+on Mathlib and Tau Ceti, and the cited inputs are taken from
+their Lean proofs in Kurik's library. Part~\ref{part:core} is the
+proof. Part~\ref{part:later} keeps other routes and developments
+for later notes; the proof does not use it. Independent review of
+the paper has not taken place.
 \end{abstract}
 \maketitle
 \begin{center}
-\textbf{Working paper.} Towards a second, independent proof of MLC.\\
-Zenodo, \href{https://doi.org/10.5281/zenodo.25882618}{doi:10.5281/zenodo.25882618}.
+\small Working paper. Zenodo,
+\href{https://doi.org/10.5281/zenodo.25873871}{doi:10.5281/zenodo.25873871} (all versions).\\
+Lean sources: \url{https://github.com/kirill-kondrashov/mlc}.
 \end{center}
 \input{ch01_introduction}
+{\small\tableofcontents}
+\part{The two-point proof}\label{part:core}
 \input{ch_sizes}
 \input{ch_pair}
-\clearpage
 \input{ch_conclusion}
-\section*{Acknowledgements}\label{sec:thanks}
+\input{ch_lean}
+\section*{Acknowledgments}\label{sec:thanks}
 We thank Sergey (\texttt{sergantche}) for the Lean proof of the
 area formula with bounded multiplicity for holomorphic maps
 (\href{https://github.com/kirill-kondrashov/mlc/pull/99}{pull request 99}
@@ -96,31 +110,24 @@ Appendix~\ref{app:satellite} uses finite comparisons from
 his preprint~\cite{Red26} and discusses the scope of~\cite{RedF}.
 Theorem~\ref{thm:direct} uses neither preprint.
 
-The reply to our question on version 178 helped us isolate the
-multiplier estimates needed in Section~\ref{ssec:chartinputs}
-and explain why controlling only the component through the
-attachment may fall short (Proposition~\ref{prop:partialdisc}).
-\clearpage
-\pdfbookmark[1]{Contents}{contents}
-\tableofcontents
-\clearpage
+The reply of an expert to our question on an earlier draft helped
+us isolate the multiplier estimates needed in
+Section~\ref{ssec:chartinputs} and explain why controlling only
+the component through the attachment may fall short
+(Proposition~\ref{prop:partialdisc}).
+
+Finally, the author thanks his wife, Hanna Kondrashova
+(\href{https://github.com/hannakond}{\texttt{hannakond}}), for her
+love, her comments and every kind of support during this work.
+She also pointed us to J.~Shallit's talk~\cite{Sha26}, whose
+prompts we used to check the manuscript.
+
 \appendix
-\addtocontents{toc}{\protect\addvspace{0.6em}}
-\input{app_lean}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\theHsection}{app.\Roman{section}}
+\part{Material for later notes}\label{part:later}
+\input{app_status}
 \input{app_routes}
-\begingroup
-\edef\previoussection{\arabic{section}}
-\renewcommand{\theHsection}{\thesection}
-\begingroup
-\let\stP\stProposed
-\setcounter{section}{0}
-\renewcommand{\thesection}{P\arabic{section}}
-\input{ch_primitive}
-\input{ch_walks}
-\input{ch_marked}
-\endgroup
-\setcounter{section}{0}
-\renewcommand{\thesection}{S\arabic{section}}
 \input{ch_satellite}
 \input{ch_centerdiscs}
 \input{ch_centerpaths}
@@ -133,7 +140,11 @@ attachment may fall short (Proposition~\ref{prop:partialdisc}).
 \input{ch_horn}
 \input{ch_auxiliary}
 \input{ch_barrier}
-\setcounter{section}{\previoussection}
+\begingroup
+\let\stP\stProposed
+\input{ch_primitive}
+\input{ch_walks}
+\input{ch_marked}
 \endgroup
 \input{ch02_reduction}
 \input{ch15_fibers}

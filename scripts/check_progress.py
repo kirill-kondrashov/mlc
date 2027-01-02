@@ -97,7 +97,7 @@ def record_update(repo_root: Path, staged: dict[str, object]) -> int:
             )
             print(f"Progress ledger: recorded update {len(entries)}: {entry['subject']}")
             print(
-                "The report docs/mlc_progress.pdf lacks this update: run `make report-pdf` "
+                "The report docs/report/progress.pdf lacks this update: run `make report-pdf` "
                 "and commit the PDF."
             )
         subprocess.run(["git", "add", "--", "docs/progress"], cwd=repo_root, check=True)

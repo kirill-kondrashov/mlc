@@ -12,7 +12,7 @@ maps `g i` of the unit disc into `B(0,8)` that eventually omit each fixed point 
 if `g i 0 ∈ ∂M` and `‖v i‖` stays within hyperbolic distance `L` of the origin, then
 `‖g i 0 - g i (v i)‖ → 0`.
 
-The two-point criterion (criterion (3.4) of the preprint): for a nonincreasing sequence of bounded
+The two-point criterion (criterion (3.5) of the preprint): for a nonincreasing sequence of bounded
 sets `N j`, one such pair with `‖x j - y j‖ ≥ η diam (N j)` at infinitely many `j` forces
 `diam (N j) → 0`.
 -/

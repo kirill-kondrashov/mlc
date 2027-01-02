@@ -1,0 +1,161 @@
+\section{The Lean proof}\label{sec:lean}
+The Lean sources are not printed here. They are in the repository
+\cite{Kon26}, and the sources of this version are archived with
+the paper on Zenodo.
+
+\subsection{The statement}\label{ssec:leanstatement}
+The file \ghfile{theorem41/Theorem41Challenge.lean}{theorem41/Theorem41Challenge.lean}
+states, with Mathlib alone,
+\begin{quote}\scriptsize
+\begin{verbatim}
+theorem mandelbrot_locallyConnected : LocallyConnectedSpace
+    {c : ℂ | Bornology.IsBounded (Set.range fun n : ℕ => (fun z => z ^ 2 + c)^[n] 0)}
+\end{verbatim}
+\end{quote}
+This is $M$ with the topology of $\C$, the formulation
+of~\cite{Jas26}. Kurik's library~\cite{Kur26} already proves this
+statement, following Jaswal's preprints. The project
+\texttt{theorem41} proves it, without hypotheses, by the
+two-point argument, and takes from that library only the inputs
+of Section~\ref{ssec:leaninputs}. The only axioms are
+\texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. It uses Lean 4.36.0, Mathlib v4.36.0, Tau
+Ceti at commit \texttt{d91980bd} and Kurik's library at commit
+\texttt{77150622}.
+
+\subsection{The two-point argument}\label{ssec:leanargument}
+The main contribution of this paper is formalized in the project
+\texttt{palomar}, with Mathlib only, and in the files
+\texttt{Expansion.lean} and \texttt{Pairs.lean} of
+\texttt{theorem41}, with Mathlib and Tau Ceti; the file
+\texttt{Theorem41.lean} assembles them with the cited inputs.
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Paper & Lean declarations (file)\\
+\midrule
+\endhead
+Lemma~\ref{lem:onepairparameter} on $\Dd$ & \texttt{MlcTwoPoint.harnack\_log} (\ghfile{palomar/MlcTwoPoint/Harnack.lean}{Harnack.lean}), \texttt{MlcTwoPoint.tendsto\_norm\_sub\_of\_eventually\_omits} (\ghfile{palomar/MlcTwoPoint/OnePair.lean}{OnePair.lean})\\
+Criterion~\eqref{eq:finitepair} & \texttt{MlcTwoPoint.tendsto\_diam\_of\_two\_point} (\ghfile{palomar/MlcTwoPoint/OnePair.lean}{OnePair.lean})\\
+Test domains~\eqref{eq:primitivetestdomain} & \texttt{MlcTwoPoint.testDomain}, \texttt{testDomain\_subset\_ball}, \texttt{eventually\_not\_mem\_testDomain} (\ghfile{palomar/MlcTwoPoint/Criterion.lean}{Criterion.lean})\\
+Section~\ref{ssec:primitivepair} & \texttt{TwoPoint.tendsto\_diam\_primitive}, with \texttt{exists\_separated} (the projection) and \texttt{exists\_recentre} (\ghfile{theorem41/Theorem41/Pairs.lean}{Pairs.lean})\\
+Proposition~\ref{prop:expansion} & \texttt{TwoPoint.le\_norm\_deriv\_of\_isPeriodic} (\ghfile{theorem41/Theorem41/Expansion.lean}{Expansion.lean})\\
+Section~\ref{ssec:satellitepair} & \texttt{TwoPoint.tendsto\_diam\_satellite}, with \texttt{four\_pow\_le\_norm\_deriv} ($V_j\subset B(0,8)$) (\ghfile{theorem41/Theorem41/Pairs.lean}{Pairs.lean})\\
+Section~\ref{sec:conclusion} & \texttt{MLC.Theorem41}: \texttt{shrink\_of\_primitive}, \texttt{shrink\_of\_satellite}, \texttt{lcAt\_of\_infRen}, \texttt{lcAt\_all}, \texttt{theorem\_4\_1} (\ghfile{theorem41/Theorem41.lean}{Theorem41.lean})\\
+\bottomrule
+\end{longtable}
+\endgroup
+The general tools come from Mathlib and Tau Ceti: Montel's and
+Vitali's theorems, invariance of domain, automorphisms of the
+disc and the pseudo-hyperbolic triangle inequality, square
+roots on simply connected domains, Schwarz's lemma, the open
+mapping estimate and the countability of algebraic numbers.
+Harnack's inequality and Lemma~\ref{lem:onepairparameter} are
+proved in \texttt{palomar} with Mathlib alone. That project is
+also checked by the tool Comparator with the Lean kernel and
+the independent kernels NanoDa and con-ron.
+
+\subsection{The cited inputs}\label{ssec:leaninputs}
+The file \ghfile{theorem41/Theorem41/Inputs.lean}{theorem41/Theorem41/Inputs.lean}
+takes from Kurik's library (Apache-2.0) the tunings of Douady and
+Hubbard, the nests of classical copies
+(Lemmas~\ref{lem:classicallevels}--\ref{lem:attachment}), the
+separation of a parameter that is alone in its nest
+(Lemma~\ref{lem:wakebasis}), Yoccoz's theorem and the theorem of
+Dudko and Lyubich for satellite nests of bounded type, proved
+there by a different argument. It proves
+$\partial N\subset\partial M$ for a small copy $N$
+(\texttt{frontier\_copy}). The first two conclusions of its
+theorem \texttt{data} are the comparisons of
+Section~\ref{ssec:chartinputs}. For primitive levels it gives
+domains in $\{|B_p|\le L\}$ with Riemann maps and neighborhoods
+of the points of $\partial M$ whose tunings satisfy
+\eqref{eq:primitivecomparison} (\texttt{NearB}). For satellite
+records it gives a chart $\Psi$ on $B(0,1+\kappa)$ with a point
+$z$, $f_{\Psi(u)}^n(z)=z$, $(f_{\Psi(u)}^n)'(z)=u$, for every
+$u$ there, and for each $\varepsilon>0$ at all large records
+every parameter of the child copy is $\Psi(u)$ with $u$ within
+$\varepsilon$ of a point of the unit circle. The library proves
+these comparisons inside the construction of its size estimates;
+the file repeats that part of the construction and returns the
+domains and the multiplier charts in place of the size estimates
+(the adapted code is listed
+in \ghfile{theorem41/NOTICE}{theorem41/NOTICE}).
+
+\paragraph{No size estimate for a copy is used.}
+In the library the facts about the tunings form one structure that
+also holds its size estimates, and its form of the
+Dudko--Lyubich theorem takes the whole structure. So those
+estimates occur in the proof terms. The file
+\ghfile{theorem41/Audit.lean}{theorem41/Audit.lean} checks that no
+proof behind the theorem reads them, that the library's theorems
+on shrinking of copies are not used, and that the two-point
+theorems are. Run \texttt{lake env lean Audit.lean} after
+\texttt{lake build}.
+
+\subsection{Status of the statements of this part}
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+Statement & Status\\
+\midrule
+\endhead
+Lemmas~\ref{lem:classicallevels}, \ref{lem:attachment}, \ref{lem:wakebasis}, \ref{lem:fixedprefix} & \stP{} using \stD{} inputs; in Lean from~\cite{Kur26}\\
+Lemma~\ref{lem:onepairparameter} & \stP; \stL{} on the disc\\
+Comparisons of Section~\ref{ssec:chartinputs} & \stD{} from~\cite{JasP,JasS}; proved in Lean in~\cite{Kur26}\\
+Test domains, Proposition~\ref{prop:expansion}, the pairs and the criterion & \stL{}\\
+Theorem~\ref{thm:direct} & \stL{}, without hypotheses\\
+\bottomrule
+\end{longtable}
+\endgroup
+The Lean proof does not use the derivation of (a) and (b) in
+Appendices~\ref{sec:satellite}--\ref{sec:barrier}, which is
+\stP{} and not formalized, nor the proposed replacement of the
+primitive comparison in
+Appendices~\ref{sec:primitivecharge}--\ref{sec:marked}.
+
+\subsection*{Use of artificial intelligence (AI) and scope of review}
+The author directs the research. Earlier work on the manuscript
+and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
+The author currently uses GitHub Copilot to develop and check
+arguments, prepare questions for an expert, examine the replies
+and revise the manuscript. Copilot helped compare statements
+and hypotheses in the sources and draft the two-point proof. It
+helped check the implications of a reply on an earlier draft
+(see the \hyperref[sec:thanks]{Acknowledgments}) and revise
+Section~\ref{ssec:chartinputs} and
+Proposition~\ref{prop:partialdisc}. It also assisted with the
+short walks, hybrid equations, multiplier charts, transport of
+a loop and localization of an auxiliary ray in the appendices.
+Copilot wrote the Lean proofs of the projects \texttt{palomar}
+and \texttt{theorem41}. The author also checks the expert's
+replies personally. The refined radius loss and the two-sheet
+calculation in Appendix~\ref{app:lifts} draw on an earlier reply
+of the expert.
+
+These checks concern individual arguments. They do not
+constitute independent review of the manuscript. Before this
+version Copilot also refereed Part~\ref{part:core} in two rounds
+of three passes (correctness and cited statements; novelty and
+literature; presentation), with the prompts of~\cite{Sha26}. The
+reports are in \texttt{docs/reviews} of the repository, and the
+manuscript was revised accordingly. Lean
+verification applies to the results marked \stL{}. To check the
+formal statements a referee need read only
+\ghfile{palomar/Challenge.lean}{palomar/Challenge.lean},
+\ghfile{theorem41/Theorem41Challenge.lean}{theorem41/Theorem41Challenge.lean}
+and the checks of \ghfile{theorem41/Audit.lean}{theorem41/Audit.lean};
+the Lean kernel checks the rest.
+For the satellite argument, Section~\ref{ssec:chartinputs} uses
+statements of~\cite{JasS} as premises, and
+Appendices~\ref{sec:satellite}--\ref{sec:barrier} derive them
+again following its method
+(Section~\ref{ssec:chartalternatives}). Checking the statements
+used in Sections~\ref{ssec:chartinputs} and~\ref{ssec:quoted}
+does not verify the proofs in the cited preprints; those used by
+Theorem~\ref{thm:direct} are verified in Lean
+through~\cite{Kur26}. The finite comparisons in \cite{Red26} are
+cited preprint results, not independently verified here. The
+parabolic passage in Theorem~\ref{thm:phaseprofile} and its use
+in Corollary~\ref{cor:returncount} still require specialist
+review.

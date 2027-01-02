@@ -1,7 +1,7 @@
 # Theorem 4.1 in Lean: the Mandelbrot set is locally connected
 
 This Lean 4 project proves Theorem 4.1 of the working paper
-[*Local connectivity of the Mandelbrot set by comparing two parameters*](../docs/independent/main.pdf)
+[*Local connectivity of the Mandelbrot set by comparing two parameters, and prospective routes*](../docs/independent/main.pdf)
 by the paper's two-point argument, in the formulation of Manvir Jaswal's preprint
 [*The Mandelbrot set is locally connected*](https://doi.org/10.5281/zenodo.25542974):
 
@@ -22,7 +22,7 @@ with Mathlib and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 
 | Paper | Lean |
 |---|---|
-| Lemma 2.3 (one pair) and criterion (3.4) | `MlcTwoPoint.tendsto_norm_sub_of_eventually_omits` ([../palomar](../palomar/MlcTwoPoint/OnePair.lean)) |
+| Lemma 2.3 (one pair) and criterion (3.5) | `MlcTwoPoint.tendsto_norm_sub_of_eventually_omits` ([../palomar](../palomar/MlcTwoPoint/OnePair.lean)) |
 | Primitive test domains $\{\lvert B_p\rvert<4^p\}$ | [../palomar](../palomar/MlcTwoPoint/Criterion.lean) |
 | §3.2: two boundary points of a primitive copy at bounded distance, separated by $\mathrm{diam}/m$ | `TwoPoint.tendsto_diam_primitive` ([Theorem41/Pairs.lean](Theorem41/Pairs.lean)): projection onto a diameter, a finite cover of $\partial M$, invariance of domain, recentring in the disc |
 | §3.3: the ends of a diameter of a satellite copy, through the multiplier chart | `TwoPoint.tendsto_diam_satellite` (same file) |

@@ -7,7 +7,7 @@ with the sources that the report added. Every entry has a group, authors, title,
 identifier, the role, what the report uses it for, the state of its storage and the chapter of the
 earlier review (`docs/review` at the same commit) that digests it.
 
-    python3 scripts/bibliography.py --tex docs/mlc_progress_bibliography.tex
+    python3 scripts/bibliography.py --tex docs/report/generated/bibliography.tex
     python3 scripts/bibliography.py --check
 
 `--check` fails when an entry of the former inventory is missing from the bibliography, when keys

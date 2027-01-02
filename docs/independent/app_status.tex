@@ -1,60 +1,30 @@
-\section{Proof status and scope of review}\label{app:lean}
-Theorem~\ref{thm:direct} (ending on page~\pageref{end:direct})
-deduces MLC from a comparison of two parameters. In
-Section~\ref{ssec:chartinputs} the primitive comparison is
-cited from~\cite{JasP}. For the satellite comparison we use
-Theorems~\ref{thm:uniformdisc}, \ref{thm:tworanges}
-and~\ref{thm:smallrecord}. Section~\ref{ssec:chartalternatives}
-also gives the earlier route using~\cite{JasS}.
-Theorem~\ref{thm:citedmlc} separately uses cited size estimates.
-Neither deduction uses the proposed primitive replacement in
-Appendices~\ref{sec:primitivecharge}--\ref{sec:marked}. The mark
-\stProposed{} applies to that entire argument, including uses
-of it elsewhere. The goal of independence remains open.
+\section*{About this part}\label{sec:later}
+Nothing in this part is used in the proof of
+Theorem~\ref{thm:direct} (Part~\ref{part:core}) or in its Lean
+verification. It collects other routes and developments for later
+notes, in decreasing order of relevance to
+Theorem~\ref{thm:direct}, so that they can be cited.
+Appendix~\ref{app:routes} gives other verifications of
+condition~\eqref{eq:finitepair} and a proof of MLC from Jaswal's
+size bounds. Appendices~\ref{sec:satellite}--\ref{sec:barrier}
+derive the satellite comparison of
+Section~\ref{ssec:chartinputs} following Jaswal's strategy.
+Appendices~\ref{sec:primitivecharge}--\ref{sec:marked} propose an
+independent proof of the primitive comparison, pending
+verification; the mark \stProposed{} applies to that entire
+argument, including uses of it elsewhere. The remaining
+appendices record earlier reductions of MLC and the tools
+developed for them.
 
-\begin{center}
-\begin{tabular}{@{}lp{0.82\textwidth}@{}}
-\toprule
-\stP & Paper proof here, with any external inputs indicated.\\
-\stD & Result used from a cited source, including a preprint.\\
-\stL & Formalized in Lean with the three standard axioms, in our active library or in the projects \texttt{palomar} and \texttt{theorem41}.\\
-\stProposed & Proposed replacement pending verification, unused in either proof.\\
-\bottomrule
-\end{tabular}
-\end{center}
-The marks refer to the statements with their stated hypotheses.
+Several statements of this part are equivalent to MLC, for
+instance the necklace statement (Theorem~\ref{thm:necklace}),
+the ring conditions of Theorem~\ref{thm:rings}, the
+triviality~\eqref{eq:corefibers} of the core fibers and the
+summability in Theorem~\ref{thm:seriescriterion}. Given
+Theorem~\ref{thm:direct} they hold. Where this part calls them
+open, it means open along the route under discussion.
 
-The library is in~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration of~\cite{Kur26} into this line is archived outside Lake. The project \texttt{theorem41} below uses that library as a pinned dependency. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The two conditions on rings remain to be proved.
-
-The two-point core of Theorem~\ref{thm:direct} is formalized in the
-standalone project \texttt{palomar} of~\cite{Kon26}, prepared for
-automatic verification in the Palomar registry. It uses only Mathlib and
-the Lean module system. The file \texttt{Challenge.lean} states, with
-Mathlib alone, Harnack's inequality on the unit disc,
-Lemma~\ref{lem:onepairparameter} and criterion~\eqref{eq:finitepair}
-for maps of the unit disc, the properties of the test
-domains~\eqref{eq:primitivetestdomain} and the criterion for $M$ with
-these domains. The file \texttt{Solution.lean} proves them. The tool
-Comparator checks the pair with the Lean kernel and the independent
-kernels NanoDa and con-ron. The formal criterion needs only
-$x_j\in\partial M$ and omits $y_j\in M$. The reduction from $U_j$ to the
-unit disc, the chart comparisons of Section~\ref{ssec:chartinputs} and
-the existence of the pairs~\eqref{eq:finitepair} are not formalized.
-
-Theorem~\ref{thm:direct} itself is formalized in the project
-\texttt{theorem41} of~\cite{Kon26}. Its \texttt{Theorem41Challenge.lean}
-states, with Mathlib alone, that the set of parameters with bounded
-critical orbit is a locally connected space, the formulation
-of~\cite{JasP}. The proof \texttt{Theorem41.lean} follows the case
-analysis of Theorem~\ref{thm:direct}. It depends on the Lean library
-of Kurik~\cite{Kur26} (Apache-2.0), pinned to one commit, for the
-tuning maps of Douady and Hubbard, Yoccoz's theorem, the rigidity of
-satellite nests of bounded type in place of~\cite[Theorem B]{DL23},
-and the size bounds of~\cite[Theorem 1.1]{JasP} and~\cite{JasS} for
-the shrinking of primitive and satellite levels. The command
-\texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The two-point
-criterion is therefore not on the path of the formal proof.
+The library of these earlier lines is in~\cite{Kon26}, in the directory \texttt{MlcUnconditional}. The build includes a local port of the measurable Riemann mapping theorem of Li and Luo and the Carleson library. The old integration of~\cite{Kur26} into this line is archived outside Lake. The script \texttt{scripts/check\_independent.lean} checks the imported modules and the axioms of the theorems of this line and the port. The permitted axioms are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The reduction for the set defined directly by bounded orbits is \lean{boundedOrbitMLC_iff_links}. The library does not prove its two conditions on rings; by Theorem~\ref{thm:direct} they hold.
 \begingroup
 \small
 \let\vss\vfil
@@ -63,16 +33,6 @@ criterion is therefore not on the path of the formal proof.
 Part & State & Files or proof status\\
 \midrule
 \endhead
-Classical levels, Section~\ref{sec:sizes} & \stP & Successive periods, attachments and connected neighbourhoods, using \stD{} inputs.\\
-Lemma~\ref{lem:onepairparameter} & \stP & Harnack comparison with eventual omission of each fixed exterior parameter.\\
-\quad on the unit disc & \stL & \texttt{palomar}: \texttt{Harnack}, \texttt{OnePair}\\
-Test domains~\eqref{eq:primitivetestdomain} & \stL & \texttt{palomar}: \texttt{Mandelbrot}, \texttt{Criterion}. Inclusion of $M$, bound $|c|<8$, omission of each $b\notin M$.\\
-Section~\ref{ssec:chartinputs}, primitive & \stD & Uniform tuning neighbourhoods from \cite[v3, (8.2) and Corollary 9.2]{JasP}.\\
-Section~\ref{ssec:chartinputs}, satellite & \stP & The whole child in a half disc in multiplier coordinates, at every sufficiently large strict record.\\
-Section~\ref{ssec:finitepair} & \stP & One pair per selected level suffices for shrinking. The constants in \eqref{eq:finitepair} may depend on the nest.\\
-\quad on the unit disc & \stL & \texttt{palomar}: \texttt{OnePair}, \texttt{Criterion}, for any set and for $M$ with the domains~\eqref{eq:primitivetestdomain}\\
-Theorem~\ref{thm:direct} & \stL & \texttt{theorem41}: \texttt{Theorem41}, with the inputs and the shrinking of the levels from~\cite{Kur26}.\\
-\quad paper proof & \stP & Yoccoz, Dudko--Lyubich and the two-point criterion, verified in Sections~\ref{ssec:primitivepair}--\ref{ssec:satellitepair} using Section~\ref{ssec:chartinputs}.\\
 Theorem~\ref{thm:citedmlc} & \stP & Separate proof from three \stD{} size estimates. The sums in Corollary~\ref{cor:sizesums} are consequences.\\
 Proposition~\ref{prop:rapidrecordpair}, Corollary~\ref{cor:rapidprefix} & \stP & Two ranges of satellite records and a fixed straightening using Levin's local extensions instead of Section~\ref{ssec:chartinputs}.\\
 Proposition~\ref{prop:partialdisc} & \stP & Size of the component through the attachment if the copy exits the half disc.\\
@@ -178,36 +138,6 @@ Multiplier continuation, Theorem~\ref{thm:attractingside} & \stP & Geometric est
 \bottomrule
 \end{longtable}
 \endgroup
-\subsection*{Use of artificial intelligence (AI) and scope of review}
-The author directs the research. Earlier work on the manuscript
-and the Lean proofs used Claude (Anthropic) and Codex (OpenAI).
-The author currently uses GitHub Copilot to develop and check
-arguments, prepare questions for an expert, examine the replies
-and revise the manuscript. Copilot helped compare statements
-and hypotheses in the sources and draft the two-point proof.
-It helped check the implications of the reply on version 178
-(see the \hyperref[sec:thanks]{Acknowledgements}) and revise
-Section~\ref{ssec:chartinputs} and Proposition~\ref{prop:partialdisc}.
-It also assisted with the short walks, hybrid
-equations, multiplier charts, transport of a loop and
-localization of an auxiliary ray in the appendices.
-The author also checks the expert's replies personally. The
-refined radius loss and the two-sheet calculation in
-Appendix~\ref{app:lifts} draw on the reply concerning version 171.
-
-These checks concern individual arguments. They do not constitute
-independent review of the manuscript as a whole. Lean verification
-applies to the results marked \stL{}. The arguments marked \stP{}
-remain to be formalized. Copilot wrote the Lean proofs of the
-projects \texttt{palomar} and \texttt{theorem41}. Their statements in \texttt{Challenge.lean} and \texttt{Theorem41Challenge.lean} are short and are meant to be read by the referee. For the satellite argument,
-Section~\ref{ssec:chartalternatives} distinguishes the method
-from the results used as premises. Checking the statements
-used in Sections~\ref{ssec:chartinputs} and~\ref{ssec:quoted}
-does not verify the proofs in the cited preprints.
-The finite comparisons in \cite{Red26} are cited preprint
-results, not independently verified here. The parabolic passage in
-Theorem~\ref{thm:phaseprofile} and its use in
-Corollary~\ref{cor:returncount} still require specialist review.
 The interval computations concern finite windows and do not verify
 the limiting argument.
 For an example of a possible error see Example~\ref{ex:locked}.

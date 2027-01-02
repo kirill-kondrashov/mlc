@@ -1,57 +1,63 @@
 \section{Local connectivity}\label{sec:conclusion}
+The proof below takes two comparisons from preprints of Manvir
+Jaswal~\cite{JasP,JasS}, which have not been refereed
+(Section~\ref{ssec:chartinputs}). The Lean proof does not depend
+on the correctness of these preprints: the comparisons are proved
+in Lean in Kurik's library~\cite{Kur26}.
 
-\begin{theorem}[Local connectivity of the Mandelbrot set, \stL; paper proof \stP{} using \stD{} inputs]\label{thm:direct}
+\begin{theorem}[Local connectivity of the Mandelbrot set, \stL]\label{thm:direct}
 The Mandelbrot set $M$ is locally connected.
 \end{theorem}
 \begin{proof}
 Fix $c\in M$. When $f_c$ is not infinitely renormalizable,
 local connectivity at $c$ is Yoccoz's theorem
-\cite[Theorems I.B and III]{Hub93}; see also
+\cite[Theorem III]{Hub93}; see also
 \cite[Theorem 5.4 and the following remark]{SchR} for the
-finitely renormalizable case.
-Otherwise use Lemma~\ref{lem:classicallevels}. Bounded relative
-periods give local connectivity by Dudko and Lyubich
-\cite[\S2.2.5 and Theorem B]{DL23}. Assume they are unbounded.
+finitely renormalizable case. Otherwise $c$ is neither
+parabolic nor Misiurewicz, and we use the copies of
+Lemma~\ref{lem:classicallevels}.
 
-\emph{Infinitely many primitive copies.}
-Their periods tend to infinity. With the fixed cover of size
-$m$ in Section~\ref{ssec:primitivepair}, we obtain
-\eqref{eq:finitepair} with $(\eta,L)=(1/m,2)$ at all sufficiently
-late primitive levels. By Section~\ref{ssec:finitepair},
-$\diam M_j\to0$ in the original plane.
-Lemma~\ref{lem:wakebasis} applies since $c$ is neither
-parabolic nor Misiurewicz.
+\emph{Infinitely many primitive levels.}
+Their absolute periods tend to infinity. With the fixed cover
+of size $m$ in Section~\ref{ssec:primitivepair} we obtain
+\eqref{eq:finitepair} with $(\eta,L)=(1/m,\log 9)$ at all
+sufficiently late primitive levels. By
+Section~\ref{ssec:finitepair}, $\diam M_j\to0$ in the original
+plane. Lemma~\ref{lem:wakebasis} applies.
 
-\emph{Finitely many primitive copies.}
-Let $a$ be the last primitive index, or zero if there is
-none. By Lemma~\ref{lem:attachment}, straightening $M_a$
-once gives a satellite nest $N_j=\tau_{H_a}^{-1}(M_{a+j})$
-from $N_0=M$. Its denominators $q_{a+j}$ are still unbounded.
-There are infinitely many strict records in this new sequence.
+\emph{Finitely many primitive levels.}
+Let $a$ be the last primitive index, or zero if there is none.
+By Lemma~\ref{lem:attachment}, straightening $M_a$ once gives a
+satellite nest $N_j=\tau_{H_a}^{-1}(M_{a+j})$ from $N_0=M$,
+with denominators $q_{a+j}$. If they are bounded, local
+connectivity at $c$ follows from Dudko and Lyubich
+\cite[\S2.2.5 and Theorem B]{DL23}. Otherwise there are
+infinitely many records in this new sequence.
 Section~\ref{ssec:satellitepair} gives \eqref{eq:finitepair}
-with $(\eta,L)=(1,2\log3)$ along the large records.
-Section~\ref{ssec:finitepair} gives $\diam N_j\to0$ in this
-one plane. Lemma~\ref{lem:fixedprefix} gives local
-connectivity at the original $c$.
+with $(\eta,L)=(1,\log 9)$ along the large records, and
+Section~\ref{ssec:finitepair} gives $\diam N_j\to0$ in this one
+plane. Lemma~\ref{lem:fixedprefix} gives local connectivity at
+the original $c$.
 
-Thus each component of a relatively open set is a neighbourhood
-of each of its points, hence is open. This proves local connectivity.
+Thus each component of a relatively open set is a neighborhood
+of each of its points, hence is open. This proves local
+connectivity.
 \end{proof}
-\paragraph{Lean proof.}
-The statement is formalized as \texttt{MLC.Theorem41.theorem\_4\_1}
-in the project \texttt{theorem41} of~\cite{Kon26}, for the set
-$\{c:\text{the orbit of }0\text{ under }z^2+c\text{ is bounded}\}$
-with the topology of $\C$, as in~\cite{JasP}. It uses only the axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The formal proof follows the case analysis above: Yoccoz's theorem,
-the nest of classical levels, bounded relative periods, infinitely
-many primitive levels, satellite records, the fixed prefix of
-Lemma~\ref{lem:fixedprefix} and the closing step. It takes the
-cited inputs from the Lean library of Kurik~\cite{Kur26}, pinned to
-one commit. In the primitive and satellite cases the formal proof
-obtains shrinking from the size bounds proved there, namely
-\cite[Theorem 1.1]{JasP} and the record bounds of~\cite{JasS}, rather
-than from the two-point criterion. Section~\ref{sec:pair} and
-Appendices~\ref{sec:satellite}--\ref{sec:barrier} remain \stP{},
-apart from the parts marked \stL{} in Appendix~\ref{app:lean}.
+
+Theorem~\ref{thm:direct} is proved in Lean without hypotheses
+(Section~\ref{sec:lean}). The formal proof follows these steps.
+The arguments of
+Sections~\ref{ssec:primitivepair}--\ref{ssec:finitepair} are
+formalized on Mathlib and Tau Ceti; Yoccoz's theorem, the
+theorem of Dudko and Lyubich for these nests, the tunings and
+the two comparisons of Section~\ref{ssec:chartinputs} are taken
+from their Lean proofs in~\cite{Kur26}. No size estimate for a
+copy is used, neither Jaswal's nor that library's.
+
+One cited step calls for care. For bounded relative periods Kurik
+reports an example which, as he reads the definitions
+of~\cite{DL23}, contradicts Lemma~2.2 there, a step on the way to
+Theorem~B. He proves the bounded case by a different argument,
+which is the one used in the Lean proof~\cite{Kur26}. We have not
+examined the example.
 \phantomsection\label{end:direct}

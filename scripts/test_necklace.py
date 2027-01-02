@@ -168,9 +168,9 @@ def test_the_card_and_the_tex_of_the_appendix() -> None:
     assert towers.count(r"\begin{tabularx}") == 1 and towers.rstrip().endswith(r"\end{tabularx}")
     assert towers.count(r"\\") == len(nk.LEVELS) + 1
     # the report takes the two files, the figures and the table through the generated names
-    tex = (ROOT / "docs" / "mlc_progress.tex").read_text(encoding="utf-8")
-    for needle in ("mlc_progress_necklace_claims", "mlc_progress_necklace_towers",
-                   "mlc_necklace_global", "mlc_necklace_zoom"):
+    tex = (ROOT / "docs" / "report" / "progress.tex").read_text(encoding="utf-8")
+    for needle in ("report/generated/necklace_claims", "report/generated/necklace_towers",
+                   "report/generated/necklace_global", "report/generated/necklace_zoom"):
         assert needle in tex, needle
 
 

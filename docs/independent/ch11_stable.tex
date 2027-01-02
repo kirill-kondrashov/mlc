@@ -26,10 +26,10 @@ An arc in $Y'$ has a class in $Y'$ and one in $Y$. Let two arcs be of one class 
 \end{proof}
 So the classes in $D_t\setminus\mathcal C$ are among those in $D_0\setminus\mathcal C$. (All occur, since the annulus $D_0\setminus D_t$ can be avoided; this is not used.) From now on we speak of the classes $\alpha$ without mentioning $t$. An arc is \emph{horizontal} if it is a simple arc between bushes that is not trivial, and \emph{vertical at $C_a$ in $D_t$} if it goes from $C_a$ to $\partial D_t$ in $D_t\setminus\mathcal C$. Put
 \begin{align*}w_t(\alpha)&=\text{the width of the arcs of the class }\alpha\text{ in }D_t\setminus\mathcal C,\\V_t(a)&=\text{the width of the vertical arcs at }C_a\text{ in }D_t.\end{align*}
-\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}, \lean{HoleSystem.sum_pathWidth_le_vertical}]\label{lem:mono}
+\begin{lemma}[\stL{} \lean{pathWidth_le_of_subdomain}]\label{lem:mono}
 \textup{(a)} $w_{t+1}(\alpha)\le w_t(\alpha)$ and $V_{t+1}(a)\ge V_t(a)$.
 
-\textup{(b)} Let $\mathcal K_a$ be a set of classes at $C_a$. Then $\sum_{\alpha\in\mathcal K_a}w_t(\alpha)\le\sum_{\alpha\in\mathcal K_a}w_{t+r}(\alpha)+V_{t+r}(a)+C|\mathcal K_a|$ for $r\ge0$.
+\textup{(b)} Let $\mathcal K_a$ be a set of classes at $C_a$. Then $\sum_{\alpha\in\mathcal K_a}w_t(\alpha)\le\sum_{\alpha\in\mathcal K_a}w_{t+r}(\alpha)+V_{t+r}(a)+C|\mathcal K_a|$ for $r\ge0$ (\lean{HoleSystem.sum_pathWidth_le_vertical}).
 \end{lemma}
 \begin{proof}
 (a) An arc in $D_{t+1}\setminus\mathcal C$ is one in $D_t\setminus\mathcal C$, of the same class. A vertical arc in $D_t$ contains one in $D_{t+1}$. (b) An arc of a class $\alpha\in\mathcal K_a$ in $D_t$ is in $D_{t+r}$, or it leaves $D_{t+r}$ and contains a vertical arc at $C_a$ in $D_{t+r}$. So the union of these classes in $D_t$ has width at most $\sum w_{t+r}(\alpha)+V_{t+r}(a)$. By Corollary~\ref{cor:super} this width is at least $\sum w_t(\alpha)-C|\mathcal K_a|$.

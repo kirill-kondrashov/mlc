@@ -11,11 +11,11 @@ The proof of Theorem 4.1 in `docs/independent/ch_conclusion.tex`, step by step. 
   countable exceptional set that `Bd.lcAt_of_countable` removes).
 * Otherwise `c` has a nest of levels (Lemma 2.1, `TuningData.InfRen.exists_itin`), and one of
   * infinitely many primitive levels: the levels shrink by the pairs of Section 3.2 and criterion
-    (3.4) (`shrink_of_primitive`);
+    (3.5) (`shrink_of_primitive`);
   * finitely many primitive levels, bounded relative periods: the theorem of Dudko and Lyubich
     (`dudkoLyubich`);
   * finitely many primitive levels, unbounded relative periods: the levels shrink along the records
-    by the pairs of Section 3.3 and criterion (3.4) (`shrink_of_satellite`).
+    by the pairs of Section 3.3 and criterion (3.5) (`shrink_of_satellite`).
   In the last two cases the nest is straightened once at its last primitive level (Lemma 2.2) and
   the result is carried back through the fixed prefix (Lemma 2.5).
 * The closing step: local connectivity at every point gives `LocallyConnectedSpace` (`closing`).
@@ -143,7 +143,7 @@ theorem shrink_of_satellite {κ : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2))
     (fun k => ((le_max_left _ _).trans (hn1 k)).trans (le_wordPeriod_pre l (n k))) tendsto_id
   have hptop : Tendsto p atTop atTop :=
     tendsto_atTop_mono (fun k => (le_max_right _ _).trans (hnp k)) tendsto_id
-  -- the exponent of the satellite test domains (3.3)
+  -- the exponent of the satellite test domains (3.4)
   set β : ℕ → ℝ := fun k => Real.log 2 + 4 * m k * Real.log 2 / p k with hβ
   have hβ0 : Tendsto (fun k => β k / m k) atTop (𝓝 0) := by
     have h1 : Tendsto (fun k => Real.log 2 / (m k : ℝ)) atTop (𝓝 0) :=

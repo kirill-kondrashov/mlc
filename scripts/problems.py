@@ -1143,7 +1143,7 @@ def tex_text(value: object) -> str:
 def problems_tex(payload: dict) -> str:
     """The appendix of the report: for each problem the statements down to the second level, with
     their status and the number of Lean theorems, the analogies by area of mathematics, and the
-    process log. The environment of the tables is in `docs/mlc_progress.tex`."""
+    process log. The environment of the tables is in `docs/report/progress.tex`."""
     nodes, children = payload["nodes"], payload["children"]
     groups = {group["key"]: group["title"] for group in payload["groups"]}
     out: list[str] = []

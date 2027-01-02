@@ -4,7 +4,9 @@ Utility scripts for Lean dependency-graph generation, progress reporting, and
 local serving. They use the Python standard library; the map of the Progress tab
 also needs `numpy` (`pip install -r scripts/requirements.txt`).
 
-The interactive graph is one 2D figure, the proof spine (`spine_graph.py`):
+The public page, <https://kirill-kondrashov.github.io/mlc/>, is the graph of the necklace
+proof (`necklace_graph.py`, committed as `docs/necklace/graph.html`). The 2D proof spine
+(`spine_graph.py`) is built locally, and it produces the progress files of the report:
 
 ```sh
 make graphs
@@ -177,7 +179,7 @@ grids (2080 × 2000 pixels, from `docs/progress/layers`) into one PNG that the S
 embeds, since the 600 000 certified rectangles of the grids as vector paths weigh 18 MB and
 some browsers draw nothing for them; the axes, the disks and the numerical outline of `∂M`
 stay vector. Texts with formulas are written with `$...$` TeX math and rendered as TeX for
-the report and as HTML for the page. The same data feeds `docs/mlc_progress.tex` through
+the report and as HTML for the page. The same data feeds `docs/report/progress.tex` through
 `progress_commits.tex`, `progress_routes.tex`, `progress_types.tex`, and `progress_map.svg`. The "Planned
 residual reduction" of the routes is a relative planning prior for the set that the
 published theorems leave open and has no relation to the area of the grid. The share
@@ -227,7 +229,7 @@ its title is `$PROGRESS_TITLE` or, without it, derived from the new milestones o
 of the grid; its note is `$PROGRESS_NOTE`; its date is now; the hook stages `docs/progress`.
 A commit that stages only documents and scripts passes unchecked and imports no `numpy`.
 `python3 scripts/check_progress.py --ledger` is the consistency check for CI. The committed
-report `docs/mlc_progress.pdf` lists the updates. To include a new update in it, stage the Lean
+report `docs/report/progress.pdf` lists the updates. To include a new update in it, stage the Lean
 changes, record the update (`progress_ledger.py add --staged ...`), run `make report-pdf`, stage
 the PDF and commit; the hook then finds the ledger up to date (`scripts/report/build_pdf.sh` does
 the same as `make report-pdf` in a Docker image, with no root and no TeX on the host). When the hook records the update
@@ -298,5 +300,5 @@ about 13 seconds and 1.4–2.4 GB of memory per module; Lake runs as many module
 machine has cores, so a machine with little memory needs fewer parallel jobs. The aggregator
 `Mlc/GridCertified.lean` needs a thread stack larger than the default of 8 MB (`weakLeanArgs` in
 `lakefile.lean`, which stay out of the build trace). The build outputs of the modules are 8 GB
-(`.olean` and `.c` files); [continuous integration](../docs/ci.md) keeps them between runs, and
+(`.olean` and `.c` files); [continuous integration](../docs/guides/ci.md) keeps them between runs, and
 `make seed` publishes the local outputs for the first run after a change of the grid.

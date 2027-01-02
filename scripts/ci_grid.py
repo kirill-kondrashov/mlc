@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Helpers of the CI pipeline for the kernel-checked grid (see docs/ci.md).
+"""Helpers of the CI pipeline for the kernel-checked grid (see docs/guides/ci.md).
 
 The grid is 14 000 independent modules `Mlc/GridTiles/G<block>_<part>.lean`, whose kernel
 checks cost tens of CPU hours. The pipeline builds them in parallel shards, moves the build

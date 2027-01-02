@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""docs/ns_components.pdf: the objects of the inequality |x - a| <= C |psi'(0)| for different hyperbolic components, one page for each, with their place in M (in Russian).
+"""docs/necklace/components.pdf: the objects of the inequality |x - a| <= C |psi'(0)| for different hyperbolic components, one page for each, with their place in M (in Russian).
 
-    python3 scripts/ns_components_figure.py docs/ns_components.pdf
+    python3 scripts/ns_components_figure.py docs/necklace/components.pdf
 
 Computed here: the center a (Newton), the conformal radius r (from the functional of docs/plans/links.md, section 4), the conformal grid (by the multiplier), the copy K (points whose critical orbit makes small returns), and the
 largest distance |x - a| in K, from the pixels of the picture: two digits, evidence only; compared with the exact tips (the parameters that correspond to c = -2), the difference is below one percent. The last page compares the components."""
