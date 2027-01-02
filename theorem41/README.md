@@ -23,7 +23,7 @@ with Mathlib and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 | Paper | Lean |
 |---|---|
 | Lemma 2.3 (one pair) and criterion (3.5) | `MlcTwoPoint.tendsto_norm_sub_of_eventually_omits` ([../palomar](../palomar/MlcTwoPoint/OnePair.lean)) |
-| Primitive test domains $\{\lvert B_p\rvert<4^p\}$ | [../palomar](../palomar/MlcTwoPoint/Criterion.lean) |
+| Primitive test domains $\lbrace\lvert B_p\rvert<4^p\rbrace$ | [../palomar](../palomar/MlcTwoPoint/Criterion.lean) |
 | §3.2: two boundary points of a primitive copy at bounded distance, separated by $\mathrm{diam}/m$ | `TwoPoint.tendsto_diam_primitive` ([Theorem41/Pairs.lean](Theorem41/Pairs.lean)): projection onto a diameter, a finite cover of $\partial M$, invariance of domain, recentring in the disc |
 | §3.3: the ends of a diameter of a satellite copy, through the multiplier chart | `TwoPoint.tendsto_diam_satellite` (same file) |
 | §3.3: the satellite test domains omit each $b\notin M$ eventually | `TwoPoint.le_norm_deriv_of_isPeriodic` ([Theorem41/Expansion.lean](Theorem41/Expansion.lean)): outside $M$ periodic orbits expand exponentially; inverse branches, Montel and Vitali |
@@ -53,7 +53,7 @@ Fix $c\in M$.
 [mandelbrot-mlc](https://github.com/KaarelKurik/mandelbrot-mlc) (Apache-2.0), pinned to commit
 `771506228137ae50064b4b6cfd1c060eb10723b5`:
 
-* `data`, primitive part: domains $\Omega\subseteq\{\lvert B_p\rvert\le L\}$ with Riemann maps, and
+* `data`, primitive part: domains $\Omega\subseteq\lbrace\lvert B_p\rvert\le L\rbrace$ with Riemann maps, and
   neighbourhoods of the points of $\partial M$ whose tunings stay at bounded distance in $\Omega$
   ([JasP, Corollary 9.2]);
 * `data`, satellite part: at large records the multiplier chart of the parent, extended to the

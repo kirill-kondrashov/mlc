@@ -13,8 +13,8 @@ A Lean 4 formalization of the analytic core of the working paper
 | `harnack` | Harnack's inequality on the unit disc |
 | `one_pair` | Lemma 2.3 (one pair), on the unit disc |
 | `two_point` | criterion (3.5), for any set $M$ |
-| `mset_subset_testDomain` | Section 3.2: $M \subseteq \{\lvert B_p\rvert < 4^p\}$ for $p \ge 1$ |
-| `testDomain_subset_ball` | Section 3.2: $\{\lvert B_p\rvert < 4^p\} \subseteq B(0,8)$ |
+| `mset_subset_testDomain` | Section 3.2: $M \subseteq \lbrace\lvert B_p\rvert < 4^p\rbrace$ for $p \ge 1$ |
+| `testDomain_subset_ball` | Section 3.2: $\lbrace\lvert B_p\rvert < 4^p\rbrace \subseteq B(0,8)$ |
 | `eventually_not_mem_testDomain` | Section 3.2: each $b \notin M$ is omitted for large $p$ |
 | `two_point_mandelbrot` | criterion (3.5) for the Mandelbrot set with these domains |
 
