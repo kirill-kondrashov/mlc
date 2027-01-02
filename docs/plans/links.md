@@ -28,7 +28,7 @@ This is all that is left to prove without the size estimates. It holds by the tw
 `∑ κ_n = ∞`. `locallyConnectedSpace_iff_detachedLink`: this is equivalent to MLC. So it is a target and not a smaller problem. Its use is that a proof can choose the pieces, and that a special case proved for it needs no line of the external project. The natural pieces are those of the puzzle in the
 parameter plane at the renormalization levels.
 
-**Pictures:** [`../ns_links.pdf`](../ns_links.pdf) (in Russian, 13 pages, `scripts/ns_links_figure.py`): the statement, each object of the inequalities in dimensions 2 and 3, commutative diagrams, the category, the comparison with the Grassmannian, the plan.
+**Pictures:** [`../necklace/links.pdf`](../necklace/links.pdf) (in Russian, 13 pages, `scripts/ns_links_figure.py`): the statement, each object of the inequalities in dimensions 2 and 3, commutative diagrams, the category, the comparison with the Grassmannian, the plan.
 
 **The deepest statement behind the first link** is linear amplification, `Height.Theorem31`: `c₀ p / h − p ≤ 1/μ` for a primitive cycle of period `p` of a planar pair, with one constant `c₀` for all pairs. `primitiveLink_of_amplification : Height.Theorem31 → PrimitiveLink`
 does not contain its proof (`MLC.theorem31_min`, in `proof_size.lean` as a watched name). The Mandelbrot set does not occur in it. For the second link the two steps are `FirstStepW` and `SecondStepW` (`Bd.Apart.record_of_steps`).
@@ -81,7 +81,7 @@ What is still missing for the bounded types: the a priori bounds, and their tran
 
 **A consequence that MLC does not give** (`Decay.lean`): room with one constant at all levels gives geometric decay, `diam(K_n)² ≤ (1 + C) θⁿ diam(M)²`, `C = 2π/κ`, `θ = C/(1 + C)`.
 
-Pictures of all dependencies: [`../ns_dependencies.pdf`](../ns_dependencies.pdf) (in Russian).
+Pictures of all dependencies: [`../necklace/dependencies.pdf`](../necklace/dependencies.pdf) (in Russian).
 
 ## 4. What was tried
 

@@ -14,7 +14,7 @@ export it as ZENODO_TOKEN. A sandbox token goes to ~/.config/zenodo/sandbox_toke
     python3 scripts/zenodo_deposit.py publish ID         # publish: permanent, cannot be undone
 
 `draft` uploads the paper and a source archive built by `git archive HEAD` (the TeX sources
-of the preprint and the Lean project `palomar/`), so run it on a clean `main`.
+of the preprint and the Lean projects `palomar/` and `theorem41/`), so run it on a clean `main`.
 A draft can be inspected and edited on the Zenodo page before `publish`.
 """
 from __future__ import annotations
@@ -46,7 +46,8 @@ def paper_version() -> str:
 VERSION = paper_version()
 
 METADATA = {
-    "title": "Local connectivity of the Mandelbrot set by comparing two parameters",
+    "title": "Local connectivity of the Mandelbrot set by comparing two parameters, "
+             "and prospective routes",
     "upload_type": "publication",
     "publication_type": "workingpaper",
     "creators": [{"name": "Kondrashov, Kirill"}],
@@ -57,18 +58,19 @@ METADATA = {
     "prereserve_doi": True,
     "keywords": ["Mandelbrot set", "local connectivity", "MLC", "holomorphic dynamics", "Lean 4"],
     "description": (
-        f"<p>Working paper, version {VERSION}, on the way to a second, independent proof of the local "
-        "connectivity of the Mandelbrot set (MLC). Manvir Jaswal gave the first proof.</p>"
-        "<p>Theorem 4.1 (MLC) is verified in Lean 4 [L] in the project theorem41, in Jaswal's "
-        "formulation and with the axioms propext, Classical.choice and Quot.sound; the formal "
-        "proof follows its case analysis and takes the cited inputs and the shrinking of the "
-        "levels from Kaarel Kurik's Lean library mandelbrot-mlc. On paper, Theorem 4.1 "
-        "deduces MLC [P] with cited inputs [D] through a two-point "
-        "criterion: at infinitely many levels one pair with a boundary endpoint spans a fixed "
-        "fraction of the diameter at bounded hyperbolic distance; Harnack's inequality then "
-        "gives shrinking. Lemma 2.3 and criterion (3.4) on the unit disc and the primitive test "
-        "domains of Section 3.2 are formalized in Lean 4 [L]. Appendix A gives the status of "
-        "every part and the scope of review.</p>"
+        f"<p>Working paper, version {VERSION}. Part 1 proves local connectivity of the Mandelbrot "
+        "set (MLC) through a two-point criterion: at infinitely many levels of a nest, one pair "
+        "with a boundary point spans a fixed fraction of the diameter at bounded hyperbolic "
+        "distance in an explicit domain, and Harnack's inequality gives shrinking. Manvir Jaswal "
+        "announced a proof of MLC and Kaarel Kurik published a Lean proof that follows it; the "
+        "argument here uses two of Jaswal's comparisons and replaces his size estimates.</p>"
+        "<p>The result (Theorem 4.1) is verified in Lean 4 with the axioms propext, "
+        "Classical.choice and Quot.sound. The two-point argument is formalized on Mathlib and Tau "
+        "Ceti (projects palomar and theorem41); the cited inputs are taken from their Lean proofs "
+        "in Kurik's library mandelbrot-mlc. The Lean sources are in the repository and in the "
+        "source archive of this record.</p>"
+        "<p>Part 2 keeps other routes and developments for later notes; the proof does not use "
+        "it. The paper has not been independently reviewed.</p>"
     ),
     "related_identifiers": [
         {"identifier": REPO, "relation": "isSupplementedBy", "resource_type": "software"},
@@ -80,15 +82,19 @@ METADATA = {
          "resource_type": "software"},
         {"identifier": "10.5281/zenodo.25542974", "relation": "references"},
         {"identifier": "10.5281/zenodo.25506930", "relation": "references"},
+        {"identifier": "10.5281/zenodo.25506943", "relation": "references"},
     ],
     "notes": (
-        "Acknowledgements. We thank Sergey (sergantche) for the Lean proof of the area formula "
+        "Acknowledgments. We thank Sergey (sergantche) for the Lean proof of the area formula "
         "with bounded multiplicity for holomorphic maps (pull request 99) and Ilya (ilerik) for "
         "his active participation in the discussions. We thank Dmitry Redkin for drawing our "
         "attention to satellite copies with unbounded periods (issue 101) and for reviewing part "
-        "of the repository (pull request 102). The reply to our question on version 178 helped "
-        "us isolate the multiplier estimates needed in Section 3.1 and explain why controlling "
-        "only the component through the attachment may fall short (Proposition B.6)."
+        "of the repository (pull request 102). The reply of an expert to our question on an "
+        "earlier draft helped us isolate the multiplier estimates needed in Section 3.1 and "
+        "explain why controlling only the component through the attachment may fall short "
+        "(Proposition I.6). The author thanks his wife, Hanna Kondrashova (hannakond), for her "
+        "love, comments and support, and for the link to J. Shallit's talk, whose prompts were "
+        "used to check the manuscript."
     ),
 }
 

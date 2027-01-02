@@ -6,7 +6,7 @@ The data are the elaborated Lean terms (`scripts/necklace_graph.lean`); nothing 
 * the main statements (`MAIN`): an arrow is a dependency in the proof terms that does not pass through another main statement, without the arrows that follow from others;
 * all declarations of this repository that the proof uses, with the theorems of the external projects that they use directly.
 
-  python3 scripts/necklace_graph.py                      # runs Lean, writes docs/necklace_graph.html; needs `lake build MlcUnconditional`
+  python3 scripts/necklace_graph.py                      # runs Lean, writes docs/necklace/graph.html; needs `lake build MlcUnconditional`
   python3 scripts/necklace_graph.py --data graph.json    # from saved data
 """
 
@@ -441,7 +441,7 @@ def build(data: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", help="saved output of scripts/necklace_graph.lean")
-    ap.add_argument("--output", default=str(ROOT / "docs" / "necklace_graph.html"))
+    ap.add_argument("--output", default=str(ROOT / "docs" / "necklace" / "graph.html"))
     a = ap.parse_args()
     model = build(load(a.data))
     page = (Path(__file__).with_name("necklace_graph_page.html")).read_text()

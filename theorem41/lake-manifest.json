@@ -35,7 +35,16 @@
    "name": "TauCeti",
    "manifestFile": "lake-manifest.json",
    "inputRev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
-   "inherited": true,
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "mlc_two_point",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../palomar",
    "configFile": "lakefile.toml"
   },
   {

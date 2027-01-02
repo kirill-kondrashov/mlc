@@ -8,7 +8,7 @@ from pathlib import Path
 
 import necklace_graph as G
 
-PAGE = Path(__file__).resolve().parents[1] / "docs" / "necklace_graph.html"
+PAGE = Path(__file__).resolve().parents[1] / "docs" / "necklace" / "graph.html"
 
 
 class Graph(unittest.TestCase):

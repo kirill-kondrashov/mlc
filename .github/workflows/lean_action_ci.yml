@@ -4,7 +4,7 @@ name: Lean Action CI
 # do within the six-hour limit of a job. The build outputs of the tiles are therefore kept
 # (Actions cache, or the seed in refs/ci-cache) and moved between jobs, and Lake confirms
 # that they are up to date. Only a change of the tiles, of `Mlc.GridDefs`, of the toolchain or
-# of the dependencies starts the sharded build. See docs/ci.md.
+# of the dependencies starts the sharded build. See docs/guides/ci.md.
 
 on:
   push:

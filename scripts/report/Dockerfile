@@ -1,4 +1,4 @@
-# The tools of `make report-pdf` (xelatex with the fonts of docs/mlc_progress.tex, inkscape) for a
+# The tools of `make report-pdf` (xelatex with the fonts of docs/report/progress.tex, inkscape) for a
 # machine that has neither of them and no root: see scripts/report/build_pdf.sh.
 FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive

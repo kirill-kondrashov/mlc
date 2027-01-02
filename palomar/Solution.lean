@@ -53,7 +53,7 @@ theorem one_pair {ι : Type*} {l : Filter ι} {M : Set ℂ}
     Tendsto (fun i => ‖g i 0 - g i (v i)‖) l (𝓝 0) := by
   exact MlcTwoPoint.tendsto_norm_sub_of_eventually_omits hg hmaps homit hv hx
 
-/-- **Two-point criterion** (criterion (3.4)) for an arbitrary set `M`: a nested bounded
+/-- **Two-point criterion** (criterion (3.5)) for an arbitrary set `M`: a nested bounded
 sequence `N j` whose diameter is controlled, along infinitely many `j`, by the separation of two
 points at bounded hyperbolic distance shrinks to zero. -/
 theorem two_point {M : Set ℂ} {N : ℕ → Set ℂ} (hN : Antitone N)
@@ -81,7 +81,7 @@ theorem eventually_not_mem_testDomain {b : ℂ} (hb : b ∉ Mset) :
     ∀ᶠ p in atTop, ∀ c ∈ testDomain p, c ≠ b := by
   exact MlcTwoPoint.eventually_not_mem_testDomain hb
 
-/-- **Two-point criterion for the Mandelbrot set**: criterion (3.4) with the maps taking values
+/-- **Two-point criterion for the Mandelbrot set**: criterion (3.5) with the maps taking values
 in the primitive test domains of levels `p j → ∞`. -/
 theorem two_point_mandelbrot {N : ℕ → Set ℂ} (hN : Antitone N)
     (hbdd : Bornology.IsBounded (N 0)) {S : Set ℕ} (hS : S.Infinite)

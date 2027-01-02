@@ -6,7 +6,7 @@ public import MlcTwoPoint.Mandelbrot
 /-!
 # The two-point criterion for the Mandelbrot set
 
-The criterion (3.4) of the preprint, with the primitive test domains of Section 3.2: if the
+The criterion (3.5) of the preprint, with the primitive test domains of Section 3.2: if the
 pieces `g j` of the construction map the unit disc into `{‖B_{p_j}‖ < 4 ^ p_j}` with `p_j → ∞`,
 then two points at bounded hyperbolic distance whose images are `η`-separated relative to
 `diam N_j` along infinitely many `j` force `diam N_j → 0`.

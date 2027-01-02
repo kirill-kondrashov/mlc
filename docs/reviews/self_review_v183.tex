@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xurl}
+\usepackage[colorlinks=true]{hyperref}
+\title{Referee report on\\ \emph{Local connectivity of the Mandelbrot set by
+comparing two parameters, and prospective routes},\\ working paper, version 183}
+\author{Self-check by the author with GitHub Copilot}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+This report follows the three passes proposed by J.~Shallit in his
+talk of December 22, 2026 (\emph{Combinatorics on Words} seminar). It
+covers Part~I and the parts of Part~II that refer to the main theorem.
+It is not an independent review. Numbers refer to the revised text.
+
+\section{Mistakes in claims or reasoning}
+Findings, in order of occurrence. All are addressed.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Abstract and \S1.1.} The text did not say that a Lean
+proof of the theorem already exists (K.~Kurik's library, which follows
+Jaswal's preprints). A reader could take ours for the first one.
+\emph{Fixed}: stated in the abstract, \S1.1 and \S5.1.
+\item \textbf{Lemma 2.1.} The sentence ``all the proper copies through
+$c$ form a sequence $M_0=M\supsetneq\cdots$ after the initial $M_0$''
+was garbled. \emph{Fixed}.
+\item \textbf{Lemma 2.3.} The hypothesis $y_s\in M$ is not used.
+\emph{Removed}. The lemma also follows from Montel's and Hurwitz's
+theorems; Harnack's inequality only adds the explicit bound (2.1).
+\emph{A paragraph says so.} The Lean version holds for any set $M$.
+\item \textbf{Lemma 2.4.} The inclusion $\partial N\subset\partial M$ is
+used in \S3.2 and \S3.4 but appeared only inside the proof.
+\emph{Added to the statement}.
+\item \textbf{(3.1), primitive comparison.} Checked against
+[JasP, v3]: $B$ of (8.2) equals $B_p=2^{p-1}\prod_{i\le p}f_c^i(0)$;
+$\Omega_N$ is the component of $\{|B|<L\}$ of \S9; Corollary 9.2 is
+stated for $y\in M\setminus\{0\}$ and every primitive copy. With
+curvature $-1$ the distance is $2\,\mathrm{artanh}|t|$, so a distance
+below $1$ gives $|t|<\tanh\frac12<\frac12$. Version 4 keeps (8.2) and
+Corollary 9.2. Correct.
+\item \textbf{(a) and (b), satellite comparison.} Checked against
+[JasS, v2]: Theorem 2.1 applies since $H$ is satellite for $j\ge2$;
+Lemma 4.1(c) and the case $u=1$ are as quoted. For (b), \S13.2 gives
+$|\mu-\zeta|\le\exp(Ap^{1/10}/p)-1$ on $Q$ in both of its cases (if
+$|t_j|<p^{-b}$ then $q_{j-1}<p^{\theta}$ and the exponent is
+$\theta+b/3\le1/15$); Lemma 2.7 and Proposition 22.1 give the other
+range. Correct. Version 3 strengthens Theorem 1.2; we cite version 2.
+\item \textbf{Proposition 3.1 and its proof.} The letters $c$, $M$, $N$
+were reused for a constant, a bound and an integer. \emph{Renamed} to
+$C$, $A$, $\ell$. The proof was rechecked: the inverse branches, the
+covering estimate with $\rho=r^2/(128(R+r))$, the open--closed argument
+and the passage from $\ell$ to all periods are correct.
+\item \textbf{\S3.2 to \S3.4 and Theorem 4.1.} Rechecked line by line;
+they agree with the Lean proof. The Lean hypotheses are supplied from
+Kurik's library, and \texttt{Audit.lean} confirms that none of its size
+bounds is read.
+\item \textbf{\S5.} ``\texttt{theorem41} uses Mathlib and Tau Ceti'' is
+true of the two-point files only. \emph{Fixed}. The Comparator check of
+\texttt{palomar} was rerun (Lean kernel, NanoDa, con-ron accept).
+\item \textbf{AI disclosure.} It described an older version of the
+satellite derivation (\S I.6). \emph{Fixed}.
+\item \textbf{Part II.} Several statements equivalent to MLC were called
+open; by Theorem 4.1 they are true. \emph{A note at the start of Part
+II says so}.
+\item \textbf{Theorem I.1.} [JasP, v3, Theorem 1.1] and [JasS, v2,
+Theorems 1.2 and 1.3] are quoted correctly.
+\end{enumerate}
+Classical citations spot-checked: [DL23, \S2.2.3--2.2.5, Theorem B] and
+[CS, \S4.4, Propositions 4.3--4.5]. The citations of [Mil00], [Lyu99],
+[McM94], [Hub93] and [SchR] were not rechecked in this pass. There is no
+conjecture in Part~I. The ``statements to be proved'' of Part~II are not
+needed for Theorem~4.1 and were not attempted.
+
+\section{Novelty and importance}
+\textbf{The theorem is not new.} M.~Jaswal announced a proof of MLC in
+preprints of December 2026 (not refereed), and K.~Kurik published a Lean
+proof that follows them. What the paper adds is a different last step.
+
+\textbf{Lemma 2.3 is classical} in substance: it is a normal families
+argument, and bounded hyperbolic distance near the boundary is a standard
+tool.
+
+\textbf{What seems new:}
+\begin{itemize}[leftmargin=*]
+\item shrinking from one pair per level, with no size estimate, no area
+argument and no conformal radius;
+\item primitive levels: a projection and pigeonhole choice of the pair,
+which avoids chaining a cover of $M$ (compare [JasP, Lemma 10.1]);
+\item satellite records: test domains defined by periodic multipliers,
+whose omission property follows from the elementary expansion of
+periodic orbits outside $M$; no bound for $\psi_H'$;
+\item the Lean formalization of this route on Mathlib and Tau Ceti.
+\end{itemize}
+A web search on January 2, 2027 found no earlier use of such a criterion;
+the search was short and is not conclusive.
+
+\textbf{Importance: modest.} The argument shortens the end of the proof.
+The hard estimates (Jaswal's two comparisons) are still needed, so it is
+not an independent proof of MLC, and it gives no rate of shrinking. The
+paper should not claim more, and the revised abstract does not.
+
+\textbf{Context to cite.} Added to \S1.2: Lyubich (1997), Kahn (2006),
+Kahn and Lyubich, Kahn, Kapiamba and Lyubich, Dudko and Lyubich, Levin
+(2011, extension of the inverse multiplier) and Dudko's survey.
+
+\section{Presentation}
+\begin{itemize}[leftmargin=*]
+\item \emph{Nest}, \emph{level}, \emph{record}, \emph{parent},
+\emph{child}, \emph{relative} and \emph{absolute period} were used before
+any definition. \emph{Fixed}.
+\item \emph{Strict record} and \emph{record} meant the same.
+\emph{Unified}.
+\item Spelling mixed British \emph{neighbourhood} with American
+\emph{center}. \emph{Part I is now American}; Part II remains mixed.
+\item The two bibliography entries for Kahn and Lyubich's
+Quasi-Additivity Law were one paper. \emph{Merged}; the bibliography is
+in alphabetical order.
+\item The Lean sources are no longer printed; \S5 links to them on
+GitHub. Appendices are numbered in Roman numerals, all in Part~II.
+\item No overfull boxes and no blank or half-empty pages remain.
+\item Part II is long and uneven in style. It is kept for citation and is
+marked as unused by the theorem.
+\end{itemize}
+
+\section*{Open points before a journal submission}
+Independent review by a specialist; a human check of the statements in the
+two \texttt{Challenge} files; the status of Jaswal's and Kurik's work; an
+ORCID for the Zenodo record.
+\end{document}

@@ -455,7 +455,7 @@ def _generate_site(repo_root: Path, output_root: Path) -> None:
     )
     # the graph of the necklace proof: written by hand, because the library `MlcUnconditional` is not built in CI
     (graph_dir / "necklace.html").write_text(
-        (repo_root / "docs" / "necklace_graph.html").read_text(encoding="utf-8"), encoding="utf-8"
+        (repo_root / "docs" / "necklace" / "graph.html").read_text(encoding="utf-8"), encoding="utf-8"
     )
     (output_root / "index.html").write_text(
         index_html([

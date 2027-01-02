@@ -1,13 +1,112 @@
 \section{A proof from cited sizes and a guide to the appendices}\label{app:routes}
 \input{ch_jaswal}
 
+\subsection{The parent wake and a local comparison}\label{ssec:localcomparison}
+Here the whole child is placed in one component of the test
+domain without Section~\ref{ssec:chartinputs}, and two of its
+points are compared through the inverse multiplier map. Take a
+satellite nest from $N_0=M$ and a strict record $p=q_j\ge4$, with
+$H$ and $n$ as in Section~\ref{ssec:chartinputs} and $V_j$,
+$\beta_j$ as in \eqref{eq:satellitetestdomain}. The set $V_j$ is
+open: a small circle around a witnessing root, free of other
+roots, still encloses a root after a small parameter change, and
+the strict inequality persists nearby. No choice of one cycle on
+$V_j$ is required.
+
+\paragraph{The component $U_j$ \stP{} using \stD{} inputs.}
+The open parent wake contains $N_j$: its boundary meets $M$
+only at the parent root, whereas $N_j$ is connected, contains
+the attachment in the wake and misses this root. Indeed
+straightening $N_{j-1}$ sends $N_j$ to $T_{t_j}(M)$, which
+misses $1/4$ by Lemma~\ref{lem:attachment}. The parent
+multiplier $w$ is holomorphic on this wake
+\cite[Corollary 9.2]{Mil00}. At the attachment
+$w=\xi=e(t_j)$. Elsewhere $N_j$ lies in the child wake, where
+the parent orbit repels with period $n$ and $p$ cyclically
+permuted rays per point
+\cite[Theorem 1.2, Lemma 2.7 and Remark 6.4]{Mil00}. Since
+$c\in M$, the Pommerenke--Levin--Yoccoz inequality
+\cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11} gives
+$\log|w(c)|\le 2n\log 2/p<\beta_j$. Thus $N_j$ lies in one
+component $U_j$ of $V_j$ without Section~\ref{ssec:chartinputs}.
+By Section~\ref{ssec:satellitepair}, $U_j\subset V_j\subset
+B(0,8)$ at large records, and the sets $U_j$ eventually omit
+each $b\notin M$.
+
+\paragraph{A second proof of the omission.}
+It gives an exponential rate. Fix $b\notin M$. The positive
+critical orbit $E=\{f_b^i(0):i\ge1\}$ is closed and discrete
+since the orbit escapes. For $V=\C\setminus E$ the map
+$f_b:f_b^{-1}V\to V$ is an unbranched covering since $b\in E$.
+We have $f_b^{-1}V\subsetneq V$ since $f_b(E)\subset E$ and
+$0\in V\setminus f_b^{-1}V$. Both domains are planes punctured at
+infinite closed discrete sets, hence connected and hyperbolic.
+The covering is a local isometry, while the proper inclusion
+strictly decreases the hyperbolic metric by Schwarz--Pick.
+Writing $\sigma$ for hyperbolic density, on the compact filled
+Julia set $K_b$ of points with bounded orbit we have
+\[
+ \frac{\sigma_V(f_b(z))|f_b'(z)|}{\sigma_V(z)}
+ =\frac{\sigma_{f_b^{-1}V}(z)}{\sigma_V(z)}
+ \ge \lambda_b>1 .
+\]
+Indeed $K_b\subset f_b^{-1}V$ since its orbits miss $E$, and the
+continuous ratio attains its minimum there. On a periodic orbit
+the densities telescope, so $|(f_b^n)'(z)|\ge\lambda_b^n$
+whenever $f_b^n(z)=z$. Since $\beta_j/n\to0$, this eventually
+exceeds $e^{\beta_j}$, excluding $b$ from $V_j$.
+
+\paragraph{The local comparison \stP}
+Let $Q\subset N_j$ be connected and contain the attachment.
+Suppose $\psi_H$ extends to a domain $O\subset B(0,2)$
+containing $w(Q)$, agreeing with the inverse multiplier on $\Dd$
+near $\xi$. In the parent wake, the component of $w^{-1}(O)$
+containing the attachment contains $Q$ by connectedness. It is
+open and meets $H$ near the attachment. Thus
+$\psi_H(w(c))=c$ on this component by the identity theorem. For
+every $u\in O$, at $c=\psi_H(u)$ there is a root $z$ of
+$f_c^n(z)-z$ with $(f_c^n)'(z)=u$. Indeed the resultant in $z$ of
+these two polynomial equations is holomorphic in $u$ after
+substitution. It vanishes on the open part near $\xi$ in $\Dd$
+and hence on $O$. The first polynomial is monic, so a common root
+exists, even if the exact period drops. As $2<e^{\beta_j}$, the
+connected image $\psi_H(O)$ lies in $V_j$ and contains $Q$, so it
+lies in $U_j$. If $O=B(\xi,R)$, $0<R<1$, and
+$s_j=\max_{N_j}|w-\xi|/R\le1/2$, then going through $\xi$ in $O$
+and applying Schwarz--Pick to $\psi_H:O\to U_j$ we obtain
+\[
+ \dist_{U_j}(x,y)\le 2\log\frac{1+s_j}{1-s_j}\le2\log3
+                         \qquad(x,y\in N_j).
+\]
+By (a) and~\eqref{eq:recordchart} of
+Section~\ref{ssec:chartinputs} this applies with $R=\kappa$ at all
+sufficiently large records. It applies with varying radii $R_j$
+too, provided $s_j\le1/2$.
+
+\paragraph{The fixed-pair argument.}
+One can also see the contradiction on the intersection
+$X=\bigcap_j N_j$ of a nest as in
+Section~\ref{ssec:finitepair}. If $\diam X>0$, this continuum has
+infinitely many boundary points by the projection argument of
+Section~\ref{ssec:primitivepair}. They lie on $\partial M$: a
+disc in $\operatorname{int}M$ meeting $X$ lies in every $N_j$ by
+Lemma~\ref{lem:wakebasis}. Thus they lie on every $\partial N_j$.
+In the primitive case choose $m+1$ of them. Some fixed pair shares
+a tuned neighbourhood infinitely often. In the satellite case any
+two distinct ones work at every sufficiently large record. In
+either case Lemma~\ref{lem:onepairparameter} contradicts their
+distinctness. Thus $X$ is a singleton. Nested compactness gives
+$\diam N_j\to0$: any limit of pairs realizing the diameters
+belongs to $X\times X$.
+
 \subsection{Two-point comparison from Levin's local extensions}\label{ssec:localrecordpair}
 Here we verify \eqref{eq:finitepair} for two ranges of
 satellite records without either input of
-Section~\ref{ssec:chartinputs}. We work in the parameter
-domain $U_j$ of \eqref{eq:satellitetestdomain}. This uses
-the same threshold as Corollary~\ref{cor:recorddegree}, but
-allows all cycles in the projection.
+Section~\ref{ssec:chartinputs}. We work in the component $U_j$ of
+Section~\ref{ssec:localcomparison}, with $\Phi_j$ the inclusion.
+This uses the same threshold as
+Corollary~\ref{cor:recorddegree}, but allows all cycles in the
+projection.
 
 \begin{proposition}[Rapid records, \stP{} using \stD{} inputs]\label{prop:rapidrecordpair}
 Write $p=q_j$, $k=q_{j-1}$, $n=q_1\cdots q_{j-1}$,
@@ -22,7 +121,7 @@ In particular $p\ge C'8^n/n$ suffices for all numerators.
 \end{proposition}
 \begin{proof}
 Let $H$ be the parent component and $s=2\pi i t_j$.
-Using the child portrait as in Section~\ref{ssec:satellitepair}
+Using the child portrait as in Section~\ref{ssec:localcomparison}
 and the full inequality \cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11},
 at every $c\in N_j$ the parent multiplier has a logarithm
 $l$ with $|l-s|\le 2n\log 2/p$, including
@@ -50,7 +149,7 @@ $|l|\le(2\pi|h|+2n\log 2)/p<d/2$ for $C>4\pi/b$.
 
 In either case the exponential is injective on $D$ and
 $O=\exp D\subset B(0,2)$ contains $w(N_j)$. The local
-comparison of Section~\ref{ssec:satellitepair} with $Q=N_j$ gives
+comparison of Section~\ref{ssec:localcomparison} with $Q=N_j$ gives
 $F(l(c))=c$ throughout $N_j$ and $F(D)\subset U_j$.
 Two diameter endpoints of $N_j$ lift
 to the half disc, so Schwarz--Pick bounds their distance
@@ -100,7 +199,7 @@ continuity of the fixed tuning as in Lemma~\ref{lem:fixedprefix}.
 \end{proof}
 
 \subsection{What a single attachment disc controls}\label{ssec:partialdisc}
-Use the notation of Section~\ref{ssec:satellitepair}. Write
+Use the notation of Section~\ref{ssec:localcomparison}. Write
 $a_j$ for the attachment, $\xi=w(a_j)$ and $D_j=\diam N_j$.
 Here the radius need not be uniform.
 
@@ -120,7 +219,7 @@ $s=R_j|\psi_H'(\xi)|$, one has
 \]
 \end{proposition}
 \begin{proof}
-The local comparison of Section~\ref{ssec:satellitepair} applies
+The local comparison of Section~\ref{ssec:localcomparison} applies
 to $Q_j$. Schwarz--Pick from the centre gives the distance bound.
 Apply Lemma~\ref{lem:onepairparameter} to the inclusion of $U_j$,
 the root $a_j\in\partial M$ and a farthest point of $Q_j$.
@@ -142,7 +241,36 @@ lower bound on the fraction. In particular if $\inf_jD_j>0$,
 the fraction tends to zero. This explains the whole-copy
 step in Theorems~\ref{thm:tworanges} and~\ref{thm:smallrecord}.
 
-\subsection{Shorter routes to the satellite comparison}\label{ssec:chartalternatives}
+\subsection{The satellite comparison from the appendices, and shorter routes}\label{ssec:chartalternatives}
+\paragraph{The comparisons (a) and (b) from the appendices \stP{} using \stD{} inputs.}
+Here is a derivation of the comparisons of
+Section~\ref{ssec:chartinputs} that does not use~\cite{JasS}.
+Take the section of the period-$n$ cycle curve through the
+attracting cycle of $H$ in Theorem~\ref{thm:uniformdisc}. Its
+parameter projection extends $\psi_H$ from $\Dd$ to
+$B(0,1+\rho)$ with an absolute $\rho>0$, and along the section
+the cycle has multiplier $u$. This is (a) with
+$\kappa=\min(\rho,1)/4$. Put $k=q_{j-1}$ and take $\theta$ from
+Theorem~\ref{thm:tworanges}. All preceding denominators are
+below $p$; no bound on $n$ in terms of $p$ is needed.
+\begin{itemize}
+\item If $k\le p^\theta$ or $|t_j|\ge p^{-\theta}$,
+Theorem~\ref{thm:tworanges} gives $|w-\xi_j|\le Cp^{-3/4}$.
+\item Otherwise Theorem~\ref{thm:smallrecord}, conjugating for
+$t_j<0$, gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$, and
+$|1-\xi_j|\le2\pi p^{-\theta}$.
+\end{itemize}
+Both bounds hold on the whole copy: the two proofs exclude
+contact of the component through the attachment with the
+respective test circle, then use compact connectedness
+(Section~\ref{ssec:recordexit}). Thus
+$\max_{N_j}|w-\xi_j|\to0$. The local comparison of
+Section~\ref{ssec:localcomparison} with $Q=N_j$ and
+$O=B(\xi_j,\kappa)$ then gives $\psi_H(w(c))=c$ on $N_j$, which
+is (b). It is obtained before the diameter estimate of
+Corollary~\ref{cor:allrecords}.
+
+\paragraph{Shorter routes.}
 The following tests all give \eqref{eq:finitepair} with
 $\eta=1$, $L=2\log3$. They distinguish the parts of the
 satellite argument needed at different records, including
@@ -157,7 +285,7 @@ These use Theorem~\ref{thm:fixedturns}, before
 Theorem~\ref{thm:uniformdisc}. As in Corollary~\ref{cor:polyjump},
 the parent logarithms lie within $2n\log 2/p$ of $2\pi i t$,
 less than half the applicable radius. Exponentiating gives
-a domain in $B(0,2)$; use Section~\ref{ssec:satellitepair}
+a domain in $B(0,2)$; use Section~\ref{ssec:localcomparison}
 and Schwarz--Pick on the logarithmic disc. If a limit in
 \eqref{eq:subpoly} fails, the single prefix in the proof of
 Corollary~\ref{cor:subpoly} makes the corresponding test apply
@@ -166,7 +294,9 @@ $p>n$ in that plane.
 
 \paragraph{Linear jumps using only the uniform disc and the ray inequality.}
 Suppose $p\ge\epsilon n_j$ infinitely often for some $\epsilon>0$.
-Choose a fixed prefix of period $P$ with $\epsilon P>1$ and
+Let $R_*=\min(\rho,1)/2$ with $\rho$ from
+Theorem~\ref{thm:uniformdisc}. Choose a fixed prefix of period
+$P$ with $\epsilon P>1$ and
 $\exp(2\log 2/(\epsilon P))-1\le R_*/2$. In this straightening
 $n'=n_j/P$ and $p>n'$, so the selected steps are strict records.
 The same logarithm estimate gives on the whole child copy
@@ -178,34 +308,14 @@ In both tests take diameter endpoints in the chosen plane;
 only shrinking is transferred back by Lemma~\ref{lem:fixedprefix}.
 
 \paragraph{Slow records.}
-In the first range of Section~\ref{ssec:chartinputs} the
-argument stops at Theorem~\ref{thm:tworanges}. For example,
-to see why the other range matters, take
-$q_j=(j+1)^2+1$, $t_j=(-1)^j(j+1)/q_j$. These fractions
-are reduced, every $j\ge2$ is a strict record, and
+In the first range of the derivation above the argument stops at
+Theorem~\ref{thm:tworanges}. For example, to see why the other
+range matters, take $q_j=(j+1)^2+1$, $t_j=(-1)^j(j+1)/q_j$. These
+fractions are reduced, every $j\ge2$ is a strict record, and
 $n_j\ge (j!)^2$. Hence both limits in \eqref{eq:slowrecords}
 hold and $q_j/n_j\to0$. Since $\theta\le1/64$,
 $q_{j-1}>q_j^\theta$ and $|t_j|<q_j^{-\theta}$ eventually.
 Theorem~\ref{thm:smallrecord} applies with either sign.
-
-\paragraph{An alternative using Jaswal's charts \stD.}
-Here is a second derivation of \eqref{eq:recordchart}, independent
-of Appendices~\ref{sec:satellite}--\ref{sec:barrier}. The parent
-is satellite since $j\ge2$. Take $R_*=\kappa/2$ with $\kappa$
-from \cite[v2, Theorem 2.1]{JasS}, which gives the extension
-to $B(0,1+\kappa)$. Take $\theta$ from \cite[v2, \S13.1]{JasS},
-independently of the exponent in our proof. All earlier denominators
-are strictly below $p$. If $q_{j-1}<p^\theta$ or
-$|t_j|>p^{-\theta}$, the whole-copy argument of
-\cite[v2, \S13.2, pp.~63--64]{JasS} gives
-$|w-\xi|<p^{-1/4}/2$. Otherwise
-\cite[v2, (22.1), \S22.2]{JasS} gives
-$|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ throughout the copy,
-up to conjugation, and $|1-\xi|\le2\pi p^{-\theta}$.
-In both cases $\max_{N_j}|w-\xi|\to0$, giving
-\eqref{eq:recordchart}. Even the smaller radii $R_j=p^{-\theta/4}$
-work since $\max_{N_j}|w-\xi|=o(R_j)$. Thus the same two-point
-proof applies without invoking either diameter theorem.
 
 \subsection{Sources and organization}
 \paragraph{Methods and logical inputs.}
@@ -214,17 +324,19 @@ the two transversality regimes of \cite[\S\S2--7]{JasN},
 then the multiplier chart, the loop around a little filled
 Julia set and the barrier formed by a sibling ray
 \cite[Appendix A and \S\S3--22]{JasS}. We give the arguments
-here. Theorem~\ref{thm:direct} uses the primitive comparison
-from~\cite{JasP}; Theorem~\ref{thm:citedmlc} uses the size
-bounds from~\cite{JasP,JasS}. Neither paper proof uses the
+here. Theorem~\ref{thm:direct} uses the two comparisons of
+Section~\ref{ssec:chartinputs} from~\cite{JasP,JasS};
+Theorem~\ref{thm:citedmlc} uses the size bounds
+from~\cite{JasP,JasS}. Neither paper proof uses the
 formalization in~\cite{Kur26}; the Lean proof of
-Theorem~\ref{thm:direct} does.
+Theorem~\ref{thm:direct} takes its cited inputs from it.
 
 For the proposed primitive replacement compare the walks,
 amplification and marked returns of \cite[\S\S3--4,6--10]{JasP}.
 Proposition~\ref{prop:markedschwarz} would suffice in
-Section~\ref{ssec:chartinputs} with its own absolute $K$;
-Theorem~\ref{thm:primitivesize} is unnecessary.
+Section~\ref{ssec:chartinputs} with its own absolute $K$: its
+distance bound $1$ puts $\tau_N(y')=\omega(t)$ with
+$|t|\le1/2$. Theorem~\ref{thm:primitivesize} is unnecessary.
 The primitive argument uses the covering estimate in
 Appendix~\ref{sec:covering}, the annular geometry of
 Appendix~\ref{sec:dichotomy} and the steady cut in
@@ -241,15 +353,16 @@ $E(u)=\int_\C|\nabla u|^2\,dx\,dy$ for the Dirichlet integral
 and $G_c$ for the Green function of $f_c$, with
 $G_c(f_c(z))=2G_c(z)$ and $K_c=\{G_c=0\}$.
 
-\paragraph{Locating earlier results.}
-The reduction by rays and the fiber criterion are in Appendices
-\ref{sec:reduction} and~\ref{sec:fibers}. For the area rates,
-first-passage test, center count and alternative satellite
-estimates of version 174 see Appendices~\ref{app:sizes},
+\paragraph{Locating results of earlier drafts.}
+The history of~\cite{Kon26} keeps the earlier drafts under
+their numbers. The reduction by rays and the fiber criterion are
+in Appendices \ref{sec:reduction} and~\ref{sec:fibers}. The area
+rates, first-passage test, center count and alternative satellite
+estimates of draft 174 are in Appendices~\ref{app:sizes},
 \ref{app:primitive}, \ref{sec:parameter} and~\ref{app:satellite}.
-Sections 3--14 of version 172 are Appendices~\ref{sec:widths}
-through~\ref{sec:series}; results 15.9--15.43 appear in
-Appendix~\ref{app:lifts}. Sections 16--18 are now Appendices
+Sections 3--14 of draft 172 are Appendices~\ref{sec:widths}
+through~\ref{sec:series}; its results 15.9--15.43 appear in
+Appendix~\ref{app:lifts}. Its Sections 16--18 are now Appendices
 \ref{sec:imeans}--\ref{sec:blocks}, except for the area tests.
 Appendix~\ref{app:charts} collects the smaller multiplier charts.
 

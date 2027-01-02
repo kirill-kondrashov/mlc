@@ -39,7 +39,7 @@
   {\par\vspace{3pt}\hrule height 0.8pt\endgroup\medskip}
 \newcommand{\issuenote}{\texttt{docs/\allowbreak issues/\allowbreak 101-\allowbreak satellite-\allowbreak copies-\allowbreak preprint.md}}
 
-\input{docs/mlc_progress_ref.tex}
+\input{docs/report/ref.tex}
 \title{The Mandelbrot set is locally connected:\\ the necklace statement in Lean~4}
 \author{Report on the project \texttt{kirill-kondrashov/mlc}}
 \date{\today}
@@ -60,38 +60,31 @@ size of a copy. The necklace statement follows from two hypotheses, fat levels a
 
 \medskip\noindent
 \textbf{One pair instead of a size bound.} The
-\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf}{working paper, version 182},
-is a step towards a second, independent proof. Theorem~4.1 deduces
-MLC on paper [P] with cited inputs [D], without comparing the
-diameter of a copy to a conformal radius. At each of infinitely
-many levels, one pair with a boundary endpoint suffices if it
-spans a fixed fraction of the diameter at bounded hyperbolic
-distance in the specified domain. Harnack's inequality (Lemma~2.3)
-forces the separation to vanish. Nesting gives shrinking at all levels.
-In \href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/ch_pair.tex}{Section~3.1}
-we still use Jaswal's primitive tuning comparison, but one
-neighbourhood containing two of the selected points suffices.
-For satellite records, Theorems~S1.9, S5.7 and S12.3 follow his
-strategy and put the entire child copy in one multiplier chart.
-The endpoints of a diameter then give (3.4) with \(\eta=1\) and
-\(L=2\log 3\). The proposed primitive replacement (Proposition~P3.5)
-remains under review [P?].
-\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/ch_jaswal.tex}{Theorem~B.1}
-separately uses Jaswal's diameter bounds. The analytic core is formalized:
-Lemma~2.3 and criterion (3.4) for maps of the unit disc, and the primitive
-test domains of Section~3.2, in the standalone project
-\href{https://github.com/kirill-kondrashov/mlc/tree/main/palomar}{\texttt{palomar}},
-prepared for the Palomar registry and checked by \texttt{lake comparator}
-with the Lean, NanoDa and con-ron kernels. Theorem~4.1 itself is verified
-in Lean [L] in the standalone project
-\href{https://github.com/kirill-kondrashov/mlc/tree/main/theorem41}{\texttt{theorem41}},
-in Jaswal's formulation and with the axioms \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. Its proof follows the
-case analysis of Theorem~4.1 and takes the cited inputs, and the shrinking
-in the primitive and satellite cases, from Kurik's Lean library, pinned
-to one commit as a Lake dependency. Independent review is incomplete. GitHub Copilot
-assisted with source comparisons and drafting. The author also
-checks expert replies personally.
+\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/main.pdf}{working paper, version 183},
+deduces MLC from a two-point criterion, without comparing the
+diameter of a copy to a conformal radius. At infinitely many levels
+of a nest one pair with a boundary endpoint suffices, if it spans a
+fixed fraction of the diameter at bounded hyperbolic distance in an
+explicit test domain. Harnack's inequality (Lemma~2.3) forces the
+separation to vanish, and nesting gives shrinking at all levels. The
+proof keeps two of Jaswal's comparisons
+(\href{https://github.com/kirill-kondrashov/mlc/blob/main/docs/independent/ch_pair.tex}{Section~3.1}),
+for primitive tunings and for satellite multipliers, and replaces his
+size bounds; it changes the last step of a known proof. Theorem~4.1
+is verified in Lean [L] without hypotheses, in Jaswal's formulation
+and with the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The two-point argument is formalized in the
+standalone projects
+\href{https://github.com/kirill-kondrashov/mlc/tree/main/palomar}{\texttt{palomar}}
+(Mathlib only, checked by \texttt{lake comparator} with the Lean,
+NanoDa and con-ron kernels) and
+\href{https://github.com/kirill-kondrashov/mlc/tree/main/theorem41}{\texttt{theorem41}}
+(Mathlib and Tau Ceti). The cited inputs come from their Lean proofs
+in Kurik's library, pinned to one commit as a Lake dependency, and none
+of its size bounds is used. Independent review is incomplete. GitHub
+Copilot assisted with source comparisons, drafting and the Lean proofs
+of these two projects. The author also checks expert replies
+personally.
 
 \medskip\noindent
 \textbf{How the report is ordered.} Part~I has the result, the graph of the proof, and an account of where the project turned away from the necklace statement. Part~II is the record of the programme of Problems~4.3
@@ -105,7 +98,7 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
 \section{The result}\label{sec:result}
 
 \textbf{Historical integration.} The necklace statement (NS) is equivalent to MLC, and both hold. The results of this section refer to the archived integration with Kurik's project. They were checked by Lean with the axioms \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound} only. A self-contained text is \texttt{docs/necklace\_statement.pdf}.
+\texttt{Quot.sound} only. A self-contained text is \texttt{docs/necklace/statement.pdf}.
 
 \medskip\noindent
 \textbf{NS.} \emph{Along every nest of little copies of \(M\) the diameters tend to \(0\).}
@@ -166,12 +159,12 @@ and~4.4 of Dudko's survey (\href{https://arxiv.org/abs/2512.24171}{arXiv:2512.24
 \paragraph{How independence was checked.} \texttt{scripts/proof\_size.lean} collects all the constants in the proof term of a theorem. The equivalence and the criterion do not contain the estimate of the primitive copies
 (\texttt{Bd.primitive\_sizes\(_1\)}), the estimate of the satellite copies (\texttt{Wr.sizeW}), the wave argument (\texttt{waveBd}), the rigidity theorem (\texttt{Bus.dlfib\_of\_wave}), or the external proof of Yoccoz's theorem
 (\texttt{Yoc.core}, \texttt{Tr.ren}). They do contain classical facts of the external project: tuning maps, straightening, McMullen's theorems, fibers. The proofs of these facts there use Jaswal's results on nearly neutral cycles, so the theorems are free of the size estimates,
-but not independent of all of Jaswal's work. An interactive graph of the proof is \texttt{docs/necklace\_graph.html}.
+but not independent of all of Jaswal's work. An interactive graph of the proof is \texttt{docs/necklace/graph.html}.
 
 \paragraph{Is the proof of MLC shorter?} No. In the proof of MLC by way of NS the external proof of Yoccoz's theorem is not used, which removes 40 files and 7\,600 lines of 324\,000. Our own theory comes in with 39\,800 lines. What became
 shorter is the last step: one comparison of areas in place of separate arguments for the primitive levels and for the records.
 
-\input{docs/mlc_progress_turn.tex}
+\input{docs/report/turn.tex}
 
 \section*{Acknowledgements}
 We thank Sergey (\texttt{sergantche}) for the Lean proof of the
@@ -225,7 +218,7 @@ file changes.
 
 \begin{figure}[ht]
   \centering
-  \resizebox{\linewidth}{!}{\input{docs/mlc_progress_programme_diagram.tex}}
+  \resizebox{\linewidth}{!}{\input{docs/report/generated/programme_diagram.tex}}
   \caption{The state diagram of the programme. Green: done; orange: active; gray: not started. The
   numbers are the counts of the questions in the file of the questions.}
   \label{fig:programme}
@@ -1243,7 +1236,7 @@ that carry its formal part.
 
 \subsection{Statement}
 
-\input{docs/mlc_progress_necklace_claims.tex}
+\input{docs/report/generated/necklace_claims.tex}
 
 \medskip
 \noindent The analogue of the finiteness in the last part for the limbs of \(M\) in place of the
@@ -1262,7 +1255,7 @@ The pictures are numerical illustrations: no Lean statement uses them.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.78\linewidth]{docs/mlc_necklace_global.pdf}
+  \includegraphics[width=0.78\linewidth]{docs/report/generated/necklace_global.pdf}
   \caption{The towers of the \(1/q\) bulbs (dots: the centers \(z_q^j\), \(j\ge1\); diamonds: the
   limits \(Z_q\); white dots: the centers of the \(1/q\) bulbs for \(q\le14\), which accumulate at
   the cusp \(1/4\)). The dashed polygon runs through the cusp and the points \(Z_q\) in the order
@@ -1272,7 +1265,7 @@ The pictures are numerical illustrations: no Lean statement uses them.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\linewidth]{docs/mlc_necklace_zoom.pdf}
+  \includegraphics[width=\linewidth]{docs/report/generated/necklace_zoom.pdf}
   \caption{The point \(Z_3\), the limit of the tower of the \(1/3\) bulb. Left: \(M-Z_3\) in the window of
   half-width \(0.13\). Right: the same set divided by \(\rho\) (half-width \(0.13|\rho|\), turned by
   \(\arg\rho\)); the centers \(z^1,z^2\) on the left and \(z^2,z^3\) on the right lie at the same
@@ -1282,7 +1275,7 @@ The pictures are numerical illustrations: no Lean statement uses them.
 
 \begin{table}[ht]
   \centering\footnotesize
-  \input{docs/mlc_progress_necklace_towers.tex}
+  \input{docs/report/generated/necklace_towers.tex}
   \caption{The limits \(Z_q\) of the towers, the last ratio \(\rho\) of successive differences of
   the centers, and the angles of the wake of the \(1/q\) bulb.}
   \label{tab:necklace-towers}
@@ -1504,7 +1497,7 @@ al., 2026).
 \begin{records}{The triaged entries of the scan of 19 December 2026, newest first. Each entry gives
   the identifier and title, the authors, how far it was read, the statements it bears on and the verdict,
   then what it gives.}{tab:literature}
-  \input{docs/mlc_progress_literature.tex}
+  \input{docs/report/generated/literature.tex}
 \end{records}
 
 \subsection{Automatic proofs formalized in Lean: what to copy}
@@ -1632,18 +1625,18 @@ report and the numerical experiments rebuild with the commands below.
         (\texttt{scripts/check\_figures.py}) when an exported figure contains no raster image,
         which is the failure that once left the necklace pictures blank.
   \item[Links to the sources.] \texttt{scripts/repo\_ref.py} writes the reference of the links into
-        \texttt{docs/mlc\_progress\_ref.tex}: the commit \texttt{HEAD} on a branch, \texttt{main} on
+        \texttt{docs/report/ref.tex}: the commit \texttt{HEAD} on a branch, \texttt{main} on
         \texttt{main}. A merge into \texttt{main} rebuilds the report there (\texttt{make report-pdf}),
         and the pre-commit hook refuses a commit on \texttt{main} whose links point to a commit.
   \item[Numerical experiments.] \texttt{scripts/necklace\_analytic.py} reproduces the data of
         Section~\ref{sec:necklace-analytic} in about two minutes on ten cores.
-  \item[Continuous integration.] See \texttt{docs/ci.md}; the pre-commit hook admits a Lean change only
+  \item[Continuous integration.] See \texttt{docs/guides/ci.md}; the pre-commit hook admits a Lean change only
         with a strict improvement of a progress metric.
 \end{description}
 
 \section{Literature and provenance}\label{sec:lit}
 
-\textbf{Conclusion.} \input{docs/mlc_progress_bibliography_counts.tex} The list below covers the whole of the
+\textbf{Conclusion.} \input{docs/report/generated/bibliography_counts.tex} The list below covers the whole of the
 former reference store (the directory \texttt{refs/}: its inventory \texttt{mlc\_sources.json}, the table of its
 \texttt{README.md}, and the three PDFs that had no key), the sources of the 2026 scan, and the sources that
 this report added, grouped by subject. Three rules govern what is said about a source.
@@ -1661,7 +1654,7 @@ this report added, grouped by subject. Three rules govern what is said about a s
         \emph{aggregator} and \emph{corpus} are third-party reports that were not audited.
 \end{itemize}
 
-\input{docs/mlc_progress_bibliography.tex}
+\input{docs/report/generated/bibliography.tex}
 
 \appendix
 
@@ -1995,7 +1988,7 @@ In short, the updates did the following.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.74\linewidth]{docs/mlc_progress_map.pdf}
+  \includegraphics[width=0.74\linewidth]{docs/report/generated/map.pdf}
   \caption{Parameter plane \(c=x+iy\). White outline: numerical rendering of
   the border of \(M\) (an illustration that the Lean proof does not use). A
   colour marks the parameters certified by the update with the same colour in
@@ -2062,7 +2055,7 @@ statement of the necklace of Section~\ref{sec:necklace}.
 
 \begin{table}[ht]
   \centering\footnotesize
-  \input{docs/mlc_progress_types.tex}
+  \input{docs/report/generated/types.tex}
   \caption{The classes of boundary parameters, the statements that each class needs, and their
   status. P: proved in Lean. R: derived in Lean from a geometric statement about the level sets,
   which is itself open. L: motivated by the literature and taken as a hypothesis (the bridge from
@@ -2073,7 +2066,7 @@ statement of the necklace of Section~\ref{sec:necklace}.
 
 \begingroup
 \footnotesize
-\input{docs/mlc_progress_subsets.tex}
+\input{docs/report/generated/subsets.tex}
 \endgroup
 
 \section{Coverage-Uncertainty Profile}
@@ -2223,7 +2216,7 @@ bears on. The table is generated from \texttt{docs/programme/questions.json} and
 Figure~\ref{fig:programme}.
 
 \begingroup\footnotesize
-\input{docs/mlc_progress_questions.tex}
+\input{docs/report/generated/questions.tex}
 \endgroup
 
 \section{Proof sketches of the eight lemmas}\label{app:sketches}
@@ -2380,7 +2373,7 @@ unbounded relative periods a cap on the jumps at the large periods and the linea
 priori bounds by a record argument (\texttt{aPrioriBounds\_of\_unbounded\_cap}), and the
 published contraction is exponential in the level (\texttt{aPrioriBounds\_of\_expGrowth}).
 
-\input{docs/mlc_progress_problems.tex}
+\input{docs/report/generated/problems.tex}
 
 \section{The updates after the literature baseline}\label{app:updates}
 
@@ -2390,7 +2383,7 @@ The updates are summarized in Appendix~\ref{app:history}; this appendix lists th
   from the baseline (0), and the date is that of the decision. A coloured square
   marks an update with a layer on the map. The resolved share is \(1-A_t\), where \(A_t\) is the
   certified upper bound on \(\mu^*(R_t)/(4\pi)\); the text says what the update resolved.}{tab:commits}
-  \input{docs/mlc_progress_commits.tex}
+  \input{docs/report/generated/commits.tex}
 \end{records}
 
 \end{document}

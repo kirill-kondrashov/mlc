@@ -3407,7 +3407,7 @@ def tex_swatch(color: str | None) -> str:
 def commits_tex(rows: list[dict[str, object]]) -> str:
     """The updates as records (``\\rec``, one line each): number and subject, then the date and the
     resolved share, then what the update resolved. The environment with the caption is in
-    ``docs/mlc_progress.tex``."""
+    ``docs/report/progress.tex``."""
     lines = []
     for row in rows:
         headline, _ = share_label(row)

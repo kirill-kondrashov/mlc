@@ -1,57 +1,104 @@
-\section{Local connectivity at one parameter}
+\section{Introduction}
 \subsection{Our contribution: one pair instead of a size bound}
-Manvir Jaswal proved MLC in~\cite{Jas26}. His size estimates
-bound the diameter of a copy in terms of a conformal radius:
-that of its main component at primitive levels, or that of
-its parent at satellite records. Theorem~\ref{thm:citedmlc}
-uses area to show that these radii tend to zero.
+Manvir Jaswal announced a proof of MLC in~\cite{Jas26} and the
+companion preprints~\cite{JasP,JasS}; they have not been
+refereed. Kurik's library~\cite{Kur26}, begun as a check of these
+preprints, contains a Lean~4 proof of MLC without hypotheses.
+Jaswal's last step bounds the diameter of a copy in terms of a
+conformal radius: that of its main component at primitive levels,
+or that of its parent at satellite records. Area then shows that
+these radii tend to zero (Theorem~\ref{thm:citedmlc} gives this
+deduction).
 
-Theorem~\ref{thm:direct} bypasses both steps. Our criterion
-\eqref{eq:finitepair} asks for \emph{one pair of parameters}
-at each of infinitely many levels of a nest. The levels may
-be arbitrarily sparse and the pair may change with the level.
+Our proof replaces this step. A \emph{nest} is a
+decreasing sequence of small copies through one parameter; its
+terms are the \emph{levels}. Our criterion~\eqref{eq:finitepair}
+asks for \emph{one pair of parameters} at each of infinitely many
+levels. These levels may be arbitrarily sparse and the pair may
+change with the level.
 
 Let $f_c(z)=z^2+c$ and $M=\{c\in\C:\sup_n|f_c^n(0)|<\infty\}$.
-We seek arbitrarily small connected neighbourhoods of each
+We seek arbitrarily small connected neighborhoods of each
 $c\in M$, relative to $M$.
 
 \subsection{The parameters that need an estimate}
-After Yoccoz's theorem and the bounded type theorem of Dudko
-and Lyubich, only infinite renormalization with unbounded
-relative periods remains. The classical copies through $c$
-have infinitely many primitive levels or a satellite tail
-with unbounded denominators.
+Yoccoz's theorem settles the parameters that are not
+infinitely renormalizable. At an infinitely renormalizable
+parameter the classical copies through $c$ either have
+infinitely many primitive levels, or the nest is eventually
+satellite. In the first case we use primitive pairs. In the
+second, bounded relative periods (ratios of successive periods)
+are the theorem of Dudko and Lyubich~\cite{DL23}, and unbounded
+ones need satellite pairs, which we take at the \emph{records},
+the levels whose relative period exceeds all earlier ones.
+
+Before~\cite{Jas26}, local connectivity at infinitely
+renormalizable parameters was known for several classes:
+Lyubich~\cite{Lyu97} (primitive combinatorics of high type),
+Kahn~\cite{Kahn06} (bounded primitive type), Kahn and
+Lyubich~\cite{KL08,KL26} (decorations, molecules and elephant
+eyes), Kahn, Kapiamba and Lyubich~\cite{KKL26} (parabolically
+bounded primitive type), Dudko and Lyubich~\cite{DL23} (bounded
+type) and Levin~\cite{Lev11} (satellite nests of very fast
+growth, through an extension of the inverse multiplier past the
+unit circle). See Dudko's survey~\cite{Dud25}.
 
 \subsection{Why one pair suffices}
-In a copy $N_j$ take $x_j\in\partial N_j$ and $y_j\in N_j$
-at hyperbolic distance at most $L$ in the domain
-\eqref{eq:primitivetestdomain} or~\eqref{eq:satellitetestdomain}.
-These domains eventually omit each fixed point outside $M$.
-Since $x_j\in\partial M$, Harnack's inequality
-(Lemma~\ref{lem:onepairparameter}) gives $|x_j-y_j|\to0$.
-If the pair spans at least a fraction $\eta>0$ of the diameter,
-then $\diam N_j\le |x_j-y_j|/\eta\to0$. Nesting gives the limit
-at all levels. Both $\eta$ and $L$ may depend on the nest.
+In a copy $N_j$ take $x_j\in\partial N_j$ and $y_j\in N_j$ whose
+preimages under a holomorphic map of the unit disc into a
+\emph{test domain} are at hyperbolic distance at most $L$. The
+test domains, \eqref{eq:primitivetestdomain}
+or~\eqref{eq:satellitetestdomain}, are explicit open sets, not
+necessarily connected, and eventually omit each fixed point
+outside $M$. Since $x_j\in\partial M$,
+Harnack's inequality (Lemma~\ref{lem:onepairparameter}) gives
+$|x_j-y_j|\to0$. If the pair spans at least a fraction $\eta>0$
+of the diameter, then $\diam N_j\le|x_j-y_j|/\eta\to0$.
+Nesting gives the limit at all levels. Both $\eta$ and $L$ may
+depend on the nest.
 
 \subsection{What the criterion saves}
-At a primitive level, two of $m+1$ suitably spaced boundary
-points fall in one of $m$ tuned neighbourhoods. We need no
-chain joining all the neighbourhoods. At large satellite records
-we still put the \emph{whole child} in the inner half of a
-multiplier disc. Schwarz--Pick compares the diameter endpoints
-directly, without converting multiplier distances to lengths
-using the parent's radius.
+At a primitive level, among $m+1$ suitably spaced boundary points
+of the copy, two come from one of $m$ neighborhoods in $M$ on
+which the tunings move points a bounded hyperbolic distance. We
+need no chain joining all the neighborhoods. At large satellite records the
+\emph{whole child copy} lies in the inner half of a disc in the
+multiplier coordinate of the parent component, and the ends of a
+diameter are compared directly, without converting multiplier
+distances to lengths using the conformal radius of the parent.
+The two comparisons that are needed are Jaswal's
+(Section~\ref{ssec:chartinputs}); his diameter bounds are not.
+The price is that the criterion gives no rate of shrinking.
+Rates are proved in Kurik's library in two cases, by other
+methods: the copies shrink exponentially along nests of primitive
+tunings, with absolute constants, and along nests of bounded
+relative periods~\cite{Kur26}.
 
-\subsection{Proof status}\label{ssec:status}
-Theorem~\ref{thm:direct} is formalized in Lean \stL{}
-(see the remark after its proof). The proof in this paper is a
-paper proof \stP{} using cited inputs \stD{}. Its only input from Jaswal is the primitive
-comparison in Section~\ref{ssec:chartinputs}. An independent
-proof of \eqref{eq:finitepair} for nests with infinitely many
-primitive levels would remove this reliance without having
-to recover his diameter bound. The satellite argument follows
-his methods but uses no theorem of his as a premise.
-Appendix~\ref{app:lean} records what remains to be checked.
+\subsection{Proof status and organization}\label{ssec:status}
+Theorem~\ref{thm:direct} is proved in Lean 4 without
+hypotheses, in the formulation of~\cite{Jas26} and with the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} \stL{} (Section~\ref{sec:lean}). The formal
+proof follows the paper: the two-point argument of
+Sections~\ref{ssec:primitivepair}--\ref{ssec:finitepair} is
+formalized for this paper on Mathlib and Tau Ceti, and
+the cited inputs are taken from their Lean proofs in Kurik's
+library~\cite{Kur26}. This does not replace independent review
+of the manuscript, which has not taken place.
 
-We write $\Dd=\{z\in\C:|z|<1\}$, $B(a,r)$ for a Euclidean
-disc and $\area$ for planar Lebesgue measure.
+Part~\ref{part:core} is the proof: classical copies at one
+parameter (Section~\ref{sec:sizes}), the two pairs and the
+criterion (Section~\ref{sec:pair}), local connectivity
+(Section~\ref{sec:conclusion}) and the formal proof
+(Section~\ref{sec:lean}); the Lean sources are in the
+repository~\cite{Kon26}. It does not depend on
+Part~\ref{part:later}, which collects other routes and
+developments for later notes.
+
+We write $\Dd=\{z\in\C:|z|<1\}$, $B(a,r)$ for a Euclidean disc
+and $\area$ for planar Lebesgue measure. The marks on
+statements are \stP{} for a paper proof here, with the external
+inputs it names, \stD{} for a result used from a cited source,
+including preprints, \stL{} for a statement formalized in Lean
+with the three standard axioms, and \stProposed{} for a proposed
+argument pending verification, unused in Part~\ref{part:core}.

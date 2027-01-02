@@ -1,236 +1,250 @@
 \section{From two parameters to shrinking}\label{sec:pair}
-Write $N_j$ for the copies in a single parameter plane.
-At the selected levels we construct domains
-$N_j\subset U_j\subset B(0,8)$ that eventually omit each
-fixed parameter outside $M$. This part does not use the
-comparisons in Section~\ref{ssec:chartinputs}. We use those
-comparisons only to find a pair in $N_j$ satisfying
-\eqref{eq:finitepair}. Section~\ref{ssec:finitepair} then
-gives shrinking in both cases.
+Write $N_j$ for a nested sequence of copies in a single parameter
+plane. At selected levels we find hyperbolic domains $U_j$ with
+holomorphic maps $\Phi_j:U_j\to B(0,8)$ that eventually omit
+each fixed parameter outside $M$, and a pair of points of
+$N_j$, one on $\partial N_j$, whose preimages are at bounded
+hyperbolic distance in $U_j$. In this section $U_j$ is the
+unit disc $\Dd$. Section~\ref{ssec:chartinputs} states the
+cited comparisons, Sections~\ref{ssec:primitivepair}
+and~\ref{ssec:satellitepair} construct the pairs, and
+Section~\ref{ssec:finitepair} gives shrinking.
+Every step of Sections~\ref{ssec:primitivepair}--\ref{ssec:finitepair}
+is formalized (Section~\ref{sec:lean}).
 
-\subsection{The two chart comparisons}\label{ssec:chartinputs}
-\paragraph{Primitive levels \stD.}
-Here we use a tuning comparison of Manvir Jaswal (Independent
-researcher, Toronto, Canada, in the Zenodo record).
-For a primitive copy $N$ of absolute period $p\ge3$ put
+\subsection{The two cited comparisons}\label{ssec:chartinputs}
+Both comparisons rest on preprints of Manvir Jaswal that have not
+been refereed. Both are proved in Lean in Kurik's
+library~\cite{Kur26}, from which our formal proof takes them.
+
+\paragraph{Primitive levels \stD}
+For a primitive copy $N$ of absolute period $p\ge3$, with
+tuning $\tau_N:M\to N$, put
 \[
  B_p(c)=2^{p-1}\prod_{i=1}^p f_c^i(0).
 \]
-There is a fixed $K$ such that $N$ lies in one component
-$\Omega_N$ of $\{|B_p|<K\}$. For each $y\in M\setminus H_0$
-there is a relative neighbourhood $Y_y$ in $M$ such that
-\[
- \dist_{\Omega_N}\big(\tau_N(y),\tau_N(y')\big)\le 1
-                \qquad (y'\in Y_y)
-\]
-for every such $N$, where $\tau_N$ denotes its tuning.
+There are an absolute constant $K$, for each such $N$ a simply
+connected component $\Omega_N$ of $\{|B_p|<K\}$ containing $N$,
+and for each $y\in\partial M$ a relative neighborhood $Y_y$ of $y$
+in $M$, independent of $N$, with the following property. If
+$\omega:\Dd\to\Omega_N$ is a Riemann map with
+$\omega(0)=\tau_N(y)$ and $y'\in Y_y$, then
+\begin{equation}\label{eq:primitivecomparison}
+ \tau_N(y')=\omega(t)\quad\text{for some }|t|\le 1/2 .
+\end{equation}
 Indeed $B_p$ is the normalized critical value $B$ of
 \cite[v3, \S8, (8.2)]{JasP}. Take $K=L$ there and apply
-\cite[v3, \S9, Corollary 9.2]{JasP} with $\varepsilon=1$.
-The only excluded straightening is $0\in H_0$; in particular
-the comparison includes $1/4$.
+\cite[v3, \S9, Corollary 9.2]{JasP} with $\varepsilon=1$,
+which holds for every $y\ne0$; we use it for $y\in\partial M$.
 
 \paragraph{Satellite records \stP{} using \stD{} inputs.}
-In a satellite nest from $M$, at a strict record $p=q_j$,
-let $H$ be the main component of $N_{j-1}$ and
-$n=q_1\cdots q_{j-1}$. Write $\xi=e(t_j)$ and let $w$ be
-the multiplier of the parent cycle in its wake, continued
-from $H$ as in \cite[Corollary 9.2]{Mil00}. There is an
-absolute $0<R_*<1$ such that at all sufficiently large records
+Consider a satellite nest from $N_0=M$ with angles $t_j$ and
+denominators $q_j$ (Section~\ref{sec:sizes}). At a
+record $p=q_j\ge4$ write $H$ for the main component of
+$N_{j-1}$, $n=q_1\cdots q_{j-1}$ for its period,
+$\xi_j=e(t_j)$, and $\psi_H$ for the inverse multiplier map
+of $H$. There is an absolute $\kappa\in(0,1/2)$ such that at
+all sufficiently large records:
+\begin{enumerate}
+\item[(a)] $\psi_H$ extends holomorphically to $B(0,1+\kappa)$,
+and for each $|u|<1+\kappa$ the map $f=f_{\psi_H(u)}$ has a
+point $z$ with $f^n(z)=z$ and $(f^n)'(z)=u$;
+\item[(b)] the multiplier $w(c)$ of the parent cycle,
+continued from $H$ in its wake, satisfies $\psi_H(w(c))=c$ on
+$N_j$, and
 \begin{equation}\label{eq:recordchart}
- \psi_H\text{ extends holomorphically to }B(\xi,R_*),
- \qquad \max_{c\in N_j}|w(c)-\xi|\le R_*/2 .
+  \max_{c\in N_j}|w(c)-\xi_j|\longrightarrow0
 \end{equation}
-Indeed, in Theorem~\ref{thm:uniformdisc} take the section
-of the period-$n$ cycle curve through the attracting cycle
-of $H$. Its parameter projection extends the inverse multiplier
-$\psi_H$ from $\Dd$ to $|w|<1+\rho$. Take
-$R_*=\min(\rho,1)/2$. Put $k=q_{j-1}$ and take $\theta$ from
-Theorem~\ref{thm:tworanges}. All preceding denominators are
-below $p$; no bound on $n$ in terms of $p$ is needed.
-\begin{itemize}
-\item If $k\le p^\theta$ or $|t_j|\ge p^{-\theta}$,
-Theorem~\ref{thm:tworanges} gives $|w-\xi|\le Cp^{-3/4}$.
-\item Otherwise Theorem~\ref{thm:smallrecord}, conjugating for
-$t_j<0$, gives $|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$,
-and $|1-\xi|\le2\pi p^{-\theta}$.
-\end{itemize}
-Both bounds hold on the whole copy: the two proofs exclude
-contact of the component through the attachment with the
-respective test circle, then use compact connectedness
-(Section~\ref{ssec:recordexit}). Thus $\max_{N_j}|w-\xi|\to0$.
-This proves \eqref{eq:recordchart} before the diameter estimate
-of Corollary~\ref{cor:allrecords}. Section~\ref{ssec:chartalternatives}
-also derives \eqref{eq:recordchart} from cited results, so that
-the deduction of MLC can be read without Appendices
-\ref{sec:satellite}--\ref{sec:barrier}.
+along the records.
+\end{enumerate}
+\emph{Part (a).} The extension is
+\cite[v2, Theorem 2.1]{JasS}. By \cite[v2, Lemma 4.1(c)]{JasS}
+the cycle continues, with exact period $n$ and multiplier $u$
+for $u\ne1$. At $u=1$ there is a cycle of period $l\mid n$
+whose multiplier is a root of unity of order dividing $n/l$,
+so that $(f^n)'=1$ at its points.
+
+\emph{Part (b).} All denominators before $p$ are smaller than
+$p$. Take $\theta$ from \cite[v2, \S13.1]{JasS}. Suppose first
+that $q_{j-1}<p^\theta$ or $|t_j|>p^{-\theta}$, and let $Q$ be
+the component of the root of $N_j$ in
+$\{c\in N_j:|w(c)-\xi_j|\le p^{-1/4}/2\}$. By the first record
+estimate \cite[v2, (1.1), \S\S12--13]{JasS},
+$|w-\xi_j|\le e^{Ap^{1/10}/p}-1$ on $Q$, with an absolute $A$.
+This is less than $p^{-1/4}/4$ for large $p$. Thus no point of
+$Q$ has $|w-\xi_j|=p^{-1/4}/2$, and so $Q=N_j$ since $N_j$ is a
+continuum. Near the root, on the side of $H$, we have
+$\psi_H\circ w=\mathrm{id}$. The identity theorem on the
+component of $w^{-1}(B(\xi_j,\kappa))$ containing $N_j$ gives
+$\psi_H(w(c))=c$ on $N_j$. Otherwise
+\cite[v2, Lemma 2.7, (22.1) and \S22.2]{JasS} gives, for
+$t_j>0$ and by complex conjugation for $t_j<0$,
+$|w-1|<20\pi/\lfloor p^{\theta/2}\rfloor$ and $c=\psi_H(w(c))$
+on $N_j$, while $|1-\xi_j|\le2\pi p^{-\theta}$. In both cases
+\eqref{eq:recordchart} follows.
+
+Appendices~\ref{sec:satellite}--\ref{sec:barrier} derive
+these statements from classical results, following Jaswal's
+strategy (Section~\ref{ssec:chartalternatives}). That
+derivation is not formalized, and Theorem~\ref{thm:direct}
+does not use it.
 
 \subsection{Infinitely many primitive copies}\label{ssec:primitivepair}
-Use the original plane, $N_j=M_j$. At each primitive level
-of period $p=P_j\ge3$ take $U_j$ to be the component of
+Use the original plane, $N_j=M_j$. The set $\partial M$ is
+compact, so it is covered by the relative interiors of
+finitely many neighborhoods $Y_{y_1},\dots,Y_{y_m}$ of
+Section~\ref{ssec:chartinputs}. The number $m$ does not depend
+on the level.
+
+\paragraph{The test domains \stL} For $p\ge1$ put
 \begin{equation}\label{eq:primitivetestdomain}
-                         \{c:|B_p(c)|<4^p\}
+                   T_p=\{c:|B_p(c)|<4^p\}.
 \end{equation}
-containing $M$. Indeed on $M$ all critical orbit moduli are
-at most two, so $|B_p|\le4^p/2$. For $|c|\ge8$ they are
-at least eight from time one on, so $U_j\subset B(0,8)$.
-At each fixed $b\notin M$ the critical orbit escapes and
-no factor vanishes. Thus $|B_p(b)|/4^p\to\infty$, since
-the successive ratios $|f_b^{p+1}(0)|/2$ tend to infinity.
-These three properties hold for the whole set~\eqref{eq:primitivetestdomain}
-and are formalized (\stL, Appendix~\ref{app:lean}).
+On $M$ all $|f_c^i(0)|\le2$, so $M\subset T_p$. For $|c|\ge8$
+these moduli are at least $8$ from time one on, so
+$T_p\subset B(0,8)$. For $b\notin M$ the critical orbit
+escapes and no factor of $B_p(b)$ vanishes, so
+$|B_p(b)|/4^p\to\infty$: the ratios $|f_b^{p+1}(0)|/2$ of
+successive terms tend to infinity. Thus each $b\notin M$ is
+outside $T_p$ for all large $p$.
 
-For each $z\in\partial N_j$, its straightening $\tau_{H_j}^{-1}(z)$
-lies in $M\setminus H_0$, since $\tau_{H_j}(H_0)=H_j$ is open
-in the plane. Cover the compact set $M\setminus H_0$ by the
-relative interiors of $m$ neighbourhoods $Y_y$ from
-Section~\ref{ssec:chartinputs}.
-The cover is independent of the primitive level. For $4^p>K$
-we have $\Omega_{N_j}\subset U_j$ since both meet $N_j$.
-By Schwarz--Pick each tuned neighbourhood is within
-hyperbolic distance one of its tuned center in $U_j$.
-
-Project $N_j$ onto a diameter. By connectedness the projection
-fills the interval, and an extreme point of each perpendicular
-slice belongs to $\partial N_j$. Choose $m+1$ such points
-whose projections divide the diameter into $m$ equal parts.
-Two of them, $x_j,y_j$, straighten into the same neighbourhood.
-Thus
+\paragraph{The pair \stL} Let $N=N_j$ be a primitive level, of
+absolute period $p$ with $4^p>K$, and $D=\diam N$. By
+Lemma~\ref{lem:wakebasis},
+$\partial N\subset\partial M$. If $u\in\operatorname{int}M$,
+then $\tau_N(u)\in\operatorname{int}N$, since
+$\tau_N(\operatorname{int}M)\subset N$ is open by invariance
+of domain. Take $a,b\in N$ with $|a-b|=D$, put $\nu=(b-a)/D$
+and project $N$ onto the line of $[a,b]$ by
+$h(z)=\Ree\bigl((z-a)\bar\nu\bigr)$. Since $N$ is connected,
+$h(N)\supset[0,D]$. For $k=0,\dots,m$ let $x_k$ be a point of
+$N\cap\{h=kD/m\}$ with largest $\Imm\bigl((z-a)\bar\nu\bigr)$.
+Then $x_k\in\partial N$, so $x_k=\tau_N(u_k)$ with
+$u_k\in\partial M$, and $|x_k-x_l|\ge D/m$ for $k\ne l$. Two of
+the $m+1$ parameters, say $u,u'$, lie in the same
+$Y_y=Y_{y_i}$. Put $x=\tau_N(u)$ and $x'=\tau_N(u')$, and let
+$\omega:\Dd\to\Omega_N$ be a Riemann map with
+$\omega(0)=\tau_N(y)$. By~\eqref{eq:primitivecomparison},
+$x=\omega(t)$ and $x'=\omega(t')$ with $|t|,|t'|\le1/2$. Set
 \[
- |x_j-y_j|\ge\diam N_j/m,\qquad \dist_{U_j}(x_j,y_j)\le2 .
+ g(z)=\omega\Bigl(\frac{z+t}{1+\bar t z}\Bigr),\qquad
+ v=\frac{t'-t}{1-\bar t t'} .
 \]
-Only this one neighbourhood is used to compare the points.
-There is no need to join the members of the cover or to bound
-the hyperbolic diameter of the tuned image.
+Then $g(0)=x$, $g(v)=x'$ and
+$|v|\le(|t|+|t'|)/(1+|tt'|)\le4/5$, so the hyperbolic distance
+$\log\frac{1+|v|}{1-|v|}$ from $0$ to $v$ is at most $\log 9$.
+Since $\Omega_N\subset\{|B_p|<K\}\subset T_p$, the map $g$
+takes values in $T_p$. Here $x\in\partial N\subset\partial M$
+and $|x-x'|\ge D/m$. We have found a pair as in
+\eqref{eq:finitepair} with $\eta=1/m$ and $L=\log 9$.
+Only one neighborhood is used for the pair: there is no need
+to join the members of the cover or to bound the hyperbolic
+diameter of $\tau_N(M)$.
 
 \subsection{Unbounded satellite denominators}\label{ssec:satellitepair}
-Now take a satellite nest from $N_0=M$. At a strict record
-$p=q_j\ge4$, write $H$ for the main component of $N_{j-1}$ and
-$n=q_1\cdots q_{j-1}$ for its period. Both $p$ and $n$ tend
-to infinity along the records. Put
+Take a satellite nest from $N_0=M$ with unbounded denominators and
+a record $p=q_j\ge4$, with $H$ and $n$ as in
+Section~\ref{ssec:chartinputs}. Both $p$ and $n$ tend to
+infinity along the records. The test domain is
 \begin{equation}\label{eq:satellitetestdomain}
- \beta_j=\log 2+\frac{4n\log 2}{p},\qquad
- V_j=\{c:\exists z,\ f_c^n(z)=z,\ |(f_c^n)'(z)|<e^{\beta_j}\}.
+ V_j=\{c:\exists z,\ f_c^n(z)=z,\ |(f_c^n)'(z)|<e^{\beta_j}\},
+ \qquad \beta_j=\log 2+\frac{4n\log 2}{p},
 \end{equation}
-This set is open: a small circle around a witnessing root,
-free of other roots, still encloses a root after a small
-parameter change, and the strict inequality persists nearby.
-No choice of one cycle on $V_j$ is required.
+so that $\beta_j=o(n)$. For $|c|\ge8$ every point of a periodic
+orbit satisfies $|z|\le|c|/2$, since larger moduli escape.
+Thus $|z|^2=|f_c(z)-c|\ge|c|/2$ at every point of the orbit and
+$|(f_c^n)'(z)|\ge4^n>e^{\beta_j}$ for large $j$. Hence
+$V_j\subset B(0,8)$ at large records. The test domains omit
+each $b\notin M$ because of the following.
 
-The open parent wake contains $N_j$: its boundary meets
-$M$ only at the parent root, whereas $N_j$ is connected,
-contains the attachment in the wake and misses this root.
-Indeed straightening $N_{j-1}$ sends $N_j$ to $T_{t_j}(M)$,
-which misses $1/4$ by Lemma~\ref{lem:attachment}. The parent multiplier
-$w$ is holomorphic on this wake \cite[Corollary 9.2]{Mil00}.
-At the attachment $w=\xi=e(t_j)$. Elsewhere $N_j$ lies in
-the child wake, where the parent orbit repels with period $n$ and
-$p$ cyclically permuted rays per point
-\cite[Theorem 1.2, Lemma 2.7 and Remark 6.4]{Mil00}.
-Since $c\in M$, the Pommerenke--Levin--Yoccoz inequality
-\cite[Theorem 4.6]{CS}, \cite[(8)]{Lev11} gives
-$\log|w(c)|\le 2n\log 2/p<\beta_j$. Thus $N_j$ lies in one
-component $U_j$ of $V_j$ without Section~\ref{ssec:chartinputs}.
+\begin{proposition}[Expansion outside $M$, \stL]\label{prop:expansion}
+For $b\notin M$ there are $\ell\ge1$ and $C>0$ such that
+$|(f_b^n)'(z)|\ge C\,2^{\lfloor n/\ell\rfloor}$ whenever
+$f_b^n(z)=z$.
+\end{proposition}
+\begin{proof}
+Let $R=\max(3,|b|)$ and let $J$ be the set of points whose
+orbits stay in $\overline{B}(0,R)$. Beyond that disc the
+moduli at least double, so $J$ is compact and contains all
+periodic points. The postcritical set
+$E=\{f_b^i(0):i\ge1\}$ tends to infinity, is closed and misses
+$J$, so there is $r>0$ with $B(w,r)\cap E=\emptyset$ for all
+$w\in J$. Let $z\in J$ and $w=f_b^n(z)$. Taking square roots on
+the disc successively gives an inverse branch $g$ of $f_b^n$
+on $B(w,r)$ with $g(w)=z$, and $|g|\le R+r$. By Schwarz's
+lemma $|g'(w)|\le 2(R+r)/r$, so
+$|(f_b^n)'(z)|\ge C_0=r/(2(R+r))$. We also use the following
+estimate: a holomorphic $g$ on $B(w,r)$ with
+$|g-g(w)|\le A$ and $|g'(w)|\ge a$ maps $B(w,r/2)$ onto a set
+containing $B(g(w),(ra)^2/(16A))$. It follows from Schwarz's
+lemma and the maximum principle.
 
-For $|c|\ge8$ every point
-on a periodic orbit satisfies $|z|\le |c|/2$, since larger
-moduli escape. Thus $|z|^2=|f_c(z)-c|\ge |c|/2$ at each
-step and $|(f_c^n)'(z)|\ge4^n>e^{\beta_j}$ since $p\ge4$
-and $n\ge2$. Hence $U_j\subset B(0,8)$.
+\emph{$J$ has empty interior.} Suppose $B(x,s)\subset J$. By
+Montel's theorem $f_b^{n_k}\to h$ locally uniformly on
+$B(x,s)$ along a subsequence with $n_{k+1}-n_k=m_k\to\infty$.
+Since $|(f_b^{n_k})'(x)|\ge C_0$, we have $h'(x)\ne0$. By the
+covering estimate $f_b^{n_k}(B(x,s/2))$ contains a disc of a
+fixed radius about $f_b^{n_k}(x)$. Hence $f_b^{m_k}\to\mathrm{id}$
+on a disc about $h(x)$. Put $\rho=r^2/(128(R+r))$. If
+$f_b^{m_k}\to\mathrm{id}$ on a disc $B(w,\varepsilon)$, then this
+disc lies in $J$, and Vitali's theorem gives
+$(f_b^{m_k})'(w)\to1$. The covering estimate applied to the
+inverse branches shows that $f_b^{m_k}$ is eventually bounded
+by $R+r$ on $B(w,\rho)$, and Vitali's theorem gives
+$f_b^{m_k}\to\mathrm{id}$ there. Hence the set of $w$ with
+$f_b^{m_k}\to\mathrm{id}$ on $B(w,\rho)$ contains
+$B(w,\rho/2)$ with each of its points $w$. It is not empty, so
+it is all of $\C$, and then $J=\C$. This is absurd.
 
-To check omission fix $b\notin M$. The positive critical orbit
-$E=\{f_b^i(0):i\ge1\}$ is closed and discrete since the
-orbit escapes. For
-$V=\C\setminus E$ the map $f_b:f_b^{-1}V\to V$ is an
-unbranched covering since $b\in E$. We have $f_b^{-1}V
-\subsetneq V$ since $f_b(E)\subset E$ and $0\in V\setminus
-f_b^{-1}V$. Both domains are planes punctured at infinite
-closed discrete sets, hence connected and hyperbolic. The
-covering is a local isometry, while the proper inclusion
-strictly decreases the hyperbolic metric by Schwarz--Pick.
-Writing $\sigma$ for hyperbolic density, on the compact
-filled Julia set $K_b$ of points with bounded orbit we have
+\emph{Expansion.} If $|(f_b^\ell)'|\ge2$ on $J$ fails for every
+$\ell$, there are $z_\ell\in J$ with $|(f_b^\ell)'(z_\ell)|<2$.
+The covering estimate for the inverse branches gives
+$|f_b^\ell|\le R+r$ on $B(z_\ell,\rho)$. A limit point of
+$(z_\ell)$ then has a disc inside $J$, which is impossible. So
+$|(f_b^\ell)'|\ge2$ on $J$ for some $\ell$. The chain rule along
+the orbit of a periodic point, which lies in $J$, gives the claim
+with $C=\min(C_0,1)$.
+\end{proof}
+
+Since $\beta_j=o(n)$, Proposition~\ref{prop:expansion} shows that
+$b\notin V_j$ at all large records.
+
+\paragraph{The pair \stL} By~\eqref{eq:recordchart}, at large
+records $\max_{N_j}|w-\xi_j|\le\kappa/4$. Put
 \[
- \frac{\sigma_V(f_b(z))|f_b'(z)|}{\sigma_V(z)}
- =\frac{\sigma_{f_b^{-1}V}(z)}{\sigma_V(z)}
- \ge \lambda_b>1 .
+ g_j(z)=\psi_H\Bigl(\xi_j+\frac{\kappa}{2}z\Bigr),\qquad z\in\Dd .
 \]
-Indeed $K_b\subset f_b^{-1}V$ since its orbits miss $E$,
-and the continuous ratio attains its minimum there. On a
-periodic orbit the densities telescope, so
-$|(f_b^n)'(z)|\ge\lambda_b^n$ whenever $f_b^n(z)=z$.
-Since $\beta_j/n\to0$, this eventually exceeds $e^{\beta_j}$,
-excluding $b$ from $V_j$.
-
-For the local comparison let $Q\subset N_j$ be connected
-and contain the attachment. Suppose $\psi_H$ extends to
-a domain $O\subset B(0,2)$ containing $w(Q)$, agreeing
-with the inverse on $\Dd$ near $\xi$.
-In the parent wake, the component of $w^{-1}(O)$ containing
-the attachment contains $Q$ by connectedness. It is open
-and meets $H$ near the attachment. Thus $\psi_H(w(c))=c$
-on this component by the identity theorem.
-For every $u\in O$, at $c=\psi_H(u)$ there is a root $z$
-of $f_c^n(z)-z$ with $(f_c^n)'(z)=u$.
-Indeed the resultant in $z$ of these two polynomial equations
-is holomorphic in $u$ after substitution. It vanishes on
-the open part near $\xi$ in $\Dd$ and hence on $O$.
-The first polynomial is monic, so a common root exists, even
-if the exact period drops. As $2<e^{\beta_j}$, the connected
-image lies in $V_j$ and contains $Q$, so lies in $U_j$.
-
-Apply \eqref{eq:recordchart} with $Q=N_j$, $O=B(\xi,R_*)$.
-Put $s_j=\max_{N_j}|w-\xi|/R_*$. By going through $\xi$ in
-$O$ and applying Schwarz--Pick to $\psi_H:O\to U_j$ we obtain
-\[
- \dist_{U_j}(x,y)\le 2\log\frac{1+s_j}{1-s_j}\le2\log3
-                         \qquad(x,y\in N_j).
-\]
-Take $x_j,y_j$ to be the endpoints of a diameter of $N_j$.
-Both lie on $\partial N_j$. In fact $s_j\to0$, but $s_j\le1/2$
-alone suffices, even with varying radii $R_j$. We stop before
-the derivative estimate that converts multiplier distances
-to Euclidean lengths in Corollary~\ref{cor:allrecords}.
+For $u=\xi_j+\kappa z/2$ we have $|u|<2\le e^{\beta_j}$, so (a)
+gives $g_j(\Dd)\subset V_j$. By (b), every $c\in N_j$ equals
+$g_j(z_c)$ with $z_c=2(w(c)-\xi_j)/\kappa$, and
+$|z_c|\le1/2$. Take $x_j,y_j\in N_j$ with
+$|x_j-y_j|=\diam N_j$. Then $x_j\in\partial N_j$. Recentering at
+$z_{x_j}$ as in Section~\ref{ssec:primitivepair} gives a pair
+as in~\eqref{eq:finitepair} with $\eta=1$ and $L=\log 9$. No
+estimate of $\psi_H'$ and no conformal radius enters.
 
 \subsection{The two-point criterion for shrinking}\label{ssec:finitepair}
-With $U_j$ as in \eqref{eq:primitivetestdomain}
-or~\eqref{eq:satellitetestdomain}, suppose there are constants
-$\eta>0$ and $L<\infty$ such that at infinitely many of the
-indicated levels
+Let $\eta>0$ and $L<\infty$, and suppose that at infinitely
+many levels there are $U_j$ and $\Phi_j$ as above with
 \begin{equation}\label{eq:finitepair}
- \exists x_j\in\partial N_j,\ y_j\in N_j:\quad
- |x_j-y_j|\ge\eta\diam N_j,\qquad \dist_{U_j}(x_j,y_j)\le L .
+ x_j\in\partial N_j,\ y_j\in N_j,\qquad
+ |x_j-y_j|\ge\eta\diam N_j,
 \end{equation}
-Then $\diam N_j\to0$. Indeed $\partial N_j\subset\partial M$
-by the wake argument in Lemma~\ref{lem:wakebasis}.
-Apply Lemma~\ref{lem:onepairparameter}
-to the inclusions $U_j\hookrightarrow B(0,8)$. Along the selected
-levels $\diam N_j\le |x_j-y_j|/\eta\to0$. The diameters are
-nonincreasing, so the full sequence tends to zero.
-This deduction is formalized for maps of the unit disc, for
-any set in place of $M$ and, with the test
-domains~\eqref{eq:primitivetestdomain}, for $M$ itself
-(\stL, Appendix~\ref{app:lean}). The passage from $U_j$ to
-the disc through a universal covering map remains \stP.
+where $x_j=\Phi_j(u_j)$, $y_j=\Phi_j(v_j)$ and
+$\dist_{U_j}(u_j,v_j)\le L$. Then $\diam N_j\to0$. Indeed
+$\partial N_j\subset\partial M$ by Lemma~\ref{lem:wakebasis},
+so Lemma~\ref{lem:onepairparameter} gives $|x_j-y_j|\to0$
+along those levels, and $\diam N_j\le|x_j-y_j|/\eta$. The
+diameters do not increase, so the whole sequence tends to
+zero. The constants may depend on the nest.
 
-Section~\ref{ssec:primitivepair} gives $(\eta,L)=(1/m,2)$
+Section~\ref{ssec:primitivepair} gives $(\eta,L)=(1/m,\log 9)$
 at all sufficiently late primitive levels, and
-Section~\ref{ssec:satellitepair} gives $(1,2\log3)$ at every
-sufficiently large satellite record, without a growth condition
-on the records. To replace either comparison in
+Section~\ref{ssec:satellitepair} gives $(1,\log 9)$ at every
+sufficiently large satellite record, with no growth condition
+on the records. To replace a cited comparison of
 Section~\ref{ssec:chartinputs}, it would suffice to prove
-\eqref{eq:finitepair} directly with constants depending on the nest.
-
-\paragraph{The fixed-pair argument.}
-One can also see the contradiction on the intersection
-$X=\bigcap_j N_j$. If $\diam X>0$, this continuum has infinitely
-many boundary points by the same projection argument.
-They lie on $\partial M$: a disc in $\operatorname{int}M$
-meeting $X$ lies in every $N_j$ by Lemma~\ref{lem:wakebasis}.
-Thus they lie on every $\partial N_j$. In the primitive case
-choose $m+1$ of them. Some fixed pair shares a tuned neighbourhood
-infinitely often. In the satellite case any two distinct ones
-work at every sufficiently large record. In either case
-Lemma~\ref{lem:onepairparameter} contradicts their distinctness.
-Thus $X$ is a singleton. Nested compactness gives $\diam N_j\to0$:
-any limit of pairs realizing the diameters belongs to $X\times X$.
+\eqref{eq:finitepair} directly with constants depending on the
+nest. Other verifications of \eqref{eq:finitepair} in special cases,
+and a variant of the argument on the intersection of the nest,
+are in Appendix~\ref{app:routes}.

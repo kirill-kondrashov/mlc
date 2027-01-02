@@ -11,28 +11,28 @@ public import Mathlib.Topology.MetricSpace.Bounded
 # Challenge: the two-point criterion for the Mandelbrot set
 
 Statements of the analytic core of the preprint *Local connectivity of the Mandelbrot set by comparing
-two parameters* (K. Kondrashov, working paper, version 180,
+two parameters, and prospective routes* (K. Kondrashov, working paper, version 183,
 `docs/independent/main.pdf` in https://github.com/kirill-kondrashov/mlc):
 
 * `harnack`: Harnack's inequality on the unit disc;
 * `one_pair`: Lemma 2.3 (one pair), on the unit disc;
-* `two_point`: criterion (3.4), for an arbitrary set `M`;
+* `two_point`: criterion (3.5), for an arbitrary set `M`;
 * `mset_subset_testDomain`, `testDomain_subset_ball`, `eventually_not_mem_testDomain`:
   the properties of the primitive test domains of Section 3.2;
-* `two_point_mandelbrot`: criterion (3.4) for the Mandelbrot set.
+* `two_point_mandelbrot`: criterion (3.5) for the Mandelbrot set.
 
 ## Scope
 
 These statements do **not** assert the local connectivity of the Mandelbrot set. In the preprint,
-local connectivity (Theorem 4.1) is deduced from criterion (3.4) together with inputs that are not
-formalized here: the cited Yoccoz puzzle with its parapuzzle transfer, the cited Dudko–Lyubich
-theorem for infinitely renormalizable parameters, the chart comparisons of Section 3.1, and the
-paper's construction of the two points `x_j`, `y_j` at bounded hyperbolic distance with
-`η`-separated images (Sections 3.2 and 3.3). The paper works on a hyperbolic domain
-`U_s`; passing to the unit disc through a universal covering map `π` with `g_j = Φ_j ∘ π` is the
-standard reduction and is also not formalized. The Lean statements take `g j 0 ∈ ∂M` as a
-hypothesis; in the paper it follows from `x_j ∈ ∂N_j` by Lemma 2.4. The condition `y_s ∈ M` of the
-paper is not needed.
+local connectivity (Theorem 4.1) is deduced from criterion (3.5) together with inputs that are not
+formalized in this project: the cited Yoccoz theorem, the cited Dudko–Lyubich theorem for
+infinitely renormalizable parameters, the comparisons of Section 3.1, and the construction of the
+two points `x_j`, `y_j` at bounded hyperbolic distance with `η`-separated images (Sections 3.2 and
+3.3). The project `theorem41` of the same repository formalizes the construction and proves
+Theorem 4.1. The paper works on a hyperbolic domain `U_s`; passing to the unit disc through a
+universal covering map `π` with `g_j = Φ_j ∘ π` is the standard reduction and is not formalized.
+The Lean statements take `g j 0 ∈ ∂M` as a hypothesis; in the paper it follows from `x_j ∈ ∂N_j`
+by Lemma 2.4. The condition `y_s ∈ M` of the paper is not needed.
 -/
 
 @[expose] public section
@@ -73,7 +73,7 @@ theorem one_pair {ι : Type*} {l : Filter ι} {M : Set ℂ}
     Tendsto (fun i => ‖g i 0 - g i (v i)‖) l (𝓝 0) := by
   sorry
 
-/-- **Two-point criterion** (criterion (3.4)) for an arbitrary set `M`: a nested bounded
+/-- **Two-point criterion** (criterion (3.5)) for an arbitrary set `M`: a nested bounded
 sequence `N j` whose diameter is controlled, along infinitely many `j`, by the separation of two
 points at bounded hyperbolic distance shrinks to zero. -/
 theorem two_point {M : Set ℂ} {N : ℕ → Set ℂ} (hN : Antitone N)
@@ -101,7 +101,7 @@ theorem eventually_not_mem_testDomain {b : ℂ} (hb : b ∉ Mset) :
     ∀ᶠ p in atTop, ∀ c ∈ testDomain p, c ≠ b := by
   sorry
 
-/-- **Two-point criterion for the Mandelbrot set**: criterion (3.4) with the maps taking values
+/-- **Two-point criterion for the Mandelbrot set**: criterion (3.5) with the maps taking values
 in the primitive test domains of levels `p j → ∞`. -/
 theorem two_point_mandelbrot {N : ℕ → Set ℂ} (hN : Antitone N)
     (hbdd : Bornology.IsBounded (N 0)) {S : Set ℕ} (hS : S.Infinite)
