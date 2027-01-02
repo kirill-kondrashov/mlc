@@ -14,8 +14,8 @@ branch `two-point-formalization` is deleted; its history is the tag
   (`lake build && lake env lean Audit.lean`) and [palomar/](../../palomar/README.md)
   (Mathlib only, `scripts/verify_comparator.sh`). Inputs: Kurik's library at commit `77150622`.
 * Two self-check rounds in [reviews/](../reviews/).
-* Documentation is organized as in [docs/README.md](../README.md). GitHub Pages serves only the
-  necklace graph, from the root.
+* Documentation is organized as in [docs/README.md](../README.md). The root of GitHub Pages opens
+  the necklace graph (`index.html` redirects to it; Pages publishes `main`).
 
 **Next step.** No plan is open; wait for the owner. A later version goes to Zenodo as in
 [guides/zenodo.md](../guides/zenodo.md).

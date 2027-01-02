@@ -1,9 +1,10 @@
 # Continuous integration
 
-The workflows are `.github/workflows/lean_action_ci.yml` (build and check) and
-`.github/workflows/graph_pages.yml` (publishes `docs/necklace/graph.html`, the graph of the
-necklace proof, at the root of the GitHub Pages site on a push to `main` that changes it; no Lean
-build). The job `Scripts` of the first one runs the tests of the scripts and
+The workflow is `.github/workflows/lean_action_ci.yml` (build and check). GitHub Pages needs no
+workflow: the repository settings publish the root of `main` (the built-in "pages build and
+deployment"), and [`index.html`](../../index.html) there redirects to
+`docs/necklace/graph.html`, the graph of the necklace proof. The job `Scripts` of the workflow runs
+the tests of the scripts and
 `python scripts/check_progress.py --ledger`, which fails when the last update of the ledger
 `docs/progress/ledger.json` lags the Lean sources (the commit hook records it).
 
